@@ -5,7 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { format, parseISO } from 'date-fns';
 import { colors, spacing, radius } from '../../theme';
 import { ClaudeSpend, DayChange, PlanRun, clock12, dayChanges, fetchClaudeSpend, spendLine } from '../../services/planner';
-import { expShots, isLightOnly, planKindText, shotsText } from '../../services/plannerWords';
+import { VERDICT_COLOR, VERDICT_TEXT, dayTen, isLightOnly, planKindText, shotsText, tenText, tenVerdict } from '../../services/plannerWords';
 import { TWeek, placements, samePlace } from '../../services/plannerWeekPure';
 import { failReplanNow, useReplanNow } from '../../services/replanNowStore';
 import { usePlanningStatus } from '../../services/planningStatus';
@@ -83,8 +83,8 @@ export function NowLine({ label }: { label: string }) {
 
 export type WeekTile = { t: number | null; changes: number; moves: number; planned: boolean; past: boolean; curve: number[] | null; light: boolean };
 
-// One tile per trip day from the week of T plans the trip page already reads (planner.week): T's good shots of the big
-// subjects and how many stops T's plan changes on that day against the day as it stands.
+// One tile per trip day from the week of T plans the trip page already reads (planner.week): the day number (how good
+// the day is for shooting, out of 10) and how many stops T's plan changes on that day against the day as it stands.
 export function weekTiles(week: TWeek | null, days: any[], tierOf: (id: string) => string | null | undefined, today: string, tz?: string): Map<string, WeekTile> {
   const out = new Map<string, WeekTile>();
   for (const d of days) {
@@ -92,7 +92,7 @@ export function weekTiles(week: TWeek | null, days: any[], tierOf: (id: string) 
     const td = week?.byDate.get(d.date);
     const past = d.date < today;
     if (!td?.best) { out.set(d.date, { t: null, changes: 0, moves: 0, planned: false, past, curve: null, light: true }); continue; }
-    const t = td.run?.stats?.exp_big != null ? Number(td.run.stats.exp_big) : expShots(td.best, tierOf);
+    const t = dayTen(td.best, tierOf);
     const ch: DayChange[] = past ? [] : dayChanges(d.stops ?? [], days, td.mine, td.best, td.run?.params?.tz ?? tz, tierOf);
     // The tile's curve: T's chance at each of its visits, in time order (cheap: from the plan the page already has).
     const vs = td.best.visits.filter(v => v.p_good != null && v.start).sort((a, b) => a.start!.localeCompare(b.start!));
@@ -124,9 +124,9 @@ export function WeekStrip({ days, tiles, activeIndex, allOn, allCount, todayInde
         return (
           <TouchableOpacity key={d.id} style={[styles.tile, today && styles.tileToday, on && styles.tileOn]} onPress={() => onDay(i)} onLongPress={() => onLongDay(d)}
             accessibilityRole="tab" accessibilityState={{ selected: on }}
-            accessibilityLabel={`Day ${d.day_number}${d.date ? `, ${format(parseISO(d.date), 'EEE MMM d')}` : ''}${today ? ', today' : ''}${tile?.light && tile.planned && !tile.past ? ', no forecast yet' : tile?.t != null ? `, T ${shotsText(tile.t)} good shots` : ''}${sub ? `, ${sub}` : ''}`}>
+            accessibilityLabel={`Day ${d.day_number}${d.date ? `, ${format(parseISO(d.date), 'EEE MMM d')}` : ''}${today ? ', today' : ''}${tile?.light && tile.planned && !tile.past ? ', no forecast yet' : tile?.t != null ? `, ${tenText(tile.t)} out of 10` : ''}${sub ? `, ${sub}` : ''}`}>
             <Text style={[styles.tileA, (today || on) && { color: colors.signalOk }]}>{d.date ? format(parseISO(d.date), 'EEE d').toUpperCase() : `DAY ${d.day_number}`}</Text>
-            <Text style={[styles.tileB, tile?.light && !tile.past && styles.tileGrey]}>{tile?.t != null && !(tile.light && !tile.past) ? shotsText(tile.t) : '–'}</Text>
+            <Text style={[styles.tileB, tile?.light && !tile.past && styles.tileGrey, tile?.t != null && !tile.light && !tile.past && tenVerdict(tile.t) === 'good' && { color: colors.signalOk }]}>{tile?.t != null && !(tile.light && !tile.past) ? tenText(tile.t) : '–'}</Text>
             <MiniCurve values={tile?.curve ?? null} width={48} height={14} dim={!!tile?.light || !!tile?.past} />
             <Text style={[styles.tileC, (!tile?.changes || tile.past) && styles.tileGrey, on && { color: colors.signalOk }]} numberOfLines={1}>{tile && !tile.planned && !tile.past ? 'no plan' : tile?.light && !tile.past ? 'no forecast' : sub}</Text>
             {today ? <View style={[styles.mark, { backgroundColor: colors.signalOk }]} accessibilityLabel="TODAY" /> : null}
@@ -188,28 +188,29 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
   const dayOf = (n: number | null | undefined) => (days ?? []).find((d: any) => d.day_number === n)?.date ?? null;
   // No forecast reaches this day yet: its numbers are typical light, not weather, so no score is shown as if it were one.
   const typicalDay = isLightOnly(planner.run);
-  const tNum = score.bigOnDay && !typicalDay ? shotsText(score.best) : '–';
-  const mineNum = !score.bigOnDay ? null : score.mine != null ? shotsText(score.mine) : '–';
-  const top = Math.max(score.best, score.mine ?? 0, 0.01);
+  // The day number: how good the day is for shooting, out of 10 (the average chance over T's rated stops).
+  const tNum = typicalDay ? '–' : tenText(score.ten);
+  const mineNum = tenText(score.tenMine);
+  const tV = typicalDay ? null : tenVerdict(score.ten);
   const tD = planner.best?.drive_minutes ?? null, yD = planner.mine?.drive_minutes ?? null;
   const dd = tD != null && yD != null ? Math.round(tD - yD) : null;
   const selC = sel ? real.find(c => c.stop_id === sel) ?? null : null;
   return (
     <View style={styles.bar}>
       <View style={styles.vs}>
-        <View accessibilityLabel={`T's day: ${tNum} good shots of big subjects`}>
+        <View accessibilityLabel={`T's day: ${tNum} out of 10`}>
           <Text style={styles.vsLab}>T'S DAY</Text>
-          <Text style={styles.barBig}>{tNum}</Text>
+          <Text style={[styles.barBig, tV ? { color: VERDICT_COLOR[tV] } : null]}>{tNum}<Text style={styles.barOf}>{tNum === '–' ? '' : ' /10'}</Text></Text>
         </View>
         <View style={styles.cmp}>
           {typicalDay ? <Text style={styles.yoursLine} accessibilityLabel="No forecast for this day yet">No forecast for this day yet. T planned it on typical light and re-plans it when the forecast reaches it.</Text>
-          : score.bigOnDay ? (
+          : score.ten != null ? (
             <>
-              <View style={styles.cbar}><View style={[styles.cbarFill, { width: `${Math.round((100 * score.best) / top)}%`, backgroundColor: colors.signalOk }]} /></View>
-              <View style={styles.cbar}><View style={[styles.cbarFill, { width: `${Math.round((100 * (score.mine ?? 0)) / top)}%`, backgroundColor: '#666666' }]} /></View>
-              <Text style={styles.yoursLine}>good shots of big subjects · yours {mineNum}</Text>
+              <View style={styles.cbar}><View style={[styles.cbarFill, { width: `${Math.round(10 * Math.min(10, score.ten))}%`, backgroundColor: colors.signalOk }]} /></View>
+              <View style={styles.cbar}><View style={[styles.cbarFill, { width: `${Math.round(10 * Math.min(10, score.tenMine ?? 0))}%`, backgroundColor: '#666666' }]} /></View>
+              <Text style={styles.yoursLine} accessibilityLabel={`How good the day is for shooting: ${tV ? VERDICT_TEXT[tV] : ''}. Your order ${mineNum}`}>{tV ? `${VERDICT_TEXT[tV]} day` : 'day for shooting'} · your order {mineNum}</Text>
             </>
-          ) : <Text style={styles.yoursLine}>no big subjects this day{score.others >= 0.05 ? ` · ${shotsText(score.others)} of the others` : ''}</Text>}
+          ) : <Text style={styles.yoursLine}>nothing to shoot on T's plan this day</Text>}
         </View>
         <TouchableOpacity onPress={() => setOpen(o => !o)} hitSlop={{ top: 10, bottom: 10, left: 10, right: 6 }} accessibilityRole="button"
           accessibilityLabel={open ? 'Hide the details' : 'Show the details of this plan'}>
@@ -359,6 +360,7 @@ const styles = StyleSheet.create({
   },
   barHead: { flexDirection: 'row', alignItems: 'baseline', gap: spacing.sm },
   barBig: { fontFamily: 'Georgia', fontSize: 30, lineHeight: 32, color: colors.textPrimary },
+  barOf: { fontFamily: 'Roboto', fontSize: 12, color: colors.textSecondary },
   vs: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   vsLab: { fontSize: 10, letterSpacing: 1.1, fontWeight: '800', color: colors.signalOk },
   cmp: { flex: 1, gap: 4 },
