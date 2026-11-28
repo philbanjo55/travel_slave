@@ -35,7 +35,7 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
   const week = planner?.week ?? null;
   const run = planner?.run ?? null;
   const dates = useMemo(() => days.filter((d: any) => d.date).map((d: any) => d.date as string), [days]);
-  const curves = useTCurves(stopId, dates);
+  const curves = useTCurves(stopId, dates, planner?.run?.id ?? null);   // read again when T's plan changes
   const got = tripDate ? curves.get(tripDate) : undefined;
   const curve: TCurve | undefined = got === false ? undefined : got;
   // Past the forecast: the old light-only curve, drawn dotted (typical light).
@@ -101,7 +101,7 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
           ) : null}
           {tLine ? <Text style={st.yours} numberOfLines={1} accessibilityLabel="When T plans this stop">{tLine}</Text> : null}
           <View style={st.chart}>
-            <TDayChart tMin={tDiffers ? tMin : null} slots={slots} typical={typical ? typical.map(s => ({ t: s.slot_at, pct: Math.round(s.p_good * 100) })) : null}
+            <TDayChart tMin={tDiffers ? tMin : null} goodAt={curve?.calibrated ? 50 : 60} slots={slots} typical={typical ? typical.map(s => ({ t: s.slot_at, pct: Math.round(s.p_good * 100) })) : null}
               tz={tz} youMin={youMin} youLabel={youMin != null ? minutesLabel(youMin).replace(' AM', '').replace(' PM', '') : null} />
           </View>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={st.days} accessibilityLabel="T's verdict for this stop on each day">
