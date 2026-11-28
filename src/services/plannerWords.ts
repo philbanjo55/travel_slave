@@ -118,7 +118,7 @@ function planKindBase(run: PlanRun | null | undefined): string {
   if (step === 'early') return 'Morning re-plan (cameras)';
   if (step === 'now') return 'Re-plan now';
   if (step === 'night') return 'Evening plan';
-  if (step === 'week') return 'Week draft';
+  if (step === 'week') return 'Week plan · forecast';   // a rest-of-trip day planned on the forecast (fc_live, 28 Nov 2026)
   return 'T plan';
 }
 
