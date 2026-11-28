@@ -124,11 +124,11 @@ export function WeekStrip({ days, tiles, activeIndex, allOn, allCount, todayInde
         return (
           <TouchableOpacity key={d.id} style={[styles.tile, today && styles.tileToday, on && styles.tileOn]} onPress={() => onDay(i)} onLongPress={() => onLongDay(d)}
             accessibilityRole="tab" accessibilityState={{ selected: on }}
-            accessibilityLabel={`Day ${d.day_number}${d.date ? `, ${format(parseISO(d.date), 'EEE MMM d')}` : ''}${today ? ', today' : ''}${tile?.t != null ? `, T ${shotsText(tile.t)} good shots` : ''}${sub ? `, ${sub}` : ''}`}>
+            accessibilityLabel={`Day ${d.day_number}${d.date ? `, ${format(parseISO(d.date), 'EEE MMM d')}` : ''}${today ? ', today' : ''}${tile?.light && tile.planned && !tile.past ? ', no forecast yet' : tile?.t != null ? `, T ${shotsText(tile.t)} good shots` : ''}${sub ? `, ${sub}` : ''}`}>
             <Text style={[styles.tileA, (today || on) && { color: colors.signalOk }]}>{d.date ? format(parseISO(d.date), 'EEE d').toUpperCase() : `DAY ${d.day_number}`}</Text>
-            <Text style={styles.tileB}>{tile?.t != null ? shotsText(tile.t) : '–'}</Text>
+            <Text style={[styles.tileB, tile?.light && !tile.past && styles.tileGrey]}>{tile?.t != null && !(tile.light && !tile.past) ? shotsText(tile.t) : '–'}</Text>
             <MiniCurve values={tile?.curve ?? null} width={48} height={14} dim={!!tile?.light || !!tile?.past} />
-            <Text style={[styles.tileC, (!tile?.changes || tile.past) && styles.tileGrey, on && { color: colors.signalOk }]} numberOfLines={1}>{tile && !tile.planned && !tile.past ? 'no plan' : sub}</Text>
+            <Text style={[styles.tileC, (!tile?.changes || tile.past) && styles.tileGrey, on && { color: colors.signalOk }]} numberOfLines={1}>{tile && !tile.planned && !tile.past ? 'no plan' : tile?.light && !tile.past ? 'no forecast' : sub}</Text>
             {today ? <View style={[styles.mark, { backgroundColor: colors.signalOk }]} accessibilityLabel="TODAY" /> : null}
             {d.checked || d.review ? <View style={[styles.mark, { top: 14, backgroundColor: d.checked ? colors.signalOk : '#d4a017' }]} /> : null}
           </TouchableOpacity>
@@ -186,7 +186,9 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
   const adds = real.filter(c => c.kind === 'added');
   const reasonOf = (c: DayChange) => moveReasons([c], planner, date)[0] ?? null;
   const dayOf = (n: number | null | undefined) => (days ?? []).find((d: any) => d.day_number === n)?.date ?? null;
-  const tNum = score.bigOnDay ? shotsText(score.best) : '–';
+  // No forecast reaches this day yet: its numbers are typical light, not weather, so no score is shown as if it were one.
+  const typicalDay = isLightOnly(planner.run);
+  const tNum = score.bigOnDay && !typicalDay ? shotsText(score.best) : '–';
   const mineNum = !score.bigOnDay ? null : score.mine != null ? shotsText(score.mine) : '–';
   const top = Math.max(score.best, score.mine ?? 0, 0.01);
   const tD = planner.best?.drive_minutes ?? null, yD = planner.mine?.drive_minutes ?? null;
@@ -200,7 +202,8 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
           <Text style={styles.barBig}>{tNum}</Text>
         </View>
         <View style={styles.cmp}>
-          {score.bigOnDay ? (
+          {typicalDay ? <Text style={styles.yoursLine} accessibilityLabel="No forecast for this day yet">No forecast for this day yet. T planned it on typical light and re-plans it when the forecast reaches it.</Text>
+          : score.bigOnDay ? (
             <>
               <View style={styles.cbar}><View style={[styles.cbarFill, { width: `${Math.round((100 * score.best) / top)}%`, backgroundColor: colors.signalOk }]} /></View>
               <View style={styles.cbar}><View style={[styles.cbarFill, { width: `${Math.round((100 * (score.mine ?? 0)) / top)}%`, backgroundColor: '#666666' }]} /></View>

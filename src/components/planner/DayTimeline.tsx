@@ -6,7 +6,7 @@ import { WeatherRow, conditionIcon, conditionsText, readScore, kmhToMph, visibil
 import { minutesToHoursMin, addMinutesToTimeLabel } from '../../utils/helpers';
 import { ChanceLine, DayPlanner, stopHint } from './DayPlannerHints';
 import { DayChange } from '../../services/planner';
-import { VERDICT_TEXT, verdictOf } from '../../services/plannerWords';
+import { VERDICT_TEXT, verdictOf, isLightOnly } from '../../services/plannerWords';
 import { sunPosition, parseTimeLabel, SUN_UP_GEO } from '../../utils/sunEngine';
 import { OPTION3_UI } from '../../utils/variant';
 
@@ -178,9 +178,12 @@ function ShootCard3({ item, weather: w, planner, ghost, dayDate }: {
   const fresh = g === 'added' || g === 'moved';
   const line = ghost ? ghostLine(ghost) : null;
   const wx = w && w.temperature_c != null ? `${Math.round(cToF(w.temperature_c))}°F · ${conditionsText(w.weather_code).toLowerCase()}` : null;
-  const vd = hint && !hint.done ? verdictOf(hint.p) : null;
+  // A day the forecast does not reach yet is planned on typical light: its numbers are not a weather forecast, so the
+  // card says so instead of a green chance (Phil, 28 Nov 2026: Tuesday read 93% / 91% / 81% with no weather behind it).
+  const typical = isLightOnly(planner?.run);
+  const vd = hint && !hint.done && !typical ? verdictOf(hint.p) : null;
   const col = vd === 'good' ? colors.signalOk : vd === 'even' ? colors.textPrimary : vd === 'long' ? AMBER : '#8a8a8a';
-  const pct = hint && !hint.done ? Math.round(hint.p * 100) : null;
+  const pct = hint && !hint.done && !typical ? Math.round(hint.p * 100) : null;
   const dark = !hint && !ghost && tier && afterSunset(item, dayDate, planner?.run?.params?.tz);
   return (
     <View style={[styles.card3, g === 'added' && styles.card3New, gone && styles.card3Gone]}>
@@ -196,6 +199,7 @@ function ShootCard3({ item, weather: w, planner, ghost, dayDate }: {
           ) : null}
           {vd ? <Text style={[styles.meta3, { color: col, fontWeight: '700' }]}>{VERDICT_TEXT[vd]}</Text> : null}
           {hint?.done ? <Text style={styles.meta3}>Done · this time has passed</Text> : null}
+          {typical && hint && !hint.done && !gone ? <Text style={styles.meta3} accessibilityLabel="No forecast yet">No forecast yet · typical light</Text> : null}
           {dark ? <Text style={styles.meta3} accessibilityLabel="After sunset">After sunset</Text> : null}
         </View>
         {!gone && hint?.chip ? <Text style={styles.chip3} numberOfLines={1}>{hint.chip}</Text> : null}
