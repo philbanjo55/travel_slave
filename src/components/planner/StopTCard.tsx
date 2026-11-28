@@ -6,6 +6,7 @@ import { colors, spacing, radius } from '../../theme';
 import {
   CurveSlot, LIGHT_CHOICES, LIGHT_WORDS, Light, ShotStatus, StopSettings, StopShot, TIER_CHOICES, clock12, fetchStopCurve,
   fetchStopSettings, labelMinutes, markShot, minutesLabel, saveStopSettings, tzMinutes,
+  dateAt,
 } from '../../services/planner';
 import { VERDICT_TEXT, Verdict, countText, verdictOf } from '../../services/plannerWords';
 import { mineVisit, placements, samePlace } from '../../services/plannerWeek';
@@ -64,7 +65,7 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
   // this day at another time than yours, else the day T does it, else that T leaves it out.
   const tMin = bestV?.start ? tzMinutes(bestV.start, tz) : null;
   const tDiffers = tMin != null && (youMin == null || Math.abs(tMin - youMin) >= 10);
-  const today = format(new Date(), 'yyyy-MM-dd');
+  const today = dateAt(tz);   // the trip's date, not the phone's
   const other = !bestV && tripDate ? placements(week, stopId).filter(p => p.date !== tripDate && p.date >= today).sort((a, b) => a.date.localeCompare(b.date))[0] ?? null : null;
   const bestVd = bestV ? verdictOf(bestV.p_good) : null;
   const tLine: React.ReactNode = !week || !tripDate || tripDate < today ? null

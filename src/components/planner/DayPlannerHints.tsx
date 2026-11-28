@@ -258,7 +258,7 @@ export function DayScoreCard({ tripId, date, planner, score, onShowChanges, past
   const ends = [...mineRows, ...tRows].map(v => Date.parse(v.end ?? v.start ?? '')).filter(Number.isFinite);
   const tToday = tripToday(run, date);
   const dayDone = !past && date === tToday && ends.length > 0 && Date.now() > Math.max(...ends);
-  const canReplan = !past && !dayDone && date === format(new Date(), 'yyyy-MM-dd');
+  const canReplan = !past && !dayDone && date === tToday;   // the trip's date, not the phone's
   const week = planner.week ?? null;
   const tagOf = (v: PlanVisit): string | null => {
     if (v.booked || (v.rated === false && v.p_good == null)) return null;

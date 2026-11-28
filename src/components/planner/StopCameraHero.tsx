@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Image, ScrollView, ActivityIndicator, Dimensions } from 'react-native';
 import { colors, spacing, radius } from '../../theme';
-import { CameraFrame, ago, fetchFrames } from '../../services/planner';
+import { CameraFrame, ago, clockAt, fetchFrames } from '../../services/planner';
 import { cachedNear, storeFrames } from '../../services/cameraCache';
 import { WeatherRow, conditionsText, tempText, windText, visibilityText, kmhToMph, forecastTag } from '../../services/weather';
 import { format } from 'date-fns';
@@ -69,7 +69,7 @@ export default function StopCameraHero({ cams, weather, timeLabel, onClosed, day
                 {c.camera.code} · {c.camera.name}{c.camera.distance_km != null ? ` · ${c.camera.distance_km} km` : ''}
               </Text>
               <Text style={[styles.chip, styles.chipTime, c === cur && live && !live.failed && styles.chipLive]}>
-                {c === cur && live && !live.failed ? `● live · ${format(live.at, 'h:mm a')}`
+                {c === cur && live && !live.failed ? `● live · ${clockAt(live.at, c.camera.tz)}`
                   : `saved · ${ago(c.frame!.taken_at ?? c.frame!.captured_at)}`}
               </Text>
             </View>
@@ -89,7 +89,7 @@ export default function StopCameraHero({ cams, weather, timeLabel, onClosed, day
           <View style={{ flex: 1 }}>
             {w ? <Text style={styles.line} numberOfLines={1}>{conditionsText(w.weather_code)}{w.wind_speed_kmh != null ? ` · wind ${windText(w.wind_speed_kmh).replace(' mph', '')}` : ''}{forecastTag(w, dayDate) ? ` · ${forecastTag(w, dayDate)}` : ''}</Text> : null}
             <Text style={styles.forecastLabel} numberOfLines={1}>
-              {cams.length} camera{cams.length === 1 ? '' : 's'}{cur ? ` · ${cur === cams[page] && live && !live.failed ? format(live.at, 'h:mm a') : ago(cur.frame!.taken_at ?? cur.frame!.captured_at)}` : ''} ›
+              {cams.length} camera{cams.length === 1 ? '' : 's'}{cur ? ` · ${cur === cams[page] && live && !live.failed ? clockAt(live.at, cur.camera.tz) : ago(cur.frame!.taken_at ?? cur.frame!.captured_at)}` : ''} ›
             </Text>
           </View>
         </TouchableOpacity>
