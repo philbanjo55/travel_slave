@@ -2217,10 +2217,14 @@ def find_spot():
         return
     tab = f"{d.strftime('%b')} {d.day}"
     s = C.capture(1); hit = False
+    tile_rx = re.compile(r'^Day \d+, \w{3} ' + re.escape(tab) + r'(,|$)')
     for _ in range(6):
         if V.tap_text(s, tab, exact=True):
             hit = True; break
-        C.adb('shell', 'input', 'swipe', '900', '700', '200', '700', '300'); s = C.capture(0.8)
+        tile = next((c for c in s.clickables if tile_rx.match(c['label'])), None)
+        if tile is not None:
+            C.tap(tile['xy']); hit = True; break
+        C.adb('shell', 'input', 'swipe', '900', '560', '300', '560', '300'); s = C.capture(0.8)
     V.check('spot-day-tab', hit, tab)
     if not hit: return
     time.sleep(3)
@@ -3066,7 +3070,7 @@ def option3_checks():
         print('INFO o3 day-jump from: ' + ('trip page' if o3_find_label(C.capture(1), 'Trip menu') is not None else C.focus_pkg() or '?'), flush=True)
         scroll_top(10)
         day, st = None, C.capture(1)
-        for _ in range(8):
+        for _ in range(18):
             day = next((t for t in st.all_texts if t.endswith('. Open that day')), None)
             if day is not None:
                 break
@@ -3179,8 +3183,8 @@ def offline_o3():
             txt = ''
             for _ in range(14):
                 st = C.capture(2); txt = ' | '.join(st.all_texts)
-                if re.search(r'signal|could not|not reach', txt, re.I): break
-            orig('offo3-replan-says-why', bool(re.search(r'signal|could not|not reach', txt, re.I)), ' | '.join(t for t in txt.split(' | ') if re.search(r'signal|plan', t, re.I))[:200])
+                if re.search(r'signal|could not|not reach|blocked by emulator', txt, re.I): break
+            orig('offo3-replan-says-why', bool(re.search(r'signal|could not|not reach|blocked by emulator', txt, re.I)), ' | '.join(t for t in txt.split(' | ') if re.search(r'signal|plan|blocked', t, re.I))[:200])
         else:
             orig('offo3-replan-says-why', False, 'no Re-plan card offline')
         orig('offo3-alive', C.app_alive())

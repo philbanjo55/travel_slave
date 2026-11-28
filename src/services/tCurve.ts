@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { supabase } from './supabase';
 
@@ -6,7 +6,14 @@ import { supabase } from './supabase';
 // reads T's newest build for that day (forecast, morning, camera look or re-plan now) and gives, per 15 minutes, the
 // average shot value (pct 0-100) and how many of the weather versions call it good. null = past the forecast (no build).
 export type TSlot = { t: string; pct: number; good: number; of: number };
-export type TCurve = { kind: string; made: string; slots: TSlot[] } | null;
+// calibrated: pct is T's chance (the number the stop cards show; 50 = Good bet), else the raw average value (60 = good).
+export type TCurve = { kind: string; made: string; slots: TSlot[]; calibrated?: boolean } | null;
+// 28 Nov 2026 audit: the chart plots the same number as the cards. The RPC sends chance beside pct; it becomes pct here.
+function onChance(v: any): TCurve {
+  if (!v || !Array.isArray(v.slots)) return (v ?? null) as TCurve;
+  const cal = v.slots.length > 0 && v.slots.every((x: any) => typeof x.chance === 'number');
+  return { ...v, calibrated: cal, slots: cal ? v.slots.map((x: any) => ({ t: x.t, pct: x.chance, good: x.good, of: x.of })) : v.slots };
+}
 
 const KEY = (stop: string, date: string) => `tcurve:${stop}:${date}`;
 const mem = new Map<string, { at: number; v: TCurve }>();
@@ -18,7 +25,7 @@ export async function fetchTCurve(stopId: string, date: string): Promise<TCurve>
   try {
     const { data, error } = await supabase.rpc('t_stop_curve', { p_stop: stopId, p_date: date });
     if (error) throw error;
-    const v = (data ?? null) as TCurve;
+    const v = onChance(data);
     mem.set(k, { at: Date.now(), v });
     AsyncStorage.setItem(k, JSON.stringify(v)).catch(() => {});
     return v;
@@ -31,18 +38,22 @@ export async function fetchTCurve(stopId: string, date: string): Promise<TCurve>
 }
 
 // undefined while loading, null = no forecast that day, false = couldn't be read (no signal and nothing saved).
-export function useTCurves(stopId: string | null | undefined, dates: string[]): Map<string, TCurve | false | undefined> {
+// rev = T's newest plan for the day shown: when it changes (a re-plan finished) the curves are read again, not from
+// the 5-minute copy (28 Nov 2026 audit: the chart could lag a re-plan by 5 min).
+export function useTCurves(stopId: string | null | undefined, dates: string[], rev?: string | null): Map<string, TCurve | false | undefined> {
   const [m, setM] = useState<Map<string, TCurve | false | undefined>>(new Map());
   const key = `${stopId}|${dates.join(',')}`;
+  const lastRev = useRef<string | null | undefined>(rev);
   useEffect(() => {
     if (!stopId || !dates.length) return;
+    if (lastRev.current !== rev) { if (lastRev.current != null) dates.forEach(d => mem.delete(KEY(stopId, d))); lastRev.current = rev; }
     let alive = true;
     dates.forEach(d => {
       fetchTCurve(stopId, d).then(v => { if (alive) setM(prev => new Map(prev).set(d, v)); })
         .catch(() => { if (alive) setM(prev => new Map(prev).set(d, false)); });
     });
     return () => { alive = false; };
-  }, [key]);
+  }, [key, rev]);
   return m;
 }
 

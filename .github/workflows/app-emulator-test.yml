@@ -90,10 +90,9 @@ jobs:
             only: robot_chips,robot_accept,robot_replan,robot_replan_restart,robot_tell,robot_faults
           - shard: off
             only: offline_o3
-          - shard: f
-            only: sun_3d,offline_3d
+          # 3D shard (sun_3d, offline_3d) left out of this rerun: no 3D code changed, and it froze on software graphics
           - shard: fo
-            only: faroes_3d,find_spot
+            only: find_spot
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
