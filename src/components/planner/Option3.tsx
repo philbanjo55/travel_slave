@@ -16,6 +16,7 @@ import ProgressBar from '../ProgressBar';
 import { ReplanProgress, DayPlanner } from './DayPlannerHints';
 import { MiniCurve } from './TChart';
 import { PlanCheckRow, headline, usePlanReview } from './PlanCheck';
+import { missingWords, useWeekAudit } from '../../services/weekAudit';
 import { moveReasons } from '../../services/plannerDay';
 import { TellTRow } from './TellT';
 import NightlyToggle from './NightlyToggle';
@@ -153,6 +154,9 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
   const [checkOpen, setCheckOpen] = useState(false);
   const review = usePlanReview(tripId, date);
   const flagged = !!review && review.verdict !== 'ok' && (review.flags ?? []).some(f => f.severity !== 'info');
+  // Week audit: rated places still wanted that are nowhere in T's week (asked again when T's plan changes).
+  const missing = useWeekAudit(past ? null : tripId, planner?.run?.id ?? null);
+  const [missOpen, setMissOpen] = useState(false);
   const tz: string | undefined = planner?.run?.params?.tz;
   const dayWords = format(parseISO(date), 'EEE d MMM');
   if (!planner?.run || !score) {
@@ -230,6 +234,15 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
       ) : null}
       {selC ? <Text style={styles.reason}>{reasonOf(selC)}</Text> : null}
       {sel === 'moves' ? moves.map(c => <Text key={c.stop_id} style={styles.reason}>· {reasonOf(c)}</Text>) : null}
+      {!past && missing.length ? (
+        <TouchableOpacity onPress={() => setMissOpen(o => !o)} style={styles.warnRow} accessibilityRole="button"
+          accessibilityLabel={`Not in T's week: ${missing.map(x => x.place).join(', ')}`}>
+          <Text style={styles.warnRowT} numberOfLines={missOpen ? undefined : 1}>
+            ⚠ Not in T's week: {missOpen ? missing.map(x => x.place).join(', ') : missingWords(missing)} {missOpen ? '⌃' : '›'}
+          </Text>
+          {missOpen ? <Text style={[styles.warnRowT, { opacity: 0.75, marginTop: 3 }]}>Still wanted, but no day holds {missing.length === 1 ? 'it' : 'them'}. Re-plan, or tell T which to drop.</Text> : null}
+        </TouchableOpacity>
+      ) : null}
       {flagged && review ? (
         <TouchableOpacity onPress={() => setCheckOpen(o => !o)} style={styles.warnRow} accessibilityRole="button"
           accessibilityLabel={`Claude's plan check: ${headline(review)}. ${checkOpen ? 'Hide' : 'Show'} details`}>

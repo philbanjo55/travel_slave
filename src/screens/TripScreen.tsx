@@ -32,6 +32,7 @@ import { acceptedText } from '../components/planner/PlanView';
 import ProgressBar from '../components/ProgressBar';
 import { errText } from '../utils/errText';
 import { DayBar, ReplanFromNowBar, TripMenu, WeekStrip, skipWords, weekTiles } from '../components/planner/Option3';
+import { useWeekAudit } from '../services/weekAudit';
 import { useTripPlaces } from '../services/stopsPage';
 
 // Accept T's plan from now on (27 Nov 2026: Phil's tap was applied on the server but the screen gave no sign and kept the
@@ -119,6 +120,8 @@ export default function TripScreen() {
   // A preview that fails (no signal, server error, 20 s timeout) says so and can be tried again (27 Nov 2026: the
   // emulator's fault test; it used to spin for ever with Accept greyed out).
   const [previewErr, setPreviewErr] = useState<string | null>(null);
+  // Week audit for the Accept preview: wanted places that are nowhere in the week being accepted (only asked while the bar is open).
+  const weekMissing = useWeekAudit(ghost ? tripId : null, planner?.run?.id ?? null);
   const [previewTry, setPreviewTry] = useState(0);
   useEffect(() => {
     setPreviewErr(null);
@@ -748,6 +751,11 @@ export default function TripScreen() {
               })() : null}
               {ghostPreview?.set_aside?.length ? (
                 <Text style={styles.ghostNote}>Sets aside: {ghostPreview.set_aside.map((x: any) => x.name).join(', ')}</Text>
+              ) : null}
+              {weekMissing.length ? (
+                <Text style={[styles.ghostNote, { color: '#e0b34a' }]} accessibilityLabel={`Not planned anywhere: ${weekMissing.map(x => x.place).join(', ')}`}>
+                  Not planned anywhere: {weekMissing.map(x => x.place).join(', ')}
+                </Text>
               ) : null}
               {ghostPreview?.clashes?.length ? (
                 <Text style={styles.ghostNote}>Tight: {ghostPreview.clashes.map((x: any) => `${x.name} into ${x.next_name} (${x.late_min} min)`).join('; ')}</Text>
