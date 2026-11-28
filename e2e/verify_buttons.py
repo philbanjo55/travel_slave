@@ -2980,6 +2980,9 @@ def option3_checks():
     V.check('o3-tell', seen_has(seen, 'Tell T'), 'Tell T on the day card')
     V.check('o3-use', True if seen_has(seen, "Use T's plan") else None, "Use T's plan (only when T changes the day)")
     V.check('o3-chance-numbers', any(re.match(r'^\d+%$', t.strip()) for t in seen) and seen_has(seen, 'CHANCE'), 'a chance number on a stop card')
+    wk = [t for t in seen if "Not in T's week" in t]
+    V.check('o3-week-audit-line', True if wk else None, (wk[0][:120] if wk else 'no place missing from T\'s week'))
+    V.check('o3-tile-words', not any(re.search(r', (\d+) changes', c['label']) and int(re.search(r', (\d+) changes', c['label']).group(1)) > 9 for c in tiles), ' ; '.join(c['label'][-28:] for c in tiles[:6]))
     V.check('o3-no-old-card', not seen_has(seen, "YOUR DAY VS T'S DAY") and not seen_has(seen, 'T · THIS DAY'), 'the old card is gone')
     V.check('o3-no-object-text', not seen_has(seen, '[object Object]') and not seen_has(seen, 'undefined') and not seen_has(seen, 'NaN'))
     # a change chip says why
@@ -3036,6 +3039,8 @@ def option3_checks():
         V.check('o3-best-or-typical', any(re.match(r'^\d{1,2}:\d\d [AP]M – ', t) for t in seen_s) or seen_has(seen_s, 'Typical light only') or seen_has(seen_s, 'No good light'),
                 ' | '.join(t for t in seen_s if ' – ' in t or 'Typical' in t)[:120])
         V.check('o3-your-time', any(t.startswith('At your ') for t in seen_s), ' | '.join(t for t in seen_s if t.startswith('At your'))[:120])
+        tl = [t for t in seen_s if t.startswith('T goes ') or t.startswith('T does it ') or t.startswith("Not in T's plan") or t.startswith('Nailed: T leaves')]
+        V.check('o3-t-time', True if tl else None, (' | '.join(tl)[:120]) or "no T line (T's time is your time)")
         V.check('o3-no-tabs', not (seen_has(seen_s, 'Today') and seen_has(seen_s, 'Trip') and seen_has(seen_s, 'Settings') and seen_has(seen_s, 'T · THIS STOP')), 'old tabs gone')
         V.check('o3-camera-band', any(re.search(r'\d+ cameras? · ', t) for t in seen_s) or not seen_has(seen_s, 'Tap for the full picture'), ' | '.join(t for t in seen_s if 'camera' in t)[:120])
         st = C.capture(1)
@@ -3103,8 +3108,88 @@ def option3_checks():
     V.check('o3-alive', C.app_alive())
 
 
+def _o3_open_shoot_stop():
+    s = C.capture(1)
+    for k in range(12):
+        hit = next((c for c in s.clickables if re.match(r'^\d{1,2}:\d\d [AP]M ', c['label']) and not re.search(r'Wyoming|Skinny|Jenny|Sleep', c['label'])
+                    and 0.3 * R.screen_h() <= c['xy'][1] <= 0.8 * R.screen_h()), None)
+        if hit:
+            print('INFO o3 offline stop: ' + hit['label'][:80], flush=True)
+            C.tap(hit['xy']); return hit['label']
+        C.adb('shell', 'input', 'swipe', '540', '1500', '540', '1000', '500'); s = C.capture(1.2)
+    return None
+
+
+def _o3_today_tile():
+    d = datetime.datetime.now(ZoneInfo('America/Denver'))
+    tile = f"{d.strftime('%a')} {d.day}".upper()
+    s = C.capture(1)
+    for _ in range(5):
+        if V.tap_text(s, tile, exact=True): return True
+        C.adb('shell', 'input', 'swipe', '900', '560', '300', '560', '300'); s = C.capture(0.8)
+    return False
+
+
+def offline_o3():
+    """28 Nov 2026 audit (Phil: yes to the rest): the new planner look with no signal. Online first, so the phone has
+    today's plan, the week and one stop's curve saved; then wifi and data off, a fresh start, and the same screens."""
+    if open_live() is None:
+        return
+    _o3_today_tile(); C.capture(5)
+    V.texts_all(2); scroll_top()
+    name = _o3_open_shoot_stop()
+    if name:
+        C.capture(8); V.back(); time.sleep(2)
+    orig = V.check
+    C.adb('shell', 'svc', 'wifi', 'disable'); C.adb('shell', 'svc', 'data', 'disable'); time.sleep(6)
+    ping = (C.adb('shell', 'ping', '-c', '1', '-W', '2', '8.8.8.8') or '').strip().splitlines()
+    orig('offo3-network-off', not any(' 0% packet loss' in l for l in ping), (ping[-1] if ping else 'no answer')[:100])
+    try:
+        C.launch()
+        if open_live() is None:
+            orig('offo3-trip-opens', False, 'Teton Live did not open offline'); return
+        s = C.capture(3)
+        orig('offo3-trip-opens', True)
+        orig('offo3-replan-card', V.has(s, 'Re-plan from now on'))
+        tiles = [c for c in s.clickables if re.match(r'Day \d+, ', c['label'])]
+        orig('offo3-week-tiles', len(tiles) >= 3, ' ; '.join(c['label'][:46] for c in tiles[:4]))
+        orig('offo3-today-tile', _o3_today_tile())
+        C.capture(3)
+        seen, _ = V.texts_all(3)
+        orig('offo3-day-card', seen_has(seen, "T'S DAY"), "T'S DAY from the saved plan")
+        orig('offo3-chance-numbers', any(re.match(r'^\d+%$', t.strip()) for t in seen), 'a chance number on a stop card')
+        orig('offo3-no-object-text', not seen_has(seen, '[object Object]') and not seen_has(seen, 'undefined') and not seen_has(seen, 'NaN'))
+        scroll_top()
+        if _o3_open_shoot_stop():
+            C.capture(5)
+            seen_s, _ = V.texts_all(1)
+            orig('offo3-tcard', any(t.startswith('T · ') for t in seen_s), ' | '.join(t for t in seen_s if t.startswith('T · '))[:80])
+            line = [t for t in seen_s if re.match(r'^\d{1,2}:\d\d [AP]M – ', t) or 'Typical light only' in t or 'No signal' in t or 'No good light' in t or 'Loading' in t]
+            orig('offo3-tcard-says-something', bool(line) and not any('Loading' in t for t in line), ' | '.join(line)[:140] or 'nothing under the T header')
+            orig('offo3-stop-no-object-text', not seen_has(seen_s, '[object Object]') and not seen_has(seen_s, 'undefined'))
+            V.back(); time.sleep(2)
+        else:
+            orig('offo3-tcard', False, 'no shoot stop row found offline')
+        # the Re-plan card says why it can't
+        scroll_top()
+        s = C.capture(1)
+        hit = next((c for c in s.clickables if c['label'].startswith('Re-plan: ')), None)
+        if hit:
+            C.tap(hit['xy'])
+            txt = ''
+            for _ in range(14):
+                st = C.capture(2); txt = ' | '.join(st.all_texts)
+                if re.search(r'signal|could not|not reach', txt, re.I): break
+            orig('offo3-replan-says-why', bool(re.search(r'signal|could not|not reach', txt, re.I)), ' | '.join(t for t in txt.split(' | ') if re.search(r'signal|plan', t, re.I))[:200])
+        else:
+            orig('offo3-replan-says-why', False, 'no Re-plan card offline')
+        orig('offo3-alive', C.app_alive())
+    finally:
+        C.adb('shell', 'svc', 'wifi', 'enable'); C.adb('shell', 'svc', 'data', 'enable'); time.sleep(10)
+
+
 def main():
-    sections = R.SECTIONS + (trip_order, find_spot, sun_3d, overhead_walk, stops_page, today_auto_open, side_by_side_card, plan_check_card, replan_now_card, ghost_accept, plans_tab, tell_t, tell_t_setup, faroes_3d, emily_3d, offline_3d, jenny_3d, offline_jenny, option3_shots, option3_checks)
+    sections = R.SECTIONS + (trip_order, find_spot, sun_3d, overhead_walk, stops_page, today_auto_open, side_by_side_card, plan_check_card, replan_now_card, ghost_accept, plans_tab, tell_t, tell_t_setup, faroes_3d, emily_3d, offline_3d, jenny_3d, offline_jenny, option3_shots, option3_checks, offline_o3)
     # E2E_ONLY = comma list of section names: the workflow runs the sections on several emulators at once (16 Nov 2026)
     only = [x.strip() for x in os.environ.get('E2E_ONLY', '').split(',') if x.strip()]
     if only:

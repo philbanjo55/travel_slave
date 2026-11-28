@@ -60,6 +60,18 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
   const vd = mineV ? verdictOf(mineV.p_good) : null;
   const light = mineV?.light ? LIGHT_WORDS[mineV.light] ?? mineV.light : null;
   const bestDay = placements(week, stopId)[0]?.date ?? null;
+  // When T itself plans this stop (28 Nov 2026 audit: round 2 had dropped the old card's "T's plan: 10:30 AM instead"):
+  // this day at another time than yours, else the day T does it, else that T leaves it out.
+  const tMin = bestV?.start ? tzMinutes(bestV.start, tz) : null;
+  const tDiffers = tMin != null && (youMin == null || Math.abs(tMin - youMin) >= 10);
+  const today = format(new Date(), 'yyyy-MM-dd');
+  const other = !bestV && tripDate ? placements(week, stopId).filter(p => p.date !== tripDate && p.date >= today).sort((a, b) => a.date.localeCompare(b.date))[0] ?? null : null;
+  const bestVd = bestV ? verdictOf(bestV.p_good) : null;
+  const tLine: React.ReactNode = !week || !tripDate || tripDate < today ? null
+    : bestV?.start ? (tDiffers ? <>T goes <Text style={st.yoursB}>{clock12(bestV.start, tz)}</Text>{bestVd ? <Text style={{ color: VCOLOR[bestVd], fontWeight: '700' }}> · {VERDICT_TEXT[bestVd]}</Text> : null}</> : null)
+    : other ? <>T does it <Text style={st.yoursB}>{format(parseISO(other.date), 'EEE')}{other.visit.start ? ` ${clock12(other.visit.start, other.run?.params?.tz ?? tz)}` : ''}</Text> instead</>
+    : planner?.nailed?.has(stopId) ? <>Nailed: T leaves it out</>
+    : planner?.best ? <>Not in T's plan this day</> : null;
   const pressAt = useRef<{ x: number; y: number } | null>(null);
 
   return (
@@ -87,8 +99,9 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
               {mineV ? ` · ${light ?? countText(mineV, run).replace(/ forecasts$/, '')}` : ''}
             </Text>
           ) : null}
+          {tLine ? <Text style={st.yours} numberOfLines={1} accessibilityLabel="When T plans this stop">{tLine}</Text> : null}
           <View style={st.chart}>
-            <TDayChart slots={slots} typical={typical ? typical.map(s => ({ t: s.slot_at, pct: Math.round(s.p_good * 100) })) : null}
+            <TDayChart tMin={tDiffers ? tMin : null} slots={slots} typical={typical ? typical.map(s => ({ t: s.slot_at, pct: Math.round(s.p_good * 100) })) : null}
               tz={tz} youMin={youMin} youLabel={youMin != null ? minutesLabel(youMin).replace(' AM', '').replace(' PM', '') : null} />
           </View>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={st.days} accessibilityLabel="T's verdict for this stop on each day">

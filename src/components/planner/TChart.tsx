@@ -25,8 +25,10 @@ function Dashes({ x0, x1, y, color, dash = 3, gap = 4, h = 1 }: { x0: number; x1
 }
 
 // The day's chart. slots null = no forecast that day: `typical` (0-100 per slot, light only) is drawn dotted grey.
-export function TDayChart({ slots, typical, tz, youMin, youLabel }: {
+export function TDayChart({ slots, typical, tz, youMin, youLabel, tMin }: {
   slots: TSlot[] | null; typical?: { t: string; pct: number }[] | null; tz?: string; youMin: number | null; youLabel: string | null;
+  // When T's plan visits the stop this day (a green line marked T), when that is not your own time.
+  tMin?: number | null;
 }) {
   const [w, setW] = useState(0);
   const [touch, setTouch] = useState<number | null>(null);
@@ -43,6 +45,12 @@ export function TDayChart({ slots, typical, tz, youMin, youLabel }: {
     let bi = 0;
     mins.forEach((m, i) => { if (Math.abs(m - youMin) < Math.abs(mins[bi] - youMin)) bi = i; });
     if (Math.abs(mins[bi] - youMin) <= 20) you = bi;
+  }
+  let tAt: number | null = null;
+  if (tMin != null && n) {
+    let bi = 0;
+    mins.forEach((m, i) => { if (Math.abs(m - tMin) < Math.abs(mins[bi] - tMin)) bi = i; });
+    if (Math.abs(mins[bi] - tMin) <= 20 && bi !== you) tAt = bi;
   }
   const pick = (px: number) => Math.max(0, Math.min(n - 1, Math.round(((px - L) / Math.max(1, w - L - R)) * (n - 1))));
   const colW = n > 1 ? (w - L - R) / (n - 1) : 4;
@@ -82,6 +90,12 @@ export function TDayChart({ slots, typical, tz, youMin, youLabel }: {
             <>
               <View pointerEvents="none" style={[s.you, { left: x(you) - 0.75, top: T - 8, height: y(0) - T + 8 }]} />
               <Text pointerEvents="none" style={[s.youLab, x(you) > w - 70 ? { right: w - x(you) + 4, textAlign: 'right' } : { left: x(you) + 4 }]}>YOU{youLabel ? ` ${youLabel}` : ''}</Text>
+            </>
+          ) : null}
+          {tAt != null ? (
+            <>
+              <View pointerEvents="none" style={[s.you, { left: x(tAt) - 0.75, top: T + 4, height: y(0) - T - 4, backgroundColor: GREEN }]} />
+              <Text pointerEvents="none" style={[s.youLab, { top: 12, color: GREEN }, x(tAt) > w - 40 ? { right: w - x(tAt) + 4, textAlign: 'right' } : { left: x(tAt) + 4 }]}>T</Text>
             </>
           ) : null}
           {best ? (
