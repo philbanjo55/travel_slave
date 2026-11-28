@@ -57,7 +57,9 @@ export async function startOnePass(tripId: string, title?: string): Promise<OneP
     throw new Error(ctl.signal.aborted || offline(String(e?.message ?? e)) ? NO_SIGNAL : String(e?.message ?? e));
   } finally { clearTimeout(timer); }
   if (error && (ctl.signal.aborted || offline(String(error.message ?? '')))) throw new Error(NO_SIGNAL);
-  kickPlanning(tripId, data?.mode === 'today' ? 60_000 : 0);
+  // The strip stays on while the server works before the week draft exists: today's re-plan (60 s), or, tomorrow on,
+  // the forecast download a Re-plan now starts first (week.waiting, about a minute; 28 Nov 2026).
+  kickPlanning(tripId, data?.mode === 'today' ? 60_000 : data?.week?.waiting ? 120_000 : 0);
   if (error) throw error;
   if (!data?.ok) throw new Error(data?.error ?? data?.week?.error ?? 'T could not start');
   if (data.mode === 'today' && data.now?.id != null) {
