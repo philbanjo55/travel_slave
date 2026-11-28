@@ -69,7 +69,7 @@ export function ReplanFromNowBar({ tripId, tripTitle, run, tz, forecastTo }: { t
 
 // ----- Week strip -----------------------------------------------------------------------------------------------------
 
-export type WeekTile = { t: number | null; changes: number; planned: boolean; past: boolean; curve: number[] | null; light: boolean };
+export type WeekTile = { t: number | null; changes: number; moves: number; planned: boolean; past: boolean; curve: number[] | null; light: boolean };
 
 // One tile per trip day from the week of T plans the trip page already reads (planner.week): T's good shots of the big
 // subjects and how many stops T's plan changes on that day against the day as it stands.
@@ -79,13 +79,15 @@ export function weekTiles(week: TWeek | null, days: any[], tierOf: (id: string) 
     if (!d.date) continue;
     const td = week?.byDate.get(d.date);
     const past = d.date < today;
-    if (!td?.best) { out.set(d.date, { t: null, changes: 0, planned: false, past, curve: null, light: true }); continue; }
+    if (!td?.best) { out.set(d.date, { t: null, changes: 0, moves: 0, planned: false, past, curve: null, light: true }); continue; }
     const t = td.run?.stats?.exp_big != null ? Number(td.run.stats.exp_big) : expShots(td.best, tierOf);
     const ch: DayChange[] = past ? [] : dayChanges(d.stops ?? [], days, td.mine, td.best, td.run?.params?.tz ?? tz, tierOf);
     // The tile's curve: T's chance at each of its visits, in time order (cheap: from the plan the page already has).
     const vs = td.best.visits.filter(v => v.p_good != null && v.start).sort((a, b) => a.start!.localeCompare(b.start!));
     const curve = vs.length >= 2 ? vs.map(v => Math.round((v.p_good ?? 0) * 100)) : vs.length === 1 ? [Math.round((vs[0].p_good ?? 0) * 100), Math.round((vs[0].p_good ?? 0) * 100)] : null;
-    out.set(d.date, { t, changes: ch.length, planned: true, past, curve, light: isLightOnly(td.run) });
+    // The count is stops in or out of the day; a stop only shifted in time is not a 'change' on the tile (Sat read "12 changes").
+    const inOut = ch.filter(c => c.kind !== 'moved').length;
+    out.set(d.date, { t, changes: inOut, moves: ch.length - inOut, planned: true, past, curve, light: isLightOnly(td.run) });
   }
   return out;
 }
@@ -106,7 +108,7 @@ export function WeekStrip({ days, tiles, activeIndex, allOn, allCount, todayInde
         const on = !allOn && i === activeIndex;
         const tile = d.date ? tiles.get(d.date) : undefined;
         const today = i === todayIndex;
-        const sub = !tile ? '' : tile.past ? 'done' : !tile.planned ? 'not planned' : tile.changes ? `${tile.changes} change${tile.changes === 1 ? '' : 's'}` : 'same';
+        const sub = !tile ? '' : tile.past ? 'done' : !tile.planned ? 'not planned' : tile.changes ? `${tile.changes} change${tile.changes === 1 ? '' : 's'}` : tile.moves ? 'new times' : 'same';
         return (
           <TouchableOpacity key={d.id} style={[styles.tile, today && styles.tileToday, on && styles.tileOn]} onPress={() => onDay(i)} onLongPress={() => onLongDay(d)}
             accessibilityRole="tab" accessibilityState={{ selected: on }}
@@ -114,7 +116,7 @@ export function WeekStrip({ days, tiles, activeIndex, allOn, allCount, todayInde
             <Text style={[styles.tileA, (today || on) && { color: colors.signalOk }]}>{d.date ? format(parseISO(d.date), 'EEE d').toUpperCase() : `DAY ${d.day_number}`}</Text>
             <Text style={styles.tileB}>{tile?.t != null ? shotsText(tile.t) : '–'}</Text>
             <MiniCurve values={tile?.curve ?? null} width={48} height={14} dim={!!tile?.light || !!tile?.past} />
-            <Text style={[styles.tileC, (!tile?.changes || tile.past) && styles.tileGrey, on && { color: colors.signalOk }]} numberOfLines={1}>{tile && !tile.planned ? 'typical' : sub}</Text>
+            <Text style={[styles.tileC, (!tile?.changes || tile.past) && styles.tileGrey, on && { color: colors.signalOk }]} numberOfLines={1}>{tile && !tile.planned && !tile.past ? 'no plan' : sub}</Text>
             {today ? <View style={[styles.mark, { backgroundColor: colors.signalOk }]} accessibilityLabel="TODAY" /> : null}
             {d.checked || d.review ? <View style={[styles.mark, { top: 14, backgroundColor: d.checked ? colors.signalOk : '#d4a017' }]} /> : null}
           </TouchableOpacity>
