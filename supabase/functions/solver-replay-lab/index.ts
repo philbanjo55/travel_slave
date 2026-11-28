@@ -2065,7 +2065,18 @@ Deno.serve(async (req) => {
         // (3) Monte Carlo picks among the candidates that keep the most GOD / S value over the rest of the trip
         //     (within tier_tol points, default 0.5), and only among those by the usual score.
         // Off = plans unchanged.
-        const tierFirst = !!cfg.tier_first, TIER_TOL = Number(cfg.tier_tol ?? 0.5);
+        // tier_ladder (same day, Phil: "I'd prefer a 20 point day with 2 gods than a 20 point day with 10 A's. How are
+        // we making sure God's are always coming first?"): with tier_first, the pick goes tier by tier instead of GOD
+        // and S together: most GOD value first, then among those (within tier_tol) most S value, then A, then B / C,
+        // then the usual score. So no number of lower-tier shots outweighs a higher-tier one.
+        const tierFirst = !!cfg.tier_first, TIER_TOL = Number(cfg.tier_tol ?? 0.5), ladder = tierFirst && !!cfg.tier_ladder;
+        const LADDER = [DEFAULTS.TIER_W.GOD, DEFAULTS.TIER_W.S, DEFAULTS.TIER_W.A, DEFAULTS.TIER_W.B];
+        const levelOf = (x: number) => { const w = nodes[x].ws; if (!ladder) return w >= DEFAULTS.TIER_W.S ? 0 : -1; return LADDER.findIndex(v => w >= v); };
+        const nLv = ladder ? LADDER.length : 1;
+        // Candidates kept by the tier rule: level by level, those within tier_tol of the best at that level.
+        const tierKeep = <T,>(xs: T[], lvOf: (x: T) => number[]) => { let p = xs;
+          for (let i = 0; i < nLv; i++) { const mx = Math.max(...p.map(x => lvOf(x)[i] ?? 0)); p = p.filter(x => (lvOf(x)[i] ?? 0) >= mx - TIER_TOL); }
+          return p; };
         const hiN = (x: number) => nodes[x].ws >= DEFAULTS.TIER_W.S;
         const hiU = (u: number[]) => u.some(hiN);
         const byTier = (l: number[][]) => {
@@ -2499,7 +2510,7 @@ Deno.serve(async (req) => {
           };
           const scoreCand = (c: { p: DayPlan; st: State }, vb: Map<number, Uint8Array>[]) => {
             const tot = new Float32Array(S);
-            let bigSum = 0;
+            const lvSum: number[] = new Array(nLv).fill(0);
             const we = cfg.week_exact ? { better: 0, gain: 0, tried: 0, capped: 0 } : null;
             for (let k = 0; k < S; k++) {
               const bestG = new Map<number, number>(groupBase);
@@ -2509,7 +2520,7 @@ Deno.serve(async (req) => {
                 const x = r.n; if (nodes[x].w <= 0) continue;
                 const w = c.p.W(x, Math.round(r.start / SLOT)); const val0 = w ? w[k % w.length] : 0;
                 const g = nodes[x].group, prev = bestG.get(g) ?? 0;
-                if (tierFirst && hiN(x)) bigSum += nodes[x].w * Math.max(0, val0 - prev) / 250;
+                if (tierFirst) { const lv = levelOf(x); if (lv >= 0) lvSum[lv] += nodes[x].w * Math.max(0, val0 - prev) / 250; }
                 v += nodes[x].w * Math.max(0, val0 - prev) / 250; bestG.set(g, Math.max(prev, val0)); did.add(x);
               }
               const v0 = v, bestG0 = we ? new Map(bestG) : bestG, did0 = we ? new Set(did) : did;
@@ -2521,7 +2532,7 @@ Deno.serve(async (req) => {
                 for (const o of opts) {
                   const d = nodes[o.x].dur + 30; if (used + d > cap[h][o.j]) continue;
                   used += d; did.add(o.x); v += o.gain;
-                  if (tierFirst && hiN(o.x)) bigSum += o.gain;
+                  if (tierFirst) { const lv = levelOf(o.x); if (lv >= 0) lvSum[lv] += o.gain; }
                   const g = nodes[o.x].group; bestG.set(g, Math.max(bestG.get(g) ?? 0, vb[h].get(o.x)![k]));
                 }
               }
@@ -2533,7 +2544,7 @@ Deno.serve(async (req) => {
               }
               tot[k] = v;
             }
-            const m0 = metric(tot), m = tierFirst ? { ...m0, big: bigSum / S } : m0;
+            const m0 = metric(tot), m = tierFirst ? { ...m0, lv: lvSum.map(v => v / S) } : m0;
             return we ? { ...m, we: { better: we.better, gain: r3(we.gain / S), tried: we.tried, capped: we.capped } } : m;
           };
           // Every ski outing must still fit after tomorrow: a candidate that leaves
@@ -2578,9 +2589,8 @@ Deno.serve(async (req) => {
             await mark('fits');
             const pool = ok.length ? ok : cands.slice(0, 1);
             const scored = pool.map(c => ({ c, m: scoreCand(c, vb) }));
-            const bigMax = tierFirst ? Math.max(...scored.map(x => (x.m as any).big as number)) : 0;
-            const pick = (tierFirst ? scored.filter(x => (x.m as any).big >= bigMax - TIER_TOL) : scored).reduce((a, b) => (b.m.j > a.m.j ? b : a));
-            mcStats = { dropped: cands.length - pool.length, cands: scored.map(x => ({ tag: x.c.tag, j: r3(x.m.j), mean: r3(x.m.mean), ...(tierFirst ? { big: r3((x.m as any).big) } : {}), stops: x.c.st.route.filter(v => nodes[v.n].w > 0).map(v => nodes[v.n].name), ...((x.m as any).we ? { we: (x.m as any).we } : {}) })),
+            const pick = (tierFirst ? tierKeep(scored, x => (x.m as any).lv as number[]) : scored).reduce((a, b) => (b.m.j > a.m.j ? b : a));
+            mcStats = { dropped: cands.length - pool.length, cands: scored.map(x => ({ tag: x.c.tag, j: r3(x.m.j), mean: r3(x.m.mean), ...(tierFirst ? { lv: ((x.m as any).lv as number[]).map(r3) } : {}), stops: x.c.st.route.filter(v => nodes[v.n].w > 0).map(v => nodes[v.n].name), ...((x.m as any).we ? { we: (x.m as any).we } : {}) })),
                         chose: pick.c.tag, ms: Math.round(performance.now() - tMc) };
             p0 = pick.c.p; st = pick.c.st; list = pick.c.list;
           } else {
@@ -2615,7 +2625,7 @@ Deno.serve(async (req) => {
             };
             const scoreLite = (c: any, vb: Map<number, Uint8Array>[]) => {
               const l = lite(c), m = scoreCand(l, vb);
-              c.fits = fitsLater(l.st); c.m = { j: m.j, mean: m.mean, ...(tierFirst ? { big: (m as any).big } : {}) }; if ((m as any).we) c.we = (m as any).we;
+              c.fits = fitsLater(l.st); c.m = { j: m.j, mean: m.mean, ...(tierFirst ? { lv: (m as any).lv } : {}) }; if ((m as any).we) c.we = (m as any).we;
               c.stops = l.st.route.filter(v => nodes[v.n].w > 0).map(v => nodes[v.n].name);
             };
             let cs: any[], todo: any[];
@@ -2659,9 +2669,8 @@ Deno.serve(async (req) => {
             if (k < todo.length) return await saveMc(cs, todo.slice(k));
             const ok = cs.filter(c => c.fits);
             const pool = ok.length ? ok : cs.slice(0, 1);
-            const bigMaxS = tierFirst ? Math.max(...pool.map(c => Number(c.m.big))) : 0;
-            const pick = (tierFirst ? pool.filter(c => Number(c.m.big) >= bigMaxS - TIER_TOL) : pool).reduce((a, b) => (b.m.j > a.m.j ? b : a));
-            mcStats = { dropped: cs.length - pool.length, cands: pool.map(c => ({ tag: c.tag, j: r3(c.m.j), mean: r3(c.m.mean), ...(tierFirst ? { big: r3(Number(c.m.big)) } : {}), stops: c.stops, ...(c.we ? { we: c.we } : {}) })),
+            const pick = (tierFirst ? tierKeep(pool, c => (c.m.lv ?? []) as number[]) : pool).reduce((a, b) => (b.m.j > a.m.j ? b : a));
+            mcStats = { dropped: cs.length - pool.length, cands: pool.map(c => ({ tag: c.tag, j: r3(c.m.j), mean: r3(c.m.mean), ...(tierFirst ? { lv: ((c.m.lv ?? []) as number[]).map(r3) } : {}), stops: c.stops, ...(c.we ? { we: c.we } : {}) })),
                         chose: pick.tag, ms: (pend?.ms ?? 0) + Math.round(performance.now() - tMc) };
             const vis = (pick.visits as any[]).map(v => ({ n: pos.get(v.id)!, startMs: v.startMs, drive: v.drive, anchor: v.anchor }));
             list = (pick.units as string[][]).map(u => u.map(id => pos.get(id)!));
