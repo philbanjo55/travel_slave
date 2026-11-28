@@ -465,7 +465,7 @@ export default function TripScreen() {
         <TouchableOpacity onPress={recalcDriveTimes} disabled={recalculating}>
           <Ionicons name="time-outline" size={20} color={recalculating ? colors.textTertiary : colors.textSecondary} />
         </TouchableOpacity>
-        {PLANNER_ON && !OPTION3_UI && (
+        {PLANNER_ON && (
           <TouchableOpacity onPress={() => navigation.navigate('Feeds', { tripId })} style={styles.plannerBtn}
             accessibilityLabel="Open the live feeds">
             <Ionicons name="videocam-outline" size={18} color={colors.textPrimary} />
@@ -487,7 +487,7 @@ export default function TripScreen() {
       </View>
       {OPTION3_UI ? (
         <TripMenu visible={menu} onClose={() => setMenu(false)} tripId={tripId} tripTitle={trip.title} tripTz={trip.timezone}
-          onOpenPlanner={() => navigation.navigate('Planner', { tripId })} onOpenFeeds={() => navigation.navigate('Feeds', { tripId })} />
+          onOpenPlanner={() => navigation.navigate('Planner', { tripId })} />
       ) : null}
 
       {OPTION3_UI ? <ReplanFromNowBar tripId={tripId} tripTitle={trip.title} run={planner?.run ?? null} tz={planTz} forecastTo={forecastTo} />

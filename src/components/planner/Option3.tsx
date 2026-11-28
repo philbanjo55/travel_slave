@@ -281,9 +281,9 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
 
 // ----- Trip ⋯ menu ----------------------------------------------------------------------------------------------------
 
-export function TripMenu({ visible, onClose, tripId, tripTitle, tripTz, onOpenPlanner, onOpenFeeds }: {
+export function TripMenu({ visible, onClose, tripId, tripTitle, tripTz, onOpenPlanner }: {
   visible: boolean; onClose: () => void; tripId: string; tripTitle: string; tripTz?: string | null;
-  onOpenPlanner: () => void; onOpenFeeds: () => void;
+  onOpenPlanner: () => void;
 }) {
   const insets = useSafeAreaInsets();
   const [spend, setSpend] = useState<ClaudeSpend | null>(null);
@@ -296,10 +296,6 @@ export function TripMenu({ visible, onClose, tripId, tripTitle, tripTz, onOpenPl
           <Text style={styles.sheetTitle}>{tripTitle}</Text>
           <NightlyToggle tripId={tripId} tripTitle={tripTitle} tripTz={tripTz} />
           <Text style={styles.menuLine}>{spend ? spendLine(spend) : 'Claude spend: loading…'}</Text>
-          <TouchableOpacity style={styles.menuBtn} onPress={() => { onClose(); onOpenFeeds(); }} accessibilityRole="button">
-            <Ionicons name="videocam-outline" size={16} color={colors.textPrimary} />
-            <Text style={styles.menuText}>Live feeds: cameras and airports</Text>
-          </TouchableOpacity>
           <TouchableOpacity style={styles.menuBtn} onPress={() => { onClose(); onOpenPlanner(); }} accessibilityRole="button"
             accessibilityLabel="Open the Planner">
             <Ionicons name="sparkles-outline" size={16} color={colors.textPrimary} />
