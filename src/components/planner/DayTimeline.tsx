@@ -179,7 +179,7 @@ function ShootCard3({ item, weather: w, planner, ghost, dayDate }: {
   const line = ghost ? ghostLine(ghost) : null;
   const wx = w && w.temperature_c != null ? `${Math.round(cToF(w.temperature_c))}°F · ${conditionsText(w.weather_code).toLowerCase()}` : null;
   const vd = hint && !hint.done ? verdictOf(hint.p) : null;
-  const col = vd === 'good' ? colors.signalOk : vd === 'long' ? AMBER : '#8a8a8a';
+  const col = vd === 'good' ? colors.signalOk : vd === 'even' ? colors.textPrimary : vd === 'long' ? AMBER : '#8a8a8a';
   const pct = hint && !hint.done ? Math.round(hint.p * 100) : null;
   const dark = !hint && !ghost && tier && afterSunset(item, dayDate, planner?.run?.params?.tz);
   return (

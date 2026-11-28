@@ -28,7 +28,7 @@ function Dashes({ x0, x1, y, color, dash = 3, gap = 4, h = 1 }: { x0: number; x1
 export function TDayChart({ slots, typical, tz, youMin, youLabel, tMin, goodAt = 60, nowMin, nowLabel }: {
   // Today only: the time where the trip is (a dashed NOW line, the hours before it shaded).
   nowMin?: number | null; nowLabel?: string | null;
-  // Where the dashed line sits: 50 when the curve is T's chance (a Good bet from there), 60 for the raw value.
+  // Where the dashed line sits: 70 when the curve is T's chance (a Good bet from there), 60 for the raw value.
   goodAt?: number;
   slots: TSlot[] | null; typical?: { t: string; pct: number }[] | null; tz?: string; youMin: number | null; youLabel: string | null;
   // When T's plan visits the stop this day (a green line marked T), when that is not your own time.
@@ -88,7 +88,7 @@ export function TDayChart({ slots, typical, tz, youMin, youLabel, tMin, goodAt =
         <>
           {best ? <View pointerEvents="none" style={[s.bestBox, { left: x(best[0]) - 3, width: Math.max(6, x(best[1]) - x(best[0]) + 6) }]} /> : null}
           <Dashes x0={L} x1={w - R} y={y(goodAt)} color="rgba(90,170,122,0.55)" />
-          <Text style={[s.goodLab, { top: y(goodAt) - 13 }]}>{goodAt === 50 ? 'GOOD BET' : 'GOOD'}</Text>
+          <Text style={[s.goodLab, { top: y(goodAt) - 13 }]}>{goodAt === 70 ? 'GOOD BET' : 'GOOD'}</Text>
           <View pointerEvents="none" style={[s.base, { top: y(0), left: L, width: w - L - R }]} />
           {dim ? data.map((d, i) => (
             <View key={i} pointerEvents="none" style={{ position: 'absolute', left: x(i) - 1, top: y(d.pct) - 1, width: 2, height: 2, borderRadius: 1, backgroundColor: '#6a6a6a' }} />
@@ -136,7 +136,7 @@ export function TDayChart({ slots, typical, tz, youMin, youLabel, tMin, goodAt =
               <View pointerEvents="none" style={[s.cross, { left: x(touch!) - 0.5, top: T - 8, height: y(0) - T + 8 }]} />
               <View pointerEvents="none" style={[s.tip, x(touch!) > w / 2 ? { right: w - x(touch!) + 6 } : { left: x(touch!) + 6 }, { top: Math.max(0, y(tip.pct) - 30) }]}>
                 <Text style={s.tipText}>
-                  {minutesLabel(mins[touch!])} · <Text style={s.tipNum}>{tip.pct}%</Text>{goodAt === 50 && !dim ? ' chance' : ''}{tip.of ? ` · good in ${tip.good} of ${tip.of}` : dim ? ' · typical' : ''}
+                  {minutesLabel(mins[touch!])} · <Text style={s.tipNum}>{tip.pct}%</Text>{goodAt === 70 && !dim ? ' chance' : ''}{tip.of ? ` · good in ${tip.good} of ${tip.of}` : dim ? ' · typical' : ''}
                 </Text>
               </View>
             </>

@@ -317,7 +317,7 @@ export function PlanBody({ tripId, run, plans, byDay, initialRank, onRank }: {
           {error ? <Text style={styles.error}>{error}</Text> : null}
           <Text style={styles.hint}>
             {isLightOnly(run) ? 'No forecast yet: chances are for typical weather, real sun.'
-              : `Good bet: good in at least half of ${forecastCount(run) ?? 6} forecasts · Long shot: some · Skip: none`}
+              : 'Good bet: 70% or better · Toss-up: 40 to 69% · Long shot: 10 to 39% · Skip: under 10%'}
           </Text>
         </>
       ) : <Text style={styles.hint}>No plan.</Text>}

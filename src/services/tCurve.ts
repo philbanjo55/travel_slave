@@ -6,7 +6,7 @@ import { supabase } from './supabase';
 // reads T's newest build for that day (forecast, morning, camera look or re-plan now) and gives, per 15 minutes, the
 // average shot value (pct 0-100) and how many of the weather versions call it good. null = past the forecast (no build).
 export type TSlot = { t: string; pct: number; good: number; of: number };
-// calibrated: pct is T's chance (the number the stop cards show; 50 = Good bet), else the raw average value (60 = good).
+// calibrated: pct is T's chance (the number the stop cards show; 70 = Good bet), else the raw average value (60 = good).
 export type TCurve = { kind: string; made: string; slots: TSlot[]; calibrated?: boolean } | null;
 // 28 Nov 2026 audit: the chart plots the same number as the cards. The RPC sends chance beside pct; it becomes pct here.
 function onChance(v: any): TCurve {

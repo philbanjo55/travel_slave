@@ -14,13 +14,16 @@
 import { colors } from '../theme';
 import type { Plan, PlanRun } from './planner';
 
-export type Verdict = 'good' | 'long' | 'skip';
-export const VERDICT_TEXT: Record<Verdict, string> = { good: 'Good bet', long: 'Long shot', skip: 'Skip' };
-// The app's palette is black and white with one green: Good bet green, Long shot white, Skip grey.
-export const VERDICT_COLOR: Record<Verdict, string> = { good: colors.signalOk, long: colors.textPrimary, skip: colors.textSecondary };
+export type Verdict = 'good' | 'even' | 'long' | 'skip';
+export const VERDICT_TEXT: Record<Verdict, string> = { good: 'Good bet', even: 'Toss-up', long: 'Long shot', skip: 'Skip' };
+// The app's palette is black and white with one green: Good bet green, Toss-up white, Long shot light grey, Skip grey.
+export const VERDICT_COLOR: Record<Verdict, string> = { good: colors.signalOk, even: colors.textPrimary, long: '#b5b5b5', skip: colors.textSecondary };
 
+// Phil, 28 Nov 2026 ("Shouldn't good bet be higher than 50%"): 50% is a coin flip, about the share of winter daylight
+// hours the Tetons are out anyway. Good bet from 70%, Toss-up 40-69%, Long shot 10-39%, Skip under 10%.
+export const GOOD_AT = 0.7, EVEN_AT = 0.4, LONG_AT = 0.1;
 export const verdictOf = (p: number | null | undefined): Verdict =>
-  p == null ? 'skip' : p >= 0.5 ? 'good' : p >= 0.1 ? 'long' : 'skip';
+  p == null ? 'skip' : p >= GOOD_AT ? 'good' : p >= EVEN_AT ? 'even' : p >= LONG_AT ? 'long' : 'skip';
 
 export const BIG = new Set(['GOD', 'S']);
 export const isBig = (tier: string | null | undefined) => BIG.has(tier ?? '');

@@ -24,8 +24,8 @@ import { MiniCurve, TDayChart } from './TChart';
 // own curves; the settings folded into one summary line that opens.
 
 const AMBER = '#e0b34a';
-const VCOLOR: Record<Verdict, string> = { good: colors.signalOk, long: AMBER, skip: '#8a8a8a' };
-const SHORT: Record<Verdict, string> = { good: 'Good', long: 'Long shot', skip: 'Skip' };
+const VCOLOR: Record<Verdict, string> = { good: colors.signalOk, even: colors.textPrimary, long: AMBER, skip: '#8a8a8a' };
+const SHORT: Record<Verdict, string> = { good: 'Good', even: 'Toss-up', long: 'Long shot', skip: 'Skip' };
 
 export default function StopTCard({ stopId, planner, tripId, tripDate, days, timeLabel, tz: tripTz }: {
   stopId: string; planner: DayPlanner | null; tripId: string | null; tripDate: string | null; days: any[];
@@ -103,7 +103,7 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
           ) : null}
           {tLine ? <Text style={st.yours} numberOfLines={1} accessibilityLabel="When T plans this stop">{tLine}</Text> : null}
           <View style={st.chart}>
-            <TDayChart tMin={tDiffers ? tMin : null} goodAt={curve?.calibrated ? 50 : 60} slots={slots} typical={typical ? typical.map(s => ({ t: s.slot_at, pct: Math.round(s.p_good * 100) })) : null}
+            <TDayChart tMin={tDiffers ? tMin : null} goodAt={curve?.calibrated ? 70 : 60} slots={slots} typical={typical ? typical.map(s => ({ t: s.slot_at, pct: Math.round(s.p_good * 100) })) : null}
               tz={tz} nowMin={tripDate === today ? clock.min : null} nowLabel={clock.label.replace(' AM', '').replace(' PM', '')} youMin={youMin} youLabel={youMin != null ? minutesLabel(youMin).replace(' AM', '').replace(' PM', '') : null} />
           </View>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={st.days} accessibilityLabel="T's verdict for this stop on each day">
