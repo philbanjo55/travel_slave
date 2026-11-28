@@ -81,17 +81,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # option 3: the robot's Re-plan (busy line) and the stop page's 3D four times (noise check against the control)
+          # 28 Nov 2026 (Phil: don't forget): the two robot checks that need today's stops still ahead
           - shard: r1
-            only: robot_replan
-          - shard: a
-            only: sun_3d
-          - shard: a2
-            only: sun_3d
-          - shard: a3
-            only: sun_3d
-          - shard: a4
-            only: sun_3d
+            only: robot_faults,robot_tell
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
