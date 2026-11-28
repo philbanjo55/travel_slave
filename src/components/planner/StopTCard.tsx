@@ -6,8 +6,8 @@ import { colors, spacing, radius } from '../../theme';
 import {
   CurveSlot, LIGHT_CHOICES, LIGHT_WORDS, Light, ShotStatus, StopSettings, StopShot, TIER_CHOICES, clock12, fetchStopCurve,
   fetchStopSettings, labelMinutes, markShot, minutesLabel, saveStopSettings, tzMinutes,
-  dateAt,
 } from '../../services/planner';
+import { useTripClock } from '../../services/tripClock';
 import { VERDICT_TEXT, Verdict, countText, verdictOf } from '../../services/plannerWords';
 import { mineVisit, placements, samePlace } from '../../services/plannerWeek';
 import { TCurve, bestWindow, useTCurves } from '../../services/tCurve';
@@ -65,7 +65,8 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
   // this day at another time than yours, else the day T does it, else that T leaves it out.
   const tMin = bestV?.start ? tzMinutes(bestV.start, tz) : null;
   const tDiffers = tMin != null && (youMin == null || Math.abs(tMin - youMin) >= 10);
-  const today = dateAt(tz);   // the trip's date, not the phone's
+  const clock = useTripClock(tz);
+  const today = clock.date;   // the trip's date, not the phone's
   const other = !bestV && tripDate ? placements(week, stopId).filter(p => p.date !== tripDate && p.date >= today).sort((a, b) => a.date.localeCompare(b.date))[0] ?? null : null;
   const bestVd = bestV ? verdictOf(bestV.p_good) : null;
   const tLine: React.ReactNode = !week || !tripDate || tripDate < today ? null
@@ -103,7 +104,7 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
           {tLine ? <Text style={st.yours} numberOfLines={1} accessibilityLabel="When T plans this stop">{tLine}</Text> : null}
           <View style={st.chart}>
             <TDayChart tMin={tDiffers ? tMin : null} goodAt={curve?.calibrated ? 50 : 60} slots={slots} typical={typical ? typical.map(s => ({ t: s.slot_at, pct: Math.round(s.p_good * 100) })) : null}
-              tz={tz} youMin={youMin} youLabel={youMin != null ? minutesLabel(youMin).replace(' AM', '').replace(' PM', '') : null} />
+              tz={tz} nowMin={tripDate === today ? clock.min : null} nowLabel={clock.label.replace(' AM', '').replace(' PM', '')} youMin={youMin} youLabel={youMin != null ? minutesLabel(youMin).replace(' AM', '').replace(' PM', '') : null} />
           </View>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={st.days} accessibilityLabel="T's verdict for this stop on each day">
             {days.filter((d: any) => d.date).map((d: any) => {

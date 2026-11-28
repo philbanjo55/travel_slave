@@ -25,7 +25,9 @@ function Dashes({ x0, x1, y, color, dash = 3, gap = 4, h = 1 }: { x0: number; x1
 }
 
 // The day's chart. slots null = no forecast that day: `typical` (0-100 per slot, light only) is drawn dotted grey.
-export function TDayChart({ slots, typical, tz, youMin, youLabel, tMin, goodAt = 60 }: {
+export function TDayChart({ slots, typical, tz, youMin, youLabel, tMin, goodAt = 60, nowMin, nowLabel }: {
+  // Today only: the time where the trip is (a dashed NOW line, the hours before it shaded).
+  nowMin?: number | null; nowLabel?: string | null;
   // Where the dashed line sits: 50 when the curve is T's chance (a Good bet from there), 60 for the raw value.
   goodAt?: number;
   slots: TSlot[] | null; typical?: { t: string; pct: number }[] | null; tz?: string; youMin: number | null; youLabel: string | null;
@@ -53,6 +55,17 @@ export function TDayChart({ slots, typical, tz, youMin, youLabel, tMin, goodAt =
     let bi = 0;
     mins.forEach((m, i) => { if (Math.abs(m - tMin) < Math.abs(mins[bi] - tMin)) bi = i; });
     if (Math.abs(mins[bi] - tMin) <= 20 && bi !== you) tAt = bi;
+  }
+  // NOW: its place between the two slots around it; before the first slot no line, after the last all shaded.
+  let nowX: number | null = null, nowAll = false;
+  if (nowMin != null && n > 1 && w > 0) {
+    if (nowMin >= mins[n - 1]) nowAll = true;
+    else if (nowMin > mins[0]) {
+      let i = 0;
+      while (i < n - 2 && mins[i + 1] <= nowMin) i++;
+      const f = mins[i + 1] > mins[i] ? (nowMin - mins[i]) / (mins[i + 1] - mins[i]) : 0;
+      nowX = x(i) + (x(i + 1) - x(i)) * Math.max(0, Math.min(1, f));
+    }
   }
   const pick = (px: number) => Math.max(0, Math.min(n - 1, Math.round(((px - L) / Math.max(1, w - L - R)) * (n - 1))));
   const colW = n > 1 ? (w - L - R) / (n - 1) : 4;
@@ -88,6 +101,15 @@ export function TDayChart({ slots, typical, tz, youMin, youLabel, tMin, goodAt =
               {data.slice(1).map((d, i) => <Segment key={`l${i}`} a={{ x: x(i), y: y(data[i].pct) }} b={{ x: x(i + 1), y: y(d.pct) }} color={GREEN} />)}
             </>
           )}
+          {nowX != null || nowAll ? (
+            <View pointerEvents="none" style={[s.past, { left: L, width: (nowAll ? w - R : nowX!) - L, top: T - 8, height: y(0) - T + 8 }]} />
+          ) : null}
+          {nowX != null ? (
+            <>
+              <View pointerEvents="none" style={[s.now, { left: nowX - 0.75, top: T + 14, height: y(0) - T - 14 }]} />
+              <Text pointerEvents="none" style={[s.nowLab, nowX > w - 80 ? { right: w - nowX + 4, textAlign: 'right' } : { left: nowX + 4 }]}>NOW{nowLabel ? ` ${nowLabel}` : ''}</Text>
+            </>
+          ) : null}
           {you != null ? (
             <>
               <View pointerEvents="none" style={[s.you, { left: x(you) - 0.75, top: T - 8, height: y(0) - T + 8 }]} />
@@ -157,6 +179,9 @@ const s = StyleSheet.create({
   base: { position: 'absolute', height: 1, backgroundColor: '#2a2a2a' },
   you: { position: 'absolute', width: 1.5, backgroundColor: 'rgba(255,255,255,0.7)' },
   youLab: { position: 'absolute', top: 0, fontSize: 9, fontWeight: '700', color: '#dddddd' },
+  past: { position: 'absolute', backgroundColor: 'rgba(255,255,255,0.05)' },
+  now: { position: 'absolute', width: 1.5, backgroundColor: GREEN, opacity: 0.85 },
+  nowLab: { position: 'absolute', top: 24, fontSize: 9, fontWeight: '800', color: GREEN },
   bestLab: { position: 'absolute', top: 0, fontSize: 9, fontWeight: '800', color: GREEN },
   dot: { position: 'absolute', width: 10, height: 10, borderRadius: 5, backgroundColor: GREEN, borderWidth: 2, borderColor: colors.surface },
   tick: { position: 'absolute', bottom: 0, width: 24, textAlign: 'center', fontSize: 9, color: '#666666' },

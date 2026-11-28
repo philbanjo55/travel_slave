@@ -29,7 +29,7 @@ import type { DayScore } from '../../services/plannerDay';
 
 // ----- Re-plan from now on --------------------------------------------------------------------------------------------
 
-export function ReplanFromNowBar({ tripId, tripTitle, run, tz, forecastTo }: { tripId: string; tripTitle?: string; run: PlanRun | null; tz?: string; forecastTo?: string | null }) {
+export function ReplanFromNowBar({ tripId, tripTitle, run, tz, forecastTo, nowLabel }: { tripId: string; tripTitle?: string; run: PlanRun | null; tz?: string; forecastTo?: string | null; nowLabel?: string | null }) {
   const now = useReplanNow(tripId);
   const planning = usePlanningStatus(tripId);
   const mode = useReplanMode(tripId);
@@ -56,13 +56,25 @@ export function ReplanFromNowBar({ tripId, tripTitle, run, tz, forecastTo }: { t
           <Text style={styles.rpText}>{busy ? 'Re-planning…' : 'Re-plan from now on'}</Text>
           {now.phase === 'error' ? <Text style={styles.rpErr} numberOfLines={3}>{now.message}</Text>
             : now.phase === 'running' || later ? null
-            : <Text style={styles.rpLine} numberOfLines={1} accessibilityLabel={planned}>{planned}</Text>}
+            : <Text style={styles.rpLine} numberOfLines={1} accessibilityLabel={nowLabel ? `${planned}. ${nowLabel} there now` : planned}>
+                {planned}{nowLabel ? <Text style={styles.rpThere}> · {nowLabel} there</Text> : null}
+              </Text>}
         </View>
       </TouchableOpacity>
       {now.phase === 'running' ? <ReplanProgress tripId={tripId} />
         : (later || starting) && now.phase !== 'error' ? <ProgressBar label={s && s.status !== 'queued' ? 'T is re-planning the later days' : 'T is re-planning…'} compact
           fraction={total ? Math.max(0.04, done / total) : null} text={total ? `${done} of ${total} days` : undefined} />
         : null}
+    </View>
+  );
+}
+
+// The NOW line on today's timeline: what time it is where the trip is, between the last stop begun and the next.
+export function NowLine({ label }: { label: string }) {
+  return (
+    <View style={styles.nowRow} accessibilityLabel={`Now, ${label} trip time`}>
+      <Text style={styles.nowPill}>NOW {label}</Text>
+      <View style={styles.nowLn} />
     </View>
   );
 }
@@ -325,6 +337,10 @@ const styles = StyleSheet.create({
   rpText: { fontSize: 14, fontWeight: '700', color: colors.textPrimary },
   rpSub: { fontSize: 11, color: colors.textSecondary },
   rpLine: { fontSize: 11, color: colors.textSecondary },
+  rpThere: { color: colors.signalOk, fontWeight: '700' },
+  nowRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 8, marginBottom: 2 },
+  nowPill: { fontSize: 10, fontWeight: '800', letterSpacing: 0.8, color: '#000000', backgroundColor: colors.signalOk, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 3, overflow: 'hidden' },
+  nowLn: { flex: 1, height: 2, backgroundColor: colors.signalOk },
   rpErr: { fontSize: 12, color: '#e74c3c' },
   tile: { width: 62, paddingHorizontal: 7, paddingTop: 6, paddingBottom: 5, marginRight: 6, borderRadius: 10, borderWidth: 1, borderColor: '#262626', backgroundColor: colors.surface, gap: 2 },
   tileOn: { borderColor: colors.signalOk, backgroundColor: '#0f1913' },
