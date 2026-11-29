@@ -2115,7 +2115,9 @@ Deno.serve(async (req) => {
             if (used[i] + d > win[k][i]) continue;
             used[i] += d; assign.push(i); dfs(k + 1, sc + gainT[k][i]); assign.pop(); used[i] -= d; any = true;
           }
-          if (!any) { assign.push(-1); dfs(k + 1, sc - 10); assign.pop(); }
+          // A long outing left out costs 10; with tier_first a higher tier costs more to leave out (29 Nov 2026: with no
+          // weather in either, Taggart & Bradley (B) kept the last ski day and Jenny Lake (A) was left out of the week).
+          if (!any) { assign.push(-1); dfs(k + 1, sc - (tierFirst ? 10 * (1 + Math.max(...u.map(x => nodes[x].ws))) : 10)); assign.pop(); }
         };
         dfs(0, 0);
         await mark('dfs');
@@ -2124,7 +2126,9 @@ Deno.serve(async (req) => {
           req = open.filter(u => !longs.includes(u) && lastDay(u) === 0);
           // When a day cannot hold them all, the most urgent stays: fewest days left that fit it, then the longest.
           const daysLeft = (u: number[]) => { const k = longs.indexOf(u); return win[k].filter(w => w >= durOf(u)).length; };
-          want = longs.filter((_, k) => bestA[k] === 0).sort((a, b) => daysLeft(a) - daysLeft(b) || durOf(b) - durOf(a));
+          // tier_first: highest tier first, then the most urgent.
+          const tw = (u: number[]) => tierFirst ? Math.max(...u.map(x => nodes[x].ws)) : 0;
+          want = longs.filter((_, k) => bestA[k] === 0).sort((a, b) => tw(b) - tw(a) || daysLeft(a) - daysLeft(b) || durOf(b) - durOf(a));
         } else if (fmv === 2) {
           req = open.filter(u => durOf(u) < 90 && lastDay(u) === 0);
           want = longs.filter((_, k) => bestA[k] === 0).sort((a, b) => durOf(b) - durOf(a));
