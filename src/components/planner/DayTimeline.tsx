@@ -65,7 +65,7 @@ export function TimelineRow({ item, index, isLast, weather, planner, onPress, gh
         </View>
       ) : null}
       <TouchableOpacity style={[styles.row, g === 'skipped' && styles.dim]} onPress={onPress} activeOpacity={0.75}
-        onLongPress={shoot && onHold && !ghost ? e => onHold(e.nativeEvent.pageX, e.nativeEvent.pageY) : undefined} delayLongPress={350}
+        onLongPress={shoot && onHold ? e => onHold(e.nativeEvent.pageX, e.nativeEvent.pageY) : undefined} delayLongPress={350}
         accessibilityRole="button" accessibilityLabel={`${item.time_label ?? ''} ${item.name}${fresh ? ', new in T\'s plan' : g === 'skipped' ? ', not in T\'s plan' : ''}`}>
         <View style={[styles.gutter, styles.gutterTime]}>
           <Text style={[styles.time, shoot && styles.timeShoot, fresh && styles.timeNew]}>{item.time_label || ''}</Text>
@@ -187,11 +187,11 @@ function ShootCard3({ item, weather: w, planner, ghost, dayDate }: {
   const typical = isLightOnly(planner?.run);
   const vd = hint && !hint.done && !typical ? verdictOf(hint.p) : null;
   const col = vd === 'good' ? colors.signalOk : vd === 'even' ? colors.textPrimary : vd === 'long' ? AMBER : '#8a8a8a';
-  const pct = hint && !hint.done && !typical && !(planner?.nailed?.has(item.id) && !ghost) ? Math.round(hint.p * 100) : null;
+  const pct = hint && !hint.done && !typical && !planner?.nailed?.has(item.id) ? Math.round(hint.p * 100) : null;
   const dark = !hint && !ghost && tier && afterSunset(item, dayDate, planner?.run?.params?.tz);
   const mark = planner?.nailed?.has(item.id) ? 'nailed' as const : planner?.got?.has(item.id) ? 'got' as const : null;
   return (
-    <View style={[styles.card3, g === 'added' && styles.card3New, gone && styles.card3Gone, mark === 'nailed' && !ghost && styles.card3Nailed]}>
+    <View style={[styles.card3, g === 'added' && styles.card3New, gone && styles.card3Gone, mark === 'nailed' && !gone && styles.card3Nailed]}>
       <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
         <View style={styles.cardHead}>
           <Text style={[styles.cardName, gone && styles.struck]} numberOfLines={1}>{item.name}</Text>
@@ -208,7 +208,7 @@ function ShootCard3({ item, weather: w, planner, ghost, dayDate }: {
           {dark ? <Text style={styles.meta3} accessibilityLabel="After sunset">After sunset</Text> : null}
         </View>
         {!gone && hint?.chip && mark !== 'nailed' ? <Text style={styles.chip3} numberOfLines={1}>{hint.chip}</Text> : null}
-        {!ghost ? <MarkPill status={mark} /> : null}
+        {!gone ? <MarkPill status={mark} /> : null}
       </View>
       {!gone && pct != null ? (
         <View style={styles.pct3} accessibilityLabel={`${pct} percent chance`}>
