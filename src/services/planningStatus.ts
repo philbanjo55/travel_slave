@@ -3,6 +3,7 @@ import { useIsFocused } from '@react-navigation/native';
 import { AppState } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { PlanningStatus, fetchPlanningStatus, replanT } from './planner';
+import { supabase } from './supabase';
 
 // T planning in the background (TEST app, redesign B1, Phil 1 Nov 2026). One shared store
 // per trip, so the strip under the trip page header and above every Planner tab shows the
@@ -11,10 +12,10 @@ import { PlanningStatus, fetchPlanningStatus, replanT } from './planner';
 // until Phil taps it or opens Plans (ack).
 export type PlanningView =
   | { kind: 'idle' }
-  | { kind: 'running'; status: PlanningStatus | null }
+  | { kind: 'running'; status: PlanningStatus | null; forecast?: boolean }
   | { kind: 'ready'; status: PlanningStatus };
 
-type Entry = { status: PlanningStatus | null; kicked: number; acked: string | null | undefined; ackLoaded: boolean };
+type Entry = { status: PlanningStatus | null; kicked: number; acked: string | null | undefined; ackLoaded: boolean; fetching?: boolean };
 const entries = new Map<string, Entry>();
 const listeners = new Map<string, Set<() => void>>();
 const timers = new Map<string, ReturnType<typeof setTimeout>>();
@@ -32,6 +33,9 @@ const active = (s: PlanningStatus | null) => !!s && (s.status === 'queued' || s.
 export function viewOf(tripId: string): PlanningView {
   const e = entry(tripId);
   const s = e.status;
+  // A Re-plan first downloads the newest forecast (about a minute, 28 Nov 2026): no week draft exists yet, so the
+  // server's refresh row is what says T is busy.
+  if (e.fetching && !active(s)) return { kind: 'running', status: null, forecast: true };
   // Just tapped: show the strip before the server has the new run.
   if (Date.now() - e.kicked < 30_000 && !active(s) && !(s && s.made && Date.parse(s.made) >= e.kicked - 5_000)) return { kind: 'running', status: s };
   if (active(s)) return { kind: 'running', status: s };
@@ -48,6 +52,8 @@ async function refresh(tripId: string) {
   }
   try {
     const s = await fetchPlanningStatus(tripId);
+    const { data: rf } = await supabase.rpc('planner_t_refresh_status', { p_trip: tripId });
+    e.fetching = !!(rf && (rf as any).status);
     // First look on this phone: what is already done counts as seen.
     if (e.acked == null && s?.made && s.status === 'done' && !e.kicked) await ack(tripId, s.made);
     e.status = s;
@@ -61,7 +67,7 @@ function schedule(tripId: string) {
   if (t) clearTimeout(t);
   if (!listeners.get(tripId)?.size) { timers.delete(tripId); return; }
   const e = entry(tripId);
-  const fast = active(e.status) || Date.now() - e.kicked < 30_000;
+  const fast = active(e.status) || !!e.fetching || Date.now() - e.kicked < 30_000;
   // No network while the app is in the background; it checks again on the next tick back.
   timers.set(tripId, setTimeout(() => { if (AppState.currentState === 'active') refresh(tripId); else schedule(tripId); }, fast ? 10_000 : 60_000));
 }

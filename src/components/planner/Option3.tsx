@@ -62,7 +62,7 @@ export function ReplanFromNowBar({ tripId, tripTitle, run, tz, forecastTo, nowLa
         </View>
       </TouchableOpacity>
       {now.phase === 'running' ? <ReplanProgress tripId={tripId} />
-        : (later || starting) && now.phase !== 'error' ? <ProgressBar label={s && s.status !== 'queued' ? 'T is re-planning the later days' : 'T is re-planning…'} compact
+        : (later || starting) && now.phase !== 'error' ? <ProgressBar label={planning.kind === 'running' && planning.forecast ? 'Getting the newest forecast…' : s && s.status !== 'queued' ? 'T is re-planning the later days' : 'T is re-planning…'} compact
           fraction={total ? Math.max(0.04, done / total) : null} text={total ? `${done} of ${total} days` : undefined} />
         : null}
     </View>
