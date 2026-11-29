@@ -32,7 +32,7 @@ import { acceptedText } from '../components/planner/PlanView';
 import ProgressBar from '../components/ProgressBar';
 import { errText } from '../utils/errText';
 import { DayBar, NowLine, ReplanFromNowBar, TripMenu, WeekStrip, skipWords, weekTiles } from '../components/planner/Option3';
-import { nowPlace, useTripClock } from '../services/tripClock';
+import { dayOver, nowPlace, useTripClock } from '../services/tripClock';
 import { useWeekAudit } from '../services/weekAudit';
 import { useTripPlaces } from '../services/stopsPage';
 
@@ -115,8 +115,11 @@ export default function TripScreen() {
   const [ghostDetails, setGhostDetails] = useState(false);
   useEffect(() => { setGhost(false); setPop(null); }, [activeDay, planner?.run?.id]);
   // A day that is over: no changes to show or accept (past days never change).
-  const pastDay = !!shownDay?.date && isPastDay(shownDay.date, planTz);
   const clock = useTripClock(planTz);   // the time where the trip is
+  // Today counts as over once its last shoot stop has ended.
+  const todayStops = (currentTripData?.days ?? []).find((d: any) => d.date === clock.date)?.stops ?? [];
+  const todayOver = OPTION3_UI && dayOver(todayStops, clock.min, labelMinutes);
+  const pastDay = !!shownDay?.date && (isPastDay(shownDay.date, planTz) || (todayOver && shownDay.date === clock.date));
   // What accepting T's plan for the rest of the trip does (every day it changes, set aside,
   // tight connections), shown before Accept.
   // A preview that fails (no signal, server error, 20 s timeout) says so and can be tried again (27 Nov 2026: the
@@ -236,8 +239,8 @@ export default function TripScreen() {
   }, [jumpDate, currentTripData, goToDay]);
   const [menu, setMenu] = useState(false);
   const { count: placeCount } = useTripPlaces(OPTION3_UI ? tripId : null, currentTripData);
-  const tiles = useMemo(() => weekTiles(planner?.week ?? null, currentTripData?.days ?? [], id => planner?.tiers.get(id) ?? null, todayDate, planTz),
-    [planner?.week, planner?.tiers, currentTripData, todayDate, planTz]);
+  const tiles = useMemo(() => weekTiles(planner?.week ?? null, currentTripData?.days ?? [], id => planner?.tiers.get(id) ?? null, todayDate, planTz, todayOver),
+    [planner?.week, planner?.tiers, currentTripData, todayDate, planTz, todayOver]);
   // Every day from today on already matches T's plan (Phil, 28 Nov 2026: "If I used the latest of Ts plan, don't let me
   // click 'use ts plan' if it's just the same thing again"): no stop in or out, no time moved, on any day ahead.
   // The Re-plan bar's "T planned ..." is T's newest plan of the trip, not the open day's (Phil, 28 Nov 2026: after an

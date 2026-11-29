@@ -36,3 +36,11 @@ export function nowPlace(rows: { time_label?: string | null; duration_minutes?: 
   });
   return { index, passed };
 }
+
+// Today's shoot stops are all over (Phil, 29 Nov 2026, 8:27 PM: "it's not considering itself done?"): the day counts as
+// done like a past day, with no changes or Use T's plan. Only stops with a time and a shot (not hotels / logistics).
+export function dayOver(stops: { time_label?: string | null; duration_minutes?: number | null; shot_type?: string | null }[],
+                        nowMin: number, minutesOf: (label?: string | null) => number | null): boolean {
+  const shoots = stops.filter(s => s.shot_type && s.shot_type !== 'logistics' && minutesOf(s.time_label) != null);
+  return shoots.length > 0 && shoots.every(s => minutesOf(s.time_label)! + (s.duration_minutes ?? 0) <= nowMin);
+}

@@ -98,12 +98,12 @@ export type WeekTile = { t: number | null; changes: number; moves: number; plann
 
 // One tile per trip day from the week of T plans the trip page already reads (planner.week): the day number (how good
 // the day is for shooting, out of 10) and how many stops T's plan changes on that day against the day as it stands.
-export function weekTiles(week: TWeek | null, days: any[], tierOf: (id: string) => string | null | undefined, today: string, tz?: string): Map<string, WeekTile> {
+export function weekTiles(week: TWeek | null, days: any[], tierOf: (id: string) => string | null | undefined, today: string, tz?: string, todayOver = false): Map<string, WeekTile> {
   const out = new Map<string, WeekTile>();
   for (const d of days) {
     if (!d.date) continue;
     const td = week?.byDate.get(d.date);
-    const past = d.date < today;
+    const past = d.date < today || (todayOver && d.date === today);
     if (!td?.best) { out.set(d.date, { t: null, changes: 0, moves: 0, planned: false, past, curve: null, light: true }); continue; }
     const t = dayTen(td.best, tierOf);
     const ch: DayChange[] = past ? [] : dayChanges(d.stops ?? [], days, td.mine, td.best, td.run?.params?.tz ?? tz, tierOf);
