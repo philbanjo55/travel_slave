@@ -4,6 +4,7 @@ import { AppState } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { PlanningStatus, fetchPlanningStatus, replanT } from './planner';
 import { supabase } from './supabase';
+import { notifyPlanLanded } from './replanNowStore';
 
 // T planning in the background (TEST app, redesign B1, Phil 1 Nov 2026). One shared store
 // per trip, so the strip under the trip page header and above every Planner tab shows the
@@ -59,7 +60,10 @@ async function refresh(tripId: string) {
     e.pulling = !!(rf as any)?.pulling;
     // First look on this phone: what is already done counts as seen.
     if (e.acked == null && s?.made && s.status === 'done' && !e.kicked) await ack(tripId, s.made);
+    const prev = e.status;
     e.status = s;
+    // A new week plan finished since the last look: screens showing plans read them again.
+    if (prev && s && s.status === 'done' && s.made && (s.made !== prev.made || active(prev))) notifyPlanLanded();
   } catch { /* offline: keep the last state */ }
   emit(tripId);
   schedule(tripId);
