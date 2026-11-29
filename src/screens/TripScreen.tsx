@@ -756,7 +756,15 @@ export default function TripScreen() {
               <Text style={[styles.ghostNote, { color: '#e74c3c' }]} numberOfLines={2}>Could not load what changes: {previewErr}. Tap to try again</Text>
             ) : ghostPreview ? (
               <Text style={styles.ghostNote} numberOfLines={1}>
-                {ghostPreview.stops_changed ?? 0} stops change{ghostPreview.week_days?.length ? ` over ${ghostPreview.week_days.length} days` : ''}
+                {(() => {
+                  // Phil, 28 Nov 2026 ("27 stops change" after nailing two places was mostly new times): stops that move
+                  // to another day or are added, then those only getting a new time, then the ones set aside.
+                  const all = (ghostPreview.days ?? []).flatMap((d: any) => d.stops ?? []);
+                  const moved = all.filter((x: any) => x.moved_from || x.kind === 'new').length;
+                  const retimed = all.filter((x: any) => x.retimed && !x.moved_from && x.kind !== 'new').length;
+                  const parts = [`${moved} moved or added`, ...(retimed ? [`${retimed} new time${retimed === 1 ? '' : 's'}`] : [])];
+                  return parts.join(' · ');
+                })()}
                 {ghostPreview.set_aside?.length ? ` · ${ghostPreview.set_aside.length} set aside` : ''}
                 {ghostPreview.clashes?.length ? ` · ${ghostPreview.clashes.length} tight` : ''}
               </Text>
