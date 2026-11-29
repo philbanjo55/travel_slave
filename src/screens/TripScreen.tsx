@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState, useCallback } from 'react';
 import {
   View, Text, StyleSheet, TouchableOpacity, ScrollView,
-  FlatList, ActivityIndicator, Alert,
+  FlatList, ActivityIndicator, Alert, AppState,
 } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useFocusEffect, useNavigation, useRoute } from '@react-navigation/native';
@@ -28,6 +28,7 @@ import { placements } from '../services/plannerWeekPure';
 import { briefSeenAt } from '../services/plannerSeen';
 import { GhostTag, TimelineRow } from '../components/planner/DayTimeline';
 import { MarkShotLayer, MarkTarget } from '../components/planner/MarkShot';
+import { onPlanLanded } from '../services/replanNowStore';
 import PlanningStrip from '../components/planner/PlanningStrip';
 import { acceptedText } from '../components/planner/PlanView';
 import ProgressBar from '../components/ProgressBar';
@@ -83,15 +84,24 @@ export default function TripScreen() {
   // Load on open, and again on coming back to this page if another trip was opened
   // in the meantime (a planner brief opens its trip on top). A new trip starts on its first day.
   const loadedFor = useRef<string | null>(null);
+  // Read again when the page comes back and the last read is 15+ minutes old (29 Nov 2026: the trip page read its stops'
+  // weather once per visit, so a page left open showed weather many hours old).
+  const loadedAt = useRef(0);
   useFocusEffect(useCallback(() => {
     if (loadedFor.current !== tripId) {
       if (loadedFor.current) { setActiveDay(0); setCurrentDay(0); }
       loadedFor.current = tripId;
-      loadTrip(tripId);
-    } else if (useTripStore.getState().currentTripId !== tripId) {
-      loadTrip(tripId);
+      loadedAt.current = Date.now(); loadTrip(tripId);
+    } else if (useTripStore.getState().currentTripId !== tripId || Date.now() - loadedAt.current > 15 * 60_000) {
+      loadedAt.current = Date.now(); loadTrip(tripId);
     }
   }, [tripId]));
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', st => {
+      if (st === 'active' && loadedFor.current === tripId && Date.now() - loadedAt.current > 15 * 60_000) { loadedAt.current = Date.now(); loadTrip(tripId); }
+    });
+    return () => sub.remove();
+  }, [tripId]);
 
   // TEST app (redesign A1 + C2/C4): what T's best plan changes on the shown day, against the
   // day as it stands, and ghost mode (the day in the best plan's order, accept all or not now).
@@ -240,6 +250,18 @@ export default function TripScreen() {
   }, [jumpDate, currentTripData, goToDay]);
   const [menu, setMenu] = useState(false);
   const [markFor, setMarkFor] = useState<MarkTarget | null>(null);
+  // A re-plan also refreshes every stop's weather on the server (Phil, 29 Nov 2026: a stop said "Updated 11h ago" after
+  // a re-plan): when T's plan lands, read the trip again (stops and their weather) now and once more a minute later.
+  useEffect(() => {
+    let t: ReturnType<typeof setTimeout> | null = null;
+    const off = onPlanLanded(() => {
+      if (useTripStore.getState().currentTripId !== tripId) return;
+      loadTrip(tripId);
+      if (t) clearTimeout(t);
+      t = setTimeout(() => { if (useTripStore.getState().currentTripId === tripId) loadTrip(tripId); }, 60_000);
+    });
+    return () => { off(); if (t) clearTimeout(t); };
+  }, [tripId]);
   const { count: placeCount } = useTripPlaces(OPTION3_UI ? tripId : null, currentTripData);
   const tiles = useMemo(() => weekTiles(planner?.week ?? null, currentTripData?.days ?? [], id => planner?.tiers.get(id) ?? null, todayDate, planTz, todayOver),
     [planner?.week, planner?.tiers, currentTripData, todayDate, planTz, todayOver]);
