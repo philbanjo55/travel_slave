@@ -108,9 +108,11 @@ export default function TripScreen() {
   const shownDay = currentTripData?.days?.[activeDay];
   const shownStops: any[] = shownDay?.stops ?? [];
   const planTz: string | undefined = planner?.run?.params?.tz ?? currentTripData?.trip?.timezone ?? undefined;
+  const clock = useTripClock(planTz);   // the time where the trip is
+  const shownNow = shownDay?.date && shownDay.date === clock.date ? clock.min : null;   // today: what is over is no change
   const changes = useMemo<DayChange[]>(() => (PLANNER_ON && planner?.best
-    ? dayChanges(shownStops, currentTripData?.days ?? [], planner.mine, planner.best, planTz, id => planner.tiers.get(id) ?? null) : []),
-    [planner, shownStops, currentTripData, planTz]);
+    ? dayChanges(shownStops, currentTripData?.days ?? [], planner.mine, planner.best, planTz, id => planner.tiers.get(id) ?? null, shownNow) : []),
+    [planner, shownStops, currentTripData, planTz, shownNow]);
   const score = PLANNER_ON && shownDay?.date ? dayScore(planner, shownDay.date, shownStops, changes) : null;
   const realChanges = changes.filter(c => c.kind !== 'skipped');
   const [ghost, setGhost] = useState(false);
@@ -126,7 +128,6 @@ export default function TripScreen() {
   const [ghostDetails, setGhostDetails] = useState(false);
   useEffect(() => { setGhost(false); setPop(null); }, [activeDay, planner?.run?.id]);
   // A day that is over: no changes to show or accept (past days never change).
-  const clock = useTripClock(planTz);   // the time where the trip is
   // Today counts as over once its last shoot stop has ended.
   const todayStops = (currentTripData?.days ?? []).find((d: any) => d.date === clock.date)?.stops ?? [];
   const todayOver = OPTION3_UI && dayOver(todayStops, clock.min, labelMinutes);
@@ -263,8 +264,8 @@ export default function TripScreen() {
     return () => { off(); if (t) clearTimeout(t); };
   }, [tripId]);
   const { count: placeCount } = useTripPlaces(OPTION3_UI ? tripId : null, currentTripData);
-  const tiles = useMemo(() => weekTiles(planner?.week ?? null, currentTripData?.days ?? [], id => planner?.tiers.get(id) ?? null, todayDate, planTz, todayOver),
-    [planner?.week, planner?.tiers, currentTripData, todayDate, planTz, todayOver]);
+  const tiles = useMemo(() => weekTiles(planner?.week ?? null, currentTripData?.days ?? [], id => planner?.tiers.get(id) ?? null, todayDate, planTz, todayOver, clock.min),
+    [planner?.week, planner?.tiers, currentTripData, todayDate, planTz, todayOver, clock.min]);
   // Every day from today on already matches T's plan (Phil, 28 Nov 2026: "If I used the latest of Ts plan, don't let me
   // click 'use ts plan' if it's just the same thing again"): no stop in or out, no time moved, on any day ahead.
   // The Re-plan bar's "T planned ..." is T's newest plan of the trip, not the open day's (Phil, 28 Nov 2026: after an

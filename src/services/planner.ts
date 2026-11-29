@@ -478,9 +478,13 @@ export type DayChange = {
   kind: 'moved' | 'added' | 'skipped'; stop_id: string; name: string;
   was: string | null; now: string | null; fromDay?: number | null; p_good?: number | null; wasP?: number | null;
 };
+// nowMin (today only, minutes where the trip is): what is over can no longer change. Accept never moves a stop that has
+// begun, so a passed stop T's plan leaves out, or a visit T marks done, is not a change (29 Nov 2026: after "Use T's
+// plan" today's tile still read "2 changes" and never "On T's plan").
 export function dayChanges(dayStops: any[], allDays: any[], mine: Plan | undefined, best: Plan | undefined, tz: string | undefined,
-                           tierOf: (stopId: string) => string | null | undefined): DayChange[] {
+                           tierOf: (stopId: string) => string | null | undefined, nowMin?: number | null): DayChange[] {
   if (!best) return [];
+  const over = (m: number | null | undefined) => nowMin != null && m != null && m <= nowMin;
   const out: DayChange[] = [];
   const onDay = new Map(dayStops.map((s: any) => [s.id, s]));
   const mineP = new Map((mine?.visits ?? []).map(v => [v.stop_id, v.p_good ?? null]));
@@ -505,6 +509,7 @@ export function dayChanges(dayStops: any[], allDays: any[], mine: Plan | undefin
   for (const v of best.visits) {
     if (v.booked) continue;
     const now = tzMinutes(v.start, tz);
+    if ((v as any).done === true || over(now)) continue;
     const s = pick.get(v);
     if (s) {
       const was = labelMinutes(s.time_label);
@@ -519,7 +524,7 @@ export function dayChanges(dayStops: any[], allDays: any[], mine: Plan | undefin
     }
   }
   for (const s of dayStops) {
-    if (inBest.has(s.id) || s.time_locked) continue;
+    if (inBest.has(s.id) || s.time_locked || over(labelMinutes(s.time_label))) continue;
     if (!(TIER_W[tierOf(s.id) ?? ''] > 0)) continue;
     out.push({ kind: 'skipped', stop_id: s.id, name: s.name, was: s.time_label ?? null, now: null, wasP: mineP.get(s.id) ?? null });
   }
