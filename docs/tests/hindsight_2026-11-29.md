@@ -22,3 +22,19 @@ Caveat found while scoring: the past-winter score builds were made 4-12 Nov and 
 20 Nov), so no winter week planned it, perfect knowledge included. Pairs above are still like for like. Fixed by
 `20261129340000_light_cache_follows_pins.sql` (real-trip setting changes retire old bench builds); baselines to rerun
 after `tfG56` finishes.
+
+## Rerun on today's stops and pins (Teton Park Road included), and the Jenny Lake fixes
+
+Old score builds retired (`20261129340000`), 55 matched winter weeks (one tfI56 week still retrying):
+
+| | GOD good / week | S | A | places | both GODs | A outing missed while a B/C one done | Jenny planned |
+|---|---|---|---|---|---|---|---|
+| Perfect knowledge (`hsBL2_56`) | 1.85 | 3.80 | 4.40 | 15.2 | 47 | 4 | 49 |
+| T today (`tfF2_56`) | 1.78 | 3.65 | 4.20 | 15.2 | 43 | 9 | 46 |
+| + tier_protect (`tfH56`) | 1.78 | 3.67 | 4.22 | 15.1 | 43 | 8 | 46 |
+| + tier_protect + tier_tol_shot 0.15 (`tfI56`) | 1.76 | 3.65 | 4.24 | 15.1 | 42 | 7 | 46 |
+
+Teton Park Road (S) is now planned every week. Jenny Lake: 46 of 55 weeks in every T version; even perfect knowledge
+plans it only 49: with Teton Park Road (S) on the ski days, the A outing is what gives first, which is the GOD / S first
+rule. Neither fix plans Jenny more often (they only drop some B outings), and tier_tol_shot costs a little GOD:
+both stay off (lab switches only).
