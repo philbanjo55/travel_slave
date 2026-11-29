@@ -18,9 +18,20 @@ Deno.serve(async () => {
   if (last && last.length) return json({ ok: true, skipped: 'a walk already started in the last 20 hours' });
   const tok = Deno.env.get('GITHUB_DISPATCH_TOKEN');
   if (!tok) return json({ ok: false, error: 'no GITHUB_DISPATCH_TOKEN' }, 500);
+  const gh = { Authorization: `Bearer ${tok}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'e2e-nightly' };
+  // A full run on the branch already walks (robot_walk runs in its robot shard). Both on the robot trip at once reset
+  // it under each other (29 Nov 2026), so skip today's walk while one is queued or running.
+  for (const st of ['in_progress', 'queued']) {
+    const q = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${WORKFLOW}/runs?branch=${encodeURIComponent(REF)}&status=${st}&per_page=5`, { headers: gh });
+    const n = q.ok ? ((await q.json()).total_count ?? 0) : 0;
+    if (n > 0) {
+      await db.from('e2e_nightly_runs').insert({ ok: true, status: 0, note: `skipped: a run on the branch is ${st}` });
+      return json({ ok: true, skipped: `a run on the branch is ${st}` });
+    }
+  }
   const r = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${WORKFLOW}/dispatches`, {
     method: 'POST',
-    headers: { Authorization: `Bearer ${tok}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'e2e-nightly' },
+    headers: gh,
     body: JSON.stringify({ ref: REF, inputs: { only: ONLY } }),
   });
   const ok = r.status === 204;
