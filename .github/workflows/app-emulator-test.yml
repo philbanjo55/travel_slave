@@ -17,6 +17,8 @@ on:
         default: ''
 
 concurrency:
+  # robot_walk runs after the other robot sections on one emulator: they share the robot trip (29 Nov 2026: as two
+  # shards at once, one reset the trip under the other).
   # a single-section dispatch (the daily walk) has its own group, so it never cancels a full run on this branch
   group: ${{ github.ref }}-${{ github.event.inputs.only || 'all' }}
   cancel-in-progress: true
@@ -87,7 +89,7 @@ jobs:
       fail-fast: false
       # 28 Nov 2026: walk = 'walk like Phil' on the robot trip (Re-plan, nail, Re-plan, Use T's plan, checked against
       # the server). A dispatch with input 'only' runs just those sections on one emulator (the nightly walk).
-      matrix: ${{ fromJSON(github.event.inputs.only && format('{{"include":[{{"shard":"pick","only":"{0}"}}]}}', github.event.inputs.only) || '{"include":[{"shard":"o3","only":"option3_checks,stops_page"},{"shard":"p1","only":"replan_now_card,ghost_accept,plan_check_card,tell_t,tell_t_setup,today_auto_open"},{"shard":"r1","only":"robot_chips,robot_accept,robot_replan,robot_replan_restart,robot_tell,robot_faults"},{"shard":"walk","only":"robot_walk"},{"shard":"off","only":"offline_o3"},{"shard":"fo","only":"find_spot"}]}') }}
+      matrix: ${{ fromJSON(github.event.inputs.only && format('{{"include":[{{"shard":"pick","only":"{0}"}}]}}', github.event.inputs.only) || '{"include":[{"shard":"o3","only":"option3_checks,stops_page"},{"shard":"p1","only":"replan_now_card,ghost_accept,plan_check_card,tell_t,tell_t_setup,today_auto_open"},{"shard":"r1","only":"robot_chips,robot_accept,robot_replan,robot_replan_restart,robot_tell,robot_faults,robot_walk"},{"shard":"off","only":"offline_o3"},{"shard":"fo","only":"find_spot"}]}') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
