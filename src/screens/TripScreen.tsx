@@ -35,7 +35,7 @@ import ProgressBar from '../components/ProgressBar';
 import { errText } from '../utils/errText';
 import { DayBar, NowLine, ReplanFromNowBar, TripMenu, WeekStrip, skipWords, weekTiles } from '../components/planner/Option3';
 import { dayOver, nowPlace, useTripClock } from '../services/tripClock';
-import { useWeekAudit } from '../services/weekAudit';
+import { isBig, tierWords, useWeekAudit } from '../services/weekAudit';
 import { useTripPlaces } from '../services/stopsPage';
 
 // Accept T's plan from now on (27 Nov 2026: Phil's tap was applied on the server but the screen gave no sign and kept the
@@ -820,9 +820,14 @@ export default function TripScreen() {
               {ghostPreview?.set_aside?.length ? (
                 <Text style={styles.ghostNote}>Sets aside: {ghostPreview.set_aside.map((x: any) => x.name).join(', ')}</Text>
               ) : null}
-              {weekMissing.length ? (
-                <Text style={[styles.ghostNote, { color: '#e0b34a' }]} accessibilityLabel={`Not planned anywhere: ${weekMissing.map(x => x.place).join(', ')}`}>
-                  Not planned anywhere: {weekMissing.map(x => x.place).join(', ')}
+              {weekMissing.filter(isBig).length ? (
+                <Text style={[styles.ghostNote, { color: '#e0b34a' }]} accessibilityLabel={`Not planned anywhere: ${weekMissing.filter(isBig).map(x => x.place).join(', ')}`}>
+                  Not planned anywhere: {tierWords(weekMissing.filter(isBig))}
+                </Text>
+              ) : null}
+              {weekMissing.filter(x => !isBig(x)).length ? (
+                <Text style={styles.ghostNote} accessibilityLabel={`Left out for bigger shots: ${tierWords(weekMissing.filter(x => !isBig(x)))}`}>
+                  Left out for bigger shots: {tierWords(weekMissing.filter(x => !isBig(x)))}
                 </Text>
               ) : null}
               {ghostPreview?.clashes?.length ? (

@@ -16,7 +16,7 @@ import ProgressBar from '../ProgressBar';
 import { ReplanProgress, DayPlanner } from './DayPlannerHints';
 import { MiniCurve } from './TChart';
 import { PlanCheckRow, headline, usePlanReview } from './PlanCheck';
-import { missingWords, useWeekAudit } from '../../services/weekAudit';
+import { isBig, missingWords, tierWords, useWeekAudit } from '../../services/weekAudit';
 import { moveReasons } from '../../services/plannerDay';
 import { TellTRow } from './TellT';
 import NightlyToggle from './NightlyToggle';
@@ -318,14 +318,20 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
       ) : null}
       {selC ? <Text style={styles.reason}>{reasonOf(selC)}</Text> : null}
       {sel === 'moves' ? moves.map(c => <Text key={c.stop_id} style={styles.reason}>· {reasonOf(c)}</Text>) : null}
-      {!past && missing.length ? (
+      {!past && missing.filter(isBig).length ? (
         <TouchableOpacity onPress={() => setMissOpen(o => !o)} style={styles.warnRow} accessibilityRole="button"
-          accessibilityLabel={`Not in T's week: ${missing.map(x => x.place).join(', ')}`}>
+          accessibilityLabel={`Not in T's week: ${missing.filter(isBig).map(x => x.place).join(', ')}`}>
           <Text style={styles.warnRowT} numberOfLines={missOpen ? undefined : 1}>
-            ⚠ Not in T's week: {missOpen ? missing.map(x => x.place).join(', ') : missingWords(missing)} {missOpen ? '⌃' : '›'}
+            ⚠ Not in T's week: {missOpen ? tierWords(missing.filter(isBig)) : missingWords(missing.filter(isBig))} {missOpen ? '⌃' : '›'}
           </Text>
-          {missOpen ? <Text style={[styles.warnRowT, { opacity: 0.75, marginTop: 3 }]}>Still wanted, but no day holds {missing.length === 1 ? 'it' : 'them'}. Re-plan, or tell T which to drop.</Text> : null}
+          {missOpen ? <Text style={[styles.warnRowT, { opacity: 0.75, marginTop: 3 }]}>Still wanted, but no day holds {missing.filter(isBig).length === 1 ? 'it' : 'them'}. Re-plan, or tell T which to drop.</Text> : null}
         </TouchableOpacity>
+      ) : null}
+      {/* A, B, C left out of a full week: the tier rule working, a plain line, not a warning (Phil, 29 Nov 2026). */}
+      {!past && missing.filter(x => !isBig(x)).length ? (
+        <Text style={styles.leftOut} accessibilityLabel={`Left out for bigger shots: ${tierWords(missing.filter(x => !isBig(x)))}`}>
+          Left out for bigger shots: {tierWords(missing.filter(x => !isBig(x)))}
+        </Text>
       ) : null}
       {flagged && review ? (
         <TouchableOpacity onPress={() => setCheckOpen(o => !o)} style={styles.warnRow} accessibilityRole="button"
@@ -452,6 +458,7 @@ const styles = StyleSheet.create({
   reason: { fontSize: 11.5, color: '#bbbbbb', lineHeight: 16 },
   warnRow: { backgroundColor: '#1a160b', borderWidth: 1, borderColor: '#3a2f12', borderRadius: 9, paddingHorizontal: 9, paddingVertical: 6 },
   warnRowT: { fontSize: 11, color: '#e9d39a' },
+  leftOut: { fontSize: 11, color: '#8a8a8a', paddingHorizontal: 2 },
   warnText: { fontSize: 12, color: colors.textPrimary, borderLeftWidth: 2, borderLeftColor: colors.textPrimary, paddingLeft: 8 },
   barSub: { flex: 1, fontSize: 12, color: colors.textSecondary, lineHeight: 17 },
   link: { fontSize: 12, fontWeight: '700', color: colors.signalOk },
