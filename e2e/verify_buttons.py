@@ -227,9 +227,12 @@ def open_live():
     return p if ok else None
 
 
-def open_today():
-    """Tap today's day tab (labels read like 'DAY 3, Nov 9'); Teton Live is on Mountain time."""
+def open_today(live_day=False):
+    """Tap today's day tab (labels read like 'DAY 3, Nov 9'); Teton Live is on Mountain time. live_day: tomorrow once
+    today's stops are over (evening runs: the app treats today as done, with no Tell T / Accept)."""
     d = datetime.datetime.now(ZoneInfo('America/Denver'))
+    if live_day and d.hour >= 17:
+        d = d + datetime.timedelta(days=1)
     want = f", {d.strftime('%b')} {d.day}"
     s = C.capture(1)
     short = want.strip(', ')  # 'Nov 9': the tab's own date line (exact match, so 'Nov 19' never matches)
@@ -334,7 +337,7 @@ def replan_now_card():
 
 
 def ghost_accept():
-    if open_live() is None or open_today() is None:
+    if open_live() is None or open_today(live_day=True) is None:
         return
     s = C.capture(1)
     hit = None
@@ -530,7 +533,7 @@ def tell_t():
     """Tell T on today's day card (11 Nov 2026). The test build says notes are on, reads are dry and saves are blocked:
     the box opens, a typed note comes back as plain-words rules, the OK is sent (and blocked), a question is answered,
     a quick button is sent (and blocked), and the app stays up."""
-    if open_live() is None or open_today() is None:
+    if open_live() is None or open_today(live_day=True) is None:
         return
     sh = open_tell_sheet()
     V.check('tell-button-on-card', sh is not None, "today's card on the trip page -> sheet")
@@ -2967,7 +2970,7 @@ def option3_checks():
     V.check('o3-week-tiles', len(tiles) >= 3, f'{len(tiles)} day tiles: ' + ' ; '.join(c['label'][:50] for c in tiles[:4]))
     # today's tile, or tomorrow's once today is done (Snake River Overlook is on Teton Live's Saturday; Jenny Lake's 3D is a known emulator freeze)
     hit = _o3_today_tile(); s = C.capture(1)
-    V.check('o3-tomorrow-tile', hit, tile)
+    V.check('o3-tomorrow-tile', hit, 'today, or tomorrow once today is done')
     s = C.capture(4)
     C.screenshot('o3-trip-day')
     seen, _ = V.texts_all(3)

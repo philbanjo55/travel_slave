@@ -12,6 +12,7 @@ Whatever the time of day, each check has something to check: when today's stops 
 offer no Re-plan for today, and Accept / chips are checked on tomorrow instead.
 """
 import json, os, re, sys, time, datetime, urllib.request
+from zoneinfo import ZoneInfo
 sys.path.insert(0, os.path.dirname(__file__))
 import crawl as C
 import verify as V
@@ -224,6 +225,11 @@ def day_choice():
     dates = [d['date'] for d in days]
     if today not in dates:
         return (dates[0] if dates else None), 'today is not a trip day: the first day'
+    # 29 Nov 2026: once today's stops are over (evening runs) the app treats today as done (no Tell T, no Accept, no
+    # chances), so the evening runs use tomorrow.
+    now = datetime.datetime.now(ZoneInfo('America/Denver'))
+    if now.hour >= 17 and dates.index(today) + 1 < len(dates):
+        return dates[dates.index(today) + 1], 'today is over: tomorrow'
     return today, 'today'
 
 
@@ -764,11 +770,11 @@ def walk_hold_mark():
         card = None
         for _ in range(8):
             s = C.capture(1)
-            card = next((c for c in s.clickables for x in shoots if c['label'].endswith(x['name']) and 300 < c['xy'][1] < screen_h() - 300), None)
+            card = next((c for c in s.clickables for x in shoots if x['name'] in c['label'] and 300 < c['xy'][1] < screen_h() - 300), None)
             if card: break
             C.swipe_up()
         if card is None: continue
-        stop = next(x for x in shoots if card['label'].endswith(x['name']))
+        stop = next(x for x in shoots if x['name'] in card['label'])
         x, y = card['xy']
         C.adb('shell', 'input', 'swipe', str(x), str(y), str(x), str(y), '900'); time.sleep(1.5)
         b = C.capture(1); C.screenshot('walk-hold-bubble')
