@@ -60,7 +60,7 @@ Philm+Frame trip planner: Expo/React Native app (`src/`), static web viewers (`f
 ## Database conventions
 
 - pg_cron runs in GMT/UTC. Faroe time is UTC+1 in summer, UTC+0 from late Oct to late Mar.
-- `cron.job` calls edge functions with `net.http_post`; pg_net times out at 5 s but the function keeps running. Don't rely on the HTTP response.
+- `cron.job` calls edge functions with `net.http_post`; pg_net times out at 5 s (default). Functions that answer first and work on (webcam-archive, solver-plan, ensemble pull) keep running; a function that does its work before answering is cut off with the connection: weather-pull wrote only a day's first 3-4 stops for weeks (29 Nov 2026), so every weather-pull call has `timeout_milliseconds := 120000` (`20261129200000`). Give any new call to such a function a long timeout. Don't rely on the HTTP response.
 - New tables get RLS enabled automatically (`ensure_rls` event trigger). With no policy the app/web viewers read zero rows — add a SELECT policy if the client needs it.
 - `prune_weather_forecasts()` (weekly) strips `raw` blobs older than 21 days. `weather_forecasts` is a display table, not an archive.
 - **Disk IO budget (Supabase emailed 21 Oct 2026):** the compute has a daily IO burst budget, and temp files count (work_mem is 3.5 MB on Micro, so big sorts/aggregates spill). Big one-off computes (DEM loads, terrain recomputes, shot setup for a new trip) each write GBs of temp: spread them over days. Never call a function per row when it can read `weather_forecasts.raw` (the solver-plan cron did, via `solver_trip_tz`, and timed out on 20 Oct); look up per-trip values once.
