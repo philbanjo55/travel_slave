@@ -12,6 +12,7 @@ import { usePhotoUpload } from '../hooks/usePhotoUpload';
 import { useTripStore } from '../store/tripStore';
 import StopTCard from '../components/planner/StopTCard';
 import StopWeatherCard from '../components/StopWeatherCard';
+import StopWeatherCompact from '../components/StopWeatherCompact';
 import MissingScreen from '../components/MissingScreen';
 import FullScreenPhotoViewer from '../components/FullScreenPhotoViewer';
 import SpotFoundChip from '../components/SpotFoundChip';
@@ -224,10 +225,10 @@ export default function StopDetailScreen() {
       <ScrollView showsVerticalScrollIndicator={false} directionalLockEnabled disableScrollViewPanResponder
         onScroll={pingNearView} scrollEventThrottle={100}
         contentContainerStyle={{ paddingBottom: insets.bottom + 16 }}>
-        {hero ? <StopCameraHero cams={cams} weather={stop.weather ?? null} timeLabel={stop.time_label} onClosed={reloadCams} dayDate={day?.date} compact={OPTION3_UI} /> : null}
-        {/* Option 3: the weather's detail opens from under the picture (no separate weather row further down). */}
-        {OPTION3_UI && hero ? <HeroWeatherMore stopId={stop.id} shotType={stop.shot_type} dayDate={day?.date} weather={stop.weather ?? null} /> : null}
-        {PLANNER_ON && !hero ? (
+        {hero ? <StopCameraHero cams={cams} weather={OPTION3_UI ? null : stop.weather ?? null} timeLabel={stop.time_label} onClosed={reloadCams} dayDate={day?.date} compact={OPTION3_UI} /> : null}
+        {/* Option 3 (Phil, 29 Nov 2026): the weather is a small card that is always there, More opens the full one. */}
+        {OPTION3_UI ? <StopWeatherCompact stopId={stop.id} shotType={stop.shot_type} dayDate={day?.date} weather={stop.weather ?? null} timeLabel={stop.time_label} /> : null}
+        {PLANNER_ON && !OPTION3_UI && !hero ? (
           <StopWeatherCard stopId={stop.id} shotType={stop.shot_type} dayDate={day?.date} weather={stop.weather ?? null} />
         ) : null}
 
@@ -539,21 +540,6 @@ const darkMapStyle = [
   { featureType: 'water', elementType: 'geometry', stylers: [{ color: '#0a1628' }] },
   { featureType: 'poi', stylers: [{ visibility: 'off' }] },
 ];
-
-// Option 3 (Phil, 28 Nov 2026): the weather sits on the camera picture; its full card (hours, models, wind) opens from
-// one line right under it instead of a separate weather row further down the page.
-function HeroWeatherMore({ stopId, shotType, dayDate, weather }: { stopId: string; shotType?: string | null; dayDate?: string | null; weather: any }) {
-  const [open, setOpen] = useState(false);
-  return (
-    <View>
-      <TouchableOpacity onPress={() => setOpen(o => !o)} style={styles.wxMore} accessibilityRole="button"
-        accessibilityLabel={open ? 'Hide the weather details' : 'Show the weather details'}>
-        <Text style={styles.wxMoreText}>{open ? 'Hide weather details' : 'Weather details: hours, wind, models'} {open ? '▾' : '›'}</Text>
-      </TouchableOpacity>
-      {open ? <StopWeatherCard stopId={stopId} shotType={shotType as any} dayDate={dayDate as any} weather={weather} hideHeadline /> : null}
-    </View>
-  );
-}
 
 const styles = StyleSheet.create({
   wxMore: { paddingHorizontal: spacing.xl, paddingVertical: spacing.sm },
