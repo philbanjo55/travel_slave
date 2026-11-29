@@ -2965,14 +2965,8 @@ def option3_checks():
     V.check('o3-planned-line', any(t.startswith('T planned') or t.startswith('Not planned') for t in s.all_texts), ' | '.join(t for t in s.all_texts if 'planned' in t)[:120])
     tiles = [c for c in s.clickables if re.match(r'Day \d+, ', c['label'])]
     V.check('o3-week-tiles', len(tiles) >= 3, f'{len(tiles)} day tiles: ' + ' ; '.join(c['label'][:50] for c in tiles[:4]))
-    # today's tile (Snake River Overlook is on Teton Live's Saturday; Jenny Lake's 3D is a known emulator freeze)
-    d = datetime.datetime.now(ZoneInfo('America/Denver'))
-    tile = f"{d.strftime('%a')} {d.day}".upper()
-    hit = False
-    for _ in range(5):
-        if V.tap_text(s, tile, exact=True):
-            hit = True; break
-        C.adb('shell', 'input', 'swipe', '900', '560', '300', '560', '300'); s = C.capture(0.8)
+    # today's tile, or tomorrow's once today is done (Snake River Overlook is on Teton Live's Saturday; Jenny Lake's 3D is a known emulator freeze)
+    hit = _o3_today_tile(); s = C.capture(1)
     V.check('o3-tomorrow-tile', hit, tile)
     s = C.capture(4)
     C.screenshot('o3-trip-day')
@@ -3141,9 +3135,14 @@ def _o3_open_shoot_stop():
 
 
 def _o3_today_tile():
+    # Today, unless today's stops are all over (29 Nov 2026: the app then treats today as done, with no Tell T / Use
+    # T's plan / chances, like a past day): then tomorrow, so the evening runs still test a live day.
     d = datetime.datetime.now(ZoneInfo('America/Denver'))
-    tile = f"{d.strftime('%a')} {d.day}".upper()
     s = C.capture(1)
+    if any(c['label'].startswith('Day ') and ', today' in c['label'] and 'done' in c['label'] for c in s.clickables):
+        d = d + datetime.timedelta(days=1)
+        print('INFO o3: today is done, using tomorrow', flush=True)
+    tile = f"{d.strftime('%a')} {d.day}".upper()
     for _ in range(5):
         if V.tap_text(s, tile, exact=True): return True
         C.adb('shell', 'input', 'swipe', '900', '560', '300', '560', '300'); s = C.capture(0.8)

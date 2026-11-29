@@ -756,7 +756,10 @@ def walk_hold_mark():
         scroll_top()
         dd = datetime.date.fromisoformat(d['date'])
         tile = f"Day {d['day_number']}, {dd.strftime('%a %b')} {dd.day}"
-        if safe_tap(tile, 'hold-tile') is None: continue
+        tb = button(C.capture(1), tile)
+        if tb is None:
+            print(f'INFO hold: no tile {tile}', flush=True); continue
+        C.tap(tb['xy'])
         time.sleep(3)
         card = None
         for _ in range(8):
