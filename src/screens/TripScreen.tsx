@@ -238,6 +238,12 @@ export default function TripScreen() {
   const { count: placeCount } = useTripPlaces(OPTION3_UI ? tripId : null, currentTripData);
   const tiles = useMemo(() => weekTiles(planner?.week ?? null, currentTripData?.days ?? [], id => planner?.tiers.get(id) ?? null, todayDate, planTz),
     [planner?.week, planner?.tiers, currentTripData, todayDate, planTz]);
+  // Every day from today on already matches T's plan (Phil, 28 Nov 2026: "If I used the latest of Ts plan, don't let me
+  // click 'use ts plan' if it's just the same thing again"): no stop in or out, no time moved, on any day ahead.
+  const weekSame = useMemo(() => {
+    const ahead = [...tiles.values()].filter(t => !t.past && t.planned);
+    return ahead.length > 0 && ahead.every(t => !t.changes && !t.moves);
+  }, [tiles]);
   // The last trip day T planned on a real forecast (the rest are typical light): "forecast to Mon".
   const forecastTo = useMemo(() => {
     const ds = (planner?.week?.days ?? []).filter(d => d.date >= todayDate && d.run && !isLightOnly(d.run)).map(d => d.date).sort();
@@ -591,7 +597,7 @@ export default function TripScreen() {
           <View style={styles.listHead}>
             {day?.date ? (
               <DayBar tripId={tripId} date={day.date} planner={planner} score={score} past={pastDay} places={places3}
-                details={score?.reasons ?? []} days={days} onUse={() => { setPop(null); setGhost(true); }}
+                details={score?.reasons ?? []} days={days} weekSame={weekSame} onUse={() => { setPop(null); setGhost(true); }}
                 weather={<DayWeatherOverview rows={Object.values(dayWeather)} dayDate={day?.date} />} />
             ) : null}
           </View>

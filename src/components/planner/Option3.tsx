@@ -166,9 +166,9 @@ const hm = (m: number) => `${Math.floor(m / 60)} h ${String(Math.round(m % 60)).
 // The day card, planner look round 2 (Phil, 28 Nov 2026): T's number big with two thin bars against yours, the driving
 // against yours, T's changes as short chips (a tap says why), the plan check as one amber row only when it found
 // something, and Tell T | Use T's plan. Details holds the rest (every reason, the week, an OK plan check, day weather).
-export function DayBar({ tripId, date, planner, score, past, places, onUse, details, weather, days }: {
+export function DayBar({ tripId, date, planner, score, past, places, onUse, details, weather, days, weekSame }: {
   tripId: string; date: string; planner: DayPlanner | null; score: DayScore | null; past: boolean; places: string[];
-  onUse: () => void; details: string[]; weather?: React.ReactNode; days?: any[];
+  onUse: () => void; details: string[]; weather?: React.ReactNode; days?: any[]; weekSame?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const [tell, setTell] = useState<string | null>(null);
@@ -278,7 +278,12 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
       {flagged && checkOpen ? <PlanCheckRow tripId={tripId} date={date} tz={tz} onTellT={setTell} /> : null}
       {past ? <Text style={styles.barSub}>This day is over: nothing to change.</Text> : (
         <TellTRow tripId={tripId} date={date} dayLabel={dayWords} places={places} open={tell} onOpened={() => setTell(null)}
-          side={real.length || score.reasons.length ? (
+          side={weekSame ? (
+            <View style={[styles.useBtn, styles.useSame]} accessibilityRole="button" accessibilityState={{ disabled: true }}
+              accessibilityLabel="Already on T's plan: every day ahead matches it">
+              <Text style={[styles.useText, styles.useSameText]}>On T's plan ✓</Text>
+            </View>
+          ) : real.length || score.reasons.length ? (
             <TouchableOpacity onPress={onUse} style={styles.useBtn} activeOpacity={0.85} accessibilityRole="button" accessibilityLabel="Use T's plan: Show T's changes on the timeline">
               <Text style={styles.useText}>Use T's plan</Text>
             </TouchableOpacity>
@@ -392,6 +397,8 @@ const styles = StyleSheet.create({
   link: { fontSize: 12, fontWeight: '700', color: colors.signalOk },
   warn: { fontSize: 12, color: colors.textPrimary, borderLeftWidth: 2, borderLeftColor: colors.textPrimary, paddingLeft: 8 },
   useBtn: { flex: 1.4, minHeight: 44, alignItems: 'center', justifyContent: 'center', borderRadius: radius.sm, backgroundColor: colors.textPrimary },
+  useSame: { backgroundColor: 'transparent', borderWidth: 1, borderColor: colors.border },
+  useSameText: { color: colors.textSecondary },
   useText: { fontSize: 14, fontWeight: '700', color: colors.textInverse },
   details: { gap: 4, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border, paddingTop: 8 },
   detailLine: { fontSize: 12, color: colors.textSecondary, lineHeight: 17 },
