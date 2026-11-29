@@ -779,7 +779,9 @@ def walk_hold_mark():
         print(f"INFO hold: pressing {card['label'][:60]!r} at {card['xy']}", flush=True)
         C.adb('shell', 'input', 'swipe', str(x), str(y), str(x), str(y), '1500'); time.sleep(2)
         b = C.capture(1); C.screenshot('walk-hold-bubble')
-        opts = [c['label'] for c in b.clickables if c['label'].split(',')[0] in ('Nailed it', 'Got it, go back for better', 'Missed it')]
+        # A button's label carries its glyph and text after ' | ' ("Nailed it | 🎯 | Nailed"); the current one ends ", now".
+        lab = lambda c: c['label'].split(' | ')[0].removesuffix(', now')
+        opts = [c['label'] for c in b.clickables if lab(c) in ('Nailed it', 'Got it, go back for better', 'Missed it')]
         if not opts:
             print('INFO hold screen: ' + ' | '.join(b.all_texts)[:900] + ' / clickables: ' + ' | '.join(c['label'][:40] for c in b.clickables)[:600], flush=True)
         V.check('walk-hold-bubble', len(opts) == 3, f"{stop['name']}: {opts}")
@@ -790,11 +792,14 @@ def walk_hold_mark():
         V.check('walk-hold-toast', V.has(t, 'Nailed it.') and button(t, 'Undo') is not None, ' | '.join(t.all_texts)[:300])
         srv = rest(f"solver_stop_settings?stop_id=eq.{stop['id']}&select=shot_status") or [{}]
         V.check('walk-hold-saved', srv[0].get('shot_status') == 'nailed', f"server: {srv}")
-        time.sleep(4)
-        V.check('walk-hold-pill', V.has(C.capture(1), 'NAILED'), 'card shows NAILED')
-        u = button(C.capture(1), 'Undo')
+        # The note at the bottom lasts 12 s: read the card and tap Undo from one capture, at once.
+        p = C.capture(1)
+        V.check('walk-hold-pill', V.has(p, 'NAILED') or V.has(t, 'NAILED'), 'card shows NAILED')
+        u = button(p, 'Undo') or button(t, 'Undo')
         if u is not None:
             C.tap(u['xy']); time.sleep(4)
+        else:
+            print('INFO hold: Undo gone before the tap: ' + ' | '.join(p.all_texts)[:300], flush=True)
         srv = rest(f"solver_stop_settings?stop_id=eq.{stop['id']}&select=shot_status") or [{}]
         V.check('walk-hold-undo', srv[0].get('shot_status') is None, f"server after Undo: {srv}")
         return
