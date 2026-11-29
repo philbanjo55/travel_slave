@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { format, parseISO } from 'date-fns';
 import { colors, spacing, radius } from '../../theme';
-import { ClaudeSpend, DayChange, PlanRun, clock12, dayChanges, fetchClaudeSpend, spendLine } from '../../services/planner';
+import { ClaudeSpend, DayChange, PlanRun, clock12, clockAt, dayChanges, fetchClaudeSpend, spendLine } from '../../services/planner';
 import { VERDICT_COLOR, VERDICT_TEXT, dayTen, isLightOnly, planKindText, shotsText, tenText, tenVerdict } from '../../services/plannerWords';
 import { TWeek, placements, samePlace } from '../../services/plannerWeekPure';
 import { failReplanNow, useReplanNow } from '../../services/replanNowStore';
@@ -66,8 +66,10 @@ export function ReplanFromNowBar({ tripId, tripTitle, run, tz, forecastTo, nowLa
           // Two stages with words on screen (Phil, 28 Nov 2026: the bar was an empty grey line: its label is for
           // screen readers only and nothing filled it while the forecast downloaded).
           const fc = planning.kind === 'running' && !!planning.forecast;
-          const txt = fc ? 'Getting the newest forecast' : 'T is planning the later days';
-          return <ProgressBar label={txt} text={txt} compact steps={['Forecast', 'Days']} step={fc || !total ? (fc ? 0 : 1) : 1}
+          const txt = fc ? 'Getting the newest forecast' : 'Planning the later days';
+          // How new the forecast is (Phil, 28 Nov 2026): a second tap within 20 min reuses the last pull, so say when.
+          const fa = !fc && planning.kind === 'running' && planning.forecastAt ? `forecast from ${clockAt(new Date(planning.forecastAt))}` : null;
+          return <ProgressBar label={fa ? `${txt}, ${fa}` : txt} text={txt} detail={fa} compact steps={['Forecast', 'Days']} step={fc || !total ? (fc ? 0 : 1) : 1}
             within={fc || !total ? null : Math.max(0.04, done / total)} count={fc ? 'step 1 of 2' : total ? `${done} of ${total} days` : 'step 2 of 2'} />;
         })()
         : null}
