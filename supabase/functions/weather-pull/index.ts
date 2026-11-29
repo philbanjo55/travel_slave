@@ -91,7 +91,8 @@ async function getJson(url: string, headers?: Record<string,string>): Promise<{ 
       if (r.status === 429 && attempt < 2 && retryWaitLeft >= wait) {
         await r.body?.cancel(); retryWaitLeft -= wait; await new Promise(res => setTimeout(res, wait)); continue;
       }
-      if (!r.ok) return { j: null, err: `${r.status}` };
+      // A 429 says which quota (minutely / hourly / daily): keep its reason.
+      if (!r.ok) return { j: null, err: r.status === 429 ? `429 ${(await r.text().catch(() => '')).slice(0, 120)}` : `${r.status}` };
       return { j: await r.json(), err: null };
     } catch (e) { return { j: null, err: String(e) }; }
   }
