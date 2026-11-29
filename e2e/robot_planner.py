@@ -663,6 +663,7 @@ def tiles_vs_server(tag):
 
 def planned_label(tag):
     line = None
+    scroll_top()  # the Re-plan bar is at the top; the checks before this one leave the page scrolled down
     for _ in range(10):  # the bar says "Re-planning…" for a few seconds after a plan lands
         s = C.capture(1)
         line = next((t for t in s.all_texts if t.startswith('T planned ')), None)
@@ -754,6 +755,22 @@ def _robot_walk():
         C.screenshot('walk-3-after')
         tiles = [c['label'] for c in C.capture(1).clickables if re.match(r'^Day \d+,', c['label'])]
         changed = [t for t in tiles if re.search(r'\d+ change|new times', t)]
+        # 29 Nov 2026: Thursday still read "2 changes" right after Accept. Wait 30 s in case the page had not reloaded,
+        # then open that day and record what the day bar lists, so the next run says which stops it counts.
+        for _ in range(6):
+            if not changed: break
+            time.sleep(5)
+            tiles = [c['label'] for c in C.capture(1).clickables if re.match(r'^Day \d+,', c['label'])]
+            changed = [t for t in tiles if re.search(r'\d+ change|new times', t)]
+        if changed:
+            day = re.match(r'^(Day \d+),', changed[0]).group(1)
+            t0 = next((c for c in C.capture(1).clickables if c['label'].startswith(day + ',')), None)
+            if t0:
+                C.tap(t0['xy']); time.sleep(3)
+                lines = [t for _, _, t in all_screen(6) if re.search(r'change|→|from Day|moved|skips|add ', t, re.I)]
+                print(f'INFO walk-3 {day} after Accept still lists: {lines[:12]}', flush=True)
+                changed = [f'{changed[0]} :: ' + ' | '.join(lines[:8])]
+                scroll_top()
         V.check('walk-3-on-t-plan', s is not None if not changed else None,
                 "button says 'On T's plan'" if s is not None else f'tiles still show changes: {changed[:4]}')
     else:
