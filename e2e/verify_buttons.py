@@ -3047,6 +3047,22 @@ def option3_checks():
         V.check('o3-t-time', True if tl else None, (' | '.join(tl)[:120]) or "no T line (T's time is your time)")
         V.check('o3-no-tabs', not (seen_has(seen_s, 'Today') and seen_has(seen_s, 'Trip') and seen_has(seen_s, 'Settings') and seen_has(seen_s, 'T · THIS STOP')), 'old tabs gone')
         V.check('o3-camera-band', any(re.search(r'\d+ cameras? · ', t) for t in seen_s) or not seen_has(seen_s, 'Tap for the full picture'), ' | '.join(t for t in seen_s if 'camera' in t)[:120])
+        # Small weather card, always there (Phil, 29 Nov 2026): stars, numbers, updated time; More opens the full card.
+        wst = C.capture(1)
+        wx = next((c for c in wst.clickables if c['label'].startswith('Weather') and 'Show more' in c['label']), None)
+        V.check('o3-wx-card', wx is not None, wx['label'][:120] if wx else 'no small weather card')
+        if wx is not None:
+            V.check('o3-wx-stars', re.search(r'(Poor|Fair|Good|Excellent)', wx['label']) is not None or None, wx['label'][:120])
+            V.check('o3-wx-updated', any('updated ' in t for t in wst.all_texts), ' | '.join(t for t in wst.all_texts if 'updated' in t)[:120])
+            C.tap(wx['xy']); time.sleep(2)
+            wo = C.capture(1)
+            V.check('o3-wx-more', any(t in ('VERIFIED', 'UNVERIFIED', 'WEATHER') or 'SOURCES' in t or t.startswith('LIVE ·') or t.startswith('PREVIEW ·') for t in wo.all_texts),
+                    ' | '.join(t for t in wo.all_texts if 'SOURCES' in t or 'VERIFIED' in t or 'LIVE' in t)[:120])
+            C.screenshot('o3-wx-open')
+            less = next((c for c in wo.clickables if c['label'].startswith('Weather') and 'Show less' in c['label']), None)
+            if less is not None:
+                C.tap(less['xy']); time.sleep(1.5)
+            V.check('o3-wx-less', less is not None and not any('SOURCES' in t for t in C.capture(1).all_texts), 'folds back')
         st = C.capture(1)
         cards = [t for t in st.all_texts if t.endswith('. Open that day')]
         V.check('o3-day-cards', len(cards) >= 2, ' ; '.join(cards)[:160] or 'no day cards')
