@@ -63,6 +63,46 @@ export function templateSlots(template: string, tz: string | null | undefined, n
   return out;
 }
 
+// How old a live picture is, as an age, not a clock time (Phil, 29 Nov 2026: "I wanna know how long ago it was, not
+// what time it was"; "if there's no clock on the camera just say that and how old the last pull is ... '5 min old'").
+export function useNow(everyMs = 15_000): number {
+  const [now, setNow] = useState(Date.now());
+  useEffect(() => { const id = setInterval(() => setNow(Date.now()), everyMs); return () => clearInterval(id); }, [everyMs]);
+  return now;
+}
+export function oldText(min: number): string {
+  if (min < 1) return 'just taken';
+  if (min < 60) return `${Math.round(min)} min old`;
+  const h = Math.floor(min / 60), r = Math.round(min % 60);
+  return `${h} h${r ? ` ${r} min` : ''} old`;
+}
+function pulledText(min: number): string {
+  if (min < 1) return 'pulled just now';
+  if (min < 60) return `pulled ${Math.round(min)} min ago`;
+  return `pulled ${Math.round(min / 60)} h ago`;
+}
+// Minutes since a camera-local "13:30" (from a file name or the camera's clock), today in its zone.
+export function localAgeMin(hm: string, tz: string | null | undefined, now = Date.now()): number | null {
+  const m = hm.match(/^(\d{1,2}):(\d{2})/);
+  if (!m) return null;
+  try {
+    const p: Record<string, string> = {};
+    for (const x of new Intl.DateTimeFormat('en-US', { timeZone: tz ?? undefined, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(now))) p[x.type] = x.value;
+    let d = Number(p.hour) * 60 + Number(p.minute) - (Number(m[1]) * 60 + Number(m[2]));
+    if (d < -5) d += 1440; // yesterday's picture
+    return Math.max(0, d);
+  } catch { return null; }
+}
+// short: for a chip on the picture; long: a line under it. sourceIso = the server's Last-Modified, when the camera has
+// no clock but its server says when the file changed.
+export function liveAge(live: { at: Date; picture: string | null }, tz: string | null | undefined, now: number, sourceIso?: string | null) {
+  const min = live.picture ? localAgeMin(live.picture, tz, now)
+    : sourceIso && Number.isFinite(Date.parse(sourceIso)) ? Math.max(0, (now - Date.parse(sourceIso)) / 60000) : null;
+  if (min != null) return { short: oldText(min), long: `Picture ${oldText(min)}`, min };
+  const pulled = pulledText(Math.max(0, (now - live.at.getTime()) / 60000));
+  return { short: `no clock · ${pulled}`, long: `No clock on this camera · ${pulled}`, min: null };
+}
+
 // Live view: the camera's picture now, reloaded every 30 s while open. The new
 // picture is downloaded first and swapped in, so it doesn't blink. Templated
 // archives (TetonCam) ask the server for their newest file each time.
@@ -125,11 +165,12 @@ export function useLive(camera: CameraFrame['camera'] | undefined, on: boolean, 
 export function FrameModal({ item, onClose }: { item: CameraFrame | null; onClose: () => void }) {
   const [live, setLive] = useState(false);
   const liveView = useLive(item?.camera, live);
+  const now = useNow();
   if (!item) return null;
   const { camera, frame } = item;
   const uri = live ? liveView?.uri : frame?.url ?? undefined;
-  const liveMeta = !liveView ? 'loading live' : liveView.failed ? `camera not answering · last ${clockAt(liveView.at, camera.tz, true)}`
-    : `live · updated ${clockAt(liveView.at, camera.tz, true)}`;
+  const liveMeta = !liveView ? 'loading live' : liveView.failed ? `camera not answering · last pulled ${ago(liveView.at.toISOString())}`
+    : `live · ${liveAge(liveView, camera.tz, now).long.toLowerCase()}`;
   return (
     <Modal visible transparent animationType="fade" onRequestClose={onClose}>
       <View style={styles.modalBg}>
@@ -148,7 +189,7 @@ export function FrameModal({ item, onClose }: { item: CameraFrame | null; onClos
           </View>
           {uri ? <Image source={{ uri }} style={styles.bigImage} resizeMode="contain" /> : <View style={styles.bigImage} />}
           <View style={styles.modalRow}>
-            <Text style={styles.summary}>{live ? (liveView?.picture ? `Picture from ${liveView.picture} camera time · every 30 s` : 'Live view, refreshes every 30 s')
+            <Text style={styles.summary}>{live ? (liveView && !liveView.failed ? `${liveAge(liveView, camera.tz, now).long} · refreshes every 30 s` : 'Live view, refreshes every 30 s')
               : frameSummary(frame)}</Text>
             <TouchableOpacity onPress={() => setLive(v => !v)} style={styles.liveBtn}>
               <Ionicons name={live ? 'time-outline' : 'radio-outline'} size={14} color={colors.accent} />

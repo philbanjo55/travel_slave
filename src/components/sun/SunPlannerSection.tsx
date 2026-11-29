@@ -459,7 +459,7 @@ function Planner({ stop, tripId, stopId, timeLabel, onEdit, plan, stopName, stop
             ) : null}
             <View style={styles.timeRow}>
               <Text style={styles.timeText}>{fmtMinute(fMinute)}</Text>
-              <IdealLightButton tripId={tripId} stopId={fStopId} pair={fPair} day0={fDay0} minute={fMinute} onJump={setFMinute} />
+              {fStopId ? <IdealLightButton tripId={tripId} stopId={fStopId} pair={fPair} day0={fDay0} minute={fMinute} onJump={setFMinute} /> : null}
               <Text style={styles.fullShot} numberOfLines={1}>{away ? `${MONTHS[Number(fStop.date.slice(5, 7)) - 1]} ${Number(fStop.date.slice(8, 10))}` : shotName(pair)}</Text>
               <TouchableOpacity onPress={() => setWalk('full')} style={styles.fullWalk} accessibilityRole="button" accessibilityLabel="Walk to this shot" hitSlop={4}>
                 <Ionicons name="walk-outline" size={20} color="#ffffff" />

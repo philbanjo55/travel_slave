@@ -16,7 +16,7 @@ export type PlanningView =
   | { kind: 'running'; status: PlanningStatus | null; forecast?: boolean; forecastAt?: string | null }
   | { kind: 'ready'; status: PlanningStatus };
 
-type Entry = { status: PlanningStatus | null; kicked: number; acked: string | null | undefined; ackLoaded: boolean; fetching?: boolean; forecastAt?: string | null; pulling?: boolean };
+type Entry = { status: PlanningStatus | null; kicked: number; tapped?: number; acked: string | null | undefined; ackLoaded: boolean; fetching?: boolean; forecastAt?: string | null; pulling?: boolean };
 const entries = new Map<string, Entry>();
 const listeners = new Map<string, Set<() => void>>();
 const timers = new Map<string, ReturnType<typeof setTimeout>>();
@@ -31,17 +31,27 @@ const entry = (tripId: string): Entry => {
 const emit = (tripId: string) => listeners.get(tripId)?.forEach(f => f());
 const active = (s: PlanningStatus | null) => !!s && (s.status === 'queued' || s.status === 'running');
 
+// Only Phil's own Re-plans show as planning (Phil, 29 Nov 2026: '"Re-planning..." only shows when you tap. Yes'): T's own
+// refreshes (5x a day) and the nightly week plan run quietly; the screens still read the new plans when they land.
+const TAP_WINDOW_MS = 12 * 60_000;
+const tappedRecently = (e: Entry) => !!e.tapped && Date.now() - e.tapped < TAP_WINDOW_MS;
+const mine = (e: Entry, s: PlanningStatus | null) => {
+  if (!s || !e.tapped) return false;
+  const made = s.made ? Date.parse(s.made) : NaN;
+  return Number.isFinite(made) && made >= e.tapped - 60_000 && made <= e.tapped + TAP_WINDOW_MS;   // the tap is stamped when the call returns
+};
+
 export function viewOf(tripId: string): PlanningView {
   const e = entry(tripId);
   const s = e.status;
   // A Re-plan first downloads the newest forecast (about a minute, 28 Nov 2026): no week draft exists yet, so the
   // server's refresh row is what says T is busy.
-  if (e.fetching && !active(s)) return { kind: 'running', status: null, forecast: true };
+  if (e.fetching && !active(s) && tappedRecently(e)) return { kind: 'running', status: null, forecast: true };
   const fa = e.forecastAt ?? null;
   // Just tapped: show the strip before the server has the new run.
   if (Date.now() - e.kicked < 30_000 && !active(s) && !(s && s.made && Date.parse(s.made) >= e.kicked - 5_000)) return { kind: 'running', status: s, forecastAt: fa };
-  if (active(s)) return { kind: 'running', status: s, forecastAt: fa };
-  if (s && s.status === 'done' && s.made && e.ackLoaded && s.made !== e.acked
+  if (active(s) && mine(e, s)) return { kind: 'running', status: s, forecastAt: fa };
+  if (s && s.status === 'done' && s.made && mine(e, s) && e.ackLoaded && s.made !== e.acked
       && Date.now() - Date.parse(s.updated_at ?? s.made) < READY_FOR_MS) return { kind: 'ready', status: s };
   return { kind: 'idle' };
 }
@@ -93,6 +103,7 @@ export async function ack(tripId: string, made?: string | null) {
 export function kickPlanning(tripId: string, holdMs = 0) {
   const e = entry(tripId);
   e.kicked = Date.now() + holdMs;
+  e.tapped = Date.now();
   emit(tripId);
   refresh(tripId);
 }
@@ -101,6 +112,7 @@ export function kickPlanning(tripId: string, holdMs = 0) {
 export async function startReplan(tripId: string): Promise<string> {
   const e = entry(tripId);
   e.kicked = Date.now();
+  e.tapped = Date.now();
   emit(tripId);
   try {
     const since = await replanT(tripId);
