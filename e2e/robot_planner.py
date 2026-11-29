@@ -659,11 +659,17 @@ def planned_label(tag):
     run = newest_t_run()
     s = C.capture(1)
     line = next((t for t in s.all_texts if t.startswith('T planned ')), None)
-    want = clock(run['created_at']) if run else None
-    ok = line is not None and want is not None and want in line
-    if not ok and line and run:   # a minute either way (the plan is stamped as it ends)
+    # Since 29 Nov 2026 the bar says how long ago ("T planned 3 min ago · weather 5 min old"), not a clock time.
+    want = None
+    ok = False
+    if run and line:
         t = datetime.datetime.fromisoformat(run['created_at'].replace('Z', '+00:00'))
-        ok = any(clock((t + datetime.timedelta(minutes=k)).isoformat()) in line for k in (-1, 1))
+        mins = (datetime.datetime.now(datetime.timezone.utc) - t).total_seconds() / 60
+        want = f'{mins:.1f} min ago'
+        m = re.match(r'T planned (just now|(\d+) min ago|(\d+) h ago)', line)
+        if m:
+            got = 0 if m.group(1) == 'just now' else int(m.group(2)) if m.group(2) else int(m.group(3)) * 60
+            ok = abs(got - mins) <= (2 if m.group(3) is None else 45)
     V.check(f'walk-{tag}-planned-newest', ok, f'bar: {line!r}, newest T plan: {want}')
 
 
