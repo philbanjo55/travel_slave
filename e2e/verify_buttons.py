@@ -2981,7 +2981,7 @@ def option3_checks():
     V.check('o3-tell', seen_has(seen, 'Tell T'), 'Tell T on the day card')
     V.check('o3-use', True if seen_has(seen, "Use T's plan") else None, "Use T's plan (only when T changes the day)")
     V.check('o3-chance-numbers', any(re.match(r'^\d+%$', t.strip()) for t in seen) and seen_has(seen, 'CHANCE'), 'a chance number on a stop card')
-    wk = [t for t in seen if "Not in T's week" in t]
+    wk = [t for t in seen if "Not in T's week" in t or 'Left out for bigger shots' in t]
     V.check('o3-week-audit-line', True if wk else None, (wk[0][:120] if wk else 'no place missing from T\'s week'))
     V.check('o3-tile-words', not any(re.search(r', (\d+) changes', c['label']) and int(re.search(r', (\d+) changes', c['label']).group(1)) > 9 for c in tiles), ' ; '.join(c['label'][-28:] for c in tiles[:6]))
     V.check('o3-no-old-card', not seen_has(seen, "YOUR DAY VS T'S DAY") and not seen_has(seen, 'T · THIS DAY'), 'the old card is gone')

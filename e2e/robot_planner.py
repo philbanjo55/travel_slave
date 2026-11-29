@@ -726,7 +726,7 @@ def _robot_walk():
     nailed_again = [p for p in c.get('problems', []) if p.get('check') == 'nailed_again']
     V.check('walk-2-nailed-gone', not nailed_again, ' | '.join(p['what'] for p in nailed_again)[:400] or f'{target[1]} is in no later plan')
     txt = ' '.join(t for _, _, t in all_screen(10))
-    warn = re.search(r"Not in T's week: ([^›]*)", txt)
+    warn = re.search(r"(?:Not in T's week|Left out for bigger shots): ([^›]*)", txt)
     V.check('walk-2-no-warning-for-nailed', not (warn and target[1].split(' ')[0] in warn.group(1)), warn.group(0)[:200] if warn else 'no warning')
     planned_label('2'); tiles_vs_server('2')
     # 3. Use T's plan, then the button must say it is already on T's plan

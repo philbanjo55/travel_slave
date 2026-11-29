@@ -37,3 +37,11 @@ export function missingWords(m: WeekMissing[], max = 2): string {
   const names = m.map(x => x.place.replace(/^[^\p{L}\p{N}]+/u, ''));
   return names.slice(0, max).join(', ') + (names.length > max ? ` +${names.length - max}` : '');
 }
+
+// GOD and S left out is a real problem (a warning); A, B, C left out of a full week is the tier rule working
+// (Phil, 29 Nov 2026: lowest tier dropped first), shown as a plain line.
+export const isBig = (x: WeekMissing) => x.tier === 'GOD' || x.tier === 'S';
+export function tierWords(m: WeekMissing[], max = 99): string {
+  const names = m.map(x => `${x.place.replace(/^[^\p{L}\p{N}]+/u, '')}${x.tier ? ` (${x.tier})` : ''}`);
+  return names.slice(0, max).join(', ') + (names.length > max ? ` +${names.length - max}` : '');
+}
