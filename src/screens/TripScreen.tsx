@@ -524,13 +524,15 @@ export default function TripScreen() {
           <TouchableOpacity onPress={() => navigation.navigate('Planner', { tripId })} style={styles.plannerBtn}
             accessibilityLabel="Open the Planner">
             <Ionicons name="sparkles-outline" size={18} color={colors.textPrimary} />
-            {briefNew ? <View style={styles.plannerDot} /> : null}
+            {/* No new-plan dot (Phil, 29 Nov 2026: "Why is this showing me a notification"): T re-plans on its own 5x a day. */}
+            {briefNew && !OPTION3_UI ? <View style={styles.plannerDot} /> : null}
           </TouchableOpacity>
         )}
         {OPTION3_UI && (
           <TouchableOpacity onPress={() => setMenu(true)} style={styles.plannerBtn} accessibilityLabel="Trip menu">
             <Ionicons name="ellipsis-horizontal" size={18} color={colors.textPrimary} />
-            {briefNew ? <View style={styles.plannerDot} /> : null}
+            {/* No new-plan dot (Phil, 29 Nov 2026: "Why is this showing me a notification"): T re-plans on its own 5x a day. */}
+            {briefNew && !OPTION3_UI ? <View style={styles.plannerDot} /> : null}
           </TouchableOpacity>
         )}
       </View>
