@@ -1894,8 +1894,10 @@ Deno.serve(async (req) => {
       const publish = async (step: 'night' | 'morning' | 'early' | 'now' | 'week', p: DayPlan, s: State, extra: any = {}, atMsPub?: number) => {
         // v91 (Phil, 8 Nov 2026: "add the version label"): every published plan carries the planner
         // version it ran as = the winner in planner_versions (what the live planner runs); the app shows it.
-        const { data: pvw } = await db.from('planner_versions').select('letter').eq('status', 'winner').maybeSingle();
-        const version: string | null = pvw?.letter ?? null;
+        // 29 Nov 2026 (Phil: "For each trip or live trip we need to know what version of T is running"): a trip set to
+        // another model by planner_t_model carries its letter in run config version; else the winner.
+        const { data: pvw } = cfg.version ? { data: null } : await db.from('planner_versions').select('letter').eq('status', 'winner').maybeSingle();
+        const version: string | null = cfg.version ? String(cfg.version) : pvw?.letter ?? null;
         // whatif (v97, Tell T): a what-if run plans like a week draft but never publishes anything.
         if (lab || !cfg.publish || !live || cfg.whatif) return;
         const d0 = days[0];
