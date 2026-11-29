@@ -356,6 +356,7 @@ Deno.serve(async (req) => {
     new Response(JSON.stringify(b), { status, headers: { 'Content-Type': 'application/json' } });
   const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
   let dayId: number | null = null, runId: number | null = null, kindOf: string | null = null;
+  let missingBack: () => Promise<void> = async () => {};
   // Timing (28 Oct 2026, Faroes nights ran out of CPU): stats.t = ms to data loaded / to done.
   const tReq = performance.now();
   let tLoaded = 0, tWait = 0, tLight = 0;
@@ -377,6 +378,13 @@ Deno.serve(async (req) => {
       run = (await db.from('replay_runs').select('*').eq('id', runId).single()).data;
       if (!run) return json({ ok: false, error: 'replay run not found' }, 404);
       tripId = run.trip_id;
+      // A chained lab bench night that reaches days the tick has not built yet goes straight back to the tick
+      // (idle: the tick builds them and sends it again) instead of waiting 2 min for the stuck-step reset.
+      missingBack = async () => {
+        if (run.config?.lane === 'lab' && !run.config?.live && run.config?.chain_nights === true && kindOf)
+          await db.from('replay_run_state').update({ status: 'idle', note: null, updated_at: new Date().toISOString() })
+            .eq('run_id', runId).eq('kind', kindOf).eq('status', 'planning');
+      };
       // rescore (live runs): body.night is a night already planned whose truth came in.
       const n: number = body.rescore || body.now || body.tool ? Number(body.night) : run.night;
       fcDays = Math.min(Math.max(Number(run.config?.fc_days ?? 3), 1), 7);
@@ -384,7 +392,7 @@ Deno.serve(async (req) => {
         .map(i => ({ i, date: addDays(run.start_date, i), trip_date: run.trip_dates[i], lead: i - n + 1 }));
       const { data: rds } = await db.from('replay_days').select('id, replay_date').eq('trip_id', tripId).in('replay_date', want.map(w => w.date));
       horizon = want.map(w => ({ ...w, dayId: (rds ?? []).find(r => r.replay_date === w.date)?.id }));
-      if (horizon.some(h => h.dayId == null && h.lead <= (week || kindOf === 'fm1' || kindOf === 'mr1' ? fcDays : 3))) return json({ ok: false, error: 'replay day missing' }, 404);
+      if (horizon.some(h => h.dayId == null && h.lead <= (week || kindOf === 'fm1' || kindOf === 'mr1' ? fcDays : 3))) { await missingBack(); return json({ ok: false, error: 'replay day missing' }, 404); }
     } else {
       const { data: rd, error: rdErr } = await db.from('replay_days').select('id, trip_id, replay_date, trip_date').eq('id', dayId).single();
       if (rdErr || !rd) return json({ ok: false, error: 'replay day not found' }, 404);
@@ -485,14 +493,14 @@ Deno.serve(async (req) => {
     // live (run config, 29 Oct 2026): real upcoming dates planned as the trip's days, so the
     // day's truth comes later (the night is scored by a rescore request once it is in).
     const live = !!cfg.live;
-    if (fcB.slice(0, nFc).some(b => !b) || trB.slice(0, nTr).some(b => !b) && !live) return json({ ok: false, error: 'replay builds missing' }, 404);
+    if (fcB.slice(0, nFc).some(b => !b) || trB.slice(0, nTr).some(b => !b) && !live) { await missingBack(); return json({ ok: false, error: 'replay builds missing' }, 404); }
     // mr1 / mrmc: tomorrow's forecast with the look at the peaks before sunrise (replay_build kind 'morning').
     // morning_fresh (run config, 28 Oct 2026, board b06): the morning build also swaps
     // ECMWF's night-before forecast for its overnight (00 UTC) run, ready before the look.
     const morning = (k0 === 'mr1' || k0 === 'mrmc') && !draft;
     const mKind = cfg.morning_fresh ? 'morningf' : 'morning';
     const mB = morning ? (blds ?? []).find(b => b.replay_day_id === horizon[0].dayId && b.kind === mKind && b.lead === 1 + WX + FOG + FADE + SUN) : undefined;
-    if (morning && !mB && !live) return json({ ok: false, error: 'morning build missing' }, 404);
+    if (morning && !mB && !live) { await missingBack(); return json({ ok: false, error: 'morning build missing' }, 404); }
     // midday (v62): the noon look's build, same models as the morning one.
     const middayOn = morning && !!cfg.midday && !live && !cfg.early;
     const dKind = cfg.morning_fresh ? 'middayf' : 'midday';
