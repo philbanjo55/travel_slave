@@ -34,6 +34,8 @@ export type DayPlanner = {
   week?: TWeek | null;
   // Subjects already nailed (they drop out of the week's count).
   nailed?: Set<string>;
+  // Marked "go back for better" (shot_status got).
+  got?: Set<string>;
   // Stops Phil changed after this plan was made: its chance is from before.
   changed: Set<string>;
   // Shown from the copy saved on the phone because T couldn't be reached (no signal).
@@ -108,7 +110,8 @@ function tierState(rows: TripSetting[], run: PlanRun | null) {
   const tiers = new Map(rows.filter(t => t.tier).map(t => [t.stop_id, t.tier as string]));
   const changed = new Set(rows.filter(t => run && t.source === 'phil' && t.updated_at && Date.parse(t.updated_at) > Date.parse(run.created_at)).map(t => t.stop_id));
   const nailed = new Set(rows.filter(t => t.shot_status === 'nailed').map(t => t.stop_id));
-  return { tiers, changed, nailed };
+  const got = new Set(rows.filter(t => t.shot_status === 'got').map(t => t.stop_id));
+  return { tiers, changed, nailed, got };
 }
 
 export function useDayPlanner(tripId: string | null, date: string | null | undefined, days: any[]): DayPlanner | null {

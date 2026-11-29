@@ -736,9 +736,57 @@ def _robot_walk():
                 "button says 'On T's plan'" if s is not None else f'tiles still show changes: {changed[:4]}')
     else:
         V.check('walk-3-accept', None, "no 'Use T's plan' on this day (already the same)")
+    walk_hold_mark()
     V.check('walk-no-object-text', not V.has(C.capture(1), '[object Object]'))
     V.check('walk-alive', C.app_alive())
     prepare('walk-undo')
+
+
+def walk_hold_mark():
+    """Hold a stop card -> the reaction bubble (Nailed / Go back / Missed) -> Nailed -> the card says NAILED and the
+    server has it -> Undo -> the mark is gone (Phil, 29 Nov 2026: "make it pop up like holding down a message to react")."""
+    today = PREP.get('today') or ''
+    days = rest(f"days?trip_id=eq.{ROBOT}&date=gt.{today}&select=date,day_number,stops(id,name,shot_type,time_label)&order=date") or []
+    for d in days:
+        shoots = [x for x in (d.get('stops') or []) if x.get('shot_type') and x['shot_type'] != 'logistics' and x.get('time_label')]
+        st = rest(f"solver_stop_settings?stop_id=in.({','.join(x['id'] for x in shoots)})&tier=not.is.null&shot_status=is.null&select=stop_id") if shoots else []
+        ok = {r['stop_id'] for r in (st or [])}
+        shoots = [x for x in shoots if x['id'] in ok]
+        if not shoots: continue
+        scroll_top()
+        dd = datetime.date.fromisoformat(d['date'])
+        tile = f"Day {d['day_number']}, {dd.strftime('%a %b')} {dd.day}"
+        if safe_tap(tile, 'hold-tile') is None: continue
+        time.sleep(3)
+        card = None
+        for _ in range(8):
+            s = C.capture(1)
+            card = next((c for c in s.clickables for x in shoots if c['label'].endswith(x['name']) and 300 < c['xy'][1] < screen_h() - 300), None)
+            if card: break
+            C.swipe_up()
+        if card is None: continue
+        stop = next(x for x in shoots if card['label'].endswith(x['name']))
+        x, y = card['xy']
+        C.adb('shell', 'input', 'swipe', str(x), str(y), str(x), str(y), '900'); time.sleep(1.5)
+        b = C.capture(1); C.screenshot('walk-hold-bubble')
+        opts = [c['label'] for c in b.clickables if c['label'].split(',')[0] in ('Nailed it', 'Got it, go back for better', 'Missed it')]
+        V.check('walk-hold-bubble', len(opts) == 3, f"{stop['name']}: {opts}")
+        n = button(b, 'Nailed it')
+        if n is None: return
+        C.tap(n['xy']); time.sleep(3)
+        t = C.capture(1); C.screenshot('walk-hold-marked')
+        V.check('walk-hold-toast', V.has(t, 'Nailed it.') and button(t, 'Undo') is not None, ' | '.join(t.all_texts)[:300])
+        srv = rest(f"solver_stop_settings?stop_id=eq.{stop['id']}&select=shot_status") or [{}]
+        V.check('walk-hold-saved', srv[0].get('shot_status') == 'nailed', f"server: {srv}")
+        time.sleep(4)
+        V.check('walk-hold-pill', V.has(C.capture(1), 'NAILED'), 'card shows NAILED')
+        u = button(C.capture(1), 'Undo')
+        if u is not None:
+            C.tap(u['xy']); time.sleep(4)
+        srv = rest(f"solver_stop_settings?stop_id=eq.{stop['id']}&select=shot_status") or [{}]
+        V.check('walk-hold-undo', srv[0].get('shot_status') is None, f"server after Undo: {srv}")
+        return
+    V.check('walk-hold-bubble', None, 'no unmarked rated stop on a later day')
 
 
 def report_walk():

@@ -29,6 +29,9 @@ const set = (tripId: string, v: NowView) => { views.set(tripId, v); emit(tripId)
 
 // Screens showing a day's plan reload it when a re-plan lands.
 export function onPlanLanded(f: () => void) { planListeners.add(f); return () => { planListeners.delete(f); }; }
+// The later days' re-plan (a week draft) finished: the same screens read their plans again (29 Nov 2026, Phil:
+// the bar kept "T planned 7:39 PM" after an 8:24 PM re-plan until he pulled to refresh).
+export function notifyPlanLanded() { planListeners.forEach(f => f()); }
 
 export function messageOf(s: NowStatus): string {
   const peaks = s.hidden === 1 ? 'cameras show the peaks hidden' : s.hidden === 0 ? 'cameras show the peaks out' : 'no camera reading';

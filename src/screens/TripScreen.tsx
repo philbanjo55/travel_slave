@@ -27,12 +27,13 @@ import { VERDICT_TEXT, isLightOnly, shotsText, verdictOf } from '../services/pla
 import { placements } from '../services/plannerWeekPure';
 import { briefSeenAt } from '../services/plannerSeen';
 import { GhostTag, TimelineRow } from '../components/planner/DayTimeline';
+import { MarkShotLayer, MarkTarget } from '../components/planner/MarkShot';
 import PlanningStrip from '../components/planner/PlanningStrip';
 import { acceptedText } from '../components/planner/PlanView';
 import ProgressBar from '../components/ProgressBar';
 import { errText } from '../utils/errText';
 import { DayBar, NowLine, ReplanFromNowBar, TripMenu, WeekStrip, skipWords, weekTiles } from '../components/planner/Option3';
-import { nowPlace, useTripClock } from '../services/tripClock';
+import { dayOver, nowPlace, useTripClock } from '../services/tripClock';
 import { useWeekAudit } from '../services/weekAudit';
 import { useTripPlaces } from '../services/stopsPage';
 
@@ -115,8 +116,11 @@ export default function TripScreen() {
   const [ghostDetails, setGhostDetails] = useState(false);
   useEffect(() => { setGhost(false); setPop(null); }, [activeDay, planner?.run?.id]);
   // A day that is over: no changes to show or accept (past days never change).
-  const pastDay = !!shownDay?.date && isPastDay(shownDay.date, planTz);
   const clock = useTripClock(planTz);   // the time where the trip is
+  // Today counts as over once its last shoot stop has ended.
+  const todayStops = (currentTripData?.days ?? []).find((d: any) => d.date === clock.date)?.stops ?? [];
+  const todayOver = OPTION3_UI && dayOver(todayStops, clock.min, labelMinutes);
+  const pastDay = !!shownDay?.date && (isPastDay(shownDay.date, planTz) || (todayOver && shownDay.date === clock.date));
   // What accepting T's plan for the rest of the trip does (every day it changes, set aside,
   // tight connections), shown before Accept.
   // A preview that fails (no signal, server error, 20 s timeout) says so and can be tried again (27 Nov 2026: the
@@ -235,9 +239,10 @@ export default function TripScreen() {
     if (i >= 0) { goToDay(i); navigation.setParams({ date: undefined }); }
   }, [jumpDate, currentTripData, goToDay]);
   const [menu, setMenu] = useState(false);
+  const [markFor, setMarkFor] = useState<MarkTarget | null>(null);
   const { count: placeCount } = useTripPlaces(OPTION3_UI ? tripId : null, currentTripData);
-  const tiles = useMemo(() => weekTiles(planner?.week ?? null, currentTripData?.days ?? [], id => planner?.tiers.get(id) ?? null, todayDate, planTz),
-    [planner?.week, planner?.tiers, currentTripData, todayDate, planTz]);
+  const tiles = useMemo(() => weekTiles(planner?.week ?? null, currentTripData?.days ?? [], id => planner?.tiers.get(id) ?? null, todayDate, planTz, todayOver),
+    [planner?.week, planner?.tiers, currentTripData, todayDate, planTz, todayOver]);
   // Every day from today on already matches T's plan (Phil, 28 Nov 2026: "If I used the latest of Ts plan, don't let me
   // click 'use ts plan' if it's just the same thing again"): no stop in or out, no time moved, on any day ahead.
   // The Re-plan bar's "T planned ..." is T's newest plan of the trip, not the open day's (Phil, 28 Nov 2026: after an
@@ -625,6 +630,8 @@ export default function TripScreen() {
           <View style={nowAt?.passed[index] ? styles.passedRow : null}>
           <TimelineRow item={item} index={index} isLast={index === (ghostRows ?? stops).length - 1} weather={dayWeather[item.id]} dayDate={day?.date}
             planner={planner} ghost={ghostRows ? ghostRows[index]?.tag : null}
+            onHold={OPTION3_UI && planner?.tiers.has(item.id) ? (x, y) => setMarkFor({ stopId: item.id, name: item.name, x, y,
+              status: planner?.nailed?.has(item.id) ? 'nailed' : planner?.got?.has(item.id) ? 'got' : null }) : undefined}
             change={changes.find(c => c.stop_id === item.id && c.kind !== 'added') ?? null}
             onChip={pastDay ? undefined : () => setPop(p => (p === item.id ? null : item.id))}
             popover={!ghostRows && pop === item.id && score ? (
@@ -756,7 +763,15 @@ export default function TripScreen() {
               <Text style={[styles.ghostNote, { color: '#e74c3c' }]} numberOfLines={2}>Could not load what changes: {previewErr}. Tap to try again</Text>
             ) : ghostPreview ? (
               <Text style={styles.ghostNote} numberOfLines={1}>
-                {ghostPreview.stops_changed ?? 0} stops change{ghostPreview.week_days?.length ? ` over ${ghostPreview.week_days.length} days` : ''}
+                {(() => {
+                  // Phil, 28 Nov 2026 ("27 stops change" after nailing two places was mostly new times): stops that move
+                  // to another day or are added, then those only getting a new time, then the ones set aside.
+                  const all = (ghostPreview.days ?? []).flatMap((d: any) => d.stops ?? []);
+                  const moved = all.filter((x: any) => x.moved_from || x.kind === 'new').length;
+                  const retimed = all.filter((x: any) => x.retimed && !x.moved_from && x.kind !== 'new').length;
+                  const parts = [`${moved} moved or added`, ...(retimed ? [`${retimed} new time${retimed === 1 ? '' : 's'}`] : [])];
+                  return parts.join(' · ');
+                })()}
                 {ghostPreview.set_aside?.length ? ` · ${ghostPreview.set_aside.length} set aside` : ''}
                 {ghostPreview.clashes?.length ? ` · ${ghostPreview.clashes.length} tight` : ''}
               </Text>
@@ -810,6 +825,7 @@ export default function TripScreen() {
           <AcceptBar a={acceptStep} />
         </View>
       ) : null}
+      {OPTION3_UI ? <MarkShotLayer tripId={tripId} tripTitle={trip.title} target={markFor} onClose={() => setMarkFor(null)} /> : null}
     </SafeAreaView>
   );
 }

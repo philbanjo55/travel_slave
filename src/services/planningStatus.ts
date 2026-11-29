@@ -4,6 +4,7 @@ import { AppState } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { PlanningStatus, fetchPlanningStatus, replanT } from './planner';
 import { supabase } from './supabase';
+import { notifyPlanLanded } from './replanNowStore';
 
 // T planning in the background (TEST app, redesign B1, Phil 1 Nov 2026). One shared store
 // per trip, so the strip under the trip page header and above every Planner tab shows the
@@ -15,7 +16,7 @@ export type PlanningView =
   | { kind: 'running'; status: PlanningStatus | null; forecast?: boolean; forecastAt?: string | null }
   | { kind: 'ready'; status: PlanningStatus };
 
-type Entry = { status: PlanningStatus | null; kicked: number; acked: string | null | undefined; ackLoaded: boolean; fetching?: boolean; forecastAt?: string | null };
+type Entry = { status: PlanningStatus | null; kicked: number; acked: string | null | undefined; ackLoaded: boolean; fetching?: boolean; forecastAt?: string | null; pulling?: boolean };
 const entries = new Map<string, Entry>();
 const listeners = new Map<string, Set<() => void>>();
 const timers = new Map<string, ReturnType<typeof setTimeout>>();
@@ -56,9 +57,13 @@ async function refresh(tripId: string) {
     const { data: rf } = await supabase.rpc('planner_t_refresh_status', { p_trip: tripId });
     e.fetching = !!(rf && (rf as any).status);
     e.forecastAt = (rf as any)?.forecast_at ?? null;
+    e.pulling = !!(rf as any)?.pulling;
     // First look on this phone: what is already done counts as seen.
     if (e.acked == null && s?.made && s.status === 'done' && !e.kicked) await ack(tripId, s.made);
+    const prev = e.status;
     e.status = s;
+    // A new week plan finished since the last look: screens showing plans read them again.
+    if (prev && s && s.status === 'done' && s.made && (s.made !== prev.made || active(prev))) notifyPlanLanded();
   } catch { /* offline: keep the last state */ }
   emit(tripId);
   schedule(tripId);
@@ -69,7 +74,7 @@ function schedule(tripId: string) {
   if (t) clearTimeout(t);
   if (!listeners.get(tripId)?.size) { timers.delete(tripId); return; }
   const e = entry(tripId);
-  const fast = active(e.status) || !!e.fetching || Date.now() - e.kicked < 30_000;
+  const fast = active(e.status) || !!e.fetching || !!e.pulling || Date.now() - e.kicked < 30_000;
   // No network while the app is in the background; it checks again on the next tick back.
   timers.set(tripId, setTimeout(() => { if (AppState.currentState === 'active') refresh(tripId); else schedule(tripId); }, fast ? 10_000 : 60_000));
 }
@@ -103,6 +108,15 @@ export async function startReplan(tripId: string): Promise<string> {
   } finally {
     refresh(tripId);
   }
+}
+
+// The trip's weather (Phil, 28 Nov 2026: "It needs to be obvious when a weather pull happens"): when the newest forecast
+// was downloaded, and whether a download is running right now (a Re-plan's own, a scheduled one or the evening pull).
+// Read alongside usePlanningStatus, which keeps it fresh (every 10 s while a pull runs, else every minute).
+export function weatherOf(tripId: string | null | undefined): { at: string | null; pulling: boolean } {
+  if (!tripId) return { at: null, pulling: false };
+  const e = entry(tripId);
+  return { at: e.forecastAt ?? null, pulling: !!e.pulling };
 }
 
 export function usePlanningStatus(tripId: string | null | undefined): PlanningView {
