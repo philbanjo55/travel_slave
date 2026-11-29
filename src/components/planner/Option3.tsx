@@ -20,12 +20,48 @@ import { missingWords, useWeekAudit } from '../../services/weekAudit';
 import { moveReasons } from '../../services/plannerDay';
 import { TellTRow } from './TellT';
 import NightlyToggle from './NightlyToggle';
+import { useNow } from './CameraView';
+import { supabase } from '../../services/supabase';
 import type { DayScore } from '../../services/plannerDay';
 
 // Planner redesign, option 3 "Week strip on top" (Phil, 28 Nov 2026; mockup https://claude.ai/artifact/6bFbuwwtbZDFQLeDVYQ7Po).
 // The pieces the trip page uses when OPTION3_UI is on: the one Re-plan button with T's plan time under it, the week strip
 // (one tile per day: T's number and how many changes), the day bar (T's number vs yours, the plan check only when it
 // found something, Use T's plan, Tell T) and the trip's ⋯ menu (nightly alert, Claude spend, the old Planner screens).
+
+// ----- Ages, not clock times (Phil, 29 Nov 2026: "I wanna know how long ago it was, not what time it was") ------------------
+
+function ageWords(iso: string | null | undefined, now: number): string | null {
+  const t = iso ? Date.parse(iso) : NaN;
+  if (!Number.isFinite(t)) return null;
+  const min = Math.max(0, (now - t) / 60000);
+  if (min < 1) return 'just now';
+  if (min < 60) return `${Math.round(min)} min`;
+  if (min < 48 * 60) return `${Math.round(min / 60)} h`;
+  return `${Math.round(min / 1440)} days`;
+}
+const agoWords = (iso: string | null | undefined, now: number) => { const a = ageWords(iso, now); return a == null ? null : a === 'just now' ? a : `${a} ago`; };
+const oldWords = (iso: string | null | undefined, now: number) => { const a = ageWords(iso, now); return a == null ? null : a === 'just now' ? 'new' : `${a} old`; };
+
+// The forecast a day's plan stands on: when it was made, and from when the forecast reaches the day (RPC t_day_forecast).
+type DayFc = { forecast_at: string | null; reach_from: string | null; days: number };
+const dayFcCache = new Map<string, DayFc>();
+function useDayForecast(tripId: string | null, date: string, planAt: string | null): DayFc | null {
+  const key = `${tripId}|${date}|${planAt}`;
+  const [fc, setFc] = useState<DayFc | null>(dayFcCache.get(key) ?? null);
+  useEffect(() => {
+    if (!tripId) return;
+    let alive = true;
+    setFc(dayFcCache.get(key) ?? null);
+    supabase.rpc('t_day_forecast', { p_trip: tripId, p_date: date, p_plan_at: planAt }).then(({ data, error }) => {
+      if (!alive || error || !data) return;
+      dayFcCache.set(key, data as DayFc);
+      setFc(data as DayFc);
+    });
+    return () => { alive = false; };
+  }, [key]);
+  return fc;
+}
 
 // ----- Re-plan from now on --------------------------------------------------------------------------------------------
 
@@ -47,8 +83,9 @@ export function ReplanFromNowBar({ tripId, tripTitle, run, tz, forecastTo, nowLa
   // The weather T has, always on show (Phil, 28 Nov 2026: "It needs to be obvious when a weather pull happens"): when
   // the newest forecast came in, in the trip's time like the rest of the line, and a green line while a pull runs.
   const wx = weatherOf(tripId);
-  const wxAt = wx.at ? clockAt(new Date(wx.at), tz) : null;
-  const planned = run ? `T planned ${clock12(run.created_at, tz)}${format(parseISO(run.created_at), 'yyyy-MM-dd') === format(new Date(), 'yyyy-MM-dd') ? '' : ` ${format(parseISO(run.created_at), 'EEE')}`}${wxAt ? ` · weather ${wxAt}` : ''} · ${forecastTo ? `to ${forecastTo}` : isLightOnly(run) ? 'typical weather' : 'forecast'}` : 'Not planned yet';
+  const clockNow = useNow(30_000);
+  const wxOld = oldWords(wx.at, clockNow);
+  const planned = run ? `T planned ${agoWords(run.created_at, clockNow)}${wxOld ? ` · weather ${wxOld}` : ''} · ${forecastTo ? `to ${forecastTo}` : isLightOnly(run) ? 'typical weather' : 'forecast'}` : 'Not planned yet';
   return (
     <View style={styles.rpWrap}>
       <TouchableOpacity onPress={go} disabled={busy} style={[styles.rpCard, busy && { opacity: 0.75 }]} activeOpacity={0.8} accessibilityRole="button"
@@ -186,6 +223,8 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
   const [missOpen, setMissOpen] = useState(false);
   const tz: string | undefined = planner?.run?.params?.tz;
   const dayWords = format(parseISO(date), 'EEE d MMM');
+  const dayFc = useDayForecast(past ? null : tripId, date, planner?.run?.created_at ?? null);
+  const clockNow = useNow(30_000);
   if (!planner?.run || !score) {
     return (
       <View style={styles.bar}>
@@ -208,15 +247,29 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
   const tD = planner.best?.drive_minutes ?? null, yD = planner.mine?.drive_minutes ?? null;
   const dd = tD != null && yD != null ? Math.round(tD - yD) : null;
   const selC = sel ? real.find(c => c.stop_id === sel) ?? null : null;
+  // One line on the forecast this day stands on (Phil, 29 Nov 2026): how old it is, or that the day is too far out.
+  const fcOld = !typicalDay ? oldWords(dayFc?.forecast_at, clockNow) : null;
+  const reachDay = dayFc?.reach_from && dayFc.reach_from > format(new Date(clockNow), 'yyyy-MM-dd') ? format(parseISO(dayFc.reach_from), 'EEE d MMM') : null;
   return (
     <View style={styles.bar}>
+      {!past && typicalDay ? (
+        <View style={styles.fcLine} accessibilityLabel="Too far out for a forecast. Planned on typical light.">
+          <Ionicons name="cloud-offline-outline" size={14} color="#d9b45a" />
+          <Text style={[styles.fcText, { color: '#d9b45a' }]} numberOfLines={1}>Too far out for a forecast · planned on typical light</Text>
+        </View>
+      ) : !past && fcOld ? (
+        <View style={styles.fcLine} accessibilityLabel={`Forecast ${fcOld}`}>
+          <Ionicons name="cloud-outline" size={14} color={colors.textSecondary} />
+          <Text style={styles.fcText} numberOfLines={1}>Forecast {fcOld}</Text>
+        </View>
+      ) : null}
       <View style={styles.vs}>
         <View accessibilityLabel={`T's day: ${tNum} out of 10`}>
           <Text style={styles.vsLab}>T'S DAY</Text>
           <Text style={[styles.barBig, tV ? { color: VERDICT_COLOR[tV] } : null]}>{tNum}<Text style={styles.barOf}>{tNum === '–' ? '' : ' /10'}</Text></Text>
         </View>
         <View style={styles.cmp}>
-          {typicalDay ? <Text style={styles.yoursLine} accessibilityLabel="No forecast for this day yet">No forecast for this day yet. T planned it on typical light and re-plans it when the forecast reaches it.</Text>
+          {typicalDay ? <Text style={styles.yoursLine} accessibilityLabel="No forecast for this day yet">No forecast for this day yet. T re-plans it when the forecast reaches it{reachDay ? ` (${reachDay})` : ''}.</Text>
           : score.ten != null ? (
             <>
               <View style={styles.cbar}><View style={[styles.cbarFill, { width: `${Math.round(10 * Math.min(10, score.ten))}%`, backgroundColor: colors.signalOk }]} /></View>
@@ -385,6 +438,8 @@ const styles = StyleSheet.create({
   cbar: { height: 5, borderRadius: 3, backgroundColor: '#222222', overflow: 'hidden' },
   cbarFill: { height: 5, borderRadius: 3 },
   yoursLine: { fontSize: 11, color: '#8a8a8a' },
+  fcLine: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 8 },
+  fcText: { fontSize: 13, color: '#cccccc', flexShrink: 1 },
   drive: { fontSize: 12, color: '#dddddd' },
   driveB: { fontWeight: '700' },
   driveSub: { color: '#8a8a8a' },
