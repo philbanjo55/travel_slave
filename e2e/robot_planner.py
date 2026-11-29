@@ -662,6 +662,13 @@ def planned_label(tag):
 
 
 def robot_walk():
+    try:
+        _robot_walk()
+    finally:
+        report_walk()
+
+
+def _robot_walk():
     if not prepare('walk'): return
     if open_robot() is None: return
     C.screenshot('walk-start')
@@ -732,6 +739,16 @@ def robot_walk():
     V.check('walk-no-object-text', not V.has(C.capture(1), '[object Object]'))
     V.check('walk-alive', C.app_alive())
     prepare('walk-undo')
+
+
+def report_walk():
+    """The walk's results into the database (e2e_reports), where the nightly review reads them."""
+    try:
+        rs = [{'name': n, 'tag': t, 'detail': (d or '')[:300]} for (n, t, d) in V.results if n.startswith('walk-')]
+        rpc('e2e_report', {'p_section': 'robot_walk', 'p_results': rs})
+        print(f'INFO walk report saved: {len(rs)} checks', flush=True)
+    except Exception as e:
+        print(f'INFO walk report not saved: {e!r}', flush=True)
 
 
 SECTIONS = (robot_chips, robot_accept, robot_replan, robot_replan_restart, robot_tell, robot_faults, robot_walk)
