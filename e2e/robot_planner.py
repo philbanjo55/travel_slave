@@ -662,9 +662,13 @@ def tiles_vs_server(tag):
 
 
 def planned_label(tag):
+    line = None
+    for _ in range(10):  # the bar says "Re-planning…" for a few seconds after a plan lands
+        s = C.capture(1)
+        line = next((t for t in s.all_texts if t.startswith('T planned ')), None)
+        if line: break
+        time.sleep(2)
     run = newest_t_run()
-    s = C.capture(1)
-    line = next((t for t in s.all_texts if t.startswith('T planned ')), None)
     # Since 29 Nov 2026 the bar says how long ago ("T planned 3 min ago · weather 5 min old"), not a clock time.
     want = None
     ok = False
@@ -725,8 +729,8 @@ def _robot_walk():
     c = walk_checks('2')
     nailed_again = [p for p in c.get('problems', []) if p.get('check') == 'nailed_again']
     V.check('walk-2-nailed-gone', not nailed_again, ' | '.join(p['what'] for p in nailed_again)[:400] or f'{target[1]} is in no later plan')
-    txt = ' '.join(t for _, _, t in all_screen(10))
-    warn = re.search(r"(?:Not in T's week|Left out for bigger shots): ([^›]*)", txt)
+    # One screen line at a time: joined, the match ran on into the timeline, which names the nailed place.
+    warn = next((m for m in (re.search(r"(?:Not in T's week|Left out for bigger shots): (.*)", t) for _, _, t in all_screen(10)) if m), None)
     V.check('walk-2-no-warning-for-nailed', not (warn and target[1].split(' ')[0] in warn.group(1)), warn.group(0)[:200] if warn else 'no warning')
     planned_label('2'); tiles_vs_server('2')
     # 3. Use T's plan, then the button must say it is already on T's plan
