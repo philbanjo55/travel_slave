@@ -141,7 +141,10 @@ export async function waitForT(tripId: string, tripDate: string, since: string, 
     const st = await fetchPlanningStatus(tripId).catch(() => null);
     if (st && (st.status === 'queued' || st.status === 'running')) continue;
     const r = await find().catch(() => null);
-    if (r || (st && st.status === 'done')) return r;
+    // A finished draft from before this request is not the answer (28 Nov 2026: a Re-plan first downloads the newest
+    // forecast for about a minute before its draft exists, and the app stopped waiting after 6 s, showing nothing).
+    const mine = !!st?.made && new Date(st.made).getTime() >= after - 5000;
+    if (r || (st && st.status === 'done' && mine)) return r;
   }
   return null;
 }
