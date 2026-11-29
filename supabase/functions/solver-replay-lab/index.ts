@@ -3,6 +3,10 @@ import postgres from 'npm:postgres@3.4.4';
 import { calChance, CAL_FALLBACK, regionOf, LIGHT_WORD, reasonText, goodShotsOf, moveWhyText } from './t2.ts';
 
 // SOLVER REPLAY (test bench, backend only; Phil 25 Oct 2026)
+// Lab, 29 Nov 2026 (Phil: "Past weeks we need to update to use the fast ones"): a lab bench run (lane 'lab', not live)
+// may chain like a draft: run config chain = each step of a night calls the next itself, chain_nights = a finished
+// night starts the next. Builds come from the tick; a night whose builds are missing gets no answer and the tick
+// resets it after 2 min and builds them. Off (no chain switches) = unchanged.
 // v103 (16 Nov 2026, Faroes boat trips not booked yet: "somewhere 18-21 May"): place day windows. A place may only be
 // planned on the trip dates in its window: solver_stop_settings.window_from / window_to (trip-local dates, either end
 // open; migration 20261116050000), or the bench fixture run config windows {stop_id: [from, to]} (wins over the
@@ -2612,7 +2616,7 @@ Deno.serve(async (req) => {
               const pending = { night: n, stage: 'cands', visits: st!.route.map(v => ({ id: nodes[v.n].id, startMs: p0.dayStart + v.start * 60000, drive: v.drive, anchor: v.anchor })),
                                 units: list.map(u => mustOf(u).map(x => nodes[x].id)), cands: cs, todo, ms: (stage === 'cands' ? pend.ms ?? 0 : 0) + Math.round(performance.now() - tMc) };
               // v102: a chained draft (run config chain) goes straight on to its next Monte Carlo step too.
-              const chainMc = draft && cfg.chain === true, tMcSave = new Date().toISOString();
+              const chainMc = (draft || (lab && !live)) && cfg.chain === true, tMcSave = new Date().toISOString();
               await db.from('replay_run_state').update({ sets: { ...(ks.sets ?? {}), pending }, status: chainMc ? 'planning' : 'idle', note: null,
                                                           ...(chainMc ? { started_at: tMcSave } : {}), updated_at: tMcSave })
                 .eq('run_id', runId).eq('kind', kind);
@@ -2685,7 +2689,7 @@ Deno.serve(async (req) => {
           // Drafts chain their own steps (v77, worksheet C5, 6 Nov 2026): instead of waiting for the next
           // 20-s tick, a draft marks its next step as planning and calls itself; the tick skips planning
           // steps and resets one stuck for 2 min, so a lost call costs only that wait.
-          const chain = draft && cfg.chain === true; // off by default until a quiet-bench test shows it helps (6 Nov: 11 min vs 5 under load)
+          const chain = (draft || (lab && !live)) && cfg.chain === true; // lab bench too (29 Nov 2026); off by default until a quiet-bench test shows it helps (6 Nov: 11 min vs 5 under load)
           const now = new Date().toISOString();
           await db.from('replay_run_state').update({ sets: { ...(ks.sets ?? {}), pending }, status: chain ? 'planning' : 'idle', note: null,
                                                       ...(chain ? { started_at: now } : {}), updated_at: now })
@@ -2994,7 +2998,7 @@ Deno.serve(async (req) => {
       // chain_nights (v102, one-pass Re-plan): a draft starts its next night itself (the step marked planning and the run
       // moved on in one go, so the tick never sees an idle step to start twice; one that gets no answer is reset by the
       // tick after 2 min and then planned as usual). The last night ends idle and the tick closes the run.
-      const chainN = draft && cfg.chain_nights === true && runId != null && n + 1 < run.nights && ((cfg.kinds ?? []) as any[]).length === 1;
+      const chainN = (draft || (lab && !live)) && cfg.chain_nights === true && runId != null && n + 1 < run.nights && ((cfg.kinds ?? []) as any[]).length === 1;
       const tEnd = new Date().toISOString();
       await db.from('replay_run_state').update({ night: n + 1, state: shot, ...(nextSets ? { sets: nextSets } : {}), status: chainN ? 'planning' : 'idle', note: null,
                                                   ...(chainN ? { started_at: tEnd } : {}), updated_at: tEnd })
