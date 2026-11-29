@@ -656,7 +656,8 @@ export default function TripScreen() {
           <View style={nowAt?.passed[index] ? styles.passedRow : null}>
           <TimelineRow item={item} index={index} isLast={index === (ghostRows ?? stops).length - 1} weather={dayWeather[item.id]} dayDate={day?.date}
             planner={planner} ghost={ghostRows ? ghostRows[index]?.tag : null}
-            onHold={OPTION3_UI && planner?.tiers.has(item.id) ? (x, y) => setMarkFor({ stopId: item.id, name: item.name, x, y,
+            // any photo stop, at once: waiting for T's plan to load made an early hold open the stop page (emulator, 29 Nov 2026)
+            onHold={OPTION3_UI ? (x, y) => setMarkFor({ stopId: item.id, name: item.name, x, y,
               status: planner?.nailed?.has(item.id) ? 'nailed' : planner?.got?.has(item.id) ? 'got' : null }) : undefined}
             change={changes.find(c => c.stop_id === item.id && c.kind !== 'added') ?? null}
             onChip={pastDay ? undefined : () => setPop(p => (p === item.id ? null : item.id))}

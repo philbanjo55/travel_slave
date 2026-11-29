@@ -631,7 +631,13 @@ def walk_checks(tag):
         c = rpc('e2e_checks') or {}
     except Exception as e:
         V.check(f'walk-{tag}-server-checks', None, f'e2e_checks failed {e!r}'); return {}
-    probs = [p for p in c.get('problems', []) if p.get('check') not in ('slow_replan',)]
+    # A lower-tier place T leaves out of a full week is the tier rule working (lowest tier dropped first, 29 Nov 2026):
+    # reported, not failed. A GOD or S place left out still fails. Stop weather is checked on the server, not here.
+    def lower_tier_left_out(p):
+        return p.get('check') == 'not_in_week' and not re.search(r'\((GOD|S)\)', p.get('what', ''))
+    for p in c.get('problems', []):
+        if lower_tier_left_out(p): print(f"INFO walk-{tag}: {p.get('what')}", flush=True)
+    probs = [p for p in c.get('problems', []) if p.get('check') not in ('slow_replan', 'stale_weather') and not lower_tier_left_out(p)]
     V.check(f'walk-{tag}-server-checks', not probs, ' | '.join(p.get('what', '?') for p in probs)[:600] or 'all rules hold')
     return c
 
