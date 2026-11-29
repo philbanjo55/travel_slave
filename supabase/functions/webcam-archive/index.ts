@@ -373,7 +373,9 @@ Deno.serve(async (req) => {
     for (const cam of body.backfill ? [] : mine) {
       const res: any = { camera: cam.code };
       try {
-        const alt = cam.lat != null ? sunAltitude(cam.lat, cam.lng, slot) : null;
+        // Night is judged at the moment of the fetch, not the hour's start (29 Nov 2026: the 7:37 AM Jackson run counted
+        // as 7:00, sun below -6, so every Teton camera was skipped and the first reading of the day came at 8:37).
+        const alt = cam.lat != null ? sunAltitude(cam.lat, cam.lng, now) : null;
         if (alt != null && alt < NIGHT_ALT && body.force !== true) { res.skipped = 'night'; results.push(res); continue; }
         const { data: existing } = await supabase.from('webcam_frames').select('id')
           .eq('camera_code', cam.code).eq('captured_at', slot.toISOString()).maybeSingle();
