@@ -240,6 +240,13 @@ export default function TripScreen() {
     [planner?.week, planner?.tiers, currentTripData, todayDate, planTz]);
   // Every day from today on already matches T's plan (Phil, 28 Nov 2026: "If I used the latest of Ts plan, don't let me
   // click 'use ts plan' if it's just the same thing again"): no stop in or out, no time moved, on any day ahead.
+  // The Re-plan bar's "T planned ..." is T's newest plan of the trip, not the open day's (Phil, 28 Nov 2026: after an
+  // evening re-plan only the later days change, and the bar still showed today's 1:49 PM plan).
+  const newestRun = useMemo(() => {
+    let best = planner?.run ?? null;
+    for (const d of planner?.week?.days ?? []) if (d.run && (!best || d.run.created_at > best.created_at)) best = d.run;
+    return best;
+  }, [planner?.run, planner?.week]);
   const weekSame = useMemo(() => {
     const ahead = [...tiles.values()].filter(t => !t.past && t.planned);
     return ahead.length > 0 && ahead.every(t => !t.changes && !t.moves);
@@ -501,7 +508,7 @@ export default function TripScreen() {
           onOpenPlanner={() => navigation.navigate('Planner', { tripId })} />
       ) : null}
 
-      {OPTION3_UI ? <ReplanFromNowBar tripId={tripId} tripTitle={trip.title} run={planner?.run ?? null} tz={planTz} forecastTo={forecastTo} nowLabel={clock.label !== clockAt(new Date()) ? clock.label : null} />
+      {OPTION3_UI ? <ReplanFromNowBar tripId={tripId} tripTitle={trip.title} run={newestRun} tz={planTz} forecastTo={forecastTo} nowLabel={clock.label !== clockAt(new Date()) ? clock.label : null} />
         : PLANNER_ON ? <PlanningStrip tripId={tripId} onView={() => navigation.navigate('Planner', { tripId, tab: 'plans', date: day?.date })} /> : null}
 
       <View style={styles.tabBarWrapper}>
