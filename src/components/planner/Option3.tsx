@@ -50,10 +50,10 @@ export function ReplanFromNowBar({ tripId, tripTitle, run, tz, forecastTo, nowLa
       <TouchableOpacity onPress={go} disabled={busy} style={[styles.rpCard, busy && { opacity: 0.75 }]} activeOpacity={0.8} accessibilityRole="button"
         accessibilityState={{ disabled: busy, busy }} accessibilityLabel={`Re-plan: from now on, ${MODE_SUB[mode ?? 'rest']}. ${busy ? 'Re-planning now' : 'Plan again and Re-plan now with the cameras in one'}`}>
         <View style={styles.rpGo}>
-          {busy ? <ActivityIndicator size="small" color="#000000" /> : <Ionicons name="refresh" size={17} color="#000000" />}
+          {busy || later ? <ActivityIndicator size="small" color="#000000" /> : <Ionicons name="refresh" size={17} color="#000000" />}
         </View>
         <View style={{ flex: 1, gap: 2 }}>
-          <Text style={styles.rpText}>{busy ? 'Re-planning…' : 'Re-plan from now on'}</Text>
+          <Text style={styles.rpText}>{busy || later ? 'Re-planning…' : 'Re-plan from now on'}</Text>
           {now.phase === 'error' ? <Text style={styles.rpErr} numberOfLines={3}>{now.message}</Text>
             : now.phase === 'running' || later ? null
             : <Text style={styles.rpLine} numberOfLines={1} accessibilityLabel={nowLabel ? `${planned}. ${nowLabel} there now` : planned}>
@@ -62,8 +62,14 @@ export function ReplanFromNowBar({ tripId, tripTitle, run, tz, forecastTo, nowLa
         </View>
       </TouchableOpacity>
       {now.phase === 'running' ? <ReplanProgress tripId={tripId} />
-        : (later || starting) && now.phase !== 'error' ? <ProgressBar label={planning.kind === 'running' && planning.forecast ? 'Getting the newest forecast…' : s && s.status !== 'queued' ? 'T is re-planning the later days' : 'T is re-planning…'} compact
-          fraction={total ? Math.max(0.04, done / total) : null} text={total ? `${done} of ${total} days` : undefined} />
+        : (later || starting) && now.phase !== 'error' ? (() => {
+          // Two stages with words on screen (Phil, 28 Nov 2026: the bar was an empty grey line: its label is for
+          // screen readers only and nothing filled it while the forecast downloaded).
+          const fc = planning.kind === 'running' && !!planning.forecast;
+          const txt = fc ? 'Getting the newest forecast' : 'T is planning the later days';
+          return <ProgressBar label={txt} text={txt} compact steps={['Forecast', 'Days']} step={fc || !total ? (fc ? 0 : 1) : 1}
+            within={fc || !total ? null : Math.max(0.04, done / total)} count={fc ? 'step 1 of 2' : total ? `${done} of ${total} days` : 'step 2 of 2'} />;
+        })()
         : null}
     </View>
   );
