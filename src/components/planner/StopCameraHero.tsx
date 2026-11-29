@@ -5,7 +5,7 @@ import { CameraFrame, ago, clockAt, fetchFrames } from '../../services/planner';
 import { cachedNear, storeFrames } from '../../services/cameraCache';
 import { WeatherRow, conditionsText, tempText, windText, visibilityText, kmhToMph, forecastTag } from '../../services/weather';
 import { format } from 'date-fns';
-import { FrameModal, useLive } from './CameraView';
+import { FrameModal, useLive, useNow, liveAge } from './CameraView';
 
 // The nearest cameras with a stored daylight frame: null while loading,
 // [] when none is within 50 km (or the stop has no location). The nearest
@@ -44,6 +44,7 @@ export default function StopCameraHero({ cams, weather, timeLabel, onClosed, day
   // the camera doesn't answer.
   const cur = cams?.[page];
   const live = useLive(cur?.camera, !!cur && !open, 60_000);
+  const now = useNow();
   if (cams == null) {
     return <View style={[styles.box, styles.loading]}><ActivityIndicator color={colors.textTertiary} /></View>;
   }
@@ -69,7 +70,7 @@ export default function StopCameraHero({ cams, weather, timeLabel, onClosed, day
                 {c.camera.code} · {c.camera.name}{c.camera.distance_km != null ? ` · ${c.camera.distance_km} km` : ''}
               </Text>
               <Text style={[styles.chip, styles.chipTime, c === cur && live && !live.failed && styles.chipLive]}>
-                {c === cur && live && !live.failed ? `● live · ${clockAt(live.at, c.camera.tz)}`
+                {c === cur && live && !live.failed ? `● live · ${liveAge(live, c.camera.tz, now).short}`
                   : `saved · ${ago(c.frame!.taken_at ?? c.frame!.captured_at)}`}
               </Text>
             </View>
@@ -89,7 +90,7 @@ export default function StopCameraHero({ cams, weather, timeLabel, onClosed, day
           <View style={{ flex: 1 }}>
             {w ? <Text style={styles.line} numberOfLines={1}>{conditionsText(w.weather_code)}{w.wind_speed_kmh != null ? ` · wind ${windText(w.wind_speed_kmh).replace(' mph', '')}` : ''}{forecastTag(w, dayDate) ? ` · ${forecastTag(w, dayDate)}` : ''}</Text> : null}
             <Text style={styles.forecastLabel} numberOfLines={1}>
-              {cams.length} camera{cams.length === 1 ? '' : 's'}{cur ? ` · ${cur === cams[page] && live && !live.failed ? clockAt(live.at, cur.camera.tz) : ago(cur.frame!.taken_at ?? cur.frame!.captured_at)}` : ''} ›
+              {cams.length} camera{cams.length === 1 ? '' : 's'}{cur ? ` · ${cur === cams[page] && live && !live.failed ? liveAge(live, cur.camera.tz, now).short : ago(cur.frame!.taken_at ?? cur.frame!.captured_at)}` : ''} ›
             </Text>
           </View>
         </TouchableOpacity>

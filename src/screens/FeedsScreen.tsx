@@ -5,7 +5,7 @@ import { useNavigation, useRoute, useIsFocused } from '@react-navigation/native'
 import { Ionicons } from '@expo/vector-icons';
 import { format } from 'date-fns';
 import { solverAction, ago } from '../services/planner';
-import { useLive } from '../components/planner/CameraView';
+import { useLive, useNow, liveAge, oldText } from '../components/planner/CameraView';
 import { colors, typography, spacing } from '../theme';
 
 // Feeds (TEST app only, Phil 3 Nov 2026): every live feed for the trip on one page, an addition to
@@ -49,13 +49,6 @@ function clock(iso: string | null | undefined, tz?: string | null, seconds = fal
     return new Intl.DateTimeFormat('en-US', { timeZone: tz ?? undefined, hour: 'numeric', minute: '2-digit', ...(seconds ? { second: '2-digit' } : {}) }).format(d);
   } catch { return format(d, seconds ? 'h:mm:ss a' : 'h:mm a'); }
 }
-// A camera-local "13:30" (from a file name) as "1:30 PM".
-function hm12(hm: string | null | undefined): string | null {
-  const m = hm?.match(/^(\d{1,2}):(\d{2})/);
-  if (!m) return hm ?? null;
-  const h = Number(m[1]);
-  return `${h % 12 || 12}:${m[2]} ${h < 12 ? 'AM' : 'PM'}`;
-}
 function tzName(tz: string | null | undefined): string | null {
   if (!tz) return null;
   try {
@@ -78,24 +71,6 @@ const STATION_DEAD_MIN = 24 * 60;
 const ageMin = (iso: string) => (Date.now() - Date.parse(iso)) / 60000;
 // A picture older than this while the camera answers: it is stuck on an old picture.
 const FROZEN_MIN = 45;
-// Minutes since a camera-local "13:30" (from a file name or the camera's clock), today in its zone.
-function localAgeMin(hm: string, tz: string | null | undefined): number | null {
-  const m = hm.match(/^(\d{1,2}):(\d{2})/);
-  if (!m) return null;
-  try {
-    const p: Record<string, string> = {};
-    for (const x of new Intl.DateTimeFormat('en-US', { timeZone: tz ?? undefined, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date())) p[x.type] = x.value;
-    let d = Number(p.hour) * 60 + Number(p.minute) - (Number(m[1]) * 60 + Number(m[2]));
-    if (d < -5) d += 1440; // yesterday's picture
-    return Math.max(0, d);
-  } catch { return null; }
-}
-function oldText(min: number): string {
-  if (min < 1) return 'just taken';
-  if (min < 60) return `${Math.round(min)} min old`;
-  const h = Math.floor(min / 60), r = Math.round(min % 60);
-  return `${h} h${r ? ` ${r} min` : ''} old`;
-}
 
 type View_ = { y: number; h: number };
 
@@ -111,17 +86,14 @@ function CameraCard({ c, tz, paused, view }: { c: FeedCamera; tz: string | null;
   const shown = useRef<{ taken: string | null; url: string | null }>({ taken: null, url: null });
   if (c.frame?.taken_at !== shown.current.taken || !shown.current.url) shown.current = { taken: c.frame?.taken_at ?? null, url: c.frame?.url ?? null };
   const live = useLive({ code: c.code, name: c.name, island: '', lat: 0, lng: 0, image_url: c.image_url, live_url: c.live_url, live_time: c.live_time, distance_km: c.distance_km, tz: c.tz }, true, undefined, paused || !near);
+  const now = useNow();
   const ctz = c.tz ?? tz;
-  const archive = c.frame ? clock(c.frame.taken_at, ctz) : null;
+  const archive = c.frame ? oldText(Math.max(0, ageMin(c.frame.taken_at))) : null;
 
   // How old the picture on show is, from the camera's own time when it gives one.
-  let pictureAt: string | null = null;
-  let oldMin: number | null = null;
-  if (live && !live.failed) {
-    if (live.picture) { pictureAt = hm12(live.picture); oldMin = localAgeMin(live.picture, ctz); }
-    else if (c.live_source_time) { pictureAt = clock(c.live_source_time, ctz); oldMin = Math.max(0, ageMin(c.live_source_time)); }
-  }
-  const noClock = live && !live.failed && pictureAt == null;
+  const age = live && !live.failed ? liveAge(live, ctz, now, c.live_source_time) : null;
+  const oldMin = age?.min ?? null;
+  const noClock = !!age && oldMin == null;
   const stuck = oldMin != null ? oldMin > FROZEN_MIN : noClock && c.status === 'frozen';
 
   const st = paused ? { text: 'Paused', color: colors.textSecondary }
@@ -134,11 +106,10 @@ function CameraCard({ c, tz, paused, view }: { c: FeedCamera; tz: string | null;
     ? (paused ? (archive ? `Paused · archive picture ${archive}` : 'Paused')
        : archive ? `Loading live · archive picture ${archive}` : 'Loading the live picture…')
     : live.failed ? (archive ? `Not answering · archive picture ${archive}` : 'Camera not answering')
-    : pictureAt ? `Picture taken ${pictureAt} · ${oldText(oldMin ?? 0)}`
-    : `No clock on this camera · reloaded ${clock(live.at.toISOString(), ctz, true)}`;
+    : age!.long;
   const fresh = paused && live ? `Paused · ${freshNow}` : freshNow;
   const peaks = c.frame?.hills_visible != null
-    ? `Peaks ${c.frame.hills_visible ? 'clear' : 'hidden'} at ${archive}${c.frame.cloud_on_hills && c.frame.cloud_on_hills !== 'none' ? ` (cloud ${c.frame.cloud_on_hills})` : ''}`
+    ? `Peaks ${c.frame.hills_visible ? 'clear' : 'hidden'} (picture ${archive})${c.frame.cloud_on_hills && c.frame.cloud_on_hills !== 'none' ? ` (cloud ${c.frame.cloud_on_hills})` : ''}`
     : null;
   const uri = live && !live.failed ? live.uri : shown.current.url ?? live?.uri ?? undefined;
   return (
