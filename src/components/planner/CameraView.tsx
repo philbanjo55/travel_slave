@@ -3,7 +3,7 @@ import { View, Text, StyleSheet, TouchableOpacity, Image, Modal, ActivityIndicat
 import { useIsFocused } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
 import { format } from 'date-fns';
-import { CameraFrame, PhilLabel, labelFrame, frameSummary, ago, solverAction } from '../../services/planner';
+import { CameraFrame, PhilLabel, labelFrame, frameSummary, ago, clockAt, solverAction } from '../../services/planner';
 import { colors, spacing, radius, typography } from '../../theme';
 
 const LABELS: { key: PhilLabel; text: string }[] = [
@@ -128,8 +128,8 @@ export function FrameModal({ item, onClose }: { item: CameraFrame | null; onClos
   if (!item) return null;
   const { camera, frame } = item;
   const uri = live ? liveView?.uri : frame?.url ?? undefined;
-  const liveMeta = !liveView ? 'loading live' : liveView.failed ? `camera not answering · last ${format(liveView.at, 'h:mm:ss a')}`
-    : `live · updated ${format(liveView.at, 'h:mm:ss a')}`;
+  const liveMeta = !liveView ? 'loading live' : liveView.failed ? `camera not answering · last ${clockAt(liveView.at, camera.tz, true)}`
+    : `live · updated ${clockAt(liveView.at, camera.tz, true)}`;
   return (
     <Modal visible transparent animationType="fade" onRequestClose={onClose}>
       <View style={styles.modalBg}>

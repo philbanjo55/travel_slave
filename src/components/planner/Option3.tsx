@@ -4,8 +4,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { format, parseISO } from 'date-fns';
 import { colors, spacing, radius } from '../../theme';
-import { ClaudeSpend, DayChange, PlanRun, clock12, dayChanges, fetchClaudeSpend, spendLine } from '../../services/planner';
-import { expShots, isLightOnly, planKindText, shotsText } from '../../services/plannerWords';
+import { ClaudeSpend, DayChange, PlanRun, clock12, clockAt, dayChanges, fetchClaudeSpend, spendLine } from '../../services/planner';
+import { VERDICT_COLOR, VERDICT_TEXT, dayTen, isLightOnly, planKindText, shotsText, tenText, tenVerdict } from '../../services/plannerWords';
 import { TWeek, placements, samePlace } from '../../services/plannerWeekPure';
 import { failReplanNow, useReplanNow } from '../../services/replanNowStore';
 import { usePlanningStatus } from '../../services/planningStatus';
@@ -29,7 +29,7 @@ import type { DayScore } from '../../services/plannerDay';
 
 // ----- Re-plan from now on --------------------------------------------------------------------------------------------
 
-export function ReplanFromNowBar({ tripId, tripTitle, run, tz, forecastTo }: { tripId: string; tripTitle?: string; run: PlanRun | null; tz?: string; forecastTo?: string | null }) {
+export function ReplanFromNowBar({ tripId, tripTitle, run, tz, forecastTo, nowLabel }: { tripId: string; tripTitle?: string; run: PlanRun | null; tz?: string; forecastTo?: string | null; nowLabel?: string | null }) {
   const now = useReplanNow(tripId);
   const planning = usePlanningStatus(tripId);
   const mode = useReplanMode(tripId);
@@ -50,19 +50,39 @@ export function ReplanFromNowBar({ tripId, tripTitle, run, tz, forecastTo }: { t
       <TouchableOpacity onPress={go} disabled={busy} style={[styles.rpCard, busy && { opacity: 0.75 }]} activeOpacity={0.8} accessibilityRole="button"
         accessibilityState={{ disabled: busy, busy }} accessibilityLabel={`Re-plan: from now on, ${MODE_SUB[mode ?? 'rest']}. ${busy ? 'Re-planning now' : 'Plan again and Re-plan now with the cameras in one'}`}>
         <View style={styles.rpGo}>
-          {busy ? <ActivityIndicator size="small" color="#000000" /> : <Ionicons name="refresh" size={17} color="#000000" />}
+          {busy || later ? <ActivityIndicator size="small" color="#000000" /> : <Ionicons name="refresh" size={17} color="#000000" />}
         </View>
         <View style={{ flex: 1, gap: 2 }}>
-          <Text style={styles.rpText}>{busy ? 'Re-planning…' : 'Re-plan from now on'}</Text>
+          <Text style={styles.rpText}>{busy || later ? 'Re-planning…' : 'Re-plan from now on'}</Text>
           {now.phase === 'error' ? <Text style={styles.rpErr} numberOfLines={3}>{now.message}</Text>
             : now.phase === 'running' || later ? null
-            : <Text style={styles.rpLine} numberOfLines={1} accessibilityLabel={planned}>{planned}</Text>}
+            : <Text style={styles.rpLine} numberOfLines={1} accessibilityLabel={nowLabel ? `${planned}. ${nowLabel} there now` : planned}>
+                {planned}{nowLabel ? <Text style={styles.rpThere}> · {nowLabel} there</Text> : null}
+              </Text>}
         </View>
       </TouchableOpacity>
       {now.phase === 'running' ? <ReplanProgress tripId={tripId} />
-        : (later || starting) && now.phase !== 'error' ? <ProgressBar label={s && s.status !== 'queued' ? 'T is re-planning the later days' : 'T is re-planning…'} compact
-          fraction={total ? Math.max(0.04, done / total) : null} text={total ? `${done} of ${total} days` : undefined} />
+        : (later || starting) && now.phase !== 'error' ? (() => {
+          // Two stages with words on screen (Phil, 28 Nov 2026: the bar was an empty grey line: its label is for
+          // screen readers only and nothing filled it while the forecast downloaded).
+          const fc = planning.kind === 'running' && !!planning.forecast;
+          const txt = fc ? 'Getting the newest forecast' : 'Planning the later days';
+          // How new the forecast is (Phil, 28 Nov 2026): a second tap within 20 min reuses the last pull, so say when.
+          const fa = !fc && planning.kind === 'running' && planning.forecastAt ? `forecast from ${clockAt(new Date(planning.forecastAt))}` : null;
+          return <ProgressBar label={fa ? `${txt}, ${fa}` : txt} text={txt} detail={fa} compact steps={['Forecast', 'Days']} step={fc || !total ? (fc ? 0 : 1) : 1}
+            within={fc || !total ? null : Math.max(0.04, done / total)} count={fc ? 'step 1 of 2' : total ? `${done} of ${total} days` : 'step 2 of 2'} />;
+        })()
         : null}
+    </View>
+  );
+}
+
+// The NOW line on today's timeline: what time it is where the trip is, between the last stop begun and the next.
+export function NowLine({ label }: { label: string }) {
+  return (
+    <View style={styles.nowRow} accessibilityLabel={`Now, ${label} trip time`}>
+      <Text style={styles.nowPill}>NOW {label}</Text>
+      <View style={styles.nowLn} />
     </View>
   );
 }
@@ -71,8 +91,8 @@ export function ReplanFromNowBar({ tripId, tripTitle, run, tz, forecastTo }: { t
 
 export type WeekTile = { t: number | null; changes: number; moves: number; planned: boolean; past: boolean; curve: number[] | null; light: boolean };
 
-// One tile per trip day from the week of T plans the trip page already reads (planner.week): T's good shots of the big
-// subjects and how many stops T's plan changes on that day against the day as it stands.
+// One tile per trip day from the week of T plans the trip page already reads (planner.week): the day number (how good
+// the day is for shooting, out of 10) and how many stops T's plan changes on that day against the day as it stands.
 export function weekTiles(week: TWeek | null, days: any[], tierOf: (id: string) => string | null | undefined, today: string, tz?: string): Map<string, WeekTile> {
   const out = new Map<string, WeekTile>();
   for (const d of days) {
@@ -80,7 +100,7 @@ export function weekTiles(week: TWeek | null, days: any[], tierOf: (id: string) 
     const td = week?.byDate.get(d.date);
     const past = d.date < today;
     if (!td?.best) { out.set(d.date, { t: null, changes: 0, moves: 0, planned: false, past, curve: null, light: true }); continue; }
-    const t = td.run?.stats?.exp_big != null ? Number(td.run.stats.exp_big) : expShots(td.best, tierOf);
+    const t = dayTen(td.best, tierOf);
     const ch: DayChange[] = past ? [] : dayChanges(d.stops ?? [], days, td.mine, td.best, td.run?.params?.tz ?? tz, tierOf);
     // The tile's curve: T's chance at each of its visits, in time order (cheap: from the plan the page already has).
     const vs = td.best.visits.filter(v => v.p_good != null && v.start).sort((a, b) => a.start!.localeCompare(b.start!));
@@ -112,11 +132,11 @@ export function WeekStrip({ days, tiles, activeIndex, allOn, allCount, todayInde
         return (
           <TouchableOpacity key={d.id} style={[styles.tile, today && styles.tileToday, on && styles.tileOn]} onPress={() => onDay(i)} onLongPress={() => onLongDay(d)}
             accessibilityRole="tab" accessibilityState={{ selected: on }}
-            accessibilityLabel={`Day ${d.day_number}${d.date ? `, ${format(parseISO(d.date), 'EEE MMM d')}` : ''}${today ? ', today' : ''}${tile?.t != null ? `, T ${shotsText(tile.t)} good shots` : ''}${sub ? `, ${sub}` : ''}`}>
+            accessibilityLabel={`Day ${d.day_number}${d.date ? `, ${format(parseISO(d.date), 'EEE MMM d')}` : ''}${today ? ', today' : ''}${tile?.light && tile.planned && !tile.past ? ', no forecast yet' : tile?.t != null ? `, ${tenText(tile.t)} out of 10` : ''}${sub ? `, ${sub}` : ''}`}>
             <Text style={[styles.tileA, (today || on) && { color: colors.signalOk }]}>{d.date ? format(parseISO(d.date), 'EEE d').toUpperCase() : `DAY ${d.day_number}`}</Text>
-            <Text style={styles.tileB}>{tile?.t != null ? shotsText(tile.t) : '–'}</Text>
+            <Text style={[styles.tileB, tile?.light && !tile.past && styles.tileGrey, tile?.t != null && !tile.light && !tile.past && tenVerdict(tile.t) === 'good' && { color: colors.signalOk }]}>{tile?.t != null && !(tile.light && !tile.past) ? tenText(tile.t) : '–'}</Text>
             <MiniCurve values={tile?.curve ?? null} width={48} height={14} dim={!!tile?.light || !!tile?.past} />
-            <Text style={[styles.tileC, (!tile?.changes || tile.past) && styles.tileGrey, on && { color: colors.signalOk }]} numberOfLines={1}>{tile && !tile.planned && !tile.past ? 'no plan' : sub}</Text>
+            <Text style={[styles.tileC, (!tile?.changes || tile.past) && styles.tileGrey, on && { color: colors.signalOk }]} numberOfLines={1}>{tile && !tile.planned && !tile.past ? 'no plan' : tile?.light && !tile.past ? 'no forecast' : sub}</Text>
             {today ? <View style={[styles.mark, { backgroundColor: colors.signalOk }]} accessibilityLabel="TODAY" /> : null}
             {d.checked || d.review ? <View style={[styles.mark, { top: 14, backgroundColor: d.checked ? colors.signalOk : '#d4a017' }]} /> : null}
           </TouchableOpacity>
@@ -146,9 +166,9 @@ const hm = (m: number) => `${Math.floor(m / 60)} h ${String(Math.round(m % 60)).
 // The day card, planner look round 2 (Phil, 28 Nov 2026): T's number big with two thin bars against yours, the driving
 // against yours, T's changes as short chips (a tap says why), the plan check as one amber row only when it found
 // something, and Tell T | Use T's plan. Details holds the rest (every reason, the week, an OK plan check, day weather).
-export function DayBar({ tripId, date, planner, score, past, places, onUse, details, weather, days }: {
+export function DayBar({ tripId, date, planner, score, past, places, onUse, details, weather, days, weekSame }: {
   tripId: string; date: string; planner: DayPlanner | null; score: DayScore | null; past: boolean; places: string[];
-  onUse: () => void; details: string[]; weather?: React.ReactNode; days?: any[];
+  onUse: () => void; details: string[]; weather?: React.ReactNode; days?: any[]; weekSame?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const [tell, setTell] = useState<string | null>(null);
@@ -174,27 +194,31 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
   const adds = real.filter(c => c.kind === 'added');
   const reasonOf = (c: DayChange) => moveReasons([c], planner, date)[0] ?? null;
   const dayOf = (n: number | null | undefined) => (days ?? []).find((d: any) => d.day_number === n)?.date ?? null;
-  const tNum = score.bigOnDay ? shotsText(score.best) : '–';
-  const mineNum = !score.bigOnDay ? null : score.mine != null ? shotsText(score.mine) : '–';
-  const top = Math.max(score.best, score.mine ?? 0, 0.01);
+  // No forecast reaches this day yet: its numbers are typical light, not weather, so no score is shown as if it were one.
+  const typicalDay = isLightOnly(planner.run);
+  // The day number: how good the day is for shooting, out of 10 (the average chance over T's rated stops).
+  const tNum = typicalDay ? '–' : tenText(score.ten);
+  const mineNum = tenText(score.tenMine);
+  const tV = typicalDay ? null : tenVerdict(score.ten);
   const tD = planner.best?.drive_minutes ?? null, yD = planner.mine?.drive_minutes ?? null;
   const dd = tD != null && yD != null ? Math.round(tD - yD) : null;
   const selC = sel ? real.find(c => c.stop_id === sel) ?? null : null;
   return (
     <View style={styles.bar}>
       <View style={styles.vs}>
-        <View accessibilityLabel={`T's day: ${tNum} good shots of big subjects`}>
+        <View accessibilityLabel={`T's day: ${tNum} out of 10`}>
           <Text style={styles.vsLab}>T'S DAY</Text>
-          <Text style={styles.barBig}>{tNum}</Text>
+          <Text style={[styles.barBig, tV ? { color: VERDICT_COLOR[tV] } : null]}>{tNum}<Text style={styles.barOf}>{tNum === '–' ? '' : ' /10'}</Text></Text>
         </View>
         <View style={styles.cmp}>
-          {score.bigOnDay ? (
+          {typicalDay ? <Text style={styles.yoursLine} accessibilityLabel="No forecast for this day yet">No forecast for this day yet. T planned it on typical light and re-plans it when the forecast reaches it.</Text>
+          : score.ten != null ? (
             <>
-              <View style={styles.cbar}><View style={[styles.cbarFill, { width: `${Math.round((100 * score.best) / top)}%`, backgroundColor: colors.signalOk }]} /></View>
-              <View style={styles.cbar}><View style={[styles.cbarFill, { width: `${Math.round((100 * (score.mine ?? 0)) / top)}%`, backgroundColor: '#666666' }]} /></View>
-              <Text style={styles.yoursLine}>good shots of big subjects · yours {mineNum}</Text>
+              <View style={styles.cbar}><View style={[styles.cbarFill, { width: `${Math.round(10 * Math.min(10, score.ten))}%`, backgroundColor: colors.signalOk }]} /></View>
+              <View style={styles.cbar}><View style={[styles.cbarFill, { width: `${Math.round(10 * Math.min(10, score.tenMine ?? 0))}%`, backgroundColor: '#666666' }]} /></View>
+              <Text style={styles.yoursLine} accessibilityLabel={`How good the day is for shooting: ${tV ? VERDICT_TEXT[tV] : ''}. Your order ${mineNum}`}>{tV ? `${VERDICT_TEXT[tV]} day` : 'day for shooting'} · your order {mineNum}</Text>
             </>
-          ) : <Text style={styles.yoursLine}>no big subjects this day{score.others >= 0.05 ? ` · ${shotsText(score.others)} of the others` : ''}</Text>}
+          ) : <Text style={styles.yoursLine}>nothing to shoot on T's plan this day</Text>}
         </View>
         <TouchableOpacity onPress={() => setOpen(o => !o)} hitSlop={{ top: 10, bottom: 10, left: 10, right: 6 }} accessibilityRole="button"
           accessibilityLabel={open ? 'Hide the details' : 'Show the details of this plan'}>
@@ -254,7 +278,12 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
       {flagged && checkOpen ? <PlanCheckRow tripId={tripId} date={date} tz={tz} onTellT={setTell} /> : null}
       {past ? <Text style={styles.barSub}>This day is over: nothing to change.</Text> : (
         <TellTRow tripId={tripId} date={date} dayLabel={dayWords} places={places} open={tell} onOpened={() => setTell(null)}
-          side={real.length || score.reasons.length ? (
+          side={weekSame ? (
+            <View style={[styles.useBtn, styles.useSame]} accessibilityRole="button" accessibilityState={{ disabled: true }}
+              accessibilityLabel="Already on T's plan: every day ahead matches it">
+              <Text style={[styles.useText, styles.useSameText]}>On T's plan ✓</Text>
+            </View>
+          ) : real.length || score.reasons.length ? (
             <TouchableOpacity onPress={onUse} style={styles.useBtn} activeOpacity={0.85} accessibilityRole="button" accessibilityLabel="Use T's plan: Show T's changes on the timeline">
               <Text style={styles.useText}>Use T's plan</Text>
             </TouchableOpacity>
@@ -281,9 +310,9 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
 
 // ----- Trip ⋯ menu ----------------------------------------------------------------------------------------------------
 
-export function TripMenu({ visible, onClose, tripId, tripTitle, tripTz, onOpenPlanner, onOpenFeeds }: {
+export function TripMenu({ visible, onClose, tripId, tripTitle, tripTz, onOpenPlanner }: {
   visible: boolean; onClose: () => void; tripId: string; tripTitle: string; tripTz?: string | null;
-  onOpenPlanner: () => void; onOpenFeeds: () => void;
+  onOpenPlanner: () => void;
 }) {
   const insets = useSafeAreaInsets();
   const [spend, setSpend] = useState<ClaudeSpend | null>(null);
@@ -296,10 +325,6 @@ export function TripMenu({ visible, onClose, tripId, tripTitle, tripTz, onOpenPl
           <Text style={styles.sheetTitle}>{tripTitle}</Text>
           <NightlyToggle tripId={tripId} tripTitle={tripTitle} tripTz={tripTz} />
           <Text style={styles.menuLine}>{spend ? spendLine(spend) : 'Claude spend: loading…'}</Text>
-          <TouchableOpacity style={styles.menuBtn} onPress={() => { onClose(); onOpenFeeds(); }} accessibilityRole="button">
-            <Ionicons name="videocam-outline" size={16} color={colors.textPrimary} />
-            <Text style={styles.menuText}>Live feeds: cameras and airports</Text>
-          </TouchableOpacity>
           <TouchableOpacity style={styles.menuBtn} onPress={() => { onClose(); onOpenPlanner(); }} accessibilityRole="button"
             accessibilityLabel="Open the Planner">
             <Ionicons name="sparkles-outline" size={16} color={colors.textPrimary} />
@@ -329,6 +354,10 @@ const styles = StyleSheet.create({
   rpText: { fontSize: 14, fontWeight: '700', color: colors.textPrimary },
   rpSub: { fontSize: 11, color: colors.textSecondary },
   rpLine: { fontSize: 11, color: colors.textSecondary },
+  rpThere: { color: colors.signalOk, fontWeight: '700' },
+  nowRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 8, marginBottom: 2 },
+  nowPill: { fontSize: 10, fontWeight: '800', letterSpacing: 0.8, color: '#000000', backgroundColor: colors.signalOk, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 3, overflow: 'hidden' },
+  nowLn: { flex: 1, height: 2, backgroundColor: colors.signalOk },
   rpErr: { fontSize: 12, color: '#e74c3c' },
   tile: { width: 62, paddingHorizontal: 7, paddingTop: 6, paddingBottom: 5, marginRight: 6, borderRadius: 10, borderWidth: 1, borderColor: '#262626', backgroundColor: colors.surface, gap: 2 },
   tileOn: { borderColor: colors.signalOk, backgroundColor: '#0f1913' },
@@ -344,6 +373,7 @@ const styles = StyleSheet.create({
   },
   barHead: { flexDirection: 'row', alignItems: 'baseline', gap: spacing.sm },
   barBig: { fontFamily: 'Georgia', fontSize: 30, lineHeight: 32, color: colors.textPrimary },
+  barOf: { fontFamily: 'Roboto', fontSize: 12, color: colors.textSecondary },
   vs: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   vsLab: { fontSize: 10, letterSpacing: 1.1, fontWeight: '800', color: colors.signalOk },
   cmp: { flex: 1, gap: 4 },
@@ -367,6 +397,8 @@ const styles = StyleSheet.create({
   link: { fontSize: 12, fontWeight: '700', color: colors.signalOk },
   warn: { fontSize: 12, color: colors.textPrimary, borderLeftWidth: 2, borderLeftColor: colors.textPrimary, paddingLeft: 8 },
   useBtn: { flex: 1.4, minHeight: 44, alignItems: 'center', justifyContent: 'center', borderRadius: radius.sm, backgroundColor: colors.textPrimary },
+  useSame: { backgroundColor: 'transparent', borderWidth: 1, borderColor: colors.border },
+  useSameText: { color: colors.textSecondary },
   useText: { fontSize: 14, fontWeight: '700', color: colors.textInverse },
   details: { gap: 4, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border, paddingTop: 8 },
   detailLine: { fontSize: 12, color: colors.textSecondary, lineHeight: 17 },

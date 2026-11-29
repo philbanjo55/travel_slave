@@ -19,7 +19,7 @@ import verify as V
 ROBOT = '7e57bed0-0000-4000-8000-000000000004'
 HOST = 'https://ohshrzlvvxyovcjmdajc.supabase.co'
 KEY = 'sb_publishable_T0_nU1MSX1HaW3EOVZ4y_Q_07yC-Jb2'
-VERDICTS = ('Good bet', 'Long shot', 'Skip', 'Done, this time has passed', 'Done · this time has passed')
+VERDICTS = ('Good bet', 'Toss-up', 'Long shot', 'Skip', 'Done, this time has passed', 'Done · this time has passed')
 PREP = {}
 
 
@@ -563,4 +563,175 @@ def robot_tell():
     V.check('robot-tell-alive', C.app_alive())
 
 
-SECTIONS = (robot_chips, robot_accept, robot_replan, robot_replan_restart, robot_tell, robot_faults)
+# ---- walk like Phil (Phil, 28 Nov 2026: "How can u check these things for me all the little things", "Build both") ----
+# One pass the way Phil used the app that evening: Re-plan, watch the bar, read the week tiles and "T planned ...",
+# mark a place nailed, Re-plan again, see it gone everywhere (plans, tiles, warnings), Use T's plan, then the button
+# must say the week is already on T's plan. Each screen is saved as a picture (out/shots, walk-*). Every rule the
+# server can judge comes from e2e_checks() (the same t_checks the server logs after each re-plan).
+WALK_TZ = 'America/Denver'
+
+
+def newest_t_run():
+    rows = rest(f"solver_runs?trip_id=eq.{ROBOT}&select=id,created_at,plan_date,stats&order=created_at.desc&limit=40") or []
+    rows = [r for r in rows if (r.get('stats') or {}).get('planner') == 'T' and (r.get('stats') or {}).get('kind') == 'day']
+    return rows[0] if rows else None
+
+
+def day_plans():
+    """The newest T plan per trip date (forecast before typical light, as the app picks), with light_only."""
+    rows = rest(f"solver_runs?trip_id=eq.{ROBOT}&select=id,created_at,stats&order=created_at.desc&limit=200") or []
+    out = {}
+    for r in rows:
+        st = r.get('stats') or {}
+        if st.get('planner') != 'T' or st.get('kind') != 'day': continue
+        d0 = (st.get('days') or [{}])[0]
+        date = d0.get('trip_date'); light = bool(d0.get('light_only'))
+        if not date: continue
+        cur = out.get(date)
+        if cur is None or (cur['light'] and not light):
+            out[date] = {'id': r['id'], 'light': light, 'at': r['created_at']}
+    return out
+
+
+def clock(iso):
+    import zoneinfo
+    t = datetime.datetime.fromisoformat(iso.replace('Z', '+00:00')).astimezone(zoneinfo.ZoneInfo(WALK_TZ))
+    return t.strftime('%-I:%M %p')
+
+
+def wait_replan(tag, seen, limit=360):
+    """After a Re-plan tap: the bar's words over time (no empty bar), then the server's new draft done."""
+    t0 = time.time(); words = []; done = None
+    while time.time() - t0 < limit:
+        st = C.capture(1)
+        hit = [x for x in st.all_texts if re.search(r'Getting the newest forecast|Planning the later days|Re-planning|T is re-planning|Progress:', x)]
+        if hit:
+            w = hit[0][:60]
+            if not words or words[-1] != w: words.append(w)
+        runs = [r for r in state().get('runs', []) if r['id'] not in seen and r.get('name') == 'draft_T']
+        if runs and all(r['status'] in ('done', 'error', 'stopped') for r in runs):
+            done = runs; break
+        time.sleep(4)
+    secs = time.time() - t0
+    print(f'INFO walk {tag}: bar said {words}, runs {done}, {secs:.0f} s', flush=True)
+    V.check(f'walk-{tag}-bar-words', any(re.search(r'forecast|later days|re-planning', w, re.I) for w in words),
+            f'what the bar said: {words}')
+    V.check(f'walk-{tag}-done', done is not None and done[-1]['status'] == 'done' and secs < 300, f'{secs:.0f} s, {done}')
+    return done
+
+
+def walk_checks(tag):
+    try:
+        c = rpc('e2e_checks') or {}
+    except Exception as e:
+        V.check(f'walk-{tag}-server-checks', None, f'e2e_checks failed {e!r}'); return {}
+    probs = [p for p in c.get('problems', []) if p.get('check') not in ('slow_replan',)]
+    V.check(f'walk-{tag}-server-checks', not probs, ' | '.join(p.get('what', '?') for p in probs)[:600] or 'all rules hold')
+    return c
+
+
+def tiles_vs_server(tag):
+    """Each week tile's words against the server: a day with no forecast shows a dash and 'no forecast', a day with
+    one shows a number out of 10."""
+    s = C.capture(1)
+    plans = day_plans(); bad = []; n = 0
+    for c in s.clickables:
+        m = re.match(r'^Day \d+, \w{3} (\w{3}) (\d+)', c['label'])
+        if not m: continue
+        date = next((d for d in plans if datetime.date.fromisoformat(d).strftime('%b') == m.group(1) and datetime.date.fromisoformat(d).day == int(m.group(2))), None)
+        if date is None or date <= (PREP.get('today') or ''): continue
+        n += 1
+        light = plans[date]['light']
+        says_none = 'no forecast' in c['label']
+        says_num = re.search(r', \d+ out of 10', c['label']) is not None
+        if light and not says_none: bad.append(f'{date} has no forecast but the tile says {c["label"][:70]!r}')
+        if not light and not says_num: bad.append(f'{date} has a forecast but the tile says {c["label"][:70]!r}')
+    V.check(f'walk-{tag}-tiles', n > 0 and not bad, ' | '.join(bad)[:600] or f'{n} tiles match the server')
+
+
+def planned_label(tag):
+    run = newest_t_run()
+    s = C.capture(1)
+    line = next((t for t in s.all_texts if t.startswith('T planned ')), None)
+    want = clock(run['created_at']) if run else None
+    ok = line is not None and want is not None and want in line
+    if not ok and line and run:   # a minute either way (the plan is stamped as it ends)
+        t = datetime.datetime.fromisoformat(run['created_at'].replace('Z', '+00:00'))
+        ok = any(clock((t + datetime.timedelta(minutes=k)).isoformat()) in line for k in (-1, 1))
+    V.check(f'walk-{tag}-planned-newest', ok, f'bar: {line!r}, newest T plan: {want}')
+
+
+def robot_walk():
+    if not prepare('walk'): return
+    if open_robot() is None: return
+    C.screenshot('walk-start')
+    # 1. Re-plan from now on
+    seen = {r['id'] for r in state().get('runs', [])}
+    b = safe_tap('Re-plan: ', 'walk-1')
+    if b is None:
+        V.check('walk-1-tap', False, 'no Re-plan button'); return
+    time.sleep(2); C.screenshot('walk-1-bar')
+    wait_replan('1', seen)
+    time.sleep(8)   # the app re-reads the plans when the bar ends
+    C.screenshot('walk-1-after')
+    planned_label('1'); tiles_vs_server('1'); walk_checks('1')
+    # 2. Mark a place nailed that T plans on a later day, then Re-plan again
+    plans = day_plans(); today = PREP.get('today') or ''
+    later = sorted(d for d in plans if d > today)
+    target = None
+    for d in later:
+        pl = rest(f"solver_plans?run_id=eq.{plans[d]['id']}&rank=eq.1&select=visits") or []
+        for v in (pl[0]['visits'] if pl else []):
+            if v.get('stop_id') and v.get('p_good') is not None:
+                target = (v['stop_id'], v.get('name') or '?'); break
+        if target: break
+    if target is None:
+        V.check('walk-2-target', None, 'no later-day visit to nail'); return
+    try:
+        _req(f'{HOST}/functions/v1/solver-actions', {'action': 'mark_shot', 'stop_id': target[0], 'status': 'nailed'})
+        print(f'INFO walk: nailed {target[1]} ({target[0]})', flush=True)
+    except Exception as e:
+        V.check('walk-2-nail', False, f'mark_shot failed {e!r}'); return
+    seen = {r['id'] for r in state().get('runs', [])}
+    if safe_tap('Re-plan: ', 'walk-2') is None:
+        V.check('walk-2-tap', False, 'no Re-plan button'); return
+    wait_replan('2', seen)
+    time.sleep(8); C.screenshot('walk-2-after')
+    c = walk_checks('2')
+    nailed_again = [p for p in c.get('problems', []) if p.get('check') == 'nailed_again']
+    V.check('walk-2-nailed-gone', not nailed_again, ' | '.join(p['what'] for p in nailed_again)[:400] or f'{target[1]} is in no later plan')
+    txt = ' '.join(t for _, _, t in all_screen(10))
+    warn = re.search(r"Not in T's week: ([^›]*)", txt)
+    V.check('walk-2-no-warning-for-nailed', not (warn and target[1].split(' ')[0] in warn.group(1)), warn.group(0)[:200] if warn else 'no warning')
+    planned_label('2'); tiles_vs_server('2')
+    # 3. Use T's plan, then the button must say it is already on T's plan
+    scroll_top()
+    if find("Show T's changes on the timeline", 6) and safe_tap("Show T's changes on the timeline", 'walk-3'):
+        s = None
+        for _ in range(15):
+            s = C.capture(2)
+            if button(s, "Accept T's plan"): break
+        C.screenshot('walk-3-preview')
+        b = button(s, "Accept T's plan") if s else None
+        if b is None:
+            V.check('walk-3-accept', False, 'no Accept button'); return
+        C.tap(b['xy'])
+        for _ in range(30):
+            a = C.capture(2)
+            if V.has(a, 'Plan accepted') or V.has(a, 'Not applied'): break
+        V.check('walk-3-accept', V.has(a, 'Plan accepted'), ' | '.join(a.all_texts)[:300])
+        V.dialog_ok(); time.sleep(6); scroll_top()
+        s = find("Already on T's plan", 6)
+        C.screenshot('walk-3-after')
+        tiles = [c['label'] for c in C.capture(1).clickables if re.match(r'^Day \d+,', c['label'])]
+        changed = [t for t in tiles if re.search(r'\d+ change|new times', t)]
+        V.check('walk-3-on-t-plan', s is not None if not changed else None,
+                "button says 'On T's plan'" if s is not None else f'tiles still show changes: {changed[:4]}')
+    else:
+        V.check('walk-3-accept', None, "no 'Use T's plan' on this day (already the same)")
+    V.check('walk-no-object-text', not V.has(C.capture(1), '[object Object]'))
+    V.check('walk-alive', C.app_alive())
+    prepare('walk-undo')
+
+
+SECTIONS = (robot_chips, robot_accept, robot_replan, robot_replan_restart, robot_tell, robot_faults, robot_walk)

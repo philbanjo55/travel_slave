@@ -149,7 +149,7 @@ export default function StopPlannerSection({ stopId, planner, tripId, tripDate, 
                   onPress={() => tripId && (navigation as any).popTo('Trip', { tripId, date: d.date })}
                   accessibilityRole="button" accessibilityLabel={`${format(parseISO(d.date), 'EEEE d MMM')}: ${k ? VERDICT_TEXT[k] : td ? "not in T's plan" : 'not planned yet'}${best ? ', best day' : ''}. Open that day`}>
                   <Text style={[styles.dayBoxA, here && styles.bold]}>{format(parseISO(d.date), 'EEE d')}</Text>
-                  <Text style={[styles.dayBoxB, { color: k ? VERDICT_COLOR[k] : colors.textTertiary }]}>{k ? (k === 'good' ? 'Good' : k === 'long' ? 'Long' : 'Skip') : '–'}</Text>
+                  <Text style={[styles.dayBoxB, { color: k ? VERDICT_COLOR[k] : colors.textTertiary }]}>{k ? (k === 'good' ? 'Good' : k === 'even' ? 'Even' : k === 'long' ? 'Long' : 'Skip') : '–'}</Text>
                   {v?.start ? <Text style={styles.dayBoxC}>{clock12(v.start, td?.run?.params?.tz ?? tz)}</Text> : null}
                 </TouchableOpacity>
               );

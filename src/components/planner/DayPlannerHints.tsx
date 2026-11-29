@@ -5,7 +5,7 @@ import { useIsFocused, useNavigation } from '@react-navigation/native';
 import { colors, spacing, radius, typography } from '../../theme';
 import { format, isToday } from 'date-fns';
 import {
-  DayChange, GridCell, Plan, PlanRun, PlanVisit, TripSetting, fetchDayRuns, fetchPlans, fetchSubjectGrid, fetchTripSettings,
+  DayChange, GridCell, labelMinutes, tzMinutes, Plan, PlanRun, PlanVisit, TripSetting, fetchDayRuns, fetchPlans, fetchSubjectGrid, fetchTripSettings,
   latestByDay, LIGHT_WORDS, mineReason, clock12, joinRepeats,
 } from '../../services/planner';
 import { VERDICT_COLOR, VERDICT_TEXT, countText, isBig, planKindText, shotsText, verdictOf } from '../../services/plannerWords';
@@ -258,7 +258,7 @@ export function DayScoreCard({ tripId, date, planner, score, onShowChanges, past
   const ends = [...mineRows, ...tRows].map(v => Date.parse(v.end ?? v.start ?? '')).filter(Number.isFinite);
   const tToday = tripToday(run, date);
   const dayDone = !past && date === tToday && ends.length > 0 && Date.now() > Math.max(...ends);
-  const canReplan = !past && !dayDone && date === format(new Date(), 'yyyy-MM-dd');
+  const canReplan = !past && !dayDone && date === tToday;   // the trip's date, not the phone's
   const week = planner.week ?? null;
   const tagOf = (v: PlanVisit): string | null => {
     if (v.booked || (v.rated === false && v.p_good == null)) return null;
@@ -334,19 +334,33 @@ export type StopHint = { p: number; light: string | null; chip: string | null; c
 // entry per visit of a place, and an Accept can put a different entry of the place on the day than the one T's plan
 // named, so a miss by entry falls back to the plan's visit with the same name.
 const placeName = (n: unknown) => String(n ?? '').trim().toLowerCase();
-export function stopHint(stopId: string, planner: DayPlanner | null, name?: string | null): StopHint | null {
+// timeLabel = the time the row shows. A visit of the place at another time of day must not speak for this row (Phil,
+// 28 Nov 2026: Snake River Overlook at 3:45 PM read "Done · this time has passed" at 1:25 PM in Jackson: the row had
+// taken the sunrise visit, which was over when T planned): the plan's visit of the place nearest the row's time wins,
+// and "done" is only said when that visit is the row's own time.
+export function stopHint(stopId: string, planner: DayPlanner | null, name?: string | null, timeLabel?: string | null): StopHint | null {
+  const tz: string | undefined = planner?.run?.params?.tz;
+  const at = labelMinutes(timeLabel);
+  const gap = (x: PlanVisit) => { const m = x.start ? tzMinutes(x.start, tz) : null; return at == null || m == null ? null : Math.abs(m - at); };
+  const mineOf = (x: PlanVisit) => x.stop_id === stopId || (!!name && placeName(x.name) === placeName(name));
   let key = stopId;
   let v = planner?.byStop.get(stopId);
   if (!v && planner && name) {
     for (const [k, x] of planner.byStop) if (placeName(x.name) === placeName(name)) { v = x; key = k; break; }
   }
+  let offTime = false;
+  if (planner && at != null && (!v || (gap(v) ?? 0) > 20)) {
+    const all = [...(planner.mine?.visits ?? []), ...(planner.best?.visits ?? [])].filter(x => mineOf(x) && x.p_good != null && gap(x) != null);
+    const near = all.sort((x, y) => gap(x)! - gap(y)!)[0];
+    if (near && gap(near)! <= 20) { v = near; key = near.stop_id; }
+    else if (v) offTime = true;
+  }
   stopId = key;
   if (!v || v.p_good == null) return null;
-  const tz: string | undefined = planner?.run?.params?.tz;
   const light = v.light ? LIGHT_WORDS[v.light] ?? v.light : null;
   const count = countText(v, planner?.run).replace(/ forecasts$/, '');
   // Over by the time of the newest re-plan: done, no chance or hint (worksheet B2).
-  if (v.done) return { p: v.p_good, light: null, chip: null, done: true, count: '' };
+  if (v.done && !offTime) return { p: v.p_good, light: null, chip: null, done: true, count: '' };
   if (planner?.changed.has(stopId)) return { p: v.p_good, light, chip: null, changed: true, count };
   const better = planner?.betterDay.get(stopId);
   const tryAt = v.best && verdictOf(v.best.p_good) !== verdictOf(v.p_good) && v.best.p_good > v.p_good ? v.best : null;

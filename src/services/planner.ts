@@ -141,7 +141,10 @@ export async function waitForT(tripId: string, tripDate: string, since: string, 
     const st = await fetchPlanningStatus(tripId).catch(() => null);
     if (st && (st.status === 'queued' || st.status === 'running')) continue;
     const r = await find().catch(() => null);
-    if (r || (st && st.status === 'done')) return r;
+    // A finished draft from before this request is not the answer (28 Nov 2026: a Re-plan first downloads the newest
+    // forecast for about a minute before its draft exists, and the app stopped waiting after 6 s, showing nothing).
+    const mine = !!st?.made && new Date(st.made).getTime() >= after - 5000;
+    if (r || (st && st.status === 'done' && mine)) return r;
   }
   return null;
 }
@@ -445,6 +448,18 @@ export function minutesLabel(min: number): string {
   return `${h % 12 === 0 ? 12 : h % 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`;
 }
 // "5:15 PM" in the trip's timezone, the way the app writes stop times.
+// A moment as the clock reads where the trip (or the camera) is, not where the phone is: on a phone two hours east of
+// Jackson a live camera picture read "3:17 PM" beside stops timed in Jackson time (Phil, 28 Nov 2026).
+export function clockAt(d: Date, tz?: string | null, seconds = false): string {
+  try {
+    return new Intl.DateTimeFormat('en-US', { timeZone: tz || undefined, hour: 'numeric', minute: '2-digit', ...(seconds ? { second: '2-digit' } : {}), hour12: true }).format(d);
+  } catch { return minutesLabel(d.getHours() * 60 + d.getMinutes()); }
+}
+// Today's date where the trip is.
+export function dateAt(tz?: string | null, d: Date = new Date()): string {
+  try { return new Intl.DateTimeFormat('en-CA', { timeZone: tz || undefined }).format(d); }
+  catch { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+}
 export function clock12(iso: string | null | undefined, tz?: string): string {
   const m = tzMinutes(iso, tz);
   return m == null ? '—' : minutesLabel(m);

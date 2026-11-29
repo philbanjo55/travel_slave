@@ -10,6 +10,11 @@ on:
   push:
     branches: [claude/planner-option3-emu, claude/planner-option3-emu-before, claude/planner-option3-emu2]
   workflow_dispatch:
+    inputs:
+      only:
+        description: 'Run just these sections on one emulator (e.g. robot_walk). Empty = the full matrix.'
+        required: false
+        default: ''
 
 concurrency:
   group: ${{ github.ref }}
@@ -79,20 +84,9 @@ jobs:
     # install; the 3D sections are the slow ones, so each heavy one has its own machine.
     strategy:
       fail-fast: false
-      matrix:
-        include:
-          # 28 Nov 2026 audit (Phil: yes to the rest): the latest TEST app end to end, online and offline
-          - shard: o3
-            only: option3_checks,stops_page
-          - shard: p1
-            only: replan_now_card,ghost_accept,plan_check_card,tell_t,tell_t_setup,today_auto_open
-          - shard: r1
-            only: robot_chips,robot_accept,robot_replan,robot_replan_restart,robot_tell,robot_faults
-          - shard: off
-            only: offline_o3
-          # 3D shard (sun_3d, offline_3d) left out of this rerun: no 3D code changed, and it froze on software graphics
-          - shard: fo
-            only: find_spot
+      # 28 Nov 2026: walk = 'walk like Phil' on the robot trip (Re-plan, nail, Re-plan, Use T's plan, checked against
+      # the server). A dispatch with input 'only' runs just those sections on one emulator (the nightly walk).
+      matrix: ${{ fromJSON(github.event.inputs.only && format('{{"include":[{{"shard":"pick","only":"{0}"}}]}}', github.event.inputs.only) || '{"include":[{"shard":"o3","only":"option3_checks,stops_page"},{"shard":"p1","only":"replan_now_card,ghost_accept,plan_check_card,tell_t,tell_t_setup,today_auto_open"},{"shard":"r1","only":"robot_chips,robot_accept,robot_replan,robot_replan_restart,robot_tell,robot_faults"},{"shard":"walk","only":"robot_walk"},{"shard":"off","only":"offline_o3"},{"shard":"fo","only":"find_spot"}]}') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4

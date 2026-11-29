@@ -14,13 +14,16 @@
 import { colors } from '../theme';
 import type { Plan, PlanRun } from './planner';
 
-export type Verdict = 'good' | 'long' | 'skip';
-export const VERDICT_TEXT: Record<Verdict, string> = { good: 'Good bet', long: 'Long shot', skip: 'Skip' };
-// The app's palette is black and white with one green: Good bet green, Long shot white, Skip grey.
-export const VERDICT_COLOR: Record<Verdict, string> = { good: colors.signalOk, long: colors.textPrimary, skip: colors.textSecondary };
+export type Verdict = 'good' | 'even' | 'long' | 'skip';
+export const VERDICT_TEXT: Record<Verdict, string> = { good: 'Good bet', even: 'Toss-up', long: 'Long shot', skip: 'Skip' };
+// The app's palette is black and white with one green: Good bet green, Toss-up white, Long shot light grey, Skip grey.
+export const VERDICT_COLOR: Record<Verdict, string> = { good: colors.signalOk, even: colors.textPrimary, long: '#b5b5b5', skip: colors.textSecondary };
 
+// Phil, 28 Nov 2026 ("Shouldn't good bet be higher than 50%"): 50% is a coin flip, about the share of winter daylight
+// hours the Tetons are out anyway. Good bet from 70%, Toss-up 40-69%, Long shot 10-39%, Skip under 10%.
+export const GOOD_AT = 0.7, EVEN_AT = 0.4, LONG_AT = 0.1;
 export const verdictOf = (p: number | null | undefined): Verdict =>
-  p == null ? 'skip' : p >= 0.5 ? 'good' : p >= 0.1 ? 'long' : 'skip';
+  p == null ? 'skip' : p >= GOOD_AT ? 'good' : p >= EVEN_AT ? 'even' : p >= LONG_AT ? 'long' : 'skip';
 
 export const BIG = new Set(['GOD', 'S']);
 export const isBig = (tier: string | null | undefined) => BIG.has(tier ?? '');
@@ -96,6 +99,26 @@ export function expShots(plan: Plan | undefined, tierOf: (id: string) => string 
   return t;
 }
 export const shotsText = (x: number) => (x >= 9.95 ? String(Math.round(x)) : x.toFixed(1));
+
+// The day number (Phil, 28 Nov 2026: "It should just be a number that represents how good the day is for shooting"):
+// the average chance over the rated stops on a plan, at the plan's times, out of 10. Tiers do not enter: they decide
+// what T goes for, not how good the day is, so a day of A and B stops in great weather scores high. A stop visited
+// twice counts once, at its better visit. null = no rated stop with a chance on the plan.
+export function dayTen(plan: Plan | undefined | null, tierOf: (id: string) => string | null | undefined): number | null {
+  if (!plan) return null;
+  const best = new Map<string, number>();
+  for (const v of plan.visits) {
+    if (v.p_good == null || !tierOf(v.stop_id)) continue;
+    best.set(v.stop_id, Math.max(best.get(v.stop_id) ?? 0, v.p_good));
+  }
+  if (!best.size) return null;
+  let t = 0;
+  for (const p of best.values()) t += p;
+  return (10 * t) / best.size;
+}
+export const tenText = (x: number | null | undefined) => (x == null ? '–' : String(Math.round(x)));
+// The same four words as a stop's chance, on the number as shown: 7 and up Good bet, 4-6 Toss-up, 1-3 Long shot, 0 Skip.
+export const tenVerdict = (x: number | null | undefined): Verdict | null => (x == null ? null : verdictOf(Math.round(x) / 10));
 
 // Which plan this is and when it was made: "Evening plan · 9:30 PM", "Morning re-plan · 6:40 AM".
 // The planner version that made the plan (Phil, 8 Nov 2026): "T (BA)" once solver-replay v91 stamps it.

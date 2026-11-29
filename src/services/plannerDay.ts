@@ -2,7 +2,7 @@
 // big subjects on T's plan and on Phil's own day, the week from today, one line per change
 // saying where the stop went and why, and a flag when the morning re-plan came too late.
 import { DayChange, Plan, PlanRun, PlanVisit, mineReason } from './planner';
-import { VERDICT_TEXT, countText, expShots, isBig, lateReplan, verdictOf } from './plannerWords';
+import { VERDICT_TEXT, countText, dayTen, expShots, isBig, lateReplan, verdictOf } from './plannerWords';
 import { TWeek, WeekTotals, mineVisit, placements, samePlace, weekTotals } from './plannerWeekPure';
 
 export type DayCore = {
@@ -12,6 +12,8 @@ export type DayCore = {
 export type DayScore = {
   mine: number | null; best: number; others: number; bigOnDay: boolean; reason: string | null; changes: DayChange[];
   reasons: string[]; week: WeekTotals | null; late: string | null; first: PlanVisit | null; lowerWhy: string | null;
+  // The day number: how good the day is for shooting, out of 10 (plannerWords dayTen), T's plan and your order.
+  ten: number | null; tenMine: number | null;
 };
 const short = (v: { p_good?: number | null } | null | undefined, run: PlanRun | null | undefined) =>
   v ? countText(v, run).replace(/ forecasts$/, '') : 'not scored';
@@ -85,6 +87,7 @@ export function dayScore(planner: DayCore | null, date: string, dayStops: any[],
   }
   return {
     mine, best, others: expShots(planner.best, tierOf, false), bigOnDay, reason, changes,
+    ten: dayTen(planner.best, tierOf), tenMine: reason ? null : dayTen(planner.mine, tierOf),
     reasons: moveReasons(changes.filter(c => isBig(tierOf(c.stop_id)) || c.kind !== 'skipped'), planner, date),
     week, late: lateReplan(planner.run, [planner.best, planner.mine]), first, lowerWhy,
   };

@@ -20,7 +20,7 @@ import { IS_TEST_APP, OPTION3_UI, PLANNER_ON } from '../utils/variant';
 import StopsView, { StopsTab } from '../components/StopsView';
 import {
   fetchClaudeSpend, spendLine, fetchDayRuns, dayChanges, applyWeek, isPastDay, canApply, changesLine,
-  labelMinutes, DayChange,
+  labelMinutes, clockAt, DayChange,
 } from '../services/planner';
 import { DayScoreCard, dayScore, moveReasons, useDayPlanner } from '../components/planner/DayPlannerHints';
 import { VERDICT_TEXT, isLightOnly, shotsText, verdictOf } from '../services/plannerWords';
@@ -31,7 +31,8 @@ import PlanningStrip from '../components/planner/PlanningStrip';
 import { acceptedText } from '../components/planner/PlanView';
 import ProgressBar from '../components/ProgressBar';
 import { errText } from '../utils/errText';
-import { DayBar, ReplanFromNowBar, TripMenu, WeekStrip, skipWords, weekTiles } from '../components/planner/Option3';
+import { DayBar, NowLine, ReplanFromNowBar, TripMenu, WeekStrip, skipWords, weekTiles } from '../components/planner/Option3';
+import { nowPlace, useTripClock } from '../services/tripClock';
 import { useWeekAudit } from '../services/weekAudit';
 import { useTripPlaces } from '../services/stopsPage';
 
@@ -115,6 +116,7 @@ export default function TripScreen() {
   useEffect(() => { setGhost(false); setPop(null); }, [activeDay, planner?.run?.id]);
   // A day that is over: no changes to show or accept (past days never change).
   const pastDay = !!shownDay?.date && isPastDay(shownDay.date, planTz);
+  const clock = useTripClock(planTz);   // the time where the trip is
   // What accepting T's plan for the rest of the trip does (every day it changes, set aside,
   // tight connections), shown before Accept.
   // A preview that fails (no signal, server error, 20 s timeout) says so and can be tried again (27 Nov 2026: the
@@ -236,6 +238,19 @@ export default function TripScreen() {
   const { count: placeCount } = useTripPlaces(OPTION3_UI ? tripId : null, currentTripData);
   const tiles = useMemo(() => weekTiles(planner?.week ?? null, currentTripData?.days ?? [], id => planner?.tiers.get(id) ?? null, todayDate, planTz),
     [planner?.week, planner?.tiers, currentTripData, todayDate, planTz]);
+  // Every day from today on already matches T's plan (Phil, 28 Nov 2026: "If I used the latest of Ts plan, don't let me
+  // click 'use ts plan' if it's just the same thing again"): no stop in or out, no time moved, on any day ahead.
+  // The Re-plan bar's "T planned ..." is T's newest plan of the trip, not the open day's (Phil, 28 Nov 2026: after an
+  // evening re-plan only the later days change, and the bar still showed today's 1:49 PM plan).
+  const newestRun = useMemo(() => {
+    let best = planner?.run ?? null;
+    for (const d of planner?.week?.days ?? []) if (d.run && (!best || d.run.created_at > best.created_at)) best = d.run;
+    return best;
+  }, [planner?.run, planner?.week]);
+  const weekSame = useMemo(() => {
+    const ahead = [...tiles.values()].filter(t => !t.past && t.planned);
+    return ahead.length > 0 && ahead.every(t => !t.changes && !t.moves);
+  }, [tiles]);
   // The last trip day T planned on a real forecast (the rest are typical light): "forecast to Mon".
   const forecastTo = useMemo(() => {
     const ds = (planner?.week?.days ?? []).filter(d => d.date >= todayDate && d.run && !isLightOnly(d.run)).map(d => d.date).sort();
@@ -440,6 +455,9 @@ export default function TripScreen() {
   const { trip, days } = currentTripData;
   const day = days[activeDay];
   const stops = day?.stops || [];
+  // Today only: where "now" (trip time) falls among the rows, and which rows are over.
+  const nowRows: any[] = ghostRows ? ghostRows.map(r => r.item) : stops;
+  const nowAt = OPTION3_UI && !stopsOn && !!day?.date && day.date === clock.date ? nowPlace(nowRows, clock.min, labelMinutes) : null;
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
@@ -465,7 +483,7 @@ export default function TripScreen() {
         <TouchableOpacity onPress={recalcDriveTimes} disabled={recalculating}>
           <Ionicons name="time-outline" size={20} color={recalculating ? colors.textTertiary : colors.textSecondary} />
         </TouchableOpacity>
-        {PLANNER_ON && !OPTION3_UI && (
+        {PLANNER_ON && (
           <TouchableOpacity onPress={() => navigation.navigate('Feeds', { tripId })} style={styles.plannerBtn}
             accessibilityLabel="Open the live feeds">
             <Ionicons name="videocam-outline" size={18} color={colors.textPrimary} />
@@ -487,10 +505,10 @@ export default function TripScreen() {
       </View>
       {OPTION3_UI ? (
         <TripMenu visible={menu} onClose={() => setMenu(false)} tripId={tripId} tripTitle={trip.title} tripTz={trip.timezone}
-          onOpenPlanner={() => navigation.navigate('Planner', { tripId })} onOpenFeeds={() => navigation.navigate('Feeds', { tripId })} />
+          onOpenPlanner={() => navigation.navigate('Planner', { tripId })} />
       ) : null}
 
-      {OPTION3_UI ? <ReplanFromNowBar tripId={tripId} tripTitle={trip.title} run={planner?.run ?? null} tz={planTz} forecastTo={forecastTo} />
+      {OPTION3_UI ? <ReplanFromNowBar tripId={tripId} tripTitle={trip.title} run={newestRun} tz={planTz} forecastTo={forecastTo} nowLabel={clock.label !== clockAt(new Date()) ? clock.label : null} />
         : PLANNER_ON ? <PlanningStrip tripId={tripId} onView={() => navigation.navigate('Planner', { tripId, tab: 'plans', date: day?.date })} /> : null}
 
       <View style={styles.tabBarWrapper}>
@@ -586,7 +604,7 @@ export default function TripScreen() {
           <View style={styles.listHead}>
             {day?.date ? (
               <DayBar tripId={tripId} date={day.date} planner={planner} score={score} past={pastDay} places={places3}
-                details={score?.reasons ?? []} days={days} onUse={() => { setPop(null); setGhost(true); }}
+                details={score?.reasons ?? []} days={days} weekSame={weekSame} onUse={() => { setPop(null); setGhost(true); }}
                 weather={<DayWeatherOverview rows={Object.values(dayWeather)} dayDate={day?.date} />} />
             ) : null}
           </View>
@@ -600,7 +618,11 @@ export default function TripScreen() {
           </View>
         ) : undefined}
         contentContainerStyle={[styles.stopList, ghostRows && (ghost || !OPTION3_UI) ? { paddingBottom: (ghostDetails ? 260 : 130) + insets.bottom } : null]}
+        ListFooterComponent={nowAt && nowAt.index < 0 && nowRows.length ? <NowLine label={clock.label} /> : undefined}
         renderItem={({ item, index }: { item: any; index: number }) => PLANNER_ON ? (
+          <View>
+          {nowAt && nowAt.index === index ? <NowLine label={clock.label} /> : null}
+          <View style={nowAt?.passed[index] ? styles.passedRow : null}>
           <TimelineRow item={item} index={index} isLast={index === (ghostRows ?? stops).length - 1} weather={dayWeather[item.id]} dayDate={day?.date}
             planner={planner} ghost={ghostRows ? ghostRows[index]?.tag : null}
             change={changes.find(c => c.stop_id === item.id && c.kind !== 'added') ?? null}
@@ -626,6 +648,8 @@ export default function TripScreen() {
               const d = ghostRows ? (currentTripData?.days ?? []).find((x: any) => (x.stops ?? []).some((s: any) => s.id === item.id)) : day;
               if (d) navigation.navigate('StopDetail', { stopId: item.id, dayId: d.id });
             }} />
+          </View>
+          </View>
         ) : (
           <View>
             {index > 0 && (
@@ -856,6 +880,7 @@ const styles = StyleSheet.create({
   mapBtnText: { ...typography.labelMedium, color: colors.textPrimary },
   deleteDayBtn: { padding: spacing.sm, marginRight: spacing.sm },
   stopList: { paddingHorizontal: spacing.xl, paddingTop: spacing.sm, paddingBottom: 100 },
+  passedRow: { opacity: 0.45 },
   connector: { height: 28, flexDirection: 'row', alignItems: 'center', paddingLeft: 84, position: 'relative' },
   connectorLine: { position: 'absolute', left: 91, top: 0, bottom: 0, width: StyleSheet.hairlineWidth, backgroundColor: colors.border },
   driveBadge: {

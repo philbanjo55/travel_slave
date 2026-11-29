@@ -170,7 +170,7 @@ export default function OverviewTab({ tripId, days, goPlans, goTab, extra }: {
                     <View style={{ flex: 1 }}><ScoreBar mine={r.mine != null ? (100 * r.mine) / maxShots : null} best={r.best != null ? (100 * r.best) / maxShots : null} height={4} /></View>
                   </View>
                   <Text style={styles.dayTop} numberOfLines={1}>
-                    {r.top?.length ? `Good bet${r.top.length === 1 ? '' : 's'}: ${r.top.join(' · ')}` : (r.best ?? 0) < 0.1 ? 'No good bet among the big subjects' : 'Long shots only'}
+                    {r.top?.length ? `Good bet${r.top.length === 1 ? '' : 's'}: ${r.top.join(' · ')}` : (r.best ?? 0) < 0.1 ? 'No good bet among the big subjects' : (r.best ?? 0) >= 0.4 ? 'Toss-ups at best' : 'Long shots only'}
                   </Text>
                 </>
               ) : <Text style={styles.dayTop}>Not planned</Text>}

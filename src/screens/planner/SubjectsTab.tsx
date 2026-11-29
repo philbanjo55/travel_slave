@@ -67,7 +67,7 @@ export default function SubjectsTab({ tripId, days, tz, goPlans }: {
       </View>
       <View style={styles.legend}>
         <View style={[styles.cell, styles.great]} /><Text style={styles.legendText}>Good bet</Text>
-        <View style={[styles.cell, styles.soso]} /><Text style={styles.legendText}>Long shot</Text>
+        <View style={[styles.cell, styles.soso]} /><Text style={styles.legendText}>Toss-up or long shot</Text>
         <View style={[styles.cell, styles.poor]} /><Text style={styles.legendText}>Skip</Text>
         <View style={[styles.cell, styles.own]} /><Text style={styles.legendText}>your day for it</Text>
       </View>
@@ -106,7 +106,7 @@ export default function SubjectsTab({ tripId, days, tz, goPlans }: {
                   const own = ownDays(s).has(d.id);
                   const v = t?.visit.p_good ?? null;
                   const k = v != null ? verdictOf(v) : null;
-                  return <View key={d.id} style={[styles.cell, k === 'good' ? styles.great : k === 'long' ? styles.soso : k === 'skip' ? styles.poor : styles.empty, own && styles.own]} />;
+                  return <View key={d.id} style={[styles.cell, k === 'good' ? styles.great : k === 'even' || k === 'long' ? styles.soso : k === 'skip' ? styles.poor : styles.empty, own && styles.own]} />;
                 })}
               </View>
             </TouchableOpacity>
