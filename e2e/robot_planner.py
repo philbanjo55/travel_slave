@@ -776,9 +776,12 @@ def walk_hold_mark():
         if card is None: continue
         stop = next(x for x in shoots if x['name'] in card['label'])
         x, y = card['xy']
-        C.adb('shell', 'input', 'swipe', str(x), str(y), str(x), str(y), '900'); time.sleep(1.5)
+        print(f"INFO hold: pressing {card['label'][:60]!r} at {card['xy']}", flush=True)
+        C.adb('shell', 'input', 'swipe', str(x), str(y), str(x), str(y), '1500'); time.sleep(2)
         b = C.capture(1); C.screenshot('walk-hold-bubble')
         opts = [c['label'] for c in b.clickables if c['label'].split(',')[0] in ('Nailed it', 'Got it, go back for better', 'Missed it')]
+        if not opts:
+            print('INFO hold screen: ' + ' | '.join(b.all_texts)[:900] + ' / clickables: ' + ' | '.join(c['label'][:40] for c in b.clickables)[:600], flush=True)
         V.check('walk-hold-bubble', len(opts) == 3, f"{stop['name']}: {opts}")
         n = button(b, 'Nailed it')
         if n is None: return
