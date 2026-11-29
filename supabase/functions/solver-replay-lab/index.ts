@@ -2088,8 +2088,13 @@ Deno.serve(async (req) => {
         const levelOf = (x: number) => { const w = nodes[x].ws; if (!ladder) return w >= DEFAULTS.TIER_W.S ? 0 : -1; return LADDER.findIndex(v => w >= v); };
         const nLv = ladder ? LADDER.length : 1;
         // Candidates kept by the tier rule: level by level, those within tier_tol of the best at that level.
+        // tier_tol_shot (run config, 29 Nov 2026): the margin at each level is that share of ONE shot of the level's tier
+        // (0.15 = 1.5 points at GOD, 0.75 at S, 0.3 at A) instead of a flat tier_tol. With the flat 0.5, a Jenny Lake day
+        // that cost 6% of one GOD shot (Monte Carlo noise size) never got past the GOD level, every evening of the week.
+        const TOL_SHOT = cfg.tier_tol_shot != null ? Number(cfg.tier_tol_shot) : null;
+        const tolAt = (i: number) => TOL_SHOT == null ? TIER_TOL : TOL_SHOT * (ladder ? LADDER[i] : DEFAULTS.TIER_W.S);
         const tierKeep = <T,>(xs: T[], lvOf: (x: T) => number[]) => { let p = xs;
-          for (let i = 0; i < nLv; i++) { const mx = Math.max(...p.map(x => lvOf(x)[i] ?? 0)); p = p.filter(x => (lvOf(x)[i] ?? 0) >= mx - TIER_TOL); }
+          for (let i = 0; i < nLv; i++) { const mx = Math.max(...p.map(x => lvOf(x)[i] ?? 0)); p = p.filter(x => (lvOf(x)[i] ?? 0) >= mx - tolAt(i)); }
           return p; };
         const hiN = (x: number) => nodes[x].ws >= DEFAULTS.TIER_W.S;
         const hiU = (u: number[]) => u.some(hiN);
@@ -2568,9 +2573,21 @@ Deno.serve(async (req) => {
           // Every ski outing must still fit after tomorrow: a candidate that leaves
           // more outings than the days after it can hold is out (Phil: every place
           // is a must-do), whatever the weather says.
+          // tier_protect (run config, 29 Nov 2026, Phil: "The first things that get dropped are by lowest tier"): a candidate
+          // that spends tomorrow on an outing also has to leave room for every open outing of a HIGHER tier than its own
+          // lowest one (31 Dec 2024 test week: Taggart & Bradley (B) took two ski days after hidden-peak misses and Jenny
+          // Lake (A) was never planned). A day with no outing is unaffected: GOD / S still come first.
+          const tierProtect = tierFirst && !!cfg.tier_protect;
+          const outTier = (st: State) => {
+            let lo = Infinity;
+            for (const v of st.route) for (const u of longs) if (u.includes(v.n)) lo = Math.min(lo, Math.max(...u.map(x => nodes[x].ws)));
+            return lo;
+          };
           const fitsLater = (st: State) => {
+            const lo = tierProtect ? outTier(st) : Infinity;
+            const keepU = (u: number[]) => !tierFirst || hiU(u) || (lo < Infinity && Math.max(...u.map(x => nodes[x].ws)) > lo);
             // v103: a place whose window has closed (no date left from tomorrow's on) cannot be fitted anywhere: not counted.
-            const left = longs.filter(u => (!tierFirst || hiU(u)) && !u.every(x => st.visited[x]) && (!winOf.size || remaining.some(td => unitInWin(u, td))));
+            const left = longs.filter(u => keepU(u) && !u.every(x => st.visited[x]) && (!winOf.size || remaining.some(td => unitInWin(u, td))));
             const used = remaining.map(() => 0);
             // Same 200k cap as the outing-day search (run config mc_fit_steps); past it, keep the candidate.
             let steps = 0;
