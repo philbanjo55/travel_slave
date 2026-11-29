@@ -27,6 +27,7 @@ import { VERDICT_TEXT, isLightOnly, shotsText, verdictOf } from '../services/pla
 import { placements } from '../services/plannerWeekPure';
 import { briefSeenAt } from '../services/plannerSeen';
 import { GhostTag, TimelineRow } from '../components/planner/DayTimeline';
+import { MarkShotLayer, MarkTarget } from '../components/planner/MarkShot';
 import PlanningStrip from '../components/planner/PlanningStrip';
 import { acceptedText } from '../components/planner/PlanView';
 import ProgressBar from '../components/ProgressBar';
@@ -238,6 +239,7 @@ export default function TripScreen() {
     if (i >= 0) { goToDay(i); navigation.setParams({ date: undefined }); }
   }, [jumpDate, currentTripData, goToDay]);
   const [menu, setMenu] = useState(false);
+  const [markFor, setMarkFor] = useState<MarkTarget | null>(null);
   const { count: placeCount } = useTripPlaces(OPTION3_UI ? tripId : null, currentTripData);
   const tiles = useMemo(() => weekTiles(planner?.week ?? null, currentTripData?.days ?? [], id => planner?.tiers.get(id) ?? null, todayDate, planTz, todayOver),
     [planner?.week, planner?.tiers, currentTripData, todayDate, planTz, todayOver]);
@@ -628,6 +630,8 @@ export default function TripScreen() {
           <View style={nowAt?.passed[index] ? styles.passedRow : null}>
           <TimelineRow item={item} index={index} isLast={index === (ghostRows ?? stops).length - 1} weather={dayWeather[item.id]} dayDate={day?.date}
             planner={planner} ghost={ghostRows ? ghostRows[index]?.tag : null}
+            onHold={OPTION3_UI && planner?.tiers.has(item.id) ? (x, y) => setMarkFor({ stopId: item.id, name: item.name, x, y,
+              status: planner?.nailed?.has(item.id) ? 'nailed' : planner?.got?.has(item.id) ? 'got' : null }) : undefined}
             change={changes.find(c => c.stop_id === item.id && c.kind !== 'added') ?? null}
             onChip={pastDay ? undefined : () => setPop(p => (p === item.id ? null : item.id))}
             popover={!ghostRows && pop === item.id && score ? (
@@ -821,6 +825,7 @@ export default function TripScreen() {
           <AcceptBar a={acceptStep} />
         </View>
       ) : null}
+      {OPTION3_UI ? <MarkShotLayer tripId={tripId} tripTitle={trip.title} target={markFor} onClose={() => setMarkFor(null)} /> : null}
     </SafeAreaView>
   );
 }

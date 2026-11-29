@@ -9,6 +9,7 @@ import { DayChange } from '../../services/planner';
 import { VERDICT_TEXT, verdictOf, isLightOnly } from '../../services/plannerWords';
 import { sunPosition, parseTimeLabel, SUN_UP_GEO } from '../../utils/sunEngine';
 import { OPTION3_UI } from '../../utils/variant';
+import { MarkPill } from './MarkShot';
 
 // A rated stop whose time on the day is after that day's sunset at the stop (sun below the horizon at its start time,
 // worked out from the stop's own position and date, never a fixed hour): T gives it no chance, so the card says why
@@ -39,8 +40,10 @@ export type GhostTag = { kind: 'same' | 'moved' | 'added' | 'skipped'; change?: 
 // left column, each stop is a dot on the line with the drive between stops on
 // the line itself; shoot stops are cards with their weather at their time and
 // the planner's chance, logistics stops stay one thin row.
-export function TimelineRow({ item, index, isLast, weather, planner, onPress, ghost, change, onChip, popover, dayDate }: {
+export function TimelineRow({ item, index, isLast, weather, planner, onPress, ghost, change, onChip, popover, dayDate, onHold }: {
   item: any; index: number; isLast: boolean; weather?: WeatherRow; planner: DayPlanner | null; onPress: () => void; dayDate?: string | null;
+  // Hold a shoot card: mark how the shot went (x, y = where the finger is).
+  onHold?: (x: number, y: number) => void;
   ghost?: GhostTag | null; change?: DayChange | null; onChip?: () => void; popover?: React.ReactNode;
 }) {
   const shoot = !!item.shot_type && item.shot_type !== 'logistics';
@@ -62,6 +65,7 @@ export function TimelineRow({ item, index, isLast, weather, planner, onPress, gh
         </View>
       ) : null}
       <TouchableOpacity style={[styles.row, g === 'skipped' && styles.dim]} onPress={onPress} activeOpacity={0.75}
+        onLongPress={shoot && onHold && !ghost ? e => onHold(e.nativeEvent.pageX, e.nativeEvent.pageY) : undefined} delayLongPress={350}
         accessibilityRole="button" accessibilityLabel={`${item.time_label ?? ''} ${item.name}${fresh ? ', new in T\'s plan' : g === 'skipped' ? ', not in T\'s plan' : ''}`}>
         <View style={[styles.gutter, styles.gutterTime]}>
           <Text style={[styles.time, shoot && styles.timeShoot, fresh && styles.timeNew]}>{item.time_label || ''}</Text>
@@ -183,10 +187,11 @@ function ShootCard3({ item, weather: w, planner, ghost, dayDate }: {
   const typical = isLightOnly(planner?.run);
   const vd = hint && !hint.done && !typical ? verdictOf(hint.p) : null;
   const col = vd === 'good' ? colors.signalOk : vd === 'even' ? colors.textPrimary : vd === 'long' ? AMBER : '#8a8a8a';
-  const pct = hint && !hint.done && !typical ? Math.round(hint.p * 100) : null;
+  const pct = hint && !hint.done && !typical && !(planner?.nailed?.has(item.id) && !ghost) ? Math.round(hint.p * 100) : null;
   const dark = !hint && !ghost && tier && afterSunset(item, dayDate, planner?.run?.params?.tz);
+  const mark = planner?.nailed?.has(item.id) ? 'nailed' as const : planner?.got?.has(item.id) ? 'got' as const : null;
   return (
-    <View style={[styles.card3, g === 'added' && styles.card3New, gone && styles.card3Gone]}>
+    <View style={[styles.card3, g === 'added' && styles.card3New, gone && styles.card3Gone, mark === 'nailed' && !ghost && styles.card3Nailed]}>
       <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
         <View style={styles.cardHead}>
           <Text style={[styles.cardName, gone && styles.struck]} numberOfLines={1}>{item.name}</Text>
@@ -202,7 +207,8 @@ function ShootCard3({ item, weather: w, planner, ghost, dayDate }: {
           {typical && hint && !hint.done && !gone ? <Text style={styles.meta3} accessibilityLabel="No forecast yet">No forecast yet · typical light</Text> : null}
           {dark ? <Text style={styles.meta3} accessibilityLabel="After sunset">After sunset</Text> : null}
         </View>
-        {!gone && hint?.chip ? <Text style={styles.chip3} numberOfLines={1}>{hint.chip}</Text> : null}
+        {!gone && hint?.chip && mark !== 'nailed' ? <Text style={styles.chip3} numberOfLines={1}>{hint.chip}</Text> : null}
+        {!ghost ? <MarkPill status={mark} /> : null}
       </View>
       {!gone && pct != null ? (
         <View style={styles.pct3} accessibilityLabel={`${pct} percent chance`}>
@@ -219,6 +225,7 @@ function ShootCard3({ item, weather: w, planner, ghost, dayDate }: {
 
 const GUTTER = 58;
 const styles = StyleSheet.create({
+  card3Nailed: { opacity: 0.55 },
   darkLine: { fontSize: 11, color: colors.textSecondary, marginTop: 4 },
   row: { flexDirection: 'row', alignItems: 'stretch' },
   driveRow: { flexDirection: 'row', alignItems: 'center', minHeight: 22 },
