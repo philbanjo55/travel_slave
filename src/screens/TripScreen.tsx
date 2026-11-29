@@ -500,6 +500,9 @@ export default function TripScreen() {
           </Text>
         </View>
         {isSyncing && <ActivityIndicator color={colors.accentDim} size="small" />}
+        {/* The weather button is gone on the new look (Phil, 29 Nov 2026: "Remove it, Re-plan does everything"): a Re-plan
+            pulls T's forecast and every stop's weather together. */}
+        {!OPTION3_UI && (
         <TouchableOpacity onPress={updateTripWeather} disabled={weatherUpdating} style={styles.headerBtn}>
           {weatherUpdating
             ? (weatherProgress && weatherProgress.total > 0
@@ -507,6 +510,7 @@ export default function TripScreen() {
                 : <ActivityIndicator color={colors.textSecondary} size="small" />)
             : <Ionicons name="partly-sunny-outline" size={20} color={colors.textSecondary} />}
         </TouchableOpacity>
+        )}
         <TouchableOpacity onPress={recalcDriveTimes} disabled={recalculating}>
           <Ionicons name="time-outline" size={20} color={recalculating ? colors.textTertiary : colors.textSecondary} />
         </TouchableOpacity>
