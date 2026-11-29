@@ -8,7 +8,7 @@ import { ClaudeSpend, DayChange, PlanRun, clock12, clockAt, dayChanges, fetchCla
 import { VERDICT_COLOR, VERDICT_TEXT, dayTen, isLightOnly, planKindText, shotsText, tenText, tenVerdict } from '../../services/plannerWords';
 import { TWeek, placements, samePlace } from '../../services/plannerWeekPure';
 import { failReplanNow, useReplanNow } from '../../services/replanNowStore';
-import { usePlanningStatus } from '../../services/planningStatus';
+import { usePlanningStatus, weatherOf } from '../../services/planningStatus';
 import { useReplanMode, MODE_SUB } from '../../services/onePass';
 import { replanFromNow } from '../../services/replanFromNow';
 import { errText } from '../../utils/errText';
@@ -44,7 +44,11 @@ export function ReplanFromNowBar({ tripId, tripTitle, run, tz, forecastTo, nowLa
   const later = planning.kind === 'running';
   const done = later && s && (s.status === 'queued' || s.status === 'running') ? s.night : 0;
   const total = later && s && (s.status === 'queued' || s.status === 'running') ? s.nights : 0;
-  const planned = run ? `T planned ${clock12(run.created_at, tz)}${format(parseISO(run.created_at), 'yyyy-MM-dd') === format(new Date(), 'yyyy-MM-dd') ? '' : ` ${format(parseISO(run.created_at), 'EEE')}`} · ${forecastTo ? `forecast to ${forecastTo}` : isLightOnly(run) ? 'typical weather' : 'forecast'}` : 'Not planned yet';
+  // The weather T has, always on show (Phil, 28 Nov 2026: "It needs to be obvious when a weather pull happens"): when
+  // the newest forecast came in, in the trip's time like the rest of the line, and a green line while a pull runs.
+  const wx = weatherOf(tripId);
+  const wxAt = wx.at ? clockAt(new Date(wx.at), tz) : null;
+  const planned = run ? `T planned ${clock12(run.created_at, tz)}${format(parseISO(run.created_at), 'yyyy-MM-dd') === format(new Date(), 'yyyy-MM-dd') ? '' : ` ${format(parseISO(run.created_at), 'EEE')}`}${wxAt ? ` · weather ${wxAt}` : ''} · ${forecastTo ? `to ${forecastTo}` : isLightOnly(run) ? 'typical weather' : 'forecast'}` : 'Not planned yet';
   return (
     <View style={styles.rpWrap}>
       <TouchableOpacity onPress={go} disabled={busy} style={[styles.rpCard, busy && { opacity: 0.75 }]} activeOpacity={0.8} accessibilityRole="button"
@@ -56,7 +60,8 @@ export function ReplanFromNowBar({ tripId, tripTitle, run, tz, forecastTo, nowLa
           <Text style={styles.rpText}>{busy || later ? 'Re-planning…' : 'Re-plan from now on'}</Text>
           {now.phase === 'error' ? <Text style={styles.rpErr} numberOfLines={3}>{now.message}</Text>
             : now.phase === 'running' || later ? null
-            : <Text style={styles.rpLine} numberOfLines={1} accessibilityLabel={nowLabel ? `${planned}. ${nowLabel} there now` : planned}>
+            : wx.pulling ? <Text style={[styles.rpLine, styles.rpThere]} numberOfLines={1} accessibilityLabel="Getting the newest weather">Getting the newest weather…</Text>
+            : <Text style={styles.rpLine} numberOfLines={2} accessibilityLabel={nowLabel ? `${planned}. ${nowLabel} there now` : planned}>
                 {planned}{nowLabel ? <Text style={styles.rpThere}> · {nowLabel} there</Text> : null}
               </Text>}
         </View>
@@ -68,7 +73,7 @@ export function ReplanFromNowBar({ tripId, tripTitle, run, tz, forecastTo, nowLa
           const fc = planning.kind === 'running' && !!planning.forecast;
           const txt = fc ? 'Getting the newest forecast' : 'Planning the later days';
           // How new the forecast is (Phil, 28 Nov 2026): a second tap within 20 min reuses the last pull, so say when.
-          const fa = !fc && planning.kind === 'running' && planning.forecastAt ? `forecast from ${clockAt(new Date(planning.forecastAt))}` : null;
+          const fa = !fc && planning.kind === 'running' && planning.forecastAt ? `weather from ${clockAt(new Date(planning.forecastAt), tz)}` : null;
           return <ProgressBar label={fa ? `${txt}, ${fa}` : txt} text={txt} detail={fa} compact steps={['Forecast', 'Days']} step={fc || !total ? (fc ? 0 : 1) : 1}
             within={fc || !total ? null : Math.max(0.04, done / total)} count={fc ? 'step 1 of 2' : total ? `${done} of ${total} days` : 'step 2 of 2'} />;
         })()
