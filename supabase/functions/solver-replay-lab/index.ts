@@ -2531,6 +2531,11 @@ Deno.serve(async (req) => {
             dfs(0, 0);
             return { later: best, gain: best - greedyLater, tried, capped: stopped };
           };
+          // mc_walk (run config, 30 Nov 2026, Phil's week walk-through): a once-only outing counts as done only in
+          // the weather versions where it comes out good (V >= GOOD); in the others it stays wanted (Phil marks it
+          // Missed and T plans it again), so skiing Jenny Lake on a day every forecast calls hidden no longer looks
+          // like it frees a later day.
+          const mcWalk = !!cfg.mc_walk;
           const scoreCand = (c: { p: DayPlan; st: State }, vb: Map<number, Uint8Array>[]) => {
             const tot = new Float32Array(S);
             const lvSum: number[] = new Array(nLv).fill(0);
@@ -2544,7 +2549,8 @@ Deno.serve(async (req) => {
                 const w = c.p.W(x, Math.round(r.start / SLOT)); const val0 = w ? w[k % w.length] : 0;
                 const g = nodes[x].group, prev = bestG.get(g) ?? 0;
                 if (tierFirst) { const lv = levelOf(x); if (lv >= 0) lvSum[lv] += nodes[x].w * Math.max(0, val0 - prev) / 250; }
-                v += nodes[x].w * Math.max(0, val0 - prev) / 250; bestG.set(g, Math.max(prev, val0)); did.add(x);
+                v += nodes[x].w * Math.max(0, val0 - prev) / 250; bestG.set(g, Math.max(prev, val0));
+                if (!mcWalk || !nodes[x].once || val0 >= GOOD) did.add(x);
               }
               const v0 = v, bestG0 = we ? new Map(bestG) : bestG, did0 = we ? new Set(did) : did;
               for (let h = 1; h < days.length; h++) {
@@ -2554,7 +2560,8 @@ Deno.serve(async (req) => {
                 let used = 0;
                 for (const o of opts) {
                   const d = nodes[o.x].dur + 30; if (used + d > cap[h][o.j]) continue;
-                  used += d; did.add(o.x); v += o.gain;
+                  used += d; v += o.gain;
+                  if (!mcWalk || !nodes[o.x].once || vb[h].get(o.x)![k] >= GOOD) did.add(o.x);
                   if (tierFirst) { const lv = levelOf(o.x); if (lv >= 0) lvSum[lv] += o.gain; }
                   const g = nodes[o.x].group; bestG.set(g, Math.max(bestG.get(g) ?? 0, vb[h].get(o.x)![k]));
                 }
