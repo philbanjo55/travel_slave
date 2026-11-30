@@ -855,6 +855,7 @@ Deno.serve(async (req) => {
     const unitInWin = (u: number[], td: string) => (nodes[u[0]].together ? u.every(x => inWin(x, td)) : u.some(x => inWin(x, td)));
     // Held for a better day (set by the every-place planner): node -> the date it is kept off.
     const heldOn = new Map<number, string>();
+    let clearDbg: { name: string; v0: number; why: string }[] | null = null;  // clear_hold: what each night decided (stats.clear_hold)
     // Tell T: a trip day's rules on the plan's nodes (null = no note that day: nothing changes).
     const lockedIds = new Set<string>(lockedInputs.map(r => r.stop_id));
     const notesCache = new Map<string, DayNotes | null>();
@@ -2228,12 +2229,16 @@ Deno.serve(async (req) => {
             return place(0);
           };
           const later = longs.filter((u, k) => bestA[k] > 0 && !covered(u));
+          clearDbg = [];
           for (const u of [...req, ...want].filter(u => longs.includes(u))) {
-            if (held.includes(u) || clearHeld.includes(u) || !u.some(x => nodes[x].once) || u.some(x => cloudOk.has(nodes[x].id)) || lastDay(u) <= 0) continue;
-            if (days[0].notes && u.some(x => days[0].notes!.mustG.has(nodes[x].group))) continue;  // a note wants it tomorrow
-            if (val(u, 0) >= cmin) continue;
-            if (!fitsAfter([...later, ...clearHeld, u])) continue;
-            clearHeld.push(u); held.push(u); for (const x of u) heldOn.set(x, remaining[0]);
+            if (held.includes(u) || clearHeld.includes(u) || !u.some(x => nodes[x].once) || u.some(x => cloudOk.has(nodes[x].id))) continue;
+            const nm = u.map(x => nodes[x].name).filter((x, i, a) => a.indexOf(x) === i).join(' + '), v0 = Math.round(val(u, 0) * 1000) / 1000;
+            const say = (why: string) => clearDbg!.push({ name: nm, v0, why });
+            if (lastDay(u) <= 0) { say('last chance'); continue; }
+            if (days[0].notes && u.some(x => days[0].notes!.mustG.has(nodes[x].group))) { say('note'); continue; }  // a note wants it tomorrow
+            if (val(u, 0) >= cmin) { say('good enough'); continue; }
+            if (!fitsAfter([...later, ...clearHeld, u])) { say('no room later'); continue; }
+            clearHeld.push(u); held.push(u); for (const x of u) heldOn.set(x, remaining[0]); say('held');
           }
           if (clearHeld.length) { req = req.filter(u => !clearHeld.includes(u)); want = want.filter(u => !clearHeld.includes(u)); }
         }
@@ -2864,6 +2869,50 @@ Deno.serve(async (req) => {
           const at = departAt();
           if (at != null && at < dawnAt) { await departStep(at); departDone = true; }
         }
+        // clear_hold at the morning looks (30 Nov 2026): the night picks a ski day on the evening forecast, but on the
+        // cloudy outing days of the bench it was the dawn look (airport / cameras) that turned it hopeless (Jenny Lake
+        // ~50% at night, ~9% at dawn), and the re-plan kept the night's required places. So each morning re-plan holds
+        // a once-only outing that needs the peaks when, on the morning build, its best moment today is below clear_min,
+        // nothing of it is begun, it is not its last chance, and every open outing still fits on the days after today.
+        // A held outing is no candidate today (heldOn). Off = unchanged.
+        const lookHold = (l: number[][], sc: any[], before: { n: number }[], tag: string): number[][] => {
+          if (!cfg.clear_hold || !l.length || !sc.length) return l;
+          const cmin = Number(cfg.clear_min ?? 0.3);
+          const keyOf = (u: number[]) => u.join(',');
+          const outs = [...unitsAll.values()].filter(u => !covered(u) && durOf(u) >= 90 && u.some(x => nodes[x].once) && !u.some(x => cloudOk.has(nodes[x].id)));
+          const outKeys = new Set(outs.map(keyOf)), today = new Set(l.map(keyOf)), begun = new Set(before.map(v => v.n));
+          const cand = l.filter(u => outKeys.has(keyOf(u)) && !u.some(x => begun.has(x)));
+          if (!cand.length) return l;
+          const pz = planDay({ ...days[0], light: false }, sc, false);
+          const bestZ = (u: number[]) => { let b = 0; for (const x of u) for (let i = pz.winLo; i <= pz.winHi; i++) { const w = pz.W(x, i); if (!w) continue; let t = 0; for (const v of w) t += v; b = Math.max(b, t / w.length / 250); } return b; };
+          const fits = (L: number[][]) => {
+            const used = remaining.map(() => 0); let steps = 0;
+            const place = (k: number): boolean => {
+              if (k === L.length || ++steps > 200000) return true;
+              const u = L[k], d = durOf(u);
+              for (let i = 1; i < remaining.length; i++) {
+                if (used[i] + d > winOn(i, u)) continue;
+                used[i] += d; const ok = place(k + 1); used[i] -= d;
+                if (ok) return true;
+              }
+              return false;
+            };
+            return place(0);
+          };
+          const later = outs.filter(u => !today.has(keyOf(u)));
+          const hold: number[][] = [];
+          clearDbg = clearDbg ?? [];
+          for (const u of cand) {
+            const nm = u.map(x => nodes[x].name).filter((x, i, a) => a.indexOf(x) === i).join(' + '), v0 = Math.round(bestZ(u) * 1000) / 1000;
+            const say = (why: string) => clearDbg!.push({ name: nm, v0, why: tag + ': ' + why });
+            if (lastDay(u) <= 0) { say('last chance'); continue; }
+            if (days[0].notes && u.some(x => days[0].notes!.mustG.has(nodes[x].group))) { say('note'); continue; }
+            if (v0 >= cmin) { say('good enough'); continue; }
+            if (!fits([...later, ...hold, u])) { say('no room later'); continue; }
+            hold.push(u); for (const x of u) heldOn.set(x, remaining[0]); say('held');
+          }
+          return hold.length ? l.filter(u => !hold.includes(u)) : l;
+        };
         if ((kind === 'mr1' || kind === 'mrmc') && st && !draft && stage !== 'morning') {
           // Morning-of replan (Phil, 27 Oct 2026): the night's plan (v3, or the one
           // Monte Carlo chose) stands up to 30 min before sunrise; then the planner
@@ -2880,7 +2929,7 @@ Deno.serve(async (req) => {
             cfg.mr_commit === 'departure' ? p0.dayStart + (v.arrive - v.drive) * 60000 < atMs : false;
           const before = st.route.filter(v => p0.dayStart + v.start * 60000 < atMs || leftBy(v))
             .map(v => ({ n: v.n, startMs: p0.dayStart + v.start * 60000, drive: v.drive, anchor: v.anchor }));
-          let l = list, pm: DayPlan | null = null, sm: State | null = null;
+          let l = lookHold(list, mSc, before, 'dawn'), pm: DayPlan | null = null, sm: State | null = null;
           for (;;) {
             pm = planDay({ ...days[0], light: false }, mSc, true, undefined, l.flatMap(mustOf), skip, { visits: before, atMs });
             sm = pm.routes[0] ?? null;
@@ -2933,7 +2982,7 @@ Deno.serve(async (req) => {
             cfg.mr_commit === 'departure' ? p0.dayStart + (v.arrive - v.drive) * 60000 < atMs : false;
           const before = st.route.filter(v => p0.dayStart + v.start * 60000 < atMs || leftBy(v))
             .map(v => ({ n: v.n, startMs: p0.dayStart + v.start * 60000, drive: v.drive, anchor: v.anchor }));
-          let l = list, pe: DayPlan | null = null, se: State | null = null;
+          let l = lookHold(list, eSc, before, 'cameras'), pe: DayPlan | null = null, se: State | null = null;
           for (;;) {
             pe = planDay({ ...days[0], light: false }, eSc, true, undefined, l.flatMap(mustOf), skip, { visits: before, atMs });
             se = pe.routes[0] ?? null;
@@ -3055,7 +3104,7 @@ Deno.serve(async (req) => {
         return record(st ? routeOf(p0, st) : [], {
           predicted: st ? r3(st.mean) : null, drive_minutes: st ? Math.round(st.drive) : null, visits: st ? visitsOf(p0, st) : [],
           stats: { members: fcB[0]?.members ?? 51, required: req.length, wanted: want.length, kept: list.length, open: open.length,
-                   ms: p0.ms, ...(winSt ? { windows: winSt } : {}), ...(mustRescued ? { must_rescued: mustRescued } : {}), ...(exStats ? { exact: exStats } : {}), ...(polStats ? { polish: polStats } : {}), ...(mcStats ? { mc: mcStats } : {}), ...(mrStats ? { mr: mrStats } : {}), ...(st ? {} : { error: 'no route', why: whyNot(days[0]) }) },
+                   ms: p0.ms, ...(winSt ? { windows: winSt } : {}), ...(clearDbg ? { clear_hold: clearDbg } : {}), ...(mustRescued ? { must_rescued: mustRescued } : {}), ...(exStats ? { exact: exStats } : {}), ...(polStats ? { polish: polStats } : {}), ...(mcStats ? { mc: mcStats } : {}), ...(mrStats ? { mr: mrStats } : {}), ...(st ? {} : { error: 'no route', why: whyNot(days[0]) }) },
         });
       };
       let shot: Record<string, number>;
