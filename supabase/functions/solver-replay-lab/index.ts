@@ -706,6 +706,13 @@ Deno.serve(async (req) => {
       db.from('solver_stop_settings').select('stop_id, window_from, window_to')
         .in('stop_id', rated.map(r => r.stop_id)).or('window_from.not.is.null,window_to.not.is.null'),
     ]);
+    // clear_hold (run config, 30 Nov 2026): once-only outings that need the peaks wait for a clearer day (below).
+    // The stops marked fine under cloud (needs_peaks false) are not held.
+    const cloudOk = new Set<string>();
+    if (cfg.clear_hold) {
+      const { data: np } = await db.from('solver_stop_settings').select('stop_id').in('stop_id', rated.map(r => r.stop_id)).eq('needs_peaks', false);
+      for (const r of (np ?? []) as any[]) cloudOk.add(r.stop_id);
+    }
     const winById = new Map<string, [string | null, string | null]>(
       (wnErr ? [] : (wn ?? []) as any[]).map(r => [r.stop_id as string, [r.window_from ?? null, r.window_to ?? null] as [string | null, string | null]]));
     for (const [id, w] of Object.entries((cfg.windows ?? {}) as Record<string, [string | null, string | null]>))
@@ -957,7 +964,7 @@ Deno.serve(async (req) => {
       // caller's lists or the day's notes say; a visit already begun (from) stays.
       // Keep together holds: a pair whose partner is outside its window that day goes neither.
       const winDate = day.tripDate ?? day.date;
-      const winOutKeys = winOf.size ? new Set(candN.filter(n => nodes[n].together && (!inWin(n, winDate) || heldOn.get(n) === winDate)).map(n => nodes[n].together!)) : null;
+      const winOutKeys = (winOf.size || heldOn.size) ? new Set(candN.filter(n => nodes[n].together && (!inWin(n, winDate) || heldOn.get(n) === winDate)).map(n => nodes[n].together!)) : null;
       const cand = winOutKeys ? candN.filter(n => inWin(n, winDate) && heldOn.get(n) !== winDate && !(nodes[n].together && winOutKeys.has(nodes[n].together!))) : candN;
       const candWin = winOutKeys ? new Set(cand) : null;
       let nExt = 0, capped = false;
@@ -2183,6 +2190,38 @@ Deno.serve(async (req) => {
             if (better) { held.push(u); for (const x of u) heldOn.set(x, remaining[0]); }
           }
           if (held.length) { req = req.filter(u => !held.includes(u)); want = want.filter(u => !held.includes(u)); }
+        }
+        // clear_hold (run config, 30 Nov 2026, Phil: Jenny Lake, Taggart & Bradley and Teton Park Road are for clear days,
+        // but "I'd rather do them than not do them"): a once-only outing that needs the peaks is kept off tomorrow when
+        // tomorrow looks poor for it (best moment below clear_min, default 0.3 of a perfect shot), it is not its last
+        // chance, and every outing still open fits on the days after tomorrow with it held. Otherwise it goes as before
+        // (so on its last chance it is done in cloud rather than not at all). Off = unchanged.
+        const clearHeld: number[][] = [];
+        if (cfg.clear_hold) {
+          const cmin = Number(cfg.clear_min ?? 0.3);
+          const fitsAfter = (L: number[][]) => {
+            const usedA = remaining.map(() => 0); let steps = 0;
+            const place = (k: number): boolean => {
+              if (k === L.length || ++steps > 200000) return true;
+              const u = L[k], d = durOf(u), wk = win[longs.indexOf(u)];
+              for (let i = 1; i < remaining.length; i++) {
+                if (usedA[i] + d > wk[i]) continue;
+                usedA[i] += d; const ok = place(k + 1); usedA[i] -= d;
+                if (ok) return true;
+              }
+              return false;
+            };
+            return place(0);
+          };
+          const later = longs.filter((u, k) => bestA[k] > 0 && !covered(u));
+          for (const u of [...req, ...want].filter(u => longs.includes(u))) {
+            if (held.includes(u) || clearHeld.includes(u) || !u.some(x => nodes[x].once) || u.some(x => cloudOk.has(nodes[x].id)) || lastDay(u) <= 0) continue;
+            if (days[0].notes && u.some(x => days[0].notes!.mustG.has(nodes[x].group))) continue;  // a note wants it tomorrow
+            if (val(u, 0) >= cmin) continue;
+            if (!fitsAfter([...later, ...clearHeld, u])) continue;
+            clearHeld.push(u); held.push(u); for (const x of u) heldOn.set(x, remaining[0]);
+          }
+          if (clearHeld.length) { req = req.filter(u => !clearHeld.includes(u)); want = want.filter(u => !clearHeld.includes(u)); }
         }
         const inWin0 = (u: number[]) => { if (!winOf.size) return u; const w = u.filter(x => inWin(x, remaining[0])); return w.length ? w : u; };
         const mustOf = (u: number[]) => nodes[u[0]].together ? u : [inWin0(u).reduce((a, b) => (best(b, 0) > best(a, 0) ? b : a))];
