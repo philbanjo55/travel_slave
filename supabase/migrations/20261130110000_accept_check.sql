@@ -21,7 +21,8 @@ begin
   -- 1. every T visit still ahead is on its day at its time
   for r in
     with tv as (
-      select d.date, v ->> 'name' as name, to_char((v ->> 'start')::timestamptz at time zone v_tz, 'FMHH12:MI AM') as label
+      select d.date, v ->> 'name' as name, to_char((v ->> 'start')::timestamptz at time zone v_tz, 'FMHH12:MI AM') as label,
+             coalesce((v ->> 'booked')::boolean, false) as booked
         from days d
         cross join lateral (select p.visits from solver_runs sr join solver_plans p on p.run_id = sr.id and p.rank = 1
                              where sr.trip_id = p_trip and sr.stats ->> 'planner' = 'T' and sr.stats ->> 'kind' = 'day'
@@ -31,7 +32,7 @@ begin
        where d.trip_id = p_trip and d.date >= v_today and (v ->> 'start')::timestamptz > v_now and not coalesce((v ->> 'note')::boolean, false)),
     ps as (select (dd ->> 'date')::date as date, s ->> 'name' as name, s ->> 'time_label' as label
              from jsonb_array_elements(v_prev -> 'days') dd cross join lateral jsonb_array_elements(dd -> 'stops') s)
-    select tv.* from tv where not exists (select 1 from ps where ps.date = tv.date and lower(trim(ps.name)) = lower(trim(tv.name)) and ps.label = tv.label)
+    select tv.* from tv where not exists (select 1 from ps where ps.date = tv.date and lower(trim(ps.name)) = lower(trim(tv.name)) and (tv.booked or ps.label = tv.label))
   loop
     v_probs := v_probs || jsonb_build_object('check', 't_visit_missing', 'date', r.date, 'place', r.name,
       'what', format('After Accept, %s at %s is not on %s', r.name, r.label, to_char(r.date, 'Dy FMDD Mon')));

@@ -819,7 +819,11 @@ Deno.serve(async (req) => {
       // end closes it (the live planner only knows rated bookings).
       const lockedMin = (re: RegExp) => own.filter(s => s.time_locked && re.test(s.name)).map(s => labelMinutes(s.time_label)).filter(m => m != null) as number[];
       const lastOwn = dayLast(own);
-      const arrive = lockedMin(/arriv/i), depart = lastOwn && lastOwn.time_locked && /depart/i.test(lastOwn.name) ? lockedMin(/depart/i) : [];
+      // A booked arrival opens the day when it ENDS (30 Nov 2026): "JAC — Arrive + Rental" is 12:00 PM + 50 min for bags
+      // and the car, and T had the first stop at 12:30 PM. (The day's daylight for outings, winOn, already counted it.)
+      const arriveEnd = own.filter(s => s.time_locked && /arriv/i.test(s.name) && labelMinutes(s.time_label) != null)
+        .map(s => labelMinutes(s.time_label)! + Number(s.duration_minutes ?? 0));
+      const arrive = arriveEnd, depart = lastOwn && lastOwn.time_locked && /depart/i.test(lastOwn.name) ? lockedMin(/depart/i) : [];
       const earliestMin = arrive.length ? Math.max(...arrive) : null, latestMin = depart.length ? Math.min(...depart) : null;
       // A day whose last stop is its last booking (the flight home, 30 Oct 2026: the Faroes
       // flight day had no route, every plan had to drive 85 min back to the hotel after it) ends there.

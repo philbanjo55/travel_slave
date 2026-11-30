@@ -334,6 +334,20 @@ function zonedToUtc(date: string, minutes: number, tz: string) {
 }
 
 // "5:50 AM", "~5:50 PM", or 24-hour "05:50" / "17:50" -> minutes (350).
+// The stop a day ends at (30 Nov 2026). The list order can be wrong after an Accept or a hand edit: Teton Live's
+// flight day had a stop listed after "JAC — Depart", so the flight was no longer "the last stop" and T planned on to
+// 5:15 PM, past the 3:05 PM airport stop. A time-locked departure with no stop later by the clock is the day's last
+// stop wherever it sits in the list; every other day keeps its last stop by position (no change there).
+function dayLast<T extends { name: string; time_label: string | null; time_locked?: boolean | null }>(own: T[]): T | undefined {
+  if (!own.length) return undefined;
+  const last = own[own.length - 1];
+  if (last.time_locked) return last;
+  const deps = own.filter(s => s.time_locked && /depart/i.test(s.name) && labelMinutes(s.time_label) != null);
+  if (!deps.length) return last;
+  const dep = deps.reduce((a, b) => (labelMinutes(b.time_label)! > labelMinutes(a.time_label)! ? b : a));
+  const later = own.some(s => s !== dep && labelMinutes(s.time_label) != null && labelMinutes(s.time_label)! > labelMinutes(dep.time_label)!);
+  return later ? last : dep;
+}
 function labelMinutes(label: string | null): number | null {
   const m = /^~?\s*(\d{1,2}):(\d{2})\s*(AM|PM)?$/i.exec((label ?? '').trim());
   if (!m || +m[2] > 59) return null;
@@ -663,6 +677,23 @@ Deno.serve(async (req) => {
       const { data: wk } = await db.from('replay_run_state').select('sets').eq('run_id', runId).eq('kind', body.kind).maybeSingle();
       walkTicks = ((wk?.sets as any)?.ticks ?? {}) as Record<string, { s: string; v: number }>;
     }
+    // walk_events (run config, 30 Nov 2026, Phil: test "changing a rating or setting a stop aside mid-trip"): what Phil
+    // changes during a walked bench trip. Each event has `date` = the first trip day planned with it:
+    //   tier {stops, tier}  a rating changed        aside {stops}  set aside (no rating from then on)
+    //   add {stops}         on the trip only from then (no rating before)
+    //   mark {stops, status: 'nailed' | 'got' | null, value?}  he corrects a tick the evening before `date` (null = Missed it)
+    // Bench only (walk). The scores carry no tier, so a rating change needs no new build.
+    const evDay = String(horizon[0]?.trip_date ?? horizon[0]?.date ?? '');
+    const walkEvents = ((walk ? cfg.walk_events : null) ?? []) as { date: string; type: string; stops?: string[]; tier?: string; status?: string | null; value?: number }[];
+    for (const ev of walkEvents) {
+      const ids = new Set<string>(ev.stops ?? []), on = evDay >= String(ev.date);
+      if (ev.type === 'tier' && on) for (const r of inputs) if (ids.has(r.stop_id)) r.tier = ev.tier;
+      if (ev.type === 'aside' && on) for (const r of inputs) if (ids.has(r.stop_id)) r.tier = null;
+      if (ev.type === 'add' && !on) for (const r of inputs) if (ids.has(r.stop_id)) r.tier = null;
+      if (ev.type === 'mark' && evDay === String(ev.date)) for (const id of ids) {
+        if (ev.status) walkTicks[id] = { s: ev.status, v: Number(ev.value ?? (ev.status === 'nailed' ? 1 : 0.6)) }; else delete walkTicks[id];
+      }
+    }
     if (walk) for (const r of inputs) { const t = walkTicks[r.stop_id]; r.shot_status = t?.s ?? null; r.shot_value = t?.v ?? null; }
     else if (!ticks) for (const r of inputs) { r.shot_status = null; r.shot_value = null; }
     const tickedIds = new Set<string>(inputs.filter((r: any) => r.shot_status === 'got' || r.shot_status === 'nailed').map((r: any) => r.stop_id));
@@ -813,11 +844,15 @@ Deno.serve(async (req) => {
       // Travel days: a booked arrival opens the day, a booked departure at the
       // end closes it (the live planner only knows rated bookings).
       const lockedMin = (re: RegExp) => own.filter(s => s.time_locked && re.test(s.name)).map(s => labelMinutes(s.time_label)).filter(m => m != null) as number[];
-      const arrive = lockedMin(/arriv/i), depart = own.length && own[own.length - 1].time_locked && /depart/i.test(own[own.length - 1].name) ? lockedMin(/depart/i) : [];
+      const lastOwn = dayLast(own);
+      // A booked arrival opens the day when it ENDS (30 Nov 2026): "JAC — Arrive + Rental" is 12:00 PM + 50 min for bags
+      // and the car, and T had the first stop at 12:30 PM. (The day's daylight for outings, winOn, already counted it.)
+      const arriveEnd = own.filter(s => s.time_locked && /arriv/i.test(s.name) && labelMinutes(s.time_label) != null)
+        .map(s => labelMinutes(s.time_label)! + Number(s.duration_minutes ?? 0));
+      const arrive = arriveEnd, depart = lastOwn && lastOwn.time_locked && /depart/i.test(lastOwn.name) ? lockedMin(/depart/i) : [];
       const earliestMin = arrive.length ? Math.max(...arrive) : null, latestMin = depart.length ? Math.min(...depart) : null;
       // A day whose last stop is its last booking (the flight home, 30 Oct 2026: the Faroes
       // flight day had no route, every plan had to drive 85 min back to the hotel after it) ends there.
-      const lastOwn = own[own.length - 1];
       const endAt = anchors.length && lastOwn && anchors[anchors.length - 1].id === lastOwn.id ? lastOwn.id : undefined;
       return { date: sp.date, light: sp.light, tripDate, startId: override ?? h.start, endId: override ?? endAt ?? h.end, anchors, own, earliestMin, latestMin,
                notes: null as DayNotes | null };
@@ -2056,7 +2091,7 @@ Deno.serve(async (req) => {
           const ids = new Set(tripDays.filter(d => d.date === td).map(d => d.id));
           const own = stopsAll.filter(x => ids.has(x.day_id)).sort((a, b) => a.position - b.position);
           let lo = civilDawn(rd, mid.lat, mid.lng, tz), hi = civilDusk(rd, mid.lat, mid.lng, tz);
-          const a = own[0], z = own.length > 1 ? own[own.length - 1] : null;
+          const a = own[0], z = own.length > 1 ? (dayLast(own) ?? null) : null;
           if (a?.time_locked && labelMinutes(a.time_label) != null) lo = Math.max(lo, zonedToUtc(rd, labelMinutes(a.time_label)! + (a.duration_minutes ?? 0), tz));
           if (z?.time_locked && labelMinutes(z.time_label) != null) hi = Math.min(hi, zonedToUtc(rd, labelMinutes(z.time_label)!, tz));
           if (u.some(x => gear.has(nodes[x].id))) {
@@ -2166,7 +2201,7 @@ Deno.serve(async (req) => {
             const ids = new Set(tripDays.filter(d => d.date === td).map(d => d.id));
             const own = stopsAll.filter(x => ids.has(x.day_id)).sort((a, b) => a.position - b.position);
             let lo = civilDawn(rd, mid.lat, mid.lng, tz), hi = civilDusk(rd, mid.lat, mid.lng, tz);
-            const a0 = own[0], z = own.length > 1 ? own[own.length - 1] : null;
+            const a0 = own[0], z = own.length > 1 ? (dayLast(own) ?? null) : null;
             if (a0?.time_locked && labelMinutes(a0.time_label) != null) lo = Math.max(lo, zonedToUtc(rd, labelMinutes(a0.time_label)! + (a0.duration_minutes ?? 0), tz));
             if (z?.time_locked && labelMinutes(z.time_label) != null) hi = Math.min(hi, zonedToUtc(rd, labelMinutes(z.time_label)!, tz));
             return Math.max(0, (hi - lo) / 60000) * 0.7;
@@ -3068,6 +3103,21 @@ Deno.serve(async (req) => {
           }
           mrStats = { ...(mrStats ?? {}), hourly_flips: flips, hourly_done: done, ...(skipped ? { hourly_skipped: skipped } : {}) };
         }
+        // own_days (run config, 30 Nov 2026, Phil: test "you doing your own list for a day, and Accept versus not
+        // accepting"): on these trip days Phil does not take T's plan: the day is his own itinerary, its rated stops at
+        // their own times. T's plan for the day is kept in stats.own_day; the evening marks and what counts as shot
+        // come from what he did, and T plans the following days from there. Bench only (walk).
+        let ownDay: any = null;
+        if (walk && Array.isArray(cfg.own_days) && (cfg.own_days as string[]).includes(String(days[0].tripDate ?? days[0].date))) {
+          const own = ownOf(days[0]).filter(o => nodes[o.n!].w > 0 || o.s.time_locked);
+          const route: Visit[] = own.map(o => {
+            const start = (zonedToUtc(days[0].date, o.min!, tz) - p0.dayStart) / 60000;
+            return { n: o.n!, arrive: start, start, end: start + nodes[o.n!].dur, drive: Number(o.s.drive_override_minutes ?? 0), anchor: !!o.s.time_locked };
+          }).sort((a, b) => a.start - b.start);
+          const visited = new Uint8Array(nodes.length); for (const v of route) visited[v.n] = 1;
+          ownDay = { t_plan: st ? st.route.filter(v => nodes[v.n].w > 0).map(v => nodes[v.n].name) : [], did: route.filter(v => nodes[v.n].w > 0).map(v => nodes[v.n].name) };
+          st = { ...(st ?? ({} as State)), route, visited, mean: 0, drive: route.reduce((t, v) => t + v.drive, 0), t: route.length ? route[route.length - 1].end : 0 } as State;
+        }
         const winSt = winOf.size ? winStatsOf(list, st) : null;  // v103: before tonight's visits count as done
         if (st) { missedNode = pickMissed(st.route); for (const v of st.route) if (v.n !== missedNode) seenIds.add(nodes[v.n].id); }
         nextSets = { seen: [...seenIds] };
@@ -3104,7 +3154,7 @@ Deno.serve(async (req) => {
         return record(st ? routeOf(p0, st) : [], {
           predicted: st ? r3(st.mean) : null, drive_minutes: st ? Math.round(st.drive) : null, visits: st ? visitsOf(p0, st) : [],
           stats: { members: fcB[0]?.members ?? 51, required: req.length, wanted: want.length, kept: list.length, open: open.length,
-                   ms: p0.ms, ...(winSt ? { windows: winSt } : {}), ...(clearDbg ? { clear_hold: clearDbg } : {}), ...(mustRescued ? { must_rescued: mustRescued } : {}), ...(exStats ? { exact: exStats } : {}), ...(polStats ? { polish: polStats } : {}), ...(mcStats ? { mc: mcStats } : {}), ...(mrStats ? { mr: mrStats } : {}), ...(st ? {} : { error: 'no route', why: whyNot(days[0]) }) },
+                   ms: p0.ms, ...(winSt ? { windows: winSt } : {}), ...(clearDbg ? { clear_hold: clearDbg } : {}), ...(ownDay ? { own_day: ownDay } : {}), ...(mustRescued ? { must_rescued: mustRescued } : {}), ...(exStats ? { exact: exStats } : {}), ...(polStats ? { polish: polStats } : {}), ...(mcStats ? { mc: mcStats } : {}), ...(mrStats ? { mr: mrStats } : {}), ...(st ? {} : { error: 'no route', why: whyNot(days[0]) }) },
         });
       };
       let shot: Record<string, number>;
