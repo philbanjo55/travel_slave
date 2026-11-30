@@ -112,10 +112,10 @@ select bench_week_story('wk3_best', '2024-12-15', 'mc1');   -- the same week if 
 |---|---|---|---|---|
 | Old test version (`lv2_plain`) | 2.64 | 3.36 | 12.36 | 40 |
 | + camera look + camera odds (`lv2_nowx`) | 2.64 | 3.41 | 12.21 | 38 |
-| + rain / wind penalty = live T (`lv2_wxj`) | 2.67 | 3.36 | 12.60 | 39 |
+| + rain / wind penalty = live T (`lv2_wxj`) | 2.68 | 3.34 | 12.54 | 40 |
 
-The rain / wind penalty is the only switch with a measurable effect: +0.35 +/- 0.13 good shots a week, 21 weeks
-better / 11 worse. Judged the strict way (rain and gusts mark a shot down, `lv2_56`) the same plans score 2.50 /
+The rain / wind penalty is the only switch with a measurable effect: +0.32 +/- 0.13 good shots a week, 21 weeks
+better / 12 worse. Judged the strict way (rain and gusts mark a shot down, `lv2_56`) the same plans score 2.50 /
 3.02 / 11.07: that judge, not the planner, was the whole of the first alarming read.
 
 **The gauntlet (`g2`, 24 scenarios x 12 hard weeks):** no hard-rule break, no note broken, no day without a route,
@@ -123,7 +123,7 @@ every mid-trip change obeyed. What each habit costs a week against following T (
 
 | Phil does | GOD | S | Good shots |
 |---|---|---|---|
-| His own list every day | -0.55 | -0.45 | -2.6 |
+| His own list every day | -0.58 | -0.58 | -3.0 |
 | His own list every other day | -0.25 | -0.17 | -1.1 |
 | Never leaves before 9 AM | -0.25 | +0.17 | -1.8 |
 | Back by 4 PM every day | -0.17 | 0 | -2.3 |
