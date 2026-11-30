@@ -8,6 +8,8 @@
 //
 //   SUPABASE_URL=https://ohshrzlvvxyovcjmdajc.supabase.co SUPABASE_SERVICE_ROLE_KEY=placeholder \
 //     deno run -A --no-lock --node-modules-dir=none tools/bench_local/worker.ts
+//   SERVE_FN=solver-replay-lab serves the lab copy instead (for runs with lane 'lab'; set chain false on them,
+//   since a chained step would call the deployed lab function for its next night).
 const URL_ = Deno.env.get('SUPABASE_URL')!;
 const KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? 'placeholder';
 const PORT = 8000; // Deno.serve's default port (index.ts calls Deno.serve itself)
@@ -49,7 +51,7 @@ async function poll() {
 }
 
 const server = TARGET ? { pid: 0 } : new Deno.Command(Deno.execPath(), {
-  args: ['run', '-A', '--no-lock', '--node-modules-dir=none', new URL('../../supabase/functions/solver-replay/index.ts', import.meta.url).pathname],
+  args: ['run', '-A', '--no-lock', '--node-modules-dir=none', new URL(`../../supabase/functions/${Deno.env.get('SERVE_FN') ?? 'solver-replay'}/index.ts`, import.meta.url).pathname],
   env: { SUPABASE_URL: URL_, SUPABASE_SERVICE_ROLE_KEY: KEY }, stdout: 'inherit', stderr: 'inherit',
 }).spawn();
 await new Promise(r => setTimeout(r, 4000));
