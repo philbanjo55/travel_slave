@@ -332,7 +332,7 @@ export function DayScoreCard({ tripId, date, planner, score, onShowChanges, past
 
 // A stop's T chance at its time on the shown day, its light, and one hint: a better time that
 // day, else a better trip day (both from T's own plans).
-export type StopHint = { p: number; light: string | null; chip: string | null; changed?: boolean; done?: boolean; count: string };
+export type StopHint = { p: number; light: string | null; chip: string | null; changed?: boolean; done?: boolean; count: string; peaks?: number | null };
 // A visit of the same place counts too (27 Nov 2026, Phil: only Snake River had a chip after Accept): the trip holds one
 // entry per visit of a place, and an Accept can put a different entry of the place on the day than the one T's plan
 // named, so a miss by entry falls back to the plan's visit with the same name.
@@ -364,12 +364,13 @@ export function stopHint(stopId: string, planner: DayPlanner | null, name?: stri
   const count = countText(v, planner?.run).replace(/ forecasts$/, '');
   // Over by the time of the newest re-plan: done, no chance or hint (worksheet B2).
   if (v.done && !offTime) return { p: v.p_good, light: null, chip: null, done: true, count: '' };
-  if (planner?.changed.has(stopId)) return { p: v.p_good, light, chip: null, changed: true, count };
+  const peaks = typeof v.peaks === 'number' && Number.isFinite(v.peaks) ? v.peaks : null;
+  if (planner?.changed.has(stopId)) return { p: v.p_good, light, chip: null, changed: true, count, peaks };
   const better = planner?.betterDay.get(stopId);
   const tryAt = v.best && verdictOf(v.best.p_good) !== verdictOf(v.p_good) && v.best.p_good > v.p_good ? v.best : null;
   const chip = tryAt ? `Try ${clock12(tryAt.start, tz)} · ${VERDICT_TEXT[verdictOf(tryAt.p_good)]}`
     : better ? `Day ${better.dayNumber}: ${VERDICT_TEXT[verdictOf(better.p_good)]}` : null;
-  return { p: v.p_good, light, chip, count };
+  return { p: v.p_good, light, chip, count, peaks };
 }
 
 // The verdict, its count and the hint chip (day timeline, stop screen).

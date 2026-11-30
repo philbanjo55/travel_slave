@@ -257,6 +257,7 @@ type DayPlan = {
   brute?: { tried: number; capped: boolean; from_inc: boolean };
   W: (n: number, slot: number) => Uint8Array | null;
   peak: (n: number, slot: number) => number;
+  pk?: (n: number, slot: number) => number | null;  // chance the peaks are out at that slot (builds that keep h)
 };
 
 function metric(total: Float32Array) {
@@ -1081,6 +1082,13 @@ Deno.serve(async (req) => {
         }
         return bt;
       };
+      // Peaks-out chance (30 Nov 2026, Phil: the card shows it first): mean of 1 - hidden over the members,
+      // from the h the build keeps (live days); null when the build has none (fog / fine-under-cloud stops).
+      const pk = (ni: number, t: number) => {
+        const h = t >= 0 && t < nSlots ? HP[ni][t] : null; if (!h || !h.length) return null;
+        let s = 0; for (const x of h) s += x;
+        return 1 - s / h.length / 250;
+      };
       const anchorSlot = anchors.map(a => Math.round((a.startMs - dayStart) / (SLOT * 60000)));
       // Tell T: a free stop's start slots under the day's notes: [lo, hi] (hi < lo = not today).
       // leave_after: no free stop before that time plus the drive from the morning's place; max_leg: no drive
@@ -1260,7 +1268,7 @@ Deno.serve(async (req) => {
         dfs(start);
         const bs = bestSt as State | null;
         return { date: day.date, tripDate: day.tripDate, light: day.light, start: H0, end: H, dayStart, nSlots, routes: bs ? [bs] : [],
-                 anchors: anchors.length, ms: Math.round(performance.now() - td0), winLo, winHi, W, peak,
+                 anchors: anchors.length, ms: Math.round(performance.now() - td0), winLo, winHi, W, peak, pk,
                  extends: nExt, capped: stopped, brute: { tried, capped: stopped, from_inc: !!bs && bs === inc } };
       }
       let pool: State[] = [];
@@ -1373,7 +1381,7 @@ Deno.serve(async (req) => {
       if (mustSet.size) pool = pool.filter(st => st.mc === mustSet.size);
       pool.sort((a, b) => b.j - a.j);
       return { date: day.date, tripDate: day.tripDate, light: day.light, start: H0, end: H, dayStart, nSlots, routes: pool,
-               anchors: anchors.length, ms: Math.round(performance.now() - td0), winLo, winHi, W, peak,
+               anchors: anchors.length, ms: Math.round(performance.now() - td0), winLo, winHi, W, peak, pk,
                ...(exact ? { extends: nExt, capped } : {}) };
     };
 
@@ -1393,7 +1401,8 @@ Deno.serve(async (req) => {
       for (const x of w) { s += x; if (x >= GOOD) g++; }
       const value = s / w.length / 250;
       return { value: r2(value), p_good: r2(g / w.length), chance: r2(calOf(value)),
-               n_fc: p.light ? null : w.length, n_good: p.light ? null : g, peak_at: iso(p, p.peak(n, slot) * SLOT) };
+               n_fc: p.light ? null : w.length, n_good: p.light ? null : g, peak_at: iso(p, p.peak(n, slot) * SLOT),
+               ...(() => { const q = p.light ? null : p.pk?.(n, p.peak(n, slot)); return q == null ? {} : { peaks: r2(q) }; })() };
     };
     // reason (T2): one short line per visit for the app, in plain words, from what the plan used.
     const localMin = (ms: number, date: string) => (ms - zonedToUtc(date, 0, tz)) / 60000;

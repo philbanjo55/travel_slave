@@ -185,9 +185,16 @@ function ShootCard3({ item, weather: w, planner, ghost, dayDate }: {
   // A day the forecast does not reach yet is planned on typical light: its numbers are not a weather forecast, so the
   // card says so instead of a green chance (Phil, 28 Nov 2026: Tuesday read 93% / 91% / 81% with no weather behind it).
   const typical = isLightOnly(planner?.run);
-  const vd = hint && !hint.done && !typical ? verdictOf(hint.p) : null;
+  // Peaks out first (Phil, 30 Nov 2026: "I'd rather worse lighting and clear peaks on a god"; mockup OK'd): the big
+  // number, the words and the bar follow the chance the peaks are out; the old combined chance (peaks and light) is
+  // the small line, never above the peaks number (they come from two fits). Fine-under-cloud stops have no peaks
+  // number and keep the combined chance as before.
+  const peaksP = hint?.peaks ?? null;
+  const main = hint ? (peaksP != null ? peaksP : hint.p) : 0;
+  const vd = hint && !hint.done && !typical ? verdictOf(main) : null;
   const col = vd === 'good' ? colors.signalOk : vd === 'even' ? colors.textPrimary : vd === 'long' ? AMBER : '#8a8a8a';
-  const pct = hint && !hint.done && !typical && !planner?.nailed?.has(item.id) ? Math.round(hint.p * 100) : null;
+  const pct = hint && !hint.done && !typical && !planner?.nailed?.has(item.id) ? Math.round(main * 100) : null;
+  const withLight = pct != null && peaksP != null && hint ? Math.min(Math.round(hint.p * 100), pct) : null;
   const dark = !hint && !ghost && tier && afterSunset(item, dayDate, planner?.run?.params?.tz);
   const mark = planner?.nailed?.has(item.id) ? 'nailed' as const : planner?.got?.has(item.id) ? 'got' as const : null;
   return (
@@ -211,9 +218,14 @@ function ShootCard3({ item, weather: w, planner, ghost, dayDate }: {
         {!gone ? <MarkPill status={mark} /> : null}
       </View>
       {!gone && pct != null ? (
-        <View style={styles.pct3} accessibilityLabel={`${pct} percent chance`}>
+        <View style={styles.pct3} accessibilityLabel={withLight != null
+          ? `${pct} percent chance the peaks are out, ${withLight} percent with the light${hint?.light ? `, ${hint.light}` : ''}`
+          : `${pct} percent chance`}>
           <Text style={[styles.pct3N, { color: col }]}>{pct}%</Text>
-          <Text style={styles.pct3L}>CHANCE</Text>
+          <Text style={styles.pct3L}>{withLight != null ? 'PEAKS OUT' : 'CHANCE'}</Text>
+          {withLight != null ? (
+            <Text style={styles.pct3S} numberOfLines={1}>with light <Text style={styles.pct3SB}>{withLight}%</Text>{hint?.light ? ` · ${hint.light}` : ''}</Text>
+          ) : null}
         </View>
       ) : null}
       {!gone && pct != null ? (
@@ -287,6 +299,8 @@ const styles = StyleSheet.create({
   pct3: { alignItems: 'flex-end' },
   pct3N: { fontFamily: 'Georgia', fontSize: 19, lineHeight: 21 },
   pct3L: { fontSize: 8.5, letterSpacing: 0.8, color: '#8a8a8a', fontWeight: '700' },
+  pct3S: { fontSize: 10.5, color: '#8a8a8a', marginTop: 2 },
+  pct3SB: { color: '#cccccc', fontWeight: '600' },
   cbar3: { position: 'absolute', left: 10, right: 10, bottom: 6, height: 3, borderRadius: 2, backgroundColor: '#232323', overflow: 'hidden' },
   cbar3Fill: { height: 3, borderRadius: 2 },
 });
