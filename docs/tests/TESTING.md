@@ -104,6 +104,36 @@ select bench_week_story('wk3_best', '2024-12-15', 'mc1');   -- the same week if 
    (light tie-break, clear-day hold, cloudy-outing count) never got letters. To do: one row per test, filled from
    `bench_gates.result`.
 
+## First full results (30 Nov 2026)
+
+**Is T as it runs live any worse than the old test version?** No. 56 winter weeks, one judge:
+
+| Version | GOD good shots a week (of 3) | S | All good shots | Weeks with all 3 GODs |
+|---|---|---|---|---|
+| Old test version (`lv2_plain`) | 2.64 | 3.36 | 12.36 | 40 |
+| + camera look + camera odds (`lv2_nowx`) | 2.64 | 3.41 | 12.21 | 38 |
+| + rain / wind penalty = live T (`lv2_wxj`) | 2.67 | 3.36 | 12.60 | 39 |
+
+The rain / wind penalty is the only switch with a measurable effect: +0.35 +/- 0.13 good shots a week, 21 weeks
+better / 11 worse. Judged the strict way (rain and gusts mark a shot down, `lv2_56`) the same plans score 2.50 /
+3.02 / 11.07: that judge, not the planner, was the whole of the first alarming read.
+
+**The gauntlet (`g2`, 24 scenarios x 12 hard weeks):** no hard-rule break, no note broken, no day without a route,
+every mid-trip change obeyed. What each habit costs a week against following T (GOD 2.25, S 2.67, 10.2 good shots):
+
+| Phil does | GOD | S | Good shots |
+|---|---|---|---|
+| His own list every day | -0.55 | -0.45 | -2.6 |
+| His own list every other day | -0.25 | -0.17 | -1.1 |
+| Never leaves before 9 AM | -0.25 | +0.17 | -1.8 |
+| Back by 4 PM every day | -0.17 | 0 | -2.3 |
+| At most 3 stops a day | 0 | -0.08 | -2.5 |
+| Lunch 11:30-1:30 on four days | -0.08 | -0.58 | -1.4 |
+| A day off, a must-do, a dropped outing, slow roads | within 0.1 | within 0.2 | -0.3 to -0.6 |
+
+Open: with the 9 AM start T plans the Moulton barns (GOD, 245 min) in only 5 of 12 weeks. `miss_one` is void (see
+CLAUDE.md): its misses fell where they could not matter.
+
 ## Still not covered (in order of value)
 
 - **Settings changed mid-trip** (a rating changed on day 3, a stop set aside or added on day 4, a tick corrected):
