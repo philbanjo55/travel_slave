@@ -1,0 +1,95 @@
+# How T is tested (and how to test a change)
+
+Written 30 Nov 2026 after an audit of every test we run (Phil: "look for improvements on how we test and put thru
+the paces ... easier to iterate and more full scale full trip edge case / full range testing").
+
+## The layers
+
+| Layer | What it proves | Where | How often |
+|---|---|---|---|
+| Unit | wording, calibration maths, day number, day changes | `supabase/functions/solver-replay/t2.test.ts`, `tools/day_number`, `tools/day_changes` | by hand |
+| Past weeks (the bench) | a planner version on real past weather, walked day by day | `replay_runs` + the bench kit below | on every planner change |
+| The gauntlet | the same weeks with Phil doing something other than T's plan | `bench_gauntlet()` | on every planner change |
+| Notes | a typed note becomes the right rule; plans obey notes | `tools/tell_t/*` | on a t-notes / notes change |
+| Mid-day re-plan, week drafts | Re-plan now and the rest-of-trip draft | `tools/one_pass/*` (local sim) | on a re-plan change |
+| Live checks | today's real plans break no rule | `t_checks()` -> `t_check_log`, `t_week_audit`, `t_day_checks` | every re-plan + hourly + nightly |
+| Side by side live | new vs old model on real days | `planner_lab`, `lab_fc_grade()` | nightly |
+| The app | buttons, words, offline | emulator: `e2e-nightly` robot walk daily, full runs for big features | daily / on demand |
+| Nightly review | a session reads all of the above | scheduled task | nightly |
+
+## The bench kit (30 Nov 2026, migrations `20261130070000`-`20261130090000`)
+
+All of it is SQL, so it works from any session (q.sh / the Supabase connector).
+
+```sql
+-- 1. Queue a test: today's LIVE planner switches + your change, 3 pilot weeks first.
+select bench_start('myidea56', '<trip>', '{"my_switch": true}', array['winter'], 'liveT56', 3, true);
+--    name, trip, extra switches, week sets, base to compare with, pilot weeks, expect plans to change
+
+-- 2. Watch it. The gate (cron bench-gate, every 2 min) releases the other weeks when the pilots finish clean.
+select name, state, note, pilot from bench_gates where name = 'myidea56';
+--    states: pilot -> released -> done | failed (a pilot errored) | rule_break | no_effect (plans = base)
+select bench_release('myidea56');   -- run the rest anyway
+
+-- 3. Read it.
+select * from bench_board(array['liveT56', 'myidea56']);   -- good shots a week by rating, places, rule breaks
+select * from bench_ladder('liveT56', 'myidea56');         -- B minus A per week, +/- 1 standard error
+select * from bench_audit('myidea56');                     -- every night against the hard rules
+select result from bench_gates where name = 'myidea56';    -- all three, stored when the run finished
+
+-- 4. The gauntlet: the 12 edge weeks x 15 "Phil does something else" scenarios.
+select bench_gauntlet('g2', '<trip>', '{"my_switch": true}');
+select * from bench_gauntlet_report('g2');
+```
+
+- **Week sets** (`bench_weeks`): `winter` 56, `oct` 10, `nov` 10 (camera-judged), `edge` 12 winter weeks picked by
+  sky: 2 all grey, 2 all clear, 2 grey-then-clear, 1 clear-then-grey, 2 flipping daily, 3 with one clear day (the
+  flight day, the arrival day, the ski-pickup day).
+- **Base = live.** `bench_config_from_live(trip, extra)` is the trip's `planner_t_trips` row less the live-only
+  keys, plus the bench settings (test lane, walk, camera vote, chaining). Never copy an old config.
+- **The scoreboard is the ladder**: GOD good shots a week first, then S, then A, B, C; `better` / `worse` count
+  weeks by the first rating that differs. "Good" = the truth at the visit was >= 0.6. `all_gods_weeks` counts
+  weeks where every GOD place got a good shot (3 GOD places since 30 Nov).
+- **The bench is deterministic**: the same config run twice gives the same plans (wkH56 vs wkN56: 0 of 387 nights
+  differ). So "switch off = identical plans" is a real proof, and `changed_nights` says how much a change does.
+- **Rules of use**: a new idea runs on the lab lane (`solver-replay-lab`) behind a switch; pilot weeks first;
+  judged on the ladder + zero new rule breaks + the gauntlet; then winter 56, then oct / nov; a winner moves to
+  `solver-replay` after a switch-off run shows identical plans. Give it a `planner_versions` letter before it runs.
+
+## What the audit found (30 Nov 2026)
+
+1. **The bench was not testing live T.** The baseline (`wkN56`) lacked three switches the live planner runs:
+   the camera look after sunrise (`early`), camera-vote odds (`vfit`) and the rain / wind penalty (`wx`). Configs
+   were made by copying older configs, which is also how every `tf*` config carried an old ski-gear list.
+   Fix: `bench_config_from_live`. `liveT56` is the first run of T as it really runs.
+2. **Rain / wind has no data at forecast days 4-7**, live or past. Live T therefore plans days 4-7 with no rain or
+   wind penalty at all (days 1-3 have it). The bench failed outright on it; now it does what live does.
+3. **A broken switch could burn hours.** The light test's 172 runs all failed at once on a numbering clash; the
+   first clear-day test ran 56 weeks to show no night changed. Fix: pilot weeks + the gate (it caught finding 2 in
+   under a minute on its first use).
+4. **The scoreboard lived in a scratchpad script** (lost with the container) and still counted "both GODs" after a
+   third place was rated GOD. Fix: `bench_board` / `bench_ladder` in the database.
+5. **A week had silently failed in the baseline** (55 of 56; every comparison since dropped it without saying).
+   Fix: `bench_audit` flags `unfinished_week`; the board shows `rule_breaks`.
+6. **Hard rules were only checked on nights with notes.** `bench_audit` now checks every night. Result on the
+   baseline: no hard-rule break in 387 nights. Two things it shows that are by design but worth knowing: on 7 of 56
+   weeks a late day is empty because everything left was already nailed; T sometimes visits a place twice in a day.
+7. **Nothing tested Phil overruling T across a whole trip.** Notes were tested rule by rule (`tools/tell_t`), the
+   bench always follows T. Fix: the gauntlet.
+8. **Live checks cry wolf.** `t_check_log` wrote 146 "not in T's week" lines for Teton Live in 2 days; most are
+   lowest-rated places left out on purpose (GOD first). Real problems drown. To do: only flag a GOD / S place left
+   out, list the rest once as "left out on purpose".
+9. **The versions list is stale** (`planner_versions`): the winner has no result attached, and today's three tests
+   (light tie-break, clear-day hold, cloudy-outing count) never got letters. To do: one row per test, filled from
+   `bench_gates.result`.
+
+## Still not covered (in order of value)
+
+- **Settings changed mid-trip** (a rating changed on day 3, a stop set aside or added on day 4, a tick corrected):
+  the bench reads the trip's settings once. Needs a dated "settings change" fixture in the walk.
+- **Phil skips T's plan for a day and does his own list**: `day_off` is the nearest thing (nothing shot that day).
+- **Accept / don't accept**: the bench assumes T's plan is the day. The app's Accept path is only tested by the
+  emulator robot on one live day.
+- **Mid-day Re-plan on the bench**: only in the local sim (`tools/one_pass/sim.py`), not in the kit.
+- **The Faroes** in the kit: `bench_weeks` holds Teton sets only (33 May periods exist as old configs).
+- **Days 8+ of a long trip**, flights moved, a hotel change mid-trip.
