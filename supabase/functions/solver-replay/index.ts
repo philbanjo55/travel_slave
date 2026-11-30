@@ -337,6 +337,20 @@ function zonedToUtc(date: string, minutes: number, tz: string) {
 }
 
 // "5:50 AM", "~5:50 PM", or 24-hour "05:50" / "17:50" -> minutes (350).
+// The stop a day ends at (30 Nov 2026). The list order can be wrong after an Accept or a hand edit: Teton Live's
+// flight day had a stop listed after "JAC — Depart", so the flight was no longer "the last stop" and T planned on to
+// 5:15 PM, past the 3:05 PM airport stop. A time-locked departure with no stop later by the clock is the day's last
+// stop wherever it sits in the list; every other day keeps its last stop by position (no change there).
+function dayLast<T extends { name: string; time_label: string | null; time_locked?: boolean | null }>(own: T[]): T | undefined {
+  if (!own.length) return undefined;
+  const last = own[own.length - 1];
+  if (last.time_locked) return last;
+  const deps = own.filter(s => s.time_locked && /depart/i.test(s.name) && labelMinutes(s.time_label) != null);
+  if (!deps.length) return last;
+  const dep = deps.reduce((a, b) => (labelMinutes(b.time_label)! > labelMinutes(a.time_label)! ? b : a));
+  const later = own.some(s => s !== dep && labelMinutes(s.time_label) != null && labelMinutes(s.time_label)! > labelMinutes(dep.time_label)!);
+  return later ? last : dep;
+}
 function labelMinutes(label: string | null): number | null {
   const m = /^~?\s*(\d{1,2}):(\d{2})\s*(AM|PM)?$/i.exec((label ?? '').trim());
   if (!m || +m[2] > 59) return null;
@@ -804,11 +818,11 @@ Deno.serve(async (req) => {
       // Travel days: a booked arrival opens the day, a booked departure at the
       // end closes it (the live planner only knows rated bookings).
       const lockedMin = (re: RegExp) => own.filter(s => s.time_locked && re.test(s.name)).map(s => labelMinutes(s.time_label)).filter(m => m != null) as number[];
-      const arrive = lockedMin(/arriv/i), depart = own.length && own[own.length - 1].time_locked && /depart/i.test(own[own.length - 1].name) ? lockedMin(/depart/i) : [];
+      const lastOwn = dayLast(own);
+      const arrive = lockedMin(/arriv/i), depart = lastOwn && lastOwn.time_locked && /depart/i.test(lastOwn.name) ? lockedMin(/depart/i) : [];
       const earliestMin = arrive.length ? Math.max(...arrive) : null, latestMin = depart.length ? Math.min(...depart) : null;
       // A day whose last stop is its last booking (the flight home, 30 Oct 2026: the Faroes
       // flight day had no route, every plan had to drive 85 min back to the hotel after it) ends there.
-      const lastOwn = own[own.length - 1];
       const endAt = anchors.length && lastOwn && anchors[anchors.length - 1].id === lastOwn.id ? lastOwn.id : undefined;
       return { date: sp.date, light: sp.light, tripDate, startId: override ?? h.start, endId: override ?? endAt ?? h.end, anchors, own, earliestMin, latestMin,
                notes: null as DayNotes | null };
@@ -2046,7 +2060,7 @@ Deno.serve(async (req) => {
           const ids = new Set(tripDays.filter(d => d.date === td).map(d => d.id));
           const own = stopsAll.filter(x => ids.has(x.day_id)).sort((a, b) => a.position - b.position);
           let lo = civilDawn(rd, mid.lat, mid.lng, tz), hi = civilDusk(rd, mid.lat, mid.lng, tz);
-          const a = own[0], z = own.length > 1 ? own[own.length - 1] : null;
+          const a = own[0], z = own.length > 1 ? (dayLast(own) ?? null) : null;
           if (a?.time_locked && labelMinutes(a.time_label) != null) lo = Math.max(lo, zonedToUtc(rd, labelMinutes(a.time_label)! + (a.duration_minutes ?? 0), tz));
           if (z?.time_locked && labelMinutes(z.time_label) != null) hi = Math.min(hi, zonedToUtc(rd, labelMinutes(z.time_label)!, tz));
           if (u.some(x => gear.has(nodes[x].id))) {
@@ -2147,7 +2161,7 @@ Deno.serve(async (req) => {
             const ids = new Set(tripDays.filter(d => d.date === td).map(d => d.id));
             const own = stopsAll.filter(x => ids.has(x.day_id)).sort((a, b) => a.position - b.position);
             let lo = civilDawn(rd, mid.lat, mid.lng, tz), hi = civilDusk(rd, mid.lat, mid.lng, tz);
-            const a0 = own[0], z = own.length > 1 ? own[own.length - 1] : null;
+            const a0 = own[0], z = own.length > 1 ? (dayLast(own) ?? null) : null;
             if (a0?.time_locked && labelMinutes(a0.time_label) != null) lo = Math.max(lo, zonedToUtc(rd, labelMinutes(a0.time_label)! + (a0.duration_minutes ?? 0), tz));
             if (z?.time_locked && labelMinutes(z.time_label) != null) hi = Math.min(hi, zonedToUtc(rd, labelMinutes(z.time_label)!, tz));
             return Math.max(0, (hi - lo) / 60000) * 0.7;
