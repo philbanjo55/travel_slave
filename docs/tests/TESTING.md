@@ -56,6 +56,27 @@ select * from bench_gauntlet_report('g2');
   judged on the ladder + zero new rule breaks + the gauntlet; then winter 56, then oct / nov; a winner moves to
   `solver-replay` after a switch-off run shows identical plans. Give it a `planner_versions` letter before it runs.
 
+## Whole weeks, start to finish (30 Nov 2026)
+
+Phil: "see the true performance on T given a previous week's data. Not just a day but the whole week."
+Every bench run already lives a whole week (plan each evening, shoot, mark, plan again); what was missing was a way
+to read one week as a story and something to measure it against.
+
+```sql
+select * from bench_week_table(array['lv2_56','wk3_Tfall'], array['wk3_own','wk3_ownfall'], array['wk3_best','wk3_bestfall']);
+--   one row per week: sky per day (C clear, M mixed, G grey), good shots by rating for
+--   T as live | Phil's own list every day | T with a perfect forecast
+select bench_week_story('lv2_56', '2024-12-15');            -- one week: per day the sky by hour, each stop, said vs got
+select bench_week_story('wk3_best', '2024-12-15', 'mc1');   -- the same week if T had known the weather
+```
+
+- **Own list** = run config `own_days` on all 7 days (the floor). **Perfect forecast** = lab run config `oracle: true`
+  with kind `mc1`: T's own rules and search, every forecast day replaced by what happened (the ceiling for T's
+  rules; the gap to T as live is what the forecast costs, the gap to a perfect week is what the rules and the
+  clock cost). It needs the truth builds of every day of the week, so run it after the plain run of the same weeks
+  and check `stats.oracle.missing` is 0.
+- Kind `hs3` is NOT a yardstick (the old points planner: no walk, no GOD first).
+
 ## What the audit found (30 Nov 2026)
 
 1. **The bench was not testing live T.** The baseline (`wkN56`) lacked three switches the live planner runs:

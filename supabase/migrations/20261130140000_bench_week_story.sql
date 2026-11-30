@@ -2,7 +2,8 @@
 -- but the whole week"). bench_day_sky = each past day's sky (peaks hidden per daylight hour, camera vote else the
 -- old truth), filled once per date by bench_sky_fill(trip). bench_week_story(name, week, kind) = one lived week as
 -- JSON: per day the sky, each stop with what T said (chance) and what happened (truth). bench_week_table(t, own, hs)
--- = one row per week: the sky per day and good shots by rating for T, Phil's own list and T with a perfect forecast.
+-- = one row per week: the sky per day and good shots by rating for T, Phil's own list and T with a perfect forecast
+-- (lab run config oracle + kind mc1: T's own rules and search on the weather that came).
 create table if not exists public.bench_day_sky (
   trip_id uuid not null, day date not null, hid numeric, hours jsonb, primary key (trip_id, day));
 
@@ -56,15 +57,16 @@ language sql stable set search_path to 'public', 'extensions' as $fn$
     from r
 $fn$;
 
-create or replace function public.bench_week_table(p_t text[], p_own text[], p_hs text[])
+drop function if exists public.bench_week_table(text[], text[], text[]);
+create or replace function public.bench_week_table(p_t text[], p_own text[], p_best text[])
 returns table(wk date, sets text, sky text, clear_days int, grey_days int,
               t_god int, t_s int, t_a int, t_good int, t_places int,
               own_god int, own_s int, own_a int, own_good int,
-              hs_god int, hs_s int, hs_a int, hs_good int)
+              best_god int, best_s int, best_a int, best_good int)
 language sql stable set search_path to 'public' as $fn$
   with t as (select s.* from unnest(p_t) n cross join lateral bench_weeks_scored(n, 'mrmc') s),
   o as (select s.* from unnest(p_own) n cross join lateral bench_weeks_scored(n, 'mrmc') s),
-  h as (select s.* from unnest(p_hs) n cross join lateral bench_weeks_scored(n, 'hs3') s),
+  h as (select s.* from unnest(p_best) n cross join lateral bench_weeks_scored(n, 'mc1') s),
   w as (select b.trip_id, b.start_date, b.nights, string_agg(b.set_name, ',' order by b.set_name) sets from bench_weeks b
          where b.trip_id = (select trip_id from replay_runs where config ->> 'name' = p_t[1] limit 1) group by 1, 2, 3),
   k as (select w.start_date,

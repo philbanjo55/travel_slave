@@ -474,7 +474,18 @@ Deno.serve(async (req) => {
     // truth_vote (run config, v71, Phil 6 Nov 2026): days judged by the camera vote (truth build lead + 5).
     // wx_judge false (run config, 30 Nov 2026): plan with the rain / wind penalty but judge on the truth without it, so a
     // run with wx can be compared with one without (the wx truth build marks rain and gusts down; the plain one does not).
-    const trB = horizon.map(h => (blds ?? []).find(b => b.replay_day_id === h.dayId && b.kind === 'truth' && b.lead === (cfg.wx_judge === false ? 0 : WX) + (cfg.truth_vote ? 5 : 0) + (cfg.nopk || cfg.nopk_judge ? 1280 : 0) + (cfg.blue || cfg.blue_judge ? 10240 : 0)));
+    const trLead = (cfg.wx_judge === false ? 0 : WX) + (cfg.truth_vote ? 5 : 0) + (cfg.nopk || cfg.nopk_judge ? 1280 : 0) + (cfg.blue || cfg.blue_judge ? 10240 : 0);
+    const trB = horizon.map(h => (blds ?? []).find(b => b.replay_day_id === h.dayId && b.kind === 'truth' && b.lead === trLead));
+
+    // oracle (lab bench only, 30 Nov 2026, Phil: "see the true performance on T given a previous week's data"): T with a
+    // perfect forecast. Every forecast day the plan reads is that day's truth build (one weather version: what
+    // happened), so T's own rules and search run on the real weather: the yardstick for what a week allowed. Use kind
+    // mc1 (no morning look: nothing to correct). A day whose truth build is not made yet keeps its forecast (counted).
+    let oracleMiss: number | null = null;
+    if (cfg.oracle === true && cfg.lane === 'lab' && !cfg.live && !cfg.draft && runId != null && !body.rescore && !body.now) {
+      oracleMiss = 0;
+      fcB = fcB.map((b, i) => { const t = trB[i]; if (!t && b) oracleMiss!++; return t ?? b; });
+    }
 
     // A run's plan loads only what it plans on (and the truth of the day it does).
     const k0 = runId != null ? kindOf : null;
@@ -3156,7 +3167,7 @@ Deno.serve(async (req) => {
         return record(st ? routeOf(p0, st) : [], {
           predicted: st ? r3(st.mean) : null, drive_minutes: st ? Math.round(st.drive) : null, visits: st ? visitsOf(p0, st) : [],
           stats: { members: fcB[0]?.members ?? 51, required: req.length, wanted: want.length, kept: list.length, open: open.length,
-                   ms: p0.ms, ...(winSt ? { windows: winSt } : {}), ...(clearDbg ? { clear_hold: clearDbg } : {}), ...(ownDay ? { own_day: ownDay } : {}), ...(mustRescued ? { must_rescued: mustRescued } : {}), ...(exStats ? { exact: exStats } : {}), ...(polStats ? { polish: polStats } : {}), ...(mcStats ? { mc: mcStats } : {}), ...(mrStats ? { mr: mrStats } : {}), ...(st ? {} : { error: 'no route', why: whyNot(days[0]) }) },
+                   ms: p0.ms, ...(winSt ? { windows: winSt } : {}), ...(clearDbg ? { clear_hold: clearDbg } : {}), ...(oracleMiss != null ? { oracle: { missing: oracleMiss } } : {}), ...(ownDay ? { own_day: ownDay } : {}), ...(mustRescued ? { must_rescued: mustRescued } : {}), ...(exStats ? { exact: exStats } : {}), ...(polStats ? { polish: polStats } : {}), ...(mcStats ? { mc: mcStats } : {}), ...(mrStats ? { mr: mrStats } : {}), ...(st ? {} : { error: 'no route', why: whyNot(days[0]) }) },
         });
       };
       let shot: Record<string, number>;
