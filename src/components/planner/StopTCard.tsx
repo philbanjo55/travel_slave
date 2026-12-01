@@ -19,6 +19,7 @@ import { useTripStore } from '../../store/tripStore';
 import { errText } from '../../utils/errText';
 import { DayPlanner, forgetTiers, stopHint } from './DayPlannerHints';
 import { MiniCurve, TDayChart } from './TChart';
+import { shotLabel } from '../sun/sunStyle';
 
 // The stop page's T card, planner look round 2 (Phil, 28 Nov 2026: OK'd https://claude.ai/artifact/5o13SQdCPoAyhJzDwwez9P
 // after calling the first option 3 build ugly, too big, settings never folded, a flat chart). Walk-through fixes,
@@ -256,7 +257,7 @@ function SettingsFold({ stopId, tripId, setting, shots, onSetting: setSetting }:
   const lights = setting?.light_wanted ?? [];
   const star = shots.find(x => x.vantage_id === setting?.star_vantage_id) ?? null;
   const lightWords = LIGHT_CHOICES.filter(c => lights.includes(c.key)).map(c => c.text);
-  const summary = [tier ?? 'Not rated', lightWords.length ? lightWords.join(', ') : null, star ? `★ ${star.name}` : null].filter(Boolean).join(' · ');
+  const summary = [tier ?? 'Not rated', lightWords.length ? lightWords.join(', ') : null, star ? `★ ${shotLabel(star.name)}` : null].filter(Boolean).join(' · ');
   const statusText = status === 'nailed' ? 'Nailed it' : status === 'got' ? 'Go back for better' : 'Not shot yet';
   const toggleLight = (l: Light) => {
     const next = lights.includes(l) ? lights.filter(x => x !== l) : [...lights, l];
@@ -300,7 +301,7 @@ function SettingsFold({ stopId, tripId, setting, shots, onSetting: setSetting }:
         <Row k="★ SHOT">
           <View style={st.tg}>
             {shots.map(x => (
-              <Tog key={x.vantage_id} t={`${x.vantage_id === setting?.star_vantage_id ? '★ ' : ''}${x.name}`} on={x.vantage_id === setting?.star_vantage_id}
+              <Tog key={x.vantage_id} t={`${x.vantage_id === setting?.star_vantage_id ? '★ ' : ''}${shotLabel(x.name)}`} on={x.vantage_id === setting?.star_vantage_id}
                 onPress={() => x.vantage_id !== setting?.star_vantage_id && save({ star_vantage_id: x.vantage_id })} disabled={saving} />
             ))}
           </View>

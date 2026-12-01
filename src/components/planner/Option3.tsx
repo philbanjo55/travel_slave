@@ -254,12 +254,13 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
   const dayStops = useMemo(() => {
     const out: string[] = [];
     for (const st of (days ?? []).find((d: any) => d.date === date)?.stops ?? []) {
-      if (!st.shot_type || st.shot_type === 'logistics') continue;
+      // a place already nailed is no example ("nailed Glacier View" on Thu for a nailed place: T20, round 8)
+      if (!st.shot_type || st.shot_type === 'logistics' || planner?.nailed?.has(st.id)) continue;
       const n = shortStop(st.name);
       if (n && !out.includes(n)) out.push(n);
     }
     return out;
-  }, [days, date]);
+  }, [days, date, planner?.nailed]);
   const dayFc = useDayForecast(past ? null : tripId, date, planner?.run?.created_at ?? null);
   const clockNow = useNow(30_000);
   // A day that is over is history (App walk-through T7, 1 Dec 2026: finished days still said "Not planned yet: tap
@@ -418,6 +419,7 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
       {flagged && checkOpen ? <PlanCheckRow tripId={tripId} date={date} tz={tz} onTellT={setTell} startOpen /> : null}
       {past ? <Text style={styles.barSub}>This day is over: nothing to change.</Text> : (
         <TellTRow tripId={tripId} date={date} dayLabel={dayWords} places={places} open={tell} onOpened={() => setTell(null)} dayStops={dayStops}
+          when={date === todayB ? 'today' : format(parseISO(date), 'EEE')}
           side={weekSame ? (
             <View style={[styles.useBtn, styles.useSame]} accessibilityRole="button" accessibilityState={{ disabled: true }}
               accessibilityLabel="Already on T's plan: every day ahead matches it">

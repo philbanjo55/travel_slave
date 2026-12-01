@@ -37,8 +37,11 @@ export function shortName(name: string | null | undefined): string {
 
 // A shot is one vantage -> subject pair. Its name (older shots fall back to
 // the subject's name) and its title with the automatic label: "T4 spikes".
+// The shot every rated stop got automatically is named "main" (its stand spot = the stop's pin): on screen it reads "from
+// the stop", never a bare code-like "main" (round 8, S21: the settings row showed "★ main" on Teton Point).
+export const shotLabel = (n: string | null | undefined) => (/^main$/i.test(String(n ?? '').trim()) ? 'from the stop' : String(n ?? ''));
 export function shotName(p: { shot_name?: string | null; subject_name?: string | null }): string {
-  return shortName(p.shot_name || p.subject_name);
+  return shotLabel(shortName(p.shot_name || p.subject_name));
 }
 export function shotTitle(p: { code?: string | null; shot_name?: string | null; subject_name?: string | null }): string {
   return p.code ? `${p.code} ${shotName(p)}` : shotName(p);
