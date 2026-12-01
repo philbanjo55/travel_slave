@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { AppState } from 'react-native';
 import { supabase } from './supabase';
 import { fetchPlanningStatus, latestT, nowStatus, waitForT, PlanRun } from './planner';
-import { trackReplanNow } from './replanNowStore';
+import { clearReplanNow, trackReplanNow } from './replanNowStore';
 import { kickPlanning } from './planningStatus';
 import { isNoSignal } from '../utils/errText';
 
@@ -46,17 +46,24 @@ export type OnePassStart = { mode: ReplanMode; since: string; nowId: number | nu
 // With no signal the call used to wait as long as Android does (a minute or more) and the card said nothing
 // (27 Nov 2026, the emulator's no-signal test): give up after 20 s and say why.
 const NO_SIGNAL = 'No signal: T could not be reached. Try again when you have signal.';
+// No answer in 20 s is not always no signal (emulator run 4, 1 Dec 2026: the request reached the server 18 s after the
+// tap and T re-planned, while the bar said "No signal"): say both, and keep watching for the plan.
+const NO_ANSWER = 'No answer from T in 20 s: weak signal, or T is busy. The plan updates here if it got through.';
 const offline = (m: string) => isNoSignal(m);
 export async function startOnePass(tripId: string, title?: string): Promise<OnePassStart> {
+  clearReplanNow(tripId);
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), 20_000);
   let data: any, error: any;
+  const timedOut = () => { kickPlanning(tripId); return new Error(NO_ANSWER); };
   try {
     ({ data, error } = await supabase.rpc('planner_t_replan_one', { p_trip: tripId }).abortSignal(ctl.signal));
   } catch (e: any) {
-    throw new Error(ctl.signal.aborted || offline(String(e?.message ?? e)) ? NO_SIGNAL : String(e?.message ?? e));
+    if (ctl.signal.aborted) throw timedOut();
+    throw new Error(offline(String(e?.message ?? e)) ? NO_SIGNAL : String(e?.message ?? e));
   } finally { clearTimeout(timer); }
-  if (error && (ctl.signal.aborted || offline(String(error.message ?? '')))) throw new Error(NO_SIGNAL);
+  if (error && ctl.signal.aborted) throw timedOut();
+  if (error && offline(String(error.message ?? ''))) throw new Error(NO_SIGNAL);
   // The strip stays on while the server works before the week draft exists: today's re-plan (60 s), or, tomorrow on,
   // the forecast download a Re-plan now starts first (week.waiting, about a minute; 28 Nov 2026).
   kickPlanning(tripId, data?.mode === 'today' ? 60_000 : data?.week?.waiting ? 120_000 : 0);

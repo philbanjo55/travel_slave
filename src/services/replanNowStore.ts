@@ -125,6 +125,23 @@ export function replanProgress(v: NowView): { step: number; within: number | nul
 
 export function failReplanNow(tripId: string, message: string) { set(tripId, { phase: 'error', message, at: Date.now() }); }
 
+// A new Re-plan tap starts clean: an earlier failure's words must not stay on the bar over the new one (emulator run 4,
+// 1 Dec 2026: the first Re-plan timed out while the server planned, and its message hid "T planned ..." for 15 min,
+// through a second Re-plan that worked).
+export function clearReplanNow(tripId: string) {
+  const v = views.get(tripId);
+  if (v && (v.phase === 'error' || v.phase === 'done')) set(tripId, { phase: 'idle' });
+}
+
+// The stored view, without React (tests).
+export function replanNowView(tripId: string): NowView { return views.get(tripId) ?? { phase: 'idle' }; }
+
+// A plan T finished after a failure was shown: the failure is out of date (the request got through after all).
+export function clearReplanErrorBefore(tripId: string, finishedMs: number) {
+  const v = views.get(tripId);
+  if (v?.phase === 'error' && Number.isFinite(finishedMs) && finishedMs > v.at) set(tripId, { phase: 'idle' });
+}
+
 export function useReplanNow(tripId: string | null | undefined): NowView {
   const [, setTick] = useState(0);
   useEffect(() => {
