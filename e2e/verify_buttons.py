@@ -3210,8 +3210,135 @@ def offline_o3():
         C.adb('shell', 'svc', 'wifi', 'enable'); C.adb('shell', 'svc', 'data', 'enable'); time.sleep(10)
 
 
+# ---- sense tour ------------------------------------------------------------------------------------------------
+TOUR_N = [0]
+
+
+def tour_shot(tag, state=None):
+    """One screen of the tour: its texts into the log (TEXT [tour-...]) and a small JPEG into the database (e2e_shot),
+    because the run's artifact zip cannot be downloaded where the review happens."""
+    import base64, io
+    TOUR_N[0] += 1
+    s = state if state is not None else C.capture(1)
+    ts = [t for t in s.all_texts if t.strip()]
+    print(f'TEXT [tour-{TOUR_N[0]:02d}-{tag}] ' + ' ¦ '.join(t.replace("\n", " ")[:110] for t in ts[:90]), flush=True)
+    name = C.screenshot(f'tour-{TOUR_N[0]:02d}-{tag}')
+    try:
+        from PIL import Image
+        im = Image.open(os.path.join(os.environ.get('OUT', 'out'), 'shots', name + '.png')).convert('RGB')
+        im.thumbnail((720, 1600))
+        buf = io.BytesIO(); im.save(buf, 'JPEG', quality=60)
+        R.rpc('e2e_shot', {'p_run': os.environ.get('GITHUB_RUN_ID', 'local'), 'p_seq': TOUR_N[0], 'p_tag': tag[:70],
+                           'p_jpeg': base64.b64encode(buf.getvalue()).decode()})
+    except Exception as e:
+        print(f'INFO tour shot {tag}: not saved ({e!r})', flush=True)
+    return s
+
+
+def tour_page(tag, max_swipes=7):
+    """Every screenful of the page on screen, top to bottom, until it stops changing."""
+    s = C.capture(1.5)
+    tour_shot(f'{tag}-1', s)
+    for k in range(2, max_swipes + 2):
+        before = set(s.all_texts)
+        C.adb('shell', 'input', 'swipe', '540', '1650', '540', '650', '700')
+        s = C.capture(1.5)
+        if set(s.all_texts) == before:
+            break
+        tour_shot(f'{tag}-{k}', s)
+
+
+def sense_tour():
+    """Phil, 30 Nov 2026: "you never did app testing or even running through the app to see if it even makes sense".
+    A read-only walk of every screen he uses on Teton Live (writes are blocked on it): the trip page for each day left,
+    Details, T's plan preview, two stop pages, the Stops tile, the trip menu and the live feeds. No pass / fail: the
+    pictures and texts are read afterwards, screen by screen, for things that do not add up."""
+    import subprocess
+    subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'pillow'], check=False)
+    os.makedirs(os.path.join(os.environ.get('OUT', 'out'), 'shots'), exist_ok=True)
+    s = V.home()
+    tour_shot('home', s)
+    p = open_live()
+    if p is None:
+        return
+    tour_shot('trip-open', p)
+    now = datetime.datetime.now(ZoneInfo('America/Denver'))
+    opened_stop = 0
+    for off in range(0, 4):
+        d = now + datetime.timedelta(days=off)
+        tile = f"{d.strftime('%a')} {d.day}".upper()
+        scroll_top()
+        s = C.capture(1)
+        hit = False
+        for _ in range(6):
+            if V.tap_text(s, tile, exact=True):
+                hit = True; break
+            C.adb('shell', 'input', 'swipe', '900', '520', '300', '520', '300'); s = C.capture(0.8)
+        if not hit:
+            print(f'INFO tour: no tile {tile}', flush=True); continue
+        C.capture(4)
+        tour_page(f'day{off}-{tile.replace(" ", "")}')
+        scroll_top()
+        s = scroll_find('Details')
+        if s is not None and V.tap_text(s, 'Details'):
+            time.sleep(1.5); tour_shot(f'day{off}-details')
+            C.adb('shell', 'input', 'swipe', '540', '1650', '540', '900', '600'); tour_shot(f'day{off}-details-2')
+            st = C.capture(0.5)
+            V.tap_text(st, 'Less') or V.tap_text(st, 'Details')
+        if off in (1, 2) and opened_stop < 2:
+            # a stop page from this day: the first shoot card in the middle of the screen
+            scroll_top()
+            st = C.capture(1)
+            for _ in range(8):
+                hit = next((c for c in st.clickables if ('percent chance' in c['label'] or 'CHANCE' in c['label'] or 'Overlook' in c['label'] or 'Cabin' in c['label'] or 'Lake' in c['label'])
+                            and 0.3 * 1920 <= c['xy'][1] <= 0.8 * 1920), None)
+                if hit:
+                    C.tap(hit['xy']); break
+                C.adb('shell', 'input', 'swipe', '540', '1300', '540', '900', '500'); st = C.capture(1.2)
+            if hit:
+                C.capture(6)
+                tour_page(f'day{off}-stop', max_swipes=9)
+                opened_stop += 1
+                V.back(); time.sleep(2)
+        if off == 1:
+            # T's plan preview (the Accept bar): look only, never accept
+            scroll_top()
+            st = C.capture(1)
+            b = next((c for c in st.clickables if c['label'].startswith("Use T's plan") or c['label'].startswith('Use T')), None)
+            if b is None:
+                st2 = scroll_find("Use T's plan")
+                b = next((c for c in (st2.clickables if st2 is not None else []) if c['label'].startswith('Use T')), None)
+            if b is not None:
+                C.tap(b['xy']); C.capture(5)
+                tour_page(f'day{off}-tplan', max_swipes=4)
+                st = C.capture(0.5)
+                if not (V.tap_text(st, 'Cancel') or V.tap_text(st, 'Keep mine') or V.tap_text(st, 'Close')):
+                    V.back()
+                time.sleep(1.5)
+            else:
+                print('INFO tour: no Use T button; clickables: ' + ' | '.join(c['label'][:40] for c in st.clickables)[:900], flush=True)
+    # the Stops tile, the trip menu, the feeds
+    scroll_top()
+    s = C.capture(1)
+    for _ in range(5):
+        if V.tap_text(s, 'ALL', exact=True) or V.tap_text(s, 'Stops', exact=True):
+            C.capture(4); tour_page('stops', max_swipes=3); break
+        C.adb('shell', 'input', 'swipe', '300', '520', '900', '520', '300'); s = C.capture(0.8)
+    scroll_top()
+    s = C.capture(1)
+    print('INFO tour header clickables: ' + ' | '.join(c['label'][:50] for c in s.clickables[:25]), flush=True)
+    menu = next((c for c in s.clickables if c['label'].startswith('Trip menu')), None)
+    if menu:
+        C.tap(menu['xy']); tour_shot('menu', C.capture(2)); V.back(); time.sleep(1)
+    s = C.capture(1)
+    feeds = next((c for c in s.clickables if 'feed' in c['label'].lower() or 'camera' in c['label'].lower()), None)
+    if feeds:
+        C.tap(feeds['xy']); C.capture(8); tour_page('feeds', max_swipes=4); V.back()
+    V.check('tour-alive', C.app_alive(), f'{TOUR_N[0]} screens saved')
+
+
 def main():
-    sections = R.SECTIONS + (trip_order, find_spot, sun_3d, overhead_walk, stops_page, today_auto_open, side_by_side_card, plan_check_card, replan_now_card, ghost_accept, plans_tab, tell_t, tell_t_setup, faroes_3d, emily_3d, offline_3d, jenny_3d, offline_jenny, option3_shots, option3_checks, offline_o3)
+    sections = R.SECTIONS + (trip_order, find_spot, sun_3d, overhead_walk, stops_page, today_auto_open, side_by_side_card, plan_check_card, replan_now_card, ghost_accept, plans_tab, tell_t, tell_t_setup, faroes_3d, emily_3d, offline_3d, jenny_3d, offline_jenny, option3_shots, option3_checks, offline_o3, sense_tour)
     # E2E_ONLY = comma list of section names: the workflow runs the sections on several emulators at once (16 Nov 2026)
     only = [x.strip() for x in os.environ.get('E2E_ONLY', '').split(',') if x.strip()]
     if only:

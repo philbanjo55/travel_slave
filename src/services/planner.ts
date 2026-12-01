@@ -11,6 +11,8 @@ export type PlanVisit = {
   date: string; trip_date: string | null; stop_id: string; name: string; booked: boolean;
   arrive?: string; start: string | null; end?: string; wait_min?: number; drive_min?: number;
   value?: number; p_good?: number; peak_at?: string; light?: string | null; rated?: boolean;
+  // Chance the peaks are out at the visit's best moment (solver-replay, 30 Nov 2026); missing on fine-under-cloud stops.
+  peaks?: number;
   best?: { start: string; value: number; p_good: number; peak_at?: string } | null;
   // Already over when a live re-plan was made (solver-replay v75): shown as done, not as a chance.
   done?: boolean;
@@ -30,6 +32,7 @@ export function joinRepeats(visits: PlanVisit[]): PlanVisit[] {
         p_good: Math.max(last.p_good ?? 0, v.p_good ?? 0) || (last.p_good ?? v.p_good),
         value: Math.max(last.value ?? 0, v.value ?? 0) || (last.value ?? v.value),
         peak_at: (v.p_good ?? 0) > (last.p_good ?? 0) ? v.peak_at ?? last.peak_at : last.peak_at,
+        peaks: (v.p_good ?? 0) > (last.p_good ?? 0) ? v.peaks ?? last.peaks : last.peaks ?? v.peaks,
       };
     } else out.push(v);
   }
@@ -297,6 +300,39 @@ export async function fetchTripSettings(tripId: string): Promise<TripSetting[]> 
     .eq('stops.trip_id', tripId);
   if (error) throw error;
   return (data ?? []) as any;
+}
+
+// The day's sky as T's own weather sources see it (RPC t_day_sky, 1 Dec 2026): per 15 minutes the chance the peaks are
+// out, how many sources say out and how many there are. The stop card's weather words and the number of a
+// fine-under-cloud stop come from here, so the words and T's number can never disagree (Phil, 30 Nov 2026: the old
+// one-source weather line said "mainly clear" beside T's 38%).
+export type DaySky = { made: string; of: number; slots: { t: string; out: number; n: number; of: number }[] };
+export async function fetchDaySky(tripId: string, date: string): Promise<DaySky | null> {
+  const { data, error } = await supabase.rpc('t_day_sky', { p_trip: tripId, p_date: date });
+  if (error) throw error;
+  return (data as DaySky | null) ?? null;
+}
+// The sky over a stay: the slot at its start (for the words) and its best slot (for a fine-under-cloud stop's number).
+export function skyAt(sky: DaySky | null | undefined, timeLabel: string | null | undefined, minutes: number | null | undefined, tz?: string) {
+  const at = labelMinutes(timeLabel);
+  if (!sky?.slots?.length || at == null) return null;
+  const end = at + Math.max(0, minutes ?? 0);
+  let start: DaySky['slots'][number] | null = null, gap = 31, best: DaySky['slots'][number] | null = null;
+  for (const sl of sky.slots) {
+    const m = tzMinutes(sl.t, tz);
+    if (m == null) continue;
+    if (Math.abs(m - at) < gap) { gap = Math.abs(m - at); start = sl; }
+    if (m >= at - 8 && m <= end && (!best || sl.out > best.out)) best = sl;
+  }
+  return start ? { start, best: best ?? start } : null;
+}
+// "5 of 6 say peaks hidden": the sources' own count, never one source's weather word.
+export function skyWords(sl: { n: number; of: number }): string {
+  const hid = sl.of - sl.n;
+  if (sl.n === sl.of) return `all ${sl.of} say peaks out`;
+  if (hid === sl.of) return `all ${sl.of} say peaks hidden`;
+  if (sl.n === hid) return `sources split on the peaks`;
+  return sl.n > hid ? `${sl.n} of ${sl.of} say peaks out` : `${hid} of ${sl.of} say peaks hidden`;
 }
 
 export const markShot = (stopId: string, status: ShotStatus) =>

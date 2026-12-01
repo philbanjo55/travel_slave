@@ -79,12 +79,23 @@ const MARINE_VARS = [
 // hard-coded EKVG, which stamped Faroes ground truth onto every trip.
 const ENSEMBLE_GRID = 0.25; // ECMWF ensemble cell size; stops are deduped onto it
 
+// Open-Meteo's per-minute quota is shared with the planner's forecast downloads (same server address): on a 429 wait and
+// try again, up to twice (29 Nov 2026: whole days lost all but one stop to 429s). Callers give the call 2 minutes.
+// At most 60 s of waiting per call, so a day stays well inside the function's time limit (its rows are written at the end).
+let retryWaitLeft = 60_000;
 async function getJson(url: string, headers?: Record<string,string>): Promise<{ j: any; err: string | null }> {
-  try {
-    const r = await fetch(url, headers ? { headers } : undefined);
-    if (!r.ok) return { j: null, err: `${r.status}` };
-    return { j: await r.json(), err: null };
-  } catch (e) { return { j: null, err: String(e) }; }
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const r = await fetch(url, headers ? { headers } : undefined);
+      const wait = 20_000 + attempt * 10_000;
+      if (r.status === 429 && attempt < 2 && retryWaitLeft >= wait) {
+        await r.body?.cancel(); retryWaitLeft -= wait; await new Promise(res => setTimeout(res, wait)); continue;
+      }
+      // A 429 says which quota (minutely / hourly / daily): keep its reason.
+      if (!r.ok) return { j: null, err: r.status === 429 ? `429 ${(await r.text().catch(() => '')).slice(0, 120)}` : `${r.status}` };
+      return { j: await r.json(), err: null };
+    } catch (e) { return { j: null, err: String(e) }; }
+  }
 }
 
 // ENSEMBLE
@@ -155,6 +166,7 @@ function parseMetar(o: any, station: string) {
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
+  retryWaitLeft = 60_000;
   try {
     const body = await req.json().catch(() => ({}));
     const dayId: string | undefined = body.day_id;
@@ -501,7 +513,7 @@ Deno.serve(async (req) => {
           metar_station: metarStation,
           metar_station_source: stationSource,
           pulled_at: new Date().toISOString(),
-          version: 'v35-tested',
+          version: 'v36-retry429',
         },
       };
 

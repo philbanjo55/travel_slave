@@ -3,6 +3,13 @@ import postgres from 'npm:postgres@3.4.4';
 import { calChance, CAL_FALLBACK, regionOf, LIGHT_WORD, reasonText, goodShotsOf, moveWhyText } from './t2.ts';
 
 // SOLVER REPLAY (test bench, backend only; Phil 25 Oct 2026)
+// Live, 29 Nov 2026 (Phil: "Put the new model live on test, while still running the old model"): this file = the lab's
+// (solver-replay-lab) with its own address; tier_first / tier_ladder (planner version BL) are run-config switches, off =
+// plans as before. Lab-only parts stay gated by lane 'lab'.
+// Lab, 29 Nov 2026 (Phil: "Past weeks we need to update to use the fast ones"): a lab bench run (lane 'lab', not live)
+// may chain like a draft: run config chain = each step of a night calls the next itself, chain_nights = a finished
+// night starts the next. Builds come from the tick; a night whose builds are missing gets no answer and the tick
+// resets it after 2 min and builds them. Off (no chain switches) = unchanged.
 // v103 (16 Nov 2026, Faroes boat trips not booked yet: "somewhere 18-21 May"): place day windows. A place may only be
 // planned on the trip dates in its window: solver_stop_settings.window_from / window_to (trip-local dates, either end
 // open; migration 20261116050000), or the bench fixture run config windows {stop_id: [from, to]} (wins over the
@@ -250,6 +257,7 @@ type DayPlan = {
   brute?: { tried: number; capped: boolean; from_inc: boolean };
   W: (n: number, slot: number) => Uint8Array | null;
   peak: (n: number, slot: number) => number;
+  pk?: (n: number, slot: number) => number | null;  // chance the peaks are out at that slot (builds that keep h)
 };
 
 function metric(total: Float32Array) {
@@ -329,6 +337,20 @@ function zonedToUtc(date: string, minutes: number, tz: string) {
 }
 
 // "5:50 AM", "~5:50 PM", or 24-hour "05:50" / "17:50" -> minutes (350).
+// The stop a day ends at (30 Nov 2026). The list order can be wrong after an Accept or a hand edit: Teton Live's
+// flight day had a stop listed after "JAC — Depart", so the flight was no longer "the last stop" and T planned on to
+// 5:15 PM, past the 3:05 PM airport stop. A time-locked departure with no stop later by the clock is the day's last
+// stop wherever it sits in the list; every other day keeps its last stop by position (no change there).
+function dayLast<T extends { name: string; time_label: string | null; time_locked?: boolean | null }>(own: T[]): T | undefined {
+  if (!own.length) return undefined;
+  const last = own[own.length - 1];
+  if (last.time_locked) return last;
+  const deps = own.filter(s => s.time_locked && /depart/i.test(s.name) && labelMinutes(s.time_label) != null);
+  if (!deps.length) return last;
+  const dep = deps.reduce((a, b) => (labelMinutes(b.time_label)! > labelMinutes(a.time_label)! ? b : a));
+  const later = own.some(s => s !== dep && labelMinutes(s.time_label) != null && labelMinutes(s.time_label)! > labelMinutes(dep.time_label)!);
+  return later ? last : dep;
+}
 function labelMinutes(label: string | null): number | null {
   const m = /^~?\s*(\d{1,2}):(\d{2})\s*(AM|PM)?$/i.exec((label ?? '').trim());
   if (!m || +m[2] > 59) return null;
@@ -344,6 +366,7 @@ const r2 = (x: number) => Math.round(x * 100) / 100;
 const DEFAULTS = { TIER_W: { ...TIER_W }, LAMBDA, DRIVE_PENALTY, LONG_LEG_MIN, LONG_LEG_PENALTY };
 // Where a draft calls itself (run configs chain / chain_nights). SOLVER_REPLAY_URL (unset on the edge) points a local
 // test copy at itself.
+// Lab (28 Nov 2026, re-plan speed test): a lab run chains to this lab function, never to the live solver-replay.
 const SELF_URL = () => Deno.env.get('SOLVER_REPLAY_URL') ?? `${Deno.env.get('SUPABASE_URL')}/functions/v1/solver-replay`;
 
 Deno.serve(async (req) => {
@@ -351,6 +374,7 @@ Deno.serve(async (req) => {
     new Response(JSON.stringify(b), { status, headers: { 'Content-Type': 'application/json' } });
   const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
   let dayId: number | null = null, runId: number | null = null, kindOf: string | null = null;
+  let missingBack: () => Promise<void> = async () => {};
   // Timing (28 Oct 2026, Faroes nights ran out of CPU): stats.t = ms to data loaded / to done.
   const tReq = performance.now();
   let tLoaded = 0, tWait = 0, tLight = 0;
@@ -372,6 +396,13 @@ Deno.serve(async (req) => {
       run = (await db.from('replay_runs').select('*').eq('id', runId).single()).data;
       if (!run) return json({ ok: false, error: 'replay run not found' }, 404);
       tripId = run.trip_id;
+      // A chained lab bench night that reaches days the tick has not built yet goes straight back to the tick
+      // (idle: the tick builds them and sends it again) instead of waiting 2 min for the stuck-step reset.
+      missingBack = async () => {
+        if (run.config?.lane === 'lab' && !run.config?.live && run.config?.chain_nights === true && kindOf)
+          await db.from('replay_run_state').update({ status: 'idle', note: null, updated_at: new Date().toISOString() })
+            .eq('run_id', runId).eq('kind', kindOf).eq('status', 'planning');
+      };
       // rescore (live runs): body.night is a night already planned whose truth came in.
       const n: number = body.rescore || body.now || body.tool ? Number(body.night) : run.night;
       fcDays = Math.min(Math.max(Number(run.config?.fc_days ?? 3), 1), 7);
@@ -379,7 +410,7 @@ Deno.serve(async (req) => {
         .map(i => ({ i, date: addDays(run.start_date, i), trip_date: run.trip_dates[i], lead: i - n + 1 }));
       const { data: rds } = await db.from('replay_days').select('id, replay_date').eq('trip_id', tripId).in('replay_date', want.map(w => w.date));
       horizon = want.map(w => ({ ...w, dayId: (rds ?? []).find(r => r.replay_date === w.date)?.id }));
-      if (horizon.some(h => h.dayId == null && h.lead <= (week || kindOf === 'fm1' || kindOf === 'mr1' ? fcDays : 3))) return json({ ok: false, error: 'replay day missing' }, 404);
+      if (horizon.some(h => h.dayId == null && h.lead <= (week || kindOf === 'fm1' || kindOf === 'mr1' ? fcDays : 3))) { await missingBack(); return json({ ok: false, error: 'replay day missing' }, 404); }
     } else {
       const { data: rd, error: rdErr } = await db.from('replay_days').select('id, trip_id, replay_date, trip_date').eq('id', dayId).single();
       if (rdErr || !rd) return json({ ok: false, error: 'replay day not found' }, 404);
@@ -388,6 +419,15 @@ Deno.serve(async (req) => {
     }
     const cfg = (run ? run.config : body.config) ?? {};
     const cfgName: string = cfg.name ?? 'base';
+    // Test lane (18 Nov 2026, Phil: "build the lane"): a run with config lane 'lab' is planned by the
+    // separate function solver-replay-lab and never reaches the app. as_app = plan like the live T run
+    // (Phil's ticks, his notes) while the run itself is not a publish run, so no SQL lookup of "the
+    // trip's T run" (Re-plan now, notes, camera slots, week drafts) can pick it. publish() writes
+    // nothing for a lab run and one-pass never starts a rest-of-trip draft from it. The lab function
+    // refuses any run that is not a lab run.
+    const lab = cfg.lane === 'lab';
+    if (/solver-replay-lab/.test(new URL(req.url).pathname) && run && !lab) return json({ ok: false, error: 'not a lab run' }, 400);
+    if (lab) cfg.publish = !!cfg.as_app;
     // trace (run config, 28 Oct 2026): progress marks in app_logs, to see how far a
     // night that runs out of CPU got (ms = wall since the request, wait = DB waits after the load).
     const mark = async (stage: string) => {
@@ -420,9 +460,16 @@ Deno.serve(async (req) => {
     const FOG = cfg.fog && !cfg.draft ? 80 : 0;
     // vfit (v73, 6 Nov 2026, planner version AN): builds at lead + 640 use the hidden-peak and look odds
     // learned from the camera vote (counts hb + 10 / lk + 10); carried with SUN in every lead below.
-    const FADE = cfg.fade && !cfg.draft ? 160 : 0, SUN = (cfg.sun && !cfg.draft ? 320 : 0) + (cfg.vfit && !cfg.draft ? 640 : 0) + (cfg.nopk && !cfg.draft ? 1280 : 0) + (cfg.cons && !cfg.draft ? 2560 : 0) + (cfg.sbfix && !cfg.draft ? 5120 : 0) + (cfg.blue && !cfg.draft ? 10240 : 0) + (cfg.layers && !cfg.draft ? 40960 : 0) + (cfg.runs && !cfg.draft ? 81920 : 0) + (cfg.slay && !cfg.draft ? 163840 : 0) + (cfg.svis && !cfg.draft ? 327680 : 0);
+    const LTB = cfg.light_tb === 'big' ? 167772160 : cfg.light_tb === 'all' ? 335544320 : 0;  // 10 x 2^24 / 2^25: keeps lead % 10 and the lower switches
+    const FADE = cfg.fade && !cfg.draft ? 160 : 0, SUN = (cfg.sun && !cfg.draft ? 320 : 0) + (cfg.vfit && !cfg.draft ? 640 : 0) + (cfg.nopk && !cfg.draft ? 1280 : 0) + (cfg.cons && !cfg.draft ? 2560 : 0) + (cfg.sbfix && !cfg.draft ? 5120 : 0) + (cfg.blue && !cfg.draft ? 10240 : 0) + (cfg.layers && !cfg.draft ? 40960 : 0) + (cfg.runs && !cfg.draft ? 81920 : 0) + (cfg.slay && !cfg.draft ? 163840 : 0) + (cfg.svis && !cfg.draft ? 327680 : 0) + (cfg.ideal && !cfg.draft ? 655360 : 0) + (cfg.ideal_strong && !cfg.draft ? 1310720 : 0)
+      // ideal_set (18 Nov 2026, test lane): a test set of ideal sun positions (ideal_test_sets) instead of the saved ones.
+      + (cfg.ideal && !cfg.draft ? Math.max(0, Math.trunc(Number(cfg.ideal_set ?? 0))) * 2621440 : 0)
+      // light_tb (run config, 30 Nov 2026, Phil: "I'd rather worse lighting and clear peaks on a god than better light on a B"):
+      // builds at lead + 2^28 ('big': GOD / S stops) or + 2^29 ('all': every rated stop) count a clear-peaks moment as
+      // nearly full whatever the light (0.9 + 0.1 x the light term), so light only breaks ties.
+      + LTB;
     // The same switches as a live (non-draft) build carries: what a draft reads on its forecast days (fc_live).
-    const SUN_LIVE = (cfg.sun ? 320 : 0) + (cfg.vfit ? 640 : 0) + (cfg.nopk ? 1280 : 0) + (cfg.cons ? 2560 : 0) + (cfg.sbfix ? 5120 : 0) + (cfg.blue ? 10240 : 0) + (cfg.layers ? 40960 : 0) + (cfg.runs ? 81920 : 0) + (cfg.slay ? 163840 : 0) + (cfg.svis ? 327680 : 0);
+    const SUN_LIVE = (cfg.sun ? 320 : 0) + (cfg.vfit ? 640 : 0) + (cfg.nopk ? 1280 : 0) + (cfg.cons ? 2560 : 0) + (cfg.sbfix ? 5120 : 0) + (cfg.blue ? 10240 : 0) + (cfg.layers ? 40960 : 0) + (cfg.runs ? 81920 : 0) + (cfg.slay ? 163840 : 0) + (cfg.svis ? 327680 : 0) + LTB;
     const leadOf = (l: number) => (l === 1 && cfg.day1_lead != null ? Number(cfg.day1_lead) : l) + (cfg.calsun ? 10 : 0) + (cfg.learn ? 40 : 0) + WX + FOG + SUN;
     const { data: blds } = await db.from('replay_builds').select('id, replay_day_id, kind, lead, members, look_at, created_at')
       .in('replay_day_id', horizon.map(h => h.dayId).filter(x => x != null)).order('created_at', { ascending: false });
@@ -462,20 +509,21 @@ Deno.serve(async (req) => {
     // A draft day 0 on its forecast plans like a night plan (the early sunrise start, chances shown as counts).
     const draftLight = draft && nLive === 0;
     // A rescore (live) needs only the day's truth: the forecast builds may be gone by then.
+    // A rescore (live) needs only the day's truth: the forecast builds may be gone by then.
     const nFc = body.rescore ? 0 : body.now ? 1 : draft ? nLive : k0 == null ? horizon.length : k0 === 'fc3' || k0 === 'fm1' || k0 === 'mr1' ? horizon.length : k0 === 'fc1' ? 1 : week ? Math.min(fcDays, horizon.length) : 0;
     const needLt = (h: number) => !body.rescore && (k0 == null || k0 === 'lt3' || (week && h >= nFc));
     const nTr = k0 == null || k0 === 'hs3' ? horizon.length : 1;
     // live (run config, 29 Oct 2026): real upcoming dates planned as the trip's days, so the
     // day's truth comes later (the night is scored by a rescore request once it is in).
     const live = !!cfg.live;
-    if (fcB.slice(0, nFc).some(b => !b) || trB.slice(0, nTr).some(b => !b) && !live) return json({ ok: false, error: 'replay builds missing' }, 404);
+    if (fcB.slice(0, nFc).some(b => !b) || trB.slice(0, nTr).some(b => !b) && !live) { await missingBack(); return json({ ok: false, error: 'replay builds missing' }, 404); }
     // mr1 / mrmc: tomorrow's forecast with the look at the peaks before sunrise (replay_build kind 'morning').
     // morning_fresh (run config, 28 Oct 2026, board b06): the morning build also swaps
     // ECMWF's night-before forecast for its overnight (00 UTC) run, ready before the look.
     const morning = (k0 === 'mr1' || k0 === 'mrmc') && !draft;
     const mKind = cfg.morning_fresh ? 'morningf' : 'morning';
     const mB = morning ? (blds ?? []).find(b => b.replay_day_id === horizon[0].dayId && b.kind === mKind && b.lead === 1 + WX + FOG + FADE + SUN) : undefined;
-    if (morning && !mB && !live) return json({ ok: false, error: 'morning build missing' }, 404);
+    if (morning && !mB && !live) { await missingBack(); return json({ ok: false, error: 'morning build missing' }, 404); }
     // midday (v62): the noon look's build, same models as the morning one.
     const middayOn = morning && !!cfg.midday && !live && !cfg.early;
     const dKind = cfg.morning_fresh ? 'middayf' : 'midday';
@@ -775,13 +823,21 @@ Deno.serve(async (req) => {
       // Travel days: a booked arrival opens the day, a booked departure at the
       // end closes it (the live planner only knows rated bookings).
       const lockedMin = (re: RegExp) => own.filter(s => s.time_locked && re.test(s.name)).map(s => labelMinutes(s.time_label)).filter(m => m != null) as number[];
-      const arrive = lockedMin(/arriv/i), depart = own.length && own[own.length - 1].time_locked && /depart/i.test(own[own.length - 1].name) ? lockedMin(/depart/i) : [];
+      const lastOwn = dayLast(own);
+      // A booked arrival opens the day when it ENDS (30 Nov 2026): "JAC — Arrive + Rental" is 12:00 PM + 50 min for bags
+      // and the car, and T had the first stop at 12:30 PM. (The day's daylight for outings, winOn, already counted it.)
+      const arriveEnd = own.filter(s => s.time_locked && /arriv/i.test(s.name) && labelMinutes(s.time_label) != null)
+        .map(s => labelMinutes(s.time_label)! + Number(s.duration_minutes ?? 0));
+      const arrive = arriveEnd, depart = lastOwn && lastOwn.time_locked && /depart/i.test(lastOwn.name) ? lockedMin(/depart/i) : [];
       const earliestMin = arrive.length ? Math.max(...arrive) : null, latestMin = depart.length ? Math.min(...depart) : null;
       // A day whose last stop is its last booking (the flight home, 30 Oct 2026: the Faroes
       // flight day had no route, every plan had to drive 85 min back to the hotel after it) ends there.
-      const lastOwn = own[own.length - 1];
       const endAt = anchors.length && lastOwn && anchors[anchors.length - 1].id === lastOwn.id ? lastOwn.id : undefined;
-      return { date: sp.date, light: sp.light, tripDate, startId: override ?? h.start, endId: override ?? endAt ?? h.end, anchors, own, earliestMin, latestMin,
+      // arrive_start (run config, 30 Nov 2026, Phil: OK): a day that opens with a booked arrival (the landing at JAC, with
+      // its pin) starts its drives there, not at the hotel of the night before (the airport is ~9 min nearer the park).
+      const arriveStop = cfg.arrive_start === true
+        ? own.find(s => s.time_locked && /arriv/i.test(s.name) && s.lat != null && labelMinutes(s.time_label) != null) : undefined;
+      return { date: sp.date, light: sp.light, tripDate, startId: override ?? arriveStop?.id ?? h.start, endId: override ?? endAt ?? h.end, anchors, own, earliestMin, latestMin,
                notes: null as DayNotes | null };
     });
     if (days.some(d => !d.startId || !d.endId)) return json({ ok: false, error: 'no hotel: pass hotel_stop_id' }, 400);
@@ -1053,6 +1109,13 @@ Deno.serve(async (req) => {
         }
         return bt;
       };
+      // Peaks-out chance (30 Nov 2026, Phil: the card shows it first): mean of 1 - hidden over the members,
+      // from the h the build keeps (live days); null when the build has none (fog / fine-under-cloud stops).
+      const pk = (ni: number, t: number) => {
+        const h = t >= 0 && t < nSlots ? HP[ni][t] : null; if (!h || !h.length) return null;
+        let s = 0; for (const x of h) s += x;
+        return 1 - s / h.length / 250;
+      };
       const anchorSlot = anchors.map(a => Math.round((a.startMs - dayStart) / (SLOT * 60000)));
       // Tell T: a free stop's start slots under the day's notes: [lo, hi] (hi < lo = not today).
       // leave_after: no free stop before that time plus the drive from the morning's place; max_leg: no drive
@@ -1232,7 +1295,7 @@ Deno.serve(async (req) => {
         dfs(start);
         const bs = bestSt as State | null;
         return { date: day.date, tripDate: day.tripDate, light: day.light, start: H0, end: H, dayStart, nSlots, routes: bs ? [bs] : [],
-                 anchors: anchors.length, ms: Math.round(performance.now() - td0), winLo, winHi, W, peak,
+                 anchors: anchors.length, ms: Math.round(performance.now() - td0), winLo, winHi, W, peak, pk,
                  extends: nExt, capped: stopped, brute: { tried, capped: stopped, from_inc: !!bs && bs === inc } };
       }
       let pool: State[] = [];
@@ -1345,7 +1408,7 @@ Deno.serve(async (req) => {
       if (mustSet.size) pool = pool.filter(st => st.mc === mustSet.size);
       pool.sort((a, b) => b.j - a.j);
       return { date: day.date, tripDate: day.tripDate, light: day.light, start: H0, end: H, dayStart, nSlots, routes: pool,
-               anchors: anchors.length, ms: Math.round(performance.now() - td0), winLo, winHi, W, peak,
+               anchors: anchors.length, ms: Math.round(performance.now() - td0), winLo, winHi, W, peak, pk,
                ...(exact ? { extends: nExt, capped } : {}) };
     };
 
@@ -1365,7 +1428,8 @@ Deno.serve(async (req) => {
       for (const x of w) { s += x; if (x >= GOOD) g++; }
       const value = s / w.length / 250;
       return { value: r2(value), p_good: r2(g / w.length), chance: r2(calOf(value)),
-               n_fc: p.light ? null : w.length, n_good: p.light ? null : g, peak_at: iso(p, p.peak(n, slot) * SLOT) };
+               n_fc: p.light ? null : w.length, n_good: p.light ? null : g, peak_at: iso(p, p.peak(n, slot) * SLOT),
+               ...(() => { const q = p.light ? null : p.pk?.(n, p.peak(n, slot)); return q == null ? {} : { peaks: r2(q) }; })() };
     };
     // reason (T2): one short line per visit for the app, in plain words, from what the plan used.
     const localMin = (ms: number, date: string) => (ms - zonedToUtc(date, 0, tz)) / 60000;
@@ -1866,10 +1930,12 @@ Deno.serve(async (req) => {
       const publish = async (step: 'night' | 'morning' | 'early' | 'now' | 'week', p: DayPlan, s: State, extra: any = {}, atMsPub?: number) => {
         // v91 (Phil, 8 Nov 2026: "add the version label"): every published plan carries the planner
         // version it ran as = the winner in planner_versions (what the live planner runs); the app shows it.
-        const { data: pvw } = await db.from('planner_versions').select('letter').eq('status', 'winner').maybeSingle();
-        const version: string | null = pvw?.letter ?? null;
+        // 29 Nov 2026 (Phil: "For each trip or live trip we need to know what version of T is running"): a trip set to
+        // another model by planner_t_model carries its letter in run config version; else the winner.
+        const { data: pvw } = cfg.version ? { data: null } : await db.from('planner_versions').select('letter').eq('status', 'winner').maybeSingle();
+        const version: string | null = cfg.version ? String(cfg.version) : pvw?.letter ?? null;
         // whatif (v97, Tell T): a what-if run plans like a week draft but never publishes anything.
-        if (!cfg.publish || !live || cfg.whatif) return;
+        if (lab || !cfg.publish || !live || cfg.whatif) return;
         const d0 = days[0];
         const visits = visitsOf(p, s);
         const slotOf = (ms: number) => Math.round((ms - p.dayStart) / (SLOT * 60000));
@@ -2007,7 +2073,7 @@ Deno.serve(async (req) => {
           const ids = new Set(tripDays.filter(d => d.date === td).map(d => d.id));
           const own = stopsAll.filter(x => ids.has(x.day_id)).sort((a, b) => a.position - b.position);
           let lo = civilDawn(rd, mid.lat, mid.lng, tz), hi = civilDusk(rd, mid.lat, mid.lng, tz);
-          const a = own[0], z = own.length > 1 ? own[own.length - 1] : null;
+          const a = own[0], z = own.length > 1 ? (dayLast(own) ?? null) : null;
           if (a?.time_locked && labelMinutes(a.time_label) != null) lo = Math.max(lo, zonedToUtc(rd, labelMinutes(a.time_label)! + (a.duration_minutes ?? 0), tz));
           if (z?.time_locked && labelMinutes(z.time_label) != null) hi = Math.min(hi, zonedToUtc(rd, labelMinutes(z.time_label)!, tz));
           if (u.some(x => gear.has(nodes[x].id))) {
@@ -2044,6 +2110,33 @@ Deno.serve(async (req) => {
         // check without the gear window), 2 = cover2 (every long place gets a
         // day), 3 = cover3 (only once-only outings, most urgent kept).
         const fmv = Number(cfg.fm_version ?? 3);
+        // tier_first (run config, 28 Nov 2026, planner version BL; Phil: "it should always prioritize getting God and s
+        // before making sure all the spots are filled ... The first things that get dropped are by lowest tier"):
+        // (1) a required list is ordered highest tier first, so what a day cannot hold goes lowest tier first;
+        // (2) only GOD / S once-only outings keep a protected day whatever the weather (fitsLater); a lower-tier
+        //     outing is still offered as a candidate day, and a missed one still costs its miss penalty;
+        // (3) Monte Carlo picks among the candidates that keep the most GOD / S value over the rest of the trip
+        //     (within tier_tol points, default 0.5), and only among those by the usual score.
+        // Off = plans unchanged.
+        // tier_ladder (same day, Phil: "I'd prefer a 20 point day with 2 gods than a 20 point day with 10 A's. How are
+        // we making sure God's are always coming first?"): with tier_first, the pick goes tier by tier instead of GOD
+        // and S together: most GOD value first, then among those (within tier_tol) most S value, then A, then B / C,
+        // then the usual score. So no number of lower-tier shots outweighs a higher-tier one.
+        const tierFirst = !!cfg.tier_first, TIER_TOL = Number(cfg.tier_tol ?? 0.5), ladder = tierFirst && !!cfg.tier_ladder;
+        const LADDER = [DEFAULTS.TIER_W.GOD, DEFAULTS.TIER_W.S, DEFAULTS.TIER_W.A, DEFAULTS.TIER_W.B];
+        const levelOf = (x: number) => { const w = nodes[x].ws; if (!ladder) return w >= DEFAULTS.TIER_W.S ? 0 : -1; return LADDER.findIndex(v => w >= v); };
+        const nLv = ladder ? LADDER.length : 1;
+        // Candidates kept by the tier rule: level by level, those within tier_tol of the best at that level.
+        const tierKeep = <T,>(xs: T[], lvOf: (x: T) => number[]) => { let p = xs;
+          for (let i = 0; i < nLv; i++) { const mx = Math.max(...p.map(x => lvOf(x)[i] ?? 0)); p = p.filter(x => (lvOf(x)[i] ?? 0) >= mx - TIER_TOL); }
+          return p; };
+        const hiN = (x: number) => nodes[x].ws >= DEFAULTS.TIER_W.S;
+        const hiU = (u: number[]) => u.some(hiN);
+        const byTier = (l: number[][]) => {
+          if (!tierFirst) return l;
+          const wOf = (u: number[]) => Math.max(...u.map(x => nodes[x].ws));
+          return l.map((u, i) => ({ u, i })).sort((a, b) => wOf(b.u) - wOf(a.u) || a.i - b.i).map(o => o.u);
+        };
         // Only once-only outings (skis) need a protected day: repeatable places get many chances.
         const longs = open.filter(u => durOf(u) >= 90 && (fmv < 3 || u.some(x => nodes[x].once)));
         const prior = (u: number[]) => { const vs = days.map((_, h) => val(u, h)).filter(v => v >= 0); return vs.length ? vs.reduce((t, v) => t + v, 0) / vs.length : 0.4; };
@@ -2081,7 +2174,7 @@ Deno.serve(async (req) => {
             const ids = new Set(tripDays.filter(d => d.date === td).map(d => d.id));
             const own = stopsAll.filter(x => ids.has(x.day_id)).sort((a, b) => a.position - b.position);
             let lo = civilDawn(rd, mid.lat, mid.lng, tz), hi = civilDusk(rd, mid.lat, mid.lng, tz);
-            const a0 = own[0], z = own.length > 1 ? own[own.length - 1] : null;
+            const a0 = own[0], z = own.length > 1 ? (dayLast(own) ?? null) : null;
             if (a0?.time_locked && labelMinutes(a0.time_label) != null) lo = Math.max(lo, zonedToUtc(rd, labelMinutes(a0.time_label)! + (a0.duration_minutes ?? 0), tz));
             if (z?.time_locked && labelMinutes(z.time_label) != null) hi = Math.min(hi, zonedToUtc(rd, labelMinutes(z.time_label)!, tz));
             return Math.max(0, (hi - lo) / 60000) * 0.7;
@@ -2158,7 +2251,7 @@ Deno.serve(async (req) => {
         };
         // Plan tomorrow with these places required, dropping from the end when a day cannot hold them all.
         const planList = (l0: number[][]) => {
-          let l = l0, pp: DayPlan, ss: State | null;
+          let l = byTier(l0), pp: DayPlan, ss: State | null;
           for (;;) {
             pp = planDay({ ...days[0], light: draftLight }, fcSc[0], true, undefined, l.flatMap(mustOf), skip);
             ss = pp.routes[0] ?? null;
@@ -2347,7 +2440,7 @@ Deno.serve(async (req) => {
           // One-pass Re-plan (v102, run config one_pass): the rest of the trip at once, planned around today's NEW plan
           // (planner_t_rest reads the plan just published: its visits still ahead start the week draft as done). An
           // error there never fails today's re-plan; the nightly draft still comes.
-          if (cfg.one_pass) {
+          if (cfg.one_pass && !lab) {
             const { data: rest, error: rErr } = await db.rpc('planner_t_rest', { p_trip: tripId, p_at: new Date(askMs).toISOString(), p_req: body.req_id ?? null });
             nd.rest = rErr ? { error: String(rErr.message ?? rErr).slice(0, 200) } : rest;
           }
@@ -2470,6 +2563,7 @@ Deno.serve(async (req) => {
           };
           const scoreCand = (c: { p: DayPlan; st: State }, vb: Map<number, Uint8Array>[]) => {
             const tot = new Float32Array(S);
+            const lvSum: number[] = new Array(nLv).fill(0);
             const we = cfg.week_exact ? { better: 0, gain: 0, tried: 0, capped: 0 } : null;
             for (let k = 0; k < S; k++) {
               const bestG = new Map<number, number>(groupBase);
@@ -2479,6 +2573,7 @@ Deno.serve(async (req) => {
                 const x = r.n; if (nodes[x].w <= 0) continue;
                 const w = c.p.W(x, Math.round(r.start / SLOT)); const val0 = w ? w[k % w.length] : 0;
                 const g = nodes[x].group, prev = bestG.get(g) ?? 0;
+                if (tierFirst) { const lv = levelOf(x); if (lv >= 0) lvSum[lv] += nodes[x].w * Math.max(0, val0 - prev) / 250; }
                 v += nodes[x].w * Math.max(0, val0 - prev) / 250; bestG.set(g, Math.max(prev, val0)); did.add(x);
               }
               const v0 = v, bestG0 = we ? new Map(bestG) : bestG, did0 = we ? new Set(did) : did;
@@ -2490,6 +2585,7 @@ Deno.serve(async (req) => {
                 for (const o of opts) {
                   const d = nodes[o.x].dur + 30; if (used + d > cap[h][o.j]) continue;
                   used += d; did.add(o.x); v += o.gain;
+                  if (tierFirst) { const lv = levelOf(o.x); if (lv >= 0) lvSum[lv] += o.gain; }
                   const g = nodes[o.x].group; bestG.set(g, Math.max(bestG.get(g) ?? 0, vb[h].get(o.x)![k]));
                 }
               }
@@ -2501,7 +2597,7 @@ Deno.serve(async (req) => {
               }
               tot[k] = v;
             }
-            const m = metric(tot);
+            const m0 = metric(tot), m = tierFirst ? { ...m0, lv: lvSum.map(v => v / S) } : m0;
             return we ? { ...m, we: { better: we.better, gain: r3(we.gain / S), tried: we.tried, capped: we.capped } } : m;
           };
           // Every ski outing must still fit after tomorrow: a candidate that leaves
@@ -2509,7 +2605,7 @@ Deno.serve(async (req) => {
           // is a must-do), whatever the weather says.
           const fitsLater = (st: State) => {
             // v103: a place whose window has closed (no date left from tomorrow's on) cannot be fitted anywhere: not counted.
-            const left = longs.filter(u => !u.every(x => st.visited[x]) && (!winOf.size || remaining.some(td => unitInWin(u, td))));
+            const left = longs.filter(u => (!tierFirst || hiU(u)) && !u.every(x => st.visited[x]) && (!winOf.size || remaining.some(td => unitInWin(u, td))));
             const used = remaining.map(() => 0);
             // Same 200k cap as the outing-day search (run config mc_fit_steps); past it, keep the candidate.
             let steps = 0;
@@ -2537,6 +2633,7 @@ Deno.serve(async (req) => {
               if (r.st && !cands.some(c => sameSet(c.st, r.st!))) cands.push({ p: r.p, st: r.st, tag, list: r.list });
             };
             tryList([...req], 'no outing');
+            if (tierFirst && [...req, ...want].some(u => !hiU(u))) tryList([...req, ...want].filter(hiU), 'big only');
             for (const u of outs) if (keepOut.has(u)) tryList([...req, u], 'outing ' + nodes[u[0]].name);
             await mark('cands');
             const vb = makeVb();
@@ -2545,8 +2642,8 @@ Deno.serve(async (req) => {
             await mark('fits');
             const pool = ok.length ? ok : cands.slice(0, 1);
             const scored = pool.map(c => ({ c, m: scoreCand(c, vb) }));
-            const pick = scored.reduce((a, b) => (b.m.j > a.m.j ? b : a));
-            mcStats = { dropped: cands.length - pool.length, cands: scored.map(x => ({ tag: x.c.tag, j: r3(x.m.j), mean: r3(x.m.mean), stops: x.c.st.route.filter(v => nodes[v.n].w > 0).map(v => nodes[v.n].name), ...((x.m as any).we ? { we: (x.m as any).we } : {}) })),
+            const pick = (tierFirst ? tierKeep(scored, x => (x.m as any).lv as number[]) : scored).reduce((a, b) => (b.m.j > a.m.j ? b : a));
+            mcStats = { dropped: cands.length - pool.length, cands: scored.map(x => ({ tag: x.c.tag, j: r3(x.m.j), mean: r3(x.m.mean), ...(tierFirst ? { lv: ((x.m as any).lv as number[]).map(r3) } : {}), stops: x.c.st.route.filter(v => nodes[v.n].w > 0).map(v => nodes[v.n].name), ...((x.m as any).we ? { we: (x.m as any).we } : {}) })),
                         chose: pick.c.tag, ms: Math.round(performance.now() - tMc) };
             p0 = pick.c.p; st = pick.c.st; list = pick.c.list;
           } else {
@@ -2568,7 +2665,7 @@ Deno.serve(async (req) => {
               const pending = { night: n, stage: 'cands', visits: st!.route.map(v => ({ id: nodes[v.n].id, startMs: p0.dayStart + v.start * 60000, drive: v.drive, anchor: v.anchor })),
                                 units: list.map(u => mustOf(u).map(x => nodes[x].id)), cands: cs, todo, ms: (stage === 'cands' ? pend.ms ?? 0 : 0) + Math.round(performance.now() - tMc) };
               // v102: a chained draft (run config chain) goes straight on to its next Monte Carlo step too.
-              const chainMc = draft && cfg.chain === true, tMcSave = new Date().toISOString();
+              const chainMc = (draft || (lab && !live)) && cfg.chain === true, tMcSave = new Date().toISOString();
               await db.from('replay_run_state').update({ sets: { ...(ks.sets ?? {}), pending }, status: chainMc ? 'planning' : 'idle', note: null,
                                                           ...(chainMc ? { started_at: tMcSave } : {}), updated_at: tMcSave })
                 .eq('run_id', runId).eq('kind', kind);
@@ -2581,7 +2678,7 @@ Deno.serve(async (req) => {
             };
             const scoreLite = (c: any, vb: Map<number, Uint8Array>[]) => {
               const l = lite(c), m = scoreCand(l, vb);
-              c.fits = fitsLater(l.st); c.m = { j: m.j, mean: m.mean }; if ((m as any).we) c.we = (m as any).we;
+              c.fits = fitsLater(l.st); c.m = { j: m.j, mean: m.mean, ...(tierFirst ? { lv: (m as any).lv } : {}) }; if ((m as any).we) c.we = (m as any).we;
               c.stops = l.st.route.filter(v => nodes[v.n].w > 0).map(v => nodes[v.n].name);
             };
             let cs: any[], todo: any[];
@@ -2592,8 +2689,9 @@ Deno.serve(async (req) => {
                 if (!cs.some(c => sameIds(c, alt))) cs.push(ser(p0, alt, list, 'alt'));
               }
               const ids = (l: number[][]) => l.map(u => u.map(x => nodes[x].id));
-              todo = [{ tag: 'no outing', units: ids([...req]) },
-                ...outs.filter(u => keepOut.has(u)).map(u => ({ tag: 'outing ' + nodes[u[0]].name, units: ids([...req, u]) }))];
+              todo = [{ tag: 'no outing', units: ids(byTier([...req])) },
+                ...(tierFirst && [...req, ...want].some(u => !hiU(u)) ? [{ tag: 'big only', units: ids(byTier([...req, ...want].filter(hiU))) }] : []),
+                ...outs.filter(u => keepOut.has(u)).map(u => ({ tag: 'outing ' + nodes[u[0]].name, units: ids(byTier([...req, u])) }))];
               await mark('cands');
               // Round-trip through JSON so the next step sees exactly what a saved stage holds.
               if (!goOn()) return await saveMc(cs, todo);
@@ -2624,8 +2722,8 @@ Deno.serve(async (req) => {
             if (k < todo.length) return await saveMc(cs, todo.slice(k));
             const ok = cs.filter(c => c.fits);
             const pool = ok.length ? ok : cs.slice(0, 1);
-            const pick = pool.reduce((a, b) => (b.m.j > a.m.j ? b : a));
-            mcStats = { dropped: cs.length - pool.length, cands: pool.map(c => ({ tag: c.tag, j: r3(c.m.j), mean: r3(c.m.mean), stops: c.stops, ...(c.we ? { we: c.we } : {}) })),
+            const pick = (tierFirst ? tierKeep(pool, c => (c.m.lv ?? []) as number[]) : pool).reduce((a, b) => (b.m.j > a.m.j ? b : a));
+            mcStats = { dropped: cs.length - pool.length, cands: pool.map(c => ({ tag: c.tag, j: r3(c.m.j), mean: r3(c.m.mean), ...(tierFirst ? { lv: ((c.m.lv ?? []) as number[]).map(r3) } : {}), stops: c.stops, ...(c.we ? { we: c.we } : {}) })),
                         chose: pick.tag, ms: (pend?.ms ?? 0) + Math.round(performance.now() - tMc) };
             const vis = (pick.visits as any[]).map(v => ({ n: pos.get(v.id)!, startMs: v.startMs, drive: v.drive, anchor: v.anchor }));
             list = (pick.units as string[][]).map(u => u.map(id => pos.get(id)!));
@@ -2640,7 +2738,7 @@ Deno.serve(async (req) => {
           // Drafts chain their own steps (v77, worksheet C5, 6 Nov 2026): instead of waiting for the next
           // 20-s tick, a draft marks its next step as planning and calls itself; the tick skips planning
           // steps and resets one stuck for 2 min, so a lost call costs only that wait.
-          const chain = draft && cfg.chain === true; // off by default until a quiet-bench test shows it helps (6 Nov: 11 min vs 5 under load)
+          const chain = (draft || (lab && !live)) && cfg.chain === true; // lab bench too (29 Nov 2026); off by default until a quiet-bench test shows it helps (6 Nov: 11 min vs 5 under load)
           const now = new Date().toISOString();
           await db.from('replay_run_state').update({ sets: { ...(ks.sets ?? {}), pending }, status: chain ? 'planning' : 'idle', note: null,
                                                       ...(chain ? { started_at: now } : {}), updated_at: now })
@@ -2949,7 +3047,7 @@ Deno.serve(async (req) => {
       // chain_nights (v102, one-pass Re-plan): a draft starts its next night itself (the step marked planning and the run
       // moved on in one go, so the tick never sees an idle step to start twice; one that gets no answer is reset by the
       // tick after 2 min and then planned as usual). The last night ends idle and the tick closes the run.
-      const chainN = draft && cfg.chain_nights === true && runId != null && n + 1 < run.nights && ((cfg.kinds ?? []) as any[]).length === 1;
+      const chainN = (draft || (lab && !live)) && cfg.chain_nights === true && runId != null && n + 1 < run.nights && ((cfg.kinds ?? []) as any[]).length === 1;
       const tEnd = new Date().toISOString();
       await db.from('replay_run_state').update({ night: n + 1, state: shot, ...(nextSets ? { sets: nextSets } : {}), status: chainN ? 'planning' : 'idle', note: null,
                                                   ...(chainN ? { started_at: tEnd } : {}), updated_at: tEnd })
