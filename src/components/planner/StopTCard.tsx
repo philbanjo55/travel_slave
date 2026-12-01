@@ -77,10 +77,12 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
   const hint = stopHint(stopId, planner, name, timeLabel);
   const cloudOk = !!planner?.cloudOk?.has(stopId);
   const stay = youMin != null && endMin != null && endMin - youMin >= 45 ? bestInStay(slots, at, youMin, endMin) : null;
-  const atYou = youMin != null ? bestInStay(slots, at, youMin, youMin) : null;
-  const p: number | null = hint && !hint.done ? hint.p : stay ? stay.slot.pct / 100 : atYou ? atYou.slot.pct / 100 : null;
+  // exactly the card's number: none where the card has none (no other source is filled in here)
+  const p: number | null = hint && !hint.done ? hint.p : null;
   const dark = hint?.dark ?? null;
-  const vd: Verdict | null = p != null && !dark && !cloudOk && curve !== null ? verdictOf(p) : null;
+  // a day T planned on typical light shows no number, as on the trip page ("No forecast yet · typical light")
+  const typicalDay = lightOnly || (!run && curve === null);
+  const vd: Verdict | null = p != null && !dark && !cloudOk && !typicalDay ? verdictOf(p) : null;
   const light = lightWord(hint?.light);
   const mark = setting?.shot_status ?? null;
 
@@ -111,7 +113,7 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
   const pressAt = useRef<{ x: number; y: number } | null>(null);
   const pill: { text: string; color: string; solid?: boolean } | null =
     over ? { text: mark ? MARK_TEXT[mark] : 'Over', color: mark === 'nailed' ? colors.signalOk : '#8a8a8a', solid: mark === 'nailed' }
-    : cloudOk && p != null && curve !== null ? { text: 'Fine in cloud', color: colors.textPrimary }
+    : cloudOk && p != null && !typicalDay ? { text: 'Fine in cloud', color: colors.textPrimary }
     : dark ? { text: dark === 'before sunrise' ? 'Before sunrise' : 'After sunset', color: '#8a8a8a' }
     : vd ? { text: VERDICT_TEXT[vd], color: VCOLOR[vd], solid: vd === 'good' } : null;
   // "At your 6:25 AM – 10:30 AM: best around 8:00 AM, inside your stay" (S9) / "At your 7:15 AM: before sunrise"
@@ -134,15 +136,14 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
                 <Text style={st.overT}>This visit is over</Text>
                 <Text style={st.q}>{mark ? `You marked it: ${MARK_TEXT[mark]}` : 'Not marked'}</Text>
               </>
-            ) : curve === null ? <Text style={st.q} accessibilityLabel="No forecast yet">No forecast yet · typical light</Text>
-              : got === false && !lightOnly ? <Text style={st.q}>No signal: T's chances show once it can read them.</Text>
-              : curve === undefined ? <Text style={st.q}>Loading T's chances…</Text>
+            ) : typicalDay ? <Text style={st.q} accessibilityLabel="No forecast yet">No forecast yet · typical light</Text>
               : p != null ? (
                 <View style={st.numRow} accessibilityLabel={`${Math.round(p * 100)} percent chance${cloudOk ? ', fine in cloud' : vd ? `, ${VERDICT_TEXT[vd]}` : ''}`}>
                   <Text style={[st.num, vd ? { color: VCOLOR[vd] } : null]}>{Math.round(p * 100)}%</Text>
                   <Text style={st.numK}>CHANCE</Text>
                 </View>
-              ) : <Text style={st.q}>No chance for this time yet.</Text>}
+              ) : !planner ? <Text style={st.q}>Loading T's chances…</Text>
+              : <Text style={st.q}>No chance for this stop at this time.</Text>}
           </View>
           {youText ? <Text style={st.yours} numberOfLines={2}>{youText}</Text> : null}
           {!over && winText && curve ? (

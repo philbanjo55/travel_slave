@@ -57,9 +57,11 @@ const sunShort = (iso: string | null) => clockFromISO(iso).replace(/\s?[AP]M$/i,
 // beside T's 38% (the word was one source's, and the stars judge rain and wind, not whether the peaks show).
 // sky (1 Dec 2026, walk-through S1 / S2 / S14): T's own day sky. With it the hour strip is T's peaks-out chance by hour
 // (one source for the words, the strip and T's number), and the full card under More drops its own verdict.
-export default function StopWeatherCompact({ stopId, shotType, dayDate, weather, timeLabel, skyText, sky, tz, sunAt }: {
+// fromT: T plans this trip, so its sources give the verdict even when they have no reading at this hour (a 6:25 AM
+// stop before the first daylight slot showed one model's "Light snow" and "POOR · After dark": walk-through S1).
+export default function StopWeatherCompact({ stopId, shotType, dayDate, weather, timeLabel, skyText, sky, tz, sunAt, fromT: fromTIn }: {
   stopId: string; shotType?: string | null; dayDate?: string | null; weather?: WeatherRow | null; timeLabel?: string | null;
-  skyText?: string | null; sky?: DaySky | null; tz?: string; sunAt?: { lat: number; lng: number } | null;
+  skyText?: string | null; sky?: DaySky | null; tz?: string; sunAt?: { lat: number; lng: number } | null; fromT?: boolean;
 }) {
   const [row, setRow] = useState<WeatherRow | null>(weather ?? null);
   const [open, setOpen] = useState(false);
@@ -77,14 +79,14 @@ export default function StopWeatherCompact({ stopId, shotType, dayDate, weather,
   useEffect(() => {
     let alive = true;
     // with T's sky the strip is T's (one source with the words); the one-model cloud strip only without it
-    if (row && !skyText) hoursAround(row).then(h => { if (alive) setHours(h); });
+    if (row && !skyText && !fromTIn) hoursAround(row).then(h => { if (alive) setHours(h); });
     return () => { alive = false; };
-  }, [row, !!skyText]);
+  }, [row, !!skyText, !!fromTIn]);
   if (!row || row.temperature_c == null) return null;
 
-  const fromT = !!skyText;
+  const fromT = fromTIn ?? !!skyText;
   const score = fromT ? null : readScore(shotType ?? null, row);
-  const words = skyText ? skyText.charAt(0).toUpperCase() + skyText.slice(1) : conditionsText(row.weather_code);
+  const words = skyText ? skyText.charAt(0).toUpperCase() + skyText.slice(1) : fromT ? 'No sky reading' : conditionsText(row.weather_code);
   const cmp = buildSourceComparison(row);
   const conf = forecastConfidence(dayDate, dateAt(tz));
   const mid = middleOfModels(row);

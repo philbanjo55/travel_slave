@@ -26,7 +26,7 @@ import StopLocationEditor from '../components/StopLocationEditor';
 import StopDurationEditor from '../components/StopDurationEditor';
 import StopPlannerSection from '../components/planner/StopPlannerSection';
 import StopCameraHero, { useNearbyFrames } from '../components/planner/StopCameraHero';
-import { useDayPlanner } from '../components/planner/DayPlannerHints';
+import { stopHint, useDayPlanner } from '../components/planner/DayPlannerHints';
 import { OPTION3_UI, PLANNER_ON } from '../utils/variant';
 import { colors, typography, spacing, radius } from '../theme';
 import { minutesToHoursMin, addMinutesToTimeLabel } from '../utils/helpers';
@@ -127,6 +127,8 @@ export default function StopDetailScreen() {
   // forecast over it, the planner's chance for this stop, the weather folded.
   const planner = useDayPlanner(PLANNER_ON ? currentTripData?.trip?.id ?? null : null, day?.date, currentTripData?.days ?? []);
   const stopSky = skyAt(planner?.sky, stop?.time_label, stop?.duration_minutes, planner?.run?.params?.tz);
+  // a stay wholly before sunrise / after sunset says so in the weather line too (the card's own words, oneChance)
+  const stopDark = stop ? stopHint(stop.id, planner, stop.name, stop.time_label)?.dark ?? null : null;
   const { cams, reload: reloadCams } = useNearbyFrames(PLANNER_ON && stop?.lat != null && stop?.lng != null
     ? { lat: stop.lat, lng: stop.lng } : null);
   // While cameras load the picture's space is kept; with none near, the full
@@ -232,7 +234,7 @@ export default function StopDetailScreen() {
         {hero ? <StopCameraHero cams={cams} weather={OPTION3_UI ? null : stop.weather ?? null} timeLabel={stop.time_label} onClosed={reloadCams} dayDate={day?.date} compact={OPTION3_UI} /> : null}
         {/* Option 3 (Phil, 29 Nov 2026): the weather is a small card that is always there, More opens the full one. */}
         {OPTION3_UI ? <StopWeatherCompact stopId={stop.id} shotType={stop.shot_type} dayDate={day?.date} weather={stop.weather ?? null} timeLabel={stop.time_label}
-          skyText={stopSky ? skyWords(stopSky.start) : null} sky={planner?.sky ?? null} tz={planner?.run?.params?.tz ?? currentTripData?.trip?.timezone ?? undefined}
+          skyText={stopSky ? skyWords(stopSky.start) : stopDark ? stopDark : null} fromT={!!planner?.run} sky={planner?.sky ?? null} tz={planner?.run?.params?.tz ?? currentTripData?.trip?.timezone ?? undefined}
           sunAt={stop.lat != null && stop.lng != null ? { lat: stop.lat, lng: stop.lng } : null} /> : null}
         {PLANNER_ON && !OPTION3_UI && !hero ? (
           <StopWeatherCard stopId={stop.id} shotType={stop.shot_type} dayDate={day?.date} weather={stop.weather ?? null} />
