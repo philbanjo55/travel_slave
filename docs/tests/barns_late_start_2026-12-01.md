@@ -92,3 +92,17 @@ forecast.
 
 Status 1 Dec ~21:15 UTC: paused at the owner's request to discuss the cause. Not tested: a variant that protects only a
 place not yet visited this trip, and the 56 winter weeks.
+
+## Owner's decision (1 Dec 2026, ~5 PM ET)
+
+Phil: "GOD wins over lower ski outings", and "if a GOD tier was visited and missed, that GOD should take priority over
+an S tier that was not visited". So round 2 (retries of a missed GOD place included) is the wanted behaviour; the
+"not yet visited" variant is not built.
+
+## 56 winter weeks (queued 1 Dec ~22:10 UTC, lab code b42a545b, today's live config, `split_mc` false, bench kit)
+
+`pw0_plain` (off) vs `pw1_plain` (on); `pw0_sleep` (off, 9 AM leave-after) vs `pw1_sleep` (on). 2 pilot weeks each,
+then the gate releases the rest (6 runs at a time). Results: pending. Read with
+`bench_board(array['pw0_plain','pw1_plain','pw0_sleep','pw1_sleep'])`, `bench_ladder('pw0_plain','pw1_plain')`,
+`bench_ladder('pw0_sleep','pw1_sleep')`, `bench_audit('pw1_plain')`, `bench_audit('pw1_sleep')`, and the barns /
+outings count script (scratchpad `barns.sh`, query below).
