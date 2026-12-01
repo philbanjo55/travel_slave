@@ -3377,6 +3377,41 @@ def tour_tile(n):
     return False
 
 
+def tour_like_phone():
+    """Make the emulator read like Phil's phone before a tour (Phil, 30 Nov 2026: "make sure you're running a real
+    instance and that the data isn't skewed"): his time zone (US Eastern; the CI machine is UTC, which made 'your time'
+    lines, 'forecast today' and the month's spend read as another day). The app is started after the change."""
+    for cmd in (('shell', 'cmd', 'alarm', 'set-timezone', 'America/New_York'),
+                ('shell', 'service', 'call', 'alarm', '3', 's16', 'America/New_York'),
+                ('shell', 'setprop', 'persist.sys.timezone', 'America/New_York')):
+        try:
+            C.adb(*cmd)
+        except Exception as e:
+            print(f'INFO tour tz: {cmd[1:4]} failed ({e!r})', flush=True)
+    tz = C.adb('shell', 'getprop', 'persist.sys.timezone').strip()
+    now = C.adb('shell', 'date').strip()
+    print(f'INFO tour like-phone: emulator time zone {tz!r}, clock {now}', flush=True)
+    V.check('tour-timezone-eastern', tz == 'America/New_York', f'{tz} · {now}')
+    C.adb('logcat', '-c')
+
+
+def tour_blocked_report():
+    """Every request the read-only test build refused during the tour: a screen that lacked data because of the test
+    build, not the app, must be known before its picture is judged."""
+    lines = blocked_lines()
+    kinds = {}
+    for l in lines:
+        m = re.search(r'E2E_BLOCKED (\S+) (\S+)\s*(.*)', l)
+        if not m:
+            continue
+        url = re.sub(r'\?.*', '', m.group(2)); url = re.sub(r'https://[^/]+', '', url)
+        k = f'{m.group(1)} {url} {m.group(3).strip()}'.strip()
+        kinds[k] = kinds.get(k, 0) + 1
+    print(f'INFO tour blocked requests: {len(lines)} in {len(kinds)} kinds', flush=True)
+    for k, n in sorted(kinds.items(), key=lambda kv: -kv[1]):
+        print(f'INFO tour blocked: {n} x {k[:220]}', flush=True)
+
+
 def sense_tour_deep():
     """The fuller walk (Phil, 30 Nov 2026: "run another fuller / deeper / independent run"): every day of Teton Live with
     its details, Tell T, the hold-to-mark bubble, T's plan preview where offered, the page of every distinct photo stop
@@ -3390,6 +3425,7 @@ def sense_tour_deep():
     except Exception as e:
         print(f'INFO tour deep: days not read ({e!r})', flush=True); days = []
     today = datetime.datetime.now(ZoneInfo('America/Denver')).strftime('%Y-%m-%d')
+    tour_like_phone()
     LOG = ('Motel', 'Dinner', 'JAC', 'Skinny', 'Sleep', 'Depart', 'Check Out', 'Check In', 'Arrive')
     tour_shot('trips-home', V.home())
     if open_live() is None:
@@ -3498,6 +3534,7 @@ def sense_tour_deep():
         feeds = next((c for c in s.clickables if c['label'].startswith('Open the live feeds')), None)
         if feeds:
             C.tap(feeds['xy']); C.capture(9); tour_page('feeds', max_swipes=6); V.back()
+    tour_blocked_report()
     V.check('tour-deep-alive', C.app_alive(), f'{TOUR_N[0]} screens saved, {len(seen_stops)} stop pages')
 
 
