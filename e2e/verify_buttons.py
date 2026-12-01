@@ -2184,19 +2184,40 @@ def spot_open_3d_edit(final=True):
     pb = next((c for c in f.clickables if c['label'].startswith('Other stand spots')), None)
     V.check('spot-3d-pins', pb is not None, (pb['label'].split(' | ')[0] if pb else 'no Other stand spots button: the stop\'s shots were not loaded')[:70])
     cut_off('spot-3d-edit', f)
-    if V.tap_text(f, 'Save framing for this shot'):
-        q = None
+    in_full = lambda st: any(c['label'].split(' | ')[0] == 'Close the 3D view' for c in st.clickables)
+    # Runs 4, 7 and 8 (1 Dec 2026) lost this tap; runs 3, 5 and 6 passed on the same app code. Each time the tap came while
+    # the close-up was still loading ('Foreground ...: on, loading'): the emulator's software graphics were busy, screens
+    # took ~8 s to read (pass: ~1 s) and the rows under the picture move as each part comes in. Wait for the close-up
+    # (60 s at most), tap from a fresh screen, and tap again (3 at most) while no question came and full screen is up.
+    t1 = time.time()
+    while time.time() - t1 < 60 and any(c['label'].startswith('Foreground') and ', loading' in c['label'] for c in f.clickables):
+        time.sleep(4); f = C.capture(1)
+    fg = next((c['label'].split('.')[0] for c in f.clickables if c['label'].startswith('Foreground')), None)
+    print(f'INFO spot-3d: close-up after {time.time() - t1:.0f} s: {fg!r}', flush=True)
+    q, asked, taps, tapped = None, False, 0, False
+    for taps in range(1, 4):
+        f = C.capture(1)
+        if not in_full(f):
+            print(f'INFO spot-3d: full screen gone before Save framing tap {taps}', flush=True); break
+        b = btn(f, 'Save framing for this shot', exact=False)
+        if b is None:
+            C.adb('shell', 'input', 'swipe', '540', str(int(0.80 * H)), '540', str(int(0.70 * H)), '500'); continue
+        C.tap(b['xy']); tapped = True
         for _ in range(5):
             q = C.capture(1.2)
             if V.has(q, 'Save this framing?'):
                 break
         asked = q is not None and V.has(q, 'Save this framing?')
+        if asked or C.app_hung():
+            break
+        print(f'INFO spot-3d: no framing question after tap {taps}: ' + ' | '.join(t for t in (q.all_texts if q else []) if len(t) > 3)[:200], flush=True)
+    if tapped:
         if not asked and C.app_hung():
             print('INFO spot-3d: no framing question and the app is not answering (emulator graphics)', flush=True)
             if not final:
                 SPOT_HUNG[0] = True; return False
         V.check('spot-3d-save-asks', asked and V.has(q, 'added to this stop as a shot first') and V.has(q, 'practice'),
-                'question says the shot is added first, real trip and practice copy' if asked else 'no "Save this framing?" question')
+                (f'question says the shot is added first, real trip and practice copy (tap {taps})') if asked else f'no "Save this framing?" question after {taps} taps')
         if asked:
             print('INFO spot-3d framing question: ' + ' | '.join(t for t in q.all_texts if len(t) > 3)[:400], flush=True)
             # The 3D view keeps software graphics busy, and a tap can be lost (run 4, 1 Dec 2026: the question was still up
@@ -2210,10 +2231,19 @@ def spot_open_3d_edit(final=True):
             V.check('spot-3d-save-cancel', cancelled and not V.has(a, 'Save this framing?'),
                     f'cancelled, nothing saved ({tries} tap{"s" if tries > 1 else ""})' if cancelled and not V.has(a, 'Save this framing?')
                     else f'question still up after {tries} Cancel taps')
-        else:
-            V.back(); time.sleep(1)
+        elif q is not None and q.dialog:
+            V.back(); time.sleep(1)   # some other dialog: never Back out of the full screen itself (run 8 did, so the photo
+                                      # button check that follows found the Your spot screen)
+    else:
+        V.check('spot-3d-save-asks', False, 'no Save framing button to tap')
     # Reference photo: the button, the card on the job's photo (1 of n), see-through, close
     f = C.capture(1)
+    if not in_full(f) and not C.app_hung():
+        print('INFO spot-3d: full screen closed before the photo check: Open in 3D again', flush=True)
+        if V.tap_text(f, 'Open in 3D', exact=True):
+            t2 = time.time(); f = C.capture(2)
+            while time.time() - t2 < 90 and btn(f, 'Walk mode: move your viewpoint') is None:
+                time.sleep(4); f = C.capture(1)
     b = btn(f, 'Reference photo')
     if b is None and C.app_hung():
         print('INFO spot-3d: no photo button and the app is not answering (emulator graphics)', flush=True)
@@ -4036,6 +4066,27 @@ def pf_read_day(n, tag):
     return out
 
 
+def pf_mixed(r):
+    """Why a day's read holds two renders of the timeline (a new plan came in between two screens), or None. Each screen
+    is one render: its rows must be in clock order by themselves (else the app is wrong: not a reason to read again).
+    Signs of two renders: the rows put together run out of clock order, or one row (same place, same list) shows at two
+    times that never share a screen."""
+    mins = [pf_min(x['time']) for x in r['rows']]
+    if any(a is not None and b is not None and b < a for a, b in zip(mins, mins[1:])):
+        return 'rows out of clock order across screens'
+    seen = {}
+    for ci, c in enumerate(r['caps']):
+        for x in pf_rows(c):
+            seen.setdefault((x['name'], x['flag']), {}).setdefault(x['time'], set()).add(ci)
+    for (name, flag), tm in seen.items():
+        ts = list(tm.items())
+        for i, (t1, c1) in enumerate(ts):
+            for t2, c2 in ts[i + 1:]:
+                if not (c1 & c2) and pf_min(t1) is not None and pf_min(t2) is not None and abs(pf_min(t1) - pf_min(t2)) < 240:
+                    return f'{name}{flag} at {t1} and {t2}'
+    return None
+
+
 def pf_read_details(n):
     """The day bar's Details (opened, two screens), closed again."""
     scroll_top()
@@ -4271,6 +4322,16 @@ def pf_days():
     days = {}
     for d in srv['days']:
         r = pf_read_day(d['day_number'], f"d{d['day_number']}")
+        # T re-plans Teton Live while the test reads (other emulators tap Re-plan; T's own refreshes): a day read across a
+        # new plan mixes two timelines (run 8, 1 Dec 2026: Thu's rows 9:45 / 10:45 / 11:30 / 2:05 PM from the old plan, then
+        # 10:45 / 11:45 AM from the plan made at 10:31 AM: "out of order", and an "overlap" between rows of two plans).
+        # Such a day is read again, twice at most.
+        for k in range(2):
+            why = pf_mixed(r) if r is not None else None
+            if not why:
+                break
+            print(f"INFO proof: day {d['day_number']} read across two plans ({why}): again", flush=True)
+            r = pf_read_day(d['day_number'], f"d{d['day_number']}r{k + 1}") or r
         if r is None:
             print(f"INFO proof: day {d['day_number']} not read", flush=True); continue
         r['date'] = d['date']; r['finished'] = srv['finished'](d['date'])
@@ -4291,7 +4352,11 @@ def pf_days():
     for date, r in sorted(days.items()):
         mins = [pf_min(x['time']) for x in r['rows']]
         if any(b < a for a, b in zip(mins, mins[1:])):
-            bad.append(f"{date} out of order: {[x['time'] for x in r['rows']]}")
+            bad.append(f"{date} out of order: {[x['time'] for x in r['rows']]}" + (' (read across two plans 3 times)' if pf_mixed(r) else ''))
+        for ci, c in enumerate(r['caps']):   # one screen = one render: out of order there is the app's own
+            m1 = [pf_min(x['time']) for x in pf_rows(c)]
+            if any(a is not None and b is not None and b < a for a, b in zip(m1, m1[1:])):
+                bad.append(f"{date} screen {ci + 1} out of order by itself: {[x['time'] for x in pf_rows(c)]}")
         want = pf_list_overlaps(srv, date, r['rows'])
         for x in r['rows']:
             says = next((t for t in x['texts'] if t.startswith('Overlaps ')), None)
@@ -5485,14 +5550,26 @@ def pf_markers(srv, again=True):
     if st is None:
         PF['markers'] = (False, 'no Sun & Moon section on the Moulton page', None); return
     section_to(st)
-    lab, cap, t0 = None, None, time.time()
+    # The words live in the 3D view's own label (a real view since app 94fc858: before it React Native flattened the
+    # labelled view away, so runs 7-8 never saw it). The view must stay on screen: run 8 ended on the top of the stop
+    # page after 120 s; whenever neither the Sun & Moon heading nor the 3D caption is on screen, bring them back.
+    lab, cap, t0, moved, seen = None, None, time.time(), 0, ''
     while time.time() - t0 < 120:
         cap = C.capture(4)
         PF.setdefault('stop_texts', []).extend(cap.all_texts)
-        lab = next(((n.get('content-desc') or '') for n in (cap.root.iter('node') if cap.root is not None else [])
-                    if (n.get('content-desc') or '').startswith('3D view ready') and ' · other spots: ' in (n.get('content-desc') or '')), None)
+        descs = [(n.get('content-desc') or '') for n in (cap.root.iter('node') if cap.root is not None else []) if n.get('package') == V.PKG]
+        seen = next((d for d in descs if d.startswith('3D view ')), seen)
+        lab = next((d for d in descs if d.startswith('3D view ready') and ' · other spots: ' in d), None)
         if lab or C.app_hung():
             break
+        if not V.has(cap, 'SUN & MOON') and not any(t.startswith('Looking ') for t in cap.all_texts) and moved < 3:
+            moved += 1
+            print(f'INFO proof markers: the 3D view went off the screen ({moved}): back to Sun & Moon', flush=True)
+            st = scroll_find('SUN & MOON', 14)
+            if st is not None:
+                section_to(st)
+    if not lab:
+        print(f'INFO proof markers: the 3D view\'s label said {seen[:160]!r}', flush=True)
     tour_shot('proof-markers', cap, run=PROOF_RUN)
     if not lab:
         hung = C.app_hung()
