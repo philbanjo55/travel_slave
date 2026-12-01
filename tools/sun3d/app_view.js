@@ -2447,6 +2447,11 @@
       }
       lay.set(t, { sx, sy, lines, lift, words });
     }
+    {   // what the markers say, for the app (its screen-reader label, so the emulator can read the canvas): only on a change
+      const shown = items.map(t => lay.get(t)).filter(L => L.words).map(L => L.lines[0]);
+      const hidden = items.length - shown.length, sig = shown.join('|') + '#' + hidden;
+      if (sig !== OTH.sig) { OTH.sig = sig; post({ type: 'others', shown, hidden }); }
+    }
     for (const t of items) {
       const { x, dir } = t, L = lay.get(t), { sx, sy, lines, lift, words } = L;
       let dotX = sx, dotY = sy - 22, align = 'center', tx = sx, ty0 = sy - 32 - lift;

@@ -504,6 +504,8 @@ export default function Sun3DPanel({ pair, tripId, stopId, sun, day0, height = 2
   const otherList = useMemo(() => (overhead ? [] : (others ?? []).filter(p => p.vantage_id !== pair.vantage_id && (Math.abs(p.v.lat - pair.v.lat) > 1e-6 || Math.abs(p.v.lng - pair.v.lng) > 1e-6))
     .map(p => ({ id: p.vantage_id, code: null, name: shotName(p), lat: p.v.lat, lng: p.v.lng }))), [overhead, others, pair.vantage_id, pair.v.lat, pair.v.lng]);
   const otherKey = JSON.stringify(otherList);
+  // What the page's stand-spot markers say (their words, drawn on the canvas), for the screen-reader label below.
+  const [othersSaid, setOthersSaid] = useState<string | null>(null);
   useEffect(() => {
     if (!ready || hd) return;
     run(`window.S3D.others && window.S3D.others(${otherKey})`);
@@ -821,6 +823,7 @@ export default function Sun3DPanel({ pair, tripId, stopId, sun, day0, height = 2
       if (typeof m.fine === 'boolean') setGroundFine(m.fine);
       if (!overhead) keepRef.current = { id: pairIdRef.current, eye: (m.moved || 0) > 0 ? { lat: m.lat, lng: m.lng } : null, view: keepRef.current?.id === pairIdRef.current ? keepRef.current.view : null };
     }
+    else if (m.type === 'others') setOthersSaid(Array.isArray(m.shown) ? `${m.shown.join('; ')}${m.hidden ? ` (+${m.hidden} without words)` : ''}` : null);   // S15 / S21: read by the emulator
     else if (m.type === 'otherTap') { if (typeof m.id === 'string' && pickOtherRef.current) pickOtherRef.current(m.id); }
     else if (m.type === 'walk') { walkQ.current.busy = 0; walkQ.current.f = 0; walkQ.current.r = 0; setWalkNote(m.stopped === 'far' ? `That's as far as walk mode goes: ${m.max} m from your saved spot.` : m.stopped === 'sky' ? 'Tap the ground to jump there, not the sky.' : 'That is the edge of the saved terrain.'); }
     else if (m.type === 'hd') { setHdLoading(!!m.loading); setHdShown(!!m.shown); }
@@ -1293,7 +1296,7 @@ export default function Sun3DPanel({ pair, tripId, stopId, sun, day0, height = 2
         </View>
   );
   return (
-    <View style={full ? styles.fullWrap : undefined} accessibilityLabel={overhead ? `Overhead 3D ${ready ? 'ready' : phase}, ${overhead.pairs.length} shots` : `3D view ${ready ? 'ready' : phase}${full ? ` · photos ${refList.length} of ${photos?.length ?? 0}` : ''}${splitOn ? ` · split ${splitMode}` : ''}`}>
+    <View style={full ? styles.fullWrap : undefined} accessibilityLabel={overhead ? `Overhead 3D ${ready ? 'ready' : phase}, ${overhead.pairs.length} shots` : `3D view ${ready ? 'ready' : phase}${full ? ` · photos ${refList.length} of ${photos?.length ?? 0}` : ''}${splitOn ? ` · split ${splitMode}` : ''}${othersSaid && othersOn && !hd ? ` · other spots: ${othersSaid}` : ''}`}>
       {!full ? topRowEl : null}
       <View style={[styles.frame, full ? styles.frameFull : { height }]} pointerEvents={preview ? 'none' : 'auto'}
         onLayout={full ? (e => { const { width: w, height: h } = e.nativeEvent.layout; setBox(b => (b && Math.abs(b.w - w) < 0.5 && Math.abs(b.h - h) < 0.5 ? b : { w, h })); }) : undefined}>
