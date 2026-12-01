@@ -733,6 +733,9 @@ def planned_label(tag):
         if ok or time.time() > t_end:
             break
         time.sleep(5)
+    if line is None:   # say what the bar showed instead (run 4, 1 Dec 2026: "bar: None" alone told nothing)
+        s = C.capture(1)
+        print(f'INFO walk-{tag} bar texts: ' + ' | '.join(t for t in s.all_texts[:24] if t.strip())[:700], flush=True)
     V.check(f'walk-{tag}-planned-newest', ok, f'bar: {line!r}, newest T plan: {want}')
 
 

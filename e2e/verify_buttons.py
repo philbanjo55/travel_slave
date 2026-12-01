@@ -2193,9 +2193,17 @@ def spot_open_3d_edit():
                 'question says the shot is added first, real trip and practice copy' if asked else 'no "Save this framing?" question')
         if asked:
             print('INFO spot-3d framing question: ' + ' | '.join(t for t in q.all_texts if len(t) > 3)[:400], flush=True)
-            cancelled = V.tap_text(q, 'Cancel', exact=True)
-            time.sleep(1.5); a = C.capture(1)
-            V.check('spot-3d-save-cancel', cancelled and not V.has(a, 'Save this framing?'), 'cancelled, nothing saved')
+            # The 3D view keeps software graphics busy, and a tap can be lost (run 4, 1 Dec 2026: the question was still up
+            # 3 s after Cancel; runs 1-3 passed on the same app code): tap Cancel again, up to 3 times, and say how many.
+            cancelled, a, tries = False, q, 0
+            for tries in range(1, 4):
+                cancelled = V.tap_text(a, 'Cancel', exact=True) or cancelled
+                time.sleep(2.5); a = C.capture(1.5)
+                if not V.has(a, 'Save this framing?'):
+                    break
+            V.check('spot-3d-save-cancel', cancelled and not V.has(a, 'Save this framing?'),
+                    f'cancelled, nothing saved ({tries} tap{"s" if tries > 1 else ""})' if cancelled and not V.has(a, 'Save this framing?')
+                    else f'question still up after {tries} Cancel taps')
         else:
             V.back(); time.sleep(1)
     # Reference photo: the button, the card on the job's photo (1 of n), see-through, close
@@ -3034,7 +3042,9 @@ def option3_checks():
     # '← Teton Point Turnout from Thu. Why' were on the day, the check looked at the top screen only and skipped).
     scroll_top()
     s = C.capture(1)
-    is_chip = lambda c: c['label'].endswith('. Why') or c['label'].endswith('time moves. Show them')
+    # A clickable's label is its own label then its children's texts ("+ Cunningham Cabin 7:15. Why | + Cunningham Cabin
+    # 7:15"): read the first part (run 4, 1 Dec 2026: the whole label never ended in '. Why', so no chip was found).
+    is_chip = lambda c: c['label'].split(' | ')[0].endswith('. Why') or c['label'].split(' | ')[0].endswith('time moves. Show them')
     chip = next((c for c in s.clickables if is_chip(c)), None)
     for _ in range(5):
         if chip is not None:
@@ -3144,7 +3154,9 @@ def option3_checks():
             V.check('o3-settings-open', okg and (seen_has(seen_g, 'Not yet') and seen_has(seen_g, 'Nailed')), ' | '.join(t for t in seen_g if t in ('SHOT', 'TIER', 'LIGHT', 'Not yet', 'Nailed', 'GOD'))[:120])
             C.screenshot('o3-stop-settings')
             # no cut-off read here: the open settings sit mid-way down a scrolling page, so page text runs on under the buttons by design
-            if V.tap_text(mid_screen(C.capture(1), 'Close the stop settings'), 'Close the stop settings'):
+            # The close row is the open settings' last line, often below the screen (run 4, 1 Dec 2026: Snake River's shot
+            # list ran it off the bottom and mid_screen only moves a row that is already on screen): scroll to it.
+            if o3_mid_tap('Close the stop settings', 'o3-settings-fold'):
                 time.sleep(1)
                 V.check('o3-settings-fold', V.has(C.capture(1), 'Stop settings:'), 'folds back to one line')
             else:
