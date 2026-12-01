@@ -391,7 +391,7 @@ export function ago(iso: string): string {
 }
 
 export const LIGHT_WORDS: Record<string, string> = {
-  front: 'front light', side: 'side light', backlit: 'backlit', top: 'high sun',
+  front: 'front light', side: 'side light', backlit: 'backlit', back: 'backlit', top: 'high sun',
   'in shadow': 'in shadow', 'no sun': 'blue hour', 'no direction': 'sun up',
 };
 
