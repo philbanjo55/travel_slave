@@ -921,7 +921,9 @@ def walk_hold_mark():
         opts = [c['label'] for c in b.clickables if lab(c) in ('Nailed it', 'Got it, go back for better', 'Missed it')]
         if not opts:
             print('INFO hold screen: ' + ' | '.join(b.all_texts)[:900] + ' / clickables: ' + ' | '.join(c['label'][:40] for c in b.clickables)[:600], flush=True)
-        V.check('walk-hold-bubble', len(opts) == 3 and V.has(b, f"How did {stop['name']} go?"), f"{stop['name']}: {opts}")
+        # the bubble's words use the place's short name since round 5 (T18); its screen-reader label keeps the full name
+        short = re.sub(r'\s*\(.*\)\s*$', '', re.split(r'\s+[—–-]\s+|\s+\+\s+|,\s+|–', stop['name'])[0]).strip()
+        V.check('walk-hold-bubble', len(opts) == 3 and (V.has(b, f"How did {stop['name']} go?") or V.has(b, f"How did {short} go?")), f"{stop['name']}: {opts}")
         n = button(b, 'Nailed it')
         if n is None: return
         C.tap(n['xy']); time.sleep(3)
