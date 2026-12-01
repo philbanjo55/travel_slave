@@ -3,7 +3,7 @@ import {
   View, Text, StyleSheet, TouchableOpacity, ScrollView,
   FlatList, ActivityIndicator, Alert, AppState,
 } from 'react-native';
-import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect, useNavigation, useRoute } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTripStore, useTripData } from '../store/tripStore';
@@ -52,7 +52,7 @@ function tripToday(tz?: string): string {
 
 export default function TripScreen() {
   const navigation = useNavigation<any>();
-  const insets = useSafeAreaInsets();   // room for the phone's own buttons under the Accept bar
+  // The SafeAreaView keeps the bottom edge clear of the phone's own buttons (T18); nothing else needs the insets here.
   const route = useRoute<any>();
   const { tripId } = route.params;
   const jumpDate: string | undefined = route.params?.date;
@@ -509,7 +509,8 @@ export default function TripScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.container} edges={['top']}>
+    // Bottom edge too (T18): the timeline no longer runs under the phone's own Back / Home buttons.
+    <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
       <View style={styles.header}>
         <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backBtn}>
           <Ionicons name="chevron-back" size={22} color={colors.textPrimary} />
@@ -610,7 +611,7 @@ export default function TripScreen() {
       </View>
 
       {stopsOn ? (
-        <StopsView tripId={tripId} tripData={currentTripData} bottomPad={insets.bottom}
+        <StopsView tripId={tripId} tripData={currentTripData} bottomPad={0}
           bestOf={OPTION3_UI ? (p => bestDayLine(planner, p.stopIds, todayDate)) : undefined}
           onOpen={p => navigation.navigate('StopDetail', { stopId: p.stopId, dayId: p.dayId })} />
       ) : null}
@@ -684,7 +685,7 @@ export default function TripScreen() {
             ) : null}
           </View>
         ) : undefined}
-        contentContainerStyle={[styles.stopList, ghostRows && (ghost || !OPTION3_UI) ? { paddingBottom: (ghostDetails ? 260 : 130) + insets.bottom } : null]}
+        contentContainerStyle={[styles.stopList, ghostRows && (ghost || !OPTION3_UI) ? { paddingBottom: ghostDetails ? 260 : 130 } : null]}
         ListFooterComponent={nowAt && nowAt.index < 0 && nowRows.length ? <NowLine label={clock.label} /> : undefined}
         renderItem={({ item, index }: { item: any; index: number }) => PLANNER_ON ? (
           <View>
@@ -820,7 +821,7 @@ export default function TripScreen() {
       />}
 
       {PLANNER_ON && ghostRows && !stopsOn && (ghost || !OPTION3_UI) ? (
-        <View style={[styles.ghostBar, { paddingBottom: spacing.lg + insets.bottom }]}>
+        <View style={[styles.ghostBar, { paddingBottom: spacing.lg }]}>
           {/* One line of what accepting does; the lists behind Details (the timeline stays visible). */}
           <TouchableOpacity onPress={() => (previewErr && !ghostPreview ? setPreviewTry(n => n + 1) : setGhostDetails(v => !v))} style={styles.ghostSummary} accessibilityRole="button"
             accessibilityState={{ expanded: ghostDetails }}>
@@ -891,7 +892,7 @@ export default function TripScreen() {
           </View>
         </View>
       ) : PLANNER_ON && acceptStep && !accepting ? (
-        <View style={[styles.ghostBar, { paddingBottom: spacing.lg + insets.bottom }]}>
+        <View style={[styles.ghostBar, { paddingBottom: spacing.lg }]}>
           <AcceptBar a={acceptStep} />
         </View>
       ) : null}

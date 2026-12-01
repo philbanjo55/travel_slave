@@ -240,7 +240,7 @@ function ShootCard3({ item, weather: w, planner, ghost, dayDate, overlap, past, 
       <View style={[styles.card3, styles.card3Past]}>
         <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
           <View style={styles.cardHead}>
-            <Text style={styles.cardName} numberOfLines={1}>{item.name}</Text>
+            <Text style={styles.cardName} numberOfLines={2}>{item.name}</Text>
             {tier ? <Text style={styles.tier3}>{tier}</Text> : null}
           </View>
           {mark ? <MarkPill status={mark} /> : <Text style={styles.meta3} accessibilityLabel="Done">Done</Text>}
@@ -253,7 +253,7 @@ function ShootCard3({ item, weather: w, planner, ghost, dayDate, overlap, past, 
     <View style={[styles.card3, g === 'added' && styles.card3New, gone && styles.card3Gone, mark === 'nailed' && !gone && styles.card3Nailed]}>
       <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
         <View style={styles.cardHead}>
-          <Text style={[styles.cardName, gone && styles.struck]} numberOfLines={1}>{item.name}</Text>
+          <Text style={[styles.cardName, gone && styles.struck]} numberOfLines={2}>{item.name}</Text>
           {tier ? <Text style={styles.tier3}>{tier}</Text> : null}
           {item.signal_status === 'none' ? <Ionicons name="wifi-outline" size={12} color={colors.signalNone} /> : null}
         </View>

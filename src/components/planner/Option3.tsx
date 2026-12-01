@@ -98,9 +98,11 @@ export function ReplanFromNowBar({ tripId, tripTitle, run, tz, forecastTo, nowLa
           {now.phase === 'error' ? <Text style={styles.rpErr} numberOfLines={3}>{now.message}</Text>
             : now.phase === 'running' || later ? null
             : wx.pulling ? <Text style={[styles.rpLine, styles.rpThere]} numberOfLines={1} accessibilityLabel="Getting the newest weather">Getting the newest weather…</Text>
-            : <Text style={styles.rpLine} numberOfLines={2} accessibilityLabel={nowLabel ? `${planned}. ${nowLabel} there now` : planned}>
-                {planned}{nowLabel ? <Text style={styles.rpThere}> · {nowLabel} there</Text> : null}
-              </Text>}
+            : <View accessibilityLabel={nowLabel ? `${planned}. ${nowLabel} there now` : planned}>
+                <Text style={styles.rpLine} numberOfLines={2}>{planned}</Text>
+                {/* the trip's own time on its own line, so it never breaks as "7:52 PM / there" (T18) */}
+                {nowLabel ? <Text style={[styles.rpLine, styles.rpThere]} numberOfLines={1}>{nowLabel} there</Text> : null}
+              </View>}
         </View>
       </TouchableOpacity>
       {now.phase === 'running' ? <ReplanProgress tripId={tripId} />
