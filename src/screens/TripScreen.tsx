@@ -159,7 +159,9 @@ export default function TripScreen() {
     setPreviewErr(null);
     if (!ghost) { setGhostPreview(null); return; }
     let alive = true;
-    applyWeek(tripId, false).then(j => { if (alive) setGhostPreview(j.result); })
+    // An answer with no preview in it says so and can be tried again (round 9, run 10: the bar kept its spinner for a
+    // minute; an empty answer used to leave it spinning for ever).
+    applyWeek(tripId, false).then(j => { if (!alive) return; if (j?.result) setGhostPreview(j.result); else setPreviewErr('no answer from T'); })
       .catch((e: any) => { if (alive) setPreviewErr(errText(e)); });
     return () => { alive = false; };
   }, [ghost, tripId, previewTry]);

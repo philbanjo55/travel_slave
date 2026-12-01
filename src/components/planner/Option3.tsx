@@ -5,7 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { format, parseISO } from 'date-fns';
 import { colors, spacing, radius } from '../../theme';
 import { ClaudeSpend, DayChange, EarlierDiff, PlanRun, clock12, clockAt, dateAt, dayChanges, dayClockAt, earlierDiff, earlierDiffers, earlierWords, fetchClaudeSpend, labelMinutes, spendLine, tzMinutes } from '../../services/planner';
-import { VERDICT_COLOR, VERDICT_TEXT, dayTen, isLightOnly, planKindPlain, tenShown, tenText, tenVerdict } from '../../services/plannerWords';
+import { VERDICT_COLOR, VERDICT_TEXT, dayTen, isLightOnly, planKindPlain, tenShown, tenText, tenVerdict, tileWords } from '../../services/plannerWords';
 import { TWeek, movedTo, samePlace } from '../../services/plannerWeekPure';
 import { failReplanNow, useReplanNow } from '../../services/replanNowStore';
 import { usePlanningStatus, weatherOf } from '../../services/planningStatus';
@@ -135,7 +135,7 @@ export function NowLine({ label }: { label: string }) {
 // ----- Week strip -----------------------------------------------------------------------------------------------------
 
 // earlier (today only): T's plan and your list differed in the part of the day that is over (NEWER-1): the tile no longer
-// says 'matches T', it says 'same from now'.
+// says 'matches T', it says 'rest matches' (plannerWords tileWords).
 export type WeekTile = { t: number | null; changes: number; moves: number; planned: boolean; past: boolean; curve: number[] | null; light: boolean; earlier?: boolean };
 
 // One tile per trip day from the week of T plans the trip page already reads (planner.week): the day number (how good
@@ -179,11 +179,11 @@ export function WeekStrip({ days, tiles, activeIndex, allOn, allCount, todayInde
         const on = !allOn && i === activeIndex;
         const tile = d.date ? tiles.get(d.date) : undefined;
         const today = i === todayIndex;
-        const sub = !tile ? '' : tile.past ? 'done' : !tile.planned ? 'not planned' : tile.changes ? `${tile.changes} change${tile.changes === 1 ? '' : 's'}` : tile.moves ? 'new times' : tile.earlier ? 'same from now' : 'matches T';
+        const { text: sub, label: subLabel } = tileWords(tile);
         return (
           <TouchableOpacity key={d.id} style={[styles.tile, today && styles.tileToday, on && styles.tileOn]} onPress={() => onDay(i)} onLongPress={() => onLongDay(d)}
             accessibilityRole="tab" accessibilityState={{ selected: on }}
-            accessibilityLabel={`Day ${d.day_number}${d.date ? `, ${format(parseISO(d.date), 'EEE MMM d')}` : ''}${today ? ', today' : ''}${tile?.light && tile.planned && !tile.past ? ', no forecast yet' : tile?.t != null ? `, ${tenText(tile.t)} out of 10` : ''}${sub ? `, ${sub}` : ''}`}>
+            accessibilityLabel={`Day ${d.day_number}${d.date ? `, ${format(parseISO(d.date), 'EEE MMM d')}` : ''}${today ? ', today' : ''}${tile?.light && tile.planned && !tile.past ? ', no forecast yet' : tile?.t != null ? `, ${tenText(tile.t)} out of 10` : ''}${subLabel ? `, ${subLabel}` : ''}`}>
             <Text style={[styles.tileA, (today || on) && { color: colors.signalOk }]}>{d.date ? format(parseISO(d.date), 'EEE d').toUpperCase() : `DAY ${d.day_number}`}</Text>
             <Text style={[styles.tileB, (tile?.past || (tile?.light && !tile.past)) && styles.tileGrey, tile?.t != null && !tile.light && !tile.past && tenVerdict(tile.t) === 'good' && { color: colors.signalOk }]}>{tile?.past ? '✓' : tile?.t != null && !tile.light ? tenText(tile.t) : '–'}</Text>
             <MiniCurve values={tile?.curve ?? null} width={48} height={14} dim={!!tile?.light || !!tile?.past} />

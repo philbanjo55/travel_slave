@@ -152,3 +152,11 @@ export function stayBestAt(slots: { t: string; out: number }[] | null | undefine
   }
   return best ? best.t : null;
 }
+
+// Does the stop page's weather card keep to plain facts (no stars, no "Excellent · go", no "9 of 10 shootable")? Yes on
+// a trip T plans (S1), and also while T's plan is still loading (round 9, run 10: Jenny Lake's page showed the old
+// verdict for its first seconds, before the plan arrived). Only a loaded planner with no plan for the day and no plan
+// anywhere in the week means T does not plan this trip: then the card has its own rating.
+export function weatherFromT(plannerOn: boolean, planner: { run?: unknown; week?: { byDate?: { size: number } } | null } | null | undefined): boolean {
+  return plannerOn && (planner == null || !!planner.run || !!planner.week?.byDate?.size);
+}

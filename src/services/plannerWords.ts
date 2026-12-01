@@ -250,6 +250,19 @@ export function dayTen(plan: Plan | undefined | null, tierOf: (id: string) => st
 // One rule (round 8, 1 Dec 2026: Wed / Thu cards averaging 39% showed 3 while Tue's 76.5% showed 8, one rounded down and
 // one up): the number shown is the whole tenths ROUNDED DOWN (3.9 -> 3, 7.65 -> 7), and the word is the band of the
 // number shown (7-10 Good bet, 4-6 Toss-up, 1-3 Long shot, 0 Skip), so they can never disagree.
+// The week tile's last line and what a screen reader hears for it (round 9, run 10: today's tile read "same from now",
+// a word the review had flagged on the tiles; the day bar for the same state says "REST OF TODAY" and "Matches T from
+// now on"). past = done; no plan; stops in or out; only new times; today's morning differed but the rest matches; matches.
+export function tileWords(tile: { past: boolean; planned: boolean; changes: number; moves: number; earlier?: boolean } | null | undefined): { text: string; label: string } {
+  if (!tile) return { text: '', label: '' };
+  if (tile.past) return { text: 'done', label: 'done' };
+  if (!tile.planned) return { text: 'not planned', label: 'not planned' };
+  if (tile.changes) { const t = `${tile.changes} change${tile.changes === 1 ? '' : 's'}`; return { text: t, label: t }; }
+  if (tile.moves) return { text: 'new times', label: 'new times' };
+  if (tile.earlier) return { text: 'rest matches', label: 'matches T from now on' };
+  return { text: 'matches T', label: 'matches T' };
+}
+
 export const tenShown = (x: number) => Math.max(0, Math.min(10, Math.floor(x + 1e-9)));
 export const tenText = (x: number | null | undefined) => (x == null ? '–' : String(tenShown(x)));
 export const tenVerdict = (x: number | null | undefined): Verdict | null => (x == null ? null : verdictOf(tenShown(x) / 10));
