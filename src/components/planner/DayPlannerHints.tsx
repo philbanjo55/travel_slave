@@ -5,7 +5,7 @@ import { useIsFocused, useNavigation } from '@react-navigation/native';
 import { colors, spacing, radius, typography } from '../../theme';
 import { format, isToday } from 'date-fns';
 import {
-  DayChange, GridCell, labelMinutes, tzMinutes, Plan, PlanRun, PlanVisit, TripSetting, fetchDayRuns, fetchPlans, fetchSubjectGrid, fetchTripSettings,
+  DayChange, DaySky, GridCell, labelMinutes, tzMinutes, Plan, PlanRun, PlanVisit, TripSetting, fetchDayRuns, fetchDaySky, fetchPlans, fetchSubjectGrid, fetchTripSettings,
   latestByDay, LIGHT_WORDS, mineReason, clock12, joinRepeats,
 } from '../../services/planner';
 import { VERDICT_COLOR, VERDICT_TEXT, countText, isBig, planKindText, shotsText, verdictOf } from '../../services/plannerWords';
@@ -40,6 +40,10 @@ export type DayPlanner = {
   changed: Set<string>;
   // Shown from the copy saved on the phone because T couldn't be reached (no signal).
   offline?: boolean;
+  // The day's sky from T's own weather sources (card words, fine-under-cloud number); null beyond the forecast.
+  sky?: DaySky | null;
+  // Stops Phil marked "Fine under cloud": same number as every other stop, plus a badge.
+  cloudOk?: Set<string>;
 };
 
 // The last read of each trip day's plan, saved on the phone so the trip page still shows T's
@@ -49,6 +53,7 @@ function saveDayPlanner(tripId: string, date: string, d: DayPlanner) {
   const plain = {
     run: d.run, mine: d.mine, best: d.best, byStop: [...d.byStop], betterDay: [...d.betterDay],
     tiers: [...d.tiers], changed: [...d.changed], week: d.week?.days ?? null, nailed: [...(d.nailed ?? [])],
+    sky: d.sky ?? null, cloudOk: [...(d.cloudOk ?? [])],
   };
   AsyncStorage.setItem(DP_KEY(tripId, date), JSON.stringify(plain)).catch(() => {});
 }
@@ -59,6 +64,7 @@ async function loadDayPlanner(tripId: string, date: string): Promise<DayPlanner 
     const j = JSON.parse(v);
     return { run: j.run, mine: j.mine, best: j.best, byStop: new Map(j.byStop), betterDay: new Map(j.betterDay),
       tiers: new Map(j.tiers), changed: new Set(j.changed), offline: true, nailed: new Set(j.nailed ?? []),
+      sky: j.sky ?? null, cloudOk: new Set(j.cloudOk ?? []),
       week: j.week ? { days: j.week as TDay[], byDate: new Map((j.week as TDay[]).map(d => [d.date, d])), at: 0 } : null };
   } catch { return null; }
 }
@@ -111,7 +117,8 @@ function tierState(rows: TripSetting[], run: PlanRun | null) {
   const changed = new Set(rows.filter(t => run && t.source === 'phil' && t.updated_at && Date.parse(t.updated_at) > Date.parse(run.created_at)).map(t => t.stop_id));
   const nailed = new Set(rows.filter(t => t.shot_status === 'nailed').map(t => t.stop_id));
   const got = new Set(rows.filter(t => t.shot_status === 'got').map(t => t.stop_id));
-  return { tiers, changed, nailed, got };
+  const cloudOk = new Set(rows.filter(t => t.needs_peaks === false).map(t => t.stop_id));
+  return { tiers, changed, nailed, got, cloudOk };
 }
 
 export function useDayPlanner(tripId: string | null, date: string | null | undefined, days: any[]): DayPlanner | null {
@@ -157,7 +164,9 @@ export function useDayPlanner(tripId: string | null, date: string | null | undef
           if (o?.dayNumber != null) betterDay.set(stopId, { date: o.date, dayNumber: o.dayNumber, p_good: o.visit.p_good ?? 0 });
         }
         const ts = tierState(await tripTiers(tripId), run);
-        const next: DayPlanner = { run, mine, best, byStop, betterDay, week, ...ts };
+        // A day planned on typical light has no weather behind it: no sky either.
+        const sky = run && !run.stats?.days?.[0]?.light_only ? await withTimeout(fetchDaySky(tripId, date), 8000).catch(() => null) : null;
+        const next: DayPlanner = { run, mine, best, byStop, betterDay, week, sky, ...ts };
         saveDayPlanner(tripId, date, next);
         if (alive) setState(next);
       } catch {

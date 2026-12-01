@@ -5,7 +5,7 @@ import { colors, spacing, radius } from '../../theme';
 import { WeatherRow, conditionIcon, conditionsText, readScore, kmhToMph, visibilityText, cToF, forecastTag } from '../../services/weather';
 import { minutesToHoursMin, addMinutesToTimeLabel } from '../../utils/helpers';
 import { ChanceLine, DayPlanner, stopHint } from './DayPlannerHints';
-import { DayChange } from '../../services/planner';
+import { DayChange, skyAt, skyWords } from '../../services/planner';
 import { VERDICT_TEXT, verdictOf, isLightOnly } from '../../services/plannerWords';
 import { sunPosition, parseTimeLabel, SUN_UP_GEO } from '../../utils/sunEngine';
 import { OPTION3_UI } from '../../utils/variant';
@@ -181,20 +181,26 @@ function ShootCard3({ item, weather: w, planner, ghost, dayDate }: {
   const gone = g === 'skipped';
   const fresh = g === 'added' || g === 'moved';
   const line = ghost ? ghostLine(ghost) : null;
-  const wx = w && w.temperature_c != null ? `${Math.round(cToF(w.temperature_c))}°F · ${conditionsText(w.weather_code).toLowerCase()}` : null;
   // A day the forecast does not reach yet is planned on typical light: its numbers are not a weather forecast, so the
   // card says so instead of a green chance (Phil, 28 Nov 2026: Tuesday read 93% / 91% / 81% with no weather behind it).
   const typical = isLightOnly(planner?.run);
-  // Peaks out first (Phil, 30 Nov 2026: "I'd rather worse lighting and clear peaks on a god"; mockup OK'd): the big
-  // number, the words and the bar follow the chance the peaks are out; the old combined chance (peaks and light) is
-  // the small line, never above the peaks number (they come from two fits). Fine-under-cloud stops have no peaks
-  // number and keep the combined chance as before.
-  const peaksP = hint?.peaks ?? null;
+  // The weather words come from the same sources as the number (Phil, 30 Nov 2026: "mainly clear", one source's word,
+  // sat beside T's 38% from all of them): "26°F · 5 of 6 say peaks hidden". The old one-source word stays only where T
+  // has no sky for the day (a trip T does not plan); a typical-light day shows the temperature alone.
+  const sk = typical ? null : skyAt(planner?.sky, item.time_label, item.duration_minutes, planner?.run?.params?.tz);
+  const temp = w && w.temperature_c != null ? `${Math.round(cToF(w.temperature_c))}°F` : null;
+  const wx = sk ? [temp, skyWords(sk.start)].filter(Boolean).join(' · ')
+    : temp ? (planner?.run ? temp : `${temp} · ${conditionsText(w!.weather_code).toLowerCase()}`) : null;
+  // One number, called CHANCE (Phil, 30 Nov 2026: "we are looking at the percent chance of a hit shot, with that
+  // percent being decided upon mainly by are the peaks out"): the chance the peaks are out at the stop's time. A
+  // fine-under-cloud stop shows the same number as every other stop plus a badge ("Fine in cloud should just get a
+  // badge"); T still knows it works under cloud when it plans. Plans from before the peaks number keep the old chance.
+  const cloudOk = !!planner?.cloudOk?.has(item.id);
+  const peaksP = hint?.peaks ?? (hint && sk ? sk.best.out / 100 : null);
   const main = hint ? (peaksP != null ? peaksP : hint.p) : 0;
   const vd = hint && !hint.done && !typical ? verdictOf(main) : null;
   const col = vd === 'good' ? colors.signalOk : vd === 'even' ? colors.textPrimary : vd === 'long' ? AMBER : '#8a8a8a';
   const pct = hint && !hint.done && !typical && !planner?.nailed?.has(item.id) ? Math.round(main * 100) : null;
-  const withLight = pct != null && peaksP != null && hint ? Math.min(Math.round(hint.p * 100), pct) : null;
   const dark = !hint && !ghost && tier && afterSunset(item, dayDate, planner?.run?.params?.tz);
   const mark = planner?.nailed?.has(item.id) ? 'nailed' as const : planner?.got?.has(item.id) ? 'got' as const : null;
   return (
@@ -209,7 +215,9 @@ function ShootCard3({ item, weather: w, planner, ghost, dayDate }: {
           {[gone ? null : wx, fresh || gone ? line : null].some(Boolean) ? (
             <Text style={styles.meta3} numberOfLines={2}>{[gone ? null : wx, fresh || gone ? line : null].filter(Boolean).join(' · ')}</Text>
           ) : null}
-          {vd ? <Text style={[styles.meta3, { color: col, fontWeight: '700' }]}>{VERDICT_TEXT[vd]}</Text> : null}
+          {/* A fine-under-cloud stop is there because cloud suits it: the badge speaks, not "Skip". */}
+          {vd && !cloudOk ? <Text style={[styles.meta3, { color: col, fontWeight: '700' }]}>{VERDICT_TEXT[vd]}</Text> : null}
+          {cloudOk && !gone ? <Text style={styles.badge3} accessibilityLabel="Fine in cloud">Fine in cloud</Text> : null}
           {hint?.done ? <Text style={styles.meta3}>Done · this time has passed</Text> : null}
           {typical && hint && !hint.done && !gone ? <Text style={styles.meta3} accessibilityLabel="No forecast yet">No forecast yet · typical light</Text> : null}
           {dark ? <Text style={styles.meta3} accessibilityLabel="After sunset">After sunset</Text> : null}
@@ -218,14 +226,9 @@ function ShootCard3({ item, weather: w, planner, ghost, dayDate }: {
         {!gone ? <MarkPill status={mark} /> : null}
       </View>
       {!gone && pct != null ? (
-        <View style={styles.pct3} accessibilityLabel={withLight != null
-          ? `${pct} percent chance the peaks are out, ${withLight} percent with the light${hint?.light ? `, ${hint.light}` : ''}`
-          : `${pct} percent chance`}>
+        <View style={styles.pct3} accessibilityLabel={`${pct} percent chance`}>
           <Text style={[styles.pct3N, { color: col }]}>{pct}%</Text>
-          <Text style={styles.pct3L}>{withLight != null ? 'PEAKS OUT' : 'CHANCE'}</Text>
-          {withLight != null ? (
-            <Text style={styles.pct3S} numberOfLines={1}>with light <Text style={styles.pct3SB}>{withLight}%</Text>{hint?.light ? ` · ${hint.light}` : ''}</Text>
-          ) : null}
+          <Text style={styles.pct3L}>CHANCE</Text>
         </View>
       ) : null}
       {!gone && pct != null ? (
@@ -296,6 +299,7 @@ const styles = StyleSheet.create({
   meta3: { fontSize: 11, color: '#8a8a8a', flexShrink: 1 },
   meta3Row: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 6, rowGap: 1 },
   chip3: { fontSize: 10, fontWeight: '700', color: colors.signalOk },
+  badge3: { fontSize: 9.5, fontWeight: '600', color: '#9fb7c9', borderWidth: 1, borderColor: '#2c3a45', borderRadius: 8, paddingHorizontal: 6, overflow: 'hidden' },
   pct3: { alignItems: 'flex-end' },
   pct3N: { fontFamily: 'Georgia', fontSize: 19, lineHeight: 21 },
   pct3L: { fontSize: 8.5, letterSpacing: 0.8, color: '#8a8a8a', fontWeight: '700' },
