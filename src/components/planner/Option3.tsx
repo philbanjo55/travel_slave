@@ -4,8 +4,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { format, parseISO } from 'date-fns';
 import { colors, spacing, radius } from '../../theme';
-import { ClaudeSpend, DayChange, PlanRun, clock12, clockAt, dayChanges, fetchClaudeSpend, spendLine } from '../../services/planner';
-import { VERDICT_COLOR, VERDICT_TEXT, dayTen, isLightOnly, planKindText, shotsText, tenText, tenVerdict } from '../../services/plannerWords';
+import { ClaudeSpend, DayChange, PlanRun, clock12, clockAt, dayChanges, dayClockAt, fetchClaudeSpend, spendLine } from '../../services/planner';
+import { VERDICT_COLOR, VERDICT_TEXT, dayTen, isLightOnly, planKindPlain, tenText, tenVerdict } from '../../services/plannerWords';
 import { TWeek, placements, samePlace } from '../../services/plannerWeekPure';
 import { failReplanNow, useReplanNow } from '../../services/replanNowStore';
 import { usePlanningStatus, weatherOf } from '../../services/planningStatus';
@@ -85,7 +85,7 @@ export function ReplanFromNowBar({ tripId, tripTitle, run, tz, forecastTo, nowLa
   const wx = weatherOf(tripId);
   const clockNow = useNow(30_000);
   const wxOld = oldWords(wx.at, clockNow);
-  const planned = run ? `T planned ${agoWords(run.created_at, clockNow)}${wxOld ? ` · weather ${wxOld}` : ''} · ${forecastTo ? `to ${forecastTo}` : isLightOnly(run) ? 'typical weather' : 'forecast'}` : 'Not planned yet';
+  const planned = run ? `T planned ${agoWords(run.created_at, clockNow)}${wxOld ? ` · weather ${wxOld}` : ''} · ${forecastTo ? `forecast to ${forecastTo}` : isLightOnly(run) ? 'typical weather' : 'forecast'}` : 'Not planned yet';
   return (
     <View style={styles.rpWrap}>
       <TouchableOpacity onPress={go} disabled={busy} style={[styles.rpCard, busy && { opacity: 0.75 }]} activeOpacity={0.8} accessibilityRole="button"
@@ -173,7 +173,7 @@ export function WeekStrip({ days, tiles, activeIndex, allOn, allCount, todayInde
         const on = !allOn && i === activeIndex;
         const tile = d.date ? tiles.get(d.date) : undefined;
         const today = i === todayIndex;
-        const sub = !tile ? '' : tile.past ? 'done' : !tile.planned ? 'not planned' : tile.changes ? `${tile.changes} change${tile.changes === 1 ? '' : 's'}` : tile.moves ? 'new times' : 'same';
+        const sub = !tile ? '' : tile.past ? 'done' : !tile.planned ? 'not planned' : tile.changes ? `${tile.changes} change${tile.changes === 1 ? '' : 's'}` : tile.moves ? 'new times' : 'matches T';
         return (
           <TouchableOpacity key={d.id} style={[styles.tile, today && styles.tileToday, on && styles.tileOn]} onPress={() => onDay(i)} onLongPress={() => onLongDay(d)}
             accessibilityRole="tab" accessibilityState={{ selected: on }}
@@ -258,10 +258,11 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
   const mineNum = tenText(score.tenMine);
   const tV = typicalDay ? null : tenVerdict(score.ten);
   const tD = planner.best?.drive_minutes ?? null, yD = planner.mine?.drive_minutes ?? null;
+  // Your day IS T's plan: no stop in or out, no time moved (dayChanges). Then nothing is compared with "yours".
+  const onT = score.changes.length === 0;
   const dd = tD != null && yD != null ? Math.round(tD - yD) : null;
   const selC = sel ? real.find(c => c.stop_id === sel) ?? null : null;
-  // One line on the forecast this day stands on (Phil, 29 Nov 2026): how old it is, or that the day is too far out.
-  const fcOld = !typicalDay ? oldWords(dayFc?.forecast_at, clockNow) : null;
+  // When the forecast will reach a day too far out for one (Phil, 29 Nov 2026).
   const reachDay = dayFc?.reach_from && dayFc.reach_from > format(new Date(clockNow), 'yyyy-MM-dd') ? format(parseISO(dayFc.reach_from), 'EEE d MMM') : null;
   return (
     <View style={styles.bar}>
@@ -270,15 +271,12 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
           <Ionicons name="cloud-offline-outline" size={14} color="#d9b45a" />
           <Text style={[styles.fcText, { color: '#d9b45a' }]} numberOfLines={1}>Too far out for a forecast · planned on typical light</Text>
         </View>
-      ) : !past && fcOld ? (
-        <View style={styles.fcLine} accessibilityLabel={`Forecast ${fcOld}`}>
-          <Ionicons name="cloud-outline" size={14} color={colors.textSecondary} />
-          <Text style={styles.fcText} numberOfLines={1}>Forecast {fcOld}</Text>
-        </View>
       ) : null}
+      {/* One weather age on the page (T8, 1 Dec 2026: "Forecast 1 h old", "weather 33 min old" and "Updated 20m ago"
+          together): the Re-plan bar's "weather N min old" is it; this bar no longer repeats it. */}
       <View style={styles.vs}>
-        <View accessibilityLabel={`T's day: ${tNum} out of 10`}>
-          <Text style={styles.vsLab}>T'S DAY</Text>
+        <View accessibilityLabel={`${onT ? 'This day' : "T's day"}: ${tNum} out of 10`}>
+          <Text style={styles.vsLab}>{onT ? 'THIS DAY' : "T'S PLAN"}</Text>
           <Text style={[styles.barBig, tV ? { color: VERDICT_COLOR[tV] } : null]}>{tNum}<Text style={styles.barOf}>{tNum === '–' ? '' : ' /10'}</Text></Text>
         </View>
         <View style={styles.cmp}>
@@ -286,8 +284,12 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
           : score.ten != null ? (
             <>
               <View style={styles.cbar}><View style={[styles.cbarFill, { width: `${Math.round(10 * Math.min(10, score.ten))}%`, backgroundColor: colors.signalOk }]} /></View>
-              <View style={styles.cbar}><View style={[styles.cbarFill, { width: `${Math.round(10 * Math.min(10, score.tenMine ?? 0))}%`, backgroundColor: '#666666' }]} /></View>
-              <Text style={styles.yoursLine} accessibilityLabel={`How good the day is for shooting: ${tV ? VERDICT_TEXT[tV] : ''}. Your order ${mineNum}`}>{tV ? `${VERDICT_TEXT[tV]} day` : 'day for shooting'} · your order {mineNum}</Text>
+              {/* Your list's own bar and number only when it differs from T's plan (T3, 1 Dec 2026: "On T's plan" sat
+                  next to "your order 4" and "37 min less driving than yours"). */}
+              {!onT ? <View style={styles.cbar}><View style={[styles.cbarFill, { width: `${Math.round(10 * Math.min(10, score.tenMine ?? 0))}%`, backgroundColor: '#666666' }]} /></View> : null}
+              <Text style={styles.yoursLine} accessibilityLabel={`How good the day is for shooting: ${tV ? VERDICT_TEXT[tV] : ''}${onT ? '' : `. Your own list ${mineNum} out of 10`}`}>
+                {tV ? `${VERDICT_TEXT[tV]} day` : 'day for shooting'}{onT ? '' : ` · your own list ${mineNum}/10`}
+              </Text>
             </>
           ) : <Text style={styles.yoursLine}>nothing to shoot on T's plan this day</Text>}
         </View>
@@ -297,16 +299,18 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
         </TouchableOpacity>
       </View>
       {tD != null ? (
-        <Text style={styles.drive} accessibilityLabel={`T drives ${hm(tD)}${dd ? `, ${Math.abs(dd)} minutes ${dd < 0 ? 'less' : 'more'} than yours` : ''}`}>
+        <Text style={styles.drive} accessibilityLabel={`${onT ? '' : "T's plan: "}${hm(tD)} driving${!onT && dd ? `, ${Math.abs(dd)} minutes ${dd < 0 ? 'less' : 'more'} than your own list` : ''}`}>
           🚗  <Text style={styles.driveB}>{hm(tD)}</Text> driving
-          {dd != null && Math.abs(dd) >= 5 ? (
+          {!onT && dd != null && Math.abs(dd) >= 5 ? (
             <Text>
               <Text style={{ color: dd < 0 ? colors.signalOk : AMBER, fontWeight: '800' }}> · {Math.abs(dd)} min {dd < 0 ? 'less' : 'more'}</Text>
-              <Text style={styles.driveSub}> than yours ({hm(yD!)})</Text>
+              <Text style={styles.driveSub}> than your own list ({hm(yD!)})</Text>
             </Text>
-          ) : dd != null ? <Text style={styles.driveSub}> · about the same as yours</Text> : null}
+          ) : null}
         </Text>
       ) : null}
+      {/* Which list is on screen (T3b): the timeline below is your list with T's changes drawn in. */}
+      {!onT ? <Text style={styles.yoursLine}>Below: your list, with T's changes in green and the stops T leaves out faded.</Text> : null}
       {score.late ? <Text style={styles.warnText}>Re-plan came at {clock12(planner.run.created_at, tz)}, after the first stop: go by your plan for it.</Text> : null}
       {adds.length || moves.length ? (
         <View style={styles.chips}>
@@ -368,15 +372,8 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
       )}
       {open ? (
         <View style={styles.details}>
-          <Text style={styles.detailLine}>{planKindText(planner.run)} · {clock12(planner.run.created_at, tz)}</Text>
+          <Text style={styles.detailLine}>{planKindPlain(planner.run)} · made {dayClockAt(planner.run.created_at, tz)}</Text>
           {details.map(d => <Text key={d} style={styles.detailLine}>· {d}</Text>)}
-          {score.lowerWhy ? <Text style={styles.detailLine}>{score.lowerWhy}</Text> : null}
-          {score.week && score.week.days > 1 ? (
-            <Text style={styles.detailLine}>
-              Week from today: T {shotsText(score.week.t)}{score.week.mine != null ? ` · yours ${shotsText(score.week.mine)}` : ''} good shots of big subjects
-              {score.week.bigLeft ? ` · T covers ~${Math.round(score.week.covered)} of ${score.week.bigLeft} left` : ''}
-            </Text>
-          ) : null}
           {!flagged && review ? <PlanCheckRow tripId={tripId} date={date} tz={tz} onTellT={setTell} /> : null}
           {weather}
         </View>

@@ -496,6 +496,15 @@ export function clockAt(d: Date, tz?: string | null, seconds = false): string {
     return new Intl.DateTimeFormat('en-US', { timeZone: tz || undefined, hour: 'numeric', minute: '2-digit', ...(seconds ? { second: '2-digit' } : {}), hour12: true }).format(d);
   } catch { return minutesLabel(d.getHours() * 60 + d.getMinutes()); }
 }
+// A moment as the day and clock where the trip is, "Mon 7:13 PM" (T9, 1 Dec 2026: "Plan check · 9:13 PM" was phone time
+// with no day, on a screen saying "7:55 PM there").
+export function dayClockAt(iso: string | null | undefined, tz?: string | null): string {
+  const d = new Date(iso ?? '');
+  if (!Number.isFinite(d.getTime())) return '';
+  let wd = '';
+  try { wd = new Intl.DateTimeFormat('en-US', { timeZone: tz || undefined, weekday: 'short' }).format(d); } catch { wd = ''; }
+  return `${wd ? `${wd} ` : ''}${clockAt(d, tz)}`;
+}
 // Today's date where the trip is.
 export function dateAt(tz?: string | null, d: Date = new Date()): string {
   try { return new Intl.DateTimeFormat('en-CA', { timeZone: tz || undefined }).format(d); }

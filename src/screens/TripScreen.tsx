@@ -163,7 +163,7 @@ export default function TripScreen() {
     const say = (c: DayChange | undefined, item: any): string | null | undefined => {
       if (!OPTION3_UI) return undefined;
       if (!c) return null;
-      if (c.kind === 'added') return c.fromDay ? `T adds this (from Day ${c.fromDay})` : 'T adds this';
+      if (c.kind === 'added') { const fd = tripDays.find((d: any) => d.day_number === c.fromDay)?.date; return fd ? `T adds this (from ${format(parseISO(fd), 'EEE')})` : 'T adds this'; }
       if (c.kind === 'moved') return c.was ? `T moves it from ${c.was}` : 'T moves it';
       return shownDay?.date ? skipWords(planner, item.id, shownDay.date, today3) : 'T skips this';
     };
@@ -850,8 +850,8 @@ export default function TripScreen() {
                 // Accepting this day also takes stops from the days T moved them off (they lose them).
                 const here = (ghostPreview.days ?? []).find((d: any) => d.date === day?.date);
                 const from = [...new Set<string>((here?.stops ?? []).map((x: any) => x.moved_from).filter(Boolean))]
-                  .map(dt => tripDays.find((d: any) => d.date === dt)?.day_number).filter(Boolean);
-                return from.length ? <Text style={styles.ghostNote}>Takes stops from Day {from.join(', ')}</Text> : null;
+                  .map(dt => tripDays.find((d: any) => d.date === dt)?.date).filter(Boolean).map((dt: string) => format(parseISO(dt), 'EEE'));
+                return from.length ? <Text style={styles.ghostNote}>Takes stops from {from.join(', ')}</Text> : null;
               })() : null}
               {ghostPreview?.set_aside?.length ? (
                 <Text style={styles.ghostNote}>Sets aside: {ghostPreview.set_aside.map((x: any) => x.name).join(', ')}</Text>

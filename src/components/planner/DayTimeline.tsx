@@ -128,7 +128,7 @@ function ghostLine(ghost: GhostTag): string | null {
   // T's verdict, never a bare % (one chance per stop, the same words everywhere).
   const vd = (x?: number | null) => (x == null ? null : VERDICT_TEXT[verdictOf(x)]);
   if (ghost.kind === 'moved') return [c?.was ? `was ${c.was}` : null, vd(c?.wasP) && vd(c?.p_good) && vd(c?.wasP) !== vd(c?.p_good) ? `${vd(c?.wasP)} → ${vd(c?.p_good)}` : vd(c?.p_good)].filter(Boolean).join(' · ');
-  if (ghost.kind === 'added') return [c?.fromDay ? `from Day ${c.fromDay}` : 'added by T', vd(c?.p_good)].filter(Boolean).join(' · ');
+  if (ghost.kind === 'added') return [c?.fromDay ? 'from another day' : 'added by T', vd(c?.p_good)].filter(Boolean).join(' · ');
   if (ghost.kind === 'skipped') return "not in T's plan · stays on your day";
   return null;
 }

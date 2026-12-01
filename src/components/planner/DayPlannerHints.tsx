@@ -346,15 +346,9 @@ export function DayScoreCard({ tripId, date, planner, score, onShowChanges, past
             <Text style={styles.planned}>{planned} · open the plan ›</Text>
           </TouchableOpacity>
           {score.reason && score.bigOnDay ? <Text style={styles.cardSub}>{score.reason}</Text> : null}
-          {score.lowerWhy ? <Text style={styles.cardSub}>{score.lowerWhy}</Text> : null}
+
           {score.reasons.length ? <Text style={styles.changesHead}>{real.length ? `T changes ${real.length} stop${real.length === 1 ? '' : 's'}` : "Not in T's plan"}</Text> : null}
           {score.reasons.map(r => <Text key={r} style={styles.reasonLine}>· {r}</Text>)}
-          {score.week && score.week.days > 1 ? (
-            <Text style={styles.week}>
-              Week from today: T {shotsText(score.week.t)}{score.week.mine != null ? ` · yours ${shotsText(score.week.mine)}` : ''} good shots of big subjects
-              {score.week.bigLeft ? ` · T covers ~${Math.round(score.week.covered)} of ${score.week.bigLeft} left` : ''}
-            </Text>
-          ) : null}
         </View>
       ) : null}
     </View>
