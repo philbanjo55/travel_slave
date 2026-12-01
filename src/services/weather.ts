@@ -752,7 +752,7 @@ export function summarizeDay(
   const scored = ok.filter(r => (r as any).score_label != null);
   const base = scored.length ? scored : ok;
   const dates = base
-    .map(r => (r.forecast_valid_for ? r.forecast_valid_for.slice(0, 10) : null))
+    .map(r => forecastLocalDate(r))
     .filter((x): x is string => x != null);
   const forecastDate = dates[0] ?? null;
   const preview = !dayDate || dates.length === 0 || dates.some(fd => fd !== dayDate);
@@ -786,23 +786,36 @@ export function updatedAgoText(iso?: string | null): string | null {
 }
 
 export type ForecastConfidence = { level: 'HIGH' | 'MEDIUM' | 'LOW'; daysOut: number };
-export function forecastConfidence(dateStr?: string | null): ForecastConfidence | null {
+// today: the trip's own date ("YYYY-MM-DD", dateAt(tz)); without it the phone's date is used.
+export function forecastConfidence(dateStr?: string | null, todayStr?: string | null): ForecastConfidence | null {
   if (!dateStr) return null;
   const m = dateStr.match(/^(\d{4})-(\d{2})-(\d{2})/);
   if (!m) return null;
   const target = Date.UTC(+m[1], +m[2] - 1, +m[3]);
   const now = new Date();
-  const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  const t = todayStr?.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  const today = t ? Date.UTC(+t[1], +t[2] - 1, +t[3]) : Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
   const daysOut = Math.round((target - today) / 86400000);
   if (daysOut < 0) return null;
   return { level: daysOut <= 3 ? 'HIGH' : daysOut <= 7 ? 'MEDIUM' : 'LOW', daysOut };
+}
+
+// The LOCAL date a stored forecast is for. forecast_valid_for is a UTC timestamp, so its first 10 characters are the UTC
+// date: a 4:45 PM Jackson stop (matched to the 5 PM hour = 00:00 UTC) read as the next day and was labelled
+// "PREVIEW · Dec 1" among stops that said "LIVE · Nov 30" (walk-through S7, 1 Dec 2026). The pull's provenance holds the
+// local date it asked for, and the local hour it matched.
+export function forecastLocalDate(row: WeatherRow | null | undefined): string | null {
+  const p = (row as any)?.raw?.provenance;
+  const d = p?.forecast_date ?? (typeof p?.matched_time_local === 'string' ? p.matched_time_local.slice(0, 10) : null);
+  if (typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d)) return d;
+  return row?.forecast_valid_for ? row.forecast_valid_for.slice(0, 10) : null;
 }
 
 export function forecastMode(
   row: WeatherRow,
   dayDate?: string | null
 ): { preview: boolean; forecastDate: string | null } {
-  const forecastDate = row.forecast_valid_for ? row.forecast_valid_for.slice(0, 10) : null;
+  const forecastDate = forecastLocalDate(row);
   const preview = !dayDate || (forecastDate != null && forecastDate !== dayDate);
   return { preview, forecastDate };
 }
@@ -1257,4 +1270,42 @@ export function buildSourceComparison(row: WeatherRow): SourceComparison {
     return fromContract(display, row);
   }
   return fromLegacyRaw(row);
+}
+
+// ─────────────────────────────────────────
+// THE CARD'S NUMBERS: THE MIDDLE OF THE MODELS (walk-through S2, 1 Dec 2026)
+// Every number on the stop's weather card used to be ONE model's (the "primary", picked per pull by a skill score;
+// on 30 Nov Canada's GEM), and that model's own fields don't agree with each other: its total cloud (44%) sat below
+// its own mid layer (52%), its rain chance (99%) sat beside its own 0 mm for the hour, and its low cloud read 0% while
+// 9 other centres had a median of 93% (Willow Flats, 11 AM): "Low 0%" on a page where T's sources say the peaks are
+// hidden. The pull already stores the spread across centres (one model per forecasting centre) for this hour, so the
+// card shows the middle of those instead, says so, and keeps the one-model numbers for the compare table only.
+// ─────────────────────────────────────────
+export type MiddleOfModels = {
+  cloud: number | null;        // total cloud %, median across centres
+  low: number | null;          // low cloud % (the layer that hides a summit)
+  rainChance: number | null;   // chance of rain or snow this hour, %
+  rainMm: number | null;       // how much, mm in the hour
+  gustKmh: number | null;
+  centres: number | null;      // how many centres the cloud number is the middle of
+};
+export function middleOfModels(row: WeatherRow | null | undefined): MiddleOfModels | null {
+  if (!row) return null;
+  const cons: any = (row as any).display?.consensus ?? (row as any).raw?.consensus?.by_variable ?? null;
+  if (!cons || typeof cons !== 'object') return null;
+  const med = (k: string): number | null => n(cons?.[k]?.median);
+  const out: MiddleOfModels = {
+    cloud: med('cloud_cover'), low: med('cloud_cover_low'), rainChance: med('precipitation_probability'),
+    rainMm: med('precipitation'), gustKmh: med('wind_gusts_10m'),
+    centres: n(cons?.cloud_cover?.centres_reporting) ?? n(cons?.precipitation?.centres_reporting),
+  };
+  return out.cloud == null && out.rainChance == null && out.low == null ? null : out;
+}
+// "about 0.1 mm at 3:30 PM" / "none in most at 3:30 PM": the amount beside a chance, so 94% never sits beside
+// "none expected" without saying they are two different things.
+export function rainAmountText(mm: number | null | undefined, at?: string | null): string | null {
+  if (mm == null) return null;
+  const when = at ? ` at ${at}` : '';
+  if (mm < 0.05) return `most say none${when}`;
+  return `about ${mm < 1 ? mm.toFixed(1) : Math.round(mm)} mm${when}`;
 }

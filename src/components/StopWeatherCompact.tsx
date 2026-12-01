@@ -4,9 +4,33 @@ import { Ionicons } from '@expo/vector-icons';
 import { colors, spacing, radius } from '../theme';
 import {
   WeatherRow, fetchLatestWeatherForStop, conditionsText, tempText, windDir, kmhToMph, clockFromISO,
-  readScore, forecastConfidence, updatedAgoText, buildSourceComparison,
+  readScore, forecastConfidence, updatedAgoText, buildSourceComparison, middleOfModels, forecastLocalDate,
 } from '../services/weather';
+import { DaySky, dateAt, labelMinutes, tzMinutes } from '../services/planner';
+import { dayEvents, dayStartMs, fmtMinute } from '../utils/sunEngine';
 import StopWeatherCard from './StopWeatherCard';
+
+// T's peaks-out chance (t_day_sky, 0-100 per 15 min) averaged per local hour; hours with no slot (night) are absent.
+export function skyByHour(sky: DaySky | null | undefined, tz?: string): Map<number, number> {
+  const acc = new Map<number, { s: number; k: number }>();
+  for (const sl of sky?.slots ?? []) {
+    const m = tzMinutes(sl.t, tz);
+    if (m == null || typeof sl.out !== 'number') continue;
+    const h = Math.floor(m / 60), a = acc.get(h) ?? { s: 0, k: 0 };
+    a.s += sl.out; a.k += 1; acc.set(h, a);
+  }
+  const out = new Map<number, number>();
+  acc.forEach((a, h) => out.set(h, Math.round(a.s / a.k)));
+  return out;
+}
+
+// Sunrise / sunset with the same sun maths and the same rounding as Sun & Moon (sunEngine.dayEvents), so the card and
+// the slider can't read 7:34 and 7:35 for one sunrise (walk-through S18). Open-Meteo's own times are cut to the minute.
+export function sunTimes(at: { lat: number; lng: number } | null | undefined, date: string | null | undefined, utcOffsetMin: number | null | undefined) {
+  if (!at || !date || utcOffsetMin == null || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
+  const ev = dayEvents(at, dayStartMs(date, utcOffsetMin));
+  return ev.rise != null && ev.set != null ? { rise: ev.rise, set: ev.set } : null;
+}
 
 // The stop page's weather, small and always showing (Phil, 29 Nov 2026: "redesign the weather per stop card, and make it
 // always there so I don't have to click for it, but smaller"; "I still wanna see the stars, and ... see the old view stuff
@@ -41,9 +65,11 @@ const sunShort = (iso: string | null) => clockFromISO(iso).replace(/\s?[AP]M$/i,
 // skyText (1 Dec 2026): what T's own weather sources say about the peaks at this time ("5 of 6 say peaks hidden"). When it
 // is there it replaces the one-source weather word and the star rating: Phil's card read "mainly clear" and EXCELLENT
 // beside T's 38% (the word was one source's, and the stars judge rain and wind, not whether the peaks show).
-export default function StopWeatherCompact({ stopId, shotType, dayDate, weather, timeLabel, skyText }: {
+// sky (1 Dec 2026, walk-through S1 / S2 / S14): T's own day sky. With it the hour strip is T's peaks-out chance by hour
+// (one source for the words, the strip and T's number), and the full card under More drops its own verdict.
+export default function StopWeatherCompact({ stopId, shotType, dayDate, weather, timeLabel, skyText, sky, tz, sunAt }: {
   stopId: string; shotType?: string | null; dayDate?: string | null; weather?: WeatherRow | null; timeLabel?: string | null;
-  skyText?: string | null;
+  skyText?: string | null; sky?: DaySky | null; tz?: string; sunAt?: { lat: number; lng: number } | null;
 }) {
   const [row, setRow] = useState<WeatherRow | null>(weather ?? null);
   const [open, setOpen] = useState(false);
@@ -60,27 +86,39 @@ export default function StopWeatherCompact({ stopId, shotType, dayDate, weather,
   }, [stopId, weather]);
   useEffect(() => {
     let alive = true;
-    if (row) hoursAround(row).then(h => { if (alive) setHours(h); });
+    // with T's sky the strip is T's (one source with the words); the one-model cloud strip only without it
+    if (row && !skyText) hoursAround(row).then(h => { if (alive) setHours(h); });
     return () => { alive = false; };
-  }, [row]);
+  }, [row, !!skyText]);
   if (!row || row.temperature_c == null) return null;
 
-  const score = skyText ? null : readScore(shotType ?? null, row);
+  const fromT = !!skyText;
+  const score = fromT ? null : readScore(shotType ?? null, row);
   const words = skyText ? skyText.charAt(0).toUpperCase() + skyText.slice(1) : conditionsText(row.weather_code);
   const cmp = buildSourceComparison(row);
-  const conf = forecastConfidence(dayDate);
-  const models = cmp.sources.filter(s => s.present).length;
+  const conf = forecastConfidence(dayDate, dateAt(tz));
+  const mid = middleOfModels(row);
   const vote = cmp.voteShootable != null && cmp.voteCentres != null ? `${cmp.voteShootable} of ${cmp.voteCentres} shootable` : null;
   const reason = score?.reason || undefined;
   const at = (row as any).raw?.provenance?.matched_time_local as string | undefined;
-  const hourNow = at ? Number(at.slice(11, 13)) : (row as any).raw?.local_hour ?? null;
-  const strip = hours && hourNow != null ? hours.filter(x => x.h >= hourNow - 3 && x.h <= hourNow + 3) : null;
-  const wind = row.wind_speed_kmh != null ? `${Math.round(kmhToMph(row.wind_speed_kmh))}${row.wind_direction_deg != null ? ` ${windDir(row.wind_direction_deg)}` : ''}` : '—';
+  // the stop's own hour (9:30 AM is the 9 o'clock block), not the forecast hour it was matched to (10)
+  const stopMin = labelMinutes(timeLabel);
+  const hourNow = stopMin != null ? Math.floor(stopMin / 60) : at ? Number(at.slice(11, 13)) : (row as any).raw?.local_hour ?? null;
+  const tSky = fromT && sky ? skyByHour(sky, tz) : null;
+  const tStrip = tSky && tSky.size && hourNow != null
+    ? Array.from({ length: 7 }, (_, k) => hourNow - 3 + k).filter(h => h >= 0 && h <= 23).map(h => ({ h, out: tSky.get(h) ?? null })) : null;
+  const strip = !tStrip && hours && hourNow != null ? hours.filter(x => x.h >= hourNow - 3 && x.h <= hourNow + 3) : null;
+  const wind = row.wind_speed_kmh != null ? `${Math.round(kmhToMph(row.wind_speed_kmh))} mph${row.wind_direction_deg != null ? ` ${windDir(row.wind_direction_deg)}` : ''}` : '—';
   const pctT = (v: number | null | undefined) => (v == null ? '—' : `${Math.round(v)}%`);
+  const offMin = (row as any).raw?.provenance?.utc_offset_seconds != null ? Math.round((row as any).raw.provenance.utc_offset_seconds / 60) : null;
+  const sun = sunTimes(sunAt, forecastLocalDate(row) ?? dayDate, offMin);
   const rise = (row as any).raw?.sunrise ?? row.sunrise, set = (row as any).raw?.sunset ?? row.sunset;
+  const sunText = sun ? `${fmtMinute(sun.rise).replace(/\s?[AP]M$/, '')}–${fmtMinute(sun.set).replace(/\s?[AP]M$/, '')}`
+    : rise && set ? `${sunShort(rise)}–${sunShort(set)}` : '—';
   const updated = updatedAgoText(row.fetched_at);
   const foot = [conf ? `Forecast ${conf.daysOut === 0 ? 'today' : `${conf.daysOut} day${conf.daysOut === 1 ? '' : 's'} out`}` : null,
-    models > 1 ? `${models} models` : null, updated ? `updated ${updated.replace(/^Updated /i, '')}` : null].filter(Boolean).join(' · ');
+    mid?.centres ? `middle of ${mid.centres} models` : null, updated ? `updated ${updated.replace(/^Updated /i, '')}` : null].filter(Boolean).join(' · ');
+  const outShade = (v: number | null) => (v == null ? '#1a1a1a' : `rgba(90,170,122,${(0.12 + 0.88 * Math.max(0, Math.min(100, v)) / 100).toFixed(2)})`);
 
   return (
     <View style={st.card}>
@@ -105,7 +143,22 @@ export default function StopWeatherCompact({ stopId, shotType, dayDate, weather,
             </Text>
           </View>
         ) : null}
-        {strip && strip.length ? (
+        {tStrip && tStrip.length ? (
+          <View style={st.hoursWrap}>
+            <Text style={st.hoursCap}>Chance the peaks are out, by hour</Text>
+            <View style={st.hours} accessibilityLabel={`Chance the peaks are out by hour: ${tStrip.map(x => `${hourText(x.h)} ${x.out == null ? 'dark' : `${x.out}%`}`).join(', ')}`}>
+              {tStrip.map((x, i) => {
+                const on = x.h === hourNow;
+                return (
+                  <View key={x.h} style={st.hr}>
+                    <View style={[st.hrBar, { backgroundColor: outShade(x.out) }, on && st.hrOn]} />
+                    <Text style={[st.hrText, on && st.hrTextOn]}>{i === 0 ? hourText(x.h) : shortHour(x.h)}</Text>
+                  </View>
+                );
+              })}
+            </View>
+          </View>
+        ) : strip && strip.length ? (
           <View style={st.hours} accessibilityLabel={`Cloud by hour: ${strip.map(x => `${hourText(x.h)} ${pctT(x.cloud)}`).join(', ')}`}>
             {strip.map(x => {
               const c = x.cloud ?? 50;
@@ -121,18 +174,18 @@ export default function StopWeatherCompact({ stopId, shotType, dayDate, weather,
           </View>
         ) : null}
         <View style={st.nums}>
-          <Num k="Cloud" v={pctT(row.cloud_cover_pct)} />
-          <Num k="Low" v={pctT(row.cloud_cover_low_pct)} />
-          <Num k="Rain" v={pctT(row.precip_probability_pct)} />
+          <Num k="Cloud" v={pctT(mid?.cloud ?? row.cloud_cover_pct)} />
+          <Num k="Low cloud" v={pctT(mid ? mid.low : row.cloud_cover_low_pct)} />
+          <Num k="Rain chance" v={pctT(mid?.rainChance ?? row.precip_probability_pct)} />
           <Num k="Wind" v={wind} />
-          <Num k="Sun" v={rise && set ? `${sunShort(rise)}–${sunShort(set)}` : '—'} />
+          <Num k="Sun" v={sunText} />
         </View>
         <View style={st.foot}>
-          <Text style={st.footText} numberOfLines={1}>{foot}</Text>
+          <Text style={st.footText} numberOfLines={2}>{foot}</Text>
           <Text style={st.more}>{open ? 'Less ▴' : 'More ▾'}</Text>
         </View>
       </TouchableOpacity>
-      {open ? <View style={st.full}><StopWeatherCard stopId={stopId} shotType={shotType} dayDate={dayDate} weather={row} hideHeadline /></View> : null}
+      {open ? <View style={st.full}><StopWeatherCard stopId={stopId} shotType={shotType} dayDate={dayDate} weather={row} hideHeadline fromT={fromT} timeLabel={timeLabel} sunAt={sunAt} tz={tz} /></View> : null}
     </View>
   );
 }
@@ -158,6 +211,8 @@ const st = StyleSheet.create({
   rateLabel: { color: colors.textPrimary, fontWeight: '700', letterSpacing: 1 },
   dim: { color: '#777777' },
   hours: { flexDirection: 'row', gap: 4, marginTop: 10 },
+  hoursWrap: { marginTop: 10 },
+  hoursCap: { fontSize: 11, color: colors.textSecondary, marginBottom: -4 },
   hr: { flex: 1, alignItems: 'center' },
   hrBar: { alignSelf: 'stretch', height: 14, borderRadius: 3 },
   hrOn: { borderWidth: 1, borderColor: colors.signalOk },
