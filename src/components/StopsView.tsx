@@ -124,7 +124,7 @@ export default function StopsView({ tripId, tripData, onOpen, bottomPad = 0, bes
             <Text style={styles.tally}>{tallyText(g)}</Text>
           </View>
           <View style={styles.grid}>
-            {g.places.map(p => <StopCard key={p.key} p={p} width={cardW} onOpen={onOpen} trail={trailFor(trails, p.stopIds, p.name)} best={bestOf ? bestOf(p) : null} />)}
+            {g.places.map(p => <StopCard key={p.key} p={p} width={cardW} onOpen={onOpen} trail={trailFor(trails, p.stopIds, p.name)} best={bestOf && p.status !== 'nailed' ? bestOf(p) : null} />)}
           </View>
         </View>
       ))}

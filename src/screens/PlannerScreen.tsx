@@ -3,7 +3,6 @@ import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect, useNavigation, useRoute } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
-import { differenceInCalendarDays, parseISO } from 'date-fns';
 import { useTripStore, useTripData } from '../store/tripStore';
 import { colors, spacing, typography } from '../theme';
 import OverviewTab from './planner/OverviewTab';
@@ -14,6 +13,7 @@ import SetupTab from './planner/SetupTab';
 import NightlyToggle from '../components/planner/NightlyToggle';
 import PlanningStrip from '../components/planner/PlanningStrip';
 import { ack, usePlanningStatus } from '../services/planningStatus';
+import { useTripDayState } from '../services/tripDayState';
 
 export { dayBadge } from '../components/planner/dayBadge';
 
@@ -41,10 +41,13 @@ export default function PlannerScreen() {
   const [tab, setTab] = useState<PlannerTab>(params.tab ?? 'overview');
   const [date, setDate] = useState<string | null>(params.date ?? null);
 
-  // Default day: the next trip day, else the first.
+  // Default day: the next trip day still ahead where the trip is (walk-through X4: at 8:45 PM it opened on Monday,
+  // a day already over), else the last day.
+  const clock = useTripDayState(days, currentTripData?.trip?.timezone);
   useEffect(() => {
     if (date || !days.length) return;
-    const next = days.find((d: any) => d.date && differenceInCalendarDays(parseISO(d.date), new Date()) >= 0) ?? days.find((d: any) => d.date);
+    const dated = days.filter((d: any) => d.date);
+    const next = clock.ahead ?? dated[dated.length - 1];
     if (next) setDate(next.date);
   }, [days.length]);
   useEffect(() => { if (params.tab) setTab(params.tab); if (params.date) setDate(params.date); }, [params.tab, params.date]);
