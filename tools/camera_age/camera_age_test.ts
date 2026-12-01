@@ -46,3 +46,19 @@ eq('covering', peaksWords(false, 'covering_hills'), 'Peaks hidden, cloud coverin
 eq('touching', peaksWords(false, 'touching_tops'), 'Peaks hidden, cloud touching the tops');
 eq('none', peaksWords(true, 'none'), 'Peaks clear'); eq('unknown code', cloudWords('unknown'), null);
 console.log(fail ? `${fail} FAILED` : 'ALL PASS');
+
+// Round 8 (S11 / X6): a camera that prints its own clock. The live still has no time the app can read: its words say
+// the time is on the picture, never "time unknown"; the reading line names its own picture in words.
+import { readingLine } from '../../src/services/cameraAge';
+{
+  const p = camShow({ loaded: true, failed: false, liveMin: null, night: false, stuck: false, savedMin: 15, printsClock: true });
+  eq('prints its clock: badge', p.badge, 'printed');
+  eq('prints its clock: chip', p.chip, 'time on the picture');
+  eq('prints its clock: no "unknown" anywhere', /unknown/.test(p.chip + p.short + p.line), false);
+  const q = camShow({ loaded: true, failed: false, liveMin: null, night: false, stuck: false, savedMin: 15 });
+  eq('no clock printed: still time unknown', q.chip, 'time unknown');
+  const r = camShow({ loaded: true, failed: false, liveMin: 4, night: false, stuck: false, savedMin: 15, printsClock: true });
+  eq('own time known wins: live', r.badge, 'live');
+  eq('reading line under the live picture', readingLine('Peaks clear, cloud touching the tops', '11:33 AM', true), 'Read on the 11:33 AM picture: peaks clear, cloud touching the tops');
+  eq('reading line under the saved picture', readingLine('Peaks clear', '11:33 AM', false), 'Peaks clear');
+}

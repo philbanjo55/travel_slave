@@ -53,7 +53,7 @@ export function peaksWords(hillsVisible: boolean | null | undefined, cloud: stri
   return `Peaks ${hillsVisible ? 'clear' : 'hidden'}${c ? `, ${c}` : ''}`;
 }
 
-export type CamBadge = 'live' | 'old' | 'stuck' | 'unknown' | 'night' | 'off' | 'loading';
+export type CamBadge = 'live' | 'old' | 'stuck' | 'unknown' | 'printed' | 'night' | 'off' | 'loading';
 export type CamShow = {
   live: boolean;      // the picture on show is the camera's picture now, and recent
   useSaved: boolean;  // show the last saved daylight picture, not the live one
@@ -65,8 +65,11 @@ export type CamShow = {
 
 // liveMin: age of the live picture by its own time (null = it has none); savedMin: age of the
 // last saved daylight picture (null = none saved).
+// printsClock (round 8, S11 / X6): the camera prints its own clock on its pictures (the labeller read one,
+// webcam_frames.camera_time from camera_time_text). A live still with no time the app can read then says that its time is
+// on the picture, never "time unknown" under a picture that shows "12:14:44 PM".
 export function camShow(p: {
-  loaded: boolean; failed: boolean; liveMin: number | null; night: boolean; stuck: boolean; savedMin: number | null;
+  loaded: boolean; failed: boolean; liveMin: number | null; night: boolean; stuck: boolean; savedMin: number | null; printsClock?: boolean;
 }): CamShow {
   const saved = p.savedMin != null ? oldText(p.savedMin) : null;
   // The saved daylight picture with its own age; without one, the live picture as it is.
@@ -96,6 +99,17 @@ export function camShow(p: {
   // No time of its own on the picture.
   if (p.night) return savedOr('night', 'night there', 'Night there: last daylight picture', 'Night there · picture time unknown');
   if (p.stuck) return savedOr('stuck', 'looks stuck', 'Camera looks stuck: last new picture', 'Camera looks stuck · picture time unknown');
+  if (p.printsClock) {
+    return { live: false, useSaved: false, badge: 'printed', chip: 'time on the picture', short: 'time on the picture',
+             line: 'Live picture: the camera prints its time on it' };
+  }
   return { live: false, useSaved: false, badge: 'unknown', chip: 'time unknown', short: 'time unknown',
            line: 'Picture time unknown: this camera gives none' };
+}
+
+// The reading line under a picture (round 8, X6: "Peaks clear, cloud touching the tops (11:33 AM picture)" under a live
+// picture stamped 11:48 read as a third time for one picture). The reading is from a saved picture: say so in words.
+export function readingLine(read: string | null, savedClock: string | null, liveOnShow: boolean): string | null {
+  if (!read) return null;
+  return liveOnShow && savedClock ? `Read on the ${savedClock} picture: ${read.charAt(0).toLowerCase()}${read.slice(1)}` : read;
 }
