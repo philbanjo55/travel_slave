@@ -518,7 +518,7 @@ export default function TripScreen() {
         <View style={styles.headerCenter}>
           <Text style={styles.tripTitle}>{trip.title}</Text>
           <Text style={styles.tripDates}>
-            {trip.start_date ? format(parseISO(trip.start_date), 'MMM d') : ''} —{' '}
+            {trip.start_date ? format(parseISO(trip.start_date), trip.end_date && String(trip.start_date).slice(0, 4) !== String(trip.end_date).slice(0, 4) ? 'MMM d, yyyy' : 'MMM d') : ''} —{' '}
             {trip.end_date ? format(parseISO(trip.end_date), 'MMM d, yyyy') : ''}
           </Text>
         </View>
