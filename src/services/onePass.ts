@@ -50,7 +50,17 @@ const NO_SIGNAL = 'No signal: T could not be reached. Try again when you have si
 // tap and T re-planned, while the bar said "No signal"): say both, and keep watching for the plan.
 const NO_ANSWER = 'No answer from T in 20 s: weak signal, or T is busy. The plan updates here if it got through.';
 const offline = (m: string) => isNoSignal(m);
-export async function startOnePass(tripId: string, title?: string): Promise<OnePassStart> {
+// One Re-plan at a time per trip: a second tap while the first call is still out gets the same answer, so a double
+// tap never sends two requests (emulator run 5: clearing the old message on a new tap had let a second tap through).
+const inFlight = new Map<string, Promise<OnePassStart>>();
+export function startOnePass(tripId: string, title?: string): Promise<OnePassStart> {
+  const busy = inFlight.get(tripId);
+  if (busy) return busy;
+  const p = startOnePassOnce(tripId, title).finally(() => inFlight.delete(tripId));
+  inFlight.set(tripId, p);
+  return p;
+}
+async function startOnePassOnce(tripId: string, title?: string): Promise<OnePassStart> {
   clearReplanNow(tripId);
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), 20_000);
