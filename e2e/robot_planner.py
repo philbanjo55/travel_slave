@@ -82,7 +82,7 @@ def robot_days():
 
 
 def robot_stops():
-    return rest(f'stops?trip_id=eq.{ROBOT}&select=id,day_id,position,name,time_label,shot_type&order=position') or []
+    return rest(f'stops?trip_id=eq.{ROBOT}&select=id,day_id,position,name,time_label,shot_type,duration_minutes&order=position') or []
 
 
 def robot_tiers():
@@ -269,10 +269,27 @@ def day_choice():
         return (dates[0] if dates else None), 'today is not a trip day: the first day'
     # 29 Nov 2026: once today's stops are over (evening runs) the app treats today as done (no Tell T, no Accept, no
     # chances), so the evening runs use tomorrow.
+    # Round 9 (run 10, 2:05 PM): the app's own rule (tripClock.dayOver): today is over once every shoot stop with a time
+    # has ended (the robot's Tuesday is Taggart & Bradley 6:30 AM + 400 min = 1:10 PM), not at 5 PM. After that the day
+    # bar says "This day is over" and has no Tell T (robot-tell-open failed) and no Use T's plan.
     now = datetime.datetime.now(ZoneInfo('America/Denver'))
-    if now.hour >= 17 and dates.index(today) + 1 < len(dates):
+    if dates.index(today) + 1 < len(dates) and (now.hour >= 17 or robot_today_over(days, today, now.hour * 60 + now.minute)):
         return dates[dates.index(today) + 1], 'today is over: tomorrow'
     return today, 'today'
+
+
+def robot_today_over(days, today, now_min):
+    """tripClock.dayOver on the robot trip's today: every shoot stop with a time ends by now."""
+    day_id = next((d['id'] for d in days if d['date'] == today), None)
+    def mins(label):
+        m = re.match(r'^~?\s*(\d{1,2}):(\d\d)\s*([AP]M)', (label or '').strip(), re.I)
+        if not m:
+            return None
+        h = int(m.group(1)) % 12 + (12 if m.group(3).upper() == 'PM' else 0)
+        return h * 60 + int(m.group(2))
+    shoots = [x for x in robot_stops() if x.get('day_id') == day_id and x.get('shot_type') and x['shot_type'] != 'logistics'
+              and mins(x.get('time_label')) is not None]
+    return bool(shoots) and all(mins(x['time_label']) + (x.get('duration_minutes') or 0) <= now_min for x in shoots)
 
 
 # ---- checks ------------------------------------------------------------------------------------------------
@@ -365,7 +382,11 @@ def robot_accept():
         s = C.capture(2)
         if any(re.search(PREV, t) for t in s.all_texts): break
     line = next((t for t in s.all_texts if re.search(PREV, t)), None)
-    V.check('robot-accept-preview', line is not None, line or 'no preview line in 30 s')
+    # Say what the bar showed instead (run 10: 'no preview line' with nothing else to go on): the retry line, or the spinner.
+    err = next((t for t in s.all_texts if t.startswith('Could not load what changes')), None) if s else None
+    if line is None:
+        print('INFO accept preview: bar texts ' + ' | '.join(t[:60] for t in (s.all_texts if s else []) if t)[-900:], flush=True)
+    V.check('robot-accept-preview', line is not None, line or (f'the bar says {err!r}' if err else 'no preview line in 60 s (spinner)'))
     n_pre = None
     if line:
         m = re.search(PREV, line)

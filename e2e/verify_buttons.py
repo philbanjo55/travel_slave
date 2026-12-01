@@ -3062,6 +3062,47 @@ def o3_mid_tap(start, tag, tries=10):
     return False
 
 
+# Labels that only sit below the stop page's settings (Sun & Moon and the actions): seeing one means the close row is above.
+_BELOW_SETTINGS = ('Jump to sunrise', 'Jump to sunset', 'Walk to the shot', 'Walk to shot', 'Edit shots', 'Navigate here',
+                   'Full day route', 'Change location', 'Open Street View', 'About this view')
+
+
+def o3_settings_close(tries=16):
+    """Find and tap the open settings' close row ("Close the stop settings"). Run 10 (1 Dec 2026, 2:07 PM) scrolled
+    past it: o3_mid_tap only ever scrolls one way in 20 % flicks, and with the 3D view starting just below the settings the
+    page ran on to the actions. Here: short slow steps down, back up once anything below the settings shows, and the
+    settings opened again if the page folded them (a remount). Prints what it saw on each step when it gives up."""
+    h = R.screen_h()
+    trail, reopened = [], False
+    s = C.capture(1)
+    for i in range(tries):
+        b = o3_find_label(s, 'Close the stop settings')
+        if b is not None and 0.2 * h <= b['xy'][1] <= 0.8 * h:
+            C.tap(b['xy']); return True
+        labs = [c['label'] for c in s.clickables]
+        below = any(l.startswith(_BELOW_SETTINGS) for l in labs)
+        folded = o3_find_label(s, 'Stop settings:')
+        if b is not None:
+            step = 'to middle'
+            d = int(max(-0.3 * h, min(0.3 * h, b['xy'][1] - 0.5 * h)))   # > 0: move the page up by d
+            C.adb('shell', 'input', 'swipe', '20', str(int(0.5 * h + d / 2)), '20', str(int(0.5 * h - d / 2)), '900')
+        elif folded is not None and not reopened and 0.15 * h <= folded['xy'][1] <= 0.85 * h:
+            step = 'folded again: open'
+            reopened = True
+            C.tap(folded['xy'])
+        elif below:
+            step = 'past it: back up'
+            C.adb('shell', 'input', 'swipe', '20', str(int(0.4 * h)), '20', str(int(0.6 * h)), '900')
+        else:
+            step = 'down'
+            C.adb('shell', 'input', 'swipe', '20', str(int(0.62 * h)), '20', str(int(0.47 * h)), '900')
+        trail.append(f'{i}:{step}')
+        s = C.capture(1.5)
+    print('INFO o3-settings-fold: no close row; steps ' + ' '.join(trail) + '; last screen: '
+          + ' | '.join(c['label'][:40] for c in s.clickables)[:700], flush=True)
+    return False
+
+
 def option3_checks():
     """Planner look round 2 (option 3, 28 Nov 2026) on Teton Live, read only (writes are blocked): the re-plan card, week
     tiles, the day card (bars, driving, change chips, Tell T | Use T's plan), the Accept bar, the merged timeline with
@@ -3084,9 +3125,13 @@ def option3_checks():
     V.show('o3-trip-day', s)
     # Walk-through fixes (T3 / T3b, 1 Dec 2026): "THIS DAY" when your day is T's plan (nothing compared with yours), else
     # "T'S PLAN" with "your own list N/10" beside it. A day that is over says "This day is over." instead.
-    on_t, differs = any(t == 'THIS DAY' for t in seen), any(t == "T'S PLAN" for t in seen)
+    # Round 8 (NEWER-1): today, when the rest of the day matches T but its morning did not, the heading is "REST OF TODAY"
+    # (run 10 at 2:05 PM failed for want of it; its "over" text was a drive line, "the stops overlap by 3h 40m", cut at
+    # 100 characters by this message, not on screen).
+    on_t, differs = any(t in ('THIS DAY', 'REST OF TODAY') for t in seen), any(t == "T'S PLAN" for t in seen)
+    head = next((t for t in seen if t in ('THIS DAY', 'REST OF TODAY', "T'S PLAN")), None)
     V.check('o3-day-card', True if (on_t or differs) else (None if seen_has(seen, 'This day is over') else False),
-            "THIS DAY / T'S PLAN on the day card" if (on_t or differs) else ' | '.join(t for t in seen if 'over' in t.lower())[:100] or 'no day card heading')
+            f"{head} on the day card" if head else ' | '.join(t[:60] for t in seen if 'day is over' in t.lower())[:160] or 'no day card heading')
     V.check('o3-day-yours', (not any('your own list' in t or 'your order' in t for t in seen)) if on_t else (seen_has(seen, 'your own list') if differs else None),
             ('your day is T\'s plan: no "your own list"' if on_t else '"your own list" beside T\'s plan') + ' | ' + ' | '.join(t for t in seen if 'your own list' in t or 'your order' in t)[:100])
     V.check('o3-drive-line', any(' driving' in t for t in seen), ' | '.join(t for t in seen if 'driving' in t)[:120] or 'no driving line')
@@ -3218,7 +3263,7 @@ def option3_checks():
             # no cut-off read here: the open settings sit mid-way down a scrolling page, so page text runs on under the buttons by design
             # The close row is the open settings' last line, often below the screen (run 4, 1 Dec 2026: Snake River's shot
             # list ran it off the bottom and mid_screen only moves a row that is already on screen): scroll to it.
-            if o3_mid_tap('Close the stop settings', 'o3-settings-fold'):
+            if o3_settings_close():
                 time.sleep(1)
                 V.check('o3-settings-fold', V.has(C.capture(1), 'Stop settings:'), 'folds back to one line')
             else:
@@ -3347,8 +3392,9 @@ def offline_o3():
         orig('offo3-today-tile', _o3_today_tile())
         C.capture(3)
         seen, _ = V.texts_all(3)
-        orig('offo3-day-card', any(t in ('THIS DAY', "T'S PLAN") for t in seen) or (None if seen_has(seen, 'This day is over') else False),
-             "THIS DAY / T'S PLAN from the saved plan (\"T'S DAY\" before 1 Dec 2026)")
+        head = next((t for t in seen if t in ('THIS DAY', 'REST OF TODAY', "T'S PLAN")), None)
+        orig('offo3-day-card', head is not None or (None if seen_has(seen, 'This day is over') else False),
+             f"{head} from the saved plan" if head else "no THIS DAY / REST OF TODAY / T'S PLAN from the saved plan")
         orig('offo3-chance-numbers', any(re.match(r'^\d+%$', t.strip()) for t in seen), 'a chance number on a stop card')
         orig('offo3-no-object-text', not seen_has(seen, '[object Object]') and not seen_has(seen, 'undefined') and not seen_has(seen, 'NaN'))
         scroll_top()
@@ -4655,6 +4701,13 @@ def pf_days():
     else:
         bad, ev = [], []
         clean = lambda p: re.sub(r'^[^\w]+', '', p or '')
+        # A place under way or still ahead today is never "left out" of T's week on any day (round 8, NEWER-4: run 10 at
+        # 2:05 PM wanted "Not in T's week: Jenny Lake" on Wed / Thu while Jenny Lake 10:45 AM - 5:15 PM was under way).
+        t_today = srv['today']
+        busy_x3 = set()
+        if t_today in srv['by_date'] and not srv['finished'](t_today):
+            busy_x3 = {clean(st['name']).strip().lower() for st in srv['by_date'][t_today]['stops']
+                       if st['shoot'] and st['end'] is not None and st['end'] > srv['nowmin']}
         for date, r in sorted(days.items()):
             if r['finished']:
                 continue
@@ -4664,6 +4717,10 @@ def pf_days():
                 place = clean(x.get('place'))[:24]
                 if clean(x.get('place')) in on_day:
                     continue   # a place on the shown day is never "left out" of it (NEW-4, round 5): proof-NEW4
+                if clean(x.get('place')).strip().lower() in busy_x3:
+                    if not any(place in t for t in b):
+                        ev.append(f'{date}: {place} under way / ahead today, no left-out line (NEWER-4)')
+                    continue   # proof-NEWER4 fails a day that names it
                 gear = x.get('why') == 'gear' or (x.get('gear_to') and date > str(x['gear_to'])[:10])
                 big = x.get('tier') in ('GOD', 'S')
                 want = 'Needs the rental gear' if gear else "Not in T's week" if big or not x.get('why') else 'Left out for bigger shots'
@@ -5586,7 +5643,9 @@ def pf_deep_pages():
             if tuple(s.all_texts) == last:
                 break
             last = tuple(s.all_texts)
-            C.adb('shell', 'input', 'swipe', '540', '1800', '540', '500', '300')
+            # Swipe at the left edge, outside the cards: run 10 swiped on the map card at the page's end, the map took
+            # the drag, the screen did not move and the loop stopped one screen above the note (proof-S12).
+            C.adb('shell', 'input', 'swipe', '20', '1800', '20', '500', '300')
         PF.setdefault('stop_texts', []).extend(seen)
         bad = sorted({t[:60] for t in seen if '[B]' in t or 'MOVABLE' in t or 'OVERCAST-PROOF' in t or re.search(r'min from (the )?inn', t)})
         # Round 8: read the NOTE itself, not any long text (run 9 read the camera caption "Camera Teton Range from Kelly ...").
@@ -5788,7 +5847,10 @@ def pf_final():
     # Feeds names wrap. uiautomator gives a node's whole text even when the screen cuts it, so the cut itself is read in the
     # screenshots; here: every subject line is whole and none is the old "the <place> view" form.
     comp = r'(N|NNE|NE|ENE|E|ESE|SE|SSE|S|SSW|SW|WSW|W|WNW|NW|NNW)'
-    facing = sorted({t for t in tx + PF.get('sun_tx', []) if re.search(rf' {comp} · ', t) and not re.search(r'^(Looking|You)', t)})
+    # (the folded settings row's label "Stop settings: S · Front, Side · ★ cabin ..." is a tier, not a compass point:
+    # run 10 counted three of them as cut subject lines)
+    facing = sorted({t for t in tx + PF.get('sun_tx', []) if re.search(rf' {comp} · ', t)
+                     and not re.search(r'^(Looking|You|Stop settings)', t) and '★' not in t})
     bad8 = [t for t in facing if not re.search(r'· [\d.]+ km away$', t) or re.search(r'\bthe [A-Z][^:]{2,40} view\b', t)]
     pf_check('NEWER8', not bad8 if facing else None, f"subject lines {facing[:4]}; cut / old {bad8[:3]} (the visual cut: screenshots proof-stop-*, proof-feeds-*)")
     # NEWER-9 / X4 (round 8): the old Planner's "best at" for a long stay = the stop page's "best around" (one rule, in
