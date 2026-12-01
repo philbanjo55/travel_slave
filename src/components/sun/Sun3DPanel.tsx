@@ -11,7 +11,7 @@ import { fmtMinute, sunPosition } from '../../utils/sunEngine';
 import { framingsOf, saveShot, takeRefusal, useShotSaves, waitingFor } from '../../services/shotSaves';
 import type { Framing, Pair, SkyPos } from '../../utils/sunEngine';
 import { lensColor } from './lensColors';
-import { capFirst, compassPoint, subjectName } from './sunStyle';
+import { capFirst, compassPoint, shotName, subjectName } from './sunStyle';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { PhotoXf, RefPhoto, RefPhotoCard, RefPhotoGhost, SeeThroughBar, XF0 } from './RefPhotoOverlay';
 import { Overhead3D, useOverhead3D } from './overhead3d';
@@ -110,6 +110,8 @@ type Props = {
   // Find my spot (17 Nov 2026): the camera height the photo was found at (metres above the ground), used as the starting
   // camera height instead of eye height. Clamped to the height control's range.
   eyeHeight?: number;
+  // The stop's place name: a shot whose subject is only "main" (or its own name) is named after it (S13, round 5).
+  placeName?: string | null;
 };
 
 // The package's prop types don't resolve against this React Native version's types; the props used below are its documented ones.
@@ -246,7 +248,7 @@ function Below({ full, max, hide, children }: { full?: boolean; max: number; hid
   return <ScrollView style={{ maxHeight: max, flexGrow: 0 }} showsVerticalScrollIndicator={false} nestedScrollEnabled>{children}</ScrollView>;
 }
 
-export default function Sun3DPanel({ pair, tripId, stopId, sun, day0, height = 208, full, onJump, onFull, hdOn, onHd, photos, preview, addShot, overhead, others, onPickOther, eyeHeight }: Props) {
+export default function Sun3DPanel({ pair, tripId, stopId, sun, day0, height = 208, full, onJump, onFull, hdOn, onHd, photos, preview, addShot, overhead, others, onPickOther, eyeHeight, placeName }: Props) {
   const web = useRef<any>(null);
   const [phase, setPhase] = useState<Phase>('finding');
   const [region, setRegion] = useState<TerrainRegion | null>(null);
@@ -500,7 +502,7 @@ export default function Sun3DPanel({ pair, tripId, stopId, sun, day0, height = 2
   const [othersOn, setOthersOnState] = useState(lastOthersOn);
   const setOthersOn = useCallback((v: boolean) => { lastOthersOn = v; setOthersOnState(v); }, []);
   const otherList = useMemo(() => (overhead ? [] : (others ?? []).filter(p => p.vantage_id !== pair.vantage_id && (Math.abs(p.v.lat - pair.v.lat) > 1e-6 || Math.abs(p.v.lng - pair.v.lng) > 1e-6))
-    .map(p => ({ id: p.vantage_id, code: p.code ?? null, name: p.shot_name ?? null, lat: p.v.lat, lng: p.v.lng }))), [overhead, others, pair.vantage_id, pair.v.lat, pair.v.lng]);
+    .map(p => ({ id: p.vantage_id, code: null, name: shotName(p), lat: p.v.lat, lng: p.v.lng }))), [overhead, others, pair.vantage_id, pair.v.lat, pair.v.lng]);
   const otherKey = JSON.stringify(otherList);
   useEffect(() => {
     if (!ready || hd) return;
@@ -1080,7 +1082,7 @@ export default function Sun3DPanel({ pair, tripId, stopId, sun, day0, height = 2
   const left = hd ? hdLeftThisMonth() : null;
   const leftToday = hd ? hdLeftToday() : null;
   // the subject in words ("the Grand", "Mount Moran"), never a shot name like "main" (walk-through S13)
-  const subject = subjectName(pair);
+  const subject = subjectName(pair, placeName);
   const chips: { label: string; minute: number | null }[] = moments ? [
     { label: `First sun on ${subject}`, minute: moments.firstSubject },
     { label: 'Sun reaches you', minute: moments.firstHere },
