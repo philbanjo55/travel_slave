@@ -4608,21 +4608,48 @@ def pf_days():
     PF['t13'] = t13
     # ---- T15 drive vs gap
     bad, ev, bad6, ev6 = [], [], [], []
+    # Round 9: a drive line measures only between rows on the same shown list. A faded row (", not in T's plan") has no
+    # drive line, and the line under a faded row measures from the shown row before it (Wed 2 Dec, run 10: "22 min drive,
+    # but the stops overlap by 3h 40m" from T's Moulton barns to the faded Cunningham Cabin).
+    faded = lambda x: x['flag'] == ", not in T's plan"
+    def drive_from(r, b):
+        i = next((k for k, x in enumerate(r['rows']) if x['desc'] == b['desc']), None)
+        if i is None:
+            return None
+        return next((x for x in reversed(r['rows'][:i]) if not faded(x)), None)
+    def said_overlap(t):
+        m = re.search(r'overlap by (?:(\d+)h ?(\d+)?m?|(\d+) min)', t)
+        return None if not m else (int(m.group(3)) if m.group(3) else int(m.group(1)) * 60 + int(m.group(2) or 0))
+    bad_f, ev_f = [], []
     for date, r in days.items():
         for a, b, t, mins in r['drives']:
+            if faded(b):
+                bad_f.append(f"{date}: {t!r} drawn above the faded {b['desc']}")
+                continue
+            src = drive_from(r, b) or a
+            if faded(a):
+                ov_faded, ov = said_overlap(t), pf_row_end(src) - pf_min(b['time'])
+                if ov_faded is not None and pf_row_end(a) - pf_min(b['time']) == ov_faded and ov != ov_faded:
+                    bad_f.append(f"{date}: {t!r} measures from the faded {a['desc']}, not {src['desc']}")
+                else:
+                    ev_f.append(f"{date}: {b['name'][:20]} from {src['name'][:20]} past the faded {a['name'][:20]}")
+            a = src
             gap = pf_min(b['time']) - pf_row_end(a)
             if gap < 0:
                 # rows that overlap say so (round 8, NEWER-6: Sunday read "32 min drive, 0 min between stops" for rows
                 # overlapping by almost six hours)
                 if 'overlap' not in t:
                     bad6.append(f"{date}: {t!r} between {a['desc']} (to {pf_row_end(a)}) and {b['desc']}: overlap not said")
+                elif said_overlap(t) is not None and abs(said_overlap(t) + gap) > 1:
+                    bad6.append(f"{date}: {t!r} but {a['desc']} (to {pf_row_end(a)}) and {b['desc']} overlap by {-gap} min")
                 else:
                     ev6.append(f'{date}: {t}')
             elif mins > gap + 2 and 'between stops' not in t:
                 bad.append(f"{date}: {t} between {a['desc']} (to {pf_row_end(a)}) and {b['desc']}")
             elif 'between stops' in t:
                 ev.append(f'{date}: {t}')
-    pf_check('T15', not bad, '; '.join(bad) or f"{sum(len(r['drives']) for r in days.values())} drive lines fit their gaps" + (f'; flagged: {ev[:3]}' if ev else ''))
+    pf_check('T15', not bad and not bad_f, '; '.join(bad + bad_f)[:600] or f"{sum(len(r['drives']) for r in days.values())} drive lines fit their gaps"
+             + (f'; flagged: {ev[:3]}' if ev else '') + (f'; past faded rows: {ev_f[:3]}' if ev_f else '; no drive line next to a faded row'))
     # NEWER-6 (round 8): every day still ahead with two photo stops shows its drive lines (run 9 had them only on Fri and
     # Sun: the emulator's guard blocked RPC t_day_drives), and no '0 min between stops' between overlapping rows
     for date, r in sorted(days.items()):
