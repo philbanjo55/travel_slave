@@ -23,6 +23,9 @@ import { covers, useNotes } from '../../services/tNotes';
 import { placements, samePlace } from '../../services/plannerWeekPure';
 import { errText } from '../../utils/errText';
 export { dayScore, moveReasons } from '../../services/plannerDay';
+import { stopHint, StopHint } from '../../services/stopHint';
+export { stopHint };
+export type { StopHint };
 export type { DayScore } from '../../services/plannerDay';
 
 // TEST app only: the planner's read of the trip day shown on the trip page.
@@ -360,54 +363,7 @@ export function DayScoreCard({ tripId, date, planner, score, onShowChanges, past
   );
 }
 
-// A stop's T chance at its time on the shown day, its light, and one hint: a better time that
-// day, else a better trip day (both from T's own plans).
-export type StopHint = { p: number; light: string | null; chip: string | null; changed?: boolean; done?: boolean; count: string; peaks?: number | null;
-  // The whole stay is in the dark: the card says so instead of a verdict (plannerWords oneChance).
-  dark?: 'before sunrise' | 'after sunset' | null };
-// A visit of the same place counts too (27 Nov 2026, Phil: only Snake River had a chip after Accept): the trip holds one
-// entry per visit of a place, and an Accept can put a different entry of the place on the day than the one T's plan
-// named, so a miss by entry falls back to the plan's visit with the same name.
-const placeName = (n: unknown) => String(n ?? '').trim().toLowerCase();
-// timeLabel = the time the row shows. A visit of the place at another time of day must not speak for this row (Phil,
-// 28 Nov 2026: Snake River Overlook at 3:45 PM read "Done · this time has passed" at 1:25 PM in Jackson: the row had
-// taken the sunrise visit, which was over when T planned): the plan's visit of the place nearest the row's time wins,
-// and "done" is only said when that visit is the row's own time.
-// p is the visit's p_good = the one CHANCE number (oneChance). A row of Phil's that T did not score (1 Dec 2026: Jenny
-// Lake on Tue, 10:45 AM-5:15 PM, "your day" held another entry of the once-only place than T's plan, so T gave it no
-// number) takes the number of T's own visit of the place at the same time.
-export function stopHint(stopId: string, planner: DayPlanner | null, name?: string | null, timeLabel?: string | null): StopHint | null {
-  const tz: string | undefined = planner?.run?.params?.tz;
-  const at = labelMinutes(timeLabel);
-  const gap = (x: PlanVisit) => { const m = x.start ? tzMinutes(x.start, tz) : null; return at == null || m == null ? null : Math.abs(m - at); };
-  const mineOf = (x: PlanVisit) => x.stop_id === stopId || (!!name && placeName(x.name) === placeName(name));
-  let key = stopId;
-  let v = planner?.byStop.get(stopId);
-  if (!v && planner && name) {
-    for (const [k, x] of planner.byStop) if (placeName(x.name) === placeName(name)) { v = x; key = k; break; }
-  }
-  let offTime = false;
-  if (planner && at != null && (!v || v.p_good == null || (gap(v) ?? 0) > 20)) {
-    const all = [...(planner.mine?.visits ?? []), ...(planner.best?.visits ?? [])].filter(x => mineOf(x) && x.p_good != null && gap(x) != null);
-    const near = all.sort((x, y) => gap(x)! - gap(y)!)[0];
-    if (near && gap(near)! <= 20) { v = near; if (planner.byStop.has(near.stop_id)) key = near.stop_id; }
-    else if (v && v.p_good != null) offTime = true;
-  }
-  stopId = key;
-  if (!v || v.p_good == null) return null;
-  const light = v.light ? LIGHT_WORDS[v.light] ?? v.light : null;
-  const count = countText(v, planner?.run).replace(/ forecasts$/, '');
-  // Over by the time of the newest re-plan: done, no chance or hint (worksheet B2).
-  if (v.done && !offTime) return { p: v.p_good, light: null, chip: null, done: true, count: '' };
-  const peaks = typeof v.peaks === 'number' && Number.isFinite(v.peaks) ? v.peaks : null;
-  const dark = v.dark ?? null;
-  if (planner?.changed.has(stopId)) return { p: v.p_good, light, chip: null, changed: true, count, peaks, dark };
-  const better = planner?.betterDay.get(stopId);
-  const tryAt = v.best && v.best.p_good != null && verdictOf(v.best.p_good) !== verdictOf(v.p_good) && v.best.p_good > v.p_good ? v.best : null;
-  const chip = dark ? null : tryAt ? `Try ${clock12(tryAt.start, tz)} · ${VERDICT_TEXT[verdictOf(tryAt.p_good)]}`
-    : better ? `Better ${better.day ?? (better.dayNumber != null ? `Day ${better.dayNumber}` : '')} · ${VERDICT_TEXT[verdictOf(better.p_good)]}` : null;
-  return { p: v.p_good, light, chip, count, peaks, dark };
-}
+// stopHint / StopHint live in services/stopHint (pure, so a node test can run them, 1 Dec 2026).
 
 // The verdict, its count and the hint chip (day timeline, stop screen).
 export function ChanceLine({ hint, label, onChip }: { hint: StopHint; label?: boolean; onChip?: () => void }) {

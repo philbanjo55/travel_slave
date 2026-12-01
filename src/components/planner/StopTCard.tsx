@@ -96,7 +96,13 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
   const tMin = bestV?.start ? tzMinutes(bestV.start, tz) : null;
   const tDiffers = tMin != null && (youMin == null || Math.abs(tMin - youMin) >= 10);
   const other = !bestV && tripDate ? placements(week, stopId).filter(x => x.date !== tripDate && x.date >= today).sort((a, b) => a.date.localeCompare(b.date))[0] ?? null : null;
-  const bestVd = bestV?.p_good != null ? verdictOf(bestV.p_good) : null;
+  // T's own visit at T's time: the same stopHint the trip page's T row reads at that time, so "T goes 4:30 PM · 47%" is the
+  // card's own number (emulator run 3, 1 Dec 2026: Cunningham Wed, your 8:40 AM 27% here, T's 4:30 PM row 47%, and the
+  // page showed T's time with a word but not the number).
+  const tHint = bestV?.start ? stopHint(stopId, planner, name, clock12(bestV.start, tz)) : null;
+  const tP: number | null = tHint && !tHint.done ? tHint.p : bestV?.p_good ?? null;
+  const bestVd = tP != null ? verdictOf(tP) : null;
+  const tPct = tP != null && !typicalDay ? `${Math.round(tP * 100)}%` : null;
   // S6: when T goes at a time outside the day's best window, a few words why, only from what the plan shows.
   const tWhy = (() => {
     if (!tDiffers || tMin == null || winFrom == null || winTo == null || (tMin >= winFrom - 10 && tMin <= winTo + 10)) return null;
@@ -106,7 +112,7 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
     return taken?.name ? `its best hour goes to ${taken.name}` : "fits T's route that day";
   })();
   const tLine: React.ReactNode = !week || !tripDate || over ? null
-    : bestV?.start ? (tDiffers ? <>T goes <Text style={st.yoursB}>{clock12(bestV.start, tz)}</Text>{bestVd && !cloudOk ? <Text style={{ color: VCOLOR[bestVd], fontWeight: '700' }}> · {VERDICT_TEXT[bestVd]}</Text> : null}{tWhy ? ` · ${tWhy}` : ''}</> : null)
+    : bestV?.start ? (tDiffers ? <>T goes <Text style={st.yoursB}>{clock12(bestV.start, tz)}</Text>{tPct ? ` · ${tPct}` : ''}{bestVd && !cloudOk && !typicalDay ? <Text style={{ color: VCOLOR[bestVd], fontWeight: '700' }}> · {VERDICT_TEXT[bestVd]}</Text> : null}{tWhy ? ` · ${tWhy}` : ''}</> : null)
     : other ? <>T does it <Text style={st.yoursB}>{shortDay(other.date)}{other.visit.start ? ` ${clock12(other.visit.start, other.run?.params?.tz ?? tz)}` : ''}</Text> instead</>
     : planner?.nailed?.has(stopId) ? <>Nailed: T leaves it out</>
     : planner?.best ? <>Not in T's plan this day</> : null;
