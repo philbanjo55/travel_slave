@@ -13,6 +13,7 @@
 // same numbers out from p_good.
 import { colors } from '../theme';
 import type { Plan, PlanRun } from './planner';
+import { sunPosition, SUN_UP_GEO } from '../utils/sunEngine';
 
 export type Verdict = 'good' | 'even' | 'long' | 'skip';
 export const VERDICT_TEXT: Record<Verdict, string> = { good: 'Good bet', even: 'Toss-up', long: 'Long shot', skip: 'Skip' };
@@ -42,13 +43,111 @@ export const isLightOnly = (run: PlanRun | null | undefined) => !!run?.stats?.da
 
 type V = { p_good?: number | null; n_fc?: number | null; n_good?: number | null; why?: string | null };
 
-// T's newer plans carry `chance` (calibrated odds of a good shot) beside the raw p_good. The app
-// shows one chance per stop, so when a visit has `chance` it becomes the visit's p_good everywhere.
-export function withChance<P extends { visits?: any[] }>(plans: P[]): P[] {
-  for (const p of plans) for (const v of p.visits ?? []) {
-    if (typeof v.chance === 'number' && Number.isFinite(v.chance)) { v.p_raw = v.p_good; v.p_good = v.chance; }
+// ---- ONE chance per stop (Phil, 30 Nov 2026; app walk-through fix, 1 Dec 2026) ------------------------------------
+// Every screen shows one number called CHANCE: the chance the peaks are out at the visit's time, from T's own weather
+// sources. The plan loaders (useDayPlanner, the week, fetchPlans) run oneChance on every plan they read, so every
+// reader of visit.p_good (stop cards, the day number, the week tiles, verdict words, best-day hints, the stop page,
+// the old Planner screens) gets that same number:
+//   1. T's `peaks` on the visit (peaks out at its best moment);
+//   2. else the day's sky (RPC t_day_sky: per 15 min the share of T's sources that say the peaks are out), best slot
+//      over the stay: fine-under-cloud stops (T publishes no peaks for them) and Phil's own rows T did not score;
+//   3. else T's calibrated good-shot chance (`chance`), else T's raw share (old plans, typical-light days).
+// A visit wholly in the dark (the sun below the horizon for its whole stay at the stop: blue hour before sunrise, after
+// sunset) is no good shot whatever the peaks do: its number is the lower of the peaks number and T's own good-shot
+// chance (calibrated, else raw, else 0), and `dark` says "before sunrise" / "after sunset" for the card.
+// The earlier values stay on the visit: p_raw (T's raw share of forecasts with a good shot), p_calib (T's calibrated
+// good-shot chance), n_good_shot (T's count of forecasts with a good shot). p_src says where the number came from.
+// Idempotent: running it again (e.g. on a plan saved on the phone) gives the same numbers.
+export type ChanceSky = { slots: { t: string; out: number; n?: number; of?: number }[] } | null | undefined;
+export type ChancePlace = { lat?: number | null; lng?: number | null; duration_minutes?: number | null } | null | undefined;
+export type ChanceCtx = { sky?: ChanceSky; place?: (stopId: string) => ChancePlace };
+const fin = (x: unknown): number | null => (typeof x === 'number' && Number.isFinite(x) ? x : null);
+const MIN = 60_000;
+
+// The peaks-out chance (0-1) over a stay from the day's sky: its best 15-min slot from 8 min before the start to the
+// end; a stay between two slots takes the nearest one within 31 min. null = the sky does not cover it.
+export function skyOver(sky: ChanceSky, startMs: number, endMs: number): number | null {
+  if (!sky?.slots?.length || !Number.isFinite(startMs)) return null;
+  const b = Number.isFinite(endMs) ? Math.max(endMs, startMs) : startMs;
+  let best: number | null = null, near: number | null = null, gap = 31 * MIN;
+  for (const sl of sky.slots) {
+    const t = Date.parse(sl.t);
+    if (!Number.isFinite(t)) continue;
+    if (t >= startMs - 8 * MIN && t <= b && (best == null || sl.out > best)) best = sl.out;
+    if (Math.abs(t - startMs) < gap) { gap = Math.abs(t - startMs); near = sl.out; }
   }
-  return plans;
+  const o = best ?? near;
+  return o == null ? null : Math.max(0, Math.min(1, o / 100));
+}
+
+// When a visit ends: its own end, else its start plus the stop's length.
+export function visitEndMs(v: { start?: string | null; end?: string | null }, place?: ChancePlace): number {
+  const a = Date.parse(v.start ?? '');
+  const e = Date.parse(v.end ?? '');
+  if (Number.isFinite(e)) return e;
+  return a + Math.max(0, Number(place?.duration_minutes ?? 0)) * MIN;
+}
+
+// "before sunrise" / "after sunset" when the sun is below the horizon at the stop for the whole stay, else null.
+export function darkOf(v: { start?: string | null; end?: string | null }, place?: ChancePlace): 'before sunrise' | 'after sunset' | null {
+  const lat = Number(place?.lat), lng = Number(place?.lng);
+  const a = Date.parse(v.start ?? '');
+  if (place?.lat == null || place?.lng == null || !Number.isFinite(lat) || !Number.isFinite(lng) || !Number.isFinite(a)) return null;
+  const b = Math.max(a, visitEndMs(v, place));
+  for (let t = a; ; t = Math.min(b, t + 15 * MIN)) {
+    if (sunPosition(t, lat, lng).geo >= SUN_UP_GEO) return null;
+    if (t >= b) break;
+  }
+  // Morning or evening: the sun is in the east before sunrise, in the west after sunset.
+  return sunPosition(a, lat, lng).az < 180 ? 'before sunrise' : 'after sunset';
+}
+
+export function oneChance<P extends { visits?: any[] }>(plans: (P | null | undefined)[], ctx: ChanceCtx = {}): P[] {
+  for (const p of plans) for (const v of p?.visits ?? []) {
+    if (!v || v.booked) continue;
+    if (!('p_raw' in v)) v.p_raw = fin(v.p_good);
+    if (!('n_good_shot' in v) && 'n_good' in v) { v.n_good_shot = v.n_good; delete v.n_good; }
+    const calib = fin(v.chance);
+    if (calib != null) v.p_calib = calib;
+    const raw = fin(v.p_raw);
+    const peaks = fin(v.peaks);
+    // Only visits T scores (or Phil's rated rows): never a hotel, gear shop or booking.
+    if (raw == null && calib == null && peaks == null && v.rated !== true) continue;
+    const place = ctx.place?.(v.stop_id);
+    const a = Date.parse(v.start ?? '');
+    let p = peaks, src = 'peaks';
+    if (p == null) { p = skyOver(ctx.sky, a, visitEndMs(v, place)); src = 'sky'; }
+    if (p == null) { p = calib ?? raw; src = calib != null ? 'calib' : 'raw'; }
+    const dark = p == null ? null : darkOf(v, place);
+    if (dark) { v.dark = dark; p = Math.min(p!, calib ?? raw ?? 0); } else delete v.dark;
+    if (p == null) { v.p_good = null; delete v.p_src; continue; }
+    v.p_good = p; v.p_src = src;
+    // T's best time that day (old plans: the "Try 10:00" chip) in the same number, else no such hint.
+    if (v.best && v.best.start) {
+      const bs = Date.parse(v.best.start);
+      const sb = skyOver(ctx.sky, bs, bs + Math.max(0, visitEndMs(v, place) - a));
+      if (sb != null) v.best = { ...v.best, p_good: sb };
+      else if (src !== 'calib' && src !== 'raw') v.best = null;
+    }
+  }
+  return plans.filter((p): p is P => !!p);
+}
+// Each stop's position and length from the trip's days (the dark check and stays without an end need them).
+export function placesOf(days: any[] | null | undefined): (stopId: string) => ChancePlace {
+  const m = new Map<string, ChancePlace>();
+  for (const d of days ?? []) for (const st of d?.stops ?? []) if (st?.id) m.set(st.id, st);
+  return id => m.get(id) ?? null;
+}
+// Does a plan need the day's sky? Only when a rated visit has no peaks number of its own (fine-under-cloud stops,
+// Phil's rows T did not score) and the day has a forecast.
+export function needsSky(plans: ({ visits?: any[] } | null | undefined)[], run: PlanRun | null | undefined): boolean {
+  if (!run || isLightOnly(run)) return false;
+  return plans.some(p => (p?.visits ?? []).some(v => v && !v.booked && fin(v.peaks) == null
+    && (v.rated === true || fin(v.p_raw) != null || fin(v.p_good) != null || fin(v.chance) != null)));
+}
+// Kept for the old callers: the same rule with no sky and no stop positions (peaks, else T's chance).
+export function withChance<P extends { visits?: any[] }>(plans: P[]): P[] {
+  return oneChance(plans);
 }
 const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 
@@ -116,9 +215,13 @@ export function dayTen(plan: Plan | undefined | null, tierOf: (id: string) => st
   for (const p of best.values()) t += p;
   return (10 * t) / best.size;
 }
-export const tenText = (x: number | null | undefined) => (x == null ? '–' : String(Math.round(x)));
-// The same four words as a stop's chance, on the number as shown: 7 and up Good bet, 4-6 Toss-up, 1-3 Long shot, 0 Skip.
-export const tenVerdict = (x: number | null | undefined): Verdict | null => (x == null ? null : verdictOf(Math.round(x) / 10));
+// The day's word is the stops' word on the day's exact average (the same thresholds as a stop's chance), and the number
+// shown stays inside that word's band (App walk-through, 1 Dec 2026: "4/10 Toss-up day" sat over stops reading 33%,
+// 34%, 34% Long shot, because 3.5 rounded up into Toss-up): Good bet 7-10, Toss-up 4-6, Long shot 1-3, Skip 0.
+const TEN_MAX: Record<Verdict, number> = { good: 10, even: 6, long: 3, skip: 0 };
+export const tenShown = (x: number) => Math.min(Math.round(x), TEN_MAX[verdictOf(x / 10)]);
+export const tenText = (x: number | null | undefined) => (x == null ? '–' : String(tenShown(x)));
+export const tenVerdict = (x: number | null | undefined): Verdict | null => (x == null ? null : verdictOf(x / 10));
 
 // Which plan this is and when it was made: "Evening plan · 9:30 PM", "Morning re-plan · 6:40 AM".
 // The planner version that made the plan (Phil, 8 Nov 2026): "T (BA)" once solver-replay v91 stamps it.
@@ -134,9 +237,15 @@ export function planKindText(run: PlanRun | null | undefined): string {
   return base === 'T plan' ? planVersionText(run) : `${planVersionText(run)}: ${base.charAt(0).toLowerCase()}${base.slice(1)}`;
 }
 
+// The same in plain words, without the version code (App walk-through T16: "T (BL)" means nothing to a reader).
+export function planKindPlain(run: PlanRun | null | undefined): string {
+  const b = planKindBase(run);
+  return b === 'T plan' ? "T's plan" : `T's ${b.charAt(0).toLowerCase()}${b.slice(1)}`;
+}
+
 function planKindBase(run: PlanRun | null | undefined): string {
   const step = run?.stats?.step;
-  if (isLightOnly(run)) return 'Week draft · no forecast yet';
+  if (isLightOnly(run)) return 'Week plan · no forecast yet';
   if (step === 'morning') return 'Morning re-plan';
   if (step === 'early') return 'Morning re-plan (cameras)';
   if (step === 'now') return 'Re-plan now';

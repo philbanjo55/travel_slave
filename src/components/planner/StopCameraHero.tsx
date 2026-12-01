@@ -5,7 +5,8 @@ import { CameraFrame, ago, clockAt, fetchFrames } from '../../services/planner';
 import { cachedNear, storeFrames } from '../../services/cameraCache';
 import { WeatherRow, conditionsText, tempText, windText, visibilityText, kmhToMph, forecastTag } from '../../services/weather';
 import { format } from 'date-fns';
-import { FrameModal, useLive, useNow, liveAge } from './CameraView';
+import { FrameModal, useLive, useNow, showFor } from './CameraView';
+import { minSince, oldText } from '../../services/cameraAge';
 
 // The nearest cameras with a stored daylight frame: null while loading,
 // [] when none is within 50 km (or the stop has no location). The nearest
@@ -45,6 +46,10 @@ export default function StopCameraHero({ cams, weather, timeLabel, onClosed, day
   const cur = cams?.[page];
   const live = useLive(cur?.camera, !!cur && !open, 60_000);
   const now = useNow();
+  // Walk-through S11 (1 Dec 2026): "live" only for a picture whose own time is recent; a still with no time
+  // says so, and at night there the last saved daylight picture shows with its own age.
+  const show = cur ? showFor(cur, live, now) : null;
+  const savedChip = (c: CameraFrame) => { const m = minSince(c.frame!.taken_at ?? c.frame!.captured_at, now); return `saved · ${m != null ? oldText(m) : 'time unknown'}`; };
   if (cams == null) {
     return <View style={[styles.box, styles.loading]}><ActivityIndicator color={colors.textTertiary} /></View>;
   }
@@ -64,14 +69,13 @@ export default function StopCameraHero({ cams, weather, timeLabel, onClosed, day
         {cams.map(c => (
           <TouchableOpacity key={c.camera.code} activeOpacity={0.9} onPress={() => setOpen(c)}
             accessibilityLabel={`Camera ${c.camera.name}. Tap for the full picture and Live.`}>
-            <Image source={{ uri: c === cur && live && !live.failed ? live.uri : c.frame!.url! }} style={styles.image} resizeMode="cover" />
+            <Image source={{ uri: c === cur && live && !live.failed && show && !show.useSaved ? live.uri : c.frame!.url! }} style={styles.image} resizeMode="cover" />
             <View style={styles.topRow}>
               <Text style={styles.chip} numberOfLines={1}>
                 {c.camera.code} · {c.camera.name}{c.camera.distance_km != null ? ` · ${c.camera.distance_km} km` : ''}
               </Text>
-              <Text style={[styles.chip, styles.chipTime, c === cur && live && !live.failed && styles.chipLive]}>
-                {c === cur && live && !live.failed ? `● live · ${liveAge(live, c.camera.tz, now).short}`
-                  : `saved · ${ago(c.frame!.taken_at ?? c.frame!.captured_at)}`}
+              <Text style={[styles.chip, styles.chipTime, c === cur && show?.live && styles.chipLive]}>
+                {c === cur && show ? show.chip : savedChip(c)}
               </Text>
             </View>
           </TouchableOpacity>
@@ -90,7 +94,7 @@ export default function StopCameraHero({ cams, weather, timeLabel, onClosed, day
           <View style={{ flex: 1 }}>
             {w ? <Text style={styles.line} numberOfLines={1}>{conditionsText(w.weather_code)}{w.wind_speed_kmh != null ? ` · wind ${windText(w.wind_speed_kmh).replace(' mph', '')}` : ''}{forecastTag(w, dayDate) ? ` · ${forecastTag(w, dayDate)}` : ''}</Text> : null}
             <Text style={styles.forecastLabel} numberOfLines={1}>
-              {cams.length} camera{cams.length === 1 ? '' : 's'}{cur ? ` · ${cur === cams[page] && live && !live.failed ? liveAge(live, cur.camera.tz, now).short : ago(cur.frame!.taken_at ?? cur.frame!.captured_at)}` : ''} ›
+              {cams.length} camera{cams.length === 1 ? '' : 's'}{show ? ` · ${show.short}` : ''} ›
             </Text>
           </View>
         </TouchableOpacity>

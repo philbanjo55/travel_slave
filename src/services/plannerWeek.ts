@@ -5,9 +5,9 @@ import { useEffect, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 import { useIsFocused } from '@react-navigation/native';
 import { supabase } from './supabase';
-import { Plan, PlanRun, fetchDayRuns, latestByDay } from './planner';
+import { Plan, PlanRun, fetchDayRuns, fetchDaySky, latestByDay } from './planner';
 import { TDay, TWeek } from './plannerWeekPure';
-import { withChance } from './plannerWords';
+import { needsSky, oneChance, placesOf, withChance } from './plannerWords';
 export * from './plannerWeekPure';
 
 export async function fetchTWeek(tripId: string, days: any[]): Promise<TWeek> {
@@ -26,11 +26,16 @@ export async function fetchTWeek(tripId: string, days: any[]): Promise<TWeek> {
     if (error) throw error;
     plans.push(...withChance((data ?? []) as any[]));
   }
-  const out: TDay[] = runs.map(run => {
+  // One CHANCE number (plannerWords oneChance): peaks out, else the day's sky (asked only for days that need it).
+  const place = placesOf(days);
+  const out: TDay[] = await Promise.all(runs.map(async run => {
     const date = run.stats?.days?.[0]?.trip_date ?? run.plan_date;
     const ps = plans.filter(p => p.run_id === run.id);
+    const sky = needsSky(ps, run) ? await fetchDaySky(tripId, date).catch(() => null) : null;
+    oneChance(ps, { sky, place });
     return { date, dayNumber: dayNo.get(date) ?? null, run, mine: ps.find(p => p.rank === 0), best: ps.find(p => p.rank === 1) };
-  }).sort((a, b) => a.date.localeCompare(b.date));
+  }));
+  out.sort((a, b) => a.date.localeCompare(b.date));
   return { days: out, byDate: new Map(out.map(d => [d.date, d])), at: Date.now() };
 }
 

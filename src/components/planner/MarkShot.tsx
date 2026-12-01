@@ -12,7 +12,8 @@ import { replanFromNow } from '../../services/replanFromNow';
 // Re-plan now and Undo. Same three words as the stop page's
 // settings: Nailed it (done for the trip), Got it, go back for better (only a clearly better day), Missed it (still wanted).
 
-export type MarkTarget = { stopId: string; name: string; status: ShotStatus; x: number; y: number };
+// notYet: the stop's time has not come ("tomorrow at 7:15 AM"): the bubble says so and offers no marks (T12, 1 Dec 2026).
+export type MarkTarget = { stopId: string; name: string; status: ShotStatus; x: number; y: number; notYet?: string | null };
 type Done = { stopId: string; name: string; status: ShotStatus; prev: ShotStatus; error?: string; at: number };
 
 const CHOICES: { s: ShotStatus; icon: string; text: string; long: string }[] = [
@@ -20,7 +21,7 @@ const CHOICES: { s: ShotStatus; icon: string; text: string; long: string }[] = [
   { s: 'got', icon: '🔁', text: 'Go back', long: 'Got it, go back for better' },
   { s: null, icon: '✕', text: 'Missed', long: 'Missed it' },
 ];
-const BUBBLE_W = 252, BUBBLE_H = 78;
+const BUBBLE_W = 268, BUBBLE_H = 104;
 const said = (s: ShotStatus) => (s === 'nailed' ? 'Nailed it.' : s === 'got' ? 'Go back for better.' : 'Missed it.');
 const meant = (s: ShotStatus) => (s === 'nailed' ? 'T takes it off the rest of the trip.'
   : s === 'got' ? 'T only goes back on a clearly better day.' : 'T still wants it.');
@@ -64,18 +65,29 @@ export function MarkShotLayer({ tripId, tripTitle, target, onClose }: {
           // Above the finger, kept on screen; below it when the finger is near the top.
           const left = Math.min(Math.max(12, target.x - BUBBLE_W / 2), win.width - BUBBLE_W - 12);
           const top = target.y - BUBBLE_H - 24 > insets.top + 8 ? target.y - BUBBLE_H - 24 : target.y + 24;
+          // The bubble names the stop (T12): "How did Cunningham Cabin go?". A stop not marked yet has nothing lit
+          // (Missed was lit before: no mark and Missed it are both stored as none).
+          if (target.notYet) return (
+            <View style={[st.bubble, st.bubbleNote, { left, top }]} accessibilityLabel={`${target.name} has not happened yet`}>
+              <Text style={st.name} numberOfLines={1}>{target.name}</Text>
+              <Text style={st.note}>Not happened yet: {target.notYet}. Hold it again after.</Text>
+            </View>
+          );
           return (
             <View style={[st.bubble, { left, top }]} accessibilityLabel={`How did ${target.name} go?`}>
-              {CHOICES.map(c => {
-                const on = (target.status ?? null) === c.s;
-                return (
-                  <TouchableOpacity key={c.text} style={[st.opt, on && st.optOn]} onPress={() => choose(c.s)}
-                    accessibilityRole="button" accessibilityLabel={`${c.long}${on ? ', now' : ''}`} activeOpacity={0.7}>
-                    <Text style={st.optIcon}>{c.icon}</Text>
-                    <Text style={[st.optText, on && { color: colors.signalOk }]}>{c.text}</Text>
-                  </TouchableOpacity>
-                );
-              })}
+              <Text style={st.name} numberOfLines={1}>How did {target.name} go?</Text>
+              <View style={st.opts}>
+                {CHOICES.map(c => {
+                  const on = target.status != null && target.status === c.s;
+                  return (
+                    <TouchableOpacity key={c.text} style={[st.opt, on && st.optOn]} onPress={() => choose(c.s)}
+                      accessibilityRole="button" accessibilityLabel={`${c.long}${on ? ', now' : ''}`} activeOpacity={0.7}>
+                      <Text style={st.optIcon}>{c.icon}</Text>
+                      <Text style={[st.optText, on && { color: colors.signalOk }]}>{c.text}</Text>
+                    </TouchableOpacity>
+                  );
+                })}
+              </View>
             </View>
           );
         })() : null}
@@ -116,9 +128,13 @@ export function MarkPill({ status }: { status: ShotStatus }) {
 
 const st = StyleSheet.create({
   shade: { flex: 1, backgroundColor: 'rgba(0,0,0,0.45)' },
-  bubble: { position: 'absolute', width: BUBBLE_W, height: BUBBLE_H, flexDirection: 'row', backgroundColor: '#1e1e1e', borderRadius: 39,
-            borderWidth: 1, borderColor: '#333', paddingHorizontal: 8, alignItems: 'center', justifyContent: 'space-around',
+  bubble: { position: 'absolute', width: BUBBLE_W, backgroundColor: '#1e1e1e', borderRadius: 24,
+            borderWidth: 1, borderColor: '#333', paddingHorizontal: 10, paddingTop: 8, paddingBottom: 4, alignItems: 'center',
             shadowColor: '#000', shadowOpacity: 0.6, shadowRadius: 12, elevation: 12 },
+  bubbleNote: { paddingBottom: 10, alignItems: 'flex-start' },
+  opts: { flexDirection: 'row', alignSelf: 'stretch', justifyContent: 'space-around' },
+  name: { fontSize: 12, fontWeight: '700', color: colors.textPrimary, maxWidth: BUBBLE_W - 24 },
+  note: { fontSize: 12, color: colors.textSecondary, marginTop: 4, lineHeight: 17 },
   opt: { width: 74, height: 64, borderRadius: 32, alignItems: 'center', justifyContent: 'center' },
   optOn: { backgroundColor: 'rgba(90,170,122,0.18)' },
   optIcon: { fontSize: 26, color: colors.textPrimary },

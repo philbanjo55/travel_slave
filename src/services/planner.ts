@@ -10,12 +10,15 @@ const ACTIONS_URL = 'https://ohshrzlvvxyovcjmdajc.supabase.co/functions/v1/solve
 export type PlanVisit = {
   date: string; trip_date: string | null; stop_id: string; name: string; booked: boolean;
   arrive?: string; start: string | null; end?: string; wait_min?: number; drive_min?: number;
-  value?: number; p_good?: number; peak_at?: string; light?: string | null; rated?: boolean;
+  value?: number; p_good?: number | null; peak_at?: string; light?: string | null; rated?: boolean;
   // Chance the peaks are out at the visit's best moment (solver-replay, 30 Nov 2026); missing on fine-under-cloud stops.
   peaks?: number;
   best?: { start: string; value: number; p_good: number; peak_at?: string } | null;
   // Already over when a live re-plan was made (solver-replay v75): shown as done, not as a chance.
   done?: boolean;
+  // Set by plannerWords oneChance (the one CHANCE number, 1 Dec 2026): p_good is the shown chance (peaks out);
+  // p_raw / p_calib are T's own good-shot numbers; dark = the whole stay is before sunrise / after sunset.
+  p_raw?: number | null; p_calib?: number | null; p_src?: string; dark?: 'before sunrise' | 'after sunset';
 };
 // Two visits in a row to the same place on the same day are one longer stay (T uses two of a place's entries back to
 // back when it wants about two hours there: Oxbow Bend 9:00 and 10:15 on Teton Live, 12 Nov 2026). Display only:
@@ -33,6 +36,8 @@ export function joinRepeats(visits: PlanVisit[]): PlanVisit[] {
         value: Math.max(last.value ?? 0, v.value ?? 0) || (last.value ?? v.value),
         peak_at: (v.p_good ?? 0) > (last.p_good ?? 0) ? v.peak_at ?? last.peak_at : last.peak_at,
         peaks: (v.p_good ?? 0) > (last.p_good ?? 0) ? v.peaks ?? last.peaks : last.peaks ?? v.peaks,
+        // dark only when both parts are (a stay that reaches daylight is not a dark stay)
+        dark: last.dark && v.dark ? last.dark : undefined,
       };
     } else out.push(v);
   }
@@ -386,7 +391,7 @@ export function ago(iso: string): string {
 }
 
 export const LIGHT_WORDS: Record<string, string> = {
-  front: 'front light', side: 'side light', backlit: 'backlit', top: 'high sun',
+  front: 'front light', side: 'side light', backlit: 'backlit', back: 'backlit', top: 'high sun',
   'in shadow': 'in shadow', 'no sun': 'blue hour', 'no direction': 'sun up',
 };
 
@@ -490,6 +495,15 @@ export function clockAt(d: Date, tz?: string | null, seconds = false): string {
   try {
     return new Intl.DateTimeFormat('en-US', { timeZone: tz || undefined, hour: 'numeric', minute: '2-digit', ...(seconds ? { second: '2-digit' } : {}), hour12: true }).format(d);
   } catch { return minutesLabel(d.getHours() * 60 + d.getMinutes()); }
+}
+// A moment as the day and clock where the trip is, "Mon 7:13 PM" (T9, 1 Dec 2026: "Plan check · 9:13 PM" was phone time
+// with no day, on a screen saying "7:55 PM there").
+export function dayClockAt(iso: string | null | undefined, tz?: string | null): string {
+  const d = new Date(iso ?? '');
+  if (!Number.isFinite(d.getTime())) return '';
+  let wd = '';
+  try { wd = new Intl.DateTimeFormat('en-US', { timeZone: tz || undefined, weekday: 'short' }).format(d); } catch { wd = ''; }
+  return `${wd ? `${wd} ` : ''}${clockAt(d, tz)}`;
 }
 // Today's date where the trip is.
 export function dateAt(tz?: string | null, d: Date = new Date()): string {

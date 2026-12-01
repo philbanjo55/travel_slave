@@ -67,6 +67,27 @@ export function TDayChart({ slots, typical, tz, youMin, youLabel, tMin, goodAt =
       nowX = x(i) + (x(i + 1) - x(i)) * Math.max(0, Math.min(1, f));
     }
   }
+  // The labels over the chart (BEST, YOU, T, NOW, GOOD BET) each take the first row from the top where they don't touch
+  // another (walk-through S15: "BEST" was drawn on top of "YOU 7:15"). Widths are estimated from the text.
+  type Lab = { key: string; text: string; x: number; right: boolean; color: string; weight: '700' | '800' };
+  const wants: Lab[] = [];
+  if (best) wants.push({ key: 'best', text: 'BEST', x: x(best[1]) + 3, right: true, color: GREEN, weight: '800' });
+  if (you != null) wants.push({ key: 'you', text: `YOU${youLabel ? ` ${youLabel}` : ''}`, x: x(you), right: x(you) > w - 70, color: '#dddddd', weight: '700' });
+  if (tAt != null) wants.push({ key: 't', text: 'T', x: x(tAt), right: x(tAt) > w - 40, color: GREEN, weight: '700' });
+  if (nowX != null) wants.push({ key: 'now', text: `NOW${nowLabel ? ` ${nowLabel}` : ''}`, x: nowX, right: nowX > w - 80, color: GREEN, weight: '800' });
+  const goodTop = y(goodAt) - 13;
+  const placed: { l: number; r: number; top: number }[] = [{ l: L + 2, r: L + 2 + (goodAt === 70 ? 82 : 40), top: goodTop }];
+  const labs = wants.map(lb => {
+    const wd = lb.text.length * 5.6 + 2;
+    const l = lb.right ? lb.x - 4 - wd : lb.x + 4, r = l + wd;
+    let top = 0;
+    for (const t of [0, 12, 24, 36, 48]) {
+      top = t;
+      if (!placed.some(b => b.l < r && l < b.r && Math.abs(b.top - t) < 11)) break;
+    }
+    placed.push({ l, r, top });
+    return { ...lb, left: l, top };
+  });
   const pick = (px: number) => Math.max(0, Math.min(n - 1, Math.round(((px - L) / Math.max(1, w - L - R)) * (n - 1))));
   const colW = n > 1 ? (w - L - R) / (n - 1) : 4;
   const tip = touch != null && n ? data[touch] : null;
@@ -88,7 +109,7 @@ export function TDayChart({ slots, typical, tz, youMin, youLabel, tMin, goodAt =
         <>
           {best ? <View pointerEvents="none" style={[s.bestBox, { left: x(best[0]) - 3, width: Math.max(6, x(best[1]) - x(best[0]) + 6) }]} /> : null}
           <Dashes x0={L} x1={w - R} y={y(goodAt)} color="rgba(90,170,122,0.55)" />
-          <Text style={[s.goodLab, { top: y(goodAt) - 13 }]}>{goodAt === 70 ? 'GOOD BET' : 'GOOD'}</Text>
+          <Text style={[s.goodLab, { top: goodTop }]}>{goodAt === 70 ? 'GOOD BET · 70%' : 'GOOD'}</Text>
           <View pointerEvents="none" style={[s.base, { top: y(0), left: L, width: w - L - R }]} />
           {dim ? data.map((d, i) => (
             <View key={i} pointerEvents="none" style={{ position: 'absolute', left: x(i) - 1, top: y(d.pct) - 1, width: 2, height: 2, borderRadius: 1, backgroundColor: '#6a6a6a' }} />
@@ -107,27 +128,26 @@ export function TDayChart({ slots, typical, tz, youMin, youLabel, tMin, goodAt =
           {nowX != null ? (
             <>
               <View pointerEvents="none" style={[s.now, { left: nowX - 0.75, top: T + 14, height: y(0) - T - 14 }]} />
-              <Text pointerEvents="none" style={[s.nowLab, nowX > w - 80 ? { right: w - nowX + 4, textAlign: 'right' } : { left: nowX + 4 }]}>NOW{nowLabel ? ` ${nowLabel}` : ''}</Text>
             </>
           ) : null}
           {you != null ? (
             <>
               <View pointerEvents="none" style={[s.you, { left: x(you) - 0.75, top: T - 8, height: y(0) - T + 8 }]} />
-              <Text pointerEvents="none" style={[s.youLab, x(you) > w - 70 ? { right: w - x(you) + 4, textAlign: 'right' } : { left: x(you) + 4 }]}>YOU{youLabel ? ` ${youLabel}` : ''}</Text>
             </>
           ) : null}
           {tAt != null ? (
             <>
               <View pointerEvents="none" style={[s.you, { left: x(tAt) - 0.75, top: T + 4, height: y(0) - T - 4, backgroundColor: GREEN }]} />
-              <Text pointerEvents="none" style={[s.youLab, { top: 12, color: GREEN }, x(tAt) > w - 40 ? { right: w - x(tAt) + 4, textAlign: 'right' } : { left: x(tAt) + 4 }]}>T</Text>
             </>
           ) : null}
           {best ? (
             <>
-              <Text pointerEvents="none" style={[s.bestLab, { right: Math.max(0, w - x(best[1]) - 3) }]}>BEST</Text>
               <View pointerEvents="none" style={[s.dot, { left: x(best[0]) - 5, top: y(data[best[0]].pct) - 5 }]} />
             </>
           ) : null}
+          {labs.map(lb => (
+            <Text key={lb.key} pointerEvents="none" style={[s.lab, { left: Math.max(0, lb.left), top: lb.top, color: lb.color, fontWeight: lb.weight }]}>{lb.text}</Text>
+          ))}
           {mins.map((m, i) => (m % 120 === 0 ? (
             <Text key={`t${i}`} pointerEvents="none" style={[s.tick, { left: x(i) - 12 }]}>{String(((Math.floor(m / 60) + 11) % 12) + 1)}</Text>
           ) : null))}
@@ -136,7 +156,7 @@ export function TDayChart({ slots, typical, tz, youMin, youLabel, tMin, goodAt =
               <View pointerEvents="none" style={[s.cross, { left: x(touch!) - 0.5, top: T - 8, height: y(0) - T + 8 }]} />
               <View pointerEvents="none" style={[s.tip, x(touch!) > w / 2 ? { right: w - x(touch!) + 6 } : { left: x(touch!) + 6 }, { top: Math.max(0, y(tip.pct) - 30) }]}>
                 <Text style={s.tipText}>
-                  {minutesLabel(mins[touch!])} · <Text style={s.tipNum}>{tip.pct}%</Text>{goodAt === 70 && !dim ? ' chance' : ''}{tip.of ? ` · good in ${tip.good} of ${tip.of}` : dim ? ' · typical' : ''}
+                  {minutesLabel(mins[touch!])} · <Text style={s.tipNum}>{tip.pct}%</Text>{goodAt === 70 && !dim ? ' chance' : ''}{tip.of ? ` · peaks out in ${tip.good} of ${tip.of}` : dim ? ' · typical' : ''}
                 </Text>
               </View>
             </>
@@ -178,11 +198,9 @@ const s = StyleSheet.create({
   goodLab: { position: 'absolute', left: L + 2, fontSize: 9, fontWeight: '700', color: GREEN },
   base: { position: 'absolute', height: 1, backgroundColor: '#2a2a2a' },
   you: { position: 'absolute', width: 1.5, backgroundColor: 'rgba(255,255,255,0.7)' },
-  youLab: { position: 'absolute', top: 0, fontSize: 9, fontWeight: '700', color: '#dddddd' },
   past: { position: 'absolute', backgroundColor: 'rgba(255,255,255,0.05)' },
   now: { position: 'absolute', width: 1.5, backgroundColor: GREEN, opacity: 0.85 },
-  nowLab: { position: 'absolute', top: 24, fontSize: 9, fontWeight: '800', color: GREEN },
-  bestLab: { position: 'absolute', top: 0, fontSize: 9, fontWeight: '800', color: GREEN },
+  lab: { position: 'absolute', fontSize: 9 },
   dot: { position: 'absolute', width: 10, height: 10, borderRadius: 5, backgroundColor: GREEN, borderWidth: 2, borderColor: colors.surface },
   tick: { position: 'absolute', bottom: 0, width: 24, textAlign: 'center', fontSize: 9, color: '#666666' },
   cross: { position: 'absolute', width: 1, backgroundColor: 'rgba(255,255,255,0.4)' },

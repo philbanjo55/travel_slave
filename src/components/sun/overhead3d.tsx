@@ -6,7 +6,7 @@ import * as Location from 'expo-location';
 import type { Pair } from '../../utils/sunEngine';
 import { distanceM } from '../../utils/sunEngine';
 import { declinationDeg } from '../../utils/declination';
-import { SUN, shortName } from './sunStyle';
+import { SUN, subjectName } from './sunStyle';
 import { shotFov } from './shotFov';
 import type { TrailRoute } from '../../services/trailRoutes';
 
@@ -45,7 +45,7 @@ export function overheadShots(pairs: Pair[], selId: string) {
   return pairs.map(p => {
     const f = shotFov(p);
     return {
-      id: p.vantage_id, code: p.code ?? null, name: p.shot_name ?? p.vantage_name ?? null, subject: shortName(p.subject_name),
+      id: p.vantage_id, code: p.code ?? null, name: p.shot_name ?? p.vantage_name ?? null, subject: subjectName(p),
       v: p.v, s: p.s, heading_deg: p.framing ? p.framing.heading : null, fov_deg: Math.round(f.fov * 10) / 10,
       star: !!p.starred, sel: p.vantage_id === selId, color: shotColor(p),   // the dot: its lens's colour (lensColors)
     };
@@ -108,8 +108,8 @@ export function useOverhead3D({ overhead, ready, run, full, onFull }: {
   const meLine = !me.on ? null
     : me.perm === 'no' ? 'Location is off for this app'
     : !me.pos ? 'Finding you…'
-    : meOut ? `You're outside this map${selPair ? ` · ${fmtDist(distanceM(me.pos, selPair.v))} to ${selPair.code ?? 'the shot'}` : ''}`
-    : `You · ±${Math.max(1, Math.round(me.pos.acc ?? 0))} m${selPair ? ` · ${fmtDist(distanceM(me.pos, selPair.v))} to ${selPair.code ?? 'the shot'}` : ''}`;
+    : meOut ? `You're outside this map${selPair ? ` · ${fmtDist(distanceM(me.pos, selPair.v))} to the shot` : ''}`
+    : `You · ±${Math.max(1, Math.round(me.pos.acc ?? 0))} m${selPair ? ` · ${fmtDist(distanceM(me.pos, selPair.v))} to the shot` : ''}`;
 
   // true = the page's message was for the overhead view
   const onMessage = useCallback((m: any): boolean => {

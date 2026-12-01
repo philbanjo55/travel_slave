@@ -140,6 +140,63 @@ export default function DayWeatherOverview({ rows, dayDate, onRefresh, loading, 
   );
 }
 
+// The trip page's day weather on the new look (App walk-through T10 / X7, 1 Dec 2026). The old card above read ONE
+// source ("Partly cloudy, calm · 42% cloud" over stops that all said "5 of 6 say peaks hidden"), counted every stop
+// with weather, hotels and dinners included ("6 fog stops" on a 4-stop day, "4 UNVERIFIED" on 3), rounded the range
+// in Celsius before converting (a 20°F stop under "21-36°F"), put a snowflake beside "high rain risk" and labelled
+// days PREVIEW / LIVE by a date read in UTC. This one: the sky in words from T's own sources (the day's sky, the same
+// numbers as the stop cards), and only the day's photo stops for temperature, wind and rain or snow.
+export function TDayWeather({ stops, weather, sky, tz }: {
+  stops: any[]; weather: Record<string, WeatherRow>; tz?: string | null;
+  sky?: { slots: { t: string; out: number; n: number; of: number }[] } | null;
+}) {
+  const shoot = stops.filter((st: any) => st.shot_type && st.shot_type !== 'logistics');
+  const rows = shoot.map((st: any) => weather[st.id]).filter((w): w is WeatherRow => !!w && w.temperature_c != null);
+  const parts = skyParts(sky, tz);
+  if (!rows.length && !parts.length) return null;
+  const f = rows.map(r => cToF(r.temperature_c as number));
+  const lo = f.length ? Math.round(Math.min(...f)) : null, hi = f.length ? Math.round(Math.max(...f)) : null;
+  const gust = rows.length ? Math.round(kmhToMph(Math.max(...rows.map(r => r.wind_gusts_kmh ?? 0)))) : null;
+  const wet = rows.length ? Math.max(...rows.map(r => r.precip_probability_pct ?? 0)) : null;
+  const cold = rows.length > 0 && rows.every(r => (r.temperature_c as number) <= 0);
+  const line = [
+    lo != null && hi != null ? (lo === hi ? `${lo}°F` : `${lo}–${hi}°F`) : null,
+    gust != null ? `gusts to ${gust} mph` : null,
+    wet != null ? `${cold ? 'snow' : 'rain or snow'} chance up to ${Math.round(wet)}%` : null,
+  ].filter(Boolean).join(' · ');
+  return (
+    <View style={styles.tCard} accessibilityLabel={`Day weather. ${line}. ${parts.join('. ')}`}>
+      <Text style={styles.label}>DAY WEATHER</Text>
+      {line ? <Text style={styles.tLine}>{line}</Text> : null}
+      {parts.length ? <Text style={styles.tSky}>{parts.join(' · ')}</Text> : null}
+    </View>
+  );
+}
+
+// "Morning: 5 of 6 say peaks hidden", "Afternoon: 4 of 6 say peaks out", from T's sources per 15 minutes (t_day_sky).
+export function skyParts(sky: { slots: { t: string; out: number; n: number; of: number }[] } | null | undefined, tz?: string | null): string[] {
+  if (!sky?.slots?.length) return [];
+  const hourOf = (iso: string) => {
+    try { return Number(new Intl.DateTimeFormat('en-US', { timeZone: tz || undefined, hour: 'numeric', hourCycle: 'h23' }).format(new Date(iso))); }
+    catch { return new Date(iso).getHours(); }
+  };
+  const groups: { name: string; sl: typeof sky.slots }[] = [
+    { name: 'Morning', sl: sky.slots.filter(x => hourOf(x.t) < 12) },
+    { name: 'Afternoon', sl: sky.slots.filter(x => hourOf(x.t) >= 12) },
+  ];
+  const out: string[] = [];
+  for (const g of groups) {
+    if (!g.sl.length) continue;
+    const of = Math.max(...g.sl.map(x => x.of));
+    const n = Math.round(g.sl.reduce((t, x) => t + x.n, 0) / g.sl.length);
+    const hid = of - n;
+    const words = n === of ? `all ${of} say peaks out` : hid === of ? `all ${of} say peaks hidden`
+      : n === hid ? 'sources split on the peaks' : n > hid ? `${n} of ${of} say peaks out` : `${hid} of ${of} say peaks hidden`;
+    out.push(`${g.name}: ${words}`);
+  }
+  return out;
+}
+
 function Metric({ icon, value, sub }: { icon: any; value: string; sub: string }) {
   return (
     <View style={styles.metric}>
@@ -151,6 +208,9 @@ function Metric({ icon, value, sub }: { icon: any; value: string; sub: string })
 }
 
 const styles = StyleSheet.create({
+  tCard: { gap: 3, paddingTop: 6, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border },
+  tLine: { fontSize: 13, color: colors.textPrimary },
+  tSky: { fontSize: 12, color: colors.textSecondary, lineHeight: 17 },
   card: {
     backgroundColor: colors.surface,
     paddingVertical: spacing.sm,

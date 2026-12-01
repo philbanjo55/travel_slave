@@ -1,7 +1,7 @@
 // The pure half of plannerWeek (no network, no React): where T puts a stop across the trip,
 // T's chance at Phil's own time, and the week's totals.
 import type { Plan, PlanRun, PlanVisit } from './planner';
-import { expShots, isBig, verdictOf } from './plannerWords';
+import { expShots, isBig } from './plannerWords';
 
 export type TDay = { date: string; dayNumber: number | null; run: PlanRun; mine?: Plan; best?: Plan };
 export type TWeek = { days: TDay[]; byDate: Map<string, TDay>; at: number };
@@ -73,9 +73,4 @@ export function weekTotals(week: TWeek | null, tierOf: (id: string) => string | 
   return { t, mine: mineDays === ds.length ? mine : null, days: ds.length, covered, bigLeft: bigIds.size };
 }
 
-// Is a stop a Good bet anywhere T has it this trip? (for "better on Day 6" hints)
-export function bestElsewhere(week: TWeek | null, stopId: string, date: string): Placement | null {
-  const here = placements(week, stopId).find(p => p.date === date)?.visit.p_good ?? mineVisit(week, stopId, date)?.p_good ?? 0;
-  const other = placements(week, stopId).find(p => p.date !== date);
-  return other && verdictOf(other.visit.p_good) !== verdictOf(here) && (other.visit.p_good ?? 0) > here ? other : null;
-}
+// (bestElsewhere was removed 1 Dec 2026: every "better day" hint uses services/bestDay bestDayAhead.)

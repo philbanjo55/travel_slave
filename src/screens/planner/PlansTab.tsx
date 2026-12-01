@@ -3,11 +3,13 @@ import { View, Text, StyleSheet, TouchableOpacity, ScrollView } from 'react-nati
 import { format, parseISO } from 'date-fns';
 import { colors, spacing, radius } from '../../theme';
 import { DayPlanView, MultiPlanView } from '../../components/planner/PlanView';
-import { dayBadge } from '../../components/planner/dayBadge';
 import { useTierOf } from '../../components/planner/DayPlannerHints';
-import { fetchDayRuns, fetchScores, latestByDay, PlanRun } from '../../services/planner';
+import { PlanRun } from '../../services/planner';
 import { usePlanningStatus } from '../../services/planningStatus';
-import { shotsText } from '../../services/plannerWords';
+import { tripWeek } from '../../services/plannerWeek';
+import { DAY_TAG_TEXT, TAG_COLOR, dayScores, dayTag, outOf10 } from '../../services/oldPlanner';
+import { useTripDayState } from '../../services/tripDayState';
+import { useTripStore } from '../../store/tripStore';
 
 // Any trip day, or three days together. The chosen day is shared with Map.
 export default function PlansTab({ tripId, days, date, setDate, goMap }: {
@@ -19,24 +21,23 @@ export default function PlansTab({ tripId, days, date, setDate, goMap }: {
   const i = dated.findIndex((d: any) => d.date === cur);
   const three = i >= 0 ? dated.slice(i, i + 3).map((d: any) => d.date) : [];
 
-  // Each day's good shots of big subjects on T's plan, under its date; reloaded when T finishes.
+  // Each day's number out of 10 on T's plan (as the trip page), under its date; reloaded when T finishes.
   const tierOf = useTierOf(tripId);
   const planning = usePlanningStatus(tripId);
-  const [best, setBest] = useState<Map<string, number | null>>(new Map());
-  // Changes once the tiers have loaded (the fallback ceiling needs them).
+  const tz = useTripStore(st => st.currentTripData?.trip?.timezone);
+  const clock = useTripDayState(days, tz);
+  const [best, setBest] = useState<Map<string, { ten: number | null; run: PlanRun }>>(new Map());
+  // Changes once the tiers have loaded.
   const tierKey = dated.flatMap((d: any) => d.stops ?? []).map((x: any) => tierOf(x.id) ?? '-').join(',');
   useEffect(() => {
     let alive = true;
     (async () => {
       try {
-        const latest = latestByDay(await fetchDayRuns(tripId));
-        const runs = dated.map((d: any) => { const m = latest.get(d.date) ?? {}; return m.forecast ?? m.light ?? null; })
-          .filter((r: PlanRun | null): r is PlanRun => !!r);
-        const sc = await fetchScores(runs, tierOf);
-        const out = new Map<string, number | null>();
-        dated.forEach((d: any) => { const m = latest.get(d.date) ?? {}; const r = m.forecast ?? m.light; if (r) out.set(d.date, sc.get(r.id)?.best ?? null); });
+        const week = await tripWeek(tripId, days);
+        const out = new Map<string, { ten: number | null; run: PlanRun }>();
+        for (const d of dated) { const td = week.byDate.get(d.date); if (td?.run) out.set(d.date, { ten: dayScores(td.best, td.mine, tierOf).ten, run: td.run }); }
         if (alive) setBest(out);
-      } catch { /* chips without % */ }
+      } catch { /* chips without numbers */ }
     })();
     return () => { alive = false; };
   }, [tripId, dated.length, planning.kind, tierKey]);
@@ -57,13 +58,16 @@ export default function PlansTab({ tripId, days, date, setDate, goMap }: {
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.days}>
         {dated.map((d: any) => {
           const on = span === 1 ? d.date === cur : three.includes(d.date);
-          const b = dayBadge(d.date);
+          const over = clock.over(d.date);
+          const b = best.get(d.date);
+          const tag = dayTag(over, b?.run);
           return (
-            <TouchableOpacity key={d.id} onPress={() => setDate(d.date)} style={[styles.day, on && styles.dayOn]}>
-              <Text style={[styles.dayNum, on && styles.dayTextOn]}>D{d.day_number}</Text>
+            <TouchableOpacity key={d.id} onPress={() => setDate(d.date)} style={[styles.day, on && styles.dayOn]}
+              accessibilityLabel={`${format(parseISO(d.date), 'EEE d MMM')}${tag ? `, ${DAY_TAG_TEXT[tag].toLowerCase()}` : ''}`}>
+              <Text style={[styles.dayNum, on && styles.dayTextOn]}>{format(parseISO(d.date), 'EEE')}</Text>
               <Text style={[styles.dayDate, on && styles.dayTextOn]}>{format(parseISO(d.date), 'd MMM')}</Text>
-              {best.get(d.date) != null ? <Text style={[styles.dayPct, on && styles.dayTextOn]}>{shotsText(best.get(d.date)!)}</Text> : null}
-              <Text style={[styles.dayBadge, { color: on ? colors.textInverse : b.color }]}>{b.text === 'LIGHT ONLY' ? 'LIGHT' : b.text.slice(0, 5)}</Text>
+              {!over && b?.ten != null ? <Text style={[styles.dayPct, on && styles.dayTextOn]}>{outOf10(b.ten)}</Text> : null}
+              {tag ? <Text style={[styles.dayBadge, { color: on ? colors.textInverse : TAG_COLOR[tag] }]} numberOfLines={1}>{tag === 'typical' ? 'TYPICAL' : DAY_TAG_TEXT[tag]}</Text> : null}
             </TouchableOpacity>
           );
         })}
@@ -87,7 +91,7 @@ const styles = StyleSheet.create({
   mapLink: { marginLeft: 'auto', minHeight: 34, justifyContent: 'center', paddingHorizontal: spacing.sm },
   link: { fontSize: 13, color: colors.accent, fontWeight: '600' },
   days: { gap: 6 },
-  day: { width: 58, paddingVertical: 8, alignItems: 'center', gap: 2, borderRadius: radius.sm, borderWidth: 1, borderColor: colors.border },
+  day: { width: 64, paddingVertical: 8, alignItems: 'center', gap: 2, borderRadius: radius.sm, borderWidth: 1, borderColor: colors.border },
   dayOn: { backgroundColor: colors.accent, borderColor: colors.accent },
   dayNum: { fontSize: 12, fontWeight: '700', color: colors.textPrimary },
   dayDate: { fontSize: 11, color: colors.textSecondary },

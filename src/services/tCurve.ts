@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { supabase } from './supabase';
+export { bestInStay } from './stopPagePure';
 
 // T's own chance curve for one stop on one date (planner look round 2, Phil 28 Nov 2026): RPC t_stop_curve(p_stop, p_date)
 // reads T's newest build for that day (forecast, morning, camera look or re-plan now) and gives, per 15 minutes, the
@@ -67,4 +68,51 @@ export function bestWindow(slots: TSlot[]): [number, number] | null {
   while (a > 0 && slots[a - 1].pct >= slots[top].pct - 1) a--;
   while (b < slots.length - 1 && slots[b + 1].pct >= slots[top].pct - 1) b++;
   return [a, b];
+}
+
+// ---- The stop page's chart from the day's sky (walk-through S3 / S4 / X1, 1 Dec 2026) ----------------------------
+// The stop page plotted t_stop_curve: T's calibrated GOOD-SHOT chance per 15 min, a different number from the one the
+// stop cards show (the peaks-out CHANCE), so the page read "not scored yet" or "Skip" beside the card's 33%. And the
+// RPC answers per stop row: T's build scores one entry of a place, so another entry of it (Jenny Lake on Tue, Phil's
+// own row of a once-only outing) got null and the page said "Typical light only: no forecast for this day yet" on a
+// day that had a forecast. The chart now plots the day's sky (RPC t_day_sky): per 15 min the chance the peaks are out
+// and how many of T's sources say so. It is the same number the cards show (plannerWords oneChance) and the same for
+// every stop of the trip that day (one forecast cell). null = no forecast build that day.
+export async function fetchSkyCurve(tripId: string, date: string): Promise<TCurve> {
+  const k = `tsky:${tripId}:${date}`;
+  const hit = mem.get(k);
+  if (hit && Date.now() - hit.at < 5 * 60_000) return hit.v;
+  try {
+    const { data, error } = await supabase.rpc('t_day_sky', { p_trip: tripId, p_date: date });
+    if (error) throw error;
+    const d: any = data;
+    const v: TCurve = d && Array.isArray(d.slots) && d.slots.length
+      ? { kind: 'sky', made: d.made, calibrated: true,
+          slots: d.slots.filter((s: any) => typeof s?.out === 'number').map((s: any) => ({ t: s.t, pct: Math.round(s.out), good: s.n ?? 0, of: s.of ?? d.of ?? 0 })) }
+      : null;
+    mem.set(k, { at: Date.now(), v });
+    AsyncStorage.setItem(k, JSON.stringify(v)).catch(() => {});
+    return v;
+  } catch (e) {
+    const saved = await AsyncStorage.getItem(k).catch(() => null);
+    if (saved != null) return JSON.parse(saved) as TCurve;
+    throw e;
+  }
+}
+// undefined while loading, null = no forecast that day, false = couldn't be read. rev: read again when T re-plans.
+export function useSkyCurves(tripId: string | null | undefined, dates: string[], rev?: string | null): Map<string, TCurve | false | undefined> {
+  const [m, setM] = useState<Map<string, TCurve | false | undefined>>(new Map());
+  const key = `${tripId}|${dates.join(',')}`;
+  const lastRev = useRef<string | null | undefined>(rev);
+  useEffect(() => {
+    if (!tripId || !dates.length) return;
+    if (lastRev.current !== rev) { if (lastRev.current != null) dates.forEach(d => mem.delete(`tsky:${tripId}:${d}`)); lastRev.current = rev; }
+    let alive = true;
+    dates.forEach(d => {
+      fetchSkyCurve(tripId, d).then(v => { if (alive) setM(prev => new Map(prev).set(d, v)); })
+        .catch(() => { if (alive) setM(prev => new Map(prev).set(d, false)); });
+    });
+    return () => { alive = false; };
+  }, [key, rev]);
+  return m;
 }

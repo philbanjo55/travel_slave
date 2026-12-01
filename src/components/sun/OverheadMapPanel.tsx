@@ -4,7 +4,7 @@ import MapView, { Circle, Marker, Polygon, Polyline, PROVIDER_GOOGLE } from 'rea
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { Pair, LatLng, SkyPos, SUN_UP_GEO, destination, distanceM } from '../../utils/sunEngine';
-import { SUN, shortName } from './sunStyle';
+import { SUN, capFirst, subjectName } from './sunStyle';
 import { shotFov } from './shotFov';
 import { MarksButton, useOverheadMarks } from './overhead3d';
 
@@ -156,7 +156,7 @@ function OverheadMap({ pairs, sel, onPick, sun, shaded, height, full, sunOn, onS
     if (dy > 1e-6) t = Math.min(t, (H - 18 - v.y) / dy); if (dy < -1e-6) t = Math.min(t, (18 - v.y) / dy);
     if (!isFinite(t) || t < 0) return null;
     const arrow = ['↑', '↗', '→', '↘', '↓', '↙', '←', '↖'][Math.round((((a * 180) / Math.PI) % 360 + 360) % 360 / 45) % 8];
-    return { x: v.x + dx * t, y: v.y + dy * t, text: `${arrow} ${shortName(sel.subject_name)} · ${fmtKm(distanceM(sel.v, sel.s))}` };
+    return { x: v.x + dx * t, y: v.y + dy * t, text: `${arrow} ${capFirst(subjectName(sel))} · ${fmtKm(distanceM(sel.v, sel.s))}` };
   }, [size.w, size.h, shown.lat, shown.lng, shown.heading, px, sel.vantage_id, selFov.aim]);
 
   const onLayout = (e: LayoutChangeEvent) => setSize({ w: Math.round(e.nativeEvent.layout.width), h: Math.round(e.nativeEvent.layout.height) });
