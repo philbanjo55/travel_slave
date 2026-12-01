@@ -580,6 +580,44 @@ export function dayChanges(dayStops: any[], allDays: any[], mine: Plan | undefin
   }
   return out;
 }
+// What T's plan and your list did differently EARLIER TODAY (round 8, NEWER-1, 1 Dec 2026). dayChanges leaves out what is
+// over (Accept never moves a stop that has begun), so on Tue the trip page read "matches T" while T's plan for the day had
+// Cunningham Cabin at 7:15 AM and your list had Taggart & Bradley Lakes from 6:30 AM (its stop page said "Not in T's
+// plan this day" and the old Planner showed T's Cunningham morning). The day equals T's plan only when this is empty too.
+// tOnly: T's visits that have begun (or are marked done) whose place has no row of yours within 30 min of them; mineOnly:
+// your rated rows that have begun whose place T's plan has no begun visit of. nowMin = minutes where the trip is (today).
+export type EarlierDiff = { tOnly: { name: string; at: string | null }[]; mineOnly: { name: string; at: string | null }[] };
+export function earlierDiff(dayStops: any[], best: Plan | undefined, tz: string | undefined,
+                            tierOf: (stopId: string) => string | null | undefined, nowMin: number | null | undefined): EarlierDiff {
+  const out: EarlierDiff = { tOnly: [], mineOnly: [] };
+  if (!best || nowMin == null) return out;
+  const key = (n: unknown) => String(n ?? '').trim().toLowerCase();
+  const begunT = best.visits.filter(v => !v.booked && v.start && ((v as any).done === true || (tzMinutes(v.start, tz) ?? 1e9) <= nowMin));
+  for (const v of begunT) {
+    const at = tzMinutes(v.start, tz);
+    const mine = dayStops.some((s: any) => (s.id === v.stop_id || key(s.name) === key(v.name))
+      && (at == null || labelMinutes(s.time_label) == null || Math.abs(labelMinutes(s.time_label)! - at) <= 30
+        || (labelMinutes(s.time_label)! <= at && labelMinutes(s.time_label)! + Number(s.duration_minutes ?? 0) > at)));
+    if (!mine && !out.tOnly.some(x => key(x.name) === key(v.name))) out.tOnly.push({ name: v.name, at: at != null ? minutesLabel(at) : null });
+  }
+  for (const s of dayStops) {
+    const m = labelMinutes(s.time_label);
+    if (m == null || m > nowMin || s.time_locked || !(TIER_W[tierOf(s.id) ?? ''] > 0)) continue;
+    if (!s.shot_type || s.shot_type === 'logistics') continue;
+    const inT = begunT.some(v => v.stop_id === s.id || key(v.name) === key(s.name));
+    if (!inT && !out.mineOnly.some(x => key(x.name) === key(s.name))) out.mineOnly.push({ name: s.name, at: s.time_label ?? null });
+  }
+  return out;
+}
+export const earlierDiffers = (e: EarlierDiff | null | undefined) => !!e && (e.tOnly.length > 0 || e.mineOnly.length > 0);
+// "Earlier, T's plan had Cunningham Cabin (7:15 AM); your list had Taggart & Bradley Lakes (6:30 AM)."
+export function earlierWords(e: EarlierDiff): string {
+  const list = (xs: { name: string; at: string | null }[]) => xs.map(x => `${firstWord(x.name)}${x.at ? ` (${x.at})` : ''}`).join(', ');
+  const parts: string[] = [];
+  if (e.tOnly.length) parts.push(`T's plan had ${list(e.tOnly)}`);
+  if (e.mineOnly.length) parts.push(`your list had ${list(e.mineOnly)}`);
+  return parts.length ? `Earlier today ${parts.join('; ')}.` : '';
+}
 const firstWord = (n: string) => n.split(/\s+[—–-]\s+|\s+\+\s+/)[0];
 // "3 changes: Shane Cabins to 10:15, stay at Snake River till 9:45, Emily's Pond in"
 export function changesLine(ch: DayChange[]): string {

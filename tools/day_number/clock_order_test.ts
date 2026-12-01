@@ -48,7 +48,34 @@ eq("Phil's faded Oxbow 7:10-8:10 overlaps his Teton Point at his own 8:15? no; n
 eq("Phil's Snake River overlaps T's Moulton (T's list) only", wo.get(3), ['T.A. Moulton Barn']);
 eq("Teton Point at T's 12:00 overlaps nothing; at Phil's 8:15 it touches nothing either", wo.get(4), undefined);
 const kinds2 = [{ kind: 'added' }, { kind: 'skipped' }, { kind: 'skipped' }, { kind: 'same' }, { kind: 'moved', mineTime: '7:30 AM' }] as any[];
-eq("Phil's own rows overlap each other, faded or not (T1): Oxbow 7:10 and his Teton Point at 7:30", overlapsByList(wed, kinds2, labelMinutes).get(1), ['Teton Point Turnout']);
+// Round 8 (NEW-1): a card is checked at the time IT SHOWS. Teton Point is shown at T's 12:00 (green), so the faded Oxbow
+// 7:10-8:10 does not name it (Phil's 7:30 is not on screen).
+eq("faded Oxbow does not name Teton Point shown at T's 12:00 (round 8)", overlapsByList(wed, kinds2, labelMinutes).get(1), undefined);
+// Round 8 cases as seen in run 9 (Teton Live, Wed 2 Dec and Thu 3 Dec):
+// Wed: T moves Moulton to 8:15 AM-12:20 PM; Phil's Oxbow 7:10 and Cunningham 8:40 are faded. No mark names a faded row.
+const wed9 = [
+  { id: 'o', name: 'Oxbow Bend', time_label: '7:10 AM', duration_minutes: 60 },
+  { id: 'm', name: 'T.A. Moulton Barn', time_label: '8:15 AM', duration_minutes: 245 },
+  { id: 'c', name: 'Cunningham Cabin', time_label: '8:40 AM', duration_minutes: 40 },
+  { id: 'c2', name: 'Cunningham Cabin', time_label: '4:30 PM', duration_minutes: 40 },
+] as any[];
+const k9 = [{ kind: 'skipped' }, { kind: 'moved', mineTime: '7:00 AM' }, { kind: 'skipped' }, { kind: 'same' }] as any[];
+const w9 = overlapsByList(wed9, k9, labelMinutes);
+eq("Wed: T's Moulton 8:15 (green) names no faded row", w9.get(1), undefined);
+eq('Wed: faded Oxbow 7:10-8:10 overlaps nothing shown at its own time', w9.get(0), undefined);
+eq('Wed: faded Cunningham 8:40 names nothing (Moulton shows 8:15 on T\'s list)', w9.get(2), undefined);
+// Thu: Willow Flats 9:45-10:05 (on both lists) and Teton Point shown at T's 10:45-11:05: 40 min apart, no mark.
+const thu9 = [
+  { id: 'ox', name: 'Oxbow Bend', time_label: '8:30 AM', duration_minutes: 60 },
+  { id: 'w', name: 'Willow Flats Overlook', time_label: '9:45 AM', duration_minutes: 20 },
+  { id: 'sr', name: 'Snake River Overlook', time_label: '9:00 AM', duration_minutes: 30 },
+  { id: 'tp', name: 'Teton Point Turnout', time_label: '10:45 AM', duration_minutes: 20 },
+] as any[];
+const kt9 = [{ kind: 'same' }, { kind: 'same' }, { kind: 'skipped' }, { kind: 'moved', mineTime: '9:50 AM' }] as any[];
+const t9 = overlapsByList(thu9, kt9, labelMinutes);
+eq('Thu: Willow 9:45-10:05 does not overlap Teton Point shown 10:45', t9.get(1), undefined);
+eq('Thu: Oxbow 8:30 (plain) does not name the faded Snake River', t9.get(0), undefined);
+eq('Thu: the faded Snake River 9:00-9:30 names the plain Oxbow 8:30-9:30 it overlaps', t9.get(2), ['Oxbow Bend']);
 eq('no kinds = every row is yours', overlapsByList(wed, null, labelMinutes).get(1), ['T.A. Moulton Barn']);
 // Two rows of the same place are one stay (emulator run 7, Sat 28 Nov as stored: Snake River Overlook 7:05 AM for 100 min
 // and 7:15 AM for 30 min, after an Accept): never "Overlaps Snake River Overlook" on each other; a row of another place

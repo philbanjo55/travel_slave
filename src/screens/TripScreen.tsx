@@ -20,7 +20,7 @@ import { IS_TEST_APP, OPTION3_UI, PLANNER_ON } from '../utils/variant';
 import StopsView, { StopsTab } from '../components/StopsView';
 import {
   fetchClaudeSpend, spendLine, fetchDayRuns, dayChanges, applyWeek, isPastDay, canApply, changesLine,
-  labelMinutes, clockAt, DayChange,
+  labelMinutes, clockAt, DayChange, earlierDiff,
 } from '../services/planner';
 import { DayScoreCard, dayScore, moveReasons, useDayPlanner } from '../components/planner/DayPlannerHints';
 import { VERDICT_TEXT, isLightOnly, shotsText, verdictOf } from '../services/plannerWords';
@@ -125,6 +125,10 @@ export default function TripScreen() {
     ? dayChanges(shownStops, tripDays, planner.mine, planner.best, planTz, id => planner.tiers.get(id) ?? null, shownNow) : []),
     [planner, shownStops, currentTripData, planTz, shownNow]);
   const score = PLANNER_ON && shownDay?.date ? dayScore(planner, shownDay.date, shownStops, changes) : null;
+  // Today: what T's plan and your list did differently in the part of the day that is over (NEWER-1, round 8).
+  const earlier = useMemo(() => (PLANNER_ON && planner?.best && shownNow != null
+    ? earlierDiff(shownStops, planner.best, planTz, id => planner.tiers.get(id) ?? null, shownNow) : null),
+    [planner, shownStops, planTz, shownNow]);
   const realChanges = changes.filter(c => c.kind !== 'skipped');
   const [ghost, setGhost] = useState(false);
   const [pop, setPop] = useState<string | null>(null);
@@ -688,7 +692,7 @@ export default function TripScreen() {
           <View style={styles.listHead}>
             {day?.date ? (
               <DayBar tripId={tripId} date={day.date} planner={planner} score={scoreShown} past={pastDay} places={places3}
-                details={score?.reasons ?? []} days={days} weekSame={weekSame} onUse={() => { setPop(null); setGhost(true); }}
+                details={score?.reasons ?? []} days={days} weekSame={weekSame} earlier={earlier} onUse={() => { setPop(null); setGhost(true); }}
                 weather={<TDayWeather stops={stops} weather={dayWeather} sky={planner?.sky ?? null} tz={planTz} />} />
             ) : null}
           </View>
