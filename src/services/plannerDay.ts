@@ -2,7 +2,7 @@
 // big subjects on T's plan and on Phil's own day, the week from today, one line per change
 // saying where the stop went and why, and a flag when the morning re-plan came too late.
 import { DayChange, Plan, PlanRun, PlanVisit, mineReason } from './planner';
-import { VERDICT_TEXT, countText, dayTen, expShots, isBig, lateReplan, verdictOf } from './plannerWords';
+import { VERDICT_TEXT, chancePct, countText, dayTen, expShots, isBig, isLightOnly, lateReplan, verdictOf } from './plannerWords';
 import { TWeek, WeekTotals, mineVisit, placements, samePlace, weekTotals } from './plannerWeekPure';
 
 export type DayCore = {
@@ -15,8 +15,13 @@ export type DayScore = {
   // The day number: how good the day is for shooting, out of 10 (plannerWords dayTen), T's plan and your order.
   ten: number | null; tenMine: number | null;
 };
+// The one CHANCE number in a reason ("47%"), or the typical-light words on a day the forecast does not reach.
 const short = (v: { p_good?: number | null } | null | undefined, run: PlanRun | null | undefined) =>
-  v ? countText(v, run).replace(/ forecasts$/, '') : 'not scored';
+  !v || v.p_good == null ? 'not scored' : isLightOnly(run) ? countText(v, run) : chancePct(v.p_good);
+// T's own reason text when it gives one, unless it counts forecasts its own way ("good in 14 of 51 forecasts"): the app
+// then words the change itself, in the one CHANCE number (emulator run 3, 1 Dec 2026).
+const ownWhy = (why: unknown): string | null =>
+  typeof why === 'string' && why && !/\b\d+ of \d+ forecasts\b|\bin 10 forecasts\b/.test(why) ? why : null;
 
 // "Wed" for a trip date (YYYY-MM-DD): the date's own weekday, whatever the phone's time zone.
 export const weekdayOf = (date: string) => new Date(`${date}T12:00:00Z`).toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' });
@@ -40,28 +45,35 @@ export function moveReasons(changes: DayChange[], planner: DayCore, date: string
   // A stop T brings in from another day isn't also "left out" here (Phil had it twice).
   const added = changes.filter(c => c.kind === 'added').map(c => c.stop_id);
   return changes.filter(c => !(c.kind === 'skipped' && added.some(a => samePlace(week, a, c.stop_id)))).map(c => {
-    // T's own reason when it gives one (move_why on its plan, newer solver).
+    // T's own reason when it gives one (move_why on its plan, newer solver), unless it counts forecasts.
     const tv: any = c.kind !== 'skipped' ? planner.best?.visits.find(v => v.stop_id === c.stop_id) : null;
-    if (tv?.move_why) return `${c.name}: ${tv.move_why}`;
+    const why = ownWhy(tv?.move_why);
+    if (why) return `${c.name}: ${why}`;
     if (c.kind === 'moved') {
-      const now = c.p_good != null ? countText({ p_good: c.p_good }, run) : 'unscored';
+      const now = c.p_good != null ? (isLightOnly(run) ? countText({ p_good: c.p_good }, run) : `${chancePct(c.p_good)} chance`) : 'not scored';
       return `${c.name} ${c.was ?? ''} → ${c.now ?? '?'}: ${now}${c.wasP != null ? `, vs ${short({ p_good: c.wasP }, run)} at your time` : ''}`.replace('  ', ' ');
     }
     if (c.kind === 'added') {
-      const there = c.fromDay ? mineVisit(week, c.stop_id, dateOfDay(c.fromDay) ?? '') : null;
-      const fromRun = c.fromDay ? week?.byDate.get(dateOfDay(c.fromDay) ?? '')?.run : null;
-      const fromD = wd(dateOfDay(c.fromDay), c.fromDay);
-      return `${c.name} from ${fromD} at ${c.now ?? '?'}: ${countText({ p_good: c.p_good ?? 0 }, run)} here${there ? `, vs ${short(there, fromRun)} on ${fromD}` : ''}`;
+      const fromDate = c.fromDay ? dateOfDay(c.fromDay) : null;
+      // A day that is over is never named as where T takes a stop from (walk-through T6): the stop just reads as added.
+      const from = fromDate && fromDate >= today && fromDate !== date ? fromDate : null;
+      const there = from ? mineVisit(week, c.stop_id, from) : null;
+      const fromRun = from ? week?.byDate.get(from)?.run : null;
+      const here = short({ p_good: c.p_good ?? 0 }, run);
+      return from
+        ? `${c.name} from ${wd(from)} at ${c.now ?? '?'}: ${here} here${there ? `, vs ${short(there, fromRun)} on ${wd(from)}` : ''}`
+        : `${c.name} added at ${c.now ?? '?'}: ${here}${isLightOnly(run) ? '' : ' chance'}`;
     }
     // Skipped: where T does it instead, if anywhere.
     if (planner.nailed?.has(c.stop_id)) return `${c.name}: left out, already nailed`;
     const other = elsewhere(week, c.stop_id, date, today)[0];
     const here = c.wasP != null ? short({ p_good: c.wasP }, run) : null;
     if (other) {
-      const there = countText(other.visit, other.run);
+      const there = short(other.visit, other.run);
+      if (isLightOnly(other.run)) return `${c.name} → ${wd(other.date)} instead: no forecast there yet (typical light)${here ? `, ${here} here` : ''}`;
       const same = here != null && Math.abs((other.visit.p_good ?? 0) - (c.wasP ?? 0)) < 0.05;
       return same
-        ? (here === short(other.visit, other.run)
+        ? (here === there
           ? `${c.name} → ${wd(other.date)} instead: same chance there (${there}), and it frees this day for others`
           : `${c.name} → ${wd(other.date)} instead: about the same chance (${there} there, ${here} here), and it frees this day for others`)
         : `${c.name} → ${wd(other.date)} instead: ${VERDICT_TEXT[verdictOf(other.visit.p_good)]}, ${there} there${here ? ` vs ${here} here` : ''}`;

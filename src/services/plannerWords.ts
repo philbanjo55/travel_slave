@@ -151,24 +151,23 @@ export function withChance<P extends { visits?: any[] }>(plans: P[]): P[] {
 }
 const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 
-// "4 of 6 forecasts", "about 4 in 10 forecasts", "4 in 10 typical days".
+// The chance in words, the ONE number every screen shows: "47% chance" (p_good = the chance the peaks are out, set by
+// oneChance at plan load). T's own member counts ("24 of 51 forecasts") and "about 5 in 10" are a different measure and
+// are no longer shown (emulator run 3, 1 Dec 2026: Details reasons said "24 of 51 forecasts there, about 5 in 10 here"
+// beside cards that say 47%). A day the forecast does not reach is light only: "4 in 10 typical days".
+export function chancePct(p: number | null | undefined): string {
+  return `${Math.round((p ?? 0) * 100)}%`;
+}
 export function countText(v: V, run: PlanRun | null | undefined): string {
   const p = v.p_good ?? 0;
-  if (v.n_fc && v.n_good != null) return `${v.n_good} of ${v.n_fc} forecasts`;
   if (isLightOnly(run)) {
     const k = Math.round(p * 10);
     return k <= 0 ? 'under 1 in 10 typical days' : k >= 10 ? 'nearly every typical day' : `${k} in 10 typical days`;
   }
-  const n = forecastCount(run);
-  if (n) {
-    const k = p * n;
-    if (Math.abs(k - Math.round(k)) < 0.04) return `${Math.round(k)} of ${n} forecasts`;
-  }
-  const k = Math.round(p * 10);
-  return k <= 0 ? 'almost no forecast' : k >= 10 ? 'every forecast' : `about ${k} in 10 forecasts`;
+  return `${chancePct(p)} chance`;
 }
 
-// "Good bet · 4 of 6 forecasts". short: "4/6" style for tight rows.
+// "Good bet · 47% chance".
 export function chanceText(v: V, run: PlanRun | null | undefined): string {
   return `${VERDICT_TEXT[verdictOf(v.p_good)]} · ${countText(v, run)}`;
 }
@@ -179,8 +178,7 @@ export function reasonText(v: V, run: PlanRun | null | undefined): string {
   const p = v.p_good ?? 0;
   const c = countText(v, run);
   if (isLightOnly(run)) return p > 0 ? `No forecast yet: good light ${c}` : 'No forecast yet: the light is rarely right here then';
-  if (p <= 0) return `No good shot in any of the ${forecastCount(run) ?? ''} forecasts`.replace('  ', ' ');
-  return `Good in ${c}`;
+  return `${cap(c)} the peaks are out`;
 }
 
 // Expected good shots of the big subjects (GOD + S) on a plan: each one's chance added up.
