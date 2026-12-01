@@ -460,7 +460,12 @@ def plan_check_card():
                 opened = scroll_find('Claude checks the plan only', max_scrolls=4) is not None
     print(f"INFO plan check row after tap: {(prow or {}).get('label', 'not on screen')[:160]}; open {opened}", flush=True)
     seen, _ = V.texts_all(3)
+    # texts_all leaves the page three screens down, past the link (run 3 of 1 Dec 2026: the review held 7 checks, the
+    # footer under the link was found, the link itself was above the screen and the check skipped). From the top.
     w = scroll_find('What was checked', max_scrolls=4)
+    if w is None and opened:
+        scroll_top(8)
+        w = scroll_find('What was checked', max_scrolls=10)
     V.check('plan-check-details', opened or w is not None or seen_has(seen, 'Claude checks the plan only'), 'details shown after the tap')
     V.check('plan-check-checks-link', True if w is not None else (None if opened else False),
             'link found' if w is not None else ('details open, no checks list on this review' if opened else 'not found'))
@@ -3025,11 +3030,23 @@ def option3_checks():
     V.check('o3-no-old-card', not seen_has(seen, "YOUR DAY VS T'S DAY") and not seen_has(seen, 'T · THIS DAY'), 'the old card is gone')
     V.check('o3-no-object-text', not seen_has(seen, '[object Object]') and not seen_has(seen, 'undefined') and not seen_has(seen, 'NaN'))
     # a change chip says why
+    # The chips sit under the day bar, often below the first screen (run 3 of 1 Dec 2026: '+ Cunningham Cabin 7:15. Why' and
+    # '← Teton Point Turnout from Thu. Why' were on the day, the check looked at the top screen only and skipped).
     scroll_top()
     s = C.capture(1)
-    chip = next((c for c in s.clickables if c['label'].endswith('. Why') or c['label'].endswith('time moves. Show them')), None)
+    is_chip = lambda c: c['label'].endswith('. Why') or c['label'].endswith('time moves. Show them')
+    chip = next((c for c in s.clickables if is_chip(c)), None)
+    for _ in range(5):
+        if chip is not None:
+            break
+        C.adb('shell', 'input', 'swipe', '540', '1500', '540', '1000', '500'); s = C.capture(1.2)
+        chip = next((c for c in s.clickables if is_chip(c)), None)
+    if chip is not None:
+        s = mid_screen(s, chip['label'].split(' | ')[0])
+        chip = next((c for c in s.clickables if is_chip(c)), chip)
     if chip is None:
-        V.check('o3-chip-reason', None, 'no change chips on this day')
+        V.check('o3-chip-reason', None if not any(t.endswith('. Why') for t in seen) else False,
+                'no change chips on this day' if not any(t.endswith('. Why') for t in seen) else 'chips on the day but none found to tap')
     else:
         before = set(s.all_texts)
         C.tap(chip['xy']); s2 = C.capture(1.5)
@@ -3144,13 +3161,26 @@ def option3_checks():
                 C.capture(3)
                 open_o3_stop(); C.capture(5)
         print('INFO o3 day-jump from: ' + ('trip page' if o3_find_label(C.capture(1), 'Trip menu') is not None else C.focus_pkg() or '?'), flush=True)
-        scroll_top(10)
+        # The cut-off pass leaves the page at its very end (past Sun & Moon, the map and the note); ten swipes back up did
+        # not always reach the day cards, and the search below only went further down (run 3 of 1 Dec 2026: "no day card
+        # to tap" with only the page's fixed header, "Change time at this stop | 9:30 AM", in the first texts). Look on the
+        # way up until the page stops moving, then on the way down.
         day, st = None, C.capture(1)
-        for _ in range(18):
-            day = next((t for t in st.all_texts if t.endswith('. Open that day')), None)
+        for direction in (('540', '800', '540', '1500'), ('540', '1500', '540', '1100')):
+            last = None
+            for _ in range(30):
+                day = next((t for t in st.all_texts if t.endswith('. Open that day')), None)
+                if day is not None:
+                    break
+                C.adb('shell', 'input', 'swipe', *direction, '500'); st = C.capture(1.2)
+                now = tuple(st.all_texts)
+                if now == last:
+                    break
+                last = now
             if day is not None:
                 break
-            C.adb('shell', 'input', 'swipe', '540', '1500', '540', '1100', '500'); st = C.capture(1.2)
+        if day is None:
+            print('INFO o3 day-jump: no day card; screen ' + ' | '.join(st.all_texts[:30])[:600], flush=True)
         if day is not None and V.tap_text(mid_screen(st, day), day):
             t = C.capture(4)
             V.check('o3-day-jump', o3_find_label(t, 'Trip menu') is not None or V.has(t, 'Trip menu'), day[:60])
@@ -4363,8 +4393,13 @@ def pf_days():
     pf_check('T15', not bad, '; '.join(bad) or f"{sum(len(r['drives']) for r in days.values())} drive lines fit their gaps" + (f'; flagged: {ev[:3]}' if ev else ''))
     # ---- T16 words a reader could not guess
     forb16 = ('your order', 'T (BL)', 'T covers', '1 golden', 'UNVERIFIED', 'PREVIEW', 'HIGH ·', 'Clear-day hold')
+    # "same" is wrong only as the week tile's word (it meant "no change"); inside a sentence ("about the same chance") it
+    # is plain English (run 3 of 1 Dec 2026 flagged three Details reasons for it). The reasons must speak the one CHANCE
+    # number, never T's member counts ("24 of 51 forecasts", "about 5 in 10 forecasts").
+    tile_same = lambda t: t.strip().lower() == 'same' or re.search(r', same\b', t) is not None
     hits = sorted({t for r in days.values() for t in r['top'] + r['below'] + r['details'] + r['tiles']
-                   if any(f in t for f in forb16) or re.search(r'\bsame\b', t)})
+                   if any(f in t for f in forb16) or (t in r['tiles'] and tile_same(t)) or t.strip().lower() == 'same'
+                   or re.search(r'\b\d+ of \d+ forecasts\b|\bin 10 forecasts\b', t)})
     pf_check('T16', not hits, ' | '.join(hits)[:600] or 'none of the old words on any day page, tile or details')
     # ---- T17 rows that end after sunset
     bad, ev = [], []
@@ -4653,6 +4688,16 @@ def pf_menu_planner():
         st = C.capture(0.8)
         if not (V.tap_text(st, tab, exact=True) or V.tap_text(st, tab.upper(), exact=True)):
             print(f'INFO proof: no planner tab {tab}', flush=True); continue
+        if tab == 'Overview':
+            # Overview draws its brief and day list only once the week of plans has loaded; run 3 of 1 Dec 2026 captured
+            # it still loading (no brief, no days), swiped, and the brief then landed above the screen ('no brief header').
+            # Wait for the day list (or "The trip is over."), then start from the top.
+            day_row = re.compile(r'^(Mon|Tue|Wed|Thu|Fri|Sat|Sun) \d{1,2} (Nov|Dec|Jan)$')
+            for _ in range(12):
+                w = C.capture(1.5)
+                if any(day_row.match(t) or t == 'The trip is over.' for t in w.all_texts):
+                    break
+            scroll_top(4)
         caps, s = [], C.capture(4)
         for k in range(6):
             caps.append(s)
@@ -4687,6 +4732,18 @@ def pf_menu_planner():
     if mb:
         mon = {'NOV': 11, 'DEC': 12, 'JAN': 1}[mb.group(3)]
         bdate = next((d['date'] for d in srv['days'] if int(d['date'][5:7]) == mon and int(d['date'][8:]) == int(mb.group(2))), None)
+    if brief is None:
+        # once more from the top of Overview before calling it missing
+        st = C.capture(0.8)
+        if V.tap_text(st, 'Overview', exact=True) or V.tap_text(st, 'OVERVIEW', exact=True):
+            time.sleep(3); scroll_top(4)
+            again = C.capture(2)
+            brief = next((t for t in again.all_texts if re.match(r'^(LATEST BRIEF|NEXT TRIP DAY) · ', t)), None)
+            print(f'INFO proof X4: second look at Overview: {brief!r}; top {again.all_texts[:12]}', flush=True)
+            mb = re.search(r'(MON|TUE|WED|THU|FRI|SAT|SUN) (\d{1,2}) (NOV|DEC|JAN)', brief or '')
+            if mb:
+                mon = {'NOV': 11, 'DEC': 12, 'JAN': 1}[mb.group(3)]
+                bdate = next((d['date'] for d in srv['days'] if int(d['date'][5:7]) == mon and int(d['date'][8:]) == int(mb.group(2))), None)
     if brief is None:
         bad.append('no brief header on Overview')
     elif bdate is None or srv['finished'](bdate):
@@ -4808,10 +4865,16 @@ def pf_stop_pages():
     target, card = None, None
     cun = pf_find_visit(srv, lambda s: s['name'].startswith('Cunningham Cabin') and rated(s), '2026-12-01', ahead=True)
     cands = ([cun] if cun else []) + [s for d in srv['days'] for s in pf_clock_order(d['stops']) if rated(s) and not srv['over'](s)]
+    # The card to compare is the row the test taps: the visit's OWN time (run 3 of 1 Dec 2026 opened Phil's 8:40 AM
+    # Cunningham row on Wed, which T leaves out, and compared its page (27% at your 8:40 AM) with T's own row of the place
+    # at 4:30 PM (47%): two times, two numbers, both right). T's row at another time is checked against the page's
+    # "T goes <time> · N%" line instead (S4b below).
     for s in cands:
         r = days.get(s['date'])
-        row = next((x for x in (r['rows'] if r else []) if x['name'] == s['name'] and not x['flag']), None)
-        if row and not pf_history(row) and pf_card_pct(row) is not None:
+        rows_ = r['rows'] if r else []
+        row = next((x for x in rows_ if x['name'] == s['name'] and x['time'] == (s.get('time_label') or '')
+                    and not pf_history(x) and pf_card_pct(x) is not None), None)
+        if row:
             target, card = s, row; break
     ahead_pages = []
     if target is None:
@@ -4829,8 +4892,13 @@ def pf_stop_pages():
             old = [t for t in tx if 'best light, 0 of' in t or 'best light,' in t]
             line = [t for t in tx if 'best of the day, peaks out in' in t]
             pf_check('S3', pct is not None and not old, f"{target['date']} {target['name']}: T card {seg[:8]}; best line {line[:1]}; old {old[:1]}", pg['caps'][-1])
-            pf_check('S4', pct == pf_card_pct(card) and not any('not scored yet' in t for t in tx),
-                     f"page {pct}% vs trip card {pf_card_pct(card)}% ({card['desc']})", pg['caps'][-1])
+            # T's own row of the place at another time that day (not the row tapped): the page's T line carries its number
+            trow = next((x for x in (days.get(target['date']) or {}).get('rows', []) if x['name'] == target['name'] and not x['flag']
+                         and x['time'] != card['time'] and pf_card_pct(x) is not None and not pf_history(x)), None)
+            tgoes = next((t for t in seg if t.startswith('T goes ')), None)
+            t_ok = trow is None or (tgoes is not None and tgoes.startswith(f"T goes {trow['time']} · {pf_card_pct(trow)}%"))
+            pf_check('S4', pct == pf_card_pct(card) and t_ok and not any('not scored yet' in t for t in tx),
+                     f"page {pct}% vs trip card {pf_card_pct(card)}% ({card['desc']}); T's row {trow['desc'] + ' ' + str(pf_card_pct(trow)) + '%' if trow else 'none other'} vs page line {tgoes!r}", pg['caps'][-1])
             wx = [t for t in tx]
             # '★ cabin' in the stop's settings line is the starred SHOT, not a star rating (run 1, 1 Dec 2026): a star
             # followed by a word is a shot name; rating stars come as a row of symbols.
