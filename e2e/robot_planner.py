@@ -169,6 +169,17 @@ def screen_h():
         return 2400
 
 
+def nav_top():
+    """Where Android's own Home / Back buttons start (pixels from the top), from the window list; the screen height if none."""
+    h = screen_h()
+    try:
+        out = C.adb('shell', 'dumpsys', 'window') or ''
+        ys = [int(y1) for y1 in re.findall(r'type=navigationBars\s+frame=\[-?\d+,(-?\d+)\]', out) if h / 2 < int(y1) < h]
+        return min(ys) if ys else h
+    except Exception:
+        return h
+
+
 def button(s, prefix):
     return next((c for c in s.clickables if c['label'].startswith(prefix) or prefix.lower() in c['label'].lower()), None)
 
@@ -252,11 +263,14 @@ def chips_check(tag):
             if cur is None or cur[0] != nm: cur = [nm, False]; seq.append(cur)
             continue
         if cur and t.startswith(VERDICTS): cur[1] = True
-    shown = [n for n, _ in seq]
+    # The day is read in overlapping scroll steps, so a card near a step's edge is read twice (run 1, 1 Dec 2026 listed
+    # "Emily's Pond Levee, Glacier View Turnout, Snake River Overlook" twice; one screen read shows each once): the
+    # names are listed once each, in order.
+    shown = list(dict.fromkeys(n for n, _ in seq))
     missing = sorted({n for n, ok in seq if not ok} - {n for n, ok in seq if ok})
-    print(f'INFO chips ({tag}): cards {shown}, without a chance line {missing}', flush=True)
+    print(f'INFO chips ({tag}): cards {shown} ({len(seq)} reads), without a chance line {missing}', flush=True)
     V.check(f'robot-chips-{tag}', bool(seq) and not missing,
-            f'{len(seq)} rated stop cards, {len(missing)} without T\'s chance: {missing}' if seq else 'no rated stop card read on the day')
+            f'{len(shown)} rated places on the day, {len(missing)} without T\'s chance: {missing}' if seq else 'no rated stop card read on the day')
     V.check(f'robot-chips-{tag}-no-object-text', not any('[object Object]' in t for _, _, t in rows))
     return seq
 
@@ -316,18 +330,27 @@ def robot_accept():
     seen0 = {str(a['id']) for a in state().get('applies', [])}
     if not (safe_tap("Show T's changes on the timeline", 'accept') or safe_tap('See what T leaves out', 'accept')):
         V.check('robot-accept-shown', False, "the card's button could not be tapped"); return
-    # the preview line ("N stops change over M days") must come, not a spinner for ever
+    # the preview line must come, not a spinner for ever. Since 28 Nov 2026 it reads "N moved or added · M new times ·
+    # K set aside" (it was "N stops change"; run 1 of 1 Dec 2026 waited for the old words).
+    PREV = r'(\d+) moved or added|(\d+) stops change'
     s = None
     for _ in range(15):
         s = C.capture(2)
-        if any(re.search(r'\d+ stops change', t) for t in s.all_texts): break
-    line = next((t for t in s.all_texts if re.search(r'\d+ stops change', t)), None)
+        if any(re.search(PREV, t) for t in s.all_texts): break
+    line = next((t for t in s.all_texts if re.search(PREV, t)), None)
     V.check('robot-accept-preview', line is not None, line or 'no preview line in 30 s')
-    n_pre = int(re.search(r'(\d+) stops change', line).group(1)) if line else None
+    n_pre = None
+    if line:
+        m = re.search(PREV, line)
+        n_pre = int(m.group(1) or m.group(2)) + sum(int(x) for x in re.findall(r'(\d+) new times?\b', line))
     # double tap Accept: must apply once
     b = button(s, "Accept T's plan for the rest of the trip")
     if b is None:
         V.check('robot-accept-button', False, ' | '.join(c['label'][:40] for c in s.clickables)[:600]); return
+    # The button must sit above Android's Home / Back buttons (run 1, 1 Dec 2026: the bar lost its bottom inset, the tap
+    # landed on the system's buttons and Accept never ran).
+    nav = nav_top()
+    V.check('robot-accept-button-above-nav', b['xy'][1] < nav, f"Accept at y {b['xy'][1]}, phone's buttons from y {nav}")
     C.tap(b['xy']); time.sleep(0.3); C.tap(b['xy'])
     alert = None
     for _ in range(30):
@@ -471,7 +494,7 @@ def robot_faults():
                 st = None; t0 = time.time()
                 while time.time() - t0 < 45:
                     st = C.capture(3)
-                    if any(re.search(r'\d+ stops change|could not|not reach|timed out|try again|error', t, re.I) for t in st.all_texts): break
+                    if any(re.search(r'\d+ moved or added|\d+ stops change|could not|not reach|timed out|try again|error', t, re.I) for t in st.all_texts): break
                 txt = ' | '.join(st.all_texts) if st else ''
                 V.check('robot-fault-timeout-not-stuck', bool(re.search(r'could not|not reach|timed out|try again|error', txt, re.I)),
                         f'after {time.time() - t0:.0f} s: ' + txt[:300])
@@ -521,14 +544,23 @@ def robot_tell():
     sh = C.capture(2.5)
     V.check('robot-tell-open', V.has(sh, 'Send the note to T') or V.has(sh, 'Send to T'))
     V.tap_text(sh, 'Your note for T'); time.sleep(1)
-    C.adb('shell', 'input', 'text', 'Tomorrow%sback%sat%sthe%shotel%sby%s4%sPM')
+    # The note names the next day by its weekday: "Tomorrow" typed after midnight (run 1, 1 Dec 2026, 3:30 AM in
+    # Jackson) made the note reader ask which day was meant, which is right of it, not an app fault.
+    nd = datetime.date.fromisoformat(date) + datetime.timedelta(days=1)
+    C.adb('shell', 'input', 'text', f"{nd.strftime('%A')}%sback%sat%sthe%shotel%sby%s4%sPM")
     time.sleep(1)
     s = C.capture(1)
     V.tap_text(s, 'Send the note to T') or V.tap_text(s, 'Send to T')
     pv = None
+    asked = False
+    day_btn = f"{nd.strftime('%a')} {nd.day} {nd.strftime('%b')}"   # the sheet's day choice, "Wed 2 Dec"
     for _ in range(25):
         pv = C.capture(2)
         if V.has(pv, 'Looks right'): break
+        # Still asked which day: answer with the day after the card's
+        if not asked and V.has(pv, day_btn) and V.tap_text(pv, day_btn, exact=True):
+            asked = True
+            print(f'INFO tell: the note reader asked which day; answered {day_btn}', flush=True)
     V.check('robot-tell-preview', pv is not None and V.has(pv, 'Looks right'), ' | '.join(pv.all_texts)[:300] if pv else '')
     if not (pv and V.tap_text(pv, 'Looks right: tell T to go by this note')) and not (pv and V.tap_text(pv, 'Looks right')):
         return
@@ -666,25 +698,33 @@ def tiles_vs_server(tag):
 
 
 def planned_label(tag):
-    line = None
+    """The Re-plan bar's "T planned N min ago" names T's newest plan. The app reads the plans again when the status poll
+    (every 10 s while T works) sees the new plan, so the bar gets up to 30 s to follow (run 1, 1 Dec 2026: 17 s after the
+    re-plan it still said "11 min ago": the app re-read today's plan but took the week from its one-minute copy; fixed in
+    the app the same day)."""
     scroll_top()  # the Re-plan bar is at the top; the checks before this one leave the page scrolled down
-    for _ in range(10):  # the bar says "Re-planning…" for a few seconds after a plan lands
-        s = C.capture(1)
-        line = next((t for t in s.all_texts if t.startswith('T planned ')), None)
-        if line: break
-        time.sleep(2)
-    run = newest_t_run()
-    # Since 29 Nov 2026 the bar says how long ago ("T planned 3 min ago · weather 5 min old"), not a clock time.
-    want = None
-    ok = False
-    if run and line:
-        t = datetime.datetime.fromisoformat(run['created_at'].replace('Z', '+00:00'))
-        mins = (datetime.datetime.now(datetime.timezone.utc) - t).total_seconds() / 60
-        want = f'{mins:.1f} min ago'
-        m = re.match(r'T planned (just now|(\d+) min ago|(\d+) h ago)', line)
-        if m:
-            got = 0 if m.group(1) == 'just now' else int(m.group(2)) if m.group(2) else int(m.group(3)) * 60
-            ok = abs(got - mins) <= (2 if m.group(3) is None else 45)
+    line, want, ok = None, None, False
+    t_end = time.time() + 30
+    while True:
+        line = None
+        for _ in range(10):  # the bar says "Re-planning…" for a few seconds after a plan lands
+            s = C.capture(1)
+            line = next((t for t in s.all_texts if t.startswith('T planned ')), None)
+            if line: break
+            time.sleep(2)
+        run = newest_t_run()
+        # Since 29 Nov 2026 the bar says how long ago ("T planned 3 min ago · weather 5 min old"), not a clock time.
+        if run and line:
+            t = datetime.datetime.fromisoformat(run['created_at'].replace('Z', '+00:00'))
+            mins = (datetime.datetime.now(datetime.timezone.utc) - t).total_seconds() / 60
+            want = f'{mins:.1f} min ago'
+            m = re.match(r'T planned (just now|(\d+) min ago|(\d+) h ago)', line)
+            if m:
+                got = 0 if m.group(1) == 'just now' else int(m.group(2)) if m.group(2) else int(m.group(3)) * 60
+                ok = abs(got - mins) <= (2 if m.group(3) is None else 45)
+        if ok or time.time() > t_end:
+            break
+        time.sleep(5)
     V.check(f'walk-{tag}-planned-newest', ok, f'bar: {line!r}, newest T plan: {want}')
 
 

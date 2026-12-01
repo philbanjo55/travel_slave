@@ -183,13 +183,21 @@ def stop_page_cut_offs():
     scroll_top(6)
     # To the very end: swipe until the screen stops changing (14 swipes fell short on a long page, and a note that
     # simply carried on below the screen was reported as cut off).
+    # A swipe that starts on the stop's map pans the map, not the page, and the page looked "at its end" with the note
+    # running on under the buttons (run 1, 1 Dec 2026; the same miss on the old app): when a swipe changes nothing, try
+    # it from two other heights before calling it the end.
     last = None
     for _ in range(40):
-        C.swipe_up()
-        now = tuple(C.capture(0.8).all_texts)
-        if now == last:
+        moved = False
+        for y0, y1 in ((1700, 750), (2150, 1250), (1150, 350)):
+            C.adb('shell', 'input', 'swipe', '540', str(y0), '540', str(y1), '450')
+            now = tuple(C.capture(0.8).all_texts)
+            if now != last:
+                moved = True
+                last = now
+                break
+        if not moved:
             break
-        last = now
     cut_off('stop-page-end', C.capture(1.5), strict=False)
 
 
@@ -430,8 +438,17 @@ def plan_check_card():
     t = C.capture(2)
     V.show('plan-check-open', t)
     prow = next((c for c in t.clickables if c['label'].startswith("Claude's plan check")), None)
-    opened = prow is not None and 'hide details' in prow['label'].lower()   # the row says Hide details once open
-    print(f"INFO plan check row after tap: {(prow or {}).get('label', 'not on screen')[:160]}", flush=True)
+    # Labels are cut at 90 characters, so "Hide details" at the end of a long headline is not seen: the details' own
+    # words say it is open ("Claude checks the plan only", the summary, "What was checked").
+    opened = (prow is not None and 'hide details' in prow['label'].lower()) or V.has(t, 'Claude checks the plan only')
+    # The amber warning row on the day bar (a check that found something) opens a second row, the check itself; the
+    # app opens it at once since 1 Dec 2026, an older build needs a second tap on it (run 1: "details" failed).
+    rows2 = [c for c in t.clickables if c['label'].startswith("Claude's plan check")]
+    if not opened and len(rows2) >= 2:   # the second row (lower down) is the check itself; the first is the warning
+        C.tap(max(rows2, key=lambda c: c['y'])['xy'])
+        t = C.capture(2)
+        opened = V.has(t, 'Claude checks the plan only')
+    print(f"INFO plan check row after tap: {(prow or {}).get('label', 'not on screen')[:160]}; open {opened}", flush=True)
     seen, _ = V.texts_all(3)
     w = scroll_find('What was checked', max_scrolls=4)
     V.check('plan-check-details', opened or w is not None or seen_has(seen, 'Claude checks the plan only'), 'details shown after the tap')
@@ -4068,11 +4085,13 @@ def pf_days():
     # T18: the trip's own time on its own line ("8:08 PM there"), never a bare "there". The line is not drawn while the bar
     # says "Getting the newest weather…" or a re-plan runs: wait for it (up to ~40 s).
     for _ in range(8):
-        if any(re.match(r'^\d{1,2}:\d\d [AP]M there$', t) for t in first.all_texts):
+        if any(re.match(r'^\d{1,2}:\d\d\s[AP]M\s+there$', t) for t in first.all_texts):
             break
         first = C.capture(5)
     there = [t for t in first.all_texts if re.search(r'\bthere\b', t)]
-    own = [t for t in first.all_texts if re.match(r'^\d{1,2}:\d\d [AP]M there$', t)]
+    # \s, not a space: Android's clock puts a narrow no-break space before AM / PM (run 1, 1 Dec 2026: "3:20 AM there"
+    # was on screen and the check failed); the app now writes plain spaces, the check takes either.
+    own = [t for t in first.all_texts if re.match(r'^\d{1,2}:\d\d\s[AP]M\s+there$', t)]
     PF['T18-there'] = (bool(own) and not any(t.strip() == 'there' for t in there), ' | '.join(there)[:200] or 'no "there" line (phone in the trip time zone?)')
     # T8 on the page as it opens (today, or the day it jumps to)
     days = {}
@@ -4219,8 +4238,26 @@ def pf_days():
     pf_check('T8', len(worst[1]) <= 1, f'weather ages per day: {{{", ".join(f"{d}: {sorted(v)}" for d, v in sorted(kinds.items()))}}}', first)
     # ---- T9 plan check names the day
     pc = [t for r in days.values() for t in r['below'] + r['details'] if t.startswith('Plan check')]
-    good = [t for t in pc if re.match(r'^Plan check · (Mon|Tue|Wed|Thu|Fri|Sat|Sun) \d{1,2}:\d\d [AP]M', t)]
-    pf_check('T9', (len(good) == len(pc)) if pc else None, ' | '.join(pc[:3]) or 'no plan check line on any day ahead')
+    t9_state = first
+    if not pc:
+        # A check that found something sits behind the day bar's amber warning row ("Claude's plan check: ..."), not in
+        # Details (run 1, 1 Dec 2026: skipped as "no plan check line" while Tue had one): open it on the first day
+        # ahead that has the row.
+        for date, r in sorted(days.items()):
+            if r['finished'] or not any(c['label'].startswith("Claude's plan check") for cap in r['caps'] for c in cap.clickables):
+                continue
+            if pf_to_day(r['n']):
+                st = scroll_find("Claude's plan check", 6)
+                if st is not None:
+                    st = mid_screen(st, "Claude's plan check")
+                    if V.tap_text(st, "Claude's plan check"):
+                        t9_state = C.capture(2)
+                        pc = [x for x in t9_state.all_texts if x.startswith('Plan check')]
+                        print(f"INFO proof T9: {date} warning row opened: {pc[:2] or 'no Plan check line'}", flush=True)
+                scroll_top()
+            break
+    good = [t for t in pc if re.match(r'^Plan check · (Mon|Tue|Wed|Thu|Fri|Sat|Sun) \d{1,2}:\d\d\s[AP]M', t)]
+    pf_check('T9', (len(good) == len(pc)) if pc else None, ' | '.join(pc[:3]) or 'no plan check line on any day ahead', t9_state)
     # ---- T10 / X7 details: T's sources, no codes
     forb = ('UNVERIFIED', 'VERIFIED', 'PREVIEW', 'LIVE ·', 'golden', 'fog stops', '★')
     v10, ev10, x7 = [], [], []
@@ -4695,7 +4732,9 @@ def pf_stop_pages():
             pf_check('S4', pct == pf_card_pct(card) and not any('not scored yet' in t for t in tx),
                      f"page {pct}% vs trip card {pf_card_pct(card)}% ({card['desc']})", pg['caps'][-1])
             wx = [t for t in tx]
-            s1 = sorted({t for t in wx if 'EXCELLENT' in t or 'shootable' in t or '★' in t})
+            # '★ cabin' in the stop's settings line is the starred SHOT, not a star rating (run 1, 1 Dec 2026): a star
+            # followed by a word is a shot name; rating stars come as a row of symbols.
+            s1 = sorted({t for t in wx if 'EXCELLENT' in t or 'shootable' in t or ('★' in t and not re.search(r'★ ?[A-Za-z]', t))})
             opened = any('Compare models' in t or 'Compare the models' in t or 'Check this forecast' in t for t in wx)
             pf_check('S1', opened and not s1, f"weather opened: {opened}; old verdict words {s1}", pg['caps'][0])
             head = [t for t in wx if re.search(r'\bsay peaks\b', t) and ' at ' in t]
@@ -4704,9 +4743,17 @@ def pf_stop_pages():
             cmpm = any('Compare models' in t or 'Compare the models' in t for t in wx)
             pf_check('S14', one and not src and cmpm, f'headline {head[:1]}; SOURCES {src}; Compare models {cmpm}', pg['caps'][0])
             caps0 = pg['caps']
-            wind = next((pf_after(c.all_texts, r'^wind$') for c in caps0 if pf_after(c.all_texts, r'^wind$')), None)
+            # The compact card is read as a row of labels then a row of values ("Cloud | Low cloud | Rain chance | Wind | Sun |
+            # 83% | 34% | 0% | 0 mph NW | 7:36–4:46"): the wind value is the first mph text after the label, not the next text
+            # (run 1, 1 Dec 2026 read 'Sun').
+            def wind_of(tx):
+                i = next((k for k, t in enumerate(tx) if re.match(r'^wind$', t.strip(), re.I)), None)
+                if i is None:
+                    return None
+                return next((t for t in tx[i + 1:i + 9] if re.match(r'^(\d+(/\d+)? mph|—)', t.strip())), tx[i + 1] if i + 1 < len(tx) else None)
+            wind = next((wind_of(c.all_texts) for c in caps0 if wind_of(c.all_texts)), None)
             vis = next((pf_after(c.all_texts, r'^visibility$') for c in caps0 if pf_after(c.all_texts, r'^visibility$')), None)
-            pf_check('S18', bool(wind) and (wind == '—' or re.match(r'^\d+ mph', wind) is not None) and vis != '—', f'wind {wind!r}; visibility {vis!r}', caps0[0])
+            pf_check('S18', bool(wind) and (wind == '—' or re.match(r'^\d+(/\d+)? mph', wind) is not None) and vis != '—', f'wind {wind!r}; visibility {vis!r}', caps0[0])
             cards = [c['label'] for c in caps0[-1].clickables if c['label'].split(' | ')[0].endswith('Open that day')]
             cards = cards or [c['label'] for cc in caps0 for c in cc.clickables if c['label'].split(' | ')[0].endswith('Open that day')]
             past_tiles = []
@@ -4895,36 +4942,59 @@ def pf_deep_pages():
     # S10 / S13 / S16 / S21: Cunningham Cabin's Sun & Moon
     cu = pf_find_visit(srv, lambda s: s['name'].startswith('Cunningham Cabin'), '2026-12-01')
     sun_tx = []
-    if cu is None:
-        for pid in ('S10', 'S13', 'S16'):
-            pf_check(pid, None, 'Cunningham Cabin is on no day')
-    elif not pf_to_day(cu['day']) or not tour_tap_label(lambda l: l.startswith(f"{cu.get('time_label')} {cu['name']}"[:60]), 'proof cunningham', tries=12):
-        for pid in ('S10', 'S13', 'S16'):
-            pf_check(pid, False, 'Cunningham Cabin page did not open')
-    else:
+
+    def read_sun():
+        """Open the visit, bring Sun & Moon up and read three screens: (caps, page date) or a failure word."""
+        if not pf_to_day(cu['day']) or not tour_tap_label(lambda l: l.startswith(f"{cu.get('time_label')} {cu['name']}"[:60]), 'proof cunningham', tries=12):
+            return 'Cunningham Cabin page did not open'
         C.capture(5)
         st = scroll_find('SUN & MOON', 14)
         if st is None:
-            for pid in ('S10', 'S13', 'S16'):
-                pf_check(pid, False, 'no Sun & Moon section')
-        else:
-            st = section_to(st)
-            caps = [C.capture(1.5)]
+            return 'no Sun & Moon section'
+        section_to(st)
+        caps = [C.capture(1.5)]
+        for _ in range(2):
             C.adb('shell', 'input', 'swipe', '540', '1650', '540', '1150', '700')
             caps.append(C.capture(1.5))
+        tx = [t for c in caps for t in c.all_texts]
+        k0 = next((k for k, t in enumerate(tx) if t == 'SUN & MOON'), None)
+        return caps, (tx[k0 + 1] if k0 is not None and k0 + 1 < len(tx) else None)
+
+    if cu is None:
+        for pid in ('S10', 'S13', 'S16'):
+            pf_check(pid, None, 'Cunningham Cabin is on no day')
+    else:
+        # Which visit is open: the section's date ("Dec 1") must be the visit's (run 1, 1 Dec 2026: the 3:37 PM visit of
+        # 27 Nov was read, most likely a swipe taken as a tap on the day strip's "Friday 27 Nov: Open that day"). A wrong
+        # page is reopened once.
+        dd = datetime.date.fromisoformat(cu['date'])
+        want_d = f"{dd.strftime('%b')} {dd.day}"
+        got = read_sun()
+        if not isinstance(got, str) and got[1] != want_d:
+            print(f"INFO proof S10: opened the {got[1]!r} page, not {want_d!r}: again", flush=True)
+            pf_back_to_trip()
+            got = read_sun()
+        if isinstance(got, str):
+            for pid in ('S10', 'S13', 'S16'):
+                pf_check(pid, False, got)
+        else:
+            caps, page_d = got
             sun_tx = [t for c in caps for t in c.all_texts]
             PF.setdefault('stop_texts', []).extend(sun_tx)
-            t0 = caps[0].all_texts
-            i = next((k for k, t in enumerate(t0) if t == 'your stop time'), None)
-            shown = t0[i - 1] if i else next((t for t in t0 if PF_TIME.match(t)), None)
-            ok10 = i is not None and shown == cu.get('time_label') and not any(t == 'Back to stop time' for t in t0)
-            pf_check('S10', ok10, f"stop time {cu.get('time_label')}; Sun & Moon shows {shown!r}, 'your stop time' {i is not None}", caps[0])
+            # The time row sits under the 3D view: look on every screen read; the time is the text just before its words.
+            i = next(((c, k) for c in caps for k, t in enumerate(c.all_texts) if t in ('your stop time', 'Back to stop time')), None)
+            shown = i[0].all_texts[i[1] - 1] if i and i[1] > 0 else None
+            said = i[0].all_texts[i[1]] if i else None
+            ok10 = page_d == want_d and said == 'your stop time' and shown == cu.get('time_label')
+            pf_check('S10', ok10, f"visit {cu['date']} {cu.get('time_label')}; page date {page_d!r}; Sun & Moon time row {shown!r} {said!r}",
+                     i[0] if i else caps[0])
             facing = [t for t in sun_tx if re.search(r' · [\d.]+ km away$', t)]
             pf_check('S16', bool(facing) and not any(t.startswith('facing ') for t in sun_tx), f'{facing[:2]}; facing-words {[t for t in sun_tx if t.startswith("facing ")][:2]}', caps[0])
             subj = [t for t in sun_tx if re.search(r'(First sun on|Last sun on|: in the sun|: in shadow|: no sun)', t)] + facing
             mains = [t for t in PF.get('stop_texts', []) if re.search(r'(^|\s)main:|\bon main\b', t)]
             pf_check('S13', not mains and bool(subj), f'subject lines {subj[:3]}; "main" lines {mains[:3]}', caps[-1])
-        pf_back_to_trip()
+        if got != 'Cunningham Cabin page did not open':
+            pf_back_to_trip()
     PF['sun_tx'] = sun_tx
 
 
