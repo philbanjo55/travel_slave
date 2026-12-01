@@ -10,6 +10,7 @@ import { TSlot, bestWindow } from '../../services/tCurve';
 
 const GREEN = colors.signalOk;
 const H = 128, L = 6, R = 6, T = 16, B = 18;
+const LAB_H = 11, LAB_ROW = 14;
 
 type Pt = { x: number; y: number };
 function Segment({ a, b, color, width = 2 }: { a: Pt; b: Pt; color: string; width?: number }) {
@@ -77,13 +78,15 @@ export function TDayChart({ slots, typical, tz, youMin, youLabel, tMin, goodAt =
   if (nowX != null) wants.push({ key: 'now', text: `NOW${nowLabel ? ` ${nowLabel}` : ''}`, x: nowX, right: nowX > w - 80, color: GREEN, weight: '800' });
   const goodTop = y(goodAt) - 13;
   const placed: { l: number; r: number; top: number }[] = [{ l: L + 2, r: L + 2 + (goodAt === 70 ? 82 : 40), top: goodTop }];
+  // A label is LAB_H tall (fixed line height, no font padding) and rows are LAB_ROW apart, so two labels in one column
+  // never share a pixel (emulator run 2, 1 Dec 2026: rows 12 apart with ~13-high text, "BEST" touched "YOU 9:30").
   const labs = wants.map(lb => {
-    const wd = lb.text.length * 5.6 + 2;
+    const wd = lb.text.length * 6.2 + 4;
     const l = lb.right ? lb.x - 4 - wd : lb.x + 4, r = l + wd;
     let top = 0;
-    for (const t of [0, 12, 24, 36, 48]) {
+    for (const t of [0, 1, 2, 3, 4].map(k => k * LAB_ROW)) {
       top = t;
-      if (!placed.some(b => b.l < r && l < b.r && Math.abs(b.top - t) < 11)) break;
+      if (!placed.some(b => b.l < r && l < b.r && Math.abs(b.top - t) < LAB_ROW)) break;
     }
     placed.push({ l, r, top });
     return { ...lb, left: l, top };
@@ -195,12 +198,12 @@ export function MiniCurve({ values, width, height, dim }: { values: number[] | n
 
 const s = StyleSheet.create({
   bestBox: { position: 'absolute', top: T - 8, height: H - T - B + 8, borderRadius: 4, backgroundColor: 'rgba(90,170,122,0.12)' },
-  goodLab: { position: 'absolute', left: L + 2, fontSize: 9, fontWeight: '700', color: GREEN },
+  goodLab: { position: 'absolute', left: L + 2, fontSize: 9, lineHeight: LAB_H, includeFontPadding: false, fontWeight: '700', color: GREEN },
   base: { position: 'absolute', height: 1, backgroundColor: '#2a2a2a' },
   you: { position: 'absolute', width: 1.5, backgroundColor: 'rgba(255,255,255,0.7)' },
   past: { position: 'absolute', backgroundColor: 'rgba(255,255,255,0.05)' },
   now: { position: 'absolute', width: 1.5, backgroundColor: GREEN, opacity: 0.85 },
-  lab: { position: 'absolute', fontSize: 9 },
+  lab: { position: 'absolute', fontSize: 9, lineHeight: LAB_H, includeFontPadding: false },
   dot: { position: 'absolute', width: 10, height: 10, borderRadius: 5, backgroundColor: GREEN, borderWidth: 2, borderColor: colors.surface },
   tick: { position: 'absolute', bottom: 0, width: 24, textAlign: 'center', fontSize: 9, color: '#666666' },
   cross: { position: 'absolute', width: 1, backgroundColor: 'rgba(255,255,255,0.4)' },
