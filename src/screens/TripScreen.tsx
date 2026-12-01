@@ -167,7 +167,7 @@ export default function TripScreen() {
     const say = (c: DayChange | undefined, item: any): string | null | undefined => {
       if (!OPTION3_UI) return undefined;
       if (!c) return null;
-      if (c.kind === 'added') { const fd = tripDays.find((d: any) => d.day_number === c.fromDay)?.date; return fd ? `T adds this (from ${format(parseISO(fd), 'EEE')})` : 'T adds this'; }
+      if (c.kind === 'added') { const fd = tripDays.find((d: any) => d.day_number === c.fromDay)?.date; return fd && fd >= today3 ? `T adds this (from ${format(parseISO(fd), 'EEE')})` : 'T adds this'; }
       if (c.kind === 'moved') return c.was ? `T moves it from ${c.was}` : 'T moves it';
       return shownDay?.date ? skipWords(planner, item.id, shownDay.date, today3) : 'T skips this';
     };
