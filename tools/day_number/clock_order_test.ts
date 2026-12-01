@@ -1,0 +1,34 @@
+// Clock order, overlaps and drives between rows (tripClock), 1 Dec 2026:
+// npx esbuild tools/day_number/clock_order_test.ts --bundle --platform=node --outfile=/tmp/co.js && node /tmp/co.js
+import { clockOrder, overlapsOf, driveBetween } from '../../src/services/dayOrder';
+const labelMinutes = (label?: string | null) => {
+  const m = (label ?? '').match(/^(\d+):(\d+)\s*(AM|PM)$/i); if (!m) return null;
+  let h = parseInt(m[1], 10) % 12; if (m[3].toUpperCase() === 'PM') h += 12; return h * 60 + parseInt(m[2], 10);
+};
+let fail = 0;
+const eq = (name: string, got: any, want: any) => { const ok = JSON.stringify(got) === JSON.stringify(want); if (!ok) fail++; console.log(ok ? 'PASS' : 'FAIL', name, JSON.stringify(got), 'want', JSON.stringify(want)); };
+// Teton Live Sat 28 Nov as stored (position order, duplicate positions from training_sync + Accept entries)
+const sat = [
+  ['Depart', '6:30 AM', 0], ['Snake River A', '7:05 AM', 100], ['Snake River B', '7:15 AM', 30], ['Chapel', '10:15 AM', 95],
+  ['Teton Point', '8:15 AM', 20], ['Blacktail', '9:00 AM', 35], ['Shane', '12:10 PM', 60], ['North of Kelly A', '1:13 PM', 30],
+  ['Skinny Skis', '2:04 PM', 30], ["Emily's Pond", '3:00 PM', 170], ['North of Kelly B', '12:30 PM', 30], ['Sleep', '5:58 PM', 0],
+  ['Dinner', '7:30 PM', 90], ['Glacier View', '4:45 PM', 30],
+].map(([name, time_label, duration_minutes], i) => ({ id: `s${i}`, name, time_label, duration_minutes })) as any[];
+const o = clockOrder(sat, labelMinutes);
+eq('Sat in clock order', o.map(x => x.time_label), ['6:30 AM', '7:05 AM', '7:15 AM', '8:15 AM', '9:00 AM', '10:15 AM', '12:10 PM', '12:30 PM', '1:13 PM', '2:04 PM', '3:00 PM', '4:45 PM', '5:58 PM', '7:30 PM']);
+const ov = overlapsOf(o, labelMinutes);
+const named = (i: number) => (ov.get(i) ?? []);
+eq('Snake River A (7:05-8:45) overlaps B and Teton Point', named(1), ['Snake River B', 'Teton Point']);
+eq("Emily's Pond (3:00-5:50) overlaps Glacier View", named(10), ['Glacier View']);
+eq('Shane 12:10-1:10 overlaps North of Kelly B 12:30', named(6), ['North of Kelly B']);
+eq('Depart (no length) overlaps nothing', ov.get(0), undefined);
+eq('Sleep / Dinner fine', [ov.get(12), ov.get(13)], [undefined, undefined]);
+// Rows with no time keep their place after the row before them
+const noTime = clockOrder([{ id: 'a', time_label: null }, { id: 'b', time_label: '9:00 AM' }, { id: 'c', time_label: '7:00 AM' }, { id: 'd', time_label: null }] as any[], labelMinutes);
+eq('untimed first row stays first, untimed row follows its row', noTime.map(x => x.id), ['a', 'c', 'b', 'd']);
+// Drive between rows
+const mon = [{ id: 'tpr', time_label: '12:18 PM', duration_minutes: 165 }, { id: 'swan', time_label: '3:08 PM', duration_minutes: 125, drive_override_minutes: 18 }] as any[];
+eq('stored leg used when it is the row above; 5 min between', driveBetween(mon[0], mon[1], mon[0], null, labelMinutes), { min: 18, gap: 5 });
+eq('stored leg hidden when the stored row above is another', driveBetween(mon[0], mon[1], { id: 'x' }, null, labelMinutes), { min: null, gap: 5 });
+eq('matrix wins', driveBetween(mon[0], mon[1], null, new Map([['tpr>swan', 22]]), labelMinutes), { min: 22, gap: 5 });
+console.log(fail ? `${fail} FAILED` : 'ALL PASS');

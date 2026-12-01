@@ -141,6 +141,9 @@ export function weekTiles(week: TWeek | null, days: any[], tierOf: (id: string) 
     if (!d.date) continue;
     const td = week?.byDate.get(d.date);
     const past = d.date < today || (todayOver && d.date === today);
+    // A finished day reads the same on every tile (T19, 1 Dec 2026: Fri and Sat showed a dash, Sun and Mon numbers,
+    // only because T's week still held plans for Sun and Mon): history, no chance number, no curve.
+    if (past) { out.set(d.date, { t: null, changes: 0, moves: 0, planned: !!td?.best, past, curve: null, light: false }); continue; }
     if (!td?.best) { out.set(d.date, { t: null, changes: 0, moves: 0, planned: false, past, curve: null, light: true }); continue; }
     const t = dayTen(td.best, tierOf);
     const ch: DayChange[] = past ? [] : dayChanges(d.stops ?? [], days, td.mine, td.best, td.run?.params?.tz ?? tz, tierOf, d.date === today ? nowMin : null);
@@ -176,7 +179,7 @@ export function WeekStrip({ days, tiles, activeIndex, allOn, allCount, todayInde
             accessibilityRole="tab" accessibilityState={{ selected: on }}
             accessibilityLabel={`Day ${d.day_number}${d.date ? `, ${format(parseISO(d.date), 'EEE MMM d')}` : ''}${today ? ', today' : ''}${tile?.light && tile.planned && !tile.past ? ', no forecast yet' : tile?.t != null ? `, ${tenText(tile.t)} out of 10` : ''}${sub ? `, ${sub}` : ''}`}>
             <Text style={[styles.tileA, (today || on) && { color: colors.signalOk }]}>{d.date ? format(parseISO(d.date), 'EEE d').toUpperCase() : `DAY ${d.day_number}`}</Text>
-            <Text style={[styles.tileB, tile?.light && !tile.past && styles.tileGrey, tile?.t != null && !tile.light && !tile.past && tenVerdict(tile.t) === 'good' && { color: colors.signalOk }]}>{tile?.t != null && !(tile.light && !tile.past) ? tenText(tile.t) : '–'}</Text>
+            <Text style={[styles.tileB, (tile?.past || (tile?.light && !tile.past)) && styles.tileGrey, tile?.t != null && !tile.light && !tile.past && tenVerdict(tile.t) === 'good' && { color: colors.signalOk }]}>{tile?.past ? '✓' : tile?.t != null && !tile.light ? tenText(tile.t) : '–'}</Text>
             <MiniCurve values={tile?.curve ?? null} width={48} height={14} dim={!!tile?.light || !!tile?.past} />
             <Text style={[styles.tileC, (!tile?.changes || tile.past) && styles.tileGrey, on && { color: colors.signalOk }]} numberOfLines={1}>{tile && !tile.planned && !tile.past ? 'no plan' : tile?.light && !tile.past ? 'no forecast' : sub}</Text>
             {today ? <View style={[styles.mark, { backgroundColor: colors.signalOk }]} accessibilityLabel="TODAY" /> : null}
@@ -225,6 +228,16 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
   const dayWords = format(parseISO(date), 'EEE d MMM');
   const dayFc = useDayForecast(past ? null : tripId, date, planner?.run?.created_at ?? null);
   const clockNow = useNow(30_000);
+  // A day that is over is history (App walk-through T7, 1 Dec 2026: finished days still said "Not planned yet: tap
+  // Re-plan", "← Teton Park Road from Mon", "+1 time move", "59 min less driving than yours"): one line, and the
+  // timeline below shows the stops, their times and Phil's marks.
+  if (past) {
+    return (
+      <View style={styles.bar} accessibilityLabel="This day is over">
+        <Text style={styles.barSub}>This day is over.</Text>
+      </View>
+    );
+  }
   if (!planner?.run || !score) {
     return (
       <View style={styles.bar}>
