@@ -144,3 +144,27 @@ CLAUDE.md): its misses fell where they could not matter.
 - **Mid-day Re-plan on the bench**: only in the local sim (`tools/one_pass/sim.py`), not in the kit.
 - **The Faroes** in the kit: `bench_weeks` holds Teton sets only (33 May periods exist as old configs).
 - **Days 8+ of a long trip**, flights moved, a hotel change mid-trip.
+
+## Whole-week result (run 3, 30 Nov 2026)
+
+76 past weeks (56 winter, 10 October, 10 November), each lived start to finish three ways and judged the same way
+(camera vote, rain and gusts counted): Phil's own list every day (`wk3_own`, `wk3_ownfall`), T as live (`lv2_56`,
+`wk3_Tfall`), T told the real weather in advance (`wk3_best`, `wk3_bestfall`, kind `mc1`, `stats.oracle.missing` 0 on
+all 532 nights). Read with `bench_week_table(array['lv2_56','wk3_Tfall'], array['wk3_own','wk3_ownfall'],
+array['wk3_best','wk3_bestfall'])`.
+
+| a week | weeks | own list | T | perfect forecast |
+|---|---|---|---|---|
+| good shots, all weeks | 76 | 9.1 | 12.1 | 12.6 |
+| GOD places (of 3) | 76 | 1.64 | 2.61 | 2.71 |
+| S places | 76 | 2.41 | 3.20 | 3.38 |
+| mostly clear (4+ clear days), good shots | 30 | 13.4 | 16.1 | 16.1 |
+| mixed, good shots | 26 | 8.7 | 13.5 | 14.2 |
+| mostly grey (5+ grey days), good shots | 20 | 3.2 | 4.3 | 5.4 |
+
+Paired per week: T minus own list GOD +0.96 +/- 0.10 (50 better / 26 same / 0 worse), S +0.79 +/- 0.11 (43 / 29 / 4),
+good shots +3.01 +/- 0.30 (62 / 9 / 5). Perfect forecast minus T GOD +0.11 +/- 0.04 (7 better / 69 same), S +0.18 +/-
+0.05, good shots +0.51 +/- 0.15. T has 96% of the perfect-forecast good shots (921 of 960), 95% of its GOD + S.
+One week the own list beat T on GOD + S (2025-12-03, one clear day then six grey). Largest gaps to the perfect
+forecast are grey weeks with one short clear spell (2025-12-21, 2024-12-13, 2025-01-08, 2025-12-01, 2026-01-02).
+Page for Phil: https://claude.ai/artifact (title "Whole Week Test"), four weeks from `bench_week_story`.
