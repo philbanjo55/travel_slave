@@ -192,13 +192,14 @@ function ShootCard3({ item, weather: w, planner, ghost, dayDate }: {
   const wx = sk ? [temp, skyWords(sk.start)].filter(Boolean).join(' · ')
     : temp ? (planner?.run ? temp : `${temp} · ${conditionsText(w!.weather_code).toLowerCase()}`) : null;
   // One number, called CHANCE (Phil, 30 Nov 2026: "we are looking at the percent chance of a hit shot, with that
-  // percent being decided upon mainly by are the peaks out"): the chance the peaks are out at the stop's time. A
-  // fine-under-cloud stop shows the same number as every other stop plus a badge ("Fine in cloud should just get a
-  // badge"); T still knows it works under cloud when it plans. Plans from before the peaks number keep the old chance.
+  // percent being decided upon mainly by are the peaks out"): the visit's p_good, which the plan loaders set to the
+  // chance the peaks are out at its time (plannerWords oneChance), so the card, the day number, the tiles and the stop
+  // page all show the same number. A fine-under-cloud stop shows the same number as every other stop plus a badge
+  // ("Fine in cloud should just get a badge"); T still knows it works under cloud when it plans. A stay wholly before
+  // sunrise / after sunset says so instead of a verdict.
   const cloudOk = !!planner?.cloudOk?.has(item.id);
-  const peaksP = hint?.peaks ?? (hint && sk ? sk.best.out / 100 : null);
-  const main = hint ? (peaksP != null ? peaksP : hint.p) : 0;
-  const vd = hint && !hint.done && !typical ? verdictOf(main) : null;
+  const main = hint ? hint.p : 0;
+  const vd = hint && !hint.done && !typical && !hint.dark ? verdictOf(main) : null;
   const col = vd === 'good' ? colors.signalOk : vd === 'even' ? colors.textPrimary : vd === 'long' ? AMBER : '#8a8a8a';
   const pct = hint && !hint.done && !typical && !planner?.nailed?.has(item.id) ? Math.round(main * 100) : null;
   const dark = !hint && !ghost && tier && afterSunset(item, dayDate, planner?.run?.params?.tz);
@@ -221,6 +222,7 @@ function ShootCard3({ item, weather: w, planner, ghost, dayDate }: {
           {hint?.done ? <Text style={styles.meta3}>Done · this time has passed</Text> : null}
           {typical && hint && !hint.done && !gone ? <Text style={styles.meta3} accessibilityLabel="No forecast yet">No forecast yet · typical light</Text> : null}
           {dark ? <Text style={styles.meta3} accessibilityLabel="After sunset">After sunset</Text> : null}
+          {hint?.dark && !hint.done && !typical && !gone ? <Text style={styles.meta3} accessibilityLabel={hint.dark === 'before sunrise' ? 'Before sunrise' : 'After sunset'}>{hint.dark === 'before sunrise' ? 'Before sunrise' : 'After sunset'}</Text> : null}
         </View>
         {!gone && hint?.chip && mark !== 'nailed' ? <Text style={styles.chip3} numberOfLines={1}>{hint.chip}</Text> : null}
         {!gone ? <MarkPill status={mark} /> : null}

@@ -10,12 +10,15 @@ const ACTIONS_URL = 'https://ohshrzlvvxyovcjmdajc.supabase.co/functions/v1/solve
 export type PlanVisit = {
   date: string; trip_date: string | null; stop_id: string; name: string; booked: boolean;
   arrive?: string; start: string | null; end?: string; wait_min?: number; drive_min?: number;
-  value?: number; p_good?: number; peak_at?: string; light?: string | null; rated?: boolean;
+  value?: number; p_good?: number | null; peak_at?: string; light?: string | null; rated?: boolean;
   // Chance the peaks are out at the visit's best moment (solver-replay, 30 Nov 2026); missing on fine-under-cloud stops.
   peaks?: number;
   best?: { start: string; value: number; p_good: number; peak_at?: string } | null;
   // Already over when a live re-plan was made (solver-replay v75): shown as done, not as a chance.
   done?: boolean;
+  // Set by plannerWords oneChance (the one CHANCE number, 1 Dec 2026): p_good is the shown chance (peaks out);
+  // p_raw / p_calib are T's own good-shot numbers; dark = the whole stay is before sunrise / after sunset.
+  p_raw?: number | null; p_calib?: number | null; p_src?: string; dark?: 'before sunrise' | 'after sunset';
 };
 // Two visits in a row to the same place on the same day are one longer stay (T uses two of a place's entries back to
 // back when it wants about two hours there: Oxbow Bend 9:00 and 10:15 on Teton Live, 12 Nov 2026). Display only:
@@ -33,6 +36,8 @@ export function joinRepeats(visits: PlanVisit[]): PlanVisit[] {
         value: Math.max(last.value ?? 0, v.value ?? 0) || (last.value ?? v.value),
         peak_at: (v.p_good ?? 0) > (last.p_good ?? 0) ? v.peak_at ?? last.peak_at : last.peak_at,
         peaks: (v.p_good ?? 0) > (last.p_good ?? 0) ? v.peaks ?? last.peaks : last.peaks ?? v.peaks,
+        // dark only when both parts are (a stay that reaches daylight is not a dark stay)
+        dark: last.dark && v.dark ? last.dark : undefined,
       };
     } else out.push(v);
   }

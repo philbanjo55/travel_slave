@@ -24,7 +24,7 @@ import {
 } from '../services/planner';
 import { DayScoreCard, dayScore, moveReasons, useDayPlanner } from '../components/planner/DayPlannerHints';
 import { VERDICT_TEXT, isLightOnly, shotsText, verdictOf } from '../services/plannerWords';
-import { placements } from '../services/plannerWeekPure';
+import { bestDayAhead } from '../services/bestDay';
 import { briefSeenAt } from '../services/plannerSeen';
 import { GhostTag, TimelineRow } from '../components/planner/DayTimeline';
 import { MarkShotLayer, MarkTarget } from '../components/planner/MarkShot';
@@ -865,12 +865,11 @@ export default function TripScreen() {
   );
 }
 
-// Option 3, ALL tile: a place's best day still ahead in T's plans, e.g. "Best: Sat · Good bet".
+// Option 3, ALL tile: a place's best day still ahead in T's plans, e.g. "Best: Sat · Good bet" (services/bestDay, the
+// one best-day rule every screen uses: never a day or a visit that is over).
 function bestDayLine(planner: any, stopIds: string[], today: string): string | null {
   if (p3Status(planner, stopIds)) return null;
-  const week = planner?.week ?? null;
-  const all = stopIds.flatMap(id => placements(week, id)).filter(x => x.date >= today);
-  const top = all.sort((x, y) => (y.visit.p_good ?? 0) - (x.visit.p_good ?? 0))[0];
+  const top = bestDayAhead(planner?.week ?? null, stopIds, today, new Date());
   if (!top) return null;
   return `Best: ${format(parseISO(top.date), 'EEE')} · ${VERDICT_TEXT[verdictOf(top.visit.p_good)]}`;
 }
