@@ -23,19 +23,9 @@ const QUICK: { kind: QuickKind; label: string; needs?: 'time' | 'place' }[] = [
 ];
 const TIMES = ['12:00', '13:00', '14:00', '15:00', '16:00', '16:30', '17:00', '17:30', '18:00', '18:30', '19:00', '20:00'];
 const clock = (t: string) => { const [h, m] = t.split(':').map(Number); return `${((h + 11) % 12) + 1}${m ? ':' + String(m).padStart(2, '0') : ''} ${h < 12 ? 'AM' : 'PM'}`; };
-// The examples name stops that are on the day (T20, 1 Dec 2026: Tuesday's sheet said "skip Oxbow today" with no Oxbow
-// on Tuesday). dayStops = the day's photo stops, short names, in clock order.
-// Round 8 (T20): "running an hour late", "peaks are out" and "nailed X" only make sense for today, so a day ahead gets
-// examples for planning it ("skip X on Thu", "back by 4"); the caller leaves nailed places out of dayStops (Thu's sheet
-// said "nailed Glacier View" for a place already nailed). when = 'today', else the day's weekday ("Thu").
-export function tellHint(dayStops?: string[] | null, when: string = 'today'): string {
-  const a = dayStops?.[0], b = dayStops?.[dayStops.length - 1];
-  const today = when === 'today';
-  if (!a) return today ? 'dinner at 7 · running an hour late · peaks are out · back by 4' : 'dinner at 7 · back by 4 · leave after 8';
-  return today
-    ? ['dinner at 7', `skip ${a} today`, 'running an hour late', 'peaks are out', `nailed ${b}`, `why is ${a} first?`].join(' · ')
-    : ['dinner at 7', `skip ${a} on ${when}`, 'back by 4', 'leave after 8', `why is ${a} first?`].join(' · ');
-}
+// The examples in the box: services/tellHint (pure, tested in tools/day_number/round8_test.ts).
+import { tellHint } from '../../services/tellHint';
+export { tellHint };
 
 type Phase =
   | { k: 'write' }
