@@ -7,22 +7,12 @@ import {
   readScore, forecastConfidence, updatedAgoText, buildSourceComparison, middleOfModels, forecastLocalDate,
 } from '../services/weather';
 import { DaySky, dateAt, labelMinutes, tzMinutes } from '../services/planner';
+import { skyHours } from '../services/stopPagePure';
 import { dayEvents, dayStartMs, fmtMinute } from '../utils/sunEngine';
 import StopWeatherCard from './StopWeatherCard';
 
-// T's peaks-out chance (t_day_sky, 0-100 per 15 min) averaged per local hour; hours with no slot (night) are absent.
-export function skyByHour(sky: DaySky | null | undefined, tz?: string): Map<number, number> {
-  const acc = new Map<number, { s: number; k: number }>();
-  for (const sl of sky?.slots ?? []) {
-    const m = tzMinutes(sl.t, tz);
-    if (m == null || typeof sl.out !== 'number') continue;
-    const h = Math.floor(m / 60), a = acc.get(h) ?? { s: 0, k: 0 };
-    a.s += sl.out; a.k += 1; acc.set(h, a);
-  }
-  const out = new Map<number, number>();
-  acc.forEach((a, h) => out.set(h, Math.round(a.s / a.k)));
-  return out;
-}
+// T's peaks-out chance averaged per local hour (stopPagePure.skyHours, trip time).
+export const skyByHour = (sky: DaySky | null | undefined, tz?: string) => skyHours(sky?.slots, t => tzMinutes(t, tz));
 
 // Sunrise / sunset with the same sun maths and the same rounding as Sun & Moon (sunEngine.dayEvents), so the card and
 // the slider can't read 7:34 and 7:35 for one sunrise (walk-through S18). Open-Meteo's own times are cut to the minute.

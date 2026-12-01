@@ -290,7 +290,8 @@ export default function StopDetailScreen() {
         {/* Planner chance + settings (TEST app only until the solver is signed off) */}
         {PLANNER_ON && OPTION3_UI ? (
           <StopTCard stopId={stop.id} planner={planner} tripId={currentTripData?.trip?.id ?? null} tripDate={day?.date ?? null}
-            days={currentTripData?.days ?? []} timeLabel={stop.time_label ?? null} tz={currentTripData?.trip?.timezone ?? undefined} />
+            days={currentTripData?.days ?? []} timeLabel={stop.time_label ?? null} tz={currentTripData?.trip?.timezone ?? undefined}
+            name={stop.name} duration={stop.duration_minutes ?? null} />
         ) : null}
         {PLANNER_ON && !OPTION3_UI && (
           <StopPlannerSection stopId={stop.id} planner={planner} tripId={currentTripData?.trip?.id ?? null} tripDate={day?.date ?? null}

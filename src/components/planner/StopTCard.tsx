@@ -4,41 +4,56 @@ import { useNavigation } from '@react-navigation/native';
 import { format, parseISO } from 'date-fns';
 import { colors, spacing, radius } from '../../theme';
 import {
-  CurveSlot, LIGHT_CHOICES, LIGHT_WORDS, Light, ShotStatus, StopSettings, StopShot, TIER_CHOICES, clock12, fetchStopCurve,
+  CurveSlot, LIGHT_CHOICES, Light, ShotStatus, StopSettings, StopShot, TIER_CHOICES, clock12, fetchStopCurve,
   fetchStopSettings, labelMinutes, markShot, minutesLabel, saveStopSettings, tzMinutes,
 } from '../../services/planner';
 import { useTripClock } from '../../services/tripClock';
-import { VERDICT_TEXT, Verdict, countText, verdictOf } from '../../services/plannerWords';
+import { VERDICT_TEXT, Verdict, isLightOnly, verdictOf } from '../../services/plannerWords';
 import { mineVisit, placements, samePlace } from '../../services/plannerWeek';
-import { TCurve, bestWindow, useTCurves } from '../../services/tCurve';
+import { bestDayAhead } from '../../services/bestDay';
+import { TCurve, bestInStay, bestWindow, useSkyCurves } from '../../services/tCurve';
 import { replanFromNow } from '../../services/replanFromNow';
 import { failReplanNow, useReplanNow } from '../../services/replanNowStore';
 import { useTripStore } from '../../store/tripStore';
 import { errText } from '../../utils/errText';
-import { DayPlanner, forgetTiers } from './DayPlannerHints';
+import { DayPlanner, forgetTiers, stopHint } from './DayPlannerHints';
 import { MiniCurve, TDayChart } from './TChart';
 
 // The stop page's T card, planner look round 2 (Phil, 28 Nov 2026: OK'd https://claude.ai/artifact/5o13SQdCPoAyhJzDwwez9P
-// after calling the first option 3 build ugly, too big, settings never folded, a flat chart). One thing first: the best
-// time on this day; then your time in one line; T's own curve for the day (RPC t_stop_curve); small day cards with their
-// own curves; the settings folded into one summary line that opens.
+// after calling the first option 3 build ugly, too big, settings never folded, a flat chart). Walk-through fixes,
+// 1 Dec 2026 (S3 S4 S5 S6 S9 S15 T13 X1 X2): the card leads with the ONE number the trip page's card shows for this
+// stop at its time (CHANCE = the chance the peaks are out, plannerWords oneChance, read through the same stopHint),
+// a fine-in-cloud stop shows that number with a "Fine in cloud" badge and no verdict word, a long stay is judged over
+// the whole stay, a visit that is over says so and shows Phil's mark with no advice, the chart plots the same number
+// (the day's sky), and the day strip starts today and marks the best day still ahead (services/bestDay).
 
 const AMBER = '#e0b34a';
 const VCOLOR: Record<Verdict, string> = { good: colors.signalOk, even: colors.textPrimary, long: AMBER, skip: '#8a8a8a' };
-const SHORT: Record<Verdict, string> = { good: 'Good', even: 'Toss-up', long: 'Long shot', skip: 'Skip' };
+const SHORT: Record<Verdict, string> = { good: 'Good bet', even: 'Toss-up', long: 'Long shot', skip: 'Skip' };
+const MARK_TEXT: Record<string, string> = { nailed: 'Nailed it', got: 'Go back for better' };
+// T writes "back" for backlit on some plans ("toss-up · back" on Swan Lake's page)
+const lightWord = (x: string | null | undefined) => (!x ? null : x === 'back' ? 'backlit' : x);
+const shortDay = (d: string) => format(parseISO(d), 'EEE');
 
-export default function StopTCard({ stopId, planner, tripId, tripDate, days, timeLabel, tz: tripTz }: {
+export default function StopTCard({ stopId, planner, tripId, tripDate, days, timeLabel, tz: tripTz, name, duration }: {
   stopId: string; planner: DayPlanner | null; tripId: string | null; tripDate: string | null; days: any[];
-  timeLabel: string | null; tz?: string;
+  timeLabel: string | null; tz?: string; name?: string | null; duration?: number | null;
 }) {
   const navigation = useNavigation<any>();
   const tz: string | undefined = planner?.run?.params?.tz ?? tripTz;
   const week = planner?.week ?? null;
   const run = planner?.run ?? null;
-  const dates = useMemo(() => days.filter((d: any) => d.date).map((d: any) => d.date as string), [days]);
-  const curves = useTCurves(stopId, dates, planner?.run?.id ?? null);   // read again when T's plan changes
+  const clock = useTripClock(tz);
+  const today = clock.date;   // the trip's date, not the phone's
+  // The day strip starts today (S15: it opened on three days that were over and cut today's tile), plus this page's own
+  // day when that is earlier, so a page for a past visit still shows its day.
+  const stripDays = useMemo(() => days.filter((d: any) => d.date && (d.date >= today || d.date === tripDate)), [days, today, tripDate]);
+  const stripDates = useMemo(() => stripDays.map((d: any) => d.date as string), [stripDays]);
+  const curves = useSkyCurves(tripId, stripDates, run?.id ?? null);   // read again when T's plan changes
+  const lightOnly = isLightOnly(run);
   const got = tripDate ? curves.get(tripDate) : undefined;
-  const curve: TCurve | undefined = got === false ? undefined : got;
+  // a day T planned on typical light has no forecast behind it: no sky, whatever a build may hold
+  const curve: TCurve | undefined = lightOnly ? null : got === false ? undefined : got;
   // Past the forecast: the old light-only curve, drawn dotted (typical light).
   const [typical, setTypical] = useState<CurveSlot[] | null>(null);
   useEffect(() => {
@@ -48,111 +63,148 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
     fetchStopCurve(stopId, tripDate).then(c => { if (alive) setTypical(c.slots); }).catch(() => {});
     return () => { alive = false; };
   }, [stopId, tripDate, curve === null]);
+  // Phil's mark for this place (shown on a visit that is over); kept in step with the settings below.
+  const [setting, setSetting] = useState<StopSettings | null>(null);
+  const [shots, setShots] = useState<StopShot[]>([]);
+  useEffect(() => { fetchStopSettings(stopId).then(r => { setSetting(r.setting); setShots(r.shots); }).catch(() => {}); }, [stopId]);
 
-  const mineV = planner?.mine?.visits.find(v => samePlace(week, v.stop_id, stopId) && v.rated !== false && v.p_good != null)
-    ?? (tripDate ? mineVisit(week, stopId, tripDate) : null);
-  const bestV = planner?.best?.visits.find(v => samePlace(week, v.stop_id, stopId) && v.p_good != null) ?? null;
-  const pillV = bestV ?? mineV;
-  const pill = pillV ? verdictOf(pillV.p_good) : null;
   const slots = curve?.slots ?? null;
-  const win = slots ? bestWindow(slots) : null;
-  const winText = win && slots ? `${clock12(slots[win[0]].t, tz)} – ${minutesLabel((tzMinutes(slots[win[1]].t, tz) ?? 0) + 15)}` : null;
+  const at = (t: string) => tzMinutes(t, tz);
   const youMin = labelMinutes(timeLabel);
-  const vd = mineV ? verdictOf(mineV.p_good) : null;
-  const light = mineV?.light ? LIGHT_WORDS[mineV.light] ?? mineV.light : null;
-  const bestDay = placements(week, stopId)[0]?.date ?? null;
-  // When T itself plans this stop (28 Nov 2026 audit: round 2 had dropped the old card's "T's plan: 10:30 AM instead"):
-  // this day at another time than yours, else the day T does it, else that T leaves it out.
+  const endMin = youMin != null ? youMin + Math.max(0, duration ?? 0) : null;
+  const over = !!tripDate && (tripDate < today || (tripDate === today && (endMin ?? youMin) != null && clock.min > (endMin ?? youMin)!));
+  // The one number: the same stopHint the trip page's card reads (same plan, same visit, same time).
+  const hint = stopHint(stopId, planner, name, timeLabel);
+  const cloudOk = !!planner?.cloudOk?.has(stopId);
+  const stay = youMin != null && endMin != null && endMin - youMin >= 45 ? bestInStay(slots, at, youMin, endMin) : null;
+  const atYou = youMin != null ? bestInStay(slots, at, youMin, youMin) : null;
+  const p: number | null = hint && !hint.done ? hint.p : stay ? stay.slot.pct / 100 : atYou ? atYou.slot.pct / 100 : null;
+  const dark = hint?.dark ?? null;
+  const vd: Verdict | null = p != null && !dark && !cloudOk && curve !== null ? verdictOf(p) : null;
+  const light = lightWord(hint?.light);
+  const mark = setting?.shot_status ?? null;
+
+  const win = slots ? bestWindow(slots) : null;
+  const winText = win && slots ? `${clock12(slots[win[0]].t, tz)} – ${minutesLabel((at(slots[win[1]].t) ?? 0) + 15)}` : null;
+  const winFrom = win && slots ? at(slots[win[0]].t) : null, winTo = win && slots ? (at(slots[win[1]].t) ?? 0) + 15 : null;
+  const bestV = planner?.best?.visits.find(v => samePlace(week, v.stop_id, stopId) && v.p_good != null) ?? null;
+  // The best day still ahead (S5 / X2): the one rule every screen uses (services/bestDay); never a day that is over.
+  const bestDay = bestDayAhead(week, stopId, today, new Date())?.date ?? null;
+  // When T itself plans this stop: this day at another time than yours, else the day T does it, else that T leaves it out.
   const tMin = bestV?.start ? tzMinutes(bestV.start, tz) : null;
   const tDiffers = tMin != null && (youMin == null || Math.abs(tMin - youMin) >= 10);
-  const clock = useTripClock(tz);
-  const today = clock.date;   // the trip's date, not the phone's
-  const other = !bestV && tripDate ? placements(week, stopId).filter(p => p.date !== tripDate && p.date >= today).sort((a, b) => a.date.localeCompare(b.date))[0] ?? null : null;
-  const bestVd = bestV ? verdictOf(bestV.p_good) : null;
-  const tLine: React.ReactNode = !week || !tripDate || tripDate < today ? null
-    : bestV?.start ? (tDiffers ? <>T goes <Text style={st.yoursB}>{clock12(bestV.start, tz)}</Text>{bestVd ? <Text style={{ color: VCOLOR[bestVd], fontWeight: '700' }}> · {VERDICT_TEXT[bestVd]}</Text> : null}</> : null)
-    : other ? <>T does it <Text style={st.yoursB}>{format(parseISO(other.date), 'EEE')}{other.visit.start ? ` ${clock12(other.visit.start, other.run?.params?.tz ?? tz)}` : ''}</Text> instead</>
+  const other = !bestV && tripDate ? placements(week, stopId).filter(x => x.date !== tripDate && x.date >= today).sort((a, b) => a.date.localeCompare(b.date))[0] ?? null : null;
+  const bestVd = bestV?.p_good != null ? verdictOf(bestV.p_good) : null;
+  // S6: when T goes at a time outside the day's best window, a few words why, only from what the plan shows.
+  const tWhy = (() => {
+    if (!tDiffers || tMin == null || winFrom == null || winTo == null || (tMin >= winFrom - 10 && tMin <= winTo + 10)) return null;
+    if (cloudOk) return 'fine in cloud, so any hour works';
+    const taken = planner?.best?.visits.find(v => !samePlace(week, v.stop_id, stopId) && !v.booked && v.start && v.end
+      && (tzMinutes(v.start, tz) ?? 9999) <= winFrom + 15 && (tzMinutes(v.end, tz) ?? -1) >= winFrom);
+    return taken?.name ? `its best hour goes to ${taken.name}` : "fits T's route that day";
+  })();
+  const tLine: React.ReactNode = !week || !tripDate || over ? null
+    : bestV?.start ? (tDiffers ? <>T goes <Text style={st.yoursB}>{clock12(bestV.start, tz)}</Text>{bestVd && !cloudOk ? <Text style={{ color: VCOLOR[bestVd], fontWeight: '700' }}> · {VERDICT_TEXT[bestVd]}</Text> : null}{tWhy ? ` · ${tWhy}` : ''}</> : null)
+    : other ? <>T does it <Text style={st.yoursB}>{shortDay(other.date)}{other.visit.start ? ` ${clock12(other.visit.start, other.run?.params?.tz ?? tz)}` : ''}</Text> instead</>
     : planner?.nailed?.has(stopId) ? <>Nailed: T leaves it out</>
     : planner?.best ? <>Not in T's plan this day</> : null;
   const pressAt = useRef<{ x: number; y: number } | null>(null);
+  const pill: { text: string; color: string; solid?: boolean } | null =
+    over ? { text: mark ? MARK_TEXT[mark] : 'Over', color: mark === 'nailed' ? colors.signalOk : '#8a8a8a', solid: mark === 'nailed' }
+    : cloudOk && p != null && curve !== null ? { text: 'Fine in cloud', color: colors.textPrimary }
+    : dark ? { text: dark === 'before sunrise' ? 'Before sunrise' : 'After sunset', color: '#8a8a8a' }
+    : vd ? { text: VERDICT_TEXT[vd], color: VCOLOR[vd], solid: vd === 'good' } : null;
+  // "At your 6:25 AM – 10:30 AM: best around 8:00 AM, inside your stay" (S9) / "At your 7:15 AM: before sunrise"
+  const youText = youMin == null ? null : over ? null
+    : stay && stay.min > youMin + 10 ? `At your ${timeLabel} – ${minutesLabel(endMin!)}: best around ${minutesLabel(stay.min)}, inside your stay`
+    : dark ? `At your ${timeLabel}: ${dark}`
+    : `At your ${timeLabel}${light ? ` · ${light}` : ''}`;
 
   return (
     <View style={st.card}>
       <View style={st.hd}>
         <Text style={st.lbl}>T · {tripDate ? format(parseISO(tripDate), 'EEE d MMM').toUpperCase() : 'THIS STOP'}</Text>
-        {pill ? <Text style={[st.pill, pill === 'good' ? st.pillOk : { color: VCOLOR[pill], borderColor: VCOLOR[pill] }]}>{VERDICT_TEXT[pill]}</Text> : null}
+        {pill ? <Text style={[st.pill, pill.solid ? st.pillOk : { color: pill.color, borderColor: pill.color }]}>{pill.text}</Text> : null}
       </View>
       {!tripDate ? <Text style={st.yours}>This stop isn't on a dated day.</Text> : (
         <>
           <View style={st.best}>
-            {winText ? (
+            {over ? (
               <>
-                <Text style={st.w} accessibilityLabel={`Best time ${winText}`}>{winText}</Text>
-                <Text style={st.q}>best light, {slots![win![0]].good} of {slots![win![0]].of} models</Text>
+                <Text style={st.overT}>This visit is over</Text>
+                <Text style={st.q}>{mark ? `You marked it: ${MARK_TEXT[mark]}` : 'Not marked'}</Text>
               </>
-            ) : curve === null ? <Text style={st.q}>Typical light only: no forecast for this day yet.</Text>
-              : got === false ? <Text style={st.q}>No signal: T's chances show once it can read them.</Text>
+            ) : curve === null ? <Text style={st.q} accessibilityLabel="No forecast yet">No forecast yet · typical light</Text>
+              : got === false && !lightOnly ? <Text style={st.q}>No signal: T's chances show once it can read them.</Text>
               : curve === undefined ? <Text style={st.q}>Loading T's chances…</Text>
-              : <Text style={st.q}>No good light or weather at any time this day.</Text>}
+              : p != null ? (
+                <View style={st.numRow} accessibilityLabel={`${Math.round(p * 100)} percent chance${cloudOk ? ', fine in cloud' : vd ? `, ${VERDICT_TEXT[vd]}` : ''}`}>
+                  <Text style={[st.num, vd ? { color: VCOLOR[vd] } : null]}>{Math.round(p * 100)}%</Text>
+                  <Text style={st.numK}>CHANCE</Text>
+                </View>
+              ) : <Text style={st.q}>No chance for this time yet.</Text>}
           </View>
-          {timeLabel ? (
-            <Text style={st.yours} numberOfLines={2}>
-              At your {timeLabel}: <Text style={st.yoursB}>{vd ? VERDICT_TEXT[vd].toLowerCase() : 'not scored yet'}</Text>
-              {mineV ? ` · ${light ?? countText(mineV, run).replace(/ forecasts$/, '')}` : ''}
+          {youText ? <Text style={st.yours} numberOfLines={2}>{youText}</Text> : null}
+          {!over && winText && curve ? (
+            <Text style={st.yours} numberOfLines={2} accessibilityLabel={`Best time ${winText}`}>
+              <Text style={st.yoursB}>{winText}</Text>
+              {` · best of the day, peaks out in ${slots![win![0]].good} of ${slots![win![0]].of} forecasts`}
             </Text>
           ) : null}
-          {tLine ? <Text style={st.yours} numberOfLines={1} accessibilityLabel="When T plans this stop">{tLine}</Text> : null}
+          {tLine ? <Text style={st.yours} numberOfLines={2} accessibilityLabel="When T plans this stop">{tLine}</Text> : null}
           <View style={st.chart}>
-            <TDayChart tMin={tDiffers ? tMin : null} goodAt={curve?.calibrated ? 70 : 60} slots={slots} typical={typical ? typical.map(s => ({ t: s.slot_at, pct: Math.round(s.p_good * 100) })) : null}
+            <TDayChart tMin={tDiffers && !over ? tMin : null} goodAt={70} slots={slots} typical={typical ? typical.map(s => ({ t: s.slot_at, pct: Math.round(s.p_good * 100) })) : null}
               tz={tz} nowMin={tripDate === today ? clock.min : null} nowLabel={clock.label.replace(' AM', '').replace(' PM', '')} youMin={youMin} youLabel={youMin != null ? minutesLabel(youMin).replace(' AM', '').replace(' PM', '') : null} />
           </View>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={st.days} accessibilityLabel="T's verdict for this stop on each day">
-            {days.filter((d: any) => d.date).map((d: any) => {
+            {stripDays.map((d: any) => {
+              const past = d.date < today;
               const td = week?.byDate.get(d.date);
               const tv = td?.best?.visits.find(v => samePlace(week, v.stop_id, stopId) && v.p_good != null) ?? null;
               const v = tv ?? (d.date === tripDate ? mineVisit(week, stopId, d.date) : null);
-              const k = v ? verdictOf(v.p_good) : null;
               const cg = curves.get(d.date);
               const c = cg === false ? undefined : cg;
+              const typ = c === null || (td ? isLightOnly(td.run) : false);
+              const k = v && !past && !typ ? (d.date === tripDate && p != null ? (cloudOk ? null : vd) : verdictOf(v.p_good)) : null;
               const pick = d.date === bestDay;
               const here = d.date === tripDate;
+              const word = past ? 'Over' : cloudOk && v && !typ ? 'Fine in cloud' : k ? SHORT[k] : typ ? 'Typical' : '–';
               return (
                 <TouchableOpacity key={d.id} style={[st.dy, pick && st.dyPick, here && !pick && st.dyHere]} activeOpacity={0.8}
                   onPressIn={e => { pressAt.current = { x: e.nativeEvent.pageX, y: e.nativeEvent.pageY }; }}
                   onPress={e => {
                     // a swipe that ended on a card is not a tap (emulator run 186: a page swipe opened Sunday)
-                    const p = pressAt.current;
-                    if (p && (Math.abs(e.nativeEvent.pageX - p.x) > 10 || Math.abs(e.nativeEvent.pageY - p.y) > 10)) return;
+                    const pp = pressAt.current;
+                    if (pp && (Math.abs(e.nativeEvent.pageX - pp.x) > 10 || Math.abs(e.nativeEvent.pageY - pp.y) > 10)) return;
                     if (tripId) (navigation as any).popTo('Trip', { tripId, date: d.date });
                   }}
-                  accessibilityRole="button" accessibilityLabel={`${format(parseISO(d.date), 'EEEE d MMM')}: ${k ? VERDICT_TEXT[k] : c === null ? 'typical light' : "not in T's plan"}${pick ? ', best day' : ''}. Open that day`}>
-                  <Text style={[st.dyA, here && { color: colors.textPrimary }]}>{format(parseISO(d.date), 'EEE d')}</Text>
-                  <Text style={[st.dyV, { color: k ? VCOLOR[k] : '#666666' }]} numberOfLines={1}>{k ? SHORT[k] : c === null ? 'typical' : '–'}</Text>
-                  <MiniCurve values={c ? c.slots.map(x => x.pct) : null} width={58} height={16} dim={!k || k === 'skip'} />
+                  accessibilityRole="button" accessibilityLabel={`${format(parseISO(d.date), 'EEEE d MMM')}: ${past ? 'over' : k ? VERDICT_TEXT[k] : cloudOk && v && !typ ? 'fine in cloud' : typ ? 'typical light' : "not in T's plan"}${pick ? ', best day' : ''}. Open that day`}>
+                  <Text style={[st.dyA, here && { color: colors.textPrimary }]}>{format(parseISO(d.date), 'EEE d')}{pick ? ' · best' : ''}</Text>
+                  <Text style={[st.dyV, { color: k ? VCOLOR[k] : '#666666' }]} numberOfLines={1} adjustsFontSizeToFit>{word}</Text>
+                  <MiniCurve values={c ? c.slots.map(x => x.pct) : null} width={64} height={16} dim={past || !k || k === 'skip'} />
                 </TouchableOpacity>
               );
             })}
           </ScrollView>
         </>
       )}
-      <SettingsFold stopId={stopId} tripId={tripId} />
+      <SettingsFold stopId={stopId} tripId={tripId} setting={setting} shots={shots} onSetting={setSetting} />
     </View>
   );
 }
 
 // One summary line that opens into segmented rows. Every change is saved as Phil's own setting and T re-plans by itself
 // 4 s after the last tap (one request for several taps).
-function SettingsFold({ stopId, tripId }: { stopId: string; tripId: string | null }) {
+function SettingsFold({ stopId, tripId, setting, shots, onSetting: setSetting }: {
+  stopId: string; tripId: string | null; setting: StopSettings | null; shots: StopShot[]; onSetting: (s: StopSettings | null) => void;
+}) {
   const [open, setOpen] = useState(false);
-  const [setting, setSetting] = useState<StopSettings | null>(null);
-  const [shots, setShots] = useState<StopShot[]>([]);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [changed, setChanged] = useState(false);
   const { currentTripData } = useTripStore();
   const nowRun = useReplanNow(tripId);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  useEffect(() => { fetchStopSettings(stopId).then(r => { setSetting(r.setting); setShots(r.shots); }).catch(() => {}); }, [stopId]);
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
   const replanSoon = () => {
     if (!tripId) return;
@@ -268,11 +320,15 @@ const st = StyleSheet.create({
   best: { paddingHorizontal: 12, paddingTop: 6 },
   w: { fontSize: 22, fontWeight: '700', color: colors.textPrimary },
   q: { fontSize: 12, color: '#8a8a8a', marginTop: 1 },
+  numRow: { flexDirection: 'row', alignItems: 'baseline', gap: 6 },
+  num: { fontSize: 26, fontWeight: '800', color: colors.textPrimary },
+  numK: { fontSize: 11, fontWeight: '800', letterSpacing: 1.2, color: '#8a8a8a' },
+  overT: { fontSize: 16, fontWeight: '700', color: '#dddddd' },
   yours: { paddingHorizontal: 12, paddingTop: 3, fontSize: 11.5, color: '#8a8a8a' },
   yoursB: { color: '#dddddd', fontWeight: '600' },
   chart: { paddingHorizontal: 6, paddingTop: 6 },
   days: { gap: 6, paddingHorizontal: 12, paddingTop: 10 },
-  dy: { width: 70, borderRadius: 10, borderWidth: 1, borderColor: '#262626', paddingHorizontal: 6, paddingTop: 6, paddingBottom: 5, backgroundColor: '#171717' },
+  dy: { width: 78, borderRadius: 10, borderWidth: 1, borderColor: '#262626', paddingHorizontal: 6, paddingTop: 6, paddingBottom: 5, backgroundColor: '#171717' },
   dyPick: { borderColor: colors.signalOk, backgroundColor: '#0f1913' },
   dyHere: { borderColor: '#555555' },
   dyA: { fontSize: 10, color: '#8a8a8a', fontWeight: '700' },
