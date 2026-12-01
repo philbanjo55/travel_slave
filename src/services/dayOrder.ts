@@ -53,8 +53,27 @@ export function overlapsOf(rows: { id?: string; name?: string | null; time_label
 //   - a faded row ('skipped', Phil's own, kept if he does not accept) is checked against the rows of Phil's list that
 //     show his own time ('same' and other faded rows). It may name a plain row; nothing names it.
 // Without kinds every row is Phil's (plain overlapsOf).
+export type RowKind = { kind: 'same' | 'moved' | 'added' | 'skipped'; mineTime?: string | null } | null | undefined;
+// The rows of the list on screen (T's day as shown: plain, moved and added rows, not the faded ones), as indexes in row
+// order. Without kinds every row is on it. The one rule for overlap marks (overlapsByList) and drive lines (drivePrev).
+export function shownList(n: number, kinds: RowKind[] | null | undefined): number[] {
+  const all = Array.from({ length: n }, (_, i) => i);
+  return kinds ? all.filter(i => (kinds[i]?.kind ?? 'same') !== 'skipped') : all;
+}
+
+// The row a drive line measures from (round 9): the row before it on the same shown list, skipping faded rows; a faded
+// row (T leaves it out) has no drive line, and no drive line measures to or from one (Wed 2 Dec on Teton Live read
+// "22 min drive, but the stops overlap by 3h 40m" from T's Moulton barns 8:15 AM-12:20 PM to the faded Cunningham Cabin
+// 8:40 AM, and "38 min drive ... 55 min" from a faded North of Kelly). -1 = no drive line for row i.
+export function drivePrev(n: number, kinds: RowKind[] | null | undefined): number[] {
+  const out = Array.from({ length: n }, () => -1);
+  const shown = shownList(n, kinds);
+  for (let k = 1; k < shown.length; k++) out[shown[k]] = shown[k - 1];
+  return out;
+}
+
 export type ListRow = { id?: string; name?: string | null; time_label?: string | null; duration_minutes?: number | null };
-export function overlapsByList(rows: ListRow[], kinds: ({ kind: 'same' | 'moved' | 'added' | 'skipped'; mineTime?: string | null } | null | undefined)[] | null,
+export function overlapsByList(rows: ListRow[], kinds: RowKind[] | null,
                                minutesOf: (label?: string | null) => number | null): Map<number, string[]> {
   if (!kinds) return overlapsOf(rows, minutesOf);
   const out = new Map<number, string[]>();
@@ -65,7 +84,7 @@ export function overlapsByList(rows: ListRow[], kinds: ({ kind: 'same' | 'moved'
     if (add.length) out.set(k, [...had, ...add]);
   };
   // the shown list: every row that is not faded, at its shown time
-  const shown = rows.map((_, i) => i).filter(i => kindOf(i) !== 'skipped');
+  const shown = shownList(rows.length, kinds);
   overlapsOf(shown.map(i => rows[i]), minutesOf).forEach((names, j) => put(shown[j], names));
   // a faded row against Phil's rows that show his own time (plain and faded rows); only the faded row is marked
   const mine = rows.map((_, i) => i).filter(i => kindOf(i) === 'same' || kindOf(i) === 'skipped');

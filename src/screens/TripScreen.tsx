@@ -35,7 +35,7 @@ import ProgressBar from '../components/ProgressBar';
 import { errText } from '../utils/errText';
 import { DayBar, NowLine, ReplanFromNowBar, TripMenu, WeekStrip, skipWords, weekTiles } from '../components/planner/Option3';
 import { cardsTen } from '../services/stopHint';
-import { clockOrder, dayOver, driveBetween, nowPlace, overlapsByList, useDayDrives, useTripClock } from '../services/tripClock';
+import { clockOrder, dayOver, driveBetween, drivePrev, nowPlace, overlapsByList, useDayDrives, useTripClock } from '../services/tripClock';
 import { auditLines, busyToday, tierWords, useWeekAudit } from '../services/weekAudit';
 import { useTripPlaces } from '../services/stopsPage';
 
@@ -517,11 +517,15 @@ export default function TripScreen() {
   const nowAt = OPTION3_UI && !stopsOn && !!day?.date && day.date === clock.date ? nowPlace(nowRows, clock.min, labelMinutes) : null;
   // Rows that overlap in time (T1), and each row's drive from the row above it in clock order (T15).
   // On the merged timeline only rows of the same list (yours, or T's) are checked against each other (NEW-1, round 5).
-  const overlaps = overlapsByList(nowRows, ghostRows ? ghostRows.map(r => ({ kind: r.tag.kind, mineTime: r.tag.change?.was ?? null })) : null, labelMinutes);
+  const rowKinds = ghostRows ? ghostRows.map(r => ({ kind: r.tag.kind, mineTime: r.tag.change?.was ?? null })) : null;
+  const overlaps = overlapsByList(nowRows, rowKinds, labelMinutes);
   const storedStops: any[] = currentTripData.days?.[activeDay]?.stops ?? [];
   const storedSame = storedStops.length === stops.length && storedStops.every((x: any, i: number) => x.id === stops[i]?.id);
   const storedPrev = new Map<string, any>(storedSame ? storedStops.map((x: any, i: number) => [x.id, storedStops[i - 1] ?? null]) : []);
-  const driveOf = (i: number) => i > 0 ? driveBetween(nowRows[i - 1], nowRows[i], storedPrev.get(nowRows[i]?.id) ?? null, dayDrives, labelMinutes) : null;
+  // A drive line runs from the row above on the same shown list, never to or from a faded row (round 9, the rule of the
+  // overlap marks: dayOrder drivePrev / shownList).
+  const prevOf = drivePrev(nowRows.length, rowKinds);
+  const driveOf = (i: number) => prevOf[i] >= 0 ? driveBetween(nowRows[prevOf[i]], nowRows[i], storedPrev.get(nowRows[i]?.id) ?? null, dayDrives, labelMinutes) : null;
   // Press and hold (T12): a stop's mark only once its time has come (trip time); before that the bubble says so.
   const notYet = (item: any): string | null => {
     if (!day?.date || pastDay || day.date < clock.date) return null;
