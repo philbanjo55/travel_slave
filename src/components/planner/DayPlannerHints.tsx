@@ -140,8 +140,11 @@ export function useDayPlanner(tripId: string | null, date: string | null | undef
   const lastRead = useRef(0);
   const again = () => { if (Date.now() - lastRead.current > 60_000) setReads(n => n + 1); };
   useEffect(() => { if (focused) again(); }, [focused]);
-  // A Re-plan now just landed: read the plan again at once.
-  useEffect(() => onPlanLanded(() => setReads(n => n + 1)), []);
+  // A Re-plan now just landed: read the plan again at once, the week too (its one-minute shared copy was read before
+  // the new plans existed: emulator run 1 Dec 2026, the Re-plan bar said "T planned 11 min ago" 17 s after a re-plan
+  // whose new plans were all later days, which only the week holds).
+  const freshWeek = useRef(false);
+  useEffect(() => onPlanLanded(() => { freshWeek.current = true; setReads(n => n + 1); }), []);
   useEffect(() => {
     const sub = AppState.addEventListener('change', st => { if (st === 'active') again(); });
     return () => sub.remove();
@@ -163,7 +166,9 @@ export function useDayPlanner(tripId: string | null, date: string | null | undef
         // Each stop's chance at its own time ("your day", rank 0); T runs from before v51 have
         // only the best plan, so its visits stand in until the next plan.
         const byStop = new Map((mine ? mine.visits.filter(v => v.rated) : (best?.visits ?? []).filter(v => v.p_good != null)).map(v => [v.stop_id, v]));
-        const week = await withTimeout(tripWeek(tripId, daysRef.current)).catch(() => null);
+        const fresh = freshWeek.current;
+        freshWeek.current = false;
+        const week = await withTimeout(tripWeek(tripId, daysRef.current, fresh)).catch(() => null);
         const betterDay = betterDays(week, byStop, date, run);
         const ts = tierState(await tripTiers(tripId), run);
         const next: DayPlanner = { run, mine, best, byStop, betterDay, week, sky, ...ts };

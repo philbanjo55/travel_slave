@@ -54,7 +54,9 @@ function clock(iso: string | null | undefined, tz?: string | null, seconds = fal
   const d = new Date(iso);
   if (!Number.isFinite(d.getTime())) return '—';
   try {
-    return new Intl.DateTimeFormat('en-US', { timeZone: tz ?? undefined, hour: 'numeric', minute: '2-digit', ...(seconds ? { second: '2-digit' } : {}) }).format(d);
+    // plain spaces (Android writes a narrow no-break space before AM / PM), as planner.ts clockAt
+    return new Intl.DateTimeFormat('en-US', { timeZone: tz ?? undefined, hour: 'numeric', minute: '2-digit', ...(seconds ? { second: '2-digit' } : {}) }).format(d)
+      .replace(/[\u00a0\u202f\u2009]/g, ' ');
   } catch { return format(d, seconds ? 'h:mm:ss a' : 'h:mm a'); }
 }
 function tzName(tz: string | null | undefined): string | null {
