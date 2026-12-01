@@ -2215,7 +2215,10 @@ Deno.serve(async (req) => {
           }
           // A long outing left out costs 10; with tier_first a higher tier costs more to leave out (29 Nov 2026: with no
           // weather in either, Taggart & Bradley (B) kept the last ski day and Jenny Lake (A) was left out of the week).
-          if (!any) { assign.push(-1); dfs(k + 1, sc - (tierFirst ? 10 * (1 + Math.max(...u.map(x => nodes[x].ws))) : 10)); assign.pop(); }
+          // protect_long_big (1 Dec 2026, round 2): with a protected place on the list, any outing may also be left out at its
+          // penalty, so a GOD place outranks lower-tier outings for its last day (round 1: Teton Park Road + Emily's Pond
+          // filled the barns' last full day, because a place was only left out when no day had room for it).
+          if (!any || protBig.length) { assign.push(-1); dfs(k + 1, sc - (tierFirst ? 10 * (1 + Math.max(...u.map(x => nodes[x].ws))) : 10)); assign.pop(); }
         };
         dfs(0, 0);
         protDbg = !protBig.length ? null : protBig.map(u => ({ name: u.map(x => nodes[x].name).filter((x, i, a) => a.indexOf(x) === i).join(' + '),
