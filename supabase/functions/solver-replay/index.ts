@@ -833,7 +833,11 @@ Deno.serve(async (req) => {
       // A day whose last stop is its last booking (the flight home, 30 Oct 2026: the Faroes
       // flight day had no route, every plan had to drive 85 min back to the hotel after it) ends there.
       const endAt = anchors.length && lastOwn && anchors[anchors.length - 1].id === lastOwn.id ? lastOwn.id : undefined;
-      return { date: sp.date, light: sp.light, tripDate, startId: override ?? h.start, endId: override ?? endAt ?? h.end, anchors, own, earliestMin, latestMin,
+      // arrive_start (run config, 30 Nov 2026, Phil: OK): a day that opens with a booked arrival (the landing at JAC, with
+      // its pin) starts its drives there, not at the hotel of the night before (the airport is ~9 min nearer the park).
+      const arriveStop = cfg.arrive_start === true
+        ? own.find(s => s.time_locked && /arriv/i.test(s.name) && s.lat != null && labelMinutes(s.time_label) != null) : undefined;
+      return { date: sp.date, light: sp.light, tripDate, startId: override ?? arriveStop?.id ?? h.start, endId: override ?? endAt ?? h.end, anchors, own, earliestMin, latestMin,
                notes: null as DayNotes | null };
     });
     if (days.some(d => !d.startId || !d.endId)) return json({ ok: false, error: 'no hotel: pass hotel_stop_id' }, 400);
