@@ -3,7 +3,7 @@ import {
   View, Text, StyleSheet, TouchableOpacity, ScrollView,
   FlatList, ActivityIndicator, Alert, AppState,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useFocusEffect, useNavigation, useRoute } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTripStore, useTripData } from '../store/tripStore';
@@ -52,7 +52,11 @@ function tripToday(tz?: string): string {
 
 export default function TripScreen() {
   const navigation = useNavigation<any>();
-  // The SafeAreaView keeps the bottom edge clear of the phone's own buttons (T18); nothing else needs the insets here.
+  // The SafeAreaView keeps the list clear of the phone's own buttons (T18). The Accept bar is drawn with position
+  // absolute, bottom 0, which ignores the SafeAreaView's padding: it needs the bottom inset itself, else its Accept
+  // button sits under Android's Home / Back buttons and a tap there presses Back (emulator run 1 Dec 2026: Accept never
+  // applied on the robot trip; the same fix as 12 Nov 2026, lost in the T18 change).
+  const insets = useSafeAreaInsets();
   const route = useRoute<any>();
   const { tripId } = route.params;
   const jumpDate: string | undefined = route.params?.date;
@@ -821,7 +825,7 @@ export default function TripScreen() {
       />}
 
       {PLANNER_ON && ghostRows && !stopsOn && (ghost || !OPTION3_UI) ? (
-        <View style={[styles.ghostBar, { paddingBottom: spacing.lg }]}>
+        <View style={[styles.ghostBar, { paddingBottom: spacing.lg + insets.bottom }]}>
           {/* One line of what accepting does; the lists behind Details (the timeline stays visible). */}
           <TouchableOpacity onPress={() => (previewErr && !ghostPreview ? setPreviewTry(n => n + 1) : setGhostDetails(v => !v))} style={styles.ghostSummary} accessibilityRole="button"
             accessibilityState={{ expanded: ghostDetails }}>
@@ -902,7 +906,7 @@ export default function TripScreen() {
           </View>
         </View>
       ) : PLANNER_ON && acceptStep && !accepting ? (
-        <View style={[styles.ghostBar, { paddingBottom: spacing.lg }]}>
+        <View style={[styles.ghostBar, { paddingBottom: spacing.lg + insets.bottom }]}>
           <AcceptBar a={acceptStep} />
         </View>
       ) : null}

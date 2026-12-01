@@ -246,7 +246,9 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
   // timeline below shows the stops, their times and Phil's marks.
   if (past) {
     return (
-      <View style={styles.bar} accessibilityLabel="This day is over">
+      // own key: the bar of a day ahead is a different view, so this label is never left on it (emulator run 1 Dec 2026:
+      // every day after a finished one still carried "This day is over" for screen readers)
+      <View key="over" style={styles.bar} accessibilityLabel="This day is over">
         <Text style={styles.barSub}>This day is over.</Text>
       </View>
     );
@@ -278,7 +280,7 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
   // When the forecast will reach a day too far out for one (Phil, 29 Nov 2026).
   const reachDay = dayFc?.reach_from && dayFc.reach_from > format(new Date(clockNow), 'yyyy-MM-dd') ? format(parseISO(dayFc.reach_from), 'EEE d MMM') : null;
   return (
-    <View style={styles.bar}>
+    <View key="plan" style={styles.bar}>
       {!past && typicalDay ? (
         <View style={styles.fcLine} accessibilityLabel="Too far out for a forecast. Planned on typical light.">
           <Ionicons name="cloud-offline-outline" size={14} color="#d9b45a" />
@@ -380,7 +382,7 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
           <Text style={styles.warnRowT} numberOfLines={2}>⚠ {headline(review)} {checkOpen ? '⌃' : '›'}</Text>
         </TouchableOpacity>
       ) : null}
-      {flagged && checkOpen ? <PlanCheckRow tripId={tripId} date={date} tz={tz} onTellT={setTell} /> : null}
+      {flagged && checkOpen ? <PlanCheckRow tripId={tripId} date={date} tz={tz} onTellT={setTell} startOpen /> : null}
       {past ? <Text style={styles.barSub}>This day is over: nothing to change.</Text> : (
         <TellTRow tripId={tripId} date={date} dayLabel={dayWords} places={places} open={tell} onOpened={() => setTell(null)} dayStops={dayStops}
           side={weekSame ? (

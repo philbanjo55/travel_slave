@@ -269,7 +269,8 @@ function ShootCard3({ item, weather: w, planner, ghost, dayDate, overlap, past, 
           {hint?.dark && !typical && !gone ? <Text style={styles.meta3} accessibilityLabel={hint.dark === 'before sunrise' ? 'Before sunrise' : 'After sunset'}>{hint.dark === 'before sunrise' ? 'Before sunrise' : 'After sunset'}</Text> : null}
           {lateEnd && !gone ? <Text style={[styles.meta3, { color: AMBER }]} accessibilityLabel="Ends after sunset">Ends after sunset</Text> : null}
         </View>
-        {overlap && !gone ? <Text style={[styles.meta3, { color: AMBER }]} numberOfLines={1}>{overlap}</Text> : null}
+        {/* Phil's own row overlaps another, faded (T leaves it out) or not: it is still on his day, so it says so (T1). */}
+        {overlap ? <Text style={[styles.meta3, { color: AMBER }]} numberOfLines={1}>{overlap}</Text> : null}
         {!gone && hint?.chip && mark !== 'nailed' && !past ? <Text style={styles.chip3} numberOfLines={1}>{hint.chip}</Text> : null}
         {/* A place nailed on another visit: one plain word here, the NAILED pill stays on the visit that is over. */}
         {!gone && mark === 'nailed' ? <Text style={styles.meta3}>Already nailed</Text> : !gone ? <MarkPill status={mark} /> : null}

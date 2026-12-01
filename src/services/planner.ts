@@ -493,7 +493,10 @@ export function minutesLabel(min: number): string {
 // Jackson a live camera picture read "3:17 PM" beside stops timed in Jackson time (Phil, 28 Nov 2026).
 export function clockAt(d: Date, tz?: string | null, seconds = false): string {
   try {
-    return new Intl.DateTimeFormat('en-US', { timeZone: tz || undefined, hour: 'numeric', minute: '2-digit', ...(seconds ? { second: '2-digit' } : {}), hour12: true }).format(d);
+    // Plain spaces: Android's Intl writes "3:20\u202fAM" (a narrow no-break space), which broke every ' AM' / ' PM'
+    // match and trim in the app (the chart's NOW label kept its "AM") and set this clock apart from minutesLabel.
+    return new Intl.DateTimeFormat('en-US', { timeZone: tz || undefined, hour: 'numeric', minute: '2-digit', ...(seconds ? { second: '2-digit' } : {}), hour12: true }).format(d)
+      .replace(/[\u00a0\u202f\u2009]/g, ' ');
   } catch { return minutesLabel(d.getHours() * 60 + d.getMinutes()); }
 }
 // A moment as the day and clock where the trip is, "Mon 7:13 PM" (T9, 1 Dec 2026: "Plan check · 9:13 PM" was phone time
