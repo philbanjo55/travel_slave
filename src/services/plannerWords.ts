@@ -247,10 +247,12 @@ export function dayTen(plan: Plan | undefined | null, tierOf: (id: string) => st
 // The day's word is the stops' word on the day's exact average (the same thresholds as a stop's chance), and the number
 // shown stays inside that word's band (App walk-through, 1 Dec 2026: "4/10 Toss-up day" sat over stops reading 33%,
 // 34%, 34% Long shot, because 3.5 rounded up into Toss-up): Good bet 7-10, Toss-up 4-6, Long shot 1-3, Skip 0.
-const TEN_MAX: Record<Verdict, number> = { good: 10, even: 6, long: 3, skip: 0 };
-export const tenShown = (x: number) => Math.min(Math.round(x), TEN_MAX[verdictOf(x / 10)]);
+// One rule (round 8, 1 Dec 2026: Wed / Thu cards averaging 39% showed 3 while Tue's 76.5% showed 8, one rounded down and
+// one up): the number shown is the whole tenths ROUNDED DOWN (3.9 -> 3, 7.65 -> 7), and the word is the band of the
+// number shown (7-10 Good bet, 4-6 Toss-up, 1-3 Long shot, 0 Skip), so they can never disagree.
+export const tenShown = (x: number) => Math.max(0, Math.min(10, Math.floor(x + 1e-9)));
 export const tenText = (x: number | null | undefined) => (x == null ? '–' : String(tenShown(x)));
-export const tenVerdict = (x: number | null | undefined): Verdict | null => (x == null ? null : verdictOf(x / 10));
+export const tenVerdict = (x: number | null | undefined): Verdict | null => (x == null ? null : verdictOf(tenShown(x) / 10));
 
 // Which plan this is and when it was made: "Evening plan · 9:30 PM", "Morning re-plan · 6:40 AM".
 // The planner version that made the plan (Phil, 8 Nov 2026): "T (BA)" once solver-replay v91 stamps it.

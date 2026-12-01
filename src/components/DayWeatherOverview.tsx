@@ -163,13 +163,19 @@ export function TDayWeather({ stops, weather, sky, tz }: {
   const line = [
     lo != null && hi != null ? (lo === hi ? `${lo}°F` : `${lo}–${hi}°F`) : null,
     gust != null ? `gusts to ${gust} mph` : null,
-    wet != null ? `${cold ? 'snow' : 'rain or snow'} chance up to ${Math.round(wet)}%` : null,
+    // none at all is left out (round 8: "rain or snow chance up to 0%")
+    wet != null && Math.round(wet) > 0 ? `${cold ? 'snow' : 'rain or snow'} chance up to ${Math.round(wet)}%` : null,
   ].filter(Boolean).join(' · ');
+  // How many sources the day's counts are out of, and why it can differ from another day's (round 8: Thu's pages said
+  // "6 of 7" where Tue / Wed said "of 6"): T plans each day on the forecasts that reach it.
+  const of = sky?.slots?.length ? Math.max(...sky.slots.map(x => x.of ?? 0)) : 0;
+  const srcLine = of > 0 ? `${of} weather sources for this day (not every forecast reaches every day).` : null;
   return (
-    <View style={styles.tCard} accessibilityLabel={`Day weather. ${line}. ${parts.join('. ')}`}>
+    <View style={styles.tCard} accessibilityLabel={`Day weather. ${line}. ${parts.join('. ')}${srcLine ? `. ${srcLine}` : ''}`}>
       <Text style={styles.label}>DAY WEATHER</Text>
       {line ? <Text style={styles.tLine}>{line}</Text> : null}
       {parts.length ? <Text style={styles.tSky}>{parts.join(' · ')}</Text> : null}
+      {srcLine ? <Text style={styles.tSky}>{srcLine}</Text> : null}
     </View>
   );
 }
