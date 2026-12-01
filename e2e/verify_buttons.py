@@ -445,9 +445,19 @@ def plan_check_card():
     # app opens it at once since 1 Dec 2026, an older build needs a second tap on it (run 1: "details" failed).
     rows2 = [c for c in t.clickables if c['label'].startswith("Claude's plan check")]
     if not opened and len(rows2) >= 2:   # the second row (lower down) is the check itself; the first is the warning
-        C.tap(max(rows2, key=lambda c: c['y'])['xy'])
-        t = C.capture(2)
-        opened = V.has(t, 'Claude checks the plan only')
+        # Since 1 Dec 2026 that second row opens already open (startOpen): its body is below the screen, so look for it
+        # before tapping. Run 2 of 1 Dec 2026 tapped the open row and closed it (the summary was on screen, the
+        # footer "Claude checks the plan only" just below it).
+        f = scroll_find('Claude checks the plan only', max_scrolls=4)
+        if f is not None:
+            opened = True
+        else:
+            scroll_top(8)
+            t = scroll_find("Claude's plan check", max_scrolls=6) or C.capture(1)
+            rows2 = [c for c in t.clickables if c['label'].startswith("Claude's plan check")]
+            if len(rows2) >= 2:
+                C.tap(max(rows2, key=lambda c: c['y'])['xy'])
+                opened = scroll_find('Claude checks the plan only', max_scrolls=4) is not None
     print(f"INFO plan check row after tap: {(prow or {}).get('label', 'not on screen')[:160]}; open {opened}", flush=True)
     seen, _ = V.texts_all(3)
     w = scroll_find('What was checked', max_scrolls=4)
@@ -3047,18 +3057,20 @@ def option3_checks():
             cut_off('o3-tell-sheet', sh)
         close_tell_sheet()
     # the stop page: Snake River Overlook on that day
-    scroll_top()
-    s = C.capture(1)
-    opened = False
-    for _ in range(12):
-        hit = next((c for c in s.clickables if re.match(r'^\d{1,2}:\d\d [AP]M Snake River Overlook', c['label']) and 0.25 * R.screen_h() <= c['xy'][1] <= 0.8 * R.screen_h()), None)
-        if hit is None and 'Jenny' not in ' '.join(c['label'] for c in s.clickables):
-            hit = next((c for c in s.clickables if re.match(r'^\d{1,2}:\d\d [AP]M ', c['label']) and 'Wyoming' not in c['label'] and 'Skinny' not in c['label']
-                        and 0.3 * R.screen_h() <= c['xy'][1] <= 0.8 * R.screen_h()), None) if _ > 8 else None
-        if hit:
-            print('INFO o3 stop: ' + hit['label'][:80], flush=True)
-            C.tap(hit['xy']); opened = True; break
-        C.adb('shell', 'input', 'swipe', '540', '1500', '540', '1000', '500'); s = C.capture(1.2)
+    def open_o3_stop():
+        scroll_top()
+        s = C.capture(1)
+        for _ in range(12):
+            hit = next((c for c in s.clickables if re.match(r'^\d{1,2}:\d\d [AP]M Snake River Overlook', c['label']) and 0.25 * R.screen_h() <= c['xy'][1] <= 0.8 * R.screen_h()), None)
+            if hit is None and 'Jenny' not in ' '.join(c['label'] for c in s.clickables):
+                hit = next((c for c in s.clickables if re.match(r'^\d{1,2}:\d\d [AP]M ', c['label']) and 'Wyoming' not in c['label'] and 'Skinny' not in c['label']
+                            and 0.3 * R.screen_h() <= c['xy'][1] <= 0.8 * R.screen_h()), None) if _ > 8 else None
+            if hit:
+                print('INFO o3 stop: ' + hit['label'][:80], flush=True)
+                C.tap(hit['xy']); return True
+            C.adb('shell', 'input', 'swipe', '540', '1500', '540', '1000', '500'); s = C.capture(1.2)
+        return False
+    opened = open_o3_stop()
     V.check('o3-stop-open', opened)
     if opened:
         s = C.capture(5)
@@ -3124,6 +3136,13 @@ def option3_checks():
             V.check('o3-settings-open', False, 'no settings summary row')
         # page-end cut-offs first (they press Back from sub-screens), then the day card jump, which leaves the stop page
         stop_page_cut_offs()
+        # The page end is past Sun & Moon, whose 3D view can wedge the emulator (run 2 of 1 Dec 2026: o3-day-jump read an
+        # app that had not answered since 11:26 UTC). A hung app: fresh start, the same day and stop page, then the jump.
+        if C.app_hung():
+            print('INFO o3: the app hung after the page end (3D on software graphics): fresh app, same stop page', flush=True)
+            if open_live() is not None and _o3_today_tile():
+                C.capture(3)
+                open_o3_stop(); C.capture(5)
         print('INFO o3 day-jump from: ' + ('trip page' if o3_find_label(C.capture(1), 'Trip menu') is not None else C.focus_pkg() or '?'), flush=True)
         scroll_top(10)
         day, st = None, C.capture(1)
@@ -3547,10 +3566,15 @@ def sense_tour_deep():
                 if wx2 is not None:
                     C.tap(wx2['xy']); time.sleep(1)
             tour_page(f'stop-{slug}', max_swipes=10)
-            V.back(); time.sleep(2)
-            if not V.has(C.capture(0.5), 'Re-plan'):
-                V.back(); time.sleep(1.5)
+            # The page was read down through Sun & Moon, whose 3D view can wedge the emulator's software graphics (run 2
+            # of 1 Dec 2026: 'isn't responding' from 11:44 UTC, every later screen lost, 43 pictures). A fresh app
+            # (launch restarts Android's framework when even a fresh start hangs) and back to this day for the next stop.
+            if not tour_back_on_trip(n):
+                print(f'INFO tour deep: could not get back to day {n} after {name[:30]}', flush=True)
+                break
     # the Stops page
+    if not any(c['label'].startswith('Trip menu') for c in C.capture(0.5).clickables) and not tour_back_on_trip():
+        print('INFO tour deep: trip page not open for the Stops page', flush=True)
     scroll_top()
     s = C.capture(1)
     for _ in range(6):
@@ -3783,6 +3807,16 @@ def pf_server():
     return srv
 
 
+def pf_plan_stamp():
+    """When Teton Live's newest T plan was made (any day). Run 2 of 1 Dec 2026: a week draft came at 11:34 UTC, between the
+    Stops page / Subjects reading (11:30) and the stop page (11:42), so X2 compared two different plans."""
+    try:
+        r = R.rest(f'solver_runs?trip_id=eq.{TETON_LIVE}&select=created_at&order=created_at.desc&limit=1') or []
+        return r[0]['created_at'] if r else None
+    except Exception:
+        return None
+
+
 def pf_check(pid, ok, detail, state=None):
     V.check(f'proof-{pid}', ok, re.sub(r'\s+', ' ', str(detail))[:600])
     try:
@@ -3948,7 +3982,16 @@ def pf_stop(s, tag, weather=True):
         return None
     pred = lambda l, nm=s['name'], tl=s.get('time_label') or '': l.startswith(f'{tl} {nm}'[:60]) if tl else bool(re.match(r'^\d{1,2}:\d\d [AP]M ' + re.escape(nm[:40]), l))
     if not tour_tap_label(pred, f'proof stop {tag}', tries=12):
-        return None
+        # T may show the row at its own time: run 2 of 1 Dec 2026, a newer week draft moved the Moulton barns from 8:00 to
+        # 7:00 AM and the row read "7:00 AM T.A. Moulton Barn, ..." (S9 'page did not open'). From the top again, any
+        # time, only when the day holds that place once (a repeat needs its own time to pick the right visit).
+        same = [x for x in srv_day_stops(s) if x['name'] == s['name']]
+        if len(same) != 1:
+            return None
+        scroll_top()
+        loose = lambda l, nm=s['name']: bool(re.match(r'^\d{1,2}:\d\d [AP]M ' + re.escape(nm[:50]), l))
+        if not tour_tap_label(loose, f'proof stop {tag} (any time)', tries=12):
+            return None
     first = C.capture(6)
     caps = []
     if weather:
@@ -3973,6 +4016,23 @@ def pf_stop(s, tag, weather=True):
     texts = [t for c in [first] + caps for t in c.all_texts]
     PF.setdefault('stop_texts', []).extend(texts)
     return {'caps': caps, 'texts': texts, 'tcard': pf_tcard(caps), 'first': first, 'stop': s}
+
+
+def srv_day_stops(s):
+    srv = PF.get('srv') or {}
+    return (srv.get('by_date', {}).get(s.get('date')) or {}).get('stops') or []
+
+
+def pf_fresh_app(why):
+    """A fresh app on Teton Live's trip page. The stop page's Sun & Moon starts the 3D view when it scrolls near the
+    screen; on the emulator's software graphics that can hang the app for good (run 2 of 1 Dec 2026: 'isn't responding'
+    from 11:44 UTC after S12 scrolled through Shane Cabins' Sun & Moon, so S10 / S13 / S16 found no page)."""
+    print(f'INFO proof: fresh app ({why})', flush=True)
+    try:
+        C.launch()
+    except Exception as e:
+        print(f'INFO relaunch failed: {e!r}', flush=True)
+    return open_live() is not None
 
 
 def pf_tcard(caps):
@@ -4154,18 +4214,22 @@ def pf_days():
         elif any(t == "T'S PLAN" for t in b):
             ok = any('your own list' in t for t in b) and any(t.startswith('Below: your list') for t in b)
             (ev3b if ok else v3b).append(f"{date}: T'S PLAN" + ('' if ok else ' without "your own list" / "Below: your list"'))
-    pf_check('T3', (not v3) if (v3 or ev3) else None, '; '.join(v3 or ev3) or 'no day ahead matches T', tue['caps'][0])
+    pf_check('T3', (not v3) if (v3 or ev3) else None, '; '.join(v3 or ev3) or 'no day ahead matches T on Teton Live (proven on the robot trip after Accept: proof-T3-robot)', tue['caps'][0])
     pf_check('T3b', (not v3b) if (v3b or ev3b) else None, '; '.join(v3b or ev3b) or "no day ahead differs from T's plan", tue['caps'][0])
     # ---- T4 no old week line
     hit = [f'{date}: {t}' for date, r in days.items() for t in r['below'] + r['details'] if 'Week from today' in t or 'is lower than yours because' in t]
     pf_check('T4', not hit, '; '.join(hit) or f'no "Week from today" / "lower than yours" on {len(days)} days (details opened on days ahead)')
     # ---- T5 day number = average of the cards; T5b Jenny Lake's chance
+    # The number is T's plan's, so its cards are the rows T keeps or adds ("new in T's plan"), not the ones it leaves
+    # out. A day that differs from T counts too (run 2 of 1 Dec 2026: every day ahead differed, so T5 was always skipped).
+    # A row T adds from another day is rated like that place's other visits.
+    def rated_place(name):
+        return next((x for d in srv['days'] for x in d['stops'] if x['name'] == name and x.get('tier') and x.get('shoot')), None)
     t5 = None
-    for date, r in sorted(days.items(), key=lambda kv: (kv[0] != '2026-12-01', kv[0])):
-        if r['finished'] or date < srv['today'] or not any(t == 'THIS DAY' for t in r['below']):
+    for date, r in sorted(days.items(), key=lambda kv: (not any(t == 'THIS DAY' for t in kv[1]['below']), kv[0] != '2026-12-01', kv[0])):
+        if r['finished'] or date < srv['today'] or not any(t in ('THIS DAY', "T'S PLAN") for t in r['below']):
             continue
-        rated = [x for x in r['rows'] if (pf_stop_of(srv, date, x['name']) or {}).get('tier') and not x['flag']
-                 and (pf_stop_of(srv, date, x['name']) or {}).get('shoot')]
+        rated = [x for x in r['rows'] if rated_place(x['name']) and x['flag'] != ", not in T's plan"]
         if not rated or any(pf_history(x) or pf_card_pct(x) is None for x in rated):
             continue
         pcts = {}
@@ -4175,13 +4239,14 @@ def pf_days():
         num = next((int(m.group(1)) for t in r['below'] for m in [re.match(r'^(\d+)\s*/10$', t)] if m), None)
         word = next((t.split(' day')[0] for t in r['below'] if re.match(r'^(Good bet|Toss-up|Long shot|Skip) day', t)), None)
         band = None if num is None else 'Good bet' if num >= 7 else 'Toss-up' if num >= 4 else 'Long shot' if num >= 1 else 'Skip'
+        head = 'THIS DAY' if any(t == 'THIS DAY' for t in r['below']) else "T'S PLAN"
         t5 = (num is not None and abs(avg - num) <= 1.0 and word == band,
-              f'{date}: cards {pcts} average {avg:.1f}, day number {num}, word {word!r} (band of {num}: {band})', r['caps'][0])
+              f'{date} ({head}): T\'s cards {pcts} average {avg:.1f}, day number {num}, word {word!r} (band of {num}: {band})', r['caps'][0])
         break
     if t5:
         pf_check('T5', t5[0], t5[1], t5[2])
     else:
-        pf_check('T5', None, 'no day ahead where the day is T\'s plan and every rated card shows a chance (stops over, or typical light)')
+        pf_check('T5', None, 'no day ahead where every rated card of T\'s plan shows a chance (stops over, or typical light); see proof-T5-robot')
     j = pf_find_visit(srv, lambda s: s['name'].startswith('Jenny Lake'), '2026-12-01')
     if j and j['date'] in days:
         row = next((x for x in days[j['date']]['rows'] if x['name'] == j['name']), None)
@@ -4496,7 +4561,7 @@ def pf_place_len(srv, name):
     return f"{len(pool)} visits: " + (f'{lo}-{hi} min' if hi < 60 else f'{pf_hm(lo)} to {pf_hm(hi)}')
 
 
-def pf_stops_page():
+def pf_stops_page(read_only=False):
     srv = PF['srv']
     if not pf_on_trip():
         return
@@ -4510,6 +4575,8 @@ def pf_stops_page():
         ty = next((c['xy'][1] for c in s.clickables if re.match(r'Day \d+,', c['label'])), 520)
         C.adb('shell', 'input', 'swipe', '300', str(ty), '900', str(ty), '300'); s = C.capture(0.8)
     if not opened:
+        if read_only:
+            PF['stops_cards'] = {}; return
         for pid in ('X8',):
             pf_check(pid, False, 'Stops page did not open')
         return
@@ -4538,6 +4605,9 @@ def pf_stops_page():
                 nxt = t[i + 1] if i + 1 < len(t) else ''
                 tallies[m.group(1)] = nxt if re.match(r'^\d+ (to shoot|to redo|nailed)', nxt) else ''
     PF['stops_cards'], PF['stops_tallies'] = cards, tallies
+    PF['stops_stamp'] = pf_plan_stamp()
+    if read_only:   # X2's second reading: the cards only, no second X8
+        return
     # X8 lengths of Oxbow Bend and Cunningham Cabin = the visits ahead
     bad, ev = [], []
     for want_name in ('Oxbow Bend', 'Cunningham Cabin'):
@@ -4655,6 +4725,36 @@ def pf_menu_planner():
                 subj = hit['label'].split(' | ')[0]; break
             C.swipe_up()
     PF['x2_subjects'] = (subj, st)
+    PF['subj_stamp'] = pf_plan_stamp()
+    V.back(); time.sleep(2)
+
+
+def pf_menu_planner_subjects():
+    """X2 again: the old Planner's Subjects line for Snake River Overlook (menu > Open the Planner > Subjects), from the
+    trip page; back on the trip page after."""
+    PF['x2_subjects'] = (None, None)
+    if not pf_on_trip():
+        return
+    scroll_top()
+    s = C.capture(1)
+    menu = next((c for c in s.clickables if c['label'].startswith('Trip menu')), None)
+    if menu is None:
+        return
+    C.tap(menu['xy'])
+    if not V.tap_text(C.capture(2), 'Open the Planner'):
+        V.back(); return
+    C.capture(6)
+    subj, st = None, None
+    if V.tap_text(C.capture(0.8), 'Subjects', exact=True) or V.tap_text(C.capture(0.8), 'SUBJECTS', exact=True):
+        time.sleep(3)
+        for _ in range(8):
+            st = C.capture(1)
+            hit = next((c for c in st.clickables if c['label'].startswith('Snake River Overlook.')), None)
+            if hit:
+                subj = hit['label'].split(' | ')[0]; break
+            C.swipe_up()
+    PF['x2_subjects'] = (subj, st)
+    PF['subj_stamp'] = pf_plan_stamp()
     V.back(); time.sleep(2)
 
 
@@ -4883,11 +4983,22 @@ def pf_stop_pages():
     sr = pf_find_visit(srv, lambda s: s['name'].startswith('Snake River Overlook') and rated(s), None, ahead=True) \
         or pf_find_visit(srv, lambda s: s['name'].startswith('Snake River Overlook') and rated(s), None)
     pg = pf_stop(sr, 'snake', weather=False) if sr else None
+    stamp = pf_plan_stamp()
+    c = next((m.group(1) for t in (pg['texts'] if pg else []) for m in [re.match(r'^(\w{3}) \d{1,2} · best$', t)] if m), None)
+    if stamp and (stamp != PF.get('stops_stamp', stamp) or stamp != PF.get('subj_stamp', stamp)):
+        # T made a newer plan after the Stops page / Subjects were read: read both again on this plan, right now.
+        print(f"INFO X2: T plan {PF.get('stops_stamp')} / {PF.get('subj_stamp')} -> {stamp}: reading the Stops page and Subjects again", flush=True)
+        pf_back_to_trip(); pg_back = True
+        pf_stops_page(read_only=True)
+        pf_menu_planner_subjects()
+        if pf_plan_stamp() != stamp:
+            print('INFO X2: T planned again while reading; comparing what was read', flush=True)
+    else:
+        pg_back = False
     card = next((tx for n, tx in PF.get('stops_cards', {}).items() if n.startswith('Snake River Overlook')), None)
     a = next((m.group(1) for t in (card or []) for m in [re.match(r'^Best: (\w{3})', t)] if m), None)
     subj, sst = PF.get('x2_subjects', (None, None))
     b = (re.search(r'Best: (\w{3})', subj).group(1) if subj and re.search(r'Best: (\w{3})', subj) else None)
-    c = next((m.group(1) for t in (pg['texts'] if pg else []) for m in [re.match(r'^(\w{3}) \d{1,2} · best$', t)] if m), None)
     wd_date = {datetime.date.fromisoformat(d['date']).strftime('%a'): d['date'] for d in srv['days']}
     past = [x for x in (a, b, c) if x and wd_date.get(x, '9999') < srv['today']]
     if pg is None and card is None and subj is None:
@@ -4898,7 +5009,8 @@ def pf_stop_pages():
     if pg is not None:
         if not srv['over'](sr):
             ahead_pages.append(pg)
-        pf_back_to_trip()
+        if not pg_back:
+            pf_back_to_trip()
     # S6: when T's time is outside the best window, the T line says why (every page ahead read above)
     bad, ev = [], []
     for pg in ahead_pages:
@@ -4939,6 +5051,8 @@ def pf_deep_pages():
         note = next((t for t in seen if len(t) > 80 and ('Parking' in t or 'http' in t or '.' in t)), '')
         pf_check('S12', not bad and C.app_alive(), f'old tags {bad}; note starts {note[:100]!r}', s)
         pf_back_to_trip()
+    # S12 scrolled through Shane Cabins' Sun & Moon (its 3D view): start the 3D checks below on a fresh app.
+    pf_fresh_app('after S12, before the Sun & Moon checks')
     # S10 / S13 / S16 / S21: Cunningham Cabin's Sun & Moon
     cu = pf_find_visit(srv, lambda s: s['name'].startswith('Cunningham Cabin'), '2026-12-01')
     sun_tx = []
@@ -4970,6 +5084,11 @@ def pf_deep_pages():
         dd = datetime.date.fromisoformat(cu['date'])
         want_d = f"{dd.strftime('%b')} {dd.day}"
         got = read_sun()
+        if isinstance(got, str) or C.app_hung():
+            # the page did not open, or the 3D view hung the app (emulator software graphics): a fresh app, once
+            print(f'INFO proof S10: {got if isinstance(got, str) else "app not answering"}: fresh app and again', flush=True)
+            pf_fresh_app('S10 retry')
+            got = read_sun()
         if not isinstance(got, str) and got[1] != want_d:
             print(f"INFO proof S10: opened the {got[1]!r} page, not {want_d!r}: again", flush=True)
             pf_back_to_trip()

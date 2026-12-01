@@ -232,16 +232,76 @@ def dismiss_system_dialogs():
         time.sleep(2)
 
 
-def launch():
-    dismiss_system_dialogs()
+def our_hang_showing():
+    """Our app's "isn't responding" box is on screen now (nothing is pressed)."""
+    root = dump()
+    return root is not None and any("isn't responding" in (n.get('text') or '') and ('Philm' in (n.get('text') or ''))
+                                    for n in root.iter('node'))
+
+
+def app_hung():
+    """Does our app answer? A key it ignores harmlessly, then 7 s for Android to call it 'isn't responding'. A box that was
+    just closed with Wait comes back this way when the app is still stuck."""
+    if our_hang_showing():
+        return True
+    adb('shell', 'input', 'keyevent', 'KEYCODE_DPAD_UP')
+    time.sleep(7)
+    return our_hang_showing()
+
+
+def restart_android():
+    """The emulator's software graphics can wedge after the 3D web view (run 2 of 1 Dec 2026: from the first 'isn't
+    responding', every fresh start of the app answered 'isn't responding' too, for the rest of the job, so the tours lost
+    every screen after it). A restart of Android's framework (not the emulator) drops every graphics client."""
+    log('HUNG a fresh start of our app does not answer either: restarting the Android framework')
+    try:
+        adb('root', timeout=30); time.sleep(3)
+        adb('shell', 'stop', timeout=60); time.sleep(4)
+        adb('shell', 'start', timeout=60)
+        t0 = time.time()
+        while time.time() - t0 < 240:
+            time.sleep(6)
+            if 'package:' in adb('shell', 'pm', 'path', PKG, timeout=20) and 'mCurrentFocus' in adb('shell', 'dumpsys', 'window', timeout=20):
+                break
+        time.sleep(20)
+        adb('shell', 'input', 'keyevent', '82')
+        log(f'HUNG framework back after {int(time.time() - t0)} s')
+    except Exception as e:
+        log('HUNG framework restart failed:', repr(e)[:200])
+
+
+def _start():
     adb('shell', 'am', 'force-stop', PKG)
     adb('shell', 'am', 'start', '-W', '-n', f'{PKG}/.MainActivity')
     time.sleep(12)
+    # A wedged app shows its box only once it misses an input: send a harmless key (focus moves, nothing is pressed).
+    adb('shell', 'input', 'keyevent', 'KEYCODE_DPAD_UP')
+    time.sleep(7)
+    if our_hang_showing():
+        return False
     dismiss_system_dialogs()
     if focus_pkg() != PKG:
         adb('shell', 'monkey', '-p', PKG, '-c', 'android.intent.category.LAUNCHER', '1')
         time.sleep(8)
+        if our_hang_showing():
+            return False
         dismiss_system_dialogs()
+    return True
+
+
+def launch():
+    dismiss_system_dialogs()
+    # A fresh start that answers "isn't responding" at once is not a slow moment: try once more after a pause, then
+    # restart the framework, then start again.
+    for k in range(3):
+        if _start():
+            break
+        log(f'HUNG our app did not answer right after a fresh start (try {k + 1})')
+        if k == 0:
+            time.sleep(20)
+        elif k == 1:
+            restart_android()
+    dismiss_system_dialogs()
     return capture(2)
 
 

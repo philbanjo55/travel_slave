@@ -380,8 +380,16 @@ def robot_accept():
     r = prepare('accept-undo')   # the robot back to the itinerary: the reset must undo what Accept moved
     if r:
         back = {s['id']: (s['day_id'], s['position'], s['time_label']) for s in robot_stops()}
-        diff = [k for k, v in before.items() if back.get(k) != v]
+        # A stop that is set aside (no day) shows on no screen: only its day counts. Run 2 of 1 Dec 2026 failed on 9
+        # set-aside leftovers of earlier Accepts (entries with no main-trip twin): Accept reuses them (day, position, time),
+        # the reset sets them aside again and leaves their old position / time, which nothing reads.
+        def same(a, b):
+            if a is None or b is None: return a == b
+            return a == b if (a[0] is not None or b[0] is not None) else True
+        diff = [k for k, v in before.items() if not same(back.get(k), v)]
         extra = [k for k, v in back.items() if k not in before and v[0] is not None]
+        if diff:
+            print('INFO reset differs: ' + '; '.join(f'{k[:8]} {before[k]} -> {back.get(k)}' for k in diff[:12]), flush=True)
         V.check('robot-accept-reset', len(diff) <= 1 and not extra,
                 f"after the reset {len(diff)} stops differ from before Accept, {len(extra)} extra visits still on a day")
 
@@ -817,12 +825,59 @@ def _robot_walk():
                 scroll_top()
         V.check('walk-3-on-t-plan', s is not None if not changed else None,
                 "button says 'On T's plan'" if s is not None else f'tiles still show changes: {changed[:4]}')
+        walk_this_day()
     else:
         V.check('walk-3-accept', None, "no 'Use T's plan' on this day (already the same)")
     walk_hold_mark()
     V.check('walk-no-object-text', not V.has(C.capture(1), '[object Object]'))
     V.check('walk-alive', C.app_alive())
     prepare('walk-undo')
+
+
+ROW_RE = re.compile(r"^(\d{1,2}:\d\d [AP]M) (.+?)(, new in T's plan|, not in T's plan)?$")
+
+
+def walk_this_day():
+    """Walk-through T3 and T5 (1 Dec 2026) on a day that IS T's plan. Teton Live's days ahead all differ from T, so the
+    read-only proof run could only skip them (run 2: "no day ahead matches T"); after Accept the robot's day is T's plan.
+    T3: the bar says THIS DAY and nothing compared with your own list. T5: the day number = the average of the chance
+    numbers on its rated cards (x 10, within rounding), and the word is the number's band."""
+    scroll_top()
+    tx, cards = [], {}
+    sigs = set()
+    for k in range(14):
+        s = C.capture(1)
+        if s.sig in sigs and k > 0: break
+        sigs.add(s.sig)
+        tx += s.all_texts
+        for n in (s.root.iter('node') if s.root is not None else []):
+            if n.get('package') != V.PKG or n.get('clickable') != 'true': continue
+            m = ROW_RE.match((n.get('content-desc') or '').strip())
+            if not m or m.group(3) == ", not in T's plan": continue
+            inner = C.texts(n)[1:]
+            pct = next((int(x.group(1)) for t in inner for x in [re.match(r'^(\d{1,3})%$', t.strip())] if x), None)
+            if pct is not None and any(t in ('GOD', 'S', 'A', 'B', 'C') for t in inner):   # a rated photo stop
+                cards[m.group(2)] = max(cards.get(m.group(2), 0), pct)
+            elif any(t in ('GOD', 'S', 'A', 'B', 'C') for t in inner) and not any(t in ('Done', 'NAILED ✓', 'GO BACK FOR BETTER') for t in inner):
+                cards.setdefault(m.group(2), None)
+        C.swipe_up()
+    this_day, t_plan = 'THIS DAY' in tx, "T'S PLAN" in tx
+    cmp_words = sorted({t[:50] for t in tx if re.search(r'than your|your order|your own list|Below: your list', t)})
+    if this_day:
+        V.check('proof-T3-robot', not cmp_words, f'THIS DAY after Accept; compare words {cmp_words}')
+    else:
+        V.check('proof-T3-robot', False if t_plan else None,
+                "the bar still says T'S PLAN right after Accept" if t_plan else 'no THIS DAY / T\'S PLAN heading on the open day')
+    num = next((int(m.group(1)) for t in tx for m in [re.match(r'^(\d+)\s*/10$', t.strip())] if m), None)
+    word = next((t.split(' day')[0] for t in tx if re.match(r'^(Good bet|Toss-up|Long shot|Skip) day', t)), None)
+    vals = [v for v in cards.values() if v is not None]
+    if not this_day or not cards or None in cards.values() or num is None:
+        V.check('proof-T5-robot', None, f'day number {num}, cards {cards} (needs THIS DAY and a chance on every rated card)')
+        return
+    avg = sum(vals) / len(vals) / 10
+    band = 'Good bet' if num >= 7 else 'Toss-up' if num >= 4 else 'Long shot' if num >= 1 else 'Skip'
+    V.check('proof-T5-robot', abs(avg - num) <= 1.0 and word == band,
+            f'cards {cards} average {avg:.1f}, day number {num}, word {word!r} (band of {num}: {band})')
 
 
 def walk_hold_mark():
