@@ -9,6 +9,7 @@ const SUPABASE_HOST = 'ohshrzlvvxyovcjmdajc.supabase.co';
 const READ_RPCS = new Set([
   'planner_t_replan_mode', 'trip_sun_plan', 'sun_stop_pairs', 'sun_trip_shots', 'planner_t_trip', 'claude_spend_summary', 'planner_t_now_status', 'training_stop_photos',
   't_stop_curve',   // planner look round 2 (28 Nov 2026): T's chance curve, a STABLE read
+  'planner_t_refresh_status', 't_day_forecast', 't_week_audit', 'sun_vantage_framings',   // reads the tour needs to look like the real app (weather age, forecast age, week audit, framings)
   't_day_sky',      // the day's sky from T's sources (1 Dec 2026): card words and the fine-in-cloud number, a STABLE read
 ]);
 // Read-only solver-actions requests.
