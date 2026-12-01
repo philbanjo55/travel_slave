@@ -588,7 +588,7 @@ const firstWord = (n: string) => n.split(/\s+[—–-]\s+|\s+\+\s+/)[0];
 export function changesLine(ch: DayChange[]): string {
   const real = ch.filter(c => c.kind !== 'skipped');
   const bits = real.map(c => c.kind === 'added'
-    ? `add ${firstWord(c.name)}${c.now ? ` at ${c.now.replace(' ', ' ')}` : ''}${c.fromDay ? ` (from Day ${c.fromDay})` : ''}`
+    ? `add ${firstWord(c.name)}${c.now ? ` at ${c.now.replace(' ', ' ')}` : ''}`
     : `${firstWord(c.name)} to ${c.now?.replace(' ', ' ') ?? '?'}`);
   const skipped = ch.filter(c => c.kind === 'skipped').map(c => firstWord(c.name));
   const head = `${real.length} change${real.length === 1 ? '' : 's'}`;

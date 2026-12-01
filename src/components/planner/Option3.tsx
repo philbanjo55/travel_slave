@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { format, parseISO } from 'date-fns';
 import { colors, spacing, radius } from '../../theme';
-import { ClaudeSpend, DayChange, PlanRun, clock12, clockAt, dayChanges, dayClockAt, fetchClaudeSpend, spendLine } from '../../services/planner';
+import { ClaudeSpend, DayChange, PlanRun, clock12, clockAt, dateAt, dayChanges, dayClockAt, fetchClaudeSpend, spendLine } from '../../services/planner';
 import { VERDICT_COLOR, VERDICT_TEXT, dayTen, isLightOnly, planKindPlain, tenText, tenVerdict } from '../../services/plannerWords';
 import { TWeek, placements, samePlace } from '../../services/plannerWeekPure';
 import { failReplanNow, useReplanNow } from '../../services/replanNowStore';
@@ -330,7 +330,9 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
       {adds.length || moves.length ? (
         <View style={styles.chips}>
           {adds.map(c => {
-            const from = c.fromDay ? dayOf(c.fromDay) : null;
+            const fromD = c.fromDay ? dayOf(c.fromDay) : null;
+            // A day that is over is never named (walk-through T6): the stop just reads as added.
+            const from = fromD && fromD >= dateAt(tz) ? fromD : null;
             const label = from && from !== date ? `← ${shortName(c.name)} from ${format(parseISO(from), 'EEE')}` : `+ ${shortName(c.name)}${c.now ? ` ${c.now.replace(/:00 /, ' ').replace(' AM', '').replace(' PM', '')}` : ''}`;
             const isAdd = !(from && from !== date);
             return (
