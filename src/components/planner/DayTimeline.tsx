@@ -14,7 +14,7 @@ import { MarkPill } from './MarkShot';
 const AMBER = '#e0b34a';
 // A stop's name, short: "Shane Cabins + Gros Ventre River" -> "Shane Cabins", "Teton Park Road (Signal Mountain end)" -> "Teton Park Road".
 export const shortStop = (n: string | null | undefined) =>
-  String(n ?? '').split(/\s+[—–-]\s+|\s+[+&]\s+|,\s+|–/)[0].replace(/\s*\(.*\)\s*$/, '').trim();
+  String(n ?? '').split(/\s+[—–-]\s+|\s+\+\s+|,\s+|–/)[0].replace(/\s*\(.*\)\s*$/, '').trim();
 
 // A rated stop whose time on the day is after that day's sunset at the stop (sun below the horizon at its start time,
 // worked out from the stop's own position and date, never a fixed hour): T gives it no chance, so the card says why

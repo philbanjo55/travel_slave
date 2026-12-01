@@ -26,7 +26,7 @@ import { DayScoreCard, dayScore, moveReasons, useDayPlanner } from '../component
 import { VERDICT_TEXT, isLightOnly, shotsText, verdictOf } from '../services/plannerWords';
 import { bestDayAhead } from '../services/bestDay';
 import { briefSeenAt } from '../services/plannerSeen';
-import { GhostTag, TimelineRow } from '../components/planner/DayTimeline';
+import { GhostTag, TimelineRow, shortStop } from '../components/planner/DayTimeline';
 import { MarkShotLayer, MarkTarget } from '../components/planner/MarkShot';
 import { onPlanLanded } from '../services/replanNowStore';
 import PlanningStrip from '../components/planner/PlanningStrip';
@@ -618,8 +618,20 @@ export default function TripScreen() {
       {!stopsOn && day && (
         <View style={styles.dayHeader}>
           <View style={styles.dayHeaderLeft}>
-            <Text style={styles.dayTitle}>{day.title}</Text>
-            {day.subtitle && <Text style={styles.daySub}>{day.subtitle}</Text>}
+            {OPTION3_UI && day.date ? (
+              // The day's own stops under its date (T2, 1 Dec 2026: stored titles named stops no longer on the day,
+              // "Taggart Lake · Taggart Lake sunrise" over Cunningham, Teton Point, Snake River, Jenny Lake). The stored
+              // title is left as it is (delete-day still names it).
+              <>
+                <Text style={styles.dayTitle}>{format(parseISO(day.date), 'EEEE d MMMM')}</Text>
+                {dayStopsLine(stops) ? <Text style={styles.daySub} numberOfLines={2}>{dayStopsLine(stops)}</Text> : null}
+              </>
+            ) : (
+              <>
+                <Text style={styles.dayTitle}>{day.title}</Text>
+                {day.subtitle && <Text style={styles.daySub}>{day.subtitle}</Text>}
+              </>
+            )}
           </View>
           <TouchableOpacity
             style={styles.deleteDayBtn}
@@ -886,6 +898,17 @@ export default function TripScreen() {
       {OPTION3_UI ? <MarkShotLayer tripId={tripId} tripTitle={trip.title} target={markFor} onClose={() => setMarkFor(null)} /> : null}
     </SafeAreaView>
   );
+}
+
+// The day's photo stops in clock order, short and once each: "Cunningham Cabin · Teton Point Turnout · Jenny Lake".
+function dayStopsLine(stops: any[]): string {
+  const names: string[] = [];
+  for (const st of stops) {
+    if (!st.shot_type || st.shot_type === 'logistics') continue;
+    const n = shortStop(st.name);
+    if (n && !names.includes(n)) names.push(n);
+  }
+  return names.join(' · ');
 }
 
 // Option 3, ALL tile: a place's best day still ahead in T's plans, e.g. "Best: Sat · Good bet" (services/bestDay, the
