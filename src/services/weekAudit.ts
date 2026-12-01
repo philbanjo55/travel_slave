@@ -53,24 +53,45 @@ export function tierWords(m: WeekMissing[], max = 99): string {
 // after it goes back (or whose window is over); lower = A / B / C left out for bigger shots; unknown = the older
 // server gave no reason: plain "Not in T's week". Big places with no gear reason stay a warning of their own.
 export type AuditLines = { big: WeekMissing[]; gear: WeekMissing[]; gearBack: string | null; lower: WeekMissing[]; unknown: WeekMissing[] };
+
+// The places under way or still ahead TODAY (your rows that have not ended, T's visits of today not done and not ended):
+// no day's bar calls them left out of T's week (round 8, NEWER-4: Wed said "Not in T's week: Jenny Lake" and "Left out for
+// bigger shots: Taggart & Bradley Lakes" while both were under way on Tue's list: the server's audit counts the week from
+// now on, and a visit that has begun is no longer in it). One rule for the day bar and the Accept preview.
+export function busyToday(days: any[] | null | undefined, tToday: { name?: string | null; start?: string | null; end?: string | null; done?: boolean }[] | null | undefined,
+                          today: string, nowMin: number, nowMs: number, minutesOf: (label?: string | null) => number | null): string[] {
+  const rows = (days ?? []).find((d: any) => d.date === today)?.stops ?? [];
+  return [
+    ...rows.filter((s: any) => { const m = minutesOf(s.time_label); return m != null && m + Number(s.duration_minutes ?? 0) > nowMin; }).map((s: any) => s.name),
+    ...(tToday ?? []).filter(v => !v.done && (Date.parse(v.end ?? v.start ?? '') || 0) > nowMs).map(v => v.name),
+  ].filter(Boolean) as string[];
+}
+
+// When the rented gear goes back, from the itinerary's own row when it has one (round 8, NEWER-5: Thu said "Needs the
+// rental gear (back Wed 12:40 PM)" while Wed's list reads "Skinny Skis — Return 1:00 PM"; 12:40 was the planner's setting).
+// One source: the day's "... Return" row (a logistics stop on the gear's date), else the setting. "Wed 1:00 PM".
+export function gearBackWords(gearTo: string | null | undefined, days?: any[] | null): string | null {
+  if (!gearTo) return null;
+  const [d, t] = gearTo.split(' ');
+  const wd = new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' });
+  const row = (days ?? []).find((x: any) => x.date === d)?.stops?.find((st: any) => /\breturn\b/i.test(String(st.name ?? ''))
+    && (!st.shot_type || st.shot_type === 'logistics') && /^\d{1,2}:\d{2}\s*[AP]M$/i.test(String(st.time_label ?? '')));
+  if (row) return `${wd} ${String(row.time_label).replace(/\s+/g, ' ').toUpperCase().replace(/ (AM|PM)$/, ' $1')}`;
+  const [h, mi] = (t ?? '').split(':').map(Number);
+  return Number.isFinite(h) ? `${wd} ${((h + 11) % 12) + 1}:${String(mi || 0).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}` : wd;
+}
 // onDay (NEW-4, round 5): the names of the places on the shown day (your rows and T's). A place that is on the day is
 // not "left out" of it, whatever the week's audit says (Tue read "matches T" and "Left out for bigger shots: Taggart &
 // Bradley Lakes" while Taggart, under way, was the day's first stop: the audit counts the week from now on).
 const placeOf = (n: string | null | undefined) => String(n ?? '').replace(/^[^\p{L}\p{N}]+/u, '').trim().toLowerCase();
-export function auditLines(all: WeekMissing[], date: string, onDay?: (string | null | undefined)[] | null): AuditLines {
+export function auditLines(all: WeekMissing[], date: string, onDay?: (string | null | undefined)[] | null, days?: any[] | null): AuditLines {
   const here = new Set((onDay ?? []).map(placeOf).filter(Boolean));
   const m = here.size ? all.filter(x => !here.has(placeOf(x.place))) : all;
   const gearDay = (x: WeekMissing) => x.why === 'gear' || (!!x.gear_to && date > x.gear_to.slice(0, 10));
   const gear = m.filter(gearDay);
   const rest = m.filter(x => !gearDay(x));
   const back = gear.map(x => x.gear_to).filter(Boolean).sort()[0] ?? null;
-  let gearBack: string | null = null;
-  if (back) {
-    const [d, t] = back.split(' ');
-    const wd = new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' });
-    const [h, mi] = (t ?? '').split(':').map(Number);
-    gearBack = Number.isFinite(h) ? `${wd} ${((h + 11) % 12) + 1}:${String(mi || 0).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}` : wd;
-  }
+  const gearBack = gearBackWords(back, days);
   return {
     big: rest.filter(isBig), gear, gearBack,
     lower: rest.filter(x => !isBig(x) && x.why === 'lower'),

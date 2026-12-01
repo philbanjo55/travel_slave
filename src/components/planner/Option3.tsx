@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { format, parseISO } from 'date-fns';
 import { colors, spacing, radius } from '../../theme';
-import { ClaudeSpend, DayChange, EarlierDiff, PlanRun, clock12, clockAt, dateAt, dayChanges, dayClockAt, earlierDiff, earlierDiffers, earlierWords, fetchClaudeSpend, spendLine } from '../../services/planner';
+import { ClaudeSpend, DayChange, EarlierDiff, PlanRun, clock12, clockAt, dateAt, dayChanges, dayClockAt, earlierDiff, earlierDiffers, earlierWords, fetchClaudeSpend, labelMinutes, spendLine, tzMinutes } from '../../services/planner';
 import { VERDICT_COLOR, VERDICT_TEXT, dayTen, isLightOnly, planKindPlain, tenShown, tenText, tenVerdict } from '../../services/plannerWords';
 import { TWeek, movedTo, samePlace } from '../../services/plannerWeekPure';
 import { failReplanNow, useReplanNow } from '../../services/replanNowStore';
@@ -16,8 +16,8 @@ import ProgressBar from '../ProgressBar';
 import { ReplanProgress, DayPlanner } from './DayPlannerHints';
 import { MiniCurve } from './TChart';
 import { PlanCheckRow, headline, usePlanReview } from './PlanCheck';
-import { auditLines, missingWords, tierWords, useWeekAudit } from '../../services/weekAudit';
-import { lowerWhyLine, moveReasons } from '../../services/plannerDay';
+import { auditLines, busyToday, missingWords, tierWords, useWeekAudit } from '../../services/weekAudit';
+import { keptToday, lowerWhyLine, moveReasons } from '../../services/plannerDay';
 import { TellTRow } from './TellT';
 import { shortStop } from './DayTimeline';
 import NightlyToggle from './NightlyToggle';
@@ -200,8 +200,11 @@ export function WeekStrip({ days, tiles, activeIndex, allOn, allCount, todayInde
 // ----- Timeline words -------------------------------------------------------------------------------------------------
 
 // Why T leaves one of your stops off this day, in a few words: where it went, or that it is nailed / skipped.
-export function skipWords(planner: DayPlanner | null, stopId: string, date: string, today: string): string {
+export function skipWords(planner: DayPlanner | null, stopId: string, date: string, today: string, name?: string | null): string {
   if (planner?.nailed?.has(stopId)) return 'T leaves it out: nailed';
+  // T keeps another visit of the place this same day (round 8, NEWER-3): say which, not "T skips this"
+  const kept = planner ? keptToday(planner as any, stopId, name) : null;
+  if (kept?.start) return `T keeps the ${clock12(kept.start, planner?.run?.params?.tz)} visit`;
   const week = planner?.week ?? null;
   // the same day Details names ("→ Wed instead"): plannerWeekPure movedTo, one answer for both
   const other = movedTo(week, stopId, date, today);
@@ -232,12 +235,19 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
   const flagged = !!review && review.verdict !== 'ok' && (review.flags ?? []).some(f => f.severity !== 'info');
   // Week audit: rated places still wanted that are nowhere in T's week (asked again when T's plan changes).
   const missing = useWeekAudit(past ? null : tripId, planner?.run?.id ?? null);
-  // the places on this day (your rows and T's visits) are never "left out" of it (NEW-4)
+  // the places on this day (your rows and T's visits) are never "left out" of it (NEW-4), nor are places under way or
+  // still ahead TODAY on any day's bar (round 8, NEWER-4: Wed said "Not in T's week: Jenny Lake" and "Left out for bigger
+  // shots: Taggart & Bradley Lakes" while both were under way on Tue's list: the server's audit counts the week from now
+  // on and a visit that has begun is no longer in it)
+  const tzB: string | undefined = planner?.run?.params?.tz;
+  const todayB = dateAt(tzB);
+  const nowB = Math.floor(Date.now() / 60000);
   const onDayNames = useMemo(() => [
     ...((days ?? []).find((d: any) => d.date === date)?.stops ?? []).map((s: any) => s.name),
     ...(planner?.best?.visits ?? []).map(v => v.name),
-  ], [days, date, planner?.best]);
-  const aud = useMemo(() => auditLines(missing, date, onDayNames), [missing, date, onDayNames]);
+    ...busyToday(days, planner?.week?.byDate.get(todayB)?.best?.visits as any, todayB, tzMinutes(new Date(nowB * 60000).toISOString(), tzB) ?? 0, nowB * 60000, labelMinutes),
+  ], [days, date, planner?.best, planner?.week, todayB, Math.floor(nowB / 5), tzB]);
+  const aud = useMemo(() => auditLines(missing, date, onDayNames, days), [missing, date, onDayNames, days]);
   const [missOpen, setMissOpen] = useState(false);
   const tz: string | undefined = planner?.run?.params?.tz;
   const dayWords = format(parseISO(date), 'EEE d MMM');

@@ -36,7 +36,7 @@ import { errText } from '../utils/errText';
 import { DayBar, NowLine, ReplanFromNowBar, TripMenu, WeekStrip, skipWords, weekTiles } from '../components/planner/Option3';
 import { cardsTen } from '../services/stopHint';
 import { clockOrder, dayOver, driveBetween, nowPlace, overlapsByList, useDayDrives, useTripClock } from '../services/tripClock';
-import { auditLines, tierWords, useWeekAudit } from '../services/weekAudit';
+import { auditLines, busyToday, tierWords, useWeekAudit } from '../services/weekAudit';
 import { useTripPlaces } from '../services/stopsPage';
 
 // Accept T's plan from now on (27 Nov 2026: Phil's tap was applied on the server but the screen gave no sign and kept the
@@ -174,7 +174,7 @@ export default function TripScreen() {
       if (!c) return null;
       if (c.kind === 'added') { const fd = tripDays.find((d: any) => d.day_number === c.fromDay)?.date; return fd && fd >= today3 ? `T adds this (from ${format(parseISO(fd), 'EEE')})` : 'T adds this'; }
       if (c.kind === 'moved') return c.was ? `T moves it from ${c.was}` : 'T moves it';
-      return shownDay?.date ? skipWords(planner, item.id, shownDay.date, today3) : 'T skips this';
+      return shownDay?.date ? skipWords(planner, item.id, shownDay.date, today3, item.name) : 'T skips this';
     };
     const byId = new Map(changes.map(c => [c.stop_id, c]));
     const rows: { item: any; tag: GhostTag; k: number }[] = [];
@@ -882,7 +882,9 @@ export default function TripScreen() {
               {(() => {
                 // the same reasons as the day bar (X3), for the week being accepted
                 // a place on T's plan for this day is not "left out" (NEW-4)
-                const au = auditLines(weekMissing, day?.date ?? '', (planner?.best?.visits ?? []).map((v: any) => v.name));
+                // and places under way or still ahead today are not left out of the week (NEWER-4, the day bar's rule)
+                const au = auditLines(weekMissing, day?.date ?? '', [...(planner?.best?.visits ?? []).map((v: any) => v.name),
+                  ...busyToday(tripDays, planner?.week?.byDate.get(clock.date)?.best?.visits as any, clock.date, clock.min, Date.now(), labelMinutes)], tripDays);
                 return (
                   <>
                     {au.big.length ? (
