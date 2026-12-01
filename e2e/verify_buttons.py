@@ -3167,8 +3167,10 @@ def option3_checks():
         stop_page_cut_offs()
         # The page end is past Sun & Moon, whose 3D view can wedge the emulator (run 2 of 1 Dec 2026: o3-day-jump read an
         # app that had not answered since 11:26 UTC). A hung app: fresh start, the same day and stop page, then the jump.
-        if C.app_hung():
-            print('INFO o3: the app hung after the page end (3D on software graphics): fresh app, same stop page', flush=True)
+        # Always start the jump from a fresh stop page: the cut-off pass can leave the app hung, at the page end, or even
+        # on the launcher after its Back presses (run 5 of 1 Dec 2026: "day-jump from: com.google.android.apps.nexuslauncher").
+        if True:
+            print('INFO o3: fresh app and the same stop page before the day-card jump (hung: %s)' % C.app_hung(), flush=True)
             if open_live() is not None and _o3_today_tile():
                 C.capture(3)
                 open_o3_stop(); C.capture(5)
