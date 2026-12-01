@@ -76,7 +76,10 @@ export function TimelineRow({ item, index, isLast, weather, planner, onPress, gh
   const fresh = g === 'moved' || g === 'added';
   const drive = index === 0 ? null : driveIn === undefined ? item.drive_override_minutes : driveIn?.min ?? null;
   // A drive longer than the time between the two stops: the times on the list cannot both hold.
-  const short = driveIn && driveIn.min != null && driveIn.gap != null && driveIn.min > driveIn.gap + 2 ? Math.max(0, driveIn.gap) : null;
+  const short = driveIn && driveIn.min != null && driveIn.gap != null && driveIn.min > driveIn.gap + 2 ? driveIn.gap : null;
+  // Rows that overlap in time say so (round 8, NEWER-6: Sunday read "32 min drive, 0 min between stops" for Jenny Lake
+  // 7:00 AM-1:30 PM and Snake River 7:45 AM, which overlap by almost six hours).
+  const shortText = short == null ? '' : short < 0 ? ` drive, but the stops overlap by ${minutesToHoursMin(-short)}` : ` drive, ${short} min between stops`;
   const ov = overlap?.length ? `Overlaps ${overlap.map(shortStop).join(', ')}` : null;
   return (
     <View>
@@ -87,7 +90,7 @@ export function TimelineRow({ item, index, isLast, weather, planner, onPress, gh
           {drive ? (
             <View style={styles.drive}>
               <Ionicons name="car-outline" size={11} color={colors.textTertiary} />
-              <Text style={[styles.driveText, short != null && { color: AMBER }]}>{minutesToHoursMin(drive)}{short != null ? ` drive, ${short} min between stops` : ''}</Text>
+              <Text style={[styles.driveText, short != null && { color: AMBER }]}>{minutesToHoursMin(drive)}{shortText}</Text>
             </View>
           ) : null}
         </View>
