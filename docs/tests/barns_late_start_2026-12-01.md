@@ -53,8 +53,8 @@ What breaks is the room check: Jenny is an S once-only outing, so `fitsLater` ke
 must fit later, and it never can. Every candidate day without Jenny fails the check; only "outing Jenny Lake"
 candidates pass. So from the first ski day T plans Jenny every day until it is got, however hopeless the forecast.
 `pb0_sleep`, per week (night: J = Jenny planned, then the truth at the visit): in 6 of 12 weeks Jenny went on 3 nights
-running (2024-12-13: 0.06, 0.03, 0.09; 2024-12-23: 0.06, 0.04, 0.05; 2026-01-02: 0.28, 0.08, 0.02), with 5-7 of
-the 7-8 Monte Carlo candidates dropped by the room check each of those nights. Those are the full days the barns
+running (2024-12-13: 0.06, 0.03, 0.09; 2024-12-23: 0.06, 0.04, 0.05; 2026-01-02: 0.28, 0.08, 0.02), with 5-7
+Monte Carlo candidates dropped by the room check each of those nights. Those are the full days the barns
 needed.
 
 Possible fixes (Phil's call, not built):
@@ -65,3 +65,30 @@ Possible fixes (Phil's call, not built):
    Jenny weeks).
 3. Or, when a note shortens every day so a once-only outing fits nowhere, say so in the plan (a Tell T answer: "Jenny
    Lake needs about 6.5 h; after 9 AM no day has room") and let Phil pick the day.
+
+## Round 2 (deployed to solver-replay-lab 1 Dec ~21:05 UTC, sha b42a545b = repo; before it the lab was ea7da4a0 = round 1)
+
+With `protect_long_big` on, the outing-day search may also leave out any outing at its penalty (10 x (1 + tier
+weight) with tier_first), so a protected GOD place outranks lower-tier outings for its last day. Off = unchanged.
+
+| config | GOD | S | A | good | places | all-GOD weeks | barns weeks (good) | Jenny weeks (good) | TPR / Emily weeks | rule breaks |
+|---|---|---|---|---|---|---|---|---|---|---|
+| pb0_sleep (off) | 1.92 | 2.75 | 2.17 | 7.83 | 11.58 | 4 | 5 (4) | 12 (7) | 4 / 7 | 0 |
+| pb3_sleep (on) | 2.08 | 2.67 | 2.25 | 8.00 | 12.33 | 6 | 12 (6) | 12 (5) | 4 / 6 | 0 |
+| pb0_plain (off) | 2.17 | 2.75 | 2.42 | 8.92 | 13.08 | 7 | 12 (7) | 12 (6) | 6 / 7 | 0 |
+| pb3_plain (on) | 2.17 | 2.50 | 2.42 | 8.92 | 13.75 | 7 | 12 (7) | 11 (4) | 11 / 11 | 0 |
+
+`bench_ladder` per week, on minus off:
+- sleep-in: GOD +0.17 +/- 0.11, S -0.08 +/- 0.15, A +0.08 +/- 0.15, good +0.17 +/- 0.11, places +0.75, all-GOD weeks
+  +2, 4 weeks better / 0 worse, 15 of 84 nights changed. The barns are planned in every week.
+- plain: GOD 0.00, S -0.25 +/- 0.13, C +0.25 +/- 0.13, good 0.00 +/- 0.21, places +0.67, 1 better / 3 worse, 15 of 84
+  nights changed. `bench_audit`: no rule rows on either (pb3_plain: info only, a place twice a day on 6 nights).
+
+Why plain costs S: the protection fired on night 4 of 8 plain weeks for barns that had already been visited but
+MISSED earlier (walk mode: a hidden visit stays wanted). It gave the last full ski day (2 Jan) to a barns retry; those
+retries gained no barns good shot (7 weeks both), and Jenny Lake's good shot was lost in 2 weeks. So the rule helps
+when the barns were never planned (sleep-in) and costs when it forces a retry of a missed GOD place regardless of the
+forecast.
+
+Status 1 Dec ~21:15 UTC: paused at the owner's request to discuss the cause. Not tested: a variant that protects only a
+place not yet visited this trip, and the 56 winter weeks.
