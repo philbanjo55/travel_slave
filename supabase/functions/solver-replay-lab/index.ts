@@ -1853,6 +1853,7 @@ Deno.serve(async (req) => {
         row = { run_id: runId, night: n, kind, replay_date: days[0].date, trip_date: days[0].tripDate, realized: realized == null ? null : r3(realized), ...extra };
         if (Array.isArray(row.visits) && row.stats) row.stats = { ...row.stats, ...goodShots(row.visits) };
         if (row.stats && missedNode != null) row.stats = { ...row.stats, missed: nodes[missedNode].name };
+        if (row.stats && cfg.miss_good) { const mi = (nextSets as any)?.miss; if (mi) row.stats = { ...row.stats, miss_good: mi }; }
         if (row.stats && days[0].notes && Array.isArray(row.visits)) row.stats = { ...row.stats, notes: noteCheck(days[0], row.visits) };
         if (row.stats && walkStats) row.stats = { ...row.stats, walk: walkStats };
         // sim_info (v102, bench only): what the one-pass checks need to know about every rated stop.
@@ -3160,8 +3161,21 @@ Deno.serve(async (req) => {
           st = { ...(st ?? ({} as State)), route, visited, mean: 0, drive: route.reduce((t, v) => t + v.drive, 0), t: route.length ? route[route.length - 1].end : 0 } as State;
         }
         const winSt = winOf.size ? winStatsOf(list, st) : null;  // v103: before tonight's visits count as done
-        if (st) { missedNode = pickMissed(st.route); for (const v of st.route) if (v.n !== missedNode) seenIds.add(nodes[v.n].id); }
-        nextSets = { seen: [...seenIds] };
+        // miss_good (run config, lab bench only, 1 Dec 2026, Phil: redo the miss-a-top-stop test): the FIRST visit of the week
+        // to a GOD / S place that the truth says was a good shot, on a night with 2+ trip days after it, is missed (not shot,
+        // not seen, marked Missed it); stats.missed keeps its name, truth and date, so the later nights show whether T goes back.
+        // The miss_seed test (3 Nov) picked a night by hash and mostly fell on hidden days or the last days: void.
+        const missDone = !!(ks.sets as any)?.miss_done;
+        let missInfo: any = null;
+        if (st && cfg.miss_good && !cfg.publish && truthN && !missDone && run.nights - 1 - n >= 2) {
+          for (const v of st.route) {
+            if (nodes[v.n].w < 5) continue;
+            const t = truthAt(truthN, { n: v.n, startMs: p0.dayStart + v.start * 60000 });
+            if (t >= GOOD) { missedNode = v.n; missInfo = { name: nodes[v.n].name, id: nodes[v.n].id, truth: r2(t / 250), date: days[0].tripDate ?? days[0].date, night: n }; break; }
+          }
+        } else if (st && !cfg.miss_good) missedNode = pickMissed(st.route);
+        if (st) for (const v of st.route) if (v.n !== missedNode) seenIds.add(nodes[v.n].id);
+        nextSets = { seen: [...seenIds], ...((missDone || missInfo) ? { miss_done: true, miss: missInfo ?? (ks.sets as any)?.miss } : {}) } as any;
         if (walk) {
           // The evening marks (walk): each rated visit of the day, scored on the truth at its time.
           const nailAt = Number(cfg.walk_nail ?? 0.9), goodAt = 0.6;
