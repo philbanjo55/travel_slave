@@ -237,9 +237,15 @@ export function planKindText(run: PlanRun | null | undefined): string {
   return base === 'T plan' ? planVersionText(run) : `${planVersionText(run)}: ${base.charAt(0).toLowerCase()}${base.slice(1)}`;
 }
 
+// The same in plain words, without the version code (App walk-through T16: "T (BL)" means nothing to a reader).
+export function planKindPlain(run: PlanRun | null | undefined): string {
+  const b = planKindBase(run);
+  return b === 'T plan' ? "T's plan" : `T's ${b.charAt(0).toLowerCase()}${b.slice(1)}`;
+}
+
 function planKindBase(run: PlanRun | null | undefined): string {
   const step = run?.stats?.step;
-  if (isLightOnly(run)) return 'Week draft · no forecast yet';
+  if (isLightOnly(run)) return 'Week plan · no forecast yet';
   if (step === 'morning') return 'Morning re-plan';
   if (step === 'early') return 'Morning re-plan (cameras)';
   if (step === 'now') return 'Re-plan now';

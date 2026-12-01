@@ -3,7 +3,7 @@ import { View, Text, StyleSheet, TouchableOpacity, AppState } from 'react-native
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { supabase } from '../../services/supabase';
 import { colors } from '../../theme';
-import { clock12 } from '../../services/planner';
+import { dayClockAt } from '../../services/planner';
 import { useNotesOn } from '../../services/tNotes';
 
 // Claude's plan check (worksheet g3, edge function t-review): each evening (real trips: every plan)
@@ -67,7 +67,9 @@ export function PlanCheckRow({ tripId, date, tz, onTellT }: { tripId: string; da
   const [showChecks, setShowChecks] = useState(false);
   if (!r || !r.verdict) return null;
   const tint = TINT[r.verdict] ?? colors.textSecondary;
-  const when = r.done_at ? clock12(r.done_at, tz) : '';
+  // The day and the time in trip time (T9, 1 Dec 2026: "Plan check · 9:13 PM" sat on a screen saying "7:55 PM there":
+  // Monday's check ran Sunday at 9:13 PM, and nothing said Sunday).
+  const when = r.done_at ? dayClockAt(r.done_at, tz) : '';
   return (
     <View style={styles.wrap}>
       <TouchableOpacity onPress={() => setOpen(o => !o)} activeOpacity={0.8} accessibilityRole="button"

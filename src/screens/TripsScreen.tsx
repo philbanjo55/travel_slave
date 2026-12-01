@@ -94,7 +94,9 @@ export default function TripsScreen() {
   };
 
   const renderTrip = ({ item }: { item: any }) => {
-    const start = item.start_date ? format(parseISO(item.start_date), 'MMM d') : '';
+    // A trip that crosses the new year names both years (T19: "DEC 29 — JAN 4, 2027" under "... 2026").
+    const crosses = !!item.start_date && !!item.end_date && String(item.start_date).slice(0, 4) !== String(item.end_date).slice(0, 4);
+    const start = item.start_date ? format(parseISO(item.start_date), crosses ? 'MMM d, yyyy' : 'MMM d') : '';
     const end = item.end_date ? format(parseISO(item.end_date), 'MMM d, yyyy') : '';
     const days = item.start_date && item.end_date
       ? differenceInDays(parseISO(item.end_date), parseISO(item.start_date)) + 1 // both ends count: Dec 29 to Jan 4 is 7 days
@@ -167,7 +169,7 @@ export default function TripsScreen() {
           style={{ paddingHorizontal: spacing.xl, paddingBottom: spacing.md, marginTop: -spacing.sm }}
         >
           <Text style={[styles.lastUpdate, { paddingHorizontal: 0, marginTop: 0, paddingBottom: 0 }]}>
-            {Updates.isEmbeddedLaunch ? 'App code: built in. ' : `App code: ${Updates.updateId?.slice(0, 8) ?? '?'}. `}
+            {Updates.isEmbeddedLaunch || !Updates.updateId ? 'App code: built in. ' : `App code: ${Updates.updateId.slice(0, 8)}. `}
             {Updates.isEmergencyLaunch ? 'An update failed to start, back on the built-in code. ' : ''}
             {updState === 'idle' ? 'Check for update' : ''}
             {updState === 'checking' ? 'Checking...' : ''}

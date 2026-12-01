@@ -18,6 +18,9 @@ export type DayScore = {
 const short = (v: { p_good?: number | null } | null | undefined, run: PlanRun | null | undefined) =>
   v ? countText(v, run).replace(/ forecasts$/, '') : 'not scored';
 
+// "Wed" for a trip date (YYYY-MM-DD): the date's own weekday, whatever the phone's time zone.
+export const weekdayOf = (date: string) => new Date(`${date}T12:00:00Z`).toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' });
+
 // Today in the trip's own time zone (falls back to the plan's date).
 export function tripToday(run: PlanRun | null | undefined, fallback: string): string {
   try { return new Intl.DateTimeFormat('en-CA', { timeZone: run?.params?.tz }).format(new Date()); } catch { return fallback; }
@@ -31,6 +34,8 @@ const elsewhere = (week: TWeek | null, stopId: string, date: string, today: stri
 export function moveReasons(changes: DayChange[], planner: DayCore, date: string): string[] {
   const run = planner.run, week = planner.week ?? null;
   const dateOfDay = (n: number | null | undefined) => week?.days.find(d => d.dayNumber === n)?.date ?? null;
+  // Days by their weekday, never "Day 6" (T6, 1 Dec 2026: hints said "Day 3" for a Sunday that was over).
+  const wd = (date: string | null | undefined, n?: number | null) => (date ? weekdayOf(date) : n != null ? `Day ${n}` : 'another day');
   const today = tripToday(run, date);
   // A stop T brings in from another day isn't also "left out" here (Phil had it twice).
   const added = changes.filter(c => c.kind === 'added').map(c => c.stop_id);
@@ -45,7 +50,8 @@ export function moveReasons(changes: DayChange[], planner: DayCore, date: string
     if (c.kind === 'added') {
       const there = c.fromDay ? mineVisit(week, c.stop_id, dateOfDay(c.fromDay) ?? '') : null;
       const fromRun = c.fromDay ? week?.byDate.get(dateOfDay(c.fromDay) ?? '')?.run : null;
-      return `${c.name} from Day ${c.fromDay ?? '?'} at ${c.now ?? '?'}: ${countText({ p_good: c.p_good ?? 0 }, run)} here${there ? `, vs ${short(there, fromRun)} on Day ${c.fromDay}` : ''}`;
+      const fromD = wd(dateOfDay(c.fromDay), c.fromDay);
+      return `${c.name} from ${fromD} at ${c.now ?? '?'}: ${countText({ p_good: c.p_good ?? 0 }, run)} here${there ? `, vs ${short(there, fromRun)} on ${fromD}` : ''}`;
     }
     // Skipped: where T does it instead, if anywhere.
     if (planner.nailed?.has(c.stop_id)) return `${c.name}: left out, already nailed`;
@@ -56,9 +62,9 @@ export function moveReasons(changes: DayChange[], planner: DayCore, date: string
       const same = here != null && Math.abs((other.visit.p_good ?? 0) - (c.wasP ?? 0)) < 0.05;
       return same
         ? (here === short(other.visit, other.run)
-          ? `${c.name} → Day ${other.dayNumber ?? '?'} instead: same chance there (${there}), and it frees this day for others`
-          : `${c.name} → Day ${other.dayNumber ?? '?'} instead: about the same chance (${there} there, ${here} here), and it frees this day for others`)
-        : `${c.name} → Day ${other.dayNumber ?? '?'} instead: ${VERDICT_TEXT[verdictOf(other.visit.p_good)]}, ${there} there${here ? ` vs ${here} here` : ''}`;
+          ? `${c.name} → ${wd(other.date)} instead: same chance there (${there}), and it frees this day for others`
+          : `${c.name} → ${wd(other.date)} instead: about the same chance (${there} there, ${here} here), and it frees this day for others`)
+        : `${c.name} → ${wd(other.date)} instead: ${VERDICT_TEXT[verdictOf(other.visit.p_good)]}, ${there} there${here ? ` vs ${here} here` : ''}`;
     }
     return `${c.name}: left out${here ? `, ${here} here` : ''}; T has no better day left for it`;
   });
