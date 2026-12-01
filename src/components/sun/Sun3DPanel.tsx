@@ -1296,7 +1296,10 @@ export default function Sun3DPanel({ pair, tripId, stopId, sun, day0, height = 2
         </View>
   );
   return (
-    <View style={full ? styles.fullWrap : undefined} accessibilityLabel={overhead ? `Overhead 3D ${ready ? 'ready' : phase}, ${overhead.pairs.length} shots` : `3D view ${ready ? 'ready' : phase}${full ? ` · photos ${refList.length} of ${photos?.length ?? 0}` : ''}${splitOn ? ` · split ${splitMode}` : ''}${othersSaid && othersOn && !hd ? ` · other spots: ${othersSaid}` : ''}`}>
+    // collapsable={false}: a plain View that only carries a label is flattened away by React Native, and its label with it
+    // (emulator runs 7-8, 1 Dec 2026: "3D view ready ... · other spots: ..." and "Overhead 3D ready" never reached the
+    // screen reader or the uiautomator tree, so the marker words could not be read). Kept as a real view, it says them.
+    <View collapsable={false} style={full ? styles.fullWrap : undefined} accessibilityLabel={overhead ? `Overhead 3D ${ready ? 'ready' : phase}, ${overhead.pairs.length} shots` : `3D view ${ready ? 'ready' : phase}${full ? ` · photos ${refList.length} of ${photos?.length ?? 0}` : ''}${splitOn ? ` · split ${splitMode}` : ''}${othersSaid && othersOn && !hd ? ` · other spots: ${othersSaid}` : ''}`}>
       {!full ? topRowEl : null}
       <View style={[styles.frame, full ? styles.frameFull : { height }]} pointerEvents={preview ? 'none' : 'auto'}
         onLayout={full ? (e => { const { width: w, height: h } = e.nativeEvent.layout; setBox(b => (b && Math.abs(b.w - w) < 0.5 && Math.abs(b.h - h) < 0.5 ? b : { w, h })); }) : undefined}>

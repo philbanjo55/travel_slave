@@ -1,6 +1,6 @@
 // Run: npx tsx tools/sense_b/stop_page_test.ts   (pure helpers of the stop page, walk-through fixes 1 Dec 2026)
 import { forecastLocalDate, middleOfModels, rainAmountText, bestInStay, skyHours } from '../../src/services/stopPagePure';
-import { subjectName, capFirst } from '../../src/components/sun/sunStyle';
+import { subjectName, capFirst, lightDetail } from '../../src/components/sun/sunStyle';
 let bad = 0;
 const eq = (name: string, got: any, want: any) => {
   const ok = JSON.stringify(got) === JSON.stringify(want);
@@ -36,5 +36,11 @@ eq('main', subjectName({ subject_name: 'main', shot_name: 'main' }), 'the subjec
 eq('named like its shot', subjectName({ subject_name: 'barn to teton', shot_name: 'barn to teton' }), 'the subject');
 eq('own subject kept', subjectName({ subject_name: 'Blacktail Butte', shot_name: 'barn from the north-east' }), 'Blacktail Butte');
 eq('cap', capFirst('the Grand'), 'The Grand');
+// S13 (run 8): the light chip's line names the subject too
+eq('backlit named', lightDetail('backlit', subjectName({ subject_name: 'Mount Moran (summit)', shot_name: 'cabin' })), 'Sun beyond Mount Moran');
+eq('shade named', lightDetail('in shadow', subjectName({ subject_name: 'main', shot_name: 'main' }, 'Shane Cabins + Gros Ventre River')), 'A ridge shades the Shane Cabins view');
+eq('backlit, the Grand', lightDetail('backlit', 'the Grand'), 'Sun beyond the Grand');
+eq('no name known', lightDetail('backlit', null), 'Sun beyond the subject');
+eq('front unchanged', lightDetail('front', 'Mount Moran'), 'Sun behind you');
 console.log(bad ? `${bad} FAILED` : 'all passed');
 process.exit(bad ? 1 : 0);

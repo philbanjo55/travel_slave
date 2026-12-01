@@ -60,3 +60,11 @@ export function subjectName(p: { subject_name?: string | null; shot_name?: strin
   return s;
 }
 export const capFirst = (s: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
+// The light chip's line in words with the subject's own name (emulator run 8, 1 Dec 2026: "Sun beyond the subject · 11°"
+// under "Mount Moran WNW · 18.6 km away"): "Sun beyond Mount Moran", "A ridge shades the Shane Cabins view". The other
+// labels do not name the subject. subj = subjectName(pair, place).
+export function lightDetail(label: LightLabel, subj: string | null | undefined): string {
+  const d = LABELS[label]?.detail ?? '';
+  const n = String(subj ?? '').trim();
+  return n ? d.replace(/\bthe subject\b/, n) : d;
+}
