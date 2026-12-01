@@ -3337,8 +3337,172 @@ def sense_tour():
     V.check('tour-alive', C.app_alive(), f'{TOUR_N[0]} screens saved')
 
 
+TETON_LIVE = '7e57bed0-0000-4000-8000-000000000003'
+
+
+def tour_tap_label(pred, tag, tries=10, settle=1.2):
+    """Bring a clickable whose label satisfies pred to the middle of the screen and tap it."""
+    h = R.screen_h()
+    s = C.capture(1)
+    for _ in range(tries):
+        b = next((c for c in s.clickables if pred(c['label'])), None)
+        if b is not None and 0.25 * h <= b['xy'][1] <= 0.78 * h:
+            C.tap(b['xy']); return True
+        if b is not None and b['xy'][1] < 0.25 * h:
+            C.adb('shell', 'input', 'swipe', '540', str(int(0.45 * h)), '540', str(int(0.65 * h)), '500')
+        else:
+            C.adb('shell', 'input', 'swipe', '540', str(int(0.65 * h)), '540', str(int(0.45 * h)), '500')
+        s = C.capture(settle)
+    print(f'INFO tour {tag}: nothing to tap; on screen: ' + ' | '.join(c['label'][:36] for c in s.clickables)[:700], flush=True)
+    return False
+
+
+def tour_tile(n):
+    """Tap the week tile of trip day n (its label starts 'Day n,'), swiping the strip either way to find it."""
+    scroll_top()
+    s = C.capture(1)
+    for k in range(10):
+        b = next((c for c in s.clickables if c['label'].startswith(f'Day {n},')), None)
+        if b is not None:
+            C.tap(b['xy']); C.capture(4); return True
+        seen = [int(m.group(1)) for c in s.clickables for m in [re.match(r'Day (\d+),', c['label'])] if m]
+        left = bool(seen) and n < min(seen)
+        ty = next((c['xy'][1] for c in s.clickables if re.match(r'Day \d+,', c['label'])), 520)
+        if left:
+            C.adb('shell', 'input', 'swipe', '300', str(ty), '900', str(ty), '300')
+        else:
+            C.adb('shell', 'input', 'swipe', '900', str(ty), '300', str(ty), '300')
+        s = C.capture(0.8)
+    print(f'INFO tour: no tile for day {n}', flush=True)
+    return False
+
+
+def sense_tour_deep():
+    """The fuller walk (Phil, 30 Nov 2026: "run another fuller / deeper / independent run"): every day of Teton Live with
+    its details, Tell T, the hold-to-mark bubble, T's plan preview where offered, the page of every distinct photo stop
+    still ahead (weather opened), the Stops page, the trip menu, every tab of the old Planner screen and the live feeds.
+    Read only: nothing is saved, sent or accepted. Pictures and texts go to e2e_shots / the log for review."""
+    import subprocess
+    subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'pillow'], check=False)
+    os.makedirs(os.path.join(os.environ.get('OUT', 'out'), 'shots'), exist_ok=True)
+    try:
+        days = R.rest(f'days?trip_id=eq.{TETON_LIVE}&select=date,day_number,title,stops(name,time_label,position,time_locked)&order=date') or []
+    except Exception as e:
+        print(f'INFO tour deep: days not read ({e!r})', flush=True); days = []
+    today = datetime.datetime.now(ZoneInfo('America/Denver')).strftime('%Y-%m-%d')
+    LOG = ('Motel', 'Dinner', 'JAC', 'Skinny', 'Sleep', 'Depart', 'Check Out', 'Check In', 'Arrive')
+    tour_shot('trips-home', V.home())
+    if open_live() is None:
+        return
+    tour_shot('trip-open')
+    seen_stops = set()
+    for d in days:
+        n, date = d.get('day_number'), d.get('date')
+        if not tour_tile(n):
+            continue
+        tag = f'd{n}'
+        tour_page(f'{tag}-page', max_swipes=8)
+        scroll_top()
+        if tour_tap_label(lambda l: l.startswith('Show the details'), f'{tag} details', tries=4):
+            time.sleep(1.5); tour_shot(f'{tag}-details-1')
+            C.adb('shell', 'input', 'swipe', '540', '1650', '540', '900', '600'); tour_shot(f'{tag}-details-2')
+            scroll_top()
+            tour_tap_label(lambda l: l.startswith('Hide the details'), f'{tag} details close', tries=4)
+        if date < today:
+            continue
+        scroll_top()
+        if tour_tap_label(lambda l: l.startswith('Tell T about this day'), f'{tag} tell', tries=4):
+            tour_shot(f'{tag}-tell-t', C.capture(2.5)); V.back(); time.sleep(1.5)
+            if not V.has(C.capture(0.5), 'Re-plan'):
+                V.back(); time.sleep(1)
+        scroll_top()
+        st = C.capture(1)
+        use = next((c for c in st.clickables if c['label'].startswith("Use T's plan")), None)
+        if use is not None:
+            C.tap(use['xy']); C.capture(5)
+            tour_page(f'{tag}-tplan', max_swipes=4)
+            st2 = C.capture(0.5)
+            if not (V.tap_text(st2, 'Cancel') or V.tap_text(st2, 'Keep mine') or V.tap_text(st2, 'Close')):
+                V.back()
+            time.sleep(1.5)
+        names = [x['name'] for x in sorted(d.get('stops') or [], key=lambda x: x.get('position') or 0)
+                 if x.get('name') and not any(w in x['name'] for w in LOG)]
+        held = False
+        for name in names:
+            key = name.lower()
+            if key in seen_stops or len(seen_stops) >= 11:
+                continue
+            scroll_top()
+            row = lambda l, nm=name: nm[:22] in l and bool(re.match(r'\d{1,2}:\d{2} [AP]M', l))
+            if not held:
+                # the hold-to-mark bubble on the first photo stop of the day (look only)
+                h = R.screen_h(); s0 = C.capture(1)
+                for _ in range(8):
+                    b = next((c for c in s0.clickables if row(c['label'])), None)
+                    if b is not None and 0.25 * h <= b['xy'][1] <= 0.78 * h:
+                        x, y = b['xy']
+                        C.adb('shell', 'input', 'swipe', str(x), str(y), str(x), str(y), '1100')
+                        tour_shot(f'{tag}-hold-mark', C.capture(1.5)); V.back(); time.sleep(1); held = True
+                        break
+                    C.adb('shell', 'input', 'swipe', '540', str(int(0.65 * h)), '540', str(int(0.45 * h)), '500'); s0 = C.capture(1.2)
+                scroll_top()
+                if not V.has(C.capture(0.5), 'Re-plan'):
+                    print('INFO tour: left the trip page after the hold; reopening', flush=True)
+                    if open_live() is None or not tour_tile(n):
+                        break
+            if not tour_tap_label(row, f'{tag} stop {name[:20]}', tries=10):
+                continue
+            seen_stops.add(key)
+            slug = re.sub(r'[^a-z0-9]+', '-', key)[:22]
+            s1 = C.capture(6)
+            tour_shot(f'stop-{slug}-top', s1)
+            wx = next((c for c in s1.clickables if c['label'].startswith('Weather')), None)
+            if wx is not None:
+                C.tap(wx['xy']); tour_shot(f'stop-{slug}-weather-more', C.capture(2))
+                s2 = C.capture(0.5)
+                wx2 = next((c for c in s2.clickables if c['label'].startswith('Weather')), None)
+                if wx2 is not None:
+                    C.tap(wx2['xy']); time.sleep(1)
+            tour_page(f'stop-{slug}', max_swipes=10)
+            V.back(); time.sleep(2)
+            if not V.has(C.capture(0.5), 'Re-plan'):
+                V.back(); time.sleep(1.5)
+    # the Stops page
+    scroll_top()
+    s = C.capture(1)
+    for _ in range(6):
+        b = next((c for c in s.clickables if c['label'].startswith('Stops:')), None)
+        if b is not None:
+            C.tap(b['xy']); C.capture(4); tour_page('stops', max_swipes=7); break
+        C.adb('shell', 'input', 'swipe', '300', '520', '900', '520', '300'); s = C.capture(0.8)
+    # the trip menu and every tab of the old Planner screen
+    scroll_top()
+    s = C.capture(1)
+    menu = next((c for c in s.clickables if c['label'].startswith('Trip menu')), None)
+    if menu:
+        C.tap(menu['xy']); m = C.capture(2); tour_shot('menu', m)
+        if V.tap_text(m, 'All planner views'):
+            p = C.capture(6); tour_shot('planner-open', p)
+            for tab in ('Overview', 'Plans', 'Subjects', 'Map', 'Setup'):
+                if V.tap_text(C.capture(0.8), tab, exact=True):
+                    C.capture(5); tour_page(f'planner-{tab.lower()}', max_swipes=4)
+                    scroll_top()
+                else:
+                    print(f'INFO tour: no planner tab {tab}', flush=True)
+            V.back(); time.sleep(2)
+        else:
+            V.back(); time.sleep(1)
+    # the live feeds
+    if open_live() is not None:
+        s = C.capture(1)
+        feeds = next((c for c in s.clickables if c['label'].startswith('Open the live feeds')), None)
+        if feeds:
+            C.tap(feeds['xy']); C.capture(9); tour_page('feeds', max_swipes=6); V.back()
+    V.check('tour-deep-alive', C.app_alive(), f'{TOUR_N[0]} screens saved, {len(seen_stops)} stop pages')
+
+
 def main():
-    sections = R.SECTIONS + (trip_order, find_spot, sun_3d, overhead_walk, stops_page, today_auto_open, side_by_side_card, plan_check_card, replan_now_card, ghost_accept, plans_tab, tell_t, tell_t_setup, faroes_3d, emily_3d, offline_3d, jenny_3d, offline_jenny, option3_shots, option3_checks, offline_o3, sense_tour)
+    sections = R.SECTIONS + (trip_order, find_spot, sun_3d, overhead_walk, stops_page, today_auto_open, side_by_side_card, plan_check_card, replan_now_card, ghost_accept, plans_tab, tell_t, tell_t_setup, faroes_3d, emily_3d, offline_3d, jenny_3d, offline_jenny, option3_shots, option3_checks, offline_o3, sense_tour, sense_tour_deep)
     # E2E_ONLY = comma list of section names: the workflow runs the sections on several emulators at once (16 Nov 2026)
     only = [x.strip() for x in os.environ.get('E2E_ONLY', '').split(',') if x.strip()]
     if only:
