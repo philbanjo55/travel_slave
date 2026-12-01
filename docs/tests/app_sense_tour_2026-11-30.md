@@ -54,3 +54,22 @@ the real cards. The stop-page weather fix (a325a79) was not in this build either
 18. **Every day's subtitle is stale, not only two.** Thursday: "SRO reshoot · Teton Point · Glacier View · JAC 4:19 PM"
     above Oxbow Bend, Willow Flats and Snake River Overlook. Thursday's day weather shows a snowflake with "0% max rain"
     and the badge "3 UNVERIFIED".
+19. **The month's Claude spend flips at 7 PM Eastern.** The menu read "$0.00 of $200" at 9:26 PM ET on 30 Nov: real, not
+    a glitch (November ended at $154.67), but the counter's month is UTC, so December began at 7:00 PM ET.
+
+## What on the emulator is real, and what is not (Phil: "make sure you're running a real instance and that the data isn't skewed")
+
+Real: the app code of the work branch, the live database (Teton Live's own stops, T's own plans, the real weather pulls,
+cameras, spend), the real clock.
+
+Not like his phone, found in the first pass: (1) the read-only test build refused five reads the app makes
+(`t_day_sky`, `planner_t_refresh_status`, `t_day_forecast`, `t_week_audit`, `sun_vantage_framings`), so cards had no
+"N of M say" words, the fine-in-cloud stop kept 46%, and the Re-plan bar had no weather age; (2) the machine's time zone
+was UTC, his phone is US Eastern: "20:15 your time", "Forecast today / 1 day out" and the spend month were read against
+the wrong day (findings 14, 17 and 19 are partly or wholly from that; recheck on the deeper run); (3) a fresh install:
+nothing saved on the phone yet, "APP CODE: ?"; (4) writes are refused (by design), the maps have no Google key, 3D is
+drawn in software.
+
+Deeper run (46562077945): the five reads let through, the emulator set to US Eastern before the app starts
+(`tour_like_phone`, check `tour-timezone-eastern`), and every request the test build refused listed at the end
+(`INFO tour blocked: ...`) so no screen is judged on missing data without it being known.
