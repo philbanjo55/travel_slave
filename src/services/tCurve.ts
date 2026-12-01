@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { supabase } from './supabase';
-export { bestInStay } from './stopPagePure';
+import { bestWindowOf } from './stopPagePure';
+export { bestInStay, daylit } from './stopPagePure';
 
 // T's own chance curve for one stop on one date (planner look round 2, Phil 28 Nov 2026): RPC t_stop_curve(p_stop, p_date)
 // reads T's newest build for that day (forecast, morning, camera look or re-plan now) and gives, per 15 minutes, the
@@ -58,16 +59,10 @@ export function useTCurves(stopId: string | null | undefined, dates: string[], r
   return m;
 }
 
-// The best window: the run of slots around the highest value that stay within 1 point of it.
-export function bestWindow(slots: TSlot[]): [number, number] | null {
-  if (!slots.length) return null;
-  let top = 0;
-  slots.forEach((s, i) => { if (s.pct > slots[top].pct) top = i; });
-  if (slots[top].pct <= 0) return null;
-  let a = top, b = top;
-  while (a > 0 && slots[a - 1].pct >= slots[top].pct - 1) a--;
-  while (b < slots.length - 1 && slots[b + 1].pct >= slots[top].pct - 1) b++;
-  return [a, b];
+// The best window: the run of slots around the highest value that stay within 1 point of it, in daylight only when the
+// stop's daylight rule is given (stopPagePure bestWindowOf / daylit, round 8 NEWER-2).
+export function bestWindow(slots: TSlot[], ok?: ((iso: string) => boolean) | null): [number, number] | null {
+  return bestWindowOf(slots, ok);
 }
 
 // ---- The stop page's chart from the day's sky (walk-through S3 / S4 / X1, 1 Dec 2026) ----------------------------

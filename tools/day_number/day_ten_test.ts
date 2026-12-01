@@ -15,7 +15,7 @@ eq('Sun shown', tenText(dayTen(sun, tierOf)), '3'); eq('Sun word', tenVerdict(da
 eq('Mon shown', tenText(dayTen(mon, tierOf)), '1'); eq('Mon word', tenVerdict(dayTen(mon, tierOf)), 'long');
 // Tiers do not enter: the same chances on A / B stops score the same as on GOD stops
 eq('tier-blind', dayTen(plan([['a1', 0.9], ['b1', 0.8]]), tierOf), dayTen(plan([['g1', 0.9], ['g2', 0.8]]), tierOf));
-eq('great A and B day shown', tenText(dayTen(plan([['a1', 0.9], ['b1', 0.8]]), tierOf)), '9');
+eq('great A and B day shown (8.5 rounds down, round 8)', tenText(dayTen(plan([['a1', 0.9], ['b1', 0.8]]), tierOf)), '8');
 // Unrated stops (hotel, gear) and stops with no chance are left out
 eq('unrated left out', dayTen(plan([['hotel', 1], ['g1', 0.6]]), tierOf), 6);
 eq('no chance left out', dayTen(plan([['g1', null], ['s1', 0.4]]), tierOf), 4);
@@ -24,7 +24,7 @@ eq('twice counts once', dayTen(plan([['g1', 0.2], ['g1', 0.8], ['s1', 0.4]]), ti
 // A visit that is over (T's done) counts no more: emulator run 7, Tue 1 Dec, T's plan held its 7:15 AM Cunningham Cabin
 // (done, 33%) beside Snake River 76% and Jenny Lake 77%: the day read 6 /10 Toss-up over cards of 76-77%
 const tue = { visits: [{ stop_id: 's1', p_good: 0.33, done: true }, { stop_id: 'g1', p_good: 0.76 }, { stop_id: 's2', p_good: 0.77 }] } as any;
-eq('done visit left out', dayTen(tue, tierOf), 7.65); eq('Tue shown', tenText(dayTen(tue, tierOf)), '8'); eq('Tue word', tenVerdict(dayTen(tue, tierOf)), 'good');
+eq('done visit left out', dayTen(tue, tierOf), 7.65); eq('Tue shown (7.65 rounds down like 3.9, round 8)', tenText(dayTen(tue, tierOf)), '7'); eq('Tue word', tenVerdict(dayTen(tue, tierOf)), 'good');
 eq('only done visits: no number', dayTen({ visits: [{ stop_id: 's1', p_good: 0.33, done: true }] } as any, tierOf), null);
 // Nothing rated on the plan: no number
 eq('empty plan', dayTen(plan([]), tierOf), null); eq('empty text', tenText(null), '–'); eq('no plan', dayTen(undefined, tierOf), null);
@@ -37,3 +37,7 @@ eq('3.5 is a Long shot', tenVerdict(3.5), 'long'); eq('3.5 shows 3', tenText(3.5
 eq('0.4 shows 0, Skip', tenVerdict(0.4), 'skip'); eq('0.5 is still Skip (under 10%)', tenVerdict(0.5), 'skip'); eq('0.5 shows 0', tenText(0.5), '0');
 eq('1.0 shows 1, Long shot', tenText(1) + tenVerdict(1), '1long');
 console.log(fail ? `${fail} FAILED` : 'ALL PASS');
+
+// Round 8: one rule, rounded down, and the word is the band of the number shown.
+eq('3.9 shows 3, Long shot', tenText(3.9) + tenVerdict(3.9), '3long'); eq('7.65 shows 7, Good bet', tenText(7.65) + tenVerdict(7.65), '7good');
+for (let x = 0; x <= 10; x += 0.01) { const n = Number(tenText(x)); const band = n >= 7 ? 'good' : n >= 4 ? 'even' : n >= 1 ? 'long' : 'skip'; if (tenVerdict(x) !== band) eq(`word follows number at ${x.toFixed(2)}`, tenVerdict(x), band); }

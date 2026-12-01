@@ -42,27 +42,34 @@ export function overlapsOf(rows: { id?: string; name?: string | null; time_label
   return out;
 }
 
-// Overlaps on the merged timeline (round 5, 1 Dec 2026): the trip page shows Phil's list with T's changes drawn in, so
-// two lists share one screen. An overlap is only marked between two rows of the SAME list: Phil's own rows with each
-// other (faded or not, at his own times: T1), or T's kept / moved / added rows with each other (at T's times). Never
-// between a T row and a row T moves away or leaves out (the reviewer saw T's Moulton 7:00-11:05 "Overlaps Oxbow Bend,
-// Cunningham Cabin", both faded). kind: 'same' (on both lists), 'moved' (T's time on the row, Phil's time in mineTime),
-// 'added' (T's list only), 'skipped' (Phil's list only). Without kinds every row is Phil's (plain overlapsOf).
+// Overlaps on the merged timeline (round 5, then round 8, 1 Dec 2026). The trip page shows Phil's list with T's changes
+// drawn in: rows on both lists ('same'), rows at T's new time ('moved', green), T's added rows ('added', green) and rows
+// T leaves out ('skipped', faded). A card shows the overlap of the times IT SHOWS, only against rows still shown on its
+// own list, and never names a faded row:
+//   - a green or plain row ('same' / 'moved' / 'added') is checked against the other green or plain rows, at the times
+//     on screen (round 8, NEW-1: the marks used Phil's own times while the cards showed T's green times: Wed's T Moulton
+//     8:15 AM-12:20 PM "Overlaps Oxbow Bend, Cunningham Cabin", both faded; Thu's Willow Flats 9:45-10:05 AM "Overlaps
+//     Teton Point Turnout" shown 10:45-11:05 AM);
+//   - a faded row ('skipped', Phil's own, kept if he does not accept) is checked against the rows of Phil's list that
+//     show his own time ('same' and other faded rows). It may name a plain row; nothing names it.
+// Without kinds every row is Phil's (plain overlapsOf).
 export type ListRow = { id?: string; name?: string | null; time_label?: string | null; duration_minutes?: number | null };
 export function overlapsByList(rows: ListRow[], kinds: ({ kind: 'same' | 'moved' | 'added' | 'skipped'; mineTime?: string | null } | null | undefined)[] | null,
                                minutesOf: (label?: string | null) => number | null): Map<number, string[]> {
   if (!kinds) return overlapsOf(rows, minutesOf);
   const out = new Map<number, string[]>();
-  const add = (idx: number[], list: ListRow[]) => {
-    overlapsOf(list, minutesOf).forEach((names, i) => {
-      const k = idx[i], had = out.get(k) ?? [];
-      out.set(k, [...had, ...names.filter(n => !had.includes(n))]);
-    });
+  const kindOf = (i: number) => kinds[i]?.kind ?? 'same';
+  const put = (k: number, names: string[]) => {
+    const had = out.get(k) ?? [];
+    const add = names.filter(n => !had.includes(n));
+    if (add.length) out.set(k, [...had, ...add]);
   };
-  const mine: number[] = [], t: number[] = [];
-  rows.forEach((_, i) => { const k = kinds[i]?.kind ?? 'same'; if (k !== 'added') mine.push(i); if (k !== 'skipped') t.push(i); });
-  add(mine, mine.map(i => (kinds[i]?.kind === 'moved' ? { ...rows[i], time_label: kinds[i]?.mineTime ?? rows[i].time_label } : rows[i])));
-  add(t, t.map(i => rows[i]));
+  // the shown list: every row that is not faded, at its shown time
+  const shown = rows.map((_, i) => i).filter(i => kindOf(i) !== 'skipped');
+  overlapsOf(shown.map(i => rows[i]), minutesOf).forEach((names, j) => put(shown[j], names));
+  // a faded row against Phil's rows that show his own time (plain and faded rows); only the faded row is marked
+  const mine = rows.map((_, i) => i).filter(i => kindOf(i) === 'same' || kindOf(i) === 'skipped');
+  overlapsOf(mine.map(i => rows[i]), minutesOf).forEach((names, j) => { if (kindOf(mine[j]) === 'skipped') put(mine[j], names); });
   return out;
 }
 

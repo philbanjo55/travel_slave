@@ -369,9 +369,9 @@ export function DayScoreCard({ tripId, date, planner, score, onShowChanges, past
 export function ChanceLine({ hint, label, onChip }: { hint: StopHint; label?: boolean; onChip?: () => void }) {
   const vd = verdictOf(hint.p);
   if (hint.done) return (
-    <View style={styles.chanceRow} accessibilityLabel="Done, this time has passed">
+    <View style={styles.chanceRow} accessibilityLabel="Done">
       {label ? <Text style={styles.label}>T</Text> : null}
-      <Text style={styles.hintText} numberOfLines={1}>Done · this time has passed</Text>
+      <Text style={styles.hintText} numberOfLines={1}>Done</Text>
     </View>
   );
   return (

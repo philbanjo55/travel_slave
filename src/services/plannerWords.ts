@@ -14,6 +14,7 @@
 import { colors } from '../theme';
 import type { Plan, PlanRun } from './planner';
 import { sunPosition, SUN_UP_GEO } from '../utils/sunEngine';
+import { daylit } from './stopPagePure';
 
 export type Verdict = 'good' | 'even' | 'long' | 'skip';
 export const VERDICT_TEXT: Record<Verdict, string> = { good: 'Good bet', even: 'Toss-up', long: 'Long shot', skip: 'Skip' };
@@ -91,14 +92,15 @@ const MIN = 60_000;
 
 // The peaks-out chance (0-1) over a stay from the day's sky: its best 15-min slot from 8 min before the start to the
 // end; a stay between two slots takes the nearest one within 31 min. null = the sky does not cover it.
-export function skyOver(sky: ChanceSky, startMs: number, endMs: number): number | null {
+// ok (round 8, NEWER-2): the daylight rule (stopPagePure daylit): a slot with the sun down is never a stay's best moment.
+export function skyOver(sky: ChanceSky, startMs: number, endMs: number, ok?: ((iso: string) => boolean) | null): number | null {
   if (!sky?.slots?.length || !Number.isFinite(startMs)) return null;
   const b = Number.isFinite(endMs) ? Math.max(endMs, startMs) : startMs;
   let best: number | null = null, near: number | null = null, gap = 31 * MIN;
   for (const sl of sky.slots) {
     const t = Date.parse(sl.t);
     if (!Number.isFinite(t)) continue;
-    if (t >= startMs - 8 * MIN && t <= b && (best == null || sl.out > best)) best = sl.out;
+    if (t >= startMs - 8 * MIN && t <= b && (!ok || ok(sl.t)) && (best == null || sl.out > best)) best = sl.out;
     if (Math.abs(t - startMs) < gap) { gap = Math.abs(t - startMs); near = sl.out; }
   }
   const o = best ?? near;
@@ -141,7 +143,7 @@ export function oneChance<P extends { visits?: any[] }>(plans: (P | null | undef
     const place = ctx.place?.(v.stop_id);
     const a = Date.parse(v.start ?? '');
     let p = peaks, src = 'peaks';
-    if (p == null) { p = skyOver(ctx.sky, a, visitEndMs(v, place)); src = 'sky'; }
+    if (p == null) { p = skyOver(ctx.sky, a, visitEndMs(v, place), daylit(place?.lat, place?.lng)); src = 'sky'; }
     if (p == null) { p = calib ?? raw; src = calib != null ? 'calib' : 'raw'; }
     const dark = p == null ? null : darkOf(v, place);
     if (dark) { v.dark = dark; p = Math.min(p!, calib ?? raw ?? 0); } else delete v.dark;
@@ -150,7 +152,7 @@ export function oneChance<P extends { visits?: any[] }>(plans: (P | null | undef
     // T's best time that day (old plans: the "Try 10:00" chip) in the same number, else no such hint.
     if (v.best && v.best.start) {
       const bs = Date.parse(v.best.start);
-      const sb = skyOver(ctx.sky, bs, bs + Math.max(0, visitEndMs(v, place) - a));
+      const sb = skyOver(ctx.sky, bs, bs + Math.max(0, visitEndMs(v, place) - a), daylit(place?.lat, place?.lng));
       if (sb != null) v.best = { ...v.best, p_good: sb };
       else if (src !== 'calib' && src !== 'raw') v.best = null;
     }
@@ -245,10 +247,12 @@ export function dayTen(plan: Plan | undefined | null, tierOf: (id: string) => st
 // The day's word is the stops' word on the day's exact average (the same thresholds as a stop's chance), and the number
 // shown stays inside that word's band (App walk-through, 1 Dec 2026: "4/10 Toss-up day" sat over stops reading 33%,
 // 34%, 34% Long shot, because 3.5 rounded up into Toss-up): Good bet 7-10, Toss-up 4-6, Long shot 1-3, Skip 0.
-const TEN_MAX: Record<Verdict, number> = { good: 10, even: 6, long: 3, skip: 0 };
-export const tenShown = (x: number) => Math.min(Math.round(x), TEN_MAX[verdictOf(x / 10)]);
+// One rule (round 8, 1 Dec 2026: Wed / Thu cards averaging 39% showed 3 while Tue's 76.5% showed 8, one rounded down and
+// one up): the number shown is the whole tenths ROUNDED DOWN (3.9 -> 3, 7.65 -> 7), and the word is the band of the
+// number shown (7-10 Good bet, 4-6 Toss-up, 1-3 Long shot, 0 Skip), so they can never disagree.
+export const tenShown = (x: number) => Math.max(0, Math.min(10, Math.floor(x + 1e-9)));
 export const tenText = (x: number | null | undefined) => (x == null ? '–' : String(tenShown(x)));
-export const tenVerdict = (x: number | null | undefined): Verdict | null => (x == null ? null : verdictOf(x / 10));
+export const tenVerdict = (x: number | null | undefined): Verdict | null => (x == null ? null : verdictOf(tenShown(x) / 10));
 
 // Which plan this is and when it was made: "Evening plan · 9:30 PM", "Morning re-plan · 6:40 AM".
 // The planner version that made the plan (Phil, 8 Nov 2026): "T (BA)" once solver-replay v91 stamps it.

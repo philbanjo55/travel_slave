@@ -2432,20 +2432,31 @@
         for (let k = 0; k < 8 && clash() && (dir === 'left' || dir === 'right'); k++) sy = Math.max(80, sy - 40);
         edgeTaken.push({ dir, x: sx, y: sy });
       }
-      const up = Math.round(x.up), lines = [`${shortLbl(x.o.name) || x.o.code || 'Spot'} \u00b7 ${fmt(x.d)}`, `${up === 0 ? 'level' : up > 0 ? `${up} m up` : `${-up} m down`}${x.steep >= 20 ? ` \u00b7 steep ${Math.round(x.steep)}\u00b0` : ''}`];
+      // The height line only when it says something (round 8, S15: Moulton's four stand spots each carried "1 m down" and
+      // the labels stacked on one another): 3 m or more up / down, or steep ground on the way.
+      const up = Math.round(x.up), more = Math.abs(up) >= 3 || x.steep >= 20;
+      const lines = [`${shortLbl(x.o.name) || x.o.code || 'Spot'} \u00b7 ${fmt(x.d)}`];
+      if (more) lines.push(`${up === 0 ? 'level' : up > 0 ? `${up} m up` : `${-up} m down`}${x.steep >= 20 ? ` \u00b7 steep ${Math.round(x.steep)}\u00b0` : ''}`);
       g.font = '700 12px Roboto, system-ui, sans-serif';
       const tw = Math.max(...lines.map(l => g.measureText(l).width)) + 6;
-      let lift = 0, words = true;
+      let lift = 0, dx = 0, words = true;
       if (!dir) {
-        const box = l => ({ x0: sx - tw / 2, x1: sx + tw / 2, y0: sy - 32 - l - 15 - 12, y1: sy - 32 - l + 3 });
-        while (hitBox(box(lift)) && lift < 3 * 34) lift += 34;
-        if (hitBox(box(lift))) { words = false; lift = 0; } else boxes.push(box(lift));
+        // A label that would sit on one already placed moves beside its spot, else above it (up to three rows), with a
+        // line to its spot; it stays inside the view (the top one was cut off), its line crosses no other label's words,
+        // and labels keep 3 px apart; else only its dot stays (round 8, S15).
+        const th = lines.length * 15 - 3, side = tw / 2 + 12;
+        const box = (ox, l) => ({ x0: sx + ox - tw / 2 - 3, x1: sx + ox + tw / 2 + 3, y0: sy - 32 - l - th - 3, y1: sy - 32 - l + 3 });
+        const lead = (ox, l) => ({ x0: Math.min(sx, sx + ox) - 1, x1: Math.max(sx, sx + ox) + 1, y0: sy - 32 - l + 4, y1: sy - 28 });
+        const ok = (ox, l) => { const b = box(ox, l); return b.y0 >= 2 && b.x0 >= 2 && b.x1 <= w - 2 && !hitBox(b) && ((ox === 0 && l === 0) || !hitBox(lead(ox, l))); };
+        const tries = [[0, 0], [-side, 0], [side, 0], [0, 34], [-side, 34], [side, 34], [0, 68], [0, 102]];
+        const hit = tries.find(([ox, l]) => ok(ox, l));
+        if (hit) { [dx, lift] = hit; boxes.push(box(dx, lift)); } else words = false;
       } else {
         const bx = dir === 'right' ? { x0: sx - 14 - tw, x1: sx - 14 } : dir === 'left' ? { x0: sx + 14, x1: sx + 14 + tw } : { x0: sx - tw / 2, x1: sx + tw / 2 };
         const b = { ...bx, y0: sy - 32, y1: sy + 32 };
         if (hitBox(b)) words = false; else boxes.push(b);
       }
-      lay.set(t, { sx, sy, lines, lift, words });
+      lay.set(t, { sx, sy, lines, lift, dx, words });
     }
     {   // what the markers say, for the app (its screen-reader label, so the emulator can read the canvas): only on a change
       const shown = items.map(t => lay.get(t)).filter(L => L.words).map(L => L.lines[0]);
@@ -2453,11 +2464,11 @@
       if (sig !== OTH.sig) { OTH.sig = sig; post({ type: 'others', shown, hidden }); }
     }
     for (const t of items) {
-      const { x, dir } = t, L = lay.get(t), { sx, sy, lines, lift, words } = L;
-      let dotX = sx, dotY = sy - 22, align = 'center', tx = sx, ty0 = sy - 32 - lift;
+      const { x, dir } = t, L = lay.get(t), { sx, sy, lines, lift, words } = L, dx = L.dx || 0;
+      let dotX = sx, dotY = sy - 22, align = 'center', tx = sx + dx, ty0 = sy - 32 - lift;
       if (!dir) {
         g.lineWidth = 2; g.strokeStyle = 'rgba(0,0,0,0.6)'; g.beginPath(); g.moveTo(sx, sy); g.lineTo(sx, sy - 18); g.stroke();
-        if (lift && words) { g.lineWidth = 1.5; g.strokeStyle = 'rgba(255,255,255,0.75)'; g.beginPath(); g.moveTo(sx, sy - 28); g.lineTo(sx, ty0 + 4); g.stroke(); }
+        if ((lift || dx) && words) { g.lineWidth = 1.5; g.strokeStyle = 'rgba(255,255,255,0.75)'; g.beginPath(); g.moveTo(sx, sy - 28); g.lineTo(sx + dx, ty0 + 4); g.stroke(); }
         g.beginPath(); g.arc(sx, sy - 22, words ? 6 : 4, 0, 2 * Math.PI); g.fillStyle = '#ffffff'; g.fill(); g.lineWidth = 2; g.strokeStyle = '#000000'; g.stroke();
       } else {
         const a = { right: 0, down: Math.PI / 2, left: Math.PI, up: -Math.PI / 2 }[dir];

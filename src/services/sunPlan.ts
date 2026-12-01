@@ -4,6 +4,7 @@ import { supabase } from './supabase';
 import { downloadPhoto } from './photoCache';
 import { saveTripTerrain } from './terrain';
 import type { Pair } from '../utils/sunEngine';
+import { rememberSubjects } from '../components/sun/sunStyle';
 
 // Sun & Moon planner data: which vantage -> subject pairs each stop has, with
 // their pins and terrain skylines (public.trip_sun_plan). Kept entirely apart
@@ -32,6 +33,7 @@ const REFRESH_EVERY_MS = 10 * 60 * 1000;
 const CALL_TIMEOUT_MS = 15000;
 
 const memory: Record<string, SunPlan> = {};
+let remembered: SunPlan | null = null;
 const lastTried: Record<string, number> = {};
 const inflight: Record<string, Promise<SunPlan | null> | undefined> = {};
 const listeners = new Set<(tripId: string) => void>();
@@ -176,6 +178,8 @@ export function useSunStopState(tripId: string | null | undefined, stopId: strin
     return () => { alive = false; listeners.delete(onUpdate); };
   }, [tripId]);
 
+  // the trip's named subjects, for naming a shot whose subject has no name of its own (sunStyle subjectName, round 8 S13)
+  if (plan && plan !== remembered) { remembered = plan; rememberSubjects(Object.values(plan.stops ?? {}).flatMap(x => x?.pairs ?? [])); }
   const s = plan?.stops?.[stopId];
   const stop = !s || !Array.isArray(s.pairs) || s.pairs.length === 0 || !s.date ? null : s;
   return { stop, ready, plan };   // plan: every stop's shots (the 3D view's next / previous shot)

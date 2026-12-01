@@ -6,7 +6,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { format } from 'date-fns';
 import { solverAction, ago } from '../services/planner';
 import { useLive, useNow, showFor } from '../components/planner/CameraView';
-import { nightAt, peaksWords, CamBadge } from '../services/cameraAge';
+import { nightAt, peaksWords, readingLine, CamBadge } from '../services/cameraAge';
 import { colors, typography, spacing } from '../theme';
 
 // Feeds (TEST app only, Phil 3 Nov 2026): every live feed for the trip on one page, an addition to
@@ -20,7 +20,7 @@ type FeedCamera = {
   lat?: number | null; lng?: number | null;  // solver-actions feeds since 1 Dec 2026 (sun at the camera)
   status: 'live' | 'frozen' | 'night' | 'offline'; stale_reason: string | null;
   image_url: string; live_url: string; live_time: string | null; live_source_time: string | null; last_checked: string | null;
-  frame: null | { url: string | null; taken_at: string; label: string | null; hills_visible: boolean | null; cloud_on_hills: string | null; note: string | null };
+  frame: null | { url: string | null; taken_at: string; label: string | null; hills_visible: boolean | null; cloud_on_hills: string | null; note: string | null; has_clock?: boolean };
 };
 type FeedStation = {
   icao: string; name: string | null; distance_km: number | null; hidden_ceiling_ft: number | null; peaks_hidden: boolean | null;
@@ -44,6 +44,7 @@ const STATUS: Record<FeedCamera['status'], { text: string; color: string }> = {
 const BADGE: Record<CamBadge, { text: string; color: string }> = {
   live: STATUS.live, night: STATUS.night, stuck: STATUS.frozen, off: { text: 'Not answering', color: STATUS.offline.color },
   old: { text: 'Behind', color: '#d9a441' }, unknown: { text: 'Time unknown', color: colors.textSecondary },
+  printed: { text: 'Time on picture', color: colors.textSecondary },
   loading: { text: 'Loading', color: colors.textSecondary },
 };
 // Every time on the page is shown in the cameras' own time (the trip's time), 12-hour, so the
@@ -100,7 +101,7 @@ function CameraCard({ c, tz, paused, view }: { c: FeedCamera; tz: string | null;
   // time of its own is "time unknown", and at night there (or stuck) the last saved daylight picture shows.
   const frame = c.frame ? { id: '', captured_at: c.frame.taken_at, taken_at: c.frame.taken_at, url: shown.current.url, label: c.frame.label,
     hills_visible: c.frame.hills_visible, cloud_on_hills: c.frame.cloud_on_hills, sun_on_land: null, label_note: c.frame.note,
-    label_model: null, label_error: null, phil_label: null } : null;
+    label_model: null, label_error: null, phil_label: null, has_clock: !!c.frame.has_clock } : null;
   const night = nightAt(c.lat, c.lng, now) ?? c.status === 'night';
   const show = showFor({ camera: { code: c.code, name: c.name, island: '', lat: c.lat ?? 0, lng: c.lng ?? 0, image_url: c.image_url, distance_km: c.distance_km, tz: ctz },
     frame }, live, now, { sourceIso: c.live_source_time, stuck: c.status === 'frozen', night });
@@ -110,14 +111,15 @@ function CameraCard({ c, tz, paused, view }: { c: FeedCamera; tz: string | null;
   const read = peaksWords(c.frame?.hills_visible, c.frame?.cloud_on_hills);
   const savedClock = c.frame ? clock(c.frame.taken_at, ctz) : null;
   const usingSaved = show.useSaved || !live || live.failed;
-  const peaks = read ? (usingSaved ? read : `${read} (${savedClock} picture)`) : null;
+  const peaks = readingLine(read, savedClock, !usingSaved);
   const uri = !usingSaved && live ? live.uri : shown.current.url ?? live?.uri ?? undefined;
   return (
     <View style={styles.card} onLayout={e => setBox({ y: e.nativeEvent.layout.y, h: e.nativeEvent.layout.height })}>
       <View style={styles.cardHead}>
         <View style={{ flex: 1 }}>
-          <Text style={styles.camName} numberOfLines={1}>{c.name}</Text>
-          <Text style={styles.small} numberOfLines={1}>{c.distance_km != null ? `${c.distance_km} km from your nearest stop` : ''}{c.distance_km != null && c.source ? ' · ' : ''}{c.source ?? ''}</Text>
+          {/* names and the source line wrap (round 8, NEWER-8: "Teton Range from Dornan's, Moo…", "Dornan's l…") */}
+          <Text style={styles.camName} numberOfLines={2}>{c.name}</Text>
+          <Text style={styles.small} numberOfLines={2}>{c.distance_km != null ? `${c.distance_km} km from your nearest stop` : ''}{c.distance_km != null && c.source ? ' · ' : ''}{c.source ?? ''}</Text>
         </View>
         <View style={[styles.pill, { borderColor: st.color }]}>
           <View style={[styles.dot, { backgroundColor: st.color }]} />

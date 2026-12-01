@@ -92,12 +92,14 @@ export function liveMin(live: { picture: string | null }, tz: string | null | un
   return minSince(sourceIso, now);
 }
 // The words for one camera's picture on show: live (with its own age), saved (with its own age), or neither.
-export function showFor(c: CameraFrame, live: { picture: string | null; failed: boolean } | null, now: number, opts?: { sourceIso?: string | null; stuck?: boolean; night?: boolean | null }) {
+export function showFor(c: CameraFrame, live: { picture: string | null; failed: boolean } | null, now: number, opts?: { sourceIso?: string | null; stuck?: boolean; night?: boolean | null; printsClock?: boolean }) {
   const savedAt = c.frame ? c.frame.taken_at ?? c.frame.captured_at : null;
   const night = opts?.night ?? nightAt(c.camera.lat, c.camera.lng, now) ?? false;
   return camShow({
     loaded: !!live, failed: !!live?.failed, liveMin: live && !live.failed ? liveMin(live, c.camera.tz, now, opts?.sourceIso) : null,
     night, stuck: !!opts?.stuck, savedMin: c.frame?.url ? minSince(savedAt, now) : null,
+    // the camera prints its own clock (solver-actions has_clock, from the labeller's camera_time_text)
+    printsClock: opts?.printsClock ?? !!(c.frame as any)?.has_clock,
   });
 }
 
@@ -168,7 +170,7 @@ export function FrameModal({ item, onClose }: { item: CameraFrame | null; onClos
   const { camera, frame } = item;
   const uri = live ? liveView?.uri : frame?.url ?? undefined;
   // Live was asked for: show the camera's picture as it is, with its own age (no saved stand-in).
-  const lv = live ? showFor({ camera, frame: null }, liveView, now) : null;
+  const lv = live ? showFor({ camera, frame: null }, liveView, now, { printsClock: !!(frame as any)?.has_clock }) : null;
   const savedMin = frame ? minSince(frame.taken_at ?? frame.captured_at, now) : null;
   const liveMeta = !lv ? '' : lv.badge === 'loading' ? 'loading live' : lv.line.charAt(0).toLowerCase() + lv.line.slice(1);
   return (

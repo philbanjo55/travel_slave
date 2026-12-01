@@ -207,7 +207,9 @@ Deno.serve(async (req) => {
             const { data: s } = await db.storage.from('webcams').createSignedUrl(f.storage_path, SIGNED_URL_S);
             signed = s?.signedUrl ?? null;
           }
-          return { camera: c, frame: f ? { ...f, url: signed, taken_at: f.camera_time ?? f.fetched_at ?? f.captured_at,
+          // has_clock (round 8, S11 / X6): the camera prints its own clock (the labeller read it into camera_time), so a
+          // live still with no time of its own shows it on the picture; the app says so instead of "time unknown".
+          return { camera: c, frame: f ? { ...f, url: signed, taken_at: f.camera_time ?? f.fetched_at ?? f.captured_at, has_clock: f.camera_time != null,
                                            label_error: f.label_error ? 'not labelled yet' : null } : null };
         }));
         return json({ ok: true, cameras: out });
@@ -389,7 +391,8 @@ Deno.serve(async (req) => {
             live_url: l.url, live_time: l.time, live_source_time: liveSource,
             last_checked: lastAt,
             frame: good ? { url, taken_at: good.camera_time ?? good.source_time ?? good.fetched_at ?? good.captured_at,
-                            label: good.label, hills_visible: good.hills_visible, cloud_on_hills: good.cloud_on_hills, note: good.label_note } : null,
+                            label: good.label, hills_visible: good.hills_visible, cloud_on_hills: good.cloud_on_hills, note: good.label_note,
+                            has_clock: good.camera_time != null } : null,
           };
         }));
         const { data: sts } = await db.from('metar_stations').select('icao, name, lat, lng, hidden_ceiling_ft');

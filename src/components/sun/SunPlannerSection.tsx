@@ -241,17 +241,17 @@ function Planner({ stop, tripId, stopId, timeLabel, onEdit, plan, stopName, stop
                 <View style={styles.jumps}>
                   {events.rise != null && (
                     <TouchableOpacity onPress={() => setMinute(events.rise!)} style={styles.jump} accessibilityLabel="Jump to sunrise">
-                      <Text style={styles.jumpText}>↗ {fmtMinute(events.rise).replace(/ [AP]M$/, '')}</Text>
+                      <Text style={styles.jumpText}>↗ {fmtMinute(events.rise)}</Text>
                     </TouchableOpacity>
                   )}
                   {events.goldenPm != null && (
                     <TouchableOpacity onPress={() => setMinute(events.goldenPm!)} style={styles.jump} accessibilityLabel="Jump to golden hour">
-                      <Text style={[styles.jumpText, { color: '#F0B04A' }]}>● {fmtMinute(events.goldenPm).replace(/ [AP]M$/, '')}</Text>
+                      <Text style={[styles.jumpText, { color: '#F0B04A' }]}>● {fmtMinute(events.goldenPm)}</Text>
                     </TouchableOpacity>
                   )}
                   {events.set != null && (
                     <TouchableOpacity onPress={() => setMinute(events.set!)} style={styles.jump} accessibilityLabel="Jump to sunset">
-                      <Text style={styles.jumpText}>↘ {fmtMinute(events.set).replace(/ [AP]M$/, '')}</Text>
+                      <Text style={styles.jumpText}>↘ {fmtMinute(events.set)}</Text>
                     </TouchableOpacity>
                   )}
                 </View>
@@ -293,7 +293,8 @@ function Planner({ stop, tripId, stopId, timeLabel, onEdit, plan, stopName, stop
         </Text>
         {/* where the subject is from the stand spot (walk-through S16: "facing SW" read like a second camera direction
             beside the picture's "Looking WSW 246°", which is where the camera points) */}
-        <Text style={styles.facing} numberOfLines={1}>
+        {/* its own line, wrapping (round 8, NEWER-8: "The Teton Point Turnout view WNW · 1…" lost its distance) */}
+        <Text style={styles.facing} numberOfLines={2}>
           {capFirst(subj)}{pair.bearing != null ? ` ${compassPoint(pair.bearing)}` : ''} · {(pair.dist_m / 1000).toFixed(1)} km away
         </Text>
       </View>
@@ -374,22 +375,22 @@ function Planner({ stop, tripId, stopId, timeLabel, onEdit, plan, stopName, stop
         <View style={styles.jumps}>
           {pairIdeal != null && pairIdeal !== minute ? (
             <TouchableOpacity onPress={() => setMinute(pairIdeal)} style={styles.jump} accessibilityLabel={`Jump to this shot's ideal light, ${fmtMinute(pairIdeal)}`}>
-              <Text style={[styles.jumpText, { color: SUN }]}>☀ {fmtMinute(pairIdeal).replace(/ [AP]M$/, '')}</Text>
+              <Text style={[styles.jumpText, { color: SUN }]}>Ideal light {fmtMinute(pairIdeal)}</Text>
             </TouchableOpacity>
           ) : null}
           {events.rise != null && (
             <TouchableOpacity onPress={() => setMinute(events.rise!)} style={styles.jump} accessibilityLabel="Jump to sunrise">
-              <Text style={styles.jumpText}>↗ {fmtMinute(events.rise).replace(/ [AP]M$/, '')}</Text>
+              <Text style={styles.jumpText}>↗ {fmtMinute(events.rise)}</Text>
             </TouchableOpacity>
           )}
           {events.goldenPm != null && (
             <TouchableOpacity onPress={() => setMinute(events.goldenPm!)} style={styles.jump} accessibilityLabel="Jump to golden hour">
-              <Text style={[styles.jumpText, { color: '#F0B04A' }]}>● {fmtMinute(events.goldenPm).replace(/ [AP]M$/, '')}</Text>
+              <Text style={[styles.jumpText, { color: '#F0B04A' }]}>● {fmtMinute(events.goldenPm)}</Text>
             </TouchableOpacity>
           )}
           {events.set != null && (
             <TouchableOpacity onPress={() => setMinute(events.set!)} style={styles.jump} accessibilityLabel="Jump to sunset">
-              <Text style={styles.jumpText}>↘ {fmtMinute(events.set).replace(/ [AP]M$/, '')}</Text>
+              <Text style={styles.jumpText}>↘ {fmtMinute(events.set)}</Text>
             </TouchableOpacity>
           )}
         </View>
@@ -675,11 +676,11 @@ const styles = StyleSheet.create({
   fullClose: { minHeight: 40, paddingHorizontal: 16, borderRadius: 8, borderWidth: 1, borderColor: '#2a2a2a', alignItems: 'center', justifyContent: 'center' },
   fullCloseText: { color: '#ffffff', fontSize: 14, fontWeight: '700' },
   tabTextOn: { color: '#000000' },
-  readout: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 26 },
+  readout: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 26, flexWrap: 'wrap', rowGap: 2 },
   chip: { paddingHorizontal: 7, paddingVertical: 3, borderRadius: 4 },
   chipText: { fontSize: 11, fontWeight: '700', letterSpacing: 0.8 },
   detail: { flexShrink: 1, fontSize: 12, color: '#aaaaaa' },
-  facing: { marginLeft: 'auto', flexShrink: 1, fontSize: 11, color: '#888888' },
+  facing: { width: '100%', fontSize: 11, color: '#888888' },
   timeRow: { flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap', rowGap: 4 },
   timeText: { fontSize: 15, fontWeight: '600', color: colors.textPrimary },
   idealBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, minWidth: 44, height: 40, paddingHorizontal: 10, borderRadius: 8, borderWidth: 1, borderColor: '#2a2a2a', justifyContent: 'center' },
@@ -688,7 +689,7 @@ const styles = StyleSheet.create({
   stopBadge: { borderWidth: 1, borderColor: '#555555', borderRadius: 6, paddingHorizontal: 8, minHeight: 28, justifyContent: 'center' },
   stopBadgeText: { fontSize: 11, color: '#dddddd' },
   stopHere: { fontSize: 11, color: '#888888' },
-  jumps: { marginLeft: 'auto', flexDirection: 'row', gap: 2 },
+  jumps: { marginLeft: 'auto', flexDirection: 'row', flexWrap: 'wrap', gap: 2 },
   jump: { minHeight: 28, paddingHorizontal: 5, justifyContent: 'center' },
   jumpText: { fontSize: 11, color: '#aaaaaa' },
   scrub: { height: 28, justifyContent: 'center' },

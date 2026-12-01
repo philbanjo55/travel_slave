@@ -7,10 +7,11 @@ import { colors, spacing, radius, typography } from '../../theme';
 import {
   Plan, PlanRun, PlanVisit, applyPreview, fetchDayRuns, fetchMultiRuns, fetchPlans, hhmm, ago, latestByDay,
   planDay, planDays, planTitle, runTripDates, LIGHT_WORDS, usesT, latestT, waitForT, fetchTDays,
-  canApply, applyPlan, clock12, dateAt, joinRepeats,
+  canApply, applyPlan, clock12, dateAt, joinRepeats, fetchDaySky, DaySky,
 } from '../../services/planner';
+import { daylit, stayBestAt } from '../../services/stopPagePure';
 import { onPlanLanded, startReplanNow, failReplanNow, useReplanNow } from '../../services/replanNowStore';
-import { VERDICT_COLOR, VERDICT_TEXT, countText, forecastCount, isLightOnly, lateReplan, planKindPlain, verdictOf } from '../../services/plannerWords';
+import { VERDICT_COLOR, VERDICT_TEXT, countText, forecastCount, isLightOnly, lateReplan, oneChance, placesOf, planKindPlain, verdictOf } from '../../services/plannerWords';
 import { dayLabel, dayScores, moveWhyPlain, outOf10 } from '../../services/oldPlanner';
 import { useTripDayState } from '../../services/tripDayState';
 import { forgetWeek } from '../../services/plannerWeek';
@@ -273,6 +274,30 @@ export function PlanBody({ tripId, run, plans, byDay, initialRank, onRank }: {
   const clock = useTripDayState(currentTripData?.days ?? [], currentTripData?.trip?.timezone);
   const planDates = [...new Set(plans.flatMap(p => p.visits.map(v => v.trip_date ?? v.date)).filter(Boolean))] as string[];
   const anyOver = planDates.some(d => clock.over(d));
+  // The trip page's ONE number on every visit here too (round 8, X4 / NEWER-9): the day's sky from T's sources and the
+  // stops' positions (plannerWords oneChance, idempotent), and a long stay's best moment by the stop page's own rule
+  // (stopPagePure stayBestAt: in daylight, from the sky), never T's light-weighted peak time.
+  const dayKey = planDates.join(',');
+  const [skies, setSkies] = useState<Map<string, DaySky | null>>(new Map());
+  useEffect(() => {
+    let alive = true;
+    const place = placesOf(currentTripData?.days ?? []);
+    const one = planDates.length === 1 && !!run && !isLightOnly(run);
+    Promise.all(planDates.map(d => (one ? fetchDaySky(tripId, d).catch(() => null) : Promise.resolve(null)).then(x => [d, x] as const))).then(rs => {
+      if (!alive) return;
+      const m = new Map<string, DaySky | null>(rs);
+      for (const d of planDates) oneChance(plans.map(p => ({ visits: p.visits.filter(v => (v.trip_date ?? v.date) === d) })), { sky: m.get(d) ?? null, place });
+      setSkies(m);
+    });
+    return () => { alive = false; };
+  }, [tripId, plans, dayKey, run?.id]);
+  const bestAtOf = (v: PlanVisit): string | null => {
+    const sky = skies.get(v.trip_date ?? v.date);
+    const st: any = (currentTripData?.days ?? []).flatMap((d: any) => d.stops ?? []).find((x: any) => x.id === v.stop_id);
+    const a = Date.parse(v.start ?? ''), b = Date.parse(v.end ?? '');
+    const at = stayBestAt(sky?.slots, a, Number.isFinite(b) ? b : a + Number(st?.duration_minutes ?? 0) * 60_000, daylit(st?.lat, st?.lng));
+    return at && Math.abs(Date.parse(at) - a) >= 15 * 60_000 ? at : null;
+  };
   const [sel, setSel] = useState(initialRank ?? 1);
   const [apply, setApply] = useState<any | null>(null);
   const [busy, setBusy] = useState(false);
@@ -317,7 +342,7 @@ export function PlanBody({ tripId, run, plans, byDay, initialRank, onRank }: {
             return (
               <View key={`${v.stop_id}-${i}`}>
                 {head ? <Text style={[styles.label, { marginTop: spacing.md }]}>{dayLabel(head).toUpperCase()}</Text> : null}
-                <VisitRow v={v} tz={tz} mine={plan.rank === 0} run={run} dayFirst={i === 0 || !!head} over={clock.over(d)} onPress={() => openStop(v.stop_id)} />
+                <VisitRow v={v} tz={tz} mine={plan.rank === 0} run={run} dayFirst={i === 0 || !!head} over={clock.over(d)} bestAt={bestAtOf(v)} onPress={() => openStop(v.stop_id)} />
               </View>
             );
           })}
@@ -459,7 +484,7 @@ export function acceptedText(r: any): string {
     + (r?.clashes?.length ? `\nCheck: ${r.clashes.length} tight connection${r.clashes.length === 1 ? '' : 's'}` : '');
 }
 
-export function VisitRow({ v, tz, mine, onPress, index, run, dayFirst, over }: { v: PlanVisit; tz?: string; mine: boolean; onPress: () => void; index?: number; run?: PlanRun | null; dayFirst?: boolean; over?: boolean }) {
+export function VisitRow({ v, tz, mine, onPress, index, run, dayFirst, over, bestAt }: { v: PlanVisit; tz?: string; mine: boolean; onPress: () => void; index?: number; run?: PlanRun | null; dayFirst?: boolean; over?: boolean; bestAt?: string | null }) {
   if (over) {
     // A day that is over: what was there, nothing to act on.
     return (
@@ -484,14 +509,14 @@ export function VisitRow({ v, tz, mine, onPress, index, run, dayFirst, over }: {
           {v.booked ? <Text style={styles.booked}>BOOKED</Text> : null}
         </View>
         {v.done ? (
-          <Text style={styles.visitMeta}>Done · this time has passed</Text>
+          <Text style={styles.visitMeta}>Done</Text>
         ) : v.dark ? (
           <Text style={styles.visitMeta}>{v.dark === 'after sunset' ? 'After sunset' : 'Before sunrise'}</Text>
         ) : vd ? (
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
             <Text style={[styles.verdict, { color: VERDICT_COLOR[vd], borderColor: VERDICT_COLOR[vd] }]}>{VERDICT_TEXT[vd]}</Text>
             <Text style={styles.visitMeta} numberOfLines={1}>
-              {countText(v, run)}{light ? ` · ${light}` : ''}{v.peak_at && v.peak_at !== v.start ? ` · best at ${clock12(v.peak_at, tz)}` : ''}
+              {countText(v, run)}{light ? ` · ${light}` : ''}{bestAt ? ` · best at ${clock12(bestAt, tz)}` : ''}
             </Text>
           </View>
         ) : null}

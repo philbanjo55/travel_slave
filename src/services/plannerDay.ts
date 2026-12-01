@@ -38,7 +38,22 @@ const elsewhere = (week: TWeek | null, stopId: string, date: string, today: stri
   return p ? [p] : [];
 };
 
+// T keeps another visit of the same place on this same day (round 8, NEWER-3: Wed Details said "Cunningham Cabin: left
+// out, 23% here; T has no better day left for it" while the list kept Cunningham Cabin 4:30 PM at 50%: T left out the
+// 8:40 AM visit, not the place). The visit of T's plan of the place on this day, if any.
+export function keptToday(planner: DayCore | null | undefined, stopId: string, name: string | null | undefined): PlanVisit | null {
+  const key = (n: unknown) => String(n ?? '').trim().toLowerCase();
+  return planner?.best?.visits.find(v => !v.booked && v.start && (samePlace(planner.week ?? null, v.stop_id, stopId) || key(v.name) === key(name))) ?? null;
+}
+// "4:30 PM" in the plan's time zone.
+const clockOf = (iso: string | null | undefined, tz?: string) => {
+  try { return iso ? new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', minute: '2-digit', hour12: true }).format(new Date(iso)).replace(/[\u00a0\u202f]/g, ' ') : null; }
+  catch { return null; }
+};
+
 // One line per change: where the stop goes and why, in T's own chances.
+// Two visits of one place on the day that T both leaves out are ONE line (round 8, NEWER-7: Thu Details listed
+// "Snake River Overlook → Wed instead" twice, 50% vs 35% then 50% vs 40%): "(both visits)", the better of your chances.
 export function moveReasons(changes: DayChange[], planner: DayCore, date: string): string[] {
   const run = planner.run, week = planner.week ?? null;
   const dateOfDay = (n: number | null | undefined) => week?.days.find(d => d.dayNumber === n)?.date ?? null;
@@ -47,7 +62,17 @@ export function moveReasons(changes: DayChange[], planner: DayCore, date: string
   const today = tripToday(run, date);
   // A stop T brings in from another day isn't also "left out" here (Phil had it twice).
   const added = changes.filter(c => c.kind === 'added').map(c => c.stop_id);
-  return changes.filter(c => !(c.kind === 'skipped' && added.some(a => samePlace(week, a, c.stop_id)))).map(c => {
+  // skipped visits of one place joined (NEWER-7)
+  const placeK = (c: DayChange) => String(c.name ?? '').trim().toLowerCase();
+  const joined: (DayChange & { visits?: number })[] = [];
+  for (const c of changes) {
+    if (c.kind === 'skipped' && added.some(a => samePlace(week, a, c.stop_id))) continue;
+    const twin = c.kind === 'skipped' ? joined.find(j => j.kind === 'skipped' && placeK(j) === placeK(c)) : null;
+    if (twin) { twin.visits = (twin.visits ?? 1) + 1; if ((c.wasP ?? -1) > (twin.wasP ?? -1)) twin.wasP = c.wasP; continue; }
+    joined.push({ ...c });
+  }
+  return joined.map(c => {
+    const nm = c.visits && c.visits > 1 ? `${c.name} (${c.visits === 2 ? 'both' : `all ${c.visits}`} visits)` : c.name;
     // T's own reason when it gives one (move_why on its plan, newer solver), unless it counts forecasts.
     const tv: any = c.kind !== 'skipped' ? planner.best?.visits.find(v => v.stop_id === c.stop_id) : null;
     const why = ownWhy(tv?.move_why);
@@ -68,20 +93,26 @@ export function moveReasons(changes: DayChange[], planner: DayCore, date: string
         : `${c.name} added at ${c.now ?? '?'}: ${here}${isLightOnly(run) ? '' : ' chance'}`;
     }
     // Skipped: where T does it instead, if anywhere.
-    if (planner.nailed?.has(c.stop_id)) return `${c.name}: left out, already nailed`;
-    const other = elsewhere(week, c.stop_id, date, today)[0];
+    if (planner.nailed?.has(c.stop_id)) return `${nm}: left out, already nailed`;
     const here = c.wasP != null ? short({ p_good: c.wasP }, run) : null;
+    // T keeps another visit of the place this same day (NEWER-3)
+    const kept = keptToday(planner, c.stop_id, c.name);
+    if (kept) {
+      const at = clockOf(kept.start, run?.params?.tz);
+      return `${c.name}${c.was ? ` ${c.was}` : ''}: T keeps the ${at ?? 'other'} visit instead (${short(kept, run)} there${here ? ` vs ${here} here` : ''})`;
+    }
+    const other = elsewhere(week, c.stop_id, date, today)[0];
     if (other) {
       const there = short(other.visit, other.run);
-      if (isLightOnly(other.run)) return `${c.name} → ${wd(other.date)} instead: no forecast there yet (typical light)${here ? `, ${here} here` : ''}`;
+      if (isLightOnly(other.run)) return `${nm} → ${wd(other.date)} instead: no forecast there yet (typical light)${here ? `, ${here} here` : ''}`;
       const same = here != null && Math.abs((other.visit.p_good ?? 0) - (c.wasP ?? 0)) < 0.05;
       return same
         ? (here === there
-          ? `${c.name} → ${wd(other.date)} instead: same chance there (${there}), and it frees this day for others`
-          : `${c.name} → ${wd(other.date)} instead: about the same chance (${there} there, ${here} here), and it frees this day for others`)
-        : `${c.name} → ${wd(other.date)} instead: ${VERDICT_TEXT[verdictOf(other.visit.p_good)]}, ${there} there${here ? ` vs ${here} here` : ''}`;
+          ? `${nm} → ${wd(other.date)} instead: same chance there (${there}), and it frees this day for others`
+          : `${nm} → ${wd(other.date)} instead: about the same chance (${there} there, ${here} here), and it frees this day for others`)
+        : `${nm} → ${wd(other.date)} instead: ${VERDICT_TEXT[verdictOf(other.visit.p_good)]}, ${there} there${here ? ` vs ${here} here` : ''}`;
     }
-    return `${c.name}: left out${here ? `, ${here} here` : ''}; T has no better day left for it`;
+    return `${nm}: left out${here ? `, ${here} here` : ''}; T has no better day left for it`;
   });
 }
 

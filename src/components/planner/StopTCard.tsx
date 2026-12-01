@@ -11,7 +11,7 @@ import { useTripClock } from '../../services/tripClock';
 import { VERDICT_TEXT, Verdict, isLightOnly, peaksOutIn, verdictOf } from '../../services/plannerWords';
 import { mineVisit, movedTo, samePlace } from '../../services/plannerWeek';
 import { bestDayAhead, placeOnDay } from '../../services/bestDay';
-import { TCurve, bestWindow, useSkyCurves } from '../../services/tCurve';
+import { TCurve, bestWindow, daylit, useSkyCurves } from '../../services/tCurve';
 import { judgeStay } from '../../services/stopPagePure';
 import { replanFromNow } from '../../services/replanFromNow';
 import { failReplanNow, useReplanNow } from '../../services/replanNowStore';
@@ -19,6 +19,7 @@ import { useTripStore } from '../../store/tripStore';
 import { errText } from '../../utils/errText';
 import { DayPlanner, forgetTiers, stopHint } from './DayPlannerHints';
 import { MiniCurve, TDayChart } from './TChart';
+import { shotLabel } from '../sun/sunStyle';
 
 // The stop page's T card, planner look round 2 (Phil, 28 Nov 2026: OK'd https://claude.ai/artifact/5o13SQdCPoAyhJzDwwez9P
 // after calling the first option 3 build ugly, too big, settings never folded, a flat chart). Walk-through fixes,
@@ -79,7 +80,13 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
   const cloudOk = !!planner?.cloudOk?.has(stopId);
   // one reading of the stay for this card and the weather card's headline (stopPagePure judgeStay): 45 min or more is
   // judged over the whole stay
-  const stay = judgeStay(slots, s => at(s.t), s => s.pct, youMin, duration);
+  // One daylight rule for the day's best window, the stay's best moment, the chart's BEST mark and the reasons that lean on
+  // them (round 8, NEWER-2: "5:00 PM - 5:30 PM · best of the day" with sunset at 4:46 PM on the same page).
+  const lit = useMemo(() => {
+    const st: any = days.flatMap((d: any) => d.stops ?? []).find((x: any) => x.id === stopId);
+    return daylit(st?.lat, st?.lng);
+  }, [days, stopId]);
+  const stay = judgeStay(slots, s => at(s.t), s => s.pct, youMin, duration, lit ? (s => lit(s.t)) : null);
   // exactly the card's number: none where the card has none (no other source is filled in here)
   const p: number | null = hint && !hint.done ? hint.p : null;
   const dark = hint?.dark ?? null;
@@ -89,7 +96,7 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
   const light = lightWord(hint?.light);
   const mark = setting?.shot_status ?? null;
 
-  const win = slots ? bestWindow(slots) : null;
+  const win = slots ? bestWindow(slots, lit) : null;
   const winText = win && slots ? `${clock12(slots[win[0]].t, tz)} – ${minutesLabel((at(slots[win[1]].t) ?? 0) + 15)}` : null;
   const winFrom = win && slots ? at(slots[win[0]].t) : null, winTo = win && slots ? (at(slots[win[1]].t) ?? 0) + 15 : null;
   const bestV = planner?.best?.visits.find(v => samePlace(week, v.stop_id, stopId) && v.p_good != null) ?? null;
@@ -168,7 +175,7 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
           ) : null}
           {tLine ? <Text style={st.yours} numberOfLines={2} accessibilityLabel="When T plans this stop">{tLine}</Text> : null}
           <View style={st.chart}>
-            <TDayChart tMin={tDiffers && !over ? tMin : null} goodAt={70} slots={slots} typical={typical ? typical.map(s => ({ t: s.slot_at, pct: Math.round(s.p_good * 100) })) : null}
+            <TDayChart lit={lit} tMin={tDiffers && !over ? tMin : null} goodAt={70} slots={slots} typical={typical ? typical.map(s => ({ t: s.slot_at, pct: Math.round(s.p_good * 100) })) : null}
               tz={tz} nowMin={tripDate === today ? clock.min : null} nowLabel={clock.label.replace(' AM', '').replace(' PM', '')} youMin={youMin} youLabel={youMin != null ? minutesLabel(youMin).replace(' AM', '').replace(' PM', '') : null} />
           </View>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={st.days} accessibilityLabel="T's verdict for this stop on each day">
@@ -181,10 +188,17 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
               const cg = curves.get(d.date);
               const c = cg === false ? undefined : cg;
               const typ = c === null || (td ? isLightOnly(td.run) : false);
-              const k = v && !past && !typ ? (d.date === tripDate && p != null ? (cloudOk ? null : vd) : verdictOf(v.p_good)) : null;
+              // The tile's word is the day's own reading of the place (the same visit placeOnDay ranks and the best-day pick
+              // uses), never this page's visit on its own day (X2, round 8: Cunningham "Wed 2 · best / Long shot" read the
+              // 8:40 AM visit at 23% while the Stops page's "Best: Wed · Toss-up" read the 4:30 PM visit at 50%).
+              const k = v && !past && !typ && !cloudOk ? verdictOf(v.p_good) : null;
+              // Today, T's visit of the place is already over (NEWER-1, round 8: Cunningham's page said "Tuesday 1 Dec: not
+              // in T's plan" while T's plan for Tue had it at 7:15 AM, done): say it was earlier, not that T left it out.
+              const tEarlier = !v && !past && d.date === today
+                ? td?.best?.visits.find(x => samePlace(week, x.stop_id, stopId) && x.start && ((x as any).done || Date.parse(x.start) <= Date.now())) ?? null : null;
               const pick = d.date === bestDay;
               const here = d.date === tripDate;
-              const word = past ? 'Over' : cloudOk && v && !typ ? 'Fine in cloud' : k ? SHORT[k] : typ ? 'Typical' : '–';
+              const word = past ? 'Over' : cloudOk && v && !typ ? 'Fine in cloud' : k ? SHORT[k] : tEarlier ? 'Earlier' : typ ? 'Typical' : '–';
               return (
                 <TouchableOpacity key={d.id} style={[st.dy, pick && st.dyPick, here && !pick && st.dyHere]} activeOpacity={0.8}
                   onPressIn={e => { pressAt.current = { x: e.nativeEvent.pageX, y: e.nativeEvent.pageY }; }}
@@ -194,7 +208,7 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
                     if (pp && (Math.abs(e.nativeEvent.pageX - pp.x) > 10 || Math.abs(e.nativeEvent.pageY - pp.y) > 10)) return;
                     if (tripId) (navigation as any).popTo('Trip', { tripId, date: d.date });
                   }}
-                  accessibilityRole="button" accessibilityLabel={`${format(parseISO(d.date), 'EEEE d MMM')}: ${past ? 'over' : k ? VERDICT_TEXT[k] : cloudOk && v && !typ ? 'fine in cloud' : typ ? 'typical light' : "not in T's plan"}${pick ? ', best day' : ''}. Open that day`}>
+                  accessibilityRole="button" accessibilityLabel={`${format(parseISO(d.date), 'EEEE d MMM')}: ${past ? 'over' : k ? VERDICT_TEXT[k] : cloudOk && v && !typ ? 'fine in cloud' : tEarlier ? `T had it at ${clock12(tEarlier.start, tz)}, already over` : typ ? 'typical light' : "not in T's plan"}${pick ? ', best day' : ''}. Open that day`}>
                   <Text style={[st.dyA, here && { color: colors.textPrimary }]}>{format(parseISO(d.date), 'EEE d')}{pick ? ' · best' : ''}</Text>
                   <Text style={[st.dyV, { color: k ? VCOLOR[k] : '#666666' }]} numberOfLines={1} adjustsFontSizeToFit>{word}</Text>
                   <MiniCurve values={c ? c.slots.map(x => x.pct) : null} width={64} height={16} dim={past || !k || k === 'skip'} />
@@ -243,7 +257,7 @@ function SettingsFold({ stopId, tripId, setting, shots, onSetting: setSetting }:
   const lights = setting?.light_wanted ?? [];
   const star = shots.find(x => x.vantage_id === setting?.star_vantage_id) ?? null;
   const lightWords = LIGHT_CHOICES.filter(c => lights.includes(c.key)).map(c => c.text);
-  const summary = [tier ?? 'Not rated', lightWords.length ? lightWords.join(', ') : null, star ? `★ ${star.name}` : null].filter(Boolean).join(' · ');
+  const summary = [tier ?? 'Not rated', lightWords.length ? lightWords.join(', ') : null, star ? `★ ${shotLabel(star.name)}` : null].filter(Boolean).join(' · ');
   const statusText = status === 'nailed' ? 'Nailed it' : status === 'got' ? 'Go back for better' : 'Not shot yet';
   const toggleLight = (l: Light) => {
     const next = lights.includes(l) ? lights.filter(x => x !== l) : [...lights, l];
@@ -287,7 +301,7 @@ function SettingsFold({ stopId, tripId, setting, shots, onSetting: setSetting }:
         <Row k="★ SHOT">
           <View style={st.tg}>
             {shots.map(x => (
-              <Tog key={x.vantage_id} t={`${x.vantage_id === setting?.star_vantage_id ? '★ ' : ''}${x.name}`} on={x.vantage_id === setting?.star_vantage_id}
+              <Tog key={x.vantage_id} t={`${x.vantage_id === setting?.star_vantage_id ? '★ ' : ''}${shotLabel(x.name)}`} on={x.vantage_id === setting?.star_vantage_id}
                 onPress={() => x.vantage_id !== setting?.star_vantage_id && save({ star_vantage_id: x.vantage_id })} disabled={saving} />
             ))}
           </View>

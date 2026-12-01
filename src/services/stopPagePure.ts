@@ -1,6 +1,21 @@
 // Pure helpers of the stop page (walk-through fixes, 1 Dec 2026): no React Native, no network, so they run in the
 // tests under tools/sense_b (npx tsx tools/sense_b/stop_page_test.ts).
+import { sunPosition, SUN_UP_GEO } from '../utils/sunEngine';
 export type TSlot = { t: string; pct: number; good: number; of: number };
+
+// ONE daylight rule for every "best time" the stop page and the old Planner name (round 8, NEWER-2, 1 Dec 2026: Wed's stop
+// pages said "5:00 PM - 5:30 PM · best of the day" with sunset at 4:46 PM on the same page, the chart's BEST mark sat in
+// the dark and T's reasons leaned on it, "its best hour goes to ..."). A 15-min slot counts only when the sun is up at
+// the stop in the middle of it (the same horizon the sun times use, SUN_UP_GEO). null when the stop has no position:
+// then every slot counts, as before.
+export function daylit(lat: number | null | undefined, lng: number | null | undefined): ((iso: string) => boolean) | null {
+  const la = Number(lat), lo = Number(lng);
+  if (lat == null || lng == null || !Number.isFinite(la) || !Number.isFinite(lo)) return null;
+  return (iso: string) => {
+    const t = Date.parse(iso);
+    return Number.isFinite(t) && sunPosition(t + 7.5 * 60_000, la, lo).geo >= SUN_UP_GEO;
+  };
+}
 const n = (v: any): number | null => {
   if (v == null) return null;
   const x = typeof v === 'number' ? v : parseFloat(v);
@@ -64,8 +79,10 @@ export function rainAmountText(mm: number | null | undefined, at?: string | null
 // weather headline read only the first minute). A shorter stay is read at its start (nearest slot within 31 min).
 export const LONG_STAY_MIN = 45;
 export type StayRead<S> = { long: boolean; from: number | null; to: number | null; best: { slot: S; min: number } | null };
+// ok (round 8): only slots it accepts can be a long stay's best moment (the daylight rule, daylit); the nearest slot of a
+// short stay is read whatever the light (it is "at your time").
 export function judgeStay<S>(slots: S[] | null | undefined, minuteOf: (s: S) => number | null, value: (s: S) => number,
-                             from: number | null | undefined, minutes: number | null | undefined): StayRead<S> {
+                             from: number | null | undefined, minutes: number | null | undefined, ok?: ((s: S) => boolean) | null): StayRead<S> {
   if (from == null) return { long: false, from: null, to: null, best: null };
   const dur = Math.max(0, Number(minutes ?? 0));
   const long = dur >= LONG_STAY_MIN, to = from + dur;
@@ -73,7 +90,7 @@ export function judgeStay<S>(slots: S[] | null | undefined, minuteOf: (s: S) => 
   for (const s of slots ?? []) {
     const m = minuteOf(s);
     if (m == null) continue;
-    if (long) { if (m >= from - 7 && m <= to && (!best || value(s) > value(best.slot))) best = { slot: s, min: m }; }
+    if (long) { if (m >= from - 7 && m <= to && (!ok || ok(s)) && (!best || value(s) > value(best.slot))) best = { slot: s, min: m }; }
     else if (Math.abs(m - from) < gap) { gap = Math.abs(m - from); best = { slot: s, min: m }; }
   }
   return { long, from, to, best };
@@ -81,11 +98,12 @@ export function judgeStay<S>(slots: S[] | null | undefined, minuteOf: (s: S) => 
 
 // The best slot inside a stay [from, to] (minutes of the day, trip time): "best around 8:00 AM, inside your stay"
 // (walk-through S9: a 6:25-10:30 AM visit was judged by its first minute only).
-export function bestInStay(slots: TSlot[] | null | undefined, minuteOf: (t: string) => number | null, from: number, to: number): { slot: TSlot; min: number } | null {
+export function bestInStay(slots: TSlot[] | null | undefined, minuteOf: (t: string) => number | null, from: number, to: number,
+                           ok?: ((iso: string) => boolean) | null): { slot: TSlot; min: number } | null {
   let best: { slot: TSlot; min: number } | null = null;
   for (const s of slots ?? []) {
     const m = minuteOf(s.t);
-    if (m == null || m < from - 7 || m > to) continue;
+    if (m == null || m < from - 7 || m > to || (ok && !ok(s.t))) continue;
     if (!best || s.pct > best.slot.pct) best = { slot: s, min: m };
   }
   return best;
@@ -103,4 +121,34 @@ export function skyHours(slots: { t: string; out: number }[] | null | undefined,
   const out = new Map<number, number>();
   acc.forEach((a, h) => out.set(h, Math.round(a.s / a.k)));
   return out;
+}
+
+// The day's best window (round 8: the same daylight rule): the run of slots around the highest value that stay within 1
+// point of it, among the slots `ok` accepts (daylit); a slot it refuses ends the run. null = no slot counts.
+export function bestWindowOf(slots: TSlot[], ok?: ((iso: string) => boolean) | null): [number, number] | null {
+  if (!slots.length) return null;
+  const good = (i: number) => !ok || ok(slots[i].t);
+  let top = -1;
+  slots.forEach((s, i) => { if (good(i) && (top < 0 || s.pct > slots[top].pct)) top = i; });
+  if (top < 0 || slots[top].pct <= 0) return null;
+  let a = top, b = top;
+  while (a > 0 && good(a - 1) && slots[a - 1].pct >= slots[top].pct - 1) a--;
+  while (b < slots.length - 1 && good(b + 1) && slots[b + 1].pct >= slots[top].pct - 1) b++;
+  return [a, b];
+}
+
+// A long stay's best moment from the day's sky, as an ISO time (round 8, NEWER-9 / X4: the old Planner said Jenny Lake
+// "best at 4:15 PM" from T's own light-weighted peak while the stop page said "best around 10:45 AM, inside your stay"
+// from the sky). The stop page's rule (judgeStay): a stay of LONG_STAY_MIN or more, its highest peaks-out slot from 7 min
+// before the start to the end, in daylight (daylit), the earliest on a tie. null for a short stay or no sky.
+export function stayBestAt(slots: { t: string; out: number }[] | null | undefined, startMs: number, endMs: number,
+                           ok?: ((iso: string) => boolean) | null): string | null {
+  if (!slots?.length || !Number.isFinite(startMs) || !Number.isFinite(endMs) || endMs - startMs < LONG_STAY_MIN * 60_000) return null;
+  let best: { t: string; out: number } | null = null;
+  for (const sl of slots) {
+    const t = Date.parse(sl.t);
+    if (!Number.isFinite(t) || t < startMs - 7 * 60_000 || t > endMs || (ok && !ok(sl.t))) continue;
+    if (!best || sl.out > best.out) best = sl;
+  }
+  return best ? best.t : null;
 }
