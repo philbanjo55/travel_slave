@@ -1,5 +1,6 @@
 // Old Planner day rules (services/oldPlanner): npx esbuild tools/old_planner/old_planner_test.ts --bundle --platform=node --outfile=/tmp/t.js && node /tmp/t.js
-import { aheadDay, dayIsOver, dayLabel, dayTag, dayScores, outOf10, tenPair } from '../../src/services/oldPlanner';
+import { aheadDay, dayIsOver, dayLabel, dayTag, dayScores, moveWhyPlain, outOf10, tenPair } from '../../src/services/oldPlanner';
+import { planKindPlain } from '../../src/services/plannerWords';
 let fail = 0;
 const eq = (name: string, got: any, want: any) => { const ok = JSON.stringify(got) === JSON.stringify(want); if (!ok) fail++; console.log(ok ? 'PASS' : 'FAIL', name, JSON.stringify(got), 'want', JSON.stringify(want)); };
 const st = (t: string, m: number, type = 'photo') => ({ time_label: t, duration_minutes: m, shot_type: type });
@@ -25,5 +26,11 @@ const tierOf = (id: string) => ({ a: 'GOD', b: 'S', h: null } as any)[id] ?? nul
 const plan = (vs: [string, number][], mean = 1) => ({ rank: 1, mean, visits: vs.map(([stop_id, p_good]) => ({ stop_id, p_good })) }) as any;
 eq('scores', dayScores(plan([['a', 0.3], ['b', 0.1]]), plan([['a', 0.1]]), tierOf), { ten: 2, tenMine: 1, word: 'Long shot day' });
 eq('your order worth nothing', dayScores(plan([['a', 0.3]]), plan([['a', 0.1]], 0), tierOf).tenMine, null);
-eq('pair', tenPair(2.4, 1), '2/10 · your order 1'); eq('pair same', tenPair(2.4, 2.2), '2/10'); eq('none', outOf10(null), '–');
+eq('pair', tenPair(2.4, 1), '2/10 · your own list 1'); eq('pair same', tenPair(2.4, 2.2), '2/10'); eq('none', outOf10(null), '–');
+// X4 (round 5): T's reasons on the Plans tab, seen in run 5 at 7:47 AM Tue 1 Dec
+eq('a finished day is not named, the count goes', moveWhyPlain('moved here from your Fri, Nov 27: good in 0 of 6 forecasts today', '2026-12-01'), 'Moved here from another day');
+eq('a day ahead is named by its weekday', moveWhyPlain('moved here from your Thu, Dec 3: good in 2 of 6 forecasts today', '2026-12-01'), 'Moved here from Thu');
+eq('across New Year', moveWhyPlain('moved here from your Sat, Jan 2', '2026-12-30'), 'Moved here from Sat');
+eq('nothing left', moveWhyPlain('good in 0 of 51 forecasts', '2026-12-01'), null);
+eq('no version in the plan kind', planKindPlain({ stats: { step: 'morning', version: 'BM' } } as any), "T's morning re-plan");
 console.log(fail ? `${fail} FAILED` : 'ALL PASS');

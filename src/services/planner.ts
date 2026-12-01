@@ -3,7 +3,7 @@
 // needs a signed webcam URL goes through the solver-actions edge function.
 import { AppState } from 'react-native';
 import { supabase } from './supabase';
-import { VERDICT_TEXT, countText, expShots, verdictOf, withChance } from './plannerWords';
+import { VERDICT_TEXT, countText, expShots, peaksWords, verdictOf, withChance } from './plannerWords';
 
 const ACTIONS_URL = 'https://ohshrzlvvxyovcjmdajc.supabase.co/functions/v1/solver-actions';
 
@@ -268,7 +268,7 @@ export async function confirmAllSettings(tripId: string): Promise<number> {
 }
 
 export const planTitle = (p: Plan) =>
-  p.note?.startsWith('T: ') ? (p.note.includes('your day') ? 'Your day' : p.note.includes('morning') ? 'Morning re-plan' : p.note.includes('draft') ? 'Week draft'
+  p.note?.startsWith('T: ') ? (p.note.includes('your day') ? 'Your day' : p.note.includes('morning') ? 'Morning re-plan' : p.note.includes('draft') ? 'Week plan'
     : p.note.includes('together') ? 'T plan' : 'Evening plan')
   : p.rank === 0 ? 'My day' : p.note?.startsWith('safest') ? 'Safest' : p.rank === 1 ? 'Best' : `Alt ${p.rank}`;
 
@@ -331,13 +331,10 @@ export function skyAt(sky: DaySky | null | undefined, timeLabel: string | null |
   }
   return start ? { start, best: best ?? start } : null;
 }
-// "5 of 6 say peaks hidden": the sources' own count, never one source's weather word.
-export function skyWords(sl: { n: number; of: number }): string {
-  const hid = sl.of - sl.n;
-  if (sl.n === sl.of) return `all ${sl.of} say peaks out`;
-  if (hid === sl.of) return `all ${sl.of} say peaks hidden`;
-  if (sl.n === hid) return `sources split on the peaks`;
-  return sl.n > hid ? `${sl.n} of ${sl.of} say peaks out` : `${hid} of ${sl.of} say peaks hidden`;
+// "5 of 6 say peaks hidden": the sources' own count, never one source's weather word. pct = the chance shown beside the
+// words (default: the slot's own); when the count points the other way it says "sources split on the peaks" (round 5).
+export function skyWords(sl: { n: number; of: number; out?: number }, pct?: number | null): string {
+  return peaksWords(sl.n, sl.of, pct ?? sl.out ?? null);
 }
 
 export const markShot = (stopId: string, status: ShotStatus) =>

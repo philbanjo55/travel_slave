@@ -49,8 +49,26 @@ export function dayScores(best: Plan | undefined, mine: Plan | undefined, tierOf
 }
 // "3/10", "–" when there is no number.
 export const outOf10 = (x: number | null | undefined) => (x == null ? '–' : `${tenText(x)}/10`);
-// "3/10 · your order 2" (your order only when it differs).
+// "3/10 · your own list 2" (your own list only when it differs; the trip page's words, X4 round 5).
 export function tenPair(ten: number | null, tenMine: number | null): string {
   if (ten == null) return outOf10(tenMine);
-  return tenMine != null && tenText(tenMine) !== tenText(ten) ? `${outOf10(ten)} · your order ${tenText(tenMine)}` : outOf10(ten);
+  return tenMine != null && tenText(tenMine) !== tenText(ten) ? `${outOf10(ten)} · your own list ${tenText(tenMine)}` : outOf10(ten);
+}
+
+// T's own reason on a visit of the Plans tab, in the app's words (X4, round 5, 1 Dec 2026: "moved here from your Fri,
+// Nov 27: good in 0 of 6 forecasts today" beside "33% chance"). A day that is over is never named ("moved here from
+// another day"); a count of forecasts is dropped, so only the one CHANCE number on the row speaks. today = the trip's
+// date (YYYY-MM-DD); the year of a named day is today's (or the next, across New Year).
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+export function moveWhyPlain(why: string | null | undefined, today: string): string | null {
+  if (!why) return null;
+  let t = String(why).replace(/[:,;]?\s*(good|a good shot)?\s*in \d+ of \d+ forecasts( today| there| here)?/gi, '').trim();
+  t = t.replace(/from your (Mon|Tue|Wed|Thu|Fri|Sat|Sun)\w*,? (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w* (\d{1,2})/gi, (all, wd: string, mon: string, d: string) => {
+    const y = Number(today.slice(0, 4)), m = MONTHS.indexOf(mon.slice(0, 3).toLowerCase()) + 1;
+    let iso = `${y}-${String(m).padStart(2, '0')}-${String(Number(d)).padStart(2, '0')}`;
+    if (Number(today.slice(5, 7)) === 12 && m === 1) iso = `${y + 1}${iso.slice(4)}`;
+    return iso < today ? 'from another day' : `from ${wd.slice(0, 3)}`;
+  });
+  t = t.replace(/[:,;\s]+$/, '');
+  return t ? t.charAt(0).toUpperCase() + t.slice(1) : null;
 }

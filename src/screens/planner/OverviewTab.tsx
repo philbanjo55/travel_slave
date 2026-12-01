@@ -139,7 +139,7 @@ export default function OverviewTab({ tripId, days, goPlans, goTab, extra }: {
           {next.run ? (
             <View style={styles.briefScore}>
               <Text style={styles.briefPct}>{outOf10(next.ten)}</Text>
-              <Text style={styles.briefSub}>{[next.word, next.tenMine != null && next.tenMine !== next.ten ? `your order ${outOf10(next.tenMine)}` : null].filter(Boolean).join(' · ')}</Text>
+              <Text style={styles.briefSub}>{[next.word, next.tenMine != null && next.tenMine !== next.ten ? `your own list ${outOf10(next.tenMine)}` : null].filter(Boolean).join(' · ')}</Text>
             </View>
           ) : null}
           <View style={styles.briefFoot}>
@@ -170,7 +170,7 @@ export default function OverviewTab({ tripId, days, goPlans, goTab, extra }: {
               {over ? <Text style={styles.dayTop}>Day over</Text> : r.run ? (
                 <>
                   <View style={styles.dayScoreRow}>
-                    <Text style={styles.dayScore}>{outOf10(r.ten)}{r.tenMine != null && r.tenMine !== r.ten ? <Text style={styles.dayMine}>{`  your order ${outOf10(r.tenMine)}`}</Text> : null}</Text>
+                    <Text style={styles.dayScore}>{outOf10(r.ten)}{r.tenMine != null && r.tenMine !== r.ten ? <Text style={styles.dayMine}>{`  your own list ${outOf10(r.tenMine)}`}</Text> : null}</Text>
                     <View style={{ flex: 1 }}><ScoreBar mine={r.tenMine != null ? r.tenMine * 10 : null} best={r.ten != null ? r.ten * 10 : null} height={4} /></View>
                   </View>
                   <Text style={styles.dayTop} numberOfLines={1}>

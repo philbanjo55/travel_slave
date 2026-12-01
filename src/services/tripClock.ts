@@ -47,7 +47,7 @@ export function dayOver(stops: { time_label?: string | null; duration_minutes?: 
   return shoots.length > 0 && shoots.every(s => minutesOf(s.time_label)! + (s.duration_minutes ?? 0) <= nowMin);
 }
 
-export { clockOrder, overlapsOf, driveBetween } from './dayOrder';
+export { clockOrder, overlapsOf, overlapsByList, driveBetween } from './dayOrder';
 
 // The drive minutes between every two stops of one trip day (RPC t_day_drives, migration 20261201101000), kept on the
 // phone for no signal. key = the day's stop ids, so a moved stop asks again. null until known (or the RPC is not there

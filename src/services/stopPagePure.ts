@@ -57,6 +57,28 @@ export function rainAmountText(mm: number | null | undefined, at?: string | null
   return `about ${mm < 1 ? mm.toFixed(1) : Math.round(mm)} mm${when}`;
 }
 
+// ONE reading of a stop's stay for the stop page (round 5, 1 Dec 2026): the T card's "At your ..." line and the weather
+// card's headline both read it. A stay of 45 min or more is judged over the WHOLE stay, whatever hour its best moment
+// falls in (Jenny Lake 10:45 AM-5:15 PM read "At your 10:45 AM · front light", and Moulton 8:00 AM-12:05 PM read the old
+// way again, because the stay wording only showed when the best moment was more than 10 min after the start; the
+// weather headline read only the first minute). A shorter stay is read at its start (nearest slot within 31 min).
+export const LONG_STAY_MIN = 45;
+export type StayRead<S> = { long: boolean; from: number | null; to: number | null; best: { slot: S; min: number } | null };
+export function judgeStay<S>(slots: S[] | null | undefined, minuteOf: (s: S) => number | null, value: (s: S) => number,
+                             from: number | null | undefined, minutes: number | null | undefined): StayRead<S> {
+  if (from == null) return { long: false, from: null, to: null, best: null };
+  const dur = Math.max(0, Number(minutes ?? 0));
+  const long = dur >= LONG_STAY_MIN, to = from + dur;
+  let best: { slot: S; min: number } | null = null, gap = 31;
+  for (const s of slots ?? []) {
+    const m = minuteOf(s);
+    if (m == null) continue;
+    if (long) { if (m >= from - 7 && m <= to && (!best || value(s) > value(best.slot))) best = { slot: s, min: m }; }
+    else if (Math.abs(m - from) < gap) { gap = Math.abs(m - from); best = { slot: s, min: m }; }
+  }
+  return { long, from, to, best };
+}
+
 // The best slot inside a stay [from, to] (minutes of the day, trip time): "best around 8:00 AM, inside your stay"
 // (walk-through S9: a 6:25-10:30 AM visit was judged by its first minute only).
 export function bestInStay(slots: TSlot[] | null | undefined, minuteOf: (t: string) => number | null, from: number, to: number): { slot: TSlot; min: number } | null {

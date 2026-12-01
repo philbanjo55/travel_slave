@@ -11,7 +11,8 @@ import { getPhotoUri } from '../services/photoCache';
 import { usePhotoUpload } from '../hooks/usePhotoUpload';
 import { useTripStore } from '../store/tripStore';
 import StopTCard from '../components/planner/StopTCard';
-import { skyAt, skyWords } from '../services/planner';
+import { labelMinutes, minutesLabel, skyAt, skyWords, tzMinutes } from '../services/planner';
+import { judgeStay } from '../services/stopPagePure';
 import StopWeatherCard from '../components/StopWeatherCard';
 import StopWeatherCompact from '../components/StopWeatherCompact';
 import MissingScreen from '../components/MissingScreen';
@@ -127,8 +128,13 @@ export default function StopDetailScreen() {
   // forecast over it, the planner's chance for this stop, the weather folded.
   const planner = useDayPlanner(PLANNER_ON ? currentTripData?.trip?.id ?? null : null, day?.date, currentTripData?.days ?? []);
   const stopSky = skyAt(planner?.sky, stop?.time_label, stop?.duration_minutes, planner?.run?.params?.tz);
+  // The weather headline reads the stay as the T card does (stopPagePure judgeStay, S9 round 5): a stay of 45 min or
+  // more at its best moment ("4 of 6 say peaks hidden at 9:00 AM, best of your stay"), a shorter one at its start.
+  const skyTz = planner?.run?.params?.tz;
+  const stayRead = judgeStay(planner?.sky?.slots, s => tzMinutes(s.t, skyTz), s => s.out, labelMinutes(stop?.time_label), stop?.duration_minutes);
   // a stay wholly before sunrise / after sunset says so in the weather line too (the card's own words, oneChance)
-  const stopDark = stop ? stopHint(stop.id, planner, stop.name, stop.time_label)?.dark ?? null : null;
+  const stopHintNow = stop ? stopHint(stop.id, planner, stop.name, stop.time_label) : null;
+  const stopDark = stopHintNow?.dark ?? null;
   const { cams, reload: reloadCams } = useNearbyFrames(PLANNER_ON && stop?.lat != null && stop?.lng != null
     ? { lat: stop.lat, lng: stop.lng } : null);
   // While cameras load the picture's space is kept; with none near, the full
@@ -234,7 +240,8 @@ export default function StopDetailScreen() {
         {hero ? <StopCameraHero cams={cams} weather={OPTION3_UI ? null : stop.weather ?? null} timeLabel={stop.time_label} onClosed={reloadCams} dayDate={day?.date} compact={OPTION3_UI} /> : null}
         {/* Option 3 (Phil, 29 Nov 2026): the weather is a small card that is always there, More opens the full one. */}
         {OPTION3_UI ? <StopWeatherCompact stopId={stop.id} shotType={stop.shot_type} dayDate={day?.date} weather={stop.weather ?? null} timeLabel={stop.time_label}
-          skyText={stopSky ? skyWords(stopSky.start) : stopDark ? stopDark : null} fromT={!!planner?.run} sky={planner?.sky ?? null} tz={planner?.run?.params?.tz ?? currentTripData?.trip?.timezone ?? undefined}
+          skyText={stayRead.long && stayRead.best && !stopDark ? skyWords(stayRead.best.slot) : stopSky ? skyWords(stopSky.start, stopHintNow && !stopHintNow.done ? Math.round(stopHintNow.p * 100) : null) : stopDark ? stopDark : null}
+          skyAtLabel={stayRead.long && stayRead.best && !stopDark ? `${minutesLabel(stayRead.best.min)}, best of your stay` : null} fromT={!!planner?.run} sky={planner?.sky ?? null} tz={planner?.run?.params?.tz ?? currentTripData?.trip?.timezone ?? undefined}
           sunAt={stop.lat != null && stop.lng != null ? { lat: stop.lat, lng: stop.lng } : null} /> : null}
         {PLANNER_ON && !OPTION3_UI && !hero ? (
           <StopWeatherCard stopId={stop.id} shotType={stop.shot_type} dayDate={day?.date} weather={stop.weather ?? null} />

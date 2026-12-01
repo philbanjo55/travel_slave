@@ -5,8 +5,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { format, parseISO } from 'date-fns';
 import { colors, spacing, radius } from '../../theme';
 import { ClaudeSpend, DayChange, PlanRun, clock12, clockAt, dateAt, dayChanges, dayClockAt, fetchClaudeSpend, spendLine } from '../../services/planner';
-import { VERDICT_COLOR, VERDICT_TEXT, dayTen, isLightOnly, planKindPlain, tenText, tenVerdict } from '../../services/plannerWords';
-import { TWeek, placements, samePlace } from '../../services/plannerWeekPure';
+import { VERDICT_COLOR, VERDICT_TEXT, dayTen, isLightOnly, planKindPlain, tenShown, tenText, tenVerdict } from '../../services/plannerWords';
+import { TWeek, movedTo, samePlace } from '../../services/plannerWeekPure';
 import { failReplanNow, useReplanNow } from '../../services/replanNowStore';
 import { usePlanningStatus, weatherOf } from '../../services/planningStatus';
 import { useReplanMode, MODE_SUB } from '../../services/onePass';
@@ -17,7 +17,7 @@ import { ReplanProgress, DayPlanner } from './DayPlannerHints';
 import { MiniCurve } from './TChart';
 import { PlanCheckRow, headline, usePlanReview } from './PlanCheck';
 import { auditLines, missingWords, tierWords, useWeekAudit } from '../../services/weekAudit';
-import { moveReasons } from '../../services/plannerDay';
+import { lowerWhyLine, moveReasons } from '../../services/plannerDay';
 import { TellTRow } from './TellT';
 import { shortStop } from './DayTimeline';
 import NightlyToggle from './NightlyToggle';
@@ -200,7 +200,8 @@ export function WeekStrip({ days, tiles, activeIndex, allOn, allCount, todayInde
 export function skipWords(planner: DayPlanner | null, stopId: string, date: string, today: string): string {
   if (planner?.nailed?.has(stopId)) return 'T leaves it out: nailed';
   const week = planner?.week ?? null;
-  const other = placements(week, stopId).filter(p => p.date !== date && p.date >= today).sort((a, b) => a.date.localeCompare(b.date))[0];
+  // the same day Details names ("→ Wed instead"): plannerWeekPure movedTo, one answer for both
+  const other = movedTo(week, stopId, date, today);
   return other ? `T moved it to ${format(parseISO(other.date), 'EEE')}` : 'T skips this';
 }
 export const sameStop = (planner: DayPlanner | null, a: string, b: string) => samePlace(planner?.week ?? null, a, b);
@@ -226,7 +227,12 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
   const flagged = !!review && review.verdict !== 'ok' && (review.flags ?? []).some(f => f.severity !== 'info');
   // Week audit: rated places still wanted that are nowhere in T's week (asked again when T's plan changes).
   const missing = useWeekAudit(past ? null : tripId, planner?.run?.id ?? null);
-  const aud = useMemo(() => auditLines(missing, date), [missing, date]);
+  // the places on this day (your rows and T's visits) are never "left out" of it (NEW-4)
+  const onDayNames = useMemo(() => [
+    ...((days ?? []).find((d: any) => d.date === date)?.stops ?? []).map((s: any) => s.name),
+    ...(planner?.best?.visits ?? []).map(v => v.name),
+  ], [days, date, planner?.best]);
+  const aud = useMemo(() => auditLines(missing, date, onDayNames), [missing, date, onDayNames]);
   const [missOpen, setMissOpen] = useState(false);
   const tz: string | undefined = planner?.run?.params?.tz;
   const dayWords = format(parseISO(date), 'EEE d MMM');
@@ -305,6 +311,10 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
               <Text style={styles.yoursLine} accessibilityLabel={`How good the day is for shooting: ${tV ? VERDICT_TEXT[tV] : ''}${onT ? '' : `. Your own list ${mineNum} out of 10`}`}>
                 {tV ? `${VERDICT_TEXT[tV]} day` : 'day for shooting'}{onT ? '' : ` · your own list ${mineNum}/10`}
               </Text>
+              {/* T's day below your own list: one short line why (NEW-6, round 5) */}
+              {!onT && score.tenMine != null && tenShown(score.ten) < tenShown(score.tenMine) ? (
+                <Text style={styles.yoursLine} accessibilityLabel={`Why T's day is lower: ${lowerWhyLine(score.changes, planner, date)}`}>{lowerWhyLine(score.changes, planner, date)}</Text>
+              ) : null}
             </>
           ) : <Text style={styles.yoursLine}>nothing to shoot on T's plan this day</Text>}
         </View>
@@ -400,7 +410,9 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
       )}
       {open ? (
         <View style={styles.details}>
-          <Text style={styles.detailLine}>{planKindPlain(planner.run)} · made {dayClockAt(planner.run.created_at, tz)}</Text>
+          {/* This day's own plan time, said as such (NEW-5, round 5): the Re-plan bar's "T planned 2 h ago" is T's newest
+              plan of the week, which can be newer than this day's ("made Mon 9:24 PM" read as a contradiction). */}
+          <Text style={styles.detailLine} accessibilityLabel={`This day's plan: made ${dayClockAt(planner.run.created_at, tz)}`}>{(() => { const k = planKindPlain(planner.run).replace(/^T's /, ''); return `This day's plan: ${k === 'plan' ? '' : `${k}, `}made ${dayClockAt(planner.run.created_at, tz)}`; })()}</Text>
           {details.map(d => <Text key={d} style={styles.detailLine}>· {d}</Text>)}
           {!flagged && review ? <PlanCheckRow tripId={tripId} date={date} tz={tz} onTellT={setTell} /> : null}
           {weather}

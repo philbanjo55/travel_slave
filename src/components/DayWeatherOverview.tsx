@@ -6,6 +6,7 @@ import {
   WeatherRow, summarizeDay, conditionIcon, conditionsText, shortDate, cToF, kmhToMph,
   verificationStatus, forecastConfidence, lastFetchedISO, updatedAgoText,
 } from '../services/weather';
+import { peaksWords } from '../services/plannerWords';
 
 interface Props {
   rows: WeatherRow[];
@@ -189,9 +190,9 @@ export function skyParts(sky: { slots: { t: string; out: number; n: number; of: 
     if (!g.sl.length) continue;
     const of = Math.max(...g.sl.map(x => x.of));
     const n = Math.round(g.sl.reduce((t, x) => t + x.n, 0) / g.sl.length);
-    const hid = of - n;
-    const words = n === of ? `all ${of} say peaks out` : hid === of ? `all ${of} say peaks hidden`
-      : n === hid ? 'sources split on the peaks' : n > hid ? `${n} of ${of} say peaks out` : `${hid} of ${of} say peaks hidden`;
+    const pct = Math.round(g.sl.reduce((t, x) => t + x.out, 0) / g.sl.length);
+    // the count's words agree with the part of day's average chance, else "sources split on the peaks" (round 5)
+    const words = peaksWords(n, of, pct);
     out.push(`${g.name}: ${words}`);
   }
   return out;

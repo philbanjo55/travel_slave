@@ -34,7 +34,7 @@ import { acceptedText } from '../components/planner/PlanView';
 import ProgressBar from '../components/ProgressBar';
 import { errText } from '../utils/errText';
 import { DayBar, NowLine, ReplanFromNowBar, TripMenu, WeekStrip, skipWords, weekTiles } from '../components/planner/Option3';
-import { clockOrder, dayOver, driveBetween, nowPlace, overlapsOf, useDayDrives, useTripClock } from '../services/tripClock';
+import { clockOrder, dayOver, driveBetween, nowPlace, overlapsByList, useDayDrives, useTripClock } from '../services/tripClock';
 import { auditLines, tierWords, useWeekAudit } from '../services/weekAudit';
 import { useTripPlaces } from '../services/stopsPage';
 
@@ -499,7 +499,8 @@ export default function TripScreen() {
   const nowRows: any[] = ghostRows ? ghostRows.map(r => r.item) : stops;
   const nowAt = OPTION3_UI && !stopsOn && !!day?.date && day.date === clock.date ? nowPlace(nowRows, clock.min, labelMinutes) : null;
   // Rows that overlap in time (T1), and each row's drive from the row above it in clock order (T15).
-  const overlaps = overlapsOf(nowRows, labelMinutes);
+  // On the merged timeline only rows of the same list (yours, or T's) are checked against each other (NEW-1, round 5).
+  const overlaps = overlapsByList(nowRows, ghostRows ? ghostRows.map(r => ({ kind: r.tag.kind, mineTime: r.tag.change?.was ?? null })) : null, labelMinutes);
   const storedStops: any[] = currentTripData.days?.[activeDay]?.stops ?? [];
   const storedSame = storedStops.length === stops.length && storedStops.every((x: any, i: number) => x.id === stops[i]?.id);
   const storedPrev = new Map<string, any>(storedSame ? storedStops.map((x: any, i: number) => [x.id, storedStops[i - 1] ?? null]) : []);
@@ -629,7 +630,7 @@ export default function TripScreen() {
               // title is left as it is (delete-day still names it).
               <>
                 <Text style={styles.dayTitle}>{format(parseISO(day.date), 'EEEE d MMMM')}</Text>
-                {dayStopsLine(stops) ? <Text style={styles.daySub} numberOfLines={2}>{dayStopsLine(stops)}</Text> : null}
+                {dayStopsLine(stops) ? <Text style={styles.daySub} numberOfLines={4}>{dayStopsLine(stops)}</Text> : null}
               </>
             ) : (
               <>
@@ -702,6 +703,7 @@ export default function TripScreen() {
               status: planner?.nailed?.has(item.id) ? 'nailed' : planner?.got?.has(item.id) ? 'got' : null }) : undefined}
             drive={OPTION3_UI ? driveOf(index) : undefined} overlap={overlaps.get(index) ?? null}
             past={pastDay} over={!!nowAt?.passed[index]}
+            underWay={!!nowAt && !nowAt.passed[index] && (labelMinutes(item.time_label) ?? 1e9) <= clock.min}
             change={changes.find(c => c.stop_id === item.id && c.kind !== 'added') ?? null}
             onChip={pastDay ? undefined : () => setPop(p => (p === item.id ? null : item.id))}
             popover={!ghostRows && pop === item.id && score ? (
@@ -863,7 +865,8 @@ export default function TripScreen() {
               ) : null}
               {(() => {
                 // the same reasons as the day bar (X3), for the week being accepted
-                const au = auditLines(weekMissing, day?.date ?? '');
+                // a place on T's plan for this day is not "left out" (NEW-4)
+                const au = auditLines(weekMissing, day?.date ?? '', (planner?.best?.visits ?? []).map((v: any) => v.name));
                 return (
                   <>
                     {au.big.length ? (

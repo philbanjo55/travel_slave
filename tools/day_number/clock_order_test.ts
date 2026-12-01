@@ -1,6 +1,6 @@
 // Clock order, overlaps and drives between rows (tripClock), 1 Dec 2026:
 // npx esbuild tools/day_number/clock_order_test.ts --bundle --platform=node --outfile=/tmp/co.js && node /tmp/co.js
-import { clockOrder, overlapsOf, driveBetween } from '../../src/services/dayOrder';
+import { clockOrder, overlapsOf, overlapsByList, driveBetween } from '../../src/services/dayOrder';
 const labelMinutes = (label?: string | null) => {
   const m = (label ?? '').match(/^(\d+):(\d+)\s*(AM|PM)$/i); if (!m) return null;
   let h = parseInt(m[1], 10) % 12; if (m[3].toUpperCase() === 'PM') h += 12; return h * 60 + parseInt(m[2], 10);
@@ -31,4 +31,23 @@ const mon = [{ id: 'tpr', time_label: '12:18 PM', duration_minutes: 165 }, { id:
 eq('stored leg used when it is the row above; 5 min between', driveBetween(mon[0], mon[1], mon[0], null, labelMinutes), { min: 18, gap: 5 });
 eq('stored leg hidden when the stored row above is another', driveBetween(mon[0], mon[1], { id: 'x' }, null, labelMinutes), { min: null, gap: 5 });
 eq('matrix wins', driveBetween(mon[0], mon[1], null, new Map([['tpr>swan', 22]]), labelMinutes), { min: 22, gap: 5 });
+// Overlaps on the merged timeline (NEW-1, round 5): only within one list. Teton Live Wed 2 Dec as seen in run 5: T adds
+// the Moulton barns 7:00-11:05; Phil's Oxbow Bend 7:10 and Cunningham Cabin 8:40 are faded (T moved them); Phil's own
+// Snake River 9:30 is kept; T moves Phil's Teton Point 8:15 to 12:00.
+const wed = [
+  { id: 'm', name: 'T.A. Moulton Barn', time_label: '7:00 AM', duration_minutes: 245 },
+  { id: 'o', name: 'Oxbow Bend', time_label: '7:10 AM', duration_minutes: 60 },
+  { id: 'c', name: 'Cunningham Cabin', time_label: '8:40 AM', duration_minutes: 40 },
+  { id: 's', name: 'Snake River Overlook', time_label: '9:30 AM', duration_minutes: 30 },
+  { id: 't', name: 'Teton Point Turnout', time_label: '12:00 PM', duration_minutes: 20 },
+] as any[];
+const kinds = [{ kind: 'added' }, { kind: 'skipped' }, { kind: 'skipped' }, { kind: 'same' }, { kind: 'moved', mineTime: '8:15 AM' }] as any[];
+const wo = overlapsByList(wed, kinds, labelMinutes);
+eq("T's Moulton overlaps only T's own kept row (Snake River), never the faded ones", wo.get(0), ['Snake River Overlook']);
+eq("Phil's faded Oxbow 7:10-8:10 overlaps his Teton Point at his own 8:15? no; nothing on his list", wo.get(1), undefined);
+eq("Phil's Snake River overlaps T's Moulton (T's list) only", wo.get(3), ['T.A. Moulton Barn']);
+eq("Teton Point at T's 12:00 overlaps nothing; at Phil's 8:15 it touches nothing either", wo.get(4), undefined);
+const kinds2 = [{ kind: 'added' }, { kind: 'skipped' }, { kind: 'skipped' }, { kind: 'same' }, { kind: 'moved', mineTime: '7:30 AM' }] as any[];
+eq("Phil's own rows overlap each other, faded or not (T1): Oxbow 7:10 and his Teton Point at 7:30", overlapsByList(wed, kinds2, labelMinutes).get(1), ['Teton Point Turnout']);
+eq('no kinds = every row is yours', overlapsByList(wed, null, labelMinutes).get(1), ['T.A. Moulton Barn']);
 console.log(fail ? `${fail} FAILED` : 'ALL PASS');

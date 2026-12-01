@@ -59,9 +59,11 @@ const sunShort = (iso: string | null) => clockFromISO(iso).replace(/\s?[AP]M$/i,
 // (one source for the words, the strip and T's number), and the full card under More drops its own verdict.
 // fromT: T plans this trip, so its sources give the verdict even when they have no reading at this hour (a 6:25 AM
 // stop before the first daylight slot showed one model's "Light snow" and "POOR · After dark": walk-through S1).
-export default function StopWeatherCompact({ stopId, shotType, dayDate, weather, timeLabel, skyText, sky, tz, sunAt, fromT: fromTIn }: {
+// skyAtLabel (round 5): when the words are for another moment than the stop's start (a long stay's best moment), what
+// follows "at" in the headline ("9:00 AM, best of your stay"); else the stop's time.
+export default function StopWeatherCompact({ stopId, shotType, dayDate, weather, timeLabel, skyText, skyAtLabel, sky, tz, sunAt, fromT: fromTIn }: {
   stopId: string; shotType?: string | null; dayDate?: string | null; weather?: WeatherRow | null; timeLabel?: string | null;
-  skyText?: string | null; sky?: DaySky | null; tz?: string; sunAt?: { lat: number; lng: number } | null; fromT?: boolean;
+  skyText?: string | null; skyAtLabel?: string | null; sky?: DaySky | null; tz?: string; sunAt?: { lat: number; lng: number } | null; fromT?: boolean;
 }) {
   const [row, setRow] = useState<WeatherRow | null>(weather ?? null);
   const [open, setOpen] = useState(false);
@@ -109,17 +111,17 @@ export default function StopWeatherCompact({ stopId, shotType, dayDate, weather,
     : rise && set ? `${sunShort(rise)}–${sunShort(set)}` : '—';
   const updated = updatedAgoText(row.fetched_at);
   const foot = [conf ? `Forecast ${conf.daysOut === 0 ? 'today' : `${conf.daysOut} day${conf.daysOut === 1 ? '' : 's'} out`}` : null,
-    mid?.centres ? `middle of ${mid.centres} models` : null, updated ? `updated ${updated.replace(/^Updated /i, '')}` : null].filter(Boolean).join(' · ');
+    updated ? `updated ${updated.replace(/^Updated /i, '')}` : null].filter(Boolean).join(' · ');
   const outShade = (v: number | null) => (v == null ? '#1a1a1a' : `rgba(90,170,122,${(0.12 + 0.88 * Math.max(0, Math.min(100, v)) / 100).toFixed(2)})`);
 
   return (
     <View style={st.card}>
       <TouchableOpacity onPress={() => setOpen(o => !o)} activeOpacity={0.8} accessibilityRole="button"
         accessibilityState={{ expanded: open }}
-        accessibilityLabel={`Weather${timeLabel ? ` at ${timeLabel}` : ''}: ${tempText(row.temperature_c)}, ${words}${score ? `, ${score.label}` : ''}. ${open ? 'Show less' : 'Show more'}`}>
+        accessibilityLabel={`Weather${timeLabel ? ` at ${timeLabel}` : ''}: ${tempText(row.temperature_c)}, ${words}${skyAtLabel ? ` at ${skyAtLabel}` : ''}${score ? `, ${score.label}` : ''}. ${open ? 'Show less' : 'Show more'}`}>
         <View style={st.r1}>
           <Text style={st.temp}>{tempText(row.temperature_c)}</Text>
-          <Text style={st.cond} numberOfLines={1}>{words}{timeLabel ? ` at ${timeLabel}` : ''}</Text>
+          <Text style={st.cond} numberOfLines={2}>{words}{skyAtLabel ? ` at ${skyAtLabel}` : timeLabel ? ` at ${timeLabel}` : ''}</Text>
         </View>
         {score ? (
           <View style={st.rate}>

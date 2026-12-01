@@ -10,11 +10,12 @@ import { VERDICT_TEXT, verdictOf, isLightOnly } from '../../services/plannerWord
 import { sunPosition, parseTimeLabel, SUN_UP_GEO } from '../../utils/sunEngine';
 import { OPTION3_UI } from '../../utils/variant';
 import { MarkPill } from './MarkShot';
+import { shortStop } from '../../services/dayOrder';
 
 const AMBER = '#e0b34a';
 // A stop's name, short: "Shane Cabins + Gros Ventre River" -> "Shane Cabins", "Teton Park Road (Signal Mountain end)" -> "Teton Park Road".
-export const shortStop = (n: string | null | undefined) =>
-  String(n ?? '').split(/\s+[—–-]\s+|\s+\+\s+|,\s+|–/)[0].replace(/\s*\(.*\)\s*$/, '').trim();
+// (the rule lives in services/dayOrder so pure modules and the hold bubble use the same one)
+export { shortStop };
 
 // A rated stop whose time on the day is after that day's sunset at the stop (sun below the horizon at its start time,
 // worked out from the stop's own position and date, never a fixed hour): T gives it no chance, so the card says why
@@ -56,7 +57,7 @@ export type GhostTag = { kind: 'same' | 'moved' | 'added' | 'skipped'; change?: 
 // left column, each stop is a dot on the line with the drive between stops on
 // the line itself; shoot stops are cards with their weather at their time and
 // the planner's chance, logistics stops stay one thin row.
-export function TimelineRow({ item, index, isLast, weather, planner, onPress, ghost, change, onChip, popover, dayDate, onHold, drive: driveIn, overlap, past, over }: {
+export function TimelineRow({ item, index, isLast, weather, planner, onPress, ghost, change, onChip, popover, dayDate, onHold, drive: driveIn, overlap, past, over, underWay }: {
   item: any; index: number; isLast: boolean; weather?: WeatherRow; planner: DayPlanner | null; onPress: () => void; dayDate?: string | null;
   // Hold a shoot card: mark how the shot went (x, y = where the finger is).
   onHold?: (x: number, y: number) => void;
@@ -67,6 +68,8 @@ export function TimelineRow({ item, index, isLast, weather, planner, onPress, gh
   overlap?: string[] | null;
   // The day is over (history: what was there and Phil's marks, nothing to act on); over = this row's own time has passed.
   past?: boolean; over?: boolean;
+  // Today, its time has come and it is not over yet: the card says "Under way" beside its number (NEW-4, round 5).
+  underWay?: boolean;
 }) {
   const shoot = !!item.shot_type && item.shot_type !== 'logistics';
   const g = ghost?.kind;
@@ -106,11 +109,11 @@ export function TimelineRow({ item, index, isLast, weather, planner, onPress, gh
           </View>
         )}
         <View style={styles.body}>
-          {shoot && OPTION3_UI ? <ShootCard3 item={item} weather={weather} planner={planner} ghost={ghost} dayDate={dayDate} overlap={ov} past={past} over={over} /> : shoot ? <ShootCard item={item} weather={weather} planner={planner} ghost={ghost} change={change} onChip={onChip} dayDate={dayDate} /> : (
+          {shoot && OPTION3_UI ? <ShootCard3 item={item} weather={weather} planner={planner} ghost={ghost} dayDate={dayDate} overlap={ov} past={past} over={over} underWay={underWay} /> : shoot ? <ShootCard item={item} weather={weather} planner={planner} ghost={ghost} change={change} onChip={onChip} dayDate={dayDate} /> : (
             <View style={[styles.logRow, fresh && styles.ghostLog]}>
               <Text style={styles.logEmoji}>{item.emoji || '📍'}</Text>
               <Text style={styles.logName} numberOfLines={1}>{item.name}</Text>
-              {ov ? <Text style={[styles.logDur, { color: AMBER }]} numberOfLines={1}>{ov}</Text>
+              {ov ? <Text style={[styles.logDur, { color: AMBER, flexShrink: 1 }]} numberOfLines={3}>{ov}</Text>
                 : item.duration_minutes ? <Text style={styles.logDur}>{minutesToHoursMin(item.duration_minutes)}</Text> : null}
             </View>
           )}
@@ -197,9 +200,9 @@ function ShootCard({ item, weather: w, planner, ghost, change, onChip, dayDate }
 // Planner look round 2 (Phil, 28 Nov 2026): no dots on a line; each shoot card shows its chance at its time as a number on
 // the right ("61%" over CHANCE, green for a good bet, amber for a long shot) and a thin bar along its bottom. T's added
 // stops are dashed green, your stops T leaves out are faded and struck with where they went.
-function ShootCard3({ item, weather: w, planner, ghost, dayDate, overlap, past, over }: {
+function ShootCard3({ item, weather: w, planner, ghost, dayDate, overlap, past, over, underWay }: {
   item: any; weather?: WeatherRow; planner: DayPlanner | null; ghost?: GhostTag | null; dayDate?: string | null;
-  overlap?: string | null; past?: boolean; over?: boolean;
+  overlap?: string | null; past?: boolean; over?: boolean; underWay?: boolean;
 }) {
   const tier = planner?.tiers.get(item.id) ?? null;
   const hint = stopHint(item.id, planner, item.name, item.time_label);
@@ -215,7 +218,8 @@ function ShootCard3({ item, weather: w, planner, ghost, dayDate, overlap, past, 
   // has no sky for the day (a trip T does not plan); a typical-light day shows the temperature alone.
   const sk = typical ? null : skyAt(planner?.sky, item.time_label, item.duration_minutes, planner?.run?.params?.tz);
   const temp = w && w.temperature_c != null ? `${Math.round(cToF(w.temperature_c))}°F` : null;
-  const wx = sk ? [temp, skyWords(sk.start)].filter(Boolean).join(' · ')
+  // the count's words read against the card's own number: "sources split on the peaks" when they point different ways
+  const wx = sk ? [temp, skyWords(sk.start, hint && !hint.dark ? Math.round(hint.p * 100) : null)].filter(Boolean).join(' · ')
     : temp ? (planner?.run ? temp : `${temp} · ${conditionsText(w!.weather_code).toLowerCase()}`) : null;
   // One number, called CHANCE (Phil, 30 Nov 2026: "we are looking at the percent chance of a hit shot, with that
   // percent being decided upon mainly by are the peaks out"): the visit's p_good, which the plan loaders set to the
@@ -244,7 +248,7 @@ function ShootCard3({ item, weather: w, planner, ghost, dayDate, overlap, past, 
             {tier ? <Text style={styles.tier3}>{tier}</Text> : null}
           </View>
           {mark ? <MarkPill status={mark} /> : <Text style={styles.meta3} accessibilityLabel="Done">Done</Text>}
-          {overlap ? <Text style={[styles.meta3, { color: AMBER }]} numberOfLines={1}>{overlap}</Text> : null}
+          {overlap ? <Text style={[styles.meta3, { color: AMBER }]} numberOfLines={3}>{overlap}</Text> : null}
         </View>
       </View>
     );
@@ -268,9 +272,10 @@ function ShootCard3({ item, weather: w, planner, ghost, dayDate, overlap, past, 
           {dark ? <Text style={styles.meta3} accessibilityLabel="After sunset">After sunset</Text> : null}
           {hint?.dark && !typical && !gone ? <Text style={styles.meta3} accessibilityLabel={hint.dark === 'before sunrise' ? 'Before sunrise' : 'After sunset'}>{hint.dark === 'before sunrise' ? 'Before sunrise' : 'After sunset'}</Text> : null}
           {lateEnd && !gone ? <Text style={[styles.meta3, { color: AMBER }]} accessibilityLabel="Ends after sunset">Ends after sunset</Text> : null}
+          {underWay && !gone ? <Text style={[styles.meta3, { color: colors.signalOk, fontWeight: '700' }]} accessibilityLabel="Under way">Under way</Text> : null}
         </View>
         {/* Phil's own row overlaps another, faded (T leaves it out) or not: it is still on his day, so it says so (T1). */}
-        {overlap ? <Text style={[styles.meta3, { color: AMBER }]} numberOfLines={1}>{overlap}</Text> : null}
+        {overlap ? <Text style={[styles.meta3, { color: AMBER }]} numberOfLines={3}>{overlap}</Text> : null}
         {!gone && hint?.chip && mark !== 'nailed' && !past ? <Text style={styles.chip3} numberOfLines={1}>{hint.chip}</Text> : null}
         {/* A place nailed on another visit: one plain word here, the NAILED pill stays on the visit that is over. */}
         {!gone && mark === 'nailed' ? <Text style={styles.meta3}>Already nailed</Text> : !gone ? <MarkPill status={mark} /> : null}
