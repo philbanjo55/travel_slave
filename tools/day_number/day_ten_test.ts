@@ -10,7 +10,8 @@ const sat = plan([['a1', 0.17], ['s1', 0.33], ['g1', 0.5], ['a2', 0.17], ['s2', 
 const sun = plan([['a1', 0.71], ['s1', 0.14], ['b1', 0.27]]);
 const mon = plan([['s2', 0.14], ['g2', 0.14], ['g1', 0.14], ['s3', 0.14]]);
 eq('Sat value', dayTen(sat, tierOf), 10 * 2.34 / 7); eq('Sat shown', tenText(dayTen(sat, tierOf)), '3'); eq('Sat word', tenVerdict(dayTen(sat, tierOf)), 'long');
-eq('Sun shown', tenText(dayTen(sun, tierOf)), '4'); eq('Sun word', tenVerdict(dayTen(sun, tierOf)), 'even');
+// Sun averages 3.73: its stops' word is Long shot, so the number stays in that band (1 Dec 2026: 4/10 Toss-up over Long shots)
+eq('Sun shown', tenText(dayTen(sun, tierOf)), '3'); eq('Sun word', tenVerdict(dayTen(sun, tierOf)), 'long');
 eq('Mon shown', tenText(dayTen(mon, tierOf)), '1'); eq('Mon word', tenVerdict(dayTen(mon, tierOf)), 'long');
 // Tiers do not enter: the same chances on A / B stops score the same as on GOD stops
 eq('tier-blind', dayTen(plan([['a1', 0.9], ['b1', 0.8]]), tierOf), dayTen(plan([['g1', 0.9], ['g2', 0.8]]), tierOf));
@@ -25,6 +26,9 @@ eq('empty plan', dayTen(plan([]), tierOf), null); eq('empty text', tenText(null)
 eq('only unrated', dayTen(plan([['hotel', 1]]), tierOf), null);
 // Ends and rounding
 eq('all certain', tenText(dayTen(plan([['g1', 1], ['s1', 1]]), tierOf)), '10'); eq('all zero', tenText(dayTen(plan([['g1', 0], ['s1', 0]]), tierOf)), '0');
-eq('6.5 rounds to 7 and reads Good bet', tenVerdict(6.5), 'good'); eq('6.4 shows 6, Toss-up', tenVerdict(6.4), 'even');
-eq('3.5 shows 4, Toss-up', tenVerdict(3.5), 'even'); eq('0.4 shows 0, Skip', tenVerdict(0.4), 'skip'); eq('0.5 shows 1, Long shot', tenVerdict(0.5), 'long');
+eq('6.5 is a Toss-up (under 70%)', tenVerdict(6.5), 'even'); eq('6.5 shows 6', tenText(6.5), '6'); eq('6.4 shows 6, Toss-up', tenVerdict(6.4), 'even');
+eq('7.0 shows 7, Good bet', tenText(7), '7'); eq('7.0 word', tenVerdict(7), 'good');
+eq('3.5 is a Long shot', tenVerdict(3.5), 'long'); eq('3.5 shows 3', tenText(3.5), '3'); eq('4.0 shows 4, Toss-up', tenText(4) + tenVerdict(4), '4even');
+eq('0.4 shows 0, Skip', tenVerdict(0.4), 'skip'); eq('0.5 is still Skip (under 10%)', tenVerdict(0.5), 'skip'); eq('0.5 shows 0', tenText(0.5), '0');
+eq('1.0 shows 1, Long shot', tenText(1) + tenVerdict(1), '1long');
 console.log(fail ? `${fail} FAILED` : 'ALL PASS');
