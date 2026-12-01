@@ -24,7 +24,7 @@ const day = [
 eq('oxbow from moulton, not kelly', previousByClock(day, 'oxbow')?.id, 'moul');
 eq('shane from willow', previousByClock(day, 'shane')?.id, 'willow');
 eq('first has none', previousByClock(day, 'dep'), null);
-eq('no time: list order', previousByClock(day, 'note')?.id, 'willow');
+eq('no time: after the rows stored before it', previousByClock(day, 'note')?.id, 'kelly');
 eq('clock order', clockOrder(day).map(s => s.id), ['dep', 'moul', 'oxbow', 'willow', 'shane', 'kelly', 'note']);
 eq('same time keeps list order', previousByClock([{ id: 'a', time_label: '9:00 AM' }, { id: 'b', time_label: '9:00 AM' }], 'b')?.id, 'a');
 console.log(bad ? `${bad} FAILED` : 'all passed');

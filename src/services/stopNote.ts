@@ -1,8 +1,10 @@
 // Stop-page helpers (walk-through fixes S8 / S12 / S21, 1 Dec 2026). Pure: tested by tools/sense_b/stop_note_test.ts.
 
+import { clockOrder as dayClockOrder } from './dayOrder';
+
 // The stop before this one on its day BY THE CLOCK, not by list order: after Accepts a day's list can be out of time
-// order (Oxbow Bend at 10:59 AM read "From North of Kelly", a 4:45 PM stop). Stops without a readable time keep their
-// list place; when this stop has no time, the one before it in the list.
+// order (Oxbow Bend at 10:59 AM read "From North of Kelly", a 4:45 PM stop). The order is the trip page's own
+// (dayOrder.clockOrder, walk-through T1), so the stop page's "From" is always the row above it on the trip page.
 export function clockMinutes(label: string | null | undefined): number | null {
   const m = String(label ?? '').replace(/^~\s*/, '').trim().match(/^(\d{1,2}):(\d{2})\s*([AaPp][Mm])?/);
   if (!m) return null;
@@ -11,24 +13,12 @@ export function clockMinutes(label: string | null | undefined): number | null {
   return h * 60 + Number(m[2]);
 }
 export function clockOrder<T extends { time_label?: string | null }>(stops: T[]): T[] {
-  return stops.map((s, i) => ({ s, i, m: clockMinutes(s.time_label) }))
-    .sort((a, b) => (a.m != null && b.m != null && a.m !== b.m ? a.m - b.m : a.i - b.i))
-    .map(x => x.s);
+  return dayClockOrder(stops, clockMinutes);
 }
 export function previousByClock<T extends { id: string; time_label?: string | null }>(stops: T[], id: string): T | null {
-  const i = stops.findIndex(s => s.id === id);
-  if (i < 0) return null;
-  const me = stops[i], at = clockMinutes(me.time_label);
-  if (at == null) return i > 0 ? stops[i - 1] : null;
-  let best: T | null = null, bestM = -1, bestI = -1;
-  stops.forEach((s, k) => {
-    if (s.id === id) return;
-    const m = clockMinutes(s.time_label);
-    if (m == null) return;
-    const before = m < at || (m === at && k < i);
-    if (before && (m > bestM || (m === bestM && k > bestI))) { best = s; bestM = m; bestI = k; }
-  });
-  return best;
+  const order = clockOrder(stops);
+  const i = order.findIndex(s => s.id === id);
+  return i > 0 ? order[i - 1] : null;
 }
 
 // A stop's info note, shown without the old tag line at its start (walk-through S12 / S21). The first line of many
