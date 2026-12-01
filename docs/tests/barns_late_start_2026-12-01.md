@@ -102,7 +102,32 @@ an S tier that was not visited". So round 2 (retries of a missed GOD place inclu
 ## 56 winter weeks (queued 1 Dec ~22:10 UTC, lab code b42a545b, today's live config, `split_mc` false, bench kit)
 
 `pw0_plain` (off) vs `pw1_plain` (on); `pw0_sleep` (off, 9 AM leave-after) vs `pw1_sleep` (on). 2 pilot weeks each,
-then the gate releases the rest (6 runs at a time). Results: pending. Read with
+then the gate releases the rest (6 runs at a time). Read with
 `bench_board(array['pw0_plain','pw1_plain','pw0_sleep','pw1_sleep'])`, `bench_ladder('pw0_plain','pw1_plain')`,
 `bench_ladder('pw0_sleep','pw1_sleep')`, `bench_audit('pw1_plain')`, `bench_audit('pw1_sleep')`, and the barns /
 outings count script (scratchpad `barns.sh`, query below).
+
+### Results (1 Dec 2026, 23:10 UTC; 56 of 56 weeks each, 0 rule breaks in every run)
+
+Good shots a week by rating (`bench_board`):
+
+| run | GOD | S | A | B | C | good shots | places | all-GOD weeks |
+|---|---|---|---|---|---|---|---|---|
+| pw0_plain (off) | 2.55 | 3.00 | 2.93 | 0.39 | 1.55 | 10.43 | 14.05 | 40 |
+| pw1_plain (on)  | 2.55 | 2.91 | 3.00 | 0.41 | 1.73 | 10.61 | 14.32 | 40 |
+| pw0_sleep (off) | 2.23 | 2.95 | 2.48 | 0.13 | 1.21 | 9.00 | 12.25 | 22 |
+| pw1_sleep (on)  | 2.32 | 2.91 | 2.50 | 0.09 | 1.18 | 9.00 | 12.68 | 27 |
+
+Paired change on -> off (`bench_ladder`, per week):
+- Leave after 9 AM: GOD +0.09 +/- 0.04, S -0.04 +/- 0.05, good shots 0.00 +/- 0.07, all-GOD weeks 22 -> 27, 12 weeks better / 3 worse, 66 of 392 nights differ.
+- Normal start: GOD 0.00, S -0.09 +/- 0.05, A +0.07, C +0.18 +/- 0.06, good shots +0.18 +/- 0.09, 5 better / 6 worse, 45 nights differ.
+
+Weeks with each place planned (good shot):
+- Moulton barns: sleep-in 33 (22) -> 56 (27); normal start 56 (40) both.
+- Jenny Lake: sleep-in 56 (42) -> 56 (37); normal start 56 (34) -> 48 (29).
+
+Why Jenny Lake drops 8 weeks with a normal start: in each of those weeks the barns were missed (peaks hidden) on the
+first nights, and on night 4 (Jenny Lake's last ski day) the rule puts the missed barns back on that day with a short
+outing, so Jenny Lake goes unplanned. This is the owner's rule ("a missed GOD comes before a lower place not yet
+visited"; Jenny Lake is A). On those 8 nights the barns came out good once (2025-12-09, 0.76) and Jenny Lake would
+have been good twice (2025-01-02 0.69, 2025-12-09 0.78); the other days were grey for both.
