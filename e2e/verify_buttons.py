@@ -34,9 +34,11 @@ def scroll_find(needle, max_scrolls=10):
 
 
 def scroll_top(n=8):
-    # Start the swipe inside the list (y 1000): the fixed header is taller since the TODAY line on the tab.
+    # Start the swipe inside the list, below the trip page's fixed header (robot_planner list_start: the header grew past
+    # y 1000 on days whose stop list wraps to 4 lines, emulator run 7, 1 Dec 2026).
+    y = R.list_start()
     for _ in range(n):
-        C.adb('shell', 'input', 'swipe', '540', '1000', '540', '1850', '250')
+        C.adb('shell', 'input', 'swipe', '540', str(y), '540', str(min(y + 850, 2250)), '250')
     time.sleep(1)
 
 
@@ -2155,7 +2157,7 @@ def move_photo_checks(d, tag):
     cut_off(f'{tag}-move-photo', g)
 
 
-def spot_open_3d_edit():
+def spot_open_3d_edit(final=True):
     """Your spot -> Open in 3D as an editing view (16 Nov 2026, branch claude/spot-open3d): the full screen has the stop's
     trip and stop, so walk mode, Save framing and the reference photo are there, and the photo card opens on the job's
     own photo. The job (T.A. Moulton Barn, 34a139a0) has no shot added: Save framing is tapped only to read its question
@@ -2189,6 +2191,10 @@ def spot_open_3d_edit():
             if V.has(q, 'Save this framing?'):
                 break
         asked = q is not None and V.has(q, 'Save this framing?')
+        if not asked and C.app_hung():
+            print('INFO spot-3d: no framing question and the app is not answering (emulator graphics)', flush=True)
+            if not final:
+                SPOT_HUNG[0] = True; return False
         V.check('spot-3d-save-asks', asked and V.has(q, 'added to this stop as a shot first') and V.has(q, 'practice'),
                 'question says the shot is added first, real trip and practice copy' if asked else 'no "Save this framing?" question')
         if asked:
@@ -2209,9 +2215,13 @@ def spot_open_3d_edit():
     # Reference photo: the button, the card on the job's photo (1 of n), see-through, close
     f = C.capture(1)
     b = btn(f, 'Reference photo')
-    V.check('spot-3d-refphoto-btn', b is not None, 'photo button in the full screen')
+    if b is None and C.app_hung():
+        print('INFO spot-3d: no photo button and the app is not answering (emulator graphics)', flush=True)
+        if not final:
+            SPOT_HUNG[0] = True; return False
+    V.check('spot-3d-refphoto-btn', b is not None, 'photo button in the full screen' + ('' if b is not None or not final else ' (second try)'))
     if b is None:
-        print('INFO spot-3d buttons: ' + ' | '.join(c['label'][:30] for c in f.clickables)[:600], flush=True); return
+        print('INFO spot-3d buttons: ' + ' | '.join(c['label'][:30] for c in f.clickables)[:600], flush=True); return True
     C.tap(b['xy'])
     d = C.capture(1.5)
     for _ in range(5):
@@ -2224,6 +2234,7 @@ def spot_open_3d_edit():
     V.tap_text(C.capture(1), 'Close see-through'); time.sleep(1.2)
     e = C.capture(1)
     V.check('spot-3d-refphoto-closed', btn(e, 'Close see-through', exact=False) is None and V.has(e, 'Looking ') and C.app_alive(), 'see-through closed, view still up')
+    return True
 
 
 def find_spot_sheet(w):
@@ -2249,7 +2260,26 @@ def find_spot_sheet(w):
     V.check('spot-sheet-skip', any(c['label'].startswith('Skip, search the whole area') for c in C.capture(1).clickables), 'Skip button')
 
 
+SPOT_HUNG = [False]
+
+
 def find_spot():
+    """find_spot_once, and once more from a fresh app when the 3D edit view hung the app (Android's "isn't responding":
+    the web view's GL draw on the emulator's software graphics, runs 4 and 7 of 1 Dec 2026, on old and new app code).
+    The checks the hang stopped are only reported after the second try."""
+    SPOT_HUNG[0] = False
+    find_spot_once(final=False)
+    if SPOT_HUNG[0]:
+        print('INFO spot: the app stopped answering in the 3D view (emulator graphics): fresh app and the whole path again', flush=True)
+        try:
+            C.launch()
+        except Exception as e:
+            print(f'INFO spot relaunch failed: {e!r}', flush=True)
+        SPOT_HUNG[0] = False
+        find_spot_once(final=True)
+
+
+def find_spot_once(final=True):
     """Find my spot (16 Nov 2026): the Find spot pill in the photo viewer, its progress card, and the Your spot screen
     for a job already done on Teton Live's T.A. Moulton Barn (job 34a139a0, photo 9ae511b2). Read only: a new request is
     answered by e2e/fetchGuard.ts with a made-up open job; Add as a shot is never pressed."""
@@ -2373,7 +2403,8 @@ def find_spot():
         V.check('spot-open-3d', has_close, 'full-screen 3D with its Close button')
         V.show('spot-open-3d', f)
         if has_close:
-            spot_open_3d_edit()
+            if not spot_open_3d_edit(final) and not final:
+                return   # the app hung: find_spot starts again from a fresh app
             f = C.capture(1)
         cut_off('spot-open-3d', f)
         V.tap_text(f, 'Close the 3D view', exact=True); time.sleep(2)
@@ -3455,15 +3486,21 @@ def tour_tap_label(pred, tag, tries=10, settle=1.2):
     """Bring a clickable whose label satisfies pred to the middle of the screen and tap it."""
     h = R.screen_h()
     s = C.capture(1)
+    up = False   # not found going down and the list stopped moving: look above instead (emulator run 7, 1 Dec 2026: Mon was
+                 # left scrolled to its end, so Oxbow Bend, above, was never reached)
     for _ in range(tries):
         b = next((c for c in s.clickables if pred(c['label'])), None)
         if b is not None and 0.25 * h <= b['xy'][1] <= 0.78 * h:
             C.tap(b['xy']); return True
-        if b is not None and b['xy'][1] < 0.25 * h:
-            C.adb('shell', 'input', 'swipe', '540', str(int(0.45 * h)), '540', str(int(0.65 * h)), '500')
+        before = list(s.all_texts)
+        if (b is not None and b['xy'][1] < 0.25 * h) or (b is None and up):
+            y0 = max(int(0.45 * h), R.list_start()) if up else int(0.45 * h)   # (below a tall day header)
+            C.adb('shell', 'input', 'swipe', '540', str(y0), '540', str(y0 + int(0.2 * h)), '500')
         else:
             C.adb('shell', 'input', 'swipe', '540', str(int(0.65 * h)), '540', str(int(0.45 * h)), '500')
         s = C.capture(settle)
+        if b is None and list(s.all_texts) == before:
+            up = not up
     print(f'INFO tour {tag}: nothing to tap; on screen: ' + ' | '.join(c['label'][:36] for c in s.clickables)[:700], flush=True)
     return False
 
@@ -3959,6 +3996,8 @@ def pf_list_overlaps(srv, date, rows):
         lst = [(x, sp) for x, sp in lst if sp is not None]
         for i, (a, sa) in enumerate(lst):
             for b, sb in lst[i + 1:]:
+                if a['name'].strip().lower() == b['name'].strip().lower():
+                    continue                             # two rows of one place are one stay (run 7, Sat's Snake River)
                 if sb[0] < sa[1] and sa[0] < sb[1]:
                     out.setdefault(a['desc'], set()).add(pf_short(b['name']))
                     out.setdefault(b['desc'], set()).add(pf_short(a['name']))
@@ -4119,7 +4158,11 @@ def pf_tcard(caps):
             if x.endswith('Open that day') or x.startswith('Stop settings:') or x.startswith('GOOD BET'):
                 break
             seg.append(x)
-        if len(seg) > len(best):
+        # the screen whose segment holds the card's number wins, then the longer one (emulator run 7, 1 Dec 2026: the
+        # first screen showed only 'T · TUE 1 DEC | Good bet' at its bottom edge, as long as the next screen's
+        # 'T · TUE 1 DEC | 76%', and the first was kept: "page None%" while the page said 76%)
+        key = lambda sg: (pf_tcard_pct(sg) is not None, len(sg))
+        if key(seg) >= key(best) and seg:
             best = seg
     return best
 
@@ -4241,6 +4284,10 @@ def pf_days():
     # ---- T1 clock order, overlaps (round 5, NEW-1: only within one list: your rows at your times, faded or not, or T's
     # kept / moved / added rows at T's times; never a T row against a row T moves away or leaves out)
     bad, ev, bad_n1, ev_n1 = [], [], [], []
+    # History says nothing to act on (run 7, 1 Dec 2026, rule 6): no "Overlaps" on a finished day or on a row whose time is
+    # over (its card reads Done / its mark); rows ending within 15 min of now are left out both ways (the clock moves).
+    now_t = datetime.datetime.now(ZoneInfo('America/Denver'))
+    now_min = now_t.hour * 60 + now_t.minute
     for date, r in sorted(days.items()):
         mins = [pf_min(x['time']) for x in r['rows']]
         if any(b < a for a, b in zip(mins, mins[1:])):
@@ -4249,6 +4296,15 @@ def pf_days():
         for x in r['rows']:
             says = next((t for t in x['texts'] if t.startswith('Overlaps ')), None)
             named = [n.strip() for n in says[len('Overlaps '):].split(',')] if says else []
+            end = pf_row_end(x)
+            near = date == now_t.strftime('%Y-%m-%d') and end is not None and abs(end - now_min) <= 15
+            hist = r['finished'] or pf_history(x) or (date == now_t.strftime('%Y-%m-%d') and end is not None and end <= now_min)
+            if near:
+                continue
+            if hist:
+                if says:
+                    bad_n1.append(f"{date} {x['desc']} is over but says {says!r}")
+                continue
             exp = want.get(x['desc'], set())
             if exp and not says:
                 bad.append(f"{date} {x['desc']} overlaps {sorted(exp)} on its own list but says nothing")
@@ -4360,6 +4416,7 @@ def pf_days():
         if 'This day is over.' not in b:
             v7.append(f'{date}: no "This day is over."')
         adv = [t for t in b if re.match(r'^\d+%$', t) or 'CHANCE' in t or 'Re-plan' in t or re.search(r'\bWhy\b', t) or 'than your' in t or 'Tell T' in t]
+        adv += [f"{x['desc']}: {t}" for x in r['rows'] for t in x['texts'] if t.startswith('Overlaps ')]   # (run 7: Sat)
         if adv:
             v7.append(f'{date}: {adv[:3]}')
         for x in r['rows']:
@@ -5072,7 +5129,8 @@ def pf_stop_pages():
             # T's own row of the place at another time that day (not the row tapped): the page's T line carries its number
             trow = next((x for x in (days.get(target['date']) or {}).get('rows', []) if x['name'] == target['name'] and not x['flag']
                          and x['time'] != card['time'] and pf_card_pct(x) is not None and not pf_history(x)), None)
-            tgoes = next((t for t in seg if t.startswith('T goes ')), None)
+            # the T line sits above the card's number on screen but can come before 'T · <DAY>' in the screen's node order
+            tgoes = next((t for t in seg if t.startswith('T goes ')), None) or next((t for t in tx if t.startswith('T goes ')), None)
             t_ok = trow is None or (tgoes is not None and tgoes.startswith(f"T goes {trow['time']} · {pf_card_pct(trow)}%"))
             pf_check('S4', pct == pf_card_pct(card) and t_ok and not any('not scored yet' in t for t in tx),
                      f"page {pct}% vs trip card {pf_card_pct(card)}% ({card['desc']}); T's row {trow['desc'] + ' ' + str(pf_card_pct(trow)) + '%' if trow else 'none other'} vs page line {tgoes!r}", pg['caps'][-1])
@@ -5413,7 +5471,10 @@ def pf_deep_pages():
     pf_check('S13', not generic and not mains and bool(subj or views), f'subject lines {subj[:3]}; place-named {views[:3]}; "the subject" {generic[:3]}; "main" {mains[:3]}', cap13)
 
 
-def pf_markers(srv):
+def pf_markers(srv, again=True):
+    """The Moulton barns' 3D view: its stand-spot markers' words (S15 / S21). When the emulator's software graphics hang
+    the app (Android's "isn't responding": the web view's GL draw, seen in runs 4 and 7 of 1 Dec 2026 on old and new app
+    code alike), a fresh app and one more try before it counts (run 7 gave up after the first hang)."""
     mo = pf_find_visit(srv, lambda s: 'Moulton' in s['name'] and s['shoot'], None, ahead=True) or pf_find_visit(srv, lambda s: 'Moulton' in s['name'] and s['shoot'], None)
     if mo is None:
         PF['markers'] = (None, 'the Moulton barns are on no day', None); return
@@ -5434,7 +5495,12 @@ def pf_markers(srv):
             break
     tour_shot('proof-markers', cap, run=PROOF_RUN)
     if not lab:
-        PF['markers'] = (False, 'the 3D view gave no marker words in 120 s' + (' (app not answering: emulator graphics)' if C.app_hung() else ''), cap); return
+        hung = C.app_hung()
+        if hung and again:
+            print('INFO proof markers: app not answering (emulator graphics): fresh app and again', flush=True)
+            pf_fresh_app('3D markers retry')
+            return pf_markers(srv, again=False)
+        PF['markers'] = (False, 'the 3D view gave no marker words in 120 s' + (' (app not answering: emulator graphics, twice)' if hung else ''), cap); return
     said = lab.split(' · other spots: ', 1)[1]
     words = [w.strip() for w in re.sub(r' \(\+\d+ without words\)$', '', said).split(';') if w.strip()]
     codes = [w for w in words if re.match(r'^[A-Z]\d{1,2} · ', w)]

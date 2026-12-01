@@ -147,9 +147,36 @@ def open_day(date_str, tag):
     V.check(f'robot-{tag}-tab', False, 'no tab ' + want); return None
 
 
+def list_start():
+    """Where a swipe starts inside the trip page's scrolling list: just below its fixed header (the day's MAP button /
+    Delete day). Since round 5 the day's stop list under the date wraps to 3-4 lines, which pushed the list below y 1000
+    on long days: the old fixed start (1000) swiped the fixed header, nothing scrolled, and the day was read from where
+    the last one was left (emulator run 7, 1 Dec 2026: Sat never read from the top, so no "This day is over." (T7) and a
+    hidden 7:05 AM row; Mon's Oxbow Bend never found (S8 / S5); the robot's bar after Accept never seen (walk-3)).
+    Other screens (no MAP button): 1000 as before."""
+    try:
+        s = C.capture(0.3)
+        nodes = [n for n in (s.root.iter('node') if s.root is not None else []) if n.get('package') == V.PKG]
+        ys, title = [], False
+        for n in nodes:
+            t, d = (n.get('text') or '').strip(), (n.get('content-desc') or '').strip()
+            if t == 'MAP' or d.startswith('Delete day '):
+                ys.append(C.bounds(n)[3])
+            elif title and t:   # the day's stop list right under its date
+                ys.append(C.bounds(n)[3]); title = False
+            if re.match(r'^(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day \d{1,2} [A-Z][a-z]+$', t):
+                ys.append(C.bounds(n)[3]); title = True
+        if ys:
+            return max(1000, min(max(ys) + 90, 1500))
+    except Exception as e:
+        print(f'INFO list_start: {e!r}', flush=True)
+    return 1000
+
+
 def scroll_top(n=8):
+    y = list_start()
     for _ in range(n):
-        C.adb('shell', 'input', 'swipe', '540', '1000', '540', '1850', '250')
+        C.adb('shell', 'input', 'swipe', '540', str(y), '540', str(min(y + 850, 2250)), '250')
     time.sleep(1)
 
 
@@ -807,6 +834,11 @@ def _robot_walk():
         V.check('walk-3-accept', V.has(a, 'Plan accepted'), ' | '.join(a.all_texts)[:300])
         V.dialog_ok(); time.sleep(6); scroll_top()
         s = find("Already on T's plan", 6)
+        if s is None:   # once more from the top (the page reloads after Accept)
+            time.sleep(4); scroll_top(); s = find("Already on T's plan", 3)
+        if s is None:   # say what the day bar shows instead (run 7, 1 Dec 2026: neither the button nor the bar's heading seen)
+            print('INFO walk-3 day bar after Accept: ' + ' | '.join(t for _, _, t in all_screen(3))[:900], flush=True)
+            scroll_top()
         C.screenshot('walk-3-after')
         tiles = [c['label'] for c in C.capture(1).clickables if re.match(r'^Day \d+,', c['label'])]
         changed = [t for t in tiles if re.search(r'\d+ change|new times', t)]
