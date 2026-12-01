@@ -1,24 +1,22 @@
 import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, Switch } from 'react-native';
 import { colors, spacing, radius } from '../../theme';
-import { Nightly, disableNightly, enableNightly, nightlyState, readyTimeIn, readyTimeLocal, refreshNightly } from '../../services/plannerNotify';
-
-const two = (n: number) => String(n).padStart(2, '0');
+import { Nightly, disableNightly, enableNightly, nightlyState, refreshNightly } from '../../services/plannerNotify';
+import { alertWords } from '../../services/alertTime';
 
 // "Tell me when T's new plans are in" for this trip (one trip at a time).
 export default function NightlyToggle({ tripId, tripTitle, tripTz }: { tripId: string; tripTitle: string; tripTz?: string | null }) {
   const [state, setState] = useState<Nightly | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  useEffect(() => { refreshNightly(tripTitle).finally(() => nightlyState().then(setState)); }, [tripId]);
+  // Only the trip whose alert is on passes its zone (another trip's zone must not move it).
+  useEffect(() => { nightlyState().then(cur => refreshNightly(cur?.tripId === tripId ? tripTitle : undefined, cur?.tripId === tripId ? tripTz : undefined))
+    .finally(() => nightlyState().then(setState)); }, [tripId, tripTz]);
 
   const on = state?.tripId === tripId;
-  const t = readyTimeLocal();
-  const there = readyTimeIn(tripTz);
-  const mine = `${two(t.hour)}:${two(t.minute)}`;
   const toggle = async (v: boolean) => {
     setBusy(true); setError(null);
-    try { setError(v ? await enableNightly(tripId, tripTitle) : (await disableNightly(), null)); }
+    try { setError(v ? await enableNightly(tripId, tripTitle, tripTz) : (await disableNightly(), null)); }
     catch (e: any) { setError(String(e?.message ?? e)); }
     setState(await nightlyState());
     setBusy(false);
@@ -29,7 +27,7 @@ export default function NightlyToggle({ tripId, tripTitle, tripTz }: { tripId: s
         <View style={{ flex: 1 }}>
           <Text style={styles.title}>Daily plan alert</Text>
           <Text style={styles.hint}>
-            Daily at {mine} your time{there && there !== mine ? ` (${there} trip time)` : ''}, when T's plans are in.
+            {alertWords(tripTz)}
             {state && !on ? ' On for another trip: switching on moves it here.' : ''}
           </Text>
         </View>
