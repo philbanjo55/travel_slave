@@ -351,9 +351,9 @@ begin
     select s.stop_id, s.slot_at,
            array_agg(round(250 * greatest(0, least(1,
              -- light_tb (lead + 167772160 GOD / S, + 335544320 every tier; 30 Nov 2026, Phil): light only breaks ties.
-             -- Only while the sun is up (1 Dec 2026): before sunrise / after sunset ('no sun', blue hour 0.3) keeps its
+             -- Only while the sun is up (1 Dec 2026; s.soft >= 0.6 = sun at or above the horizon): before sunrise / after sunset ('no sun', blue hour 0.3) keeps its
              -- low value. The first version lifted it to 0.93 too, so a stop in the half-dark counted as a full shot.
-             (case when (v_ltb = 2 or (v_ltb = 1 and s.tier in ('GOD', 'S'))) and s.light <> 'no sun'
+             (case when (v_ltb = 2 or (v_ltb = 1 and s.tier in ('GOD', 'S'))) and s.light <> 'no sun' and s.soft >= 0.6
                    then 0.9 + 0.1 * (u.x * s.dir + (1 - u.x) * s.soft)
                    else (case when s.light = 'no sun' then s.dir else u.x * s.dir + (1 - u.x) * s.soft end) end)
              * (case when s.fog_wanted then 0.6 + 0.4 * u.h when v_np and not s.needs_peaks then 1 else 1 - 0.9 * u.h end)
