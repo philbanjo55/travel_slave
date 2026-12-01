@@ -26,6 +26,31 @@ export const GOOD_AT = 0.7, EVEN_AT = 0.4, LONG_AT = 0.1;
 export const verdictOf = (p: number | null | undefined): Verdict =>
   p == null ? 'skip' : p >= GOOD_AT ? 'good' : p >= EVEN_AT ? 'even' : p >= LONG_AT ? 'long' : 'skip';
 
+// ---- What T's sources say about the peaks, in words beside the CHANCE number (round 5, 1 Dec 2026) -------------------
+// The count (how many of T's sources give the peaks better-than-even odds) and the chance (their average) can point
+// different ways: run 5 showed "All 6 say peaks hidden" over "40% CHANCE · Toss-up" and "peaks out in 2 of 6 forecasts"
+// beside 47-49%. When the count's direction disagrees with the chance's band (most / all "hidden" while the chance is
+// 40%+, or most / all "out" while it is under 40%) the words say "sources split on the peaks" instead of a count.
+// n = sources saying out, of = sources, pct = the chance shown beside it (0-100).
+export const SPLIT_WORDS = 'sources split on the peaks';
+export function countDisagrees(n: number, of: number, pct: number | null | undefined): boolean {
+  if (pct == null || !Number.isFinite(pct) || !(of > 0)) return false;
+  const hid = of - n;
+  return (hid > n && pct >= EVEN_AT * 100) || (n > hid && pct < EVEN_AT * 100);
+}
+// "5 of 6 say peaks hidden" / "all 6 say peaks out" / "sources split on the peaks".
+export function peaksWords(n: number, of: number, pct?: number | null): string {
+  const hid = of - n;
+  if (n === hid || countDisagrees(n, of, pct)) return SPLIT_WORDS;
+  if (n === of) return `all ${of} say peaks out`;
+  if (hid === of) return `all ${of} say peaks hidden`;
+  return n > hid ? `${n} of ${of} say peaks out` : `${hid} of ${of} say peaks hidden`;
+}
+// "peaks out in 2 of 6 forecasts" (the best-window line, the chart's tooltip), or the split words.
+export function peaksOutIn(n: number, of: number, pct?: number | null, unit = ' forecasts'): string {
+  return countDisagrees(n, of, pct) ? SPLIT_WORDS : `peaks out in ${n} of ${of}${unit}`;
+}
+
 export const BIG = new Set(['GOD', 'S']);
 export const isBig = (tier: string | null | undefined) => BIG.has(tier ?? '');
 

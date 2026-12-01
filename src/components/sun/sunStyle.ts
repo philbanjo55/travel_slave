@@ -46,10 +46,16 @@ export function shotTitle(p: { code?: string | null; shot_name?: string | null; 
 
 // What the shot looks at, in words (walk-through S13, 1 Dec 2026): the sun lines read "main: in shadow" and
 // "Last sun on main" because several subjects were saved under the shot's own name ("main", "barn to teton", "upper").
-// A subject named like its shot, or "main", is "the subject"; "Grand Teton (summit)" is "the Grand"; "(summit)" goes.
-export function subjectName(p: { subject_name?: string | null; shot_name?: string | null }): string {
+// "Grand Teton (summit)" is "the Grand"; "(summit)" goes. A subject named like its shot, or "main", is named after the
+// stop's place (round 5, 1 Dec 2026: "The subject: in the sun" at Snake River, Teton Point, Shane Cabins, Willow Flats):
+// "the Snake River Overlook view"; "the subject" only when no place name is known.
+export function placeView(place: string | null | undefined): string | null {
+  const n = String(place ?? '').split(/\s+[—–-]\s+|\s+\+\s+|,\s+/)[0].replace(/\s*\(.*\)\s*$/, '').trim();
+  return n ? `the ${n} view` : null;
+}
+export function subjectName(p: { subject_name?: string | null; shot_name?: string | null }, place?: string | null): string {
   const s = String(p.subject_name ?? '').replace(/\s*\((summit|peak|top)\)\s*$/i, '').trim();
-  if (!s || /^main$/i.test(s) || (p.shot_name && s.toLowerCase() === String(p.shot_name).trim().toLowerCase())) return 'the subject';
+  if (!s || /^main$/i.test(s) || (p.shot_name && s.toLowerCase() === String(p.shot_name).trim().toLowerCase())) return placeView(place) ?? 'the subject';
   if (/^grand teton$/i.test(s)) return 'the Grand';
   return s;
 }

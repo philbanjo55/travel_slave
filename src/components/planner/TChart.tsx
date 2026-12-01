@@ -3,6 +3,7 @@ import { View, Text, StyleSheet, LayoutChangeEvent, PanResponder } from 'react-n
 import { colors } from '../../theme';
 import { minutesLabel, tzMinutes } from '../../services/planner';
 import { TSlot, bestWindow } from '../../services/tCurve';
+import { peaksOutIn } from '../../services/plannerWords';
 
 // Charts for the planner look round 2 (Phil, 28 Nov 2026; mockup https://claude.ai/artifact/5o13SQdCPoAyhJzDwwez9P), drawn
 // with plain Views (no SVG package in the app): an area (thin columns) under a line (short rotated bars), the GOOD line
@@ -159,7 +160,7 @@ export function TDayChart({ slots, typical, tz, youMin, youLabel, tMin, goodAt =
               <View pointerEvents="none" style={[s.cross, { left: x(touch!) - 0.5, top: T - 8, height: y(0) - T + 8 }]} />
               <View pointerEvents="none" style={[s.tip, x(touch!) > w / 2 ? { right: w - x(touch!) + 6 } : { left: x(touch!) + 6 }, { top: Math.max(0, y(tip.pct) - 30) }]}>
                 <Text style={s.tipText}>
-                  {minutesLabel(mins[touch!])} · <Text style={s.tipNum}>{tip.pct}%</Text>{goodAt === 70 && !dim ? ' chance' : ''}{tip.of ? ` · peaks out in ${tip.good} of ${tip.of}` : dim ? ' · typical' : ''}
+                  {minutesLabel(mins[touch!])} · <Text style={s.tipNum}>{tip.pct}%</Text>{goodAt === 70 && !dim ? ' chance' : ''}{tip.of ? ` · ${peaksOutIn(tip.good ?? 0, tip.of, goodAt === 70 && !dim ? tip.pct : null, '')}` : dim ? ' · typical' : ''}
                 </Text>
               </View>
             </>

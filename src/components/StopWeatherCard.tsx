@@ -331,7 +331,7 @@ export default function StopWeatherCard({ stopId, shotType, dayDate, weather, fo
         {/* The middle of the models for this hour (walk-through S2), each labelled for what it is; the one-model numbers
             stay in Compare models. */}
         <Metric icon="cloud-outline" label="CLOUD" value={pct(mid?.cloud ?? row.cloud_cover_pct)}
-          sub={mid ? `low cloud ${pct(mid.low)}${mid.centres ? ` · middle of ${mid.centres} models` : ''}`
+          sub={mid ? `low cloud ${pct(mid.low)}`
             : `L ${n(row.cloud_cover_low_pct)} · M ${n(row.cloud_cover_mid_pct)} · H ${n(row.cloud_cover_high_pct)}`} />
         <Metric icon="rainy-outline" label="RAIN CHANCE" value={pct(mid?.rainChance ?? row.precip_probability_pct)}
           sub={(mid ? rainAmountText(mid.rainMm, timeLabel) : null) ?? (precipParts.length ? precipParts.join(' · ') : 'none expected')} />
@@ -355,6 +355,9 @@ export default function StopWeatherCard({ stopId, shotType, dayDate, weather, fo
           in this file. */}
       {showCompare && cmp.hasMulti ? (
         <View style={styles.compareWrap}>
+          {/* How many models the card's numbers are the middle of: here only, so the card's face carries one count, T's
+              sources (S14, round 5). */}
+          {mid?.centres ? <Text style={styles.voteNote}>The card's numbers are the middle of {mid.centres} models.</Text> : null}
           {/* The centre vote now reads on the face of the card, so it is not
               repeated here. What is left is the one thing this dropdown knows
               and the face does not: a single source sitting far off the others

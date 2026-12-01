@@ -4,6 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors, radius } from '../../theme';
 import { markShot, ShotStatus } from '../../services/planner';
 import { forgetTiers } from './DayPlannerHints';
+import { shortStop } from '../../services/dayOrder';
 import { replanFromNow } from '../../services/replanFromNow';
 
 // Hold a stop card on the day to say how the shot went (Phil, 29 Nov 2026: "Need to make it easier/quicker for me to say
@@ -21,7 +22,7 @@ const CHOICES: { s: ShotStatus; icon: string; text: string; long: string }[] = [
   { s: 'got', icon: '🔁', text: 'Go back', long: 'Got it, go back for better' },
   { s: null, icon: '✕', text: 'Missed', long: 'Missed it' },
 ];
-const BUBBLE_W = 268, BUBBLE_H = 104;
+const BUBBLE_W = 268, BUBBLE_H = 122;   // room for a name on two lines (T18)
 const said = (s: ShotStatus) => (s === 'nailed' ? 'Nailed it.' : s === 'got' ? 'Go back for better.' : 'Missed it.');
 const meant = (s: ShotStatus) => (s === 'nailed' ? 'T takes it off the rest of the trip.'
   : s === 'got' ? 'T only goes back on a clearly better day.' : 'T still wants it.');
@@ -69,13 +70,14 @@ export function MarkShotLayer({ tripId, tripTitle, target, onClose }: {
           // (Missed was lit before: no mark and Missed it are both stored as none).
           if (target.notYet) return (
             <View style={[st.bubble, st.bubbleNote, { left, top }]} accessibilityLabel={`${target.name} has not happened yet`}>
-              <Text style={st.name} numberOfLines={1}>{target.name}</Text>
+              <Text style={st.name} numberOfLines={2}>{shortStop(target.name)}</Text>
               <Text style={st.note}>Not happened yet: {target.notYet}. Hold it again after.</Text>
             </View>
           );
           return (
             <View style={[st.bubble, { left, top }]} accessibilityLabel={`How did ${target.name} go?`}>
-              <Text style={st.name} numberOfLines={1}>How did {target.name} go?</Text>
+              {/* the place's short name, on up to two lines (T18, round 5: "How did T.A. Moulton Barn, John Moulton …") */}
+              <Text style={st.name} numberOfLines={2}>How did {shortStop(target.name)} go?</Text>
               <View style={st.opts}>
                 {CHOICES.map(c => {
                   const on = target.status != null && target.status === c.s;

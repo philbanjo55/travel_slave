@@ -53,7 +53,13 @@ export function tierWords(m: WeekMissing[], max = 99): string {
 // after it goes back (or whose window is over); lower = A / B / C left out for bigger shots; unknown = the older
 // server gave no reason: plain "Not in T's week". Big places with no gear reason stay a warning of their own.
 export type AuditLines = { big: WeekMissing[]; gear: WeekMissing[]; gearBack: string | null; lower: WeekMissing[]; unknown: WeekMissing[] };
-export function auditLines(m: WeekMissing[], date: string): AuditLines {
+// onDay (NEW-4, round 5): the names of the places on the shown day (your rows and T's). A place that is on the day is
+// not "left out" of it, whatever the week's audit says (Tue read "matches T" and "Left out for bigger shots: Taggart &
+// Bradley Lakes" while Taggart, under way, was the day's first stop: the audit counts the week from now on).
+const placeOf = (n: string | null | undefined) => String(n ?? '').replace(/^[^\p{L}\p{N}]+/u, '').trim().toLowerCase();
+export function auditLines(all: WeekMissing[], date: string, onDay?: (string | null | undefined)[] | null): AuditLines {
+  const here = new Set((onDay ?? []).map(placeOf).filter(Boolean));
+  const m = here.size ? all.filter(x => !here.has(placeOf(x.place))) : all;
   const gearDay = (x: WeekMissing) => x.why === 'gear' || (!!x.gear_to && date > x.gear_to.slice(0, 10));
   const gear = m.filter(gearDay);
   const rest = m.filter(x => !gearDay(x));

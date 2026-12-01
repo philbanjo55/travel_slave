@@ -4,7 +4,7 @@
 // npx esbuild tools/day_number/move_reasons_test.ts --bundle --platform=node --outfile=/tmp/mr.js \
 //   --alias:react-native=./tools/day_number/stubs/react-native.js \
 //   --alias:@react-native-async-storage/async-storage=./tools/day_number/stubs/async-storage.js && node /tmp/mr.js
-import { moveReasons } from '../../src/services/plannerDay';
+import { lowerWhyLine, moveReasons } from '../../src/services/plannerDay';
 import { countText, reasonText } from '../../src/services/plannerWords';
 let fail = 0;
 const eq = (name: string, got: any, want: any) => { const ok = got === want; if (!ok) fail++; console.log(ok ? 'PASS' : 'FAIL', name, '\n    ', got, ok ? '' : `\n     want ${want}`); };
@@ -54,5 +54,15 @@ eq('no member counts anywhere', /\d+ of \d+ forecasts|in 10 forecasts/.test(all)
 eq('countText', countText({ p_good: 0.474, n_good: 24, n_fc: 51 }, fc), '47% chance');
 eq('countText typical', countText({ p_good: 0.4 }, light), '4 in 10 typical days');
 eq('reasonText', reasonText({ p_good: 0.47 }, fc), '47% chance the peaks are out');
+// NEW-6 (round 5): T's day below your own list says why in one line.
+const big = { kind: 'skipped', stop_id: 'cun', name: 'Cunningham Cabin', was: '8:40 AM', now: null, wasP: 0.2 } as any;
+const week2 = { ...week, days: [...week.days, { date: '2027-01-08', dayNumber: 8, run: fc, best: { visits: [vis('cun8', 'Cunningham Cabin', 0.47)] }, mine: { visits: [] } }] } as any;
+week2.byDate = new Map(week2.days.map((d: any) => [d.date, d]));
+eq('a stop taken to a better day', lowerWhyLine([big], { ...planner, week: week2 }, D1), "T moves Cunningham Cabin to Fri, where it's 47% vs 20% here");
+eq('a stop moved to a worse time of the day (run 5, Thu)', lowerWhyLine([
+  { kind: 'skipped', stop_id: 'snake', name: 'Snake River Overlook', was: '9:30 AM', now: null, wasP: 0.49 },
+  { kind: 'moved', stop_id: 'tp', name: 'Teton Point Turnout', was: '8:55 AM', now: '12:00 PM', p_good: 0.40, wasP: 0.49 },
+] as any, planner, D1), 'T moves Teton Point Turnout to 12:00 PM to fit its route: 40% vs 49% at your time');
+eq('else the general reason', lowerWhyLine([], planner, D1), 'T saves big subjects for better days');
 console.log(fail ? `${fail} FAILED` : 'ALL PASS');
 process.exit(fail ? 1 : 0);

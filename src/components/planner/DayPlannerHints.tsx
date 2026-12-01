@@ -8,7 +8,7 @@ import {
   DayChange, DaySky, GridCell, labelMinutes, tzMinutes, Plan, PlanRun, PlanVisit, TripSetting, fetchDayRuns, fetchDaySky, fetchPlans, fetchSubjectGrid, fetchTripSettings,
   latestByDay, LIGHT_WORDS, mineReason, clock12, joinRepeats, dateAt,
 } from '../../services/planner';
-import { VERDICT_COLOR, VERDICT_TEXT, countText, isBig, oneChance, placesOf, planKindText, shotsText, verdictOf } from '../../services/plannerWords';
+import { VERDICT_COLOR, VERDICT_TEXT, countText, isBig, oneChance, placesOf, planKindPlain, shotsText, verdictOf } from '../../services/plannerWords';
 import { TDay, TWeek, tripWeek } from '../../services/plannerWeek';
 import { bestDayAhead } from '../../services/bestDay';
 import { DayScore, tripToday } from '../../services/plannerDay';
@@ -290,7 +290,7 @@ export function DayScoreCard({ tripId, date, planner, score, onShowChanges, past
   const run = planner.run;
   const tz: string | undefined = run.params?.tz;
   const at = new Date(run.created_at);
-  const planned = `${planner.offline ? 'offline · ' : ''}${planKindText(run)} · ${isToday(at) ? '' : format(at, 'EEE ')}${clock12(run.created_at, tz)}`;
+  const planned = `${planner.offline ? 'offline · ' : ''}${planKindPlain(run)} · ${isToday(at) ? '' : format(at, 'EEE ')}${clock12(run.created_at, tz)}`;
   const real = score.changes.filter(c => c.kind !== 'skipped');
   const tierOf = (id: string) => planner.tiers.get(id) ?? null;
   const grey = score.bigOnDay && score.best < 0.1 && score.others < 0.1;

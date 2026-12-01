@@ -35,7 +35,15 @@ export function placements(week: TWeek | null, stopId: string): Placement[] {
     const v = d.best?.visits.find(x => x.p_good != null && samePlace(week, x.stop_id, stopId));
     if (v) out.push({ date: d.date, dayNumber: d.dayNumber, visit: v, run: d.run });
   }
-  return out.sort((a, b) => (b.visit.p_good ?? 0) - (a.visit.p_good ?? 0));
+  return out.sort((a, b) => (b.visit.p_good ?? 0) - (a.visit.p_good ?? 0) || a.date.localeCompare(b.date));
+}
+// Where T does a place that a day leaves out (round 5, 1 Dec 2026: on Thu the faded card said "T moved it to Tue" and
+// Details "→ Wed instead", one reading the earliest of T's other days and the other the best): ONE answer for both,
+// T's visit of the place on another day still ahead with the highest chance (ties: the earlier day). A visit of today
+// that has already begun does not count (it is no longer somewhere to take the stop to).
+export function movedTo(week: TWeek | null, stopId: string, date: string, today: string, nowMs: number = Date.now()): Placement | null {
+  return placements(week, stopId).filter(p => p.date !== date && p.date >= today
+    && !(p.date === today && p.visit.start && Date.parse(p.visit.start) < nowMs))[0] ?? null;
 }
 // T's chance for a stop at Phil's own time on a day ("your day").
 export function mineVisit(week: TWeek | null, stopId: string, date: string): PlanVisit | null {

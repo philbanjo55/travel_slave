@@ -7,11 +7,11 @@ import { colors, spacing, radius, typography } from '../../theme';
 import {
   Plan, PlanRun, PlanVisit, applyPreview, fetchDayRuns, fetchMultiRuns, fetchPlans, hhmm, ago, latestByDay,
   planDay, planDays, planTitle, runTripDates, LIGHT_WORDS, usesT, latestT, waitForT, fetchTDays,
-  canApply, applyPlan, clock12, joinRepeats,
+  canApply, applyPlan, clock12, dateAt, joinRepeats,
 } from '../../services/planner';
 import { onPlanLanded, startReplanNow, failReplanNow, useReplanNow } from '../../services/replanNowStore';
-import { VERDICT_COLOR, VERDICT_TEXT, countText, forecastCount, isLightOnly, lateReplan, planKindText, verdictOf } from '../../services/plannerWords';
-import { dayLabel, dayScores, outOf10 } from '../../services/oldPlanner';
+import { VERDICT_COLOR, VERDICT_TEXT, countText, forecastCount, isLightOnly, lateReplan, planKindPlain, verdictOf } from '../../services/plannerWords';
+import { dayLabel, dayScores, moveWhyPlain, outOf10 } from '../../services/oldPlanner';
 import { useTripDayState } from '../../services/tripDayState';
 import { forgetWeek } from '../../services/plannerWeek';
 import { startReplan, ack, usePlanningStatus } from '../../services/planningStatus';
@@ -164,7 +164,7 @@ export function DayPlanView({ tripId, tripDate }: { tripId: string; tripDate: st
             <Text style={styles.warn}>This morning's re-plan came at {clock12(run.created_at, run.params?.tz)}, after the first stop ({clock12(l, run.params?.tz)}).</Text>
           ) : null; })()}
           <Text style={styles.hint}>
-            {t && run ? `${planKindText(run)}, made ${clock12(run.created_at, run.params?.tz)} (${ago(run.created_at)})` : `${MODE_TEXT[kind]}${run ? ` · planned ${ago(run.created_at)}` : ''}`}
+            {t && run ? `${planKindPlain(run)}, made ${clock12(run.created_at, run.params?.tz)} (${ago(run.created_at)})` : `${MODE_TEXT[kind]}${run ? ` · planned ${ago(run.created_at)}` : ''}`}
             {runDay?.start_hotel && runDay?.end_hotel && runDay.start_hotel !== runDay.end_hotel
               ? `\nMove day: ${runDay.start_hotel} → ${runDay.end_hotel}` : ''}
           </Text>
@@ -309,7 +309,7 @@ export function PlanBody({ tripId, run, plans, byDay, initialRank, onRank }: {
             {plan.long_leg_minutes ? ` (${plan.long_leg_minutes} min over an hour)` : ''}
           </Text>
           {!anyOver && mine && bestPlan && plan.rank !== 0 && outOf10(ten(mine)) !== outOf10(ten(plan)) ? (
-            <Text style={styles.hint}>Your order {outOf10(ten(mine))} → {planTitle(plan).toLowerCase()} {outOf10(ten(plan))}</Text>
+            <Text style={styles.hint}>Your own list {outOf10(ten(mine))} → {planTitle(plan).toLowerCase()} {outOf10(ten(plan))}</Text>
           ) : null}
           {(plan.rank === 0 ? plan.visits : joinRepeats(plan.visits)).map((v, i) => {
             const d = v.trip_date ?? v.date;
@@ -389,7 +389,7 @@ export function ApplySheet({ apply, onClose, tripId, run, plan, mine, onAccepted
             <View style={{ gap: 4 }}>
               <Text style={styles.sheetPct}>{outOf10(planS)}</Text>
               <Text style={styles.hint}>
-                The day out of 10{mineS != null ? `: your order ${outOf10(mineS)} → ${planTitle(plan)} ${outOf10(planS)}` : ''}
+                The day out of 10{mineS != null ? `: your own list ${outOf10(mineS)} → ${planTitle(plan)} ${outOf10(planS)}` : ''}
               </Text>
             </View>
           ) : null}
@@ -495,7 +495,8 @@ export function VisitRow({ v, tz, mine, onPress, index, run, dayFirst, over }: {
             </Text>
           </View>
         ) : null}
-        {(v as any).move_why ? <Text style={styles.visitSub}>{(v as any).move_why}</Text> : null}
+        {/* T's own reason in plain words: no finished day named, no forecast count beside the chance (X4) */}
+        {(() => { const w = moveWhyPlain((v as any).move_why, dateAt(tz)); return w ? <Text style={styles.visitSub}>{w}</Text> : null; })()}
         {!mine && dayFirst && v.start ? (
           // The day's first stop: no "wait" (a note like "sleep in till 9" made the planner arrive early and wait 169 min,
           // 12 Nov 2026); say when to leave instead: the start less the drive.

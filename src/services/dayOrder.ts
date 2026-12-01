@@ -1,3 +1,8 @@
+// A stop's name, short: "Shane Cabins + Gros Ventre River" -> "Shane Cabins", "Teton Park Road (Signal Mountain end)" ->
+// "Teton Park Road", "T.A. Moulton Barn, John Moulton Barn + Pink House" -> "T.A. Moulton Barn".
+export const shortStop = (n: string | null | undefined) =>
+  String(n ?? '').split(/\s+[—–-]\s+|\s+\+\s+|,\s+|–/)[0].replace(/\s*\(.*\)\s*$/, '').trim();
+
 // A trip day's rows as they happen (pure: no React, no network). Used by the trip page (tripClock re-exports them);
 // the stop page can use clockOrder to name the stop before / after by the clock (S8).
 
@@ -29,6 +34,30 @@ export function overlapsOf(rows: { id?: string; name?: string | null; time_label
       out.set(j, [...(out.get(j) ?? []), rows[i].name ?? '']);
     }
   }
+  return out;
+}
+
+// Overlaps on the merged timeline (round 5, 1 Dec 2026): the trip page shows Phil's list with T's changes drawn in, so
+// two lists share one screen. An overlap is only marked between two rows of the SAME list: Phil's own rows with each
+// other (faded or not, at his own times: T1), or T's kept / moved / added rows with each other (at T's times). Never
+// between a T row and a row T moves away or leaves out (the reviewer saw T's Moulton 7:00-11:05 "Overlaps Oxbow Bend,
+// Cunningham Cabin", both faded). kind: 'same' (on both lists), 'moved' (T's time on the row, Phil's time in mineTime),
+// 'added' (T's list only), 'skipped' (Phil's list only). Without kinds every row is Phil's (plain overlapsOf).
+export type ListRow = { id?: string; name?: string | null; time_label?: string | null; duration_minutes?: number | null };
+export function overlapsByList(rows: ListRow[], kinds: ({ kind: 'same' | 'moved' | 'added' | 'skipped'; mineTime?: string | null } | null | undefined)[] | null,
+                               minutesOf: (label?: string | null) => number | null): Map<number, string[]> {
+  if (!kinds) return overlapsOf(rows, minutesOf);
+  const out = new Map<number, string[]>();
+  const add = (idx: number[], list: ListRow[]) => {
+    overlapsOf(list, minutesOf).forEach((names, i) => {
+      const k = idx[i], had = out.get(k) ?? [];
+      out.set(k, [...had, ...names.filter(n => !had.includes(n))]);
+    });
+  };
+  const mine: number[] = [], t: number[] = [];
+  rows.forEach((_, i) => { const k = kinds[i]?.kind ?? 'same'; if (k !== 'added') mine.push(i); if (k !== 'skipped') t.push(i); });
+  add(mine, mine.map(i => (kinds[i]?.kind === 'moved' ? { ...rows[i], time_label: kinds[i]?.mineTime ?? rows[i].time_label } : rows[i])));
+  add(t, t.map(i => rows[i]));
   return out;
 }
 

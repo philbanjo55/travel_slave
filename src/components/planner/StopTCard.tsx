@@ -8,10 +8,11 @@ import {
   fetchStopSettings, labelMinutes, markShot, minutesLabel, saveStopSettings, tzMinutes,
 } from '../../services/planner';
 import { useTripClock } from '../../services/tripClock';
-import { VERDICT_TEXT, Verdict, isLightOnly, verdictOf } from '../../services/plannerWords';
-import { mineVisit, placements, samePlace } from '../../services/plannerWeek';
-import { bestDayAhead } from '../../services/bestDay';
-import { TCurve, bestInStay, bestWindow, useSkyCurves } from '../../services/tCurve';
+import { VERDICT_TEXT, Verdict, isLightOnly, peaksOutIn, verdictOf } from '../../services/plannerWords';
+import { mineVisit, movedTo, samePlace } from '../../services/plannerWeek';
+import { bestDayAhead, placeOnDay } from '../../services/bestDay';
+import { TCurve, bestWindow, useSkyCurves } from '../../services/tCurve';
+import { judgeStay } from '../../services/stopPagePure';
 import { replanFromNow } from '../../services/replanFromNow';
 import { failReplanNow, useReplanNow } from '../../services/replanNowStore';
 import { useTripStore } from '../../store/tripStore';
@@ -76,7 +77,9 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
   // The one number: the same stopHint the trip page's card reads (same plan, same visit, same time).
   const hint = stopHint(stopId, planner, name, timeLabel);
   const cloudOk = !!planner?.cloudOk?.has(stopId);
-  const stay = youMin != null && endMin != null && endMin - youMin >= 45 ? bestInStay(slots, at, youMin, endMin) : null;
+  // one reading of the stay for this card and the weather card's headline (stopPagePure judgeStay): 45 min or more is
+  // judged over the whole stay
+  const stay = judgeStay(slots, s => at(s.t), s => s.pct, youMin, duration);
   // exactly the card's number: none where the card has none (no other source is filled in here)
   const p: number | null = hint && !hint.done ? hint.p : null;
   const dark = hint?.dark ?? null;
@@ -95,7 +98,8 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
   // When T itself plans this stop: this day at another time than yours, else the day T does it, else that T leaves it out.
   const tMin = bestV?.start ? tzMinutes(bestV.start, tz) : null;
   const tDiffers = tMin != null && (youMin == null || Math.abs(tMin - youMin) >= 10);
-  const other = !bestV && tripDate ? placements(week, stopId).filter(x => x.date !== tripDate && x.date >= today).sort((a, b) => a.date.localeCompare(b.date))[0] ?? null : null;
+  // where T does it instead: the day the trip page's faded card and Details name (plannerWeekPure movedTo)
+  const other = !bestV && tripDate ? movedTo(week, stopId, tripDate, today) : null;
   // T's own visit at T's time: the same stopHint the trip page's T row reads at that time, so "T goes 4:30 PM · 47%" is the
   // card's own number (emulator run 3, 1 Dec 2026: Cunningham Wed, your 8:40 AM 27% here, T's 4:30 PM row 47%, and the
   // page showed T's time with a word but not the number).
@@ -123,10 +127,14 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
     : dark ? { text: dark === 'before sunrise' ? 'Before sunrise' : 'After sunset', color: '#8a8a8a' }
     : vd ? { text: VERDICT_TEXT[vd], color: VCOLOR[vd], solid: vd === 'good' } : null;
   // "At your 6:25 AM – 10:30 AM: best around 8:00 AM, inside your stay" (S9) / "At your 7:15 AM: before sunrise"
-  const youText = youMin == null ? null : over ? null
-    : stay && stay.min > youMin + 10 ? `At your ${timeLabel} – ${minutesLabel(endMin!)}: best around ${minutesLabel(stay.min)}, inside your stay`
-    : dark ? `At your ${timeLabel}: ${dark}`
+  // a stop under way today says so beside the same number its trip card shows (NEW-4, round 5)
+  const underWay = !over && !!tripDate && tripDate === today && youMin != null && clock.min >= youMin && clock.min < (endMin ?? youMin + 1);
+  const range = stay.long ? `${timeLabel} – ${minutesLabel(endMin!)}` : timeLabel;
+  const youText0 = youMin == null ? null : over ? null
+    : dark ? `At your ${range}: ${dark}`
+    : stay.long ? (stay.best ? `At your ${range}: best around ${minutesLabel(stay.best.min)}, inside your stay` : `At your ${range}: judged over the whole stay`)
     : `At your ${timeLabel}${light ? ` · ${light}` : ''}`;
+  const youText = youText0 && underWay ? `Under way · ${youText0}` : youText0;
 
   return (
     <View style={st.card}>
@@ -155,7 +163,7 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
           {!over && winText && curve ? (
             <Text style={st.yours} numberOfLines={2} accessibilityLabel={`Best time ${winText}`}>
               <Text style={st.yoursB}>{winText}</Text>
-              {` · best of the day, peaks out in ${slots![win![0]].good} of ${slots![win![0]].of} forecasts`}
+              {` · best of the day, ${peaksOutIn(slots![win![0]].good, slots![win![0]].of, slots![win![0]].pct)}`}
             </Text>
           ) : null}
           {tLine ? <Text style={st.yours} numberOfLines={2} accessibilityLabel="When T plans this stop">{tLine}</Text> : null}
@@ -167,8 +175,9 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
             {stripDays.map((d: any) => {
               const past = d.date < today;
               const td = week?.byDate.get(d.date);
-              const tv = td?.best?.visits.find(v => samePlace(week, v.stop_id, stopId) && v.p_good != null) ?? null;
-              const v = tv ?? (d.date === tripDate ? mineVisit(week, stopId, d.date) : null);
+              // the day's highest shown chance for the place, T's visit or your own row (services/bestDay placeOnDay, the
+              // same reading that picks the "best" tile)
+              const v = placeOnDay(week, stopId, d.date, today, new Date())[0]?.visit ?? (d.date === tripDate ? mineVisit(week, stopId, d.date) : null);
               const cg = curves.get(d.date);
               const c = cg === false ? undefined : cg;
               const typ = c === null || (td ? isLightOnly(td.run) : false);
