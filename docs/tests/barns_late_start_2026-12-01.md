@@ -35,3 +35,33 @@ TPR + Emily. Side effect: TPR / Emily now get planned in 11-12 weeks (they were 
 
 Next fix (not built): with the switch on, let the search also try leaving out any outing (penalty 10 x (1 + tier
 weight) with tier_first), so a GOD place outranks a lower-tier outing for its last day; rerun pb1_sleep / pb1_plain.
+
+Also done after round 1: `pbx_sleep` (switch off, round-1 code) vs `pb0_sleep` (code before the change):
+`bench_diff_nights` = 84 nights, 0 changed (barns / Jenny / outings counts identical). `pb2_sleep` (round 1 +
+`protect_big_days` 2, 11 weeks): barns 4 of 11, so the 2-day variant did not help either; same cause.
+
+## Written up, not built: Jenny Lake never "fits" after 9 AM, so it is forced every day until shot
+
+The outing-day search and the "room later" check (`fitsLater`) measure each day with `winOn` = 80% of the minutes from
+the day's start to civil dusk, less 45. In late December civil dusk at Jackson is about 5:20 PM, so:
+
+- from civil dawn (~7:15 AM): about 0.8 x 605 - 45 = 440 min, Jenny Lake (390 min) fits;
+- from 9 AM (`leave_after` note): about 0.8 x 500 - 45 = 355 min, Jenny Lake fits on NO day.
+
+The route search itself has no such cap (9:00 + 390 min ends 3:30 PM, before dark), so Jenny can still be planned.
+What breaks is the room check: Jenny is an S once-only outing, so `fitsLater` keeps it on the list of outings that
+must fit later, and it never can. Every candidate day without Jenny fails the check; only "outing Jenny Lake"
+candidates pass. So from the first ski day T plans Jenny every day until it is got, however hopeless the forecast.
+`pb0_sleep`, per week (night: J = Jenny planned, then the truth at the visit): in 6 of 12 weeks Jenny went on 3 nights
+running (2024-12-13: 0.06, 0.03, 0.09; 2024-12-23: 0.06, 0.04, 0.05; 2026-01-02: 0.28, 0.08, 0.02), with 5-7 of
+the 7-8 Monte Carlo candidates dropped by the room check each of those nights. Those are the full days the barns
+needed.
+
+Possible fixes (Phil's call, not built):
+1. In the room check, an outing that fits on no day left is not counted (it cannot be helped by holding room), so the
+   Monte Carlo chooses the day normally; the beam still plans Jenny when it fits on the clock.
+2. Or measure outing days the way the route search does (start to dusk minus drive time), not 80% less 45: this is the
+   proof-step `cap_frac` / `cap_minus` setting, so it would need a per-trip tune and a re-check (CLAUDE.md: 70% cost
+   Jenny weeks).
+3. Or, when a note shortens every day so a once-only outing fits nowhere, say so in the plan (a Tell T answer: "Jenny
+   Lake needs about 6.5 h; after 9 AM no day has room") and let Phil pick the day.
