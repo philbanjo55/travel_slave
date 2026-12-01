@@ -23,7 +23,13 @@ const QUICK: { kind: QuickKind; label: string; needs?: 'time' | 'place' }[] = [
 ];
 const TIMES = ['12:00', '13:00', '14:00', '15:00', '16:00', '16:30', '17:00', '17:30', '18:00', '18:30', '19:00', '20:00'];
 const clock = (t: string) => { const [h, m] = t.split(':').map(Number); return `${((h + 11) % 12) + 1}${m ? ':' + String(m).padStart(2, '0') : ''} ${h < 12 ? 'AM' : 'PM'}`; };
-const HINT = 'dinner at 7 · skip Oxbow today · running an hour late · peaks are out · nailed the barns · why is Oxbow on Thursday?';
+// The examples name stops that are on the day (T20, 1 Dec 2026: Tuesday's sheet said "skip Oxbow today" with no Oxbow
+// on Tuesday). dayStops = the day's photo stops, short names, in clock order.
+export function tellHint(dayStops?: string[] | null): string {
+  const a = dayStops?.[0], b = dayStops?.[dayStops.length - 1];
+  if (!a) return 'dinner at 7 · running an hour late · peaks are out · back by 4';
+  return ['dinner at 7', `skip ${a} today`, 'running an hour late', 'peaks are out', `nailed ${b}`, `why is ${a} first?`].join(' · ');
+}
 
 type Phase =
   | { k: 'write' }
@@ -49,9 +55,9 @@ function Lines({ note }: { note: TNote }) {
   );
 }
 
-export function TellTSheet({ visible, onClose, tripId, date, dayLabel, places, startText, startNote }: {
+export function TellTSheet({ visible, onClose, tripId, date, dayLabel, places, startText, startNote, dayStops }: {
   visible: boolean; onClose: () => void; tripId: string; date: string; dayLabel: string; places: string[];
-  startText?: string; startNote?: TNote | null;
+  startText?: string; startNote?: TNote | null; dayStops?: string[] | null;
 }) {
   const [text, setText] = useState('');
   const [phase, setPhase] = useState<Phase>({ k: 'write' });
@@ -136,7 +142,7 @@ export function TellTSheet({ visible, onClose, tripId, date, dayLabel, places, s
           <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ gap: spacing.md, paddingBottom: spacing.xl }}>
             {phase.k === 'write' ? (
               <>
-                <TextInput ref={box} value={text} onChangeText={setText} multiline placeholder={HINT} placeholderTextColor={colors.textTertiary}
+                <TextInput ref={box} value={text} onChangeText={setText} multiline placeholder={tellHint(dayStops)} placeholderTextColor={colors.textTertiary}
                   style={styles.input} accessibilityLabel="Your note for T" maxLength={1000} />
                 <TouchableOpacity onPress={() => send()} disabled={text.trim().length < 2} style={[styles.primary, text.trim().length < 2 && { opacity: 0.4 }]}
                   activeOpacity={0.8} accessibilityRole="button" accessibilityLabel="Send the note to T">
@@ -239,8 +245,10 @@ export function TellTSheet({ visible, onClose, tripId, date, dayLabel, places, s
 }
 
 // The row on a day card: the button, the notes in force for the day, notes waiting for the OK or for signal.
-export function TellTRow({ tripId, date, dayLabel, places, open, onOpened, above, side }: {
+export function TellTRow({ tripId, date, dayLabel, places, open, onOpened, above, side, dayStops }: {
   tripId: string; date: string; dayLabel: string; places: string[];
+  // The day's own photo stops (short names), for the examples in the box.
+  dayStops?: string[] | null;
   // A note to start from (the plan check's "Tell T" link): the sheet opens with this text.
   open?: string | null; onOpened?: () => void;
   // The card's main action (shown above the buttons) and a second button beside Tell T.
@@ -293,7 +301,7 @@ export function TellTRow({ tripId, date, dayLabel, places, open, onOpened, above
         {side}
       </View>
       <TellTSheet visible={!!sheet} onClose={() => { setSheet(null); refreshNotes(tripId); }} tripId={tripId} date={date} dayLabel={dayLabel}
-        places={places} startText={sheet?.text} startNote={sheet?.note ?? null} />
+        places={places} startText={sheet?.text} startNote={sheet?.note ?? null} dayStops={dayStops} />
     </View>
   );
 }

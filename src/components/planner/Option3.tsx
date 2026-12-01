@@ -19,6 +19,7 @@ import { PlanCheckRow, headline, usePlanReview } from './PlanCheck';
 import { isBig, missingWords, tierWords, useWeekAudit } from '../../services/weekAudit';
 import { moveReasons } from '../../services/plannerDay';
 import { TellTRow } from './TellT';
+import { shortStop } from './DayTimeline';
 import NightlyToggle from './NightlyToggle';
 import { useNow } from './CameraView';
 import { supabase } from '../../services/supabase';
@@ -228,6 +229,15 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
   const [missOpen, setMissOpen] = useState(false);
   const tz: string | undefined = planner?.run?.params?.tz;
   const dayWords = format(parseISO(date), 'EEE d MMM');
+  const dayStops = useMemo(() => {
+    const out: string[] = [];
+    for (const st of (days ?? []).find((d: any) => d.date === date)?.stops ?? []) {
+      if (!st.shot_type || st.shot_type === 'logistics') continue;
+      const n = shortStop(st.name);
+      if (n && !out.includes(n)) out.push(n);
+    }
+    return out;
+  }, [days, date]);
   const dayFc = useDayForecast(past ? null : tripId, date, planner?.run?.created_at ?? null);
   const clockNow = useNow(30_000);
   // A day that is over is history (App walk-through T7, 1 Dec 2026: finished days still said "Not planned yet: tap
@@ -360,7 +370,7 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
       ) : null}
       {flagged && checkOpen ? <PlanCheckRow tripId={tripId} date={date} tz={tz} onTellT={setTell} /> : null}
       {past ? <Text style={styles.barSub}>This day is over: nothing to change.</Text> : (
-        <TellTRow tripId={tripId} date={date} dayLabel={dayWords} places={places} open={tell} onOpened={() => setTell(null)}
+        <TellTRow tripId={tripId} date={date} dayLabel={dayWords} places={places} open={tell} onOpened={() => setTell(null)} dayStops={dayStops}
           side={weekSame ? (
             <View style={[styles.useBtn, styles.useSame]} accessibilityRole="button" accessibilityState={{ disabled: true }}
               accessibilityLabel="Already on T's plan: every day ahead matches it">
