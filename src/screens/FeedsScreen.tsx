@@ -117,8 +117,9 @@ function CameraCard({ c, tz, paused, view }: { c: FeedCamera; tz: string | null;
     <View style={styles.card} onLayout={e => setBox({ y: e.nativeEvent.layout.y, h: e.nativeEvent.layout.height })}>
       <View style={styles.cardHead}>
         <View style={{ flex: 1 }}>
-          <Text style={styles.camName} numberOfLines={1}>{c.name}</Text>
-          <Text style={styles.small} numberOfLines={1}>{c.distance_km != null ? `${c.distance_km} km from your nearest stop` : ''}{c.distance_km != null && c.source ? ' · ' : ''}{c.source ?? ''}</Text>
+          {/* names and the source line wrap (round 8, NEWER-8: "Teton Range from Dornan's, Moo…", "Dornan's l…") */}
+          <Text style={styles.camName} numberOfLines={2}>{c.name}</Text>
+          <Text style={styles.small} numberOfLines={2}>{c.distance_km != null ? `${c.distance_km} km from your nearest stop` : ''}{c.distance_km != null && c.source ? ' · ' : ''}{c.source ?? ''}</Text>
         </View>
         <View style={[styles.pill, { borderColor: st.color }]}>
           <View style={[styles.dot, { backgroundColor: st.color }]} />

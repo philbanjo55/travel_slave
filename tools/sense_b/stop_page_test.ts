@@ -32,13 +32,35 @@ eq('sky by hour', [...skyHours([{ t: '07:15', out: 20 }, { t: '07:30', out: 40 }
 // S13: the subject in words
 eq('grand', subjectName({ subject_name: 'Grand Teton (summit)', shot_name: 'barn wide press' }), 'the Grand');
 eq('moran', subjectName({ subject_name: 'Mount Moran (summit)', shot_name: 'cabin' }), 'Mount Moran');
-eq('main', subjectName({ subject_name: 'main', shot_name: 'main' }), 'the subject');
-eq('named like its shot', subjectName({ subject_name: 'barn to teton', shot_name: 'barn to teton' }), 'the subject');
+eq('main', subjectName({ subject_name: 'main', shot_name: 'main' }, null, []), 'the subject');
+eq('named like its shot', subjectName({ subject_name: 'barn to teton', shot_name: 'barn to teton' }, null, []), 'the subject');
 eq('own subject kept', subjectName({ subject_name: 'Blacktail Butte', shot_name: 'barn from the north-east' }), 'Blacktail Butte');
 eq('cap', capFirst('the Grand'), 'The Grand');
 // S13 (run 8): the light chip's line names the subject too
 eq('backlit named', lightDetail('backlit', subjectName({ subject_name: 'Mount Moran (summit)', shot_name: 'cabin' })), 'Sun beyond Mount Moran');
-eq('shade named', lightDetail('in shadow', subjectName({ subject_name: 'main', shot_name: 'main' }, 'Shane Cabins + Gros Ventre River')), 'A ridge shades the Shane Cabins view');
+eq('shade named (no pins: the place)', lightDetail('in shadow', subjectName({ subject_name: 'main', shot_name: 'main' }, 'Shane Cabins + Gros Ventre River')), 'A ridge shades the view from Shane Cabins');
+// Round 8 (S13): a subject with no name of its own is named after what it is near (real Teton Live pins, 1 Dec 2026).
+{
+  const named = [
+    { name: 'Grand Teton (summit)', lat: 43.74108, lng: -110.80239, summit: true },
+    { name: 'Mount Moran (summit)', lat: 43.835, lng: -110.7763, summit: true },
+    { name: 'Bradley Lake: peaks above', lat: 43.7412, lng: -110.8024, summit: false },
+    { name: 'Blacktail Butte', lat: 43.6412, lng: -110.6898, summit: false },
+  ];
+  const tp = { subject_name: 'main', shot_name: 'main', v: { lat: 43.7180218, lng: -110.6598525 }, s: { lat: 43.742022, lng: -110.794812 } };
+  eq('Teton Point: the glacier bowl 600 m below the Grand', subjectName(tp, 'Teton Point Turnout', named), 'the slopes below the Grand');
+  eq('Teton Point sun line', lightDetail('in shadow', subjectName(tp, 'Teton Point Turnout', named)), 'A ridge shades the slopes below the Grand');
+  const sh = { subject_name: 'barn to teton', shot_name: 'barn to teton', v: { lat: 43.6438886, lng: -110.6044724 }, s: { lat: 43.733247, lng: -110.786675 } };
+  eq('Shane Cabins: 1.5 km below the Grand', subjectName(sh, 'Shane Cabins + Gros Ventre River', named), 'the slopes below the Grand');
+  const wf = { subject_name: 'upper', shot_name: 'upper', v: { lat: 43.873057, lng: -110.573765 }, s: { lat: 43.82562, lng: -110.789669 } };
+  eq('Willow Flats: near Mount Moran', subjectName(wf, 'Willow Flats Overlook', named), 'the slopes below Mount Moran');
+  const fence = { subject_name: 'trail thru fence', shot_name: 'trail thru fence', v: { lat: 43.6439147, lng: -110.605168 }, s: { lat: 43.644134, lng: -110.604622 } };
+  eq('a pin 50 m away: the foreground', subjectName(fence, 'Shane Cabins', named), 'the foreground');
+  const pines = { subject_name: 'parking lot', shot_name: 'parking lot', v: { lat: 43.528883, lng: -110.845794 }, s: { lat: 43.649838, lng: -110.862412 } };
+  eq('nothing near or along the aim: the view from the place', subjectName(pines, 'Teton Pines Nordic Center — Groomed Ski', named), 'the view from Teton Pines Nordic Center');
+  const onTop = { subject_name: 'main', shot_name: 'main', v: { lat: 43.666538, lng: -110.696868 }, s: { lat: 43.7411, lng: -110.8025 } };
+  eq('a pin on the summit: its name', subjectName(onTop, 'Blacktail Ponds Overlook', named), 'the Grand');
+}
 eq('backlit, the Grand', lightDetail('backlit', 'the Grand'), 'Sun beyond the Grand');
 eq('no name known', lightDetail('backlit', null), 'Sun beyond the subject');
 eq('front unchanged', lightDetail('front', 'Mount Moran'), 'Sun behind you');

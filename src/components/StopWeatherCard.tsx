@@ -708,7 +708,8 @@ function Metric({ icon, label, value, sub }: { icon: any; label: string; value: 
         <Text style={styles.metricLabel}>{label}</Text>
       </View>
       <Text style={styles.metricValue}>{value}</Text>
-      {sub ? <Text style={styles.metricSub} numberOfLines={1}>{sub}</Text> : null}
+      {/* two lines (round 8, NEWER-8: "about 0.3 mm at 11:…", "gusts 17 mph · from …" were cut) */}
+      {sub ? <Text style={styles.metricSub} numberOfLines={2}>{sub}</Text> : null}
     </View>
   );
 }

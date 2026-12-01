@@ -115,7 +115,6 @@ export function TDayChart({ slots, typical, tz, youMin, youLabel, tMin, goodAt =
         <>
           {best ? <View pointerEvents="none" style={[s.bestBox, { left: x(best[0]) - 3, width: Math.max(6, x(best[1]) - x(best[0]) + 6) }]} /> : null}
           <Dashes x0={L} x1={w - R} y={y(goodAt)} color="rgba(90,170,122,0.55)" />
-          <Text style={[s.goodLab, { top: goodTop }]}>{goodAt === 70 ? 'GOOD BET · 70%' : 'GOOD'}</Text>
           <View pointerEvents="none" style={[s.base, { top: y(0), left: L, width: w - L - R }]} />
           {dim ? data.map((d, i) => (
             <View key={i} pointerEvents="none" style={{ position: 'absolute', left: x(i) - 1, top: y(d.pct) - 1, width: 2, height: 2, borderRadius: 1, backgroundColor: '#6a6a6a' }} />
@@ -151,6 +150,9 @@ export function TDayChart({ slots, typical, tz, youMin, youLabel, tMin, goodAt =
               <View pointerEvents="none" style={[s.dot, { left: x(best[0]) - 5, top: y(data[best[0]].pct) - 5 }]} />
             </>
           ) : null}
+          {/* drawn over the YOU / T / NOW lines on the card's own background, so no line runs through its words (round 8,
+              S15: the YOU and T lines crossed "GOOD BET · 70%" on Moulton's page) */}
+          <Text style={[s.goodLab, { top: goodTop }]}>{goodAt === 70 ? 'GOOD BET · 70%' : 'GOOD'}</Text>
           {labs.map(lb => (
             <Text key={lb.key} pointerEvents="none" style={[s.lab, { left: Math.max(0, lb.left), top: lb.top, color: lb.color, fontWeight: lb.weight }]}>{lb.text}</Text>
           ))}
@@ -201,7 +203,7 @@ export function MiniCurve({ values, width, height, dim }: { values: number[] | n
 
 const s = StyleSheet.create({
   bestBox: { position: 'absolute', top: T - 8, height: H - T - B + 8, borderRadius: 4, backgroundColor: 'rgba(90,170,122,0.12)' },
-  goodLab: { position: 'absolute', left: L + 2, fontSize: 9, lineHeight: LAB_H, includeFontPadding: false, fontWeight: '700', color: GREEN },
+  goodLab: { position: 'absolute', left: L, paddingHorizontal: 2, fontSize: 9, lineHeight: LAB_H, includeFontPadding: false, fontWeight: '700', color: GREEN, backgroundColor: colors.surface, borderRadius: 2, overflow: 'hidden' },
   base: { position: 'absolute', height: 1, backgroundColor: '#2a2a2a' },
   you: { position: 'absolute', width: 1.5, backgroundColor: 'rgba(255,255,255,0.7)' },
   past: { position: 'absolute', backgroundColor: 'rgba(255,255,255,0.05)' },
