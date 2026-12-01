@@ -896,7 +896,11 @@ def walk_this_day():
             elif any(t in ('GOD', 'S', 'A', 'B', 'C') for t in inner) and not any(t in ('Done', 'NAILED ✓', 'GO BACK FOR BETTER') for t in inner):
                 cards.setdefault(m.group(2), None)
         C.swipe_up()
-    this_day, t_plan = 'THIS DAY' in tx, "T'S PLAN" in tx
+    # round 8 (NEWER-1): after an Accept on a day in progress the part that is over can still differ from T's plan (Accept
+    # never moves a stop that has begun): the bar then says REST OF TODAY with one "Earlier today ..." line. That is T's
+    # plan from now on, the same as THIS DAY for these checks.
+    rest = 'REST OF TODAY' in tx and any('Earlier today' in t for t in tx)
+    this_day, t_plan = 'THIS DAY' in tx or rest, "T'S PLAN" in tx
     cmp_words = sorted({t[:50] for t in tx if re.search(r'than your|your order|your own list|Below: your list', t)})
     if this_day:
         V.check('proof-T3-robot', not cmp_words, f'THIS DAY after Accept; compare words {cmp_words}')

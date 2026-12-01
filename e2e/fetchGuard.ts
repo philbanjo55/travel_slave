@@ -11,6 +11,10 @@ const READ_RPCS = new Set([
   't_stop_curve',   // planner look round 2 (28 Nov 2026): T's chance curve, a STABLE read
   'planner_t_refresh_status', 't_day_forecast', 't_week_audit', 'sun_vantage_framings',   // reads the tour needs to look like the real app (weather age, forecast age, week audit, framings)
   't_day_sky',      // the day's sky from T's sources (1 Dec 2026): card words and the fine-in-cloud number, a STABLE read
+  // the drive between two rows of a day (T15, 1 Dec 2026), a STABLE read. Missing here, the guard blocked it ("tour blocked:
+  // 36 x POST /rest/v1/rpc/t_day_drives", run 9) and every day whose stored order is not its clock order lost its drive
+  // lines on the emulator (review round 8, T15 / NEWER-6: only Fri and Sun had them); Phil's phone was never blocked.
+  't_day_drives',
 ]);
 // Read-only solver-actions requests.
 const READ_ACTIONS = new Set(['subject_grid', 'stop_settings', 'frames', 'planning_status', 'stop_curve', 'feeds']);
