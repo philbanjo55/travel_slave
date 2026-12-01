@@ -12,7 +12,7 @@ import { usePhotoUpload } from '../hooks/usePhotoUpload';
 import { useTripStore } from '../store/tripStore';
 import StopTCard from '../components/planner/StopTCard';
 import { labelMinutes, minutesLabel, skyAt, skyWords, tzMinutes } from '../services/planner';
-import { judgeStay } from '../services/stopPagePure';
+import { daylit, judgeStay } from '../services/stopPagePure';
 import StopWeatherCard from '../components/StopWeatherCard';
 import StopWeatherCompact from '../components/StopWeatherCompact';
 import MissingScreen from '../components/MissingScreen';
@@ -131,7 +131,10 @@ export default function StopDetailScreen() {
   // The weather headline reads the stay as the T card does (stopPagePure judgeStay, S9 round 5): a stay of 45 min or
   // more at its best moment ("4 of 6 say peaks hidden at 9:00 AM, best of your stay"), a shorter one at its start.
   const skyTz = planner?.run?.params?.tz;
-  const stayRead = judgeStay(planner?.sky?.slots, s => tzMinutes(s.t, skyTz), s => s.out, labelMinutes(stop?.time_label), stop?.duration_minutes);
+  // (the daylight rule of the T card, round 8 NEWER-2: a long stay's best moment is never after sunset)
+  const stayLit = daylit(stop?.lat, stop?.lng);
+  const stayRead = judgeStay(planner?.sky?.slots, s => tzMinutes(s.t, skyTz), s => s.out, labelMinutes(stop?.time_label), stop?.duration_minutes,
+    stayLit ? (s => stayLit(s.t)) : null);
   // a stay wholly before sunrise / after sunset says so in the weather line too (the card's own words, oneChance)
   const stopHintNow = stop ? stopHint(stop.id, planner, stop.name, stop.time_label) : null;
   const stopDark = stopHintNow?.dark ?? null;

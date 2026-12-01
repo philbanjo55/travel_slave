@@ -11,7 +11,7 @@ import { useTripClock } from '../../services/tripClock';
 import { VERDICT_TEXT, Verdict, isLightOnly, peaksOutIn, verdictOf } from '../../services/plannerWords';
 import { mineVisit, movedTo, samePlace } from '../../services/plannerWeek';
 import { bestDayAhead, placeOnDay } from '../../services/bestDay';
-import { TCurve, bestWindow, useSkyCurves } from '../../services/tCurve';
+import { TCurve, bestWindow, daylit, useSkyCurves } from '../../services/tCurve';
 import { judgeStay } from '../../services/stopPagePure';
 import { replanFromNow } from '../../services/replanFromNow';
 import { failReplanNow, useReplanNow } from '../../services/replanNowStore';
@@ -79,7 +79,13 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
   const cloudOk = !!planner?.cloudOk?.has(stopId);
   // one reading of the stay for this card and the weather card's headline (stopPagePure judgeStay): 45 min or more is
   // judged over the whole stay
-  const stay = judgeStay(slots, s => at(s.t), s => s.pct, youMin, duration);
+  // One daylight rule for the day's best window, the stay's best moment, the chart's BEST mark and the reasons that lean on
+  // them (round 8, NEWER-2: "5:00 PM - 5:30 PM · best of the day" with sunset at 4:46 PM on the same page).
+  const lit = useMemo(() => {
+    const st: any = days.flatMap((d: any) => d.stops ?? []).find((x: any) => x.id === stopId);
+    return daylit(st?.lat, st?.lng);
+  }, [days, stopId]);
+  const stay = judgeStay(slots, s => at(s.t), s => s.pct, youMin, duration, lit ? (s => lit(s.t)) : null);
   // exactly the card's number: none where the card has none (no other source is filled in here)
   const p: number | null = hint && !hint.done ? hint.p : null;
   const dark = hint?.dark ?? null;
@@ -89,7 +95,7 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
   const light = lightWord(hint?.light);
   const mark = setting?.shot_status ?? null;
 
-  const win = slots ? bestWindow(slots) : null;
+  const win = slots ? bestWindow(slots, lit) : null;
   const winText = win && slots ? `${clock12(slots[win[0]].t, tz)} – ${minutesLabel((at(slots[win[1]].t) ?? 0) + 15)}` : null;
   const winFrom = win && slots ? at(slots[win[0]].t) : null, winTo = win && slots ? (at(slots[win[1]].t) ?? 0) + 15 : null;
   const bestV = planner?.best?.visits.find(v => samePlace(week, v.stop_id, stopId) && v.p_good != null) ?? null;
@@ -168,7 +174,7 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
           ) : null}
           {tLine ? <Text style={st.yours} numberOfLines={2} accessibilityLabel="When T plans this stop">{tLine}</Text> : null}
           <View style={st.chart}>
-            <TDayChart tMin={tDiffers && !over ? tMin : null} goodAt={70} slots={slots} typical={typical ? typical.map(s => ({ t: s.slot_at, pct: Math.round(s.p_good * 100) })) : null}
+            <TDayChart lit={lit} tMin={tDiffers && !over ? tMin : null} goodAt={70} slots={slots} typical={typical ? typical.map(s => ({ t: s.slot_at, pct: Math.round(s.p_good * 100) })) : null}
               tz={tz} nowMin={tripDate === today ? clock.min : null} nowLabel={clock.label.replace(' AM', '').replace(' PM', '')} youMin={youMin} youLabel={youMin != null ? minutesLabel(youMin).replace(' AM', '').replace(' PM', '') : null} />
           </View>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={st.days} accessibilityLabel="T's verdict for this stop on each day">

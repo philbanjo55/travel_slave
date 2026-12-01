@@ -27,7 +27,9 @@ function Dashes({ x0, x1, y, color, dash = 3, gap = 4, h = 1 }: { x0: number; x1
 }
 
 // The day's chart. slots null = no forecast that day: `typical` (0-100 per slot, light only) is drawn dotted grey.
-export function TDayChart({ slots, typical, tz, youMin, youLabel, tMin, goodAt = 60, nowMin, nowLabel }: {
+export function TDayChart({ slots, typical, tz, youMin, youLabel, tMin, goodAt = 60, nowMin, nowLabel, lit }: {
+  // The daylight rule for the BEST mark (stopPagePure daylit): never a slot with the sun down (round 8, NEWER-2).
+  lit?: ((iso: string) => boolean) | null;
   // Today only: the time where the trip is (a dashed NOW line, the hours before it shaded).
   nowMin?: number | null; nowLabel?: string | null;
   // Where the dashed line sits: 70 when the curve is T's chance (a Good bet from there), 60 for the raw value.
@@ -45,7 +47,7 @@ export function TDayChart({ slots, typical, tz, youMin, youLabel, tMin, goodAt =
   const x = (i: number) => L + (w - L - R) * (n > 1 ? i / (n - 1) : 0.5);
   const y = (v: number) => T + (H - T - B) * (1 - Math.max(0, Math.min(100, v)) / 100);
   const mins = data.map(s => tzMinutes(s.t, tz) ?? 0);
-  const best = slots ? bestWindow(slots) : null;
+  const best = slots ? bestWindow(slots, lit) : null;
   let you: number | null = null;
   if (youMin != null && n) {
     let bi = 0;

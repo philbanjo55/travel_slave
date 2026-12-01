@@ -14,6 +14,7 @@
 import { colors } from '../theme';
 import type { Plan, PlanRun } from './planner';
 import { sunPosition, SUN_UP_GEO } from '../utils/sunEngine';
+import { daylit } from './stopPagePure';
 
 export type Verdict = 'good' | 'even' | 'long' | 'skip';
 export const VERDICT_TEXT: Record<Verdict, string> = { good: 'Good bet', even: 'Toss-up', long: 'Long shot', skip: 'Skip' };
@@ -91,14 +92,15 @@ const MIN = 60_000;
 
 // The peaks-out chance (0-1) over a stay from the day's sky: its best 15-min slot from 8 min before the start to the
 // end; a stay between two slots takes the nearest one within 31 min. null = the sky does not cover it.
-export function skyOver(sky: ChanceSky, startMs: number, endMs: number): number | null {
+// ok (round 8, NEWER-2): the daylight rule (stopPagePure daylit): a slot with the sun down is never a stay's best moment.
+export function skyOver(sky: ChanceSky, startMs: number, endMs: number, ok?: ((iso: string) => boolean) | null): number | null {
   if (!sky?.slots?.length || !Number.isFinite(startMs)) return null;
   const b = Number.isFinite(endMs) ? Math.max(endMs, startMs) : startMs;
   let best: number | null = null, near: number | null = null, gap = 31 * MIN;
   for (const sl of sky.slots) {
     const t = Date.parse(sl.t);
     if (!Number.isFinite(t)) continue;
-    if (t >= startMs - 8 * MIN && t <= b && (best == null || sl.out > best)) best = sl.out;
+    if (t >= startMs - 8 * MIN && t <= b && (!ok || ok(sl.t)) && (best == null || sl.out > best)) best = sl.out;
     if (Math.abs(t - startMs) < gap) { gap = Math.abs(t - startMs); near = sl.out; }
   }
   const o = best ?? near;
@@ -141,7 +143,7 @@ export function oneChance<P extends { visits?: any[] }>(plans: (P | null | undef
     const place = ctx.place?.(v.stop_id);
     const a = Date.parse(v.start ?? '');
     let p = peaks, src = 'peaks';
-    if (p == null) { p = skyOver(ctx.sky, a, visitEndMs(v, place)); src = 'sky'; }
+    if (p == null) { p = skyOver(ctx.sky, a, visitEndMs(v, place), daylit(place?.lat, place?.lng)); src = 'sky'; }
     if (p == null) { p = calib ?? raw; src = calib != null ? 'calib' : 'raw'; }
     const dark = p == null ? null : darkOf(v, place);
     if (dark) { v.dark = dark; p = Math.min(p!, calib ?? raw ?? 0); } else delete v.dark;
@@ -150,7 +152,7 @@ export function oneChance<P extends { visits?: any[] }>(plans: (P | null | undef
     // T's best time that day (old plans: the "Try 10:00" chip) in the same number, else no such hint.
     if (v.best && v.best.start) {
       const bs = Date.parse(v.best.start);
-      const sb = skyOver(ctx.sky, bs, bs + Math.max(0, visitEndMs(v, place) - a));
+      const sb = skyOver(ctx.sky, bs, bs + Math.max(0, visitEndMs(v, place) - a), daylit(place?.lat, place?.lng));
       if (sb != null) v.best = { ...v.best, p_good: sb };
       else if (src !== 'calib' && src !== 'raw') v.best = null;
     }
