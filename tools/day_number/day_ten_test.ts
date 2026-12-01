@@ -21,6 +21,11 @@ eq('unrated left out', dayTen(plan([['hotel', 1], ['g1', 0.6]]), tierOf), 6);
 eq('no chance left out', dayTen(plan([['g1', null], ['s1', 0.4]]), tierOf), 4);
 // A stop visited twice counts once, at its better visit
 eq('twice counts once', dayTen(plan([['g1', 0.2], ['g1', 0.8], ['s1', 0.4]]), tierOf), 6);
+// A visit that is over (T's done) counts no more: emulator run 7, Tue 1 Dec, T's plan held its 7:15 AM Cunningham Cabin
+// (done, 33%) beside Snake River 76% and Jenny Lake 77%: the day read 6 /10 Toss-up over cards of 76-77%
+const tue = { visits: [{ stop_id: 's1', p_good: 0.33, done: true }, { stop_id: 'g1', p_good: 0.76 }, { stop_id: 's2', p_good: 0.77 }] } as any;
+eq('done visit left out', dayTen(tue, tierOf), 7.65); eq('Tue shown', tenText(dayTen(tue, tierOf)), '8'); eq('Tue word', tenVerdict(dayTen(tue, tierOf)), 'good');
+eq('only done visits: no number', dayTen({ visits: [{ stop_id: 's1', p_good: 0.33, done: true }] } as any, tierOf), null);
 // Nothing rated on the plan: no number
 eq('empty plan', dayTen(plan([]), tierOf), null); eq('empty text', tenText(null), '–'); eq('no plan', dayTen(undefined, tierOf), null);
 eq('only unrated', dayTen(plan([['hotel', 1]]), tierOf), null);

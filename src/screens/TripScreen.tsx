@@ -34,6 +34,7 @@ import { acceptedText } from '../components/planner/PlanView';
 import ProgressBar from '../components/ProgressBar';
 import { errText } from '../utils/errText';
 import { DayBar, NowLine, ReplanFromNowBar, TripMenu, WeekStrip, skipWords, weekTiles } from '../components/planner/Option3';
+import { cardsTen } from '../services/stopHint';
 import { clockOrder, dayOver, driveBetween, nowPlace, overlapsByList, useDayDrives, useTripClock } from '../services/tripClock';
 import { auditLines, tierWords, useWeekAudit } from '../services/weekAudit';
 import { useTripPlaces } from '../services/stopsPage';
@@ -286,6 +287,16 @@ export default function TripScreen() {
     for (const d of planner?.week?.days ?? []) if (d.run && (!best || d.run.created_at > best.created_at)) best = d.run;
     return best;
   }, [planner?.run, planner?.week]);
+  // The open day's number on a day that IS T's plan ("THIS DAY"): the average of the numbers its cards show (stopHint
+  // cardsTen; emulator run 7, 1 Dec 2026: "6 /10 Toss-up day" over cards of 76%, 76%, 77%). Its week tile says the same.
+  const shownTen = OPTION3_UI && score && changes.length === 0 && shownDay?.date
+    ? cardsTen(shownStops, planner, { nowMin: shownNow, past: pastDay, minutesOf: labelMinutes }) : null;
+  const scoreShown = score && shownTen != null ? { ...score, ten: shownTen } : score;
+  const tilesShown = useMemo(() => {
+    const d = shownDay?.date, t = d ? tiles.get(d) : undefined;
+    if (shownTen == null || !d || !t || t.past || t.light || t.changes || t.moves) return tiles;
+    const m = new Map(tiles); m.set(d, { ...t, t: shownTen }); return m;
+  }, [tiles, shownTen, shownDay?.date]);
   const weekSame = useMemo(() => {
     const ahead = [...tiles.values()].filter(t => !t.past && t.planned);
     return ahead.length > 0 && ahead.every(t => !t.changes && !t.moves);
@@ -582,7 +593,7 @@ export default function TripScreen() {
           contentContainerStyle={styles.tabBarContent}
         >
           {OPTION3_UI ? (
-            <WeekStrip days={days} tiles={tiles} activeIndex={activeDay} allOn={stopsOn} allCount={placeCount} todayIndex={todayIndex}
+            <WeekStrip days={days} tiles={tilesShown} activeIndex={activeDay} allOn={stopsOn} allCount={placeCount} todayIndex={todayIndex}
               onDay={goToDay} onAll={() => { setShowStops(true); setGhost(false); setPop(null); }}
               onLongDay={(d: any) => cycleDayStatus(d.id, d.checked, d.review)} />
           ) : null}
@@ -676,7 +687,7 @@ export default function TripScreen() {
         ListHeaderComponent={OPTION3_UI ? (
           <View style={styles.listHead}>
             {day?.date ? (
-              <DayBar tripId={tripId} date={day.date} planner={planner} score={score} past={pastDay} places={places3}
+              <DayBar tripId={tripId} date={day.date} planner={planner} score={scoreShown} past={pastDay} places={places3}
                 details={score?.reasons ?? []} days={days} weekSame={weekSame} onUse={() => { setPop(null); setGhost(true); }}
                 weather={<TDayWeather stops={stops} weather={dayWeather} sky={planner?.sky ?? null} tz={planTz} />} />
             ) : null}
@@ -701,7 +712,8 @@ export default function TripScreen() {
             // any photo stop, at once: waiting for T's plan to load made an early hold open the stop page (emulator, 29 Nov 2026)
             onHold={OPTION3_UI ? (x, y) => setMarkFor({ stopId: item.id, name: item.name, x, y, notYet: notYet(item),
               status: planner?.nailed?.has(item.id) ? 'nailed' : planner?.got?.has(item.id) ? 'got' : null }) : undefined}
-            drive={OPTION3_UI ? driveOf(index) : undefined} overlap={overlaps.get(index) ?? null}
+            // a finished day, or a row whose time is over, is history: no overlap advice (rule 6; emulator run 7, 1 Dec 2026)
+            drive={OPTION3_UI ? driveOf(index) : undefined} overlap={pastDay || nowAt?.passed[index] ? null : overlaps.get(index) ?? null}
             past={pastDay} over={!!nowAt?.passed[index]}
             underWay={!!nowAt && !nowAt.passed[index] && (labelMinutes(item.time_label) ?? 1e9) <= clock.min}
             change={changes.find(c => c.stop_id === item.id && c.kind !== 'added') ?? null}

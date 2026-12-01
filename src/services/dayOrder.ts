@@ -22,13 +22,18 @@ export function clockOrder<T extends { time_label?: string | null }>(rows: T[], 
 
 // Which rows of a day (in clock order) overlap another row: a row that starts before an earlier one ends. Only rows
 // with a time; a row with no length (a departure, a sleep stop) overlaps nothing. index -> the names it overlaps.
+// Two rows of the same place are one stay, never a clash with each other (emulator run 7, 1 Dec 2026: Sat's Snake River
+// Overlook 7:15 AM read "Overlaps Snake River Overlook": the day held a second entry of the place, 7:05 AM for 100 min,
+// left by an Accept). A row of another place inside either one still overlaps it.
+const samePlaceName = (a: string | null | undefined, b: string | null | undefined) =>
+  !!a && !!b && a.trim().toLowerCase() === b.trim().toLowerCase();
 export function overlapsOf(rows: { id?: string; name?: string | null; time_label?: string | null; duration_minutes?: number | null }[],
                            minutesOf: (label?: string | null) => number | null): Map<number, string[]> {
   const out = new Map<number, string[]>();
   const span = rows.map(r => { const a = minutesOf(r.time_label); const d = Number(r.duration_minutes ?? 0); return a == null || !(d > 0) ? null : [a, a + d] as const; });
   for (let i = 0; i < rows.length; i++) for (let j = i + 1; j < rows.length; j++) {
     const a = span[i], b = span[j];
-    if (!a || !b) continue;
+    if (!a || !b || samePlaceName(rows[i].name, rows[j].name)) continue;
     if (b[0] < a[1] && a[0] < b[1]) {
       out.set(i, [...(out.get(i) ?? []), rows[j].name ?? '']);
       out.set(j, [...(out.get(j) ?? []), rows[i].name ?? '']);

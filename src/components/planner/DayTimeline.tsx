@@ -248,7 +248,7 @@ function ShootCard3({ item, weather: w, planner, ghost, dayDate, overlap, past, 
             {tier ? <Text style={styles.tier3}>{tier}</Text> : null}
           </View>
           {mark ? <MarkPill status={mark} /> : <Text style={styles.meta3} accessibilityLabel="Done">Done</Text>}
-          {overlap ? <Text style={[styles.meta3, { color: AMBER }]} numberOfLines={3}>{overlap}</Text> : null}
+          {/* no overlap line: a stop that is over has nothing to act on (emulator run 7, 1 Dec 2026) */}
         </View>
       </View>
     );
