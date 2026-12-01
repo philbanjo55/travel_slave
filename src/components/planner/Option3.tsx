@@ -16,7 +16,7 @@ import ProgressBar from '../ProgressBar';
 import { ReplanProgress, DayPlanner } from './DayPlannerHints';
 import { MiniCurve } from './TChart';
 import { PlanCheckRow, headline, usePlanReview } from './PlanCheck';
-import { isBig, missingWords, tierWords, useWeekAudit } from '../../services/weekAudit';
+import { auditLines, missingWords, tierWords, useWeekAudit } from '../../services/weekAudit';
 import { moveReasons } from '../../services/plannerDay';
 import { TellTRow } from './TellT';
 import { shortStop } from './DayTimeline';
@@ -226,6 +226,7 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
   const flagged = !!review && review.verdict !== 'ok' && (review.flags ?? []).some(f => f.severity !== 'info');
   // Week audit: rated places still wanted that are nowhere in T's week (asked again when T's plan changes).
   const missing = useWeekAudit(past ? null : tripId, planner?.run?.id ?? null);
+  const aud = useMemo(() => auditLines(missing, date), [missing, date]);
   const [missOpen, setMissOpen] = useState(false);
   const tz: string | undefined = planner?.run?.params?.tz;
   const dayWords = format(parseISO(date), 'EEE d MMM');
@@ -347,19 +348,30 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
       ) : null}
       {selC ? <Text style={styles.reason}>{reasonOf(selC)}</Text> : null}
       {sel === 'moves' ? moves.map(c => <Text key={c.stop_id} style={styles.reason}>· {reasonOf(c)}</Text>) : null}
-      {!past && missing.filter(isBig).length ? (
+      {!past && aud.big.length ? (
         <TouchableOpacity onPress={() => setMissOpen(o => !o)} style={styles.warnRow} accessibilityRole="button"
-          accessibilityLabel={`Not in T's week: ${missing.filter(isBig).map(x => x.place).join(', ')}`}>
+          accessibilityLabel={`Not in T's week: ${aud.big.map(x => x.place).join(', ')}`}>
           <Text style={styles.warnRowT} numberOfLines={missOpen ? undefined : 1}>
-            ⚠ Not in T's week: {missOpen ? tierWords(missing.filter(isBig)) : missingWords(missing.filter(isBig))} {missOpen ? '⌃' : '›'}
+            ⚠ Not in T's week: {missOpen ? tierWords(aud.big) : missingWords(aud.big)} {missOpen ? '⌃' : '›'}
           </Text>
-          {missOpen ? <Text style={[styles.warnRowT, { opacity: 0.75, marginTop: 3 }]}>Still wanted, but no day holds {missing.filter(isBig).length === 1 ? 'it' : 'them'}. Re-plan, or tell T which to drop.</Text> : null}
+          {missOpen ? <Text style={[styles.warnRowT, { opacity: 0.75, marginTop: 3 }]}>Still wanted, but no day holds {aud.big.length === 1 ? 'it' : 'them'}. Re-plan, or tell T which to drop.</Text> : null}
         </TouchableOpacity>
       ) : null}
-      {/* A, B, C left out of a full week: the tier rule working, a plain line, not a warning (Phil, 29 Nov 2026). */}
-      {!past && missing.filter(x => !isBig(x)).length ? (
-        <Text style={styles.leftOut} accessibilityLabel={`Left out for bigger shots: ${tierWords(missing.filter(x => !isBig(x)))}`}>
-          Left out for bigger shots: {tierWords(missing.filter(x => !isBig(x)))}
+      {/* The real reason a place is out of T's week, where the server gives it (X3, 1 Dec 2026). A, B, C left out of a
+          full week is the tier rule working, a plain line, not a warning (Phil, 29 Nov 2026). */}
+      {!past && aud.gear.length ? (
+        <Text style={styles.leftOut} accessibilityLabel={`Needs the rental gear${aud.gearBack ? `, back ${aud.gearBack}` : ''}: ${tierWords(aud.gear)}`}>
+          Needs the rental gear{aud.gearBack ? ` (back ${aud.gearBack})` : ''}: {tierWords(aud.gear)}
+        </Text>
+      ) : null}
+      {!past && aud.lower.length ? (
+        <Text style={styles.leftOut} accessibilityLabel={`Left out for bigger shots: ${tierWords(aud.lower)}`}>
+          Left out for bigger shots: {tierWords(aud.lower)}
+        </Text>
+      ) : null}
+      {!past && aud.unknown.length ? (
+        <Text style={styles.leftOut} accessibilityLabel={`Not in T's week: ${tierWords(aud.unknown)}`}>
+          Not in T's week: {tierWords(aud.unknown)}
         </Text>
       ) : null}
       {flagged && review ? (

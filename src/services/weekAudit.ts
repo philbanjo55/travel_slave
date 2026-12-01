@@ -6,7 +6,9 @@ import { supabase } from './supabase';
 // place still wanted that is nowhere in the week Accept would apply (RPC t_week_audit, read only, ~0.15 s).
 // Asked afresh whenever T's plan changes (key) and when the app comes back; kept per trip for the session so the
 // line does not blink. No signal = the last answer stays.
-export type WeekMissing = { place: string; tier: string | null; your_days: string[] };
+// why / gear_to (migration 20261201101100, App walk-through X3): 'gear' = needs the rented gear and its window is over,
+// 'room' = a GOD / S place no day holds, 'lower' = an A / B / C place left out; gear_to = the gear return, trip time.
+export type WeekMissing = { place: string; tier: string | null; your_days: string[]; why?: 'gear' | 'room' | 'lower' | null; gear_to?: string | null };
 const last = new Map<string, WeekMissing[]>();
 
 export async function fetchWeekAudit(tripId: string): Promise<WeekMissing[] | null> {
@@ -44,4 +46,28 @@ export const isBig = (x: WeekMissing) => x.tier === 'GOD' || x.tier === 'S';
 export function tierWords(m: WeekMissing[], max = 99): string {
   const names = m.map(x => `${x.place.replace(/^[^\p{L}\p{N}]+/u, '')}${x.tier ? ` (${x.tier})` : ''}`);
   return names.slice(0, max).join(', ') + (names.length > max ? ` +${names.length - max}` : '');
+}
+
+// The audit's lines for one day's bar (X3, 1 Dec 2026: the flight day said "Left out for bigger shots: Swan Lake, Teton
+// Park Road" although both need skis that go back the day before). gear = places that need the rented gear on a day
+// after it goes back (or whose window is over); lower = A / B / C left out for bigger shots; unknown = the older
+// server gave no reason: plain "Not in T's week". Big places with no gear reason stay a warning of their own.
+export type AuditLines = { big: WeekMissing[]; gear: WeekMissing[]; gearBack: string | null; lower: WeekMissing[]; unknown: WeekMissing[] };
+export function auditLines(m: WeekMissing[], date: string): AuditLines {
+  const gearDay = (x: WeekMissing) => x.why === 'gear' || (!!x.gear_to && date > x.gear_to.slice(0, 10));
+  const gear = m.filter(gearDay);
+  const rest = m.filter(x => !gearDay(x));
+  const back = gear.map(x => x.gear_to).filter(Boolean).sort()[0] ?? null;
+  let gearBack: string | null = null;
+  if (back) {
+    const [d, t] = back.split(' ');
+    const wd = new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' });
+    const [h, mi] = (t ?? '').split(':').map(Number);
+    gearBack = Number.isFinite(h) ? `${wd} ${((h + 11) % 12) + 1}:${String(mi || 0).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}` : wd;
+  }
+  return {
+    big: rest.filter(isBig), gear, gearBack,
+    lower: rest.filter(x => !isBig(x) && x.why === 'lower'),
+    unknown: rest.filter(x => !isBig(x) && !x.why),
+  };
 }

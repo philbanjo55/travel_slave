@@ -35,7 +35,7 @@ import ProgressBar from '../components/ProgressBar';
 import { errText } from '../utils/errText';
 import { DayBar, NowLine, ReplanFromNowBar, TripMenu, WeekStrip, skipWords, weekTiles } from '../components/planner/Option3';
 import { clockOrder, dayOver, driveBetween, nowPlace, overlapsOf, useDayDrives, useTripClock } from '../services/tripClock';
-import { isBig, tierWords, useWeekAudit } from '../services/weekAudit';
+import { auditLines, tierWords, useWeekAudit } from '../services/weekAudit';
 import { useTripPlaces } from '../services/stopsPage';
 
 // Accept T's plan from now on (27 Nov 2026: Phil's tap was applied on the server but the screen gave no sign and kept the
@@ -857,16 +857,26 @@ export default function TripScreen() {
               {ghostPreview?.set_aside?.length ? (
                 <Text style={styles.ghostNote}>Sets aside: {ghostPreview.set_aside.map((x: any) => x.name).join(', ')}</Text>
               ) : null}
-              {weekMissing.filter(isBig).length ? (
-                <Text style={[styles.ghostNote, { color: '#e0b34a' }]} accessibilityLabel={`Not planned anywhere: ${weekMissing.filter(isBig).map(x => x.place).join(', ')}`}>
-                  Not planned anywhere: {tierWords(weekMissing.filter(isBig))}
-                </Text>
-              ) : null}
-              {weekMissing.filter(x => !isBig(x)).length ? (
-                <Text style={styles.ghostNote} accessibilityLabel={`Left out for bigger shots: ${tierWords(weekMissing.filter(x => !isBig(x)))}`}>
-                  Left out for bigger shots: {tierWords(weekMissing.filter(x => !isBig(x)))}
-                </Text>
-              ) : null}
+              {(() => {
+                // the same reasons as the day bar (X3), for the week being accepted
+                const au = auditLines(weekMissing, day?.date ?? '');
+                return (
+                  <>
+                    {au.big.length ? (
+                      <Text style={[styles.ghostNote, { color: '#e0b34a' }]} accessibilityLabel={`Not planned anywhere: ${au.big.map(x => x.place).join(', ')}`}>
+                        Not planned anywhere: {tierWords(au.big)}
+                      </Text>
+                    ) : null}
+                    {au.gear.length ? <Text style={styles.ghostNote}>Needs the rental gear{au.gearBack ? ` (back ${au.gearBack})` : ''}: {tierWords(au.gear)}</Text> : null}
+                    {au.lower.length ? (
+                      <Text style={styles.ghostNote} accessibilityLabel={`Left out for bigger shots: ${tierWords(au.lower)}`}>
+                        Left out for bigger shots: {tierWords(au.lower)}
+                      </Text>
+                    ) : null}
+                    {au.unknown.length ? <Text style={styles.ghostNote}>Not in T's week: {tierWords(au.unknown)}</Text> : null}
+                  </>
+                );
+              })()}
               {ghostPreview?.clashes?.length ? (
                 <Text style={styles.ghostNote}>Tight: {ghostPreview.clashes.map((x: any) => `${x.name} into ${x.next_name} (${x.late_min} min)`).join('; ')}</Text>
               ) : null}
