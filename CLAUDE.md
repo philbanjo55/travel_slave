@@ -14,6 +14,21 @@ Philm+Frame trip planner: Expo/React Native app (`src/`), static web viewers (`f
 - **No change to T without Phil's OK (Phil, 30 Nov 2026: "Don't make any changes to T even if the results say so, I have to ok it first"):** test results are reported, with a recommendation; nothing goes into live T (`solver-replay`, `planner_t_trips` configs, live runs) until he says yes. The test lane (`solver-replay-lab`), bench SQL and reports are free to change. This narrows the 20 Nov "full permission" rule for the planner.
 - **Status updates (Phil, 9 Nov 2026):** when he asks what's on the board / what's running, list only current and upcoming items. Leave out anything finished, retired or left off.
 
+## Open list (keep this current)
+
+Phil, 30 Nov 2026: "save this todo list so we don't forget like you just did" (two test flags, the Moulton barns with a late start and the void miss-a-top-stop test, had been reported and then dropped from the list). Rules: (1) anything I say I will look into, redo or come back to gets a line here AND a tracker step in the same turn; (2) read this list at the start of a session and before answering "what's open"; (3) a line leaves only when the work is done and Phil has been told; (4) Phil wants ONE item talked about at a time ("Let's do 1 at a time I'm getting confused and overwhelmed"): work the list in order, bring him one result or one question, never a menu.
+
+In order (30 Nov 2026, ~10 PM ET):
+1. **App walk-through** (tracker `app-sense-tour`): first pass done, 18 things that do not add up (`docs/tests/app_sense_tour_2026-11-30.md`). Open: fix them on a `claude/*` branch; second pass queued (the first could not see the card fixes: the test build blocked `t_day_sky`; guard fixed on `claude/planner-option3-emu2`).
+2. **Parity check** (tracker `app-parity-audit`): every place the same thing shows (weather, chance, day number, times, drive times, ratings and settings, marks, counts, which plan, today / clock, photos and shots, saved copies) must be fed by the same source. Table of what matches and what does not, then fixes. Known mismatches: stop page weather card's cloud numbers and hourly strip (one source), Details' DAY WEATHER (one source), Try / better-day hints and week tiles and the stop page chart (calibrated chance, cards use peaks out), day number vs cards.
+3. **Weather grid page, read only** (tracker `teton-weather-grid`): the grid Phil picked (morning / midday / afternoon for 3 days, tap a day for its hours sunrise to sunset, stories from T's 7 sources most agreed first, one CHANCE number, fine-in-cloud badge). No picking, no Tell T in this version. Mockups: https://claude.ai/artifact/FHKSjFfjhWuqn39ViRm6vR (drill-down), https://claude.ai/artifact/Br5aq4ZGFEFxL8JR7pi6f4 (picks and undo, for later).
+4. **Full emulator test and fixes** before any of 1-3 reaches his phone (tracker `app-emulator-full`). The two card fixes of 30 Nov (e742e34, a325a79) went out before he set this rule: cover them in the run.
+5. **Light tie-break on Faroes periods** (tracker `faroes-tiebreak-check`): it is on every trip since 30 Nov for parity and has only been tested on Teton weeks. Lab lane, report only.
+6. **Moulton barns drop out with a 9 AM start** (tracker `teton-barns-late-start`): cause known; try on the lab lane "a long GOD / S place with one feasible day left is protected like a once-only outing"; report; nothing into T without his OK.
+7. **Redo the miss-a-top-stop test** (tracker `teton-miss-top-redo`): miss a visit that would have been good, with 2+ days left.
+
+Later, dated: Thu 3 Dec 20:02 UTC second `fc_live` regression read (scheduled); week of 21 Dec pre-trip readiness check; `planner_versions` filled from `bench_gates`, mid-day Re-plan in the bench kit, the Faroes in `bench_weeks`. Phil's own calls (his list, do not nag): park ranger 307-739-3399 (Signal Mountain / Colter Bay lots plowed, Taggart trails open for skiing), Teton County Parks 307-733-5056.
+
 ## Data safety (hard rules)
 
 - **Never DELETE rows from `stops`.** Deleting a stop cascades (`ON DELETE CASCADE`) to:
