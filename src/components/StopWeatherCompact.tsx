@@ -38,8 +38,12 @@ const hourText = (h: number) => (h === 0 ? '12 AM' : h < 12 ? `${h} AM` : h === 
 const shortHour = (h: number) => (h === 0 ? '12' : h <= 12 ? `${h}` : `${h - 12}`);
 const sunShort = (iso: string | null) => clockFromISO(iso).replace(/\s?[AP]M$/i, '');
 
-export default function StopWeatherCompact({ stopId, shotType, dayDate, weather, timeLabel }: {
+// skyText (1 Dec 2026): what T's own weather sources say about the peaks at this time ("5 of 6 say peaks hidden"). When it
+// is there it replaces the one-source weather word and the star rating: Phil's card read "mainly clear" and EXCELLENT
+// beside T's 38% (the word was one source's, and the stars judge rain and wind, not whether the peaks show).
+export default function StopWeatherCompact({ stopId, shotType, dayDate, weather, timeLabel, skyText }: {
   stopId: string; shotType?: string | null; dayDate?: string | null; weather?: WeatherRow | null; timeLabel?: string | null;
+  skyText?: string | null;
 }) {
   const [row, setRow] = useState<WeatherRow | null>(weather ?? null);
   const [open, setOpen] = useState(false);
@@ -61,7 +65,8 @@ export default function StopWeatherCompact({ stopId, shotType, dayDate, weather,
   }, [row]);
   if (!row || row.temperature_c == null) return null;
 
-  const score = readScore(shotType ?? null, row);
+  const score = skyText ? null : readScore(shotType ?? null, row);
+  const words = skyText ? skyText.charAt(0).toUpperCase() + skyText.slice(1) : conditionsText(row.weather_code);
   const cmp = buildSourceComparison(row);
   const conf = forecastConfidence(dayDate);
   const models = cmp.sources.filter(s => s.present).length;
@@ -81,10 +86,10 @@ export default function StopWeatherCompact({ stopId, shotType, dayDate, weather,
     <View style={st.card}>
       <TouchableOpacity onPress={() => setOpen(o => !o)} activeOpacity={0.8} accessibilityRole="button"
         accessibilityState={{ expanded: open }}
-        accessibilityLabel={`Weather${timeLabel ? ` at ${timeLabel}` : ''}: ${tempText(row.temperature_c)}, ${conditionsText(row.weather_code)}${score ? `, ${score.label}` : ''}. ${open ? 'Show less' : 'Show more'}`}>
+        accessibilityLabel={`Weather${timeLabel ? ` at ${timeLabel}` : ''}: ${tempText(row.temperature_c)}, ${words}${score ? `, ${score.label}` : ''}. ${open ? 'Show less' : 'Show more'}`}>
         <View style={st.r1}>
           <Text style={st.temp}>{tempText(row.temperature_c)}</Text>
-          <Text style={st.cond} numberOfLines={1}>{conditionsText(row.weather_code)}{timeLabel ? ` at ${timeLabel}` : ''}</Text>
+          <Text style={st.cond} numberOfLines={1}>{words}{timeLabel ? ` at ${timeLabel}` : ''}</Text>
         </View>
         {score ? (
           <View style={st.rate}>
