@@ -12,7 +12,7 @@ import { calculateDriveTimesForTrip, recalculateTimeLabels } from '../services/d
 import { pullWeatherForTrip, WeatherRow, conditionIcon, readScore, cToF } from '../services/weather';
 import { getCacheStatus } from '../services/database';
 import DaySummary from '../components/DaySummary';
-import DayWeatherOverview from '../components/DayWeatherOverview';
+import DayWeatherOverview, { TDayWeather } from '../components/DayWeatherOverview';
 import { colors, typography, spacing, radius } from '../theme';
 import { minutesToHoursMin, addMinutesToTimeLabel } from '../utils/helpers';
 import { format, parseISO } from 'date-fns';
@@ -672,7 +672,7 @@ export default function TripScreen() {
             {day?.date ? (
               <DayBar tripId={tripId} date={day.date} planner={planner} score={score} past={pastDay} places={places3}
                 details={score?.reasons ?? []} days={days} weekSame={weekSame} onUse={() => { setPop(null); setGhost(true); }}
-                weather={<DayWeatherOverview rows={Object.values(dayWeather)} dayDate={day?.date} />} />
+                weather={<TDayWeather stops={stops} weather={dayWeather} sky={planner?.sky ?? null} tz={planTz} />} />
             ) : null}
           </View>
         ) : PLANNER_ON ? (
