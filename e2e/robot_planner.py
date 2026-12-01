@@ -20,7 +20,11 @@ import verify as V
 ROBOT = '7e57bed0-0000-4000-8000-000000000004'
 HOST = 'https://ohshrzlvvxyovcjmdajc.supabase.co'
 KEY = 'sb_publishable_T0_nU1MSX1HaW3EOVZ4y_Q_07yC-Jb2'
-VERDICTS = ('Good bet', 'Toss-up', 'Long shot', 'Skip', 'Done, this time has passed', 'Done · this time has passed')
+# What a rated stop card says about its chance (walk-through fixes, 1 Dec 2026): a verdict word; "Fine in cloud" (no verdict);
+# "No forecast yet · typical light"; "Before sunrise" / "After sunset"; a stop that is over: "Done" or its mark (was
+# "Done · this time has passed"); a place nailed on another visit: "Already nailed".
+VERDICTS = ('Good bet', 'Toss-up', 'Long shot', 'Skip', 'Done', 'NAILED', 'GO BACK FOR BETTER', 'Already nailed', 'Fine in cloud',
+            'No forecast yet', 'Before sunrise', 'After sunset')
 PREP = {}
 
 
@@ -235,7 +239,7 @@ def day_choice():
 
 # ---- checks ------------------------------------------------------------------------------------------------
 def chips_check(tag):
-    """Every rated stop on the open day's timeline shows T's chance line (or 'Done, this time has passed')."""
+    """Every rated stop on the open day's timeline shows T's chance line (or 'Done' / its mark once over)."""
     rows = all_screen()
     stops = robot_stops(); tiers = robot_tiers()
     names = {s['name'] for s in stops if s.get('day_id') and tiers.get(s['id']) and s.get('shot_type') != 'logistics'}
@@ -783,9 +787,11 @@ def _robot_walk():
 
 def walk_hold_mark():
     """Hold a stop card -> the reaction bubble (Nailed / Go back / Missed) -> Nailed -> the card says NAILED and the
-    server has it -> Undo -> the mark is gone (Phil, 29 Nov 2026: "make it pop up like holding down a message to react")."""
+    server has it -> Undo -> the mark is gone (Phil, 29 Nov 2026: "make it pop up like holding down a message to react").
+    Since the walk-through fixes (T12, 1 Dec 2026) the marks are offered only once a stop's time has come (a later stop
+    says "has not happened yet"), so the stop held is on a day that is over, the most recent first."""
     today = PREP.get('today') or ''
-    days = rest(f"days?trip_id=eq.{ROBOT}&date=gt.{today}&select=date,day_number,stops(id,name,shot_type,time_label)&order=date") or []
+    days = rest(f"days?trip_id=eq.{ROBOT}&date=lt.{today}&select=date,day_number,stops(id,name,shot_type,time_label)&order=date.desc") or []
     for d in days:
         shoots = [x for x in (d.get('stops') or []) if x.get('shot_type') and x['shot_type'] != 'logistics' and x.get('time_label')]
         st = rest(f"solver_stop_settings?stop_id=in.({','.join(x['id'] for x in shoots)})&tier=not.is.null&shot_status=is.null&select=stop_id") if shoots else []
@@ -817,7 +823,7 @@ def walk_hold_mark():
         opts = [c['label'] for c in b.clickables if lab(c) in ('Nailed it', 'Got it, go back for better', 'Missed it')]
         if not opts:
             print('INFO hold screen: ' + ' | '.join(b.all_texts)[:900] + ' / clickables: ' + ' | '.join(c['label'][:40] for c in b.clickables)[:600], flush=True)
-        V.check('walk-hold-bubble', len(opts) == 3, f"{stop['name']}: {opts}")
+        V.check('walk-hold-bubble', len(opts) == 3 and V.has(b, f"How did {stop['name']} go?"), f"{stop['name']}: {opts}")
         n = button(b, 'Nailed it')
         if n is None: return
         C.tap(n['xy']); time.sleep(3)
@@ -836,7 +842,7 @@ def walk_hold_mark():
         srv = rest(f"solver_stop_settings?stop_id=eq.{stop['id']}&select=shot_status") or [{}]
         V.check('walk-hold-undo', srv[0].get('shot_status') is None, f"server after Undo: {srv}")
         return
-    V.check('walk-hold-bubble', None, 'no unmarked rated stop on a later day')
+    V.check('walk-hold-bubble', None, 'no unmarked rated stop on a day that is over')
 
 
 def report_walk():
