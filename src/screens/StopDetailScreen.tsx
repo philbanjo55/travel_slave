@@ -12,7 +12,7 @@ import { usePhotoUpload } from '../hooks/usePhotoUpload';
 import { useTripStore } from '../store/tripStore';
 import StopTCard from '../components/planner/StopTCard';
 import { labelMinutes, minutesLabel, skyAt, skyWords, tzMinutes } from '../services/planner';
-import { daylit, judgeStay } from '../services/stopPagePure';
+import { daylit, judgeStay, weatherFromT } from '../services/stopPagePure';
 import StopWeatherCard from '../components/StopWeatherCard';
 import StopWeatherCompact from '../components/StopWeatherCompact';
 import MissingScreen from '../components/MissingScreen';
@@ -137,6 +137,12 @@ export default function StopDetailScreen() {
     stayLit ? (s => stayLit(s.t)) : null);
   // a stay wholly before sunrise / after sunset says so in the weather line too (the card's own words, oneChance)
   const stopHintNow = stop ? stopHint(stop.id, planner, stop.name, stop.time_label) : null;
+  // The weather card keeps to plain facts on a trip T plans (S1). Decided before T's plan has loaded too (round 9, run
+  // 10: the first seconds of Jenny Lake's page showed "EXCELLENT · Dry, calm, clear — go · 9 of 10 shootable" because
+  // the card took "no plan yet" for "T does not plan this trip"); a trip T has no plan for at all shows the stars once
+  // that is known.
+  const wxFromT = weatherFromT(PLANNER_ON, planner);
+
   const stopDark = stopHintNow?.dark ?? null;
   const { cams, reload: reloadCams } = useNearbyFrames(PLANNER_ON && stop?.lat != null && stop?.lng != null
     ? { lat: stop.lat, lng: stop.lng } : null);
@@ -244,7 +250,7 @@ export default function StopDetailScreen() {
         {/* Option 3 (Phil, 29 Nov 2026): the weather is a small card that is always there, More opens the full one. */}
         {OPTION3_UI ? <StopWeatherCompact stopId={stop.id} shotType={stop.shot_type} dayDate={day?.date} weather={stop.weather ?? null} timeLabel={stop.time_label}
           skyText={stayRead.long && stayRead.best && !stopDark ? skyWords(stayRead.best.slot) : stopSky ? skyWords(stopSky.start, stopHintNow && !stopHintNow.done ? Math.round(stopHintNow.p * 100) : null) : stopDark ? stopDark : null}
-          skyAtLabel={stayRead.long && stayRead.best && !stopDark ? `${minutesLabel(stayRead.best.min)}, best of your stay` : null} fromT={!!planner?.run} sky={planner?.sky ?? null} tz={planner?.run?.params?.tz ?? currentTripData?.trip?.timezone ?? undefined}
+          skyAtLabel={stayRead.long && stayRead.best && !stopDark ? `${minutesLabel(stayRead.best.min)}, best of your stay` : null} fromT={wxFromT} sky={planner?.sky ?? null} tz={planner?.run?.params?.tz ?? currentTripData?.trip?.timezone ?? undefined}
           sunAt={stop.lat != null && stop.lng != null ? { lat: stop.lat, lng: stop.lng } : null} /> : null}
         {PLANNER_ON && !OPTION3_UI && !hero ? (
           <StopWeatherCard stopId={stop.id} shotType={stop.shot_type} dayDate={day?.date} weather={stop.weather ?? null} />
