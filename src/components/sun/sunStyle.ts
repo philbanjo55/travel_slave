@@ -43,3 +43,14 @@ export function shotName(p: { shot_name?: string | null; subject_name?: string |
 export function shotTitle(p: { code?: string | null; shot_name?: string | null; subject_name?: string | null }): string {
   return p.code ? `${p.code} ${shotName(p)}` : shotName(p);
 }
+
+// What the shot looks at, in words (walk-through S13, 1 Dec 2026): the sun lines read "main: in shadow" and
+// "Last sun on main" because several subjects were saved under the shot's own name ("main", "barn to teton", "upper").
+// A subject named like its shot, or "main", is "the subject"; "Grand Teton (summit)" is "the Grand"; "(summit)" goes.
+export function subjectName(p: { subject_name?: string | null; shot_name?: string | null }): string {
+  const s = String(p.subject_name ?? '').replace(/\s*\((summit|peak|top)\)\s*$/i, '').trim();
+  if (!s || /^main$/i.test(s) || (p.shot_name && s.toLowerCase() === String(p.shot_name).trim().toLowerCase())) return 'the subject';
+  if (/^grand teton$/i.test(s)) return 'the Grand';
+  return s;
+}
+export const capFirst = (s: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
