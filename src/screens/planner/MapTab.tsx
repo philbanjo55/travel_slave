@@ -5,6 +5,7 @@ import { format, parseISO } from 'date-fns';
 import { colors, spacing, radius } from '../../theme';
 import { Plan, PlanRun, TripSetting, fetchDayRuns, fetchPlans, fetchTripSettings, latestByDay } from '../../services/planner';
 import { PlanBody } from '../../components/planner/PlanView';
+import { dayLabel } from '../../services/oldPlanner';
 import { darkMapStyle } from '../DayScreen';
 import { VERDICT_TEXT, verdictOf } from '../../services/plannerWords';
 
@@ -62,7 +63,7 @@ export default function MapTab({ tripId, days, date, setDate, goPlans }: {
       <ScrollView horizontal style={{ flexGrow: 0 }} showsHorizontalScrollIndicator={false} contentContainerStyle={styles.days}>
         {dated.map((d: any) => (
           <TouchableOpacity key={d.id} onPress={() => setDate(d.date)} style={[styles.day, d.date === cur && styles.dayOn]}>
-            <Text style={[styles.dayText, d.date === cur && styles.dayTextOn]}>D{d.day_number} · {format(parseISO(d.date), 'd MMM')}</Text>
+            <Text style={[styles.dayText, d.date === cur && styles.dayTextOn]}>{dayLabel(d.date)}</Text>
           </TouchableOpacity>
         ))}
       </ScrollView>

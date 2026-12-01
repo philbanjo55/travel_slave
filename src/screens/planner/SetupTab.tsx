@@ -6,6 +6,8 @@ import { colors, spacing, radius, typography } from '../../theme';
 import { StopSettings, TripSetting, confirmAllSettings, fetchTripSettings } from '../../services/planner';
 import SettingsEditor, { settingsSummary } from '../../components/planner/SettingsEditor';
 import { TripRules } from '../../components/planner/TellT';
+import { tripPlaces } from '../../services/stopsPage';
+import { dayLabel } from '../../services/oldPlanner';
 
 type Filter = 'guess' | 'mine' | 'unrated' | 'all';
 
@@ -36,6 +38,8 @@ export default function SetupTab({ tripId, days }: { tripId: string; days: any[]
   const shown = shooting.filter(({ s }) => filter === 'all' || kind(s.id) === filter || s.id === open);
   const bookings = days.flatMap((d: any) => (d.stops ?? []).filter((s: any) => s.time_locked).map((s: any) => ({ s, d })));
   const rated = counts.guess + counts.mine;
+  // Places as the Stops page counts them (repeat visits joined); the rows below are visits (walk-through X5).
+  const places = tripPlaces({ days }, settings, () => null).length;
 
   const keepAll = async () => {
     setBusy(true); setNote(null);
@@ -48,7 +52,8 @@ export default function SetupTab({ tripId, days }: { tripId: string; days: any[]
   let lastDay: string | null = null;
   return (
     <ScrollView contentContainerStyle={styles.body}>
-      <Text style={styles.headline}>{rated} rated · {counts.guess} still my guesses</Text>
+      <Text style={styles.headline}>{places} places rated · {counts.guess} still my guesses</Text>
+      <Text style={styles.hint}>Each row is one visit: {rated} rated visits, {counts.all} in all.</Text>
       <View style={styles.bar}>
         <View style={[styles.barMine, { flex: counts.mine || 0.0001 }]} />
         <View style={[styles.barGuess, { flex: counts.guess || 0.0001 }]} />
@@ -70,7 +75,7 @@ export default function SetupTab({ tripId, days }: { tripId: string; days: any[]
         const isOpen = open === s.id;
         return (
           <View key={s.id}>
-            {head ? <Text style={[styles.label, { marginTop: spacing.md }]}>DAY {d.day_number}{d.date ? ` · ${format(parseISO(d.date), 'EEE d MMM').toUpperCase()}` : ''}</Text> : null}
+            {head ? <Text style={[styles.label, { marginTop: spacing.md }]}>{d.date ? dayLabel(d.date).toUpperCase() : `DAY ${d.day_number}`}</Text> : null}
             <TouchableOpacity style={styles.row} onPress={() => setOpen(isOpen ? null : s.id)} activeOpacity={0.8}
               accessibilityState={{ expanded: isOpen }}>
               {st?.tier ? <Text style={styles.tier}>{st.tier}</Text> : <Text style={styles.tierNone}>—</Text>}
@@ -96,7 +101,7 @@ export default function SetupTab({ tripId, days }: { tripId: string; days: any[]
 
       <Text style={[styles.label, { marginTop: spacing.xl }]}>BOOKINGS THE PLANNER WON'T MOVE</Text>
       {bookings.length ? bookings.map(({ s, d }) => (
-        <Text key={s.id} style={styles.booking}>D{d.day_number} {s.time_label ?? ''} · {s.name}</Text>
+        <Text key={s.id} style={styles.booking}>{d.date ? format(parseISO(d.date), 'EEE d MMM') : `Day ${d.day_number}`} {s.time_label ?? ''} · {s.name}</Text>
       )) : <Text style={styles.hint}>None. Lock a stop's time in the trip to keep the planner from moving it.</Text>}
     </ScrollView>
   );

@@ -2,20 +2,26 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, ScrollView, ActivityIndicator, RefreshControl } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
-import { format, parseISO, differenceInCalendarDays } from 'date-fns';
 import { colors, spacing, radius, typography } from '../../theme';
 import {
-  Brief, CameraFrame, ClaudeSpend, PlanRun, TripSetting, fetchBrief, fetchClaudeSpend, fetchDayRuns, fetchScores,
-  fetchTripFrames, fetchTripSettings, latestByDay, planDay, spendLine, usesT, waitForT,
+  Brief, CameraFrame, ClaudeSpend, PlanRun, TripSetting, fetchBrief, fetchClaudeSpend,
+  fetchTripFrames, fetchTripSettings, planDay, spendLine, usesT, waitForT,
 } from '../../services/planner';
 import { startReplan } from '../../services/planningStatus';
-import { ScoreBar, ShotsText } from '../../components/planner/ScoreBar';
+import { ScoreBar } from '../../components/planner/ScoreBar';
 import { FrameModal, FrameTile } from '../../components/planner/CameraView';
-import { dayBadge } from '../../components/planner/dayBadge';
 import { markBriefSeen } from '../../services/plannerSeen';
 import { cachedTrip, storeFrames } from '../../services/cameraCache';
+import { tripWeek } from '../../services/plannerWeek';
+import { VERDICT_TEXT, isBig, verdictOf } from '../../services/plannerWords';
+import { DAY_TAG_TEXT, TAG_COLOR, dayLabel, dayScores, dayTag, outOf10 } from '../../services/oldPlanner';
+import { useTripDayState } from '../../services/tripDayState';
+import { RankGroup, rankGroups, tallyText, tripPlaces } from '../../services/stopsPage';
+import { useTripStore } from '../../store/tripStore';
 
-type DayRow = { id: string; date: string; day_number: number; run?: PlanRun; best?: number | null; mine?: number | null; hasMine?: boolean; top?: string[]; goods?: number };
+// Walk-through X4 / X5 (1 Dec 2026): days in trip time, a day that is over is history, the day number out of 10 as
+// on the trip page, and big subjects counted as PLACES (repeat visits joined, as the Stops page).
+type DayRow = { id: string; date: string; day_number: number; run?: PlanRun; ten?: number | null; tenMine?: number | null; word?: string | null; top?: string[] };
 
 export default function OverviewTab({ tripId, days, goPlans, goTab, extra }: {
   tripId: string; days: any[]; goPlans: (date: string) => void; goTab: (t: 'setup' | 'subjects') => void;
@@ -30,6 +36,10 @@ export default function OverviewTab({ tripId, days, goPlans, goTab, extra }: {
   const [loading, setLoading] = useState(true);
   const [planning, setPlanning] = useState<{ done: number; total: number } | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const tz: string | undefined = useTripStore(st => st.currentTripData?.trip?.timezone) ?? undefined;
+  const clock = useTripDayState(days, tz);
+  const aheadRef = useRef<any>(null);
+  aheadRef.current = clock.ahead;
 
   // Cameras near the trip: the pictures saved on the phone first, then the
   // server's newest (saved for next time).
@@ -44,27 +54,31 @@ export default function OverviewTab({ tripId, days, goPlans, goTab, extra }: {
     setError(null);
     loadCams();
     try {
-      const runs = latestByDay(await fetchDayRuns(tripId));
-      const base: DayRow[] = days.map((d: any) => {
-        const m = runs.get(d.date) ?? {};
-        return { id: d.id, date: d.date, day_number: d.day_number, run: m.forecast ?? m.light };
-      });
       const st = await fetchTripSettings(tripId);
       setSettings(st);
-      const tierMap = new Map(st.map(x => [x.stop_id, x.tier]));
-      const scores = await fetchScores(base.filter(r => r.run).map(r => r.run!), id => tierMap.get(id));
-      setRows(base.map(r => ({ ...r, ...(r.run ? scores.get(r.run.id) : {}) })));
-      const next = base.find(r => differenceInCalendarDays(parseISO(r.date), new Date()) >= 0);
-      if (next) {
-        const tiers = new Map(st.map(s => [s.stop_id, s.tier]));
-        const b = await fetchBrief(tripId, next.date, id => tiers.get(id) ?? null).catch(() => null);
+      const tiers = new Map(st.map(x => [x.stop_id, x.tier]));
+      const tierOf = (id: string) => tiers.get(id) ?? null;
+      // The same week of plans (and the same one chance per visit) as the trip page.
+      const week = await tripWeek(tripId, days, true);
+      setRows(days.map((d: any) => {
+        const td = week.byDate.get(d.date);
+        if (!td?.run) return { id: d.id, date: d.date, day_number: d.day_number };
+        const sc = dayScores(td.best, td.mine, tierOf);
+        const top = (td.best?.visits ?? []).filter(v => isBig(tierOf(v.stop_id)) && verdictOf(v.p_good) === 'good' && !v.dark).map(v => v.name);
+        return { id: d.id, date: d.date, day_number: d.day_number, run: td.run, ten: sc.ten, tenMine: sc.tenMine, word: sc.word,
+                 top: [...new Set(top)].slice(0, 3) };
+      }));
+      // The brief is for the next day still ahead where the trip is (never a day that is over).
+      const nextDay = aheadRef.current;
+      if (nextDay?.date) {
+        const b = await fetchBrief(tripId, nextDay.date, id => tiers.get(id) ?? null).catch(() => null);
         setBrief(b);
         if (b) markBriefSeen(tripId, b.runAt);
-      }
+      } else setBrief(null);
     } catch (e: any) { setError(String(e?.message ?? e)); }
     setLoading(false);
     fetchClaudeSpend().then(setSpend).catch(() => {});
-  }, [tripId, days.length, loadCams]);
+  }, [tripId, days.length, loadCams, clock.ahead?.date]);
 
   useFocusEffect(useCallback(() => { load(); }, [load]));
 
@@ -76,7 +90,7 @@ export default function OverviewTab({ tripId, days, goPlans, goTab, extra }: {
   // Plans every trip day that has none yet (light only before the forecast). Trips T plans:
   // one new T week draft covers every day from tomorrow.
   const planMissing = async () => {
-    const todo = rows.filter(r => !r.run && differenceInCalendarDays(parseISO(r.date), new Date()) >= 0);
+    const todo = rows.filter(r => !r.run && !clock.over(r.date));
     if (usesTPlanner) {
       setPlanning({ done: 0, total: 1 });
       try { const since = await startReplan(tripId); if (todo.length) await waitForT(tripId, todo[todo.length - 1].date, since, () => mounted.current); } catch { /* shown on reload */ }
@@ -94,20 +108,14 @@ export default function OverviewTab({ tripId, days, goPlans, goTab, extra }: {
     load();
   };
 
-  const today = new Date();
-  const next = rows.find(r => differenceInCalendarDays(parseISO(r.date), today) >= 0) ?? rows[0];
-  const missing = rows.filter(r => !r.run && differenceInCalendarDays(parseISO(r.date), today) >= 0).length;
+  const next = clock.ahead ? rows.find(r => r.date === clock.ahead.date) ?? null : null;
+  const missing = rows.filter(r => !r.run && !clock.over(r.date)).length;
   const guesses = settings.filter(s => s.source === 'suggested').length;
-  const big = (t: string) => {
-    const s = settings.filter(x => x.tier === t);
-    return { n: s.length, nailed: s.filter(x => x.shot_status === 'nailed').length, got: s.filter(x => x.shot_status === 'got').length };
-  };
+  // Places, not visits: the Stops page's own grouping and words ("2 to shoot · 1 nailed").
+  const groups: RankGroup[] = rankGroups(tripPlaces({ days }, new Map(settings.map(x => [x.stop_id, x])), () => null));
+  const big = (t: string) => groups.find(g => g.tier === t) ?? { tier: t, places: [], todo: 0, redo: 0, nailed: 0 };
   const god = big('GOD'), sTier = big('S');
-  // Day rows' bars share one scale: the best day's good shots.
-  const maxShots = Math.max(1, ...rows.map(r => Math.max(r.best ?? 0, r.mine ?? 0)));
-  const ahead = rows.filter(r => r.run && differenceInCalendarDays(parseISO(r.date), today) >= 0);
-  const weekT = ahead.reduce((t, r) => t + (r.best ?? 0), 0);
-  const weekMine = ahead.every(r => r.mine != null) ? ahead.reduce((t, r) => t + (r.mine ?? 0), 0) : null;
+  const isToday = next?.date === clock.today;
 
   return (
     <ScrollView contentContainerStyle={styles.body}
@@ -118,30 +126,31 @@ export default function OverviewTab({ tripId, days, goPlans, goTab, extra }: {
       {next ? (
         <TouchableOpacity style={styles.brief} activeOpacity={0.85} onPress={() => goPlans(next.date)}>
           <Text style={styles.label}>
-            {brief ? 'LATEST BRIEF · ' : 'NEXT TRIP DAY · '}DAY {next.day_number} · {format(parseISO(next.date), 'EEE d MMM').toUpperCase()}
+            {brief ? 'LATEST BRIEF · ' : 'NEXT TRIP DAY · '}{isToday ? 'TODAY · ' : ''}{dayLabel(next.date).toUpperCase()}
           </Text>
           {brief ? (
             <>
-              <Text style={styles.briefLine}>{brief.headline}{brief.leave ? ` ${brief.leave}` : ''}</Text>
+              {/* Today in progress: no "Leave 7:01 AM" once the day has begun */}
+              <Text style={styles.briefLine}>{brief.headline}{brief.leave && !isToday ? ` ${brief.leave}` : ''}</Text>
               {brief.changes.map(c => <Text key={c} style={styles.briefSub}>{c}</Text>)}
               {!brief.changes.length ? <Text style={styles.briefSub}>No big changes since the last plan.</Text> : null}
             </>
           ) : next.run ? null : <Text style={styles.briefSub}>Not planned yet. Tap to plan it.</Text>}
           {next.run ? (
             <View style={styles.briefScore}>
-              <ShotsText mine={next.mine} best={next.best} style={styles.briefPct} />
-              <Text style={styles.briefSub}>{next.mine != null && next.mine !== next.best ? "good shots of big subjects expected: your day → T's plan" : 'good shots of big subjects expected'}</Text>
+              <Text style={styles.briefPct}>{outOf10(next.ten)}</Text>
+              <Text style={styles.briefSub}>{[next.word, next.tenMine != null && next.tenMine !== next.ten ? `your order ${outOf10(next.tenMine)}` : null].filter(Boolean).join(' · ')}</Text>
             </View>
           ) : null}
           <View style={styles.briefFoot}>
-            <Text style={[styles.badge, { color: dayBadge(next.date).color }]}>{dayBadge(next.date).text}</Text>
+            {(() => { const t = dayTag(false, next.run); return t ? <Text style={[styles.badge, { color: TAG_COLOR[t] }]}>{DAY_TAG_TEXT[t]}</Text> : <View />; })()}
             <Text style={styles.link}>Open the day's plan ›</Text>
           </View>
         </TouchableOpacity>
-      ) : null}
+      ) : rows.length ? <Text style={styles.hint}>The trip is over.</Text> : null}
 
       <View style={styles.sectionHead}>
-        <Text style={styles.label}>ALL DAYS · GOOD SHOTS OF BIG SUBJECTS</Text>
+        <Text style={styles.label}>ALL DAYS · OUT OF 10</Text>
         {missing > 0 && !planning ? (
           <TouchableOpacity onPress={planMissing} style={styles.smallBtn}>
             <Text style={styles.smallBtnText}>Plan {missing} days</Text>
@@ -149,33 +158,28 @@ export default function OverviewTab({ tripId, days, goPlans, goTab, extra }: {
         ) : null}
         {planning ? <Text style={styles.progress}>Planning {planning.done}/{planning.total}…</Text> : null}
       </View>
-      {ahead.length > 1 ? (
-        <Text style={styles.hint}>
-          From today: T {weekT.toFixed(1)}{weekMine != null ? ` · your days ${weekMine.toFixed(1)}` : ''} good shots of big subjects.
-        </Text>
-      ) : null}
       {rows.map(r => {
-        const b = dayBadge(r.date);
+        const over = clock.over(r.date);
+        const tag = dayTag(over, r.run);
         return (
           <TouchableOpacity key={r.id} style={styles.dayRow} activeOpacity={0.8} onPress={() => goPlans(r.date)}>
-            <View style={{ width: 64 }}>
-              <Text style={styles.dayNum}>DAY {r.day_number}</Text>
-              <Text style={styles.dayDate}>{format(parseISO(r.date), 'EEE d MMM')}</Text>
+            <View style={{ width: 76 }}>
+              <Text style={styles.dayDate}>{dayLabel(r.date)}</Text>
             </View>
             <View style={{ flex: 1 }}>
-              {r.run ? (
+              {over ? <Text style={styles.dayTop}>Day over</Text> : r.run ? (
                 <>
                   <View style={styles.dayScoreRow}>
-                    <ShotsText mine={r.mine} best={r.best} style={styles.dayScore} />
-                    <View style={{ flex: 1 }}><ScoreBar mine={r.mine != null ? (100 * r.mine) / maxShots : null} best={r.best != null ? (100 * r.best) / maxShots : null} height={4} /></View>
+                    <Text style={styles.dayScore}>{outOf10(r.ten)}{r.tenMine != null && r.tenMine !== r.ten ? <Text style={styles.dayMine}>{`  your order ${outOf10(r.tenMine)}`}</Text> : null}</Text>
+                    <View style={{ flex: 1 }}><ScoreBar mine={r.tenMine != null ? r.tenMine * 10 : null} best={r.ten != null ? r.ten * 10 : null} height={4} /></View>
                   </View>
                   <Text style={styles.dayTop} numberOfLines={1}>
-                    {r.top?.length ? `Good bet${r.top.length === 1 ? '' : 's'}: ${r.top.join(' · ')}` : (r.best ?? 0) < 0.1 ? 'No good bet among the big subjects' : (r.best ?? 0) >= 0.4 ? 'Toss-ups at best' : 'Long shots only'}
+                    {r.top?.length ? `${VERDICT_TEXT.good}${r.top.length === 1 ? '' : 's'}: ${r.top.join(' · ')}` : r.word ?? ''}
                   </Text>
                 </>
               ) : <Text style={styles.dayTop}>Not planned</Text>}
             </View>
-            <Text style={[styles.badge, { color: b.color }]}>{b.text}</Text>
+            {tag ? <Text style={[styles.badge, { color: TAG_COLOR[tag] }]}>{DAY_TAG_TEXT[tag]}</Text> : null}
             <Ionicons name="chevron-forward" size={16} color={colors.textTertiary} />
           </TouchableOpacity>
         );
@@ -183,10 +187,10 @@ export default function OverviewTab({ tripId, days, goPlans, goTab, extra }: {
 
       <Text style={[styles.label, { marginTop: spacing.xl }]}>YOUR BIG SUBJECTS</Text>
       <TouchableOpacity style={styles.subjRow} onPress={() => goTab('subjects')} activeOpacity={0.85}>
-        {[['GOD', god], ['S', sTier]].map(([t, c]: any) => (
-          <View key={t} style={styles.subjCard}>
-            <Text style={styles.subjTier}>{t} <Text style={styles.subjCount}>{c.n}</Text></Text>
-            <Text style={styles.subjLine}>{c.nailed} nailed · {c.got} go back · {c.n - c.nailed - c.got} to go</Text>
+        {[god, sTier].map(g => (
+          <View key={g.tier} style={styles.subjCard}>
+            <Text style={styles.subjTier}>{g.tier} <Text style={styles.subjCount}>{g.places.length} {g.places.length === 1 ? 'place' : 'places'}</Text></Text>
+            <Text style={styles.subjLine}>{tallyText(g) || 'none rated'}</Text>
           </View>
         ))}
       </TouchableOpacity>
@@ -239,6 +243,7 @@ const styles = StyleSheet.create({
   dayNum: { ...typography.labelMedium, color: colors.textSecondary },
   dayDate: { fontSize: 13, fontWeight: '600', color: colors.textPrimary },
   dayScore: { fontSize: 15, color: colors.textPrimary, minWidth: 80 },
+  dayMine: { fontSize: 11, color: colors.textSecondary },
   dayScoreRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   briefScore: { gap: 4, marginTop: 2 },
   briefPct: { fontFamily: 'Georgia', fontSize: 22, color: colors.textPrimary },
