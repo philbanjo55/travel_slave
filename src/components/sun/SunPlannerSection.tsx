@@ -24,7 +24,7 @@ import SunHorizonPanel from './SunHorizonPanel';
 import VantagePhoto from './VantagePhoto';
 import FullScreenPhotoViewer from '../FullScreenPhotoViewer';
 import type { Pair } from '../../utils/sunEngine';
-import { LABELS, PHASE_COLORS, SUN, capFirst, compassPoint, shotName, shotTitle, subjectName } from './sunStyle';
+import { LABELS, PHASE_COLORS, SUN, capFirst, compassPoint, lightDetail, shotName, shotTitle, subjectName } from './sunStyle';
 import Sun3DPanel from './Sun3DPanel';
 import WalkToShot from './WalkToShot';
 import { useNearView } from './nearView';
@@ -288,8 +288,8 @@ function Planner({ stop, tripId, stopId, timeLabel, onEdit, plan, stopName, stop
         <View style={[styles.chip, { backgroundColor: lab.bg }]}>
           <Text style={[styles.chipText, { color: lab.fg }]}>{lab.text}</Text>
         </View>
-        <Text style={styles.detail} numberOfLines={1}>
-          {lab.detail}{showAngle ? ` · ${Math.round(light.delta!)}°` : ''}
+        <Text style={styles.detail} numberOfLines={2}>
+          {lightDetail(light.label, subj)}{showAngle ? ` · ${Math.round(light.delta!)}°` : ''}
         </Text>
         {/* where the subject is from the stand spot (walk-through S16: "facing SW" read like a second camera direction
             beside the picture's "Looking WSW 246°", which is where the camera points) */}
