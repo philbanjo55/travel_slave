@@ -24,8 +24,12 @@ export const VERDICT_COLOR: Record<Verdict, string> = { good: colors.signalOk, e
 // Phil, 28 Nov 2026 ("Shouldn't good bet be higher than 50%"): 50% is a coin flip, about the share of winter daylight
 // hours the Tetons are out anyway. Good bet from 70%, Toss-up 40-69%, Long shot 10-39%, Skip under 10%.
 export const GOOD_AT = 0.7, EVEN_AT = 0.4, LONG_AT = 0.1;
-export const verdictOf = (p: number | null | undefined): Verdict =>
-  p == null ? 'skip' : p >= GOOD_AT ? 'good' : p >= EVEN_AT ? 'even' : p >= LONG_AT ? 'long' : 'skip';
+// The word follows the number AS SHOWN (whole percents; round 10: a 39.6% chance reads "40%" and must not be a Long shot).
+export const verdictOf = (p: number | null | undefined): Verdict => {
+  if (p == null || !Number.isFinite(p)) return 'skip';
+  const q = Math.round(100 * p);
+  return q >= Math.round(GOOD_AT * 100) ? 'good' : q >= Math.round(EVEN_AT * 100) ? 'even' : q >= Math.round(LONG_AT * 100) ? 'long' : 'skip';
+};
 
 // ---- What T's sources say about the peaks, in words beside the CHANCE number (round 5, 1 Dec 2026) -------------------
 // The count (how many of T's sources give the peaks better-than-even odds) and the chance (their average) can point
@@ -239,17 +243,25 @@ export function dayTen(plan: Plan | undefined | null, tierOf: (id: string) => st
     if (v.p_good == null || v.done || !tierOf(v.stop_id)) continue;
     best.set(v.stop_id, Math.max(best.get(v.stop_id) ?? 0, v.p_good));
   }
-  if (!best.size) return null;
+  return tenOfShown([...best.values()]);
+}
+// The day number from the chances AS THE CARDS SHOW THEM (whole percents), out of 10 (round 10, 1 Dec 2026: Thu's
+// cards read 39%, 39%, 40%, 40%, 40%, 40% under "3/10 · Long shot day"; the day must be read off the same numbers the
+// reader sees). null = no chance.
+export const pctShown = (p: number) => Math.round(100 * p);
+export function tenOfShown(ps: number[]): number | null {
+  if (!ps.length) return null;
   let t = 0;
-  for (const p of best.values()) t += p;
-  return (10 * t) / best.size;
+  for (const p of ps) t += pctShown(p);
+  return t / (10 * ps.length);
 }
 // The day's word is the stops' word on the day's exact average (the same thresholds as a stop's chance), and the number
 // shown stays inside that word's band (App walk-through, 1 Dec 2026: "4/10 Toss-up day" sat over stops reading 33%,
 // 34%, 34% Long shot, because 3.5 rounded up into Toss-up): Good bet 7-10, Toss-up 4-6, Long shot 1-3, Skip 0.
-// One rule (round 8, 1 Dec 2026: Wed / Thu cards averaging 39% showed 3 while Tue's 76.5% showed 8, one rounded down and
-// one up): the number shown is the whole tenths ROUNDED DOWN (3.9 -> 3, 7.65 -> 7), and the word is the band of the
-// number shown (7-10 Good bet, 4-6 Toss-up, 1-3 Long shot, 0 Skip), so they can never disagree.
+// One rule (round 10, 1 Dec 2026, Phil's reviewers: rounding down called a day of 39-40% cards "3/10 · Long shot day"
+// and a 77% stop "7/10"): the number shown is the average ROUNDED TO THE NEAREST whole (3.97 -> 4, 7.7 -> 8, 3.5 -> 4),
+// and the word is the band of the number shown (7-10 Good bet, 4-6 Toss-up, 1-3 Long shot, 0 Skip), so the number and
+// its word can never disagree.
 // The week tile's last line and what a screen reader hears for it (round 9, run 10: today's tile read "same from now",
 // a word the review had flagged on the tiles; the day bar for the same state says "REST OF TODAY" and "Matches T from
 // now on"). past = done; no plan; stops in or out; only new times; today's morning differed but the rest matches; matches.
@@ -263,7 +275,7 @@ export function tileWords(tile: { past: boolean; planned: boolean; changes: numb
   return { text: 'matches T', label: 'matches T' };
 }
 
-export const tenShown = (x: number) => Math.max(0, Math.min(10, Math.floor(x + 1e-9)));
+export const tenShown = (x: number) => Math.max(0, Math.min(10, Math.round(x + 1e-9)));
 export const tenText = (x: number | null | undefined) => (x == null ? '–' : String(tenShown(x)));
 export const tenVerdict = (x: number | null | undefined): Verdict | null => (x == null ? null : verdictOf(tenShown(x) / 10));
 

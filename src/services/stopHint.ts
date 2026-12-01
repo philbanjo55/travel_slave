@@ -1,7 +1,7 @@
 // A stop's chance on the shown day at a given time (the trip page's cards and the stop page read the same function, so
 // the two show one number). Pure (no React): tools/day_number/stop_hint_test.ts runs it in node.
 import { LIGHT_WORDS, PlanVisit, clock12, labelMinutes, tzMinutes } from './planner';
-import { VERDICT_TEXT, countText, isLightOnly, verdictOf } from './plannerWords';
+import { VERDICT_TEXT, countText, isLightOnly, tenOfShown, verdictOf } from './plannerWords';
 import type { DayPlanner } from '../components/planner/DayPlannerHints';
 
 // A stop's T chance at its time on the shown day, its light, and one hint: a better time that
@@ -74,8 +74,5 @@ export function cardsTen(rows: CardRow[], planner: DayPlanner | null, opts: { no
     const k = placeName(r.name) || r.id;
     best.set(k, Math.max(best.get(k) ?? 0, h.p));
   }
-  if (!best.size) return null;
-  let t = 0;
-  for (const p of best.values()) t += p;
-  return (10 * t) / best.size;
+  return tenOfShown([...best.values()]);
 }
