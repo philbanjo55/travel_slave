@@ -1,7 +1,7 @@
 // A stop's chance on the shown day at a given time (the trip page's cards and the stop page read the same function, so
 // the two show one number). Pure (no React): tools/day_number/stop_hint_test.ts runs it in node.
 import { LIGHT_WORDS, PlanVisit, clock12, labelMinutes, tzMinutes } from './planner';
-import { VERDICT_TEXT, countText, verdictOf } from './plannerWords';
+import { VERDICT_TEXT, countText, isLightOnly, verdictOf } from './plannerWords';
 import type { DayPlanner } from '../components/planner/DayPlannerHints';
 
 // A stop's T chance at its time on the shown day, its light, and one hint: a better time that
@@ -53,3 +53,29 @@ export function stopHint(stopId: string, planner: DayPlanner | null, name?: stri
   return { p: v.p_good, light, chip, count, peaks, dark };
 }
 
+
+// The day number from the cards as they are drawn (emulator run 7, 1 Dec 2026: Tue's cards read 76%, 76%, 77% under
+// "6 /10 Toss-up day": the number came from T's plan, which still held a 7:15 AM visit T had made before the camera
+// re-plan, and not the 6:30 AM ski outing under way on Phil's list). On a day that IS T's plan ("THIS DAY") the trip page
+// shows Phil's rows, so the number is the average of exactly the numbers those cards show: each rated photo row with a
+// chance (the same stopHint as the card), a place twice counted once at its better row; rows that are over (history,
+// no number), nailed places (no number) and typical-light days (no number) are left out. null = no card with a number.
+export type CardRow = { id: string; name?: string | null; time_label?: string | null; duration_minutes?: number | null; shot_type?: string | null };
+export function cardsTen(rows: CardRow[], planner: DayPlanner | null, opts: { nowMin?: number | null; past?: boolean; minutesOf: (label?: string | null) => number | null }): number | null {
+  if (!planner?.run || opts.past || isLightOnly(planner.run)) return null;
+  const best = new Map<string, number>();
+  for (const r of rows) {
+    if (!r?.id || !r.shot_type || r.shot_type === 'logistics' || !planner.tiers?.get(r.id)) continue;
+    const a = opts.minutesOf(r.time_label);
+    if (opts.nowMin != null && a != null && a + Number(r.duration_minutes ?? 0) <= opts.nowMin) continue;   // over: history
+    if (planner.nailed?.has(r.id)) continue;
+    const h = stopHint(r.id, planner, r.name, r.time_label);
+    if (!h || h.done) continue;
+    const k = placeName(r.name) || r.id;
+    best.set(k, Math.max(best.get(k) ?? 0, h.p));
+  }
+  if (!best.size) return null;
+  let t = 0;
+  for (const p of best.values()) t += p;
+  return (10 * t) / best.size;
+}

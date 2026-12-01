@@ -226,11 +226,15 @@ export const shotsText = (x: number) => (x >= 9.95 ? String(Math.round(x)) : x.t
 // the average chance over the rated stops on a plan, at the plan's times, out of 10. Tiers do not enter: they decide
 // what T goes for, not how good the day is, so a day of A and B stops in great weather scores high. A stop visited
 // twice counts once, at its better visit. null = no rated stop with a chance on the plan.
+// A visit that is over (T's `done`: before the re-plan that made the plan) is history and shows no number anywhere, so it
+// does not count either (emulator run 7, 1 Dec 2026: Tue read "6 /10 Toss-up day" over cards of 76%, 76%, 77% because
+// T's plan still held its 7:15 AM Cunningham Cabin at 33%, done before the camera re-plan; the trip page then reads the
+// day number off the cards themselves: stopHint cardsTen).
 export function dayTen(plan: Plan | undefined | null, tierOf: (id: string) => string | null | undefined): number | null {
   if (!plan) return null;
   const best = new Map<string, number>();
   for (const v of plan.visits) {
-    if (v.p_good == null || !tierOf(v.stop_id)) continue;
+    if (v.p_good == null || v.done || !tierOf(v.stop_id)) continue;
     best.set(v.stop_id, Math.max(best.get(v.stop_id) ?? 0, v.p_good));
   }
   if (!best.size) return null;

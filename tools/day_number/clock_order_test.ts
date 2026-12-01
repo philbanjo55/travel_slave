@@ -50,4 +50,19 @@ eq("Teton Point at T's 12:00 overlaps nothing; at Phil's 8:15 it touches nothing
 const kinds2 = [{ kind: 'added' }, { kind: 'skipped' }, { kind: 'skipped' }, { kind: 'same' }, { kind: 'moved', mineTime: '7:30 AM' }] as any[];
 eq("Phil's own rows overlap each other, faded or not (T1): Oxbow 7:10 and his Teton Point at 7:30", overlapsByList(wed, kinds2, labelMinutes).get(1), ['Teton Point Turnout']);
 eq('no kinds = every row is yours', overlapsByList(wed, null, labelMinutes).get(1), ['T.A. Moulton Barn']);
+// Two rows of the same place are one stay (emulator run 7, Sat 28 Nov as stored: Snake River Overlook 7:05 AM for 100 min
+// and 7:15 AM for 30 min, after an Accept): never "Overlaps Snake River Overlook" on each other; a row of another place
+// inside either still overlaps it.
+const sat2 = [
+  { id: 'a', name: 'Snake River Overlook', time_label: '7:05 AM', duration_minutes: 100 },
+  { id: 'b', name: 'Snake River Overlook', time_label: '7:15 AM', duration_minutes: 30 },
+  { id: 'c', name: 'Teton Point Turnout', time_label: '8:15 AM', duration_minutes: 20 },
+  { id: 'd', name: 'Blacktail Ponds Overlook', time_label: '9:00 AM', duration_minutes: 35 },
+] as any[];
+const s2 = overlapsOf(sat2, labelMinutes);
+eq('same place 7:05 / 7:15: not each other, Teton Point inside the long one', s2.get(0), ['Teton Point Turnout']);
+eq('the 7:15 row overlaps nothing', s2.get(1), undefined);
+eq('Teton Point 8:15 overlaps the long Snake River row', s2.get(2), ['Snake River Overlook']);
+eq('Blacktail fine', s2.get(3), undefined);
+eq('same place by name, any case', overlapsOf([{ name: 'Oxbow Bend', time_label: '7:00 AM', duration_minutes: 60 }, { name: 'oxbow bend ', time_label: '7:30 AM', duration_minutes: 30 }] as any[], labelMinutes).size, 0);
 console.log(fail ? `${fail} FAILED` : 'ALL PASS');
