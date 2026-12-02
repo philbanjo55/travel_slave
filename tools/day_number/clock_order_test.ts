@@ -51,7 +51,7 @@ const kinds2 = [{ kind: 'added' }, { kind: 'skipped' }, { kind: 'skipped' }, { k
 // Round 8 (NEW-1) checked a faded card only against times on screen; round 10 (R3-9) checks a faded row (Phil's own list)
 // against Phil's own list at his own times, T's moved rows at the time Phil had them: Teton Point at Phil's 7:30 sits
 // inside the faded Oxbow 7:10-8:10, so the faded Oxbow says so ("On your list it overlaps Teton Point Turnout").
-eq("faded Oxbow names Teton Point at Phil's own 7:30 (round 10, R3-9)", overlapsByList(wed, kinds2, labelMinutes).get(1), ['Teton Point Turnout']);
+eq("faded Oxbow names Teton Point at Phil's own 7:30 (round 10, R3-9)", overlapsByList(wed, kinds2, labelMinutes).get(1), ['Teton Point Turnout at 7:30 AM']);
 // Round 8 cases as seen in run 9 (Teton Live, Wed 2 Dec and Thu 3 Dec):
 // Wed: T moves Moulton to 8:15 AM-12:20 PM; Phil's Oxbow 7:10 and Cunningham 8:40 are faded. No mark names a faded row.
 const wed9 = [
@@ -64,8 +64,8 @@ const k9 = [{ kind: 'skipped' }, { kind: 'moved', mineTime: '7:00 AM' }, { kind:
 const w9 = overlapsByList(wed9, k9, labelMinutes);
 eq("Wed: T's Moulton 8:15 (green) names no faded row", w9.get(1), undefined);
 // round 10 (R3-9): on Phil's own list Moulton is at 7:00 AM-11:05 AM, so both faded rows clash with it
-eq('Wed: faded Oxbow 7:10-8:10 names your Moulton (7:00 on your list)', w9.get(0), ['T.A. Moulton Barn']);
-eq('Wed: faded Cunningham 8:40 names your Moulton (7:00 on your list)', w9.get(2), ['T.A. Moulton Barn']);
+eq('Wed: faded Oxbow 7:10-8:10 names your Moulton (7:00 on your list)', w9.get(0), ['T.A. Moulton Barn at 7:00 AM']);
+eq('Wed: faded Cunningham 8:40 names your Moulton (7:00 on your list)', w9.get(2), ['T.A. Moulton Barn at 7:00 AM']);
 // Thu: Willow Flats 9:45-10:05 (on both lists) and Teton Point shown at T's 10:45-11:05: 40 min apart, no mark.
 const thu9 = [
   { id: 'ox', name: 'Oxbow Bend', time_label: '8:30 AM', duration_minutes: 60 },

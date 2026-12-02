@@ -30,13 +30,20 @@ const samePlaceName = (a: string | null | undefined, b: string | null | undefine
 export function overlapsOf(rows: { id?: string; name?: string | null; time_label?: string | null; duration_minutes?: number | null }[],
                            minutesOf: (label?: string | null) => number | null): Map<number, string[]> {
   const out = new Map<number, string[]>();
+  overlapIdx(rows, minutesOf).forEach((js, i) => out.set(i, js.map(j => rows[j].name ?? '')));
+  return out;
+}
+// The same, as row indexes (index -> the indexes it overlaps).
+function overlapIdx(rows: { name?: string | null; time_label?: string | null; duration_minutes?: number | null }[],
+                    minutesOf: (label?: string | null) => number | null): Map<number, number[]> {
+  const out = new Map<number, number[]>();
   const span = rows.map(r => { const a = minutesOf(r.time_label); const d = Number(r.duration_minutes ?? 0); return a == null || !(d > 0) ? null : [a, a + d] as const; });
   for (let i = 0; i < rows.length; i++) for (let j = i + 1; j < rows.length; j++) {
     const a = span[i], b = span[j];
     if (!a || !b || samePlaceName(rows[i].name, rows[j].name)) continue;
     if (b[0] < a[1] && a[0] < b[1]) {
-      out.set(i, [...(out.get(i) ?? []), rows[j].name ?? '']);
-      out.set(j, [...(out.get(j) ?? []), rows[i].name ?? '']);
+      out.set(i, [...(out.get(i) ?? []), j]);
+      out.set(j, [...(out.get(j) ?? []), i]);
     }
   }
   return out;
@@ -91,7 +98,10 @@ export function overlapsByList(rows: ListRow[], kinds: RowKind[] | null,
   // and the faded Oxbow / Cunningham said nothing because Moulton showed at T's 8:15 AM); only the faded row is marked
   const mine = rows.map((_, i) => i).filter(i => kindOf(i) === 'same' || kindOf(i) === 'skipped' || (kindOf(i) === 'moved' && !!kinds[i]?.mineTime));
   const asMine = (i: number) => (kindOf(i) === 'moved' ? { ...rows[i], time_label: kinds[i]!.mineTime } : rows[i]);
-  overlapsOf(mine.map(asMine), minutesOf).forEach((names, j) => { if (kindOf(mine[j]) === 'skipped') put(mine[j], names); });
+  // round 14 (N6-8: Thu's faded Snake River 7:05 AM "On your list it overlaps Oxbow Bend" while Oxbow showed at T's
+  // 12:45 PM): a row the page draws at T's time is named with the time it has on your list ("Oxbow Bend at 7:30 AM")
+  const nameAt = (i: number) => (kindOf(i) === 'moved' && kinds[i]?.mineTime ? `${shortStop(rows[i].name)} at ${kinds[i]!.mineTime}` : rows[i].name ?? '');
+  overlapIdx(mine.map(asMine), minutesOf).forEach((js, j) => { if (kindOf(mine[j]) === 'skipped') put(mine[j], js.map(k => nameAt(mine[k]))); });
   return out;
 }
 

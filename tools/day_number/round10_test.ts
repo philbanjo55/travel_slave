@@ -128,8 +128,8 @@ const wedRows = [{ name: 'Oxbow Bend', time_label: '7:10 AM', duration_minutes: 
   { name: 'Cunningham Cabin', time_label: '8:40 AM', duration_minutes: 40 }];
 const lm = (l?: string | null) => { const m = (l ?? '').match(/^(\d+):(\d+) (AM|PM)$/); return m ? (+m[1] % 12 + (m[3] === 'PM' ? 12 : 0)) * 60 + +m[2] : null; };
 const ov = overlapsByList(wedRows, [{ kind: 'skipped' }, { kind: 'moved', mineTime: '8:00 AM' }, { kind: 'skipped' }], lm);
-eq('faded Oxbow names your Moulton', ov.get(0), ['T.A. Moulton Barn']);
-eq('faded Cunningham names your Moulton', ov.get(2), ['T.A. Moulton Barn']);
+eq('faded Oxbow names your Moulton', ov.get(0), ['T.A. Moulton Barn at 8:00 AM']);
+eq('faded Cunningham names your Moulton', ov.get(2), ['T.A. Moulton Barn at 8:00 AM']);
 eq("T's Moulton (green) names no faded row", ov.get(1), undefined);
 
 // R3-13: a tile whose week is not read yet says nothing (never "not planned")

@@ -596,6 +596,20 @@ export function dayChanges(dayStops: any[], allDays: any[], mine: Plan | undefin
   }
   return out;
 }
+// T's own length of a visit drawn on T's day (round 14: T's visits ran 10 min longer than the day page showed, Moulton
+// 255 vs your 245, the ski return 30 vs 20). T plans in 15-minute steps and rounds every stay UP to a whole step
+// (solver-replay: len = ceil(minutes / 15) slots), so its visit ends there and its next drive leaves then. The row of T's
+// plan at that time (its own stop, or the same place by name, starting within 10 min of the row's time); null = none.
+export function tStayFor(row: { id: string; name?: string | null; time_label?: string | null }, best: Plan | undefined, tz: string | undefined): number | null {
+  const at = labelMinutes(row.time_label);
+  if (at == null || !best) return null;
+  const key = (n: unknown) => String(n ?? '').trim().toLowerCase();
+  const v = best.visits.find(x => x.start && x.end && (x.stop_id === row.id || key(x.name) === key(row.name))
+    && Math.abs((tzMinutes(x.start, tz) ?? -999) - at) < 10);
+  const len = v ? Math.round((Date.parse(v.end!) - Date.parse(v.start!)) / 60000) : null;
+  return len != null && len > 0 ? len : null;
+}
+
 // Where a stop T brings into a day comes from (round 14, N6-2: Wed "+ Snake River Overlook", Thu "+ Shane Cabins" read as
 // new places while the other day said "→ Wed" / "→ Thu": T's plan used entries of those places sitting on days that are
 // over). The day of T's own stop row when that day is not over; else the nearest day not over (not this one) that has the
