@@ -6,7 +6,7 @@ import {
   WeatherRow, summarizeDay, conditionIcon, conditionsText, shortDate, cToF, kmhToMph,
   verificationStatus, forecastConfidence, lastFetchedISO, updatedAgoText,
 } from '../services/weather';
-import { daylit, gustKmhOf, rainChanceOf, tempCOf } from '../services/stopPagePure';
+import { daylit, gustKmhOf, middleOfModels, rainChanceOf, tempCOf } from '../services/stopPagePure';
 import { SkyCard, skyParts } from '../services/daySky';
 import { UNSURE_MEANS, UNSURE_WORDS, sourcesLine } from '../services/plannerWords';
 export type { SkyCard } from '../services/daySky';
@@ -181,7 +181,8 @@ export function TDayWeather({ stops, weather, sky, tz, cards, camLine }: {
   // How many sources the day's counts are out of, and why it can differ from another day's (round 8: Thu's pages said
   // "6 of 7" where Tue / Wed said "of 6"): T plans each day on the forecasts that reach it.
   const of = sky?.slots?.length ? Math.max(...sky.slots.map(x => x.of ?? 0)) : 0;
-  const srcLine = of > 0 ? sourcesLine(of) : null;
+  const models = rows.reduce((m, r) => { const x = middleOfModels(r); return x?.fromT ? Math.max(m, x.centres ?? 0) : m; }, 0);
+  const srcLine = of > 0 ? sourcesLine(of, models || null) : null;
   // what "sources unsure" means, once, where the day's words use it (round 12, T16)
   const means = parts.some(x => x.includes(UNSURE_WORDS)) ? UNSURE_MEANS : null;
   return (

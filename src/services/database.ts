@@ -1,5 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as FileSystem from 'expo-file-system/legacy';
+import { T_SOURCES_NORTH, T_SOURCES_SOUTH } from './stopPagePure';
 
 // WHERE THINGS LIVE
 //
@@ -85,9 +86,27 @@ export async function cacheTrips(trips: any[]): Promise<void> {
 // distribution, the spread across centres and the run-to-run drift. `raw`
 // holds a second copy of all four, and the app reads none of them from there.
 // Dropped on the way to disk; nothing in memory is touched.
+// Parity Q-01 (2 Dec 2026): the stop cards show the middle of T's own models (stopPagePure middleOfModels, read from
+// raw.models), so the saved copy keeps those models' readings, only the numbers the cards use (~1 kB a stop); without
+// them an offline card fell back to one model's numbers.
+const T_MODEL_KEYS = [...new Set([...T_SOURCES_SOUTH, ...T_SOURCES_NORTH])];
+const T_MODEL_FIELDS = ['cloud_cover_pct', 'cloud_cover_low_pct', 'cloud_cover_high_pct', 'precip_probability_pct', 'precip_mm',
+  'wind_gusts_kmh', 'temperature_c', 'apparent_temperature_c', 'wind_speed_kmh', 'wind_direction_deg', 'relative_humidity_pct',
+  'visibility_m', 'surface_pressure_hpa'];
 export function slimCachedWeather(w: any): any {
   if (!w || typeof w !== 'object' || !w.raw || typeof w.raw !== 'object') return w ?? null;
   const { models, ensemble, consensus, convergence, ...keep } = w.raw;
+  if (models && typeof models === 'object') {
+    const t: Record<string, Record<string, unknown>> = {};
+    for (const m of T_MODEL_KEYS) {
+      const r = (models as any)[m];
+      if (!r || typeof r !== 'object') continue;
+      const o: Record<string, unknown> = {};
+      for (const f of T_MODEL_FIELDS) if (r[f] != null) o[f] = r[f];
+      t[m] = o;
+    }
+    if (Object.keys(t).length) (keep as any).models = t;
+  }
   return { ...w, raw: keep };
 }
 
