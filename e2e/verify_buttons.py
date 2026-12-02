@@ -3384,7 +3384,16 @@ def offline_o3():
         C.launch()
         if open_live() is None:
             orig('offo3-trip-opens', False, 'Teton Live did not open offline'); return
+        # round 10 (R3-13: the offline start said "not planned · no plan" and "Not planned yet: tap Re-plan from now on" for a
+        # few seconds before the saved plan showed): from the first read on, never "not planned" when a plan was saved
+        early = [C.capture(0.5) for _ in range(3)]
         s = C.capture(3)
+        early.append(s)
+        np_ = sorted({t[:60] for e in early for t in e.all_texts + [c['label'] for c in e.clickables]
+                      if 'Not planned yet' in t or re.search(r', not planned\b', t) or t.strip() in ('no plan', 'not planned')
+                      or re.search(r'Re-plan: from now on, Tomorrow on', t)})
+        orig('offo3-no-not-planned', not np_, f"first reads after the offline start: {np_ or 'no not-planned words'}")
+        orig('proof-R3-13', not np_, f"(offline section) first reads after the offline start: {np_ or 'no not-planned words'}")
         orig('offo3-trip-opens', True)
         orig('offo3-replan-card', V.has(s, 'Re-plan from now on'))
         tiles = [c for c in s.clickables if re.match(r'Day \d+, ', c['label'])]
@@ -3440,7 +3449,20 @@ def tour_shot(tag, state=None, run=None):
     s = state if state is not None else C.capture(1)
     ts = [t for t in s.all_texts if t.strip()]
     print(f'TEXT [tour-{TOUR_N[0]:02d}-{tag}] ' + ' ¦ '.join(t.replace("\n", " ")[:110] for t in ts[:90]), flush=True)
-    name = C.screenshot(f'tour-{TOUR_N[0]:02d}-{tag}')
+    # Round 10 (run 11: every proof picture after #429 was the same Wednesday trip page): a capture holds the screen's
+    # texts, not its picture, so a check handed an earlier capture photographed whatever was on screen by then. A capture
+    # keeps the picture taken with it (s._shot) and reuses it; a capture never photographed is photographed only while the
+    # screen still shows it (texts mostly the same), else no picture is saved (the TEXT line above is the evidence).
+    name = getattr(s, '_shot', None)
+    if name is None:
+        if state is not None and not tour_same_screen(state):
+            print(f'INFO tour shot {tag}: the screen has moved on since this capture; no picture saved (the TEXT line is it)', flush=True)
+            return s
+        name = C.screenshot(f'tour-{TOUR_N[0]:02d}-{tag}')
+        try:
+            s._shot = name
+        except Exception:
+            pass
     try:
         from PIL import Image
         im = Image.open(os.path.join(os.environ.get('OUT', 'out'), 'shots', name + '.png')).convert('RGB')
@@ -3451,6 +3473,26 @@ def tour_shot(tag, state=None, run=None):
     except Exception as e:
         print(f'INFO tour shot {tag}: not saved ({e!r})', flush=True)
     return s
+
+
+def tour_same_screen(state, need=0.6):
+    """The screen still shows this capture (its texts mostly the same as a fresh read)."""
+    try:
+        now = C.capture(0.3)
+    except Exception:
+        return False
+    a, b = set(state.all_texts), set(now.all_texts)
+    if not a and not b:
+        return True
+    return len(a & b) / max(1, len(a | b)) >= need
+
+
+def pf_cap_with(pred, caps=None):
+    """An earlier capture (with its own picture) whose texts satisfy pred: the evidence screen for a check made after the
+    app has moved on (round 10). caps default: every stop page read, then the day pages."""
+    pool = list(caps) if caps is not None else [c for _, _, cs in PF.get('stop_pages', []) for c in cs] + \
+        [c for r in (PF.get('days') or {}).values() for c in r.get('caps', [])]
+    return next((c for c in pool if c is not None and any(pred(t) for t in c.all_texts)), None)
 
 
 def tour_page(tag, max_swipes=7):
@@ -3868,13 +3910,16 @@ PF_ROW = re.compile(r"^(\d{1,2}:\d\d [AP]M) (.+?)(, new in T's plan|, not in T's
 PF_PCT = re.compile(r'^(\d{1,3})(?:%$| percent chance\b)')
 PF_HEAD = re.compile(r'^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday) \d{1,2} (January|February|March|April|May|June|July|August|'
                      r'September|October|November|December)$')
-PF_DRIVE = re.compile(r'^(?:(\d+) min|(\d+)h(?: (\d+)m)?)( drive, (-?\d+) min between stops| drive, but the stops overlap by .+)?$')
+PF_DRIVE = re.compile(r'^(?:(\d+) min|(\d+)h(?: (\d+)m)?)( drive, arrives .+ late| drive, (-?\d+) min between stops| drive, but the stops overlap by .+)?$')
 PF = {}          # what the proof run has read so far (shared between steps)
 PROOF_IDS = ('NEW1', 'NEW2', 'NEW3', 'NEW4', 'NEW5', 'NEW6', 'T1', 'T2', 'T3', 'T3b', 'T4', 'T5', 'T5b', 'T6', 'T7', 'T8', 'T9', 'T10', 'T11', 'T12', 'T13', 'T15', 'T16', 'T17', 'T18', 'T19',
              'T20', 'T21', 'T22', 'X1', 'X2', 'X3', 'X4', 'X5', 'X6', 'X7', 'X8', 'S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9', 'S10',
              'S11', 'S12', 'S13', 'S14', 'S15', 'S16', 'S17', 'S18', 'S21',
              # round 8 (second independent review, 1 Dec 2026)
-             'NEWER1', 'NEWER2', 'NEWER3', 'NEWER4', 'NEWER5', 'NEWER6', 'NEWER7', 'NEWER8', 'NEWER9', 'NEWER10')
+             'NEWER1', 'NEWER2', 'NEWER3', 'NEWER4', 'NEWER5', 'NEWER6', 'NEWER7', 'NEWER8', 'NEWER9', 'NEWER10',
+             # round 10 (third independent review, run 11)
+             'R3-1', 'R3-2', 'R3-3', 'R3-4', 'R3-5', 'R3-6', 'R3-7', 'R3-8', 'R3-9', 'R3-10', 'R3-11', 'R3-12', 'T10b', 'T11b',
+             'S2b', 'NEW5b', 'NEWER8b')
 
 
 def pf_min(label):
@@ -3980,9 +4025,55 @@ def pf_plan_stamp():
 def pf_check(pid, ok, detail, state=None):
     V.check(f'proof-{pid}', ok, re.sub(r'\s+', ' ', str(detail))[:600])
     try:
+        # Round 10 (run 11: proof pictures #436-#440 were all the same Wednesday trip page): a check judged on screens read
+        # earlier is pictured with the screen its words came from, never with whatever is on screen by then. A failed
+        # check with no screen of its own shows the screen now (where the app stood); otherwise no picture (the TEXT and
+        # CHECK lines say it).
+        if state is None and ok is not False:
+            state = pf_evidence(detail)
+            if state is None:
+                print(f'INFO proof shot {pid}: judged on screens read earlier, none named in its words; no picture of its own', flush=True)
+                return
         tour_shot(f'proof-{pid}', state if state is not None else C.capture(0.6), run=PROOF_RUN)
     except Exception as e:
         print(f'INFO proof shot {pid}: {e!r}', flush=True)
+
+
+def pf_pool():
+    """Every screen the proof run kept (with its picture): (capture, date or None)."""
+    out = []
+    for date, r in sorted((PF.get('days') or {}).items()):
+        out += [(c, date) for c in r.get('caps', []) if c is not None]
+    for st, _, cs in PF.get('stop_pages', []):
+        out += [(c, st.get('date')) for c in cs if c is not None]
+    for cs in (PF.get('planner_tabs') or {}).values():
+        out += [(c, None) for c in cs if c is not None]
+    fd = PF.get('feeds')
+    if fd:
+        out += [(c, None) for c in fd[1] if c is not None]
+    if PF.get('home') is not None:
+        out.append((PF['home'], None))
+    return out
+
+
+def pf_evidence(detail):
+    """The kept screen whose texts hold most of the quoted words in a check's detail, else the first screen of the one
+    trip date it names, else None."""
+    d = str(detail)
+    frags = [a or b for a, b in re.findall(r"'([^']{6,80})'|\"([^\"]{6,80})\"", d)]
+    frags = [f.rstrip('…').strip() for f in frags if f.strip()]
+    best, bs = None, 0
+    for c, _ in pf_pool():
+        tx = c.all_texts
+        sc = sum(1 for f in frags if any(f in t for t in tx))
+        if sc > bs:
+            best, bs = c, sc
+    if best is not None:
+        return best
+    dates = sorted(set(re.findall(r'\b20\d\d-\d\d-\d\d\b', d)))
+    if len(dates) == 1:
+        return next((c for c, dt in pf_pool() if dt == dates[0]), None)
+    return None
 
 
 def pf_on_trip():
@@ -4064,9 +4155,20 @@ def pf_list_overlaps(srv, date, rows):
         return (a, e) if a is not None and e is not None and e > a else None
     faded = lambda x: x['flag'] == ", not in T's plan"
     fresh = lambda x: x['flag'] == ", new in T's plan"
+    # round 10 (R3-9): a row T moved stands on Phil's own list at his own time ("T moves it from 8:00 AM"), same length
+    def was(x):
+        m = next((re.search(r'T moves it from (\d{1,2}:\d\d [AP]M)', t) for t in x['texts'] if 'T moves it from' in t), None)
+        sp = span(x)
+        if not m or sp is None:
+            return None
+        a0 = pf_min(m.group(1))
+        return (a0, a0 + (sp[1] - sp[0]))
     out = {}
     for lst_kind in ('shown', 'mine'):
-        lst = [(x, span(x)) for x in rows if (not faded(x) if lst_kind == 'shown' else not fresh(x))]
+        if lst_kind == 'shown':
+            lst = [(x, span(x)) for x in rows if not faded(x)]
+        else:
+            lst = [(x, span(x)) for x in rows if not fresh(x)] + [(x, was(x)) for x in rows if fresh(x) and was(x)]
         lst = [(x, sp) for x, sp in lst if sp is not None]
         for i, (a, sa) in enumerate(lst):
             for b, sb in lst[i + 1:]:
@@ -4159,7 +4261,34 @@ def pf_card_pct(r):
 
 
 def pf_history(r):
-    return any(t in ('Done', 'NAILED ✓', 'GO BACK FOR BETTER') for t in r['texts'])
+    # round 10 (T11): the place's other visits read "Nailed Sat" / "Go back for better (Sat)"
+    return any(t in ('Done', 'NAILED ✓', 'GO BACK FOR BETTER') or re.match(r'^(Nailed|Go back for better \() ?(Mon|Tue|Wed|Thu|Fri|Sat|Sun)', t) for t in r['texts'])
+
+
+SPLIT_RE = r'sources (split on|unsure about) the peaks'
+OV_WORDS = ('Overlaps ', 'On your list it overlaps ')
+
+
+def pf_count_bad(t, pct):
+    """The sources' count in t ('all 6 say peaks hidden', '5 of 6 say peaks out', 'peaks out in 2 of 6 forecasts') against
+    the chance shown beside it (round 10, NEW-3: the app's rule): wrong when it points the other way (hidden beside 40%+,
+    out below 40%) or, below 70%, when its share is more than 15 points from the chance. None = no count in t."""
+    if pct is None:
+        return None
+    m = re.search(r'(?:[Aa]ll (\d+)|(\d+) of (\d+)) say peaks (hidden|out)', t)
+    if m:
+        of = int(m.group(1) or m.group(3))
+        k = of if m.group(1) else int(m.group(2))
+        n = k if m.group(4) == 'out' else of - k
+    else:
+        m = re.search(r'peaks out in (\d+) of (\d+)', t)
+        if not m:
+            return None
+        n, of = int(m.group(1)), int(m.group(2))
+    hid = of - n
+    if (hid > n and pct >= 40) or (n > hid and pct < 40):
+        return True
+    return pct < 70 and abs(100 * n / of - pct) > 15
 
 
 def pf_stop_of(srv, date, name):
@@ -4406,8 +4535,9 @@ def pf_days():
                 bad.append(f"{date} screen {ci + 1} out of order by itself: {[x['time'] for x in pf_rows(c)]}")
         want = pf_list_overlaps(srv, date, r['rows'])
         for x in r['rows']:
-            says = next((t for t in x['texts'] if t.startswith('Overlaps ')), None)
-            named = [n.strip() for n in says[len('Overlaps '):].split(',')] if says else []
+            # round 10 (R3-9): a faded row of your own list says "On your list it overlaps ..."
+            says = next((t for t in x['texts'] if t.startswith(OV_WORDS)), None)
+            named = [n.strip() for n in re.sub(r'^(Overlaps|On your list it overlaps) ', '', says).split(',')] if says else []
             end = pf_row_end(x)
             near = date == now_t.strftime('%Y-%m-%d') and end is not None and abs(end - now_min) <= 15
             hist = r['finished'] or pf_history(x) or (date == now_t.strftime('%Y-%m-%d') and end is not None and end <= now_min)
@@ -4494,13 +4624,18 @@ def pf_days():
         word = next((t.split(' day')[0] for t in r['below'] if re.match(r'^(Good bet|Toss-up|Long shot|Skip) day', t)), None)
         band = None if num is None else 'Good bet' if num >= 7 else 'Toss-up' if num >= 4 else 'Long shot' if num >= 1 else 'Skip'
         head = 'THIS DAY' if any(t == 'THIS DAY' for t in r['below']) else "T'S PLAN"
-        t5 = (num is not None and abs(avg - num) <= 1.0 and word == band,
-              f'{date} ({head}): T\'s cards {pcts} average {avg:.1f}, day number {num}, word {word!r} (band of {num}: {band})', r['caps'][0])
+        # round 10 (T5 / R3-10: Thu "3/10 · Long shot day" over cards of 39-40%): the number is the cards' average ROUNDED
+        # TO THE NEAREST whole (half up), never cut down, and the word is the band of the number shown
+        want = int(avg + 0.5 + 1e-9)
+        t5 = (num is not None and num == want and word == band,
+              f'{date} ({head}): T\'s cards {pcts} average {avg:.2f}, day number {num} (rounded: {want}), word {word!r} (band of {num}: {band})', r['caps'][0])
         break
     if t5:
         pf_check('T5', t5[0], t5[1], t5[2])
+        pf_check('R3-10', t5[0], t5[1], t5[2])
     else:
         pf_check('T5', None, 'no day ahead where every rated card of T\'s plan shows a chance (stops over, or typical light); see proof-T5-robot')
+        pf_check('R3-10', None, 'no day ahead to read (see proof-T5-robot)')
     j = pf_find_visit(srv, lambda s: s['name'].startswith('Jenny Lake'), '2026-12-01')
     if j and j['date'] in days:
         row = next((x for x in days[j['date']]['rows'] if x['name'] == j['name']), None)
@@ -4535,7 +4670,7 @@ def pf_days():
         if 'This day is over.' not in b:
             v7.append(f'{date}: no "This day is over."')
         adv = [t for t in b if re.match(r'^\d+%$', t) or 'CHANCE' in t or 'Re-plan' in t or re.search(r'\bWhy\b', t) or 'than your' in t or 'Tell T' in t]
-        adv += [f"{x['desc']}: {t}" for x in r['rows'] for t in x['texts'] if t.startswith('Overlaps ')]   # (run 7: Sat)
+        adv += [f"{x['desc']}: {t}" for x in r['rows'] for t in x['texts'] if t.startswith(OV_WORDS)]   # (run 7: Sat)
         if adv:
             v7.append(f'{date}: {adv[:3]}')
         for x in r['rows']:
@@ -4589,7 +4724,7 @@ def pf_days():
             v10.append(f'{date}: {hits[:3]}')
             x7.append(f'{date}: {hits[:3]}')
         if any(t == 'DAY WEATHER' for t in r['details']):
-            sky = [t for t in r['details'] if 'say peaks' in t or 'sources split' in t]
+            sky = [t for t in r['details'] if 'say peaks' in t or re.search(SPLIT_RE, t)]
             (ev10 if sky else v10).append(f'{date}: ' + (sky[0][:80] if sky else 'DAY WEATHER without "say peaks"'))
     seen10 = bool(v10 or ev10)
     pf_check('T10', (not v10) if seen10 else None, '; '.join(v10 or ev10)[:600] or 'no Day weather in any day\'s details')
@@ -4644,10 +4779,20 @@ def pf_days():
                     bad6.append(f"{date}: {t!r} but {a['desc']} (to {pf_row_end(a)}) and {b['desc']} overlap by {-gap} min")
                 else:
                     ev6.append(f'{date}: {t}')
-            elif mins > gap + 2 and 'between stops' not in t:
-                bad.append(f"{date}: {t} between {a['desc']} (to {pf_row_end(a)}) and {b['desc']}")
             elif 'between stops' in t:
-                ev.append(f'{date}: {t}')
+                # round 10 (R3-4): never "N min between stops" beside a longer drive: it says how late it arrives
+                bad.append(f"{date}: {t!r} (old words) between {a['desc']} and {b['desc']}")
+            elif mins > gap + 2:
+                late = re.search(r'arrives (?:(\d+)h ?(\d+)?m?|(\d+) min) late', t)
+                lm = None if not late else (int(late.group(3)) if late.group(3) else int(late.group(1)) * 60 + int(late.group(2) or 0))
+                if lm is None:
+                    bad.append(f"{date}: {t} between {a['desc']} (to {pf_row_end(a)}) and {b['desc']}: lateness not said")
+                elif abs(lm - (mins - gap)) > 1:
+                    bad.append(f"{date}: {t!r} but {mins} min drive into a {gap} min gap is {mins - gap} min late")
+                else:
+                    ev.append(f'{date}: {t}')
+            elif 'arrives' in t:
+                bad.append(f"{date}: {t!r} though the {mins} min drive fits the {gap} min gap")
     pf_check('T15', not bad and not bad_f, '; '.join(bad + bad_f)[:600] or f"{sum(len(r['drives']) for r in days.values())} drive lines fit their gaps"
              + (f'; flagged: {ev[:3]}' if ev else '') + (f'; past faded rows: {ev_f[:3]}' if ev_f else '; no drive line next to a faded row'))
     # NEWER-6 (round 8): every day still ahead with two photo stops shows its drive lines (run 9 had them only on Fri and
@@ -4761,9 +4906,186 @@ def pf_days():
         pf_check('X3', not bad, '; '.join(bad[:5]) or f'audit {[(clean(x.get("place"))[:20], x.get("why"), x.get("gear_to")) for x in audit]}; screen {ev[:3]}')
     # T13's card half is judged with its stop page (pf_stop_pages)
     pf_day_round5(srv, days, last)
+    try:
+        pf_round10_days(srv, days, last)
+    except Exception as e:
+        import traceback
+        print(f'INFO proof round 10 days: {e!r} ' + traceback.format_exc().replace('\n', ' | ')[-700:], flush=True)
 
 
-def pf_t_plan(srv, date):
+def pf_cams_now():
+    """The trip's cameras' majority now, as the app reads it (cameraAge camerasNow): readings of the last 75 min, at least
+    two, a tie says nothing. ('hidden' | 'clear', count, of) or None."""
+    try:
+        j = R._req(f'{R.HOST}/functions/v1/solver-actions', {'action': 'frames', 'trip_id': TETON_LIVE}) or {}
+    except Exception as e:
+        print(f'INFO proof cameras now: {e!r}', flush=True)
+        return None
+    now = datetime.datetime.now(datetime.timezone.utc)
+    hid = clr = 0
+    for c in j.get('cameras') or []:
+        f = c.get('frame') or {}
+        if f.get('hills_visible') is None:
+            continue
+        t = f.get('taken_at') or f.get('captured_at')
+        try:
+            age = (now - datetime.datetime.fromisoformat(str(t).replace('Z', '+00:00'))).total_seconds() / 60
+        except Exception:
+            continue
+        if age > 75:
+            continue
+        if f['hills_visible']:
+            clr += 1
+        else:
+            hid += 1
+    if hid + clr < 2 or hid == clr:
+        return None
+    return ('hidden', hid, hid + clr) if hid > clr else ('clear', clr, hid + clr)
+
+
+def pf_round10_days(srv, days, last):
+    """Round 10 (third independent review, run 11) on the day pages: R3-1 a card's temperature is for the time it shows,
+    R3-2 today's cards / day weather say what the cameras see when it reads against the chance, R3-4 drive words, R3-5 chips
+    keep AM / PM, R3-9 your own list's clashes on the faded rows, T10b the day weather's parts read off the cards, T11b a
+    mark's pill only on the visit that earned it, NEW5b today's plan time against T's newest plan."""
+    ahead = {d: r for d, r in days.items() if not r['finished']}
+    today = srv['today']
+    tz = ZoneInfo('America/Denver')
+    # ---- R3-1
+    ids = [st['id'] for d in ahead for st in srv['by_date'][d]['stops'] if st['shoot']]
+    rows = []
+    for i in range(0, len(ids), 30):
+        rows += R.rest(f"weather_forecasts?stop_id=in.({','.join(ids[i:i + 30])})&select=stop_id,forecast_valid_for,temperature_c,fetched_at&order=fetched_at.desc") or []
+    newest = {}
+    for w in rows:
+        newest.setdefault(w['stop_id'], w)
+    by_day = {}
+    for d in ahead:
+        for st in srv['by_date'][d]['stops']:
+            w = newest.get(st['id'])
+            if w and w.get('temperature_c') is not None and w.get('forecast_valid_for'):
+                at = datetime.datetime.fromisoformat(str(w['forecast_valid_for']).replace(' ', 'T').replace('+00', '+00:00') if not str(w['forecast_valid_for']).endswith(('+00:00', 'Z')) else str(w['forecast_valid_for']).replace('Z', '+00:00'))
+                loc = at.astimezone(tz)
+                by_day.setdefault(d, []).append((loc.hour * 60 + loc.minute, round(float(w['temperature_c']) * 9 / 5 + 32), st['name']))
+    bad1, ev1 = [], []
+    for date, r in sorted(ahead.items()):
+        for x in r['rows']:
+            if x['flag'] == ", not in T's plan" or pf_history(x):
+                continue
+            m = next((re.match(r'^(-?\d+)°F', t) for t in x['texts'] if re.match(r'^-?\d+°F', t)), None)
+            if not m:
+                continue
+            at = pf_min(x['time'])
+            near = [(abs(a - at), f, nm) for a, f, nm in by_day.get(date, []) if at is not None and abs(a - at) <= 50]
+            shown = int(m.group(1))
+            if not near:
+                bad1.append(f"{date} {x['name'][:20]} at {x['time']}: {shown}°F but no reading within 50 min of that time")
+            elif shown not in {f for _, f, _ in near}:
+                bad1.append(f"{date} {x['name'][:20]} at {x['time']}: {shown}°F, readings near that time {[(f, nm[:14]) for _, f, nm in near][:3]}")
+            elif any('T moves it from' in t for t in x['texts']):
+                ev1.append(f"{date} {x['name'][:16]} at T's {x['time']}: {shown}°F")
+    pf_check('R3-1', not bad1, '; '.join(bad1 or ev1)[:600] or 'every card temperature is a reading within 50 min of its time',
+             (ahead.get('2026-12-02') or last)['caps'][0])
+    # ---- R3-2 (today)
+    r = ahead.get(today)
+    cam = pf_cams_now() if r else None
+    if r is None:
+        pf_check('R3-2', None, f'today {today} is over or not read')
+    else:
+        bad2, ev2 = [], []
+        said = [t for x in r['rows'] for t in x['texts'] if t.startswith('Cameras now: ')] + [t for t in r['details'] if t.startswith('Cameras now: ')]
+        for x in r['rows']:
+            a0, e0 = pf_min(x['time']), pf_row_end(x)
+            if x['flag'] == ", not in T's plan" or pf_history(x) or a0 is None or e0 is None or e0 <= srv['nowmin'] or a0 > srv['nowmin'] + 60:
+                continue
+            pct = pf_card_pct(x)
+            line = next((t for t in x['texts'] if t.startswith('Cameras now: ')), None)
+            if line:
+                mm = re.match(r'^Cameras now: peaks (hidden|clear) \((\d+) of (\d+)\)$', line)
+                if not mm or pct is None or not ((mm.group(1) == 'hidden' and pct >= 40) or (mm.group(1) == 'clear' and pct < 40)):
+                    bad2.append(f"{x['name'][:20]}: {line!r} beside {pct}% (said where it does not read against the chance)")
+                else:
+                    ev2.append(f"{x['name'][:20]}: {line} beside {pct}%")
+            elif cam and pct is not None and ((cam[0] == 'hidden' and pct >= 40) or (cam[0] == 'clear' and pct < 40)):
+                bad2.append(f"{x['name'][:20]} ({x['time']}, {pct}%): cameras now {cam} and the card does not say so")
+        pf_check('R3-2', not bad2 if (bad2 or ev2 or cam) else None,
+                 '; '.join(bad2 or ev2)[:600] or (f'cameras now {cam}: no card under way or within the hour reads against them' if cam else 'no camera majority now (night, too few readings, or a tie)')
+                 + f'; lines on screen {said[:2]}', r['caps'][0])
+    # ---- R3-4
+    bad4, ev4 = [], []
+    for date, x in days.items():
+        for a_, b_, t, mins in x['drives']:
+            if 'between stops' in t:
+                bad4.append(f'{date}: {t!r}')
+            elif 'arrives' in t:
+                ev4.append(f'{date}: {t}')
+    pf_check('R3-4', not bad4, '; '.join(bad4 or ev4)[:600] or 'no drive longer than its gap on any day (no "between stops" either)')
+    # ---- R3-5
+    bad5, ev5 = [], []
+    for date, x in sorted(ahead.items()):
+        for t in x['below']:
+            if not t.startswith('+ ') or 'time move' in t:
+                continue
+            (bad5 if re.search(r' \d{1,2}(:\d\d)?$', t) else ev5).append(f'{date}: {t!r}')
+    pf_check('R3-5', not bad5, '; '.join(bad5 or ev5)[:600] or 'no change chip with a time on the days ahead')
+    # ---- R3-9: a faded row of your list that overlaps your own (T-moved) row at your time says so
+    bad9, ev9 = [], []
+    for date, x in sorted(ahead.items()):
+        want = pf_list_overlaps(srv, date, x['rows'])
+        for y in x['rows']:
+            if y['flag'] != ", not in T's plan" or pf_history(y):
+                continue
+            exp = want.get(y['desc'], set())
+            says = next((t for t in y['texts'] if t.startswith(OV_WORDS)), None)
+            if exp and not says:
+                bad9.append(f"{date} faded {y['desc']}: overlaps {sorted(exp)} on your list, says nothing")
+            elif says and not says.startswith('On your list it overlaps '):
+                bad9.append(f"{date} faded {y['name'][:20]}: {says[:60]!r} does not say it is your list")
+            elif says:
+                ev9.append(f"{date} faded {y['name'][:20]}: {says[:60]}")
+    pf_check('R3-9', not bad9, '; '.join(bad9 or ev9)[:600] or 'no faded row overlaps your own list',
+             (ahead.get('2026-12-02') or last)['caps'][0])
+    # ---- T10b: Morning / Afternoon words never read against the cards of that part of the day
+    bad10, ev10 = [], []
+    for date, x in sorted(ahead.items()):
+        for part in ('Morning', 'Afternoon'):
+            pt = next((seg.strip() for t in x['details'] for seg in re.split(r' · |\. ', t) if seg.strip().startswith(f'{part}: ')), None)
+            if not pt:
+                continue
+            cards = [pf_card_pct(y) for y in x['rows'] if y['flag'] != ", not in T's plan" and not pf_history(y) and pf_card_pct(y) is not None
+                     and (pf_min(y['time']) is not None and ((pf_min(y['time']) < 720) == (part == 'Morning')))
+                     and 'Fine in cloud' not in y['texts']]
+            if not cards:
+                continue
+            avg = round(sum(cards) / len(cards))
+            wrong = pf_count_bad(pt, avg)
+            (bad10 if wrong else ev10).append(f'{date} {pt!r} over cards {cards} (avg {avg}%)')
+    pf_check('T10b', not bad10 if (bad10 or ev10) else None, '; '.join(bad10 or ev10)[:600] or 'no part of a day with cards and words')
+    # ---- T11b: a place's mark pill on one visit only; the others name the day
+    bad11, ev11 = [], []
+    pills = {}
+    for date, x in sorted(days.items()):
+        for y in x['rows']:
+            if any(t in ('NAILED ✓', 'GO BACK FOR BETTER') for t in y['texts']):
+                pills.setdefault(y['name'], []).append(date)
+            o = next((t for t in y['texts'] if re.match(r'^(Nailed|Go back for better \() ?(Mon|Tue|Wed|Thu|Fri|Sat|Sun)', t)), None)
+            if o:
+                ev11.append(f"{date} {y['name'][:20]}: {o}")
+    for nm, ds in pills.items():
+        (bad11 if len(ds) > 1 else ev11).append(f'{nm[:24]}: pill on {ds}')
+    pf_check('T11b', not bad11 if (bad11 or ev11) else None, '; '.join(bad11 or ev11)[:600] or 'no marked place on the trip',
+             days.get('2026-11-28', last)['caps'][-1])
+    # ---- NEW5b: today's Details plan time; when T's newest plan is newer, the line says it changed only later days
+    r = ahead.get(today)
+    tp = pf_t_plan(srv, today) if r else None
+    line = next((t for t in (r['details'] if r else []) if t.startswith("This day's plan:")), None)
+    stamp = pf_plan_stamp()
+    if not r or not line or not tp or not stamp:
+        pf_check('NEW5b', None, f"today's Details line {line!r}; T plan for today {'found' if tp else 'none'}")
+    else:
+        newer = (datetime.datetime.fromisoformat(stamp.replace('Z', '+00:00')) - datetime.datetime.fromisoformat(tp['run']['created_at'].replace('Z', '+00:00'))).total_seconds() > 300
+        ok = ('changed only later days' in line) == newer
+        pf_check('NEW5b', ok, f"{line!r}; T's newest plan {stamp} vs today's {tp['run']['created_at']} (newer: {newer})", r['caps'][0])
     """The server's newest T plan for a trip date (what every screen reads): its rank-1 visits, or None."""
     try:
         runs = R.rest(f'solver_runs?trip_id=eq.{TETON_LIVE}&select=id,created_at,stats&order=created_at.desc&limit=80') or []
@@ -4884,15 +5206,15 @@ def pf_day_round5(srv, days, last):
         for x in r['rows']:
             pct = pf_card_pct(x)
             for t in x['texts']:
-                mh = re.search(r'(?:all (\d+)|(\d+) of (\d+)) say peaks (hidden|out)', t)
-                if not mh or pct is None:
+                wrong = pf_count_bad(t, pct)
+                if wrong is None:
                     continue
-                if (mh.group(4) == 'hidden' and pct >= 40) or (mh.group(4) == 'out' and pct < 40):
+                if wrong:
                     bad.append(f"{date} {x['name'][:20]}: {t!r} beside {pct}%")
                 else:
                     ev.append(f"{date} {x['name'][:16]}: {t[-24:]} / {pct}%")
-            if any('sources split on the peaks' in t for t in x['texts']):
-                ev.append(f"{date} {x['name'][:16]}: split / {pct}%")
+            if any(re.search(SPLIT_RE, t) for t in x['texts']):
+                ev.append(f"{date} {x['name'][:16]}: split / unsure / {pct}%")
     PF['NEW3-day'] = (bad, ev)
     # NEW-4: no left-out / not-in-week / gear line names a place on that day; a stop under way today shows its number
     bad, ev = [], []
@@ -4944,7 +5266,7 @@ def pf_day_round5(srv, days, last):
     # T18 (round 5): overlap lines and the day's stop list are no longer cut to one / two lines: read from the screen's
     # own line counts is not possible, so the app's whole text must be on the node (uiautomator gives the full string
     # either way): the screenshot shows it; here only that no overlap line names a place by more than its short name.
-    long_ov = [t for r in ahead.values() for x in r['rows'] for t in x['texts'] if t.startswith('Overlaps ') and (' + ' in t or ' — ' in t)]
+    long_ov = [t for r in ahead.values() for x in r['rows'] for t in x['texts'] if t.startswith(OV_WORDS) and (' + ' in t or ' — ' in t)]
     PF['T18-r5'] = long_ov
 
 
@@ -4974,6 +5296,14 @@ def pf_tell():
     nailed_named = [n for n in named if any(pf_short(x['name']) == n and x.get('status') == 'nailed' for x in d['stops'])]
     ok = ok and not today_only and not nailed_named
     pf_check('T20', ok, f"{d['date']} examples {hint.strip()[:200]!r}; the day's stops {sorted(names)}; today-only words on a later day {today_only}; nailed named {nailed_named}", sh)
+    # round 10 (R3-8: "skip Taggart & Bradley Lakes today" at 3:21 PM with Taggart's 6:30 AM-1:10 PM stay over): today's
+    # examples name only stops still ahead or under way (a stop ending within 5 min either way is left out of the judging)
+    if later:
+        pf_check('R3-8', None, f"{d['date']} is a day ahead: every stop is ahead ({hint.strip()[:120]!r})", sh)
+    else:
+        over = [n for n in named if any(pf_short(x['name']) == n and x['shoot'] and x['end'] is not None and x['end'] <= srv['nowmin'] - 5 for x in d['stops'])
+                and not any(pf_short(x['name']) == n and x['shoot'] and x['end'] is not None and x['end'] > srv['nowmin'] for x in d['stops'])]
+        pf_check('R3-8', not over, f"today {srv['now'].strftime('%I:%M %p')}: examples {hint.strip()[:160]!r}; names a stop that is over: {over}", sh)
     close_tell_sheet()
 
 
@@ -5239,6 +5569,29 @@ def pf_menu_planner():
             bad.append(f"OVER day {po[0]!r}: {[t for t in po[1] if 'Use this' in t or 'over' in t.lower()][:4]}")
     pf_check('X4', not bad, '; '.join(bad[:6]) or f"brief {brief!r}; over day {po[0] if po else 'none listed'}: no Use this plan; no OUTLOOK / DAY n / good shots",
              tabs.get('Overview', [None])[0])
+    # R3-7 (round 10): an over day has no number ("Your day 0/10 · Day: 0/10"), a plan part over offers no "Use this plan…",
+    # and "Moved here from another day" is never said of a place already on your list that day
+    bad7, ev7 = [], []
+    if po:
+        nums = [t for t in po[1] if re.search(r'\b\d+/10\b', t)]
+        dover = any(t.startswith('Day over') for t in po[1])
+        (bad7 if nums else ev7).append(f"over day {po[0]!r}: numbers {nums[:3]}" if nums else f"over day {po[0]!r}: no number, {'Day over' if dover else 'no Day over line'}")
+        if not dover:
+            bad7.append(f"over day {po[0]!r}: no 'Day over'")
+    ptx = [t for c in tabs.get('Plans', []) for t in c.all_texts]
+    if ptx:
+        if any(t == 'Done' for t in ptx) and any(t.startswith('Use this plan') for t in ptx):
+            bad7.append('"Use this plan…" under a plan whose stop is Done')
+        elif any(t == 'Done' for t in ptx):
+            ev7.append('part over: ' + next((t for t in ptx if t.startswith('Part of this plan is over')), 'no Use this plan'))
+        pdate = srv['today'] if not srv['finished'](srv['today']) else next((d['date'] for d in srv['days'] if not srv['finished'](d['date'])), srv['today'])
+        mine = {x['name'].strip().lower() for x in (srv['by_date'].get(pdate) or {}).get('stops', [])}
+        for i, t in enumerate(ptx):
+            if t.startswith('Moved here from another day'):
+                nm = next((ptx[k] for k in range(i - 1, max(-1, i - 6), -1) if ptx[k].strip().lower() in mine), None)
+                (bad7 if nm else ev7).append(f"{pdate}: 'Moved here from another day' on {nm!r} (already on your list)" if nm else f'{t[:40]} on a place not on your {pdate}')
+    pf_check('R3-7', not bad7 if (bad7 or ev7 or ptx) else None, '; '.join(bad7 or ev7)[:600] or 'Plans tab read: nothing to judge',
+             (po[2] if po and bad7 else next(iter(tabs.get('Plans', [])), None)))
     # X5: Overview GOD / S counts = the Stops page's tallies
     bad, ev = [], []
     ov = [t for c in tabs.get('Overview', []) for t in c.all_texts]
@@ -5340,6 +5693,7 @@ def pf_feeds():
     teton = next((v for k, v in cards.items() if 'TetonCam' in k), None)
     if teton and (teton['km'] == 2.5 or teton['km'] < 10):
         bad.append(f"TetonCam {teton['km']} km from a stop")
+    PF['feed_cards'] = cards
     PF['X6'] = (not bad and bool(cards), f"{'; '.join(bad)} " + f"cards {[(k[:28], v['km'], v['badge']) for k, v in list(cards.items())[:8]]}; sun at Moran {alt:.0f}°")
     pf_check('X6', PF['X6'][0], PF['X6'][1], caps[0])
     V.back(); time.sleep(2)
@@ -5566,9 +5920,10 @@ def pf_stop_pages():
             at = next((re.sub(r'^Under way · ', '', t) for t in pp['texts'] if re.sub(r'^Under way · ', '', t).startswith('At your ')), None)
             # round 5: a stay of 45 min or more always reads as a range and is judged over it, wherever its best moment is
             ok_at = at is not None and ' – ' in at and re.search(r'(inside your stay|judged over the whole stay|before sunrise|after sunset)$', at)
-            head = next((t for t in pp['texts'] if re.search(r'say peaks (hidden|out)|sources split on the peaks', t) and ' at ' in t), None)
-            # the weather headline reads the same stay: its sources' words at the stay's best moment
-            ok_head = head is None or 'best of your stay' in head
+            head = next((t for t in pp['texts'] if re.search(r'say peaks (hidden|out)|' + SPLIT_RE, t) and ' at ' in t), None)
+            # the weather headline reads the same stay: its sources' words at the stay's best moment (round 10, R3-11: a
+            # moment that is still a long shot is "your stay's highest chance", not "best of your stay")
+            ok_head = head is None or 'best of your stay' in head or "your stay's highest chance" in head
             (ev if ok_at and ok_head else bad).append(f"{st['date']} {st['name'][:24]} {st['time_label']} for {st.get('duration_minutes')} min: {at!r}; headline {head!r}")
         pf_check('S9', not bad, '; '.join(bad or ev)[:600], pg['caps'][-1])
         ahead_pages.append(pg)
@@ -5627,7 +5982,14 @@ def pf_stop_pages():
         tm = pf_min(re.match(r'^T goes (\d{1,2}:\d\d [AP]M)', tl).group(1)) if re.match(r'^T goes (\d{1,2}:\d\d [AP]M)', tl) else None
         a0, a1 = pf_min(win.group(1)), pf_min(win.group(2))
         outside = tm is not None and (tm < a0 - 10 or tm > a1 + 10)
-        why = any(k in tl for k in ("fits T's route that day", 'fine in cloud', 'its best hour goes to'))
+        why = any(k in tl for k in ("fits T's route that day", 'fine in cloud', 'its best hour goes to')) or re.search(r'· your \d{1,2}:\d\d [AP]M goes to ', tl) is not None
+        # round 10 (R3-3): a move to a lower chance than your time gives no best-hour reason (it may give none at all)
+        tp_ = re.search(r'^T goes \d{1,2}:\d\d [AP]M · (\d+)%', tl)
+        lower = tp_ is not None and pf_tcard_pct(pg['tcard']) is not None and int(tp_.group(1)) < pf_tcard_pct(pg['tcard']) - 2
+        if lower and 'its best hour goes to' in tl:
+            bad.append(f"{pg['stop']['name']}: {tl!r}: a move to a lower chance than your time ({pf_tcard_pct(pg['tcard'])}%) with a best-hour reason")
+            continue
+        why = why or lower
         (bad if outside and not why else ev).append(f"{pg['stop']['name']}: {tl!r} (best {win.group(1)}–{win.group(2)})")
     pf_check('S6', (not bad) if (bad or ev) else None, '; '.join(bad or ev) or 'no "T goes" line on the pages ahead (T keeps your times)')
     # NEW-3 (round 5): the sources' count never points the other way from the chance beside it: on the day pages' cards
@@ -5639,17 +6001,145 @@ def pf_stop_pages():
         tx, pct = pg['texts'], pf_tcard_pct(pg['tcard'])
         nm = pg['stop']['name'][:20]
         for t in tx:
-            mh = re.search(r'(?:[Aa]ll (\d+)|(\d+) of (\d+)) say peaks (hidden|out)', t)
-            if mh and pct is not None and ' at ' in t and 'best of your stay' not in t:
-                wrong = (mh.group(4) == 'hidden' and pct >= 40) or (mh.group(4) == 'out' and pct < 40)
-                (bad if wrong else ev).append(f'{nm} headline {t[:44]!r} / page {pct}%')
+            if ' at ' in t and 'best of your stay' not in t and "your stay's highest chance" not in t:
+                wrong = pf_count_bad(t, pct) if re.search(r'say peaks (hidden|out)', t) else None
+                if wrong is not None:
+                    (bad if wrong else ev).append(f'{nm} headline {t[:44]!r} / page {pct}%')
             mw = re.search(r'best of the day, peaks out in (\d+) of (\d+)', t)
             if mw and pct is not None:
                 n_, of_ = int(mw.group(1)), int(mw.group(2))
                 (bad if (of_ - n_ > n_ and pct >= 42) else ev).append(f'{nm} best window {t[-34:]!r} / page {pct}%')
-            if 'sources split on the peaks' in t:
-                ev.append(f'{nm}: split ({pct}%)')
+            if re.search(SPLIT_RE, t):
+                ev.append(f'{nm}: split / unsure ({pct}%)')
     pf_check('NEW3', not bad if (bad or ev) else None, '; '.join(bad or ev[:6])[:600] or 'no sources count on any card or stop page ahead')
+
+
+def pf_round10_stops():
+    """Round 10 on the stop pages read so far: R3-3 the move reason names the stop T's plan really gives the best window,
+    R3-6 / NEWER8b the camera on the picture says what Feeds says and carries no code, R3-11 a hidden best moment is not
+    'best of your stay', R3-12 today's tile of a visit that is over gives no verdict, S2b high cloud is said, R3-2 the
+    stop page's camera line reads against its number."""
+    srv = PF['srv']
+    tz = ZoneInfo('America/Denver')
+    pages = PF.get('stop_pages', [])
+    loc = lambda iso: (lambda d: d.hour * 60 + d.minute)(datetime.datetime.fromisoformat(str(iso).replace('Z', '+00:00')).astimezone(tz))
+    # ---- R3-3
+    bad3, ev3 = [], []
+    for st, tx, caps in pages:
+        tl = next((t for t in tx if t.startswith('T goes ')), None)
+        win = next((m for t in tx for m in [re.match(r'^(\d{1,2}:\d\d [AP]M) – (\d{1,2}:\d\d [AP]M) · best of the day', t)] if m), None)
+        m = re.search(r'its best hour goes to (.+)$', tl or '')
+        if not tl or not win or not m:
+            continue
+        tp = pf_t_plan(srv, st['date'])
+        a0, a1 = pf_min(win.group(1)), pf_min(win.group(2))
+        best, bo = None, 0
+        for v in (tp or {}).get('visits', []):
+            if not v.get('start') or not v.get('end') or (v.get('name') or '').strip().lower() == st['name'].strip().lower():
+                continue
+            o = max(0, min(loc(v['end']), a1) - max(loc(v['start']), a0))
+            if o > bo:
+                best, bo = v.get('name'), o
+        said = m.group(1).strip()
+        if tp and best and said != best:
+            bad3.append(f"{st['date']} {st['name'][:20]}: {tl!r} but T's plan gives {win.group(1)}-{win.group(2)} mostly to {best}")
+        else:
+            ev3.append(f"{st['date']} {st['name'][:20]}: best hour -> {said}" + (f' (T plan: {best})' if best else ''))
+    pf_check('R3-3', not bad3 if (bad3 or ev3) else None, '; '.join(bad3 or ev3)[:600] or 'no best-hour reason on the pages read (S6 has the T lines)',
+             pf_cap_with(lambda t: t.startswith('T goes ')))
+    # ---- R3-6 / NEWER8b
+    feeds = PF.get('feed_cards') or {}
+    bad6, ev6, bad8 = [], [], []
+    for st, tx, caps in pages:
+        # the page's pictures in order with their Feeds badges: a stuck / not answering camera never leads while another
+        # one on the page is Live on Feeds (round 10, R3-6: Swan Lake / Oxbow opened on Moran's dark stuck picture)
+        order = [(m.group(1), (feeds.get(m.group(1)) or {}).get('badge')) for t in tx for m in [re.match(r'^(.+?) · ([\d.]+) km$', t)] if m]
+        if order and order[0][1] in ('Stuck', 'Not answering') and any(b == 'Live' for _, b in order[1:]):
+            bad6.append(f"{st['name'][:18]}: leads with {order[0][0][:30]} ({order[0][1]} on Feeds) though {[n[:24] for n, b in order[1:] if b == 'Live'][:2]} is Live")
+        for i, t in enumerate(tx):
+            mm = re.match(r'^(.+?) · ([\d.]+) km$', t)
+            if not mm or i + 1 >= len(tx):
+                continue
+            if t.startswith('GT-') or re.match(r'^[A-Z]{2}-[A-Z]', t):
+                bad8.append(f"{st['name'][:18]}: {t[:50]!r}")
+            chip = tx[i + 1]
+            fb = feeds.get(mm.group(1), {}).get('badge')
+            if fb == 'Stuck' and (chip.startswith('● live') or chip == 'time unknown'):
+                bad6.append(f"{st['name'][:18]}: {mm.group(1)[:30]} chip {chip!r}, Feeds Stuck")
+            elif fb == 'Live' and chip == 'time unknown':
+                bad6.append(f"{st['name'][:18]}: {mm.group(1)[:30]} chip {chip!r}, Feeds Live")
+            elif fb:
+                ev6.append(f"{st['name'][:14]}: {mm.group(1)[:24]} {chip!r} / Feeds {fb}")
+            break   # the first picture on the page
+    pf_check('R3-6', not bad6 if (bad6 or ev6) else None, '; '.join(bad6 or ev6)[:600] or 'no stop-page camera matched a Feeds card',
+             pf_cap_with(lambda t: re.match(r'^.+ · [\d.]+ km$', t) is not None))
+    pf_check('NEWER8b', not bad8, '; '.join(bad8) or 'no camera code on a stop-page picture',
+             pf_cap_with(lambda t: re.match(r'^.+ · [\d.]+ km$', t) is not None))
+    # ---- R3-11
+    bad11, ev11 = [], []
+    for st, tx, caps in pages:
+        for t in tx:
+            if 'best of your stay' in t and re.search(r'say peaks hidden', t):
+                bad11.append(f"{st['name'][:20]}: {t[:70]!r}")
+            elif "your stay's highest chance" in t or 'best of your stay' in t:
+                ev11.append(f"{st['name'][:20]}: {t[:60]!r}")
+    pf_check('R3-11', not bad11 if (bad11 or ev11) else None, '; '.join(bad11 or ev11)[:600] or 'no long stay read', pf_cap_with(lambda t: 'of your stay' in t or "stay's highest" in t))
+    # ---- R3-12: today's tile of a visit that is over
+    bad12, ev12 = [], []
+    tday = srv['today']
+    wd = datetime.date.fromisoformat(tday).strftime('%A') + ' ' + str(int(tday[8:])) + ' ' + datetime.date.fromisoformat(tday).strftime('%b')
+    for st, tx, caps in pages:
+        if st['date'] != tday or not srv['over'](st):
+            continue
+        later = [x for x in srv['by_date'][tday]['stops'] if x['name'] == st['name'] and not srv['over'](x)]
+        lab = next((k['label'] for cp in caps for k in cp.clickables if k['label'].startswith(f'{wd}:')), None)
+        if lab is None or later:
+            continue
+        word = lab.split(': ', 1)[1]
+        (bad12 if re.match(r'^(Good bet|Toss-up|Long shot|Skip)', word) else ev12).append(f"{st['name'][:20]} ({st['time_label']}, over): {lab[:80]!r}")
+    pf_check('R3-12', not bad12 if (bad12 or ev12) else None, '; '.join(bad12 or ev12)[:600] or 'no page of a visit over today read',
+             pf_cap_with(lambda t: True, [c for st, _, cs in pages if st['date'] == tday for c in cs]))
+    # ---- S2b
+    bad2, ev2 = [], []
+    for st, tx, caps in pages:
+        head = next((t for t in tx if re.search(r'say peaks out', t)), None)
+        # the small card reads as a row of labels then a row of values ("Cloud ¦ Low cloud ¦ Rain chance ¦ Wind ¦ Sun ¦ 96%
+        # high ¦ 39% ¦ ..."): the first two values after the labels
+        ci = next((k for k, t in enumerate(tx) if t == 'Cloud'), None)
+        if head is None or ci is None:
+            continue
+        labs = ('Cloud', 'Low cloud', 'Rain chance', 'Wind', 'Sun')
+        k = ci
+        while k < len(tx) and tx[k] in labs:
+            k += 1
+        if k + 1 >= len(tx):
+            continue
+        cv, lv = re.match(r'^(\d+)%( high)?$', tx[k]), re.match(r'^(\d+)%$', tx[k + 1])
+        if not cv or not lv:
+            continue
+        # the full card's sub-line says the same (round 10)
+        full = next((t for t in tx if t.startswith('low cloud ')), None)
+        if full and bool(cv.group(2)) != ('mostly high cloud' in full):
+            bad2.append(f"{st['name'][:18]}: small card Cloud {tx[k]!r}, full card {full!r}")
+        w = (R.rest(f"weather_forecasts?stop_id=eq.{st['id']}&select=cloud_cover_high_pct&order=fetched_at.desc&limit=1") or [{}])[0]
+        hi = w.get('cloud_cover_high_pct')
+        c_, l_ = int(cv.group(1)), int(lv.group(1))
+        want = hi is not None and c_ >= 60 and l_ < 60 and hi >= 50 and hi > l_
+        (bad2 if bool(cv.group(2)) != want else ev2).append(f"{st['name'][:18]}: {head[:30]!r} Cloud {tx[k]!r} Low {tx[k + 1]!r} high layer {hi}")
+    pf_check('S2b', not bad2 if (bad2 or ev2) else None, '; '.join(bad2 or ev2)[:600] or 'no peaks-out headline with cloud numbers read',
+             pf_cap_with(lambda t: t == 'Low cloud'))
+    # ---- R3-2 on the stop page: a "Cameras now" line only where it reads against the page's number
+    bad, ev = [], []
+    for st, tx, caps in pages:
+        line = next((t for t in tx if t.startswith('Cameras now: ')), None)
+        if not line:
+            continue
+        pct = next((int(m.group(1)) for t in tx for m in [PF_PCT.match(t.strip())] if m), None)
+        mm = re.match(r'^Cameras now: peaks (hidden|clear) \((\d+) of (\d+)\)$', line)
+        ok = mm and pct is not None and ((mm.group(1) == 'hidden' and pct >= 40) or (mm.group(1) == 'clear' and pct < 40))
+        (ev if ok else bad).append(f"{st['name'][:20]}: {line!r} / {pct}%")
+    if bad or ev:
+        V.check('proof-R3-2-stop', not bad, '; '.join(bad or ev)[:600])
 
 
 # ---- deep pages (below Sun & Moon: the 3D view starts here, so these come last) ---------------------------------------
@@ -5663,9 +6153,17 @@ def pf_deep_pages():
         pf_check('S12', False, 'Shane Cabins page did not open')
     else:
         C.capture(5)
-        seen, last, k = [], None, 0
+        seen, last, k, opened, caps12 = [], None, 0, False, []
         for k in range(30):
             s = C.capture(0.8)
+            # round 10 (run 11, S12 "can't tell": the note was folded and its tags would sit in the folded part): open the
+            # whole note once when its button shows, then read on
+            more = next((c for c in s.clickables if c['label'].startswith('Show the whole note')), None)
+            if more is not None and not opened:
+                C.tap(more['xy']); opened = True
+                s = C.capture(1.2)
+                tour_shot('proof-S12-note', s, run=PROOF_RUN)   # photographed now, reused by the S12 check
+            caps12.append(s)
             seen += s.all_texts
             if tuple(s.all_texts) == last:
                 break
@@ -5686,11 +6184,12 @@ def pf_deep_pages():
         body = [ln for ln in info.split('\n')[1:] if ln.strip()]
         anchor = re.split(r'\s+[—–-]\s+', body[0])[-1][:25].strip() if body else ''
         note = next((t for t in seen if anchor and anchor in t), None)
+        s = next((c for c in caps12 if note and note in c.all_texts), s)   # the picture: the screen with the note
         if note is None and anchor:
             pf_check('S12', False, f'the note is not on screen (looked for {anchor!r} from the server note; tags seen {bad})', s)
         else:
             nb = [w for w in ('[B]', '[S]', 'MOVABLE', 'OVERCAST-PROOF', 'VANTAGE A') if w in (note or '')] + (['min from inn'] if re.search(r'min from (the )?inn', note or '') else [])
-            pf_check('S12', not bad and not nb and C.app_alive(), f'note on screen starts {(note or "")[:110]!r}; old tags in it {nb}; anywhere {bad}', s)
+            pf_check('S12', not bad and not nb and C.app_alive(), f'note on screen starts {(note or "")[:110]!r}; whole note opened {opened}; old tags in it {nb}; anywhere {bad}', s)
         pf_back_to_trip()
     # S12 scrolled through Shane Cabins' Sun & Moon (its 3D view): start the 3D checks below on a fresh app.
     pf_fresh_app('after S12, before the Sun & Moon checks')
@@ -5832,6 +6331,11 @@ def pf_markers(srv, again=True):
 
 def pf_final():
     """The checks read across every stop page (S11, S21) and the feeds page (X6, done)."""
+    try:
+        pf_round10_stops()
+    except Exception as e:
+        import traceback
+        print(f'INFO proof round 10 stops: {e!r} ' + traceback.format_exc().replace('\n', ' | ')[-700:], flush=True)
     tx = PF.get('stop_texts', [])
     if not tx:
         for pid in ('S11', 'S21', 'S15'):
@@ -5841,7 +6345,8 @@ def pf_final():
         return
     bad11 = sorted({t[:60] for t in tx if re.search(r'no clock|pulled (just now|\d+ (min|h) ago)|covering_hills|touching_tops', t, re.I)})
     band = sorted({t for t in tx if re.search(r'\d+ cameras? · ', t)})
-    pf_check('S11', not bad11 and PF.get('X6', (False, ''))[0], f'stop pages: {bad11 or "no clock / pulled / raw codes"}; camera bands {band[:3]}; feeds: {PF.get("X6", (None, "not read"))[1][:200]}')
+    pf_check('S11', not bad11 and PF.get('X6', (False, ''))[0], f'stop pages: {bad11 or "no clock / pulled / raw codes"}; camera bands {band[:3]}; feeds: {PF.get("X6", (None, "not read"))[1][:200]}',
+             pf_cap_with(lambda t: re.search(r'\d+ cameras? · ', t) is not None))
     forb = ('SIGNAL OK', 'WEAK SIGNAL', 'NO SIGNAL', 'MOVABLE', 'GAP:', 'VANTAGE A', 'min from inn')
     bad = sorted({t[:60] for t in tx if any(f in t for f in forb) or t.strip() == 'STOP' or re.search(r'\bWalk to T\d', t)})
     sm = [t for t in tx if t.startswith('Smoothness:')]
@@ -5853,7 +6358,8 @@ def pf_final():
     pf_check('T18', t18[0] and bub[0] is not False and not long_ov,
              f"{t18[1]}; {bub[1]}; overlap lines with long names {long_ov[:2]}. Wrapped lines (overlaps, the day's stop list) are read whole by the test: see the screenshots", t18[2])
     mk = PF.get('markers', (None, 'markers not read (an earlier step failed)', None))
-    pf_check('S21', not bad and mk[0] is not False, f'{bad or "none of the codes"}; signal pill {[t for t in tx if "phone signal" in t.lower()][:1]}; 3D markers: {mk[1]}')
+    pf_check('S21', not bad and mk[0] is not False, f'{bad or "none of the codes"}; signal pill {[t for t in tx if "phone signal" in t.lower()][:1]}; 3D markers: {mk[1]}',
+             pf_cap_with(lambda t: 'phone signal' in t.lower()) or mk[2] or pf_cap_with(lambda t: True))
     # NEWER-2 (round 8): the day's best window and a long stay's best moment are in daylight at the stop (run 9: every Wed
     # page said "5:00 PM – 5:30 PM · best of the day" with sunset at 4:46 PM on the same page)
     bad2, ev2 = [], []
@@ -5869,7 +6375,8 @@ def pf_final():
             m = re.search(r'best around (\d{1,2}:\d\d [AP]M), inside your stay', t)
             if m and sun_m is not None and pf_min(m.group(1)) >= sun_m:
                 bad2.append(f"{st['date']} {st['name'][:24]}: best around {m.group(1)} after sunset")
-    pf_check('NEWER2', not bad2 if (bad2 or ev2) else None, '; '.join(bad2 or ev2)[:600] or 'no best window read on a stop page')
+    pf_check('NEWER2', not bad2 if (bad2 or ev2) else None, '; '.join(bad2 or ev2)[:600] or 'no best window read on a stop page',
+             pf_cap_with(lambda t: '· best of the day' in t))
     # NEWER-8 (round 8): the subject line keeps its distance ("The Teton Point Turnout view WNW · 1…"); weather sub-lines and
     # Feeds names wrap. uiautomator gives a node's whole text even when the screen cuts it, so the cut itself is read in the
     # screenshots; here: every subject line is whole and none is the old "the <place> view" form.
@@ -5879,7 +6386,8 @@ def pf_final():
     facing = sorted({t for t in tx + PF.get('sun_tx', []) if re.search(rf' {comp} · ', t)
                      and not re.search(r'^(Looking|You|Stop settings)', t) and '★' not in t})
     bad8 = [t for t in facing if not re.search(r'· [\d.]+ km away$', t) or re.search(r'\bthe [A-Z][^:]{2,40} view\b', t)]
-    pf_check('NEWER8', not bad8 if facing else None, f"subject lines {facing[:4]}; cut / old {bad8[:3]} (the visual cut: screenshots proof-stop-*, proof-feeds-*)")
+    pf_check('NEWER8', not bad8 if facing else None, f"subject lines {facing[:4]}; cut / old {bad8[:3]} (the visual cut: screenshots proof-stop-*, proof-feeds-*)",
+             pf_cap_with(lambda t: re.search(r' · [\d.]+ km away$', t) is not None) or pf_cap_with(lambda t: re.search(r'\d+ cameras? · ', t) is not None))
     # NEWER-9 / X4 (round 8): the old Planner's "best at" for a long stay = the stop page's "best around" (one rule, in
     # daylight, from the sky: run 9 had Jenny Lake "best at 4:15 PM" vs "best around 10:45 AM"), and "Done", not "Done ·
     # this time has passed"
@@ -5898,7 +6406,8 @@ def pf_final():
             bad9.append(f'{name[:24]}: old Planner best at {m.group(1)}, stop page best around {said}')
         else:
             ev9.append(f"{name[:24]}: best at {m.group(1)}{f' = stop page {said}' if said else ''}")
-    pf_check('NEWER9', not bad9 if (bad9 or ev9 or ptx) else None, '; '.join(bad9 or ev9)[:600] or ('no "best at" on the Plans tab' if ptx else 'Plans tab not read'))
+    pf_check('NEWER9', not bad9 if (bad9 or ev9 or ptx) else None, '; '.join(bad9 or ev9)[:600] or ('no "best at" on the Plans tab' if ptx else 'Plans tab not read'),
+             next(iter((PF.get('planner_tabs') or {}).get('Plans', [])), None))
     s15 = PF.get('S15', (False, 'the stop page with the chart was not read', None))
     ok15 = s15[0] if mk[0] is None else (s15[0] is not False and mk[0])
     pf_check('S15', ok15, f'{s15[1]}; 3D markers: {mk[1]}', s15[2] or mk[2])

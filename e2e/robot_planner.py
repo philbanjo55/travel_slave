@@ -24,7 +24,11 @@ KEY = 'sb_publishable_T0_nU1MSX1HaW3EOVZ4y_Q_07yC-Jb2'
 # "No forecast yet · typical light"; "Before sunrise" / "After sunset"; a stop that is over: "Done" or its mark (was
 # "Done · this time has passed"); a place nailed on another visit: "Already nailed".
 VERDICTS = ('Good bet', 'Toss-up', 'Long shot', 'Skip', 'Done', 'NAILED', 'GO BACK FOR BETTER', 'Already nailed', 'Fine in cloud',
-            'No forecast yet', 'Before sunrise', 'After sunset')
+            'No forecast yet', 'Before sunrise', 'After sunset',
+            # round 10 (T11): a place's other visits name the day its mark was earned
+            'Nailed Mon', 'Nailed Tue', 'Nailed Wed', 'Nailed Thu', 'Nailed Fri', 'Nailed Sat', 'Nailed Sun', 'Go back for better (')
+# a mark on another visit of the place (round 10, T11): 'Nailed Sat' / 'Go back for better (Sat)'
+MARK_ON = re.compile(r'^(Nailed|Go back for better \() ?(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b')
 PREP = {}
 
 
@@ -914,7 +918,7 @@ def walk_this_day():
             pct = next((int(x.group(1)) for t in inner for x in [re.match(r'^(\d{1,3})%$', t.strip())] if x), None)
             if pct is not None and any(t in ('GOD', 'S', 'A', 'B', 'C') for t in inner):   # a rated photo stop
                 cards[m.group(2)] = max(cards.get(m.group(2), 0), pct)
-            elif any(t in ('GOD', 'S', 'A', 'B', 'C') for t in inner) and not any(t in ('Done', 'NAILED ✓', 'GO BACK FOR BETTER') for t in inner):
+            elif any(t in ('GOD', 'S', 'A', 'B', 'C') for t in inner) and not any(t in ('Done', 'NAILED ✓', 'GO BACK FOR BETTER') or MARK_ON.match(t) for t in inner):
                 cards.setdefault(m.group(2), None)
         C.swipe_up()
     # round 8 (NEWER-1): after an Accept on a day in progress the part that is over can still differ from T's plan (Accept
@@ -936,8 +940,10 @@ def walk_this_day():
         return
     avg = sum(vals) / len(vals) / 10
     band = 'Good bet' if num >= 7 else 'Toss-up' if num >= 4 else 'Long shot' if num >= 1 else 'Skip'
-    V.check('proof-T5-robot', abs(avg - num) <= 1.0 and word == band,
-            f'cards {cards} average {avg:.1f}, day number {num}, word {word!r} (band of {num}: {band})')
+    # round 10 (T5 / R3-10): the average rounded to the nearest whole (half up), never cut down
+    want = int(avg + 0.5 + 1e-9)
+    V.check('proof-T5-robot', num == want and word == band,
+            f'cards {cards} average {avg:.2f}, day number {num} (rounded: {want}), word {word!r} (band of {num}: {band})')
 
 
 def walk_hold_mark():
@@ -990,7 +996,10 @@ def walk_hold_mark():
         V.check('walk-hold-saved', srv[0].get('shot_status') == 'nailed', f"server: {srv}")
         # The note at the bottom lasts 12 s: read the card and tap Undo from one capture, at once.
         p = C.capture(1)
-        V.check('walk-hold-pill', V.has(p, 'NAILED') or V.has(t, 'NAILED'), 'card shows NAILED')
+        # round 10 (T11): the pill sits on the visit that earned the mark; if that is another visit of the place (the latest
+        # on or before today), this card names its day instead ("Nailed Tue")
+        V.check('walk-hold-pill', V.has(p, 'NAILED') or V.has(t, 'NAILED') or any(MARK_ON.match(x) for x in p.all_texts + t.all_texts),
+                'card shows NAILED or "Nailed <day>": ' + str([x for x in p.all_texts if 'NAILED' in x or MARK_ON.match(x)][:3]))
         u = button(p, 'Undo') or button(t, 'Undo')
         if u is not None:
             C.tap(u['xy']); time.sleep(4)
