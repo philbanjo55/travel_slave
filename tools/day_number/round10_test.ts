@@ -7,6 +7,7 @@ import { skyParts } from '../../src/services/daySky';
 import { tripMs, weatherAt } from '../../src/services/cardWeather';
 import { camNowText, camerasDisagree, camerasNow } from '../../src/services/cameraAge';
 import { stayBestWords, tMoveWhy } from '../../src/services/stopPagePure';
+import { moveWhyPlain } from '../../src/services/oldPlanner';
 
 let fail = 0;
 const eq = (name: string, got: any, want: any) => { const ok = JSON.stringify(got) === JSON.stringify(want); if (!ok) fail++; console.log(ok ? 'PASS' : 'FAIL', name, JSON.stringify(got), ok ? '' : `want ${JSON.stringify(want)}`); };
@@ -99,6 +100,11 @@ eq('North of Kelly 44% at 2 PM -> 23% at 7:30 AM: what holds 2 PM', tMoveWhy({ v
 eq('lower chance, your time held by Snake River', tMoveWhy({ visits: wed, winFrom: hm(16), winTo: hm(16, 45), youFrom: hm(15), youTo: hm(15, 30), youLabel: '3:00 PM', tP: 0.23, youP: 0.44 }),
   'your 3:00 PM goes to Snake River Overlook');
 eq('window free: route', tMoveWhy({ visits: [], winFrom: hm(16), winTo: hm(16, 45), youFrom: hm(9), youTo: hm(9, 30), youLabel: '9:00 AM', tP: 0.5, youP: 0.48 }), "fits T's route that day");
+
+// R3-7: no "Moved here" for a place already on Phil's list that day
+eq('Snake River on Tue, already on the list', moveWhyPlain('moved here from your Fri, Nov 27: good in 8 of 51 forecasts today', '2026-12-01', true), null);
+eq('really moved here', moveWhyPlain('moved here from your Fri, Nov 27: good in 8 of 51 forecasts today', '2026-12-01', false), 'Moved here from another day');
+eq('a time move is still said', moveWhyPlain('moved from your 8:45 AM to 10:15 AM: good in 14 of 51 forecasts then vs 7 of 51 at yours', '2026-12-01', true), 'Moved from your 8:45 AM to 10:15 AM');
 
 console.log(fail ? `${fail} FAILED` : 'ALL PASS');
 if (fail) process.exit(1);
