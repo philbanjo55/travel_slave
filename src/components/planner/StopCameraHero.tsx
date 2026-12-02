@@ -6,7 +6,9 @@ import { cachedNear, cachedTrip, storeFrames } from '../../services/cameraCache'
 import { WeatherRow, conditionsText, tempText, windText, visibilityText, kmhToMph, forecastTag } from '../../services/weather';
 import { format } from 'date-fns';
 import { FrameModal, useLive, useNow, showFor } from './CameraView';
-import { minSince, nightAt, oldText } from '../../services/cameraAge';
+import { TVote, minSince, nightAt, oldText } from '../../services/cameraAge';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { supabase } from '../../services/supabase';
 
 // The nearest cameras with a stored daylight frame: null while loading,
 // [] when none is within 50 km (or the stop has no location). The nearest
@@ -41,6 +43,36 @@ export function useTripCamerasNow(tripId: string | null) {
     return () => { alive = false; clearInterval(id); };
   }, [tripId]);
   return cams;
+}
+
+// T's own camera vote now (RPC t_cameras_now, parity Q-11): the trip page's "Cameras now" line is the vote T plans on.
+// Read every 5 min while on (today shown), saved on the phone (tvote:<trip>) and read back with no signal (it only counts
+// while its hour is recent: cameraAge tVoteNow). failed = the RPC could not be read and nothing is saved (e.g. not there
+// yet): the caller falls back to the trip's cameras, saying which ones.
+export function useTCamerasNow(tripId: string | null): { vote: TVote | null; failed: boolean } {
+  const [st, setSt] = useState<{ vote: TVote | null; failed: boolean }>({ vote: null, failed: false });
+  useEffect(() => {
+    if (!tripId) { setSt({ vote: null, failed: false }); return; }
+    let alive = true;
+    const key = `tvote:${tripId}`;
+    const saved = () => AsyncStorage.getItem(key).then(v => (v ? (JSON.parse(v) as TVote) : null)).catch(() => null);
+    const load = async () => {
+      const { data, error } = await supabase.rpc('t_cameras_now', { p_trip: tripId });
+      if (!alive) return;
+      if (!error) {
+        AsyncStorage.setItem(key, JSON.stringify(data ?? null)).catch(() => {});
+        setSt({ vote: (data as TVote | null) ?? null, failed: false });
+        return;
+      }
+      const s = await saved();
+      if (alive) setSt({ vote: s, failed: !s });
+    };
+    saved().then(s => { if (alive && s) setSt(x => (x.vote ? x : { vote: s, failed: false })); });
+    load().catch(() => { if (alive) setSt(x => (x.vote ? x : { vote: null, failed: true })); });
+    const id = setInterval(() => { load().catch(() => {}); }, 5 * 60_000);
+    return () => { alive = false; clearInterval(id); };
+  }, [tripId]);
+  return st;
 }
 
 // Each camera's status as the Feeds page has it (round 10, S11 / R3-6: Kelly read "Live · picture 2 min old" on Feeds and

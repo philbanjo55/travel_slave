@@ -14,8 +14,8 @@ import { getCacheStatus } from '../services/database';
 import DaySummary from '../components/DaySummary';
 import DayWeatherOverview, { SkyCard, TDayWeather } from '../components/DayWeatherOverview';
 import { tripMs } from '../services/cardWeather';
-import { CamNow, camNowText, camerasDisagree, camerasNow } from '../services/cameraAge';
-import { useTripCamerasNow } from '../components/planner/StopCameraHero';
+import { CAM_NOW_MIN, CamNow, camNowText, camerasDisagree, camerasNow, tVoteNow } from '../services/cameraAge';
+import { useTCamerasNow, useTripCamerasNow } from '../components/planner/StopCameraHero';
 import { colors, typography, spacing, radius } from '../theme';
 import { minutesToHoursMin, addMinutesToTimeLabel } from '../utils/helpers';
 import { format, parseISO } from 'date-fns';
@@ -310,8 +310,12 @@ export default function TripScreen() {
   }, [tripId]);
   // What the cameras see now, today only (round 10, R3-2): said beside the forecast where their majority reads against it.
   const camToday = OPTION3_UI && !!shownDay?.date && shownDay.date === clock.date && !pastDay;
-  const tripCams = useTripCamerasNow(camToday ? tripId : null);
-  const camNow = camToday ? camerasNow(tripCams, Date.now()) : null;
+  // T's own camera vote (parity Q-11: t_cameras_now = t_truth, cameras + airport); the trip's cameras within 50 km only when
+  // T's vote cannot be read at all, and the line then says so
+  const tVote = useTCamerasNow(camToday ? tripId : null);
+  const tripCams = useTripCamerasNow(camToday && tVote.failed ? tripId : null);
+  const camNow = !camToday ? null : tVote.failed
+    ? camerasNow(tripCams, Date.now(), CAM_NOW_MIN, 'Cameras near the trip now') : tVoteNow(tVote.vote, Date.now());
   const dayDrives = useDayDrives(OPTION3_UI ? tripId : null, shownDay?.date, shownStops.map((x: any) => x.id));
   const { count: placeCount } = useTripPlaces(OPTION3_UI ? tripId : null, currentTripData);
   const tiles = useMemo(() => weekTiles(planner?.week ?? null, tripDays, id => planner?.tiers.get(id) ?? null, todayDate, planTz, todayOver, clock.min,
