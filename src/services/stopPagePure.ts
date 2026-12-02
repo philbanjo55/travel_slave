@@ -165,6 +165,16 @@ export function weatherFromT(plannerOn: boolean, planner: { run?: unknown; week?
 // if a hidden moment were good): "best of your stay" only when that moment is at least a Toss-up (40%), else it is only
 // the stay's highest chance. out = the moment's chance, 0-100.
 export const stayBestWords = (out: number | null | undefined) => (out != null && Math.round(out) >= 40 ? 'best of your stay' : "your stay's highest chance");
+// The whole headline line for a long stay's best moment (round 11, run 12: a stop from 8:00 AM read "Weather at 8:00 AM:
+// 32°F, 5 of 6 say peaks hidden at 12:00 PM, your stay's highest chance": a hidden sky called the highest chance, at a
+// time other than the stop's, read as a contradiction). A good moment (40%+) keeps "<words> at 9:00 AM, best of your
+// stay"; a moment that is still a long shot leads with the time and says it is the stay's best and still not good:
+// "Even at 12:00 PM, your stay's best moment: 5 of 6 say peaks hidden". words = the sources' words at that moment.
+export function staySkyLine(words: string, atLabel: string, out: number | null | undefined): string {
+  if (out != null && Math.round(out) >= 40) return `${words ? words.charAt(0).toUpperCase() + words.slice(1) : 'No sky reading'} at ${atLabel}, best of your stay`;
+  const w = words ? words.charAt(0).toLowerCase() + words.slice(1) : 'no sky reading';
+  return `Even at ${atLabel}, your stay's best moment: ${w}`;
+}
 
 // Why T goes at a time outside the day's best window (S6 / R3-3, round 10, 1 Dec 2026: North of Kelly "T goes 7:30 AM ·
 // 23% · Long shot · its best hour goes to Snake River Overlook": the shared best window 4:00-4:45 PM goes to Cunningham

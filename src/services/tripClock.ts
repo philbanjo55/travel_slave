@@ -3,6 +3,7 @@ import { AppState } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { supabase } from './supabase';
 import { clockAt, dateAt, tzMinutes } from './planner';
+import { stopsOver } from './oldPlanner';
 
 // What time it is where the trip is (Phil, 28 Nov 2026, at home two hours ahead of Jackson: every stop time is trip
 // time, and nothing said what time it was there). Ticks twice a minute while the app is in front.
@@ -43,8 +44,7 @@ export function nowPlace(rows: { time_label?: string | null; duration_minutes?: 
 // done like a past day, with no changes or Use T's plan. Only stops with a time and a shot (not hotels / logistics).
 export function dayOver(stops: { time_label?: string | null; duration_minutes?: number | null; shot_type?: string | null }[],
                         nowMin: number, minutesOf: (label?: string | null) => number | null): boolean {
-  const shoots = stops.filter(s => s.shot_type && s.shot_type !== 'logistics' && minutesOf(s.time_label) != null);
-  return shoots.length > 0 && shoots.every(s => minutesOf(s.time_label)! + (s.duration_minutes ?? 0) <= nowMin);
+  return stopsOver(stops, nowMin, minutesOf);
 }
 
 export { clockOrder, overlapsOf, overlapsByList, driveBetween, drivePrev, shownList } from './dayOrder';
