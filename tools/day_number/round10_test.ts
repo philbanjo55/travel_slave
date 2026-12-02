@@ -8,6 +8,7 @@ import { tripMs, weatherAt } from '../../src/services/cardWeather';
 import { camNowText, camerasDisagree, camerasNow } from '../../src/services/cameraAge';
 import { stayBestWords, tMoveWhy } from '../../src/services/stopPagePure';
 import { moveWhyPlain } from '../../src/services/oldPlanner';
+import { driveWords } from '../../src/services/dayOrder';
 
 let fail = 0;
 const eq = (name: string, got: any, want: any) => { const ok = JSON.stringify(got) === JSON.stringify(want); if (!ok) fail++; console.log(ok ? 'PASS' : 'FAIL', name, JSON.stringify(got), ok ? '' : `want ${JSON.stringify(want)}`); };
@@ -105,6 +106,13 @@ eq('window free: route', tMoveWhy({ visits: [], winFrom: hm(16), winTo: hm(16, 4
 eq('Snake River on Tue, already on the list', moveWhyPlain('moved here from your Fri, Nov 27: good in 8 of 51 forecasts today', '2026-12-01', true), null);
 eq('really moved here', moveWhyPlain('moved here from your Fri, Nov 27: good in 8 of 51 forecasts today', '2026-12-01', false), 'Moved here from another day');
 eq('a time move is still said', moveWhyPlain('moved from your 8:45 AM to 10:15 AM: good in 14 of 51 forecasts then vs 7 of 51 at yours', '2026-12-01', true), 'Moved from your 8:45 AM to 10:15 AM');
+
+// T15 / R3-4: a drive longer than the gap says how late it arrives
+eq('Mon 19 min drive, 5 min gap', driveWords(19, 5).text, '19 min drive, arrives 14 min late');
+eq("T's Wed 41 min into Sleep 5 min later", driveWords(41, 5).text, '41 min drive, arrives 36 min late');
+eq('a drive that fits', driveWords(23, 40).text, '23 min');
+eq('overlap', driveWords(22, -220).text, '22 min drive, but the stops overlap by 3h 40m');
+eq('within 2 min fits', driveWords(12, 10).late, false);
 
 console.log(fail ? `${fail} FAILED` : 'ALL PASS');
 if (fail) process.exit(1);

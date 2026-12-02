@@ -10,7 +10,7 @@ import { VERDICT_TEXT, verdictOf, isLightOnly } from '../../services/plannerWord
 import { sunPosition, parseTimeLabel, SUN_UP_GEO } from '../../utils/sunEngine';
 import { OPTION3_UI } from '../../utils/variant';
 import { MarkPill } from './MarkShot';
-import { shortStop } from '../../services/dayOrder';
+import { driveWords, shortStop } from '../../services/dayOrder';
 import { Pos, tripMs, weatherAt } from '../../services/cardWeather';
 import { CamNow, camNowText, camerasDisagree } from '../../services/cameraAge';
 
@@ -82,11 +82,9 @@ export function TimelineRow({ item, index, isLast, weather, planner, onPress, gh
   const g = ghost?.kind;
   const fresh = g === 'moved' || g === 'added';
   const drive = index === 0 ? null : driveIn === undefined ? item.drive_override_minutes : driveIn?.min ?? null;
-  // A drive longer than the time between the two stops: the times on the list cannot both hold.
-  const short = driveIn && driveIn.min != null && driveIn.gap != null && driveIn.min > driveIn.gap + 2 ? driveIn.gap : null;
-  // Rows that overlap in time say so (round 8, NEWER-6: Sunday read "32 min drive, 0 min between stops" for Jenny Lake
-  // 7:00 AM-1:30 PM and Snake River 7:45 AM, which overlap by almost six hours).
-  const shortText = short == null ? '' : short < 0 ? ` drive, but the stops overlap by ${minutesToHoursMin(-short)}` : ` drive, ${short} min between stops`;
+  // A drive longer than the time between the two stops: the times on the list cannot both hold. Rows that overlap say so
+  // (round 8, NEWER-6); a drive that does not fit says how late it arrives (round 10, R3-4), never "5 min between stops".
+  const dw = drive ? driveWords(drive, driveIn ? driveIn.gap : null) : null;
   const ov = overlap?.length ? `Overlaps ${overlap.map(shortStop).join(', ')}` : null;
   return (
     <View>
@@ -97,7 +95,7 @@ export function TimelineRow({ item, index, isLast, weather, planner, onPress, gh
           {drive ? (
             <View style={styles.drive}>
               <Ionicons name="car-outline" size={11} color={colors.textTertiary} />
-              <Text style={[styles.driveText, short != null && { color: AMBER }]}>{minutesToHoursMin(drive)}{shortText}</Text>
+              <Text style={[styles.driveText, dw?.late && { color: AMBER }]}>{dw?.text}</Text>
             </View>
           ) : null}
         </View>

@@ -107,3 +107,14 @@ export function driveBetween(prev: any, row: any, storedPrev: any, matrix: Map<s
   return { min, gap };
 }
 
+
+// The drive line under a row (round 10, T15 / R3-4: Mon "19 min drive, 5 min between stops", T's own Wed "41 min drive,
+// 5 min between stops" into the 5:15 PM Sleep stop: the minutes between the stops beside a longer drive read as if both
+// held). A drive that fits says only the drive; one longer than the gap says how late it gets there; rows that overlap say
+// the overlap. min = drive minutes, gap = minutes from the end of the row above to the start of this one (null = unknown).
+const hm = (m: number) => (m < 60 ? `${m} min` : m % 60 ? `${Math.floor(m / 60)}h ${m % 60}m` : `${Math.floor(m / 60)}h`);
+export function driveWords(min: number, gap: number | null | undefined): { text: string; late: boolean } {
+  if (gap == null || min <= gap + 2) return { text: hm(min), late: false };
+  if (gap < 0) return { text: `${hm(min)} drive, but the stops overlap by ${hm(-gap)}`, late: true };
+  return { text: `${hm(min)} drive, arrives ${hm(min - gap)} late`, late: true };
+}
