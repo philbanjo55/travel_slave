@@ -5208,6 +5208,7 @@ def pf_days():
 
 
 # Parity Q-11 (2 Dec 2026): the line names which cameras it counts ("T's cameras + airport now: ...", "Nearest 3 cameras now: ...").
+PF_T_SOUTH = {'ecmwf_ifs025', 'gfs_seamless', 'icon_seamless', 'ukmo_seamless', 'meteofrance_seamless', 'gem_seamless', 'jma_seamless', 'ncep_hrrr_conus'}
 PF_CAMNOW = re.compile(r"now: peaks (hidden|clear) \((\d+) of (\d+)\)$")
 
 
@@ -5276,7 +5277,7 @@ def pf_round10_days(srv, days, last):
     ids = [st['id'] for d in ahead for st in srv['by_date'][d]['stops'] if st['shoot']]
     rows = []
     for i in range(0, len(ids), 30):
-        rows += R.rest(f"weather_forecasts?stop_id=in.({','.join(ids[i:i + 30])})&select=stop_id,forecast_valid_for,temperature_c,fetched_at&order=fetched_at.desc") or []
+        rows += R.rest(f"weather_forecasts?stop_id=in.({','.join(ids[i:i + 30])})&select=stop_id,forecast_valid_for,temperature_c,fetched_at,models:raw->models&order=fetched_at.desc") or []
     newest = {}
     for w in rows:
         newest.setdefault(w['stop_id'], w)
@@ -5285,6 +5286,12 @@ def pf_round10_days(srv, days, last):
         for st in srv['by_date'][d]['stops']:
             w = newest.get(st['id'])
             if w and w.get('temperature_c') is not None and w.get('forecast_valid_for'):
+                # parity Q-01 (2 Dec 2026): the card shows the middle of T's own models (stopPagePure middleOfModels)
+                tm = [m.get('temperature_c') for k, m in (w.get('models') or {}).items() if k in PF_T_SOUTH and isinstance(m, dict) and m.get('cloud_cover_pct') is not None]
+                tm = sorted(x for x in tm if x is not None)
+                if len(tm) >= 2:
+                    h = len(tm) // 2
+                    w = {**w, 'temperature_c': tm[h] if len(tm) % 2 else (tm[h - 1] + tm[h]) / 2}
                 at = datetime.datetime.fromisoformat(str(w['forecast_valid_for']).replace(' ', 'T').replace('+00', '+00:00') if not str(w['forecast_valid_for']).endswith(('+00:00', 'Z')) else str(w['forecast_valid_for']).replace('Z', '+00:00'))
                 loc = at.astimezone(tz)
                 by_day.setdefault(d, []).append((loc.hour * 60 + loc.minute, round(float(w['temperature_c']) * 9 / 5 + 32), st['name']))
