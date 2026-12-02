@@ -194,3 +194,7 @@ export function tMoveWhy(o: {
   const taken = most(o.winFrom, o.winTo);
   return taken?.name ? `its best hour goes to ${taken.name}` : "fits T's route that day";
 }
+
+// Total cloud that is mostly high cloud (above the peaks) with little low cloud: S2, round 10. All in percent.
+export const cloudHigh = (total: number | null | undefined, low: number | null | undefined, high: number | null | undefined) =>
+  total != null && low != null && high != null && total >= 60 && low < 60 && high >= 50 && high > low;

@@ -278,9 +278,10 @@ export function tenOfShown(ps: number[]): number | null {
 // The week tile's last line and what a screen reader hears for it (round 9, run 10: today's tile read "same from now",
 // a word the review had flagged on the tiles; the day bar for the same state says "REST OF TODAY" and "Matches T from
 // now on"). past = done; no plan; stops in or out; only new times; today's morning differed but the rest matches; matches.
-export function tileWords(tile: { past: boolean; planned: boolean; changes: number; moves: number; earlier?: boolean } | null | undefined): { text: string; label: string } {
+export function tileWords(tile: { past: boolean; planned: boolean; changes: number; moves: number; earlier?: boolean; unknown?: boolean } | null | undefined): { text: string; label: string } {
   if (!tile) return { text: '', label: '' };
   if (tile.past) return { text: 'done', label: 'done' };
+  if (tile.unknown) return { text: '', label: 'loading' };
   if (!tile.planned) return { text: 'not planned', label: 'not planned' };
   if (tile.changes) { const t = `${tile.changes} change${tile.changes === 1 ? '' : 's'}`; return { text: t, label: t }; }
   if (tile.moves) return { text: 'new times', label: 'new times' };

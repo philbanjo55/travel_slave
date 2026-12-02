@@ -728,7 +728,7 @@ export default function TripScreen() {
           <View style={styles.listHead}>
             {day?.date ? (
               <DayBar tripId={tripId} date={day.date} planner={planner} score={scoreShown} past={pastDay} places={places3}
-                details={score?.reasons ?? []} days={days} weekSame={weekSame} earlier={earlier} onUse={() => { setPop(null); setGhost(true); }}
+                details={score?.reasons ?? []} days={days} weekSame={weekSame} earlier={earlier} newestAt={newestRun?.created_at ?? null} onUse={() => { setPop(null); setGhost(true); }}
                 weather={<TDayWeather stops={stops} weather={dayWeather} sky={planner?.sky ?? null} tz={planTz} cards={skyCards} camLine={camLine} />} />
             ) : null}
           </View>

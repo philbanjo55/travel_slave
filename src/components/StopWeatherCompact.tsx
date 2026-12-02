@@ -7,7 +7,7 @@ import {
   readScore, forecastConfidence, updatedAgoText, buildSourceComparison, middleOfModels, forecastLocalDate,
 } from '../services/weather';
 import { DaySky, dateAt, labelMinutes, tzMinutes } from '../services/planner';
-import { skyHours } from '../services/stopPagePure';
+import { cloudHigh, skyHours } from '../services/stopPagePure';
 import { dayEvents, dayStartMs, fmtMinute } from '../utils/sunEngine';
 import StopWeatherCard from './StopWeatherCard';
 
@@ -104,6 +104,11 @@ export default function StopWeatherCompact({ stopId, shotType, dayDate, weather,
   const strip = !tStrip && hours && hourNow != null ? hours.filter(x => x.h >= hourNow - 3 && x.h <= hourNow + 3) : null;
   const wind = row.wind_speed_kmh != null ? `${Math.round(kmhToMph(row.wind_speed_kmh))} mph${row.wind_direction_deg != null ? ` ${windDir(row.wind_direction_deg)}` : ''}` : '—';
   const pctT = (v: number | null | undefined) => (v == null ? '—' : `${Math.round(v)}%`);
+  // A sky full of HIGH cloud with little low cloud (round 10, S2: Jenny Lake "All 6 say peaks out" above "Cloud 96% · Low
+  // cloud 39%", the layers 100% high / 22% low): the peaks can be out under it, so the number says it is high cloud.
+  const cloudV = mid?.cloud ?? row.cloud_cover_pct;
+  const lowV = mid ? mid.low : row.cloud_cover_low_pct;
+  const highCloud = cloudHigh(cloudV, lowV, row.cloud_cover_high_pct);
   const offMin = (row as any).raw?.provenance?.utc_offset_seconds != null ? Math.round((row as any).raw.provenance.utc_offset_seconds / 60) : null;
   const sun = sunTimes(sunAt, forecastLocalDate(row) ?? dayDate, offMin);
   const rise = (row as any).raw?.sunrise ?? row.sunrise, set = (row as any).raw?.sunset ?? row.sunset;
@@ -168,7 +173,7 @@ export default function StopWeatherCompact({ stopId, shotType, dayDate, weather,
           </View>
         ) : null}
         <View style={st.nums}>
-          <Num k="Cloud" v={pctT(mid?.cloud ?? row.cloud_cover_pct)} />
+          <Num k="Cloud" v={cloudV != null && highCloud ? `${pctT(cloudV)} high` : pctT(cloudV)} />
           <Num k="Low cloud" v={pctT(mid ? mid.low : row.cloud_cover_low_pct)} />
           <Num k="Rain chance" v={pctT(mid?.rainChance ?? row.precip_probability_pct)} />
           <Num k="Wind" v={wind} />

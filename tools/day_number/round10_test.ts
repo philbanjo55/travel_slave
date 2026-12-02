@@ -2,7 +2,8 @@
 // npx esbuild tools/day_number/round10_test.ts --bundle --platform=node --outfile=/tmp/r10.js \
 //   --alias:react-native=./tools/day_number/stubs/react-native.js \
 //   --alias:@react-native-async-storage/async-storage=./tools/day_number/stubs/async-storage.js && node /tmp/r10.js
-import { dayTen, peaksWords, peaksOutIn, tenText, tenVerdict, verdictOf, SPLIT_WORDS, UNSURE_WORDS } from '../../src/services/plannerWords';
+import { dayTen, peaksWords, peaksOutIn, tenText, tenVerdict, tileWords, verdictOf, SPLIT_WORDS, UNSURE_WORDS } from '../../src/services/plannerWords';
+import { cloudHigh } from '../../src/services/stopPagePure';
 import { skyParts } from '../../src/services/daySky';
 import { tripMs, weatherAt } from '../../src/services/cardWeather';
 import { camNowText, camerasDisagree, camerasNow } from '../../src/services/cameraAge';
@@ -129,6 +130,14 @@ const ov = overlapsByList(wedRows, [{ kind: 'skipped' }, { kind: 'moved', mineTi
 eq('faded Oxbow names your Moulton', ov.get(0), ['T.A. Moulton Barn']);
 eq('faded Cunningham names your Moulton', ov.get(2), ['T.A. Moulton Barn']);
 eq("T's Moulton (green) names no faded row", ov.get(1), undefined);
+
+// R3-13: a tile whose week is not read yet says nothing (never "not planned")
+eq('unknown tile', tileWords({ past: false, planned: false, changes: 0, moves: 0, unknown: true }).text, '');
+eq('not planned tile', tileWords({ past: false, planned: false, changes: 0, moves: 0 }).text, 'not planned');
+// S2: mostly high cloud
+eq('Jenny 100 / low 22 / high 100: high cloud', cloudHigh(96, 39, 100), true);
+eq('Oxbow 100 / low 100: not high', cloudHigh(100, 100, 100), false);
+eq('Willow 95 / low 93 / high 11: not high', cloudHigh(95, 93, 11), false);
 
 console.log(fail ? `${fail} FAILED` : 'ALL PASS');
 if (fail) process.exit(1);

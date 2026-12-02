@@ -184,7 +184,12 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
               const td = week?.byDate.get(d.date);
               // the day's highest shown chance for the place, T's visit or your own row (services/bestDay placeOnDay, the
               // same reading that picks the "best" tile)
-              const v = placeOnDay(week, stopId, d.date, today, new Date())[0]?.visit ?? (d.date === tripDate ? mineVisit(week, stopId, d.date) : null);
+              const ahead = placeOnDay(week, stopId, d.date, today, new Date())[0]?.visit ?? null;
+              // Today, this page's own visit is over and nothing of the place is ahead: it was earlier, no verdict (round 10,
+              // R3-12: Taggart's Tue tile read "Good bet" at 3:21 PM, its 6:30 AM stay over, while Cunningham's read "T had it
+              // at 7:15 AM"). One wording for both: "Earlier".
+              const mineEarlier = !ahead && d.date === today && d.date === tripDate && over;
+              const v = ahead ?? (d.date === tripDate && !mineEarlier ? mineVisit(week, stopId, d.date) : null);
               const cg = curves.get(d.date);
               const c = cg === false ? undefined : cg;
               const typ = c === null || (td ? isLightOnly(td.run) : false);
@@ -198,7 +203,7 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
                 ? td?.best?.visits.find(x => samePlace(week, x.stop_id, stopId) && x.start && ((x as any).done || Date.parse(x.start) <= Date.now())) ?? null : null;
               const pick = d.date === bestDay;
               const here = d.date === tripDate;
-              const word = past ? 'Over' : cloudOk && v && !typ ? 'Fine in cloud' : k ? SHORT[k] : tEarlier ? 'Earlier' : typ ? 'Typical' : '–';
+              const word = past ? 'Over' : cloudOk && v && !typ ? 'Fine in cloud' : k ? SHORT[k] : tEarlier || mineEarlier ? 'Earlier' : typ ? 'Typical' : '–';
               return (
                 <TouchableOpacity key={d.id} style={[st.dy, pick && st.dyPick, here && !pick && st.dyHere]} activeOpacity={0.8}
                   onPressIn={e => { pressAt.current = { x: e.nativeEvent.pageX, y: e.nativeEvent.pageY }; }}
@@ -208,7 +213,7 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
                     if (pp && (Math.abs(e.nativeEvent.pageX - pp.x) > 10 || Math.abs(e.nativeEvent.pageY - pp.y) > 10)) return;
                     if (tripId) (navigation as any).popTo('Trip', { tripId, date: d.date });
                   }}
-                  accessibilityRole="button" accessibilityLabel={`${format(parseISO(d.date), 'EEEE d MMM')}: ${past ? 'over' : k ? VERDICT_TEXT[k] : cloudOk && v && !typ ? 'fine in cloud' : tEarlier ? `T had it at ${clock12(tEarlier.start, tz)}, already over` : typ ? 'typical light' : "not in T's plan"}${pick ? ', best day' : ''}. Open that day`}>
+                  accessibilityRole="button" accessibilityLabel={`${format(parseISO(d.date), 'EEEE d MMM')}: ${past ? 'over' : k ? VERDICT_TEXT[k] : cloudOk && v && !typ ? 'fine in cloud' : tEarlier ? `T had it at ${clock12(tEarlier.start, tz)}, already over` : mineEarlier ? `your ${timeLabel ?? 'visit'}, already over` : typ ? 'typical light' : "not in T's plan"}${pick ? ', best day' : ''}. Open that day`}>
                   <Text style={[st.dyA, here && { color: colors.textPrimary }]}>{format(parseISO(d.date), 'EEE d')}{pick ? ' · best' : ''}</Text>
                   <Text style={[st.dyV, { color: k ? VCOLOR[k] : '#666666' }]} numberOfLines={1} adjustsFontSizeToFit>{word}</Text>
                   <MiniCurve values={c ? c.slots.map(x => x.pct) : null} width={64} height={16} dim={past || !k || k === 'skip'} />

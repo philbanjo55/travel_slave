@@ -160,6 +160,15 @@ export function useDayPlanner(tripId: string | null, date: string | null | undef
     if (!tripId || !date) { setState(null); return; }
     let alive = true;
     lastRead.current = Date.now();
+    // The plan saved on the phone shows at once (round 10, R3-13: an offline start said "not planned" for a few seconds);
+    // the server's plan replaces it when it comes.
+    loadDayPlanner(tripId, date).then(saved => {
+      if (!alive || !saved) return;
+      oneChance([saved.mine, saved.best], { sky: saved.sky, place: placesOf(daysRef.current) });
+      for (const d of saved.week?.days ?? []) oneChance([d.mine, d.best], { place: placesOf(daysRef.current) });
+      saved.betterDay = betterDays(saved.week ?? null, saved.byStop, date, saved.run);
+      setState(s => s ?? { ...saved, offline: false });
+    }).catch(() => {});
     (async () => {
       try {
         const m = latestByDay(await withTimeout(fetchDayRuns(tripId))).get(date) ?? {};
@@ -191,7 +200,9 @@ export function useDayPlanner(tripId: string | null, date: string | null | undef
           for (const d of saved.week?.days ?? []) oneChance([d.mine, d.best], { place: placesOf(daysRef.current) });
           saved.betterDay = betterDays(saved.week ?? null, saved.byStop, date, saved.run);
         }
-        if (alive) setState(s => (s && s.run && (!saved?.run || s.run.created_at >= saved.run.created_at) ? { ...s, offline: true } : saved));
+        // nothing saved and nothing shown: say so (offline, no plan), not "loading" for ever
+        if (alive) setState(s => (s && s.run && (!saved?.run || s.run.created_at >= saved.run.created_at) ? { ...s, offline: true }
+          : saved ?? (s ? { ...s, offline: true } : { run: null, byStop: new Map(), betterDay: new Map(), tiers: new Map(), changed: new Set(), offline: true, week: null })));
       }
     })();
     return () => { alive = false; };

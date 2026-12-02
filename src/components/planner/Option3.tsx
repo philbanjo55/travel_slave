@@ -90,7 +90,7 @@ export function ReplanFromNowBar({ tripId, tripTitle, run, tz, forecastTo, nowLa
   return (
     <View style={styles.rpWrap}>
       <TouchableOpacity onPress={go} disabled={busy} style={[styles.rpCard, busy && { opacity: 0.75 }]} activeOpacity={0.8} accessibilityRole="button"
-        accessibilityState={{ disabled: busy, busy }} accessibilityLabel={`Re-plan: from now on, ${MODE_SUB[mode ?? 'rest']}. ${busy ? 'Re-planning now' : 'Plan again and Re-plan now with the cameras in one'}`}>
+        accessibilityState={{ disabled: busy, busy }} accessibilityLabel={`Re-plan: from now on${mode ? `, ${MODE_SUB[mode]}` : ''}. ${busy ? 'Re-planning now' : 'Plan again and Re-plan now with the cameras in one'}`}>
         <View style={styles.rpGo}>
           {busy || later ? <ActivityIndicator size="small" color="#000000" /> : <Ionicons name="refresh" size={17} color="#000000" />}
         </View>
@@ -136,7 +136,8 @@ export function NowLine({ label }: { label: string }) {
 
 // earlier (today only): T's plan and your list differed in the part of the day that is over (NEWER-1): the tile no longer
 // says 'matches T', it says 'rest matches' (plannerWords tileWords).
-export type WeekTile = { t: number | null; changes: number; moves: number; planned: boolean; past: boolean; curve: number[] | null; light: boolean; earlier?: boolean };
+// unknown: T's week is not read yet (loading, or no signal and nothing saved): the tile says nothing, never "no plan" (R3-13).
+export type WeekTile = { t: number | null; changes: number; moves: number; planned: boolean; past: boolean; curve: number[] | null; light: boolean; earlier?: boolean; unknown?: boolean };
 
 // One tile per trip day from the week of T plans the trip page already reads (planner.week): the day number (how good
 // the day is for shooting, out of 10) and how many stops T's plan changes on that day against the day as it stands.
@@ -149,7 +150,7 @@ export function weekTiles(week: TWeek | null, days: any[], tierOf: (id: string) 
     // A finished day reads the same on every tile (T19, 1 Dec 2026: Fri and Sat showed a dash, Sun and Mon numbers,
     // only because T's week still held plans for Sun and Mon): history, no chance number, no curve.
     if (past) { out.set(d.date, { t: null, changes: 0, moves: 0, planned: !!td?.best, past, curve: null, light: false }); continue; }
-    if (!td?.best) { out.set(d.date, { t: null, changes: 0, moves: 0, planned: false, past, curve: null, light: true }); continue; }
+    if (!td?.best) { out.set(d.date, { t: null, changes: 0, moves: 0, planned: false, past, curve: null, light: true, unknown: !week }); continue; }
     const t = dayTen(td.best, tierOf);
     const ch: DayChange[] = past ? [] : dayChanges(d.stops ?? [], days, td.mine, td.best, td.run?.params?.tz ?? tz, tierOf, d.date === today ? nowMin : null);
     // The tile's curve: T's chance at each of its visits, in time order (cheap: from the plan the page already has).
@@ -187,7 +188,7 @@ export function WeekStrip({ days, tiles, activeIndex, allOn, allCount, todayInde
             <Text style={[styles.tileA, (today || on) && { color: colors.signalOk }]}>{d.date ? format(parseISO(d.date), 'EEE d').toUpperCase() : `DAY ${d.day_number}`}</Text>
             <Text style={[styles.tileB, (tile?.past || (tile?.light && !tile.past)) && styles.tileGrey, tile?.t != null && !tile.light && !tile.past && tenVerdict(tile.t) === 'good' && { color: colors.signalOk }]}>{tile?.past ? '✓' : tile?.t != null && !tile.light ? tenText(tile.t) : '–'}</Text>
             <MiniCurve values={tile?.curve ?? null} width={48} height={14} dim={!!tile?.light || !!tile?.past} />
-            <Text style={[styles.tileC, (!tile?.changes || tile.past) && styles.tileGrey, on && { color: colors.signalOk }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{tile && !tile.planned && !tile.past ? 'no plan' : tile?.light && !tile.past ? 'no forecast' : sub}</Text>
+            <Text style={[styles.tileC, (!tile?.changes || tile.past) && styles.tileGrey, on && { color: colors.signalOk }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{tile?.unknown && !tile.past ? '' : tile && !tile.planned && !tile.past ? 'no plan' : tile?.light && !tile.past ? 'no forecast' : sub}</Text>
             {today ? <View style={[styles.mark, { backgroundColor: colors.signalOk }]} accessibilityLabel="TODAY" /> : null}
             {d.checked || d.review ? <View style={[styles.mark, { top: 14, backgroundColor: d.checked ? colors.signalOk : '#d4a017' }]} /> : null}
           </TouchableOpacity>
@@ -221,13 +222,19 @@ const hm = (m: number) => `${Math.floor(m / 60)} h ${String(Math.round(m % 60)).
 // The day card, planner look round 2 (Phil, 28 Nov 2026): T's number big with two thin bars against yours, the driving
 // against yours, T's changes as short chips (a tap says why), the plan check as one amber row only when it found
 // something, and Tell T | Use T's plan. Details holds the rest (every reason, the week, an OK plan check, day weather).
-export function DayBar({ tripId, date, planner, score, past, places, onUse, details, weather, days, weekSame, earlier }: {
+export function DayBar({ tripId, date, planner, score, past, places, onUse, details, weather, days, weekSame, earlier, newestAt }: {
   tripId: string; date: string; planner: DayPlanner | null; score: DayScore | null; past: boolean; places: string[];
   onUse: () => void; details: string[]; weather?: React.ReactNode; days?: any[]; weekSame?: boolean;
+  // when T's newest plan of the trip was made (the Re-plan bar's "T planned ..."): today's Details says that plan kept
+  // this day's when it is newer (round 10, NEW-5)
+  newestAt?: string | null;
   // today only: what T's plan and your list did differently in the part of the day that is over (NEWER-1)
   earlier?: EarlierDiff | null;
 }) {
   const [open, setOpen] = useState(false);
+  // T re-planned after this day's plan was made and left this day as it was (a rest-of-trip re-plan starts from it)
+  const keptBy = !!newestAt && !!planner?.run && !past && date === dateAt(planner.run.params?.tz)
+    && Date.parse(newestAt) - Date.parse(planner.run.created_at) > 5 * 60_000;
   const [tell, setTell] = useState<string | null>(null);
   const [sel, setSel] = useState<string | null>(null);
   const [checkOpen, setCheckOpen] = useState(false);
@@ -251,16 +258,21 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
   const [missOpen, setMissOpen] = useState(false);
   const tz: string | undefined = planner?.run?.params?.tz;
   const dayWords = format(parseISO(date), 'EEE d MMM');
+  const nowMinB = tzMinutes(new Date(nowB * 60000).toISOString(), tzB);
   const dayStops = useMemo(() => {
     const out: string[] = [];
     for (const st of (days ?? []).find((d: any) => d.date === date)?.stops ?? []) {
       // a place already nailed is no example ("nailed Glacier View" on Thu for a nailed place: T20, round 8)
       if (!st.shot_type || st.shot_type === 'logistics' || planner?.nailed?.has(st.id)) continue;
+      // today: only stops still ahead or under way (round 10, R3-8: "skip Taggart & Bradley Lakes today" at 3:21 PM, its
+      // 6:30 AM-1:10 PM stay over)
+      const a = labelMinutes(st.time_label);
+      if (date === todayB && a != null && nowMinB != null && a + Number(st.duration_minutes ?? 0) <= nowMinB) continue;
       const n = shortStop(st.name);
       if (n && !out.includes(n)) out.push(n);
     }
     return out;
-  }, [days, date, planner?.nailed]);
+  }, [days, date, planner?.nailed, todayB, nowMinB != null ? Math.floor(nowMinB / 5) : null]);
   const dayFc = useDayForecast(past ? null : tripId, date, planner?.run?.created_at ?? null);
   const clockNow = useNow(30_000);
   // A day that is over is history (App walk-through T7, 1 Dec 2026: finished days still said "Not planned yet: tap
@@ -276,9 +288,12 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
     );
   }
   if (!planner?.run || !score) {
+    // Not read yet is not "not planned" (round 10, R3-13: an offline start said "Not planned yet: tap Re-plan from now on"
+    // for a few seconds before the plan saved on the phone showed; Re-plan cannot work with no signal).
     return (
       <View style={styles.bar}>
-        <Text style={styles.barSub}>{planner?.run ? 'T has no plan for this day yet.' : 'Not planned yet: tap Re-plan from now on.'}</Text>
+        <Text style={styles.barSub}>{!planner ? "Loading T's plan…" : planner.run ? 'T has no plan for this day yet.'
+          : planner.offline ? "No signal, and T's plan for this day is not saved on this phone." : 'Not planned yet: tap Re-plan from now on.'}</Text>
         {weather}
       </View>
     );
@@ -436,7 +451,7 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
         <View style={styles.details}>
           {/* This day's own plan time, said as such (NEW-5, round 5): the Re-plan bar's "T planned 2 h ago" is T's newest
               plan of the week, which can be newer than this day's ("made Mon 9:24 PM" read as a contradiction). */}
-          <Text style={styles.detailLine} accessibilityLabel={`This day's plan: made ${dayClockAt(planner.run.created_at, tz)}`}>{(() => { const k = planKindPlain(planner.run).replace(/^T's /, ''); return `This day's plan: ${k === 'plan' ? '' : `${k}, `}made ${dayClockAt(planner.run.created_at, tz)}`; })()}</Text>
+          <Text style={styles.detailLine} accessibilityLabel={`This day's plan: made ${dayClockAt(planner.run.created_at, tz)}${keptBy ? `; T's ${clock12(newestAt!, tz)} plan changed only later days` : ''}`}>{(() => { const k = planKindPlain(planner.run).replace(/^T's /, ''); return `This day's plan: ${k === 'plan' ? '' : `${k}, `}made ${dayClockAt(planner.run.created_at, tz)}${keptBy ? `; T's ${clock12(newestAt!, tz)} plan changed only later days` : ''}`; })()}</Text>
           {details.map(d => <Text key={d} style={styles.detailLine}>· {d}</Text>)}
           {!flagged && review ? <PlanCheckRow tripId={tripId} date={date} tz={tz} onTellT={setTell} /> : null}
           {weather}
