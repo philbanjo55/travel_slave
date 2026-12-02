@@ -128,7 +128,8 @@ export default function TripScreen() {
   // day as it stands, and ghost mode (the day in the best plan's order, accept all or not now).
   const shownDay = tripDays[activeDay];
   const shownStops: any[] = shownDay?.stops ?? [];
-  const planTz: string | undefined = planner?.run?.params?.tz ?? currentTripData?.trip?.timezone ?? undefined;
+  // the trip's own zone first (parity Q-17): today's tab, the clock and the plan's times all read one zone
+  const planTz: string | undefined = currentTripData?.trip?.timezone ?? planner?.run?.params?.tz ?? undefined;
   const clock = useTripClock(planTz);   // the time where the trip is
   const shownNow = shownDay?.date && shownDay.date === clock.date ? clock.min : null;   // today: what is over is no change
   const changes = useMemo<DayChange[]>(() => (PLANNER_ON && planner?.best

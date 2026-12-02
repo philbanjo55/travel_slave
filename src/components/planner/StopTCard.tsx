@@ -46,7 +46,7 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
   camNow?: CamNow | null;
 }) {
   const navigation = useNavigation<any>();
-  const tz: string | undefined = planner?.run?.params?.tz ?? tripTz;
+  const tz: string | undefined = tripTz ?? planner?.run?.params?.tz;   // the trip's own zone first (parity Q-17)
   const week = planner?.week ?? null;
   const run = planner?.run ?? null;
   const clock = useTripClock(tz);

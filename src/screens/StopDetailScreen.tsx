@@ -131,7 +131,7 @@ export default function StopDetailScreen() {
 
   // The weather headline reads the stay as the T card does (stopPagePure judgeStay, S9 round 5): a stay of 45 min or
   // more at its best moment ("4 of 6 say peaks hidden at 9:00 AM, best of your stay"), a shorter one at its start.
-  const skyTz = planner?.run?.params?.tz;
+  const skyTz = currentTripData?.trip?.timezone ?? planner?.run?.params?.tz;   // the trip's own zone (parity Q-17)
   // (the daylight rule of the T card, round 8 NEWER-2: a long stay's best moment is never after sunset)
   const stayLit = daylit(stop?.lat, stop?.lng);
   const stayRead = judgeStay(planner?.sky?.slots, s => tzMinutes(s.t, skyTz), s => s.out, labelMinutes(stop?.time_label), stop?.duration_minutes,
@@ -139,7 +139,7 @@ export default function StopDetailScreen() {
   // a stay wholly before sunrise / after sunset says so in the weather line too (the card's own words, oneChance)
   const stopHintNow = stop ? stopHint(stop.id, planner, stop.name, stop.time_label) : null;
   // the words are read at the moment of the chance shown beside them (round 12, NEW-3; the trip card does the same)
-  const stopSky = skyAt(planner?.sky, stop?.time_label, stop?.duration_minutes, planner?.run?.params?.tz,
+  const stopSky = skyAt(planner?.sky, stop?.time_label, stop?.duration_minutes, skyTz,
     stopHintNow && !stopHintNow.done && !stopHintNow.dark ? Math.round(stopHintNow.p * 100) : null);
   // The weather card keeps to plain facts on a trip T plans (S1). Decided before T's plan has loaded too (round 9, run
   // 10: the first seconds of Jenny Lake's page showed "EXCELLENT · Dry, calm, clear — go · 9 of 10 shootable" because
@@ -254,7 +254,7 @@ export default function StopDetailScreen() {
         {/* Option 3 (Phil, 29 Nov 2026): the weather is a small card that is always there, More opens the full one. */}
         {OPTION3_UI ? <StopWeatherCompact stopId={stop.id} shotType={stop.shot_type} dayDate={day?.date} weather={stop.weather ?? null} timeLabel={stop.time_label}
           skyText={stayRead.long && stayRead.best && !stopDark ? skyWords(stayRead.best.slot) : stopSky ? skyWords(stopSky.start, stopHintNow && !stopHintNow.done ? Math.round(stopHintNow.p * 100) : null) : stopDark ? stopDark : null}
-          skyLine={stayRead.long && stayRead.best && !stopDark ? staySkyLine(skyWords(stayRead.best.slot), minutesLabel(stayRead.best.min), stayRead.best.slot.out) : null} fromT={wxFromT} sky={planner?.sky ?? null} tz={planner?.run?.params?.tz ?? currentTripData?.trip?.timezone ?? undefined}
+          skyLine={stayRead.long && stayRead.best && !stopDark ? staySkyLine(skyWords(stayRead.best.slot), minutesLabel(stayRead.best.min), stayRead.best.slot.out) : null} fromT={wxFromT} sky={planner?.sky ?? null} tz={currentTripData?.trip?.timezone ?? planner?.run?.params?.tz ?? undefined}
           sunAt={stop.lat != null && stop.lng != null ? { lat: stop.lat, lng: stop.lng } : null} /> : null}
         {PLANNER_ON && !OPTION3_UI && !hero ? (
           <StopWeatherCard stopId={stop.id} shotType={stop.shot_type} dayDate={day?.date} weather={stop.weather ?? null} />
