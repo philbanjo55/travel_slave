@@ -19,6 +19,18 @@ OFFLINE = False   # set by offline_3d(): the network is off and every check name
 STOP_REF_PHOTOS = None   # set by sun_3d(): whether the opened stop page showed its reference photo thumbnail
 
 
+
+def _plan_check_row_ahead(trip='7e57bed0-0000-4000-8000-000000000003'):
+    """True when the server holds a done plan check (t_reviews) for today or later on Teton Live (trip time)."""
+    try:
+        from zoneinfo import ZoneInfo
+        today = datetime.datetime.now(ZoneInfo('America/Denver')).date().isoformat()
+        rows = R.rest(f't_reviews?trip_id=eq.{trip}&plan_date=gte.{today}&status=eq.done&select=plan_date&limit=1')
+        return bool(rows)
+    except Exception as e:
+        print('INFO plan-check row lookup failed:', e, flush=True)
+        return True   # cannot tell: judge as before
+
 def seen_has(seen, needle):
     return any(needle.lower() in t.lower() for t in seen)
 
@@ -451,6 +463,11 @@ def plan_check_card():
             if s is None:
                 V.check('plan-check-shown', None, "today is over and the next day's check is made with its evening plan (~8:50 PM Jackson): none yet")
                 return
+    if s is None and not _plan_check_row_ahead():
+        # Run 13 (7:50 PM Jackson): no t_reviews row for today or any later day yet (the next one comes with the
+        # evening plan, ~8:50 PM Jackson), so there is nothing to show: not judged.
+        V.check('plan-check-shown', None, "no plan check on the server for today or later yet (made with the evening plan)")
+        return
     V.check('plan-check-shown', s is not None, "today's card on the trip page (or its Details), or the next day's once today is over")
     if s is None:
         seen, _ = V.texts_all(6)
@@ -3293,7 +3310,7 @@ def option3_checks():
         # Small weather card, always there (Phil, 29 Nov 2026): stars, numbers, updated time; More opens the full card.
         wst = C.capture(1)
         # the label is cut at 90 characters, so a long headline loses its "Show more" (round 11): match the start
-        wx = next((c for c in wst.clickables if re.match(r'^Weather( at [^:]{3,12})?:', c['label']) and 'Show less' not in c['label']), None)
+        wx = next((c for c in wst.clickables if re.match(r'^Weather( at \d{1,2}:\d\d [AP]M)?:', c['label']) and 'Show less' not in c['label']), None)
         V.check('o3-wx-card', wx is not None, wx['label'][:120] if wx else 'no small weather card')
         if wx is not None:
             # The star row is gone on trips T plans (walk-through S1, 1 Dec 2026): T's sky words stand in its place.
@@ -4405,7 +4422,7 @@ def pf_stop(s, tag, weather=True):
             # say peaks hidden at 12:00 PM, your stay's highest chance. Show more") lost its "Show more", so the card was
             # never tapped (S1 'weather opened: False', S14 'Compare models False'). The card is the clickable whose label
             # starts "Weather at" / "Weather:"; a label that says "Show less" is already open.
-            wx = next((c for c in st.clickables if re.match(r'^Weather( at [^:]{3,12})?:', c['label'])), None)
+            wx = next((c for c in st.clickables if re.match(r'^Weather( at \d{1,2}:\d\d [AP]M)?:', c['label'])), None)
             if wx is not None:
                 if 'Show less' not in wx['label']:
                     C.tap(wx['xy']); time.sleep(2)
