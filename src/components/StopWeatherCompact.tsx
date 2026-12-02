@@ -7,7 +7,7 @@ import {
   readScore, forecastConfidence, stopWeatherAge, buildSourceComparison, middleOfModels, forecastLocalDate,
 } from '../services/weather';
 import { DaySky, dateAt, labelMinutes, tzMinutes } from '../services/planner';
-import { cloudHigh, rainChanceOf, skyHours } from '../services/stopPagePure';
+import { cloudHigh, rainChanceOf, skyHours, tempCOf, windKmhOf, windDegOf } from '../services/stopPagePure';
 import { dayEvents, dayStartMs, fmtMinute } from '../utils/sunEngine';
 import StopWeatherCard from './StopWeatherCard';
 import { sourcesLine } from '../services/plannerWords';
@@ -105,13 +105,15 @@ export default function StopWeatherCompact({ stopId, shotType, dayDate, weather,
   const tStrip = tSky && tSky.size && hourNow != null
     ? Array.from({ length: 7 }, (_, k) => hourNow - 3 + k).filter(h => h >= 0 && h <= 23).map(h => ({ h, out: tSky.get(h) ?? null })) : null;
   const strip = !tStrip && hours && hourNow != null ? hours.filter(x => x.h >= hourNow - 3 && x.h <= hourNow + 3) : null;
-  const wind = row.wind_speed_kmh != null ? `${Math.round(kmhToMph(row.wind_speed_kmh))} mph${row.wind_direction_deg != null ? ` ${windDir(row.wind_direction_deg)}` : ''}` : '—';
+  // temperature and wind: the middle of T's own sources, as every other number on the card (parity Q-01 / Q-13)
+  const tempC = tempCOf(row), windK = windKmhOf(row), windD = windDegOf(row);
+  const wind = windK != null ? `${Math.round(kmhToMph(windK))} mph${windD != null ? ` ${windDir(windD)}` : ''}` : '—';
   const pctT = (v: number | null | undefined) => (v == null ? '—' : `${Math.round(v)}%`);
   // A sky full of HIGH cloud with little low cloud (round 10, S2: Jenny Lake "All 6 say peaks out" above "Cloud 96% · Low
   // cloud 39%", the layers 100% high / 22% low): the peaks can be out under it, so the number says it is high cloud.
   const cloudV = mid?.cloud ?? row.cloud_cover_pct;
   const lowV = mid ? mid.low : row.cloud_cover_low_pct;
-  const highCloud = cloudHigh(cloudV, lowV, row.cloud_cover_high_pct);
+  const highCloud = cloudHigh(cloudV, lowV, mid?.fromT ? mid.high : row.cloud_cover_high_pct);
   const offMin = (row as any).raw?.provenance?.utc_offset_seconds != null ? Math.round((row as any).raw.provenance.utc_offset_seconds / 60) : null;
   const sun = sunTimes(sunAt, forecastLocalDate(row) ?? dayDate, offMin);
   const rise = (row as any).raw?.sunrise ?? row.sunrise, set = (row as any).raw?.sunset ?? row.sunset;
@@ -126,9 +128,9 @@ export default function StopWeatherCompact({ stopId, shotType, dayDate, weather,
     <View style={st.card}>
       <TouchableOpacity onPress={() => setOpen(o => !o)} activeOpacity={0.8} accessibilityRole="button"
         accessibilityState={{ expanded: open }}
-        accessibilityLabel={`Weather${timeLabel ? ` at ${timeLabel}` : ''}: ${tempText(row.temperature_c)}, ${skyLine ?? `${words}${skyAtLabel ? ` at ${skyAtLabel}` : ''}`}${score ? `, ${score.label}` : ''}. ${open ? 'Show less' : 'Show more'}`}>
+        accessibilityLabel={`Weather${timeLabel ? ` at ${timeLabel}` : ''}: ${tempText(tempC)}, ${skyLine ?? `${words}${skyAtLabel ? ` at ${skyAtLabel}` : ''}`}${score ? `, ${score.label}` : ''}. ${open ? 'Show less' : 'Show more'}`}>
         <View style={st.r1}>
-          <Text style={st.temp}>{tempText(row.temperature_c)}</Text>
+          <Text style={st.temp}>{tempText(tempC)}</Text>
           <Text style={st.cond} numberOfLines={2}>{skyLine ?? `${words}${skyAtLabel ? ` at ${skyAtLabel}` : timeLabel ? ` at ${timeLabel}` : ''}`}</Text>
         </View>
         {score ? (

@@ -11,7 +11,7 @@ import {
   allFields, fieldLabel, fieldValueText, SourceReading, middleOfModels, rainAmountText, forecastLocalDate,
 } from '../services/weather';
 import { dateAt } from '../services/planner';
-import { cloudHigh } from '../services/stopPagePure';
+import { cloudHigh, tempCOf, windKmhOf, windDegOf } from '../services/stopPagePure';
 import { fmtMinute } from '../utils/sunEngine';
 import { sunTimes } from './StopWeatherCompact';
 
@@ -169,14 +169,19 @@ export default function StopWeatherCard({ stopId, shotType, dayDate, weather, fo
   if (!loaded || !row || row.temperature_c == null) return null;
 
   const fog = fogBadge(row.fog_risk);
-  const feels = row.apparent_temperature_c;
-  const showFeels = feels != null && Math.abs((feels ?? 0) - (row.temperature_c ?? 0)) >= 2;
-  const dir = windDir(row.wind_direction_deg);
+  // every number on the card is the middle of T's own sources (parity Q-01 / Q-13): temperature, feels-like and wind too
+  const mid = middleOfModels(row);
+  const tempC = tempCOf(row);
+  const feels = mid?.fromT ? mid.feelsC : row.apparent_temperature_c;
+  const showFeels = feels != null && tempC != null && Math.abs(feels - tempC) >= 2;
+  const dir = windDir(windDegOf(row));
+  const visM = mid?.fromT ? (mid.visibilityM ?? row.visibility_m) : row.visibility_m;
+  const humid = mid?.fromT ? (mid.humidity ?? row.relative_humidity_pct) : row.relative_humidity_pct;
+  const hpa = mid?.fromT ? (mid.pressureHpa ?? row.surface_pressure_hpa) : row.surface_pressure_hpa;
   const prov = row.raw?.provenance;
   const score = fromT ? null : readScore(shotType ?? null, row);
   const mode = forecastMode(row, dayDate);
   const conf = forecastConfidence(dayDate, dateAt(tz));
-  const mid = middleOfModels(row);
   const offMin = prov?.utc_offset_seconds != null ? Math.round(prov.utc_offset_seconds / 60) : null;
   const sun = sunTimes(sunAt, forecastLocalDate(row) ?? dayDate, offMin);
   const confColor = conf?.level === 'HIGH' ? colors.signalOk
@@ -282,7 +287,7 @@ export default function StopWeatherCard({ stopId, shotType, dayDate, weather, fo
       {/* Headline: condition logo + temperature + rating */}
       {hideHeadline ? null : <View style={styles.headline}>
         <Ionicons name={conditionIcon(row.weather_code) as any} size={30} color={colors.textPrimary} />
-        <Text style={styles.temp}>{tempText(row.temperature_c)}</Text>
+        <Text style={styles.temp}>{tempText(tempC)}</Text>
         <View style={{ flex: 1 }}>
           <Text style={styles.conditions}>{conditionsText(row.weather_code)}</Text>
           {showFeels ? <Text style={styles.feels}>feels {tempText(feels)}</Text> : null}
@@ -333,22 +338,22 @@ export default function StopWeatherCard({ stopId, shotType, dayDate, weather, fo
             stay in Compare models. A sky of mostly high cloud says so under the number, as the small card does (round 10,
             S2: "CLOUD 96%" under "All 6 say peaks out"). */}
         <Metric icon="cloud-outline" label="CLOUD" value={pct(mid?.cloud ?? row.cloud_cover_pct)}
-          sub={mid ? `low cloud ${pct(mid.low)}${cloudHigh(mid.cloud, mid.low, row.cloud_cover_high_pct) ? ' · mostly high cloud' : ''}`
+          sub={mid ? `low cloud ${pct(mid.low)}${cloudHigh(mid.cloud, mid.low, mid.fromT ? mid.high : row.cloud_cover_high_pct) ? ' · mostly high cloud' : ''}`
             : `L ${n(row.cloud_cover_low_pct)} · M ${n(row.cloud_cover_mid_pct)} · H ${n(row.cloud_cover_high_pct)}`} />
         <Metric icon="rainy-outline" label="RAIN CHANCE" value={pct(mid?.rainChance ?? row.precip_probability_pct)}
           sub={(mid ? rainAmountText(mid.rainMm, timeLabel) : null) ?? (precipParts.length ? precipParts.join(' · ') : 'none expected')} />
-        <Metric icon="navigate-outline" label="WIND" value={windText(row.wind_speed_kmh)}
+        <Metric icon="navigate-outline" label="WIND" value={windText(windKmhOf(row))}
           sub={`gusts ${windText(mid?.gustKmh ?? row.wind_gusts_kmh)}${dir ? ` · from ${dir}` : ''}`} />
-        {row.visibility_m != null ? (
-          <Metric icon="eye-outline" label="VISIBILITY" value={visibilityText(row.visibility_m)}
-            sub={row.relative_humidity_pct != null ? `${row.relative_humidity_pct}% humidity` : ' '} />
+        {visM != null ? (
+          <Metric icon="eye-outline" label="VISIBILITY" value={visibilityText(visM)}
+            sub={humid != null ? `${Math.round(humid)}% humidity` : ' '} />
         ) : null}
         {/* Sun times: Sun & Moon's own maths at the stop's pin when the page gives it (same rounding as the slider);
             else raw.sunrise/sunset, the location's local wall clock (Open-Meteo timezone=auto). */}
         <Metric icon="sunny-outline" label="SUNRISE" value={sun ? fmtMinute(sun.rise) : clockFromISO(row.raw?.sunrise ?? row.sunrise)}
           sub={row.uv_index != null ? `UV ${Math.round(row.uv_index)}` : ' '} />
         <Metric icon="moon-outline" label="SUNSET" value={sun ? fmtMinute(sun.set) : clockFromISO(row.raw?.sunset ?? row.sunset)}
-          sub={row.surface_pressure_hpa != null ? `${Math.round(row.surface_pressure_hpa)} hPa` : ' '} />
+          sub={hpa != null ? `${Math.round(hpa)} hPa` : ' '} />
       </View>
 
       {/* Source comparison dropdown — toggled by the SOURCES badge.
@@ -359,7 +364,7 @@ export default function StopWeatherCard({ stopId, shotType, dayDate, weather, fo
         <View style={styles.compareWrap}>
           {/* How many models the card's numbers are the middle of: here only, so the card's face carries one count, T's
               sources (S14, round 5). */}
-          {mid?.centres ? <Text style={styles.voteNote}>The card's numbers are the middle of {mid.centres} models.</Text> : null}
+          {mid?.centres ? <Text style={styles.voteNote}>{mid.fromT ? `The card's numbers are the middle of T's ${mid.centres} sources.` : `The card's numbers are the middle of ${mid.centres} models.`}</Text> : null}
           {/* The centre vote now reads on the face of the card, so it is not
               repeated here. What is left is the one thing this dropdown knows
               and the face does not: a single source sitting far off the others

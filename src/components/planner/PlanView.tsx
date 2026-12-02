@@ -293,7 +293,7 @@ export function PlanBody({ tripId, run, plans, byDay, initialRank, onRank }: {
     const one = planDates.length === 1 && runHasSky(run);
     const skyOf = (d: string): Promise<DaySky | null> => {
       const k = knownDaySky(tripId, d);
-      return k !== undefined ? Promise.resolve(k) : one ? daySky(tripId, d).catch(() => null) : Promise.resolve(null);
+      return k !== undefined ? Promise.resolve(k) : one ? daySky(tripId, d, run!.created_at).catch(() => null) : Promise.resolve(null);
     };
     Promise.all(planDates.map(d => skyOf(d).then(x => [d, x] as const))).then(rs => {
       if (!alive) return;

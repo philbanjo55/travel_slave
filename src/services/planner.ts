@@ -236,11 +236,12 @@ const skyUsed = new Map<string, DaySky | null>();
 export async function savedDaySky(tripId: string, date: string): Promise<DaySky | null> {
   try { const v = await AsyncStorage.getItem(SKY_KEY(tripId, date)); return v ? (JSON.parse(v) as DaySky | null) : null; } catch { return null; }
 }
-export function daySky(tripId: string, date: string): Promise<DaySky | null> {
-  const k = `${tripId}|${date}`;
+// before: the shown plan's created_at (parity Q-10): the sky from that plan's own build.
+export function daySky(tripId: string, date: string, before?: string | null): Promise<DaySky | null> {
+  const k = `${tripId}|${date}|${before ?? ''}`;
   const hit = skyMem.get(k);
   if (hit && Date.now() - hit.at < 60_000) return hit.sky;
-  const sky: Promise<DaySky | null> = fetchDaySky(tripId, date).then(s => {
+  const sky: Promise<DaySky | null> = fetchDaySky(tripId, date, before).then(s => {
     AsyncStorage.setItem(SKY_KEY(tripId, date), JSON.stringify(s)).catch(() => {});
     return s;
   }).catch(() => {
@@ -258,7 +259,7 @@ export async function chanceFor<P extends { visits?: any[] }>(tripId: string, ru
   days?: any[] | null, ms = 8000): Promise<DaySky | null> {
   const date = run ? runTripDate(run) : null;
   const sky = runHasSky(run) && date
-    ? await Promise.race([daySky(tripId, date), new Promise<DaySky | null>(res => setTimeout(() => res(null), ms))]).catch(() => null)
+    ? await Promise.race([daySky(tripId, date, run!.created_at), new Promise<DaySky | null>(res => setTimeout(() => res(null), ms))]).catch(() => null)
     : null;
   if (date) skyUsed.set(`${tripId}|${date}`, sky);
   oneChance(plans, { sky, place: placesOf(days ?? []) });
@@ -377,8 +378,10 @@ export async function fetchTripSettings(tripId: string): Promise<TripSetting[]> 
 // fine-under-cloud stop come from here, so the words and T's number can never disagree (Phil, 30 Nov 2026: the old
 // one-source weather line said "mainly clear" beside T's 38%).
 export type DaySky = { made: string; of: number; slots: { t: string; out: number; n: number; of: number }[] };
-export async function fetchDaySky(tripId: string, date: string): Promise<DaySky | null> {
-  const { data, error } = await supabase.rpc('t_day_sky', { p_trip: tripId, p_date: date });
+// before (parity Q-09 / Q-10): the shown plan's created_at, so the sky comes from that plan's own live build, weighed
+// as the plan weighed it (the cards' CHANCE and the sky then agree); without it, the day's newest T plan.
+export async function fetchDaySky(tripId: string, date: string, before?: string | null): Promise<DaySky | null> {
+  const { data, error } = await supabase.rpc('t_day_sky', { p_trip: tripId, p_date: date, ...(before ? { p_before: before } : {}) });
   if (error) throw error;
   return (data as DaySky | null) ?? null;
 }
