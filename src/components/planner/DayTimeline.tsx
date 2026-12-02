@@ -12,6 +12,7 @@ import { OPTION3_UI } from '../../utils/variant';
 import { MarkPill } from './MarkShot';
 import { driveWords, shortStop } from '../../services/dayOrder';
 import { Pos, noTempText, tripMs, weatherAt } from '../../services/cardWeather';
+import { tempCOf, windKmhOf } from '../../services/stopPagePure';
 import { CamNow, camNowText, camerasDisagree } from '../../services/cameraAge';
 
 const AMBER = '#e0b34a';
@@ -162,10 +163,11 @@ function ShootCard({ item, weather: w, planner, ghost, change, onChip, dayDate }
   const g = ghost?.kind;
   const line = ghost ? ghostLine(ghost) : null;
   const sc = w && w.temperature_c != null ? readScore(item.shot_type, w) : null;
-  const wind = w?.wind_speed_kmh != null ? Math.round(kmhToMph(w.wind_speed_kmh)) : null;
+  const windK = w ? windKmhOf(w) : null;
+  const wind = windK != null ? Math.round(kmhToMph(windK)) : null;
   const gust = w?.wind_gusts_kmh != null ? Math.round(kmhToMph(w.wind_gusts_kmh)) : null;
   const wxLine = w && w.temperature_c != null ? [
-    `${Math.round(cToF(w.temperature_c))}° ${conditionsText(w.weather_code).toLowerCase()}`,
+    `${Math.round(cToF(tempCOf(w) ?? w.temperature_c))}° ${conditionsText(w.weather_code).toLowerCase()}`,
     wind != null ? `${wind}${gust != null ? `/${gust}` : ''} mph` : null,
     w.visibility_m != null ? visibilityText(w.visibility_m) : null,
   ].filter(Boolean).join(' · ') : null;
@@ -235,7 +237,8 @@ function ShootCard3({ item, weather: own, planner, ghost, dayDate, overlap, past
   // has no sky for the day (a trip T does not plan); a typical-light day shows the temperature alone.
   const sk = typical ? null : skyAt(planner?.sky, item.time_label, item.duration_minutes, planner?.run?.params?.tz, hint && !hint.dark ? Math.round(hint.p * 100) : null);
   // no reading near the card's time: said, not left out (round 15, N7-8)
-  const tempF = w && w.temperature_c != null ? `${Math.round(cToF(w.temperature_c))}°F` : null;
+  // the stop card's temperature (parity Q-01 / Q-13): the middle of T's own sources, as the stop page's weather card
+  const tempF = w && w.temperature_c != null ? `${Math.round(cToF(tempCOf(w) ?? w.temperature_c))}°F` : null;
   const temp = tempF ?? (typical || !planner?.run ? null : noTempText(w, dayRows ? Object.values(dayRows) : null, item.time_label));
   // the count's words read against the card's own number: "sources split on the peaks" when they point different ways
   const wx = sk ? [temp, skyWords(sk.start, hint && !hint.dark ? Math.round(hint.p * 100) : null)].filter(Boolean).join(' · ')

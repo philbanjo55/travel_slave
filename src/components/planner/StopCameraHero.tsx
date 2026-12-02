@@ -7,6 +7,7 @@ import { WeatherRow, conditionsText, tempText, windText, visibilityText, kmhToMp
 import { format } from 'date-fns';
 import { FrameModal, useLive, useNow, showFor } from './CameraView';
 import { minSince, nightAt, oldText } from '../../services/cameraAge';
+import { tempCOf } from '../../services/stopPagePure';
 
 // The nearest cameras with a stored daylight frame: null while loading,
 // [] when none is within 50 km (or the stop has no location). The nearest
@@ -140,8 +141,8 @@ export default function StopCameraHero({ cams: camsIn, weather, timeLabel, onClo
       </View>
       {compact ? (
         <TouchableOpacity style={styles.forecast} activeOpacity={0.85} onPress={() => cur && setOpen(cur)}
-          accessibilityRole="button" accessibilityLabel={`Forecast${timeLabel ? ` at ${timeLabel}` : ''}${w ? `: ${tempText(w.temperature_c)}, ${conditionsText(w.weather_code)}` : ''}. ${cams.length} camera${cams.length === 1 ? '' : 's'}: open the picture`}>
-          {w ? <Text style={styles.temp}>{tempText(w.temperature_c)}</Text> : null}
+          accessibilityRole="button" accessibilityLabel={`Forecast${timeLabel ? ` at ${timeLabel}` : ''}${w ? `: ${tempText(tempCOf(w))}, ${conditionsText(w.weather_code)}` : ''}. ${cams.length} camera${cams.length === 1 ? '' : 's'}: open the picture`}>
+          {w ? <Text style={styles.temp}>{tempText(tempCOf(w))}</Text> : null}
           <View style={{ flex: 1 }}>
             {w ? <Text style={styles.line} numberOfLines={1}>{conditionsText(w.weather_code)}{w.wind_speed_kmh != null ? ` · wind ${windText(w.wind_speed_kmh).replace(' mph', '')}` : ''}{forecastTag(w, dayDate) ? ` · ${forecastTag(w, dayDate)}` : ''}</Text> : null}
             <Text style={styles.forecastLabel} numberOfLines={1}>
@@ -153,7 +154,7 @@ export default function StopCameraHero({ cams: camsIn, weather, timeLabel, onClo
       {/* The forecast sits under the picture (Phil, 1 Nov 2026: over it, its dark band hid the view). */}
       {w && !compact ? (
         <View style={styles.forecast}>
-          <Text style={styles.temp}>{tempText(w.temperature_c)}</Text>
+          <Text style={styles.temp}>{tempText(tempCOf(w))}</Text>
           <View style={{ flex: 1 }}>
             <Text style={styles.forecastLabel}>FORECAST{timeLabel ? ` AT ${timeLabel.toUpperCase()}` : ''}</Text>
             {forecastTag(w, dayDate) ? <Text style={styles.forecastTag}>{forecastTag(w, dayDate)!.toUpperCase()}</Text> : null}
