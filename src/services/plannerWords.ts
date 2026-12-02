@@ -75,11 +75,8 @@ export function countDisagrees(n: number, of: number, pct: number | null | undef
 // said "All 6 say ..." and the days ahead "5 of 7 say ...", and no screen said why). T's builds leave out a source that has
 // no forecast for the day, and one that only repeats another source's forecast that day (Teton Live, Mon / Tue: the US
 // short-range model repeated another and was counted once: 6 sources; Wed / Thu: 7).
-// models (parity review PN-4, 2 Dec 2026): how many of T's models the cloud / rain / wind / temperature numbers are the
-// middle of (stopPagePure middleOfModels); said when it differs from the peaks count, which is T's own build for the day.
-export const sourcesLine = (of: number, models?: number | null) =>
-  `${of} weather sources for this day. The count can change from day to day: a source with no forecast for the day, or one that only repeats another's, is left out.`
-  + (models && models !== of ? ` Cloud, rain, wind and temperature are the middle of ${models} of T's models at this time.` : '');
+export const sourcesLine = (of: number) =>
+  `${of} weather sources for this day. The count can change from day to day: a source with no forecast for the day, or one that only repeats another's, is left out.`;
 // The words for a count that does not fit the chance beside it.
 export const notFitWords = (n: number, of: number) => (n === 0 || n === of ? UNSURE_WORDS : SPLIT_WORDS);
 // "5 of 6 say peaks hidden" / "all 6 say peaks out" / "sources split on the peaks" / "sources unsure about the peaks".

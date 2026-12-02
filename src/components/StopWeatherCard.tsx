@@ -364,7 +364,7 @@ export default function StopWeatherCard({ stopId, shotType, dayDate, weather, fo
         <View style={styles.compareWrap}>
           {/* How many models the card's numbers are the middle of: here only, so the card's face carries one count, T's
               sources (S14, round 5). */}
-          {mid?.centres ? <Text style={styles.voteNote}>{mid.fromT ? `The card's numbers are the middle of T's ${mid.centres} sources.` : `The card's numbers are the middle of ${mid.centres} models.`}</Text> : null}
+          {mid?.centres ? <Text style={styles.voteNote}>{mid.fromT ? `The card's numbers are the middle of T's ${mid.centres} models.` : `The card's numbers are the middle of ${mid.centres} models.`}</Text> : null}
           {/* The centre vote now reads on the face of the card, so it is not
               repeated here. What is left is the one thing this dropdown knows
               and the face does not: a single source sitting far off the others
