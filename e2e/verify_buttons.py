@@ -4091,7 +4091,9 @@ PROOF_RUN = 'proof'
 WD3 = ('Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun')
 VERDICT_WORDS = ('Good bet', 'Toss-up', 'Long shot', 'Skip')
 PF_TIME = re.compile(r'^~?\s*(\d{1,2}):(\d\d)\s*([AP]M)$', re.I)
-PF_ROW = re.compile(r"^(\d{1,2}:\d\d [AP]M) (.+?)(, new in T's plan|, not in T's plan)?$")
+# round 15 (N7-5): a row T only retimes reads ", new time in T's plan" (was ", new in T's plan", the added rows' words);
+# pf_rows keeps flag ", new in T's plan" for both (every older check) and says which in 'retimed'
+PF_ROW = re.compile(r"^(\d{1,2}:\d\d [AP]M) (.+?)(, new in T's plan|, new time in T's plan|, not in T's plan)?$")
 PF_PCT = re.compile(r'^(\d{1,3})(?:%$| percent chance\b)')
 PF_HEAD = re.compile(r'^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday) \d{1,2} (January|February|March|April|May|June|July|August|'
                      r'September|October|November|December)$')
@@ -4110,7 +4112,9 @@ PROOF_IDS = ('NEW1', 'NEW2', 'NEW3', 'NEW4', 'NEW5', 'NEW6', 'T1', 'T2', 'T3', '
              # round 13 (fifth review, run 15)
              'N5-1', 'N5-2', 'N5-3', 'N5-4', 'N5-6', 'N5-7', 'N5-8', 'R3-4c',
              # round 14 (sixth review, run 17)
-             'N6-1', 'N6-2', 'N6-3', 'N6-4', 'N6-4b', 'N6-6', 'N6-6b', 'N6-7', 'N6-8', 'N5-6b', 'TLEN')
+             'N6-1', 'N6-2', 'N6-3', 'N6-4', 'N6-4b', 'N6-6', 'N6-6b', 'N6-7', 'N6-8', 'N5-6b', 'TLEN',
+             # round 15 (seventh review, run 18)
+             'N7-4', 'N7-5', 'N7-5b', 'N7-5c', 'N6-1b', 'N7-9', 'R3-4d', 'N7-8', 'N7-2', 'N7-6', 'N7-7', 'N7-1', 'N5-6c')
 
 
 def pf_min(label):
@@ -4296,7 +4300,9 @@ def pf_rows(cap):
         if not m:
             continue
         x1, y1, x2, y2 = C.bounds(n)
-        out.append({'desc': d, 'time': m.group(1), 'name': m.group(2), 'flag': m.group(3) or '', 'texts': C.texts(n)[1:], 'y1': y1, 'y2': y2})
+        fl = m.group(3) or ''
+        out.append({'desc': d, 'time': m.group(1), 'name': m.group(2), 'flag': ", new in T's plan" if fl == ", new time in T's plan" else fl,
+                    'retimed': fl == ", new time in T's plan", 'texts': C.texts(n)[1:], 'y1': y1, 'y2': y2})
     return sorted(out, key=lambda r: r['y1'])
 
 
@@ -4673,6 +4679,7 @@ def sense_proof():
     PF['srv'] = srv
     for name, fn in (('home', pf_home), ('days', pf_days), ('tell', pf_tell), ('hold', pf_hold), ('stops', pf_stops_page),
                      ('menu', pf_menu_planner), ('feeds', pf_feeds), ('stop-pages', pf_stop_pages), ('r14-stops', pf_round14_stops),
+                     ('r15-stops', pf_round15_stops),
                      ('deep', pf_deep_pages)):
         pf_step(name, fn)
         if C.check_crash(f'sense_proof {name}'):
@@ -5113,7 +5120,7 @@ def pf_days():
         if r['finished']:
             continue
         late = [x['name'][:24] for x in r['rows'] if x['flag'] != ", not in T's plan" and 'Ends after sunset' in x['texts']]
-        bar = next((t for t in r['below'] if t.startswith("⚠ T's plan ends after dark") or t.startswith("T's plan ends after dark")), None)
+        bar = next((t for t in r['below'] if pf_dark_line(t)), None)
         if late and not bar:
             bad.append(f"{date}: {late} end after sunset on T's plan, no day-bar warning")
         elif bar and not late:
@@ -5124,6 +5131,7 @@ def pf_days():
     pf_check('R3-4b', not bad if (bad or ev) else None, '; '.join(bad or ev)[:600] or "no T row ahead ends after sunset")
     pf_round13_days(days)
     pf_round14_days(days)
+    pf_round15_days(days)
     # ---- T18 the "there" line, nothing under the phone's buttons at the end of the list
     s_end = last['caps'][-1]
     top, nav, w, h = bars(s_end)
@@ -5173,6 +5181,8 @@ def pf_days():
                 place = clean(x.get('place'))[:24]
                 if clean(x.get('place')) in on_day:
                     continue   # a place on the shown day is never "left out" of it (NEW-4, round 5): proof-NEW4
+                if x.get('your_days') and date not in x['your_days']:
+                    continue   # round 15 (N7-9): a place on your list of another day goes on that day only: proof-N7-9
                 if clean(x.get('place')).strip().lower() in busy_x3:
                     if not any(place in t for t in b):
                         ev.append(f'{date}: {place} under way / ahead today, no left-out line (NEWER-4)')
@@ -5588,9 +5598,15 @@ def pf_tell():
     if later:
         pf_check('R3-8', None, f"{d['date']} is a day ahead: every stop is ahead ({hint.strip()[:120]!r})", sh)
     else:
-        over = [n for n in named if any(pf_short(x['name']) == n and x['shoot'] and x['end'] is not None and x['end'] <= srv['nowmin'] - 5 for x in d['stops'])
-                and not any(pf_short(x['name']) == n and x['shoot'] and x['end'] is not None and x['end'] > srv['nowmin'] for x in d['stops'])]
-        pf_check('R3-8', not over, f"today {srv['now'].strftime('%I:%M %p')}: examples {hint.strip()[:160]!r}; names a stop that is over: {over}", sh)
+        # round 15 (R3-8 again): "skip X today" names a stop not begun yet, "nailed Y" a stop already begun (under way or
+        # over); 5 min either way of a stop's start is not judged
+        nm = srv['nowmin']
+        bad = []
+        if skip and not any(pf_short(x['name']) == skip.group(1).strip() and x['shoot'] and x['start'] is not None and x['start'] > nm - 5 for x in d['stops']):
+            bad.append(f"skip names {skip.group(1)!r}: begun")
+        if nailed and not any(pf_short(x['name']) == nailed.group(1).strip() and x['shoot'] and x['start'] is not None and x['start'] <= nm + 5 for x in d['stops']):
+            bad.append(f"nailed names {nailed.group(1)!r}: not begun")
+        pf_check('R3-8', not bad, f"today {srv['now'].strftime('%I:%M %p')}: examples {hint.strip()[:160]!r}; {bad or 'skip = not begun, nailed = begun'}", sh)
     close_tell_sheet()
 
 
@@ -6120,12 +6136,16 @@ def pf_round14_days(days):
                 else:
                     ev.append(f"{date} faded {y['name'][:20]}: {tok!r}")
     pf_check('N6-8', not bad if (bad or ev) else None, '; '.join(bad or ev)[:600] or 'no faded row overlaps your own list on the days ahead')
-    # ---- TLEN: a row on T's day ends when T's visit ends (T rounds a stay up to whole 15 min)
+    # ---- TLEN (round 15, N7-1): one end per visit. A row of your list ends at YOUR end (the stop page's and the Stops
+    # page's), and says "T stays to <T's end>" when T's visit at that time runs 5+ min longer; a row only T has (added)
+    # ends when T's visit ends.
+    hm = lambda m: f"{(m // 60) % 12 or 12}:{m % 60:02d} {'PM' if (m // 60) % 24 >= 12 else 'AM'}"
     bad, ev = [], []
     for date, r in ahead.items():
         tp = pf_t_plan(srv, date)
         if not tp:
             continue
+        mine = (srv['by_date'].get(date) or {}).get('stops', [])
         for y in r['rows']:
             if y['flag'] == ", not in T's plan" or pf_history(y):
                 continue
@@ -6135,7 +6155,18 @@ def pf_round14_days(days):
             if v is None or e is None or e == a:
                 continue
             te = pf_den_min(v['end'])
-            (bad if te != e else ev).append(f"{date} {y['name'][:22]} {y['time']}: ends {e // 60 % 12 or 12}:{e % 60:02d} on screen, T {te // 60 % 12 or 12}:{te % 60:02d}")
+            own = next((x for x in mine if x['name'] == y['name'] and x['start'] == a and x.get('duration_minutes')), None) if y['flag'] == '' else None
+            says = next((t for t in y['texts'] if t.startswith('T stays to ')), None)
+            if own is not None:
+                ye = own['end']
+                if e != ye:
+                    bad.append(f"{date} {y['name'][:22]} {y['time']}: ends {hm(e)} on screen, your {hm(ye)}")
+                elif te >= ye + 5 and says != f'T stays to {hm(te)}':
+                    bad.append(f"{date} {y['name'][:22]}: T stays to {hm(te)}, screen says {says!r}")
+                else:
+                    ev.append(f"{date} {y['name'][:22]} {y['time']}: ends {hm(e)} (yours){f', {says!r}' if says else ''}")
+            elif y['flag'] == ", new in T's plan" and not y.get('retimed'):
+                (bad if te != e else ev).append(f"{date} {y['name'][:22]} {y['time']} (T's own): ends {hm(e)} on screen, T {hm(te)}")
     pf_check('TLEN', not bad if (bad or ev) else None, '; '.join(bad or ev)[:600] or "no row of T's plan read with an end time")
     # ---- N6-4 (trip page) / N6-6 (bar words)
     r0 = next(iter(ahead.values()), None) or next(iter(days.values()), None)
@@ -6151,10 +6182,10 @@ def pf_round14_stops():
     srv = PF['srv']
     s = next((x for d in srv['days'] for x in pf_clock_order(d['stops']) if x['shoot'] and x['tier'] and x['status'] == 'nailed' and not srv['over'](x)), None)
     if s is None:
-        pf_check('N5-6b', None, 'no nailed place on a day ahead'); return
+        pf_check('N5-6b', None, 'no nailed place on a day ahead'); pf_check('N5-6c', None, 'no nailed place on a day ahead'); return
     p = pf_stop(s, 'nailed', weather=False)
     if p is None:
-        pf_check('N5-6b', False, f"{s['date']} {s['name']}: page did not open"); return
+        pf_check('N5-6b', False, f"{s['date']} {s['name']}: page did not open"); pf_check('N5-6c', None, 'page did not open (see N5-6b)'); return
     labels = [c['label'] for cp in p['caps'] for c in cp.clickables]
     tc = p['tcard'] or []
     vw = [t for t in tc if t in VERDICT_WORDS] + [l[:50] for l in labels if l.endswith('Open that day') and any(f': {w}' in l for w in VERDICT_WORDS)]
@@ -6163,6 +6194,11 @@ def pf_round14_stops():
     nailed = any(t in ('Nailed it', 'Nailed: done for this trip') for t in p['texts'])
     ok = nailed and not vw and not pct and not best
     pf_check('N5-6b', ok, f"{s['date']} {s['name'][:26]}: Nailed shown {nailed}; chance words {vw}; numbers {pct[:2]}; best day {best[:2]}", p['caps'][0] if p['caps'] else None)
+    # round 15 (N5-6 leftover): its chart draws the sky only, no BEST band and no GOOD BET line
+    chart = [t for t in p['texts'] if t == 'BEST' or t.startswith('GOOD BET')]
+    seen = any(re.match(r'^(YOU|NOW)( \d|$)', t) for t in p['texts']) or any('How good each 15 minutes is' in c['label'] for cp in p['caps'] for c in cp.clickables)
+    pf_check('N5-6c', None if not (chart or seen) else not chart, f"{s['date']} {s['name'][:26]}: chart labels {sorted(set(chart)) or 'none of BEST / GOOD BET'}",
+             pf_cap_with(lambda t: t == 'BEST' or t.startswith('GOOD BET') or re.match(r'^YOU( \d|$)', t) is not None, p['caps']))
     pf_back_to_trip()
 
 
@@ -6252,11 +6288,320 @@ def pf_round14_late():
         pf_check('N6-6b', None, f'stop weather not read: {e!r}')
 
 
+
+# ---- round 15 (seventh review, run 18) -----------------------------------------------------------------------------
+def pf_r15_names(line):
+    """'Left out for bigger shots: Willow Flats Overlook (A), Oxbow Bend (A)' / '⚠ Not in T's week: Jenny Lake, X +2 ›' -> short names."""
+    body = re.sub(r'^.*?: ', '', line.lstrip('⚠ ').strip(), count=1)
+    body = re.sub(r'\s*[›⌃]\s*$', '', body)
+    out = []
+    for p in body.split(', '):
+        p = re.sub(r'\s*\((GOD|S|A|B|C)\)\s*$', '', re.sub(r'\s*\+\d+\s*$', '', p)).strip()
+        if p:
+            out.append(pf_short(p).lower())
+    return out
+
+
+def pf_r15_pair(stops_of_place, t_visits):
+    """The app's pairing (planner dayChanges): T's visits of a place, in time order, each take the nearest row of yours of
+    that place (the same stop entry on a tie). The rows left = the ones T leaves out. Rows: server stops; visits: plan."""
+    free = list(stops_of_place)
+    for v in sorted(t_visits, key=lambda v: v.get('start') or ''):
+        if not free:
+            break
+        tm = pf_den_min(v['start']) if v.get('start') else None
+        dist = lambda x: (0 if x['id'] == v.get('stop_id') else 1e6) if tm is None or x['start'] is None else abs(x['start'] - tm)
+        best = min(free, key=lambda x: (dist(x), 0 if x['id'] == v.get('stop_id') else 1))
+        free.remove(best)
+    return free
+
+
+def pf_nums(tx):
+    """The stop page's small weather card numbers: {'Cloud': '90%', 'Low cloud': ..., 'Rain chance': ..., 'Wind': ..., 'Sun': ...,
+    'high': bool}. The screen reads the labels then the values; since round 15 (N7-7) a high-cloud sky is a small line
+    'high cloud' under the Cloud value (was '90% high'), wherever the reader puts it."""
+    labs = ('Cloud', 'Low cloud', 'Rain chance', 'Wind', 'Sun')
+    ci = next((k for k in range(len(tx) - 1) if tx[k] == 'Cloud' and tx[k + 1] == 'Low cloud'), None)
+    if ci is None:
+        return None
+    k = ci
+    while k < len(tx) and tx[k] in labs:
+        k += 1
+    vals, j, high = [], k, False
+    while j < len(tx) and len(vals) < 5:
+        if tx[j] == 'high cloud':
+            high = True
+        else:
+            vals.append(tx[j])
+        j += 1
+    if j < len(tx) and tx[j] == 'high cloud':
+        high = True
+    out = dict(zip(labs, vals))
+    m = re.match(r'^(\d+)% high$', out.get('Cloud', ''))
+    if m:
+        out['Cloud'], high = f'{m.group(1)}%', True
+    out['high'] = high
+    return out
+
+
+def pf_round15_days(days):
+    """Round 15 (seventh review, run 18) on the day pages read by pf_days: N7-4 an under-way row T leaves out is faded,
+    counted and explained; N7-5 the chip, the faded row and Details give one reason, and a retimed row is not "new";
+    N6-1b a "from Wed" line names the Wed visit T leaves out; N7-9 the week audit's lines only on a day your list has the
+    place; R3-4d the after-sunset line says sunset, T's dark and "on your list too"; N7-8 a card with no temperature says
+    so; N7-2 Details' rain chance kept for the stop pages (pf_round15_late)."""
+    srv = PF['srv']
+    ahead = {d: r for d, r in sorted(days.items()) if not r['finished']}
+    key = lambda n: (n or '').strip().lower()
+    # ---- N7-4
+    today, nm = srv['today'], srv['nowmin']
+    r = ahead.get(today)
+    bad, ev = [], []
+    if r is None:
+        pf_check('N7-4', None, f'today {today} is over or not read')
+    else:
+        tp = pf_t_plan(srv, today) or {'visits': []}
+        mine = [s for s in (srv['by_date'].get(today) or {}).get('stops', []) if s['shoot'] and s['tier'] and s['start'] is not None]
+        left = set()
+        for place in {key(s['name']) for s in mine}:
+            rows = [s for s in mine if key(s['name']) == place]
+            left |= {s['id'] for s in pf_r15_pair(rows, [v for v in tp['visits'] if key(v.get('name')) == place])}
+        under = [s for s in mine if s['start'] <= nm - 3 and s['end'] is not None and s['end'] > nm + 3]
+        chips = [t for t in r['below'] if t.startswith('− ')]
+        for s in under:
+            row = next((y for y in r['rows'] if y['name'] == s['name'] and pf_min(y['time']) == s['start']), None)
+            if s['id'] in left:
+                if row is None:
+                    bad.append(f"{s['time_label']} {s['name'][:24]}: under way, T leaves it out, no row at its time"); continue
+                faded = row['flag'] == ", not in T's plan"
+                uw = 'Under way' in row['texts']
+                chip = any(pf_short(c[2:]).lower().startswith(pf_short(s['name']).lower()[:16]) for c in chips)
+                det = any(t.lstrip('· ').startswith(s['name'][:20]) for t in r['details'])
+                (ev if faded and not uw and chip and det else bad).append(
+                    f"{s['time_label']} {s['name'][:24]} (under way, T leaves it out): faded {faded}, 'Under way' {uw}, chip {chip}, Details {det}")
+            else:
+                ev.append(f"{s['time_label']} {s['name'][:24]}: under way, on T's plan" + (f", row {row['flag'] or 'plain'}" if row else ''))
+        both = [y['name'][:22] for y in r['rows'] if y['flag'] != ", not in T's plan" and 'Under way' in y['texts']]
+        if len(both) > 1:
+            bad.append(f"two rows read 'Under way' at once: {both}")
+        cnt = next((t for t in r['below'] if re.match(r'^\d+ changes?: ', t)), None)
+        pf_check('N7-4', not bad if (bad or ev) else None, ('; '.join(bad or ev) + (f'; {cnt!r}' if cnt else ''))[:600]
+                 or f"no rated stop under way at {srv['now'].strftime('%I:%M %p')}", r['caps'][0] if r['caps'] else None)
+    # ---- N7-5 / N7-5b
+    bad, ev, bad_b, ev_b = [], [], [], []
+    for date, r in ahead.items():
+        for c in [t for t in r['below'] if t.startswith('− ')]:
+            m = re.match(r'^− (.+?)(?: → (Mon|Tue|Wed|Thu|Fri|Sat|Sun)| \d{1,2}:\d\d [AP]M)?$', c)
+            if not m:
+                continue
+            nm_, to = m.group(1).strip(), m.group(2)
+            rows = [y for y in r['rows'] if y['flag'] == ", not in T's plan" and pf_short(y['name']).lower() == pf_short(nm_).lower()]
+            says = [t for y in rows for t in y['texts'] if t.startswith(('T moved it to ', 'T keeps the ', 'T skips this', 'T leaves it out'))]
+            det = next((t for t in r['details'] if t.lstrip('· ').startswith(nm_) and not re.match(r'^·?\s*' + re.escape(nm_) + r' from ', t)), None)
+            want = f'T moved it to {to}' if to else None
+            if to and (any(t != want for t in says) or (det and (f'→ {to} ' not in det or 'T keeps the' in det))):
+                bad.append(f"{date} chip {c!r}, row {says[:2]}, Details {(det or '')[:70]!r}")
+            elif not to and any(t.startswith('T moved it to') for t in says):
+                bad.append(f"{date} chip {c!r} (no day), row {says[:2]}")
+            else:
+                ev.append(f"{date} {c!r} / {says[:1]}")
+        for y in r['rows']:
+            if any(t.startswith('T moves it from') for t in y['texts']):
+                (ev_b if y.get('retimed') else bad_b).append(f"{date} {y['desc'][:60]!r}")
+    pf_check('N7-5', not bad if (bad or ev) else None, '; '.join(bad or ev)[:600] or 'no stop left out on the days ahead')
+    pf_check('N7-5b', not bad_b if (bad_b or ev_b) else None, '; '.join(bad_b or ev_b)[:600] or 'no row T only retimes on the days ahead')
+    # ---- N6-1b: "<place> from Wed at 9:30 AM: 31% here, vs 20% at your Wed 8:40 AM": the Wed row at 8:40 AM is left out there
+    bad, ev = [], []
+    for date, r in ahead.items():
+        for t in r['details']:
+            m = re.match(r'^·\s*(.+?) from (Mon|Tue|Wed|Thu|Fri|Sat|Sun) at \d{1,2}:\d\d [AP]M: \d+% here, vs \d+% at your \w{3} (\d{1,2}:\d\d [AP]M)', t)
+            if not m:
+                continue
+            d2 = pf_wd_date(days, m.group(2))
+            r2 = days.get(d2) if d2 else None
+            if not r2 or r2['finished']:
+                continue
+            # which of your visits there T leaves out: the server's plan of that day, paired as the app pairs them
+            tp2 = pf_t_plan(srv, d2) or {'visits': []}
+            mine2 = [x for x in (srv['by_date'].get(d2) or {}).get('stops', []) if pf_short(x['name']) == pf_short(m.group(1)) and x['start'] is not None]
+            left = pf_r15_pair(mine2, [v for v in tp2['visits'] if pf_short(v.get('name')) == pf_short(m.group(1))])
+            named = pf_min(m.group(3))
+            if not left or any(x['start'] == named for x in left):
+                ev.append(f"{date}: {t[:80]!r}; {d2} left out: {[x['time_label'] for x in left] or 'none (T keeps every visit)'}")
+            else:
+                bad.append(f"{date}: {t[:80]!r}, but T keeps {d2} {m.group(3)}; it leaves out {[x['time_label'] for x in left]}")
+    pf_check('N6-1b', not bad if (bad or ev) else None, '; '.join(bad or ev)[:600] or 'no stop moved from a day ahead read in Details')
+    # ---- N7-9
+    on_list = {d: {pf_short(s['name']).lower() for s in (srv['by_date'].get(d) or {}).get('stops', [])} for d in ahead}
+    bad, ev = [], []
+    for date, r in ahead.items():
+        for t in r['below']:
+            if not re.match(r"^(⚠ )?(Left out for bigger shots|Not in T's week|Needs the rental gear)", t):
+                continue
+            for n in pf_r15_names(t):
+                elsewhere = [d for d, ns in on_list.items() if d != date and n in ns]
+                if elsewhere and n not in on_list[date]:
+                    bad.append(f"{date} {t[:60]!r}: {n} is on your list on {elsewhere[0]}, not this day")
+                else:
+                    ev.append(f"{date} {t[:60]!r}")
+    pf_check('N7-9', not bad if (bad or ev) else None, '; '.join(bad or ev)[:600] or 'no left-out line on the days ahead')
+    # ---- R3-4d
+    bad, ev = [], []
+    for date, r in ahead.items():
+        line = next((t for t in r['below'] if pf_dark_line(t)), None)
+        if not line:
+            continue
+        if not re.search(r'ends after sunset', line) or not re.search(r', dark \d{1,2}:\d\d\s[AP]M', line):
+            bad.append(f'{date}: {line[:110]!r} (not "after sunset ... dark")'); continue
+        for part in re.split(r';\s*', re.sub(r"^(⚠ )?T's plan ends after sunset: ", '', line.strip())):
+            m = re.match(r'^(.+?) to (\d{1,2}:\d\d\s[AP]M) \(sunset (\d{1,2}:\d\d\s[AP]M)', part)
+            if not m:
+                continue
+            ss = pf_min(m.group(3).replace(' ', ' '))
+            mine = [s for s in (srv['by_date'].get(date) or {}).get('stops', [])
+                    if pf_short(s['name']) == pf_short(m.group(1)) and s['start'] is not None and s['end'] is not None and s['start'] < ss < s['end']]
+            too = part.rstrip().endswith('on your list too')
+            (bad if bool(mine) != too else ev).append(f"{date}: {part[:90]!r}; your rows ending after sunset there: {[s['time_label'] for s in mine]}")
+    pf_check('R3-4d', not bad if (bad or ev) else None, '; '.join(bad or ev)[:600] or "no day ahead's plan ends after sunset")
+    # ---- N7-8
+    bad, ev = [], []
+    for date, r in ahead.items():
+        for y in r['rows']:
+            if y['flag'] == ", not in T's plan" or pf_history(y) or pf_card_pct(y) is None or any('No forecast yet' in t for t in y['texts']):
+                continue
+            if any('°F' in t for t in y['texts']):
+                continue
+            nt = next((t for t in y['texts'] if 'no temperature for ' in t), None)
+            (ev if nt else bad).append(f"{date} {y['time']} {y['name'][:22]}: {nt or 'no temperature and no words: ' + ' | '.join(y['texts'])[:80]}")
+    pf_check('N7-8', not bad if (bad or ev) else None, '; '.join(bad or ev)[:600] or 'every card ahead has a temperature')
+    # ---- N7-2 (judged with the stop pages in pf_round15_late)
+    wet = {}
+    for date, r in ahead.items():
+        for t in r['details']:
+            m = re.search(r'(?:rain or snow|snow) chance up to (\d+)%', t)
+            if m:
+                wet[date] = (int(m.group(1)), t)
+    PF['r15_daywet'] = wet
+
+
+def pf_round15_stops():
+    """Round 15 on stop pages: N7-1 your end on the stop page and "T stays to" T's end; N7-5c the page of a row T leaves out
+    gives its faded row's reason; N5-6c a nailed place's chart has no BEST band and no GOOD BET line."""
+    srv = PF['srv']
+    days = PF.get('days') or {}
+    # ---- N7-1
+    hm = lambda m: f"{(m // 60) % 12 or 12}:{m % 60:02d} {'PM' if (m // 60) % 24 >= 12 else 'AM'}"
+    pick = None
+    for d in srv['days']:
+        if srv['finished'](d['date']):
+            continue
+        tp = pf_t_plan(srv, d['date'])
+        for s in d['stops'] if tp else []:
+            if not (s['shoot'] and s['tier'] and s['start'] is not None and s['end'] is not None) or srv['over'](s):
+                continue
+            v = next((v for v in tp['visits'] if v.get('start') and v.get('end') and (v.get('name') or '').startswith(s['name'][:30]) and pf_den_min(v['start']) == s['start']), None)
+            if v and pf_den_min(v['end']) >= s['end'] + 5:
+                pick = (s, pf_den_min(v['end'])); break
+        if pick:
+            break
+    if pick is None:
+        pf_check('N7-1', None, "no visit ahead where T stays 5+ min longer than your list")
+    else:
+        s, te = pick
+        p = pf_stop(s, 'r15-stays', weather=False)
+        if p is None:
+            pf_check('N7-1', False, f"{s['date']} {s['name'][:24]}: page did not open")
+        else:
+            tx = p['texts']
+            stays = f'T stays to {hm(te)}'
+            yours = any(hm(s['end']) in t for t in tx)   # the header reads '8:00 AM' | '— 12:05 PM' (two texts)
+            wrong = [t for t in tx if hm(te) in t and not t.startswith('T stays to')]
+            ok = stays in tx and yours and not wrong
+            pf_check('N7-1', ok, f"{s['date']} {s['name'][:24]} {s['time_label']}: your end {hm(s['end'])} shown {yours}; {stays!r} shown {stays in tx}; T's end elsewhere {wrong[:2]}",
+                     p['caps'][0] if p['caps'] else None)
+            pf_back_to_trip()
+    # ---- N7-5c
+    tgt = None
+    for date, r in sorted(days.items()):
+        if r['finished']:
+            continue
+        for y in r['rows']:
+            if y['flag'] != ", not in T's plan" or pf_history(y):
+                continue
+            w = next((t for t in y['texts'] if t.startswith(('T moved it to ', 'T keeps the '))), None)
+            st = next((s for s in (srv['by_date'].get(date) or {}).get('stops', []) if s['name'] == y['name'] and s['start'] == pf_min(y['time'])), None)
+            if w and st and not srv['over'](st):
+                tgt = (st, w); break
+        if tgt:
+            break
+    if tgt is None:
+        pf_check('N7-5c', None, 'no faded row ahead with a reason')
+    else:
+        st, w = tgt
+        p = pf_stop(st, 'r15-out', weather=False)
+        if p is None:
+            pf_check('N7-5c', None, f"{st['date']} {st['name'][:24]}: page did not open (a place drawn once at T's time)")
+        else:
+            tx = p['texts']
+            m = re.match(r'^T moved it to (\w{3})', w)
+            if m:
+                ok = any(t.startswith(f'T does it {m.group(1)}') for t in tx) and not any(t.startswith(('T goes ', 'T keeps the ')) for t in tx)
+            else:
+                ok = any(t.startswith('T keeps the ') for t in tx)
+            said = [t for t in tx if t.startswith(('T does it', 'T goes ', 'T keeps the', 'Not in T', 'Nailed: T'))]
+            pf_check('N7-5c', ok, f"{st['date']} {st['time_label']} {st['name'][:24]}: row {w!r}; page {said[:2]}", p['caps'][0] if p['caps'] else None)
+            pf_back_to_trip()
+
+
+def pf_round15_late():
+    """Round 15 across pages: N7-2 the day's rain chance is the stop cards' (never below a stop's own), N7-6 a stuck camera's
+    reading names its picture, N7-7 a high-cloud number is never "NN% high" squeezed in the row, N5-6c (with N5-6b's page)."""
+    # ---- N7-2
+    wet = PF.get('r15_daywet') or {}
+    bad, ev = [], []
+    for st, ptx, _ in PF.get('stop_pages', []):
+        if st.get('date') not in wet:
+            continue
+        rc = (pf_nums(ptx) or {}).get('Rain chance')
+        m = re.match(r'^(\d+)%$', (rc or '').strip())
+        if not m:
+            continue
+        day_n, line = wet[st['date']]
+        (bad if int(m.group(1)) > day_n else ev).append(f"{st['date']} {st['name'][:20]}: stop 'Rain chance {m.group(1)}%' vs day {line[:60]!r}")
+    pf_check('N7-2', not bad if (bad or ev) else None, '; '.join(bad or ev)[:600] or 'no stop page with a rain chance on a day whose Details were read')
+    # ---- N7-6
+    fd = PF.get('feeds')
+    bad, ev = [], []
+    for c in (fd[1] if fd else []):
+        t = c.all_texts
+        for i, x in enumerate(t):
+            if not re.match(r'^Camera (looks stuck|stopped)', x):
+                continue
+            nxt = t[i + 1] if i + 1 < len(t) else ''
+            if re.match(r'^Peaks (clear|hidden)', nxt):
+                bad.append(f'{x[:50]!r} then {nxt[:40]!r} (no picture time)')
+            else:
+                ev.append(f'{x[:50]!r} / {nxt[:50]!r}')
+    pf_check('N7-6', not bad if (bad or ev) else None, '; '.join(bad or ev)[:600] or 'no stuck camera on Feeds', fd[1][0] if fd and fd[1] else None)
+    # ---- N7-7
+    tx = PF.get('stop_texts', [])
+    old = sorted({t for t in tx if re.match(r'^\d+% high$', t)})
+    new = sorted({t for t in tx if t == 'high cloud'})
+    pf_check('N7-7', None if not (old or new) else not old, f"old squeezed values {old[:3]}; 'high cloud' lines {len(new)}" if (old or new) else 'no high-cloud stop page read',
+             pf_cap_with(lambda t: t == 'high cloud' or re.match(r'^\d+% high$', t) is not None))
+
+
+def pf_dark_line(t):
+    """The day bar's / Accept bar's after-sunset line: "T's plan ends after sunset: ..." since round 15 (R3-4), "... after
+    dark" before."""
+    return re.match(r"^(⚠ )?T's plan ends after (dark|sunset)\b", (t or '').strip()) is not None
+
+
 def pf_accept_dark(days):
     """R3-4 (round 13): when a day ahead's bar says "T's plan ends after dark", Use T's plan's Accept bar says it too.
     Reads the bar only (Not now closes it; nothing is accepted)."""
     dark = [(date, r) for date, r in sorted(days.items()) if not r['finished']
-            and any(t.lstrip('⚠ ').startswith("T's plan ends after dark") for t in r['below'])]
+            and any(pf_dark_line(t) for t in r['below'])]
     # N5-3 needs the Accept bar too: a day ahead with "Use T's plan" when none ends after dark
     use = dark or [(date, r) for date, r in sorted(days.items()) if not r['finished']
                    and any(c['label'].startswith("Use T's plan") for cp in r['caps'] for c in cp.clickables)]
@@ -6281,7 +6626,7 @@ def pf_accept_dark(days):
         if any(re.match(r'^\d+ stops? change', t) or t.startswith('Could not load what changes') for t in s.all_texts):
             bar = s; break
     tx = s.all_texts if s else []
-    says = next((t for t in tx if t.lstrip('⚠ ').startswith("T's plan ends after dark")), None)
+    says = next((t for t in tx if pf_dark_line(t)), None)
     line = next((t for t in tx if re.match(r'^\d+ stops? change', t)), None)
     PF['accept_line'] = line
     if dark:
@@ -6833,27 +7178,24 @@ def pf_round10_stops():
         head = next((t for t in tx if re.search(r'say peaks out', t)), None)
         # the small card reads as a row of labels then a row of values ("Cloud ¦ Low cloud ¦ Rain chance ¦ Wind ¦ Sun ¦ 96%
         # high ¦ 39% ¦ ..."): the first two values after the labels
-        ci = next((k for k, t in enumerate(tx) if t == 'Cloud'), None)
-        if head is None or ci is None:
+        nums = pf_nums(tx)
+        if head is None or not nums:
             continue
-        labs = ('Cloud', 'Low cloud', 'Rain chance', 'Wind', 'Sun')
-        k = ci
-        while k < len(tx) and tx[k] in labs:
-            k += 1
-        if k + 1 >= len(tx):
-            continue
-        cv, lv = re.match(r'^(\d+)%( high)?$', tx[k]), re.match(r'^(\d+)%$', tx[k + 1])
+        # round 15 (N7-7): "high" is its own small line 'high cloud' now (pf_nums)
+        cv, lv = re.match(r'^(\d+)%$', nums.get('Cloud', '')), re.match(r'^(\d+)%$', nums.get('Low cloud', ''))
         if not cv or not lv:
             continue
+        hiw = nums['high']
+        txk = f"{nums['Cloud']}{' high' if hiw else ''}" 
         # the full card's sub-line says the same (round 10)
         full = next((t for t in tx if t.startswith('low cloud ')), None)
-        if full and bool(cv.group(2)) != ('mostly high cloud' in full):
-            bad2.append(f"{st['name'][:18]}: small card Cloud {tx[k]!r}, full card {full!r}")
+        if full and hiw != ('mostly high cloud' in full):
+            bad2.append(f"{st['name'][:18]}: small card Cloud {txk!r}, full card {full!r}")
         w = (R.rest(f"weather_forecasts?stop_id=eq.{st['id']}&select=cloud_cover_high_pct&order=fetched_at.desc&limit=1") or [{}])[0]
         hi = w.get('cloud_cover_high_pct')
         c_, l_ = int(cv.group(1)), int(lv.group(1))
         want = hi is not None and c_ >= 60 and l_ < 60 and hi >= 50 and hi > l_
-        (bad2 if bool(cv.group(2)) != want else ev2).append(f"{st['name'][:18]}: {head[:30]!r} Cloud {tx[k]!r} Low {tx[k + 1]!r} high layer {hi}")
+        (bad2 if hiw != want else ev2).append(f"{st['name'][:18]}: {head[:30]!r} Cloud {txk!r} Low {nums['Low cloud']!r} high layer {hi}")
     pf_check('S2b', not bad2 if (bad2 or ev2) else None, '; '.join(bad2 or ev2)[:600] or 'no peaks-out headline with cloud numbers read',
              pf_cap_with(lambda t: t == 'Low cloud'))
     # ---- R3-2 on the stop page: a "Cameras now" line only where it reads against the page's number
@@ -7075,6 +7417,11 @@ def pf_final():
     except Exception as e:
         import traceback
         print(f'INFO proof round 14 late: {e!r} ' + traceback.format_exc().replace('\n', ' | ')[-700:], flush=True)
+    try:
+        pf_round15_late()
+    except Exception as e:
+        import traceback
+        print(f'INFO proof round 15 late: {e!r} ' + traceback.format_exc().replace('\n', ' | ')[-700:], flush=True)
     try:
         pf_round10_stops()
     except Exception as e:

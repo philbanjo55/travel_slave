@@ -617,11 +617,22 @@ def robot_tell():
         def lm(label):
             m = re.match(r'^~?\s*(\d{1,2}):(\d\d)\s*([AP]M)', (label or '').strip(), re.I)
             return None if not m else (int(m.group(1)) % 12 + (12 if m.group(3).upper() == 'PM' else 0)) * 60 + int(m.group(2))
-        over = [x['name'] for x in robot_stops() if x.get('day_id') == day_id and lm(x.get('time_label')) is not None
-                and lm(x['time_label']) + (x.get('duration_minutes') or 0) <= nm]
+        # Round 15 (R3-8 again: "skip T.A. Moulton Barn today" named the stop under way, "nailed Shane Cabins" a stop not yet
+        # shot, and the robot's hint said both "skip Cunningham Cabin today" and "nailed Cunningham Cabin"): "skip X today"
+        # names a stop not begun, "nailed Y" a stop already begun (5 min either way not judged).
+        mine = [x for x in robot_stops() if x.get('day_id') == day_id and lm(x.get('time_label')) is not None]
+        short = lambda n: re.split(r'\s+[—–-]\s+|\s+\+\s+|,\s+', n or '')[0].strip()
         ex = ' | '.join(t for t in sh.all_texts if 'skip ' in t or 'nailed ' in t)
-        named = [n for n in over if n.split(' ')[0] in ex and re.split(r'\s+[—–+-]\s+|\s+\+\s+', n)[0][:18] in ex]
-        V.check('robot-tell-R3-8', None if not ex else not named, f'examples {ex[:200]!r}; over today {over[:4]}; named {named}')
+        sk = re.search(r'skip (.+?) today', ex)
+        nl = re.search(r'nailed (.+?)(?: ·|$| \|)', ex)
+        bad = []
+        if sk and not any(short(x['name']) == sk.group(1).strip() and lm(x['time_label']) > nm - 5 for x in mine):
+            bad.append(f'skip names {sk.group(1)!r}, begun')
+        if nl and not any(short(x['name']) == nl.group(1).strip() and lm(x['time_label']) <= nm + 5 for x in mine):
+            bad.append(f'nailed names {nl.group(1)!r}, not begun')
+        if sk and nl and sk.group(1).strip() == nl.group(1).strip():
+            bad.append('skip and nailed name the same stop')
+        V.check('robot-tell-R3-8', None if not ex else not bad, f'examples {ex[:200]!r}; {bad or "skip = not begun, nailed = begun"}')
     V.tap_text(sh, 'Your note for T'); time.sleep(1)
     # The note names the next day by its weekday: "Tomorrow" typed after midnight (run 1, 1 Dec 2026, 3:30 AM in
     # Jackson) made the note reader ask which day was meant, which is right of it, not an app fault.
@@ -926,7 +937,7 @@ def _robot_walk():
     prepare('walk-undo')
 
 
-ROW_RE = re.compile(r"^(\d{1,2}:\d\d [AP]M) (.+?)(, new in T's plan|, not in T's plan)?$")
+ROW_RE = re.compile(r"^(\d{1,2}:\d\d [AP]M) (.+?)(, new in T's plan|, new time in T's plan|, not in T's plan)?$")   # round 15: "new time" = retimed
 
 
 def walk_this_day():
