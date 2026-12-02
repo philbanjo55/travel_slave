@@ -2,7 +2,7 @@
 // big subjects on T's plan and on Phil's own day, the week from today, one line per change
 // saying where the stop went and why, and a flag when the morning re-plan came too late.
 import { DayChange, Plan, PlanRun, PlanVisit, labelMinutes, mineReason, tzMinutes } from './planner';
-import { RouteStop, atYourTime, chanceCmp, freeOnT } from './stopPagePure';
+import { LOWER_WORDS, RouteStop, chanceCmp, takenBy } from './stopPagePure';
 import { VERDICT_TEXT, chancePct, countText, dayTen, expShots, isBig, isLightOnly, lateReplan, verdictOf } from './plannerWords';
 import { TWeek, WeekTotals, mineVisit, movedTo, samePlace, weekTotals } from './plannerWeekPure';
 import { shortStop } from './dayOrder';
@@ -93,7 +93,8 @@ export function moveReasons(changes: DayChange[], planner: DayCore, date: string
     .map(v => ({ name: v.name, arrive: v.arrive ? tzMinutes(v.arrive, tz) : null, from: tzMinutes(v.start, tz), to: v.end ? tzMinutes(v.end, tz) : null, drive: v.drive_min ?? null }));
   const yourTime = (c: DayChange) => {
     const a = labelMinutes(c.was);
-    return a == null || !c.was ? null : atYourTime(route.filter(r => String(r.name ?? '').trim().toLowerCase() !== String(c.name ?? '').trim().toLowerCase()), a, a + Math.max(15, c.dur ?? 0), c.was);
+    // round 13: only another stop T is AT during your time counts as a reason (a wait or a drive there is none)
+    return a == null || !c.was ? null : takenBy(route.filter(r => String(r.name ?? '').trim().toLowerCase() !== String(c.name ?? '').trim().toLowerCase()), a, a + Math.max(15, c.dur ?? 0), c.was);
   };
   return joined.map(c => {
     const nm = c.visits && c.visits > 1 ? `${c.name} (${c.visits === 2 ? 'both' : `all ${c.visits}`} visits)` : c.name;
@@ -106,7 +107,8 @@ export function moveReasons(changes: DayChange[], planner: DayCore, date: string
       // a move to a lower chance says so, then what T's plan does at your time (round 12)
       const lower = !isLightOnly(run) && c.p_good != null && c.wasP != null && Math.round(100 * c.p_good) < Math.round(100 * c.wasP) - 2;
       const at = lower ? yourTime(c) : null;
-      return `${c.name} ${c.was ?? ''} → ${c.now ?? '?'}: ${lower ? `lower, ` : ''}${now}${c.wasP != null ? `, vs ${short({ p_good: c.wasP }, run)} at your time` : ''}${at ? `; ${at}` : ''}`.replace('  ', ' ');
+      if (lower) return `${c.name} ${c.was ?? ''} → ${c.now ?? '?'}: ${LOWER_WORDS} (${chancePct(c.p_good!)} vs ${short({ p_good: c.wasP }, run)} at your time)${at ? `; ${at}` : ''}`.replace('  ', ' ');
+      return `${c.name} ${c.was ?? ''} → ${c.now ?? '?'}: ${now}${c.wasP != null ? `, vs ${short({ p_good: c.wasP }, run)} at your time` : ''}`.replace('  ', ' ');
     }
     if (c.kind === 'added') {
       const fromDate = c.fromDay ? dateOfDay(c.fromDay) : null;
@@ -137,8 +139,7 @@ export function moveReasons(changes: DayChange[], planner: DayCore, date: string
       const when = `${wd(other.date)}${other.visit.start ? ` ${clockOf(other.visit.start, other.run?.params?.tz ?? run?.params?.tz)}` : ''}`;
       if (isLightOnly(other.run)) return `${nm} → ${when} instead: no forecast there yet (typical light)${here ? `, ${here} here` : ''}${at ? `; ${at}` : ''}`;
       const cmp = isLightOnly(run) ? `${short(other.visit, other.run)} there${here ? `, ${here} here` : ''}` : chanceCmp(other.visit.p_good, c.wasP);
-      const lower = c.wasP != null && other.visit.p_good != null && Math.round(100 * other.visit.p_good) < Math.round(100 * c.wasP) - 2;
-      return `${nm} → ${when} instead: ${cmp}${at ? `; ${at}` : lower && c.was ? `; ${freeOnT(c.was)}` : ''}`;
+      return `${nm} → ${when} instead: ${cmp}${at ? `; ${at}` : ''}`;
     }
     return `${nm}: left out${here ? `, ${here} here` : ''}; no other day ahead has it${at ? `; ${at}` : ''}`;
   });

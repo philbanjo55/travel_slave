@@ -12,7 +12,7 @@ import { VERDICT_TEXT, Verdict, isLightOnly, peaksOutIn, verdictOf } from '../..
 import { mineVisit, movedTo, samePlace } from '../../services/plannerWeek';
 import { bestDayAhead, placeOnDay } from '../../services/bestDay';
 import { TCurve, bestWindow, daylit, useSkyCurves } from '../../services/tCurve';
-import { atYourTime, chanceCmp, freeOnT, judgeStay, numberRepeats, tMoveWhy } from '../../services/stopPagePure';
+import { chanceCmp, judgeStay, numberRepeats, tMoveWhy, takenBy } from '../../services/stopPagePure';
 import { CamNow, camNowText, camerasDisagree } from '../../services/cameraAge';
 import { replanFromNow } from '../../services/replanFromNow';
 import { failReplanNow, useReplanNow } from '../../services/replanNowStore';
@@ -133,7 +133,8 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
   // T does the stop on another day: the two chances plainly and what T's plan does at your time (the same words as Details)
   const otherWhy = other && !over ? [
     !isLightOnly(other.run) && other.visit.p_good != null && p != null ? chanceCmp(other.visit.p_good, p) : null,
-    timeLabel ? (atYourTime(route, youMin, endMin, timeLabel) ?? (other.visit.p_good != null && p != null && other.visit.p_good < p ? freeOnT(timeLabel) : null)) : null,
+    // a reason only when T's plan is at another stop during your time (round 13: a wait or a free slot is no reason)
+    timeLabel ? takenBy(route, youMin, endMin, timeLabel) : null,
   ].filter(Boolean).join(' · ') : '';
   const tLine: React.ReactNode = !week || !tripDate || over ? null
     : bestV?.start ? (tDiffers ? <>T goes <Text style={st.yoursB}>{clock12(bestV.start, tz)}</Text>{tPct ? ` · ${tPct}` : ''}{bestVd && !cloudOk && !typicalDay ? <Text style={{ color: VCOLOR[bestVd], fontWeight: '700' }}> · {VERDICT_TEXT[bestVd]}</Text> : null}{tWhy ? ` · ${tWhy}` : ''}</> : null)
