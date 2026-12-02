@@ -191,7 +191,7 @@ export default function StopWeatherCompact({ stopId, shotType, dayDate, weather,
         </View>
       </TouchableOpacity>
       {/* how many sources the count is out of and why it can differ by day (round 13, N5-7), once, under More */}
-      {open && fromT && sky?.slots?.length ? <Text style={st.footText} accessibilityLabel={sourcesLine(Math.max(...sky.slots.map(x => x.of ?? 0)), mid?.fromT ? mid.centres : null)}>{sourcesLine(Math.max(...sky.slots.map(x => x.of ?? 0)), mid?.fromT ? mid.centres : null)}</Text> : null}
+      {open && fromT && sky?.slots?.length ? <Text style={st.footText} accessibilityLabel={sourcesLine(Math.max(...sky.slots.map(x => x.of ?? 0)))}>{sourcesLine(Math.max(...sky.slots.map(x => x.of ?? 0)))}</Text> : null}
       {open ? <View style={st.full}><StopWeatherCard stopId={stopId} shotType={shotType} dayDate={dayDate} weather={row} hideHeadline fromT={fromT} timeLabel={timeLabel} sunAt={sunAt} tz={tz} /></View> : null}
     </View>
   );
