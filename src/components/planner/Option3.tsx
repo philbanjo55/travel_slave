@@ -17,7 +17,7 @@ import { ReplanProgress, DayPlanner } from './DayPlannerHints';
 import { MiniCurve } from './TChart';
 import { PlanCheckRow, headline, scopeWords, usePlanReview } from './PlanCheck';
 import { auditLines, busyToday, missingWords, tierWords, useWeekAudit } from '../../services/weekAudit';
-import { changeCount, keptToday, lowerWhyLine, moveReasons, placeChanges, weekdayOf } from '../../services/plannerDay';
+import { changeCount, lowerWhyLine, moveReasons, placeChanges, skipWhy, weekdayOf } from '../../services/plannerDay';
 import { endsAfterDark } from '../../services/stopPagePure';
 import { TellTRow } from './TellT';
 import { shortStop } from './DayTimeline';
@@ -138,7 +138,8 @@ export function NowLine({ label }: { label: string }) {
 // earlier (today only): T's plan and your list differed in the part of the day that is over (NEWER-1): the tile no longer
 // says 'matches T', it says 'rest matches' (plannerWords tileWords).
 // unknown: T's week is not read yet (loading, or no signal and nothing saved): the tile says nothing, never "no plan" (R3-13).
-export type WeekTile = { t: number | null; changes: number; moves: number; planned: boolean; past: boolean; curve: number[] | null; light: boolean; earlier?: boolean; unknown?: boolean };
+// fixed (round 15, N7-4): of the changes, places left out whose rows are under way (counted, but Accept cannot change them)
+export type WeekTile = { t: number | null; changes: number; moves: number; planned: boolean; past: boolean; curve: number[] | null; light: boolean; earlier?: boolean; unknown?: boolean; fixed?: number };
 
 // One tile per trip day from the week of T plans the trip page already reads (planner.week): the day number (how good
 // the day is for shooting, out of 10) and how many stops T's plan changes on that day against the day as it stands.
@@ -162,7 +163,7 @@ export function weekTiles(week: TWeek | null, days: any[], tierOf: (id: string) 
     // a place once (two left-out visits of it are one change), and the card shows a chip for each.
     const cc = changeCount(ch, week);
     const earlier = d.date === today && nowMin != null && earlierDiffers(earlierDiff(d.stops ?? [], td.best, td.run?.params?.tz ?? tz, tierOf, nowMin));
-    out.set(d.date, { t, changes: cc.total, moves: cc.moves, planned: true, past, curve, light: isLightOnly(td.run), earlier });
+    out.set(d.date, { t, changes: cc.total, moves: cc.moves, planned: true, past, curve, light: isLightOnly(td.run), earlier, fixed: cc.fixed });
   }
   return out;
 }
@@ -204,15 +205,19 @@ export function WeekStrip({ days, tiles, activeIndex, allOn, allCount, todayInde
 // ----- Timeline words -------------------------------------------------------------------------------------------------
 
 // Why T leaves one of your stops off this day, in a few words: where it went, or that it is nailed / skipped.
+// One answer with the chip and Details (round 15, N7-5): plannerDay skipWhy.
 export function skipWords(planner: DayPlanner | null, stopId: string, date: string, today: string, name?: string | null): string {
-  if (planner?.nailed?.has(stopId)) return 'T leaves it out: nailed';
+  const w = skipWhy(planner as any, stopId, date, today, name);
+  if (w.kind === 'nailed') return 'T leaves it out: nailed';
   // T keeps another visit of the place this same day (round 8, NEWER-3): say which, not "T skips this"
-  const kept = planner ? keptToday(planner as any, stopId, name) : null;
-  if (kept?.start) return `T keeps the ${clock12(kept.start, planner?.run?.params?.tz)} visit`;
-  const week = planner?.week ?? null;
-  // the same day Details names ("→ Wed instead"): plannerWeekPure movedTo, one answer for both
-  const other = movedTo(week, stopId, date, today);
-  return other ? `T moved it to ${format(parseISO(other.date), 'EEE')}` : 'T skips this';
+  if (w.kind === 'kept') return `T keeps the ${clock12(w.visit.start, planner?.run?.params?.tz)} visit`;
+  return w.kind === 'moved' ? `T moved it to ${format(parseISO(w.to.date), 'EEE')}` : 'T skips this';
+}
+// The faded chip on the day bar, from the same answer: "− Snake River Overlook → Wed", "− Snake River Overlook 9:45 AM"
+// (T keeps another visit of it), "− Willow Flats Overlook".
+export function outChip(planner: DayPlanner | null, c: { stop_id: string; name: string; was?: string | null }, date: string, today: string): string {
+  const w = skipWhy(planner as any, c.stop_id, date, today, c.name);
+  return `− ${shortName(c.name)}${w.kind === 'moved' ? ` → ${weekdayOf(w.to.date)}` : w.kind === 'kept' && c.was ? ` ${c.was}` : ''}`;
 }
 export const sameStop = (planner: DayPlanner | null, a: string, b: string) => samePlace(planner?.week ?? null, a, b);
 
@@ -388,6 +393,8 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
       {/* Which list is on screen (T3b): the timeline below is your list with T's changes drawn in. */}
       {!same ? <Text style={styles.yoursLine}>Below: your list, with T's changes in green and the stops T leaves out faded.</Text> : null}
       {rest && earlier ? <Text style={styles.yoursLine} accessibilityLabel={`Matches T from now on. ${earlierWords(earlier)}`}>Matches T from now on. {earlierWords(earlier)}</Text> : null}
+      {/* what differed in the part of today that is over, also on a day that still has changes ahead (round 15, N7-4) */}
+      {!restSame && earlier && earlierDiffers(earlier) ? <Text style={styles.yoursLine} accessibilityLabel={earlierWords(earlier)}>{earlierWords(earlier)}</Text> : null}
       {score.late ? <Text style={styles.warnText}>Re-plan came at {clock12(planner.run.created_at, tz)}, after the first stop: go by your plan for it.</Text> : null}
       {cnt.total ? (
         <Text style={styles.cntLine} accessibilityLabel={`${cnt.total} change${cnt.total === 1 ? '' : 's'}: ${cnt.in} in, ${cnt.out} out`}>
@@ -411,8 +418,7 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
             );
           })}
           {outs.map(c => {
-            const to = movedTo(planner.week ?? null, c.stop_id, date, todayO);
-            const label = `− ${shortName(c.name)}${to ? ` → ${weekdayOf(to.date)}` : ''}`;
+            const label = outChip(planner, c, date, todayO);
             return (
               <TouchableOpacity key={`out-${c.stop_id}`} onPress={() => setSel(x => (x === c.stop_id ? null : c.stop_id))} style={[styles.chip, styles.chipOut, sel === c.stop_id && styles.chipOn]}
                 accessibilityRole="button" accessibilityLabel={`${label}. Why`}>

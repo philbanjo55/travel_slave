@@ -4,7 +4,7 @@
 import { DayChange, Plan, PlanRun, PlanVisit, clockAt, labelMinutes, mineReason, tzMinutes } from './planner';
 import { LOWER_WORDS, RouteStop, chanceCmp, endsAfterDark, takenBy } from './stopPagePure';
 import { VERDICT_TEXT, chancePct, countText, dayTen, expShots, isBig, isLightOnly, lateReplan, verdictOf } from './plannerWords';
-import { TWeek, WeekTotals, mineBest, movedTo, samePlace, weekTotals } from './plannerWeekPure';
+import { Placement, TWeek, WeekTotals, mineLeftOut, mineVisit, movedTo, samePlace, weekTotals } from './plannerWeekPure';
 import { shortStop } from './dayOrder';
 
 export type DayCore = {
@@ -46,6 +46,22 @@ export function keptToday(planner: DayCore | null | undefined, stopId: string, n
   const key = (n: unknown) => String(n ?? '').trim().toLowerCase();
   return planner?.best?.visits.find(v => !v.booked && v.start && (samePlace(planner.week ?? null, v.stop_id, stopId) || key(v.name) === key(name))) ?? null;
 }
+// Why T leaves one of your rows off its day (round 15, N7-5: Thu's chip said "− Snake River Overlook → Wed" while the
+// same 9:45 AM row and Details said "T keeps the 7:30 AM visit instead": two functions, two orders). ONE answer for the
+// chip, the faded row, Details and the stop page: nailed; else T takes the place to another day ahead where your list
+// does not have it (that is where this visit went: Wed's "Snake River Overlook from Thu"); else T keeps another visit
+// of the place this day; else another day ahead that has it; else none.
+export type SkipWhy = { kind: 'nailed' } | { kind: 'moved'; to: Placement } | { kind: 'kept'; visit: PlanVisit } | { kind: 'none' };
+export function skipWhy(planner: DayCore | null | undefined, stopId: string, date: string, today: string, name?: string | null): SkipWhy {
+  if (planner?.nailed?.has(stopId)) return { kind: 'nailed' };
+  const week = planner?.week ?? null;
+  const to = movedTo(week, stopId, date, today);
+  if (to && !mineVisit(week, stopId, to.date)) return { kind: 'moved', to };
+  const kept = keptToday(planner, stopId, name);
+  if (kept?.start) return { kind: 'kept', visit: kept };
+  return to ? { kind: 'moved', to } : { kind: 'none' };
+}
+
 // "4:30 PM" in the plan's time zone.
 const clockOf = (iso: string | null | undefined, tz?: string) => {
   try { return iso ? new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', minute: '2-digit', hour12: true }).format(new Date(iso)).replace(/[\u00a0\u202f]/g, ' ') : null; }
@@ -64,17 +80,24 @@ export function placeChanges(changes: DayChange[], week: TWeek | null): PlaceCha
   for (const c of changes) {
     if (c.kind === 'skipped' && added.some(a => samePlace(week, a, c.stop_id))) continue;
     const twin = c.kind === 'skipped' ? joined.find(j => j.kind === 'skipped' && placeK(j) === placeK(c)) : null;
-    if (twin) { twin.visits = (twin.visits ?? 1) + 1; if ((c.wasP ?? -1) > (twin.wasP ?? -1)) { twin.wasP = c.wasP; twin.was = c.was; twin.dur = c.dur; } continue; }
+    if (twin) {
+      twin.visits = (twin.visits ?? 1) + 1;
+      if (!c.begun) twin.begun = undefined;   // the place is "begun" only when every left-out visit of it has begun
+      if ((c.wasP ?? -1) > (twin.wasP ?? -1)) { twin.wasP = c.wasP; twin.was = c.was; twin.dur = c.dur; }
+      continue;
+    }
     joined.push({ ...c });
   }
   return joined;
 }
 // ONE count of a day's changes for the week tile and the day card: places T brings in (in) and places T leaves out of
 // the day (out); time moves are counted apart (the tile says "new times" when they are all there is).
-export function changeCount(changes: DayChange[], week: TWeek | null): { in: number; out: number; total: number; moves: number } {
+// fixed (round 15, N7-4): places left out whose rows are under way now; they count, but Accept cannot change them, so a
+// day whose only changes are these is on T's plan for "Use T's plan" (29 Nov 2026: the tile must reach "On T's plan").
+export function changeCount(changes: DayChange[], week: TWeek | null): { in: number; out: number; total: number; moves: number; fixed: number } {
   const j = placeChanges(changes, week);
   const n = (k: DayChange['kind']) => j.filter(c => c.kind === k).length;
-  return { in: n('added'), out: n('skipped'), total: n('added') + n('skipped'), moves: n('moved') };
+  return { in: n('added'), out: n('skipped'), total: n('added') + n('skipped'), moves: n('moved'), fixed: j.filter(c => c.kind === 'skipped' && c.begun).length };
 }
 
 // One line per change: where the stop goes and why, in T's own chances.
@@ -114,8 +137,8 @@ export function moveReasons(changes: DayChange[], planner: DayCore, date: string
       const fromDate = c.fromDay ? dateOfDay(c.fromDay) : null;
       // A day that is over is never named as where T takes a stop from (walk-through T6): the stop just reads as added.
       const from = fromDate && fromDate >= today && fromDate !== date ? fromDate : null;
-      // your best visit of the place on that day, with its time (round 14, N6-1 / N6-2: one rule on every screen)
-      const there = from ? mineBest(week, c.stop_id, from) : null;
+      // your visit of the place on that day that T leaves out there (round 15, N6-1), else your best one, with its time
+      const there = from ? mineLeftOut(week, c.stop_id, from) : null;
       const fromRun = from ? week?.byDate.get(from)?.run : null;
       const thereAt = there?.visit.start ? clockOf(there.visit.start, fromRun?.params?.tz ?? run?.params?.tz) : null;
       const here = short({ p_good: c.p_good ?? 0 }, run);
@@ -123,12 +146,13 @@ export function moveReasons(changes: DayChange[], planner: DayCore, date: string
         ? `${c.name} from ${wd(from)} at ${c.now ?? '?'}: ${here} here${there ? `, vs ${short(there.visit, fromRun)} at your ${wd(from)}${thereAt ? ` ${thereAt}` : ''}` : ''}`
         : `${c.name} added at ${c.now ?? '?'}: ${here}${isLightOnly(run) ? '' : ' chance'}`;
     }
-    // Skipped: where T does it instead, if anywhere.
-    if (planner.nailed?.has(c.stop_id)) return `${nm}: left out, already nailed`;
+    // Skipped: where T does it instead, if anywhere (skipWhy: the chip and the faded row say the same).
+    const sw = skipWhy(planner, c.stop_id, date, today, c.name);
+    if (sw.kind === 'nailed') return `${nm}: left out, already nailed`;
     const here = c.wasP != null ? short({ p_good: c.wasP }, run) : null;
     // T keeps another visit of the place this same day (NEWER-3)
-    const kept = keptToday(planner, c.stop_id, c.name);
-    if (kept) {
+    if (sw.kind === 'kept') {
+      const kept = sw.visit;
       const at = clockOf(kept.start, run?.params?.tz);
       return `${c.name}${c.was ? ` ${c.was}` : ''}: T keeps the ${at ?? 'other'} visit instead (${short(kept, run)} there${here ? ` vs ${here} here` : ''})`;
     }
@@ -136,12 +160,14 @@ export function moveReasons(changes: DayChange[], planner: DayCore, date: string
     // this day for others" was said whether or not anything took the time): the two chances plainly, then what T's plan
     // does at your time, or that your time is free on it. Nothing else: T publishes no reason for these moves.
     const at = yourTime(c);
-    const other = elsewhere(week, c.stop_id, date, today)[0];
+    const other = sw.kind === 'moved' ? sw.to : null;
     if (other) {
       const when = `${wd(other.date)}${other.visit.start ? ` ${clockOf(other.visit.start, other.run?.params?.tz ?? run?.params?.tz)}` : ''}`;
       if (isLightOnly(other.run)) return `${nm} → ${when} instead: no forecast there yet (typical light)${here ? `, ${here} here` : ''}${at ? `; ${at}` : ''}`;
-      // two visits of the place: compared with the better one, named by its time (round 14, N6-1)
-      const cmp = isLightOnly(run) ? `${short(other.visit, other.run)} there${here ? `, ${here} here` : ''}` : chanceCmp(other.visit.p_good, c.wasP, (c.visits ?? 1) > 1 ? c.was : null);
+      // the visit T leaves out, named by its time when your list has the place more than once that day (round 14 / 15, N6-1:
+      // the other day's "from Wed" line names the same visit)
+      const many = (c.visits ?? 1) > 1 || (mineLeftOut(week, c.stop_id, date)?.count ?? 1) > 1;
+      const cmp = isLightOnly(run) ? `${short(other.visit, other.run)} there${here ? `, ${here} here` : ''}` : chanceCmp(other.visit.p_good, c.wasP, many ? c.was : null);
       return `${nm} → ${when} instead: ${cmp}${at ? `; ${at}` : ''}`;
     }
     return `${nm}: left out${here ? `, ${here} here` : ''}; no other day ahead has it${at ? `; ${at}` : ''}`;

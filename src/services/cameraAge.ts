@@ -160,18 +160,33 @@ export function camShow(p: {
 
 // The reading line under a picture (round 8, X6: "Peaks clear, cloud touching the tops (11:33 AM picture)" under a live
 // picture stamped 11:48 read as a third time for one picture). The reading is from a saved picture: say so in words.
-export function readingLine(read: string | null, savedClock: string | null, liveOnShow: boolean): string | null {
+// stuck (round 15, N7-6: Moran's camera, stuck 21 h on a black still, read a bare "Peaks hidden" on Feeds): a stuck
+// camera's reading always names its picture's time, and with no time it says nothing.
+export function readingLine(read: string | null, savedClock: string | null, liveOnShow: boolean, stuck = false): string | null {
   if (!read) return null;
+  if (stuck && !liveOnShow) return savedClock ? `Read on the ${savedClock} picture: ${read.charAt(0).toLowerCase()}${read.slice(1)}` : null;
   return liveOnShow && savedClock ? `Read on the ${savedClock} picture: ${read.charAt(0).toLowerCase()}${read.slice(1)}` : read;
+}
+// A picture's time where the camera is: "12:37 PM" today there, "Tue 12:37 PM" on another day (a stuck camera's picture
+// can be a day old).
+export function pictureClock(iso: string | null | undefined, tz: string | null | undefined, now: number): string | null {
+  const t = iso ? Date.parse(iso) : NaN;
+  if (!Number.isFinite(t)) return null;
+  try {
+    const o = { timeZone: tz || undefined } as const;
+    const hm = new Intl.DateTimeFormat('en-US', { ...o, hour: 'numeric', minute: '2-digit', hour12: true }).format(new Date(t)).replace(/[\u00a0\u202f]/g, ' ');
+    const day = (x: number) => new Intl.DateTimeFormat('en-CA', o).format(new Date(x));
+    return day(t) === day(now) ? hm : `${new Intl.DateTimeFormat('en-US', { ...o, weekday: 'short' }).format(new Date(t))} ${hm}`;
+  } catch { return null; }
 }
 
 // The reading under a small camera tile (round 14, N6-7: the Planner overview showed "Cloud on the hills", read on Kelly's
 // 3:35 PM picture, under the camera's black live night picture, with no time). The reading belongs to the picture shown:
 // under the saved picture it is that picture's reading; under a live picture it says which picture it was read on, and
 // with no time for that picture it says nothing.
-export function tileReading(read: string | null, savedClock: string | null, liveOnShow: boolean): string | null {
+export function tileReading(read: string | null, savedClock: string | null, liveOnShow: boolean, stuck = false): string | null {
   if (!read) return null;
-  if (!liveOnShow) return read;
+  if (!liveOnShow) return stuck ? readingLine(read, savedClock, false, true) : read;
   return savedClock ? readingLine(read, savedClock, true) : null;
 }
 

@@ -7,7 +7,7 @@ import {
   readScore, forecastConfidence, stopWeatherAge, buildSourceComparison, middleOfModels, forecastLocalDate,
 } from '../services/weather';
 import { DaySky, dateAt, labelMinutes, tzMinutes } from '../services/planner';
-import { cloudHigh, skyHours } from '../services/stopPagePure';
+import { cloudHigh, rainChanceOf, skyHours } from '../services/stopPagePure';
 import { dayEvents, dayStartMs, fmtMinute } from '../utils/sunEngine';
 import StopWeatherCard from './StopWeatherCard';
 import { sourcesLine } from '../services/plannerWords';
@@ -178,7 +178,7 @@ export default function StopWeatherCompact({ stopId, shotType, dayDate, weather,
         <View style={st.nums}>
           <Num k="Cloud" v={cloudV != null && highCloud ? `${pctT(cloudV)} high` : pctT(cloudV)} />
           <Num k="Low cloud" v={pctT(mid ? mid.low : row.cloud_cover_low_pct)} />
-          <Num k="Rain chance" v={pctT(mid?.rainChance ?? row.precip_probability_pct)} />
+          <Num k="Rain chance" v={pctT(rainChanceOf(row))} />
           <Num k="Wind" v={wind} />
           <Num k="Sun" v={sunText} />
         </View>

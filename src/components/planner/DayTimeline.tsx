@@ -107,7 +107,7 @@ export function TimelineRow({ item, index, isLast, weather, planner, onPress, gh
       ) : null}
       <TouchableOpacity style={[styles.row, g === 'skipped' && styles.dim]} onPress={onPress} activeOpacity={0.75}
         onLongPress={shoot && onHold ? e => onHold(e.nativeEvent.pageX, e.nativeEvent.pageY) : undefined} delayLongPress={350}
-        accessibilityRole="button" accessibilityLabel={`${item.time_label ?? ''} ${item.name}${fresh ? ', new in T\'s plan' : g === 'skipped' ? ', not in T\'s plan' : ''}`}>
+        accessibilityRole="button" accessibilityLabel={`${item.time_label ?? ''} ${item.name}${g === 'added' ? ', new in T\'s plan' : g === 'moved' ? ', new time in T\'s plan' : g === 'skipped' ? ', not in T\'s plan' : ''}`}>
         <View style={[styles.gutter, styles.gutterTime]}>
           <Text style={[styles.time, shoot && styles.timeShoot, fresh && styles.timeNew]}>{item.time_label || ''}</Text>
           {item.duration_minutes && item.time_label ? (
@@ -297,6 +297,8 @@ function ShootCard3({ item, weather: own, planner, ghost, dayDate, overlap, past
           {/* on both lists alike (round 12, T17: your faded Cunningham 4:30-5:10 PM said nothing while T's Snake River 4:30-5:15 PM said it) */}
           {lateEnd ? <Text style={[styles.meta3, { color: AMBER }]} accessibilityLabel="Ends after sunset">Ends after sunset</Text> : null}
           {underWay && !gone ? <Text style={[styles.meta3, { color: colors.signalOk, fontWeight: '700' }]} accessibilityLabel="Under way">Under way</Text> : null}
+          {/* your end is the row's end on every screen; T's longer stay is said (round 15, N7-1) */}
+          {item.t_stays_to && !gone ? <Text style={styles.meta3} accessibilityLabel={`T stays to ${item.t_stays_to}`}>T stays to {item.t_stays_to}</Text> : null}
         </View>
         {/* The cameras now read against this card's chance (R3-2): said, the chance stays T's. */}
         {!gone && pct != null && camerasDisagree(camNow, pct) ? <Text style={[styles.meta3, { color: AMBER, fontWeight: '600' }]} accessibilityLabel={camNowText(camNow!)}>{camNowText(camNow!)}</Text> : null}

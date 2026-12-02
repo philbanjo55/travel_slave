@@ -23,7 +23,7 @@ import { IS_TEST_APP, OPTION3_UI, PLANNER_ON } from '../utils/variant';
 import StopsView, { StopsTab } from '../components/StopsView';
 import {
   fetchClaudeSpend, spendLine, fetchDayRuns, dayChanges, applyWeek, isPastDay, canApply, changesLine,
-  labelMinutes, clockAt, DayChange, earlierDiff, tStayFor,
+  labelMinutes, clockAt, DayChange, earlierDiff, tStayFor, tStaysTo,
 } from '../services/planner';
 import { DayScoreCard, dayScore, moveReasons, useDayPlanner } from '../components/planner/DayPlannerHints';
 import { VERDICT_TEXT, isLightOnly, shotsText, verdictOf } from '../services/plannerWords';
@@ -193,11 +193,14 @@ export default function TripScreen() {
     let last = -1;
     shownStops.forEach((s: any, i: number) => {
       const c = byId.get(s.id);
-      // a row on T's day (on both lists, or at T's new time) runs as long as T plans it (round 14: T rounds a stay up to
-      // a whole 15 min, so Moulton 245 min is 255 on T's plan); a faded row keeps your own length
+      // a row of your list keeps your own length, the end its stop page and the Stops page show (round 15, N7-1: Moulton
+      // read 12:15 PM here, T's stay rounded up to 15 min, and 12:05 PM on its own page); when T's plan stays longer the
+      // card says "T stays to 12:15 PM". A row with no length of its own takes T's.
       const at = c?.kind === 'moved' ? { ...s, time_label: c.now } : s;
       const tLen = c?.kind !== 'skipped' ? tStayFor(at, planner.best, planTz) : null;
-      const item = tLen && tLen !== Number(s.duration_minutes ?? 0) ? { ...at, duration_minutes: tLen } : at;
+      const own = Number(s.duration_minutes ?? 0) > 0;
+      const stays = c?.kind !== 'skipped' ? tStaysTo(at, planner.best, planTz) : null;
+      const item = !own && tLen ? { ...at, duration_minutes: tLen } : stays ? { ...at, t_stays_to: stays } : at;
       const m = labelMinutes(item.time_label);
       const k = i === 0 && m == null ? -1 : i === shownStops.length - 1 && m == null ? 1e5 : m ?? last;
       if (m != null) last = m;
@@ -331,7 +334,8 @@ export default function TripScreen() {
   }, [tiles, shownTen, shownDay?.date]);
   const weekSame = useMemo(() => {
     const ahead = [...tiles.values()].filter(t => !t.past && t.planned);
-    return ahead.length > 0 && ahead.every(t => !t.changes && !t.moves);
+    // a place left out whose row is under way counts on the tile but Accept cannot change it (round 15, N7-4)
+    return ahead.length > 0 && ahead.every(t => t.changes - (t.fixed ?? 0) <= 0 && !t.moves);
   }, [tiles]);
   // The last trip day T planned on a real forecast (the rest are typical light): "forecast to Mon".
   // Round 12 (T16: "forecast to Thu" was a guess for a reader): "forecast reaches Thu", or "forecast covers every day left"

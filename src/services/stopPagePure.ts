@@ -63,6 +63,18 @@ export function middleOfModels(row: unknown): MiddleOfModels | null {
   };
   return out.cloud == null && out.rainChance == null && out.low == null ? null : out;
 }
+// ONE rain chance and ONE gust per stop reading (round 15, N7-2: Moulton's card said "Rain chance 81%", the middle of the
+// forecast centres, while the day's weather said "rain or snow chance up to 33%" from the one model the row is labelled
+// with, UK Met Office, the dry outlier). The stop card and the day line both read these: the middle of the centres, else
+// the row's own field.
+export function rainChanceOf(row: unknown): number | null {
+  const v = middleOfModels(row)?.rainChance ?? n((row as any)?.precip_probability_pct);
+  return v == null ? null : v;
+}
+export function gustKmhOf(row: unknown): number | null {
+  const v = middleOfModels(row)?.gustKmh ?? n((row as any)?.wind_gusts_kmh);
+  return v == null ? null : v;
+}
 // "about 0.1 mm at 3:30 PM" / "none in most at 3:30 PM": the amount beside a chance, so 94% never sits beside
 // "none expected" without saying they are two different things.
 export function rainAmountText(mm: number | null | undefined, at?: string | null): string | null {
