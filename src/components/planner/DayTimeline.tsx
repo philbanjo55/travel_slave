@@ -88,7 +88,9 @@ export function TimelineRow({ item, index, isLast, weather, planner, onPress, gh
   // A drive longer than the time between the two stops: the times on the list cannot both hold. Rows that overlap say so
   // (round 8, NEWER-6); a drive that does not fit says how late it arrives (round 10, R3-4), never "5 min between stops".
   const dw = drive ? driveWords(drive, driveIn ? driveIn.gap : null) : null;
-  const ov = overlap?.length ? `Overlaps ${overlap.map(shortStop).join(', ')}` : null;
+  // A faded row is Phil's own list, checked at his own times (round 10, R3-9): it says the clash is on his list, since the
+  // row it names may show at T's time on screen.
+  const ov = overlap?.length ? `${g === 'skipped' ? 'On your list it overlaps' : 'Overlaps'} ${overlap.map(shortStop).join(', ')}` : null;
   return (
     <View>
       {index > 0 ? (
