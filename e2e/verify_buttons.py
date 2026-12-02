@@ -430,7 +430,28 @@ def plan_check_card():
         d = scroll_find('Details')
         if d is not None and V.tap_text(mid_screen(d, 'Details'), 'Details'):
             time.sleep(1.5); s = scroll_find('Plan check')
-    V.check('plan-check-shown', s is not None, "today's card on the trip page (or its Details)")
+    if s is None:
+        # Round 11 (run 12, 5:45 PM Jackson): today's stops were all over, so today's bar is history ("This day is
+        # over.", T7) and has no plan check by design. The next day's check is made with its evening plan (~8:50 PM
+        # Jackson, t_reviews), so between today's last stop and then no day ahead has one yet. Then: today must show
+        # no plan-check row (hidden, not lost), and the next day is tried; with no row there the check is not judged.
+        seen, _ = V.texts_all(6)
+        if seen_has(seen, 'This day is over'):
+            V.check('plan-check-over-day-hidden', not any(t.startswith("Claude's plan check") or t.startswith('Plan check') for t in seen),
+                    "today is over: no plan-check row on its bar")
+            scroll_top()
+            if _o3_today_tile():
+                C.capture(4)
+                s = scroll_find('Plan check')
+                if s is None:
+                    scroll_top()
+                    d = scroll_find('Details')
+                    if d is not None and V.tap_text(mid_screen(d, 'Details'), 'Details'):
+                        time.sleep(1.5); s = scroll_find('Plan check')
+            if s is None:
+                V.check('plan-check-shown', None, "today is over and the next day's check is made with its evening plan (~8:50 PM Jackson): none yet")
+                return
+    V.check('plan-check-shown', s is not None, "today's card on the trip page (or its Details), or the next day's once today is over")
     if s is None:
         seen, _ = V.texts_all(6)
         print('INFO trip page: ' + ' | '.join(seen)[:1500], flush=True); return
@@ -3103,6 +3124,47 @@ def o3_settings_close(tries=16):
     return False
 
 
+def o3_tile_words(tiles):
+    bad, ev = [], []
+    for c in tiles:
+        m = re.search(r', (\d+) changes?\b', c['label'])
+        if m and int(m.group(1)) == 0:
+            bad.append(f"{c['label'][:40]}: '0 changes'")
+    # which day is open: its heading "Thursday 3 December"
+    scroll_top()
+    rows, last, head = set(), None, None
+    for _ in range(14):
+        st = C.capture(1.2)
+        for t in st.all_texts:
+            hm = re.match(r'^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday) (\d{1,2}) (November|December|January)$', t)
+            if hm and head is None:
+                head = (hm.group(1)[:3], hm.group(3)[:3], int(hm.group(2)))
+            if t.endswith(", new in T's plan") or t.endswith(", not in T's plan"):
+                rows.add(t)
+        if list(st.all_texts) == last:
+            break
+        last = list(st.all_texts)
+        C.swipe_up()
+    scroll_top()
+    tile = next((c for c in tiles if head and c['label'].split(' | ')[0].split(', ')[1:2] == [f'{head[0]} {head[1]} {head[2]}']), None) if head else None
+    if tile is None:
+        ok = (not bad) if bad else None
+        V.check('o3-tile-words', ok, '; '.join(bad) or f"open day {head}: no tile to compare; " + ' ; '.join(c['label'][-28:] for c in tiles[:6]))
+        return
+    first = tile['label'].split(' | ')[0]
+    m = re.search(r', (\d+) changes?\b', first)
+    n = int(m.group(1)) if m else 0
+    adds = sum(1 for t in rows if t.endswith(", new in T's plan"))
+    outs = len(rows) - adds
+    if n == adds + outs:
+        ev.append(f"{first}: {n} = {adds} added + {outs} taken off")
+    elif n > adds + outs:
+        ev.append(f"{first}: {n} vs {adds} + {outs} rows read (not judged: rows may be unread)")
+    else:
+        bad.append(f"{first}: {n} changes but {adds} added + {outs} taken off on the page")
+    V.check('o3-tile-words', (not bad) if (bad or n == adds + outs) else None, '; '.join(bad + ev)[:400])
+
+
 def option3_checks():
     """Planner look round 2 (option 3, 28 Nov 2026) on Teton Live, read only (writes are blocked): the re-plan card, week
     tiles, the day card (bars, driving, change chips, Tell T | Use T's plan), the Accept bar, the merged timeline with
@@ -3140,7 +3202,12 @@ def option3_checks():
     V.check('o3-chance-numbers', any(re.match(r'^\d+%$', t.strip()) for t in seen) and seen_has(seen, 'CHANCE'), 'a chance number on a stop card')
     wk = [t for t in seen if "Not in T's week" in t or 'Left out for bigger shots' in t or 'Needs the rental gear' in t]
     V.check('o3-week-audit-line', True if wk else None, (wk[0][:120] if wk else 'no place missing from T\'s week'))
-    V.check('o3-tile-words', not any(re.search(r', (\d+) changes', c['label']) and int(re.search(r', (\d+) changes', c['label']).group(1)) > 9 for c in tiles), ' ; '.join(c['label'][-28:] for c in tiles[:6]))
+    # Tile words (round 11): "N changes" counts the stops T's plan puts in or takes off the day (a stop only shifted in
+    # time is not counted since 28 Nov, when Sat read "12 changes"). The old check failed any count over 9, but Thu 3 Dec
+    # in run 12 really had 10 (T adds 4, takes 6 of your stops off). Now: the open day's tile number must equal its rows
+    # "..., new in T's plan" + "..., not in T's plan" (read to the end of the page), and no tile says "N changes" when
+    # N is 0. A day with fewer rows read than the count (page not read to the end) is not judged.
+    o3_tile_words(tiles)
     V.check('o3-no-old-card', not seen_has(seen, "YOUR DAY VS T'S DAY") and not seen_has(seen, 'T · THIS DAY'), 'the old card is gone')
     V.check('o3-no-object-text', not seen_has(seen, '[object Object]') and not seen_has(seen, 'undefined') and not seen_has(seen, 'NaN'))
     # a change chip says why
@@ -3225,7 +3292,8 @@ def option3_checks():
         V.check('o3-camera-band', any(re.search(r'\d+ cameras? · ', t) for t in seen_s) or not seen_has(seen_s, 'Tap for the full picture'), ' | '.join(t for t in seen_s if 'camera' in t)[:120])
         # Small weather card, always there (Phil, 29 Nov 2026): stars, numbers, updated time; More opens the full card.
         wst = C.capture(1)
-        wx = next((c for c in wst.clickables if c['label'].startswith('Weather') and 'Show more' in c['label']), None)
+        # the label is cut at 90 characters, so a long headline loses its "Show more" (round 11): match the start
+        wx = next((c for c in wst.clickables if re.match(r'^Weather( at [^:]{3,12})?:', c['label']) and 'Show less' not in c['label']), None)
         V.check('o3-wx-card', wx is not None, wx['label'][:120] if wx else 'no small weather card')
         if wx is not None:
             # The star row is gone on trips T plans (walk-through S1, 1 Dec 2026): T's sky words stand in its place.
@@ -4333,9 +4401,15 @@ def pf_stop(s, tag, weather=True):
     if weather:
         for _ in range(4):
             st = C.capture(1)
-            wx = next((c for c in st.clickables if c['label'].startswith('Weather') and 'Show more' in c['label']), None)
+            # Round 11 (run 12): labels are cut at 90 characters, and a long stay's headline ("Weather at 8:00 AM: 32°F, 5 of 6
+            # say peaks hidden at 12:00 PM, your stay's highest chance. Show more") lost its "Show more", so the card was
+            # never tapped (S1 'weather opened: False', S14 'Compare models False'). The card is the clickable whose label
+            # starts "Weather at" / "Weather:"; a label that says "Show less" is already open.
+            wx = next((c for c in st.clickables if re.match(r'^Weather( at [^:]{3,12})?:', c['label'])), None)
             if wx is not None:
-                C.tap(wx['xy']); time.sleep(2); break
+                if 'Show less' not in wx['label']:
+                    C.tap(wx['xy']); time.sleep(2)
+                break
             C.adb('shell', 'input', 'swipe', '540', '1500', '540', '900', '500')
         scroll_top(6)
     s1 = C.capture(1.5)
@@ -5526,7 +5600,18 @@ def pf_menu_planner():
                 C.swipe_up(); oc.append(C.capture(1.2))
                 tour_shot('proof-planner-plans-over', oc[0], run=PROOF_RUN)
                 tx = [t for c in oc for t in c.all_texts]
-                PF['plans_over'] = (over[-1]['label'].split(' | ')[0], tx, oc[0])
+                # the day chips of OTHER days ("Wed 2 Dec, forecast | Wed | 2 Dec | 4/10 | FORECAST") stay on screen above
+                # the over day's plan: run 12 read Wednesday's chip number as the over day's (proof-R3-7). Judge the
+                # numbers on the plan body only: every text minus the texts of the day chips.
+                chip = re.compile(r'^(Mon|Tue|Wed|Thu|Fri|Sat|Sun) \d{1,2} (Nov|Dec|Jan), ')
+                body = list(tx)
+                for c in oc:
+                    for k in c.clickables:
+                        if chip.match(k['label']):
+                            for part in k['label'].split(' | '):
+                                if part in body:
+                                    body.remove(part)
+                PF['plans_over'] = (over[-1]['label'].split(' | ')[0], tx, oc[0], body)
             else:
                 PF['plans_over'] = None
         scroll_top()
@@ -5573,7 +5658,7 @@ def pf_menu_planner():
     # and "Moved here from another day" is never said of a place already on your list that day
     bad7, ev7 = [], []
     if po:
-        nums = [t for t in po[1] if re.search(r'\b\d+/10\b', t)]
+        nums = [t for t in (po[3] if len(po) > 3 else po[1]) if re.search(r'\b\d+/10\b', t)]
         dover = any(t.startswith('Day over') for t in po[1])
         (bad7 if nums else ev7).append(f"over day {po[0]!r}: numbers {nums[:3]}" if nums else f"over day {po[0]!r}: no number, {'Day over' if dover else 'no Day over line'}")
         if not dover:
@@ -5923,7 +6008,8 @@ def pf_stop_pages():
             head = next((t for t in pp['texts'] if re.search(r'say peaks (hidden|out)|' + SPLIT_RE, t) and ' at ' in t), None)
             # the weather headline reads the same stay: its sources' words at the stay's best moment (round 10, R3-11: a
             # moment that is still a long shot is "your stay's highest chance", not "best of your stay")
-            ok_head = head is None or 'best of your stay' in head or "your stay's highest chance" in head
+            # round 11: that moment's line is "Even at 12:00 PM, your stay's best moment: 5 of 6 say peaks hidden"
+            ok_head = head is None or 'best of your stay' in head or "your stay's best moment" in head
             (ev if ok_at and ok_head else bad).append(f"{st['date']} {st['name'][:24]} {st['time_label']} for {st.get('duration_minutes')} min: {at!r}; headline {head!r}")
         pf_check('S9', not bad, '; '.join(bad or ev)[:600], pg['caps'][-1])
         ahead_pages.append(pg)
@@ -6001,7 +6087,7 @@ def pf_stop_pages():
         tx, pct = pg['texts'], pf_tcard_pct(pg['tcard'])
         nm = pg['stop']['name'][:20]
         for t in tx:
-            if ' at ' in t and 'best of your stay' not in t and "your stay's highest chance" not in t:
+            if ' at ' in t and 'best of your stay' not in t and "your stay's best moment" not in t and "your stay's highest chance" not in t:
                 wrong = pf_count_bad(t, pct) if re.search(r'say peaks (hidden|out)', t) else None
                 if wrong is not None:
                     (bad if wrong else ev).append(f'{nm} headline {t[:44]!r} / page {pct}%')
@@ -6079,11 +6165,13 @@ def pf_round10_stops():
     bad11, ev11 = [], []
     for st, tx, caps in pages:
         for t in tx:
-            if 'best of your stay' in t and re.search(r'say peaks hidden', t):
-                bad11.append(f"{st['name'][:20]}: {t[:70]!r}")
-            elif "your stay's highest chance" in t or 'best of your stay' in t:
-                ev11.append(f"{st['name'][:20]}: {t[:60]!r}")
-    pf_check('R3-11', not bad11 if (bad11 or ev11) else None, '; '.join(bad11 or ev11)[:600] or 'no long stay read', pf_cap_with(lambda t: 'of your stay' in t or "stay's highest" in t))
+            # round 11 (run 12): "5 of 6 say peaks hidden at 12:00 PM, your stay's highest chance" also read as a
+            # contradiction; a moment that is still a long shot now reads "Even at 12:00 PM, your stay's best moment: ..."
+            if ('best of your stay' in t or "highest chance" in t) and re.search(r'say peaks hidden', t):
+                bad11.append(f"{st['name'][:20]}: {t[:90]!r}")
+            elif "your stay's best moment" in t or 'best of your stay' in t:
+                ev11.append(f"{st['name'][:20]}: {t[:70]!r}")
+    pf_check('R3-11', not bad11 if (bad11 or ev11) else None, '; '.join(bad11 or ev11)[:600] or 'no long stay read', pf_cap_with(lambda t: 'of your stay' in t or "stay's best moment" in t or "stay's highest" in t))
     # ---- R3-12: today's tile of a visit that is over
     bad12, ev12 = [], []
     tday = srv['today']
