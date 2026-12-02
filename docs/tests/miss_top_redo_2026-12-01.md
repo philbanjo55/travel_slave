@@ -13,3 +13,14 @@ Open-list item 6 (tracker `teton-miss-top-redo`; Phil, 1 Dec ~7 PM ET: "Yes star
 - **The retry was a good shot in 44 of 50** (the other 5 retries met grey weather: truth 0.06-0.49).
 - The one week with no retry: 2025-12-21, Jenny Lake missed on Tue (night 2). Wed (clear) went to Blacktail / Teton Point / Cunningham / Shane, Thu to Emily's Pond + the Moulton barns (GOD, protected on its last day), Fri was the ski-return day; so the missed Jenny Lake lost its last ski days to a GOD place and a C outing.
 - Cost against the same weeks without a miss (`bench_ladder('pw1_plain','miss_good1')`): GOD -0.66, S -0.57, A -0.48 good shots a week, all-GOD weeks -22: mostly the missed shot itself, plus what the retry pushed out (224 of 392 nights differ). Not a planner score: the miss is forced.
+
+## missed_first (Phil, 1 Dec ~9 PM ET: "Go.") — tested, does not help
+
+Lab run config `missed_first` (+ `missed_min` 0.3; branch `claude/missed-s-first` 3b65535, lab deployed): a visited-and-missed GOD / S place of 90+ min gets a fair day ahead of lower-tier outings (outing-day search + Monte Carlo filter); off = identical (60,000 random cases in `tools/missed_first/outing_search_test.ts`).
+
+Why Jenny Lake lost in week 2025-12-21 (helper's read): (1) the outing-day search never gave it a day (a lower outing earlier in the list always found room, so the tier leave-out cost never applied); (2) the Monte Carlo ladder chose Emily's Pond + the Moulton barns, by GOD-first (the barns, GOD, never visited, can't share a day with Jenny Lake); (3) the next morning's camera re-plan dropped the barns for roadside places and kept Emily's Pond.
+
+56 winter weeks each, 0 rule breaks:
+- With the planted miss (`mfirst_miss` vs `miss_good1`): missed place planned again 49 -> 45 of 50 weeks, good shot on the retry 44 -> 40; GOD -0.13 +/- 0.05 a week, all-GOD weeks 18 -> 13, A +0.21. The 5 weeks with no retry: Jenny Lake 2025-12-21 (still) and four Moulton barns misses on night 4 that were never planned again.
+- Normal weeks (`mfirst_plain` vs `pw1_plain`): GOD -0.04 +/- 0.03, A +0.07, good shots +0.09, all-GOD weeks 40 -> 38.
+- Verdict: worse on the GOD scoreboard, does not fix the one week. Not for T. Open ideas (not built): the camera / dawn re-plans keep the GOD place a night pick was made for; let the outing search leave out a lower outing that sits earlier in its list.
