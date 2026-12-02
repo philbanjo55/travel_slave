@@ -187,7 +187,7 @@ export function useDayPlanner(tripId: string | null, date: string | null | undef
         const plans = run ? await withTimeout(fetchPlans(run.id)) : [];
         const mine = plans.find(p => p.rank === 0), best = plans.find(p => p.rank === 1);
         // A day planned on typical light has no weather behind it: no sky either.
-        const sky = run && !run.stats?.days?.[0]?.light_only ? await withTimeout(fetchDaySky(tripId, date), 8000).catch(() => null) : null;
+        const sky = run && !run.stats?.days?.[0]?.light_only ? await withTimeout(fetchDaySky(tripId, date, run.created_at), 8000).catch(() => null) : null;
         // The one CHANCE number on every visit (plannerWords oneChance): peaks out, else the day's sky, dark stays low.
         oneChance([mine, best], { sky, place: placesOf(daysRef.current) });
         // Each stop's chance at its own time ("your day", rank 0); T runs from before v51 have

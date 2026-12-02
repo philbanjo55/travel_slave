@@ -31,7 +31,7 @@ export async function fetchTWeek(tripId: string, days: any[]): Promise<TWeek> {
   const out: TDay[] = await Promise.all(runs.map(async run => {
     const date = run.stats?.days?.[0]?.trip_date ?? run.plan_date;
     const ps = plans.filter(p => p.run_id === run.id);
-    const sky = needsSky(ps, run) ? await fetchDaySky(tripId, date).catch(() => null) : null;
+    const sky = needsSky(ps, run) ? await fetchDaySky(tripId, date, run.created_at).catch(() => null) : null;
     oneChance(ps, { sky, place });
     return { date, dayNumber: dayNo.get(date) ?? null, run, mine: ps.find(p => p.rank === 0), best: ps.find(p => p.rank === 1) };
   }));

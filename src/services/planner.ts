@@ -312,8 +312,10 @@ export async function fetchTripSettings(tripId: string): Promise<TripSetting[]> 
 // fine-under-cloud stop come from here, so the words and T's number can never disagree (Phil, 30 Nov 2026: the old
 // one-source weather line said "mainly clear" beside T's 38%).
 export type DaySky = { made: string; of: number; slots: { t: string; out: number; n: number; of: number }[] };
-export async function fetchDaySky(tripId: string, date: string): Promise<DaySky | null> {
-  const { data, error } = await supabase.rpc('t_day_sky', { p_trip: tripId, p_date: date });
+// before (parity Q-09 / Q-10): the shown plan's created_at, so the sky comes from that plan's own live build, weighed
+// as the plan weighed it (the cards' CHANCE and the sky then agree); without it, the day's newest T plan.
+export async function fetchDaySky(tripId: string, date: string, before?: string | null): Promise<DaySky | null> {
+  const { data, error } = await supabase.rpc('t_day_sky', { p_trip: tripId, p_date: date, ...(before ? { p_before: before } : {}) });
   if (error) throw error;
   return (data as DaySky | null) ?? null;
 }

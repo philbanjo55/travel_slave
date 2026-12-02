@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native';
 import { format, parseISO } from 'date-fns';
 import { colors, spacing, radius } from '../../theme';
 import {
-  CurveSlot, LIGHT_CHOICES, Light, ShotStatus, StopSettings, StopShot, TIER_CHOICES, clock12, dayChanges, fetchStopCurve,
+  LIGHT_CHOICES, Light, ShotStatus, StopSettings, StopShot, TIER_CHOICES, clock12, dayChanges,
   fetchStopSettings, labelMinutes, markShot, minutesLabel, saveStopSettings, tStaysTo, tzMinutes,
 } from '../../services/planner';
 import { skipWhy } from '../../services/plannerDay';
@@ -12,7 +12,7 @@ import { useTripClock } from '../../services/tripClock';
 import { VERDICT_TEXT, Verdict, isLightOnly, peaksOutIn, verdictOf } from '../../services/plannerWords';
 import { mineLeftOut, mineVisit, movedTo, samePlace } from '../../services/plannerWeek';
 import { bestDayAhead, placeOnDay } from '../../services/bestDay';
-import { TCurve, bestWindow, daylit, useSkyCurves } from '../../services/tCurve';
+import { TCurve, TypicalSlot, bestWindow, daylit, fetchTypicalCurve, useSkyCurves } from '../../services/tCurve';
 import { chanceCmp, judgeStay, numberRepeats, tMoveWhy, takenBy } from '../../services/stopPagePure';
 import { CamNow, camNowText, camerasDisagree } from '../../services/cameraAge';
 import { replanFromNow } from '../../services/replanFromNow';
@@ -55,18 +55,21 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
   // day when that is earlier, so a page for a past visit still shows its day.
   const stripDays = useMemo(() => days.filter((d: any) => d.date && (d.date >= today || d.date === tripDate)), [days, today, tripDate]);
   const stripDates = useMemo(() => stripDays.map((d: any) => d.date as string), [stripDays]);
-  const curves = useSkyCurves(tripId, stripDates, run?.id ?? null);   // read again when T's plan changes
+  // each date's sky from the T plan shown for it (this page's day: the plan on screen; the strip's other days: the week's
+  // plan of that day), so the chart and the cards' CHANCE come from one build, weighed alike (parity Q-09 / Q-10)
+  const beforeOf = (d: string) => (d === tripDate ? run?.created_at : week?.byDate.get(d)?.run?.created_at) ?? null;
+  const curves = useSkyCurves(tripId, stripDates, run?.id ?? null, beforeOf);   // read again when T's plan changes
   const lightOnly = isLightOnly(run);
   const got = tripDate ? curves.get(tripDate) : undefined;
   // a day T planned on typical light has no forecast behind it: no sky, whatever a build may hold
   const curve: TCurve | undefined = lightOnly ? null : got === false ? undefined : got;
-  // Past the forecast: the old light-only curve, drawn dotted (typical light).
-  const [typical, setTypical] = useState<CurveSlot[] | null>(null);
+  // Past the forecast: T's own light-only curve for this stop, drawn dotted (typical light; parity Q-07).
+  const [typical, setTypical] = useState<TypicalSlot[] | null>(null);
   useEffect(() => {
     setTypical(null);
     if (!tripDate || curve !== null) return;
     let alive = true;
-    fetchStopCurve(stopId, tripDate).then(c => { if (alive) setTypical(c.slots); }).catch(() => {});
+    fetchTypicalCurve(stopId, tripDate).then(c => { if (alive) setTypical(c.length ? c : null); }).catch(() => {});
     return () => { alive = false; };
   }, [stopId, tripDate, curve === null]);
   // Phil's mark for this place (shown on a visit that is over); kept in step with the settings below.

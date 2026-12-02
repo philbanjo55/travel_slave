@@ -283,7 +283,7 @@ export function PlanBody({ tripId, run, plans, byDay, initialRank, onRank }: {
     let alive = true;
     const place = placesOf(currentTripData?.days ?? []);
     const one = planDates.length === 1 && !!run && !isLightOnly(run);
-    Promise.all(planDates.map(d => (one ? fetchDaySky(tripId, d).catch(() => null) : Promise.resolve(null)).then(x => [d, x] as const))).then(rs => {
+    Promise.all(planDates.map(d => (one ? fetchDaySky(tripId, d, run!.created_at).catch(() => null) : Promise.resolve(null)).then(x => [d, x] as const))).then(rs => {
       if (!alive) return;
       const m = new Map<string, DaySky | null>(rs);
       for (const d of planDates) oneChance(plans.map(p => ({ visits: p.visits.filter(v => (v.trip_date ?? v.date) === d) })), { sky: m.get(d) ?? null, place });
