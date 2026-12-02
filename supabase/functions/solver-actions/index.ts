@@ -198,7 +198,7 @@ Deno.serve(async (req) => {
           const l = await resolveRoundshot({ url: c0.live_url, time: c0.live_time });
           const c = { ...c0, live_url: l.url, live_time: l.time };
           const { data: f } = await db.from('webcam_frames')
-            .select('id, captured_at, fetched_at, camera_time, storage_path, label, hills_visible, cloud_on_hills, sun_on_land, label_note, label_model, label_error, phil_label, edge_top')
+            .select('id, captured_at, fetched_at, camera_time, source_time, storage_path, label, hills_visible, cloud_on_hills, sun_on_land, label_note, label_model, label_error, phil_label, edge_top')
             .eq('camera_code', c.code).not('storage_path', 'is', null).gt('sun_altitude', 3).eq('stale', false)
             .lte('captured_at', body.at ?? new Date().toISOString())
             .order('captured_at', { ascending: false }).limit(1).maybeSingle();
@@ -209,7 +209,7 @@ Deno.serve(async (req) => {
           }
           // has_clock (round 8, S11 / X6): the camera prints its own clock (the labeller read it into camera_time), so a
           // live still with no time of its own shows it on the picture; the app says so instead of "time unknown".
-          return { camera: c, frame: f ? { ...f, url: signed, taken_at: f.camera_time ?? f.fetched_at ?? f.captured_at, has_clock: f.camera_time != null,
+          return { camera: c, frame: f ? { ...f, url: signed, taken_at: f.camera_time ?? f.source_time ?? f.fetched_at ?? f.captured_at, has_clock: f.camera_time != null,
                                            label_error: f.label_error ? 'not labelled yet' : null } : null };
         }));
         return json({ ok: true, cameras: out });
