@@ -380,7 +380,9 @@ def robot_accept():
         V.check('robot-accept-shown', False, "the card's button could not be tapped"); return
     # the preview line must come, not a spinner for ever. Since 28 Nov 2026 it reads "N moved or added · M new times ·
     # K set aside" (it was "N stops change"; run 1 of 1 Dec 2026 waited for the old words).
-    PREV = r'(\d+) moved or added|(\d+) stops change'
+    # Round 13 (N5-3): the line leads with Accept's own total, "14 stops change: 4 moved or added · 4 new times · 6 only
+    # reordered or new drive time" (it said "4 moved or added · 4 new times" before an Accept that changed 14).
+    PREV = r'^(\d+) stops? change\b|(\d+) moved or added'
     s = None
     for _ in range(15):
         s = C.capture(2)
@@ -394,7 +396,7 @@ def robot_accept():
     n_pre = None
     if line:
         m = re.search(PREV, line)
-        n_pre = int(m.group(1) or m.group(2)) + sum(int(x) for x in re.findall(r'(\d+) new times?\b', line))
+        n_pre = int(m.group(1)) if m.group(1) else int(m.group(2)) + sum(int(x) for x in re.findall(r'(\d+) new times?\b', line))
     # double tap Accept: must apply once
     b = button(s, "Accept T's plan for the rest of the trip")
     if b is None:
@@ -410,6 +412,10 @@ def robot_accept():
         if V.has(a, 'Plan accepted') or V.has(a, 'Not applied'): alert = a; break
     V.check('robot-accept-result', alert is not None and V.has(alert, 'Plan accepted'),
             ' | '.join(alert.all_texts)[:300] if alert else 'no answer in 60 s')
+    # N5-3: the preview's total is what Accept then says it changed (both are the server's stops_changed)
+    said = next((int(m.group(1)) for t in (alert.all_texts if alert else []) for m in [re.search(r'(\d+) stops? changed', t)] if m), None)
+    V.check('robot-accept-count', None if said is None or n_pre is None else said == n_pre,
+            f'preview {line!r}; Accept said {said} stops changed')
     if alert: V.dialog_ok(); time.sleep(2)
     after = {s['id']: (s['day_id'], s['position'], s['time_label']) for s in robot_stops()}
     moved = sum(1 for k, v in after.items() if before.get(k) != v)
@@ -603,6 +609,19 @@ def robot_tell():
         V.check('robot-tell-open', False, 'no Tell T button'); return
     sh = C.capture(2.5)
     V.check('robot-tell-open', V.has(sh, 'Send the note to T') or V.has(sh, 'Send to T'))
+    # Round 13 (R3-8, can't tell on Teton Live: its today was over): on a day in progress the examples name only stops
+    # still ahead or under way ("skip Taggart & Bradley Lakes today" sat on a card whose Taggart 6:30 AM-1:10 PM was over)
+    if date == PREP.get('today'):
+        now = datetime.datetime.now(ZoneInfo('America/Denver')); nm = now.hour * 60 + now.minute
+        day_id = next((d['id'] for d in robot_days() if d['date'] == date), None)
+        def lm(label):
+            m = re.match(r'^~?\s*(\d{1,2}):(\d\d)\s*([AP]M)', (label or '').strip(), re.I)
+            return None if not m else (int(m.group(1)) % 12 + (12 if m.group(3).upper() == 'PM' else 0)) * 60 + int(m.group(2))
+        over = [x['name'] for x in robot_stops() if x.get('day_id') == day_id and lm(x.get('time_label')) is not None
+                and lm(x['time_label']) + (x.get('duration_minutes') or 0) <= nm]
+        ex = ' | '.join(t for t in sh.all_texts if 'skip ' in t or 'nailed ' in t)
+        named = [n for n in over if n.split(' ')[0] in ex and re.split(r'\s+[—–+-]\s+|\s+\+\s+', n)[0][:18] in ex]
+        V.check('robot-tell-R3-8', None if not ex else not named, f'examples {ex[:200]!r}; over today {over[:4]}; named {named}')
     V.tap_text(sh, 'Your note for T'); time.sleep(1)
     # The note names the next day by its weekday: "Tomorrow" typed after midnight (run 1, 1 Dec 2026, 3:30 AM in
     # Jackson) made the note reader ask which day was meant, which is right of it, not an app fault.
@@ -865,6 +884,19 @@ def _robot_walk():
             print('INFO walk-3 day bar after Accept: ' + ' | '.join(t for _, _, t in all_screen(3))[:900], flush=True)
             scroll_top()
         C.screenshot('walk-3-after')
+        if s is not None:
+            # Round 13 (T3 / NEWER-1, can't tell on Teton Live: no day there matched T's plan): on T's plan, the bar gives no
+            # "than your own list" driving difference or "your own list N/10", and a THIS DAY bar has no row T leaves out
+            scr = all_screen(4)
+            txt = [t for _, _, t in scr]
+            own = [t for t in txt if 'than your own list' in t or 'your own list ' in t or 'your order' in t]
+            V.check('walk-3-T3', not own, f"on T's plan; own-list words {own[:3]}")
+            if any(t == 'THIS DAY' for t in txt):
+                out_rows = [t for t in txt if t.endswith(", not in T's plan")]
+                V.check('walk-3-NEWER1', not out_rows, f'THIS DAY with rows T leaves out: {out_rows[:3]}')
+            else:
+                V.check('walk-3-NEWER1', None, 'no THIS DAY bar on the screen read (REST OF TODAY or a day ahead)')
+            scroll_top()
         tiles = [c['label'] for c in C.capture(1).clickables if re.match(r'^Day \d+,', c['label'])]
         changed = [t for t in tiles if re.search(r'\d+ change|new times', t)]
         # 29 Nov 2026: Thursday still read "2 changes" right after Accept. Wait 30 s in case the page had not reloaded,

@@ -235,20 +235,43 @@ def blocked_lines():
 
 
 def open_live():
-    s = V.home()
-    if not V.has(s, 'Training trips') and not V.find_scroll('Training trips'):
-        V.check('btn-training-row', False, 'no Training trips row'); return None
-    if V.has(s, 'Training trips'):
-        V.tap_text(s, 'Training trips')
-    t = C.capture(3)
-    V.show('btn-training', t)
-    if not V.tap_text(t, 'Teton Live'):
-        V.check('btn-live-open', False, 'no Teton Live row'); return None
-    p = C.capture(6)
-    ok = V.has(p, 'Open the Planner') or V.has(p, 'DAY ')
-    V.check('btn-live-open', ok)
-    V.show('btn-live-top', p)
-    return p if ok else None
+    # Round 13 (run 15): after a stop page with the 3D view the app could take longer than V.home() waits to come back to
+    # the trips list (btn-training-row failed, the next call a minute later opened it), and Teton Live's page once took over
+    # 6 s to draw (btn-live-open failed on the first try only). One more try from a fresh app before either is judged; the
+    # failing screen is printed.
+    for attempt in range(2):
+        s = V.home()
+        if not V.has(s, 'Training trips') and not V.find_scroll('Training trips'):
+            if attempt == 0:
+                print('INFO open_live: no Training trips row on ' + ' | '.join(C.capture(0.5).all_texts)[:300] + ': fresh app, once more', flush=True)
+                try:
+                    C.launch()
+                except Exception as e:
+                    print(f'INFO open_live relaunch failed: {e!r}', flush=True)
+                continue
+            V.check('btn-training-row', False, 'no Training trips row: ' + ' | '.join(C.capture(0.5).all_texts)[:200]); return None
+        if V.has(s, 'Training trips'):
+            V.tap_text(s, 'Training trips')
+        t = C.capture(3)
+        V.show('btn-training', t)
+        if not V.tap_text(t, 'Teton Live'):
+            if attempt == 0:
+                print('INFO open_live: no Teton Live row: once more', flush=True); continue
+            V.check('btn-live-open', False, 'no Teton Live row'); return None
+        p = C.capture(6)
+        ok = False
+        for _ in range(4):
+            ok = V.has(p, 'Open the Planner') or V.has(p, 'DAY ') or any(c['label'].startswith('Trip menu') for c in p.clickables)
+            if ok:
+                break
+            p = C.capture(3)
+        if not ok and attempt == 0:
+            print('INFO open_live: Teton Live not drawn in 18 s: ' + ' | '.join(p.all_texts)[:300] + ': once more', flush=True)
+            continue
+        V.check('btn-live-open', ok, '' if ok else ' | '.join(p.all_texts)[:200])
+        V.show('btn-live-top', p)
+        return p if ok else None
+    return None
 
 
 def open_today(live_day=False):
@@ -2406,28 +2429,47 @@ def find_spot_once(final=True):
     V.show('spot-viewer', v)
     cut_off('spot-viewer', v)
     # Each photo of the stop in turn: a photo with no job gets a tap (progress card); then back to the done one.
-    done_photo, progress = False, False
-    for i in range(4):
+    # Round 13 (run 15): a fresh phone remembers no jobs, so every photo's pill reads "Find spot", but most of this stop's
+    # photos already have a finished job on the server (Phil's own searches): a tap on one opens its Your spot result at
+    # once. That IS the finished-job path (spot-done-photo); the progress card needs a photo with no job, so the loop goes
+    # on through the photos (Back from a result) until one shows the card. Only when every photo tried had a finished job is
+    # the progress card not judged.
+    done_photo, progress, results = False, False, 0
+    for i in range(11):
         lab = pill(v) or ''
         print(f'INFO spot photo {i + 1}: pill {lab[:60]!r}', flush=True)
         if lab.startswith('Your spot'):
             done_photo = True
-        if lab.startswith('Find spot: where') and not progress:
+        if lab.startswith('Find spot: where') and progress is False:
             V.tap_text(v, 'Find spot: where was this taken')
             w = C.capture(2.5)
-            if V.has(w, 'Find your spot'):   # the pin sheet comes first (17 Nov 2026)
-                find_spot_sheet(w)
+            if V.has(w, 'Find your spot'):   # the pin sheet comes first (17 Nov 2026); its checks once
+                if not results:
+                    find_spot_sheet(w)
                 w = C.capture(1)
                 V.tap_text(w, 'Skip, search the whole area'); w = C.capture(2.5)
-            progress = V.has(w, 'Finding where you stood') and V.has(w, 'You can leave')
-            V.check('spot-progress', progress, 'Finding where you stood card with its bar')
-            V.show('spot-progress', w)
-            cut_off('spot-progress', w)
-        if done_photo and progress:
+            if V.has(w, 'Your spot result') or V.has(w, 'Find this spot again') or V.has(w, 'WITH YOUR LENSES'):
+                results += 1; done_photo = True
+                print(f'INFO spot photo {i + 1}: a finished job on the server: its result opened at once; back to the photos', flush=True)
+                V.show(f'spot-done-direct-{results}', w)
+                V.back(); time.sleep(2); v = C.capture(1.5)
+                if pill(v) is None:   # not back in the viewer: once more
+                    V.back(); time.sleep(1.5); v = C.capture(1.5)
+                if pill(v) is None:
+                    break
+            else:
+                progress = V.has(w, 'Finding where you stood') and V.has(w, 'You can leave')
+                V.check('spot-progress', progress, 'Finding where you stood card with its bar')
+                V.show('spot-progress', w)
+                cut_off('spot-progress', w)
+                if not progress:
+                    progress = None   # judged (failed): no second card
+        if done_photo and progress is not False:
             break
         C.adb('shell', 'input', 'swipe', '950', '1150', '120', '1150', '250'); v = C.capture(2.5)
-    if not progress:
-        V.check('spot-progress', False, 'no photo without a job to tap')
+    if progress is False:
+        V.check('spot-progress', None if results else False,
+                f'every photo tried ({results}) already has a finished job on the server: no photo without a job' if results else 'no photo without a job to tap')
     for _ in range(4):   # back toward the first photos until the done one shows
         if (pill(v) or '').startswith('Your spot'):
             done_photo = True; break
@@ -4056,7 +4098,9 @@ PROOF_IDS = ('NEW1', 'NEW2', 'NEW3', 'NEW4', 'NEW5', 'NEW6', 'T1', 'T2', 'T3', '
              'R3-1', 'R3-2', 'R3-3', 'R3-4', 'R3-5', 'R3-6', 'R3-7', 'R3-8', 'R3-9', 'R3-10', 'R3-11', 'R3-12', 'T10b', 'T11b',
              'S2b', 'NEW5b', 'NEWER8b',
              # round 12 (fourth review, run 13)
-             'R4-1', 'R4-2', 'R4-3', 'R4-4', 'R4-5', 'R4-6', 'R4-7', 'R3-4b')
+             'R4-1', 'R4-2', 'R4-3', 'R4-4', 'R4-5', 'R4-6', 'R4-7', 'R3-4b',
+             # round 13 (fifth review, run 15)
+             'N5-1', 'N5-2', 'N5-3', 'N5-4', 'N5-6', 'N5-7', 'N5-8', 'R3-4c')
 
 
 def pf_min(label):
@@ -4436,9 +4480,12 @@ def pf_count_bad(t, pct):
     hid = of - n
     if (hid > n and pct >= 40) or (n > hid and pct < 40):
         return True
-    # round 12 (NEW-3: Thu Cunningham "5 of 7 say peaks hidden" beside 39%, 2 of 7 = 29%): a count may sit at most half of
-    # one source's share (+1 point) from the chance, never more than 15 (plannerWords countSlack)
-    return pct < 70 and abs(100 * n / of - pct) > min(15, 100 / (2 * of) + 1)
+    # round 13 (NEW-3 again: Wed Moulton "5 of 7 say peaks hidden" beside 36%, Thu Shane beside 34%: 2 of 7 reads 29%): the
+    # count's share, in whole percents, within 4 points of the chance (plannerWords COUNT_READ); "all N say peaks hidden"
+    # beside a Skip (under 10%) and any count beside a Good bet (70%+) stand
+    if pct >= 70 or (n == 0 and round(pct) < 10):
+        return False
+    return abs(round(100 * n / of) - round(pct)) > 4
 
 
 def pf_stop_of(srv, date, name):
@@ -5036,8 +5083,8 @@ def pf_days():
             if line is None:
                 bad.append(f"{date}: {x['name'][:28]} taken off, no Details line")
                 continue
-            mm = re.search(r'\((\d+)% vs (\d+)% here\)', line)
-            if mm and int(mm.group(1)) < int(mm.group(2)) - 2 and 'lower' not in line:
+            mm = re.search(r'\((\d+)% (?:there )?vs (\d+)% here\)', line)
+            if mm and int(mm.group(1)) < int(mm.group(2)) - 2 and 'lower chance' not in line:
                 bad.append(f"{date}: {line[:90]!r}: a lower chance not said")
             else:
                 ev.append(f"{date}: {line[:70]!r}")
@@ -5057,6 +5104,7 @@ def pf_days():
             ev.append(f"{date}: {bar[:80]!r}")
     pf_check('R4-5', None, "chart ends at sunset: visual (stop-page charts in the proof pictures)")
     pf_check('R3-4b', not bad if (bad or ev) else None, '; '.join(bad or ev)[:600] or "no T row ahead ends after sunset")
+    pf_round13_days(days)
     # ---- T18 the "there" line, nothing under the phone's buttons at the end of the list
     s_end = last['caps'][-1]
     top, nav, w, h = bars(s_end)
@@ -5733,6 +5781,15 @@ def pf_menu_planner():
             if list(s.all_texts) == before:
                 break
         tabs[tab] = caps
+        if tab == 'Overview':
+            # the camera tiles: name, then "0.9 km · <status>" (round 13, N5-4)
+            ot = {}
+            for c in caps:
+                t = c.all_texts
+                for i, x in enumerate(t[:-1]):
+                    if re.match(r'^[\d.]+ km · ', t[i + 1]):
+                        ot[x] = t[i + 1].split(' · ', 1)[1]
+            PF['overview_tiles'] = ot
         if tab == 'Plans':
             # an OVER day's plan: history, no "Use this plan…"
             scroll_top()
@@ -5882,6 +5939,129 @@ def pf_menu_planner_subjects():
 
 
 # ---- live feeds ----------------------------------------------------------------------------------------------------
+WD = {'Mon': 0, 'Tue': 1, 'Wed': 2, 'Thu': 3, 'Fri': 4, 'Sat': 5, 'Sun': 6}
+VERDICT_WORDS = ('Good bet', 'Toss-up', 'Long shot', 'Skip')
+
+
+def pf_wk_min(day, hm):
+    """'Tue', '9:13 PM' -> minutes in the week (Mon 0:00 = 0), for comparing two stamps of the same week."""
+    m = pf_min(hm)
+    return None if m is None or day not in WD else WD[day] * 1440 + m
+
+
+def pf_round13_days(days):
+    """Round 13 (fifth review, run 15) on the day pages read by pf_days: N5-8 / S6 a Details reason never argues against
+    the move (no "waits at", "is free on T's plan", "is driving to"), N5-1 the plan check says when it checked an earlier
+    plan, N5-6 a nailed row T leaves out has no chance word, N5-7 Details' day weather says why the number of sources can
+    differ, R3-4c the Accept bar carries the day bar's "T's plan ends after dark"."""
+    # ---- N5-8
+    bad, ev = [], []
+    for date, r in sorted(days.items()):
+        if r['finished']:
+            continue
+        for t in r['details']:
+            if re.search(r' waits at | is free on T.s plan| is driving to ', t):
+                bad.append(f'{date}: {t[:110]!r}')
+            elif 'lower chance' in t or ' goes to ' in t:
+                ev.append(f'{date}: {t[:80]!r}')
+    pf_check('N5-8', not bad if (bad or ev) else None, '; '.join(bad or ev)[:600] or 'no move reason in Details on the days ahead')
+    # ---- N5-1
+    bad, ev = [], []
+    for date, r in sorted(days.items()):
+        if r['finished']:
+            continue
+        made = next((re.search(r'made (Mon|Tue|Wed|Thu|Fri|Sat|Sun) (\d{1,2}:\d\d\s[AP]M)', t) for t in r['details'] if t.startswith("This day's plan")), None)
+        chk = next((t for t in r['details'] + r['below'] if t.startswith('Plan check · ')), None)
+        if not made or not chk:
+            continue
+        mc = re.match(r'^Plan check · (Mon|Tue|Wed|Thu|Fri|Sat|Sun) (\d{1,2}:\d\d\s[AP]M)', chk)
+        if not mc:
+            continue
+        a, b = pf_wk_min(mc.group(1), mc.group(2)), pf_wk_min(made.group(1), made.group(2))
+        if a is not None and b is not None and a < b and ', of the ' not in chk:
+            bad.append(f'{date}: {chk[:90]!r} under a plan made {made.group(1)} {made.group(2)}')
+        else:
+            ev.append(f'{date}: {chk[:90]!r} (plan made {made.group(1)} {made.group(2)})')
+    pf_check('N5-1', not bad if (bad or ev) else None, '; '.join(bad or ev)[:600] or 'no plan check under a day plan ahead')
+    # ---- N5-6
+    bad, ev = [], []
+    for date, r in sorted(days.items()):
+        if r['finished']:
+            continue
+        for x in r['rows']:
+            nailed = any('T leaves it out: nailed' in t or t == 'Already nailed' or re.match(r'^Nailed (Mon|Tue|Wed|Thu|Fri|Sat|Sun)$', t) for t in x['texts'])
+            if not nailed:
+                continue
+            vw = [t for t in x['texts'] if t in VERDICT_WORDS]
+            (bad if vw else ev).append(f"{date} {x['name'][:24]}: {vw or 'no chance word'}")
+    pf_check('N5-6', not bad if (bad or ev) else None, '; '.join(bad or ev)[:600] or 'no nailed row on the days ahead')
+    # ---- N5-7
+    bad, ev = [], []
+    for date, r in sorted(days.items()):
+        if r['finished'] or not any(t == 'DAY WEATHER' for t in r['details']):
+            continue
+        counted = any(re.search(r'say peaks (hidden|out)', t) for t in r['details'])
+        src = next((t for t in r['details'] if re.match(r'^\d+ weather sources for this day\. The count can change', t)), None)
+        if counted and not src:
+            bad.append(f'{date}: day weather counts sources but does not say why the number can differ')
+        elif src:
+            ev.append(f'{date}: {src[:60]!r}')
+    pf_check('N5-7', not bad if (bad or ev) else None, '; '.join(bad or ev)[:600] or 'no day weather read on the days ahead')
+    # ---- R3-4c
+    pf_accept_dark(days)
+
+
+def pf_accept_dark(days):
+    """R3-4 (round 13): when a day ahead's bar says "T's plan ends after dark", Use T's plan's Accept bar says it too.
+    Reads the bar only (Not now closes it; nothing is accepted)."""
+    dark = [(date, r) for date, r in sorted(days.items()) if not r['finished']
+            and any(t.lstrip('⚠ ').startswith("T's plan ends after dark") for t in r['below'])]
+    # N5-3 needs the Accept bar too: a day ahead with "Use T's plan" when none ends after dark
+    use = dark or [(date, r) for date, r in sorted(days.items()) if not r['finished']
+                   and any(c['label'].startswith("Use T's plan") for cp in r['caps'] for c in cp.clickables)]
+    if not use:
+        pf_check('R3-4c', None, "no day ahead whose bar says T's plan ends after dark")
+        pf_check('N5-3', None, "no day ahead with Use T's plan"); return
+    date, r = use[0]
+    if not pf_to_day(r['n']):
+        pf_check('R3-4c', False, f'day {r["n"]} did not open'); return
+    s = None
+    for _ in range(6):
+        s = C.capture(1)
+        b = next((c for c in s.clickables if c['label'].startswith("Use T's plan")), None)
+        if b:
+            C.tap(b['xy']); break
+        C.adb('shell', 'input', 'swipe', '540', '1500', '540', '1000', '400')
+    else:
+        pf_check('R3-4c', None, f"{date}: no Use T's plan button found"); return
+    bar = None
+    for _ in range(12):
+        s = C.capture(2)
+        if any(re.match(r'^\d+ stops? change', t) or t.startswith('Could not load what changes') for t in s.all_texts):
+            bar = s; break
+    tx = s.all_texts if s else []
+    says = next((t for t in tx if t.lstrip('⚠ ').startswith("T's plan ends after dark")), None)
+    line = next((t for t in tx if re.match(r'^\d+ stops? change', t)), None)
+    PF['accept_line'] = line
+    if dark:
+        pf_check('R3-4c', says is not None, f"{date}: Accept bar {says!r}; its line {line!r}", s)
+    else:
+        pf_check('R3-4c', None if says is None else False, f"no day ahead ends after dark; Accept bar {says!r}", s)
+    # N5-3: the line leads with Accept's own total and its parts add up to it ("14 stops change: 4 moved or added · 4 new
+    # times · 6 only reordered or new drive time"); the robot run checks the total against the server
+    if line:
+        m = re.match(r'^(\d+) stops? change: (.*)$', line)
+        parts = sum(int(x) for x in re.findall(r'(\d+) (?:moved or added|new times?|set aside|only reordered)', m.group(2))) if m else -1
+        pf_check('N5-3', bool(m) and parts == int(m.group(1)), f'{line!r} (parts {parts})', s)
+    else:
+        pf_check('N5-3', False, f"no Accept line in the bar: {' | '.join(tx)[-300:]!r}", s)
+    nn = next((c for c in (s.clickables if s else []) if c['label'].split(' | ')[0] == 'Not now'), None)
+    if nn:
+        C.tap(nn['xy']); time.sleep(1.5)
+    else:
+        V.back(); time.sleep(1.5)
+
+
 def pf_feeds():
     if not pf_on_trip():
         pf_check('X6', False, 'trip page not open'); return
@@ -5922,6 +6102,41 @@ def pf_feeds():
     if teton and (teton['km'] == 2.5 or teton['km'] < 10):
         bad.append(f"TetonCam {teton['km']} km from a stop")
     PF['feed_cards'] = cards
+    # round 13 (N5-2: Rendezvous "Camera stopped at 3:30 PM" at 10:00 PM, "Night there: last daylight picture" at 10:17 PM;
+    # its 3:30 PM picture was its last with the sun over 3 deg, saved hourly): "stopped at" only for a picture more than an
+    # hourly save before the sun went under 3 deg (about 25 min before sunset in December)
+    bad2, ev2 = [], []
+    today = datetime.datetime.now(ZoneInfo('America/Denver')).strftime('%Y-%m-%d')
+    ss = pf_sunset_min(43.6, -110.75, today)
+    for t in tx:
+        m = re.search(r'[Ss]topped at (\d{1,2}:\d\d\s[AP]M)', t)
+        if not m or ss is None:
+            continue
+        st_ = pf_min(m.group(1))
+        (bad2 if st_ is not None and st_ > ss - 25 - 65 + 5 else ev2).append(f'{t[:60]!r} (sunset {ss // 60}:{ss % 60:02d})')
+    for t in tx:
+        if re.match(r'^Night there: last daylight picture', t):
+            ev2.append(t[:50])
+    pf_check('N5-2', not bad2 if (bad2 or ev2) else None, '; '.join(bad2 or ev2)[:600] or 'no stopped or night camera on Feeds', caps[0])
+    # round 13 (N5-4): the Planner overview's camera tiles say what Feeds says (live when Feeds has a live picture)
+    lines = {}
+    for c in caps:
+        t = c.all_texts
+        for i, x in enumerate(t):
+            if x in cards:
+                ln = next((y for y in t[i + 1:i + 6] if re.match(r'^(Live|Night there|Picture|Camera|Saved|Loading|Paused)', y)), None)
+                if ln:
+                    lines[x] = ln
+    ov = PF.get('overview_tiles') or {}
+    bad4, ev4 = [], []
+    for name, meta in ov.items():
+        fl = lines.get(name)
+        if not fl:
+            continue
+        live_f = 'live picture' in fl or fl.startswith('Live')
+        live_o = re.search(r'\blive\b', meta) is not None
+        (bad4 if live_f != live_o else ev4).append(f'{name[:26]}: overview {meta!r} / Feeds {fl!r}')
+    pf_check('N5-4', not bad4 if (bad4 or ev4) else None, '; '.join(bad4 or ev4)[:600] or 'no camera read on both the overview and Feeds')
     PF['X6'] = (not bad and bool(cards), f"{'; '.join(bad)} " + f"cards {[(k[:28], v['km'], v['badge']) for k, v in list(cards.items())[:8]]}; sun at Moran {alt:.0f}°")
     pf_check('X6', PF['X6'][0], PF['X6'][1], caps[0])
     V.back(); time.sleep(2)
@@ -6303,7 +6518,9 @@ def pf_round10_stops():
                 # time since sunset is a camera that stopped in daylight ("stopped at ..."), not night
                 ag = re.search(r'night there · (\d+) h(?: (\d+) min)?', chip)
                 age = int(ag.group(1)) * 60 + int(ag.group(2) or 0)
-                if age > pf_dark_min() + 75:
+                # round 13 (N5-2): the app's rule is the end of daylight pictures (sun under 3 deg, ~23 min before sunset in
+                # December) plus one hourly save (65 min): a little slack either side of it
+                if age > pf_dark_min() + 23 + 65 + 8:
                     bad6.append(f"{st['name'][:18]}: {mm.group(1)[:30]} chip {chip!r}: dark only {pf_dark_min()} min, should say when it stopped")
                 else:
                     ev6.append(f"{st['name'][:14]}: {mm.group(1)[:24]} {chip!r} / dark {pf_dark_min()} min")
