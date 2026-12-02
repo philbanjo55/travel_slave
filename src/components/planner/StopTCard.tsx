@@ -13,6 +13,7 @@ import { mineVisit, movedTo, samePlace } from '../../services/plannerWeek';
 import { bestDayAhead, placeOnDay } from '../../services/bestDay';
 import { TCurve, bestWindow, daylit, useSkyCurves } from '../../services/tCurve';
 import { judgeStay, tMoveWhy } from '../../services/stopPagePure';
+import { CamNow, camNowText, camerasDisagree } from '../../services/cameraAge';
 import { replanFromNow } from '../../services/replanFromNow';
 import { failReplanNow, useReplanNow } from '../../services/replanNowStore';
 import { useTripStore } from '../../store/tripStore';
@@ -37,9 +38,11 @@ const MARK_TEXT: Record<string, string> = { nailed: 'Nailed it', got: 'Go back f
 const lightWord = (x: string | null | undefined) => (!x ? null : x === 'back' ? 'backlit' : x);
 const shortDay = (d: string) => format(parseISO(d), 'EEE');
 
-export default function StopTCard({ stopId, planner, tripId, tripDate, days, timeLabel, tz: tripTz, name, duration }: {
+export default function StopTCard({ stopId, planner, tripId, tripDate, days, timeLabel, tz: tripTz, name, duration, camNow }: {
   stopId: string; planner: DayPlanner | null; tripId: string | null; tripDate: string | null; days: any[];
   timeLabel: string | null; tz?: string; name?: string | null; duration?: number | null;
+  // what the nearest cameras see now (round 10, R3-2): said under today's number when their majority reads against it
+  camNow?: CamNow | null;
 }) {
   const navigation = useNavigation<any>();
   const tz: string | undefined = planner?.run?.params?.tz ?? tripTz;
@@ -167,6 +170,8 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
               : <Text style={st.q}>No chance for this stop at this time.</Text>}
           </View>
           {youText ? <Text style={st.yours} numberOfLines={2}>{youText}</Text> : null}
+          {!over && tripDate === today && youMin != null && youMin <= clock.min + 60 && p != null && !typicalDay && camerasDisagree(camNow, Math.round(p * 100))
+            ? <Text style={[st.yours, { color: AMBER, fontWeight: '600' }]} accessibilityLabel={camNowText(camNow!)}>{camNowText(camNow!)}</Text> : null}
           {!over && winText && curve ? (
             <Text style={st.yours} numberOfLines={2} accessibilityLabel={`Best time ${winText}`}>
               <Text style={st.yoursB}>{winText}</Text>
