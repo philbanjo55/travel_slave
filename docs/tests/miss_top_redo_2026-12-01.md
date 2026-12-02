@@ -1,0 +1,15 @@
+# Redo of the miss-a-top-stop test (1 Dec 2026)
+
+Open-list item 6 (tracker `teton-miss-top-redo`; Phil, 1 Dec ~7 PM ET: "Yes start it"). The first try (gauntlet `g2`, `miss_one`, 30 Nov) was void: its miss was picked by a hash of the week, fell on hidden days or the last days, and the miss night stored no truth.
+
+## Set-up
+- Lab run config `miss_good` (solver-replay-lab sha 3ab9e439): in each walked week, the FIRST visit T plans to a GOD / S place that the truth says was a good shot (>= 0.6), on a night with 2+ trip days after it, is missed: not shot, not seen, not ticked (Missed it). `stats.miss_good` {name, truth, date, night}; `sets.miss_done` so it happens once a week.
+- Bench `miss_good1`: 56 winter weeks, live config BN (with `protect_long_big`), `split_mc` false, base `pw1_plain` (same config, no miss).
+
+## Result (56 of 56 weeks done, 0 rule breaks, 2 info lines)
+- A miss happened in 50 weeks (the other 6 had no good GOD / S visit with 2+ days left).
+- Missed places: Snake River Overlook 17, Glacier View 13, Cunningham Cabin 9, Moulton barns 4, Teton Point 3, Jenny Lake 2, Shane Cabins 2.
+- **T planned the missed place again in 49 of 50 weeks**: the very next day in 46, 2 / 4 / 5 days later once each.
+- **The retry was a good shot in 44 of 50** (the other 5 retries met grey weather: truth 0.06-0.49).
+- The one week with no retry: 2025-12-21, Jenny Lake missed on Tue (night 2). Wed (clear) went to Blacktail / Teton Point / Cunningham / Shane, Thu to Emily's Pond + the Moulton barns (GOD, protected on its last day), Fri was the ski-return day; so the missed Jenny Lake lost its last ski days to a GOD place and a C outing.
+- Cost against the same weeks without a miss (`bench_ladder('pw1_plain','miss_good1')`): GOD -0.66, S -0.57, A -0.48 good shots a week, all-GOD weeks -22: mostly the missed shot itself, plus what the retry pushed out (224 of 392 nights differ). Not a planner score: the miss is forced.
