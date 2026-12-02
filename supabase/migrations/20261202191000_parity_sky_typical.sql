@@ -40,6 +40,7 @@ as $function$
 declare v_base int; v_plan record; v_kinds text[]; v_week boolean; v_b record; v_stop uuid; r jsonb;
 begin
   select replay_live_lead_base(t.config) into v_base from planner_t_trips t where t.trip_id = p_trip;
+  select null::uuid id, null::text kind, null::timestamptz created_at, null::bigint lead into v_b;   -- assigned, so 'v_b.id is null' works when no plan is found
 
   select x.id, x.created_at, coalesce(x.params ->> 'step', x.stats ->> 'step') step into v_plan
     from solver_runs x
@@ -67,6 +68,14 @@ begin
      where d.trip_id = p_trip and d.replay_date = p_date
        and b.kind in ('forecast', 'morning', 'morningf', 'early', 'earlyf', 'now', 'nowf')
        and (v_base is null or b.lead between v_base and v_base + 9)
+       and exists (select 1 from replay_scores_c c where c.build_id = b.id and c.h is not null)
+     order by b.created_at desc, b.lead, b.id limit 1;
+  end if;
+  if v_b.id is null then   -- nothing at the live lead (e.g. a day planned before the lead changed): the old rule, newest of any lead
+    select b.id, b.kind, b.created_at, b.lead into v_b
+      from replay_builds b join replay_days d on d.id = b.replay_day_id
+     where d.trip_id = p_trip and d.replay_date = p_date
+       and b.kind in ('forecast', 'morning', 'morningf', 'early', 'earlyf', 'now', 'nowf')
        and exists (select 1 from replay_scores_c c where c.build_id = b.id and c.h is not null)
      order by b.created_at desc, b.lead, b.id limit 1;
   end if;
