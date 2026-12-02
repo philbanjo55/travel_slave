@@ -66,9 +66,17 @@ def mid_screen(s, needle):
         pass
     for _ in range(4):
         c = next((c for c in s.clickables if needle.lower() in c['label'].lower()), None)
-        if c is None:
-            return s
-        y = c['xy'][1]
+        if c is not None:
+            y = c['xy'][1]
+        else:
+            # Run 18: the plan-check row's text node held the needle but its clickable label did not, so the row stayed
+            # under the navigation bar and the tap pressed Home. Fall back to any node with the needle.
+            n = next((n for n in (s.root.iter('node') if s.root is not None else [])
+                      if needle.lower() in (n.get('text') or n.get('content-desc') or '').lower()), None)
+            if n is None:
+                return s
+            x1, y1, x2, y2 = C.bounds(n)
+            y = (y1 + y2) // 2
         if 0.35 * h <= y <= 0.70 * h:
             return s
         d = int(y - 0.5 * h)  # > 0: move content up; < 0: move it down
