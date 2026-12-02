@@ -11,6 +11,7 @@ import {
   allFields, fieldLabel, fieldValueText, SourceReading, middleOfModels, rainAmountText, forecastLocalDate,
 } from '../services/weather';
 import { dateAt } from '../services/planner';
+import { cloudHigh } from '../services/stopPagePure';
 import { fmtMinute } from '../utils/sunEngine';
 import { sunTimes } from './StopWeatherCompact';
 
@@ -329,9 +330,10 @@ export default function StopWeatherCard({ stopId, shotType, dayDate, weather, fo
       {/* Detail grid */}
       <View style={styles.grid}>
         {/* The middle of the models for this hour (walk-through S2), each labelled for what it is; the one-model numbers
-            stay in Compare models. */}
+            stay in Compare models. A sky of mostly high cloud says so under the number, as the small card does (round 10,
+            S2: "CLOUD 96%" under "All 6 say peaks out"). */}
         <Metric icon="cloud-outline" label="CLOUD" value={pct(mid?.cloud ?? row.cloud_cover_pct)}
-          sub={mid ? `low cloud ${pct(mid.low)}`
+          sub={mid ? `low cloud ${pct(mid.low)}${cloudHigh(mid.cloud, mid.low, row.cloud_cover_high_pct) ? ' · mostly high cloud' : ''}`
             : `L ${n(row.cloud_cover_low_pct)} · M ${n(row.cloud_cover_mid_pct)} · H ${n(row.cloud_cover_high_pct)}`} />
         <Metric icon="rainy-outline" label="RAIN CHANCE" value={pct(mid?.rainChance ?? row.precip_probability_pct)}
           sub={(mid ? rainAmountText(mid.rainMm, timeLabel) : null) ?? (precipParts.length ? precipParts.join(' · ') : 'none expected')} />
