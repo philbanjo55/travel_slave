@@ -86,9 +86,12 @@ export function overlapsByList(rows: ListRow[], kinds: RowKind[] | null,
   // the shown list: every row that is not faded, at its shown time
   const shown = shownList(rows.length, kinds);
   overlapsOf(shown.map(i => rows[i]), minutesOf).forEach((names, j) => put(shown[j], names));
-  // a faded row against Phil's rows that show his own time (plain and faded rows); only the faded row is marked
-  const mine = rows.map((_, i) => i).filter(i => kindOf(i) === 'same' || kindOf(i) === 'skipped');
-  overlapsOf(mine.map(i => rows[i]), minutesOf).forEach((names, j) => { if (kindOf(mine[j]) === 'skipped') put(mine[j], names); });
+  // a faded row against Phil's own list at his own times: plain and faded rows, and the rows T moved at the time Phil
+  // had them (round 10, R3-9: Wed's own list held Oxbow 7:10-8:25 AM, Moulton 8:00 AM-12:05 PM and Cunningham 8:40-9:20 AM,
+  // and the faded Oxbow / Cunningham said nothing because Moulton showed at T's 8:15 AM); only the faded row is marked
+  const mine = rows.map((_, i) => i).filter(i => kindOf(i) === 'same' || kindOf(i) === 'skipped' || (kindOf(i) === 'moved' && !!kinds[i]?.mineTime));
+  const asMine = (i: number) => (kindOf(i) === 'moved' ? { ...rows[i], time_label: kinds[i]!.mineTime } : rows[i]);
+  overlapsOf(mine.map(asMine), minutesOf).forEach((names, j) => { if (kindOf(mine[j]) === 'skipped') put(mine[j], names); });
   return out;
 }
 
@@ -117,4 +120,35 @@ export function driveWords(min: number, gap: number | null | undefined): { text:
   if (gap == null || min <= gap + 2) return { text: hm(min), late: false };
   if (gap < 0) return { text: `${hm(min)} drive, but the stops overlap by ${hm(-gap)}`, late: true };
   return { text: `${hm(min)} drive, arrives ${hm(min - gap)} late`, late: true };
+}
+
+// Which visit a mark belongs to (round 10, T11: "NAILED ✓" showed on Glacier View's Fri 1:05 PM and Sat 4:45 PM visits
+// alike, and on Blacktail Ponds' Sat and Sun). A mark follows the place to every visit (one shot status per place); the
+// visit that earned it is the latest visit of the place on or before the day Phil marked it (trip time), else the first.
+// Returns stop id -> that visit's date, for every entry of a marked place.
+export function markedVisitDates(marks: { stop_id: string; shot_status?: string | null; shot_at?: string | null }[],
+  days: { date?: string | null; stops?: { id: string; name?: string | null }[] }[], tz?: string | null): Map<string, string> {
+  const out = new Map<string, string>();
+  const nameOf = new Map<string, string>(), datesOf = new Map<string, string[]>(), idsOf = new Map<string, string[]>();
+  for (const d of days ?? []) for (const st of d?.stops ?? []) {
+    const k = String(st.name ?? '').trim().toLowerCase();
+    if (!k || !d.date) continue;
+    nameOf.set(st.id, k);
+    datesOf.set(k, [...(datesOf.get(k) ?? []), d.date]);
+    idsOf.set(k, [...(idsOf.get(k) ?? []), st.id]);
+  }
+  const dateIn = (iso: string) => {
+    try { return new Intl.DateTimeFormat('en-CA', { timeZone: tz || undefined, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(iso)); }
+    catch { return iso.slice(0, 10); }
+  };
+  for (const m of marks ?? []) {
+    if (!m?.shot_status || !m.shot_at) continue;
+    const k = nameOf.get(m.stop_id);
+    if (!k || out.has(m.stop_id)) continue;
+    const on = dateIn(m.shot_at);
+    const ds = [...new Set(datesOf.get(k) ?? [])].sort();
+    const pick = ds.filter(x => x <= on).pop() ?? ds[0];
+    if (pick) for (const id of idsOf.get(k) ?? []) out.set(id, pick);
+  }
+  return out;
 }

@@ -8,7 +8,7 @@ import { tripMs, weatherAt } from '../../src/services/cardWeather';
 import { camNowText, camerasDisagree, camerasNow } from '../../src/services/cameraAge';
 import { stayBestWords, tMoveWhy } from '../../src/services/stopPagePure';
 import { moveWhyPlain } from '../../src/services/oldPlanner';
-import { driveWords } from '../../src/services/dayOrder';
+import { driveWords, markedVisitDates, overlapsByList } from '../../src/services/dayOrder';
 
 let fail = 0;
 const eq = (name: string, got: any, want: any) => { const ok = JSON.stringify(got) === JSON.stringify(want); if (!ok) fail++; console.log(ok ? 'PASS' : 'FAIL', name, JSON.stringify(got), ok ? '' : `want ${JSON.stringify(want)}`); };
@@ -113,6 +113,22 @@ eq("T's Wed 41 min into Sleep 5 min later", driveWords(41, 5).text, '41 min driv
 eq('a drive that fits', driveWords(23, 40).text, '23 min');
 eq('overlap', driveWords(22, -220).text, '22 min drive, but the stops overlap by 3h 40m');
 eq('within 2 min fits', driveWords(12, 10).late, false);
+
+// T11: the visit that earned a mark
+const tripDays = [{ date: '2026-11-27', stops: [{ id: 'gv1', name: 'Glacier View Turnout' }] }, { date: '2026-11-28', stops: [{ id: 'gv2', name: 'Glacier View Turnout' }, { id: 'bp1', name: 'Blacktail Ponds Overlook' }] },
+  { date: '2026-11-29', stops: [{ id: 'bp2', name: 'Blacktail Ponds Overlook' }] }, { date: '2026-12-03', stops: [{ id: 'gv3', name: 'Glacier View Turnout' }] }];
+const mk = markedVisitDates([{ stop_id: 'gv3', shot_status: 'nailed', shot_at: '2026-11-29T02:05:36Z' }, { stop_id: 'bp2', shot_status: 'nailed', shot_at: '2026-11-29T02:05:21Z' }], tripDays, tz);
+eq('Glacier View: marked Sat 7:05 PM -> the Sat visit', [mk.get('gv1'), mk.get('gv2'), mk.get('gv3')], ['2026-11-28', '2026-11-28', '2026-11-28']);
+eq('Blacktail: the Sat visit, not Sun', [mk.get('bp1'), mk.get('bp2')], ['2026-11-28', '2026-11-28']);
+
+// R3-9: a faded row is checked against Phil's own list at his own times, moved rows included
+const wedRows = [{ name: 'Oxbow Bend', time_label: '7:10 AM', duration_minutes: 75 }, { name: 'T.A. Moulton Barn', time_label: '8:15 AM', duration_minutes: 245 },
+  { name: 'Cunningham Cabin', time_label: '8:40 AM', duration_minutes: 40 }];
+const lm = (l?: string | null) => { const m = (l ?? '').match(/^(\d+):(\d+) (AM|PM)$/); return m ? (+m[1] % 12 + (m[3] === 'PM' ? 12 : 0)) * 60 + +m[2] : null; };
+const ov = overlapsByList(wedRows, [{ kind: 'skipped' }, { kind: 'moved', mineTime: '8:00 AM' }, { kind: 'skipped' }], lm);
+eq('faded Oxbow names your Moulton', ov.get(0), ['T.A. Moulton Barn']);
+eq('faded Cunningham names your Moulton', ov.get(2), ['T.A. Moulton Barn']);
+eq("T's Moulton (green) names no faded row", ov.get(1), undefined);
 
 console.log(fail ? `${fail} FAILED` : 'ALL PASS');
 if (fail) process.exit(1);

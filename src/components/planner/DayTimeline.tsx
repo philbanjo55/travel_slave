@@ -15,6 +15,9 @@ import { Pos, tripMs, weatherAt } from '../../services/cardWeather';
 import { CamNow, camNowText, camerasDisagree } from '../../services/cameraAge';
 
 const AMBER = '#e0b34a';
+const markOnText = (mark: 'nailed' | 'got', on: string) => (mark === 'nailed' ? `Nailed ${wdOf(on)}` : `Go back for better (${wdOf(on)})`);
+const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const wdOf = (iso: string) => { const [y, m, d] = iso.split('-').map(Number); return WD[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]; };
 // A stop's name, short: "Shane Cabins + Gros Ventre River" -> "Shane Cabins", "Teton Park Road (Signal Mountain end)" -> "Teton Park Road".
 // (the rule lives in services/dayOrder so pure modules and the hold bubble use the same one)
 export { shortStop };
@@ -241,6 +244,7 @@ function ShootCard3({ item, weather: own, planner, ghost, dayDate, overlap, past
   // sunrise / after sunset says so instead of a verdict.
   const cloudOk = !!planner?.cloudOk?.has(item.id);
   const mark = planner?.nailed?.has(item.id) ? 'nailed' as const : planner?.got?.has(item.id) ? 'got' as const : null;
+  const markOn = mark ? planner?.markedOn?.get(item.id) ?? null : null;
   // A stop that is over (a finished day, or today past its time) is history: what was there and Phil's mark, else
   // "Done"; no chance, no verdict, no advice (App walk-through T7 / T11, 1 Dec 2026).
   const history = !!(past || over || hint?.done) && !fresh && !gone;
@@ -259,7 +263,11 @@ function ShootCard3({ item, weather: own, planner, ghost, dayDate, overlap, past
             <Text style={styles.cardName} numberOfLines={2}>{item.name}</Text>
             {tier ? <Text style={styles.tier3}>{tier}</Text> : null}
           </View>
-          {mark ? <MarkPill status={mark} /> : <Text style={styles.meta3} accessibilityLabel="Done">Done</Text>}
+          {/* a mark follows the place to every visit: the visit that earned it shows the pill, the others say which day did
+              (round 10, T11: NAILED on Glacier View's Fri and Sat alike) */}
+          {mark && markOn && dayDate && markOn !== dayDate
+            ? <Text style={styles.meta3} accessibilityLabel={markOnText(mark, markOn)}>{markOnText(mark, markOn)}</Text>
+            : mark ? <MarkPill status={mark} /> : <Text style={styles.meta3} accessibilityLabel="Done">Done</Text>}
           {/* no overlap line: a stop that is over has nothing to act on (emulator run 7, 1 Dec 2026) */}
         </View>
       </View>
@@ -292,7 +300,7 @@ function ShootCard3({ item, weather: own, planner, ghost, dayDate, overlap, past
         {overlap ? <Text style={[styles.meta3, { color: AMBER }]} numberOfLines={3}>{overlap}</Text> : null}
         {!gone && hint?.chip && mark !== 'nailed' && !past ? <Text style={styles.chip3} numberOfLines={1}>{hint.chip}</Text> : null}
         {/* A place nailed on another visit: one plain word here, the NAILED pill stays on the visit that is over. */}
-        {!gone && mark === 'nailed' ? <Text style={styles.meta3}>Already nailed</Text> : !gone ? <MarkPill status={mark} /> : null}
+        {!gone && mark === 'nailed' ? <Text style={styles.meta3}>{markOn && markOn !== dayDate ? `Nailed ${wdOf(markOn)}` : 'Already nailed'}</Text> : !gone ? <MarkPill status={mark} /> : null}
       </View>
       {!gone && pct != null ? (
         <View style={styles.pct3} accessibilityLabel={`${pct} percent chance`}>

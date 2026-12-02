@@ -365,7 +365,8 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
             const fromD = c.fromDay ? dayOf(c.fromDay) : null;
             // A day that is over is never named (walk-through T6): the stop just reads as added.
             const from = fromD && fromD >= dateAt(tz) ? fromD : null;
-            const label = from && from !== date ? `← ${shortName(c.name)} from ${format(parseISO(from), 'EEE')}` : `+ ${shortName(c.name)}${c.now ? ` ${c.now.replace(/:00 /, ' ').replace(' AM', '').replace(' PM', '')}` : ''}`;
+            const label = from && from !== date ? `← ${shortName(c.name)} from ${format(parseISO(from), 'EEE')}` : `+ ${shortName(c.name)}${c.now ? ` at ${c.now.replace(/:00 /, ' ')}` : ''}`;
+            // the time keeps its AM / PM (round 10, R3-5: "+ Shane Cabins 7" read like a name or a count): "+ Shane Cabins at 7 AM"
             const isAdd = !(from && from !== date);
             return (
               <TouchableOpacity key={c.stop_id} onPress={() => setSel(x => (x === c.stop_id ? null : c.stop_id))} style={[styles.chip, isAdd && styles.chipAdd, sel === c.stop_id && styles.chipOn]}

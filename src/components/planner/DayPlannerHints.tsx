@@ -21,6 +21,7 @@ import { PlanCheckRow } from './PlanCheck';
 import { TellTRow } from './TellT';
 import { covers, useNotes } from '../../services/tNotes';
 import { placements, samePlace } from '../../services/plannerWeekPure';
+import { markedVisitDates } from '../../services/dayOrder';
 import { errText } from '../../utils/errText';
 export { dayScore, moveReasons } from '../../services/plannerDay';
 import { stopHint, StopHint } from '../../services/stopHint';
@@ -41,6 +42,8 @@ export type DayPlanner = {
   nailed?: Set<string>;
   // Marked "go back for better" (shot_status got).
   got?: Set<string>;
+  // The visit (its date) that earned a place's mark (dayOrder markedVisitDates; T11, round 10).
+  markedOn?: Map<string, string>;
   // Stops Phil changed after this plan was made: its chance is from before.
   changed: Set<string>;
   // Shown from the copy saved on the phone because T couldn't be reached (no signal).
@@ -58,7 +61,7 @@ function saveDayPlanner(tripId: string, date: string, d: DayPlanner) {
   const plain = {
     run: d.run, mine: d.mine, best: d.best, byStop: [...d.byStop], betterDay: [...d.betterDay],
     tiers: [...d.tiers], changed: [...d.changed], week: d.week?.days ?? null, nailed: [...(d.nailed ?? [])],
-    sky: d.sky ?? null, cloudOk: [...(d.cloudOk ?? [])],
+    sky: d.sky ?? null, cloudOk: [...(d.cloudOk ?? [])], markedOn: [...(d.markedOn ?? [])],
   };
   AsyncStorage.setItem(DP_KEY(tripId, date), JSON.stringify(plain)).catch(() => {});
 }
@@ -69,7 +72,7 @@ async function loadDayPlanner(tripId: string, date: string): Promise<DayPlanner 
     const j = JSON.parse(v);
     return { run: j.run, mine: j.mine, best: j.best, byStop: new Map(j.byStop), betterDay: new Map(j.betterDay),
       tiers: new Map(j.tiers), changed: new Set(j.changed), offline: true, nailed: new Set(j.nailed ?? []),
-      sky: j.sky ?? null, cloudOk: new Set(j.cloudOk ?? []),
+      sky: j.sky ?? null, cloudOk: new Set(j.cloudOk ?? []), markedOn: new Map(j.markedOn ?? []),
       week: j.week ? { days: j.week as TDay[], byDate: new Map((j.week as TDay[]).map(d => [d.date, d])), at: 0 } : null };
   } catch { return null; }
 }
@@ -117,13 +120,14 @@ export function useTierOf(tripId: string | null | undefined): (stopId: string) =
   return (id: string) => m.get(id) ?? null;
 }
 
-function tierState(rows: TripSetting[], run: PlanRun | null) {
+function tierState(rows: TripSetting[], run: PlanRun | null, days?: any[]) {
   const tiers = new Map(rows.filter(t => t.tier).map(t => [t.stop_id, t.tier as string]));
   const changed = new Set(rows.filter(t => run && t.source === 'phil' && t.updated_at && Date.parse(t.updated_at) > Date.parse(run.created_at)).map(t => t.stop_id));
   const nailed = new Set(rows.filter(t => t.shot_status === 'nailed').map(t => t.stop_id));
   const got = new Set(rows.filter(t => t.shot_status === 'got').map(t => t.stop_id));
   const cloudOk = new Set(rows.filter(t => t.needs_peaks === false).map(t => t.stop_id));
-  return { tiers, changed, nailed, got, cloudOk };
+  const markedOn = markedVisitDates(rows, days ?? [], run?.params?.tz ?? null);
+  return { tiers, changed, nailed, got, cloudOk, markedOn };
 }
 
 export function useDayPlanner(tripId: string | null, date: string | null | undefined, days: any[]): DayPlanner | null {
@@ -173,7 +177,7 @@ export function useDayPlanner(tripId: string | null, date: string | null | undef
         freshWeek.current = false;
         const week = await withTimeout(tripWeek(tripId, daysRef.current, fresh)).catch(() => null);
         const betterDay = betterDays(week, byStop, date, run);
-        const ts = tierState(await tripTiers(tripId), run);
+        const ts = tierState(await tripTiers(tripId), run, daysRef.current);
         const next: DayPlanner = { run, mine, best, byStop, betterDay, week, sky, ...ts };
         saveDayPlanner(tripId, date, next);
         if (alive) setState(next);
@@ -196,7 +200,7 @@ export function useDayPlanner(tripId: string | null, date: string | null | undef
   useEffect(() => {
     if (!tripId || !focused) return;
     let alive = true;
-    tripTiers(tripId).then(rows => { if (alive) setState(s => s && { ...s, ...tierState(rows, s.run) }); });
+    tripTiers(tripId).then(rows => { if (alive) setState(s => s && { ...s, ...tierState(rows, s.run, daysRef.current) }); });
     return () => { alive = false; };
   }, [tripId, focused, saves]);
   return state;
