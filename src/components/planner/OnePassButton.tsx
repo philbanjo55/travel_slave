@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { colors, radius } from '../../theme';
-import { MODE_SUB, OnePassStart, startOnePass, useReplanMode } from '../../services/onePass';
+import { OnePassStart, replanSub, startOnePass, useReplanMode } from '../../services/onePass';
 import { failReplanNow, useReplanNow } from '../../services/replanNowStore';
 import { useTripStore } from '../../store/tripStore';
 import { errText } from '../../utils/errText';
@@ -27,7 +27,8 @@ export function OnePassButton({ tripId, variant, onStarted, onError, disabled }:
   const { currentTripData } = useTripStore();
   const [starting, setStarting] = useState(false);
   const busy = starting || now.phase === 'running';
-  const sub = MODE_SUB[mode ?? 'rest'];
+  // round 14 (N6-4): no guess of "Tomorrow on" while the mode is not known yet
+  const sub = replanSub(mode);
   const go = async () => {
     tapLog('Re-plan tap', { trip: tripId, variant, mode, phase: now.phase, off: busy || !!disabled });
     setStarting(true);
