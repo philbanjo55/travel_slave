@@ -14,8 +14,8 @@ import { getCacheStatus } from '../services/database';
 import DaySummary from '../components/DaySummary';
 import DayWeatherOverview, { SkyCard, TDayWeather } from '../components/DayWeatherOverview';
 import { tripMs } from '../services/cardWeather';
-import { CamNow, camNowText, camerasDisagree, camerasNow } from '../services/cameraAge';
-import { useTripCamerasNow } from '../components/planner/StopCameraHero';
+import { CAM_NOW_MIN, CamNow, camNowText, camerasDisagree, camerasNow, tVoteNow } from '../services/cameraAge';
+import { useTCamerasNow, useTripCamerasNow } from '../components/planner/StopCameraHero';
 import { colors, typography, spacing, radius } from '../theme';
 import { minutesToHoursMin, addMinutesToTimeLabel } from '../utils/helpers';
 import { format, parseISO } from 'date-fns';
@@ -26,7 +26,7 @@ import {
   labelMinutes, clockAt, DayChange, earlierDiff, tStayFor, tStaysTo,
 } from '../services/planner';
 import { DayScoreCard, dayScore, moveReasons, useDayPlanner } from '../components/planner/DayPlannerHints';
-import { VERDICT_TEXT, isLightOnly, shotsText, verdictOf } from '../services/plannerWords';
+import { VERDICT_TEXT, isLightOnly, verdictOf } from '../services/plannerWords';
 import { bestDayAhead } from '../services/bestDay';
 import { acceptLine, mineDarkPlaces, weekDark } from '../services/plannerDay';
 import { briefSeenAt } from '../services/plannerSeen';
@@ -38,7 +38,7 @@ import { acceptedText } from '../components/planner/PlanView';
 import ProgressBar from '../components/ProgressBar';
 import { errText } from '../utils/errText';
 import { DayBar, NowLine, ReplanFromNowBar, TripMenu, WeekStrip, skipWords, weekTiles } from '../components/planner/Option3';
-import { cardsTen, stopHint } from '../services/stopHint';
+import { stopHint } from '../services/stopHint';
 import { clockOrder, dayOver, driveBetween, drivePrev, nowPlace, overlapsByList, useDayDrives, useTripClock } from '../services/tripClock';
 import { auditLines, busyToday, tierWords, useWeekAudit } from '../services/weekAudit';
 import { useTripPlaces } from '../services/stopsPage';
@@ -128,7 +128,8 @@ export default function TripScreen() {
   // day as it stands, and ghost mode (the day in the best plan's order, accept all or not now).
   const shownDay = tripDays[activeDay];
   const shownStops: any[] = shownDay?.stops ?? [];
-  const planTz: string | undefined = planner?.run?.params?.tz ?? currentTripData?.trip?.timezone ?? undefined;
+  // the trip's own zone first (parity Q-17): today's tab, the clock and the plan's times all read one zone
+  const planTz: string | undefined = currentTripData?.trip?.timezone ?? planner?.run?.params?.tz ?? undefined;
   const clock = useTripClock(planTz);   // the time where the trip is
   const shownNow = shownDay?.date && shownDay.date === clock.date ? clock.min : null;   // today: what is over is no change
   const changes = useMemo<DayChange[]>(() => (PLANNER_ON && planner?.best
@@ -309,12 +310,17 @@ export default function TripScreen() {
   }, [tripId]);
   // What the cameras see now, today only (round 10, R3-2): said beside the forecast where their majority reads against it.
   const camToday = OPTION3_UI && !!shownDay?.date && shownDay.date === clock.date && !pastDay;
-  const tripCams = useTripCamerasNow(camToday ? tripId : null);
-  const camNow = camToday ? camerasNow(tripCams, Date.now()) : null;
+  // T's own camera vote (parity Q-11: t_cameras_now = t_truth, cameras + airport); the trip's cameras within 50 km only when
+  // T's vote cannot be read at all, and the line then says so
+  const tVote = useTCamerasNow(camToday ? tripId : null);
+  const tripCams = useTripCamerasNow(camToday && tVote.failed ? tripId : null);
+  const camNow = !camToday ? null : tVote.failed
+    ? camerasNow(tripCams, Date.now(), CAM_NOW_MIN, 'Cameras near the trip now') : tVoteNow(tVote.vote, Date.now());
   const dayDrives = useDayDrives(OPTION3_UI ? tripId : null, shownDay?.date, shownStops.map((x: any) => x.id));
   const { count: placeCount } = useTripPlaces(OPTION3_UI ? tripId : null, currentTripData);
-  const tiles = useMemo(() => weekTiles(planner?.week ?? null, tripDays, id => planner?.tiers.get(id) ?? null, todayDate, planTz, todayOver, clock.min),
-    [planner?.week, planner?.tiers, currentTripData, todayDate, planTz, todayOver, clock.min]);
+  const tiles = useMemo(() => weekTiles(planner?.week ?? null, tripDays, id => planner?.tiers.get(id) ?? null, todayDate, planTz, todayOver, clock.min,
+    { nailed: planner?.nailed ?? null, nowMs: Date.now() }),
+    [planner?.week, planner?.tiers, planner?.nailed, currentTripData, todayDate, planTz, todayOver, clock.min]);
   // Every day from today on already matches T's plan (Phil, 28 Nov 2026: "If I used the latest of Ts plan, don't let me
   // click 'use ts plan' if it's just the same thing again"): no stop in or out, no time moved, on any day ahead.
   // The Re-plan bar's "T planned ..." is T's newest plan of the trip, not the open day's (Phil, 28 Nov 2026: after an
@@ -324,16 +330,11 @@ export default function TripScreen() {
     for (const d of planner?.week?.days ?? []) if (d.run && (!best || d.run.created_at > best.created_at)) best = d.run;
     return best;
   }, [planner?.run, planner?.week]);
-  // The open day's number on a day that IS T's plan ("THIS DAY"): the average of the numbers its cards show (stopHint
-  // cardsTen; emulator run 7, 1 Dec 2026: "6 /10 Toss-up day" over cards of 76%, 76%, 77%). Its week tile says the same.
-  const shownTen = OPTION3_UI && score && changes.length === 0 && shownDay?.date
-    ? cardsTen(shownStops, planner, { nowMin: shownNow, past: pastDay, minutesOf: labelMinutes }) : null;
-  const scoreShown = score && shownTen != null ? { ...score, ten: shownTen } : score;
-  const tilesShown = useMemo(() => {
-    const d = shownDay?.date, t = d ? tiles.get(d) : undefined;
-    if (shownTen == null || !d || !t || t.past || t.light || t.changes || t.moves) return tiles;
-    const m = new Map(tiles); m.set(d, { ...t, t: shownTen }); return m;
-  }, [tiles, shownTen, shownDay?.date]);
+  // The open day's number and its week tile are ONE number (parity Q-03, 2 Dec 2026): plannerWords planTen on T's plan by
+  // the opened day's rules (visits still ahead, each place once, nailed left out, your card's number where T's visit is
+  // your row), in dayScore and weekTiles alike, so a tile never changes when it is tapped.
+  const scoreShown = score;
+  const tilesShown = tiles;
   const weekSame = useMemo(() => {
     const ahead = [...tiles.values()].filter(t => !t.past && t.planned);
     // a place left out whose row is under way counts on the tile but Accept cannot change it (round 15, N7-4)
@@ -562,7 +563,7 @@ export default function TripScreen() {
   // A drive line runs from the row above on the same shown list, never to or from a faded row (round 9, the rule of the
   // overlap marks: dayOrder drivePrev / shownList).
   const prevOf = drivePrev(nowRows.length, rowKinds);
-  const driveOf = (i: number) => prevOf[i] >= 0 ? driveBetween(nowRows[prevOf[i]], nowRows[i], storedPrev.get(nowRows[i]?.id) ?? null, dayDrives, labelMinutes) : null;
+  const driveOf = (i: number) => prevOf[i] >= 0 ? driveBetween(nowRows[prevOf[i]], nowRows[i], storedPrev.get(nowRows[i]?.id) ?? null, dayDrives, labelMinutes, OPTION3_UI) : null;
   // The day's cards as shown (time and the CHANCE each shows): the day weather's Morning / Afternoon words read off them,
   // the same count against the same number (round 10, T10; DayWeatherOverview skyParts).
   const skyCards: SkyCard[] = (!planner?.run || isLightOnly(planner.run) || pastDay) ? [] : nowRows.flatMap((r: any, i: number) => {
@@ -789,8 +790,8 @@ export default function TripScreen() {
               <View style={styles.popover}>
                 <Text style={styles.popText}>
                   {(() => { const c = changes.find(x => x.stop_id === item.id); return c && planner && day?.date ? `${moveReasons([c], planner, day.date)[0]}. ` : ''; })()}
-                  Part of T's plan: {realChanges.length} change{realChanges.length === 1 ? '' : 's'} on this day
-                  {score.mine != null && score.bigOnDay ? ` (good shots ${shotsText(score.mine)} → ${shotsText(score.best)})` : ''}.
+                  {/* no good-shots number here (parity Q-15): the day's one number is the day bar's */}
+                  Part of T's plan: {realChanges.length} change{realChanges.length === 1 ? '' : 's'} on this day.
                 </Text>
                 <View style={styles.popBtns}>
                   <TouchableOpacity style={styles.popGo} onPress={() => { setPop(null); setGhost(true); }} accessibilityRole="button">

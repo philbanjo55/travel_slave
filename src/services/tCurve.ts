@@ -73,19 +73,21 @@ export function bestWindow(slots: TSlot[], ok?: ((iso: string) => boolean) | nul
 // day that had a forecast. The chart now plots the day's sky (RPC t_day_sky): per 15 min the chance the peaks are out
 // and how many of T's sources say so. It is the same number the cards show (plannerWords oneChance) and the same for
 // every stop of the trip that day (one forecast cell). null = no forecast build that day.
-export async function fetchSkyCurve(tripId: string, date: string): Promise<TCurve> {
-  const k = `tsky:${tripId}:${date}`;
-  const hit = mem.get(k);
+// before (parity Q-09 / Q-10): the created_at of the T plan the page shows for that date, so the chart is drawn from the
+// same build, weighed the same way, as the CHANCE on the cards. The saved copy stays one per trip and date (offline).
+export async function fetchSkyCurve(tripId: string, date: string, before?: string | null): Promise<TCurve> {
+  const k = `tsky:${tripId}:${date}`, mk = `${k}|${before ?? ''}`;
+  const hit = mem.get(mk);
   if (hit && Date.now() - hit.at < 5 * 60_000) return hit.v;
   try {
-    const { data, error } = await supabase.rpc('t_day_sky', { p_trip: tripId, p_date: date });
+    const { data, error } = await supabase.rpc('t_day_sky', { p_trip: tripId, p_date: date, ...(before ? { p_before: before } : {}) });
     if (error) throw error;
     const d: any = data;
     const v: TCurve = d && Array.isArray(d.slots) && d.slots.length
       ? { kind: 'sky', made: d.made, calibrated: true,
           slots: d.slots.filter((s: any) => typeof s?.out === 'number').map((s: any) => ({ t: s.t, pct: Math.round(s.out), good: s.n ?? 0, of: s.of ?? d.of ?? 0 })) }
       : null;
-    mem.set(k, { at: Date.now(), v });
+    mem.set(mk, { at: Date.now(), v });
     AsyncStorage.setItem(k, JSON.stringify(v)).catch(() => {});
     return v;
   } catch (e) {
@@ -95,19 +97,44 @@ export async function fetchSkyCurve(tripId: string, date: string): Promise<TCurv
   }
 }
 // undefined while loading, null = no forecast that day, false = couldn't be read. rev: read again when T re-plans.
-export function useSkyCurves(tripId: string | null | undefined, dates: string[], rev?: string | null): Map<string, TCurve | false | undefined> {
+export function useSkyCurves(tripId: string | null | undefined, dates: string[], rev?: string | null,
+                             beforeOf?: (date: string) => string | null | undefined): Map<string, TCurve | false | undefined> {
   const [m, setM] = useState<Map<string, TCurve | false | undefined>>(new Map());
-  const key = `${tripId}|${dates.join(',')}`;
+  const key = `${tripId}|${dates.map(d => `${d}@${beforeOf?.(d) ?? ''}`).join(',')}`;
   const lastRev = useRef<string | null | undefined>(rev);
   useEffect(() => {
     if (!tripId || !dates.length) return;
-    if (lastRev.current !== rev) { if (lastRev.current != null) dates.forEach(d => mem.delete(`tsky:${tripId}:${d}`)); lastRev.current = rev; }
+    if (lastRev.current !== rev) {
+      if (lastRev.current != null) for (const k of [...mem.keys()]) if (dates.some(d => k.startsWith(`tsky:${tripId}:${d}|`))) mem.delete(k);
+      lastRev.current = rev;
+    }
     let alive = true;
     dates.forEach(d => {
-      fetchSkyCurve(tripId, d).then(v => { if (alive) setM(prev => new Map(prev).set(d, v)); })
+      fetchSkyCurve(tripId, d, beforeOf?.(d) ?? null).then(v => { if (alive) setM(prev => new Map(prev).set(d, v)); })
         .catch(() => { if (alive) setM(prev => new Map(prev).set(d, false)); });
     });
     return () => { alive = false; };
   }, [key, rev]);
   return m;
+}
+
+// ---- Typical light (parity Q-07, Phil 2 Dec 2026) ----------------------------------------------------------------
+// The dotted line on a day past the forecast. It came from solver_stop_curve, which reads the OLD solver's ECMWF build
+// first (on far days that was the old planner's 15-day forecast, not typical light at all). Now RPC t_stop_typical: T's
+// own light-only score for the stop (the 51 sun scenarios a light-only day is planned on), per 15 minutes the mean and
+// the share of them that make a good shot. Saved on the phone per stop and date, read back with no signal.
+export type TypicalSlot = { slot_at: string; mean: number; p_good: number; source: 'light' };
+export async function fetchTypicalCurve(stopId: string, date: string): Promise<TypicalSlot[]> {
+  const k = `ttyp:${stopId}:${date}`;
+  try {
+    const { data, error } = await supabase.rpc('t_stop_typical', { p_stop: stopId, p_date: date });
+    if (error) throw error;
+    const v: TypicalSlot[] = ((data ?? []) as any[]).map(s => ({ slot_at: s.slot_at, mean: Number(s.mean), p_good: Number(s.p_good), source: 'light' }));
+    AsyncStorage.setItem(k, JSON.stringify(v)).catch(() => {});
+    return v;
+  } catch (e) {
+    const saved = await AsyncStorage.getItem(k).catch(() => null);
+    if (saved != null) return JSON.parse(saved) as TypicalSlot[];
+    throw e;
+  }
 }

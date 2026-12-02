@@ -6,7 +6,7 @@ import {
   WeatherRow, summarizeDay, conditionIcon, conditionsText, shortDate, cToF, kmhToMph,
   verificationStatus, forecastConfidence, lastFetchedISO, updatedAgoText,
 } from '../services/weather';
-import { daylit, gustKmhOf, rainChanceOf } from '../services/stopPagePure';
+import { daylit, gustKmhOf, rainChanceOf, tempCOf } from '../services/stopPagePure';
 import { SkyCard, skyParts } from '../services/daySky';
 import { UNSURE_MEANS, UNSURE_WORDS, sourcesLine } from '../services/plannerWords';
 export type { SkyCard } from '../services/daySky';
@@ -164,12 +164,14 @@ export function TDayWeather({ stops, weather, sky, tz, cards, camLine }: {
   const first = stops.find((st: any) => st?.lat != null && st?.lng != null);
   const parts = skyParts(sky, tz, { cards, lit: first ? daylit(first.lat, first.lng) : null });
   if (!rows.length && !parts.length && !camLine) return null;
-  const f = rows.map(r => cToF(r.temperature_c as number));
+  // the same temperature as each stop's card: the middle of T's own sources (parity Q-01)
+  const tc = rows.map(r => tempCOf(r) as number);
+  const f = tc.map(c => cToF(c));
   const lo = f.length ? Math.round(Math.min(...f)) : null, hi = f.length ? Math.round(Math.max(...f)) : null;
   // the same rain chance and gust as each stop's card (round 15, N7-2: the middle of the forecast centres, not one model)
   const gust = rows.length ? Math.round(kmhToMph(Math.max(...rows.map(r => gustKmhOf(r) ?? 0)))) : null;
   const wet = rows.length ? Math.max(...rows.map(r => rainChanceOf(r) ?? 0)) : null;
-  const cold = rows.length > 0 && rows.every(r => (r.temperature_c as number) <= 0);
+  const cold = rows.length > 0 && tc.every(c => c <= 0);
   const line = [
     lo != null && hi != null ? (lo === hi ? `${lo}°F` : `${lo}–${hi}°F`) : null,
     gust != null ? `gusts to ${gust} mph` : null,

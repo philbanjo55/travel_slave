@@ -51,7 +51,7 @@ export { clockOrder, overlapsOf, overlapsByList, driveBetween, drivePrev, shownL
 
 // The drive minutes between every two stops of one trip day (RPC t_day_drives, migration 20261201101000), kept on the
 // phone for no signal. key = the day's stop ids, so a moved stop asks again. null until known (or the RPC is not there
-// yet): driveBetween then falls back to the stored leg where it is the row above.
+// yet): the new look then shows no minutes (parity Q-05); the old look falls back to the stored leg where it is the row above.
 const drivesMem = new Map<string, Map<string, number>>();
 export function useDayDrives(tripId: string | null | undefined, date: string | null | undefined, stopIds: string[]): Map<string, number> | null {
   const key = tripId && date ? `${tripId}|${date}|${[...stopIds].sort().join(',')}` : null;

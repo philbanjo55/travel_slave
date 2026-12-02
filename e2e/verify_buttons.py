@@ -5207,7 +5207,34 @@ def pf_days():
         print(f'INFO proof round 10 days: {e!r} ' + traceback.format_exc().replace('\n', ' | ')[-700:], flush=True)
 
 
+# Parity Q-11 (2 Dec 2026): the line names which cameras it counts ("T's cameras + airport now: ...", "Nearest 3 cameras now: ...").
+PF_CAMNOW = re.compile(r"now: peaks (hidden|clear) \((\d+) of (\d+)\)$")
+
+
 def pf_cams_now():
+    """T's camera vote now as the trip page reads it (parity Q-11: RPC t_cameras_now, cameraAge tVoteNow): ('hidden' |
+    'clear', count, of) or None."""
+    try:
+        r = R._req(f'{R.HOST}/rest/v1/rpc/t_cameras_now', {'p_trip': TETON_LIVE})
+    except Exception as e:
+        print(f'INFO proof cameras now: {e!r}', flush=True)
+        return None
+    if not r or r.get('cam_a') is None or int(r.get('cams') or 0) < 2:
+        return None
+    try:
+        hr = datetime.datetime.fromisoformat(str(r['hr']).replace('Z', '+00:00'))
+    except Exception:
+        return None
+    age = (datetime.datetime.now(datetime.timezone.utc) - hr).total_seconds() / 60
+    if age > 37 + 75 or age < -60:
+        return None
+    air = 0 if r.get('airport') is None else 1
+    of = int(r['cams']) + air
+    hid = int(r.get('cams_hidden') or 0) + (1 if r.get('airport') == 1 else 0)
+    return ('hidden', hid, of) if r['cam_a'] == 1 else ('clear', of - hid, of)
+
+
+def pf_cams_now_old():
     """The trip's cameras' majority now, as the app reads it (cameraAge camerasNow): readings of the last 75 min, at least
     two, a tie says nothing. ('hidden' | 'clear', count, of) or None."""
     try:
@@ -5287,15 +5314,15 @@ def pf_round10_days(srv, days, last):
         pf_check('R3-2', None, f'today {today} is over or not read')
     else:
         bad2, ev2 = [], []
-        said = [t for x in r['rows'] for t in x['texts'] if t.startswith('Cameras now: ')] + [t for t in r['details'] if t.startswith('Cameras now: ')]
+        said = [t for x in r['rows'] for t in x['texts'] if PF_CAMNOW.search(t)] + [t for t in r['details'] if PF_CAMNOW.search(t)]
         for x in r['rows']:
             a0, e0 = pf_min(x['time']), pf_row_end(x)
             if x['flag'] == ", not in T's plan" or pf_history(x) or a0 is None or e0 is None or e0 <= srv['nowmin'] or a0 > srv['nowmin'] + 60:
                 continue
             pct = pf_card_pct(x)
-            line = next((t for t in x['texts'] if t.startswith('Cameras now: ')), None)
+            line = next((t for t in x['texts'] if PF_CAMNOW.search(t)), None)
             if line:
-                mm = re.match(r'^Cameras now: peaks (hidden|clear) \((\d+) of (\d+)\)$', line)
+                mm = PF_CAMNOW.search(line)
                 if not mm or pct is None or not ((mm.group(1) == 'hidden' and pct >= 40) or (mm.group(1) == 'clear' and pct < 40)):
                     bad2.append(f"{x['name'][:20]}: {line!r} beside {pct}% (said where it does not read against the chance)")
                 else:
@@ -5829,7 +5856,7 @@ def pf_menu_planner():
                         ot[x] = t[i + 1].split(' · ', 1)[1]
                         # round 14 (N6-7): the line under it, when it is a reading (not the next tile's name)
                         nx = t[i + 2] if i + 2 < len(t) else None
-                        if nx and (nx.startswith('Read on the ') or re.match(r'^(Clear|Hazy|Cloud on the hills|Fog|Too dark|Camera problem|Not labelled yet|Read tonight|No frame yet)\b', nx)):
+                        if nx and (nx.startswith('Read on the ') or re.match(r'^(Peaks (clear|hidden)|Clear|Hazy|Cloud on the hills|Fog|Too dark|Camera problem|Not labelled yet|Read tonight|No frame yet)\b', nx)):
                             rd[x] = nx
             PF['overview_tiles'] = ot
             PF['overview_reads'] = rd
@@ -7205,11 +7232,11 @@ def pf_round10_stops():
     # ---- R3-2 on the stop page: a "Cameras now" line only where it reads against the page's number
     bad, ev = [], []
     for st, tx, caps in pages:
-        line = next((t for t in tx if t.startswith('Cameras now: ')), None)
+        line = next((t for t in tx if PF_CAMNOW.search(t)), None)
         if not line:
             continue
         pct = next((int(m.group(1)) for t in tx for m in [PF_PCT.match(t.strip())] if m), None)
-        mm = re.match(r'^Cameras now: peaks (hidden|clear) \((\d+) of (\d+)\)$', line)
+        mm = PF_CAMNOW.search(line)
         ok = mm and pct is not None and ((mm.group(1) == 'hidden' and pct >= 40) or (mm.group(1) == 'clear' and pct < 40))
         (ev if ok else bad).append(f"{st['name'][:20]}: {line!r} / {pct}%")
     if bad or ev:

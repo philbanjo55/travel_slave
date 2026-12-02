@@ -37,7 +37,8 @@ export default function MapTab({ tripId, days, date, setDate, goPlans }: {
     try {
       const m = latestByDay(await fetchDayRuns(tripId)).get(cur) ?? {};
       const r = m.forecast ?? m.light ?? null;
-      setRun(r); setPlans(r ? await fetchPlans(r.id) : []); setRank(1);
+      // the one chance on the markers' words (parity Q-02): the day's sky and the stops' positions
+      setRun(r); setPlans(r ? await fetchPlans(r.id, { tripId, run: r, days }) : []); setRank(1);
       setSettings(await fetchTripSettings(tripId));
     } catch (e: any) { setError(String(e?.message ?? e)); }
     setLoading(false);

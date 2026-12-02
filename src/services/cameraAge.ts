@@ -197,9 +197,11 @@ export function tileReading(read: string | null, savedClock: string | null, live
 // frames: the trip's cameras' newest daylight readings (solver-actions frames {trip_id}); only readings of the last
 // CAM_NOW_MIN minutes count, at least two cameras must read, and a tie says nothing.
 export const CAM_NOW_MIN = 75;
-export type CamNow = { peaks: 'hidden' | 'clear'; count: number; of: number };
+// which (parity Q-11, 2 Dec 2026): the line says which cameras it counts ("Nearest 3 cameras now", "T's cameras + airport
+// now"); the trip page and a stop page counted different sets under the same words.
+export type CamNow = { peaks: 'hidden' | 'clear'; count: number; of: number; which?: string };
 export function camerasNow(frames: { frame: { hills_visible: boolean | null; taken_at?: string | null; captured_at?: string | null } | null }[] | null | undefined,
-  now: number, maxMin = CAM_NOW_MIN): CamNow | null {
+  now: number, maxMin = CAM_NOW_MIN, which?: string): CamNow | null {
   let hid = 0, clear = 0;
   for (const c of frames ?? []) {
     const f = c?.frame;
@@ -210,10 +212,26 @@ export function camerasNow(frames: { frame: { hills_visible: boolean | null; tak
   }
   const of = hid + clear;
   if (of < 2 || hid === clear) return null;
-  return hid > clear ? { peaks: 'hidden', count: hid, of } : { peaks: 'clear', count: clear, of };
+  const w = which ? { which } : {};
+  return hid > clear ? { peaks: 'hidden', count: hid, of, ...w } : { peaks: 'clear', count: clear, of, ...w };
 }
-// "Cameras now: peaks hidden (3 of 3)"
-export const camNowText = (c: CamNow) => `Cameras now: peaks ${c.peaks} (${c.count} of ${c.of})`;
+// "Cameras now: peaks hidden (3 of 3)", "Nearest 3 cameras now: peaks hidden (2 of 2)"
+export const camNowText = (c: CamNow) => `${c.which ?? 'Cameras now'}: peaks ${c.peaks} (${c.count} of ${c.of})`;
+
+// T's own camera vote now (RPC t_cameras_now = t_truth for this hour, else the hour before; parity Q-11): every voting
+// camera that read that hour plus the airport, a tie = hidden, the rule T plans and re-plans on. null = fewer than 2
+// cameras read, or the hour read is too old to be "now" (its pictures are taken at :37; CAM_NOW_MIN after that).
+export type TVote = { hr: string; cam_a: number | null; cams: number; cams_hidden: number; airport: number | null };
+export function tVoteNow(r: TVote | null | undefined, now: number): CamNow | null {
+  if (!r || r.cam_a == null || !(Number(r.cams) >= 2)) return null;
+  const hr = Date.parse(r.hr);
+  if (!Number.isFinite(hr) || now - hr > (37 + CAM_NOW_MIN) * 60_000 || hr - now > 60 * 60_000) return null;
+  const air = r.airport == null ? 0 : 1;
+  const of = Number(r.cams) + air;
+  const hid = Number(r.cams_hidden) + (r.airport === 1 ? 1 : 0);
+  const which = air ? "T's cameras + airport now" : "T's cameras now";
+  return r.cam_a === 1 ? { peaks: 'hidden', count: hid, of, which } : { peaks: 'clear', count: of - hid, of, which };
+}
 // The cameras read against a chance (0-100) when they say hidden beside a Toss-up or better, or clear beside a Long shot
 // or Skip (the band edge of the sources' words, plannerWords countDisagrees).
 export const camerasDisagree = (c: CamNow | null | undefined, pct: number | null | undefined) =>

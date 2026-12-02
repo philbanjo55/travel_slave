@@ -7,7 +7,7 @@ import { colors, spacing, radius, typography } from '../../theme';
 import {
   Plan, PlanRun, PlanVisit, applyPreview, fetchDayRuns, fetchMultiRuns, fetchPlans, hhmm, ago, latestByDay,
   planDay, planDays, planTitle, runTripDates, LIGHT_WORDS, usesT, latestT, waitForT, fetchTDays,
-  canApply, applyPlan, clock12, dateAt, joinRepeats, fetchDaySky, DaySky,
+  canApply, applyPlan, clock12, dateAt, joinRepeats, daySky, knownDaySky, runHasSky, DaySky,
 } from '../../services/planner';
 import { daylit, stayBestAt } from '../../services/stopPagePure';
 import { onPlanLanded, startReplanNow, failReplanNow, useReplanNow } from '../../services/replanNowStore';
@@ -50,6 +50,12 @@ function useTripTodayRef() {
   return r;
 }
 
+// The trip's days as the app holds them (stop positions for the one chance's dark rule, parity Q-02).
+const heldDays = (tripId: string): any[] => {
+  const d = useTripStore.getState().currentTripData;
+  return d?.trip?.id === tripId ? d.days ?? [] : [];
+};
+
 // One trip day: Light only / This day, or this week's weather as that day.
 export function DayPlanView({ tripId, tripDate }: { tripId: string; tripDate: string }) {
   const [preview, setPreview] = useState(false);
@@ -75,7 +81,7 @@ export function DayPlanView({ tripId, tripDate }: { tripId: string; tripDate: st
         if (!r) throw new Error("T is still planning, or doesn't re-plan this day. Check back in a few minutes.");
       } else r = await latestT(tripId, tripDate);
       if (replan) ack(tripId);
-      setRun(r); setPlans(r ? await fetchPlans(r.id) : []);
+      setRun(r); setPlans(r ? await fetchPlans(r.id, { tripId, run: r, days: heldDays(tripId) }) : []);
       if (!r) setError("T hasn't planned this day yet. Tap Plan again.");
     } catch (e: any) { setError(errText(e)); }
     setBusy(null);
@@ -88,7 +94,7 @@ export function DayPlanView({ tripId, tripDate }: { tripId: string; tripDate: st
       const r = await waitOnePass(tripId, tripDate, clockRef.current, s, () => mounted.current);
       if (!mounted.current) return;
       ack(tripId);
-      if (r) { setRun(r); setPlans(await fetchPlans(r.id)); }
+      if (r) { setRun(r); setPlans(await fetchPlans(r.id, { tripId, run: r, days: heldDays(tripId) })); }
       else setError("T is still planning, or doesn't re-plan this day. Check back in a few minutes.");
     } catch (e: any) { setError(errText(e)); }
     setBusy(null);
@@ -108,7 +114,7 @@ export function DayPlanView({ tripId, tripDate }: { tripId: string; tripDate: st
         runId = await planDay(tripId, tripDate, pv, replan);
       }
       const r = (await fetchDayRuns(tripId, 40)).find(x => x.id === runId) ?? null;
-      setRun(r); setPlans(await fetchPlans(runId));
+      setRun(r); setPlans(await fetchPlans(runId, { tripId, run: r, days: heldDays(tripId) }));
     } catch (e: any) { setError(errText(e)); }
     setBusy(null);
   }, [tripId, tripDate, t, loadT]);
@@ -198,7 +204,7 @@ export function MultiPlanView({ tripId, tripDates }: { tripId: string; tripDates
         await waitForT(tripId, tripDates[tripDates.length - 1], since, () => mounted.current);
         if (!mounted.current) return;
       }
-      const j = await fetchTDays(tripId, tripDates);
+      const j = await fetchTDays(tripId, tripDates, heldDays(tripId));
       setRun(j.run); setPlans(j.plans);
       if (j.missing.length) setNote(`T has no plan yet for ${j.missing.map(d => dayLabel(d)).join(', ')}.`);
     } catch (e: any) { setError(errText(e)); }
@@ -211,7 +217,7 @@ export function MultiPlanView({ tripId, tripDates }: { tripId: string; tripDates
       await waitOnePass(tripId, tripDates[tripDates.length - 1], clockRef.current, s, () => mounted.current);
       if (!mounted.current) return;
       ack(tripId);
-      const j = await fetchTDays(tripId, tripDates);
+      const j = await fetchTDays(tripId, tripDates, heldDays(tripId));
       setRun(j.run); setPlans(j.plans);
       if (j.missing.length) setNote(`T has no plan yet for ${j.missing.map(d => dayLabel(d)).join(', ')}.`);
     } catch (e: any) { setError(errText(e)); }
@@ -282,8 +288,14 @@ export function PlanBody({ tripId, run, plans, byDay, initialRank, onRank }: {
   useEffect(() => {
     let alive = true;
     const place = placesOf(currentTripData?.days ?? []);
-    const one = planDates.length === 1 && !!run && !isLightOnly(run);
-    Promise.all(planDates.map(d => (one ? fetchDaySky(tripId, d).catch(() => null) : Promise.resolve(null)).then(x => [d, x] as const))).then(rs => {
+    // each day's own sky, the one its loader used (planner chanceFor, parity Q-02); a day no loader read yet: a single
+    // forecast day reads its sky, a multi-day plan of the old planner has none
+    const one = planDates.length === 1 && runHasSky(run);
+    const skyOf = (d: string): Promise<DaySky | null> => {
+      const k = knownDaySky(tripId, d);
+      return k !== undefined ? Promise.resolve(k) : one ? daySky(tripId, d, run!.created_at).catch(() => null) : Promise.resolve(null);
+    };
+    Promise.all(planDates.map(d => skyOf(d).then(x => [d, x] as const))).then(rs => {
       if (!alive) return;
       const m = new Map<string, DaySky | null>(rs);
       for (const d of planDates) oneChance(plans.map(p => ({ visits: p.visits.filter(v => (v.trip_date ?? v.date) === d) })), { sky: m.get(d) ?? null, place });

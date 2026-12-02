@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useIsFocused } from '@react-navigation/native';
-import { fetchTripSettings, ShotStatus, TripSetting } from './planner';
+import { ShotStatus, TripSetting } from './planner';
+import { onTripSettingsChange, savedTripSettings, tripSettingsRows } from './tripSettings';
 import { useSunPlan } from './sunPlan';
 import { framingOf, framingsOf, useShotSaves } from './shotSaves';
 import { stopPagePhotos } from '../utils/photoGroups';
@@ -37,7 +37,8 @@ export type Place = {
 };
 export type RankGroup = { tier: string; places: Place[]; todo: number; redo: number; nailed: number };
 
-// Same place = linked repeat visits (photo_group) or the same name.
+// Same place = the same name (parity Q-18, 2 Dec 2026): the server mirrors tiers and marks between visits by name only
+// (stop_place_key), so the Stops page joins visits the same way; a photo group shares photos, not marks.
 const nameKey = (n: any) => String(n ?? '').trim().toLowerCase();
 
 export function tripPlaces(tripData: any, settings: Map<string, TripSetting>, pairsOf: (stopId: string) => Pair[] | null,
@@ -51,19 +52,9 @@ export function tripPlaces(tripData: any, settings: Map<string, TripSetting>, pa
       visits.push({ s, dayId: d.id, date: d.date ?? null, tier: set.tier, status: set.shot_status ?? null });
     }
   }
-  // Join visits that share a photo group or a name (union-find over the two keys).
-  const parent = visits.map((_, i) => i);
-  const find = (i: number): number => (parent[i] === i ? i : (parent[i] = find(parent[i])));
-  const firstBy = new Map<string, number>();
-  visits.forEach((v, i) => {
-    for (const k of [v.s.photo_group ? `g:${v.s.photo_group}` : null, `n:${nameKey(v.s.name)}`]) {
-      if (!k) continue;
-      const j = firstBy.get(k);
-      if (j == null) firstBy.set(k, i); else parent[find(i)] = find(j);
-    }
-  });
-  const groups = new Map<number, typeof visits>();
-  visits.forEach((v, i) => { const r = find(i); groups.set(r, [...(groups.get(r) ?? []), v]); });
+  // Join visits of the same name (trip order kept).
+  const groups = new Map<string, typeof visits>();
+  for (const v of visits) { const k = nameKey(v.s.name) || v.s.id; groups.set(k, [...(groups.get(k) ?? []), v]); }
 
   const out: Place[] = [];
   for (const g of groups.values()) {
@@ -112,54 +103,24 @@ export function tallyText(g: RankGroup): string {
     .filter(Boolean).join(' · ');
 }
 
-// The trip's stop settings (tier, shot status): the copy saved on the phone at once, then the server's when it answers.
-const KEY = (tripId: string) => `stopsPage:settings:${tripId}`;
+// The trip's stop settings (tier, shot status): the trip's ONE settings store (services/tripSettings, parity Q-06), the
+// same copy the trip page reads: the copy saved on the phone at once, then the server's (asked on focus when the store's
+// copy is 20 s old or more), and again whenever any screen writes a setting or a mark.
 const memory: Record<string, TripSetting[]> = {};
-const asked: Record<string, number> = {};
-const listeners = new Set<(tripId: string) => void>();
-
-// One server read per trip at a time (the tab and the view both ask), at most every 20 s.
-async function askServer(tripId: string): Promise<void> {
-  if (Date.now() - (asked[tripId] ?? 0) < 20_000) return;
-  asked[tripId] = Date.now();
-  try {
-    const fresh = await Promise.race([
-      fetchTripSettings(tripId),
-      new Promise<never>((_, rej) => setTimeout(() => rej(new Error('timeout')), 15000)),
-    ]);
-    const slim = fresh.map(r => ({ stop_id: r.stop_id, tier: r.tier, shot_status: r.shot_status } as TripSetting));
-    memory[tripId] = slim;
-    AsyncStorage.setItem(KEY(tripId), JSON.stringify(slim)).catch(() => {});
-    listeners.forEach(fn => fn(tripId));
-  } catch { asked[tripId] = 0; /* no signal: keep the saved copy, ask again next time */ }
-}
 
 export function useTripSettings(tripId: string | null | undefined): { settings: Map<string, TripSetting>; ready: boolean } {
   const [rows, setRows] = useState<TripSetting[] | null>(tripId ? memory[tripId] ?? null : null);
   const focused = useIsFocused();
-  useEffect(() => {
-    if (!tripId) return;
-    let alive = true;
-    const fn = (id: string) => { if (alive && id === tripId) setRows(memory[id]); };
-    listeners.add(fn);
-    return () => { alive = false; listeners.delete(fn); };
-  }, [tripId]);
+  const [changes, setChanges] = useState(0);
+  useEffect(() => onTripSettingsChange(() => setChanges(n => n + 1)), []);
   useEffect(() => {
     if (!tripId || !focused) return;
     let alive = true;
-    (async () => {
-      if (!memory[tripId]) {
-        try {
-          const v = await AsyncStorage.getItem(KEY(tripId));
-          const j = v ? JSON.parse(v) : null;
-          if (Array.isArray(j) && !memory[tripId]) memory[tripId] = j;
-        } catch { /* nothing saved */ }
-        if (alive && memory[tripId]) setRows(memory[tripId]);
-      }
-      askServer(tripId);
-    })();
+    const put = (r: TripSetting[] | null) => { if (r && alive) { memory[tripId] = r; setRows(r); } };
+    if (!memory[tripId]) savedTripSettings(tripId).then(r => { if (!memory[tripId]) put(r); }).catch(() => {});
+    tripSettingsRows(tripId, 20_000).then(put).catch(() => {});
     return () => { alive = false; };
-  }, [tripId, focused]);
+  }, [tripId, focused, changes]);
   return { settings: new Map((rows ?? []).map(r => [r.stop_id, r])), ready: rows != null };
 }
 

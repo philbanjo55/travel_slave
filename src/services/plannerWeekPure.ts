@@ -1,9 +1,10 @@
 // The pure half of plannerWeek (no network, no React): where T puts a stop across the trip,
 // T's chance at Phil's own time, and the week's totals.
-import type { Plan, PlanRun, PlanVisit } from './planner';
+import type { DaySky, Plan, PlanRun, PlanVisit } from './planner';
 import { expShots, isBig } from './plannerWords';
 
-export type TDay = { date: string; dayNumber: number | null; run: PlanRun; mine?: Plan; best?: Plan };
+// sky: the day sky its chance was read with (null = none: typical light); undefined in copies saved by older apps.
+export type TDay = { date: string; dayNumber: number | null; run: PlanRun; mine?: Plan; best?: Plan; sky?: DaySky | null };
 export type TWeek = { days: TDay[]; byDate: Map<string, TDay>; at: number };
 
 // Phil keeps one stop row per day for the same place (Snake River Overlook is three rows), and T

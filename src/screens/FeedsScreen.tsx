@@ -30,7 +30,9 @@ type FeedStation = {
 type Feeds = {
   now: string; cameras: FeedCamera[]; stations: FeedStation[];
   // ensemble_run is one time per weather model ({ gfs025: iso, ecmwf_ifs025: iso, ... }).
-  updated: { forecast: string | null; ensemble: string | null; ensemble_run: string | Record<string, string> | null; planner_scores: string | null; plan: string | null };
+  updated: { forecast: string | null; ensemble: string | null; ensemble_run: string | Record<string, string> | null; planner_scores: string | null; plan: string | null;
+             // T's own times (parity Q-04; absent from an older server)
+             t_forecast?: string | null; t_pulling?: boolean | null; cameras_read?: string | null };
 };
 
 const REFRESH_MS = 60_000;
@@ -68,13 +70,6 @@ function tzName(tz: string | null | undefined): string | null {
     // "GMT+0" says less than the place: "Faroe time".
     return n && !/^(GMT|UTC)/.test(n) ? n : `${tz.split('/').pop()!.replace(/_/g, ' ')} time`;
   } catch { return tz; }
-}
-// The newest of the ensemble's model runs.
-function newestRun(r: Feeds['updated']['ensemble_run']): string | null {
-  if (!r) return null;
-  if (typeof r === 'string') return r;
-  const ts = Object.values(r).map(v => Date.parse(v)).filter(Number.isFinite);
-  return ts.length ? new Date(Math.max(...ts)).toISOString() : null;
 }
 // An airport report older than this is not "the weather now"; one silent a day is not reporting.
 const STATION_OLD_MIN = 180;
@@ -168,7 +163,6 @@ export default function FeedsScreen() {
   // The trip's time: the cameras' zone (all of a trip's cameras share one).
   const tz = data?.cameras.find(c => c.tz)?.tz ?? null;
   const tzLabel = tzName(tz);
-  const run = newestRun(u?.ensemble_run ?? null);
   // Stacked: the name on one line, the time under it, so nothing runs off a phone's edge
   // (3 Nov 2026: the Ensemble row ran past the right margin).
   const row = (label: string, iso: string | null | undefined, note?: string | null) => (
@@ -253,10 +247,12 @@ export default function FeedsScreen() {
         {u ? <Text style={styles.section}>LAST UPDATED</Text> : null}
         {u ? (
           <View style={styles.card}>
-            {row('Weather forecast', u.forecast)}
-            {row('Ensemble (51 versions)', u.ensemble, run ? `Newest model run ${clock(run, tz)}` : null)}
-            {row('Planner scores', u.planner_scores)}
+            {/* T's own times (parity Q-04, Phil 2 Dec 2026): the forecast T plans on, its newest plan, the camera readings
+                it uses; then the stop cards' weather, named as such. The old planner's ensemble and score rows are gone. */}
+            {row("T's forecast", u.t_forecast, u.t_pulling ? 'Getting the newest weather…' : null)}
             {row("T's newest plan", u.plan)}
+            {row('Cameras read', u.cameras_read)}
+            {row('Stop weather (stop cards)', u.forecast)}
           </View>
         ) : null}
         {data ? <Text style={[styles.small, { marginTop: spacing.lg }]}>Checked {clock(data.now, tz)}. Pull down to refresh.</Text> : null}

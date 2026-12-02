@@ -2,8 +2,10 @@
 // straight from Supabase (read-only policies); everything that writes or
 // needs a signed webcam URL goes through the solver-actions edge function.
 import { AppState } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { supabase } from './supabase';
-import { VERDICT_TEXT, countText, expShots, peaksWords, verdictOf, withChance } from './plannerWords';
+import { VERDICT_TEXT, countText, expShots, isLightOnly, oneChance, peaksWords, placesOf, verdictOf, withChance } from './plannerWords';
+import { peaksWords as cameraWords } from './cameraAge';
 
 const ACTIONS_URL = 'https://ohshrzlvvxyovcjmdajc.supabase.co/functions/v1/solver-actions';
 
@@ -88,6 +90,14 @@ export function runMode(run: PlanRun): RunMode {
   return 'forecast';
 }
 
+// The trip's own time zone on a run (parity Q-17, 2 Dec 2026): every screen reads times and today through the run's
+// params.tz, so the loaders put the trip's zone there (trips.timezone), and the run's own zone stands only when the trip
+// has none. The two are the same on every trip today (America/Denver, Atlantic/Faroe); this keeps them one source.
+export function withTripTz<R extends PlanRun | null | undefined>(run: R, tz: string | null | undefined): R {
+  if (!run || !tz || run.params?.tz === tz) return run;
+  return { ...run, params: { ...(run.params ?? {}), tz } } as R;
+}
+
 export function runTripDate(run: PlanRun): string | null {
   const d: RunDay | undefined = run.stats?.days?.[0];
   return d?.trip_date ?? null;
@@ -158,11 +168,12 @@ export async function waitForT(tripId: string, tripDate: string, since: string, 
 }
 
 // Several trip days of T's plans shown together (each day's newest T plan, joined).
-export async function fetchTDays(tripId: string, tripDates: string[]): Promise<{ run: PlanRun | null; plans: Plan[]; missing: string[] }> {
+// days: the trip's days (stop positions for the dark rule); each day's chance reads that day's own sky (chanceFor).
+export async function fetchTDays(tripId: string, tripDates: string[], days?: any[] | null): Promise<{ run: PlanRun | null; plans: Plan[]; missing: string[] }> {
   const latest = latestByDay(await fetchDayRuns(tripId));
   const runs = tripDates.map(d => { const m = latest.get(d) ?? {}; return m.forecast ?? m.light ?? null; });
   const missing = tripDates.filter((_, i) => !runs[i]);
-  const plans = await Promise.all(runs.map(r => (r ? fetchPlans(r.id) : Promise.resolve([] as Plan[]))));
+  const plans = await Promise.all(runs.map(r => (r ? fetchPlans(r.id, { tripId, run: r, days }) : Promise.resolve([] as Plan[]))));
   const best = plans.map(ps => ps.find(p => p.rank === 1)).filter((p): p is Plan => !!p);
   if (!best.length) return { run: null, plans: [], missing };
   const sum = (k: 'objective' | 'mean' | 'cvar11' | 'drive_minutes') => best.reduce((t, p) => t + (p[k] ?? 0), 0);
@@ -199,12 +210,60 @@ export function latestByDay(runs: PlanRun[]): Map<string, Partial<Record<RunMode
   return out;
 }
 
-export async function fetchPlans(runId: string): Promise<Plan[]> {
+// ctx (parity Q-02, 2 Dec 2026): the trip, the run and its days, so the plans get the ONE chance every screen shows
+// (chanceFor: the day's sky and the stops' positions). Without it: peaks, else T's own chance (old callers).
+export async function fetchPlans(runId: string, ctx?: { tripId: string; run: PlanRun | null; days?: any[] | null }): Promise<Plan[]> {
   const { data, error } = await supabase.from('solver_plans')
     .select('rank, objective, mean, cvar11, drive_minutes, long_leg_minutes, note, visits')
     .eq('run_id', runId).order('rank');
   if (error) throw error;
-  return withChance((data ?? []) as Plan[]);
+  const plans = (data ?? []) as Plan[];
+  if (ctx?.tripId && ctx.run) { await chanceFor(ctx.tripId, ctx.run, plans, ctx.days); return plans; }
+  return withChance(plans);
+}
+
+// ---- ONE chance on every screen (parity Q-02, Phil 2 Dec 2026) -------------------------------------------------------
+// Every loader of T's plans runs the same rule with the same inputs: plannerWords oneChance given the plan's day sky
+// (RPC t_day_sky) and the stops' positions (the dark rule). Before, the old Planner's 3-day view, its Overview brief,
+// fetchPlans and the phone's saved week ran it without the sky, so a fine-under-cloud stop read 97% (T's calibrated
+// chance) there and 76% on the trip page. The sky is read once a minute per trip day, saved on the phone with each good
+// read (daysky:<trip>:<date>) and read back from there with no signal. A day planned on typical light, or a preview run
+// (another date's forecast played as this day), has no sky.
+const SKY_KEY = (tripId: string, date: string) => `daysky:${tripId}:${date}`;
+const skyMem = new Map<string, { at: number; sky: Promise<DaySky | null> }>();
+// The sky each loader used for a trip day (null = none: typical light, preview); PlanBody reads it back.
+const skyUsed = new Map<string, DaySky | null>();
+export async function savedDaySky(tripId: string, date: string): Promise<DaySky | null> {
+  try { const v = await AsyncStorage.getItem(SKY_KEY(tripId, date)); return v ? (JSON.parse(v) as DaySky | null) : null; } catch { return null; }
+}
+// before: the shown plan's created_at (parity Q-10): the sky from that plan's own build.
+export function daySky(tripId: string, date: string, before?: string | null): Promise<DaySky | null> {
+  const k = `${tripId}|${date}|${before ?? ''}`;
+  const hit = skyMem.get(k);
+  if (hit && Date.now() - hit.at < 60_000) return hit.sky;
+  const sky: Promise<DaySky | null> = fetchDaySky(tripId, date, before).then(s => {
+    AsyncStorage.setItem(SKY_KEY(tripId, date), JSON.stringify(s)).catch(() => {});
+    return s;
+  }).catch(() => {
+    if (skyMem.get(k)?.sky === sky) skyMem.delete(k);
+    return savedDaySky(tripId, date);
+  });
+  skyMem.set(k, { at: Date.now(), sky });
+  return sky;
+}
+// The sky a loader used for a trip day: undefined = not read by any loader yet.
+export const knownDaySky = (tripId: string, date: string): DaySky | null | undefined => skyUsed.get(`${tripId}|${date}`);
+// Does a run's day have a sky? Only a forecast run of its own date (not typical light, not a preview).
+export const runHasSky = (run: PlanRun | null | undefined) => !!run && !isLightOnly(run) && runMode(run) === 'forecast' && !!runTripDate(run);
+export async function chanceFor<P extends { visits?: any[] }>(tripId: string, run: PlanRun | null | undefined, plans: (P | null | undefined)[],
+  days?: any[] | null, ms = 8000): Promise<DaySky | null> {
+  const date = run ? runTripDate(run) : null;
+  const sky = runHasSky(run) && date
+    ? await Promise.race([daySky(tripId, date, run!.created_at), new Promise<DaySky | null>(res => setTimeout(() => res(null), ms))]).catch(() => null)
+    : null;
+  if (date) skyUsed.set(`${tripId}|${date}`, sky);
+  oneChance(plans, { sky, place: placesOf(days ?? []) });
+  return sky;
 }
 
 // Best plan and "your day" for many runs at once (day list), as the good shots of the big
@@ -264,6 +323,7 @@ export async function fetchSubjectGrid(tripId: string): Promise<GridCell[]> {
 // Keep every suggested setting on the trip as Phil's own.
 export async function confirmAllSettings(tripId: string): Promise<number> {
   const j = await solverAction<{ confirmed: number }>({ action: 'confirm_all', trip_id: tripId });
+  settingsWritten();
   return j.confirmed;
 }
 
@@ -295,8 +355,14 @@ export async function fetchStopSettings(stopId: string) {
 // Phil's own settings (source becomes 'phil'); an empty patch confirms the suggestion.
 export async function saveStopSettings(stopId: string, patch: Partial<Pick<StopSettings, 'tier' | 'light_wanted' | 'fog_wanted' | 'needs_peaks' | 'star_vantage_id'>>) {
   const j = await solverAction<{ setting: StopSettings }>({ action: 'set_settings', stop_id: stopId, ...patch });
+  settingsWritten();
   return j.setting;
 }
+// Every write of a stop's settings or mark tells the trip's one settings store (services/tripSettings, parity Q-06) to
+// read again, whichever screen wrote it.
+const writeListeners = new Set<() => void>();
+export function onSettingsWritten(f: () => void): () => void { writeListeners.add(f); return () => { writeListeners.delete(f); }; }
+function settingsWritten() { writeListeners.forEach(f => { try { f(); } catch { /* a listener's own problem */ } }); }
 
 export type TripSetting = StopSettings & { stop_id: string; updated_at?: string; shot_at?: string | null };
 export async function fetchTripSettings(tripId: string): Promise<TripSetting[]> {
@@ -312,8 +378,10 @@ export async function fetchTripSettings(tripId: string): Promise<TripSetting[]> 
 // fine-under-cloud stop come from here, so the words and T's number can never disagree (Phil, 30 Nov 2026: the old
 // one-source weather line said "mainly clear" beside T's 38%).
 export type DaySky = { made: string; of: number; slots: { t: string; out: number; n: number; of: number }[] };
-export async function fetchDaySky(tripId: string, date: string): Promise<DaySky | null> {
-  const { data, error } = await supabase.rpc('t_day_sky', { p_trip: tripId, p_date: date });
+// before (parity Q-09 / Q-10): the shown plan's created_at, so the sky comes from that plan's own live build, weighed
+// as the plan weighed it (the cards' CHANCE and the sky then agree); without it, the day's newest T plan.
+export async function fetchDaySky(tripId: string, date: string, before?: string | null): Promise<DaySky | null> {
+  const { data, error } = await supabase.rpc('t_day_sky', { p_trip: tripId, p_date: date, ...(before ? { p_before: before } : {}) });
   if (error) throw error;
   return (data as DaySky | null) ?? null;
 }
@@ -346,7 +414,7 @@ export function skyWords(sl: { n: number; of: number; out?: number }, pct?: numb
 }
 
 export const markShot = (stopId: string, status: ShotStatus) =>
-  solverAction({ action: 'mark_shot', stop_id: stopId, status });
+  solverAction({ action: 'mark_shot', stop_id: stopId, status }).then(j => { settingsWritten(); return j; });
 
 export async function fetchFrames(near?: { lat: number; lng: number }, n = 2): Promise<CameraFrame[]> {
   const j = await solverAction<{ cameras: CameraFrame[] }>({ action: 'frames', ...(near ? { lat: near.lat, lng: near.lng, n } : {}) });
@@ -400,9 +468,14 @@ export const LIGHT_WORDS: Record<string, string> = {
   'in shadow': 'in shadow', 'no sun': 'blue hour', 'no direction': 'sun up',
 };
 
-// Plain words for a webcam frame's label.
+// Plain words for a webcam frame's reading. ONE wording with Feeds and the stop hero (parity Q-12 = parked N8-3, 2 Dec
+// 2026: the Planner strip and the full picture said "Cloud on the hills" where Feeds said "Peaks hidden, cloud covering
+// the peaks" for the same picture): the peaks reading (cameraAge peaksWords) whenever the picture has one; the label's
+// own words only when it has none (too dark, camera problem, not read yet).
 export function frameSummary(f: CameraFrame['frame']): string {
   if (!f) return 'No frame yet';
+  const peaks = cameraWords(f.hills_visible, f.cloud_on_hills);
+  if (peaks) return peaks;
   // 14 Nov 2026 (offload step 2): pictures the planner doesn't need now are read by the nightly sessions
   if (!f.label) return f.label_error === 'read tonight' ? 'Read tonight' : 'Not labelled yet';
   const what: Record<string, string> = {
@@ -416,12 +489,13 @@ export function frameSummary(f: CameraFrame['frame']): string {
 // Tonight's brief for one trip day: the newest plan against the one before
 // it (same kind), in plain lines. Built here from saved plans, no extra call.
 export type Brief = { tripDate: string; runAt: string; headline: string; leave: string | null; changes: string[] };
-export async function fetchBrief(tripId: string, tripDate: string, tierOf: (stopId: string) => string | null): Promise<Brief | null> {
+export async function fetchBrief(tripId: string, tripDate: string, tierOf: (stopId: string) => string | null, days?: any[] | null): Promise<Brief | null> {
   const runs = (await fetchDayRuns(tripId)).filter(r => runTripDate(r) === tripDate && runMode(r) !== 'preview');
   if (!runs.length) return null;
   const mode = runMode(runs[0]);
   const [now, before] = runs.filter(r => runMode(r) === mode);
-  const best = async (r?: PlanRun) => (r ? (await fetchPlans(r.id)).find(p => p.rank === 1) : undefined);
+  // the trip page's one chance (parity Q-02): each run's own day sky and the stops' positions
+  const best = async (r?: PlanRun) => (r ? (await fetchPlans(r.id, { tripId, run: r, days })).find(p => p.rank === 1) : undefined);
   const [pNow, pBefore] = await Promise.all([best(now), best(before)]);
   if (!pNow) return null;
   const tz: string | undefined = now.params?.tz;
@@ -750,8 +824,10 @@ export const canApply = (tripId: string, trip?: any) => {
 // visits still ahead and every later day; past days and passed stops never change; the rated
 // stops T's week leaves out are set aside (tier kept). apply false = preview. Writes on the
 // test trips only.
+// An Accept can add entries with their place's settings: the settings store reads again (parity Q-06).
 export const applyWeek = (tripId: string, apply: boolean) =>
-  solverAction<{ preview_only: boolean; result: any }>({ action: 'apply_week', trip_id: tripId, apply });
+  solverAction<{ preview_only: boolean; result: any }>({ action: 'apply_week', trip_id: tripId, apply })
+    .then(j => { if (apply) settingsWritten(); return j; });
 
 // Is this trip day already over (before today in the trip's timezone)?
 export function isPastDay(date: string, tz?: string): boolean {
@@ -761,4 +837,4 @@ export function isPastDay(date: string, tz?: string): boolean {
 }
 
 export const applyPlan = (runId: string, rank: number) =>
-  solverAction<{ preview_only: boolean; result: any }>({ action: 'apply', run_id: runId, rank });
+  solverAction<{ preview_only: boolean; result: any }>({ action: 'apply', run_id: runId, rank }).then(j => { settingsWritten(); return j; });

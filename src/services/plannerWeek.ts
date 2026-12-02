@@ -5,17 +5,20 @@ import { useEffect, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 import { useIsFocused } from '@react-navigation/native';
 import { supabase } from './supabase';
-import { Plan, PlanRun, fetchDayRuns, fetchDaySky, latestByDay } from './planner';
+import { Plan, PlanRun, chanceFor, fetchDayRuns, latestByDay, withTripTz } from './planner';
 import { TDay, TWeek } from './plannerWeekPure';
-import { needsSky, oneChance, placesOf, withChance } from './plannerWords';
+import { useTripStore } from '../store/tripStore';
 export * from './plannerWeekPure';
 
 export async function fetchTWeek(tripId: string, days: any[]): Promise<TWeek> {
   const latest = latestByDay(await fetchDayRuns(tripId));
   const dayNo = new Map(days.filter((d: any) => d.date).map((d: any) => [d.date, d.day_number as number]));
   const runs: PlanRun[] = [];
+  // the trip's own time zone on every run (parity Q-17)
+  const held = useTripStore.getState().currentTripData;
+  const tz = held?.trip?.id === tripId ? held.trip.timezone ?? null : null;
   for (const [date, m] of latest) {
-    const r = m.forecast ?? m.light;
+    const r = withTripTz(m.forecast ?? m.light, tz);
     if (r && (dayNo.size === 0 || dayNo.has(date))) runs.push(r);
   }
   const plans: (Plan & { run_id: string })[] = [];
@@ -24,16 +27,16 @@ export async function fetchTWeek(tripId: string, days: any[]): Promise<TWeek> {
       .select('run_id, rank, objective, mean, cvar11, drive_minutes, long_leg_minutes, note, visits')
       .in('run_id', runs.map(r => r.id)).in('rank', [0, 1]);
     if (error) throw error;
-    plans.push(...withChance((data ?? []) as any[]));
+    plans.push(...((data ?? []) as any[]));
   }
-  // One CHANCE number (plannerWords oneChance): peaks out, else the day's sky (asked only for days that need it).
-  const place = placesOf(days);
+  // One CHANCE number on every day, by the trip page's own rule (planner chanceFor, parity Q-02): peaks out, else the
+  // day's sky, the dark rule from the stops' positions. Each day keeps the sky it used, so the copy saved on the phone
+  // reads the same with no signal.
   const out: TDay[] = await Promise.all(runs.map(async run => {
     const date = run.stats?.days?.[0]?.trip_date ?? run.plan_date;
     const ps = plans.filter(p => p.run_id === run.id);
-    const sky = needsSky(ps, run) ? await fetchDaySky(tripId, date).catch(() => null) : null;
-    oneChance(ps, { sky, place });
-    return { date, dayNumber: dayNo.get(date) ?? null, run, mine: ps.find(p => p.rank === 0), best: ps.find(p => p.rank === 1) };
+    const sky = await chanceFor(tripId, run, ps, days);
+    return { date, dayNumber: dayNo.get(date) ?? null, run, mine: ps.find(p => p.rank === 0), best: ps.find(p => p.rank === 1), sky };
   }));
   out.sort((a, b) => a.date.localeCompare(b.date));
   return { days: out, byDate: new Map(out.map(d => [d.date, d])), at: Date.now() };
