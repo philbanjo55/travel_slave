@@ -87,7 +87,7 @@ export function ReplanFromNowBar({ tripId, tripTitle, run, tz, forecastTo, nowLa
   const wx = weatherOf(tripId);
   const clockNow = useNow(30_000);
   const wxOld = oldWords(wx.at, clockNow);
-  const planned = run ? `T planned ${agoWords(run.created_at, clockNow)}${wxOld ? ` · weather ${wxOld}` : ''} · ${forecastTo ? `forecast ${forecastTo}` : isLightOnly(run) ? 'typical weather' : 'forecast'}` : 'Not planned yet';
+  const planned = run ? `T planned ${agoWords(run.created_at, clockNow)}${wxOld ? ` · T's forecast ${wxOld}` : ''} · ${forecastTo ? `forecast ${forecastTo}` : isLightOnly(run) ? 'typical weather' : 'forecast'}` : 'Not planned yet';
   return (
     <View style={styles.rpWrap}>
       <TouchableOpacity onPress={go} disabled={busy} style={[styles.rpCard, busy && { opacity: 0.75 }]} activeOpacity={0.8} accessibilityRole="button"

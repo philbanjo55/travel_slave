@@ -4,7 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { colors, spacing, radius } from '../theme';
 import {
   WeatherRow, fetchLatestWeatherForStop, conditionsText, tempText, windDir, kmhToMph, clockFromISO,
-  readScore, forecastConfidence, updatedAgoText, buildSourceComparison, middleOfModels, forecastLocalDate,
+  readScore, forecastConfidence, stopWeatherAge, buildSourceComparison, middleOfModels, forecastLocalDate,
 } from '../services/weather';
 import { DaySky, dateAt, labelMinutes, tzMinutes } from '../services/planner';
 import { cloudHigh, skyHours } from '../services/stopPagePure';
@@ -117,9 +117,9 @@ export default function StopWeatherCompact({ stopId, shotType, dayDate, weather,
   const rise = (row as any).raw?.sunrise ?? row.sunrise, set = (row as any).raw?.sunset ?? row.sunset;
   const sunText = sun ? `${fmtMinute(sun.rise).replace(/\s?[AP]M$/, '')}–${fmtMinute(sun.set).replace(/\s?[AP]M$/, '')}`
     : rise && set ? `${sunShort(rise)}–${sunShort(set)}` : '—';
-  const updated = updatedAgoText(row.fetched_at);
+  const updated = stopWeatherAge(row.fetched_at);
   const foot = [conf ? `Forecast ${conf.daysOut === 0 ? 'today' : `${conf.daysOut} day${conf.daysOut === 1 ? '' : 's'} out`}` : null,
-    updated ? `updated ${updated.replace(/^Updated /i, '')}` : null].filter(Boolean).join(' · ');
+    updated].filter(Boolean).join(' · ');
   const outShade = (v: number | null) => (v == null ? '#1a1a1a' : `rgba(90,170,122,${(0.12 + 0.88 * Math.max(0, Math.min(100, v)) / 100).toFixed(2)})`);
 
   return (
