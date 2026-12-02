@@ -3171,8 +3171,9 @@ def o3_tile_words(tiles):
     for _ in range(14):
         st = C.capture(1.2)
         for c in st.clickables:
-            if re.match(r'^(\+ |← |− )', c['label']) and c['label'].endswith('. Why'):
-                chips.add(c['label'])
+            lab = c['label'].split(' | ')[0]  # uiautomator adds ' | <shown text>' to a button's label
+            if re.match(r'^(\+ |← |− )', lab) and lab.endswith('. Why'):
+                chips.add(lab)
         for t in st.all_texts:
             cm = re.match(r'^(\d+) changes?: (\d+) in, (\d+) out', t)
             if cm and cnt_line is None:
