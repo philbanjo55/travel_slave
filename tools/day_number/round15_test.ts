@@ -94,11 +94,11 @@ eq('N7-2: no centres: the row', rainChanceOf({ precip_probability_pct: 33 }), 33
 const aud = [{ place: 'Willow Flats Overlook', tier: 'A', why: 'lower' as const, your_days: [T] },
   { place: 'Jenny Lake', tier: 'S', why: 'room' as const, your_days: [] },
   { place: 'Moulton', tier: 'GOD', why: 'room' as const, your_days: [T] }];
-const aW = auditLines(aud, W, wed.map(x => x.name), days, bestW.visits.map((x: any) => x.name));
+const aW = auditLines(aud, W, [...wed.map(x => x.name), ...bestW.visits.map((x: any) => x.name)], days, true);
 eq('N7-9: Wed: no Willow Flats, no Thu GOD', [aW.lower.length, aW.big.map(x => x.place)], [0, ['Jenny Lake']]);
-const aT = auditLines(aud, T, [...thuRows.map(x => x.name), 'Moulton'], days, bestT.visits.map((x: any) => x.name));
-eq('N7-9: Thu: Willow Flats left to its row and chip; a GOD of your Thu list T leaves out keeps its warning', [aT.lower.length, aT.big.map(x => x.place)], [0, ['Jenny Lake', 'Moulton']]);
-eq('N7-9: old callers (no held list) unchanged', auditLines(aud, W, wed.map(x => x.name), days).lower.map(x => x.place), ['Willow Flats Overlook']);
+const aT = auditLines(aud, T, [...thuRows.map(x => x.name), 'Moulton', ...bestT.visits.map((x: any) => x.name)], days, true);
+eq('N7-9: Thu: places on your Thu list are left to their faded rows and chips', [aT.lower.length, aT.big.map(x => x.place)], [0, ['Jenny Lake']]);
+eq('N7-9: old callers (ownDays off) unchanged', auditLines(aud, W, wed.map(x => x.name), days).lower.map(x => x.place), ['Willow Flats Overlook']);
 
 // 6. N7-6: a stuck camera's reading names its picture's time (with the day when not today), or nothing
 eq('N7-6: stuck, with time', readingLine('Peaks hidden', 'Tue 12:37 PM', false, true), 'Read on the Tue 12:37 PM picture: peaks hidden');

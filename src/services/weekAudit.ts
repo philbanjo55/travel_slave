@@ -84,23 +84,15 @@ export function gearBackWords(gearTo: string | null | undefined, days?: any[] | 
 // not "left out" of it, whatever the week's audit says (Tue read "matches T" and "Left out for bigger shots: Taggart &
 // Bradley Lakes" while Taggart, under way, was the day's first stop: the audit counts the week from now on).
 const placeOf = (n: string | null | undefined) => String(n ?? '').replace(/^[^\p{L}\p{N}]+/u, '').trim().toLowerCase();
-// held (round 15, N7-9: Wed's bar said "Left out for bigger shots: Willow Flats Overlook (A)", a Thursday stop, while Thu,
-// where it is on your list, gave another reason): the names T's plan holds on this day plus the places busy today. With it,
-// a place goes only on the days your list has it (your_days), never on another day's bar; on its own day your faded row
-// and its chip say why (one reason with Details), so only a GOD / S warning or the rental-gear reason keeps a line; a
-// place on no day of your list ahead shows as before.
+// ownDays (round 15, N7-9: Wed's bar said "Left out for bigger shots: Willow Flats Overlook (A)", a Thursday stop, while Thu,
+// where it is on your list, gave another reason): a place your list has on some day ahead (your_days) never goes on
+// another day's bar; on its own day your faded row, its chip and Details say why T leaves it out (one reason), and a place
+// on the day is never "left out" of it (NEW-4). So the lines are for places on no day of your list ahead.
 export function auditLines(all: WeekMissing[], date: string, onDay?: (string | null | undefined)[] | null, days?: any[] | null,
-                           held?: (string | null | undefined)[] | null): AuditLines {
+                           ownDays = false): AuditLines {
   const here = new Set((onDay ?? []).map(placeOf).filter(Boolean));
   const gearDay = (x: WeekMissing) => x.why === 'gear' || (!!x.gear_to && date > x.gear_to.slice(0, 10));
-  const hold = held ? new Set(held.map(placeOf).filter(Boolean)) : null;
-  const m = hold ? all.filter(x => {
-    const p = placeOf(x.place);
-    if (x.your_days?.length && !x.your_days.includes(date)) return false;
-    if (hold.has(p)) return false;
-    if (here.has(p)) return isBig(x) || gearDay(x);
-    return true;
-  }) : here.size ? all.filter(x => !here.has(placeOf(x.place))) : all;
+  const m = all.filter(x => !here.has(placeOf(x.place)) && !(ownDays && x.your_days?.length && !x.your_days.includes(date)));
   const gear = m.filter(gearDay);
   const rest = m.filter(x => !gearDay(x));
   const back = gear.map(x => x.gear_to).filter(Boolean).sort()[0] ?? null;

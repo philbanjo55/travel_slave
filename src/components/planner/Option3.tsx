@@ -263,12 +263,8 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
     ...(planner?.best?.visits ?? []).map(v => v.name),
     ...busyToday(days, planner?.week?.byDate.get(todayB)?.best?.visits as any, todayB, tzMinutes(new Date(nowB * 60000).toISOString(), tzB) ?? 0, nowB * 60000, labelMinutes),
   ], [days, date, planner?.best, planner?.week, todayB, Math.floor(nowB / 5), tzB]);
-  // T's visits this day and the places busy today: never "left out" of this day (round 15, N7-9)
-  const heldNames = useMemo(() => [
-    ...(planner?.best?.visits ?? []).map(v => v.name),
-    ...busyToday(days, planner?.week?.byDate.get(todayB)?.best?.visits as any, todayB, tzMinutes(new Date(nowB * 60000).toISOString(), tzB) ?? 0, nowB * 60000, labelMinutes),
-  ], [days, planner?.best, planner?.week, todayB, Math.floor(nowB / 5), tzB]);
-  const aud = useMemo(() => auditLines(missing, date, onDayNames, days, heldNames), [missing, date, onDayNames, days, heldNames]);
+  // only places on no day of your list ahead (round 15, N7-9): a place on your list goes on its own day's faded row and chip
+  const aud = useMemo(() => auditLines(missing, date, onDayNames, days, true), [missing, date, onDayNames, days]);
   const [missOpen, setMissOpen] = useState(false);
   const tz: string | undefined = planner?.run?.params?.tz;
   const dayWords = format(parseISO(date), 'EEE d MMM');
