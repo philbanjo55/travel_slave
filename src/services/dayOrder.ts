@@ -100,7 +100,12 @@ export function overlapsByList(rows: ListRow[], kinds: RowKind[] | null,
   const asMine = (i: number) => (kindOf(i) === 'moved' ? { ...rows[i], time_label: kinds[i]!.mineTime } : rows[i]);
   // round 14 (N6-8: Thu's faded Snake River 7:05 AM "On your list it overlaps Oxbow Bend" while Oxbow showed at T's
   // 12:45 PM): a row the page draws at T's time is named with the time it has on your list ("Oxbow Bend at 7:30 AM")
-  const nameAt = (i: number) => (kindOf(i) === 'moved' && kinds[i]?.mineTime ? `${shortStop(rows[i].name)} at ${kinds[i]!.mineTime}` : rows[i].name ?? '');
+  // round 15 (run 19: Thu held Snake River twice, your 7:05 AM faded "-> Wed" and your 9:45 AM drawn at T's 10:45 AM, and the
+  // faded Oxbow said "overlaps Snake River Overlook" with no time): a place on the day more than once is always named
+  // with the time it has on your list
+  const twice = (i: number) => rows.filter(r => (r?.name ?? '') === (rows[i]?.name ?? '')).length > 1;
+  const nameAt = (i: number) => (kindOf(i) === 'moved' && kinds[i]?.mineTime ? `${shortStop(rows[i].name)} at ${kinds[i]!.mineTime}`
+    : twice(i) && rows[i]?.time_label ? `${shortStop(rows[i].name)} at ${rows[i].time_label}` : rows[i].name ?? '');
   overlapIdx(mine.map(asMine), minutesOf).forEach((js, j) => { if (kindOf(mine[j]) === 'skipped') put(mine[j], js.map(k => nameAt(mine[k]))); });
   return out;
 }
