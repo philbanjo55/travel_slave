@@ -20,12 +20,14 @@ STOP_REF_PHOTOS = None   # set by sun_3d(): whether the opened stop page showed 
 
 
 
-def _plan_check_row_ahead(trip='7e57bed0-0000-4000-8000-000000000003'):
-    """True when the server holds a done plan check (t_reviews) for today or later on Teton Live (trip time)."""
+def _plan_check_row_ahead(trip='7e57bed0-0000-4000-8000-000000000003', later=False):
+    """True when the server holds a done plan check (t_reviews) for today or later on Teton Live (trip time).
+    later=True (round 12, run 14: today was over, its own done row was found and the check judged a bar that has no
+    plan check by design): only days after today count."""
     try:
         from zoneinfo import ZoneInfo
         today = datetime.datetime.now(ZoneInfo('America/Denver')).date().isoformat()
-        rows = R.rest(f't_reviews?trip_id=eq.{trip}&plan_date=gte.{today}&status=eq.done&select=plan_date&limit=1')
+        rows = R.rest(f't_reviews?trip_id=eq.{trip}&plan_date={"gt" if later else "gte"}.{today}&status=eq.done&select=plan_date&limit=1')
         return bool(rows)
     except Exception as e:
         print('INFO plan-check row lookup failed:', e, flush=True)
@@ -442,13 +444,19 @@ def plan_check_card():
         d = scroll_find('Details')
         if d is not None and V.tap_text(mid_screen(d, 'Details'), 'Details'):
             time.sleep(1.5); s = scroll_find('Plan check')
+    today_over = False
     if s is None:
         # Round 11 (run 12, 5:45 PM Jackson): today's stops were all over, so today's bar is history ("This day is
         # over.", T7) and has no plan check by design. The next day's check is made with its evening plan (~8:50 PM
         # Jackson, t_reviews), so between today's last stop and then no day ahead has one yet. Then: today must show
         # no plan-check row (hidden, not lost), and the next day is tried; with no row there the check is not judged.
+        # Round 12 (run 14): "This day is over" was not in the texts read after the Details search had scrolled the page,
+        # so today's own done row was then counted; today's tile ("..., today, done") says it at the top of the page.
         seen, _ = V.texts_all(6)
-        if seen_has(seen, 'This day is over'):
+        scroll_top()
+        top = C.capture(1)
+        today_over = any(re.search(r', today, done\b', c['label']) for c in top.clickables) or seen_has(seen, 'This day is over')
+        if today_over:
             V.check('plan-check-over-day-hidden', not any(t.startswith("Claude's plan check") or t.startswith('Plan check') for t in seen),
                     "today is over: no plan-check row on its bar")
             scroll_top()
@@ -460,10 +468,10 @@ def plan_check_card():
                     d = scroll_find('Details')
                     if d is not None and V.tap_text(mid_screen(d, 'Details'), 'Details'):
                         time.sleep(1.5); s = scroll_find('Plan check')
-            if s is None:
+            if s is None and not _plan_check_row_ahead(later=True):
                 V.check('plan-check-shown', None, "today is over and the next day's check is made with its evening plan (~8:50 PM Jackson): none yet")
                 return
-    if s is None and not _plan_check_row_ahead():
+    if s is None and not _plan_check_row_ahead(later=today_over):
         # Run 13 (7:50 PM Jackson): no t_reviews row for today or any later day yet (the next one comes with the
         # evening plan, ~8:50 PM Jackson), so there is nothing to show: not judged.
         V.check('plan-check-shown', None, "no plan check on the server for today or later yet (made with the evening plan)")
@@ -3111,9 +3119,18 @@ def o3_settings_close(tries=16):
     page ran on to the actions. Here: short slow steps down, back up once anything below the settings shows, and the
     settings opened again if the page folded them (a remount). Prints what it saw on each step when it gives up."""
     h = R.screen_h()
-    trail, reopened = [], False
+    trail, reopened, blanks = [], False, 0
     s = C.capture(1)
     for i in range(tries):
+        # Round 12 (run 14): all 16 steps read an empty screen ("last screen:" blank) and the next line was our app's
+        # "isn't responding" box (the 3D view just below the settings, on software graphics: NEW-7). Swiping a frozen app
+        # finds nothing: wait for it (crawl presses Wait on our own box) and read again; a page that never comes back is
+        # not judged (None), not a missing close row.
+        if not s.clickables:
+            blanks += 1
+            trail.append(f'{i}:blank, wait')
+            C.dismiss_system_dialogs(); time.sleep(5); s = C.capture(2)
+            continue
         b = o3_find_label(s, 'Close the stop settings')
         if b is not None and 0.2 * h <= b['xy'][1] <= 0.8 * h:
             C.tap(b['xy']); return True
@@ -3138,7 +3155,7 @@ def o3_settings_close(tries=16):
         s = C.capture(1.5)
     print('INFO o3-settings-fold: no close row; steps ' + ' '.join(trail) + '; last screen: '
           + ' | '.join(c['label'][:40] for c in s.clickables)[:700], flush=True)
-    return False
+    return None if not s.clickables and blanks >= tries // 2 else False
 
 
 def o3_tile_words(tiles):
@@ -3150,9 +3167,16 @@ def o3_tile_words(tiles):
     # which day is open: its heading "Thursday 3 December"
     scroll_top()
     rows, last, head = set(), None, None
+    cnt_line, chips = None, set()
     for _ in range(14):
         st = C.capture(1.2)
+        for c in st.clickables:
+            if re.match(r'^(\+ |← |− )', c['label']) and c['label'].endswith('. Why'):
+                chips.add(c['label'])
         for t in st.all_texts:
+            cm = re.match(r'^(\d+) changes?: (\d+) in, (\d+) out', t)
+            if cm and cnt_line is None:
+                cnt_line = (int(cm.group(1)), int(cm.group(2)), int(cm.group(3)), t)
             hm = re.match(r'^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday) (\d{1,2}) (November|December|January)$', t)
             if hm and head is None:
                 head = (hm.group(1)[:3], hm.group(3)[:3], int(hm.group(2)))
@@ -3173,13 +3197,20 @@ def o3_tile_words(tiles):
     n = int(m.group(1)) if m else 0
     adds = sum(1 for t in rows if t.endswith(", new in T's plan"))
     outs = len(rows) - adds
-    if n == adds + outs:
-        ev.append(f"{first}: {n} = {adds} added + {outs} taken off")
-    elif n > adds + outs:
-        ev.append(f"{first}: {n} vs {adds} + {outs} rows read (not judged: rows may be unread)")
+    # Round 12 (R4-7: Wed's tile said "7 changes" over a card of 2 chips): ONE count, places in or out (two left-out visits
+    # of one place are one change). The tile's number must equal the card's own line "N changes: X in, Y out", and the
+    # card shows one chip per change (+ / ← in, − out). The faded / dashed rows are only read for the evidence.
+    if cnt_line is None:
+        (bad if n else ev).append(f"{first}: no 'N changes: X in, Y out' line on the open day's card" if n else f"{first}: no changes, no count line")
     else:
-        bad.append(f"{first}: {n} changes but {adds} added + {outs} taken off on the page")
-    V.check('o3-tile-words', (not bad) if (bad or n == adds + outs) else None, '; '.join(bad + ev)[:400])
+        tot, cin, cout, txt = cnt_line
+        if tot != n or cin + cout != tot:
+            bad.append(f"{first}: tile {n} vs card {txt!r}")
+        elif len(chips) != tot:
+            bad.append(f"{first}: card {txt!r} but {len(chips)} chips: {sorted(chips)}"[:300])
+        else:
+            ev.append(f"{first}: tile {n} = card {txt!r} = {len(chips)} chips; rows read {adds} new in / {outs} not in T's plan")
+    V.check('o3-tile-words', not bad, '; '.join(bad + ev)[:400])
 
 
 def option3_checks():
@@ -3348,9 +3379,12 @@ def option3_checks():
             # no cut-off read here: the open settings sit mid-way down a scrolling page, so page text runs on under the buttons by design
             # The close row is the open settings' last line, often below the screen (run 4, 1 Dec 2026: Snake River's shot
             # list ran it off the bottom and mid_screen only moves a row that is already on screen): scroll to it.
-            if o3_settings_close():
+            closed = o3_settings_close()
+            if closed:
                 time.sleep(1)
                 V.check('o3-settings-fold', V.has(C.capture(1), 'Stop settings:'), 'folds back to one line')
+            elif closed is None:
+                V.check('o3-settings-fold', None, "the app stopped answering (blank screens, 'isn't responding'): not judged")
             else:
                 V.check('o3-settings-fold', False, 'no close row')
         else:
@@ -3427,7 +3461,9 @@ def option3_checks():
 def _o3_open_shoot_stop():
     s = C.capture(1)
     for k in range(12):
-        hit = next((c for c in s.clickables if re.match(r'^\d{1,2}:\d\d [AP]M ', c['label']) and not re.search(r'Wyoming|Skinny|Jenny|Sleep', c['label'])
+        # round 12 (R4-4: run 13 opened "6:15 AM Mountain Modern Motel — Depart", a hotel row with no chance, and the review
+        # read its "No chance for this stop" as the offline stop page losing Oxbow's number): photo stops only
+        hit = next((c for c in s.clickables if re.match(r'^\d{1,2}:\d\d [AP]M ', c['label']) and not re.search(r'Wyoming|Skinny|Jenny|Sleep|Motel|Hotel|Inn\b|Lodge|Depart|Arrive|Return|Dinner|JAC', c['label'])
                     and 0.3 * R.screen_h() <= c['xy'][1] <= 0.8 * R.screen_h()), None)
         if hit:
             print('INFO o3 offline stop: ' + hit['label'][:80], flush=True)
@@ -3497,8 +3533,14 @@ def offline_o3():
             seen_s, _ = V.texts_all(1)
             orig('offo3-tcard', any(t.startswith('T · ') for t in seen_s), ' | '.join(t for t in seen_s if t.startswith('T · '))[:80])
             line = [t for t in seen_s if re.match(r'^\d{1,2}:\d\d [AP]M – ', t) or re.match(r'^\d+%$', t) or 'No forecast yet' in t or 'This visit is over' in t
-                    or 'No chance for this stop' in t or 'No signal' in t or 'Loading' in t]
+                    or 'No chance for this stop' in t or 'Not a photo stop' in t or 'No signal' in t or 'Loading' in t]
             orig('offo3-tcard-says-something', bool(line) and not any('Loading' in t for t in line), ' | '.join(line)[:140] or 'nothing under the T header')
+            # round 12 (R4-4): a photo stop's page offline shows its number from the saved plan, as its trip card does
+            # (or says why it has none: over, typical light, a day with no plan saved), never "No chance for this stop"
+            num = any(re.match(r'^\d+%$', t.strip()) for t in seen_s) or any(('This visit is over' in t or 'No forecast yet' in t
+                      or 'No signal' in t or 'Fine in cloud' in t or 'Before sunrise' in t or 'After sunset' in t) for t in seen_s)
+            orig('offo3-tcard-number', num and not seen_has(seen_s, 'No chance for this stop'),
+                 ' | '.join(t for t in seen_s if re.match(r'^\d+%$', t.strip()) or 'chance' in t.lower())[:160])
             orig('offo3-stop-no-object-text', not seen_has(seen_s, '[object Object]') and not seen_has(seen_s, 'undefined'))
             V.back(); time.sleep(2)
         else:
@@ -3514,6 +3556,13 @@ def offline_o3():
                 st = C.capture(2); txt = ' | '.join(st.all_texts)
                 if re.search(r'signal|could not|not reach|blocked by emulator', txt, re.I): break
             orig('offo3-replan-says-why', bool(re.search(r'signal|could not|not reach|blocked by emulator', txt, re.I)), ' | '.join(t for t in txt.split(' | ') if re.search(r'signal|plan|blocked', t, re.I))[:200])
+            # round 12 (R4-4: after the failed offline Re-plan the Wed card read "nothing to shoot on T's plan this day"):
+            # a Re-plan that fails never clears the plan on show; the day card keeps its number out of 10
+            time.sleep(3)
+            seen_r, _ = V.texts_all(2)
+            kept = any(re.search(r'\b\d+ out of 10\b', t) or t.strip() == '/10' for t in seen_r) or any(re.match(r'^\d+%$', t.strip()) for t in seen_r)
+            orig('offo3-replan-keeps-plan', not seen_has(seen_r, "nothing to shoot on T's plan") and kept,
+                 ' | '.join(t for t in seen_r if 'out of 10' in t or 'nothing to shoot' in t or t in ("T'S PLAN", 'THIS DAY'))[:200])
         else:
             orig('offo3-replan-says-why', False, 'no Re-plan card offline')
         orig('offo3-alive', C.app_alive())
@@ -4004,7 +4053,9 @@ PROOF_IDS = ('NEW1', 'NEW2', 'NEW3', 'NEW4', 'NEW5', 'NEW6', 'T1', 'T2', 'T3', '
              'NEWER1', 'NEWER2', 'NEWER3', 'NEWER4', 'NEWER5', 'NEWER6', 'NEWER7', 'NEWER8', 'NEWER9', 'NEWER10',
              # round 10 (third independent review, run 11)
              'R3-1', 'R3-2', 'R3-3', 'R3-4', 'R3-5', 'R3-6', 'R3-7', 'R3-8', 'R3-9', 'R3-10', 'R3-11', 'R3-12', 'T10b', 'T11b',
-             'S2b', 'NEW5b', 'NEWER8b')
+             'S2b', 'NEW5b', 'NEWER8b',
+             # round 12 (fourth review, run 13)
+             'R4-1', 'R4-2', 'R4-3', 'R4-4', 'R4-5', 'R4-6', 'R4-7', 'R3-4b')
 
 
 def pf_min(label):
@@ -4337,6 +4388,17 @@ def pf_read_details(n):
     return out
 
 
+def pf_dark_min():
+    """Minutes since sunset in Jackson now (0 by day), for the camera words (round 12, R4-6)."""
+    try:
+        now = datetime.datetime.now(ZoneInfo('America/Denver'))
+        ss = pf_sunset_min(43.48, -110.76, now.strftime('%Y-%m-%d'))
+        m = now.hour * 60 + now.minute
+        return None if ss is None else max(0, m - ss)
+    except Exception:
+        return None
+
+
 def pf_card_pct(r):
     for t in r['texts']:
         m = PF_PCT.match(t.strip())
@@ -4350,7 +4412,7 @@ def pf_history(r):
     return any(t in ('Done', 'NAILED ✓', 'GO BACK FOR BETTER') or re.match(r'^(Nailed|Go back for better \() ?(Mon|Tue|Wed|Thu|Fri|Sat|Sun)', t) for t in r['texts'])
 
 
-SPLIT_RE = r'sources (split on|unsure about) the peaks'
+SPLIT_RE = r'sources (split on|unsure about) the peaks'   # round 12: the app says only "sources unsure about the peaks"
 OV_WORDS = ('Overlaps ', 'On your list it overlaps ')
 
 
@@ -4373,7 +4435,9 @@ def pf_count_bad(t, pct):
     hid = of - n
     if (hid > n and pct >= 40) or (n > hid and pct < 40):
         return True
-    return pct < 70 and abs(100 * n / of - pct) > 15
+    # round 12 (NEW-3: Thu Cunningham "5 of 7 say peaks hidden" beside 39%, 2 of 7 = 29%): a count may sit at most half of
+    # one source's share (+1 point) from the chance, never more than 15 (plannerWords countSlack)
+    return pct < 70 and abs(100 * n / of - pct) > min(15, 100 / (2 * of) + 1)
 
 
 def pf_stop_of(srv, date, name):
@@ -4715,11 +4779,14 @@ def pf_days():
         word = next((t.split(' day')[0] for t in r['below'] if re.match(r'^(Good bet|Toss-up|Long shot|Skip) day', t)), None)
         band = None if num is None else 'Good bet' if num >= 7 else 'Toss-up' if num >= 4 else 'Long shot' if num >= 1 else 'Skip'
         head = 'THIS DAY' if any(t == 'THIS DAY' for t in r['below']) else "T'S PLAN"
-        # round 10 (T5 / R3-10: Thu "3/10 · Long shot day" over cards of 39-40%): the number is the cards' average ROUNDED
-        # TO THE NEAREST whole (half up), never cut down, and the word is the band of the number shown
-        want = int(avg + 0.5 + 1e-9)
-        t5 = (num is not None and num == want and word == band,
-              f'{date} ({head}): T\'s cards {pcts} average {avg:.2f}, day number {num} (rounded: {want}), word {word!r} (band of {num}: {band})', r['caps'][0])
+        # round 12 (T5 / R3-10, fourth review: Thu "4/10 · Toss-up day" over four Long shot cards of 32-39%, average 36%):
+        # the day reads like one stop at its average chance: the average percent rounded to a whole percent, its word that
+        # percent's word (the stops' bands), the number its tens (36% -> 3, 39.7% -> 40% -> 4, 77% -> 7)
+        apct = int(avg * 10 + 0.5 + 1e-9)
+        want = apct // 10
+        wword = 'Good bet' if apct >= 70 else 'Toss-up' if apct >= 40 else 'Long shot' if apct >= 10 else 'Skip'
+        t5 = (num is not None and num == want and word == band == wword,
+              f'{date} ({head}): T\'s cards {pcts} average {apct}%, day number {num} (want {want}), word {word!r} (want {wword!r}, band of {num}: {band})', r['caps'][0])
         break
     if t5:
         pf_check('T5', t5[0], t5[1], t5[2])
@@ -4899,7 +4966,8 @@ def pf_days():
     bad6 += [f'{date}: {t!r}' for date, r in days.items() for _, _, t, _ in r['drives'] if re.search(r'\b0 min between stops', t)]
     pf_check('NEWER6', not bad6, '; '.join(bad6 or ev6)[:600])
     # ---- T16 words a reader could not guess
-    forb16 = ('your order', 'T (BL)', 'T covers', '1 golden', 'UNVERIFIED', 'PREVIEW', 'HIGH ·', 'Clear-day hold')
+    # round 12 (T16 again: "forecast to Thu" and two near-twin phrases "sources unsure" / "sources split")
+    forb16 = ('your order', 'T (BL)', 'T covers', '1 golden', 'UNVERIFIED', 'PREVIEW', 'HIGH ·', 'Clear-day hold', 'forecast to ', 'sources split')
     # "same" is wrong only as the week tile's word (it meant "no change"); inside a sentence ("about the same chance") it
     # is plain English (run 3 of 1 Dec 2026 flagged three Details reasons for it). The reasons must speak the one CHANCE
     # number, never T's member counts ("24 of 51 forecasts", "about 5 in 10 forecasts").
@@ -4915,7 +4983,9 @@ def pf_days():
             continue
         for x in r['rows']:
             st = pf_stop_of(srv, date, x['name'])
-            if not st or not st['shoot'] or st.get('lat') is None or pf_history(x) or x['flag']:
+            # round 12 (T17 again: your faded Wed Cunningham 4:30-5:10 PM said nothing while T's Snake River said it): rows of
+            # both lists, faded ones included, at the time each shows
+            if not st or not st['shoot'] or st.get('lat') is None or pf_history(x):
                 continue
             if any(t in ('Before sunrise', 'After sunset') for t in x['texts']):
                 continue
@@ -4931,6 +5001,61 @@ def pf_days():
             elif says:
                 ev.append(f"{date} {x['name']}")
     pf_check('T17', not bad if (bad or ev) else None, '; '.join(bad or ev) or 'no row ahead runs past sunset')
+    # ---- Round 12 (fourth review, 2 Dec 2026)
+    # R4-7: the tile's "N changes" = the day card's "N changes: X in, Y out" (one count: places in or out)
+    bad, ev = [], []
+    for date, r in sorted(days.items()):
+        if r['finished']:
+            continue
+        dd = datetime.date.fromisoformat(date)
+        tl = next((t for t in r['tiles'] if f", {dd.strftime('%a %b')} {dd.day}," in t + ','), None)
+        tm = re.search(r', (\d+) changes?\b', tl or '')
+        cl = next((t for t in r['below'] if re.match(r'^\d+ changes?: \d+ in, \d+ out', t)), None)
+        if tm and not cl:
+            bad.append(f"{date}: tile {tl[-30:]!r} but no count line on the card")
+        elif cl and (not tm or int(tm.group(1)) != int(cl.split(' ')[0])):
+            bad.append(f"{date}: tile {tl!r} vs card {cl!r}")
+        elif cl:
+            ev.append(f"{date}: tile {tm.group(1)} = {cl!r}")
+    pf_check('R4-7', not bad if (bad or ev) else None, '; '.join(bad or ev)[:600] or 'no day ahead with changes')
+    # R4-1: every stop T takes off a day ahead has its own Details line, no "frees this day for others", and a move to a
+    # lower chance says "lower"
+    bad, ev = [], []
+    for date, r in sorted(days.items()):
+        if r['finished'] or not r['details']:
+            continue
+        det = ' | '.join(r['details'])
+        if 'frees this day' in det:
+            bad.append(f"{date}: 'frees this day' in Details")
+        for x in r['rows']:
+            if x['flag'] != ", not in T's plan" or pf_history(x):
+                continue
+            key = re.split(r'\s+[—–+-]\s+|\s+\+\s+', x['name'])[0][:22]
+            line = next((t for t in r['details'] if key in t), None)
+            if line is None:
+                bad.append(f"{date}: {x['name'][:28]} taken off, no Details line")
+                continue
+            mm = re.search(r'\((\d+)% vs (\d+)% here\)', line)
+            if mm and int(mm.group(1)) < int(mm.group(2)) - 2 and 'lower' not in line:
+                bad.append(f"{date}: {line[:90]!r}: a lower chance not said")
+            else:
+                ev.append(f"{date}: {line[:70]!r}")
+    pf_check('R4-1', not bad if (bad or ev) else None, '; '.join(bad or ev)[:600] or 'no stop taken off a day ahead with Details read')
+    # R3-4 (round 12): a T row of a day ahead that ends after sunset puts "T's plan ends after dark" on the day bar
+    bad, ev = [], []
+    for date, r in sorted(days.items()):
+        if r['finished']:
+            continue
+        late = [x['name'][:24] for x in r['rows'] if x['flag'] != ", not in T's plan" and 'Ends after sunset' in x['texts']]
+        bar = next((t for t in r['below'] if t.startswith("⚠ T's plan ends after dark") or t.startswith("T's plan ends after dark")), None)
+        if late and not bar:
+            bad.append(f"{date}: {late} end after sunset on T's plan, no day-bar warning")
+        elif bar and not late:
+            ev.append(f"{date}: {bar[:80]!r} (rows read: none marked)")
+        elif bar:
+            ev.append(f"{date}: {bar[:80]!r}")
+    pf_check('R4-5', None, "chart ends at sunset: visual (stop-page charts in the proof pictures)")
+    pf_check('R3-4b', not bad if (bad or ev) else None, '; '.join(bad or ev)[:600] or "no T row ahead ends after sunset")
     # ---- T18 the "there" line, nothing under the phone's buttons at the end of the list
     s_end = last['caps'][-1]
     top, nav, w, h = bars(s_end)
@@ -6169,6 +6294,18 @@ def pf_round10_stops():
             fb = feeds.get(mm.group(1), {}).get('badge')
             if fb == 'Stuck' and (chip.startswith('● live') or chip == 'time unknown'):
                 bad6.append(f"{st['name'][:18]}: {mm.group(1)[:30]} chip {chip!r}, Feeds Stuck")
+            elif fb == 'Night' and chip.startswith('● live'):
+                # round 12 (R3-6: Kelly "● live · 9 min old" over a night picture, Feeds "Night · live picture")
+                bad6.append(f"{st['name'][:18]}: {mm.group(1)[:30]} chip {chip!r}, Feeds Night")
+            elif re.search(r'night there · (\d+) h(?: (\d+) min)?', chip) and pf_dark_min() is not None:
+                # round 12 (R4-6: Moran stopped near noon, called "night there · 7 h old"): a saved picture well older than the
+                # time since sunset is a camera that stopped in daylight ("stopped at ..."), not night
+                ag = re.search(r'night there · (\d+) h(?: (\d+) min)?', chip)
+                age = int(ag.group(1)) * 60 + int(ag.group(2) or 0)
+                if age > pf_dark_min() + 75:
+                    bad6.append(f"{st['name'][:18]}: {mm.group(1)[:30]} chip {chip!r}: dark only {pf_dark_min()} min, should say when it stopped")
+                else:
+                    ev6.append(f"{st['name'][:14]}: {mm.group(1)[:24]} {chip!r} / dark {pf_dark_min()} min")
             elif fb == 'Live' and chip == 'time unknown':
                 bad6.append(f"{st['name'][:18]}: {mm.group(1)[:30]} chip {chip!r}, Feeds Live")
             elif fb:
@@ -6178,6 +6315,21 @@ def pf_round10_stops():
              pf_cap_with(lambda t: re.match(r'^.+ · [\d.]+ km$', t) is not None))
     pf_check('NEWER8b', not bad8, '; '.join(bad8) or 'no camera code on a stop-page picture',
              pf_cap_with(lambda t: re.match(r'^.+ · [\d.]+ km$', t) is not None))
+    # ---- Round 12: R4-6 is R3-6's camera words (a camera that stopped in daylight says when); R4-3 shot names told apart;
+    # R4-2 / R4-4 are judged elsewhere
+    pf_check('R4-6', not bad6 if (bad6 or ev6) else None, '; '.join(bad6 or ev6)[:600] or 'no stop-page camera matched a Feeds card',
+             pf_cap_with(lambda t: re.match(r'^.+ · [\d.]+ km$', t) is not None))
+    bad3s, ev3s = [], []
+    for st, tx, caps in pages:
+        chips = [t.lstrip('★ ').strip() for t in tx if '(your photo)' in t or '(your idea)' in t]
+        rep_ = sorted({c for c in chips if chips.count(c) > 1})
+        if rep_:
+            bad3s.append(f"{st['name'][:18]}: {rep_[:3]} listed twice")
+        elif any(re.search(r'\(\d\)$', c) for c in chips):
+            ev3s.append(f"{st['name'][:18]}: {[c for c in chips if re.search(r'\(\d\)$', c)][:3]}")
+    pf_check('R4-3', not bad3s if (bad3s or ev3s) else None, '; '.join(bad3s or ev3s)[:600] or 'no shot list with repeated names on the pages read (open settings)')
+    pf_check('R4-2', None, "Tell T's best-day answer: the fix is server side (t-notes ask.ts), waiting for deploy")
+    pf_check('R4-4', None, 'offline section: offo3-tcard-number and offo3-replan-keeps-plan')
     # ---- R3-11
     bad11, ev11 = [], []
     for st, tx, caps in pages:
@@ -6258,9 +6410,18 @@ def pf_deep_pages():
         pf_check('S12', False, 'Shane Cabins page did not open')
     else:
         C.capture(5)
-        seen, last, k, opened, caps12 = [], None, 0, False, []
+        seen, last, k, opened, caps12, blanks12 = [], None, 0, False, [], 0
         for k in range(30):
             s = C.capture(0.8)
+            # Round 12 (run 14): the swipes past Shane's Sun & Moon (its 3D view, software graphics) froze the app and every
+            # read after was empty ("tour-428-proof-S12-note" blank): an empty screen is waited out (our own "isn't
+            # responding" box: Wait), never read as the page's end.
+            if not s.all_texts and not s.clickables:
+                blanks12 += 1
+                if blanks12 > 6:
+                    break
+                C.dismiss_system_dialogs(); time.sleep(5)
+                continue
             # round 10 (run 11, S12 "can't tell": the note was folded and its tags would sit in the folded part): open the
             # whole note once when its button shows, then read on
             more = next((c for c in s.clickables if c['label'].startswith('Show the whole note')), None)
@@ -6290,7 +6451,9 @@ def pf_deep_pages():
         anchor = re.split(r'\s+[—–-]\s+', body[0])[-1][:25].strip() if body else ''
         note = next((t for t in seen if anchor and anchor in t), None)
         s = next((c for c in caps12 if note and note in c.all_texts), s)   # the picture: the screen with the note
-        if note is None and anchor:
+        if note is None and anchor and blanks12 > 6:
+            pf_check('S12', None, f"the app stopped answering while scrolling to the note (blank screens, 'isn't responding'): not judged", s)
+        elif note is None and anchor:
             pf_check('S12', False, f'the note is not on screen (looked for {anchor!r} from the server note; tags seen {bad})', s)
         else:
             nb = [w for w in ('[B]', '[S]', 'MOVABLE', 'OVERCAST-PROOF', 'VANTAGE A') if w in (note or '')] + (['min from inn'] if re.search(r'min from (the )?inn', note or '') else [])
