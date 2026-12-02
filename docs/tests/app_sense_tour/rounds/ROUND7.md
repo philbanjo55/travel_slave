@@ -1,0 +1,12 @@
+# Round 7: emulator run 8 (app c3dc7a0)
+
+Same setup and rules as BRIEF.md / ROUND5.md / ROUND6.md / TRIAGE*.md here: app `claude/sense-fixes` in `sense/base` (c3dc7a0), tests `claude/planner-option3-emu2` in `wt_emu` (cb531f4). Commit, never push, never write to the database, do not change T.
+
+Run 8 (Tue 1 Dec ~10:10-11:05 AM trip time): robot 87/87, o3 61/61, p1 42/42, offline 15/15, proof 54 pass 4 fail, find spot 38/40. Logs `sense/logs8/` (142838625439 = proof, 142838625297 = find spot).
+
+1. proof-T1: Thu 3 Dec rows read out of clock order: 6:15, 7:05, 8:15, 9:45, 9:45, 10:45, 11:30, 2:05 PM, 10:45 AM, 11:45 AM, 3:05 PM. And "11:45 AM Shane Cabins + Gros Ventre River, new in T's plan overlaps ['Oxbow Bend'] on its own list but says nothing". Is the trip page really out of order (merged timeline puts T's added rows after Phil's?), or is the test reading two lists / scroll overlap? If the page is out of order: fix (one clock order for the merged timeline, T's added rows placed by their own time). Then the overlap: is Oxbow on T's list on Thu (both T rows) -> must say "Overlaps"; if Oxbow is a row T moved away, the test is wrong.
+2. proof-S13: "Sun beyond the subject · 11°" (light-detail chip words; round 5 left them). Use the subject's display name (same helper as the sun lines: "Sun beyond Mount Moran · 11°"); check the sibling "A ridge shades the subject" too.
+3. proof-S21 / proof-S15: "the 3D view gave no marker words in 120 s" with NO "app not answering" this time. So the round-5 marker-words path may not work. Trace it end to end: does the page (`tools/sun3d/app_view.js` -> bundle `src/components/sun/sun3dHtml.ts`) post `others` when markers draw (maybe only after full terrain / never in the small view / only when HD off)? Does `Sun3DPanel` put it into the accessibility label the test reads, and does the test read the right node? Test the page in a headless browser if one is available here (Chromium + Playwright are pre-installed: `require('playwright')`), loading the generated page with the Moulton shot data, to see whether `others` is posted. Fix whichever side is wrong; if you rebuild the bundle use the r128 three.min.js as in ROUND5.md.
+4. Find spot spot-3d-save-asks / spot-3d-refphoto-btn failed again (runs 4, 7, 8; passed 3, 5, 6). Look at the log: hang, lost tap, or a real change in the Find my spot 3D full screen (Save framing question; Reference photo button)? Fix the app if real, else make the test robust.
+
+Final report: per item verdict, cause, fix, commit; last commit on each branch.

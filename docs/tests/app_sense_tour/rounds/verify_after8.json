@@ -1,0 +1,182 @@
+[
+ {
+  "id": "N8-2",
+  "claim": "Drive line says 'the stops overlap by 3h 25m' before a 40-min Cunningham that sits inside Moulton's stay (also Sun 5h 45m, Tue 3h 40m)",
+  "check": "CONFIRMED",
+  "regression": "PRE-EXISTING",
+  "evidence": "after19/b/016: '28 min drive, but the stops overlap by 25 min' (Oxbow->Moulton, right) then Moulton 8:00-12:05 -> '22 min drive, but the stops overlap by 3h 25m' -> Cunningham 8:40-9:20 (real overlap 40 min). Code: dayOrder.ts driveBetween gap = start(B) - (start(A)+dur(A)); driveWords prints -gap as the overlap, so a row inside another gets A's whole remaining stay. driveWords came in 43a7ec6 (round 10), an ancestor of 47107b2; `git show 47107b2:src/services/dayOrder.ts` line 121 has the same text. Same lines on the phone's build: logs17 (run 17 = 47107b2) '18 min drive, but the stops overlap by 5h 45m' (Sun Jenny Lake -> Snake River 7:45-8:15), '... 3h 40m' (Tue), '50 min ... 1h 43m' (Mon); logs16 '22 min drive, but the stops overlap by 3h 25m ... 8:40 AM Cunningham Cabin'.",
+  "cause": "Overlap is measured as A's end minus B's start, not min(endA, endB) - startB; when B is wholly inside A it is longer than B itself.",
+  "fix_where": "app: src/services/dayOrder.ts driveBetween / driveWords (pass both ends; overlap = min(endA,endB) - startB, or say 'inside the <A> stay' when endB <= endA)"
+ },
+ {
+  "id": "N7-4",
+  "claim": "Dropped 8:40 AM Cunningham, once its time has passed: 'Done' on Wed's row, 'Over · Not marked' on its page, 'moved' on Thu ('from Wed ... vs 20% at your Wed 8:40 AM'); Wed has no '-> Thu' for it",
+  "check": "CONFIRMED",
+  "regression": "PRE-EXISTING",
+  "evidence": "Screens: b/016 8:40-9:20 Cunningham 'Done' (generic past-row word, DayTimeline line 273, same in 47107b2); b/015 'Earlier today your list had Oxbow Bend (7:10 AM), Cunningham Cabin (8:40 AM).'; b/078 Thu Details 'Cunningham Cabin from Wed at 9:45 AM: 28% here, vs 20% at your Wed 8:40 AM'. DB: Wed plan ba0f3058 (8:56 AM) = Moulton, Skinny Skis, Snake River 3:30, Cunningham 4cdc90d7 4:30 PM, no 8:40 entry (634eb4a3); Thu draft a8d0e395 (10:33 AM) adds Cunningham 9:45 (stop row 4cdc90d7). So one Wed Cunningham does go to Thu and the 8:40 is the one T left out: Thu's pairing is right; Wed just cannot say it, because dayChanges (both versions) skips a row whose stay has ended and earlierDiff only lists names. On 47107b2 the same visit: row 'Done', no Wed line at all (earlierWords shown only when the rest of the day matched T, Option3:390 old), and Thu already compared with the 8:40 visit ('vs 20% on Wed', mineVisit = first visit = 8:40; run-17-era text quoted in review_after7 N6-1 'before'). Round 15 (6e6ac89/2f79e14) only added the 'Earlier today' line on Wed and the time ('at your Wed 8:40 AM') on Thu, which makes the gap visible rather than causing it. The 9 AM under-way overlap case was not on screen in run 19.",
+  "cause": "A past row of your list has only one word ('Done' = its time passed), whatever T did with it; earlierDiff names the rows T left out but not where the place went; the stop page reads 'Over' from the clock.",
+  "fix_where": "app: src/services/planner.ts earlierDiff/earlierWords (say '-> Thu' via plannerDay skipWhy/movedTo for a mineOnly row), DayTimeline past-row word ('Not in T's plan' / 'T moved it to Thu' instead of 'Done' for an ended row T left out), StopTCard over branch"
+ },
+ {
+  "id": "N8-3",
+  "claim": "Planner and Feeds give the same camera different readings / times two minutes apart (Kelly 11:11 'cloud on the hills · sun on the land' vs Feeds 11:05 'peaks hidden, cloud covering the peaks')",
+  "check": "CONFIRMED",
+  "regression": "REGRESSION (the two times); PRE-EXISTING (the two wordings)",
+  "evidence": "DB: ONE Kelly picture, webcam_frames e8327379 (captured slot 18:00Z, source_time 18:05:13Z = 11:05 MST, fetched_at 18:11:52Z = 11:11 MST, hills_visible false, cloud covering_hills, sun_on_land true); Dornan's 233e19ae camera_time 11:10 is the single picture behind both 11:10 lines. So the reviewer's 'Feeds shows an older reading' is wrong: same picture, two stamps. Times: solver-actions `frames` (Planner) sets taken_at = camera_time ?? fetched_at (index.ts:212), `feeds` sets camera_time ?? source_time ?? fetched_at (index.ts:393); Kelly has no camera_time, so 11:11 vs 11:05. The Planner tile only names a time since round 4 (d035cdd, N6-7: OverviewTab LiveCamTile + cameraAge tileReading 'Read on the X picture'); on 47107b2 the tile read 'Cloud on the hills' with no time (logs17: 'Kelly ... night there, live, 4 min old, Cloud on the hills'), first seen as two times in run 18 (logs18/proof: Planner 'Read on the 8:37 AM picture' vs Feeds 'Read on the 8:35 AM picture'). Words: Planner uses planner.ts frameSummary (label low_cloud -> 'Cloud on the hills' + 'sun on the land'), Feeds uses cameraAge peaksWords(hills_visible, cloud) -> 'Peaks hidden, cloud covering the peaks'; both functions predate 47107b2 (run 17 already showed 'Cloud on the hills' vs 'peaks hidden').",
+  "cause": "Two endpoints stamp one frame differently (fetch time vs source Last-Modified), and two word functions read different label fields (label/sun_on_land vs hills_visible/cloud_on_hills).",
+  "fix_where": "server: supabase/functions/solver-actions frames taken_at = camera_time ?? source_time ?? fetched_at (as feeds); app: one reading function (peaksWords first, sun_on_land after) for OverviewTab/FrameTile and FeedsScreen"
+ },
+ {
+  "id": "N8-1",
+  "claim": "An under-way stop's big number (20%) is the chance at 8:00 AM, three hours gone; the rest of the stay is lower and the cameras say hidden",
+  "check": "CONFIRMED",
+  "regression": "PRE-EXISTING",
+  "evidence": "after19/b/029 (11:08): '20% CHANCE', 'Under way · At your 8:00 AM - 12:05 PM: best around 8:00 AM, inside your stay'; the chart line drops after 8:00 to ~10% at NOW 11:08. Code: StopTCard p = hint.p (T's visit chance at its best moment) and judgeStay (stopPagePure, since da3223d / 1e0c49b, both in 47107b2) picks the best slot of the whole stay with no 'now' cut; ShootCard3 pct is the same hint. Neither was touched in 47107b2..39518e7. The camera line (camerasDisagree) fires only for hidden vs >= 40%, so 20% + 8/8 hidden shows nothing (by design, round 10).",
+  "cause": "A long stay is judged over the whole stay, including the part already over; nothing re-reads it from now for a stay under way.",
+  "fix_where": "app: src/services/stopPagePure.ts judgeStay (from = max(start, now) while under way) and the card/stop page number for an under-way row (rest-of-stay chance, or 'best moment passed')"
+ },
+ {
+  "id": "R3-2",
+  "claim": "Under-way card shows only the forecast sources ('unsure', 20%) while 8 of 8 cameras say hidden; nothing on card or stop page mentions the cameras",
+  "check": "CONFIRMED",
+  "regression": "PRE-EXISTING",
+  "evidence": "after19/b/016, b/029 as quoted; Feeds a/143-150 all 'peaks hidden'. The original contradiction (peaks out vs cameras hidden) is gone. The leftover is the rule in cameraAge.ts camerasDisagree: hidden cameras are said only beside a chance >= 40%, so 'Long shot 20%' + hidden counts as agreeing (round 10, in 47107b2, unchanged). The real gap is N8-1's stale number.",
+  "cause": "Same as N8-1; camera line is by design only for disagreement.",
+  "fix_where": "merge with N8-1 (optionally show 'Cameras now: peaks hidden (8 of 8)' on any row under way)"
+ },
+ {
+  "id": "N8-4",
+  "claim": "Stop page's 'T's verdict ... best day' names a day on which T leaves the stop out (Oxbow Thu, Willow Flats Thu, North of Kelly Wed)",
+  "check": "CONFIRMED",
+  "regression": "PRE-EXISTING",
+  "evidence": "TEXT tour-40 / tour-102..105 / tour-53..56 as quoted; Thu Details 'Oxbow Bend: left out, 25% here; no other day ahead has it' (b/078). Code: bestDay.ts placeOnDay/bestDayAhead count T's visits AND your own rows (rule written in da3223d, round 5 of the walk-through, 1 Dec; file unchanged since, ancestor of 47107b2); StopTCard day tile v = placeOnDay(...) ?? mineVisit, so a day where only your row has the place gets a verdict and 'best'; 'not in T's plan' only when neither list has it. Same on the phone build: logs17 'Wednesday 2 Dec: Toss-up, best day' for North of Kelly while T moved it to Thu.",
+  "cause": "The best-day rule deliberately includes your own rows, but the strip is labelled 'T's verdict for this stop on each day'.",
+  "fix_where": "app: StopTCard day strip (label 'your 2:00 PM · T leaves it out' when only your row has it, or rename the strip), possibly bestDay.ts rule"
+ },
+ {
+  "id": "N8-5",
+  "claim": "A moved stop's end time is T's start + your length (Teton Point 8:45-9:05, your 8:55-9:15, T 8:45-9:15; Snake River 10:45-11:30, T to 12:30)",
+  "check": "CONFIRMED",
+  "regression": "PRE-EXISTING",
+  "evidence": "after19/b/075: '8:45 AM / 9:05 AM Teton Point Turnout ... T moves it from 8:55 AM ... T stays to 9:15 AM', '10:45 AM / 11:30 AM Snake River ... T stays to 12:30 PM'. DB: Thu draft a8d0e395 Teton Point 08:45-09:15, Snake River 10:45-12:30; your Teton Point 20 min, Snake River 9:45 entry 45 min. Code 47107b2 TripScreen: `const item = c?.kind === 'moved' ? { ...s, time_label: c.now } : s` (your duration kept) = the same end rule; round 4 (d92179b) drew T's own lengths, round 5 (6e6ac89, N7-1) went back to your length for every row and added 'T stays to', so the third time is now printed next to it. No earlier screen shows a mismatch only because in run 17 the moved Oxbow had equal lengths (45/45).",
+  "cause": "A moved row takes T's start but keeps your duration; N7-1 fixed 'one end per visit' for rows at your own time, not for rows drawn at T's time.",
+  "fix_where": "app: src/screens/TripScreen.tsx row build (a 'moved' row drawn at T's time takes T's end, tStayFor; 'T stays to' only for rows at your own time)"
+ },
+ {
+  "id": "N8-6",
+  "claim": "Tell T examples suggest things the day already has or cannot have (dinner at 7 on a day with dinner at 7; back by 4 on the flight day; skip / why first for a stop T already leaves out)",
+  "check": "CONFIRMED",
+  "regression": "PRE-EXISTING",
+  "evidence": "TEXT tour-21 Wed 'dinner at 7 · skip North of Kelly today · ... · nailed T.A. Moulton Barn · why is North of Kelly first?'; tour-79 Thu 'dinner at 7 · skip Snake River Overlook on Thu · back by 4 · leave after 8 · why is Snake River Overlook first?'. The Thu (non-today) string is identical in logs17 (run 17 = 47107b2) and logs18. tellHint.ts constants 'dinner at 7' / 'back by 4' since round 8; neither version checks T's plan, bookings or dinners. Round 15 (2f79e14, R3-8) only changed which today stop is named (next not begun = North of Kelly, before: Moulton under way), so Wed's specific example is new but the flaw is the same.",
+  "cause": "Examples are built from your list only (first stop by clock), not from T's plan or the day's fixed rows.",
+  "fix_where": "app: src/services/tellHint.ts + Option3 DayBar dayStops (skip stops T leaves out, drop 'dinner at' / 'back by' when the day has a dinner row or ends at a departure)"
+ },
+ {
+  "id": "R4-1",
+  "claim": "Wed Details: North of Kelly dropped and Shane moved to a lower chance with no reason; Wed never says the 8:40 Cunningham went to Thu",
+  "check": "CONFIRMED",
+  "regression": "PRE-EXISTING",
+  "evidence": "b/019-020 Wed Details as quoted; b/078 Thu Details. The app's words are true: T's Wed plan (ba0f3058) waits ~91 min at Snake River (1:59-3:30 PM) during your 2:00 / 2:45 PM, and moveReasons gives a reason only when T's plan is at another stop then (round 13, 7862ff2, in 47107b2: 'a wait or a free slot is no reason'). North of Kelly: in the 7:33 AM Thu draft (19a1d339, 13:45) but not in the 10:33 AM draft (a8d0e395), so 'no other day ahead has it' is true. The 8:40 Cunningham part is N7-4.",
+  "cause": "T publishes no reason for these moves (planner behaviour, N5-8); the app reports honestly.",
+  "fix_where": "planner (N5-8, Phil: leave); 8:40 part: see N7-4"
+ },
+ {
+  "id": "R3-3",
+  "claim": "T gives up North of Kelly (A) for the whole trip with no reason, at a time its own plan is idle",
+  "check": "CONFIRMED",
+  "regression": "n/a",
+  "evidence": "DB: Wed ba0f3058 has no North of Kelly; Thu 19a1d339 (7:33 AM) had it 13:45-14:15, Thu a8d0e395 (10:33 AM) has none. Screens b/015, b/017, TEXT tour-19, tour-53..56 as quoted. Wording is honest.",
+  "cause": "Planner (T) behaviour, not app code.",
+  "fix_where": "planner / solver-replay (Phil decided 2 Dec: leave)"
+ },
+ {
+  "id": "N5-8",
+  "claim": "T idles ~1.5 h on Wed afternoon while giving up North of Kelly and moving Shane (S) to a lower chance",
+  "check": "CONFIRMED",
+  "regression": "n/a",
+  "evidence": "DB ba0f3058: Skinny Skis 13:00-13:30, Snake River 15:30-16:15 (29-min drive -> 91-min wait), Cunningham 16:30; Thu a8d0e395 Shane 7:15 (25% vs your Wed 2:45 PM 30%), no North of Kelly. Plans tab TEXT tour-138 matches.",
+  "cause": "Planner (T): the exact polish does not try the dropped places in the idle gap (see open list, polish_fresh test tied).",
+  "fix_where": "planner (Phil: leave, 2 Dec)"
+ },
+ {
+  "id": "T13",
+  "claim": "A 'Fine in cloud' stop shows 5% and its own page says Toss-up",
+  "check": "UNPROVEN",
+  "regression": "n/a",
+  "evidence": "No fine-in-cloud stop (Swan Lake / Emily's Pond) on a day ahead in run 19; proof-T13 SKIP.",
+  "cause": "Case not on screen.",
+  "fix_where": "test: put a fine-in-cloud stop on a day ahead (robot trip)"
+ },
+ {
+  "id": "T5b",
+  "claim": "Jenny Lake shows no chance at all",
+  "check": "UNPROVEN",
+  "regression": "n/a",
+  "evidence": "Jenny Lake only on finished days ('Over', Subjects 'No day ahead'); proof-T5b SKIP.",
+  "cause": "Case not on screen.",
+  "fix_where": "test"
+ },
+ {
+  "id": "S17",
+  "claim": "Swan Lake's climb given three ways",
+  "check": "DATA",
+  "regression": "n/a",
+  "evidence": "Every app number reads 210 ft (proof-S17 PASS). Live stops.info of the Wed-era Swan Lake row: 'SKI / SNOWSHOE · easy, 3.0 mi loop, 300 ft (NPS ski and snowshoe handout, rev. 2/2017; AllTrails 3.2 mi, 209 ft)': the note quotes two sources on purpose.",
+  "cause": "Owner's note text cites NPS (300 ft) and AllTrails (209 ft); app shows the route's 210 ft.",
+  "fix_where": "none (owner's note); optional: note says which figure the app uses"
+ },
+ {
+  "id": "NEW-6",
+  "claim": "'Use T's plan' offered on a day where T scores below your list",
+  "check": "UNPROVEN",
+  "regression": "n/a",
+  "evidence": "Wed T 3 vs yours 2, Thu 2 vs 2 with 50 min less driving; proof-NEW6 SKIP.",
+  "cause": "Case not on screen.",
+  "fix_where": "test"
+ },
+ {
+  "id": "N7-3",
+  "claim": "After the camera re-plan saw hidden peaks, the under-way Cunningham went from 6% to 20%",
+  "check": "UNPROVEN",
+  "regression": "n/a",
+  "evidence": "Run 19 is 11:00-11:40 AM, no camera re-plan during it (Wed plan ba0f3058 made 8:56 AM is the newest Wed plan; next T run 10:33 AM touched Thu only).",
+  "cause": "Needs before/after screens of a camera re-plan.",
+  "fix_where": "test"
+ },
+ {
+  "id": "N7-8",
+  "claim": "Thu Shane Cabins card has no temperature",
+  "check": "UNPROVEN",
+  "regression": "n/a",
+  "evidence": "All cards ahead have a temperature (b/074-075: Shane 31°F, Cunningham 35°F); both T-added cards are within minutes of your own Thu rows. Round 15 added noTempText (DayTimeline) for the no-reading case, not exercised.",
+  "cause": "Case not on screen.",
+  "fix_where": "test: a T-added row far from any of your rows"
+ },
+ {
+  "id": "N7-2",
+  "claim": "(FIXED spot-check) Moulton rain chance 81% vs day weather up to 33%",
+  "check": "FIXED (agree)",
+  "regression": "n/a",
+  "evidence": "logs19 tour deep: stop card 'Cloud 99% · Low cloud 92% · Rain chance 81%' and Wed 'DAY WEATHER 33-41°F · gusts to 7 mph · rain or snow chance up to 81%'; both read stopPagePure rainChanceOf (6e6ac89).",
+  "cause": "-",
+  "fix_where": "-"
+ },
+ {
+  "id": "N7-5",
+  "claim": "(FIXED spot-check) Thu Snake River: moved to Wed or kept?",
+  "check": "FIXED (agree)",
+  "regression": "n/a",
+  "evidence": "b/074 7:05 row 'T moved it to Wed', b/075 9:45 entry drawn at 10:45 'T moves it from 9:45 AM', b/078 Details '→ Wed 3:30 PM instead ... your 7:05 AM' and '9:45 AM → 10:45 AM'. DB agrees: Thu a8d0e395 has one Snake River 10:45-12:30, Wed ba0f3058 has Snake River 3:30 PM; your Thu list has 7:05 and 9:45. One answer (plannerDay skipWhy) on chip, row, Details, stop page.",
+  "cause": "-",
+  "fix_where": "-"
+ },
+ {
+  "id": "N7-9",
+  "claim": "(FIXED spot-check) 'Left out for bigger shots: Willow Flats' on Wed",
+  "check": "FIXED (agree)",
+  "regression": "n/a",
+  "evidence": "'Left out for bigger shots' appears 0 times in all logs19 (19 times in logs18/deep). Willow Flats / Oxbow explained on Thu (b/078). auditLines(..., true) keeps only places on no day of your list (2f79e14).",
+  "cause": "-",
+  "fix_where": "-"
+ }
+]
