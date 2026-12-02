@@ -15,3 +15,9 @@ runs included, keeps going to `solver-replay`, which nobody touches for an exper
 - A winner moves into `solver-replay` once, after a bench run shows its switch-off plans are identical.
 
 Today's lab code = `solver-replay` (a42bf90e) + the ideal-light bits (`ideal` 655360, `ideal_strong` 1310720) + the lab guards.
+
+`outing_search.ts` (2 Dec 2026): the every-place planner's outing-day search, moved out of `index.ts` so it can be
+tested alone (`deno run --no-lock tools/missed_first/outing_search_test.ts`: with `missed_first` off it gives the old
+inline search's answer, call for call, on 60,000 random cases). Run config `missed_first` (+ `missed_min`, default 0.3):
+a long GOD / S place visited and missed gets a day ahead of lower-tier outings on the days it has a fair chance;
+`stats.missed_first` per night. Lab only, not in `solver-replay`.

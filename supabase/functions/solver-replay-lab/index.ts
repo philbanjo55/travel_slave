@@ -1,6 +1,7 @@
 import { createClient } from 'jsr:@supabase/supabase-js@2';
 import postgres from 'npm:postgres@3.4.4';
 import { calChance, CAL_FALLBACK, regionOf, LIGHT_WORD, reasonText, goodShotsOf, moveWhyText } from './t2.ts';
+import { outingSearch } from './outing_search.ts';
 
 // SOLVER REPLAY (test bench, backend only; Phil 25 Oct 2026)
 // Lab, 29 Nov 2026 (Phil: "Past weeks we need to update to use the fast ones"): a lab bench run (lane 'lab', not live)
@@ -909,6 +910,7 @@ Deno.serve(async (req) => {
     const heldOn = new Map<number, string>();
     let clearDbg: { name: string; v0: number; why: string }[] | null = null;  // clear_hold: what each night decided (stats.clear_hold)
     let protDbg: { name: string; day: string | null }[] | null = null;  // protect_long_big: places protected this night (stats.protect_big)
+    let mfDbg: any = null;  // missed_first: the missed GOD / S places this night and what the rule did (stats.missed_first)
     // Tell T: a trip day's rules on the plan's nodes (null = no note that day: nothing changes).
     const lockedIds = new Set<string>(lockedInputs.map(r => r.stop_id));
     const notesCache = new Map<string, DayNotes | null>();
@@ -2198,30 +2200,59 @@ Deno.serve(async (req) => {
             if (nf >= 1 && nf <= kDays) protBig.push(u);
           }
         }
-        const longs = protBig.length ? [...longs0, ...protBig] : longs0;
+        // missed_first (run config, 2 Dec 2026, lab only; Phil, 1 Dec: "Go."; bench miss_good1 week 2025-12-21: Jenny Lake
+        // (S, once-only, 390 min) was missed on Tue, and on Wed evening the outing-day search put Teton Park Road (A) +
+        // Swan Lake (B) on Thursday, the one day the forecast gave Jenny Lake a fair chance (3 of 6 models good; Friday 0
+        // of 5), and gave Jenny Lake no day at all: a place is only left out when no day has room for it, and Taggart &
+        // Bradley (B, 400 min), earlier in the list, always had room on the other full day): a GOD / S place that was
+        // VISITED and MISSED (still open after a visit:
+        // walk marks it Missed it; on the bench also the miss_good miss) and is long (>= 90 min; shorter ones are
+        // retried the next day anyway: 46 of 50 weeks in miss_good1) gets a day ahead of every lower-tier outing on the
+        // days it has a fair chance: the best moment of a visit there is a good shot in at least missed_min of the weather
+        // versions (default 0.3: in the winter bench, GOD / S visits planned at 0.33-0.4 came out good 41-45% of the time,
+        // at 0.17-0.2 only 12-27%; light-only days and days past the plan's horizon count as fair: no weather known).
+        // (1) The outing-day search refuses any assignment that keeps it off a fair day that could hold it once the
+        //     lower-tier outings there are taken off (places of its tier or higher stay: GOD first; outingSearch);
+        //     lower-tier outings may then be left out at their cost. A missed long place that is not a once-only outing
+        //     (the Moulton barns) joins the search like a protected one.
+        // (2) Monte Carlo drops a candidate that spends tomorrow on a lower-tier outing when tomorrow is a fair day for
+        //     the missed place, the candidate does not visit it, and it would fit tomorrow without the lower outings
+        //     (fitsLater below). Candidates without an outing are left to the tier ladder.
+        // On a day where it would likely miss again (grey) the lower outing may keep it. Needs a run that knows what was
+        // visited (the bench's sets.seen; not live publish runs). Off = plans unchanged (outing_search.ts test).
+        const MF = !!cfg.missed_first && fmv >= 3, MF_MIN = Number(cfg.missed_min ?? 0.3);
+        const twU = (u: number[]) => Math.max(...u.map(x => nodes[x].ws));
+        const pgBest = (x: number, h: number) => {
+          const p = looks[h]; let b = 0;
+          for (let i = p.winLo; i <= p.winHi; i++) { const w = p.W(x, i); if (!w) continue; let g = 0; for (const v of w) if (v >= GOOD) g++; b = Math.max(b, g / w.length); }
+          return b;
+        };
+        const mfPg = (u: number[], h: number) => (h < days.length ? Math.max(...u.map(x => pgBest(x, h))) : 1);
+        const mfFair = (u: number[], h: number) => mfPg(u, h) >= MF_MIN;
+        const mfSeen = new Set<string>(MF ? [...(((ks.sets as any)?.visited ?? []) as string[]), ...(((ks.sets as any)?.seen ?? []) as string[]),
+                                             ...((ks.sets as any)?.miss?.id ? [String((ks.sets as any).miss.id)] : [])] : []);
+        const mfUnits = MF ? open.filter(u => hiU(u) && durOf(u) >= 90 && u.some(x => mfSeen.has(nodes[x].id))) : [];
+        const mfAdd = mfUnits.filter(u => !longs0.includes(u) && !protBig.includes(u));
+        const longs = protBig.length || mfAdd.length ? [...longs0, ...protBig, ...mfAdd] : longs0;
         const prior = (u: number[]) => { const vs = days.map((_, h) => val(u, h)).filter(v => v >= 0); return vs.length ? vs.reduce((t, v) => t + v, 0) / vs.length : 0.4; };
         const score = (u: number[], i: number) => (i < days.length ? val(u, i) : prior(u)) - 0.001 * i;
         const win = longs.map(u => remaining.map((_, i) => winOn(i, u)));
         const gainT = longs.map(u => remaining.map((_, i) => score(u, i)));
-        const used = remaining.map(() => 0), assign: number[] = [];
-        let bestA: number[] = [], bestS = -Infinity, calls = 0;
-        const dfs = (k: number, sc: number) => {
-          if (++calls > 200000) return;
-          if (k === longs.length) { if (sc > bestS) { bestS = sc; bestA = [...assign]; } return; }
-          const u = longs[k], d = durOf(u);
-          let any = false;
-          for (let i = 0; i < remaining.length; i++) {
-            if (used[i] + d > win[k][i]) continue;
-            used[i] += d; assign.push(i); dfs(k + 1, sc + gainT[k][i]); assign.pop(); used[i] -= d; any = true;
-          }
-          // A long outing left out costs 10; with tier_first a higher tier costs more to leave out (29 Nov 2026: with no
-          // weather in either, Taggart & Bradley (B) kept the last ski day and Jenny Lake (A) was left out of the week).
-          // protect_long_big (1 Dec 2026, round 2): with a protected place on the list, any outing may also be left out at its
-          // penalty, so a GOD place outranks lower-tier outings for its last day (round 1: Teton Park Road + Emily's Pond
-          // filled the barns' last full day, because a place was only left out when no day had room for it).
-          if (!any || protBig.length) { assign.push(-1); dfs(k + 1, sc - (tierFirst ? 10 * (1 + Math.max(...u.map(x => nodes[x].ws))) : 10)); assign.pop(); }
+        // A long outing left out costs 10; with tier_first a higher tier costs more to leave out (29 Nov 2026: with no
+        // weather in either, Taggart & Bradley (B) kept the last ski day and Jenny Lake (A) was left out of the week).
+        // protect_long_big (1 Dec 2026, round 2): with a protected place on the list, any outing may also be left out at its
+        // penalty, so a GOD place outranks lower-tier outings for its last day (round 1: Teton Park Road + Emily's Pond
+        // filled the barns' last full day, because a place was only left out when no day had room for it).
+        const mfIdx = mfUnits.map(u => longs.indexOf(u));
+        const os = outingSearch({ nDays: remaining.length, dur: longs.map(durOf), tw: longs.map(twU), win, gain: gainT, tierFirst, leaveAny: protBig.length > 0,
+                                  mf: mfUnits.length ? { units: mfIdx, fair: longs.map(u => remaining.map((_, i) => mfUnits.includes(u) && mfFair(u, i))) } : null });
+        const bestA = os.assign;
+        mfDbg = !mfUnits.length ? null : {
+          min: MF_MIN, rejected: os.rejected, ...(os.fallback ? { fallback: true } : {}), mc_dropped: [] as string[],
+          missed: mfUnits.map(u => ({ name: u.map(x => nodes[x].name).filter((x, i, a) => a.indexOf(x) === i).join(' + '), tier_w: twU(u),
+                                      day: remaining[bestA[longs.indexOf(u)]] ?? null,
+                                      chance: Object.fromEntries(remaining.map((td, i) => [td, win[longs.indexOf(u)][i] < durOf(u) ? null : Math.round(mfPg(u, i) * 100) / 100])) })),
         };
-        dfs(0, 0);
         protDbg = !protBig.length ? null : protBig.map(u => ({ name: u.map(x => nodes[x].name).filter((x, i, a) => a.indexOf(x) === i).join(' + '),
                                                             day: remaining[bestA[longs.indexOf(u)]] ?? null }));
         await mark('dfs');
@@ -2580,7 +2611,7 @@ Deno.serve(async (req) => {
           const tMc = performance.now(), S = 51;
           // Run config mc_outings caps the outing candidates (the best tomorrow, in their
           // usual order); default: every open outing.
-          const outs = longs.filter(u => !want.includes(u) && okOn(u, remaining[0]) && !held.includes(u) && !protBig.includes(u));
+          const outs = longs.filter(u => !want.includes(u) && okOn(u, remaining[0]) && !held.includes(u) && !protBig.includes(u) && !mfAdd.includes(u));
           const nOut = Number(cfg.mc_outings ?? Infinity);
           const keepOut = new Set([...outs].sort((a, b) => gainT[longs.indexOf(b)][0] - gainT[longs.indexOf(a)][0]).slice(0, nOut));
           // Best V per free node per later day per version (0-250), versions shuffled beyond the forecast.
@@ -2725,7 +2756,26 @@ Deno.serve(async (req) => {
             for (const v of st.route) for (const u of longs) if (u.includes(v.n)) lo = Math.min(lo, Math.max(...u.map(x => nodes[x].ws)));
             return lo;
           };
+          // missed_first (2): a candidate whose lower-tier outing takes tomorrow from a missed GOD / S place that has a fair
+          // chance tomorrow and would fit without it is out (its name goes to stats.missed_first.mc_dropped).
+          const mfBlocks = (st: State) => {
+            for (const m of mfUnits) {
+              if (m.some(x => st.visited[x])) continue;
+              const km = longs.indexOf(m), dm = durOf(m), wm = twU(m);
+              if (!mfFair(m, 0) || win[km][0] < dm) continue;
+              let hi = 0; const low: string[] = [];
+              for (const v of st.route) {
+                if (nodes[v.n].w <= 0) continue;
+                const lu = longs.find(u => u.includes(v.n));
+                if (lu && twU(lu) < wm) { low.push(nodes[v.n].name); continue; }
+                if (nodes[v.n].ws > wm || lu) hi += nodes[v.n].dur;
+              }
+              if (low.length && hi + dm <= win[km][0]) return low.join(' + ') + ' over ' + m.map(x => nodes[x].name).filter((x, i, a) => a.indexOf(x) === i).join(' + ');
+            }
+            return null;
+          };
           const fitsLater = (st: State) => {
+            if (mfUnits.length) { const b = mfBlocks(st); if (b) { if (!mfDbg.mc_dropped.includes(b)) mfDbg.mc_dropped.push(b); return false; } }
             const lo = tierProtect ? outTier(st) : Infinity;
             const keepU = (u: number[]) => !tierFirst || hiU(u) || (lo < Infinity && Math.max(...u.map(x => nodes[x].ws)) > lo);
             // v103: a place whose window has closed (no date left from tomorrow's on) cannot be fitted anywhere: not counted.
@@ -3176,6 +3226,9 @@ Deno.serve(async (req) => {
         } else if (st && !cfg.miss_good) missedNode = pickMissed(st.route);
         if (st) for (const v of st.route) if (v.n !== missedNode) seenIds.add(nodes[v.n].id);
         nextSets = { seen: [...seenIds], ...((missDone || missInfo) ? { miss_done: true, miss: missInfo ?? (ks.sets as any)?.miss } : {}) } as any;
+        // missed_first: every rated place visited so far this week (sets.seen keeps only the ticks + the last night on the
+        // walk path, so a miss two nights back would be forgotten).
+        if (cfg.missed_first) (nextSets as any).visited = [...new Set<string>([...(((ks.sets as any)?.visited ?? []) as string[]), ...(st ? st.route.filter(v => nodes[v.n].w > 0).map(v => nodes[v.n].id) : [])])];
         if (walk) {
           // The evening marks (walk): each rated visit of the day, scored on the truth at its time.
           const nailAt = Number(cfg.walk_nail ?? 0.9), goodAt = 0.6;
@@ -3209,7 +3262,7 @@ Deno.serve(async (req) => {
         return record(st ? routeOf(p0, st) : [], {
           predicted: st ? r3(st.mean) : null, drive_minutes: st ? Math.round(st.drive) : null, visits: st ? visitsOf(p0, st) : [],
           stats: { members: fcB[0]?.members ?? 51, required: req.length, wanted: want.length, kept: list.length, open: open.length,
-                   ms: p0.ms, ...(winSt ? { windows: winSt } : {}), ...(clearDbg ? { clear_hold: clearDbg } : {}), ...(protDbg ? { protect_big: protDbg } : {}), ...(oracleMiss != null ? { oracle: { missing: oracleMiss } } : {}), ...(ownDay ? { own_day: ownDay } : {}), ...(mustRescued ? { must_rescued: mustRescued } : {}), ...(exStats ? { exact: exStats } : {}), ...(polStats ? { polish: polStats } : {}), ...(mcStats ? { mc: mcStats } : {}), ...(mrStats ? { mr: mrStats } : {}), ...(st ? {} : { error: 'no route', why: whyNot(days[0]) }) },
+                   ms: p0.ms, ...(winSt ? { windows: winSt } : {}), ...(clearDbg ? { clear_hold: clearDbg } : {}), ...(protDbg ? { protect_big: protDbg } : {}), ...(mfDbg ? { missed_first: mfDbg } : {}), ...(oracleMiss != null ? { oracle: { missing: oracleMiss } } : {}), ...(ownDay ? { own_day: ownDay } : {}), ...(mustRescued ? { must_rescued: mustRescued } : {}), ...(exStats ? { exact: exStats } : {}), ...(polStats ? { polish: polStats } : {}), ...(mcStats ? { mc: mcStats } : {}), ...(mrStats ? { mr: mrStats } : {}), ...(st ? {} : { error: 'no route', why: whyNot(days[0]) }) },
         });
       };
       let shot: Record<string, number>;
