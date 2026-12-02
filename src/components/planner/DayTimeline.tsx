@@ -251,7 +251,8 @@ function ShootCard3({ item, weather: own, planner, ghost, dayDate, overlap, past
   // "Done"; no chance, no verdict, no advice (App walk-through T7 / T11, 1 Dec 2026).
   const history = !!(past || over || hint?.done) && !fresh && !gone;
   const main = hint ? hint.p : 0;
-  const vd = !history && hint && !typical && !hint.dark ? verdictOf(main) : null;
+  // a nailed place has no chance word (round 13, N5-6: Thu "Glacier View Turnout · GOD · T leaves it out: nailed · Long shot")
+  const vd = !history && hint && !typical && !hint.dark && mark !== 'nailed' ? verdictOf(main) : null;
   const col = vd === 'good' ? colors.signalOk : vd === 'even' ? colors.textPrimary : vd === 'long' ? AMBER : '#8a8a8a';
   const pct = !history && hint && !typical && mark !== 'nailed' ? Math.round(main * 100) : null;
   const dark = !history && !hint && !ghost && tier && afterSunset(item, dayDate, planner?.run?.params?.tz);

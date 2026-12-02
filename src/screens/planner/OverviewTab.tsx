@@ -9,7 +9,9 @@ import {
 } from '../../services/planner';
 import { startReplan } from '../../services/planningStatus';
 import { ScoreBar } from '../../components/planner/ScoreBar';
-import { FrameModal, FrameTile } from '../../components/planner/CameraView';
+import { FrameModal, FrameTile, showFor, useLive, useNow } from '../../components/planner/CameraView';
+import { FeedStatus, useFeedStatus } from '../../components/planner/StopCameraHero';
+import { nightAt } from '../../services/cameraAge';
 import { markBriefSeen } from '../../services/plannerSeen';
 import { cachedTrip, storeFrames } from '../../services/cameraCache';
 import { tripWeek } from '../../services/plannerWeek';
@@ -23,12 +25,24 @@ import { useTripStore } from '../../store/tripStore';
 // on the trip page, and big subjects counted as PLACES (repeat visits joined, as the Stops page).
 type DayRow = { id: string; date: string; day_number: number; run?: PlanRun; ten?: number | null; tenMine?: number | null; word?: string | null; top?: string[] };
 
+// One status per camera (round 13, N5-4): the same live picture, feeds answer and words (showFor) as Feeds and the stop
+// page, so "6 h 36 min old" here never sits beside "live picture 6 min old" there.
+function LiveCamTile({ item, feed, paused, onPress }: { item: CameraFrame; feed?: FeedStatus; paused: boolean; onPress: () => void }) {
+  const live = useLive(item.camera, true, 60_000, paused);
+  const now = useNow();
+  const show = showFor(item, live, now, { sourceIso: feed?.sourceIso ?? null, stuck: feed?.status === 'frozen',
+    night: nightAt(item.camera.lat, item.camera.lng, now) ?? (feed ? feed.status === 'night' : null) });
+  const uri = !show.useSaved && live && !live.failed ? live.uri : item.frame?.url ?? live?.uri ?? null;
+  return <FrameTile item={item} onPress={onPress} status={show.short} uri={uri} />;
+}
+
 export default function OverviewTab({ tripId, days, goPlans, goTab, extra }: {
   tripId: string; days: any[]; goPlans: (date: string) => void; goTab: (t: 'setup' | 'subjects') => void;
   extra?: React.ReactNode;
 }) {
   const [rows, setRows] = useState<DayRow[]>([]);
   const [cams, setCams] = useState<CameraFrame[] | null>(null);
+  const feed = useFeedStatus(tripId);
   const [open, setOpen] = useState<CameraFrame | null>(null);
   const [spend, setSpend] = useState<ClaudeSpend | null>(null);
   const [settings, setSettings] = useState<TripSetting[]>([]);
@@ -206,7 +220,7 @@ export default function OverviewTab({ tripId, days, goPlans, goTab, extra }: {
       {cams == null ? <ActivityIndicator color={colors.textTertiary} style={{ marginVertical: spacing.md }} />
         : cams.length === 0 ? <Text style={styles.hint}>No cameras near this trip's stops yet.</Text> : (
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing.md, paddingVertical: spacing.sm }}>
-          {cams.map(c => <FrameTile key={c.camera.code} item={c} onPress={() => setOpen(c)} />)}
+          {cams.map(c => <LiveCamTile key={c.camera.code} item={c} feed={feed?.get(c.camera.code)} paused={!!open} onPress={() => setOpen(c)} />)}
         </ScrollView>
       )}
       {spend ? <Text style={styles.hint}>{spendLine(spend)}</Text> : null}

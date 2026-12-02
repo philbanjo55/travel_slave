@@ -28,6 +28,9 @@ for (let k = 0; k <= 1000; k++) { const x = k / 100; if (tenVerdict(x) !== verdi
 // 4. NEW-3: "5 of 7 say peaks hidden" beside 39% (2 of 7 = 29%) is refused; the count sits within half a source's share
 eq('Cunningham 2 of 7 / 39%', peaksWords(2, 7, 39), UNSURE_WORDS);
 eq('2 of 7 / 33% stays a count', peaksWords(2, 7, 33), '5 of 7 say peaks hidden');
+// round 13 (NEW-3, fifth review): Wed Moulton 2 of 7 beside 36%, Thu Shane 2 of 7 beside 34% (2 of 7 reads 29%)
+eq('Moulton 2 of 7 / 36%', peaksWords(2, 7, 36), UNSURE_WORDS);
+eq('Shane 2 of 7 / 34%', peaksWords(2, 7, 34), UNSURE_WORDS);
 eq('4 of 6 hidden / 34% stays', peaksWords(2, 6, 34), '4 of 6 say peaks hidden');
 eq('one phrase only (T16)', SPLIT_WORDS, UNSURE_WORDS);
 // the words are read at the slot of the chance shown beside them, not at the stay's start
@@ -37,7 +40,7 @@ const sky = { made: '', of: 7, slots: [
 ] };
 const sk = skyAt(sky as any, '10:15 AM', 60, tz, 39)!;
 eq('slot of the 39% chance', sk.start.out, 39);
-eq('its words fit 39%', peaksWords(sk.start.n, sk.start.of, 39), '4 of 7 say peaks hidden');
+eq('its words fit 39% (3 of 7 = 43%, 4 off)', peaksWords(sk.start.n, sk.start.of, 39), '4 of 7 say peaks hidden');
 eq('no chance given: the start slot', skyAt(sky as any, '10:15 AM', 60, tz)!.start.out, 29);
 
 // 2. S6 / R3-3 / R4-1: true reasons only. Wed (T's plan, made Tue 4:34 PM): Moulton 6:53 (arrive) 8:00-12:15, ski return
@@ -56,11 +59,11 @@ eq('your 4:30 PM: T is at Snake River', atYourTime(route, hm(16, 30), hm(17, 10)
 eq('your 7:10 AM: T waits at Moulton', atYourTime(route, hm(7, 10), hm(8, 25), '7:10 AM'), 'at your 7:10 AM T waits at T.A. Moulton Barn for 8:00 AM');
 eq('your 12:20 PM: T is driving', atYourTime(route, hm(12, 20), hm(12, 30), '12:20 PM'), 'at your 12:20 PM T is driving to Skinny Skis — Return');
 eq('nothing at 6:00 PM', atYourTime(route, hm(18), hm(18, 30), '6:00 PM'), null);
-eq('lower said plainly', chanceCmp(0.35, 0.38), 'lower there (35% vs 38% here)');
+eq('lower said plainly', chanceCmp(0.35, 0.38), 'T moved it to a lower chance (35% there vs 38% here)');
 eq('about the same', chanceCmp(0.39, 0.40), 'about the same (39% there, 40% here)');
 eq('better', chanceCmp(0.49, 0.38), 'better there (49% vs 38% here)');
 eq('stop page in-day move to a lower chance', tMoveWhy({ visits: route, winFrom: hm(16), winTo: hm(16, 45), youFrom: hm(14), youTo: hm(14, 45), youLabel: '2:00 PM', tP: 0.30, youP: 0.38 }),
-  'lower than at your 2:00 PM; at your 2:00 PM T waits at Teton Point Turnout for 3:45 PM');
+  'T moved it to a lower chance (38% at your 2:00 PM)');
 
 // Wed's Details: every change once (North of Kelly and Oxbow were missing), true reasons
 const T = '2026-12-03';
@@ -87,12 +90,12 @@ const r = moveReasons(changes, planner, D);
 console.log(r.join('\n'));
 eq('one line per change, places once', r.length, 6);
 eq('North of Kelly listed, lower said, your 2:00 PM', r.find(x => x.startsWith('North of Kelly')),
-  'North of Kelly → Thu 1:45 PM instead: lower there (35% vs 38% here); at your 2:00 PM T waits at Teton Point Turnout for 3:45 PM');
+  'North of Kelly → Thu 1:45 PM instead: T moved it to a lower chance (35% there vs 38% here)');
 eq('Shane: lower said', r.find(x => x.startsWith('Shane')),
-  'Shane Cabins + Gros Ventre River → Thu 8:15 AM instead: lower there (32% vs 38% here); at your 2:45 PM T waits at Teton Point Turnout for 3:45 PM');
+  'Shane Cabins + Gros Ventre River → Thu 8:15 AM instead: T moved it to a lower chance (32% there vs 38% here)');
 eq('Cunningham both visits, the better visit\'s time', r.find(x => x.startsWith('Cunningham')),
-  'Cunningham Cabin (both visits) → Thu 10:15 AM instead: about the same (39% there, 40% here); at your 4:30 PM T is at Snake River Overlook');
-eq('Oxbow listed', r.find(x => x.startsWith('Oxbow')), 'Oxbow Bend: left out, 23% here; no other day ahead has it; at your 7:10 AM T waits at T.A. Moulton Barn for 8:00 AM');
+  'Cunningham Cabin (both visits) → Thu 10:15 AM instead: about the same (39% there, 40% here); your 4:30 PM goes to Snake River Overlook');
+eq('Oxbow listed', r.find(x => x.startsWith('Oxbow')), 'Oxbow Bend: left out, 23% here; no other day ahead has it');
 eq('never "frees this day"', r.some(x => x.includes('frees this day')), false);
 // 10. R4-7: one count for the tile and the card: places in or out
 eq('Wed count', changeCount(changes, week), { in: 2, out: 4, total: 6, moves: 0 });

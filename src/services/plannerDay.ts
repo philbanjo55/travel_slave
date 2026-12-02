@@ -1,8 +1,8 @@
 // The trip page's day card, in words (no React, no network): the good shots T expects of the
 // big subjects on T's plan and on Phil's own day, the week from today, one line per change
 // saying where the stop went and why, and a flag when the morning re-plan came too late.
-import { DayChange, Plan, PlanRun, PlanVisit, labelMinutes, mineReason, tzMinutes } from './planner';
-import { RouteStop, atYourTime, chanceCmp, freeOnT } from './stopPagePure';
+import { DayChange, Plan, PlanRun, PlanVisit, clockAt, labelMinutes, mineReason, tzMinutes } from './planner';
+import { LOWER_WORDS, RouteStop, chanceCmp, endsAfterDark, takenBy } from './stopPagePure';
 import { VERDICT_TEXT, chancePct, countText, dayTen, expShots, isBig, isLightOnly, lateReplan, verdictOf } from './plannerWords';
 import { TWeek, WeekTotals, mineVisit, movedTo, samePlace, weekTotals } from './plannerWeekPure';
 import { shortStop } from './dayOrder';
@@ -93,7 +93,8 @@ export function moveReasons(changes: DayChange[], planner: DayCore, date: string
     .map(v => ({ name: v.name, arrive: v.arrive ? tzMinutes(v.arrive, tz) : null, from: tzMinutes(v.start, tz), to: v.end ? tzMinutes(v.end, tz) : null, drive: v.drive_min ?? null }));
   const yourTime = (c: DayChange) => {
     const a = labelMinutes(c.was);
-    return a == null || !c.was ? null : atYourTime(route.filter(r => String(r.name ?? '').trim().toLowerCase() !== String(c.name ?? '').trim().toLowerCase()), a, a + Math.max(15, c.dur ?? 0), c.was);
+    // round 13: only another stop T is AT during your time counts as a reason (a wait or a drive there is none)
+    return a == null || !c.was ? null : takenBy(route.filter(r => String(r.name ?? '').trim().toLowerCase() !== String(c.name ?? '').trim().toLowerCase()), a, a + Math.max(15, c.dur ?? 0), c.was);
   };
   return joined.map(c => {
     const nm = c.visits && c.visits > 1 ? `${c.name} (${c.visits === 2 ? 'both' : `all ${c.visits}`} visits)` : c.name;
@@ -106,7 +107,8 @@ export function moveReasons(changes: DayChange[], planner: DayCore, date: string
       // a move to a lower chance says so, then what T's plan does at your time (round 12)
       const lower = !isLightOnly(run) && c.p_good != null && c.wasP != null && Math.round(100 * c.p_good) < Math.round(100 * c.wasP) - 2;
       const at = lower ? yourTime(c) : null;
-      return `${c.name} ${c.was ?? ''} → ${c.now ?? '?'}: ${lower ? `lower, ` : ''}${now}${c.wasP != null ? `, vs ${short({ p_good: c.wasP }, run)} at your time` : ''}${at ? `; ${at}` : ''}`.replace('  ', ' ');
+      if (lower) return `${c.name} ${c.was ?? ''} → ${c.now ?? '?'}: ${LOWER_WORDS} (${chancePct(c.p_good!)} vs ${short({ p_good: c.wasP }, run)} at your time)${at ? `; ${at}` : ''}`.replace('  ', ' ');
+      return `${c.name} ${c.was ?? ''} → ${c.now ?? '?'}: ${now}${c.wasP != null ? `, vs ${short({ p_good: c.wasP }, run)} at your time` : ''}`.replace('  ', ' ');
     }
     if (c.kind === 'added') {
       const fromDate = c.fromDay ? dateOfDay(c.fromDay) : null;
@@ -137,8 +139,7 @@ export function moveReasons(changes: DayChange[], planner: DayCore, date: string
       const when = `${wd(other.date)}${other.visit.start ? ` ${clockOf(other.visit.start, other.run?.params?.tz ?? run?.params?.tz)}` : ''}`;
       if (isLightOnly(other.run)) return `${nm} → ${when} instead: no forecast there yet (typical light)${here ? `, ${here} here` : ''}${at ? `; ${at}` : ''}`;
       const cmp = isLightOnly(run) ? `${short(other.visit, other.run)} there${here ? `, ${here} here` : ''}` : chanceCmp(other.visit.p_good, c.wasP);
-      const lower = c.wasP != null && other.visit.p_good != null && Math.round(100 * other.visit.p_good) < Math.round(100 * c.wasP) - 2;
-      return `${nm} → ${when} instead: ${cmp}${at ? `; ${at}` : lower && c.was ? `; ${freeOnT(c.was)}` : ''}`;
+      return `${nm} → ${when} instead: ${cmp}${at ? `; ${at}` : ''}`;
     }
     return `${nm}: left out${here ? `, ${here} here` : ''}; no other day ahead has it${at ? `; ${at}` : ''}`;
   });
@@ -197,3 +198,38 @@ export function dayScore(planner: DayCore | null, date: string, dayStops: any[],
   };
 }
 
+
+// ---- The Accept bar says what Accept does (round 13, fifth review, 2 Dec 2026) --------------------------------------------
+// R3-4: T's own Wed plan runs Snake River Overlook to 5:15 PM (sunset 4:46 PM); the day bar said so, but the Accept bar
+// ("Accept T's plan from now on") offered the whole week with no word. weekDark: every T row Accept would apply (today's
+// still ahead, every later day's) that runs past sunset, in the day bar's own words, one line for the bar.
+export function weekDark(week: TWeek | null | undefined, today: string, nowMs: number, tiers: Map<string, string | null> | null | undefined,
+  posOf: (stopId: string) => { lat?: number | null; lng?: number | null } | null | undefined, tz?: string | null): string | null {
+  const parts: string[] = [];
+  let sunsetAt: number | null = null;
+  for (const d of week?.days ?? []) {
+    if (d.date < today || !d.best) continue;
+    const vs = (d.best.visits ?? []).filter(v => !v.booked && !(v as any).done && v.start && v.end && tiers?.get(v.stop_id)
+      && (d.date !== today || Date.parse(v.end) > nowMs));
+    const dk = endsAfterDark(vs.map(v => ({ name: v.name, start: Date.parse(v.start!), end: Date.parse(v.end!), lat: posOf(v.stop_id)?.lat, lng: posOf(v.stop_id)?.lng })));
+    for (const x of dk) {
+      parts.push(`${weekdayOf(d.date)} ${shortStop(x.name)} to ${clockAt(new Date(x.end), tz)} (sunset ${clockAt(new Date(x.sunset), tz)})`);
+      sunsetAt = sunsetAt ?? x.sunset;
+    }
+  }
+  return parts.length ? `T's plan ends after dark: ${parts.join('; ')}` : null;
+}
+// N5-3: the robot trip's preview read "4 moved or added · 4 new times" (8) and Accept then changed 14 stops: the line
+// counted only stops that change day or time, while Accept (solver_apply_plan's stops_changed) also counts stops whose
+// order or drive minutes change and the ones set aside. One line led by Accept's own total, then what it is made of.
+export function acceptLine(r: any): string {
+  const all = (r?.days ?? []).flatMap((d: any) => d.stops ?? []);
+  const moved = all.filter((x: any) => x.moved_from || x.kind === 'new').length;
+  const retimed = all.filter((x: any) => x.retimed && !x.moved_from && x.kind !== 'new').length;
+  const aside = (r?.set_aside ?? []).length;
+  const total = Number.isFinite(Number(r?.stops_changed)) && r?.stops_changed != null ? Number(r.stops_changed) : moved + retimed + aside;
+  const other = Math.max(0, total - moved - retimed - aside);
+  const bits = [`${moved} moved or added`, ...(retimed ? [`${retimed} new time${retimed === 1 ? '' : 's'}`] : []),
+    ...(aside ? [`${aside} set aside`] : []), ...(other ? [`${other} only reordered or new drive time`] : [])];
+  return `${total} stop${total === 1 ? '' : 's'} change: ${bits.join(' · ')}`;
+}
