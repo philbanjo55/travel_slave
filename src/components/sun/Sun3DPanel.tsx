@@ -11,7 +11,7 @@ import { fmtMinute, sunPosition } from '../../utils/sunEngine';
 import { framingsOf, saveShot, takeRefusal, useShotSaves, waitingFor } from '../../services/shotSaves';
 import type { Framing, Pair, SkyPos } from '../../utils/sunEngine';
 import { lensColor } from './lensColors';
-import { compassPoint } from './sunStyle';
+import { capFirst, compassPoint, shotName, subjectName } from './sunStyle';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { PhotoXf, RefPhoto, RefPhotoCard, RefPhotoGhost, SeeThroughBar, XF0 } from './RefPhotoOverlay';
 import { Overhead3D, useOverhead3D } from './overhead3d';
@@ -110,6 +110,8 @@ type Props = {
   // Find my spot (17 Nov 2026): the camera height the photo was found at (metres above the ground), used as the starting
   // camera height instead of eye height. Clamped to the height control's range.
   eyeHeight?: number;
+  // The stop's place name: a shot whose subject is only "main" (or its own name) is named after it (S13, round 5).
+  placeName?: string | null;
 };
 
 // The package's prop types don't resolve against this React Native version's types; the props used below are its documented ones.
@@ -246,7 +248,7 @@ function Below({ full, max, hide, children }: { full?: boolean; max: number; hid
   return <ScrollView style={{ maxHeight: max, flexGrow: 0 }} showsVerticalScrollIndicator={false} nestedScrollEnabled>{children}</ScrollView>;
 }
 
-export default function Sun3DPanel({ pair, tripId, stopId, sun, day0, height = 208, full, onJump, onFull, hdOn, onHd, photos, preview, addShot, overhead, others, onPickOther, eyeHeight }: Props) {
+export default function Sun3DPanel({ pair, tripId, stopId, sun, day0, height = 208, full, onJump, onFull, hdOn, onHd, photos, preview, addShot, overhead, others, onPickOther, eyeHeight, placeName }: Props) {
   const web = useRef<any>(null);
   const [phase, setPhase] = useState<Phase>('finding');
   const [region, setRegion] = useState<TerrainRegion | null>(null);
@@ -500,8 +502,10 @@ export default function Sun3DPanel({ pair, tripId, stopId, sun, day0, height = 2
   const [othersOn, setOthersOnState] = useState(lastOthersOn);
   const setOthersOn = useCallback((v: boolean) => { lastOthersOn = v; setOthersOnState(v); }, []);
   const otherList = useMemo(() => (overhead ? [] : (others ?? []).filter(p => p.vantage_id !== pair.vantage_id && (Math.abs(p.v.lat - pair.v.lat) > 1e-6 || Math.abs(p.v.lng - pair.v.lng) > 1e-6))
-    .map(p => ({ id: p.vantage_id, code: p.code ?? null, name: p.shot_name ?? null, lat: p.v.lat, lng: p.v.lng }))), [overhead, others, pair.vantage_id, pair.v.lat, pair.v.lng]);
+    .map(p => ({ id: p.vantage_id, code: null, name: shotName(p), lat: p.v.lat, lng: p.v.lng }))), [overhead, others, pair.vantage_id, pair.v.lat, pair.v.lng]);
   const otherKey = JSON.stringify(otherList);
+  // What the page's stand-spot markers say (their words, drawn on the canvas), for the screen-reader label below.
+  const [othersSaid, setOthersSaid] = useState<string | null>(null);
   useEffect(() => {
     if (!ready || hd) return;
     run(`window.S3D.others && window.S3D.others(${otherKey})`);
@@ -819,6 +823,7 @@ export default function Sun3DPanel({ pair, tripId, stopId, sun, day0, height = 2
       if (typeof m.fine === 'boolean') setGroundFine(m.fine);
       if (!overhead) keepRef.current = { id: pairIdRef.current, eye: (m.moved || 0) > 0 ? { lat: m.lat, lng: m.lng } : null, view: keepRef.current?.id === pairIdRef.current ? keepRef.current.view : null };
     }
+    else if (m.type === 'others') setOthersSaid(Array.isArray(m.shown) ? `${m.shown.join('; ')}${m.hidden ? ` (+${m.hidden} without words)` : ''}` : null);   // S15 / S21: read by the emulator
     else if (m.type === 'otherTap') { if (typeof m.id === 'string' && pickOtherRef.current) pickOtherRef.current(m.id); }
     else if (m.type === 'walk') { walkQ.current.busy = 0; walkQ.current.f = 0; walkQ.current.r = 0; setWalkNote(m.stopped === 'far' ? `That's as far as walk mode goes: ${m.max} m from your saved spot.` : m.stopped === 'sky' ? 'Tap the ground to jump there, not the sky.' : 'That is the edge of the saved terrain.'); }
     else if (m.type === 'hd') { setHdLoading(!!m.loading); setHdShown(!!m.shown); }
@@ -1079,13 +1084,16 @@ export default function Sun3DPanel({ pair, tripId, stopId, sun, day0, height = 2
     : null;
   const left = hd ? hdLeftThisMonth() : null;
   const leftToday = hd ? hdLeftToday() : null;
-  const subject = pair.subject_name || 'The subject';
+  // the subject in words ("the Grand", "Mount Moran"), never a shot name like "main" (walk-through S13)
+  const subject = subjectName(pair, placeName);
   const chips: { label: string; minute: number | null }[] = moments ? [
     { label: `First sun on ${subject}`, minute: moments.firstSubject },
     { label: 'Sun reaches you', minute: moments.firstHere },
     { label: 'You lose the sun', minute: moments.lastHere },
     { label: `Last sun on ${subject}`, minute: moments.lastSubject },
   ] : [];
+  // until the sharp mountains are in, the sun line is worked out on the coarse wide grid and can still change
+  const rough = !!rangeBox && foreground && !rangeIn && !hd;
 
   // the reference photo and the crop over the eye view (a fragment: the plain view's tree is exactly as before split)
   const eyeOverlays = (
@@ -1098,49 +1106,8 @@ export default function Sun3DPanel({ pair, tripId, stopId, sun, day0, height = 2
       {grid === 'chamonix' && pic && !overhead && !preview && !hd ? <ChamonixOverlay pic={pic} unit={unitPx(pic.w, pic.h, lens)} lens={lens} /> : null}
     </>
   );
-  return (
-    <View style={full ? styles.fullWrap : undefined} accessibilityLabel={overhead ? `Overhead 3D ${ready ? 'ready' : phase}, ${overhead.pairs.length} shots` : `3D view ${ready ? 'ready' : phase}${full ? ` · photos ${refList.length} of ${photos?.length ?? 0}` : ''}${splitOn ? ` · split ${splitMode}` : ''}`}>
-      <View style={[styles.frame, full ? styles.frameFull : { height }]} pointerEvents={preview ? 'none' : 'auto'}
-        onLayout={full ? (e => { const { width: w, height: h } = e.nativeEvent.layout; setBox(b => (b && Math.abs(b.w - w) < 0.5 && Math.abs(b.h - h) < 0.5 ? b : { w, h })); }) : undefined}>
-        <View style={[styles.web, glassOn ? styles.glass : null, splitSat && box ? { position: 'absolute', top: 0, left: 0, right: 0, height: splitTop, flex: undefined } : null]} pointerEvents="box-none"
-          onLayout={e => { const { width: w, height: h } = e.nativeEvent.layout; setPic(p => (p && Math.abs(p.w - w) < 0.5 && Math.abs(p.h - h) < 0.5 ? p : { w, h })); }}>
-        {region && b64 && !holding ? (
-          <Web
-            ref={web}
-            key={hd ? `${region.id}:hd:${gen}` : `${region.id}|${near?.id ?? ''}|${gen}`}
-            source={hd && hdCfg ? { html: SUN3D_GOOGLE_HTML, baseUrl: hdCfg.origin } : { html: SUN3D_HTML }}
-            originWhitelist={['*']}
-            javaScriptEnabled
-            onMessage={onMessage}
-            onRenderProcessGone={onGone}
-            onContentProcessDidTerminate={onGone}
-            scrollEnabled={false}
-            overScrollMode="never"
-            setSupportMultipleWindows={false}
-            androidLayerType="hardware"
-            style={styles.web}
-          />
-        ) : null}
-        {splitTer && box ? (
-          // Terrain split: the web view covers both halves; the photo and the crop belong to the eye view on top
-          <View style={[styles.eyeBox, { height: splitTop }]} pointerEvents="box-none">{eyeOverlays}</View>
-        ) : eyeOverlays}
-        </View>
-        {splitOn && box ? (
-          <SplitLayer
-            run={run} ready={ready} readyN={readyN} mode={splitMode} onMode={setSplitMode} top={splitTop} h={box.h} frac={splitFrac} onFrac={setSplitFrac}
-            pair={pair} others={others} eye={at ?? (keepRef.current?.id === pair.vantage_id && keepRef.current.eye ? keepRef.current.eye : pair.v)}
-            lens={lens} jumps={jumps} walking={walking} sink={splitSink} onPick={id => pickOtherRef.current?.(id)} viewColor={lensColor(pickLens.id)}
-          />
-        ) : null}
-        {waiting ? (
-          <View style={styles.cover} pointerEvents="none">
-            <Text style={styles.coverText}>{waiting}</Text>
-            {coverProg ? <View style={styles.coverBar}><ProgressBar label={hd || holding ? 'HD picture' : '3D view'} text={coverProg.text} steps={'steps' in coverProg ? coverProg.steps : LOAD_STEPS} step={coverProg.step} within={coverProg.within} compact /></View> : null}
-          </View>
-        ) : null}
-        {oh.controls}
-        <View style={[styles.topRow, preview || overhead || clean ? { display: 'none' } : null]} pointerEvents="box-none" onLayout={e => setTopH(Math.round(e.nativeEvent.layout.height))}>
+  const topRowEl = (
+        <View style={[styles.topRow, !full ? styles.topRowAbove : null, preview || overhead || clean ? { display: 'none' } : null]} pointerEvents="box-none" onLayout={e => setTopH(Math.round(e.nativeEvent.layout.height))}>
           {/* Camera, then lens (Phil, 23 Nov 2026): 4x5 and 6x17 are backs on the same camera with the same four lenses;
               the Fuji 6x9 is its own camera with a fixed 90 mm, so it has no lens choice */}
           <View style={styles.camRow}>
@@ -1327,6 +1294,54 @@ export default function Sun3DPanel({ pair, tripId, stopId, sun, day0, height = 2
             ) : null}
           </View>
         </View>
+  );
+  return (
+    // collapsable={false}: a plain View that only carries a label is flattened away by React Native, and its label with it
+    // (emulator runs 7-8, 1 Dec 2026: "3D view ready ... · other spots: ..." and "Overhead 3D ready" never reached the
+    // screen reader or the uiautomator tree, so the marker words could not be read). Kept as a real view, it says them.
+    <View collapsable={false} style={full ? styles.fullWrap : undefined} accessibilityLabel={overhead ? `Overhead 3D ${ready ? 'ready' : phase}, ${overhead.pairs.length} shots` : `3D view ${ready ? 'ready' : phase}${full ? ` · photos ${refList.length} of ${photos?.length ?? 0}` : ''}${splitOn ? ` · split ${splitMode}` : ''}${othersSaid && othersOn && !hd ? ` · other spots: ${othersSaid}` : ''}`}>
+      {!full ? topRowEl : null}
+      <View style={[styles.frame, full ? styles.frameFull : { height }]} pointerEvents={preview ? 'none' : 'auto'}
+        onLayout={full ? (e => { const { width: w, height: h } = e.nativeEvent.layout; setBox(b => (b && Math.abs(b.w - w) < 0.5 && Math.abs(b.h - h) < 0.5 ? b : { w, h })); }) : undefined}>
+        <View style={[styles.web, glassOn ? styles.glass : null, splitSat && box ? { position: 'absolute', top: 0, left: 0, right: 0, height: splitTop, flex: undefined } : null]} pointerEvents="box-none"
+          onLayout={e => { const { width: w, height: h } = e.nativeEvent.layout; setPic(p => (p && Math.abs(p.w - w) < 0.5 && Math.abs(p.h - h) < 0.5 ? p : { w, h })); }}>
+        {region && b64 && !holding ? (
+          <Web
+            ref={web}
+            key={hd ? `${region.id}:hd:${gen}` : `${region.id}|${near?.id ?? ''}|${gen}`}
+            source={hd && hdCfg ? { html: SUN3D_GOOGLE_HTML, baseUrl: hdCfg.origin } : { html: SUN3D_HTML }}
+            originWhitelist={['*']}
+            javaScriptEnabled
+            onMessage={onMessage}
+            onRenderProcessGone={onGone}
+            onContentProcessDidTerminate={onGone}
+            scrollEnabled={false}
+            overScrollMode="never"
+            setSupportMultipleWindows={false}
+            androidLayerType="hardware"
+            style={styles.web}
+          />
+        ) : null}
+        {splitTer && box ? (
+          // Terrain split: the web view covers both halves; the photo and the crop belong to the eye view on top
+          <View style={[styles.eyeBox, { height: splitTop }]} pointerEvents="box-none">{eyeOverlays}</View>
+        ) : eyeOverlays}
+        </View>
+        {splitOn && box ? (
+          <SplitLayer
+            run={run} ready={ready} readyN={readyN} mode={splitMode} onMode={setSplitMode} top={splitTop} h={box.h} frac={splitFrac} onFrac={setSplitFrac}
+            pair={pair} others={others} eye={at ?? (keepRef.current?.id === pair.vantage_id && keepRef.current.eye ? keepRef.current.eye : pair.v)}
+            lens={lens} jumps={jumps} walking={walking} sink={splitSink} onPick={id => pickOtherRef.current?.(id)} viewColor={lensColor(pickLens.id)}
+          />
+        ) : null}
+        {waiting ? (
+          <View style={styles.cover} pointerEvents="none">
+            <Text style={styles.coverText}>{waiting}</Text>
+            {coverProg ? <View style={styles.coverBar}><ProgressBar label={hd || holding ? 'HD picture' : '3D view'} text={coverProg.text} steps={'steps' in coverProg ? coverProg.steps : LOAD_STEPS} step={coverProg.step} within={coverProg.within} compact /></View> : null}
+          </View>
+        ) : null}
+        {oh.controls}
+        {full ? topRowEl : null}
         {clean ? (
           <TouchableOpacity
             onPress={() => setFrameOnly(false)}
@@ -1357,7 +1372,7 @@ export default function Sun3DPanel({ pair, tripId, stopId, sun, day0, height = 2
           </View>
         ) : null}
         {refOn && refMode === 'card' && !clean ? (
-          <RefPhotoCard photos={refList} index={Math.min(refIdx, refList.length - 1)} onIndex={setRefIdx} onSee={() => setRefMode('see')} onClose={() => setRefMode('off')} top={8 + topH + 2} />
+          <RefPhotoCard photos={refList} index={Math.min(refIdx, refList.length - 1)} onIndex={setRefIdx} onSee={() => setRefMode('see')} onClose={() => setRefMode('off')} top={full ? 8 + topH + 2 : 8} />
         ) : null}
         {refOn && refMode === 'see' && !clean ? (
           // above the caption; while walking, above the walk arrows (bottom-left, up to 192 dp)
@@ -1392,9 +1407,10 @@ export default function Sun3DPanel({ pair, tripId, stopId, sun, day0, height = 2
       ) : null}
       {ready && lit ? (
         <Text style={[styles.status, pad]}>
-          <Text style={lit.subjectLit ? styles.sunOn : undefined}>{subject}: {lit.subjectLit ? 'in the sun' : lit.up ? 'in shadow' : 'no sun'}</Text>
+          <Text style={lit.subjectLit ? styles.sunOn : undefined}>{capFirst(subject)}: {lit.subjectLit ? 'in the sun' : lit.up ? 'in shadow' : 'no sun'}</Text>
           <Text>  ·  </Text>
           <Text style={lit.hereLit ? styles.sunOn : undefined}>You: {lit.hereLit ? 'in the sun' : lit.up ? 'in shade' : 'no sun'}</Text>
+          {rough ? <Text style={styles.roughText}>  · rough until the mountains load</Text> : null}
         </Text>
       ) : phase === 'error' && problem ? (
         <Text style={[styles.status, pad]}>{problem}</Text>
@@ -1498,12 +1514,11 @@ export default function Sun3DPanel({ pair, tripId, stopId, sun, day0, height = 2
       )}
       {ready ? (
         <View style={[styles.aboutRow, pad]}>
-          {perf && !hd ? (
-            <Text style={styles.perf} numberOfLines={1} accessibilityLabel={`Smoothness: ${perfLine(perf)}`}>Smoothness: {perfLine(perf)}</Text>
-          ) : null}
           {foreBusy && !hd && !foreBar ? <Text style={styles.perf}>Foreground loading…</Text> : null}
           {hdBar && !waiting ? <View style={styles.foreBar}><ProgressBar label="HD picture" text={hdBar.text} steps={hdBar.steps} step={hdBar.step} compact /></View> : null}
-          {foreBar ? <View style={styles.foreBar}><ProgressBar label="Foreground" text={foreBar.text} steps={foreBar.steps} step={foreBar.step} within={foreBar.within} compact /></View> : null}
+          {/* the count says how many parts are done, matching the lit segments ("Buildings 3 of 4" sat over 2 lit: S18) */}
+          {foreBar ? <View style={styles.foreBar}><ProgressBar label="Foreground" text={foreBar.text} steps={foreBar.steps} step={foreBar.step} within={foreBar.within} compact
+            count={`${Math.max(0, foreBar.step)} of ${foreBar.steps.length} done`} /></View> : null}
           {hd && left != null ? <Text style={styles.perf}>HD views left: {leftToday != null ? `${leftToday} today, ` : ''}{left} this month</Text> : null}
           <TouchableOpacity
             onPress={() => Linking.openURL(`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${pair.v.lat},${pair.v.lng}&heading=${look ?? 0}`).catch(() => {})}
@@ -1549,6 +1564,10 @@ export default function Sun3DPanel({ pair, tripId, stopId, sun, day0, height = 2
             <Text style={styles.note}>{region?.color_credit || (region?.ground === 'green' ? FAROES_CREDIT : TETON_CREDIT)}</Text>
           ) : null}
           {savedLine ? <Text style={styles.note} accessibilityLabel={savedLine}>{savedLine}</Text> : null}
+          {/* a check for testing, not for the shoot (walk-through S21): only under About */}
+          {perf && !hd ? (
+            <Text style={styles.perf} numberOfLines={1} accessibilityLabel={`Smoothness: ${perfLine(perf)}`}>Smoothness: {perfLine(perf)}</Text>
+          ) : null}
         </View>
       ) : null}
       </Below>
@@ -1582,9 +1601,13 @@ const styles = StyleSheet.create({
   rightBtns: { flexDirection: 'row', alignItems: 'center', gap: 6, flexWrap: 'wrap', justifyContent: 'flex-end', flexShrink: 1, marginLeft: 'auto' },
   hdBtn: { minWidth: 40, height: 32, borderRadius: 8, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 8, borderWidth: 1, borderColor: '#444444', backgroundColor: 'rgba(0,0,0,0.55)' },
   fullBtn: { width: 36, height: 32, borderRadius: 8, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: '#444444', backgroundColor: 'rgba(0,0,0,0.55)' },
-  caption: { position: 'absolute', left: 10, right: 10, bottom: 8, color: '#ffffff', fontSize: 11, textShadowColor: 'rgba(0,0,0,0.9)', textShadowRadius: 3, textShadowOffset: { width: 0, height: 1 } },
+  // a dark pill, so the frame box's lines never run through the words (walk-through S15)
+  caption: { position: 'absolute', left: 8, bottom: 8, maxWidth: '96%', color: '#ffffff', fontSize: 11, backgroundColor: 'rgba(0,0,0,0.6)', borderRadius: 4, overflow: 'hidden', paddingHorizontal: 6, paddingVertical: 2 },
   captionHd: { top: 46, bottom: undefined },   // Google's attribution has the bottom of the picture
   status: { color: colors.textSecondary, fontSize: 13, marginTop: 8, paddingHorizontal: 2 },
+  roughText: { color: colors.textTertiary, fontWeight: '400' },
+  // the small view: the buttons sit above the picture, not on it (walk-through S15: two rows covered the mountains)
+  topRowAbove: { position: 'relative', top: 0, left: 0, right: 0, marginBottom: 8 },
   sunOn: { color: '#F0B04A', fontWeight: '700' },
   fullPad: { paddingHorizontal: 14 },
   pad: { position: 'absolute', left: 14, bottom: 44, width: 148, height: 148 },

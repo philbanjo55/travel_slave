@@ -23,7 +23,9 @@ const QUICK: { kind: QuickKind; label: string; needs?: 'time' | 'place' }[] = [
 ];
 const TIMES = ['12:00', '13:00', '14:00', '15:00', '16:00', '16:30', '17:00', '17:30', '18:00', '18:30', '19:00', '20:00'];
 const clock = (t: string) => { const [h, m] = t.split(':').map(Number); return `${((h + 11) % 12) + 1}${m ? ':' + String(m).padStart(2, '0') : ''} ${h < 12 ? 'AM' : 'PM'}`; };
-const HINT = 'dinner at 7 · skip Oxbow today · running an hour late · peaks are out · nailed the barns · why is Oxbow on Thursday?';
+// The examples in the box: services/tellHint (pure, tested in tools/day_number/round8_test.ts).
+import { tellHint } from '../../services/tellHint';
+export { tellHint };
 
 type Phase =
   | { k: 'write' }
@@ -49,9 +51,9 @@ function Lines({ note }: { note: TNote }) {
   );
 }
 
-export function TellTSheet({ visible, onClose, tripId, date, dayLabel, places, startText, startNote }: {
+export function TellTSheet({ visible, onClose, tripId, date, dayLabel, places, startText, startNote, dayStops, when }: {
   visible: boolean; onClose: () => void; tripId: string; date: string; dayLabel: string; places: string[];
-  startText?: string; startNote?: TNote | null;
+  startText?: string; startNote?: TNote | null; dayStops?: string[] | null; when?: string;
 }) {
   const [text, setText] = useState('');
   const [phase, setPhase] = useState<Phase>({ k: 'write' });
@@ -136,7 +138,7 @@ export function TellTSheet({ visible, onClose, tripId, date, dayLabel, places, s
           <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ gap: spacing.md, paddingBottom: spacing.xl }}>
             {phase.k === 'write' ? (
               <>
-                <TextInput ref={box} value={text} onChangeText={setText} multiline placeholder={HINT} placeholderTextColor={colors.textTertiary}
+                <TextInput ref={box} value={text} onChangeText={setText} multiline placeholder={tellHint(dayStops, when)} placeholderTextColor={colors.textTertiary}
                   style={styles.input} accessibilityLabel="Your note for T" maxLength={1000} />
                 <TouchableOpacity onPress={() => send()} disabled={text.trim().length < 2} style={[styles.primary, text.trim().length < 2 && { opacity: 0.4 }]}
                   activeOpacity={0.8} accessibilityRole="button" accessibilityLabel="Send the note to T">
@@ -239,8 +241,12 @@ export function TellTSheet({ visible, onClose, tripId, date, dayLabel, places, s
 }
 
 // The row on a day card: the button, the notes in force for the day, notes waiting for the OK or for signal.
-export function TellTRow({ tripId, date, dayLabel, places, open, onOpened, above, side }: {
+export function TellTRow({ tripId, date, dayLabel, places, open, onOpened, above, side, dayStops, when }: {
   tripId: string; date: string; dayLabel: string; places: string[];
+  // 'today', else the day's weekday: which examples the box shows (round 8, T20)
+  when?: string;
+  // The day's own photo stops (short names), for the examples in the box.
+  dayStops?: string[] | null;
   // A note to start from (the plan check's "Tell T" link): the sheet opens with this text.
   open?: string | null; onOpened?: () => void;
   // The card's main action (shown above the buttons) and a second button beside Tell T.
@@ -292,8 +298,8 @@ export function TellTRow({ tripId, date, dayLabel, places, open, onOpened, above
         </TouchableOpacity>
         {side}
       </View>
-      <TellTSheet visible={!!sheet} onClose={() => { setSheet(null); refreshNotes(tripId); }} tripId={tripId} date={date} dayLabel={dayLabel}
-        places={places} startText={sheet?.text} startNote={sheet?.note ?? null} />
+      <TellTSheet visible={!!sheet} onClose={() => { setSheet(null); refreshNotes(tripId); }} tripId={tripId} date={date} dayLabel={dayLabel} when={when}
+        places={places} startText={sheet?.text} startNote={sheet?.note ?? null} dayStops={dayStops} />
     </View>
   );
 }

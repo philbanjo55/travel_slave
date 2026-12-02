@@ -403,7 +403,7 @@ export function SplitLayer({ run, ready, readyN, mode, onMode, top, h, frac, onF
     else setReq(r => ({ n: r.n + 1, center: { lat: me.pos!.lat, lng: me.pos!.lng } }));
   };
   const meLine = !me.on ? null : me.perm === 'no' ? 'Location is off for this app' : !me.pos ? 'Finding you…'
-    : `${meOut && ter ? "You're outside this map" : `You · ±${Math.max(1, Math.round(me.pos.acc ?? 0))} m`} · ${fmtDist(distanceM(me.pos, pair.v))} to ${pair.code ?? 'the shot'}`;
+    : `${meOut && ter ? "You're outside this map" : `You · ±${Math.max(1, Math.round(me.pos.acc ?? 0))} m`} · ${fmtDist(distanceM(me.pos, pair.v))} to the shot`;
   return (
     <>
       {sat ? (

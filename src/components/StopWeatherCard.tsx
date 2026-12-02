@@ -8,8 +8,12 @@ import {
   conditionIcon, readScore, forecastMode, forecastConfidence, shortDate, updatedAgoText,
   buildSourceComparison, cToF, kmhToMph, rainCell, inchesText, kmToMiles,
   verifyStopWeather, VerifyResult, verificationStatus,
-  allFields, fieldLabel, fieldValueText, SourceReading,
+  allFields, fieldLabel, fieldValueText, SourceReading, middleOfModels, rainAmountText, forecastLocalDate,
 } from '../services/weather';
+import { dateAt } from '../services/planner';
+import { cloudHigh } from '../services/stopPagePure';
+import { fmtMinute } from '../utils/sunEngine';
+import { sunTimes } from './StopWeatherCompact';
 
 interface Props {
   stopId: string;
@@ -25,6 +29,13 @@ interface Props {
   // when open skip the temperature headline the picture already shows.
   foldable?: boolean;
   hideHeadline?: boolean;
+  // fromT (walk-through S1, 1 Dec 2026): T plans this trip and its own sources already gave the verdict at the top of
+  // the card ("5 of 6 say peaks hidden"), so this card keeps to plain facts: no stars, no "Excellent · go", no
+  // "9 of 10 shootable", no golden hour / dark badges (one source's light words; T's light is on its own card).
+  fromT?: boolean;
+  timeLabel?: string | null;               // the stop's time, for "about 0.1 mm at 3:30 PM"
+  sunAt?: { lat: number; lng: number } | null;   // the stop's pin: sunrise / sunset with Sun & Moon's maths
+  tz?: string;
 }
 
 // The comparison table, declared as data. Adding a column is one line here;
@@ -124,7 +135,10 @@ function voteTone(level: string | null | undefined) {
   return { icon: 'checkmark-circle-outline', color: colors.textTertiary };
 }
 
-export default function StopWeatherCard({ stopId, shotType, dayDate, weather, foldable, hideHeadline }: Props) {
+// Plain words for the centre vote (it qualifies the stars, so it only shows where they do).
+const VOTE_WORDS: Record<string, string> = { AGREED: 'Models agree', MIXED: 'Models differ a little', CONTESTED: 'Models disagree' };
+
+export default function StopWeatherCard({ stopId, shotType, dayDate, weather, foldable, hideHeadline, fromT, timeLabel, sunAt, tz }: Props) {
   const [row, setRow] = useState<WeatherRow | null>(weather ?? null);
   const [folded, setFolded] = useState(!!foldable);
   const [loaded, setLoaded] = useState(weather !== undefined);
@@ -158,13 +172,16 @@ export default function StopWeatherCard({ stopId, shotType, dayDate, weather, fo
   const feels = row.apparent_temperature_c;
   const showFeels = feels != null && Math.abs((feels ?? 0) - (row.temperature_c ?? 0)) >= 2;
   const dir = windDir(row.wind_direction_deg);
-  const score = readScore(shotType ?? null, row);
+  const prov = row.raw?.provenance;
+  const score = fromT ? null : readScore(shotType ?? null, row);
   const mode = forecastMode(row, dayDate);
-  const conf = forecastConfidence(dayDate);
+  const conf = forecastConfidence(dayDate, dateAt(tz));
+  const mid = middleOfModels(row);
+  const offMin = prov?.utc_offset_seconds != null ? Math.round(prov.utc_offset_seconds / 60) : null;
+  const sun = sunTimes(sunAt, forecastLocalDate(row) ?? dayDate, offMin);
   const confColor = conf?.level === 'HIGH' ? colors.signalOk
     : conf?.level === 'MEDIUM' ? colors.signalWarning : colors.accent;
   const vstatus = verificationStatus(row);
-  const prov = row.raw?.provenance;
   const cmp = buildSourceComparison(row);
 
   // Precip split — only show parts that are non-zero.
@@ -213,64 +230,44 @@ export default function StopWeatherCard({ stopId, shotType, dayDate, weather, fo
           ) : null}
         </View>
         <View style={styles.badgeFlow}>
-          <View style={[styles.flag, mode.preview ? styles.flagPreview : styles.flagReal]}>
-            <Ionicons
-              name={mode.preview ? 'flask-outline' : 'calendar-outline'}
-              size={9}
-              color={mode.preview ? colors.signalWarning : colors.signalOk}
-            />
-            <Text style={[styles.flagText, { color: mode.preview ? colors.signalWarning : colors.signalOk }]}>
-              {mode.preview ? `PREVIEW · ${shortDate(mode.forecastDate)}` : `LIVE · ${shortDate(mode.forecastDate)}`}
-            </Text>
-          </View>
-          {conf ? (
-            <View style={[styles.flag, { borderColor: confColor }]}>
-              <Text style={[styles.flagText, { color: confColor }]}>
-                {conf.level} · {conf.daysOut}d
+          {/* Plain words (walk-through S7 / S21): no LIVE / PREVIEW / HIGH · 1d / VERIFIED codes. A row that is not this
+              day's forecast says so; otherwise the compact card above already says how far out it is. */}
+          {mode.preview ? (
+            <View style={[styles.flag, styles.flagPreview]}>
+              <Ionicons name="alert-circle-outline" size={9} color={colors.signalWarning} />
+              <Text style={[styles.flagText, { color: colors.signalWarning }]}>
+                {mode.forecastDate ? `Stand-in: forecast for ${shortDate(mode.forecastDate)}` : 'Stand-in: not this day\'s forecast'}
               </Text>
             </View>
+          ) : !fromT && conf ? (
+            <Text style={styles.plainTag}>{conf.daysOut === 0 ? 'Forecast for today' : `Forecast ${conf.daysOut} day${conf.daysOut === 1 ? '' : 's'} out`}</Text>
           ) : null}
           {cmp.hasMulti ? (
             <TouchableOpacity
               activeOpacity={0.7}
               onPress={() => setShowCompare(v => !v)}
               style={[styles.badge, styles.vBadge, { borderColor: cmp.cloudOutlier ? colors.signalWarning : colors.textTertiary }]}
+              accessibilityRole="button" accessibilityLabel={showCompare ? 'Hide the models side by side' : 'Compare the models side by side'}
             >
               <Ionicons name="git-compare-outline" size={9}
                 color={cmp.cloudOutlier ? colors.signalWarning : colors.textSecondary} />
               <Text style={[styles.badgeText, { color: cmp.cloudOutlier ? colors.signalWarning : colors.textSecondary }]}>
-                {cmp.sources.filter(s => s.present).length} SOURCES
+                Compare models
               </Text>
               <Ionicons name={showCompare ? 'chevron-up' : 'chevron-down'} size={9}
                 color={cmp.cloudOutlier ? colors.signalWarning : colors.textSecondary} />
             </TouchableOpacity>
           ) : null}
-          <TouchableOpacity
-            activeOpacity={0.7}
-            onPress={() => setShowVerify(v => !v)}
-            style={[styles.badge, styles.vBadge, { borderColor: vstatus.verified ? colors.signalOk : colors.accent }]}
-          >
-            <Ionicons
-              name={vstatus.verified ? 'shield-checkmark' : 'shield-outline'}
-              size={9}
-              color={vstatus.verified ? colors.signalOk : colors.accent}
-            />
-            <Text style={[styles.badgeText, { color: vstatus.verified ? colors.signalOk : colors.accent }]}>
-              {vstatus.verified ? 'VERIFIED' : 'UNVERIFIED'}
-            </Text>
-            <Ionicons name={showVerify ? 'chevron-up' : 'chevron-down'} size={9}
-              color={vstatus.verified ? colors.signalOk : colors.accent} />
-          </TouchableOpacity>
-          {row.is_golden_hour ? (
+          {!fromT && row.is_golden_hour ? (
             <View style={[styles.badge, { borderColor: colors.signalWarning }]}>
               <Ionicons name="sunny-outline" size={9} color={colors.signalWarning} />
-              <Text style={[styles.badgeText, { color: colors.signalWarning }]}>GOLDEN HOUR</Text>
+              <Text style={[styles.badgeText, { color: colors.signalWarning }]}>Golden hour</Text>
             </View>
           ) : null}
-          {row.is_dark ? (
+          {!fromT && row.is_dark ? (
             <View style={[styles.badge, { borderColor: colors.textTertiary }]}>
               <Ionicons name="moon-outline" size={9} color={colors.textTertiary} />
-              <Text style={[styles.badgeText, { color: colors.textTertiary }]}>DARK</Text>
+              <Text style={[styles.badgeText, { color: colors.textTertiary }]}>Dark</Text>
             </View>
           ) : null}
           {fog ? (
@@ -320,7 +317,7 @@ export default function StopWeatherCard({ stopId, shotType, dayDate, weather, fo
           <Ionicons name={voteTone(cmp.agreement).icon as any} size={11}
             color={voteTone(cmp.agreement).color} />
           <Text style={[styles.voteLevel, { color: voteTone(cmp.agreement).color }]}>
-            {cmp.agreement}
+            {VOTE_WORDS[cmp.agreement] ?? cmp.agreement}
           </Text>
           <Text style={styles.voteNote} numberOfLines={1}>
             {cmp.voteShootable != null && cmp.voteCentres != null
@@ -332,21 +329,25 @@ export default function StopWeatherCard({ stopId, shotType, dayDate, weather, fo
 
       {/* Detail grid */}
       <View style={styles.grid}>
-        <Metric icon="cloud-outline" label="CLOUD" value={row.cloud_cover_pct != null ? `${row.cloud_cover_pct}%` : '—'}
-          sub={`L ${n(row.cloud_cover_low_pct)} · M ${n(row.cloud_cover_mid_pct)} · H ${n(row.cloud_cover_high_pct)}`} />
-        <Metric icon="rainy-outline" label="RAIN" value={row.precip_probability_pct != null ? `${row.precip_probability_pct}%` : '—'}
-          sub={precipParts.length ? precipParts.join(' · ') : 'none expected'} />
+        {/* The middle of the models for this hour (walk-through S2), each labelled for what it is; the one-model numbers
+            stay in Compare models. A sky of mostly high cloud says so under the number, as the small card does (round 10,
+            S2: "CLOUD 96%" under "All 6 say peaks out"). */}
+        <Metric icon="cloud-outline" label="CLOUD" value={pct(mid?.cloud ?? row.cloud_cover_pct)}
+          sub={mid ? `low cloud ${pct(mid.low)}${cloudHigh(mid.cloud, mid.low, row.cloud_cover_high_pct) ? ' · mostly high cloud' : ''}`
+            : `L ${n(row.cloud_cover_low_pct)} · M ${n(row.cloud_cover_mid_pct)} · H ${n(row.cloud_cover_high_pct)}`} />
+        <Metric icon="rainy-outline" label="RAIN CHANCE" value={pct(mid?.rainChance ?? row.precip_probability_pct)}
+          sub={(mid ? rainAmountText(mid.rainMm, timeLabel) : null) ?? (precipParts.length ? precipParts.join(' · ') : 'none expected')} />
         <Metric icon="navigate-outline" label="WIND" value={windText(row.wind_speed_kmh)}
-          sub={`gusts ${windText(row.wind_gusts_kmh)}${dir ? ` · ${dir}` : ''}`} />
-        <Metric icon="eye-outline" label="VISIBILITY" value={visibilityText(row.visibility_m)}
-          sub={row.relative_humidity_pct != null ? `${row.relative_humidity_pct}% humidity` : ' '} />
-        {/* Sun times: the sunrise/sunset columns are timestamptz and serialize
-            in UTC, so clockFromISO would render an hour off in BST/IST etc.
-            raw.sunrise/sunset hold the location's local wall-clock (Open-Meteo
-            timezone=auto) — correct everywhere regardless of device timezone. */}
-        <Metric icon="sunny-outline" label="SUNRISE" value={clockFromISO(row.raw?.sunrise ?? row.sunrise)}
+          sub={`gusts ${windText(mid?.gustKmh ?? row.wind_gusts_kmh)}${dir ? ` · from ${dir}` : ''}`} />
+        {row.visibility_m != null ? (
+          <Metric icon="eye-outline" label="VISIBILITY" value={visibilityText(row.visibility_m)}
+            sub={row.relative_humidity_pct != null ? `${row.relative_humidity_pct}% humidity` : ' '} />
+        ) : null}
+        {/* Sun times: Sun & Moon's own maths at the stop's pin when the page gives it (same rounding as the slider);
+            else raw.sunrise/sunset, the location's local wall clock (Open-Meteo timezone=auto). */}
+        <Metric icon="sunny-outline" label="SUNRISE" value={sun ? fmtMinute(sun.rise) : clockFromISO(row.raw?.sunrise ?? row.sunrise)}
           sub={row.uv_index != null ? `UV ${Math.round(row.uv_index)}` : ' '} />
-        <Metric icon="moon-outline" label="SUNSET" value={clockFromISO(row.raw?.sunset ?? row.sunset)}
+        <Metric icon="moon-outline" label="SUNSET" value={sun ? fmtMinute(sun.set) : clockFromISO(row.raw?.sunset ?? row.sunset)}
           sub={row.surface_pressure_hpa != null ? `${Math.round(row.surface_pressure_hpa)} hPa` : ' '} />
       </View>
 
@@ -356,6 +357,9 @@ export default function StopWeatherCard({ stopId, shotType, dayDate, weather, fo
           in this file. */}
       {showCompare && cmp.hasMulti ? (
         <View style={styles.compareWrap}>
+          {/* How many models the card's numbers are the middle of: here only, so the card's face carries one count, T's
+              sources (S14, round 5). */}
+          {mid?.centres ? <Text style={styles.voteNote}>The card's numbers are the middle of {mid.centres} models.</Text> : null}
           {/* The centre vote now reads on the face of the card, so it is not
               repeated here. What is left is the one thing this dropdown knows
               and the face does not: a single source sitting far off the others
@@ -623,7 +627,11 @@ export default function StopWeatherCard({ stopId, shotType, dayDate, weather, fo
         </View>
       ) : null}
 
-      {/* Verification dropdown — toggled by the header badge */}
+      {/* The pull's own check (was a VERIFIED / UNVERIFIED badge in the header): a plain link at the end */}
+      <TouchableOpacity onPress={() => setShowVerify(v => !v)} hitSlop={{ top: 8, bottom: 8 }} accessibilityRole="button"
+        accessibilityLabel={showVerify ? 'Hide the forecast check' : 'Check this forecast against Open-Meteo'}>
+        <Text style={styles.cmpKeyLink}>{showVerify ? 'Hide the check' : 'Check this forecast ›'}</Text>
+      </TouchableOpacity>
       {showVerify ? (
         <View style={styles.verifyResult}>
           <View style={styles.verifyHead}>
@@ -702,7 +710,8 @@ function Metric({ icon, label, value, sub }: { icon: any; label: string; value: 
         <Text style={styles.metricLabel}>{label}</Text>
       </View>
       <Text style={styles.metricValue}>{value}</Text>
-      {sub ? <Text style={styles.metricSub} numberOfLines={1}>{sub}</Text> : null}
+      {/* two lines (round 8, NEWER-8: "about 0.3 mm at 11:…", "gusts 17 mph · from …" were cut) */}
+      {sub ? <Text style={styles.metricSub} numberOfLines={2}>{sub}</Text> : null}
     </View>
   );
 }
@@ -734,13 +743,14 @@ const styles = StyleSheet.create({
   },
   flagPreview: { borderColor: colors.signalWarning },
   flagReal: { borderColor: colors.signalOk },
-  flagText: { fontSize: 8, fontWeight: '700', letterSpacing: 0.8 },
+  flagText: { fontSize: 10, fontWeight: '700' },
+  plainTag: { fontSize: 11, color: colors.textTertiary },
   badge: {
     flexDirection: 'row', alignItems: 'center', gap: 3,
     borderWidth: 1, borderRadius: radius.sm,
     paddingHorizontal: 5, paddingVertical: 2,
   },
-  badgeText: { ...typography.labelMedium, fontSize: 8 },
+  badgeText: { fontSize: 10, fontWeight: '600' },
 
   headline: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, marginBottom: spacing.sm },
   temp: { fontFamily: 'Georgia', fontSize: 34, fontWeight: '400', color: colors.textPrimary },

@@ -5,6 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { format } from 'date-fns';
 import { CameraFrame, PhilLabel, labelFrame, frameSummary, ago, clockAt, solverAction } from '../../services/planner';
 import { colors, spacing, radius, typography } from '../../theme';
+import { camShow, minSince, nightAt, oldText } from '../../services/cameraAge';
 
 const LABELS: { key: PhilLabel; text: string }[] = [
   { key: 'clear', text: 'Hills clear' },
@@ -70,17 +71,7 @@ export function useNow(everyMs = 15_000): number {
   useEffect(() => { const id = setInterval(() => setNow(Date.now()), everyMs); return () => clearInterval(id); }, [everyMs]);
   return now;
 }
-export function oldText(min: number): string {
-  if (min < 1) return 'just taken';
-  if (min < 60) return `${Math.round(min)} min old`;
-  const h = Math.floor(min / 60), r = Math.round(min % 60);
-  return `${h} h${r ? ` ${r} min` : ''} old`;
-}
-function pulledText(min: number): string {
-  if (min < 1) return 'pulled just now';
-  if (min < 60) return `pulled ${Math.round(min)} min ago`;
-  return `pulled ${Math.round(min / 60)} h ago`;
-}
+export { oldText };
 // Minutes since a camera-local "13:30" (from a file name or the camera's clock), today in its zone.
 export function localAgeMin(hm: string, tz: string | null | undefined, now = Date.now()): number | null {
   const m = hm.match(/^(\d{1,2}):(\d{2})/);
@@ -93,14 +84,23 @@ export function localAgeMin(hm: string, tz: string | null | undefined, now = Dat
     return Math.max(0, d);
   } catch { return null; }
 }
-// short: for a chip on the picture; long: a line under it. sourceIso = the server's Last-Modified, when the camera has
-// no clock but its server says when the file changed.
-export function liveAge(live: { at: Date; picture: string | null }, tz: string | null | undefined, now: number, sourceIso?: string | null) {
-  const min = live.picture ? localAgeMin(live.picture, tz, now)
-    : sourceIso && Number.isFinite(Date.parse(sourceIso)) ? Math.max(0, (now - Date.parse(sourceIso)) / 60000) : null;
-  if (min != null) return { short: oldText(min), long: `Picture ${oldText(min)}`, min };
-  const pulled = pulledText(Math.max(0, (now - live.at.getTime()) / 60000));
-  return { short: `no clock · ${pulled}`, long: `No clock on this camera · ${pulled}`, min: null };
+// How old a live picture is by its OWN time (walk-through S11, 1 Dec 2026): the camera-local time in its address
+// (templated archives, Roundshot), else its server's Last-Modified. null = the picture carries no time (YouTube
+// stills); when it was fetched is never its age. camShow (services/cameraAge) turns this into the words.
+export function liveMin(live: { picture: string | null }, tz: string | null | undefined, now: number, sourceIso?: string | null): number | null {
+  if (live.picture) return localAgeMin(live.picture, tz, now);
+  return minSince(sourceIso, now);
+}
+// The words for one camera's picture on show: live (with its own age), saved (with its own age), or neither.
+export function showFor(c: CameraFrame, live: { picture: string | null; failed: boolean } | null, now: number, opts?: { sourceIso?: string | null; stuck?: boolean; night?: boolean | null; printsClock?: boolean }) {
+  const savedAt = c.frame ? c.frame.taken_at ?? c.frame.captured_at : null;
+  const night = opts?.night ?? nightAt(c.camera.lat, c.camera.lng, now) ?? false;
+  return camShow({
+    loaded: !!live, failed: !!live?.failed, liveMin: live && !live.failed ? liveMin(live, c.camera.tz, now, opts?.sourceIso) : null,
+    night, stuck: !!opts?.stuck, savedMin: c.frame?.url ? minSince(savedAt, now) : null,
+    // the camera prints its own clock (solver-actions has_clock, from the labeller's camera_time_text)
+    printsClock: opts?.printsClock ?? !!(c.frame as any)?.has_clock,
+  });
 }
 
 // Live view: the camera's picture now, reloaded every 30 s while open. The new
@@ -162,15 +162,18 @@ export function useLive(camera: CameraFrame['camera'] | undefined, on: boolean, 
 }
 
 // Full-size frame with Live (straight from the camera now) and labels.
-export function FrameModal({ item, onClose }: { item: CameraFrame | null; onClose: () => void }) {
+// status: the Feeds page's word on this camera (its picture's source time, stuck), so the big picture says the same (R3-6).
+export function FrameModal({ item, onClose, status }: { item: CameraFrame | null; onClose: () => void; status?: { status: string; sourceIso: string | null } | null }) {
   const [live, setLive] = useState(false);
   const liveView = useLive(item?.camera, live);
   const now = useNow();
   if (!item) return null;
   const { camera, frame } = item;
   const uri = live ? liveView?.uri : frame?.url ?? undefined;
-  const liveMeta = !liveView ? 'loading live' : liveView.failed ? `camera not answering · last pulled ${ago(liveView.at.toISOString())}`
-    : `live · ${liveAge(liveView, camera.tz, now).long.toLowerCase()}`;
+  // Live was asked for: show the camera's picture as it is, with its own age (no saved stand-in).
+  const lv = live ? showFor({ camera, frame: null }, liveView, now, { printsClock: !!(frame as any)?.has_clock, sourceIso: status?.sourceIso ?? null, stuck: status?.status === 'frozen' }) : null;
+  const savedMin = frame ? minSince(frame.taken_at ?? frame.captured_at, now) : null;
+  const liveMeta = !lv ? '' : lv.badge === 'loading' ? 'loading live' : lv.line.charAt(0).toLowerCase() + lv.line.slice(1);
   return (
     <Modal visible transparent animationType="fade" onRequestClose={onClose}>
       <View style={styles.modalBg}>
@@ -180,7 +183,7 @@ export function FrameModal({ item, onClose }: { item: CameraFrame | null; onClos
               <Text style={styles.camName}>{camera.name}</Text>
               <Text style={styles.camMeta}>
                 {[camera.island, camera.distance_km != null ? `${camera.distance_km} km away` : null,
-                  live ? liveMeta : frame ? ago(frame.taken_at ?? frame.captured_at) : 'no frame'].filter(Boolean).join(' · ')}
+                  live ? liveMeta : savedMin != null ? `saved picture ${oldText(savedMin)}` : 'no frame'].filter(Boolean).join(' · ')}
               </Text>
             </View>
             <TouchableOpacity onPress={onClose} accessibilityLabel="Close" style={styles.closeBtn}>
@@ -189,7 +192,7 @@ export function FrameModal({ item, onClose }: { item: CameraFrame | null; onClos
           </View>
           {uri ? <Image source={{ uri }} style={styles.bigImage} resizeMode="contain" /> : <View style={styles.bigImage} />}
           <View style={styles.modalRow}>
-            <Text style={styles.summary}>{live ? (liveView && !liveView.failed ? `${liveAge(liveView, camera.tz, now).long} · refreshes every 30 s` : 'Live view, refreshes every 30 s')
+            <Text style={styles.summary}>{live ? (lv && lv.badge !== 'loading' && lv.badge !== 'off' ? `${lv.line} · refreshes every 30 s` : 'Live view, refreshes every 30 s')
               : frameSummary(frame)}</Text>
             <TouchableOpacity onPress={() => setLive(v => !v)} style={styles.liveBtn}>
               <Ionicons name={live ? 'time-outline' : 'radio-outline'} size={14} color={colors.accent} />
@@ -218,7 +221,7 @@ export function FrameTile({ item, onPress, wide }: { item: CameraFrame; onPress:
         : <View style={[styles.tileImage, wide && styles.tileImageWide, styles.empty]}><ActivityIndicator color={colors.textTertiary} /></View>}
       <Text style={styles.tileName} numberOfLines={1}>{camera.name}</Text>
       <Text style={styles.tileMeta} numberOfLines={1}>
-        {camera.distance_km != null ? `${camera.distance_km} km · ` : ''}{frame ? ago(frame.taken_at ?? frame.captured_at) : '—'}
+        {camera.distance_km != null ? `${camera.distance_km} km · ` : ''}{frame ? oldText(minSince(frame.taken_at ?? frame.captured_at, Date.now()) ?? 0) : '—'}
       </Text>
       <Text style={styles.tileLabel} numberOfLines={1}>
         {frameSummary(frame)}{frame?.phil_label ? ' · you ✓' : ''}

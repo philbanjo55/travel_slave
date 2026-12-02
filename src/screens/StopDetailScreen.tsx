@@ -11,7 +11,8 @@ import { getPhotoUri } from '../services/photoCache';
 import { usePhotoUpload } from '../hooks/usePhotoUpload';
 import { useTripStore } from '../store/tripStore';
 import StopTCard from '../components/planner/StopTCard';
-import { skyAt, skyWords } from '../services/planner';
+import { labelMinutes, minutesLabel, skyAt, skyWords, tzMinutes } from '../services/planner';
+import { daylit, judgeStay, staySkyLine, weatherFromT } from '../services/stopPagePure';
 import StopWeatherCard from '../components/StopWeatherCard';
 import StopWeatherCompact from '../components/StopWeatherCompact';
 import MissingScreen from '../components/MissingScreen';
@@ -26,11 +27,13 @@ import StopLocationEditor from '../components/StopLocationEditor';
 import StopDurationEditor from '../components/StopDurationEditor';
 import StopPlannerSection from '../components/planner/StopPlannerSection';
 import StopCameraHero, { useNearbyFrames } from '../components/planner/StopCameraHero';
-import { useDayPlanner } from '../components/planner/DayPlannerHints';
+import { camerasNow } from '../services/cameraAge';
+import { stopHint, useDayPlanner } from '../components/planner/DayPlannerHints';
 import { OPTION3_UI, PLANNER_ON } from '../utils/variant';
 import { colors, typography, spacing, radius } from '../theme';
 import { minutesToHoursMin, addMinutesToTimeLabel } from '../utils/helpers';
 import { photoGroupPhotos, photoGroupStops, splitStopPhotos } from '../utils/photoGroups';
+import { cleanNote, clockOrder, previousByClock } from '../services/stopNote';
 
 const { width } = Dimensions.get('window');
 
@@ -119,12 +122,29 @@ export default function StopDetailScreen() {
   const stops = day?.stops || [];
   const stopIndex = stops.findIndex((s: any) => s.id === stopId);
   const stop = stops[stopIndex];
-  const prevStop = stopIndex > 0 ? stops[stopIndex - 1] : null;
+  // the stop before this one by the clock (walk-through S8: list order after Accepts is not time order)
+  const prevStop: any = stop ? previousByClock<any>(stops, stop.id) : null;
 
   // TEST app only (mockup S3e): the nearest camera's picture on top with the
   // forecast over it, the planner's chance for this stop, the weather folded.
   const planner = useDayPlanner(PLANNER_ON ? currentTripData?.trip?.id ?? null : null, day?.date, currentTripData?.days ?? []);
   const stopSky = skyAt(planner?.sky, stop?.time_label, stop?.duration_minutes, planner?.run?.params?.tz);
+  // The weather headline reads the stay as the T card does (stopPagePure judgeStay, S9 round 5): a stay of 45 min or
+  // more at its best moment ("4 of 6 say peaks hidden at 9:00 AM, best of your stay"), a shorter one at its start.
+  const skyTz = planner?.run?.params?.tz;
+  // (the daylight rule of the T card, round 8 NEWER-2: a long stay's best moment is never after sunset)
+  const stayLit = daylit(stop?.lat, stop?.lng);
+  const stayRead = judgeStay(planner?.sky?.slots, s => tzMinutes(s.t, skyTz), s => s.out, labelMinutes(stop?.time_label), stop?.duration_minutes,
+    stayLit ? (s => stayLit(s.t)) : null);
+  // a stay wholly before sunrise / after sunset says so in the weather line too (the card's own words, oneChance)
+  const stopHintNow = stop ? stopHint(stop.id, planner, stop.name, stop.time_label) : null;
+  // The weather card keeps to plain facts on a trip T plans (S1). Decided before T's plan has loaded too (round 9, run
+  // 10: the first seconds of Jenny Lake's page showed "EXCELLENT · Dry, calm, clear — go · 9 of 10 shootable" because
+  // the card took "no plan yet" for "T does not plan this trip"); a trip T has no plan for at all shows the stars once
+  // that is known.
+  const wxFromT = weatherFromT(PLANNER_ON, planner);
+
+  const stopDark = stopHintNow?.dark ?? null;
   const { cams, reload: reloadCams } = useNearbyFrames(PLANNER_ON && stop?.lat != null && stop?.lng != null
     ? { lat: stop.lat, lng: stop.lng } : null);
   // While cameras load the picture's space is kept; with none near, the full
@@ -184,7 +204,7 @@ export default function StopDetailScreen() {
 
   // Full day route in Google Maps
   const openFullDayRoute = () => {
-    const pts = stops.filter((s: any) => s.lat && s.lng);
+    const pts = clockOrder<any>(stops).filter((s: any) => s.lat && s.lng);
     if (pts.length < 2) return;
     // geo: doesn't support waypoints, so use web URL (requires internet)
     const origin = `${pts[0].lat},${pts[0].lng}`;
@@ -199,9 +219,9 @@ export default function StopDetailScreen() {
   };
 
   const SIGNAL_CONFIG: Record<string, any> = {
-    ok:      { color: colors.signalOk,      label: 'SIGNAL OK'   },
-    warning: { color: colors.signalWarning, label: 'WEAK SIGNAL' },
-    none:    { color: colors.signalNone,    label: 'NO SIGNAL'   },
+    ok:      { color: colors.signalOk,      label: 'Phone signal'      },
+    warning: { color: colors.signalWarning, label: 'Weak phone signal' },
+    none:    { color: colors.signalNone,    label: 'No phone signal'   },
   };
   const signal = stop.signal_status ? SIGNAL_CONFIG[stop.signal_status] : null;
 
@@ -227,9 +247,12 @@ export default function StopDetailScreen() {
       <ScrollView showsVerticalScrollIndicator={false} directionalLockEnabled disableScrollViewPanResponder
         onScroll={pingNearView} scrollEventThrottle={100}
         contentContainerStyle={{ paddingBottom: insets.bottom + 16 }}>
-        {hero ? <StopCameraHero cams={cams} weather={OPTION3_UI ? null : stop.weather ?? null} timeLabel={stop.time_label} onClosed={reloadCams} dayDate={day?.date} compact={OPTION3_UI} /> : null}
+        {hero ? <StopCameraHero cams={cams} weather={OPTION3_UI ? null : stop.weather ?? null} timeLabel={stop.time_label} onClosed={reloadCams} dayDate={day?.date} compact={OPTION3_UI} tripId={currentTripData?.trip?.id ?? null} /> : null}
         {/* Option 3 (Phil, 29 Nov 2026): the weather is a small card that is always there, More opens the full one. */}
-        {OPTION3_UI ? <StopWeatherCompact stopId={stop.id} shotType={stop.shot_type} dayDate={day?.date} weather={stop.weather ?? null} timeLabel={stop.time_label} skyText={stopSky ? skyWords(stopSky.start) : null} /> : null}
+        {OPTION3_UI ? <StopWeatherCompact stopId={stop.id} shotType={stop.shot_type} dayDate={day?.date} weather={stop.weather ?? null} timeLabel={stop.time_label}
+          skyText={stayRead.long && stayRead.best && !stopDark ? skyWords(stayRead.best.slot) : stopSky ? skyWords(stopSky.start, stopHintNow && !stopHintNow.done ? Math.round(stopHintNow.p * 100) : null) : stopDark ? stopDark : null}
+          skyLine={stayRead.long && stayRead.best && !stopDark ? staySkyLine(skyWords(stayRead.best.slot), minutesLabel(stayRead.best.min), stayRead.best.slot.out) : null} fromT={wxFromT} sky={planner?.sky ?? null} tz={planner?.run?.params?.tz ?? currentTripData?.trip?.timezone ?? undefined}
+          sunAt={stop.lat != null && stop.lng != null ? { lat: stop.lat, lng: stop.lng } : null} /> : null}
         {PLANNER_ON && !OPTION3_UI && !hero ? (
           <StopWeatherCard stopId={stop.id} shotType={stop.shot_type} dayDate={day?.date} weather={stop.weather ?? null} />
         ) : null}
@@ -286,7 +309,8 @@ export default function StopDetailScreen() {
         {/* Planner chance + settings (TEST app only until the solver is signed off) */}
         {PLANNER_ON && OPTION3_UI ? (
           <StopTCard stopId={stop.id} planner={planner} tripId={currentTripData?.trip?.id ?? null} tripDate={day?.date ?? null}
-            days={currentTripData?.days ?? []} timeLabel={stop.time_label ?? null} tz={currentTripData?.trip?.timezone ?? undefined} />
+            days={currentTripData?.days ?? []} timeLabel={stop.time_label ?? null} tz={currentTripData?.trip?.timezone ?? undefined}
+            name={stop.name} duration={stop.duration_minutes ?? null} camNow={camerasNow(cams, Date.now())} />
         ) : null}
         {PLANNER_ON && !OPTION3_UI && (
           <StopPlannerSection stopId={stop.id} planner={planner} tripId={currentTripData?.trip?.id ?? null} tripDate={day?.date ?? null}
@@ -309,11 +333,11 @@ export default function StopDetailScreen() {
         />
 
         {/* Info (TEST: under the map instead) */}
-        {!PLANNER_ON && stop.info && (
+        {!PLANNER_ON && stop.info && cleanNote(stop.info) ? (
           <View style={styles.infoCard}>
-            <Text style={styles.infoText}>{stop.info}</Text>
+            <Text style={styles.infoText}>{cleanNote(stop.info)}</Text>
           </View>
-        )}
+        ) : null}
 
         {/* Actions */}
         <View style={styles.actions}>
@@ -329,8 +353,8 @@ export default function StopDetailScreen() {
           {prevStop?.lat && prevStop?.lng && stop.lat && stop.lng && (
             <TouchableOpacity style={styles.actionBtn} onPress={openRouteFromPrev}>
               <Ionicons name="git-commit-outline" size={18} color={colors.textPrimary} />
-              <Text style={styles.actionText}>
-                Route from {prevStop.name?.replace(/^[^\w]*/, '').split(' ').slice(0, 3).join(' ')}
+              <Text style={[styles.actionText, { flexShrink: 1 }]}>
+                Route from {prevStop.name?.replace(/^[^\w]*/, '')}
               </Text>
             </TouchableOpacity>
           )}
@@ -396,11 +420,13 @@ export default function StopDetailScreen() {
           </View>
         )}
 
-        {PLANNER_ON && stop.info && (() => {
-          const long = stop.info.length > 280 || stop.info.split('\n').length > 6;
+        {PLANNER_ON && stop.info && cleanNote(stop.info) && (() => {
+          // the note without its old tag line ("[B] · MOVABLE · …": walk-through S12); the database note is unchanged
+          const note = cleanNote(stop.info);
+          const long = note.length > 280 || note.split('\n').length > 6;
           return (
             <View style={styles.infoCard}>
-              <Text style={styles.infoText} numberOfLines={long && !infoOpen ? 6 : undefined}>{stop.info}</Text>
+              <Text style={styles.infoText} numberOfLines={long && !infoOpen ? 6 : undefined}>{note}</Text>
               {long ? (
                 <TouchableOpacity onPress={() => setInfoOpen(o => !o)} hitSlop={{ top: 8, bottom: 8 }} accessibilityRole="button"
                   accessibilityLabel={infoOpen ? 'Show less of the note' : 'Show the whole note'}>

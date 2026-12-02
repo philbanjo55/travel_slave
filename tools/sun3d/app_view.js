@@ -2415,8 +2415,14 @@
       }
       return { x, sx: ex, sy: ey, dir };
     }).sort((a, b) => b.x.d - a.x.d);   // far ones first (near on top)
-    const edgeTaken = [];
-    for (const t of items) {
+    // The label says the shot's short NAME, never its code (round 5, 1 Dec 2026: "T4 · 8 m", "T12 · 94 m", "T11 · 96 m"
+    // read like the planner T and were drawn on top of each other at the Moulton barns). Labels are laid out nearest
+    // first: one that would sit on a label already placed is lifted (up to three rows, with a line down to its spot),
+    // else its words are left out and only its dot stays (the nearer one keeps its words). Drawn farthest first.
+    const shortLbl = n => { let t = String(n || '').replace(/\s*\(.*?\)\s*/g, ' ').replace(/\s+/g, ' ').trim(); if (t.length > 18) t = t.slice(0, 17).trim() + '\u2026'; return t; };
+    const edgeTaken = [], boxes = [], lay = new Map();
+    const hitBox = b => boxes.some(o => b.x0 < o.x1 && b.x1 > o.x0 && b.y0 < o.y1 && b.y1 > o.y0);
+    for (const t of [...items].sort((a, b) => a.x.d - b.x.d)) {
       const { x, dir } = t; let { sx, sy } = t;
       if (dir) {   // keep edge markers from piling on one another
         const clash = () => edgeTaken.some(e => e.dir === dir && Math.abs(e.x - sx) < 70 && Math.abs(e.y - sy) < 38);
@@ -2426,11 +2432,44 @@
         for (let k = 0; k < 8 && clash() && (dir === 'left' || dir === 'right'); k++) sy = Math.max(80, sy - 40);
         edgeTaken.push({ dir, x: sx, y: sy });
       }
-      const up = Math.round(x.up), lines = [`${x.o.code || x.o.name || 'Spot'} · ${fmt(x.d)}`, `${up === 0 ? 'level' : up > 0 ? `${up} m up` : `${-up} m down`}${x.steep >= 20 ? ` · steep ${Math.round(x.steep)}°` : ''}`];
-      let dotX = sx, dotY = sy - 22, align = 'center', tx = sx, ty0 = sy - 32;
+      // The height line only when it says something (round 8, S15: Moulton's four stand spots each carried "1 m down" and
+      // the labels stacked on one another): 3 m or more up / down, or steep ground on the way.
+      const up = Math.round(x.up), more = Math.abs(up) >= 3 || x.steep >= 20;
+      const lines = [`${shortLbl(x.o.name) || x.o.code || 'Spot'} \u00b7 ${fmt(x.d)}`];
+      if (more) lines.push(`${up === 0 ? 'level' : up > 0 ? `${up} m up` : `${-up} m down`}${x.steep >= 20 ? ` \u00b7 steep ${Math.round(x.steep)}\u00b0` : ''}`);
+      g.font = '700 12px Roboto, system-ui, sans-serif';
+      const tw = Math.max(...lines.map(l => g.measureText(l).width)) + 6;
+      let lift = 0, dx = 0, words = true;
+      if (!dir) {
+        // A label that would sit on one already placed moves beside its spot, else above it (up to three rows), with a
+        // line to its spot; it stays inside the view (the top one was cut off), its line crosses no other label's words,
+        // and labels keep 3 px apart; else only its dot stays (round 8, S15).
+        const th = lines.length * 15 - 3, side = tw / 2 + 12;
+        const box = (ox, l) => ({ x0: sx + ox - tw / 2 - 3, x1: sx + ox + tw / 2 + 3, y0: sy - 32 - l - th - 3, y1: sy - 32 - l + 3 });
+        const lead = (ox, l) => ({ x0: Math.min(sx, sx + ox) - 1, x1: Math.max(sx, sx + ox) + 1, y0: sy - 32 - l + 4, y1: sy - 28 });
+        const ok = (ox, l) => { const b = box(ox, l); return b.y0 >= 2 && b.x0 >= 2 && b.x1 <= w - 2 && !hitBox(b) && ((ox === 0 && l === 0) || !hitBox(lead(ox, l))); };
+        const tries = [[0, 0], [-side, 0], [side, 0], [0, 34], [-side, 34], [side, 34], [0, 68], [0, 102]];
+        const hit = tries.find(([ox, l]) => ok(ox, l));
+        if (hit) { [dx, lift] = hit; boxes.push(box(dx, lift)); } else words = false;
+      } else {
+        const bx = dir === 'right' ? { x0: sx - 14 - tw, x1: sx - 14 } : dir === 'left' ? { x0: sx + 14, x1: sx + 14 + tw } : { x0: sx - tw / 2, x1: sx + tw / 2 };
+        const b = { ...bx, y0: sy - 32, y1: sy + 32 };
+        if (hitBox(b)) words = false; else boxes.push(b);
+      }
+      lay.set(t, { sx, sy, lines, lift, dx, words });
+    }
+    {   // what the markers say, for the app (its screen-reader label, so the emulator can read the canvas): only on a change
+      const shown = items.map(t => lay.get(t)).filter(L => L.words).map(L => L.lines[0]);
+      const hidden = items.length - shown.length, sig = shown.join('|') + '#' + hidden;
+      if (sig !== OTH.sig) { OTH.sig = sig; post({ type: 'others', shown, hidden }); }
+    }
+    for (const t of items) {
+      const { x, dir } = t, L = lay.get(t), { sx, sy, lines, lift, words } = L, dx = L.dx || 0;
+      let dotX = sx, dotY = sy - 22, align = 'center', tx = sx + dx, ty0 = sy - 32 - lift;
       if (!dir) {
         g.lineWidth = 2; g.strokeStyle = 'rgba(0,0,0,0.6)'; g.beginPath(); g.moveTo(sx, sy); g.lineTo(sx, sy - 18); g.stroke();
-        g.beginPath(); g.arc(sx, sy - 22, 6, 0, 2 * Math.PI); g.fillStyle = '#ffffff'; g.fill(); g.lineWidth = 2; g.strokeStyle = '#000000'; g.stroke();
+        if ((lift || dx) && words) { g.lineWidth = 1.5; g.strokeStyle = 'rgba(255,255,255,0.75)'; g.beginPath(); g.moveTo(sx, sy - 28); g.lineTo(sx + dx, ty0 + 4); g.stroke(); }
+        g.beginPath(); g.arc(sx, sy - 22, words ? 6 : 4, 0, 2 * Math.PI); g.fillStyle = '#ffffff'; g.fill(); g.lineWidth = 2; g.strokeStyle = '#000000'; g.stroke();
       } else {
         const a = { right: 0, down: Math.PI / 2, left: Math.PI, up: -Math.PI / 2 }[dir];
         dotX = sx; dotY = sy;
@@ -2442,18 +2481,22 @@
         else if (dir === 'down') { ty0 = sy - 14; }
         else { ty0 = sy + 30; }
       }
-      g.textAlign = align; g.textBaseline = 'bottom'; g.lineJoin = 'round';
-      for (let i = 0; i < lines.length; i++) {
-        const ly = dir === 'left' || dir === 'right' ? ty0 + i * 15 : ty0 - (lines.length - 1 - i) * 15;
-        g.font = `${i ? 600 : 700} ${i ? 11 : 12}px Roboto, system-ui, sans-serif`;
-        g.lineWidth = 3.5; g.strokeStyle = 'rgba(0,0,0,0.85)'; g.strokeText(lines[i], tx, ly);
-        g.fillStyle = i && x.steep >= 30 ? '#ffb4a8' : '#ffffff'; g.fillText(lines[i], tx, ly);
+      if (words) {
+        g.textAlign = align; g.textBaseline = 'bottom'; g.lineJoin = 'round';
+        for (let i = 0; i < lines.length; i++) {
+          const ly = dir === 'left' || dir === 'right' ? ty0 + i * 15 : ty0 - (lines.length - 1 - i) * 15;
+          g.font = `${i ? 600 : 700} ${i ? 11 : 12}px Roboto, system-ui, sans-serif`;
+          g.lineWidth = 3.5; g.strokeStyle = 'rgba(0,0,0,0.85)'; g.strokeText(lines[i], tx, ly);
+          g.fillStyle = i && x.steep >= 30 ? '#ffb4a8' : '#ffffff'; g.fillText(lines[i], tx, ly);
+        }
       }
       OTH.dots.push({ id: x.o.id, x: dotX, y: dotY });
     }
   }
   const ohCap = (a, b, k) => { const dx = b.x - a.x, dy = b.y - a.y, l = Math.hypot(dx, dy); return l > k ? { x: a.x + dx / l * k, y: a.y + dy / l * k } : b; };
   const ohShort = n => { let t = String(n || '').replace(/\s*\(.*?\)\s*/g, ' ').trim(); if (t.length > 14) t = t.replace(/^(Mount|Mt\.?)\s+/i, ''); if (t.length > 14) t = t.split(/\s+/)[0]; return t; };
+  // a shot's short name for the labels from above (round 5: its name, not its code)
+  const ohShort2 = n => { let t = String(n || '').replace(/\s*\(.*?\)\s*/g, ' ').replace(/\s+/g, ' ').trim(); if (t.length > 18) t = t.slice(0, 17).trim() + '\u2026'; return t; };
   const ohKm = m => m >= 1000 ? `${(m / 1000).toFixed(m >= 10000 ? 0 : 1)} km` : `${Math.round(m / 10) * 10} m`;
   function ohLabel(g, t, x, y, bold, align) {
     g.font = `${bold ? 700 : 600} 12px Roboto, system-ui, sans-serif`; g.textAlign = align || 'left'; g.textBaseline = 'middle';
@@ -2613,7 +2656,7 @@
     }
     const boxes = [];   // their codes, the selected one first; a code that would sit on another is left out (zoomed far out)
     for (const d of [ds, ...P.filter(d => d.s !== sel)]) {
-      const on = d.s === sel, r = on ? 8 : 6, t = `${d.s.star ? '★ ' : ''}${d.s.code || d.s.name || ''}`.trim();
+      const on = d.s === sel, r = on ? 8 : 6, t = `${d.s.star ? '★ ' : ''}${ohShort2(d.s.name) || d.s.code || ''}`.trim();
       if (!t) continue;
       g.font = `${on ? 700 : 600} 12px Roboto, system-ui, sans-serif`;
       const tw = g.measureText(t).width, hit = bx => boxes.some(b => bx.x0 < b.x1 && bx.x1 > b.x0 && bx.y0 < b.y1 && bx.y1 > b.y0);

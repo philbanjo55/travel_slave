@@ -1,0 +1,144 @@
+// What a camera picture is allowed to say about itself (walk-through S11 / X6, 1 Dec 2026).
+// Seen on 30 Nov at 8 PM Jackson time: a YouTube still showing noon daylight under "● live ·
+// no clock · pulled just now", a "Night" badge over a daylight picture, two different ages on
+// one card. The rules here:
+//   - ONE age per picture, the picture's own time (the camera's clock, its file name, its
+//     server's Last-Modified). When the picture was fetched is never its age.
+//   - "live" only when that own time is within LIVE_MAX_MIN.
+//   - No own time (YouTube stills): "time unknown", never "live"; at night there (sun below
+//     the horizon at the camera) or when the archive says the camera is stuck, the last
+//     daylight picture we saved is shown instead, with its own age.
+// Pure: no React, so tools/camera_age/camera_age_test.ts can check every case.
+import { sunPosition } from '../utils/sunEngine';
+
+export const LIVE_MAX_MIN = 20;
+// A picture older than this while the camera answers: it is stuck on an old picture.
+export const STUCK_MIN = 45;
+
+export function oldText(min: number): string {
+  if (min < 1) return 'just taken';
+  const m = Math.round(min);
+  if (m < 60) return `${m} min old`;
+  if (m >= 48 * 60) return `${Math.round(m / 1440)} days old`;
+  const h = Math.floor(m / 60), r = m % 60;
+  return `${h} h${r ? ` ${r} min` : ''} old`;
+}
+
+// Minutes since an ISO time, never below 0 (a camera clock a minute ahead of the phone).
+export function minSince(iso: string | null | undefined, now: number): number | null {
+  if (!iso) return null;
+  const t = Date.parse(iso);
+  return Number.isFinite(t) ? Math.max(0, (now - t) / 60000) : null;
+}
+
+// Sun below the horizon at the camera. null when the camera has no position.
+export function nightAt(lat: number | null | undefined, lng: number | null | undefined, now: number): boolean | null {
+  if (lat == null || lng == null || !Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+  return sunPosition(now, lat, lng).alt < 0;
+}
+
+// The labeller's cloud codes (webcam-archive CLOUD) in plain words.
+const CLOUD: Record<string, string> = {
+  above_hills: 'cloud above the peaks',
+  touching_tops: 'cloud touching the tops',
+  covering_hills: 'cloud covering the peaks',
+};
+export function cloudWords(code: string | null | undefined): string | null {
+  return code ? CLOUD[code] ?? null : null;
+}
+// "Peaks hidden, cloud covering the peaks" from a picture's reading.
+export function peaksWords(hillsVisible: boolean | null | undefined, cloud: string | null | undefined): string | null {
+  if (hillsVisible == null) return null;
+  const c = cloudWords(cloud);
+  return `Peaks ${hillsVisible ? 'clear' : 'hidden'}${c ? `, ${c}` : ''}`;
+}
+
+export type CamBadge = 'live' | 'old' | 'stuck' | 'unknown' | 'printed' | 'night' | 'off' | 'loading';
+export type CamShow = {
+  live: boolean;      // the picture on show is the camera's picture now, and recent
+  useSaved: boolean;  // show the last saved daylight picture, not the live one
+  badge: CamBadge;
+  chip: string;       // on the picture
+  short: string;      // after "3 cameras · "
+  line: string;       // under the picture
+};
+
+// liveMin: age of the live picture by its own time (null = it has none); savedMin: age of the
+// last saved daylight picture (null = none saved).
+// printsClock (round 8, S11 / X6): the camera prints its own clock on its pictures (the labeller read one,
+// webcam_frames.camera_time from camera_time_text). A live still with no time the app can read then says that its time is
+// on the picture, never "time unknown" under a picture that shows "12:14:44 PM".
+export function camShow(p: {
+  loaded: boolean; failed: boolean; liveMin: number | null; night: boolean; stuck: boolean; savedMin: number | null; printsClock?: boolean;
+}): CamShow {
+  const saved = p.savedMin != null ? oldText(p.savedMin) : null;
+  // The saved daylight picture with its own age; without one, the live picture as it is.
+  const savedOr = (badge: CamBadge, chip: string, lineSaved: string, lineNone: string): CamShow => saved
+    ? { live: false, useSaved: true, badge, chip: `${chip} · ${saved}`, short: `${chip}, ${saved}`, line: `${lineSaved}, ${saved}` }
+    : { live: false, useSaved: false, badge, chip: `${chip} · time unknown`, short: `${chip}, time unknown`, line: lineNone };
+  if (!p.loaded) {
+    return saved
+      ? { live: false, useSaved: true, badge: 'loading', chip: `saved · ${saved}`, short: saved, line: `Saved picture ${saved} · loading the camera` }
+      : { live: false, useSaved: false, badge: 'loading', chip: 'loading', short: 'loading', line: 'Loading the camera…' };
+  }
+  if (p.failed) {
+    return saved
+      ? { live: false, useSaved: true, badge: 'off', chip: `saved · ${saved}`, short: saved, line: `Camera not answering · saved picture ${saved}` }
+      : { live: false, useSaved: false, badge: 'off', chip: 'not answering', short: 'not answering', line: 'Camera not answering' };
+  }
+  if (p.liveMin != null) {
+    const age = oldText(p.liveMin);
+    if (p.liveMin <= LIVE_MAX_MIN) {
+      return { live: true, useSaved: false, badge: p.night ? 'night' : 'live', chip: `● live · ${age}`, short: `live, ${age}`,
+               line: p.night ? `Night there · live picture ${age}` : `Live · picture ${age}` };
+    }
+    if (p.night && saved) return savedOr('night', 'night there', 'Night there: last daylight picture', '');
+    return { live: false, useSaved: false, badge: p.liveMin > STUCK_MIN ? 'stuck' : 'old', chip: `picture ${age}`, short: age,
+             line: `Picture ${age}: the camera is behind` };
+  }
+  // No time of its own on the picture.
+  if (p.night) return savedOr('night', 'night there', 'Night there: last daylight picture', 'Night there · picture time unknown');
+  if (p.stuck) return savedOr('stuck', 'looks stuck', 'Camera looks stuck: last new picture', 'Camera looks stuck · picture time unknown');
+  if (p.printsClock) {
+    return { live: false, useSaved: false, badge: 'printed', chip: 'time on the picture', short: 'time on the picture',
+             line: 'Live picture: the camera prints its time on it' };
+  }
+  return { live: false, useSaved: false, badge: 'unknown', chip: 'time unknown', short: 'time unknown',
+           line: 'Picture time unknown: this camera gives none' };
+}
+
+// The reading line under a picture (round 8, X6: "Peaks clear, cloud touching the tops (11:33 AM picture)" under a live
+// picture stamped 11:48 read as a third time for one picture). The reading is from a saved picture: say so in words.
+export function readingLine(read: string | null, savedClock: string | null, liveOnShow: boolean): string | null {
+  if (!read) return null;
+  return liveOnShow && savedClock ? `Read on the ${savedClock} picture: ${read.charAt(0).toLowerCase()}${read.slice(1)}` : read;
+}
+
+// ---- What the cameras see now, beside the forecast (round 10, R3-2, 1 Dec 2026) -------------------------------------
+// Tue 3:21 PM: Jenny Lake read "all 6 say peaks out · Good bet 77%" and the day weather "Afternoon: all 6 say peaks out"
+// while every camera's 3:35 PM picture read the peaks hidden. T's chance stays T's (it plans on its sources, and the
+// camera look re-plans); the screen says what the cameras see when their majority reads against it.
+// frames: the trip's cameras' newest daylight readings (solver-actions frames {trip_id}); only readings of the last
+// CAM_NOW_MIN minutes count, at least two cameras must read, and a tie says nothing.
+export const CAM_NOW_MIN = 75;
+export type CamNow = { peaks: 'hidden' | 'clear'; count: number; of: number };
+export function camerasNow(frames: { frame: { hills_visible: boolean | null; taken_at?: string | null; captured_at?: string | null } | null }[] | null | undefined,
+  now: number, maxMin = CAM_NOW_MIN): CamNow | null {
+  let hid = 0, clear = 0;
+  for (const c of frames ?? []) {
+    const f = c?.frame;
+    if (!f || f.hills_visible == null) continue;
+    const m = minSince(f.taken_at ?? f.captured_at ?? null, now);
+    if (m == null || m > maxMin) continue;
+    if (f.hills_visible) clear++; else hid++;
+  }
+  const of = hid + clear;
+  if (of < 2 || hid === clear) return null;
+  return hid > clear ? { peaks: 'hidden', count: hid, of } : { peaks: 'clear', count: clear, of };
+}
+// "Cameras now: peaks hidden (3 of 3)"
+export const camNowText = (c: CamNow) => `Cameras now: peaks ${c.peaks} (${c.count} of ${c.of})`;
+// The cameras read against a chance (0-100) when they say hidden beside a Toss-up or better, or clear beside a Long shot
+// or Skip (the band edge of the sources' words, plannerWords countDisagrees).
+export const camerasDisagree = (c: CamNow | null | undefined, pct: number | null | undefined) =>
+  !!c && pct != null && Number.isFinite(pct) && ((c.peaks === 'hidden' && Math.round(pct) >= 40) || (c.peaks === 'clear' && Math.round(pct) < 40));

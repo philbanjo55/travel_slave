@@ -6,6 +6,10 @@ import {
   WeatherRow, summarizeDay, conditionIcon, conditionsText, shortDate, cToF, kmhToMph,
   verificationStatus, forecastConfidence, lastFetchedISO, updatedAgoText,
 } from '../services/weather';
+import { daylit } from '../services/stopPagePure';
+import { SkyCard, skyParts } from '../services/daySky';
+export type { SkyCard } from '../services/daySky';
+export { skyParts } from '../services/daySky';
 
 interface Props {
   rows: WeatherRow[];
@@ -140,6 +144,51 @@ export default function DayWeatherOverview({ rows, dayDate, onRefresh, loading, 
   );
 }
 
+// The trip page's day weather on the new look (App walk-through T10 / X7, 1 Dec 2026). The old card above read ONE
+// source ("Partly cloudy, calm · 42% cloud" over stops that all said "5 of 6 say peaks hidden"), counted every stop
+// with weather, hotels and dinners included ("6 fog stops" on a 4-stop day, "4 UNVERIFIED" on 3), rounded the range
+// in Celsius before converting (a 20°F stop under "21-36°F"), put a snowflake beside "high rain risk" and labelled
+// days PREVIEW / LIVE by a date read in UTC. This one: the sky in words from T's own sources (the day's sky, the same
+// numbers as the stop cards), and only the day's photo stops for temperature, wind and rain or snow.
+export function TDayWeather({ stops, weather, sky, tz, cards, camLine }: {
+  stops: any[]; weather: Record<string, WeatherRow>; tz?: string | null;
+  sky?: { slots: { t: string; out: number; n: number; of: number }[] } | null;
+  // the day's cards as shown: their time (ms) and the CHANCE each shows (0-100); see skyParts
+  cards?: SkyCard[] | null;
+  // today: what the cameras see now, when their majority reads against this hour's forecast (round 10, R3-2)
+  camLine?: string | null;
+}) {
+  const shoot = stops.filter((st: any) => st.shot_type && st.shot_type !== 'logistics');
+  const rows = shoot.map((st: any) => weather[st.id]).filter((w): w is WeatherRow => !!w && w.temperature_c != null);
+  const first = stops.find((st: any) => st?.lat != null && st?.lng != null);
+  const parts = skyParts(sky, tz, { cards, lit: first ? daylit(first.lat, first.lng) : null });
+  if (!rows.length && !parts.length && !camLine) return null;
+  const f = rows.map(r => cToF(r.temperature_c as number));
+  const lo = f.length ? Math.round(Math.min(...f)) : null, hi = f.length ? Math.round(Math.max(...f)) : null;
+  const gust = rows.length ? Math.round(kmhToMph(Math.max(...rows.map(r => r.wind_gusts_kmh ?? 0)))) : null;
+  const wet = rows.length ? Math.max(...rows.map(r => r.precip_probability_pct ?? 0)) : null;
+  const cold = rows.length > 0 && rows.every(r => (r.temperature_c as number) <= 0);
+  const line = [
+    lo != null && hi != null ? (lo === hi ? `${lo}°F` : `${lo}–${hi}°F`) : null,
+    gust != null ? `gusts to ${gust} mph` : null,
+    // none at all is left out (round 8: "rain or snow chance up to 0%")
+    wet != null && Math.round(wet) > 0 ? `${cold ? 'snow' : 'rain or snow'} chance up to ${Math.round(wet)}%` : null,
+  ].filter(Boolean).join(' · ');
+  // How many sources the day's counts are out of, and why it can differ from another day's (round 8: Thu's pages said
+  // "6 of 7" where Tue / Wed said "of 6"): T plans each day on the forecasts that reach it.
+  const of = sky?.slots?.length ? Math.max(...sky.slots.map(x => x.of ?? 0)) : 0;
+  const srcLine = of > 0 ? `${of} weather sources for this day (not every forecast reaches every day).` : null;
+  return (
+    <View style={styles.tCard} accessibilityLabel={`Day weather. ${line}. ${parts.join('. ')}${camLine ? `. ${camLine}` : ''}${srcLine ? `. ${srcLine}` : ''}`}>
+      <Text style={styles.label}>DAY WEATHER</Text>
+      {line ? <Text style={styles.tLine}>{line}</Text> : null}
+      {parts.length ? <Text style={styles.tSky}>{parts.join(' · ')}</Text> : null}
+      {camLine ? <Text style={[styles.tSky, styles.tCam]}>{camLine}</Text> : null}
+      {srcLine ? <Text style={styles.tSky}>{srcLine}</Text> : null}
+    </View>
+  );
+}
+
 function Metric({ icon, value, sub }: { icon: any; value: string; sub: string }) {
   return (
     <View style={styles.metric}>
@@ -151,6 +200,10 @@ function Metric({ icon, value, sub }: { icon: any; value: string; sub: string })
 }
 
 const styles = StyleSheet.create({
+  tCard: { gap: 3, paddingTop: 6, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border },
+  tLine: { fontSize: 13, color: colors.textPrimary },
+  tSky: { fontSize: 12, color: colors.textSecondary, lineHeight: 17 },
+  tCam: { color: '#e0b34a', fontWeight: '600' },
   card: {
     backgroundColor: colors.surface,
     paddingVertical: spacing.sm,

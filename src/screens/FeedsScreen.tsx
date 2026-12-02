@@ -5,7 +5,8 @@ import { useNavigation, useRoute, useIsFocused } from '@react-navigation/native'
 import { Ionicons } from '@expo/vector-icons';
 import { format } from 'date-fns';
 import { solverAction, ago } from '../services/planner';
-import { useLive, useNow, liveAge, oldText } from '../components/planner/CameraView';
+import { useLive, useNow, showFor } from '../components/planner/CameraView';
+import { nightAt, peaksWords, readingLine, CamBadge } from '../services/cameraAge';
 import { colors, typography, spacing } from '../theme';
 
 // Feeds (TEST app only, Phil 3 Nov 2026): every live feed for the trip on one page, an addition to
@@ -16,9 +17,10 @@ import { colors, typography, spacing } from '../theme';
 
 type FeedCamera = {
   code: string; name: string; source: string | null; distance_km: number | null; tz: string | null;
+  lat?: number | null; lng?: number | null;  // solver-actions feeds since 1 Dec 2026 (sun at the camera)
   status: 'live' | 'frozen' | 'night' | 'offline'; stale_reason: string | null;
   image_url: string; live_url: string; live_time: string | null; live_source_time: string | null; last_checked: string | null;
-  frame: null | { url: string | null; taken_at: string; label: string | null; hills_visible: boolean | null; cloud_on_hills: string | null; note: string | null };
+  frame: null | { url: string | null; taken_at: string; label: string | null; hills_visible: boolean | null; cloud_on_hills: string | null; note: string | null; has_clock?: boolean };
 };
 type FeedStation = {
   icao: string; name: string | null; distance_km: number | null; hidden_ceiling_ft: number | null; peaks_hidden: boolean | null;
@@ -34,9 +36,16 @@ type Feeds = {
 const REFRESH_MS = 60_000;
 const STATUS: Record<FeedCamera['status'], { text: string; color: string }> = {
   live: { text: 'Live', color: colors.signalOk },
-  frozen: { text: 'Frozen', color: '#d9a441' },
+  frozen: { text: 'Stuck', color: '#d9a441' },
   night: { text: 'Night', color: colors.textSecondary },
   offline: { text: 'Offline', color: '#d05a5a' },
+};
+// The badge follows what the picture on show really is (cameraAge.camShow).
+const BADGE: Record<CamBadge, { text: string; color: string }> = {
+  live: STATUS.live, night: STATUS.night, stuck: STATUS.frozen, off: { text: 'Not answering', color: STATUS.offline.color },
+  old: { text: 'Behind', color: '#d9a441' }, unknown: { text: 'Time unknown', color: colors.textSecondary },
+  printed: { text: 'Time on picture', color: colors.textSecondary },
+  loading: { text: 'Loading', color: colors.textSecondary },
 };
 // Every time on the page is shown in the cameras' own time (the trip's time), 12-hour, so the
 // camera's printed clock, the archive and the airport all read the same way (3 Nov 2026: the
@@ -46,7 +55,9 @@ function clock(iso: string | null | undefined, tz?: string | null, seconds = fal
   const d = new Date(iso);
   if (!Number.isFinite(d.getTime())) return '—';
   try {
-    return new Intl.DateTimeFormat('en-US', { timeZone: tz ?? undefined, hour: 'numeric', minute: '2-digit', ...(seconds ? { second: '2-digit' } : {}) }).format(d);
+    // plain spaces (Android writes a narrow no-break space before AM / PM), as planner.ts clockAt
+    return new Intl.DateTimeFormat('en-US', { timeZone: tz ?? undefined, hour: 'numeric', minute: '2-digit', ...(seconds ? { second: '2-digit' } : {}) }).format(d)
+      .replace(/[\u00a0\u202f\u2009]/g, ' ');
   } catch { return format(d, seconds ? 'h:mm:ss a' : 'h:mm a'); }
 }
 function tzName(tz: string | null | undefined): string | null {
@@ -69,8 +80,6 @@ function newestRun(r: Feeds['updated']['ensemble_run']): string | null {
 const STATION_OLD_MIN = 180;
 const STATION_DEAD_MIN = 24 * 60;
 const ageMin = (iso: string) => (Date.now() - Date.parse(iso)) / 60000;
-// A picture older than this while the camera answers: it is stuck on an old picture.
-const FROZEN_MIN = 45;
 
 type View_ = { y: number; h: number };
 
@@ -88,36 +97,29 @@ function CameraCard({ c, tz, paused, view }: { c: FeedCamera; tz: string | null;
   const live = useLive({ code: c.code, name: c.name, island: '', lat: 0, lng: 0, image_url: c.image_url, live_url: c.live_url, live_time: c.live_time, distance_km: c.distance_km, tz: c.tz }, true, undefined, paused || !near);
   const now = useNow();
   const ctz = c.tz ?? tz;
-  const archive = c.frame ? oldText(Math.max(0, ageMin(c.frame.taken_at))) : null;
-
-  // How old the picture on show is, from the camera's own time when it gives one.
-  const age = live && !live.failed ? liveAge(live, ctz, now, c.live_source_time) : null;
-  const oldMin = age?.min ?? null;
-  const noClock = !!age && oldMin == null;
-  const stuck = oldMin != null ? oldMin > FROZEN_MIN : noClock && c.status === 'frozen';
-
-  const st = paused ? { text: 'Paused', color: colors.textSecondary }
-    : !live ? { text: 'Loading', color: colors.textSecondary }
-    : live.failed ? { text: 'Not answering', color: STATUS.offline.color }
-    : stuck ? STATUS.frozen
-    : c.status === 'night' ? STATUS.night
-    : STATUS.live;
-  const freshNow = !live
-    ? (paused ? (archive ? `Paused · archive picture ${archive}` : 'Paused')
-       : archive ? `Loading live · archive picture ${archive}` : 'Loading the live picture…')
-    : live.failed ? (archive ? `Not answering · archive picture ${archive}` : 'Camera not answering')
-    : age!.long;
-  const fresh = paused && live ? `Paused · ${freshNow}` : freshNow;
-  const peaks = c.frame?.hills_visible != null
-    ? `Peaks ${c.frame.hills_visible ? 'clear' : 'hidden'} (picture ${archive})${c.frame.cloud_on_hills && c.frame.cloud_on_hills !== 'none' ? ` (cloud ${c.frame.cloud_on_hills})` : ''}`
-    : null;
-  const uri = live && !live.failed ? live.uri : shown.current.url ?? live?.uri ?? undefined;
+  // Walk-through X6 (1 Dec 2026): ONE age per picture, its own; "Live" only when that is recent; a still with no
+  // time of its own is "time unknown", and at night there (or stuck) the last saved daylight picture shows.
+  const frame = c.frame ? { id: '', captured_at: c.frame.taken_at, taken_at: c.frame.taken_at, url: shown.current.url, label: c.frame.label,
+    hills_visible: c.frame.hills_visible, cloud_on_hills: c.frame.cloud_on_hills, sun_on_land: null, label_note: c.frame.note,
+    label_model: null, label_error: null, phil_label: null, has_clock: !!c.frame.has_clock } : null;
+  const night = nightAt(c.lat, c.lng, now) ?? c.status === 'night';
+  const show = showFor({ camera: { code: c.code, name: c.name, island: '', lat: c.lat ?? 0, lng: c.lng ?? 0, image_url: c.image_url, distance_km: c.distance_km, tz: ctz },
+    frame }, live, now, { sourceIso: c.live_source_time, stuck: c.status === 'frozen', night });
+  const st = paused ? { text: 'Paused', color: colors.textSecondary } : BADGE[show.badge];
+  const fresh = paused ? `Paused · ${show.line}` : show.line;
+  // The reading belongs to the saved picture: no second age, but say which picture when the live one is on show.
+  const read = peaksWords(c.frame?.hills_visible, c.frame?.cloud_on_hills);
+  const savedClock = c.frame ? clock(c.frame.taken_at, ctz) : null;
+  const usingSaved = show.useSaved || !live || live.failed;
+  const peaks = readingLine(read, savedClock, !usingSaved);
+  const uri = !usingSaved && live ? live.uri : shown.current.url ?? live?.uri ?? undefined;
   return (
     <View style={styles.card} onLayout={e => setBox({ y: e.nativeEvent.layout.y, h: e.nativeEvent.layout.height })}>
       <View style={styles.cardHead}>
         <View style={{ flex: 1 }}>
-          <Text style={styles.camName} numberOfLines={1}>{c.name}</Text>
-          <Text style={styles.small} numberOfLines={1}>{c.source ?? ''}{c.distance_km != null ? ` · ${c.distance_km} km from a stop` : ''}</Text>
+          {/* names and the source line wrap (round 8, NEWER-8: "Teton Range from Dornan's, Moo…", "Dornan's l…") */}
+          <Text style={styles.camName} numberOfLines={2}>{c.name}</Text>
+          <Text style={styles.small} numberOfLines={2}>{c.distance_km != null ? `${c.distance_km} km from your nearest stop` : ''}{c.distance_km != null && c.source ? ' · ' : ''}{c.source ?? ''}</Text>
         </View>
         <View style={[styles.pill, { borderColor: st.color }]}>
           <View style={[styles.dot, { backgroundColor: st.color }]} />

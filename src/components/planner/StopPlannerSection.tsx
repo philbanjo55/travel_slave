@@ -7,7 +7,7 @@ import {
   CurveSlot, StopSettings, ago, clock12, fetchStopCurve, fetchStopSettings, labelMinutes, minutesLabel, tzMinutes,
   LIGHT_WORDS,
 } from '../../services/planner';
-import { VERDICT_COLOR, VERDICT_TEXT, countText, planKindText, reasonText, verdictOf } from '../../services/plannerWords';
+import { VERDICT_COLOR, VERDICT_TEXT, countText, planKindPlain, reasonText, verdictOf } from '../../services/plannerWords';
 import { mineVisit, placements, samePlace } from '../../services/plannerWeek';
 import { startReplan } from '../../services/planningStatus';
 import { ONE_PASS_UI } from '../../services/onePass';
@@ -74,7 +74,7 @@ export default function StopPlannerSection({ stopId, planner, tripId, tripDate, 
   const slots = curve?.slots ?? [];
   // When each part was last updated.
   const updated = [
-    run ? `${planKindText(run)} ${ago(run.created_at)}` : null,
+    run ? `${planKindPlain(run)} ${ago(run.created_at)}` : null,
     slots[0]?.source === 'forecast' && curve?.builtAt ? `chart forecast ${ago(curve.builtAt)}` : slots[0]?.source === 'light' ? 'chart: light only' : null,
   ].filter(Boolean).join(' · ');
   const vd = mineV ? verdictOf(mineV.p_good) : null;

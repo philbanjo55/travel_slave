@@ -24,7 +24,7 @@ import SunHorizonPanel from './SunHorizonPanel';
 import VantagePhoto from './VantagePhoto';
 import FullScreenPhotoViewer from '../FullScreenPhotoViewer';
 import type { Pair } from '../../utils/sunEngine';
-import { LABELS, PHASE_COLORS, SUN, compassPoint, shotName, shotTitle } from './sunStyle';
+import { LABELS, PHASE_COLORS, SUN, capFirst, compassPoint, lightDetail, shotName, shotTitle, subjectName } from './sunStyle';
 import Sun3DPanel from './Sun3DPanel';
 import WalkToShot from './WalkToShot';
 import { useNearView } from './nearView';
@@ -162,13 +162,17 @@ function Planner({ stop, tripId, stopId, timeLabel, onEdit, plan, stopName, stop
   const pairIdeal = idealAt(pair, day0);
   // No ideal saved: the stop's own time (Phil, 18 Nov 2026), else the evening golden hour as before.
   // Going shot to shot inside full screen keeps the time (Phil, 25 Nov 2026: a new time on every shot made the view
-  // redraw while he cycled); opening full screen or the 3D tab still starts at the shot's ideal light.
+  // redraw while he cycled); opening full screen still starts at the shot's ideal light.
+  // The stop page itself opens on the STOP's time (walk-through S10, 1 Dec 2026: Cunningham, a 7:15 AM stop, showed a
+  // 2:10 PM sun and Moulton 1:43 PM with nothing saying why: those were the starred shots' saved ideal light). The ideal
+  // light is one tap away on the time row ("Ideal 2:10").
   const fullWas = useRef(false);
   useEffect(() => {
     const cycling = full3d && fullWas.current;
     fullWas.current = full3d;
     if (cycling) return;
-    if (tab === '3d' || full3d) setMinute(pairIdeal ?? home);
+    if (full3d) setMinute(pairIdeal ?? home);
+    else if (tab === '3d') setMinute(home);
   }, [tab, full3d, pair.vantage_id, stop.date, pairIdeal]);   // eslint-disable-line react-hooks/exhaustive-deps
 
   // ---- Full screen: every shot of the trip, one after another (Phil, 14 Nov 2026) ----
@@ -237,17 +241,17 @@ function Planner({ stop, tripId, stopId, timeLabel, onEdit, plan, stopName, stop
                 <View style={styles.jumps}>
                   {events.rise != null && (
                     <TouchableOpacity onPress={() => setMinute(events.rise!)} style={styles.jump} accessibilityLabel="Jump to sunrise">
-                      <Text style={styles.jumpText}>↗ {fmtMinute(events.rise).replace(/ [AP]M$/, '')}</Text>
+                      <Text style={styles.jumpText}>↗ {fmtMinute(events.rise)}</Text>
                     </TouchableOpacity>
                   )}
                   {events.goldenPm != null && (
                     <TouchableOpacity onPress={() => setMinute(events.goldenPm!)} style={styles.jump} accessibilityLabel="Jump to golden hour">
-                      <Text style={[styles.jumpText, { color: '#F0B04A' }]}>● {fmtMinute(events.goldenPm).replace(/ [AP]M$/, '')}</Text>
+                      <Text style={[styles.jumpText, { color: '#F0B04A' }]}>● {fmtMinute(events.goldenPm)}</Text>
                     </TouchableOpacity>
                   )}
                   {events.set != null && (
                     <TouchableOpacity onPress={() => setMinute(events.set!)} style={styles.jump} accessibilityLabel="Jump to sunset">
-                      <Text style={styles.jumpText}>↘ {fmtMinute(events.set).replace(/ [AP]M$/, '')}</Text>
+                      <Text style={styles.jumpText}>↘ {fmtMinute(events.set)}</Text>
                     </TouchableOpacity>
                   )}
                 </View>
@@ -256,6 +260,7 @@ function Planner({ stop, tripId, stopId, timeLabel, onEdit, plan, stopName, stop
             </>
   );
   const showAngle = light.delta != null && (light.label === 'front' || light.label === 'side' || light.label === 'backlit');
+  const subj = subjectName(pair, stopName);
   const [, mo, d] = stop.date.split('-').map(Number);
 
   return (
@@ -283,11 +288,14 @@ function Planner({ stop, tripId, stopId, timeLabel, onEdit, plan, stopName, stop
         <View style={[styles.chip, { backgroundColor: lab.bg }]}>
           <Text style={[styles.chipText, { color: lab.fg }]}>{lab.text}</Text>
         </View>
-        <Text style={styles.detail} numberOfLines={1}>
-          {lab.detail}{showAngle ? ` · ${Math.round(light.delta!)}°` : ''}
+        <Text style={styles.detail} numberOfLines={2}>
+          {lightDetail(light.label, subj)}{showAngle ? ` · ${Math.round(light.delta!)}°` : ''}
         </Text>
-        <Text style={styles.facing}>
-          {pair.bearing != null ? `facing ${compassPoint(pair.bearing)} · ` : ''}{(pair.dist_m / 1000).toFixed(1)} km
+        {/* where the subject is from the stand spot (walk-through S16: "facing SW" read like a second camera direction
+            beside the picture's "Looking WSW 246°", which is where the camera points) */}
+        {/* its own line, wrapping (round 8, NEWER-8: "The Teton Point Turnout view WNW · 1…" lost its distance) */}
+        <Text style={styles.facing} numberOfLines={2}>
+          {capFirst(subj)}{pair.bearing != null ? ` ${compassPoint(pair.bearing)}` : ''} · {(pair.dist_m / 1000).toFixed(1)} km away
         </Text>
       </View>
 
@@ -317,6 +325,7 @@ function Planner({ stop, tripId, stopId, timeLabel, onEdit, plan, stopName, stop
               shaded={light.label === 'in shadow'}
               height={208}
               fullBar={overBar}
+              placeName={stopName}
             />
           )}
           <View style={styles.lookRow} accessibilityRole="tablist">
@@ -347,7 +356,7 @@ function Planner({ stop, tripId, stopId, timeLabel, onEdit, plan, stopName, stop
             </TouchableOpacity>
           </View>
         ) : (
-          <Sun3DPanel pair={pair} tripId={tripId} sun={light.sun} day0={day0} height={208} onJump={setMinute} onFull={() => setFull3d(true)} hdOn={hd3d} onHd={setHd3d} others={stop.pairs} onPickOther={vid => { const k = stop.pairs.findIndex(p => p.vantage_id === vid); if (k >= 0) { chosen.current = true; setPairIdx(k); } }} />
+          <Sun3DPanel pair={pair} placeName={stopName} tripId={tripId} sun={light.sun} day0={day0} height={208} onJump={setMinute} onFull={() => setFull3d(true)} hdOn={hd3d} onHd={setHd3d} others={stop.pairs} onPickOther={vid => { const k = stop.pairs.findIndex(p => p.vantage_id === vid); if (k >= 0) { chosen.current = true; setPairIdx(k); } }} />
         )
       ) : (
         <PhotoPanel pair={pair} onOpen={() => openPhoto(pair)} onAdd={() => onEdit(pair.vantage_id)} />
@@ -355,27 +364,33 @@ function Planner({ stop, tripId, stopId, timeLabel, onEdit, plan, stopName, stop
 
       <View style={styles.timeRow}>
         <Text style={styles.timeText}>{fmtMinute(minute)}</Text>
+        {/* plain words, and only the button looks like a button (walk-through S21: a boxed "STOP" read as a button) */}
         {stopMinute != null && (minute === stopMinute ? (
-          <View style={styles.stopBadge}><Text style={styles.stopBadgeText}>STOP</Text></View>
+          <Text style={styles.stopHere}>your stop time</Text>
         ) : (
-          <TouchableOpacity style={styles.stopBadge} onPress={() => setMinute(stopMinute)}>
-            <Text style={styles.stopBadgeText}>BACK TO STOP</Text>
+          <TouchableOpacity style={styles.stopBadge} onPress={() => setMinute(stopMinute)} accessibilityRole="button" accessibilityLabel="Back to your stop time" hitSlop={6}>
+            <Text style={styles.stopBadgeText}>Back to stop time</Text>
           </TouchableOpacity>
         ))}
         <View style={styles.jumps}>
+          {pairIdeal != null && pairIdeal !== minute ? (
+            <TouchableOpacity onPress={() => setMinute(pairIdeal)} style={styles.jump} accessibilityLabel={`Jump to this shot's ideal light, ${fmtMinute(pairIdeal)}`}>
+              <Text style={[styles.jumpText, { color: SUN }]}>Ideal light {fmtMinute(pairIdeal)}</Text>
+            </TouchableOpacity>
+          ) : null}
           {events.rise != null && (
             <TouchableOpacity onPress={() => setMinute(events.rise!)} style={styles.jump} accessibilityLabel="Jump to sunrise">
-              <Text style={styles.jumpText}>↗ {fmtMinute(events.rise).replace(/ [AP]M$/, '')}</Text>
+              <Text style={styles.jumpText}>↗ {fmtMinute(events.rise)}</Text>
             </TouchableOpacity>
           )}
           {events.goldenPm != null && (
             <TouchableOpacity onPress={() => setMinute(events.goldenPm!)} style={styles.jump} accessibilityLabel="Jump to golden hour">
-              <Text style={[styles.jumpText, { color: '#F0B04A' }]}>● {fmtMinute(events.goldenPm).replace(/ [AP]M$/, '')}</Text>
+              <Text style={[styles.jumpText, { color: '#F0B04A' }]}>● {fmtMinute(events.goldenPm)}</Text>
             </TouchableOpacity>
           )}
           {events.set != null && (
             <TouchableOpacity onPress={() => setMinute(events.set!)} style={styles.jump} accessibilityLabel="Jump to sunset">
-              <Text style={styles.jumpText}>↘ {fmtMinute(events.set).replace(/ [AP]M$/, '')}</Text>
+              <Text style={styles.jumpText}>↘ {fmtMinute(events.set)}</Text>
             </TouchableOpacity>
           )}
         </View>
@@ -390,7 +405,6 @@ function Planner({ stop, tripId, stopId, timeLabel, onEdit, plan, stopName, stop
             accessibilityRole="button" accessibilityLabel={`${pair.code ? `${pair.code} ` : ''}${shotName(pair)}${shotChecks[pair.vantage_id] ? ', shot done' : ''}. Hold to mark ${shotChecks[pair.vantage_id] ? 'not done' : 'done'}`}>
             <Text style={styles.onePairText} numberOfLines={2}>
               {shotChecks[pair.vantage_id] ? <Text style={styles.doneTick}>✓ </Text> : null}
-              {!!pair.code && <Text>{pair.code} </Text>}
               <Text style={styles.onePairStrong}>{shotName(pair)}</Text>
             </Text>
           </TouchableOpacity>
@@ -412,9 +426,9 @@ function Planner({ stop, tripId, stopId, timeLabel, onEdit, plan, stopName, stop
                 accessibilityLabel={`${p.code ? `${p.code} ` : ''}${shotName(p)}${done ? ', shot done' : ''}. Hold to mark ${done ? 'not done' : 'done'}`}
               >
                 <PairThumb pair={p} size={34} />
+                {/* the shot's name only: codes like "T3" read as the planner T (walk-through S21) */}
                 <View>
-                  {!!p.code && <Text style={[styles.pairCode, on && styles.pairTextOn]}>{done ? '✓ ' : ''}{p.code}</Text>}
-                  <Text style={[styles.pairTo, on && styles.pairTextOn]} numberOfLines={1}>{shotName(p)}</Text>
+                  <Text style={[styles.pairTo, on && styles.pairTextOn]} numberOfLines={1}>{done ? '✓ ' : ''}{shotName(p)}</Text>
                 </View>
               </TouchableOpacity>
             );
@@ -425,18 +439,18 @@ function Planner({ stop, tripId, stopId, timeLabel, onEdit, plan, stopName, stop
         {PLANNER_ON ? (
           <TouchableOpacity onPress={() => setWalk('page')} style={styles.walkBtn} accessibilityRole="button" accessibilityLabel={`Walk to shot ${pair.code ?? ''}`.trim()}>
             <Ionicons name="walk-outline" size={16} color="#ffffff" />
-            <Text style={styles.walkText}>Walk to {pair.code || 'shot'}</Text>
+            <Text style={styles.walkText}>Walk to the shot</Text>
           </TouchableOpacity>
         ) : null}
         <TouchableOpacity onPress={() => onEdit()} style={styles.editLink} accessibilityRole="button" hitSlop={8}>
-          <Text style={styles.editLinkText}>Edit vantages</Text>
+          <Text style={styles.editLinkText}>Edit shots</Text>
         </TouchableOpacity>
       </View>
-      <WalkToShot pair={pair} visible={walk === 'page'} onClose={() => setWalk(null)} onOpen3d={PLANNER_ON ? () => { setWalk(null); setFull3d(true); } : undefined} />
+      <WalkToShot pair={pair} placeName={stopName} visible={walk === 'page'} onClose={() => setWalk(null)} onOpen3d={PLANNER_ON ? () => { setWalk(null); setFull3d(true); } : undefined} />
       <Modal visible={full3d} animationType="fade" onRequestClose={() => setFull3d(false)}>
         <View style={[styles.fullScreen, { paddingTop: insets.top }]}>
           {full3d ? (
-            <Sun3DPanel full pair={fPair} tripId={tripId} stopId={fStopId} sun={fSun ?? light.sun} day0={fDay0} onJump={setFMinute} onFull={() => setFull3d(false)} hdOn={hd3d} onHd={setHd3d}
+            <Sun3DPanel full pair={fPair} placeName={fStopName} tripId={tripId} stopId={fStopId} sun={fSun ?? light.sun} day0={fDay0} onJump={setFMinute} onFull={() => setFull3d(false)} hdOn={hd3d} onHd={setHd3d}
               others={fStop.pairs} onPickOther={vid => {
                 const i = tour.findIndex(t => t.stopId === fStopId && t.pair.vantage_id === vid);
                 if (i >= 0) { goTour(i); return; }
@@ -450,7 +464,7 @@ function Planner({ stop, tripId, stopId, timeLabel, onEdit, plan, stopName, stop
                   <Ionicons name="chevron-back" size={20} color="#ffffff" />
                 </TouchableOpacity>
                 <Text style={styles.tourText} numberOfLines={1} accessibilityLabel={`Shot ${tourAt + 1} of ${tour.length}, ${fStopName}, ${shotName(fPair)}`}>
-                  Shot {tourAt + 1} of {tour.length} · {fPair.code ? `${fPair.code} · ` : ''}{shotName(fPair)}
+                  Shot {tourAt + 1} of {tour.length} · {shotName(fPair)}
                 </Text>
                 <TouchableOpacity onPress={() => goTour(tourAt + 1)} disabled={tourAt >= tour.length - 1} style={[styles.tourBtn, tourAt >= tour.length - 1 && { opacity: 0.35 }]} accessibilityRole="button" accessibilityLabel="Next shot" hitSlop={6}>
                   <Ionicons name="chevron-forward" size={20} color="#ffffff" />
@@ -470,7 +484,7 @@ function Planner({ stop, tripId, stopId, timeLabel, onEdit, plan, stopName, stop
             </View>
             <TimeScrubber minute={fMinute} onChange={setFMinute} phases={fEvents.phases} />
           </View>
-          {full3d ? <WalkToShot pair={fPair} visible={walk === 'full'} onClose={() => setWalk(null)} onOpen3d={() => setWalk(null)} /> : null}
+          {full3d ? <WalkToShot pair={fPair} placeName={fStopName} visible={walk === 'full'} onClose={() => setWalk(null)} onOpen3d={() => setWalk(null)} /> : null}
         </View>
       </Modal>
       <FullScreenPhotoViewer
@@ -662,19 +676,20 @@ const styles = StyleSheet.create({
   fullClose: { minHeight: 40, paddingHorizontal: 16, borderRadius: 8, borderWidth: 1, borderColor: '#2a2a2a', alignItems: 'center', justifyContent: 'center' },
   fullCloseText: { color: '#ffffff', fontSize: 14, fontWeight: '700' },
   tabTextOn: { color: '#000000' },
-  readout: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 26 },
+  readout: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 26, flexWrap: 'wrap', rowGap: 2 },
   chip: { paddingHorizontal: 7, paddingVertical: 3, borderRadius: 4 },
   chipText: { fontSize: 11, fontWeight: '700', letterSpacing: 0.8 },
   detail: { flexShrink: 1, fontSize: 12, color: '#aaaaaa' },
-  facing: { marginLeft: 'auto', fontSize: 11, color: '#888888' },
-  timeRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  facing: { width: '100%', fontSize: 11, color: '#888888' },
+  timeRow: { flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap', rowGap: 4 },
   timeText: { fontSize: 15, fontWeight: '600', color: colors.textPrimary },
   idealBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, minWidth: 44, height: 40, paddingHorizontal: 10, borderRadius: 8, borderWidth: 1, borderColor: '#2a2a2a', justifyContent: 'center' },
   idealHere: { borderColor: SUN },
   idealText: { fontSize: 13, fontWeight: '600', color: SUN },
-  stopBadge: { borderWidth: 1, borderColor: '#555555', borderRadius: 3, paddingHorizontal: 5, paddingVertical: 1 },
-  stopBadgeText: { fontSize: 9, letterSpacing: 1, color: '#aaaaaa' },
-  jumps: { marginLeft: 'auto', flexDirection: 'row', gap: 2 },
+  stopBadge: { borderWidth: 1, borderColor: '#555555', borderRadius: 6, paddingHorizontal: 8, minHeight: 28, justifyContent: 'center' },
+  stopBadgeText: { fontSize: 11, color: '#dddddd' },
+  stopHere: { fontSize: 11, color: '#888888' },
+  jumps: { marginLeft: 'auto', flexDirection: 'row', flexWrap: 'wrap', gap: 2 },
   jump: { minHeight: 28, paddingHorizontal: 5, justifyContent: 'center' },
   jumpText: { fontSize: 11, color: '#aaaaaa' },
   scrub: { height: 28, justifyContent: 'center' },

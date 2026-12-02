@@ -5,7 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import * as Location from 'expo-location';
 import type { Pair } from '../../utils/sunEngine';
 import { bearingDeg, distanceM } from '../../utils/sunEngine';
-import { compassPoint, shortName, shotName } from './sunStyle';
+import { compassPoint, shotName, subjectName } from './sunStyle';
 import { declinationDeg } from '../../utils/declination';
 
 // Walk to shot (Phil, 16 Nov 2026: "directions to the exact lat/long and then also the bearing of where to view").
@@ -28,9 +28,10 @@ type Props = {
   visible: boolean;
   onClose: () => void;
   onOpen3d?: () => void;   // "Open in 3D" once there
+  placeName?: string | null;   // the stop's place: names a subject saved only as "main" (S13, round 5)
 };
 
-export default function WalkToShot({ pair, visible, onClose, onOpen3d }: Props) {
+export default function WalkToShot({ pair, visible, onClose, onOpen3d, placeName }: Props) {
   const insets = useSafeAreaInsets();
   const [pos, setPos] = useState<{ lat: number; lng: number; acc: number | null } | null>(null);
   const [heading, setHeading] = useState<number | null>(null);
@@ -91,11 +92,11 @@ export default function WalkToShot({ pair, visible, onClose, onOpen3d }: Props) 
   const there = dist != null && dist <= Math.max(ARRIVE_M, pos?.acc ?? 0);
   const target = there ? aim : to;
   const turn = target != null && heading != null ? norm(target - heading) : null;
-  const title = `${pair.code ? `${pair.code} · ` : ''}${shotName(pair)}`;
+  const title = shotName(pair);   // the name only: a code like "T8" reads as the planner T (walk-through S21)
   // the aim said against the subject you can see (17 Nov 2026: far more exact than a phone compass): "3° left of Grand Teton"
   const toSubj = pair.bearing ?? bearingDeg(pair.v, pair.s);
   const off = aim != null ? ((aim - toSubj + 540) % 360) - 180 : null;
-  const subj = shortName(pair.subject_name) || 'the subject';
+  const subj = subjectName(pair, placeName);
   const vsSubject = off == null ? null : Math.abs(off) < 0.5 ? `Straight at ${subj}` : `${Math.abs(off) < 10 ? Math.abs(off).toFixed(1) : Math.round(Math.abs(off))}° ${off < 0 ? 'left' : 'right'} of ${subj}`;
 
   return (

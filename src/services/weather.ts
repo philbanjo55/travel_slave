@@ -1,6 +1,9 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { slimCachedWeather } from './database';
 import { supabase } from './supabase';
+import { forecastLocalDate } from './stopPagePure';
+export { forecastLocalDate, middleOfModels, rainAmountText } from './stopPagePure';
+export type { MiddleOfModels } from './stopPagePure';
 
 const SUPABASE_URL = 'https://ohshrzlvvxyovcjmdajc.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_T0_nU1MSX1HaW3EOVZ4y_Q_07yC-Jb2';
@@ -752,7 +755,7 @@ export function summarizeDay(
   const scored = ok.filter(r => (r as any).score_label != null);
   const base = scored.length ? scored : ok;
   const dates = base
-    .map(r => (r.forecast_valid_for ? r.forecast_valid_for.slice(0, 10) : null))
+    .map(r => forecastLocalDate(r))
     .filter((x): x is string => x != null);
   const forecastDate = dates[0] ?? null;
   const preview = !dayDate || dates.length === 0 || dates.some(fd => fd !== dayDate);
@@ -786,13 +789,15 @@ export function updatedAgoText(iso?: string | null): string | null {
 }
 
 export type ForecastConfidence = { level: 'HIGH' | 'MEDIUM' | 'LOW'; daysOut: number };
-export function forecastConfidence(dateStr?: string | null): ForecastConfidence | null {
+// today: the trip's own date ("YYYY-MM-DD", dateAt(tz)); without it the phone's date is used.
+export function forecastConfidence(dateStr?: string | null, todayStr?: string | null): ForecastConfidence | null {
   if (!dateStr) return null;
   const m = dateStr.match(/^(\d{4})-(\d{2})-(\d{2})/);
   if (!m) return null;
   const target = Date.UTC(+m[1], +m[2] - 1, +m[3]);
   const now = new Date();
-  const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  const t = todayStr?.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  const today = t ? Date.UTC(+t[1], +t[2] - 1, +t[3]) : Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
   const daysOut = Math.round((target - today) / 86400000);
   if (daysOut < 0) return null;
   return { level: daysOut <= 3 ? 'HIGH' : daysOut <= 7 ? 'MEDIUM' : 'LOW', daysOut };
@@ -802,7 +807,7 @@ export function forecastMode(
   row: WeatherRow,
   dayDate?: string | null
 ): { preview: boolean; forecastDate: string | null } {
-  const forecastDate = row.forecast_valid_for ? row.forecast_valid_for.slice(0, 10) : null;
+  const forecastDate = forecastLocalDate(row);
   const preview = !dayDate || (forecastDate != null && forecastDate !== dayDate);
   return { preview, forecastDate };
 }

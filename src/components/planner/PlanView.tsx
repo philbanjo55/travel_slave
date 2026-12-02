@@ -3,24 +3,24 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { View, Text, StyleSheet, TouchableOpacity, ScrollView, ActivityIndicator, Modal, Alert } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
-import { format, parseISO } from 'date-fns';
 import { colors, spacing, radius, typography } from '../../theme';
 import {
   Plan, PlanRun, PlanVisit, applyPreview, fetchDayRuns, fetchMultiRuns, fetchPlans, hhmm, ago, latestByDay,
   planDay, planDays, planTitle, runTripDates, LIGHT_WORDS, usesT, latestT, waitForT, fetchTDays,
-  canApply, applyPlan, clock12, joinRepeats,
+  canApply, applyPlan, clock12, dateAt, joinRepeats, fetchDaySky, DaySky,
 } from '../../services/planner';
+import { daylit, stayBestAt } from '../../services/stopPagePure';
 import { onPlanLanded, startReplanNow, failReplanNow, useReplanNow } from '../../services/replanNowStore';
-import { VERDICT_COLOR, VERDICT_TEXT, countText, expShots, forecastCount, isLightOnly, lateReplan, planKindText, shotsText, verdictOf } from '../../services/plannerWords';
+import { VERDICT_COLOR, VERDICT_TEXT, countText, forecastCount, isLightOnly, lateReplan, oneChance, placesOf, planKindPlain, verdictOf } from '../../services/plannerWords';
+import { dayLabel, dayScores, moveWhyPlain, outOf10 } from '../../services/oldPlanner';
+import { useTripDayState } from '../../services/tripDayState';
 import { forgetWeek } from '../../services/plannerWeek';
 import { startReplan, ack, usePlanningStatus } from '../../services/planningStatus';
 import ProgressBar from '../ProgressBar';
 import { ONE_PASS_UI, OnePassStart, waitOnePass } from '../../services/onePass';
 import { OnePassButton } from './OnePassButton';
 import { useTripStore } from '../../store/tripStore';
-import { dayBadge } from './dayBadge';
 import { useTierOf, forgetTiers, ReplanProgress } from './DayPlannerHints';
-import { ShotsText } from './ScoreBar';
 import { errText } from '../../utils/errText';
 
 const MODE_TEXT: Record<string, string> = {
@@ -41,9 +41,19 @@ function useOpenStop() {
   };
 }
 
+// Today's date where the trip is, kept in a ref for callbacks.
+function useTripTodayRef() {
+  const { currentTripData } = useTripStore();
+  const c = useTripDayState(currentTripData?.days ?? [], currentTripData?.trip?.timezone);
+  const r = useRef(c.today);
+  r.current = c.today;
+  return r;
+}
+
 // One trip day: Light only / This day, or this week's weather as that day.
 export function DayPlanView({ tripId, tripDate }: { tripId: string; tripDate: string }) {
   const [preview, setPreview] = useState(false);
+  const clockRef = useTripTodayRef();
   const [run, setRun] = useState<PlanRun | null>(null);
   const [plans, setPlans] = useState<Plan[]>([]);
   const [busy, setBusy] = useState<string | null>('Loading…');
@@ -75,7 +85,7 @@ export function DayPlanView({ tripId, tripDate }: { tripId: string; tripDate: st
   const loadOnePass = useCallback(async (s: OnePassStart) => {
     setError(null); setBusy('T is re-planning. You can leave this screen.');
     try {
-      const r = await waitOnePass(tripId, tripDate, format(new Date(), 'yyyy-MM-dd'), s, () => mounted.current);
+      const r = await waitOnePass(tripId, tripDate, clockRef.current, s, () => mounted.current);
       if (!mounted.current) return;
       ack(tripId);
       if (r) { setRun(r); setPlans(await fetchPlans(r.id)); }
@@ -110,14 +120,15 @@ export function DayPlanView({ tripId, tripDate }: { tripId: string; tripDate: st
   // rest of today re-planned from where the plan says you are; the plan above stays until it is in.
   // The request lives in a shared store (replanNowStore): it carries on if Phil leaves, and the trip
   // page's day card shows the same one.
-  const isToday = tripDate === format(new Date(), 'yyyy-MM-dd');
-  const nowView = useReplanNow(t && isToday ? tripId : null);
   const { currentTripData } = useTripStore();
+  // Today where the trip is, not on the phone's calendar.
+  const clock = useTripDayState(currentTripData?.days ?? [], currentTripData?.trip?.timezone);
+  const isToday = tripDate === clock.today;
+  const nowView = useReplanNow(t && isToday ? tripId : null);
   const doNow = () => startReplanNow(tripId, currentTripData?.trip?.title).catch((e: any) => failReplanNow(tripId, errText(e)));
   useEffect(() => onPlanLanded(() => { if (t && isToday && mounted.current) loadT(); }), [t, isToday, loadT]);
   const nowNote = nowView.phase === 'done' ? nowView.message : null;
 
-  const badge = dayBadge(tripDate);
   const runDay = run?.stats?.days?.[0];
   const kind = (t ? 't' : '') + (runDay?.light_only ? 'light' : runDay && runDay.date !== runDay.trip_date ? 'preview' : 'forecast');
   return (
@@ -126,7 +137,7 @@ export function DayPlanView({ tripId, tripDate }: { tripId: string; tripDate: st
         {(t ? [false] : [false, true]).map(pv => (
           <TouchableOpacity key={String(pv)} onPress={() => setPreview(pv)} style={[styles.modeBtn, preview === pv && styles.modeOn]}>
             <Text style={[styles.modeText, preview === pv && styles.modeTextOn]}>
-              {!pv ? (badge.text === 'LIGHT ONLY' ? 'Light only' : 'This day') : "This week's weather"}
+              {!pv ? 'This day' : "This week's weather"}
             </Text>
           </TouchableOpacity>
         ))}
@@ -154,7 +165,7 @@ export function DayPlanView({ tripId, tripDate }: { tripId: string; tripDate: st
             <Text style={styles.warn}>This morning's re-plan came at {clock12(run.created_at, run.params?.tz)}, after the first stop ({clock12(l, run.params?.tz)}).</Text>
           ) : null; })()}
           <Text style={styles.hint}>
-            {t && run ? `${planKindText(run)}, made ${clock12(run.created_at, run.params?.tz)} (${ago(run.created_at)})` : `${MODE_TEXT[kind]}${run ? ` · planned ${ago(run.created_at)}` : ''}`}
+            {t && run ? `${planKindPlain(run)}, made ${clock12(run.created_at, run.params?.tz)} (${ago(run.created_at)})` : `${MODE_TEXT[kind]}${run ? ` · planned ${ago(run.created_at)}` : ''}`}
             {runDay?.start_hotel && runDay?.end_hotel && runDay.start_hotel !== runDay.end_hotel
               ? `\nMove day: ${runDay.start_hotel} → ${runDay.end_hotel}` : ''}
           </Text>
@@ -167,6 +178,7 @@ export function DayPlanView({ tripId, tripDate }: { tripId: string; tripDate: st
 
 // Up to three trip days planned together.
 export function MultiPlanView({ tripId, tripDates }: { tripId: string; tripDates: string[] }) {
+  const clockRef = useTripTodayRef();
   const [run, setRun] = useState<PlanRun | null>(null);
   const [plans, setPlans] = useState<Plan[]>([]);
   const [busy, setBusy] = useState<string | null>('Loading…');
@@ -188,7 +200,7 @@ export function MultiPlanView({ tripId, tripDates }: { tripId: string; tripDates
       }
       const j = await fetchTDays(tripId, tripDates);
       setRun(j.run); setPlans(j.plans);
-      if (j.missing.length) setNote(`T has no plan yet for ${j.missing.map(d => format(parseISO(d), 'EEE d MMM')).join(', ')}.`);
+      if (j.missing.length) setNote(`T has no plan yet for ${j.missing.map(d => dayLabel(d)).join(', ')}.`);
     } catch (e: any) { setError(errText(e)); }
     setBusy(null);
   }, [tripId, key]);
@@ -196,12 +208,12 @@ export function MultiPlanView({ tripId, tripDates }: { tripId: string; tripDates
   const loadOnePass = useCallback(async (s: OnePassStart) => {
     setError(null); setBusy('T is re-planning. You can leave this screen.'); setNote(null);
     try {
-      await waitOnePass(tripId, tripDates[tripDates.length - 1], format(new Date(), 'yyyy-MM-dd'), s, () => mounted.current);
+      await waitOnePass(tripId, tripDates[tripDates.length - 1], clockRef.current, s, () => mounted.current);
       if (!mounted.current) return;
       ack(tripId);
       const j = await fetchTDays(tripId, tripDates);
       setRun(j.run); setPlans(j.plans);
-      if (j.missing.length) setNote(`T has no plan yet for ${j.missing.map(d => format(parseISO(d), 'EEE d MMM')).join(', ')}.`);
+      if (j.missing.length) setNote(`T has no plan yet for ${j.missing.map(d => dayLabel(d)).join(', ')}.`);
     } catch (e: any) { setError(errText(e)); }
     setBusy(null);
   }, [tripId, key]);
@@ -255,8 +267,43 @@ export function PlanBody({ tripId, run, plans, byDay, initialRank, onRank }: {
   const openStop = useOpenStop();
   const tierOf = useTierOf(tripId);
   const mine = plans.find(p => p.rank === 0), bestPlan = plans.find(p => p.rank === 1);
-  // One scale everywhere: the good shots of the big subjects (GOD + S) each plan expects.
-  const big = (p: Plan | undefined) => expShots(p, tierOf), rest = (p: Plan | undefined) => expShots(p, tierOf, false);
+  // One scale everywhere (walk-through X4, 1 Dec 2026): the day number out of 10, as the trip page.
+  const ten = (p: Plan | undefined) => dayScores(p, undefined, tierOf).ten;
+  // A day that is over is history (brief rule 6): no advice, no "Use this plan…", no chance words.
+  const { currentTripData } = useTripStore();
+  const clock = useTripDayState(currentTripData?.days ?? [], currentTripData?.trip?.timezone);
+  const planDates = [...new Set(plans.flatMap(p => p.visits.map(v => v.trip_date ?? v.date)).filter(Boolean))] as string[];
+  const anyOver = planDates.some(d => clock.over(d));
+  // The trip page's ONE number on every visit here too (round 8, X4 / NEWER-9): the day's sky from T's sources and the
+  // stops' positions (plannerWords oneChance, idempotent), and a long stay's best moment by the stop page's own rule
+  // (stopPagePure stayBestAt: in daylight, from the sky), never T's light-weighted peak time.
+  const dayKey = planDates.join(',');
+  const [skies, setSkies] = useState<Map<string, DaySky | null>>(new Map());
+  useEffect(() => {
+    let alive = true;
+    const place = placesOf(currentTripData?.days ?? []);
+    const one = planDates.length === 1 && !!run && !isLightOnly(run);
+    Promise.all(planDates.map(d => (one ? fetchDaySky(tripId, d).catch(() => null) : Promise.resolve(null)).then(x => [d, x] as const))).then(rs => {
+      if (!alive) return;
+      const m = new Map<string, DaySky | null>(rs);
+      for (const d of planDates) oneChance(plans.map(p => ({ visits: p.visits.filter(v => (v.trip_date ?? v.date) === d) })), { sky: m.get(d) ?? null, place });
+      setSkies(m);
+    });
+    return () => { alive = false; };
+  }, [tripId, plans, dayKey, run?.id]);
+  const bestAtOf = (v: PlanVisit): string | null => {
+    const sky = skies.get(v.trip_date ?? v.date);
+    const st: any = (currentTripData?.days ?? []).flatMap((d: any) => d.stops ?? []).find((x: any) => x.id === v.stop_id);
+    const a = Date.parse(v.start ?? ''), b = Date.parse(v.end ?? '');
+    const at = stayBestAt(sky?.slots, a, Number.isFinite(b) ? b : a + Number(st?.duration_minutes ?? 0) * 60_000, daylit(st?.lat, st?.lng));
+    return at && Math.abs(Date.parse(at) - a) >= 15 * 60_000 ? at : null;
+  };
+  // the place is already on Phil's list that day (another entry of it): T did not move it here (R3-7)
+  const placeOnList = (v: PlanVisit) => {
+    const d = (currentTripData?.days ?? []).find((x: any) => x.date === (v.trip_date ?? v.date));
+    const nm = String(v.name ?? '').trim().toLowerCase();
+    return !!d && (d.stops ?? []).some((x: any) => x.id === v.stop_id || String(x.name ?? '').trim().toLowerCase() === nm);
+  };
   const [sel, setSel] = useState(initialRank ?? 1);
   const [apply, setApply] = useState<any | null>(null);
   const [busy, setBusy] = useState(false);
@@ -265,6 +312,7 @@ export function PlanBody({ tripId, run, plans, byDay, initialRank, onRank }: {
   const choose = (r: number) => { setSel(r); onRank?.(r); };
   const tz: string | undefined = run?.params?.tz;
   const plan = plans.find(p => p.rank === sel);
+  const partOver = !!plan && plan.visits.some(v => (v as any).done || (!!v.start && Date.parse(v.start) <= Date.now()));
 
   const openApply = async () => {
     if (!run || !plan) return;
@@ -280,7 +328,7 @@ export function PlanBody({ tripId, run, plans, byDay, initialRank, onRank }: {
         {plans.map(p => (
           <TouchableOpacity key={p.rank} onPress={() => choose(p.rank)} style={[styles.chip, sel === p.rank && styles.chipOn]}>
             <Text style={[styles.chipText, sel === p.rank && styles.chipTextOn]}>
-              {planTitle(p)} <Text style={sel === p.rank ? styles.chipPctOn : styles.chipPct}>{shotsText(big(p))}</Text>
+              {planTitle(p)}{anyOver ? null : <> <Text style={sel === p.rank ? styles.chipPctOn : styles.chipPct}>{outOf10(ten(p))}</Text></>}
             </Text>
           </TouchableOpacity>
         ))}
@@ -288,37 +336,40 @@ export function PlanBody({ tripId, run, plans, byDay, initialRank, onRank }: {
       {plan ? (
         <>
           <Text style={styles.summary}>
-            Good shots expected: <Text style={styles.bold}>{shotsText(big(plan))}</Text> of big subjects
-            {rest(plan) >= 0.05 ? <>{', '}<Text style={styles.bold}>{shotsText(rest(plan))}</Text> of the others</> : null}
+            {/* a day that is over has no number (R3-7: a finished Monday read "Day: 0/10") */}
+            {anyOver ? <Text style={styles.bold}>Day over</Text> : <>Day: <Text style={styles.bold}>{outOf10(ten(plan))}</Text></>}
             {plan.drive_minutes != null ? `  ·  ${plan.drive_minutes} min driving` : ''}
             {plan.long_leg_minutes ? ` (${plan.long_leg_minutes} min over an hour)` : ''}
           </Text>
-          {mine && bestPlan && plan.rank !== 0 && shotsText(big(mine)) !== shotsText(big(plan)) ? (
-            <Text style={styles.hint}>
-              Your day {shotsText(big(mine))} → {planTitle(plan).toLowerCase()} {shotsText(big(plan))}
-              {big(plan) < big(mine) ? ': lower to save a big subject for a better day.' : ''}
-            </Text>
+          {!anyOver && mine && bestPlan && plan.rank !== 0 && outOf10(ten(mine)) !== outOf10(ten(plan)) ? (
+            <Text style={styles.hint}>Your own list {outOf10(ten(mine))} → {planTitle(plan).toLowerCase()} {outOf10(ten(plan))}</Text>
           ) : null}
           {(plan.rank === 0 ? plan.visits : joinRepeats(plan.visits)).map((v, i) => {
             const d = v.trip_date ?? v.date;
             const head = byDay && d !== lastDay ? (lastDay = d) : null;
             return (
               <View key={`${v.stop_id}-${i}`}>
-                {head ? <Text style={[styles.label, { marginTop: spacing.md }]}>{format(parseISO(head), 'EEE d MMM').toUpperCase()}</Text> : null}
-                <VisitRow v={v} tz={tz} mine={plan.rank === 0} run={run} dayFirst={i === 0 || !!head} onPress={() => openStop(v.stop_id)} />
+                {head ? <Text style={[styles.label, { marginTop: spacing.md }]}>{dayLabel(head).toUpperCase()}</Text> : null}
+                <VisitRow v={v} tz={tz} mine={plan.rank === 0} run={run} dayFirst={i === 0 || !!head} over={clock.over(d)} bestAt={bestAtOf(v)} onDay={placeOnList(v)} onPress={() => openStop(v.stop_id)} />
               </View>
             );
           })}
-          {plan.rank !== 0 ? (
+          {anyOver ? <Text style={styles.hint}>{planDates.length > 1 ? 'Some of these days are over: nothing to apply.' : 'This day is over.'}</Text> : null}
+          {/* part of the plan is over already (R3-7: "Use this plan…" under a plan whose 7:15 AM stop was Done): nothing
+              to apply from here; the trip page's Re-plan from now on plans the rest */}
+          {!anyOver && partOver ? <Text style={styles.hint}>Part of this plan is over: Re-plan from now on on the trip page.</Text> : null}
+          {plan.rank !== 0 && !anyOver && !partOver ? (
             <TouchableOpacity style={styles.applyBtn} onPress={openApply} disabled={busy}>
               {busy ? <ActivityIndicator color={colors.textInverse} /> : <Text style={styles.applyText}>Use this plan…</Text>}
             </TouchableOpacity>
           ) : null}
           {error ? <Text style={styles.error}>{error}</Text> : null}
-          <Text style={styles.hint}>
-            {isLightOnly(run) ? 'No forecast yet: chances are for typical weather, real sun.'
-              : 'Good bet: 70% or better · Toss-up: 40 to 69% · Long shot: 10 to 39% · Skip: under 10%'}
-          </Text>
+          {!anyOver ? (
+            <Text style={styles.hint}>
+              {isLightOnly(run) ? 'No forecast yet: chances are for typical weather, real sun.'
+                : 'Good bet: 70% or better · Toss-up: 40 to 69% · Long shot: 10 to 39% · Skip: under 10%'}
+            </Text>
+          ) : null}
         </>
       ) : <Text style={styles.hint}>No plan.</Text>}
       <ApplySheet apply={apply} onClose={() => setApply(null)} tripId={tripId} run={run} plan={plan} mine={mine} />
@@ -335,7 +386,7 @@ export function ApplySheet({ apply, onClose, tripId, run, plan, mine, onAccepted
   const { currentTripData, loadTrip } = useTripStore();
   const [busy, setBusy] = useState(false);
   const tierOf = useTierOf(tripId);
-  const mineS = mine ? expShots(mine, tierOf) : null, planS = plan ? expShots(plan, tierOf) : null;
+  const mineS = mine ? dayScores(mine, undefined, tierOf).ten : null, planS = plan ? dayScores(plan, undefined, tierOf).ten : null;
   const pOf = (p: Plan | undefined, name: string) => p?.visits.find(v => v.name === name)?.p_good;
   const wasLabel = (date: string, name: string) => {
     const d = currentTripData?.days.find((x: any) => x.date === date);
@@ -372,9 +423,9 @@ export function ApplySheet({ apply, onClose, tripId, run, plan, mine, onAccepted
           </View>
           {plan && planS != null ? (
             <View style={{ gap: 4 }}>
-              <ShotsText mine={mineS} best={planS} style={styles.sheetPct} />
+              <Text style={styles.sheetPct}>{outOf10(planS)}</Text>
               <Text style={styles.hint}>
-                Good shots of big subjects expected{mineS != null ? `: your day ${shotsText(mineS)} → ${planTitle(plan)} ${shotsText(planS)}` : `: ${shotsText(planS)}`}
+                The day out of 10{mineS != null ? `: your own list ${outOf10(mineS)} → ${planTitle(plan)} ${outOf10(planS)}` : ''}
               </Text>
             </View>
           ) : null}
@@ -386,7 +437,7 @@ export function ApplySheet({ apply, onClose, tripId, run, plan, mine, onAccepted
           <ScrollView style={{ maxHeight: 420 }}>
             {(apply?.days ?? []).map((d: any) => (
               <View key={d.date} style={{ marginTop: spacing.md }}>
-                <Text style={styles.label}>DAY {d.day_number} · {format(parseISO(d.date), 'EEE d MMM')}</Text>
+                <Text style={styles.label}>{dayLabel(d.date).toUpperCase()}</Text>
                 {d.stops.map((s: any) => {
                   const was = s.retimed && !s.moved_from ? wasLabel(d.date, s.name) : null;
                   const a = pOf(mine, s.name), b = pOf(plan, s.name);
@@ -404,7 +455,7 @@ export function ApplySheet({ apply, onClose, tripId, run, plan, mine, onAccepted
                         ) : null}
                       </View>
                       <Text style={styles.applyTag}>
-                        {s.moved_from ? `from ${format(parseISO(s.moved_from), 'd MMM')}` : s.kind === 'new' ? 'added' : s.retimed ? 'new time' : ''}
+                        {s.moved_from ? `from ${dayLabel(s.moved_from)}` : s.kind === 'new' ? 'added' : s.retimed ? 'new time' : ''}
                       </Text>
                     </View>
                   );
@@ -425,7 +476,7 @@ export function ApplySheet({ apply, onClose, tripId, run, plan, mine, onAccepted
           {writable ? (
             <TouchableOpacity style={styles.applyBtn} onPress={accept} disabled={busy} accessibilityRole="button">
               {busy ? <ActivityIndicator color={colors.textInverse} />
-                : <Text style={styles.applyText}>Accept all{mineS != null && planS != null ? ` · ${shotsText(mineS)} → ${shotsText(planS)} good shots` : ''}</Text>}
+                : <Text style={styles.applyText}>Accept all{mineS != null && planS != null ? ` · ${outOf10(mineS)} → ${outOf10(planS)}` : ''}</Text>}
             </TouchableOpacity>
           ) : null}
         </View>
@@ -444,7 +495,19 @@ export function acceptedText(r: any): string {
     + (r?.clashes?.length ? `\nCheck: ${r.clashes.length} tight connection${r.clashes.length === 1 ? '' : 's'}` : '');
 }
 
-export function VisitRow({ v, tz, mine, onPress, index, run, dayFirst }: { v: PlanVisit; tz?: string; mine: boolean; onPress: () => void; index?: number; run?: PlanRun | null; dayFirst?: boolean }) {
+export function VisitRow({ v, tz, mine, onPress, index, run, dayFirst, over, bestAt, onDay }: { v: PlanVisit; tz?: string; mine: boolean; onPress: () => void; index?: number; run?: PlanRun | null; dayFirst?: boolean; over?: boolean; bestAt?: string | null; onDay?: boolean }) {
+  if (over) {
+    // A day that is over: what was there, nothing to act on.
+    return (
+      <TouchableOpacity style={styles.visit} onPress={onPress} activeOpacity={0.8}>
+        <Text style={[styles.visitTime, styles.muted]}>{clock12(v.start, tz).replace(' AM', 'a').replace(' PM', 'p')}</Text>
+        <View style={{ flex: 1, gap: 4 }}>
+          <Text style={[styles.visitName, styles.muted]} numberOfLines={2}>{v.name}</Text>
+          <Text style={styles.visitMeta}>Day over</Text>
+        </View>
+      </TouchableOpacity>
+    );
+  }
   const vd = v.p_good != null ? verdictOf(v.p_good) : null;
   const light = v.light ? LIGHT_WORDS[v.light] ?? v.light : null;
   const muted = mine && !v.rated;
@@ -457,16 +520,19 @@ export function VisitRow({ v, tz, mine, onPress, index, run, dayFirst }: { v: Pl
           {v.booked ? <Text style={styles.booked}>BOOKED</Text> : null}
         </View>
         {v.done ? (
-          <Text style={styles.visitMeta}>Done · this time has passed</Text>
+          <Text style={styles.visitMeta}>Done</Text>
+        ) : v.dark ? (
+          <Text style={styles.visitMeta}>{v.dark === 'after sunset' ? 'After sunset' : 'Before sunrise'}</Text>
         ) : vd ? (
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
             <Text style={[styles.verdict, { color: VERDICT_COLOR[vd], borderColor: VERDICT_COLOR[vd] }]}>{VERDICT_TEXT[vd]}</Text>
             <Text style={styles.visitMeta} numberOfLines={1}>
-              {countText(v, run)}{light ? ` · ${light}` : ''}{v.peak_at && v.peak_at !== v.start ? ` · best at ${clock12(v.peak_at, tz)}` : ''}
+              {countText(v, run)}{light ? ` · ${light}` : ''}{bestAt ? ` · best at ${clock12(bestAt, tz)}` : ''}
             </Text>
           </View>
         ) : null}
-        {(v as any).move_why ? <Text style={styles.visitSub}>{(v as any).move_why}</Text> : null}
+        {/* T's own reason in plain words: no finished day named, no forecast count beside the chance (X4) */}
+        {(() => { const w = moveWhyPlain((v as any).move_why, dateAt(tz), onDay); return w ? <Text style={styles.visitSub}>{w}</Text> : null; })()}
         {!mine && dayFirst && v.start ? (
           // The day's first stop: no "wait" (a note like "sleep in till 9" made the planner arrive early and wait 169 min,
           // 12 Nov 2026); say when to leave instead: the start less the drive.
@@ -478,9 +544,8 @@ export function VisitRow({ v, tz, mine, onPress, index, run, dayFirst }: { v: Pl
             {v.drive_min ? `${v.drive_min} min drive` : ''}{v.drive_min && v.wait_min ? ' · ' : ''}{v.wait_min ? `${v.wait_min} min wait` : ''}
           </Text>
         ) : null}
-        {mine && !v.done && v.best && verdictOf(v.best.p_good) !== vd && v.best.p_good > (v.p_good ?? 0) ? (
-          <Text style={styles.hintChip}>Better at {clock12(v.best.start, tz)}: {VERDICT_TEXT[verdictOf(v.best.p_good)]}</Text>
-        ) : null}
+        {/* (The "Better at <time>" chip was taken off, walk-through rule 5, 1 Dec 2026: it compared T's raw good-shot share
+            at another time with the shown chance, two different numbers for one stop.) */}
       </View>
     </TouchableOpacity>
   );

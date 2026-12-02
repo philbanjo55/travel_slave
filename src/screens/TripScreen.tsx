@@ -12,7 +12,10 @@ import { calculateDriveTimesForTrip, recalculateTimeLabels } from '../services/d
 import { pullWeatherForTrip, WeatherRow, conditionIcon, readScore, cToF } from '../services/weather';
 import { getCacheStatus } from '../services/database';
 import DaySummary from '../components/DaySummary';
-import DayWeatherOverview from '../components/DayWeatherOverview';
+import DayWeatherOverview, { SkyCard, TDayWeather } from '../components/DayWeatherOverview';
+import { tripMs } from '../services/cardWeather';
+import { CamNow, camNowText, camerasDisagree, camerasNow } from '../services/cameraAge';
+import { useTripCamerasNow } from '../components/planner/StopCameraHero';
 import { colors, typography, spacing, radius } from '../theme';
 import { minutesToHoursMin, addMinutesToTimeLabel } from '../utils/helpers';
 import { format, parseISO } from 'date-fns';
@@ -20,13 +23,13 @@ import { IS_TEST_APP, OPTION3_UI, PLANNER_ON } from '../utils/variant';
 import StopsView, { StopsTab } from '../components/StopsView';
 import {
   fetchClaudeSpend, spendLine, fetchDayRuns, dayChanges, applyWeek, isPastDay, canApply, changesLine,
-  labelMinutes, clockAt, DayChange,
+  labelMinutes, clockAt, DayChange, earlierDiff,
 } from '../services/planner';
 import { DayScoreCard, dayScore, moveReasons, useDayPlanner } from '../components/planner/DayPlannerHints';
 import { VERDICT_TEXT, isLightOnly, shotsText, verdictOf } from '../services/plannerWords';
-import { placements } from '../services/plannerWeekPure';
+import { bestDayAhead } from '../services/bestDay';
 import { briefSeenAt } from '../services/plannerSeen';
-import { GhostTag, TimelineRow } from '../components/planner/DayTimeline';
+import { GhostTag, TimelineRow, shortStop } from '../components/planner/DayTimeline';
 import { MarkShotLayer, MarkTarget } from '../components/planner/MarkShot';
 import { onPlanLanded } from '../services/replanNowStore';
 import PlanningStrip from '../components/planner/PlanningStrip';
@@ -34,8 +37,9 @@ import { acceptedText } from '../components/planner/PlanView';
 import ProgressBar from '../components/ProgressBar';
 import { errText } from '../utils/errText';
 import { DayBar, NowLine, ReplanFromNowBar, TripMenu, WeekStrip, skipWords, weekTiles } from '../components/planner/Option3';
-import { dayOver, nowPlace, useTripClock } from '../services/tripClock';
-import { isBig, tierWords, useWeekAudit } from '../services/weekAudit';
+import { cardsTen, stopHint } from '../services/stopHint';
+import { clockOrder, dayOver, driveBetween, drivePrev, nowPlace, overlapsByList, useDayDrives, useTripClock } from '../services/tripClock';
+import { auditLines, busyToday, tierWords, useWeekAudit } from '../services/weekAudit';
 import { useTripPlaces } from '../services/stopsPage';
 
 // Accept T's plan from now on (27 Nov 2026: Phil's tap was applied on the server but the screen gave no sign and kept the
@@ -52,13 +56,29 @@ function tripToday(tz?: string): string {
 
 export default function TripScreen() {
   const navigation = useNavigation<any>();
-  const insets = useSafeAreaInsets();   // room for the phone's own buttons under the Accept bar
+  // The SafeAreaView keeps the list clear of the phone's own buttons (T18). The Accept bar is drawn with position
+  // absolute, bottom 0, which ignores the SafeAreaView's padding: it needs the bottom inset itself, else its Accept
+  // button sits under Android's Home / Back buttons and a tap there presses Back (emulator run 1 Dec 2026: Accept never
+  // applied on the robot trip; the same fix as 12 Nov 2026, lost in the T18 change).
+  const insets = useSafeAreaInsets();
   const route = useRoute<any>();
   const { tripId } = route.params;
   const jumpDate: string | undefined = route.params?.date;
   const { loadTrip, isSyncing, setCurrentDay } = useTripStore();
   // Only this trip's data: while another trip is in memory the page shows its spinner.
   const currentTripData = useTripData(tripId);
+  // Every day's rows in clock order (App walk-through T1, 1 Dec 2026: Sat read 7:15, 8:15, 12:10, then 9:00 AM ...). The
+  // stored positions can disagree with the times: on a practice trip training_sync gives the linked twins the real
+  // trip's positions and times while the extra entries an Accept made keep the positions and times of that Accept, so
+  // one day holds two stops at position 2, two at 4, two at 7. The page orders by each row's own time instead.
+  const tripDays = useMemo(() => (currentTripData?.days ?? []).map((d: any) => ({ ...d, stops: clockOrder(d.stops ?? [], labelMinutes) })),
+    [currentTripData]);
+  // where each stop of the trip is (a card borrows a close-by stop's reading for its time: cardWeather, R3-1)
+  const posOf = useMemo(() => {
+    const m = new Map<string, { lat: number; lng: number }>();
+    for (const d of currentTripData?.days ?? []) for (const st of d?.stops ?? []) if (st?.id && st.lat != null && st.lng != null) m.set(st.id, { lat: Number(st.lat), lng: Number(st.lng) });
+    return (id: string) => m.get(id) ?? null;
+  }, [currentTripData]);
   const tabScrollRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const [activeDay, setActiveDay] = useState(0);
   // TEST app (Stops page, design "FINAL", Phil 16 Nov 2026): a first tab before the days shows every rated place
@@ -72,7 +92,7 @@ export default function TripScreen() {
   const [deletingDay, setDeletingDay] = useState(false);
   // TEST app only: the planner's read of the shown day, and a dot on the
   // Planner icon when there's a plan newer than the last brief Phil opened.
-  const planner = useDayPlanner(PLANNER_ON ? tripId : null, currentTripData?.days?.[activeDay]?.date, currentTripData?.days ?? []);
+  const planner = useDayPlanner(PLANNER_ON ? tripId : null, tripDays[activeDay]?.date, tripDays);
   const [briefNew, setBriefNew] = useState(false);
   useFocusEffect(useCallback(() => {
     if (!PLANNER_ON) return;
@@ -105,15 +125,19 @@ export default function TripScreen() {
 
   // TEST app (redesign A1 + C2/C4): what T's best plan changes on the shown day, against the
   // day as it stands, and ghost mode (the day in the best plan's order, accept all or not now).
-  const shownDay = currentTripData?.days?.[activeDay];
+  const shownDay = tripDays[activeDay];
   const shownStops: any[] = shownDay?.stops ?? [];
   const planTz: string | undefined = planner?.run?.params?.tz ?? currentTripData?.trip?.timezone ?? undefined;
   const clock = useTripClock(planTz);   // the time where the trip is
   const shownNow = shownDay?.date && shownDay.date === clock.date ? clock.min : null;   // today: what is over is no change
   const changes = useMemo<DayChange[]>(() => (PLANNER_ON && planner?.best
-    ? dayChanges(shownStops, currentTripData?.days ?? [], planner.mine, planner.best, planTz, id => planner.tiers.get(id) ?? null, shownNow) : []),
+    ? dayChanges(shownStops, tripDays, planner.mine, planner.best, planTz, id => planner.tiers.get(id) ?? null, shownNow) : []),
     [planner, shownStops, currentTripData, planTz, shownNow]);
   const score = PLANNER_ON && shownDay?.date ? dayScore(planner, shownDay.date, shownStops, changes) : null;
+  // Today: what T's plan and your list did differently in the part of the day that is over (NEWER-1, round 8).
+  const earlier = useMemo(() => (PLANNER_ON && planner?.best && shownNow != null
+    ? earlierDiff(shownStops, planner.best, planTz, id => planner.tiers.get(id) ?? null, shownNow) : null),
+    [planner, shownStops, planTz, shownNow]);
   const realChanges = changes.filter(c => c.kind !== 'skipped');
   const [ghost, setGhost] = useState(false);
   const [pop, setPop] = useState<string | null>(null);
@@ -129,7 +153,7 @@ export default function TripScreen() {
   useEffect(() => { setGhost(false); setPop(null); }, [activeDay, planner?.run?.id]);
   // A day that is over: no changes to show or accept (past days never change).
   // Today counts as over once its last shoot stop has ended.
-  const todayStops = (currentTripData?.days ?? []).find((d: any) => d.date === clock.date)?.stops ?? [];
+  const todayStops = tripDays.find((d: any) => d.date === clock.date)?.stops ?? [];
   const todayOver = OPTION3_UI && dayOver(todayStops, clock.min, labelMinutes);
   const pastDay = !!shownDay?.date && (isPastDay(shownDay.date, planTz) || (todayOver && shownDay.date === clock.date));
   // What accepting T's plan for the rest of the trip does (every day it changes, set aside,
@@ -144,7 +168,9 @@ export default function TripScreen() {
     setPreviewErr(null);
     if (!ghost) { setGhostPreview(null); return; }
     let alive = true;
-    applyWeek(tripId, false).then(j => { if (alive) setGhostPreview(j.result); })
+    // An answer with no preview in it says so and can be tried again (round 9, run 10: the bar kept its spinner for a
+    // minute; an empty answer used to leave it spinning for ever).
+    applyWeek(tripId, false).then(j => { if (!alive) return; if (j?.result) setGhostPreview(j.result); else setPreviewErr('no answer from T'); })
       .catch((e: any) => { if (alive) setPreviewErr(errText(e)); });
     return () => { alive = false; };
   }, [ghost, tripId, previewTry]);
@@ -157,9 +183,9 @@ export default function TripScreen() {
     const say = (c: DayChange | undefined, item: any): string | null | undefined => {
       if (!OPTION3_UI) return undefined;
       if (!c) return null;
-      if (c.kind === 'added') return c.fromDay ? `T adds this (from Day ${c.fromDay})` : 'T adds this';
+      if (c.kind === 'added') { const fd = tripDays.find((d: any) => d.day_number === c.fromDay)?.date; return fd && fd >= today3 ? `T adds this (from ${format(parseISO(fd), 'EEE')})` : 'T adds this'; }
       if (c.kind === 'moved') return c.was ? `T moves it from ${c.was}` : 'T moves it';
-      return shownDay?.date ? skipWords(planner, item.id, shownDay.date, today3) : 'T skips this';
+      return shownDay?.date ? skipWords(planner, item.id, shownDay.date, today3, item.name) : 'T skips this';
     };
     const byId = new Map(changes.map(c => [c.stop_id, c]));
     const rows: { item: any; tag: GhostTag; k: number }[] = [];
@@ -173,7 +199,7 @@ export default function TripScreen() {
       rows.push({ item, tag: { kind: c ? c.kind : 'same', change: c, say: say(c, item) }, k });
     });
     for (const c of changes.filter(x => x.kind === 'added')) {
-      const src = (currentTripData?.days ?? []).flatMap((d: any) => d.stops ?? []).find((x: any) => x.id === c.stop_id);
+      const src = tripDays.flatMap((d: any) => d.stops ?? []).find((x: any) => x.id === c.stop_id);
       const v = planner.best.visits.find(x => x.stop_id === c.stop_id);
       rows.push({ item: { ...(src ?? { id: c.stop_id, name: c.name, shot_type: 'landscape' }), id: c.stop_id, time_label: c.now }, tag: { kind: 'added', change: c, say: say(c, src ?? c) },
                   k: labelMinutes(c.now) ?? (v ? 0 : 1e4) });
@@ -232,7 +258,7 @@ export default function TripScreen() {
   // day himself it stays there until the date changes.
   const tripTz: string | undefined = currentTripData?.trip?.timezone ?? undefined;
   const todayDate = tripToday(tripTz);
-  const todayIndex = (currentTripData?.days ?? []).findIndex((d: any) => d.date === todayDate);
+  const todayIndex = tripDays.findIndex((d: any) => d.date === todayDate);
   const jumpedFor = useRef<string | null>(null);
   useFocusEffect(useCallback(() => {
     if (todayIndex < 0) return;
@@ -246,7 +272,7 @@ export default function TripScreen() {
   // Option 3: a stop page's days row opens this page on that day (route param date).
   useEffect(() => {
     if (!jumpDate) return;
-    const i = (currentTripData?.days ?? []).findIndex((d: any) => d.date === jumpDate);
+    const i = tripDays.findIndex((d: any) => d.date === jumpDate);
     if (i >= 0) { goToDay(i); navigation.setParams({ date: undefined }); }
   }, [jumpDate, currentTripData, goToDay]);
   const [menu, setMenu] = useState(false);
@@ -263,8 +289,13 @@ export default function TripScreen() {
     });
     return () => { off(); if (t) clearTimeout(t); };
   }, [tripId]);
+  // What the cameras see now, today only (round 10, R3-2): said beside the forecast where their majority reads against it.
+  const camToday = OPTION3_UI && !!shownDay?.date && shownDay.date === clock.date && !pastDay;
+  const tripCams = useTripCamerasNow(camToday ? tripId : null);
+  const camNow = camToday ? camerasNow(tripCams, Date.now()) : null;
+  const dayDrives = useDayDrives(OPTION3_UI ? tripId : null, shownDay?.date, shownStops.map((x: any) => x.id));
   const { count: placeCount } = useTripPlaces(OPTION3_UI ? tripId : null, currentTripData);
-  const tiles = useMemo(() => weekTiles(planner?.week ?? null, currentTripData?.days ?? [], id => planner?.tiers.get(id) ?? null, todayDate, planTz, todayOver, clock.min),
+  const tiles = useMemo(() => weekTiles(planner?.week ?? null, tripDays, id => planner?.tiers.get(id) ?? null, todayDate, planTz, todayOver, clock.min),
     [planner?.week, planner?.tiers, currentTripData, todayDate, planTz, todayOver, clock.min]);
   // Every day from today on already matches T's plan (Phil, 28 Nov 2026: "If I used the latest of Ts plan, don't let me
   // click 'use ts plan' if it's just the same thing again"): no stop in or out, no time moved, on any day ahead.
@@ -275,6 +306,16 @@ export default function TripScreen() {
     for (const d of planner?.week?.days ?? []) if (d.run && (!best || d.run.created_at > best.created_at)) best = d.run;
     return best;
   }, [planner?.run, planner?.week]);
+  // The open day's number on a day that IS T's plan ("THIS DAY"): the average of the numbers its cards show (stopHint
+  // cardsTen; emulator run 7, 1 Dec 2026: "6 /10 Toss-up day" over cards of 76%, 76%, 77%). Its week tile says the same.
+  const shownTen = OPTION3_UI && score && changes.length === 0 && shownDay?.date
+    ? cardsTen(shownStops, planner, { nowMin: shownNow, past: pastDay, minutesOf: labelMinutes }) : null;
+  const scoreShown = score && shownTen != null ? { ...score, ten: shownTen } : score;
+  const tilesShown = useMemo(() => {
+    const d = shownDay?.date, t = d ? tiles.get(d) : undefined;
+    if (shownTen == null || !d || !t || t.past || t.light || t.changes || t.moves) return tiles;
+    const m = new Map(tiles); m.set(d, { ...t, t: shownTen }); return m;
+  }, [tiles, shownTen, shownDay?.date]);
   const weekSame = useMemo(() => {
     const ahead = [...tiles.values()].filter(t => !t.past && t.planned);
     return ahead.length > 0 && ahead.every(t => !t.changes && !t.moves);
@@ -286,7 +327,7 @@ export default function TripScreen() {
   }, [planner?.week, todayDate]);
   const places3 = useMemo(() => {
     const names = new Set<string>();
-    for (const d of currentTripData?.days ?? []) for (const st of d.stops ?? []) if (planner?.tiers.has(st.id) && !st.time_locked) names.add(st.name);
+    for (const d of tripDays) for (const st of d.stops ?? []) if (planner?.tiers.has(st.id) && !st.time_locked) names.add(st.name);
     return [...names].sort();
   }, [currentTripData, planner]);
 
@@ -466,7 +507,7 @@ export default function TripScreen() {
   // it), so read it straight off the active day's stops — synchronous and
   // offline-safe, with no separate fetch to race or blank out.
   useEffect(() => {
-    const d = currentTripData?.days[activeDay];
+    const d = tripDays[activeDay];
     const m: Record<string, WeatherRow> = {};
     if (d) for (const s of (d.stops || [])) if (s.weather) m[s.id] = s.weather as WeatherRow;
     setDayWeather(m);
@@ -480,15 +521,52 @@ export default function TripScreen() {
     );
   }
 
-  const { trip, days } = currentTripData;
+  const { trip } = currentTripData;
+  const days = tripDays;
   const day = days[activeDay];
   const stops = day?.stops || [];
   // Today only: where "now" (trip time) falls among the rows, and which rows are over.
   const nowRows: any[] = ghostRows ? ghostRows.map(r => r.item) : stops;
   const nowAt = OPTION3_UI && !stopsOn && !!day?.date && day.date === clock.date ? nowPlace(nowRows, clock.min, labelMinutes) : null;
+  // Rows that overlap in time (T1), and each row's drive from the row above it in clock order (T15).
+  // On the merged timeline only rows of the same list (yours, or T's) are checked against each other (NEW-1, round 5).
+  const rowKinds = ghostRows ? ghostRows.map(r => ({ kind: r.tag.kind, mineTime: r.tag.change?.was ?? null })) : null;
+  const overlaps = overlapsByList(nowRows, rowKinds, labelMinutes);
+  const storedStops: any[] = currentTripData.days?.[activeDay]?.stops ?? [];
+  const storedSame = storedStops.length === stops.length && storedStops.every((x: any, i: number) => x.id === stops[i]?.id);
+  const storedPrev = new Map<string, any>(storedSame ? storedStops.map((x: any, i: number) => [x.id, storedStops[i - 1] ?? null]) : []);
+  // A drive line runs from the row above on the same shown list, never to or from a faded row (round 9, the rule of the
+  // overlap marks: dayOrder drivePrev / shownList).
+  const prevOf = drivePrev(nowRows.length, rowKinds);
+  const driveOf = (i: number) => prevOf[i] >= 0 ? driveBetween(nowRows[prevOf[i]], nowRows[i], storedPrev.get(nowRows[i]?.id) ?? null, dayDrives, labelMinutes) : null;
+  // The day's cards as shown (time and the CHANCE each shows): the day weather's Morning / Afternoon words read off them,
+  // the same count against the same number (round 10, T10; DayWeatherOverview skyParts).
+  const skyCards: SkyCard[] = (!planner?.run || isLightOnly(planner.run) || pastDay) ? [] : nowRows.flatMap((r: any, i: number) => {
+    if (!r?.shot_type || r.shot_type === 'logistics' || !planner.tiers.get(r.id) || rowKinds?.[i]?.kind === 'skipped' || nowAt?.passed[i]) return [];
+    if (planner.nailed?.has(r.id) || planner.cloudOk?.has(r.id)) return [];
+    const h = stopHint(r.id, planner, r.name, r.time_label);
+    const at = tripMs(day?.date, labelMinutes(r.time_label), planTz);
+    return h && !h.done && !h.dark && at != null ? [{ at, pct: Math.round(h.p * 100) }] : [];
+  });
+  // The forecast for this hour (the day's sky slot nearest now) against the cameras: the day weather says what they see.
+  const skyNowPct = (() => {
+    if (!camNow || !planner?.sky?.slots?.length) return null;
+    let best: { out: number } | null = null, gap = 31 * 60_000;
+    for (const x of planner.sky.slots) { const d = Math.abs(Date.parse(x.t) - Date.now()); if (d < gap) { gap = d; best = x; } }
+    return best ? best.out : null;
+  })();
+  const camLine = camNow && camerasDisagree(camNow, skyNowPct) ? camNowText(camNow) : null;
+  // Press and hold (T12): a stop's mark only once its time has come (trip time); before that the bubble says so.
+  const notYet = (item: any): string | null => {
+    if (!day?.date || pastDay || day.date < clock.date) return null;
+    const m = labelMinutes(item.time_label);
+    if (day.date === clock.date && (m == null || m <= clock.min)) return null;
+    return `${day.date === clock.date ? 'today' : format(parseISO(day.date), 'EEE d MMM')}${item.time_label ? ` at ${item.time_label}` : ''}`;
+  };
 
   return (
-    <SafeAreaView style={styles.container} edges={['top']}>
+    // Bottom edge too (T18): the timeline no longer runs under the phone's own Back / Home buttons.
+    <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
       <View style={styles.header}>
         <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backBtn}>
           <Ionicons name="chevron-back" size={22} color={colors.textPrimary} />
@@ -496,7 +574,7 @@ export default function TripScreen() {
         <View style={styles.headerCenter}>
           <Text style={styles.tripTitle}>{trip.title}</Text>
           <Text style={styles.tripDates}>
-            {trip.start_date ? format(parseISO(trip.start_date), 'MMM d') : ''} —{' '}
+            {trip.start_date ? format(parseISO(trip.start_date), trip.end_date && String(trip.start_date).slice(0, 4) !== String(trip.end_date).slice(0, 4) ? 'MMM d, yyyy' : 'MMM d') : ''} —{' '}
             {trip.end_date ? format(parseISO(trip.end_date), 'MMM d, yyyy') : ''}
           </Text>
         </View>
@@ -555,7 +633,7 @@ export default function TripScreen() {
           contentContainerStyle={styles.tabBarContent}
         >
           {OPTION3_UI ? (
-            <WeekStrip days={days} tiles={tiles} activeIndex={activeDay} allOn={stopsOn} allCount={placeCount} todayIndex={todayIndex}
+            <WeekStrip days={days} tiles={tilesShown} activeIndex={activeDay} allOn={stopsOn} allCount={placeCount} todayIndex={todayIndex}
               onDay={goToDay} onAll={() => { setShowStops(true); setGhost(false); setPop(null); }}
               onLongDay={(d: any) => cycleDayStatus(d.id, d.checked, d.review)} />
           ) : null}
@@ -589,7 +667,7 @@ export default function TripScreen() {
       </View>
 
       {stopsOn ? (
-        <StopsView tripId={tripId} tripData={currentTripData} bottomPad={insets.bottom}
+        <StopsView tripId={tripId} tripData={currentTripData} bottomPad={0}
           bestOf={OPTION3_UI ? (p => bestDayLine(planner, p.stopIds, todayDate)) : undefined}
           onOpen={p => navigation.navigate('StopDetail', { stopId: p.stopId, dayId: p.dayId })} />
       ) : null}
@@ -597,8 +675,20 @@ export default function TripScreen() {
       {!stopsOn && day && (
         <View style={styles.dayHeader}>
           <View style={styles.dayHeaderLeft}>
-            <Text style={styles.dayTitle}>{day.title}</Text>
-            {day.subtitle && <Text style={styles.daySub}>{day.subtitle}</Text>}
+            {OPTION3_UI && day.date ? (
+              // The day's own stops under its date (T2, 1 Dec 2026: stored titles named stops no longer on the day,
+              // "Taggart Lake · Taggart Lake sunrise" over Cunningham, Teton Point, Snake River, Jenny Lake). The stored
+              // title is left as it is (delete-day still names it).
+              <>
+                <Text style={styles.dayTitle}>{format(parseISO(day.date), 'EEEE d MMMM')}</Text>
+                {dayStopsLine(stops) ? <Text style={styles.daySub} numberOfLines={4}>{dayStopsLine(stops)}</Text> : null}
+              </>
+            ) : (
+              <>
+                <Text style={styles.dayTitle}>{day.title}</Text>
+                {day.subtitle && <Text style={styles.daySub}>{day.subtitle}</Text>}
+              </>
+            )}
           </View>
           <TouchableOpacity
             style={styles.deleteDayBtn}
@@ -637,9 +727,9 @@ export default function TripScreen() {
         ListHeaderComponent={OPTION3_UI ? (
           <View style={styles.listHead}>
             {day?.date ? (
-              <DayBar tripId={tripId} date={day.date} planner={planner} score={score} past={pastDay} places={places3}
-                details={score?.reasons ?? []} days={days} weekSame={weekSame} onUse={() => { setPop(null); setGhost(true); }}
-                weather={<DayWeatherOverview rows={Object.values(dayWeather)} dayDate={day?.date} />} />
+              <DayBar tripId={tripId} date={day.date} planner={planner} score={scoreShown} past={pastDay} places={places3}
+                details={score?.reasons ?? []} days={days} weekSame={weekSame} earlier={earlier} newestAt={newestRun?.created_at ?? null} onUse={() => { setPop(null); setGhost(true); }}
+                weather={<TDayWeather stops={stops} weather={dayWeather} sky={planner?.sky ?? null} tz={planTz} cards={skyCards} camLine={camLine} />} />
             ) : null}
           </View>
         ) : PLANNER_ON ? (
@@ -651,17 +741,24 @@ export default function TripScreen() {
             ) : null}
           </View>
         ) : undefined}
-        contentContainerStyle={[styles.stopList, ghostRows && (ghost || !OPTION3_UI) ? { paddingBottom: (ghostDetails ? 260 : 130) + insets.bottom } : null]}
+        contentContainerStyle={[styles.stopList, ghostRows && (ghost || !OPTION3_UI) ? { paddingBottom: ghostDetails ? 260 : 130 } : null]}
         ListFooterComponent={nowAt && nowAt.index < 0 && nowRows.length ? <NowLine label={clock.label} /> : undefined}
         renderItem={({ item, index }: { item: any; index: number }) => PLANNER_ON ? (
           <View>
           {nowAt && nowAt.index === index ? <NowLine label={clock.label} /> : null}
           <View style={nowAt?.passed[index] ? styles.passedRow : null}>
           <TimelineRow item={item} index={index} isLast={index === (ghostRows ?? stops).length - 1} weather={dayWeather[item.id]} dayDate={day?.date}
+            dayRows={dayWeather} posOf={posOf}
+            // the cameras now, on today's card that is under way or starts within the hour (R3-2)
+            camNow={camNow && !nowAt?.passed[index] && (labelMinutes(item.time_label) ?? 1e9) <= clock.min + 60 ? camNow : null}
             planner={planner} ghost={ghostRows ? ghostRows[index]?.tag : null}
             // any photo stop, at once: waiting for T's plan to load made an early hold open the stop page (emulator, 29 Nov 2026)
-            onHold={OPTION3_UI ? (x, y) => setMarkFor({ stopId: item.id, name: item.name, x, y,
+            onHold={OPTION3_UI ? (x, y) => setMarkFor({ stopId: item.id, name: item.name, x, y, notYet: notYet(item),
               status: planner?.nailed?.has(item.id) ? 'nailed' : planner?.got?.has(item.id) ? 'got' : null }) : undefined}
+            // a finished day, or a row whose time is over, is history: no overlap advice (rule 6; emulator run 7, 1 Dec 2026)
+            drive={OPTION3_UI ? driveOf(index) : undefined} overlap={pastDay || nowAt?.passed[index] ? null : overlaps.get(index) ?? null}
+            past={pastDay} over={!!nowAt?.passed[index]}
+            underWay={!!nowAt && !nowAt.passed[index] && (labelMinutes(item.time_label) ?? 1e9) <= clock.min}
             change={changes.find(c => c.stop_id === item.id && c.kind !== 'added') ?? null}
             onChip={pastDay ? undefined : () => setPop(p => (p === item.id ? null : item.id))}
             popover={!ghostRows && pop === item.id && score ? (
@@ -682,7 +779,7 @@ export default function TripScreen() {
               </View>
             ) : null}
             onPress={() => {
-              const d = ghostRows ? (currentTripData?.days ?? []).find((x: any) => (x.stops ?? []).some((s: any) => s.id === item.id)) : day;
+              const d = ghostRows ? tripDays.find((x: any) => (x.stops ?? []).some((s: any) => s.id === item.id)) : day;
               if (d) navigation.navigate('StopDetail', { stopId: item.id, dayId: d.id });
             }} />
           </View>
@@ -815,22 +912,35 @@ export default function TripScreen() {
                 // Accepting this day also takes stops from the days T moved them off (they lose them).
                 const here = (ghostPreview.days ?? []).find((d: any) => d.date === day?.date);
                 const from = [...new Set<string>((here?.stops ?? []).map((x: any) => x.moved_from).filter(Boolean))]
-                  .map(dt => (currentTripData?.days ?? []).find((d: any) => d.date === dt)?.day_number).filter(Boolean);
-                return from.length ? <Text style={styles.ghostNote}>Takes stops from Day {from.join(', ')}</Text> : null;
+                  .map(dt => tripDays.find((d: any) => d.date === dt)?.date).filter(Boolean).map((dt: string) => format(parseISO(dt), 'EEE'));
+                return from.length ? <Text style={styles.ghostNote}>Takes stops from {from.join(', ')}</Text> : null;
               })() : null}
               {ghostPreview?.set_aside?.length ? (
                 <Text style={styles.ghostNote}>Sets aside: {ghostPreview.set_aside.map((x: any) => x.name).join(', ')}</Text>
               ) : null}
-              {weekMissing.filter(isBig).length ? (
-                <Text style={[styles.ghostNote, { color: '#e0b34a' }]} accessibilityLabel={`Not planned anywhere: ${weekMissing.filter(isBig).map(x => x.place).join(', ')}`}>
-                  Not planned anywhere: {tierWords(weekMissing.filter(isBig))}
-                </Text>
-              ) : null}
-              {weekMissing.filter(x => !isBig(x)).length ? (
-                <Text style={styles.ghostNote} accessibilityLabel={`Left out for bigger shots: ${tierWords(weekMissing.filter(x => !isBig(x)))}`}>
-                  Left out for bigger shots: {tierWords(weekMissing.filter(x => !isBig(x)))}
-                </Text>
-              ) : null}
+              {(() => {
+                // the same reasons as the day bar (X3), for the week being accepted
+                // a place on T's plan for this day is not "left out" (NEW-4)
+                // and places under way or still ahead today are not left out of the week (NEWER-4, the day bar's rule)
+                const au = auditLines(weekMissing, day?.date ?? '', [...(planner?.best?.visits ?? []).map((v: any) => v.name),
+                  ...busyToday(tripDays, planner?.week?.byDate.get(clock.date)?.best?.visits as any, clock.date, clock.min, Date.now(), labelMinutes)], tripDays);
+                return (
+                  <>
+                    {au.big.length ? (
+                      <Text style={[styles.ghostNote, { color: '#e0b34a' }]} accessibilityLabel={`Not planned anywhere: ${au.big.map(x => x.place).join(', ')}`}>
+                        Not planned anywhere: {tierWords(au.big)}
+                      </Text>
+                    ) : null}
+                    {au.gear.length ? <Text style={styles.ghostNote}>Needs the rental gear{au.gearBack ? ` (back ${au.gearBack})` : ''}: {tierWords(au.gear)}</Text> : null}
+                    {au.lower.length ? (
+                      <Text style={styles.ghostNote} accessibilityLabel={`Left out for bigger shots: ${tierWords(au.lower)}`}>
+                        Left out for bigger shots: {tierWords(au.lower)}
+                      </Text>
+                    ) : null}
+                    {au.unknown.length ? <Text style={styles.ghostNote}>Not in T's week: {tierWords(au.unknown)}</Text> : null}
+                  </>
+                );
+              })()}
               {ghostPreview?.clashes?.length ? (
                 <Text style={styles.ghostNote}>Tight: {ghostPreview.clashes.map((x: any) => `${x.name} into ${x.next_name} (${x.late_min} min)`).join('; ')}</Text>
               ) : null}
@@ -865,12 +975,22 @@ export default function TripScreen() {
   );
 }
 
-// Option 3, ALL tile: a place's best day still ahead in T's plans, e.g. "Best: Sat · Good bet".
+// The day's photo stops in clock order, short and once each: "Cunningham Cabin · Teton Point Turnout · Jenny Lake".
+function dayStopsLine(stops: any[]): string {
+  const names: string[] = [];
+  for (const st of stops) {
+    if (!st.shot_type || st.shot_type === 'logistics') continue;
+    const n = shortStop(st.name);
+    if (n && !names.includes(n)) names.push(n);
+  }
+  return names.join(' · ');
+}
+
+// Option 3, ALL tile: a place's best day still ahead in T's plans, e.g. "Best: Sat · Good bet" (services/bestDay, the
+// one best-day rule every screen uses: never a day or a visit that is over).
 function bestDayLine(planner: any, stopIds: string[], today: string): string | null {
   if (p3Status(planner, stopIds)) return null;
-  const week = planner?.week ?? null;
-  const all = stopIds.flatMap(id => placements(week, id)).filter(x => x.date >= today);
-  const top = all.sort((x, y) => (y.visit.p_good ?? 0) - (x.visit.p_good ?? 0))[0];
+  const top = bestDayAhead(planner?.week ?? null, stopIds, today, new Date());
   if (!top) return null;
   return `Best: ${format(parseISO(top.date), 'EEE')} · ${VERDICT_TEXT[verdictOf(top.visit.p_good)]}`;
 }

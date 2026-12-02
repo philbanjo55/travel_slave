@@ -4,7 +4,6 @@ import { TrailInfo, trailFor, trailIcon, trailLine, trailWord, useTrailInfo } fr
 import { View, Text, StyleSheet, TouchableOpacity, ScrollView, Image, useWindowDimensions } from 'react-native';
 import { colors, spacing, radius } from '../theme';
 import { getPhotoUri } from '../services/photoCache';
-import { minutesToHoursMin } from '../utils/helpers';
 import { Alert } from 'react-native';
 import { Place, RankGroup, tallyText, useTripPlaces } from '../services/stopsPage';
 import { useTripStore } from '../store/tripStore';
@@ -59,7 +58,7 @@ function StopCard({ p, width, onOpen, trail, best }: { p: Place; width: number; 
   const better = p.status === 'got';
   // (the "3/3 framed" count and its green bar were taken off, Phil 25 Nov 2026: "I don't need it anymore")
   // how many shots: every framing of every shot, a shot not framed yet once (Phil, 25 Nov 2026)
-  const line = [p.shotsKnown ? `${p.takes} ${p.takes === 1 ? 'shot' : 'shots'}` : null, p.minutes ? minutesToHoursMin(p.minutes) : null].filter(Boolean).join(' · ');
+  const line = [p.shotsKnown ? `${p.takes} ${p.takes === 1 ? 'shot' : 'shots'}` : null, p.lengthText].filter(Boolean).join(' · ');
   return (
     <TouchableOpacity style={[styles.card, { width }, nailed && styles.faded]} onPress={() => onOpen(p)} onLongPress={() => { cyclePlaceMark(p); }} activeOpacity={0.8}
       accessibilityRole="button" accessibilityLabel={`Stop card: ${p.name}${p.checked ? ', reviewed' : p.review ? ', working on it' : ''}`}
@@ -125,7 +124,7 @@ export default function StopsView({ tripId, tripData, onOpen, bottomPad = 0, bes
             <Text style={styles.tally}>{tallyText(g)}</Text>
           </View>
           <View style={styles.grid}>
-            {g.places.map(p => <StopCard key={p.key} p={p} width={cardW} onOpen={onOpen} trail={trailFor(trails, p.stopIds, p.name)} best={bestOf ? bestOf(p) : null} />)}
+            {g.places.map(p => <StopCard key={p.key} p={p} width={cardW} onOpen={onOpen} trail={trailFor(trails, p.stopIds, p.name)} best={bestOf && p.status !== 'nailed' ? bestOf(p) : null} />)}
           </View>
         </View>
       ))}

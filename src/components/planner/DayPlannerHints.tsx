@@ -6,10 +6,11 @@ import { colors, spacing, radius, typography } from '../../theme';
 import { format, isToday } from 'date-fns';
 import {
   DayChange, DaySky, GridCell, labelMinutes, tzMinutes, Plan, PlanRun, PlanVisit, TripSetting, fetchDayRuns, fetchDaySky, fetchPlans, fetchSubjectGrid, fetchTripSettings,
-  latestByDay, LIGHT_WORDS, mineReason, clock12, joinRepeats,
+  latestByDay, LIGHT_WORDS, mineReason, clock12, joinRepeats, dateAt,
 } from '../../services/planner';
-import { VERDICT_COLOR, VERDICT_TEXT, countText, isBig, planKindText, shotsText, verdictOf } from '../../services/plannerWords';
-import { TDay, TWeek, bestElsewhere, tripWeek } from '../../services/plannerWeek';
+import { VERDICT_COLOR, VERDICT_TEXT, countText, isBig, oneChance, placesOf, planKindPlain, shotsText, verdictOf } from '../../services/plannerWords';
+import { TDay, TWeek, tripWeek } from '../../services/plannerWeek';
+import { bestDayAhead } from '../../services/bestDay';
 import { DayScore, tripToday } from '../../services/plannerDay';
 import { onPlanLanded, startReplanNow, failReplanNow, useReplanNow, replanProgress, REPLAN_STEPS } from '../../services/replanNowStore';
 import ProgressBar from '../ProgressBar';
@@ -20,15 +21,20 @@ import { PlanCheckRow } from './PlanCheck';
 import { TellTRow } from './TellT';
 import { covers, useNotes } from '../../services/tNotes';
 import { placements, samePlace } from '../../services/plannerWeekPure';
+import { markedVisitDates } from '../../services/dayOrder';
 import { errText } from '../../utils/errText';
 export { dayScore, moveReasons } from '../../services/plannerDay';
+import { stopHint, StopHint } from '../../services/stopHint';
+export { stopHint };
+export type { StopHint };
 export type { DayScore } from '../../services/plannerDay';
 
 // TEST app only: the planner's read of the trip day shown on the trip page.
 export type DayPlanner = {
   run: PlanRun | null; mine?: Plan; best?: Plan;
   byStop: Map<string, PlanVisit>;
-  betterDay: Map<string, { date: string; dayNumber: number; p_good: number }>;
+  // A better day still ahead for a stop (bestDayAhead), named by its weekday ("Wed"); none on a day that is over.
+  betterDay: Map<string, { date: string; dayNumber: number | null; p_good: number; day: string }>;
   tiers: Map<string, string>;
   // Every trip day's T plans (where a stop went, the week's totals).
   week?: TWeek | null;
@@ -36,6 +42,8 @@ export type DayPlanner = {
   nailed?: Set<string>;
   // Marked "go back for better" (shot_status got).
   got?: Set<string>;
+  // The visit (its date) that earned a place's mark (dayOrder markedVisitDates; T11, round 10).
+  markedOn?: Map<string, string>;
   // Stops Phil changed after this plan was made: its chance is from before.
   changed: Set<string>;
   // Shown from the copy saved on the phone because T couldn't be reached (no signal).
@@ -53,7 +61,7 @@ function saveDayPlanner(tripId: string, date: string, d: DayPlanner) {
   const plain = {
     run: d.run, mine: d.mine, best: d.best, byStop: [...d.byStop], betterDay: [...d.betterDay],
     tiers: [...d.tiers], changed: [...d.changed], week: d.week?.days ?? null, nailed: [...(d.nailed ?? [])],
-    sky: d.sky ?? null, cloudOk: [...(d.cloudOk ?? [])],
+    sky: d.sky ?? null, cloudOk: [...(d.cloudOk ?? [])], markedOn: [...(d.markedOn ?? [])],
   };
   AsyncStorage.setItem(DP_KEY(tripId, date), JSON.stringify(plain)).catch(() => {});
 }
@@ -64,7 +72,7 @@ async function loadDayPlanner(tripId: string, date: string): Promise<DayPlanner 
     const j = JSON.parse(v);
     return { run: j.run, mine: j.mine, best: j.best, byStop: new Map(j.byStop), betterDay: new Map(j.betterDay),
       tiers: new Map(j.tiers), changed: new Set(j.changed), offline: true, nailed: new Set(j.nailed ?? []),
-      sky: j.sky ?? null, cloudOk: new Set(j.cloudOk ?? []),
+      sky: j.sky ?? null, cloudOk: new Set(j.cloudOk ?? []), markedOn: new Map(j.markedOn ?? []),
       week: j.week ? { days: j.week as TDay[], byDate: new Map((j.week as TDay[]).map(d => [d.date, d])), at: 0 } : null };
   } catch { return null; }
 }
@@ -112,18 +120,21 @@ export function useTierOf(tripId: string | null | undefined): (stopId: string) =
   return (id: string) => m.get(id) ?? null;
 }
 
-function tierState(rows: TripSetting[], run: PlanRun | null) {
+function tierState(rows: TripSetting[], run: PlanRun | null, days?: any[]) {
   const tiers = new Map(rows.filter(t => t.tier).map(t => [t.stop_id, t.tier as string]));
   const changed = new Set(rows.filter(t => run && t.source === 'phil' && t.updated_at && Date.parse(t.updated_at) > Date.parse(run.created_at)).map(t => t.stop_id));
   const nailed = new Set(rows.filter(t => t.shot_status === 'nailed').map(t => t.stop_id));
   const got = new Set(rows.filter(t => t.shot_status === 'got').map(t => t.stop_id));
   const cloudOk = new Set(rows.filter(t => t.needs_peaks === false).map(t => t.stop_id));
-  return { tiers, changed, nailed, got, cloudOk };
+  const markedOn = markedVisitDates(rows, days ?? [], run?.params?.tz ?? null);
+  return { tiers, changed, nailed, got, cloudOk, markedOn };
 }
 
 export function useDayPlanner(tripId: string | null, date: string | null | undefined, days: any[]): DayPlanner | null {
   const [state, setState] = useState<DayPlanner | null>(null);
   const focused = useIsFocused();
+  const daysRef = useRef(days);
+  daysRef.current = days;
   const [saves, setSaves] = useState(0);
   useEffect(() => {
     const f = () => setSaves(n => n + 1);
@@ -136,8 +147,11 @@ export function useDayPlanner(tripId: string | null, date: string | null | undef
   const lastRead = useRef(0);
   const again = () => { if (Date.now() - lastRead.current > 60_000) setReads(n => n + 1); };
   useEffect(() => { if (focused) again(); }, [focused]);
-  // A Re-plan now just landed: read the plan again at once.
-  useEffect(() => onPlanLanded(() => setReads(n => n + 1)), []);
+  // A Re-plan now just landed: read the plan again at once, the week too (its one-minute shared copy was read before
+  // the new plans existed: emulator run 1 Dec 2026, the Re-plan bar said "T planned 11 min ago" 17 s after a re-plan
+  // whose new plans were all later days, which only the week holds).
+  const freshWeek = useRef(false);
+  useEffect(() => onPlanLanded(() => { freshWeek.current = true; setReads(n => n + 1); }), []);
   useEffect(() => {
     const sub = AppState.addEventListener('change', st => { if (st === 'active') again(); });
     return () => sub.remove();
@@ -146,26 +160,33 @@ export function useDayPlanner(tripId: string | null, date: string | null | undef
     if (!tripId || !date) { setState(null); return; }
     let alive = true;
     lastRead.current = Date.now();
+    // The plan saved on the phone shows at once (round 10, R3-13: an offline start said "not planned" for a few seconds);
+    // the server's plan replaces it when it comes.
+    loadDayPlanner(tripId, date).then(saved => {
+      if (!alive || !saved) return;
+      oneChance([saved.mine, saved.best], { sky: saved.sky, place: placesOf(daysRef.current) });
+      for (const d of saved.week?.days ?? []) oneChance([d.mine, d.best], { place: placesOf(daysRef.current) });
+      saved.betterDay = betterDays(saved.week ?? null, saved.byStop, date, saved.run);
+      setState(s => s ?? { ...saved, offline: false });
+    }).catch(() => {});
     (async () => {
       try {
         const m = latestByDay(await withTimeout(fetchDayRuns(tripId))).get(date) ?? {};
         const run = m.forecast ?? m.light ?? null;
         const plans = run ? await withTimeout(fetchPlans(run.id)) : [];
         const mine = plans.find(p => p.rank === 0), best = plans.find(p => p.rank === 1);
+        // A day planned on typical light has no weather behind it: no sky either.
+        const sky = run && !run.stats?.days?.[0]?.light_only ? await withTimeout(fetchDaySky(tripId, date), 8000).catch(() => null) : null;
+        // The one CHANCE number on every visit (plannerWords oneChance): peaks out, else the day's sky, dark stays low.
+        oneChance([mine, best], { sky, place: placesOf(daysRef.current) });
         // Each stop's chance at its own time ("your day", rank 0); T runs from before v51 have
         // only the best plan, so its visits stand in until the next plan.
         const byStop = new Map((mine ? mine.visits.filter(v => v.rated) : (best?.visits ?? []).filter(v => v.p_good != null)).map(v => [v.stop_id, v]));
-        // "Better on Day 6": only where T's own plans put the stop on another day as a better
-        // bet (one chance everywhere: T's, never the raw forecast grid's).
-        const week = await withTimeout(tripWeek(tripId, days)).catch(() => null);
-        const betterDay = new Map<string, { date: string; dayNumber: number; p_good: number }>();
-        for (const stopId of byStop.keys()) {
-          const o = bestElsewhere(week, stopId, date);
-          if (o?.dayNumber != null) betterDay.set(stopId, { date: o.date, dayNumber: o.dayNumber, p_good: o.visit.p_good ?? 0 });
-        }
-        const ts = tierState(await tripTiers(tripId), run);
-        // A day planned on typical light has no weather behind it: no sky either.
-        const sky = run && !run.stats?.days?.[0]?.light_only ? await withTimeout(fetchDaySky(tripId, date), 8000).catch(() => null) : null;
+        const fresh = freshWeek.current;
+        freshWeek.current = false;
+        const week = await withTimeout(tripWeek(tripId, daysRef.current, fresh)).catch(() => null);
+        const betterDay = betterDays(week, byStop, date, run);
+        const ts = tierState(await tripTiers(tripId), run, daysRef.current);
         const next: DayPlanner = { run, mine, best, byStop, betterDay, week, sky, ...ts };
         saveDayPlanner(tripId, date, next);
         if (alive) setState(next);
@@ -173,7 +194,15 @@ export function useDayPlanner(tripId: string | null, date: string | null | undef
         // No signal (or T timed out): the last plan saved on the phone, marked offline; else
         // keep what is on screen.
         const saved = await loadDayPlanner(tripId, date);
-        if (alive) setState(s => (s && s.run && (!saved?.run || s.run.created_at >= saved.run.created_at) ? { ...s, offline: true } : saved));
+        // A copy saved by an older app holds the old number: the same rule again (it is idempotent).
+        if (saved) {
+          oneChance([saved.mine, saved.best], { sky: saved.sky, place: placesOf(daysRef.current) });
+          for (const d of saved.week?.days ?? []) oneChance([d.mine, d.best], { place: placesOf(daysRef.current) });
+          saved.betterDay = betterDays(saved.week ?? null, saved.byStop, date, saved.run);
+        }
+        // nothing saved and nothing shown: say so (offline, no plan), not "loading" for ever
+        if (alive) setState(s => (s && s.run && (!saved?.run || s.run.created_at >= saved.run.created_at) ? { ...s, offline: true }
+          : saved ?? (s ? { ...s, offline: true } : { run: null, byStop: new Map(), betterDay: new Map(), tiers: new Map(), changed: new Set(), offline: true, week: null })));
       }
     })();
     return () => { alive = false; };
@@ -182,10 +211,26 @@ export function useDayPlanner(tripId: string | null, date: string | null | undef
   useEffect(() => {
     if (!tripId || !focused) return;
     let alive = true;
-    tripTiers(tripId).then(rows => { if (alive) setState(s => s && { ...s, ...tierState(rows, s.run) }); });
+    tripTiers(tripId).then(rows => { if (alive) setState(s => s && { ...s, ...tierState(rows, s.run, daysRef.current) }); });
     return () => { alive = false; };
   }, [tripId, focused, saves]);
   return state;
+}
+
+// "Better on Wed": the stop's best day still ahead in T's plans (services/bestDay, the one best-day rule) when it is
+// another day, a higher chance and another verdict than here. Never a day that is over, never on a day that is over.
+export function betterDays(week: TWeek | null, byStop: Map<string, PlanVisit>, date: string, run: PlanRun | null,
+                           now: Date = new Date()): Map<string, { date: string; dayNumber: number | null; p_good: number; day: string }> {
+  const out = new Map<string, { date: string; dayNumber: number | null; p_good: number; day: string }>();
+  const today = dateAt(run?.params?.tz, now);
+  if (!week || date < today) return out;
+  for (const [stopId, v] of byStop) {
+    const o = bestDayAhead(week, stopId, today, now);
+    const here = v.p_good ?? 0, there = o?.visit.p_good ?? 0;
+    if (!o || o.date === date || there <= here || verdictOf(there) === verdictOf(here)) continue;
+    out.set(stopId, { date: o.date, dayNumber: o.dayNumber, p_good: there, day: format(new Date(`${o.date}T12:00:00`), 'EEE') });
+  }
+  return out;
 }
 
 // The day card on the trip page (Phil, 11 Nov 2026, after his first real use: "the UI is terrible and crowded",
@@ -260,7 +305,7 @@ export function DayScoreCard({ tripId, date, planner, score, onShowChanges, past
   const run = planner.run;
   const tz: string | undefined = run.params?.tz;
   const at = new Date(run.created_at);
-  const planned = `${planner.offline ? 'offline · ' : ''}${planKindText(run)} · ${isToday(at) ? '' : format(at, 'EEE ')}${clock12(run.created_at, tz)}`;
+  const planned = `${planner.offline ? 'offline · ' : ''}${planKindPlain(run)} · ${isToday(at) ? '' : format(at, 'EEE ')}${clock12(run.created_at, tz)}`;
   const real = score.changes.filter(c => c.kind !== 'skipped');
   const tierOf = (id: string) => planner.tiers.get(id) ?? null;
   const grey = score.bigOnDay && score.best < 0.1 && score.others < 0.1;
@@ -324,71 +369,24 @@ export function DayScoreCard({ tripId, date, planner, score, onShowChanges, past
             <Text style={styles.planned}>{planned} · open the plan ›</Text>
           </TouchableOpacity>
           {score.reason && score.bigOnDay ? <Text style={styles.cardSub}>{score.reason}</Text> : null}
-          {score.lowerWhy ? <Text style={styles.cardSub}>{score.lowerWhy}</Text> : null}
+
           {score.reasons.length ? <Text style={styles.changesHead}>{real.length ? `T changes ${real.length} stop${real.length === 1 ? '' : 's'}` : "Not in T's plan"}</Text> : null}
           {score.reasons.map(r => <Text key={r} style={styles.reasonLine}>· {r}</Text>)}
-          {score.week && score.week.days > 1 ? (
-            <Text style={styles.week}>
-              Week from today: T {shotsText(score.week.t)}{score.week.mine != null ? ` · yours ${shotsText(score.week.mine)}` : ''} good shots of big subjects
-              {score.week.bigLeft ? ` · T covers ~${Math.round(score.week.covered)} of ${score.week.bigLeft} left` : ''}
-            </Text>
-          ) : null}
         </View>
       ) : null}
     </View>
   );
 }
 
-// A stop's T chance at its time on the shown day, its light, and one hint: a better time that
-// day, else a better trip day (both from T's own plans).
-export type StopHint = { p: number; light: string | null; chip: string | null; changed?: boolean; done?: boolean; count: string; peaks?: number | null };
-// A visit of the same place counts too (27 Nov 2026, Phil: only Snake River had a chip after Accept): the trip holds one
-// entry per visit of a place, and an Accept can put a different entry of the place on the day than the one T's plan
-// named, so a miss by entry falls back to the plan's visit with the same name.
-const placeName = (n: unknown) => String(n ?? '').trim().toLowerCase();
-// timeLabel = the time the row shows. A visit of the place at another time of day must not speak for this row (Phil,
-// 28 Nov 2026: Snake River Overlook at 3:45 PM read "Done · this time has passed" at 1:25 PM in Jackson: the row had
-// taken the sunrise visit, which was over when T planned): the plan's visit of the place nearest the row's time wins,
-// and "done" is only said when that visit is the row's own time.
-export function stopHint(stopId: string, planner: DayPlanner | null, name?: string | null, timeLabel?: string | null): StopHint | null {
-  const tz: string | undefined = planner?.run?.params?.tz;
-  const at = labelMinutes(timeLabel);
-  const gap = (x: PlanVisit) => { const m = x.start ? tzMinutes(x.start, tz) : null; return at == null || m == null ? null : Math.abs(m - at); };
-  const mineOf = (x: PlanVisit) => x.stop_id === stopId || (!!name && placeName(x.name) === placeName(name));
-  let key = stopId;
-  let v = planner?.byStop.get(stopId);
-  if (!v && planner && name) {
-    for (const [k, x] of planner.byStop) if (placeName(x.name) === placeName(name)) { v = x; key = k; break; }
-  }
-  let offTime = false;
-  if (planner && at != null && (!v || (gap(v) ?? 0) > 20)) {
-    const all = [...(planner.mine?.visits ?? []), ...(planner.best?.visits ?? [])].filter(x => mineOf(x) && x.p_good != null && gap(x) != null);
-    const near = all.sort((x, y) => gap(x)! - gap(y)!)[0];
-    if (near && gap(near)! <= 20) { v = near; key = near.stop_id; }
-    else if (v) offTime = true;
-  }
-  stopId = key;
-  if (!v || v.p_good == null) return null;
-  const light = v.light ? LIGHT_WORDS[v.light] ?? v.light : null;
-  const count = countText(v, planner?.run).replace(/ forecasts$/, '');
-  // Over by the time of the newest re-plan: done, no chance or hint (worksheet B2).
-  if (v.done && !offTime) return { p: v.p_good, light: null, chip: null, done: true, count: '' };
-  const peaks = typeof v.peaks === 'number' && Number.isFinite(v.peaks) ? v.peaks : null;
-  if (planner?.changed.has(stopId)) return { p: v.p_good, light, chip: null, changed: true, count, peaks };
-  const better = planner?.betterDay.get(stopId);
-  const tryAt = v.best && verdictOf(v.best.p_good) !== verdictOf(v.p_good) && v.best.p_good > v.p_good ? v.best : null;
-  const chip = tryAt ? `Try ${clock12(tryAt.start, tz)} · ${VERDICT_TEXT[verdictOf(tryAt.p_good)]}`
-    : better ? `Day ${better.dayNumber}: ${VERDICT_TEXT[verdictOf(better.p_good)]}` : null;
-  return { p: v.p_good, light, chip, count, peaks };
-}
+// stopHint / StopHint live in services/stopHint (pure, so a node test can run them, 1 Dec 2026).
 
 // The verdict, its count and the hint chip (day timeline, stop screen).
 export function ChanceLine({ hint, label, onChip }: { hint: StopHint; label?: boolean; onChip?: () => void }) {
   const vd = verdictOf(hint.p);
   if (hint.done) return (
-    <View style={styles.chanceRow} accessibilityLabel="Done, this time has passed">
+    <View style={styles.chanceRow} accessibilityLabel="Done">
       {label ? <Text style={styles.label}>T</Text> : null}
-      <Text style={styles.hintText} numberOfLines={1}>Done · this time has passed</Text>
+      <Text style={styles.hintText} numberOfLines={1}>Done</Text>
     </View>
   );
   return (

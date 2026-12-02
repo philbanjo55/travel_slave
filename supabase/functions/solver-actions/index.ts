@@ -179,8 +179,10 @@ Deno.serve(async (req) => {
         const here = body.lat != null && body.lng != null ? { lat: Number(body.lat), lng: Number(body.lng) } : null;
         let tripStops: { lat: number; lng: number }[] | null = null;
         if (body.trip_id) {
+          // Stops on a day only (walk-through X6, 1 Dec 2026): set-aside ideas in Idaho made TetonCam
+          // "2.5 km from a stop".
           const { data: st, error: sErr } = await db.from('stops').select('lat, lng')
-            .eq('trip_id', body.trip_id).not('lat', 'is', null);
+            .eq('trip_id', body.trip_id).not('lat', 'is', null).not('day_id', 'is', null);
           if (sErr) throw sErr;
           tripStops = st ?? [];
         }
@@ -205,7 +207,9 @@ Deno.serve(async (req) => {
             const { data: s } = await db.storage.from('webcams').createSignedUrl(f.storage_path, SIGNED_URL_S);
             signed = s?.signedUrl ?? null;
           }
-          return { camera: c, frame: f ? { ...f, url: signed, taken_at: f.camera_time ?? f.fetched_at ?? f.captured_at,
+          // has_clock (round 8, S11 / X6): the camera prints its own clock (the labeller read it into camera_time), so a
+          // live still with no time of its own shows it on the picture; the app says so instead of "time unknown".
+          return { camera: c, frame: f ? { ...f, url: signed, taken_at: f.camera_time ?? f.fetched_at ?? f.captured_at, has_clock: f.camera_time != null,
                                            label_error: f.label_error ? 'not labelled yet' : null } : null };
         }));
         return json({ ok: true, cameras: out });
@@ -335,7 +339,10 @@ Deno.serve(async (req) => {
         // T's plans last updated.
         if (!body.trip_id) return json({ error: 'trip_id required' }, 400);
         const now = new Date();
-        const { data: st, error: sErr } = await db.from('stops').select('lat, lng').eq('trip_id', body.trip_id).not('lat', 'is', null);
+        // Distances from the stops on a day only (walk-through X6, 1 Dec 2026): set-aside ideas in Idaho made
+        // TetonCam (Tetonia) "2.5 km from a stop" when the nearest stop of the trip is ~29 km away.
+        const { data: st, error: sErr } = await db.from('stops').select('lat, lng').eq('trip_id', body.trip_id)
+          .not('lat', 'is', null).not('day_id', 'is', null);
         if (sErr) throw sErr;
         const pts = st ?? [];
         const near = (c: { lat: number; lng: number }, maxKm: number) => {
@@ -365,10 +372,11 @@ Deno.serve(async (req) => {
             .eq('camera_code', c.code).order('captured_at', { ascending: false }).limit(1).maybeSingle();
           const { data: good } = await db.from('webcam_frames')
             .select('captured_at, fetched_at, camera_time, source_time, storage_path, label, hills_visible, cloud_on_hills, label_note')
-            .eq('camera_code', c.code).eq('stale', false).not('storage_path', 'is', null)
+            .eq('camera_code', c.code).eq('stale', false).not('storage_path', 'is', null).gt('sun_altitude', 3)
             .order('captured_at', { ascending: false }).limit(1).maybeSingle();
           const ageMin = (t?: string | null) => (t ? Math.round((now.getTime() - Date.parse(t)) / 60000) : null);
           const lastAt = last ? (last.fetched_at ?? last.captured_at) : null;
+          // good = the last saved DAYLIGHT picture (sun > 3 deg, as `frames`): what the app shows at night there.
           // live: archived in the last 90 min and not frozen; frozen: the newest frame is stale;
           // night: sun below -6 deg (no captures); offline: daylight but nothing for over 90 min.
           const status = sun < -6 ? 'night' : last?.stale ? 'frozen' : (ageMin(lastAt) ?? 1e9) <= 90 ? 'live' : 'offline';
@@ -378,12 +386,13 @@ Deno.serve(async (req) => {
             url = s?.signedUrl ?? null;
           }
           return {
-            code: c.code, name: c.name, source: c.source, distance_km: d, tz: c.tz, status, image_url: c.image_url,
+            code: c.code, name: c.name, source: c.source, distance_km: d, tz: c.tz, lat: c.lat, lng: c.lng, status, image_url: c.image_url,
             stale_reason: last?.stale ? last.stale_reason : null,
             live_url: l.url, live_time: l.time, live_source_time: liveSource,
             last_checked: lastAt,
             frame: good ? { url, taken_at: good.camera_time ?? good.source_time ?? good.fetched_at ?? good.captured_at,
-                            label: good.label, hills_visible: good.hills_visible, cloud_on_hills: good.cloud_on_hills, note: good.label_note } : null,
+                            label: good.label, hills_visible: good.hills_visible, cloud_on_hills: good.cloud_on_hills, note: good.label_note,
+                            has_clock: good.camera_time != null } : null,
           };
         }));
         const { data: sts } = await db.from('metar_stations').select('icao, name, lat, lng, hidden_ceiling_ft');

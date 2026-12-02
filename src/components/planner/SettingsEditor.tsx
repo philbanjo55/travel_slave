@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { shotLabel } from '../sun/sunStyle';
 import { View, Text, StyleSheet, TouchableOpacity, ActivityIndicator } from 'react-native';
 import { colors, spacing, radius } from '../../theme';
 import {
@@ -81,7 +82,7 @@ export default function SettingsEditor({ stopId, initial, onChange }: {
         <Field label="★ Shot">
           {shots.map(s => {
             const on = (setting?.star_vantage_id ?? shots[0].vantage_id) === s.vantage_id;
-            return <Chip key={s.vantage_id} text={`${on ? '★ ' : ''}${s.name}`} on={on} disabled={saving}
+            return <Chip key={s.vantage_id} text={`${on ? '★ ' : ''}${shotLabel(s.name)}`} on={on} disabled={saving}
               onPress={() => save({ star_vantage_id: s.vantage_id })} />;
           })}
         </Field>

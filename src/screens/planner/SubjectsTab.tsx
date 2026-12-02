@@ -1,10 +1,13 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, ScrollView, ActivityIndicator, RefreshControl } from 'react-native';
-import { format, parseISO, differenceInCalendarDays } from 'date-fns';
 import { colors, spacing, radius, typography } from '../../theme';
 import { TripSetting, clock12, fetchTripSettings } from '../../services/planner';
 import { VERDICT_COLOR, VERDICT_TEXT, countText, verdictOf } from '../../services/plannerWords';
 import { TWeek, mineVisit, placements, tripWeek } from '../../services/plannerWeek';
+import { bestDayAhead } from '../../services/bestDay';
+import { dayLabel } from '../../services/oldPlanner';
+import { useTripDayState } from '../../services/tripDayState';
+import { format, parseISO } from 'date-fns';
 
 type Filter = 'big' | 'rated' | 'open';
 const TIER_ORDER = ['GOD', 'S', 'A', 'B', 'C', 'D', 'F'];
@@ -40,8 +43,10 @@ export default function SubjectsTab({ tripId, days, tz, goPlans }: {
   // every day it sits on his plan.
   const own = new Map<string, Set<string>>();
   const firstOf = new Map<string, string>();
+  const idsOf = new Map<string, string[]>();   // every visit of the place (one best day for all of them)
   for (const [id, s] of stops) {
     const k = (s.name ?? id).toLowerCase().replace(/\s+/g, ' ').trim();
+    idsOf.set(k, [...(idsOf.get(k) ?? []), id]);
     if (!own.has(k)) own.set(k, new Set());
     if (s.day?.id) own.get(k)!.add(s.day.id);
     const cur = firstOf.get(k);
@@ -52,7 +57,13 @@ export default function SubjectsTab({ tripId, days, tz, goPlans }: {
     .filter(r => r.s && r.st?.tier && r.st.tier !== 'F')
     .filter(r => filter === 'rated' || (filter === 'big' ? ['GOD', 'S'].includes(r.st!.tier!) : r.st!.shot_status !== 'nailed'))
     .sort((a, b) => TIER_ORDER.indexOf(a.st!.tier!) - TIER_ORDER.indexOf(b.st!.tier!) || a.s.name.localeCompare(b.s.name));
-  const todayIdx = dated.findIndex((d: any) => differenceInCalendarDays(parseISO(d.date), new Date()) >= 0);
+  // Today where the trip is (walk-through X2): the best day is the one every screen names, bestDayAhead, never a day
+  // that is over; a nailed place has none.
+  const clock = useTripDayState(days, tz);
+  const todayIdx = dated.findIndex((d: any) => d.date === clock.today);
+  const keyOf = (s: any) => (s.name ?? '').toLowerCase().replace(/\s+/g, ' ').trim();
+  const bestOf = (id: string, s: any, st: TripSetting | undefined) =>
+    st?.shot_status === 'nailed' ? null : bestDayAhead(week, idsOf.get(keyOf(s)) ?? [id], clock.today, new Date());
 
   return (
     <ScrollView contentContainerStyle={styles.body}
@@ -79,7 +90,7 @@ export default function SubjectsTab({ tripId, days, tz, goPlans }: {
           <View style={styles.nameCol} />
           <View style={styles.cells}>
             {dated.map((d: any, i: number) => (
-              <Text key={d.id} style={[styles.dayLabel, i === todayIdx && styles.today]} numberOfLines={1}>{d.day_number}</Text>
+              <Text key={d.id} style={[styles.dayLabel, i === todayIdx && styles.today]} numberOfLines={1}>{format(parseISO(d.date), 'EEEEEE')}</Text>
             ))}
           </View>
         </View>
@@ -87,13 +98,13 @@ export default function SubjectsTab({ tripId, days, tz, goPlans }: {
 
       {rows.map(({ id, s, st }) => {
         const where = placements(week, id);
-        const top = where[0];
+        const top = bestOf(id, s, st);
         const isOpen = open === id;
         const ownMine = s.day?.date ? mineVisit(week, id, s.day.date) : null;
         return (
           <View key={id}>
             <TouchableOpacity style={styles.row} onPress={() => setOpen(isOpen ? null : id)} activeOpacity={0.8}
-              accessibilityRole="button" accessibilityLabel={`${s.name}. ${top ? `Best: Day ${top.dayNumber}, ${VERDICT_TEXT[verdictOf(top.visit.p_good)]}` : "Not in T's plans"}`}>
+              accessibilityRole="button" accessibilityLabel={`${s.name}. ${top ? `Best: ${format(parseISO(top.date), 'EEE')}, ${VERDICT_TEXT[verdictOf(top.visit.p_good)]}` : st!.shot_status === 'nailed' ? 'Nailed' : where.length ? 'No day ahead' : "Not in T's plans"}`}>
               <View style={styles.nameCol}>
                 <Text style={styles.name} numberOfLines={1}>{s.name}</Text>
                 <Text style={styles.meta} numberOfLines={1}>
@@ -102,7 +113,7 @@ export default function SubjectsTab({ tripId, days, tz, goPlans }: {
               </View>
               <View style={styles.cells}>
                 {dated.map((d: any) => {
-                  const t = where.find(w => w.date === d.date);
+                  const t = clock.over(d.date) ? undefined : where.find(w => w.date === d.date);
                   const own = ownDays(s).has(d.id);
                   const v = t?.visit.p_good ?? null;
                   const k = v != null ? verdictOf(v) : null;
@@ -113,13 +124,13 @@ export default function SubjectsTab({ tripId, days, tz, goPlans }: {
             {isOpen ? (
               <View style={styles.detail}>
                 <Text style={styles.hint}>
-                  {top ? `T's best: Day ${top.dayNumber} at ${clock12(top.visit.start, top.run.params?.tz ?? tz)}, ${VERDICT_TEXT[verdictOf(top.visit.p_good)]} (${countText(top.visit, top.run)}).`
-                    : "T doesn't plan it on any day yet."}
-                  {s.day ? ` Your plan: Day ${dated.filter((d: any) => ownDays(s).has(d.id)).map((d: any) => d.day_number).join(', ') || s.day.day_number}${ownMine ? `, ${VERDICT_TEXT[verdictOf(ownMine.p_good)]} (${countText(ownMine, week?.byDate.get(s.day.date)?.run)})` : ''}.` : ''}
+                  {top ? `T's best day: ${dayLabel(top.date)} at ${clock12(top.visit.start, top.run.params?.tz ?? tz)}, ${VERDICT_TEXT[verdictOf(top.visit.p_good)]} (${countText(top.visit, top.run)}).`
+                    : st!.shot_status === 'nailed' ? 'Nailed.' : where.length ? 'No day ahead for it.' : "T doesn't plan it on any day yet."}
+                  {s.day && !clock.over(s.day.date) ? ` Your plan: ${dated.filter((d: any) => ownDays(s).has(d.id)).map((d: any) => format(parseISO(d.date), 'EEE')).join(', ') || format(parseISO(s.day.date), 'EEE')}${ownMine ? `, ${VERDICT_TEXT[verdictOf(ownMine.p_good)]} (${countText(ownMine, week?.byDate.get(s.day.date)?.run)})` : ''}.` : ''}
                 </Text>
-                {where.sort((a, b) => a.date.localeCompare(b.date)).map(w => (
+                {where.filter(w => !clock.over(w.date)).sort((a, b) => a.date.localeCompare(b.date)).map(w => (
                   <View key={w.date} style={styles.detailRow}>
-                    <Text style={styles.detailDay}>D{w.dayNumber} {format(parseISO(w.date), 'EEE d')}</Text>
+                    <Text style={styles.detailDay}>{dayLabel(w.date)}</Text>
                     <Text style={[styles.detailVal, { color: VERDICT_COLOR[verdictOf(w.visit.p_good)] }]}>
                       {VERDICT_TEXT[verdictOf(w.visit.p_good)]} <Text style={styles.detailSub}>{countText(w.visit, w.run)} · {clock12(w.visit.start, w.run.params?.tz ?? tz)}</Text>
                     </Text>
@@ -134,7 +145,7 @@ export default function SubjectsTab({ tripId, days, tz, goPlans }: {
         );
       })}
       {!loading && !rows.length ? <Text style={styles.hint}>No rated subjects here yet. Rate stops in Setup.</Text> : null}
-      <Text style={styles.hint}>T's chances: forecast for 3 days, then typical weather for the date.</Text>
+      <Text style={styles.hint}>T's chances: the forecast where it reaches, then typical weather for the date. Days that are over are blank.</Text>
     </ScrollView>
   );
 }

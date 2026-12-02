@@ -3,19 +3,22 @@
 // needs a signed webcam URL goes through the solver-actions edge function.
 import { AppState } from 'react-native';
 import { supabase } from './supabase';
-import { VERDICT_TEXT, countText, expShots, verdictOf, withChance } from './plannerWords';
+import { VERDICT_TEXT, countText, expShots, peaksWords, verdictOf, withChance } from './plannerWords';
 
 const ACTIONS_URL = 'https://ohshrzlvvxyovcjmdajc.supabase.co/functions/v1/solver-actions';
 
 export type PlanVisit = {
   date: string; trip_date: string | null; stop_id: string; name: string; booked: boolean;
   arrive?: string; start: string | null; end?: string; wait_min?: number; drive_min?: number;
-  value?: number; p_good?: number; peak_at?: string; light?: string | null; rated?: boolean;
+  value?: number; p_good?: number | null; peak_at?: string; light?: string | null; rated?: boolean;
   // Chance the peaks are out at the visit's best moment (solver-replay, 30 Nov 2026); missing on fine-under-cloud stops.
   peaks?: number;
   best?: { start: string; value: number; p_good: number; peak_at?: string } | null;
   // Already over when a live re-plan was made (solver-replay v75): shown as done, not as a chance.
   done?: boolean;
+  // Set by plannerWords oneChance (the one CHANCE number, 1 Dec 2026): p_good is the shown chance (peaks out);
+  // p_raw / p_calib are T's own good-shot numbers; dark = the whole stay is before sunrise / after sunset.
+  p_raw?: number | null; p_calib?: number | null; p_src?: string; dark?: 'before sunrise' | 'after sunset';
 };
 // Two visits in a row to the same place on the same day are one longer stay (T uses two of a place's entries back to
 // back when it wants about two hours there: Oxbow Bend 9:00 and 10:15 on Teton Live, 12 Nov 2026). Display only:
@@ -33,6 +36,8 @@ export function joinRepeats(visits: PlanVisit[]): PlanVisit[] {
         value: Math.max(last.value ?? 0, v.value ?? 0) || (last.value ?? v.value),
         peak_at: (v.p_good ?? 0) > (last.p_good ?? 0) ? v.peak_at ?? last.peak_at : last.peak_at,
         peaks: (v.p_good ?? 0) > (last.p_good ?? 0) ? v.peaks ?? last.peaks : last.peaks ?? v.peaks,
+        // dark only when both parts are (a stay that reaches daylight is not a dark stay)
+        dark: last.dark && v.dark ? last.dark : undefined,
       };
     } else out.push(v);
   }
@@ -263,7 +268,7 @@ export async function confirmAllSettings(tripId: string): Promise<number> {
 }
 
 export const planTitle = (p: Plan) =>
-  p.note?.startsWith('T: ') ? (p.note.includes('your day') ? 'Your day' : p.note.includes('morning') ? 'Morning re-plan' : p.note.includes('draft') ? 'Week draft'
+  p.note?.startsWith('T: ') ? (p.note.includes('your day') ? 'Your day' : p.note.includes('morning') ? 'Morning re-plan' : p.note.includes('draft') ? 'Week plan'
     : p.note.includes('together') ? 'T plan' : 'Evening plan')
   : p.rank === 0 ? 'My day' : p.note?.startsWith('safest') ? 'Safest' : p.rank === 1 ? 'Best' : `Alt ${p.rank}`;
 
@@ -293,10 +298,10 @@ export async function saveStopSettings(stopId: string, patch: Partial<Pick<StopS
   return j.setting;
 }
 
-export type TripSetting = StopSettings & { stop_id: string; updated_at?: string };
+export type TripSetting = StopSettings & { stop_id: string; updated_at?: string; shot_at?: string | null };
 export async function fetchTripSettings(tripId: string): Promise<TripSetting[]> {
   const { data, error } = await supabase.from('solver_stop_settings')
-    .select('stop_id, tier, light_wanted, fog_wanted, needs_peaks, star_vantage_id, shot_status, source, updated_at, stops!inner(trip_id)')
+    .select('stop_id, tier, light_wanted, fog_wanted, needs_peaks, star_vantage_id, shot_status, shot_at, source, updated_at, stops!inner(trip_id)')
     .eq('stops.trip_id', tripId);
   if (error) throw error;
   return (data ?? []) as any;
@@ -326,13 +331,10 @@ export function skyAt(sky: DaySky | null | undefined, timeLabel: string | null |
   }
   return start ? { start, best: best ?? start } : null;
 }
-// "5 of 6 say peaks hidden": the sources' own count, never one source's weather word.
-export function skyWords(sl: { n: number; of: number }): string {
-  const hid = sl.of - sl.n;
-  if (sl.n === sl.of) return `all ${sl.of} say peaks out`;
-  if (hid === sl.of) return `all ${sl.of} say peaks hidden`;
-  if (sl.n === hid) return `sources split on the peaks`;
-  return sl.n > hid ? `${sl.n} of ${sl.of} say peaks out` : `${hid} of ${sl.of} say peaks hidden`;
+// "5 of 6 say peaks hidden": the sources' own count, never one source's weather word. pct = the chance shown beside the
+// words (default: the slot's own); when the count points the other way it says "sources split on the peaks" (round 5).
+export function skyWords(sl: { n: number; of: number; out?: number }, pct?: number | null): string {
+  return peaksWords(sl.n, sl.of, pct ?? sl.out ?? null);
 }
 
 export const markShot = (stopId: string, status: ShotStatus) =>
@@ -386,7 +388,7 @@ export function ago(iso: string): string {
 }
 
 export const LIGHT_WORDS: Record<string, string> = {
-  front: 'front light', side: 'side light', backlit: 'backlit', top: 'high sun',
+  front: 'front light', side: 'side light', backlit: 'backlit', back: 'backlit', top: 'high sun',
   'in shadow': 'in shadow', 'no sun': 'blue hour', 'no direction': 'sun up',
 };
 
@@ -488,8 +490,20 @@ export function minutesLabel(min: number): string {
 // Jackson a live camera picture read "3:17 PM" beside stops timed in Jackson time (Phil, 28 Nov 2026).
 export function clockAt(d: Date, tz?: string | null, seconds = false): string {
   try {
-    return new Intl.DateTimeFormat('en-US', { timeZone: tz || undefined, hour: 'numeric', minute: '2-digit', ...(seconds ? { second: '2-digit' } : {}), hour12: true }).format(d);
+    // Plain spaces: Android's Intl writes "3:20\u202fAM" (a narrow no-break space), which broke every ' AM' / ' PM'
+    // match and trim in the app (the chart's NOW label kept its "AM") and set this clock apart from minutesLabel.
+    return new Intl.DateTimeFormat('en-US', { timeZone: tz || undefined, hour: 'numeric', minute: '2-digit', ...(seconds ? { second: '2-digit' } : {}), hour12: true }).format(d)
+      .replace(/[\u00a0\u202f\u2009]/g, ' ');
   } catch { return minutesLabel(d.getHours() * 60 + d.getMinutes()); }
+}
+// A moment as the day and clock where the trip is, "Mon 7:13 PM" (T9, 1 Dec 2026: "Plan check · 9:13 PM" was phone time
+// with no day, on a screen saying "7:55 PM there").
+export function dayClockAt(iso: string | null | undefined, tz?: string | null): string {
+  const d = new Date(iso ?? '');
+  if (!Number.isFinite(d.getTime())) return '';
+  let wd = '';
+  try { wd = new Intl.DateTimeFormat('en-US', { timeZone: tz || undefined, weekday: 'short' }).format(d); } catch { wd = ''; }
+  return `${wd ? `${wd} ` : ''}${clockAt(d, tz)}`;
 }
 // Today's date where the trip is.
 export function dateAt(tz?: string | null, d: Date = new Date()): string {
@@ -566,12 +580,50 @@ export function dayChanges(dayStops: any[], allDays: any[], mine: Plan | undefin
   }
   return out;
 }
+// What T's plan and your list did differently EARLIER TODAY (round 8, NEWER-1, 1 Dec 2026). dayChanges leaves out what is
+// over (Accept never moves a stop that has begun), so on Tue the trip page read "matches T" while T's plan for the day had
+// Cunningham Cabin at 7:15 AM and your list had Taggart & Bradley Lakes from 6:30 AM (its stop page said "Not in T's
+// plan this day" and the old Planner showed T's Cunningham morning). The day equals T's plan only when this is empty too.
+// tOnly: T's visits that have begun (or are marked done) whose place has no row of yours within 30 min of them; mineOnly:
+// your rated rows that have begun whose place T's plan has no begun visit of. nowMin = minutes where the trip is (today).
+export type EarlierDiff = { tOnly: { name: string; at: string | null }[]; mineOnly: { name: string; at: string | null }[] };
+export function earlierDiff(dayStops: any[], best: Plan | undefined, tz: string | undefined,
+                            tierOf: (stopId: string) => string | null | undefined, nowMin: number | null | undefined): EarlierDiff {
+  const out: EarlierDiff = { tOnly: [], mineOnly: [] };
+  if (!best || nowMin == null) return out;
+  const key = (n: unknown) => String(n ?? '').trim().toLowerCase();
+  const begunT = best.visits.filter(v => !v.booked && v.start && ((v as any).done === true || (tzMinutes(v.start, tz) ?? 1e9) <= nowMin));
+  for (const v of begunT) {
+    const at = tzMinutes(v.start, tz);
+    const mine = dayStops.some((s: any) => (s.id === v.stop_id || key(s.name) === key(v.name))
+      && (at == null || labelMinutes(s.time_label) == null || Math.abs(labelMinutes(s.time_label)! - at) <= 30
+        || (labelMinutes(s.time_label)! <= at && labelMinutes(s.time_label)! + Number(s.duration_minutes ?? 0) > at)));
+    if (!mine && !out.tOnly.some(x => key(x.name) === key(v.name))) out.tOnly.push({ name: v.name, at: at != null ? minutesLabel(at) : null });
+  }
+  for (const s of dayStops) {
+    const m = labelMinutes(s.time_label);
+    if (m == null || m > nowMin || s.time_locked || !(TIER_W[tierOf(s.id) ?? ''] > 0)) continue;
+    if (!s.shot_type || s.shot_type === 'logistics') continue;
+    const inT = begunT.some(v => v.stop_id === s.id || key(v.name) === key(s.name));
+    if (!inT && !out.mineOnly.some(x => key(x.name) === key(s.name))) out.mineOnly.push({ name: s.name, at: s.time_label ?? null });
+  }
+  return out;
+}
+export const earlierDiffers = (e: EarlierDiff | null | undefined) => !!e && (e.tOnly.length > 0 || e.mineOnly.length > 0);
+// "Earlier, T's plan had Cunningham Cabin (7:15 AM); your list had Taggart & Bradley Lakes (6:30 AM)."
+export function earlierWords(e: EarlierDiff): string {
+  const list = (xs: { name: string; at: string | null }[]) => xs.map(x => `${firstWord(x.name)}${x.at ? ` (${x.at})` : ''}`).join(', ');
+  const parts: string[] = [];
+  if (e.tOnly.length) parts.push(`T's plan had ${list(e.tOnly)}`);
+  if (e.mineOnly.length) parts.push(`your list had ${list(e.mineOnly)}`);
+  return parts.length ? `Earlier today ${parts.join('; ')}.` : '';
+}
 const firstWord = (n: string) => n.split(/\s+[—–-]\s+|\s+\+\s+/)[0];
 // "3 changes: Shane Cabins to 10:15, stay at Snake River till 9:45, Emily's Pond in"
 export function changesLine(ch: DayChange[]): string {
   const real = ch.filter(c => c.kind !== 'skipped');
   const bits = real.map(c => c.kind === 'added'
-    ? `add ${firstWord(c.name)}${c.now ? ` at ${c.now.replace(' ', ' ')}` : ''}${c.fromDay ? ` (from Day ${c.fromDay})` : ''}`
+    ? `add ${firstWord(c.name)}${c.now ? ` at ${c.now.replace(' ', ' ')}` : ''}`
     : `${firstWord(c.name)} to ${c.now?.replace(' ', ' ') ?? '?'}`);
   const skipped = ch.filter(c => c.kind === 'skipped').map(c => firstWord(c.name));
   const head = `${real.length} change${real.length === 1 ? '' : 's'}`;

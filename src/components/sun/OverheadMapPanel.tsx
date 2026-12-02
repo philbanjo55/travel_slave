@@ -4,7 +4,7 @@ import MapView, { Circle, Marker, Polygon, Polyline, PROVIDER_GOOGLE } from 'rea
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { Pair, LatLng, SkyPos, SUN_UP_GEO, destination, distanceM } from '../../utils/sunEngine';
-import { SUN, shortName } from './sunStyle';
+import { SUN, capFirst, subjectName } from './sunStyle';
 import { shotFov } from './shotFov';
 import { MarksButton, useOverheadMarks } from './overhead3d';
 
@@ -22,6 +22,7 @@ type Props = {
   shaded?: boolean;   // a ridge shades the picked shot's subject at this time (grey arrows)
   height: number;
   fullBar?: React.ReactNode;   // full screen: the time and slider under the map (Phil, 16 Nov 2026: move the sun there too)
+  placeName?: string | null;   // the stop's place: names a subject saved only as "main" (S13, round 5)
 };
 
 const coord = (p: LatLng) => ({ latitude: p.lat, longitude: p.lng });
@@ -49,7 +50,7 @@ export default function OverheadMapPanel(props: Props) {
   );
 }
 
-function OverheadMap({ pairs, sel, onPick, sun, shaded, height, full, sunOn, onSun, onFull }: Props & {
+function OverheadMap({ pairs, sel, onPick, sun, shaded, height, full, sunOn, onSun, onFull, placeName }: Props & {
   full: boolean; sunOn: boolean; onSun: (v: boolean) => void; onFull: () => void;
 }) {
   const mapRef = useRef<MapView>(null);
@@ -156,7 +157,7 @@ function OverheadMap({ pairs, sel, onPick, sun, shaded, height, full, sunOn, onS
     if (dy > 1e-6) t = Math.min(t, (H - 18 - v.y) / dy); if (dy < -1e-6) t = Math.min(t, (18 - v.y) / dy);
     if (!isFinite(t) || t < 0) return null;
     const arrow = ['↑', '↗', '→', '↘', '↓', '↙', '←', '↖'][Math.round((((a * 180) / Math.PI) % 360 + 360) % 360 / 45) % 8];
-    return { x: v.x + dx * t, y: v.y + dy * t, text: `${arrow} ${shortName(sel.subject_name)} · ${fmtKm(distanceM(sel.v, sel.s))}` };
+    return { x: v.x + dx * t, y: v.y + dy * t, text: `${arrow} ${capFirst(subjectName(sel, placeName))} · ${fmtKm(distanceM(sel.v, sel.s))}` };
   }, [size.w, size.h, shown.lat, shown.lng, shown.heading, px, sel.vantage_id, selFov.aim]);
 
   const onLayout = (e: LayoutChangeEvent) => setSize({ w: Math.round(e.nativeEvent.layout.width), h: Math.round(e.nativeEvent.layout.height) });
