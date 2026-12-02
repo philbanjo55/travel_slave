@@ -94,11 +94,11 @@ eq('North of Kelly listed, lower said, your 2:00 PM', r.find(x => x.startsWith('
 eq('Shane: lower said', r.find(x => x.startsWith('Shane')),
   'Shane Cabins + Gros Ventre River → Thu 8:15 AM instead: T moved it to a lower chance (32% there vs 38% here)');
 eq('Cunningham both visits, the better visit\'s time', r.find(x => x.startsWith('Cunningham')),
-  'Cunningham Cabin (both visits) → Thu 10:15 AM instead: about the same (39% there, 40% here); your 4:30 PM goes to Snake River Overlook');
+  'Cunningham Cabin (both visits) → Thu 10:15 AM instead: about the same (39% there, 40% at your 4:30 PM); your 4:30 PM goes to Snake River Overlook');
 eq('Oxbow listed', r.find(x => x.startsWith('Oxbow')), 'Oxbow Bend: left out, 23% here; no other day ahead has it');
 eq('never "frees this day"', r.some(x => x.includes('frees this day')), false);
 // 10. R4-7: one count for the tile and the card: places in or out
-eq('Wed count', changeCount(changes, week), { in: 2, out: 4, total: 6, moves: 0 });
+eq('Wed count', changeCount(changes, week), { in: 2, out: 4, total: 6, moves: 0, fixed: 0 });
 eq('chips = count', placeChanges(changes, week).filter(c => c.kind !== 'moved').length, 6);
 
 // 3. R3-4 / T17: T's Snake River 4:30-5:15 PM ends after the 4:47 PM sunset; Teton Point (to 4:15 PM) does not

@@ -49,6 +49,40 @@ export function movedTo(week: TWeek | null, stopId: string, date: string, today:
 export function mineVisit(week: TWeek | null, stopId: string, date: string): PlanVisit | null {
   return week?.byDate.get(date)?.mine?.visits.find(v => v.p_good != null && samePlace(week, v.stop_id, stopId)) ?? null;
 }
+// Your best visit of a place on a day and how many visits of it your list has that day (round 14, N6-1: Cunningham on Wed
+// at 8:40 AM 20% and 4:30 PM 56%; Wed Details compared T's Thu move with 56%, Thu Details and the 8:40 stop page with 20%).
+// One rule: a move of the place is compared with your BEST visit that day, and the time is named when there are two or more.
+export function mineBest(week: TWeek | null, stopId: string, date: string): { visit: PlanVisit; count: number } | null {
+  const vs = week?.byDate.get(date)?.mine?.visits.filter(v => v.p_good != null && samePlace(week, v.stop_id, stopId)) ?? [];
+  if (!vs.length) return null;
+  const visit = vs.reduce((a, b) => ((b.p_good ?? 0) > (a.p_good ?? 0) ? b : a));
+  return { visit, count: vs.length };
+}
+// Your visit of a place that T's plan for that day leaves out (round 15, N6-1: Thu read "Cunningham Cabin from Wed at
+// 9:30 AM: 31% here, vs 36% at your Wed 4:30 PM", but T keeps your Wed 4:30 PM visit; the Wed visit it leaves out, and so
+// the one that goes to Thu, is your 8:40 AM). Each of T's visits of the place that day keeps one of yours: the same stop
+// entry first, else the one nearest its time (as the trip page pairs them, planner dayChanges); what is left is left out.
+// The best of those, with how many visits of the place your list has that day; else your best visit (mineBest).
+export function mineLeftOut(week: TWeek | null, stopId: string, date: string): { visit: PlanVisit; count: number; left: boolean } | null {
+  const d = week?.byDate.get(date);
+  const mine = d?.mine?.visits.filter(v => v.p_good != null && samePlace(week, v.stop_id, stopId)) ?? [];
+  if (!mine.length) return null;
+  const tv = (d?.best?.visits ?? []).filter(v => !v.booked && samePlace(week, v.stop_id, stopId));
+  const ms = (v: PlanVisit) => (v.start ? Date.parse(v.start) : NaN);
+  const free = [...mine];
+  for (const t of tv) {
+    if (!free.length) break;
+    let k = free.findIndex(m => m.stop_id === t.stop_id && (!Number.isFinite(ms(t)) || !Number.isFinite(ms(m)) || Math.abs(ms(m) - ms(t)) < 6 * 3600_000));
+    if (k < 0) {
+      const gap = (m: PlanVisit) => (Number.isFinite(ms(m)) && Number.isFinite(ms(t)) ? Math.abs(ms(m) - ms(t)) : 1e15);
+      k = free.reduce((bi, m, i) => (gap(m) < gap(free[bi]) ? i : bi), 0);
+    }
+    free.splice(k, 1);
+  }
+  if (!free.length) { const b = mineBest(week, stopId, date); return b ? { ...b, left: false } : null; }
+  const visit = free.reduce((a, b) => ((b.p_good ?? 0) > (a.p_good ?? 0) ? b : a));
+  return { visit, count: mine.length, left: true };
+}
 
 // The week in good shots of the big subjects, from today on: T's plans vs Phil's own days,
 // and how many big subjects T gives at least one good shot (chances combined per subject).

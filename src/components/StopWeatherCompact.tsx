@@ -4,10 +4,10 @@ import { Ionicons } from '@expo/vector-icons';
 import { colors, spacing, radius } from '../theme';
 import {
   WeatherRow, fetchLatestWeatherForStop, conditionsText, tempText, windDir, kmhToMph, clockFromISO,
-  readScore, forecastConfidence, updatedAgoText, buildSourceComparison, middleOfModels, forecastLocalDate,
+  readScore, forecastConfidence, stopWeatherAge, buildSourceComparison, middleOfModels, forecastLocalDate,
 } from '../services/weather';
 import { DaySky, dateAt, labelMinutes, tzMinutes } from '../services/planner';
-import { cloudHigh, skyHours } from '../services/stopPagePure';
+import { cloudHigh, rainChanceOf, skyHours } from '../services/stopPagePure';
 import { dayEvents, dayStartMs, fmtMinute } from '../utils/sunEngine';
 import StopWeatherCard from './StopWeatherCard';
 import { sourcesLine } from '../services/plannerWords';
@@ -117,9 +117,9 @@ export default function StopWeatherCompact({ stopId, shotType, dayDate, weather,
   const rise = (row as any).raw?.sunrise ?? row.sunrise, set = (row as any).raw?.sunset ?? row.sunset;
   const sunText = sun ? `${fmtMinute(sun.rise).replace(/\s?[AP]M$/, '')}–${fmtMinute(sun.set).replace(/\s?[AP]M$/, '')}`
     : rise && set ? `${sunShort(rise)}–${sunShort(set)}` : '—';
-  const updated = updatedAgoText(row.fetched_at);
+  const updated = stopWeatherAge(row.fetched_at);
   const foot = [conf ? `Forecast ${conf.daysOut === 0 ? 'today' : `${conf.daysOut} day${conf.daysOut === 1 ? '' : 's'} out`}` : null,
-    updated ? `updated ${updated.replace(/^Updated /i, '')}` : null].filter(Boolean).join(' · ');
+    updated].filter(Boolean).join(' · ');
   const outShade = (v: number | null) => (v == null ? '#1a1a1a' : `rgba(90,170,122,${(0.12 + 0.88 * Math.max(0, Math.min(100, v)) / 100).toFixed(2)})`);
 
   return (
@@ -176,9 +176,10 @@ export default function StopWeatherCompact({ stopId, shotType, dayDate, weather,
           </View>
         ) : null}
         <View style={st.nums}>
-          <Num k="Cloud" v={cloudV != null && highCloud ? `${pctT(cloudV)} high` : pctT(cloudV)} />
+          {/* "high" on a small line of its own (round 15, N7-7: "90% high" squeezed the row to "Wind 3 mph …", "Sun 7:39–4:…") */}
+          <Num k="Cloud" v={pctT(cloudV)} sub={cloudV != null && highCloud ? 'high cloud' : null} />
           <Num k="Low cloud" v={pctT(mid ? mid.low : row.cloud_cover_low_pct)} />
-          <Num k="Rain chance" v={pctT(mid?.rainChance ?? row.precip_probability_pct)} />
+          <Num k="Rain chance" v={pctT(rainChanceOf(row))} />
           <Num k="Wind" v={wind} />
           <Num k="Sun" v={sunText} />
         </View>
@@ -194,11 +195,13 @@ export default function StopWeatherCompact({ stopId, shotType, dayDate, weather,
   );
 }
 
-function Num({ k, v }: { k: string; v: string }) {
+// One number of the row: never cut with "…" (round 15, N7-7): a value too wide for its column is drawn smaller.
+function Num({ k, v, sub }: { k: string; v: string; sub?: string | null }) {
   return (
     <View style={st.num}>
-      <Text style={st.numK}>{k}</Text>
-      <Text style={st.numV} numberOfLines={1}>{v}</Text>
+      <Text style={st.numK} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{k}</Text>
+      <Text style={st.numV} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{v}</Text>
+      {sub ? <Text style={st.numS} numberOfLines={1}>{sub}</Text> : null}
     </View>
   );
 }
@@ -226,6 +229,7 @@ const st = StyleSheet.create({
   num: { flexShrink: 1 },
   numK: { fontSize: 12, color: colors.textSecondary },
   numV: { fontSize: 15, color: colors.textPrimary, fontWeight: '500', marginTop: 1 },
+  numS: { fontSize: 10, color: colors.textSecondary, marginTop: 1 },
   foot: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 10, gap: 8 },
   footText: { fontSize: 11, color: '#666666', flexShrink: 1 },
   more: { fontSize: 12, color: colors.signalOk, fontWeight: '600' },

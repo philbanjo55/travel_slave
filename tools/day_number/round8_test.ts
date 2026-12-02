@@ -37,9 +37,12 @@ const bestTue: any = { visits: [
 ] };
 const e = earlierDiff(tue, bestTue, tz, tier, 11 * 60 + 45);
 eq('Tue: T had Cunningham earlier', e.tOnly, [{ name: 'Cunningham Cabin', at: '7:15 AM' }]);
-eq('Tue: your list had Taggart earlier', e.mineOnly, [{ name: 'Taggart & Bradley Lakes', at: '6:30 AM' }]);
+// round 15 (N7-4): Taggart (6:30 AM-1:10 PM) is still under way at 11:45 AM, so it is no longer "earlier today": the trip
+// page fades it as a row T leaves out (planner dayChanges, begun), tested in round15_test.ts
+eq('Tue: your list had Taggart earlier (under way: not earlier any more)', e.mineOnly, []);
 eq('Tue: so the day does NOT match T', earlierDiffers(e), true);
-eq('Tue: the words', earlierWords(e), "Earlier today T's plan had Cunningham Cabin (7:15 AM); your list had Taggart & Bradley Lakes (6:30 AM).");
+eq('Tue: the words', earlierWords(e), "Earlier today T's plan had Cunningham Cabin (7:15 AM).");
+eq('Tue at 1:30 PM: Taggart over, your list had it earlier', earlierDiff(tue, bestTue, tz, tier, 13 * 60 + 30).mineOnly, [{ name: 'Taggart & Bradley Lakes', at: '6:30 AM' }]);
 const early: any = { visits: bestTue.visits.map((v: any) => ({ ...v, done: undefined })) };   // the evening plan: nothing done yet
 eq('before the day starts nothing differs earlier', earlierDiffers(earlierDiff(tue, early, tz, tier, 5 * 60)), false);
 eq('not today (no clock): nothing', earlierDiffers(earlierDiff(tue, bestTue, tz, tier, null)), false);
@@ -65,7 +68,7 @@ const rT = moveReasons([
   { kind: 'skipped', stop_id: 's1', name: 'Snake River Overlook', was: '8:00 AM', now: null, wasP: 0.35 },
   { kind: 'skipped', stop_id: 's2', name: 'Snake River Overlook', was: '4:00 PM', now: null, wasP: 0.40 },
 ], thu, D3);
-eq('Thu: one line for both visits', rT, ['Snake River Overlook (both visits) → Wed 9:30 AM instead: better there (50% vs 40% here)']);
+eq('Thu: one line for both visits', rT, ['Snake River Overlook (both visits) → Wed 9:30 AM instead: better there (50% vs 40% at your 4:00 PM)']);
 
 // NEWER-4: places under way or still ahead today are never "left out" of T's week, on any day's bar.
 const days = [{ date: '2026-12-01', stops: tue }, { date: '2026-12-02', stops: [

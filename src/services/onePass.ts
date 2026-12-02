@@ -39,6 +39,15 @@ export function useReplanMode(tripId: string | null | undefined): ReplanMode | n
 }
 
 export const MODE_SUB: Record<ReplanMode, string> = { today: 'Today + rest of trip', rest: 'Tomorrow on' };
+// The trip page bar's title and the one-pass buttons' line, from what the server will do (round 14, N6-4: before dawn on
+// Wed the bar read "Re-plan from now on" while its screen-reader label and the Plans tab said "Tomorrow on", and the server
+// re-planned Thu on). Not known (no signal, first read) = "from now on" with no promise of either part.
+export function replanTitle(mode: ReplanMode | null): string {
+  return mode === 'rest' ? 'Re-plan from tomorrow on' : 'Re-plan from now on';
+}
+export function replanSub(mode: ReplanMode | null): string {
+  return mode ? MODE_SUB[mode] : 'From now on';
+}
 
 export type OnePassStart = { mode: ReplanMode; since: string; nowId: number | null };
 

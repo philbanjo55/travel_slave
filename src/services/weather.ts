@@ -812,6 +812,16 @@ export function forecastMode(
   return { preview, forecastDate };
 }
 
+// How old a stop's own weather is (round 14, N6-6: the trip page said "weather 6 h old" while the stop pages said
+// "updated 8h ago": two different forecasts, neither named). The trip page's age is T's forecast (the one T plans on,
+// "T's forecast 6 h old"); this one is the stop's own weather (the temperature, wind, cloud and hours on a stop page),
+// pulled separately: "stop weather 8h old".
+export function stopWeatherAge(iso?: string | null): string | null {
+  const u = updatedAgoText(iso);
+  if (!u) return null;
+  return u === 'Updated just now' ? 'stop weather just in' : `stop weather ${u.replace(/^Updated /, '').replace(/ ago$/, ' old')}`;
+}
+
 // A short honesty tag for a forecast shown in a small space (timeline rows, the stop camera
 // card): "Preview · Nov 2" when the row is not for the trip date (it's a stand-in from today's
 // forecast), else its age once it is more than 6 hours old (cached, or no signal), else null.
@@ -820,7 +830,7 @@ export function forecastTag(row: WeatherRow | null | undefined, dayDate?: string
   const { preview, forecastDate } = forecastMode(row, dayDate);
   if (preview && dayDate) return `Preview · ${forecastDate ? shortDate(forecastDate) : 'not this date'}`;
   const t = row.fetched_at ? new Date(row.fetched_at).getTime() : NaN;
-  if (!isNaN(t) && Date.now() - t > 6 * 3600_000) return updatedAgoText(row.fetched_at);
+  if (!isNaN(t) && Date.now() - t > 6 * 3600_000) return stopWeatherAge(row.fetched_at);
   return null;
 }
 

@@ -27,7 +27,10 @@ function Dashes({ x0, x1, y, color, dash = 3, gap = 4, h = 1 }: { x0: number; x1
 }
 
 // The day's chart. slots null = no forecast that day: `typical` (0-100 per slot, light only) is drawn dotted grey.
-export function TDayChart({ slots, typical, tz, youMin, youLabel, tMin, goodAt = 60, nowMin, nowLabel, lit }: {
+export function TDayChart({ slots, typical, tz, youMin, youLabel, tMin, goodAt = 60, nowMin, nowLabel, lit, done }: {
+  // A place nailed for the trip (round 15, N5-6: Glacier View's chart still drew a BEST band and the GOOD BET line): the
+  // sky's line only, no best time and no bet.
+  done?: boolean;
   // The daylight rule for the BEST mark (stopPagePure daylit): never a slot with the sun down (round 8, NEWER-2).
   lit?: ((iso: string) => boolean) | null;
   // Today only: the time where the trip is (a dashed NOW line, the hours before it shaded).
@@ -52,7 +55,7 @@ export function TDayChart({ slots, typical, tz, youMin, youLabel, tMin, goodAt =
   const x = (i: number) => L + (w - L - R) * (n > 1 ? i / (n - 1) : 0.5);
   const y = (v: number) => T + (H - T - B) * (1 - Math.max(0, Math.min(100, v)) / 100);
   const mins = data.map(s => tzMinutes(s.t, tz) ?? 0);
-  const best = sl ? bestWindow(sl, lit) : null;
+  const best = sl && !done ? bestWindow(sl, lit) : null;
   let you: number | null = null;
   if (youMin != null && n) {
     let bi = 0;
@@ -119,7 +122,7 @@ export function TDayChart({ slots, typical, tz, youMin, youLabel, tMin, goodAt =
       {w > 0 && n > 0 ? (
         <>
           {best ? <View pointerEvents="none" style={[s.bestBox, { left: x(best[0]) - 3, width: Math.max(6, x(best[1]) - x(best[0]) + 6) }]} /> : null}
-          <Dashes x0={L} x1={w - R} y={y(goodAt)} color="rgba(90,170,122,0.55)" />
+          {done ? null : <Dashes x0={L} x1={w - R} y={y(goodAt)} color="rgba(90,170,122,0.55)" />}
           <View pointerEvents="none" style={[s.base, { top: y(0), left: L, width: w - L - R }]} />
           {dim ? data.map((d, i) => (
             <View key={i} pointerEvents="none" style={{ position: 'absolute', left: x(i) - 1, top: y(d.pct) - 1, width: 2, height: 2, borderRadius: 1, backgroundColor: '#6a6a6a' }} />
@@ -157,7 +160,7 @@ export function TDayChart({ slots, typical, tz, youMin, youLabel, tMin, goodAt =
           ) : null}
           {/* drawn over the YOU / T / NOW lines on the card's own background, so no line runs through its words (round 8,
               S15: the YOU and T lines crossed "GOOD BET · 70%" on Moulton's page) */}
-          <Text style={[s.goodLab, { top: goodTop }]}>{goodAt === 70 ? 'GOOD BET · 70%' : 'GOOD'}</Text>
+          {done ? null : <Text style={[s.goodLab, { top: goodTop }]}>{goodAt === 70 ? 'GOOD BET · 70%' : 'GOOD'}</Text>}
           {labs.map(lb => (
             <Text key={lb.key} pointerEvents="none" style={[s.lab, { left: Math.max(0, lb.left), top: lb.top, color: lb.color, fontWeight: lb.weight }]}>{lb.text}</Text>
           ))}

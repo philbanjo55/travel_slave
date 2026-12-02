@@ -23,12 +23,12 @@ import { IS_TEST_APP, OPTION3_UI, PLANNER_ON } from '../utils/variant';
 import StopsView, { StopsTab } from '../components/StopsView';
 import {
   fetchClaudeSpend, spendLine, fetchDayRuns, dayChanges, applyWeek, isPastDay, canApply, changesLine,
-  labelMinutes, clockAt, DayChange, earlierDiff,
+  labelMinutes, clockAt, DayChange, earlierDiff, tStayFor, tStaysTo,
 } from '../services/planner';
 import { DayScoreCard, dayScore, moveReasons, useDayPlanner } from '../components/planner/DayPlannerHints';
 import { VERDICT_TEXT, isLightOnly, shotsText, verdictOf } from '../services/plannerWords';
 import { bestDayAhead } from '../services/bestDay';
-import { acceptLine, weekDark } from '../services/plannerDay';
+import { acceptLine, mineDarkPlaces, weekDark } from '../services/plannerDay';
 import { briefSeenAt } from '../services/plannerSeen';
 import { GhostTag, TimelineRow, shortStop } from '../components/planner/DayTimeline';
 import { MarkShotLayer, MarkTarget } from '../components/planner/MarkShot';
@@ -132,8 +132,8 @@ export default function TripScreen() {
   const clock = useTripClock(planTz);   // the time where the trip is
   const shownNow = shownDay?.date && shownDay.date === clock.date ? clock.min : null;   // today: what is over is no change
   const changes = useMemo<DayChange[]>(() => (PLANNER_ON && planner?.best
-    ? dayChanges(shownStops, tripDays, planner.mine, planner.best, planTz, id => planner.tiers.get(id) ?? null, shownNow) : []),
-    [planner, shownStops, currentTripData, planTz, shownNow]);
+    ? dayChanges(shownStops, tripDays, planner.mine, planner.best, planTz, id => planner.tiers.get(id) ?? null, shownNow, clock.date) : []),
+    [planner, shownStops, currentTripData, planTz, shownNow, clock.date]);
   const score = PLANNER_ON && shownDay?.date ? dayScore(planner, shownDay.date, shownStops, changes) : null;
   // Today: what T's plan and your list did differently in the part of the day that is over (NEWER-1, round 8).
   const earlier = useMemo(() => (PLANNER_ON && planner?.best && shownNow != null
@@ -193,7 +193,14 @@ export default function TripScreen() {
     let last = -1;
     shownStops.forEach((s: any, i: number) => {
       const c = byId.get(s.id);
-      const item = c?.kind === 'moved' ? { ...s, time_label: c.now } : s;
+      // a row of your list keeps your own length, the end its stop page and the Stops page show (round 15, N7-1: Moulton
+      // read 12:15 PM here, T's stay rounded up to 15 min, and 12:05 PM on its own page); when T's plan stays longer the
+      // card says "T stays to 12:15 PM". A row with no length of its own takes T's.
+      const at = c?.kind === 'moved' ? { ...s, time_label: c.now } : s;
+      const tLen = c?.kind !== 'skipped' ? tStayFor(at, planner.best, planTz) : null;
+      const own = Number(s.duration_minutes ?? 0) > 0;
+      const stays = c?.kind !== 'skipped' ? tStaysTo(at, planner.best, planTz) : null;
+      const item = !own && tLen ? { ...at, duration_minutes: tLen } : stays ? { ...at, t_stays_to: stays } : at;
       const m = labelMinutes(item.time_label);
       const k = i === 0 && m == null ? -1 : i === shownStops.length - 1 && m == null ? 1e5 : m ?? last;
       if (m != null) last = m;
@@ -213,7 +220,9 @@ export default function TripScreen() {
   const acceptDark = useMemo(() => {
     if (!ghost || !planner?.week) return null;
     const pos = new Map<string, any>(tripDays.flatMap((d: any) => d.stops ?? []).map((x: any) => [x.id, x]));
-    return weekDark(planner.week, clock.date, Date.now(), planner.tiers, id => pos.get(id), planTz);
+    // "on your list too" where your own rows of that day end after sunset at the same place (round 15, R3-4)
+    const mineOn = (date: string) => mineDarkPlaces(tripDays.find((d: any) => d.date === date)?.stops ?? [], l => tripMs(date, labelMinutes(l), planTz));
+    return weekDark(planner.week, clock.date, Date.now(), planner.tiers, id => pos.get(id), planTz, mineOn);
   }, [ghost, planner, tripDays, clock.date, planTz]);
   const acceptAll = useCallback(async () => {
     setAccepting(true);
@@ -327,7 +336,8 @@ export default function TripScreen() {
   }, [tiles, shownTen, shownDay?.date]);
   const weekSame = useMemo(() => {
     const ahead = [...tiles.values()].filter(t => !t.past && t.planned);
-    return ahead.length > 0 && ahead.every(t => !t.changes && !t.moves);
+    // a place left out whose row is under way counts on the tile but Accept cannot change it (round 15, N7-4)
+    return ahead.length > 0 && ahead.every(t => t.changes - (t.fixed ?? 0) <= 0 && !t.moves);
   }, [tiles]);
   // The last trip day T planned on a real forecast (the rest are typical light): "forecast to Mon".
   // Round 12 (T16: "forecast to Thu" was a guess for a reader): "forecast reaches Thu", or "forecast covers every day left"

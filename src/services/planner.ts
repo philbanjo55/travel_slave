@@ -535,14 +535,21 @@ export function tzMinutes(iso: string | null | undefined, tz?: string): number |
 export type DayChange = {
   kind: 'moved' | 'added' | 'skipped'; stop_id: string; name: string;
   was: string | null; now: string | null; fromDay?: number | null; p_good?: number | null; wasP?: number | null;
+  // added: your entry of the place on the day it comes from (round 14, N6-2), when that is not T's own stop row
+  fromStop?: string | null;
   // how long your own row is (minutes): what T's plan does over it is said in the reasons (round 12)
   dur?: number | null;
+  // skipped: your row has begun and is not over (round 15, N7-4): T's plan leaves it out, Accept cannot change it
+  begun?: boolean;
 };
 // nowMin (today only, minutes where the trip is): what is over can no longer change. Accept never moves a stop that has
 // begun, so a passed stop T's plan leaves out, or a visit T marks done, is not a change (29 Nov 2026: after "Use T's
 // plan" today's tile still read "2 changes" and never "On T's plan").
+// today (round 14, N6-2 / N6-3): T's plan may use an entry of a place that sits on a day that is over (Thu's Shane Cabins
+// was the 28 Nov row); a stop T brings in then comes from the day AHEAD that has the place on your list, and a stop that
+// keeps its place on this day is compared with your own entry's chance (Thu Oxbow: 26% vs your 34% at 7:30 AM).
 export function dayChanges(dayStops: any[], allDays: any[], mine: Plan | undefined, best: Plan | undefined, tz: string | undefined,
-                           tierOf: (stopId: string) => string | null | undefined, nowMin?: number | null): DayChange[] {
+                           tierOf: (stopId: string) => string | null | undefined, nowMin?: number | null, today?: string | null): DayChange[] {
   if (!best) return [];
   const over = (m: number | null | undefined) => nowMin != null && m != null && m <= nowMin;
   const out: DayChange[] = [];
@@ -574,22 +581,73 @@ export function dayChanges(dayStops: any[], allDays: any[], mine: Plan | undefin
     if (s) {
       const was = labelMinutes(s.time_label);
       if (now != null && (was == null || Math.abs(was - now) >= 10)) {
+        // your own entry's chance at your time (T's plan may name another entry of the place: N6-3)
         out.push({ kind: 'moved', stop_id: s.id, name: v.name, was: s.time_label ?? null, now: now != null ? minutesLabel(now) : null,
-                   p_good: v.p_good ?? null, wasP: mineP.get(v.stop_id) ?? null, dur: s.duration_minutes ?? null });
+                   p_good: v.p_good ?? null, wasP: mineP.get(s.id) ?? mineP.get(v.stop_id) ?? null, dur: s.duration_minutes ?? null });
       }
     } else {
-      const from = allDays.find((d: any) => (d.stops ?? []).some((x: any) => x.id === v.stop_id));
+      const f = fromDayOf(v, dayStops, allDays, today);
       out.push({ kind: 'added', stop_id: v.stop_id, name: v.name, was: null, now: now != null ? minutesLabel(now) : null,
-                 fromDay: from?.day_number ?? null, p_good: v.p_good ?? null });
+                 fromDay: f.day?.day_number ?? null, fromStop: f.stop?.id ?? null, p_good: v.p_good ?? null });
     }
   }
+  // Round 15 (N7-4: Wed 9:00 AM, your 8:40 AM Cunningham Cabin, which T's plan leaves out, was drawn solid as "Under way"
+  // beside Moulton, not faded, not counted, not in Details): a row of yours that has begun but is not over is still on
+  // the day; when T's plan does not hold it, it is left out like any other row (begun: Accept cannot move it). Only a row
+  // whose stay has ENDED is history.
+  const ended = (s: any) => { const m = labelMinutes(s.time_label); return nowMin != null && m != null && m + Number(s.duration_minutes ?? 0) <= nowMin; };
   for (const s of dayStops) {
-    if (inBest.has(s.id) || s.time_locked || over(labelMinutes(s.time_label))) continue;
+    if (inBest.has(s.id) || s.time_locked || ended(s)) continue;
     if (!(TIER_W[tierOf(s.id) ?? ''] > 0)) continue;
-    out.push({ kind: 'skipped', stop_id: s.id, name: s.name, was: s.time_label ?? null, now: null, wasP: mineP.get(s.id) ?? null, dur: s.duration_minutes ?? null });
+    const begun = over(labelMinutes(s.time_label));
+    out.push({ kind: 'skipped', stop_id: s.id, name: s.name, was: s.time_label ?? null, now: null, wasP: mineP.get(s.id) ?? null, dur: s.duration_minutes ?? null,
+               ...(begun ? { begun: true } : {}) });
   }
   return out;
 }
+// T's own length of a visit drawn on T's day (round 14: T's visits ran 10 min longer than the day page showed, Moulton
+// 255 vs your 245, the ski return 30 vs 20). T plans in 15-minute steps and rounds every stay UP to a whole step
+// (solver-replay: len = ceil(minutes / 15) slots), so its visit ends there and its next drive leaves then. The row of T's
+// plan at that time (its own stop, or the same place by name, starting within 10 min of the row's time); null = none.
+export function tStayFor(row: { id: string; name?: string | null; time_label?: string | null }, best: Plan | undefined, tz: string | undefined): number | null {
+  const at = labelMinutes(row.time_label);
+  if (at == null || !best) return null;
+  const key = (n: unknown) => String(n ?? '').trim().toLowerCase();
+  const v = best.visits.find(x => x.start && x.end && (x.stop_id === row.id || key(x.name) === key(row.name))
+    && Math.abs((tzMinutes(x.start, tz) ?? -999) - at) < 10);
+  const len = v ? Math.round((Date.parse(v.end!) - Date.parse(v.start!)) / 60000) : null;
+  return len != null && len > 0 ? len : null;
+}
+// Round 15 (N7-1: Moulton ended 12:15 PM on the trip page, T's rounded stay, and 12:05 PM, "4H 5M", on its stop page and the
+// Stops page): ONE end per visit, your own, wherever it shows; when T's plan stays longer at that visit, the words say so.
+// "12:15 PM" when T's stay at this row (tStayFor) runs at least 5 min past your end; null otherwise.
+export function tStaysTo(row: { id: string; name?: string | null; time_label?: string | null; duration_minutes?: number | null },
+                         best: Plan | undefined, tz: string | undefined): string | null {
+  const at = labelMinutes(row.time_label), mine = Number(row.duration_minutes ?? 0);
+  const t = tStayFor(row, best, tz);
+  return at != null && t != null && mine > 0 && t >= mine + 5 ? minutesLabel(at + t) : null;
+}
+
+// Where a stop T brings into a day comes from (round 14, N6-2: Wed "+ Snake River Overlook", Thu "+ Shane Cabins" read as
+// new places while the other day said "→ Wed" / "→ Thu": T's plan used entries of those places sitting on days that are
+// over). The day of T's own stop row when that day is not over; else the nearest day not over (not this one) that has the
+// place on your list, matched by name as everywhere else (stop_place_key). Without today: the stop row's own day.
+export function fromDayOf(v: { stop_id: string; name: string }, dayStops: any[], allDays: any[], today?: string | null): { day: any | null; stop: any | null } {
+  const key = (n: unknown) => String(n ?? '').trim().toLowerCase();
+  const own = allDays.find((d: any) => (d.stops ?? []).some((x: any) => x.id === v.stop_id)) ?? null;
+  if (!today || (own && own.date && own.date >= today)) return { day: own, stop: null };
+  const here = new Set(dayStops.map((x: any) => x.id));
+  const thisDay = allDays.find((d: any) => (d.stops ?? []).some((x: any) => here.has(x.id)));
+  const near = (d: any) => (thisDay?.date && d.date ? Math.abs(Date.parse(d.date) - Date.parse(thisDay.date)) : 0);
+  let best: { day: any; stop: any } | null = null;
+  for (const d of allDays) {
+    if (!d.date || d.date < today || d === thisDay) continue;
+    const st = (d.stops ?? []).find((x: any) => key(x.name) === key(v.name));
+    if (st && (!best || near(d) < near(best.day) || (near(d) === near(best.day) && d.date < best.day.date))) best = { day: d, stop: st };
+  }
+  return best ?? { day: own, stop: null };
+}
+
 // What T's plan and your list did differently EARLIER TODAY (round 8, NEWER-1, 1 Dec 2026). dayChanges leaves out what is
 // over (Accept never moves a stop that has begun), so on Tue the trip page read "matches T" while T's plan for the day had
 // Cunningham Cabin at 7:15 AM and your list had Taggart & Bradley Lakes from 6:30 AM (its stop page said "Not in T's
@@ -612,7 +670,8 @@ export function earlierDiff(dayStops: any[], best: Plan | undefined, tz: string 
   }
   for (const s of dayStops) {
     const m = labelMinutes(s.time_label);
-    if (m == null || m > nowMin || s.time_locked || !(TIER_W[tierOf(s.id) ?? ''] > 0)) continue;
+    // a row still under way is dayChanges' (round 15, N7-4): only a row whose stay has ended is "earlier today"
+    if (m == null || m + Number(s.duration_minutes ?? 0) > nowMin || s.time_locked || !(TIER_W[tierOf(s.id) ?? ''] > 0)) continue;
     if (!s.shot_type || s.shot_type === 'logistics') continue;
     const inT = begunT.some(v => v.stop_id === s.id || key(v.name) === key(s.name));
     if (!inT && !out.mineOnly.some(x => key(x.name) === key(s.name))) out.mineOnly.push({ name: s.name, at: s.time_label ?? null });

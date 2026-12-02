@@ -4,14 +4,14 @@ import { useFocusEffect } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
 import { colors, spacing, radius, typography } from '../../theme';
 import {
-  Brief, CameraFrame, ClaudeSpend, PlanRun, TripSetting, fetchBrief, fetchClaudeSpend,
+  Brief, CameraFrame, ClaudeSpend, PlanRun, TripSetting, clockAt, fetchBrief, fetchClaudeSpend, frameSummary,
   fetchTripFrames, fetchTripSettings, planDay, spendLine, usesT, waitForT,
 } from '../../services/planner';
 import { startReplan } from '../../services/planningStatus';
 import { ScoreBar } from '../../components/planner/ScoreBar';
 import { FrameModal, FrameTile, showFor, useLive, useNow } from '../../components/planner/CameraView';
 import { FeedStatus, useFeedStatus } from '../../components/planner/StopCameraHero';
-import { nightAt } from '../../services/cameraAge';
+import { nightAt, pictureClock, tileReading } from '../../services/cameraAge';
 import { markBriefSeen } from '../../services/plannerSeen';
 import { cachedTrip, storeFrames } from '../../services/cameraCache';
 import { tripWeek } from '../../services/plannerWeek';
@@ -33,7 +33,15 @@ function LiveCamTile({ item, feed, paused, onPress }: { item: CameraFrame; feed?
   const show = showFor(item, live, now, { sourceIso: feed?.sourceIso ?? null, stuck: feed?.status === 'frozen',
     night: nightAt(item.camera.lat, item.camera.lng, now) ?? (feed ? feed.status === 'night' : null) });
   const uri = !show.useSaved && live && !live.failed ? live.uri : item.frame?.url ?? live?.uri ?? null;
-  return <FrameTile item={item} onPress={onPress} status={show.short} uri={uri} />;
+  // round 14, N6-7: the reading is of the saved picture; under a live picture it names that picture's time
+  const f = item.frame;
+  const liveOnShow = !!uri && uri !== f?.url;
+  const savedAt = f ? f.taken_at ?? f.captured_at : null;
+  const savedClock = savedAt && Number.isFinite(Date.parse(savedAt)) ? clockAt(new Date(savedAt), item.camera.tz) : null;
+  const read = f ? `${frameSummary(f)}${f.phil_label ? ' · you ✓' : ''}` : null;
+  // a stuck camera's reading names its picture's time (round 15, N7-6)
+  const stuck = show.badge === 'stuck';
+  return <FrameTile item={item} onPress={onPress} status={show.short} uri={uri} reading={tileReading(read, stuck ? pictureClock(savedAt, item.camera.tz, now) : savedClock, liveOnShow, stuck)} />;
 }
 
 export default function OverviewTab({ tripId, days, goPlans, goTab, extra }: {

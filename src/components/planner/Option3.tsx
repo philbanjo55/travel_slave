@@ -6,10 +6,10 @@ import { format, parseISO } from 'date-fns';
 import { colors, spacing, radius } from '../../theme';
 import { ClaudeSpend, DayChange, EarlierDiff, PlanRun, clock12, clockAt, dateAt, dayChanges, dayClockAt, earlierDiff, earlierDiffers, earlierWords, fetchClaudeSpend, labelMinutes, spendLine, tzMinutes } from '../../services/planner';
 import { VERDICT_COLOR, VERDICT_TEXT, dayTen, isLightOnly, planKindPlain, tenPct, tenShown, tenText, tenVerdict, tileWords } from '../../services/plannerWords';
-import { TWeek, movedTo, samePlace } from '../../services/plannerWeekPure';
+import { TWeek, samePlace } from '../../services/plannerWeekPure';
 import { failReplanNow, useReplanNow } from '../../services/replanNowStore';
 import { usePlanningStatus, weatherOf } from '../../services/planningStatus';
-import { useReplanMode, MODE_SUB } from '../../services/onePass';
+import { useReplanMode, MODE_SUB, replanTitle } from '../../services/onePass';
 import { replanFromNow } from '../../services/replanFromNow';
 import { errText } from '../../utils/errText';
 import ProgressBar from '../ProgressBar';
@@ -17,7 +17,8 @@ import { ReplanProgress, DayPlanner } from './DayPlannerHints';
 import { MiniCurve } from './TChart';
 import { PlanCheckRow, headline, scopeWords, usePlanReview } from './PlanCheck';
 import { auditLines, busyToday, missingWords, tierWords, useWeekAudit } from '../../services/weekAudit';
-import { changeCount, keptToday, lowerWhyLine, moveReasons, placeChanges, weekdayOf } from '../../services/plannerDay';
+import { DARK_HEAD, changeCount, darkPart, lowerWhyLine, mineDarkPlaces, moveReasons, placeChanges, skipWhy, weekdayOf } from '../../services/plannerDay';
+import { tripMs } from '../../services/cardWeather';
 import { endsAfterDark } from '../../services/stopPagePure';
 import { TellTRow } from './TellT';
 import { shortStop } from './DayTimeline';
@@ -87,16 +88,16 @@ export function ReplanFromNowBar({ tripId, tripTitle, run, tz, forecastTo, nowLa
   const wx = weatherOf(tripId);
   const clockNow = useNow(30_000);
   const wxOld = oldWords(wx.at, clockNow);
-  const planned = run ? `T planned ${agoWords(run.created_at, clockNow)}${wxOld ? ` · weather ${wxOld}` : ''} · ${forecastTo ? `forecast ${forecastTo}` : isLightOnly(run) ? 'typical weather' : 'forecast'}` : 'Not planned yet';
+  const planned = run ? `T planned ${agoWords(run.created_at, clockNow)}${wxOld ? ` · T's forecast ${wxOld}` : ''} · ${forecastTo ? `forecast ${forecastTo}` : isLightOnly(run) ? 'typical weather' : 'forecast'}` : 'Not planned yet';
   return (
     <View style={styles.rpWrap}>
       <TouchableOpacity onPress={go} disabled={busy} style={[styles.rpCard, busy && { opacity: 0.75 }]} activeOpacity={0.8} accessibilityRole="button"
-        accessibilityState={{ disabled: busy, busy }} accessibilityLabel={`Re-plan: from now on${mode ? `, ${MODE_SUB[mode]}` : ''}. ${busy ? 'Re-planning now' : 'Plan again and Re-plan now with the cameras in one'}`}>
+        accessibilityState={{ disabled: busy, busy }} accessibilityLabel={`Re-plan: ${mode === 'rest' ? 'from tomorrow on' : 'from now on'}${mode ? `, ${MODE_SUB[mode]}` : ''}. ${busy ? 'Re-planning now' : 'Plan again and Re-plan now with the cameras in one'}`}>
         <View style={styles.rpGo}>
           {busy || later ? <ActivityIndicator size="small" color="#000000" /> : <Ionicons name="refresh" size={17} color="#000000" />}
         </View>
         <View style={{ flex: 1, gap: 2 }}>
-          <Text style={styles.rpText}>{busy || later ? 'Re-planning…' : 'Re-plan from now on'}</Text>
+          <Text style={styles.rpText}>{busy || later ? 'Re-planning…' : replanTitle(mode)}</Text>
           {now.phase === 'error' ? <Text style={styles.rpErr} numberOfLines={3}>{now.message}</Text>
             : now.phase === 'running' || later ? null
             : wx.pulling ? <Text style={[styles.rpLine, styles.rpThere]} numberOfLines={1} accessibilityLabel="Getting the newest weather">Getting the newest weather…</Text>
@@ -138,7 +139,8 @@ export function NowLine({ label }: { label: string }) {
 // earlier (today only): T's plan and your list differed in the part of the day that is over (NEWER-1): the tile no longer
 // says 'matches T', it says 'rest matches' (plannerWords tileWords).
 // unknown: T's week is not read yet (loading, or no signal and nothing saved): the tile says nothing, never "no plan" (R3-13).
-export type WeekTile = { t: number | null; changes: number; moves: number; planned: boolean; past: boolean; curve: number[] | null; light: boolean; earlier?: boolean; unknown?: boolean };
+// fixed (round 15, N7-4): of the changes, places left out whose rows are under way (counted, but Accept cannot change them)
+export type WeekTile = { t: number | null; changes: number; moves: number; planned: boolean; past: boolean; curve: number[] | null; light: boolean; earlier?: boolean; unknown?: boolean; fixed?: number };
 
 // One tile per trip day from the week of T plans the trip page already reads (planner.week): the day number (how good
 // the day is for shooting, out of 10) and how many stops T's plan changes on that day against the day as it stands.
@@ -153,7 +155,7 @@ export function weekTiles(week: TWeek | null, days: any[], tierOf: (id: string) 
     if (past) { out.set(d.date, { t: null, changes: 0, moves: 0, planned: !!td?.best, past, curve: null, light: false }); continue; }
     if (!td?.best) { out.set(d.date, { t: null, changes: 0, moves: 0, planned: false, past, curve: null, light: true, unknown: !week }); continue; }
     const t = dayTen(td.best, tierOf);
-    const ch: DayChange[] = past ? [] : dayChanges(d.stops ?? [], days, td.mine, td.best, td.run?.params?.tz ?? tz, tierOf, d.date === today ? nowMin : null);
+    const ch: DayChange[] = past ? [] : dayChanges(d.stops ?? [], days, td.mine, td.best, td.run?.params?.tz ?? tz, tierOf, d.date === today ? nowMin : null, today);
     // The tile's curve: T's chance at each of its visits, in time order (cheap: from the plan the page already has).
     const vs = td.best.visits.filter(v => v.p_good != null && v.start).sort((a, b) => a.start!.localeCompare(b.start!));
     const curve = vs.length >= 2 ? vs.map(v => Math.round((v.p_good ?? 0) * 100)) : vs.length === 1 ? [Math.round((vs[0].p_good ?? 0) * 100), Math.round((vs[0].p_good ?? 0) * 100)] : null;
@@ -162,7 +164,7 @@ export function weekTiles(week: TWeek | null, days: any[], tierOf: (id: string) 
     // a place once (two left-out visits of it are one change), and the card shows a chip for each.
     const cc = changeCount(ch, week);
     const earlier = d.date === today && nowMin != null && earlierDiffers(earlierDiff(d.stops ?? [], td.best, td.run?.params?.tz ?? tz, tierOf, nowMin));
-    out.set(d.date, { t, changes: cc.total, moves: cc.moves, planned: true, past, curve, light: isLightOnly(td.run), earlier });
+    out.set(d.date, { t, changes: cc.total, moves: cc.moves, planned: true, past, curve, light: isLightOnly(td.run), earlier, fixed: cc.fixed });
   }
   return out;
 }
@@ -204,15 +206,19 @@ export function WeekStrip({ days, tiles, activeIndex, allOn, allCount, todayInde
 // ----- Timeline words -------------------------------------------------------------------------------------------------
 
 // Why T leaves one of your stops off this day, in a few words: where it went, or that it is nailed / skipped.
+// One answer with the chip and Details (round 15, N7-5): plannerDay skipWhy.
 export function skipWords(planner: DayPlanner | null, stopId: string, date: string, today: string, name?: string | null): string {
-  if (planner?.nailed?.has(stopId)) return 'T leaves it out: nailed';
+  const w = skipWhy(planner as any, stopId, date, today, name);
+  if (w.kind === 'nailed') return 'T leaves it out: nailed';
   // T keeps another visit of the place this same day (round 8, NEWER-3): say which, not "T skips this"
-  const kept = planner ? keptToday(planner as any, stopId, name) : null;
-  if (kept?.start) return `T keeps the ${clock12(kept.start, planner?.run?.params?.tz)} visit`;
-  const week = planner?.week ?? null;
-  // the same day Details names ("→ Wed instead"): plannerWeekPure movedTo, one answer for both
-  const other = movedTo(week, stopId, date, today);
-  return other ? `T moved it to ${format(parseISO(other.date), 'EEE')}` : 'T skips this';
+  if (w.kind === 'kept') return `T keeps the ${clock12(w.visit.start, planner?.run?.params?.tz)} visit`;
+  return w.kind === 'moved' ? `T moved it to ${format(parseISO(w.to.date), 'EEE')}` : 'T skips this';
+}
+// The faded chip on the day bar, from the same answer: "− Snake River Overlook → Wed", "− Snake River Overlook 9:45 AM"
+// (T keeps another visit of it), "− Willow Flats Overlook".
+export function outChip(planner: DayPlanner | null, c: { stop_id: string; name: string; was?: string | null }, date: string, today: string): string {
+  const w = skipWhy(planner as any, c.stop_id, date, today, c.name);
+  return `− ${shortName(c.name)}${w.kind === 'moved' ? ` → ${weekdayOf(w.to.date)}` : w.kind === 'kept' && c.was ? ` ${c.was}` : ''}`;
 }
 export const sameStop = (planner: DayPlanner | null, a: string, b: string) => samePlace(planner?.week ?? null, a, b);
 
@@ -257,24 +263,28 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
     ...(planner?.best?.visits ?? []).map(v => v.name),
     ...busyToday(days, planner?.week?.byDate.get(todayB)?.best?.visits as any, todayB, tzMinutes(new Date(nowB * 60000).toISOString(), tzB) ?? 0, nowB * 60000, labelMinutes),
   ], [days, date, planner?.best, planner?.week, todayB, Math.floor(nowB / 5), tzB]);
-  const aud = useMemo(() => auditLines(missing, date, onDayNames, days), [missing, date, onDayNames, days]);
+  // only places on no day of your list ahead (round 15, N7-9): a place on your list goes on its own day's faded row and chip
+  const aud = useMemo(() => auditLines(missing, date, onDayNames, days, true), [missing, date, onDayNames, days]);
   const [missOpen, setMissOpen] = useState(false);
   const tz: string | undefined = planner?.run?.params?.tz;
   const dayWords = format(parseISO(date), 'EEE d MMM');
   const nowMinB = tzMinutes(new Date(nowB * 60000).toISOString(), tzB);
-  const dayStops = useMemo(() => {
-    const out: string[] = [];
-    for (const st of (days ?? []).find((d: any) => d.date === date)?.stops ?? []) {
+  // Tell T's examples (services/tellHint). Today (round 15, R3-8: "skip T.A. Moulton Barn today" named the stop under way,
+  // "nailed Shane Cabins" a stop not yet shot): dayStops = stops not begun yet, shotStops = stops already begun.
+  const { dayStops, shotStops } = useMemo(() => {
+    const out: string[] = [], shot: string[] = [];
+    const rows = [...((days ?? []).find((d: any) => d.date === date)?.stops ?? [])]
+      .sort((x: any, y: any) => (labelMinutes(x.time_label) ?? 1e4) - (labelMinutes(y.time_label) ?? 1e4));
+    for (const st of rows) {
       // a place already nailed is no example ("nailed Glacier View" on Thu for a nailed place: T20, round 8)
       if (!st.shot_type || st.shot_type === 'logistics' || planner?.nailed?.has(st.id)) continue;
-      // today: only stops still ahead or under way (round 10, R3-8: "skip Taggart & Bradley Lakes today" at 3:21 PM, its
-      // 6:30 AM-1:10 PM stay over)
       const a = labelMinutes(st.time_label);
-      if (date === todayB && a != null && nowMinB != null && a + Number(st.duration_minutes ?? 0) <= nowMinB) continue;
       const n = shortStop(st.name);
-      if (n && !out.includes(n)) out.push(n);
+      if (!n) continue;
+      if (date === todayB && a != null && nowMinB != null && a <= nowMinB) { if (!shot.includes(n)) shot.push(n); continue; }
+      if (!out.includes(n)) out.push(n);
     }
-    return out;
+    return { dayStops: out, shotStops: date === todayB ? shot.filter(n => !out.includes(n)) : null };
   }, [days, date, planner?.nailed, todayB, nowMinB != null ? Math.floor(nowMinB / 5) : null]);
   const dayFc = useDayForecast(past ? null : tripId, date, planner?.run?.created_at ?? null);
   const clockNow = useNow(30_000);
@@ -312,7 +322,9 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
   const posOf = new Map<string, any>((days ?? []).flatMap((d: any) => d.stops ?? []).map((x: any) => [x.id, x]));
   const tDark = endsAfterDark((planner.best?.visits ?? []).filter(v => !v.booked && !v.done && v.start && v.end && planner.tiers.get(v.stop_id))
     .map(v => ({ name: v.name, start: Date.parse(v.start!), end: Date.parse(v.end!), lat: posOf.get(v.stop_id)?.lat, lng: posOf.get(v.stop_id)?.lng })));
-  const tDarkText = tDark.length ? `T's plan ends after dark: ${tDark.map(x => `${shortName(x.name)} to ${clockAt(new Date(x.end), tz)}`).join(', ')} (sunset ${clockAt(new Date(tDark[0].sunset), tz)})` : null;
+  // round 15 (R3-4): sunset and T's dark (civil dusk) both named, and "on your list too" where your own row ends after sunset
+  const mineDark = tDark.length ? mineDarkPlaces((days ?? []).find((d: any) => d.date === date)?.stops ?? [], l => tripMs(date, labelMinutes(l), tz)) : null;
+  const tDarkText = tDark.length ? `${DARK_HEAD}: ${tDark.map(x => darkPart(x, tz, !!mineDark?.has(shortStop(x.name).toLowerCase()))).join('; ')}` : null;
   const reasonOf = (c: DayChange) => moveReasons([c], planner, date)[0] ?? null;
   // the plan on screen, for the plan check to say whether it checked this one (round 13, N5-1)
   const shownPlan = { id: planner.run.id ?? null, made: planner.run.created_at ?? null, visits: (planner.best?.visits ?? []) as any[] };
@@ -388,6 +400,8 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
       {/* Which list is on screen (T3b): the timeline below is your list with T's changes drawn in. */}
       {!same ? <Text style={styles.yoursLine}>Below: your list, with T's changes in green and the stops T leaves out faded.</Text> : null}
       {rest && earlier ? <Text style={styles.yoursLine} accessibilityLabel={`Matches T from now on. ${earlierWords(earlier)}`}>Matches T from now on. {earlierWords(earlier)}</Text> : null}
+      {/* what differed in the part of today that is over, also on a day that still has changes ahead (round 15, N7-4) */}
+      {!restSame && earlier && earlierDiffers(earlier) ? <Text style={styles.yoursLine} accessibilityLabel={earlierWords(earlier)}>{earlierWords(earlier)}</Text> : null}
       {score.late ? <Text style={styles.warnText}>Re-plan came at {clock12(planner.run.created_at, tz)}, after the first stop: go by your plan for it.</Text> : null}
       {cnt.total ? (
         <Text style={styles.cntLine} accessibilityLabel={`${cnt.total} change${cnt.total === 1 ? '' : 's'}: ${cnt.in} in, ${cnt.out} out`}>
@@ -411,8 +425,7 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
             );
           })}
           {outs.map(c => {
-            const to = movedTo(planner.week ?? null, c.stop_id, date, todayO);
-            const label = `− ${shortName(c.name)}${to ? ` → ${weekdayOf(to.date)}` : ''}`;
+            const label = outChip(planner, c, date, todayO);
             return (
               <TouchableOpacity key={`out-${c.stop_id}`} onPress={() => setSel(x => (x === c.stop_id ? null : c.stop_id))} style={[styles.chip, styles.chipOut, sel === c.stop_id && styles.chipOn]}
                 accessibilityRole="button" accessibilityLabel={`${label}. Why`}>
@@ -469,7 +482,7 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
       ) : null}
       {flagged && checkOpen ? <PlanCheckRow tripId={tripId} date={date} tz={tz} onTellT={setTell} startOpen plan={shownPlan} /> : null}
       {past ? <Text style={styles.barSub}>This day is over: nothing to change.</Text> : (
-        <TellTRow tripId={tripId} date={date} dayLabel={dayWords} places={places} open={tell} onOpened={() => setTell(null)} dayStops={dayStops}
+        <TellTRow tripId={tripId} date={date} dayLabel={dayWords} places={places} open={tell} onOpened={() => setTell(null)} dayStops={dayStops} shotStops={shotStops}
           when={date === todayB ? 'today' : format(parseISO(date), 'EEE')}
           side={weekSame ? (
             <View style={[styles.useBtn, styles.useSame]} accessibilityRole="button" accessibilityState={{ disabled: true }}

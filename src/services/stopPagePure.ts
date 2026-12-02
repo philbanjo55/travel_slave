@@ -63,6 +63,18 @@ export function middleOfModels(row: unknown): MiddleOfModels | null {
   };
   return out.cloud == null && out.rainChance == null && out.low == null ? null : out;
 }
+// ONE rain chance and ONE gust per stop reading (round 15, N7-2: Moulton's card said "Rain chance 81%", the middle of the
+// forecast centres, while the day's weather said "rain or snow chance up to 33%" from the one model the row is labelled
+// with, UK Met Office, the dry outlier). The stop card and the day line both read these: the middle of the centres, else
+// the row's own field.
+export function rainChanceOf(row: unknown): number | null {
+  const v = middleOfModels(row)?.rainChance ?? n((row as any)?.precip_probability_pct);
+  return v == null ? null : v;
+}
+export function gustKmhOf(row: unknown): number | null {
+  const v = middleOfModels(row)?.gustKmh ?? n((row as any)?.wind_gusts_kmh);
+  return v == null ? null : v;
+}
 // "about 0.1 mm at 3:30 PM" / "none in most at 3:30 PM": the amount beside a chance, so 94% never sits beside
 // "none expected" without saying they are two different things.
 export function rainAmountText(mm: number | null | undefined, at?: string | null): string | null {
@@ -232,13 +244,16 @@ export function takenBy(route: RouteStop[], youFrom: number | null | undefined, 
 }
 export const LOWER_WORDS = 'T moved it to a lower chance';
 // The two chances side by side, as the cards show them (whole percents). there = where T does it, here = your time.
-export function chanceCmp(there: number | null | undefined, here: number | null | undefined): string {
+// hereAt (round 14, N6-1): your visit's time, named when the place has two or more visits on your list that day
+// ("26% there vs 56% at your 4:30 PM"), so every screen says which visit the move is compared with.
+export function chanceCmp(there: number | null | undefined, here: number | null | undefined, hereAt?: string | null): string {
   const t = there == null ? null : Math.round(100 * there), h = here == null ? null : Math.round(100 * here);
-  if (t == null) return h == null ? '' : `${h}% here`;
+  const hw = hereAt ? `at your ${hereAt}` : 'here';
+  if (t == null) return h == null ? '' : `${h}% ${hw}`;
   if (h == null) return `${t}%`;
   if (t === h) return `same chance (${t}%)`;
-  if (Math.abs(t - h) <= 2) return `about the same (${t}% there, ${h}% here)`;
-  return t > h ? `better there (${t}% vs ${h}% here)` : `${LOWER_WORDS} (${t}% there vs ${h}% here)`;
+  if (Math.abs(t - h) <= 2) return `about the same (${t}% there, ${h}% ${hw})`;
+  return t > h ? `better there (${t}% vs ${h}% ${hw})` : `${LOWER_WORDS} (${t}% there vs ${h}% ${hw})`;
 }
 
 // Why T goes at a time outside the day's best window (S6 / R3-3, round 10, 1 Dec 2026: North of Kelly "T goes 7:30 AM ·
@@ -282,7 +297,16 @@ export const cloudHigh = (total: number | null | undefined, low: number | null |
 // late), "Use T's plan" offered it with no word, and Phil's own faded Cunningham Cabin 4:30-5:10 PM had no warning. One
 // test for every row on both lists: the sun is up at the stop when the row starts and down when it ends. sunset = the
 // minute the sun goes down there (found by halving the stay), for the words "sunset 4:47 PM".
-export type DarkEnd = { name: string; end: number; sunset: number };
+// dark (round 15, R3-4): civil dusk there (the sun 6 deg down), T's own "done by dark" rule, so a line can say both.
+export type DarkEnd = { name: string; end: number; sunset: number; dark?: number | null };
+export const CIVIL_DUSK_GEO = -6;
+export function civilDusk(after: number, lat: number, lng: number): number | null {
+  let lo = after, hi = after + 2 * 3600_000;
+  if (sunPosition(hi, lat, lng).geo >= CIVIL_DUSK_GEO) return null;
+  if (sunPosition(lo, lat, lng).geo < CIVIL_DUSK_GEO) return lo;
+  while (hi - lo > 30_000) { const m = (lo + hi) / 2; if (sunPosition(m, lat, lng).geo >= CIVIL_DUSK_GEO) lo = m; else hi = m; }
+  return hi;
+}
 export function sunsetWithin(a: number, b: number, lat: number, lng: number): number | null {
   if (!(b > a) || sunPosition(a, lat, lng).geo < SUN_UP_GEO || sunPosition(b, lat, lng).geo >= SUN_UP_GEO) return null;
   let lo = a, hi = b;
@@ -295,7 +319,7 @@ export function endsAfterDark(visits: { name: string; start: number; end: number
     const la = Number(v.lat), lo = Number(v.lng);
     if (v.lat == null || v.lng == null || !Number.isFinite(la) || !Number.isFinite(lo) || !Number.isFinite(v.start) || !Number.isFinite(v.end)) continue;
     const s = sunsetWithin(v.start, v.end, la, lo);
-    if (s != null && sunPosition(v.end, la, lo).az > 180) out.push({ name: v.name, end: v.end, sunset: s });
+    if (s != null && sunPosition(v.end, la, lo).az > 180) out.push({ name: v.name, end: v.end, sunset: s, dark: civilDusk(s, la, lo) });
   }
   return out;
 }
