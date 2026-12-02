@@ -48,3 +48,13 @@ export function weatherAt<T extends WxRowLike>(own: T | null | undefined, rows: 
   }
   return best;
 }
+
+// Round 15 (N7-8: Thu's Shane Cabins card at T's 11:45 AM had no temperature while its neighbours had one, and nothing said
+// why): stop weather is pulled for your own stops at your own times, so a time T brings in far from all of them has no
+// reading. The card says so in a few words instead of leaving a gap: "no temperature for 11:45 AM". Only when the day has
+// stop weather at all (a day with none shows nothing, as before).
+export function noTempText<T extends WxRowLike>(shown: T | null | undefined, rows: T[] | null | undefined, label: string | null | undefined): string | null {
+  if (shown && shown.temperature_c != null) return null;
+  if (!label || !(rows ?? []).some(r => r && r.temperature_c != null)) return null;
+  return `no temperature for ${label}`;
+}

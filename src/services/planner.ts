@@ -539,6 +539,8 @@ export type DayChange = {
   fromStop?: string | null;
   // how long your own row is (minutes): what T's plan does over it is said in the reasons (round 12)
   dur?: number | null;
+  // skipped: your row has begun and is not over (round 15, N7-4): T's plan leaves it out, Accept cannot change it
+  begun?: boolean;
 };
 // nowMin (today only, minutes where the trip is): what is over can no longer change. Accept never moves a stop that has
 // begun, so a passed stop T's plan leaves out, or a visit T marks done, is not a change (29 Nov 2026: after "Use T's
@@ -589,10 +591,17 @@ export function dayChanges(dayStops: any[], allDays: any[], mine: Plan | undefin
                  fromDay: f.day?.day_number ?? null, fromStop: f.stop?.id ?? null, p_good: v.p_good ?? null });
     }
   }
+  // Round 15 (N7-4: Wed 9:00 AM, your 8:40 AM Cunningham Cabin, which T's plan leaves out, was drawn solid as "Under way"
+  // beside Moulton, not faded, not counted, not in Details): a row of yours that has begun but is not over is still on
+  // the day; when T's plan does not hold it, it is left out like any other row (begun: Accept cannot move it). Only a row
+  // whose stay has ENDED is history.
+  const ended = (s: any) => { const m = labelMinutes(s.time_label); return nowMin != null && m != null && m + Number(s.duration_minutes ?? 0) <= nowMin; };
   for (const s of dayStops) {
-    if (inBest.has(s.id) || s.time_locked || over(labelMinutes(s.time_label))) continue;
+    if (inBest.has(s.id) || s.time_locked || ended(s)) continue;
     if (!(TIER_W[tierOf(s.id) ?? ''] > 0)) continue;
-    out.push({ kind: 'skipped', stop_id: s.id, name: s.name, was: s.time_label ?? null, now: null, wasP: mineP.get(s.id) ?? null, dur: s.duration_minutes ?? null });
+    const begun = over(labelMinutes(s.time_label));
+    out.push({ kind: 'skipped', stop_id: s.id, name: s.name, was: s.time_label ?? null, now: null, wasP: mineP.get(s.id) ?? null, dur: s.duration_minutes ?? null,
+               ...(begun ? { begun: true } : {}) });
   }
   return out;
 }
@@ -608,6 +617,15 @@ export function tStayFor(row: { id: string; name?: string | null; time_label?: s
     && Math.abs((tzMinutes(x.start, tz) ?? -999) - at) < 10);
   const len = v ? Math.round((Date.parse(v.end!) - Date.parse(v.start!)) / 60000) : null;
   return len != null && len > 0 ? len : null;
+}
+// Round 15 (N7-1: Moulton ended 12:15 PM on the trip page, T's rounded stay, and 12:05 PM, "4H 5M", on its stop page and the
+// Stops page): ONE end per visit, your own, wherever it shows; when T's plan stays longer at that visit, the words say so.
+// "12:15 PM" when T's stay at this row (tStayFor) runs at least 5 min past your end; null otherwise.
+export function tStaysTo(row: { id: string; name?: string | null; time_label?: string | null; duration_minutes?: number | null },
+                         best: Plan | undefined, tz: string | undefined): string | null {
+  const at = labelMinutes(row.time_label), mine = Number(row.duration_minutes ?? 0);
+  const t = tStayFor(row, best, tz);
+  return at != null && t != null && mine > 0 && t >= mine + 5 ? minutesLabel(at + t) : null;
 }
 
 // Where a stop T brings into a day comes from (round 14, N6-2: Wed "+ Snake River Overlook", Thu "+ Shane Cabins" read as
@@ -652,7 +670,8 @@ export function earlierDiff(dayStops: any[], best: Plan | undefined, tz: string 
   }
   for (const s of dayStops) {
     const m = labelMinutes(s.time_label);
-    if (m == null || m > nowMin || s.time_locked || !(TIER_W[tierOf(s.id) ?? ''] > 0)) continue;
+    // a row still under way is dayChanges' (round 15, N7-4): only a row whose stay has ended is "earlier today"
+    if (m == null || m + Number(s.duration_minutes ?? 0) > nowMin || s.time_locked || !(TIER_W[tierOf(s.id) ?? ''] > 0)) continue;
     if (!s.shot_type || s.shot_type === 'logistics') continue;
     const inT = begunT.some(v => v.stop_id === s.id || key(v.name) === key(s.name));
     if (!inT && !out.mineOnly.some(x => key(x.name) === key(s.name))) out.mineOnly.push({ name: s.name, at: s.time_label ?? null });

@@ -11,7 +11,7 @@ import { startReplan } from '../../services/planningStatus';
 import { ScoreBar } from '../../components/planner/ScoreBar';
 import { FrameModal, FrameTile, showFor, useLive, useNow } from '../../components/planner/CameraView';
 import { FeedStatus, useFeedStatus } from '../../components/planner/StopCameraHero';
-import { nightAt, tileReading } from '../../services/cameraAge';
+import { nightAt, pictureClock, tileReading } from '../../services/cameraAge';
 import { markBriefSeen } from '../../services/plannerSeen';
 import { cachedTrip, storeFrames } from '../../services/cameraCache';
 import { tripWeek } from '../../services/plannerWeek';
@@ -39,7 +39,9 @@ function LiveCamTile({ item, feed, paused, onPress }: { item: CameraFrame; feed?
   const savedAt = f ? f.taken_at ?? f.captured_at : null;
   const savedClock = savedAt && Number.isFinite(Date.parse(savedAt)) ? clockAt(new Date(savedAt), item.camera.tz) : null;
   const read = f ? `${frameSummary(f)}${f.phil_label ? ' · you ✓' : ''}` : null;
-  return <FrameTile item={item} onPress={onPress} status={show.short} uri={uri} reading={tileReading(read, savedClock, liveOnShow)} />;
+  // a stuck camera's reading names its picture's time (round 15, N7-6)
+  const stuck = show.badge === 'stuck';
+  return <FrameTile item={item} onPress={onPress} status={show.short} uri={uri} reading={tileReading(read, stuck ? pictureClock(savedAt, item.camera.tz, now) : savedClock, liveOnShow, stuck)} />;
 }
 
 export default function OverviewTab({ tripId, days, goPlans, goTab, extra }: {

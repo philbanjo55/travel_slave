@@ -11,7 +11,7 @@ import { sunPosition, parseTimeLabel, SUN_UP_GEO } from '../../utils/sunEngine';
 import { OPTION3_UI } from '../../utils/variant';
 import { MarkPill } from './MarkShot';
 import { driveWords, shortStop } from '../../services/dayOrder';
-import { Pos, tripMs, weatherAt } from '../../services/cardWeather';
+import { Pos, noTempText, tripMs, weatherAt } from '../../services/cardWeather';
 import { CamNow, camNowText, camerasDisagree } from '../../services/cameraAge';
 
 const AMBER = '#e0b34a';
@@ -107,7 +107,7 @@ export function TimelineRow({ item, index, isLast, weather, planner, onPress, gh
       ) : null}
       <TouchableOpacity style={[styles.row, g === 'skipped' && styles.dim]} onPress={onPress} activeOpacity={0.75}
         onLongPress={shoot && onHold ? e => onHold(e.nativeEvent.pageX, e.nativeEvent.pageY) : undefined} delayLongPress={350}
-        accessibilityRole="button" accessibilityLabel={`${item.time_label ?? ''} ${item.name}${fresh ? ', new in T\'s plan' : g === 'skipped' ? ', not in T\'s plan' : ''}`}>
+        accessibilityRole="button" accessibilityLabel={`${item.time_label ?? ''} ${item.name}${g === 'added' ? ', new in T\'s plan' : g === 'moved' ? ', new time in T\'s plan' : g === 'skipped' ? ', not in T\'s plan' : ''}`}>
         <View style={[styles.gutter, styles.gutterTime]}>
           <Text style={[styles.time, shoot && styles.timeShoot, fresh && styles.timeNew]}>{item.time_label || ''}</Text>
           {item.duration_minutes && item.time_label ? (
@@ -234,10 +234,12 @@ function ShootCard3({ item, weather: own, planner, ghost, dayDate, overlap, past
   // sat beside T's 38% from all of them): "26°F · 5 of 6 say peaks hidden". The old one-source word stays only where T
   // has no sky for the day (a trip T does not plan); a typical-light day shows the temperature alone.
   const sk = typical ? null : skyAt(planner?.sky, item.time_label, item.duration_minutes, planner?.run?.params?.tz, hint && !hint.dark ? Math.round(hint.p * 100) : null);
-  const temp = w && w.temperature_c != null ? `${Math.round(cToF(w.temperature_c))}°F` : null;
+  // no reading near the card's time: said, not left out (round 15, N7-8)
+  const tempF = w && w.temperature_c != null ? `${Math.round(cToF(w.temperature_c))}°F` : null;
+  const temp = tempF ?? (typical || !planner?.run ? null : noTempText(w, dayRows ? Object.values(dayRows) : null, item.time_label));
   // the count's words read against the card's own number: "sources split on the peaks" when they point different ways
   const wx = sk ? [temp, skyWords(sk.start, hint && !hint.dark ? Math.round(hint.p * 100) : null)].filter(Boolean).join(' · ')
-    : temp ? (planner?.run ? temp : `${temp} · ${conditionsText(w!.weather_code).toLowerCase()}`) : null;
+    : temp ? (planner?.run || !tempF ? temp : `${temp} · ${conditionsText(w!.weather_code).toLowerCase()}`) : null;
   // One number, called CHANCE (Phil, 30 Nov 2026: "we are looking at the percent chance of a hit shot, with that
   // percent being decided upon mainly by are the peaks out"): the visit's p_good, which the plan loaders set to the
   // chance the peaks are out at its time (plannerWords oneChance), so the card, the day number, the tiles and the stop
@@ -297,6 +299,8 @@ function ShootCard3({ item, weather: own, planner, ghost, dayDate, overlap, past
           {/* on both lists alike (round 12, T17: your faded Cunningham 4:30-5:10 PM said nothing while T's Snake River 4:30-5:15 PM said it) */}
           {lateEnd ? <Text style={[styles.meta3, { color: AMBER }]} accessibilityLabel="Ends after sunset">Ends after sunset</Text> : null}
           {underWay && !gone ? <Text style={[styles.meta3, { color: colors.signalOk, fontWeight: '700' }]} accessibilityLabel="Under way">Under way</Text> : null}
+          {/* your end is the row's end on every screen; T's longer stay is said (round 15, N7-1) */}
+          {item.t_stays_to && !gone ? <Text style={styles.meta3} accessibilityLabel={`T stays to ${item.t_stays_to}`}>T stays to {item.t_stays_to}</Text> : null}
         </View>
         {/* The cameras now read against this card's chance (R3-2): said, the chance stays T's. */}
         {!gone && pct != null && camerasDisagree(camNow, pct) ? <Text style={[styles.meta3, { color: AMBER, fontWeight: '600' }]} accessibilityLabel={camNowText(camNow!)}>{camNowText(camNow!)}</Text> : null}
