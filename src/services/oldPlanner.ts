@@ -12,12 +12,18 @@ const minutesOf = (label?: string | null) => parseTimeLabel((label ?? '').replac
 
 // A trip day is over (history, nothing to act on) once its date is before today where the trip is, or it is today
 // and every shoot stop with a time has ended (the trip page's "Today's stops are done").
+// ONE rule for "today is over" (round 11): the trip page's tile "done" and day bar (tripClock.dayOver) and the old
+// Planner (dayIsOver) both read this, so the two never disagree on the same minute.
+export function stopsOver(stops: { time_label?: string | null; duration_minutes?: number | null; shot_type?: string | null }[] | null | undefined,
+                          nowMin: number, mins: (label?: string | null) => number | null = minutesOf): boolean {
+  const shoots = (stops ?? []).filter((s: any) => s?.shot_type && s.shot_type !== 'logistics' && mins(s.time_label) != null);
+  return shoots.length > 0 && shoots.every((s: any) => mins(s.time_label)! + (s.duration_minutes ?? 0) <= nowMin);
+}
 export function dayIsOver(day: { date?: string | null; stops?: any[] | null }, today: string, nowMin: number): boolean {
   if (!day.date) return false;
   if (day.date < today) return true;
   if (day.date > today) return false;
-  const shoots = (day.stops ?? []).filter((s: any) => s?.shot_type && s.shot_type !== 'logistics' && minutesOf(s.time_label) != null);
-  return shoots.length > 0 && shoots.every((s: any) => minutesOf(s.time_label)! + (s.duration_minutes ?? 0) <= nowMin);
+  return stopsOver(day.stops, nowMin);
 }
 
 // The first trip day still ahead (today while it is not over), else null when the trip is over.

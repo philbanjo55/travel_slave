@@ -12,7 +12,7 @@ import { usePhotoUpload } from '../hooks/usePhotoUpload';
 import { useTripStore } from '../store/tripStore';
 import StopTCard from '../components/planner/StopTCard';
 import { labelMinutes, minutesLabel, skyAt, skyWords, tzMinutes } from '../services/planner';
-import { daylit, judgeStay, stayBestWords, weatherFromT } from '../services/stopPagePure';
+import { daylit, judgeStay, staySkyLine, weatherFromT } from '../services/stopPagePure';
 import StopWeatherCard from '../components/StopWeatherCard';
 import StopWeatherCompact from '../components/StopWeatherCompact';
 import MissingScreen from '../components/MissingScreen';
@@ -251,7 +251,7 @@ export default function StopDetailScreen() {
         {/* Option 3 (Phil, 29 Nov 2026): the weather is a small card that is always there, More opens the full one. */}
         {OPTION3_UI ? <StopWeatherCompact stopId={stop.id} shotType={stop.shot_type} dayDate={day?.date} weather={stop.weather ?? null} timeLabel={stop.time_label}
           skyText={stayRead.long && stayRead.best && !stopDark ? skyWords(stayRead.best.slot) : stopSky ? skyWords(stopSky.start, stopHintNow && !stopHintNow.done ? Math.round(stopHintNow.p * 100) : null) : stopDark ? stopDark : null}
-          skyAtLabel={stayRead.long && stayRead.best && !stopDark ? `${minutesLabel(stayRead.best.min)}, ${stayBestWords(stayRead.best.slot.out)}` : null} fromT={wxFromT} sky={planner?.sky ?? null} tz={planner?.run?.params?.tz ?? currentTripData?.trip?.timezone ?? undefined}
+          skyLine={stayRead.long && stayRead.best && !stopDark ? staySkyLine(skyWords(stayRead.best.slot), minutesLabel(stayRead.best.min), stayRead.best.slot.out) : null} fromT={wxFromT} sky={planner?.sky ?? null} tz={planner?.run?.params?.tz ?? currentTripData?.trip?.timezone ?? undefined}
           sunAt={stop.lat != null && stop.lng != null ? { lat: stop.lat, lng: stop.lng } : null} /> : null}
         {PLANNER_ON && !OPTION3_UI && !hero ? (
           <StopWeatherCard stopId={stop.id} shotType={stop.shot_type} dayDate={day?.date} weather={stop.weather ?? null} />
