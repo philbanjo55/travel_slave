@@ -6129,7 +6129,9 @@ def pf_round14_days(days):
             for tok in [u.strip() for u in says[len('On your list it overlaps '):].split(',')]:
                 m = re.match(r'^(.+?) at (\d{1,2}:\d\d [AP]M)$', tok)
                 base = m.group(1) if m else tok
-                if m and moved.get(base) and moved[base] != m.group(2):
+                # run 19: a place on the day twice is named with the time of the row it overlaps, which may be the other entry
+                mine_t = {y2.get('time') for y2 in rows if pf_short(y2['name']) == base and y2.get('time')}
+                if m and moved.get(base) and moved[base] != m.group(2) and m.group(2) not in mine_t:
                     bad.append(f"{date} faded {y['name'][:20]}: {tok!r}, but the page says T moves it from {moved[base]}")
                 elif not m and moved.get(base) and base not in plain:
                     bad.append(f"{date} faded {y['name'][:20]}: names {base!r}, drawn at T's time (from {moved[base]}) with no time")
@@ -6397,7 +6399,9 @@ def pf_round15_days(days):
             nm_, to = m.group(1).strip(), m.group(2)
             rows = [y for y in r['rows'] if y['flag'] == ", not in T's plan" and pf_short(y['name']).lower() == pf_short(nm_).lower()]
             says = [t for y in rows for t in y['texts'] if t.startswith(('T moved it to ', 'T keeps the ', 'T skips this', 'T leaves it out'))]
-            det = next((t for t in r['details'] if t.lstrip('· ').startswith(nm_) and not re.match(r'^·?\s*' + re.escape(nm_) + r' from ', t)), None)
+            # run 19: the day's own list of places ("Snake River Overlook · Oxbow Bend · ...") is not a Details line
+            det = next((t for t in r['details'] if t.lstrip('· ').startswith(nm_) and not re.match(r'^·?\s*' + re.escape(nm_) + r' from ', t)
+                        and not (t.count(' · ') >= 2 and '→' not in t and 'T ' not in t)), None)
             want = f'T moved it to {to}' if to else None
             if to and (any(t != want for t in says) or (det and (f'→ {to} ' not in det or 'T keeps the' in det))):
                 bad.append(f"{date} chip {c!r}, row {says[:2]}, Details {(det or '')[:70]!r}")

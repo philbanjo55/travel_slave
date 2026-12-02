@@ -637,6 +637,14 @@ def robot_tell():
     # The note names the next day by its weekday: "Tomorrow" typed after midnight (run 1, 1 Dec 2026, 3:30 AM in
     # Jackson) made the note reader ask which day was meant, which is right of it, not an app fault.
     nd = datetime.date.fromisoformat(date) + datetime.timedelta(days=1)
+    # run 19: the card was the trip's last day (Thu 3 Dec), so "Friday" was a day off the trip and the reader asked
+    # which day; then the note names the card's own day
+    try:
+        end = (rest(f'trips?id=eq.{ROBOT}&select=end_date') or [{}])[0].get('end_date')
+        if end and nd > datetime.date.fromisoformat(end):
+            nd = datetime.date.fromisoformat(date)
+    except Exception:
+        pass
     C.adb('shell', 'input', 'text', f"{nd.strftime('%A')}%sback%sat%sthe%shotel%sby%s4%sPM")
     time.sleep(1)
     s = C.capture(1)
