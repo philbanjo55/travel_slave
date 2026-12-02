@@ -1,7 +1,8 @@
 // The trip page's day card, in words (no React, no network): the good shots T expects of the
 // big subjects on T's plan and on Phil's own day, the week from today, one line per change
 // saying where the stop went and why, and a flag when the morning re-plan came too late.
-import { DayChange, Plan, PlanRun, PlanVisit, mineReason } from './planner';
+import { DayChange, Plan, PlanRun, PlanVisit, labelMinutes, mineReason, tzMinutes } from './planner';
+import { RouteStop, atYourTime, chanceCmp, freeOnT } from './stopPagePure';
 import { VERDICT_TEXT, chancePct, countText, dayTen, expShots, isBig, isLightOnly, lateReplan, verdictOf } from './plannerWords';
 import { TWeek, WeekTotals, mineVisit, movedTo, samePlace, weekTotals } from './plannerWeekPure';
 import { shortStop } from './dayOrder';
@@ -51,6 +52,31 @@ const clockOf = (iso: string | null | undefined, tz?: string) => {
   catch { return null; }
 };
 
+// The day's changes, one per place (round 12, R4-7: Wed's tile said "7 changes" while its card showed 2 chips; the tile
+// counted every row in or out, Cunningham's two left-out visits as two, and the card showed only the stops coming in).
+// A stop T brings in from another day isn't also "left out" here (Phil had it twice); two left-out visits of one place
+// are one change ("(both visits)", NEWER-7), keeping the time and chance of the better one. Time moves stay as they are.
+export type PlaceChange = DayChange & { visits?: number };
+export function placeChanges(changes: DayChange[], week: TWeek | null): PlaceChange[] {
+  const added = changes.filter(c => c.kind === 'added').map(c => c.stop_id);
+  const placeK = (c: DayChange) => String(c.name ?? '').trim().toLowerCase();
+  const joined: PlaceChange[] = [];
+  for (const c of changes) {
+    if (c.kind === 'skipped' && added.some(a => samePlace(week, a, c.stop_id))) continue;
+    const twin = c.kind === 'skipped' ? joined.find(j => j.kind === 'skipped' && placeK(j) === placeK(c)) : null;
+    if (twin) { twin.visits = (twin.visits ?? 1) + 1; if ((c.wasP ?? -1) > (twin.wasP ?? -1)) { twin.wasP = c.wasP; twin.was = c.was; twin.dur = c.dur; } continue; }
+    joined.push({ ...c });
+  }
+  return joined;
+}
+// ONE count of a day's changes for the week tile and the day card: places T brings in (in) and places T leaves out of
+// the day (out); time moves are counted apart (the tile says "new times" when they are all there is).
+export function changeCount(changes: DayChange[], week: TWeek | null): { in: number; out: number; total: number; moves: number } {
+  const j = placeChanges(changes, week);
+  const n = (k: DayChange['kind']) => j.filter(c => c.kind === k).length;
+  return { in: n('added'), out: n('skipped'), total: n('added') + n('skipped'), moves: n('moved') };
+}
+
 // One line per change: where the stop goes and why, in T's own chances.
 // Two visits of one place on the day that T both leaves out are ONE line (round 8, NEWER-7: Thu Details listed
 // "Snake River Overlook → Wed instead" twice, 50% vs 35% then 50% vs 40%): "(both visits)", the better of your chances.
@@ -60,17 +86,15 @@ export function moveReasons(changes: DayChange[], planner: DayCore, date: string
   // Days by their weekday, never "Day 6" (T6, 1 Dec 2026: hints said "Day 3" for a Sunday that was over).
   const wd = (date: string | null | undefined, n?: number | null) => (date ? weekdayOf(date) : n != null ? `Day ${n}` : 'another day');
   const today = tripToday(run, date);
-  // A stop T brings in from another day isn't also "left out" here (Phil had it twice).
-  const added = changes.filter(c => c.kind === 'added').map(c => c.stop_id);
-  // skipped visits of one place joined (NEWER-7)
-  const placeK = (c: DayChange) => String(c.name ?? '').trim().toLowerCase();
-  const joined: (DayChange & { visits?: number })[] = [];
-  for (const c of changes) {
-    if (c.kind === 'skipped' && added.some(a => samePlace(week, a, c.stop_id))) continue;
-    const twin = c.kind === 'skipped' ? joined.find(j => j.kind === 'skipped' && placeK(j) === placeK(c)) : null;
-    if (twin) { twin.visits = (twin.visits ?? 1) + 1; if ((c.wasP ?? -1) > (twin.wasP ?? -1)) twin.wasP = c.wasP; continue; }
-    joined.push({ ...c });
-  }
+  const joined = placeChanges(changes, week);
+  // T's plan for the day as a route (round 12): what T does at your time is the only reason the app gives of its own
+  const tz: string | undefined = run?.params?.tz;
+  const route: RouteStop[] = (planner.best?.visits ?? []).filter(v => v.start)
+    .map(v => ({ name: v.name, arrive: v.arrive ? tzMinutes(v.arrive, tz) : null, from: tzMinutes(v.start, tz), to: v.end ? tzMinutes(v.end, tz) : null, drive: v.drive_min ?? null }));
+  const yourTime = (c: DayChange) => {
+    const a = labelMinutes(c.was);
+    return a == null || !c.was ? null : atYourTime(route.filter(r => String(r.name ?? '').trim().toLowerCase() !== String(c.name ?? '').trim().toLowerCase()), a, a + Math.max(15, c.dur ?? 0), c.was);
+  };
   return joined.map(c => {
     const nm = c.visits && c.visits > 1 ? `${c.name} (${c.visits === 2 ? 'both' : `all ${c.visits}`} visits)` : c.name;
     // T's own reason when it gives one (move_why on its plan, newer solver), unless it counts forecasts.
@@ -79,7 +103,10 @@ export function moveReasons(changes: DayChange[], planner: DayCore, date: string
     if (why) return `${c.name}: ${why}`;
     if (c.kind === 'moved') {
       const now = c.p_good != null ? (isLightOnly(run) ? countText({ p_good: c.p_good }, run) : `${chancePct(c.p_good)} chance`) : 'not scored';
-      return `${c.name} ${c.was ?? ''} → ${c.now ?? '?'}: ${now}${c.wasP != null ? `, vs ${short({ p_good: c.wasP }, run)} at your time` : ''}`.replace('  ', ' ');
+      // a move to a lower chance says so, then what T's plan does at your time (round 12)
+      const lower = !isLightOnly(run) && c.p_good != null && c.wasP != null && Math.round(100 * c.p_good) < Math.round(100 * c.wasP) - 2;
+      const at = lower ? yourTime(c) : null;
+      return `${c.name} ${c.was ?? ''} → ${c.now ?? '?'}: ${lower ? `lower, ` : ''}${now}${c.wasP != null ? `, vs ${short({ p_good: c.wasP }, run)} at your time` : ''}${at ? `; ${at}` : ''}`.replace('  ', ' ');
     }
     if (c.kind === 'added') {
       const fromDate = c.fromDay ? dateOfDay(c.fromDay) : null;
@@ -101,18 +128,19 @@ export function moveReasons(changes: DayChange[], planner: DayCore, date: string
       const at = clockOf(kept.start, run?.params?.tz);
       return `${c.name}${c.was ? ` ${c.was}` : ''}: T keeps the ${at ?? 'other'} visit instead (${short(kept, run)} there${here ? ` vs ${here} here` : ''})`;
     }
+    // Round 12 (R4-1, fourth review: "→ Thu instead: Long shot, 32% there vs 38% here" read as the reason, and "it frees
+    // this day for others" was said whether or not anything took the time): the two chances plainly, then what T's plan
+    // does at your time, or that your time is free on it. Nothing else: T publishes no reason for these moves.
+    const at = yourTime(c);
     const other = elsewhere(week, c.stop_id, date, today)[0];
     if (other) {
-      const there = short(other.visit, other.run);
-      if (isLightOnly(other.run)) return `${nm} → ${wd(other.date)} instead: no forecast there yet (typical light)${here ? `, ${here} here` : ''}`;
-      const same = here != null && Math.abs((other.visit.p_good ?? 0) - (c.wasP ?? 0)) < 0.05;
-      return same
-        ? (here === there
-          ? `${nm} → ${wd(other.date)} instead: same chance there (${there}), and it frees this day for others`
-          : `${nm} → ${wd(other.date)} instead: about the same chance (${there} there, ${here} here), and it frees this day for others`)
-        : `${nm} → ${wd(other.date)} instead: ${VERDICT_TEXT[verdictOf(other.visit.p_good)]}, ${there} there${here ? ` vs ${here} here` : ''}`;
+      const when = `${wd(other.date)}${other.visit.start ? ` ${clockOf(other.visit.start, other.run?.params?.tz ?? run?.params?.tz)}` : ''}`;
+      if (isLightOnly(other.run)) return `${nm} → ${when} instead: no forecast there yet (typical light)${here ? `, ${here} here` : ''}${at ? `; ${at}` : ''}`;
+      const cmp = isLightOnly(run) ? `${short(other.visit, other.run)} there${here ? `, ${here} here` : ''}` : chanceCmp(other.visit.p_good, c.wasP);
+      const lower = c.wasP != null && other.visit.p_good != null && Math.round(100 * other.visit.p_good) < Math.round(100 * c.wasP) - 2;
+      return `${nm} → ${when} instead: ${cmp}${at ? `; ${at}` : lower && c.was ? `; ${freeOnT(c.was)}` : ''}`;
     }
-    return `${nm}: left out${here ? `, ${here} here` : ''}; T has no better day left for it`;
+    return `${nm}: left out${here ? `, ${here} here` : ''}; no other day ahead has it${at ? `; ${at}` : ''}`;
   });
 }
 
@@ -135,7 +163,7 @@ export function lowerWhyLine(changes: DayChange[], planner: DayCore, date: strin
   if (best) return best.text;
   const worse = changes.filter(c => c.kind === 'moved' && c.p_good != null && c.wasP != null && c.p_good < c.wasP)
     .sort((a, b) => (b.wasP! - b.p_good!) - (a.wasP! - a.p_good!))[0];
-  if (worse) return `T moves ${shortStop(worse.name)} to ${worse.now ?? 'another time'} to fit its route: ${pct(worse.p_good)} vs ${pct(worse.wasP)} at your time`;
+  if (worse) return `T moves ${shortStop(worse.name)} to ${worse.now ?? 'another time'}, a lower chance: ${pct(worse.p_good)} vs ${pct(worse.wasP)} at your time`;
   return 'T saves big subjects for better days';
 }
 
@@ -163,7 +191,8 @@ export function dayScore(planner: DayCore | null, date: string, dayStops: any[],
   return {
     mine, best, others: expShots(planner.best, tierOf, false), bigOnDay, reason, changes,
     ten: dayTen(planner.best, tierOf), tenMine: reason ? null : dayTen(planner.mine, tierOf),
-    reasons: moveReasons(changes.filter(c => isBig(tierOf(c.stop_id)) || c.kind !== 'skipped'), planner, date),
+    // every change T makes on the day, once each (round 12, R4-1: Wed's Details left out North of Kelly and Oxbow Bend)
+    reasons: moveReasons(changes, planner, date),
     week, late: lateReplan(planner.run, [planner.best, planner.mine]), first, lowerWhy,
   };
 }

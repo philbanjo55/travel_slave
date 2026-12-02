@@ -91,11 +91,22 @@ export function tripGrid(tripId: string) {
 
 // Tiers change only when Phil edits them; one read per trip per 10 minutes,
 // dropped when he saves a setting (SettingsEditor calls forgetTiers).
-const tierCache = new Map<string, { at: number; rows: Promise<TripSetting[]> }>();
-function tripTiers(tripId: string) {
+// Round 12 (fourth review, R4-4: offline, after a Re-plan that could not reach T, Wed's card read "nothing to shoot on T's
+// plan this day"): a failed read gave an empty list, which was kept for 10 minutes and replaced the tiers on screen, so
+// every stop looked unrated. Now a read that fails is never kept: the tiers saved on the phone stand in (each good read
+// is saved), and with none saved the caller gets null and keeps what it shows.
+const tierCache = new Map<string, { at: number; rows: Promise<TripSetting[] | null> }>();
+const TIERS_KEY = (tripId: string) => `pf_trip_tiers_${tripId}`;
+function tripTiers(tripId: string): Promise<TripSetting[] | null> {
   const hit = tierCache.get(tripId);
   if (hit && Date.now() - hit.at < 10 * 60_000) return hit.rows;
-  const rows = fetchTripSettings(tripId).catch(() => [] as TripSetting[]);
+  const rows = fetchTripSettings(tripId).then(r => {
+    AsyncStorage.setItem(TIERS_KEY(tripId), JSON.stringify(r)).catch(() => {});
+    return r;
+  }).catch(async () => {
+    if (tierCache.get(tripId)?.rows === rows) tierCache.delete(tripId);
+    try { const v = await AsyncStorage.getItem(TIERS_KEY(tripId)); return v ? (JSON.parse(v) as TripSetting[]) : null; } catch { return null; }
+  });
   tierCache.set(tripId, { at: Date.now(), rows });
   return rows;
 }
@@ -114,7 +125,7 @@ export function useTierOf(tripId: string | null | undefined): (stopId: string) =
   useEffect(() => {
     if (!tripId) return;
     let alive = true;
-    tripTiers(tripId).then(rows => { if (alive) setM(new Map(rows.filter(r => r.tier).map(r => [r.stop_id, r.tier as string]))); });
+    tripTiers(tripId).then(rows => { if (alive && rows) setM(new Map(rows.filter(r => r.tier).map(r => [r.stop_id, r.tier as string]))); });
     return () => { alive = false; };
   }, [tripId, saves]);
   return (id: string) => m.get(id) ?? null;
@@ -186,7 +197,10 @@ export function useDayPlanner(tripId: string | null, date: string | null | undef
         freshWeek.current = false;
         const week = await withTimeout(tripWeek(tripId, daysRef.current, fresh)).catch(() => null);
         const betterDay = betterDays(week, byStop, date, run);
-        const ts = tierState(await tripTiers(tripId), run, daysRef.current);
+        // tiers not read (no signal): the plan is not complete either, so the saved one shows (catch below)
+        const rows = await tripTiers(tripId);
+        if (!rows) throw new Error('tiers not read');
+        const ts = tierState(rows, run, daysRef.current);
         const next: DayPlanner = { run, mine, best, byStop, betterDay, week, sky, ...ts };
         saveDayPlanner(tripId, date, next);
         if (alive) setState(next);
@@ -211,7 +225,7 @@ export function useDayPlanner(tripId: string | null, date: string | null | undef
   useEffect(() => {
     if (!tripId || !focused) return;
     let alive = true;
-    tripTiers(tripId).then(rows => { if (alive) setState(s => s && { ...s, ...tierState(rows, s.run, daysRef.current) }); });
+    tripTiers(tripId).then(rows => { if (alive && rows) setState(s => s && { ...s, ...tierState(rows, s.run, daysRef.current) }); });
     return () => { alive = false; };
   }, [tripId, focused, saves]);
   return state;

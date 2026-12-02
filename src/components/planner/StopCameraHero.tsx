@@ -6,7 +6,7 @@ import { cachedNear, cachedTrip, storeFrames } from '../../services/cameraCache'
 import { WeatherRow, conditionsText, tempText, windText, visibilityText, kmhToMph, forecastTag } from '../../services/weather';
 import { format } from 'date-fns';
 import { FrameModal, useLive, useNow, showFor } from './CameraView';
-import { minSince, oldText } from '../../services/cameraAge';
+import { minSince, nightAt, oldText } from '../../services/cameraAge';
 
 // The nearest cameras with a stored daylight frame: null while loading,
 // [] when none is within 50 km (or the stop has no location). The nearest
@@ -97,7 +97,8 @@ export default function StopCameraHero({ cams: camsIn, weather, timeLabel, onClo
   // Walk-through S11 (1 Dec 2026): "live" only for a picture whose own time is recent; a still with no time
   // says so, and at night there the last saved daylight picture shows with its own age.
   const fs = cur ? feed?.get(cur.camera.code) : undefined;
-  const show = cur ? showFor(cur, live, now, { sourceIso: fs?.sourceIso ?? null, stuck: fs?.status === 'frozen' }) : null;
+  // one status per camera with Feeds (round 12, R3-6): its night and stuck come from the same feeds answer
+  const show = cur ? showFor(cur, live, now, { sourceIso: fs?.sourceIso ?? null, stuck: fs?.status === 'frozen', night: nightAt(cur.camera.lat, cur.camera.lng, now) ?? (fs ? fs.status === 'night' : null) }) : null;
   const savedChip = (c: CameraFrame) => { const m = minSince(c.frame!.taken_at ?? c.frame!.captured_at, now); return `saved · ${m != null ? oldText(m) : 'time unknown'}`; };
   if (cams == null) {
     return <View style={[styles.box, styles.loading]}><ActivityIndicator color={colors.textTertiary} /></View>;

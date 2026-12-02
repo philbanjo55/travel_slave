@@ -41,13 +41,14 @@ const r = moveReasons([
   { kind: 'skipped', stop_id: 'cun', name: 'Cunningham Cabin', was: '7:15 AM', now: null, wasP: 0.27 },
   { kind: 'moved', stop_id: 'barn', name: 'Moulton barns', was: '8:00 AM', now: '7:00 AM', p_good: 0.3 },
 ] as any, planner, D1);
-eq('about the same', r[0], 'Snake River Overlook → Wed instead: about the same chance (47% there, 48% here), and it frees this day for others');
-eq('same', r[1], 'Shane Cabins → Wed instead: same chance there (40%), and it frees this day for others');
+// round 12: the chances plainly, never "it frees this day for others" (nothing on T's plan here holds the time)
+eq('about the same', r[0], 'Snake River Overlook → Wed 9:30 AM instead: about the same (47% there, 48% here)');
+eq('same', r[1], 'Shane Cabins → Wed 9:30 AM instead: same chance (40%)');
 eq('moved: T counts dropped', r[2], 'Teton Point Turnout 8:55 AM → 12:00 PM: 41% chance, vs 38% at your time');
 eq('added from a day that is over: not named', r[3], 'Elk Ranch Flats added at 9:30 AM: 33% chance');
 eq('added from a day ahead', r[4], 'Teton Point Turnout from Wed at 8:45 AM: 41% here, vs 38% on Wed');
-eq('other day typical light', r[5], 'Jenny Lake → Thu instead: no forecast there yet (typical light), 38% here');
-eq('left out', r[6], 'Cunningham Cabin: left out, 27% here; T has no better day left for it');
+eq('other day typical light', r[5], 'Jenny Lake → Thu 9:30 AM instead: no forecast there yet (typical light), 38% here');
+eq('left out', r[6], 'Cunningham Cabin: left out, 27% here; no other day ahead has it');
 eq("T's own words without counts kept", r[7], 'Moulton barns: kept with its pair');
 const all = r.join(' | ');
 eq('no member counts anywhere', /\d+ of \d+ forecasts|in 10 forecasts/.test(all), false);
@@ -62,7 +63,7 @@ eq('a stop taken to a better day', lowerWhyLine([big], { ...planner, week: week2
 eq('a stop moved to a worse time of the day (run 5, Thu)', lowerWhyLine([
   { kind: 'skipped', stop_id: 'snake', name: 'Snake River Overlook', was: '9:30 AM', now: null, wasP: 0.49 },
   { kind: 'moved', stop_id: 'tp', name: 'Teton Point Turnout', was: '8:55 AM', now: '12:00 PM', p_good: 0.40, wasP: 0.49 },
-] as any, planner, D1), 'T moves Teton Point Turnout to 12:00 PM to fit its route: 40% vs 49% at your time');
+] as any, planner, D1), 'T moves Teton Point Turnout to 12:00 PM, a lower chance: 40% vs 49% at your time');
 eq('else the general reason', lowerWhyLine([], planner, D1), 'T saves big subjects for better days');
 console.log(fail ? `${fail} FAILED` : 'ALL PASS');
 process.exit(fail ? 1 : 0);

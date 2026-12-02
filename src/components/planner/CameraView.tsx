@@ -5,7 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { format } from 'date-fns';
 import { CameraFrame, PhilLabel, labelFrame, frameSummary, ago, clockAt, solverAction } from '../../services/planner';
 import { colors, spacing, radius, typography } from '../../theme';
-import { camShow, minSince, nightAt, oldText } from '../../services/cameraAge';
+import { camShow, minSince, minSinceSunDown, nightAt, oldText } from '../../services/cameraAge';
 
 const LABELS: { key: PhilLabel; text: string }[] = [
   { key: 'clear', text: 'Hills clear' },
@@ -95,9 +95,14 @@ export function liveMin(live: { picture: string | null }, tz: string | null | un
 export function showFor(c: CameraFrame, live: { picture: string | null; failed: boolean } | null, now: number, opts?: { sourceIso?: string | null; stuck?: boolean; night?: boolean | null; printsClock?: boolean }) {
   const savedAt = c.frame ? c.frame.taken_at ?? c.frame.captured_at : null;
   const night = opts?.night ?? nightAt(c.camera.lat, c.camera.lng, now) ?? false;
+  // (round 12, R4-6) how long it has been dark at the camera, and the saved picture's time there: a camera that stopped in
+  // daylight says "stopped at 12:05 PM", not "night there"
+  const hasPos = !!c.camera.lat || !!c.camera.lng;
+  const sunDownMin = hasPos ? minSinceSunDown(c.camera.lat, c.camera.lng, now) : null;
+  const savedClock = savedAt && Number.isFinite(Date.parse(savedAt)) ? clockAt(new Date(savedAt), c.camera.tz) : null;
   return camShow({
     loaded: !!live, failed: !!live?.failed, liveMin: live && !live.failed ? liveMin(live, c.camera.tz, now, opts?.sourceIso) : null,
-    night, stuck: !!opts?.stuck, savedMin: c.frame?.url ? minSince(savedAt, now) : null,
+    night, stuck: !!opts?.stuck, savedMin: c.frame?.url ? minSince(savedAt, now) : null, sunDownMin, savedClock,
     // the camera prints its own clock (solver-actions has_clock, from the labeller's camera_time_text)
     printsClock: opts?.printsClock ?? !!(c.frame as any)?.has_clock,
   });

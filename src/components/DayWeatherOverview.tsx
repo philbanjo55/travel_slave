@@ -8,6 +8,7 @@ import {
 } from '../services/weather';
 import { daylit } from '../services/stopPagePure';
 import { SkyCard, skyParts } from '../services/daySky';
+import { UNSURE_MEANS, UNSURE_WORDS } from '../services/plannerWords';
 export type { SkyCard } from '../services/daySky';
 export { skyParts } from '../services/daySky';
 
@@ -178,13 +179,16 @@ export function TDayWeather({ stops, weather, sky, tz, cards, camLine }: {
   // "6 of 7" where Tue / Wed said "of 6"): T plans each day on the forecasts that reach it.
   const of = sky?.slots?.length ? Math.max(...sky.slots.map(x => x.of ?? 0)) : 0;
   const srcLine = of > 0 ? `${of} weather sources for this day (not every forecast reaches every day).` : null;
+  // what "sources unsure" means, once, where the day's words use it (round 12, T16)
+  const means = parts.some(x => x.includes(UNSURE_WORDS)) ? UNSURE_MEANS : null;
   return (
-    <View style={styles.tCard} accessibilityLabel={`Day weather. ${line}. ${parts.join('. ')}${camLine ? `. ${camLine}` : ''}${srcLine ? `. ${srcLine}` : ''}`}>
+    <View style={styles.tCard} accessibilityLabel={`Day weather. ${line}. ${parts.join('. ')}${camLine ? `. ${camLine}` : ''}${srcLine ? `. ${srcLine}` : ''}${means ? ` ${means}` : ''}`}>
       <Text style={styles.label}>DAY WEATHER</Text>
       {line ? <Text style={styles.tLine}>{line}</Text> : null}
       {parts.length ? <Text style={styles.tSky}>{parts.join(' · ')}</Text> : null}
       {camLine ? <Text style={[styles.tSky, styles.tCam]}>{camLine}</Text> : null}
       {srcLine ? <Text style={styles.tSky}>{srcLine}</Text> : null}
+      {means ? <Text style={styles.tSky}>{means}</Text> : null}
     </View>
   );
 }

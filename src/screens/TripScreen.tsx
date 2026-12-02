@@ -201,7 +201,9 @@ export default function TripScreen() {
     for (const c of changes.filter(x => x.kind === 'added')) {
       const src = tripDays.flatMap((d: any) => d.stops ?? []).find((x: any) => x.id === c.stop_id);
       const v = planner.best.visits.find(x => x.stop_id === c.stop_id);
-      rows.push({ item: { ...(src ?? { id: c.stop_id, name: c.name, shot_type: 'landscape' }), id: c.stop_id, time_label: c.now }, tag: { kind: 'added', change: c, say: say(c, src ?? c) },
+      // T's own stay length on its row (round 12, R3-4: the after-sunset test reads the row's end)
+      const tLen = v?.start && v?.end ? Math.round((Date.parse(v.end) - Date.parse(v.start)) / 60000) : null;
+      rows.push({ item: { ...(src ?? { id: c.stop_id, name: c.name, shot_type: 'landscape' }), id: c.stop_id, time_label: c.now, ...(tLen && tLen > 0 ? { duration_minutes: tLen } : {}) }, tag: { kind: 'added', change: c, say: say(c, src ?? c) },
                   k: labelMinutes(c.now) ?? (v ? 0 : 1e4) });
     }
     return rows.sort((a, b) => a.k - b.k);
@@ -321,10 +323,15 @@ export default function TripScreen() {
     return ahead.length > 0 && ahead.every(t => !t.changes && !t.moves);
   }, [tiles]);
   // The last trip day T planned on a real forecast (the rest are typical light): "forecast to Mon".
+  // Round 12 (T16: "forecast to Thu" was a guess for a reader): "forecast reaches Thu", or "forecast covers every day left"
+  // when it reaches the trip's last day.
   const forecastTo = useMemo(() => {
     const ds = (planner?.week?.days ?? []).filter(d => d.date >= todayDate && d.run && !isLightOnly(d.run)).map(d => d.date).sort();
-    return ds.length ? format(parseISO(ds[ds.length - 1]), 'EEE') : null;
-  }, [planner?.week, todayDate]);
+    if (!ds.length) return null;
+    const last = ds[ds.length - 1];
+    const lastTrip = tripDays.map((d: any) => d.date).filter(Boolean).sort().pop();
+    return lastTrip && last >= lastTrip ? 'covers every day left' : `reaches ${format(parseISO(last), 'EEE')}`;
+  }, [planner?.week, todayDate, tripDays]);
   const places3 = useMemo(() => {
     const names = new Set<string>();
     for (const d of tripDays) for (const st of d.stops ?? []) if (planner?.tiers.has(st.id) && !st.time_locked) names.add(st.name);

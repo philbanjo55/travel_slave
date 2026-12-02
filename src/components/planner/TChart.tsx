@@ -41,13 +41,18 @@ export function TDayChart({ slots, typical, tz, youMin, youLabel, tMin, goodAt =
   const [w, setW] = useState(0);
   const [touch, setTouch] = useState<number | null>(null);
   const onLayout = (e: LayoutChangeEvent) => setW(e.nativeEvent.layout.width);
-  const data: { t: string; pct: number; good?: number; of?: number }[] = slots ?? typical ?? [];
+  // Daylight only (round 12, R4-5: Wed's line climbed past the BEST band after the 4:47 PM sunset, which read as a
+  // contradiction): the chart runs from sunrise to sunset at the stop, the hours a shot can be had, so its line, its
+  // highest point and the BEST band all end at sunset.
+  const sl = slots && lit ? slots.filter(x => lit(x.t)) : slots;
+  const ty = typical && lit ? typical.filter(x => lit(x.t)) : typical;
+  const data: { t: string; pct: number; good?: number; of?: number }[] = sl ?? ty ?? [];
   const n = data.length;
-  const dim = !slots;
+  const dim = !sl;
   const x = (i: number) => L + (w - L - R) * (n > 1 ? i / (n - 1) : 0.5);
   const y = (v: number) => T + (H - T - B) * (1 - Math.max(0, Math.min(100, v)) / 100);
   const mins = data.map(s => tzMinutes(s.t, tz) ?? 0);
-  const best = slots ? bestWindow(slots, lit) : null;
+  const best = sl ? bestWindow(sl, lit) : null;
   let you: number | null = null;
   if (youMin != null && n) {
     let bi = 0;

@@ -233,7 +233,7 @@ function ShootCard3({ item, weather: own, planner, ghost, dayDate, overlap, past
   // The weather words come from the same sources as the number (Phil, 30 Nov 2026: "mainly clear", one source's word,
   // sat beside T's 38% from all of them): "26°F · 5 of 6 say peaks hidden". The old one-source word stays only where T
   // has no sky for the day (a trip T does not plan); a typical-light day shows the temperature alone.
-  const sk = typical ? null : skyAt(planner?.sky, item.time_label, item.duration_minutes, planner?.run?.params?.tz);
+  const sk = typical ? null : skyAt(planner?.sky, item.time_label, item.duration_minutes, planner?.run?.params?.tz, hint && !hint.dark ? Math.round(hint.p * 100) : null);
   const temp = w && w.temperature_c != null ? `${Math.round(cToF(w.temperature_c))}°F` : null;
   // the count's words read against the card's own number: "sources split on the peaks" when they point different ways
   const wx = sk ? [temp, skyWords(sk.start, hint && !hint.dark ? Math.round(hint.p * 100) : null)].filter(Boolean).join(' · ')
@@ -292,8 +292,9 @@ function ShootCard3({ item, weather: own, planner, ghost, dayDate, overlap, past
           {cloudOk && !gone ? <Text style={styles.badge3} accessibilityLabel="Fine in cloud">Fine in cloud</Text> : null}
           {typical && hint && !gone ? <Text style={styles.meta3} accessibilityLabel="No forecast yet">No forecast yet · typical light</Text> : null}
           {dark ? <Text style={styles.meta3} accessibilityLabel="After sunset">After sunset</Text> : null}
-          {hint?.dark && !typical && !gone ? <Text style={styles.meta3} accessibilityLabel={hint.dark === 'before sunrise' ? 'Before sunrise' : 'After sunset'}>{hint.dark === 'before sunrise' ? 'Before sunrise' : 'After sunset'}</Text> : null}
-          {lateEnd && !gone ? <Text style={[styles.meta3, { color: AMBER }]} accessibilityLabel="Ends after sunset">Ends after sunset</Text> : null}
+          {hint?.dark && !typical ? <Text style={styles.meta3} accessibilityLabel={hint.dark === 'before sunrise' ? 'Before sunrise' : 'After sunset'}>{hint.dark === 'before sunrise' ? 'Before sunrise' : 'After sunset'}</Text> : null}
+          {/* on both lists alike (round 12, T17: your faded Cunningham 4:30-5:10 PM said nothing while T's Snake River 4:30-5:15 PM said it) */}
+          {lateEnd ? <Text style={[styles.meta3, { color: AMBER }]} accessibilityLabel="Ends after sunset">Ends after sunset</Text> : null}
           {underWay && !gone ? <Text style={[styles.meta3, { color: colors.signalOk, fontWeight: '700' }]} accessibilityLabel="Under way">Under way</Text> : null}
         </View>
         {/* The cameras now read against this card's chance (R3-2): said, the chance stays T's. */}

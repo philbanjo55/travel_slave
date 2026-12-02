@@ -318,18 +318,26 @@ export async function fetchDaySky(tripId: string, date: string): Promise<DaySky 
   return (data as DaySky | null) ?? null;
 }
 // The sky over a stay: the slot at its start (for the words) and its best slot (for a fine-under-cloud stop's number).
-export function skyAt(sky: DaySky | null | undefined, timeLabel: string | null | undefined, minutes: number | null | undefined, tz?: string) {
+// pct (round 12, NEW-3): the CHANCE shown beside the words. The words are then read at the moment that number is for: the
+// slot of the stay whose chance is nearest it (ties: the earlier). Before, the count came from the stay's first slot and
+// the chance from T's best moment of the stay, so "5 of 7 say peaks hidden" could describe another quarter hour than the
+// 39% beside it.
+export function skyAt(sky: DaySky | null | undefined, timeLabel: string | null | undefined, minutes: number | null | undefined, tz?: string, pct?: number | null) {
   const at = labelMinutes(timeLabel);
   if (!sky?.slots?.length || at == null) return null;
   const end = at + Math.max(0, minutes ?? 0);
   let start: DaySky['slots'][number] | null = null, gap = 31, best: DaySky['slots'][number] | null = null;
+  let near: DaySky['slots'][number] | null = null, nd = Infinity;
   for (const sl of sky.slots) {
     const m = tzMinutes(sl.t, tz);
     if (m == null) continue;
     if (Math.abs(m - at) < gap) { gap = Math.abs(m - at); start = sl; }
-    if (m >= at - 8 && m <= end && (!best || sl.out > best.out)) best = sl;
+    if (m >= at - 8 && m <= Math.max(end, at + 7)) {
+      if (!best || sl.out > best.out) best = sl;
+      if (pct != null && Math.abs(Math.round(sl.out) - pct) < nd) { nd = Math.abs(Math.round(sl.out) - pct); near = sl; }
+    }
   }
-  return start ? { start, best: best ?? start } : null;
+  return start ? { start: near ?? start, best: best ?? start } : null;
 }
 // "5 of 6 say peaks hidden": the sources' own count, never one source's weather word. pct = the chance shown beside the
 // words (default: the slot's own); when the count points the other way it says "sources split on the peaks" (round 5).
@@ -527,6 +535,8 @@ export function tzMinutes(iso: string | null | undefined, tz?: string): number |
 export type DayChange = {
   kind: 'moved' | 'added' | 'skipped'; stop_id: string; name: string;
   was: string | null; now: string | null; fromDay?: number | null; p_good?: number | null; wasP?: number | null;
+  // how long your own row is (minutes): what T's plan does over it is said in the reasons (round 12)
+  dur?: number | null;
 };
 // nowMin (today only, minutes where the trip is): what is over can no longer change. Accept never moves a stop that has
 // begun, so a passed stop T's plan leaves out, or a visit T marks done, is not a change (29 Nov 2026: after "Use T's
@@ -565,7 +575,7 @@ export function dayChanges(dayStops: any[], allDays: any[], mine: Plan | undefin
       const was = labelMinutes(s.time_label);
       if (now != null && (was == null || Math.abs(was - now) >= 10)) {
         out.push({ kind: 'moved', stop_id: s.id, name: v.name, was: s.time_label ?? null, now: now != null ? minutesLabel(now) : null,
-                   p_good: v.p_good ?? null, wasP: mineP.get(v.stop_id) ?? null });
+                   p_good: v.p_good ?? null, wasP: mineP.get(v.stop_id) ?? null, dur: s.duration_minutes ?? null });
       }
     } else {
       const from = allDays.find((d: any) => (d.stops ?? []).some((x: any) => x.id === v.stop_id));
@@ -576,7 +586,7 @@ export function dayChanges(dayStops: any[], allDays: any[], mine: Plan | undefin
   for (const s of dayStops) {
     if (inBest.has(s.id) || s.time_locked || over(labelMinutes(s.time_label))) continue;
     if (!(TIER_W[tierOf(s.id) ?? ''] > 0)) continue;
-    out.push({ kind: 'skipped', stop_id: s.id, name: s.name, was: s.time_label ?? null, now: null, wasP: mineP.get(s.id) ?? null });
+    out.push({ kind: 'skipped', stop_id: s.id, name: s.name, was: s.time_label ?? null, now: null, wasP: mineP.get(s.id) ?? null, dur: s.duration_minutes ?? null });
   }
   return out;
 }

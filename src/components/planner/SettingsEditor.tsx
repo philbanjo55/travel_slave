@@ -7,6 +7,7 @@ import {
   fetchStopSettings, markShot, saveStopSettings,
 } from '../../services/planner';
 import { forgetTiers } from './DayPlannerHints';
+import { numberRepeats } from '../../services/stopPagePure';
 
 const STATES: { key: ShotStatus; text: string }[] = [
   // Phil's words (1 Nov 2026). Missed it = still a must-do, at full value; go back for better =
@@ -80,9 +81,11 @@ export default function SettingsEditor({ stopId, initial, onChange }: {
       </Field>
       {shots.length > 1 ? (
         <Field label="★ Shot">
-          {shots.map(s => {
+          {shots.map((s, i) => {
             const on = (setting?.star_vantage_id ?? shots[0].vantage_id) === s.vantage_id;
-            return <Chip key={s.vantage_id} text={`${on ? '★ ' : ''}${shotLabel(s.name)}`} on={on} disabled={saving}
+            // repeated names numbered (round 12, R4-3)
+            const nm = numberRepeats(shots.map(x => shotLabel(x.name)))[i];
+            return <Chip key={s.vantage_id} text={`${on ? '★ ' : ''}${nm}`} on={on} disabled={saving}
               onPress={() => save({ star_vantage_id: s.vantage_id })} />;
           })}
         </Field>

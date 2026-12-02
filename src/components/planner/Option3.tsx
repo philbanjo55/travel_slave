@@ -5,7 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { format, parseISO } from 'date-fns';
 import { colors, spacing, radius } from '../../theme';
 import { ClaudeSpend, DayChange, EarlierDiff, PlanRun, clock12, clockAt, dateAt, dayChanges, dayClockAt, earlierDiff, earlierDiffers, earlierWords, fetchClaudeSpend, labelMinutes, spendLine, tzMinutes } from '../../services/planner';
-import { VERDICT_COLOR, VERDICT_TEXT, dayTen, isLightOnly, planKindPlain, tenShown, tenText, tenVerdict, tileWords } from '../../services/plannerWords';
+import { VERDICT_COLOR, VERDICT_TEXT, dayTen, isLightOnly, planKindPlain, tenPct, tenShown, tenText, tenVerdict, tileWords } from '../../services/plannerWords';
 import { TWeek, movedTo, samePlace } from '../../services/plannerWeekPure';
 import { failReplanNow, useReplanNow } from '../../services/replanNowStore';
 import { usePlanningStatus, weatherOf } from '../../services/planningStatus';
@@ -17,7 +17,8 @@ import { ReplanProgress, DayPlanner } from './DayPlannerHints';
 import { MiniCurve } from './TChart';
 import { PlanCheckRow, headline, usePlanReview } from './PlanCheck';
 import { auditLines, busyToday, missingWords, tierWords, useWeekAudit } from '../../services/weekAudit';
-import { keptToday, lowerWhyLine, moveReasons } from '../../services/plannerDay';
+import { changeCount, keptToday, lowerWhyLine, moveReasons, placeChanges, weekdayOf } from '../../services/plannerDay';
+import { endsAfterDark } from '../../services/stopPagePure';
 import { TellTRow } from './TellT';
 import { shortStop } from './DayTimeline';
 import NightlyToggle from './NightlyToggle';
@@ -86,7 +87,7 @@ export function ReplanFromNowBar({ tripId, tripTitle, run, tz, forecastTo, nowLa
   const wx = weatherOf(tripId);
   const clockNow = useNow(30_000);
   const wxOld = oldWords(wx.at, clockNow);
-  const planned = run ? `T planned ${agoWords(run.created_at, clockNow)}${wxOld ? ` · weather ${wxOld}` : ''} · ${forecastTo ? `forecast to ${forecastTo}` : isLightOnly(run) ? 'typical weather' : 'forecast'}` : 'Not planned yet';
+  const planned = run ? `T planned ${agoWords(run.created_at, clockNow)}${wxOld ? ` · weather ${wxOld}` : ''} · ${forecastTo ? `forecast ${forecastTo}` : isLightOnly(run) ? 'typical weather' : 'forecast'}` : 'Not planned yet';
   return (
     <View style={styles.rpWrap}>
       <TouchableOpacity onPress={go} disabled={busy} style={[styles.rpCard, busy && { opacity: 0.75 }]} activeOpacity={0.8} accessibilityRole="button"
@@ -156,10 +157,12 @@ export function weekTiles(week: TWeek | null, days: any[], tierOf: (id: string) 
     // The tile's curve: T's chance at each of its visits, in time order (cheap: from the plan the page already has).
     const vs = td.best.visits.filter(v => v.p_good != null && v.start).sort((a, b) => a.start!.localeCompare(b.start!));
     const curve = vs.length >= 2 ? vs.map(v => Math.round((v.p_good ?? 0) * 100)) : vs.length === 1 ? [Math.round((vs[0].p_good ?? 0) * 100), Math.round((vs[0].p_good ?? 0) * 100)] : null;
-    // The count is stops in or out of the day; a stop only shifted in time is not a 'change' on the tile (Sat read "12 changes").
-    const inOut = ch.filter(c => c.kind !== 'moved').length;
+    // The count is places in or out of the day; a stop only shifted in time is not a 'change' on the tile (Sat read "12
+    // changes"). ONE count with the day card (round 12, R4-7: Wed "7 changes" over a card of 2 chips): plannerDay changeCount,
+    // a place once (two left-out visits of it are one change), and the card shows a chip for each.
+    const cc = changeCount(ch, week);
     const earlier = d.date === today && nowMin != null && earlierDiffers(earlierDiff(d.stops ?? [], td.best, td.run?.params?.tz ?? tz, tierOf, nowMin));
-    out.set(d.date, { t, changes: inOut, moves: ch.length - inOut, planned: true, past, curve, light: isLightOnly(td.run), earlier });
+    out.set(d.date, { t, changes: cc.total, moves: cc.moves, planned: true, past, curve, light: isLightOnly(td.run), earlier });
   }
   return out;
 }
@@ -301,6 +304,15 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
   const real = score.changes.filter(c => c.kind !== 'skipped');
   const moves = real.filter(c => c.kind === 'moved');
   const adds = real.filter(c => c.kind === 'added');
+  // the places T leaves out of the day, one chip each (round 12, R4-7: the tile counts them, so the card shows them)
+  const outs = placeChanges(score.changes, planner.week ?? null).filter(c => c.kind === 'skipped');
+  const cnt = changeCount(score.changes, planner.week ?? null);
+  const todayO = dateAt(tz);
+  // T's own plan for the day runs past sunset (round 12, R3-4): said on the bar, Use T's plan stays (T is not changed here)
+  const posOf = new Map<string, any>((days ?? []).flatMap((d: any) => d.stops ?? []).map((x: any) => [x.id, x]));
+  const tDark = endsAfterDark((planner.best?.visits ?? []).filter(v => !v.booked && !v.done && v.start && v.end && planner.tiers.get(v.stop_id))
+    .map(v => ({ name: v.name, start: Date.parse(v.start!), end: Date.parse(v.end!), lat: posOf.get(v.stop_id)?.lat, lng: posOf.get(v.stop_id)?.lng })));
+  const tDarkText = tDark.length ? `T's plan ends after dark: ${tDark.map(x => `${shortName(x.name)} to ${clockAt(new Date(x.end), tz)}`).join(', ')} (sunset ${clockAt(new Date(tDark[0].sunset), tz)})` : null;
   const reasonOf = (c: DayChange) => moveReasons([c], planner, date)[0] ?? null;
   const dayOf = (n: number | null | undefined) => (days ?? []).find((d: any) => d.day_number === n)?.date ?? null;
   // No forecast reaches this day yet: its numbers are typical light, not weather, so no score is shown as if it were one.
@@ -318,7 +330,7 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
   const onT = restSame && !rest;
   const same = restSame;   // nothing ahead to compare with your own list
   const dd = tD != null && yD != null ? Math.round(tD - yD) : null;
-  const selC = sel ? real.find(c => c.stop_id === sel) ?? null : null;
+  const selC = sel ? real.find(c => c.stop_id === sel) ?? outs.find(c => c.stop_id === sel) ?? null : null;
   // When the forecast will reach a day too far out for one (Phil, 29 Nov 2026).
   const reachDay = dayFc?.reach_from && dayFc.reach_from > format(new Date(clockNow), 'yyyy-MM-dd') ? format(parseISO(dayFc.reach_from), 'EEE d MMM') : null;
   return (
@@ -374,7 +386,12 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
       {!same ? <Text style={styles.yoursLine}>Below: your list, with T's changes in green and the stops T leaves out faded.</Text> : null}
       {rest && earlier ? <Text style={styles.yoursLine} accessibilityLabel={`Matches T from now on. ${earlierWords(earlier)}`}>Matches T from now on. {earlierWords(earlier)}</Text> : null}
       {score.late ? <Text style={styles.warnText}>Re-plan came at {clock12(planner.run.created_at, tz)}, after the first stop: go by your plan for it.</Text> : null}
-      {adds.length || moves.length ? (
+      {cnt.total ? (
+        <Text style={styles.cntLine} accessibilityLabel={`${cnt.total} change${cnt.total === 1 ? '' : 's'}: ${cnt.in} in, ${cnt.out} out`}>
+          {cnt.total} change{cnt.total === 1 ? '' : 's'}: {cnt.in} in, {cnt.out} out{moves.length ? ` · ${moves.length} new time${moves.length === 1 ? '' : 's'}` : ''}
+        </Text>
+      ) : null}
+      {adds.length || moves.length || outs.length ? (
         <View style={styles.chips}>
           {adds.map(c => {
             const fromD = c.fromDay ? dayOf(c.fromDay) : null;
@@ -387,6 +404,16 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
               <TouchableOpacity key={c.stop_id} onPress={() => setSel(x => (x === c.stop_id ? null : c.stop_id))} style={[styles.chip, isAdd && styles.chipAdd, sel === c.stop_id && styles.chipOn]}
                 accessibilityRole="button" accessibilityLabel={`${label}. Why`}>
                 <Text style={[styles.chipT, isAdd && { color: '#bfe3cc' }]} numberOfLines={1}>{label}</Text>
+              </TouchableOpacity>
+            );
+          })}
+          {outs.map(c => {
+            const to = movedTo(planner.week ?? null, c.stop_id, date, todayO);
+            const label = `− ${shortName(c.name)}${to ? ` → ${weekdayOf(to.date)}` : ''}`;
+            return (
+              <TouchableOpacity key={`out-${c.stop_id}`} onPress={() => setSel(x => (x === c.stop_id ? null : c.stop_id))} style={[styles.chip, styles.chipOut, sel === c.stop_id && styles.chipOn]}
+                accessibilityRole="button" accessibilityLabel={`${label}. Why`}>
+                <Text style={[styles.chipT, { color: '#9a9a9a' }]} numberOfLines={1}>{label}</Text>
               </TouchableOpacity>
             );
           })}
@@ -426,6 +453,11 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
           Not in T's week: {tierWords(aud.unknown)}
         </Text>
       ) : null}
+      {tDarkText ? (
+        <View style={styles.warnRow} accessibilityLabel={tDarkText}>
+          <Text style={styles.warnRowT} numberOfLines={3}>⚠ {tDarkText}</Text>
+        </View>
+      ) : null}
       {flagged && review ? (
         <TouchableOpacity onPress={() => setCheckOpen(o => !o)} style={styles.warnRow} accessibilityRole="button"
           accessibilityLabel={`Claude's plan check: ${headline(review)}. ${checkOpen ? 'Hide' : 'Show'} details`}>
@@ -452,6 +484,10 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
           {/* This day's own plan time, said as such (NEW-5, round 5): the Re-plan bar's "T planned 2 h ago" is T's newest
               plan of the week, which can be newer than this day's ("made Mon 9:24 PM" read as a contradiction). */}
           <Text style={styles.detailLine} accessibilityLabel={`This day's plan: made ${dayClockAt(planner.run.created_at, tz)}${keptBy ? `; T's ${clock12(newestAt!, tz)} plan changed only later days` : ''}`}>{(() => { const k = planKindPlain(planner.run).replace(/^T's /, ''); return `This day's plan: ${k === 'plan' ? '' : `${k}, `}made ${dayClockAt(planner.run.created_at, tz)}${keptBy ? `; T's ${clock12(newestAt!, tz)} plan changed only later days` : ''}`; })()}</Text>
+          {/* how the day number is made (round 12, T5 / R3-10): read like one stop at the average chance */}
+          {!typicalDay && score.ten != null && tV ? (
+            <Text style={styles.detailLine} accessibilityLabel={`Day number: ${tNum}/10, T's stops average ${tenPct(score.ten)}%, ${VERDICT_TEXT[tV]}`}>{`${tNum}/10: T's stops average ${tenPct(score.ten)}%, a ${VERDICT_TEXT[tV]}`}</Text>
+          ) : null}
           {details.map(d => <Text key={d} style={styles.detailLine}>· {d}</Text>)}
           {!flagged && review ? <PlanCheckRow tripId={tripId} date={date} tz={tz} onTellT={setTell} /> : null}
           {weather}
@@ -543,6 +579,8 @@ const styles = StyleSheet.create({
   chipAdd: { borderColor: '#2f5c43', backgroundColor: '#0f1913' },
   chipOn: { borderColor: colors.textPrimary },
   chipMore: { borderColor: 'transparent', paddingLeft: 2 },
+  chipOut: { borderStyle: 'dashed', borderColor: '#3a3a3a' },
+  cntLine: { fontSize: 11, color: '#8a8a8a', paddingHorizontal: 2 },
   chipT: { fontSize: 11, color: '#dddddd' },
   reason: { fontSize: 11.5, color: '#bbbbbb', lineHeight: 16 },
   warnRow: { backgroundColor: '#1a160b', borderWidth: 1, borderColor: '#3a2f12', borderRadius: 9, paddingHorizontal: 9, paddingVertical: 6 },
