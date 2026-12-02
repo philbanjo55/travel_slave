@@ -1064,8 +1064,14 @@ Deno.serve(async (req) => {
         : (zonedToUtc(day.date, hhmm(gTo.time), tz!) - dayStart) / 60000;
       // Done by dark: free stops end by civil dusk.
       // Pace test D (v80, run config end_at 'sunset'): free stops end by sunset instead.
+      // Lab (2 Dec 2026, Phil: "Yes test all three"): end_at 'glow' = free stops end by sunset, except a stop
+      // whose drive home is at most glow_home minutes (default 35: "on your way home") may run glow_min
+      // (default 25) past sunset for the glow on the peaks.
       const darkMin = placed.length && !cfg.no_dark
-        ? ((cfg.end_at === 'sunset' ? sunsetAfterNoon(day.date, mid.lat, mid.lng, tz!) : civilDusk(day.date, mid.lat, mid.lng, tz!)) - dayStart) / 60000 : Infinity;
+        ? (((cfg.end_at === 'sunset' || cfg.end_at === 'glow') ? sunsetAfterNoon(day.date, mid.lat, mid.lng, tz!) : civilDusk(day.date, mid.lat, mid.lng, tz!)) - dayStart) / 60000 : Infinity;
+      const glowOn = cfg.end_at === 'glow' && Number.isFinite(darkMin);
+      const glowHome = Number(cfg.glow_home ?? 35), glowMin = Number(cfg.glow_min ?? 25);
+      const darkFor = (home: number) => (glowOn && home <= glowHome ? darkMin + glowMin : darkMin);
 
       // V per node per slot, W = best V over the visit window starting there.
       const V: (Uint8Array | null)[][] = nodes.map(() => new Array(nSlots).fill(null));
@@ -1318,7 +1324,7 @@ Deno.serve(async (req) => {
             const nS = noteSlots(s, drive, home);
             if (noteFull(st, s)) continue;
             const i0 = Math.max(Math.ceil((st.t + drive) / SLOT), nodes[s].w >= 5 ? earlyLo : winLo, isGear ? gearLo : 0, nS[0]);
-            let iMax = Math.min(Math.min(Math.floor((winMin - home) / SLOT), Math.floor(darkMin / SLOT)) - len, nS[1]);
+            let iMax = Math.min(Math.min(Math.floor((winMin - home) / SLOT), Math.floor(darkFor(home) / SLOT)) - len, nS[1]);
             if (isGear) iMax = Math.min(iMax, Math.floor(gearHiMin / SLOT) - len);
             if (nextA) {
               const toA = D[s][nextA.n]; if (!Number.isFinite(toA)) continue;
@@ -1374,7 +1380,7 @@ Deno.serve(async (req) => {
             const nS = noteSlots(s, drive, home);
             if (noteFull(st, s)) continue;
             const i0 = Math.max(Math.ceil((st.t + drive) / SLOT), nodes[s].w >= 5 ? earlyLo : winLo, isGear ? gearLo : 0, nS[0]);
-            let iMax = Math.min(Math.min(Math.floor((winMin - home) / SLOT), Math.floor(darkMin / SLOT)) - len, nS[1]);
+            let iMax = Math.min(Math.min(Math.floor((winMin - home) / SLOT), Math.floor(darkFor(home) / SLOT)) - len, nS[1]);
             if (isGear) iMax = Math.min(iMax, Math.floor(gearHiMin / SLOT) - len);
             if (nextA) {
               const toA = D[s][nextA.n]; if (!Number.isFinite(toA)) continue;
