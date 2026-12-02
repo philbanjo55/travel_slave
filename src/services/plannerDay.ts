@@ -1,8 +1,8 @@
 // The trip page's day card, in words (no React, no network): the good shots T expects of the
 // big subjects on T's plan and on Phil's own day, the week from today, one line per change
 // saying where the stop went and why, and a flag when the morning re-plan came too late.
-import { DayChange, Plan, PlanRun, PlanVisit, labelMinutes, mineReason, tzMinutes } from './planner';
-import { LOWER_WORDS, RouteStop, chanceCmp, takenBy } from './stopPagePure';
+import { DayChange, Plan, PlanRun, PlanVisit, clockAt, labelMinutes, mineReason, tzMinutes } from './planner';
+import { LOWER_WORDS, RouteStop, chanceCmp, endsAfterDark, takenBy } from './stopPagePure';
 import { VERDICT_TEXT, chancePct, countText, dayTen, expShots, isBig, isLightOnly, lateReplan, verdictOf } from './plannerWords';
 import { TWeek, WeekTotals, mineVisit, movedTo, samePlace, weekTotals } from './plannerWeekPure';
 import { shortStop } from './dayOrder';
@@ -198,3 +198,38 @@ export function dayScore(planner: DayCore | null, date: string, dayStops: any[],
   };
 }
 
+
+// ---- The Accept bar says what Accept does (round 13, fifth review, 2 Dec 2026) --------------------------------------------
+// R3-4: T's own Wed plan runs Snake River Overlook to 5:15 PM (sunset 4:46 PM); the day bar said so, but the Accept bar
+// ("Accept T's plan from now on") offered the whole week with no word. weekDark: every T row Accept would apply (today's
+// still ahead, every later day's) that runs past sunset, in the day bar's own words, one line for the bar.
+export function weekDark(week: TWeek | null | undefined, today: string, nowMs: number, tiers: Map<string, string | null> | null | undefined,
+  posOf: (stopId: string) => { lat?: number | null; lng?: number | null } | null | undefined, tz?: string | null): string | null {
+  const parts: string[] = [];
+  let sunsetAt: number | null = null;
+  for (const d of week?.days ?? []) {
+    if (d.date < today || !d.best) continue;
+    const vs = (d.best.visits ?? []).filter(v => !v.booked && !(v as any).done && v.start && v.end && tiers?.get(v.stop_id)
+      && (d.date !== today || Date.parse(v.end) > nowMs));
+    const dk = endsAfterDark(vs.map(v => ({ name: v.name, start: Date.parse(v.start!), end: Date.parse(v.end!), lat: posOf(v.stop_id)?.lat, lng: posOf(v.stop_id)?.lng })));
+    for (const x of dk) {
+      parts.push(`${weekdayOf(d.date)} ${shortStop(x.name)} to ${clockAt(new Date(x.end), tz)} (sunset ${clockAt(new Date(x.sunset), tz)})`);
+      sunsetAt = sunsetAt ?? x.sunset;
+    }
+  }
+  return parts.length ? `T's plan ends after dark: ${parts.join('; ')}` : null;
+}
+// N5-3: the robot trip's preview read "4 moved or added · 4 new times" (8) and Accept then changed 14 stops: the line
+// counted only stops that change day or time, while Accept (solver_apply_plan's stops_changed) also counts stops whose
+// order or drive minutes change and the ones set aside. One line led by Accept's own total, then what it is made of.
+export function acceptLine(r: any): string {
+  const all = (r?.days ?? []).flatMap((d: any) => d.stops ?? []);
+  const moved = all.filter((x: any) => x.moved_from || x.kind === 'new').length;
+  const retimed = all.filter((x: any) => x.retimed && !x.moved_from && x.kind !== 'new').length;
+  const aside = (r?.set_aside ?? []).length;
+  const total = Number.isFinite(Number(r?.stops_changed)) && r?.stops_changed != null ? Number(r.stops_changed) : moved + retimed + aside;
+  const other = Math.max(0, total - moved - retimed - aside);
+  const bits = [`${moved} moved or added`, ...(retimed ? [`${retimed} new time${retimed === 1 ? '' : 's'}`] : []),
+    ...(aside ? [`${aside} set aside`] : []), ...(other ? [`${other} only reordered or new drive time`] : [])];
+  return `${total} stop${total === 1 ? '' : 's'} change: ${bits.join(' · ')}`;
+}
