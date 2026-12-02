@@ -34,10 +34,10 @@ eq('Teton Point 6 of 7 hidden / 35%', peaksWords(1, 7, 35), SPLIT_WORDS);
 eq('all 6 hidden / 5% stays', peaksWords(0, 6, 5), 'all 6 say peaks hidden');
 eq('all 6 hidden / 12%: 12 points off, more than half a source (round 12)', peaksWords(0, 6, 12), UNSURE_WORDS);
 eq('all 6 hidden / 8% stays', peaksWords(0, 6, 8), 'all 6 say peaks hidden');
-eq('5 of 6 hidden / 25% stays', peaksWords(1, 6, 25), '5 of 6 say peaks hidden');
+eq('5 of 6 hidden / 25%: 8 points off the 17% it reads as, unsure (round 13)', peaksWords(1, 6, 25), 'sources unsure about the peaks');
 eq('all 6 out / 77% stays (Good bet)', peaksWords(6, 6, 77), 'all 6 say peaks out');
 eq('all 6 out / 50% (Toss-up, count says sure)', peaksWords(6, 6, 50), UNSURE_WORDS);
-eq('4 of 6 out / 60% stays', peaksWords(4, 6, 60), '4 of 6 say peaks out');
+eq('4 of 6 out / 64% stays', peaksWords(4, 6, 64), '4 of 6 say peaks out');
 eq('round 5 direction: all 6 hidden / 40%', peaksWords(0, 6, 40), UNSURE_WORDS);
 eq('round 5 direction: 4 of 6 hidden / 47%', peaksWords(2, 6, 47), SPLIT_WORDS);
 eq('no chance given: the count as is', peaksWords(0, 6, null), 'all 6 say peaks hidden');
@@ -98,10 +98,10 @@ const wed = [{ name: 'Snake River Overlook', from: hm(14, 30), to: hm(16, 10) },
   { name: 'T.A. Moulton Barn', from: hm(8, 15), to: hm(12, 20) }];
 eq('Moulton: best 4:00-4:45 PM goes to Cunningham', tMoveWhy({ visits: wed, winFrom: hm(16), winTo: hm(16, 45), youFrom: hm(8), youTo: hm(12, 5), youLabel: '8:00 AM', tP: 0.34, youP: 0.34 }),
   'its best hour goes to Cunningham Cabin');
-eq('North of Kelly 44% at 2 PM -> 23% at 7:30 AM: lower, and 2 PM is free on T (round 12)', tMoveWhy({ visits: wed, winFrom: hm(16), winTo: hm(16, 45), youFrom: hm(14), youTo: hm(14, 30), youLabel: '2:00 PM', tP: 0.23, youP: 0.44 }),
-  "lower than at your 2:00 PM; your 2:00 PM is free on T's plan");
+eq('North of Kelly 44% at 2 PM -> 23% at 7:30 AM: lower, said plainly, no reason (round 13)', tMoveWhy({ visits: wed, winFrom: hm(16), winTo: hm(16, 45), youFrom: hm(14), youTo: hm(14, 30), youLabel: '2:00 PM', tP: 0.23, youP: 0.44 }),
+  'T moved it to a lower chance (44% at your 2:00 PM)');
 eq('lower chance, your time held by Snake River', tMoveWhy({ visits: wed, winFrom: hm(16), winTo: hm(16, 45), youFrom: hm(15), youTo: hm(15, 30), youLabel: '3:00 PM', tP: 0.23, youP: 0.44 }),
-  'lower than at your 3:00 PM; at your 3:00 PM T is at Snake River Overlook');
+  'T moved it to a lower chance (44% at your 3:00 PM); your 3:00 PM goes to Snake River Overlook');
 eq('window free: route', tMoveWhy({ visits: [], winFrom: hm(16), winTo: hm(16, 45), youFrom: hm(9), youTo: hm(9, 30), youLabel: '9:00 AM', tP: 0.5, youP: 0.48 }), "fits T's route that day");
 
 // R3-7: no "Moved here" for a place already on Phil's list that day

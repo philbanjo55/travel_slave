@@ -54,14 +54,29 @@ export const UNSURE_MEANS = "Unsure: T's weather sources disagree about the peak
 // off, inside the old 15-point slack). A count is a whole number of sources, so it can only be as close to the chance as
 // half of one source's share: the slack is that half share plus a point for rounding (6 sources 9.3 points, 7 sources
 // 8.1); a count further off reads "sources unsure about the peaks".
-export const COUNT_SLACK = 15;
-export const countSlack = (of: number) => (of > 0 ? Math.min(COUNT_SLACK, 100 / (2 * of) + 1) : COUNT_SLACK);
+// Round 13 (fifth review, NEW-3: Wed Moulton "5 of 7 say peaks hidden" beside 36%, Thu Shane "5 of 7" beside 34%): both
+// passed the half-a-source rule (2 of 7 = 29%, 7 and 5 points off, slack 8.1), and a reader still did the sum: "2 of 7 is
+// 29%, not 36%". The count is how many sources lean out (better than even odds), the chance their average, so the two only
+// agree when the count's share reads as the number beside it. A count is shown only when its share, in whole percents, is
+// within COUNT_READ points of the chance shown (2 of 7 = 29% beside 25-33%); else "sources unsure about the peaks". "All 6
+// say peaks hidden" reads as "no chance", so it stays beside a Skip (under 10%); "all 6 say peaks out" beside a Good bet.
+export const COUNT_READ = 4;
+export const COUNT_SLACK = COUNT_READ;
+export const countSlack = (_of: number) => COUNT_READ;
 export function countDisagrees(n: number, of: number, pct: number | null | undefined): boolean {
   if (pct == null || !Number.isFinite(pct) || !(of > 0)) return false;
-  const hid = of - n;
+  const hid = of - n, q = Math.round(pct);
   if ((hid > n && pct >= EVEN_AT * 100) || (n > hid && pct < EVEN_AT * 100)) return true;
-  return Math.round(pct) < Math.round(GOOD_AT * 100) && Math.abs((100 * n) / of - pct) > countSlack(of);
+  if (q >= Math.round(GOOD_AT * 100)) return false;
+  if (n === 0 && q < Math.round(LONG_AT * 100)) return false;
+  return Math.abs(Math.round((100 * n) / of) - q) > COUNT_READ;
 }
+// How many sources a day is read from, and why that number can differ from another day's (round 13, N5-7: finished visits
+// said "All 6 say ..." and the days ahead "5 of 7 say ...", and no screen said why). T's builds leave out a source that has
+// no forecast for the day, and one that only repeats another source's forecast that day (Teton Live, Mon / Tue: the US
+// short-range model repeated another and was counted once: 6 sources; Wed / Thu: 7).
+export const sourcesLine = (of: number) =>
+  `${of} weather sources for this day. The count can change from day to day: a source with no forecast for the day, or one that only repeats another's, is left out.`;
 // The words for a count that does not fit the chance beside it.
 export const notFitWords = (n: number, of: number) => (n === 0 || n === of ? UNSURE_WORDS : SPLIT_WORDS);
 // "5 of 6 say peaks hidden" / "all 6 say peaks out" / "sources split on the peaks" / "sources unsure about the peaks".

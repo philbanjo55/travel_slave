@@ -28,6 +28,7 @@ import {
 import { DayScoreCard, dayScore, moveReasons, useDayPlanner } from '../components/planner/DayPlannerHints';
 import { VERDICT_TEXT, isLightOnly, shotsText, verdictOf } from '../services/plannerWords';
 import { bestDayAhead } from '../services/bestDay';
+import { acceptLine, weekDark } from '../services/plannerDay';
 import { briefSeenAt } from '../services/plannerSeen';
 import { GhostTag, TimelineRow, shortStop } from '../components/planner/DayTimeline';
 import { MarkShotLayer, MarkTarget } from '../components/planner/MarkShot';
@@ -208,6 +209,12 @@ export default function TripScreen() {
     }
     return rows.sort((a, b) => a.k - b.k);
   }, [ghost, merged, changes, shownStops, planner, currentTripData, planTz, shownDay?.date]);
+  // T's plan past sunset on any day Accept would apply (the day bar's own test, every day from now on)
+  const acceptDark = useMemo(() => {
+    if (!ghost || !planner?.week) return null;
+    const pos = new Map<string, any>(tripDays.flatMap((d: any) => d.stops ?? []).map((x: any) => [x.id, x]));
+    return weekDark(planner.week, clock.date, Date.now(), planner.tiers, id => pos.get(id), planTz);
+  }, [ghost, planner, tripDays, clock.date, planTz]);
   const acceptAll = useCallback(async () => {
     setAccepting(true);
     const at = Date.now();
@@ -236,7 +243,7 @@ export default function TripScreen() {
       ]);
       setGhost(false);
       const n = j.result?.stops_changed ?? 0;
-      setAcceptStep({ step: 3, text: `Done · ${n} stop${n === 1 ? '' : 's'} moved`, at });
+      setAcceptStep({ step: 3, text: `Done · ${n} stop${n === 1 ? '' : 's'} changed`, at });
       Alert.alert('Plan accepted', acceptedText(j.result));
     } catch (e: any) {
       const words = String(e?.message ?? e);
@@ -896,22 +903,17 @@ export default function TripScreen() {
             {!ghostPreview && previewErr ? (
               <Text style={[styles.ghostNote, { color: '#e74c3c' }]} numberOfLines={2}>Could not load what changes: {previewErr}. Tap to try again</Text>
             ) : ghostPreview ? (
-              <Text style={styles.ghostNote} numberOfLines={1}>
-                {(() => {
-                  // Phil, 28 Nov 2026 ("27 stops change" after nailing two places was mostly new times): stops that move
-                  // to another day or are added, then those only getting a new time, then the ones set aside.
-                  const all = (ghostPreview.days ?? []).flatMap((d: any) => d.stops ?? []);
-                  const moved = all.filter((x: any) => x.moved_from || x.kind === 'new').length;
-                  const retimed = all.filter((x: any) => x.retimed && !x.moved_from && x.kind !== 'new').length;
-                  const parts = [`${moved} moved or added`, ...(retimed ? [`${retimed} new time${retimed === 1 ? '' : 's'}`] : [])];
-                  return parts.join(' · ');
-                })()}
-                {ghostPreview.set_aside?.length ? ` · ${ghostPreview.set_aside.length} set aside` : ''}
+              <Text style={styles.ghostNote} numberOfLines={2}>
+                {/* Accept's own total first, then what it is made of (round 13, N5-3: "4 moved or added · 4 new times" before
+                    an Accept that changed 14 stops; Phil, 28 Nov 2026: moves, then new times, then set asides) */}
+                {acceptLine(ghostPreview)}
                 {ghostPreview.clashes?.length ? ` · ${ghostPreview.clashes.length} tight` : ''}
               </Text>
             ) : <ActivityIndicator size="small" color={colors.textTertiary} />}
             {!ghostPreview && previewErr ? null : <Text style={styles.ghostDetailsLink}>{ghostDetails ? 'Hide' : 'Details'} {ghostDetails ? '▾' : '▸'}</Text>}
           </TouchableOpacity>
+          {/* T's own plan runs past sunset on a day Accept would apply: said here too, as on the day bar (round 13, R3-4) */}
+          {acceptDark ? <Text style={[styles.ghostNote, { color: '#e0b34a' }]} numberOfLines={3} accessibilityLabel={acceptDark}>⚠ {acceptDark}</Text> : null}
           {ghostDetails ? (
             <View style={{ gap: 4 }}>
               {(score?.reasons.length ? score.reasons : [changesLine(changes)]).map(r => <Text key={r} style={styles.ghostNote}>· {r}</Text>)}

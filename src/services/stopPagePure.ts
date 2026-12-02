@@ -209,6 +209,28 @@ export function atYourTime(route: RouteStop[], youFrom: number | null | undefine
     : `at your ${youLabel} T is driving to ${best.name}`;
 }
 export const freeOnT = (youLabel: string) => `your ${youLabel} is free on T's plan`;
+// ---- Round 13 (fifth review, S6 / R3-3 / R4-1 / N5-8, 2 Dec 2026) ------------------------------------------------------
+// Wed Details read "North of Kelly → Thu 8:15 AM instead: lower there (19% vs 51% here); at your 2:00 PM T waits at Teton
+// Point Turnout for 3:45 PM": true facts, but the second one argues AGAINST the move (T sits idle at your time), and
+// "lower there" reads as if it were a reason. T publishes no reason for these moves (its Wed plan for 2 Dec waits 110 min
+// at Teton Point while an S and an A stop that fit that gap go to Thu at lower chances: a planner question for Phil, not
+// something the app can explain). So the app gives a reason only when T's plan shows one: another stop T is AT during your
+// time (the time went to it: "your 2:00 PM goes to Teton Point Turnout"). A wait or a drive is no reason and is not said.
+// A move to a lower chance says just that, plainly: "T moved it to a lower chance (19% there vs 51% here)".
+export function takenBy(route: RouteStop[], youFrom: number | null | undefined, youTo: number | null | undefined, youLabel: string | null | undefined): string | null {
+  if (youFrom == null || !youLabel) return null;
+  const a = youFrom, b = Math.max(youTo ?? a + 15, a + 15);
+  const ov = (x: number | null | undefined, y: number | null | undefined) => (x == null || y == null ? 0 : Math.max(0, Math.min(y, b) - Math.max(x, a)));
+  let best: RouteStop | null = null, bo = 0;
+  for (const v of route) {
+    if (!v.name) continue;
+    const stay = ov(v.from, v.to), wait = ov(v.arrive ?? v.from, v.from);
+    // the time is T's visit there, not a wait for it
+    if (stay > 0 && stay >= wait && stay > bo) { bo = stay; best = v; }
+  }
+  return best ? `your ${youLabel} goes to ${best.name}` : null;
+}
+export const LOWER_WORDS = 'T moved it to a lower chance';
 // The two chances side by side, as the cards show them (whole percents). there = where T does it, here = your time.
 export function chanceCmp(there: number | null | undefined, here: number | null | undefined): string {
   const t = there == null ? null : Math.round(100 * there), h = here == null ? null : Math.round(100 * here);
@@ -216,7 +238,7 @@ export function chanceCmp(there: number | null | undefined, here: number | null 
   if (h == null) return `${t}%`;
   if (t === h) return `same chance (${t}%)`;
   if (Math.abs(t - h) <= 2) return `about the same (${t}% there, ${h}% here)`;
-  return t > h ? `better there (${t}% vs ${h}% here)` : `lower there (${t}% vs ${h}% here)`;
+  return t > h ? `better there (${t}% vs ${h}% here)` : `${LOWER_WORDS} (${t}% there vs ${h}% here)`;
 }
 
 // Why T goes at a time outside the day's best window (S6 / R3-3, round 10, 1 Dec 2026: North of Kelly "T goes 7:30 AM ·
@@ -242,8 +264,9 @@ export function tMoveWhy(o: {
   const lower = o.tP != null && o.youP != null && Math.round(100 * o.tP) < Math.round(100 * o.youP) - 2;
   if (lower) {
     if (o.youFrom == null || !o.youLabel) return null;
-    const at = atYourTime(o.visits, o.youFrom, o.youTo, o.youLabel);
-    return `lower than at your ${o.youLabel}; ${at ?? freeOnT(o.youLabel)}`;
+    // round 13: the lower chance plainly, and a reason only when T's plan is at another stop during your time
+    const by = takenBy(o.visits, o.youFrom, o.youTo, o.youLabel);
+    return `${LOWER_WORDS} (${Math.round(100 * o.youP!)}% at your ${o.youLabel})${by ? `; ${by}` : ''}`;
   }
   if (o.winFrom == null || o.winTo == null) return null;
   const taken = most(o.winFrom, o.winTo);
@@ -288,4 +311,22 @@ export function numberRepeats(names: string[]): string[] {
     const k = (seen.get(n) ?? 0) + 1; seen.set(n, k);
     return k === 1 ? n : `${n} (${k})`;
   });
+}
+
+// ---- Which plan a plan check covers (round 13, fifth review N5-1, 2 Dec 2026) ----------------------------------------------
+// Wed's Details read "This day's plan: week plan · forecast, made Tue 9:24 PM" and below it "Plan check · Tue 9:13 PM:
+// Nothing found to change": Claude checked T's 8:45 PM evening plan (t_reviews.run_id), and the 9:24 PM week plan came
+// after. The row now says which plan it checked: the plan on screen ('this'); an earlier plan with the very same stops and
+// times ('same': the check covers it); or an older, different plan ('older': said, and not shown as covering this one).
+export type CheckedPlan = { id: string | null; made: string | null; visits: { stop_id?: string | null; start?: string | null }[] | null };
+export type CheckScope = 'this' | 'same' | 'older';
+export function checkScope(checkRunId: string | null | undefined, checkDone: string | null | undefined, checked: CheckedPlan | null | undefined,
+  shown: CheckedPlan | null | undefined): CheckScope {
+  if (!shown?.id) return 'this';
+  if (checkRunId && checkRunId === shown.id) return 'this';
+  const key = (p: CheckedPlan | null | undefined) => (p?.visits ?? []).filter(v => v.start).map(v => `${v.stop_id}@${Date.parse(v.start!)}`).join('|');
+  if (checked?.visits && shown.visits && key(checked) === key(shown)) return 'same';
+  // no record of what was checked: a check done before the plan was made cannot cover it
+  if (!checkRunId) return checkDone && shown.made && Date.parse(checkDone) < Date.parse(shown.made) ? 'older' : 'this';
+  return 'older';
 }

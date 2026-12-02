@@ -15,7 +15,7 @@ import { errText } from '../../utils/errText';
 import ProgressBar from '../ProgressBar';
 import { ReplanProgress, DayPlanner } from './DayPlannerHints';
 import { MiniCurve } from './TChart';
-import { PlanCheckRow, headline, usePlanReview } from './PlanCheck';
+import { PlanCheckRow, headline, scopeWords, usePlanReview } from './PlanCheck';
 import { auditLines, busyToday, missingWords, tierWords, useWeekAudit } from '../../services/weekAudit';
 import { changeCount, keptToday, lowerWhyLine, moveReasons, placeChanges, weekdayOf } from '../../services/plannerDay';
 import { endsAfterDark } from '../../services/stopPagePure';
@@ -314,6 +314,9 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
     .map(v => ({ name: v.name, start: Date.parse(v.start!), end: Date.parse(v.end!), lat: posOf.get(v.stop_id)?.lat, lng: posOf.get(v.stop_id)?.lng })));
   const tDarkText = tDark.length ? `T's plan ends after dark: ${tDark.map(x => `${shortName(x.name)} to ${clockAt(new Date(x.end), tz)}`).join(', ')} (sunset ${clockAt(new Date(tDark[0].sunset), tz)})` : null;
   const reasonOf = (c: DayChange) => moveReasons([c], planner, date)[0] ?? null;
+  // the plan on screen, for the plan check to say whether it checked this one (round 13, N5-1)
+  const shownPlan = { id: planner.run.id ?? null, made: planner.run.created_at ?? null, visits: (planner.best?.visits ?? []) as any[] };
+  const checkOf = review ? scopeWords(review, shownPlan, tz) : { scope: 'this' as const, words: '' };
   const dayOf = (n: number | null | undefined) => (days ?? []).find((d: any) => d.day_number === n)?.date ?? null;
   // No forecast reaches this day yet: its numbers are typical light, not weather, so no score is shown as if it were one.
   const typicalDay = isLightOnly(planner.run);
@@ -460,11 +463,11 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
       ) : null}
       {flagged && review ? (
         <TouchableOpacity onPress={() => setCheckOpen(o => !o)} style={styles.warnRow} accessibilityRole="button"
-          accessibilityLabel={`Claude's plan check: ${headline(review)}. ${checkOpen ? 'Hide' : 'Show'} details`}>
-          <Text style={styles.warnRowT} numberOfLines={2}>⚠ {headline(review)} {checkOpen ? '⌃' : '›'}</Text>
+          accessibilityLabel={`Claude's plan check${checkOf.words}: ${headline(review)}. ${checkOpen ? 'Hide' : 'Show'} details`}>
+          <Text style={styles.warnRowT} numberOfLines={3}>⚠ {checkOf.scope === 'older' ? `Older plan's check: ` : ''}{headline(review)} {checkOpen ? '⌃' : '›'}</Text>
         </TouchableOpacity>
       ) : null}
-      {flagged && checkOpen ? <PlanCheckRow tripId={tripId} date={date} tz={tz} onTellT={setTell} startOpen /> : null}
+      {flagged && checkOpen ? <PlanCheckRow tripId={tripId} date={date} tz={tz} onTellT={setTell} startOpen plan={shownPlan} /> : null}
       {past ? <Text style={styles.barSub}>This day is over: nothing to change.</Text> : (
         <TellTRow tripId={tripId} date={date} dayLabel={dayWords} places={places} open={tell} onOpened={() => setTell(null)} dayStops={dayStops}
           when={date === todayB ? 'today' : format(parseISO(date), 'EEE')}
@@ -489,7 +492,7 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
             <Text style={styles.detailLine} accessibilityLabel={`Day number: ${tNum}/10, T's stops average ${tenPct(score.ten)}%, ${VERDICT_TEXT[tV]}`}>{`${tNum}/10: T's stops average ${tenPct(score.ten)}%, a ${VERDICT_TEXT[tV]}`}</Text>
           ) : null}
           {details.map(d => <Text key={d} style={styles.detailLine}>· {d}</Text>)}
-          {!flagged && review ? <PlanCheckRow tripId={tripId} date={date} tz={tz} onTellT={setTell} /> : null}
+          {!flagged && review ? <PlanCheckRow tripId={tripId} date={date} tz={tz} onTellT={setTell} plan={shownPlan} /> : null}
           {weather}
         </View>
       ) : null}
