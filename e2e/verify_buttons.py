@@ -4437,8 +4437,13 @@ def pf_dark_min():
     """Minutes since sunset in Jackson now (0 by day), for the camera words (round 12, R4-6)."""
     try:
         now = datetime.datetime.now(ZoneInfo('America/Denver'))
-        ss = pf_sunset_min(43.48, -110.76, now.strftime('%Y-%m-%d'))
         m = now.hour * 60 + now.minute
+        ss = pf_sunset_min(43.48, -110.76, now.strftime('%Y-%m-%d'))
+        if ss is not None and m < ss:
+            # after midnight: the dark began at yesterday's sunset (run 16 ran at 1 AM and read 0 min of dark)
+            yss = pf_sunset_min(43.48, -110.76, (now - datetime.timedelta(days=1)).strftime('%Y-%m-%d'))
+            sunrise_guess = 7 * 60 + 40
+            return None if yss is None else (0 if m >= sunrise_guess else m + 1440 - yss)
         return None if ss is None else max(0, m - ss)
     except Exception:
         return None
@@ -5351,6 +5356,9 @@ def pf_round10_days(srv, days, last):
         newer = (datetime.datetime.fromisoformat(stamp.replace('Z', '+00:00')) - datetime.datetime.fromisoformat(tp['run']['created_at'].replace('Z', '+00:00'))).total_seconds() > 300
         ok = ('changed only later days' in line) == newer
         pf_check('NEW5b', ok, f"{line!r}; T's newest plan {stamp} vs today's {tp['run']['created_at']} (newer: {newer})", r['caps'][0])
+
+
+def pf_t_plan(srv, date):
     """The server's newest T plan for a trip date (what every screen reads): its rank-1 visits, or None."""
     try:
         runs = R.rest(f'solver_runs?trip_id=eq.{TETON_LIVE}&select=id,created_at,stats&order=created_at.desc&limit=80') or []

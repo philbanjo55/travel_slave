@@ -972,8 +972,9 @@ def walk_this_day():
         return
     avg = sum(vals) / len(vals) / 10
     band = 'Good bet' if num >= 7 else 'Toss-up' if num >= 4 else 'Long shot' if num >= 1 else 'Skip'
-    # round 10 (T5 / R3-10): the average rounded to the nearest whole (half up), never cut down
-    want = int(avg + 0.5 + 1e-9)
+    # round 12 (T5 / R3-10): the tens of the cards' average percent, rounded to a whole percent (47% -> 4), so the number
+    # and its word sit in the same band (the round-10 rule rounded 4.7 up to 5 = a Toss-up number over Long shot cards)
+    want = int(sum(vals) / len(vals) + 0.5 + 1e-9) // 10
     V.check('proof-T5-robot', num == want and word == band,
             f'cards {cards} average {avg:.2f}, day number {num} (rounded: {want}), word {word!r} (band of {num}: {band})')
 
