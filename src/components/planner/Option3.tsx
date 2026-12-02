@@ -153,7 +153,7 @@ export function weekTiles(week: TWeek | null, days: any[], tierOf: (id: string) 
     if (past) { out.set(d.date, { t: null, changes: 0, moves: 0, planned: !!td?.best, past, curve: null, light: false }); continue; }
     if (!td?.best) { out.set(d.date, { t: null, changes: 0, moves: 0, planned: false, past, curve: null, light: true, unknown: !week }); continue; }
     const t = dayTen(td.best, tierOf);
-    const ch: DayChange[] = past ? [] : dayChanges(d.stops ?? [], days, td.mine, td.best, td.run?.params?.tz ?? tz, tierOf, d.date === today ? nowMin : null);
+    const ch: DayChange[] = past ? [] : dayChanges(d.stops ?? [], days, td.mine, td.best, td.run?.params?.tz ?? tz, tierOf, d.date === today ? nowMin : null, today);
     // The tile's curve: T's chance at each of its visits, in time order (cheap: from the plan the page already has).
     const vs = td.best.visits.filter(v => v.p_good != null && v.start).sort((a, b) => a.start!.localeCompare(b.start!));
     const curve = vs.length >= 2 ? vs.map(v => Math.round((v.p_good ?? 0) * 100)) : vs.length === 1 ? [Math.round((vs[0].p_good ?? 0) * 100), Math.round((vs[0].p_good ?? 0) * 100)] : null;

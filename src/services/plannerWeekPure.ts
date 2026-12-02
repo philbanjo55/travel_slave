@@ -49,6 +49,15 @@ export function movedTo(week: TWeek | null, stopId: string, date: string, today:
 export function mineVisit(week: TWeek | null, stopId: string, date: string): PlanVisit | null {
   return week?.byDate.get(date)?.mine?.visits.find(v => v.p_good != null && samePlace(week, v.stop_id, stopId)) ?? null;
 }
+// Your best visit of a place on a day and how many visits of it your list has that day (round 14, N6-1: Cunningham on Wed
+// at 8:40 AM 20% and 4:30 PM 56%; Wed Details compared T's Thu move with 56%, Thu Details and the 8:40 stop page with 20%).
+// One rule: a move of the place is compared with your BEST visit that day, and the time is named when there are two or more.
+export function mineBest(week: TWeek | null, stopId: string, date: string): { visit: PlanVisit; count: number } | null {
+  const vs = week?.byDate.get(date)?.mine?.visits.filter(v => v.p_good != null && samePlace(week, v.stop_id, stopId)) ?? [];
+  if (!vs.length) return null;
+  const visit = vs.reduce((a, b) => ((b.p_good ?? 0) > (a.p_good ?? 0) ? b : a));
+  return { visit, count: vs.length };
+}
 
 // The week in good shots of the big subjects, from today on: T's plans vs Phil's own days,
 // and how many big subjects T gives at least one good shot (chances combined per subject).

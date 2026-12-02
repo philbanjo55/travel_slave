@@ -9,7 +9,7 @@ import {
 } from '../../services/planner';
 import { useTripClock } from '../../services/tripClock';
 import { VERDICT_TEXT, Verdict, isLightOnly, peaksOutIn, verdictOf } from '../../services/plannerWords';
-import { mineVisit, movedTo, samePlace } from '../../services/plannerWeek';
+import { mineBest, mineVisit, movedTo, samePlace } from '../../services/plannerWeek';
 import { bestDayAhead, placeOnDay } from '../../services/bestDay';
 import { TCurve, bestWindow, daylit, useSkyCurves } from '../../services/tCurve';
 import { chanceCmp, judgeStay, numberRepeats, tMoveWhy, takenBy } from '../../services/stopPagePure';
@@ -131,8 +131,11 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
     return tMoveWhy({ visits: route.filter(v => v.to != null), winFrom, winTo, youFrom: youMin, youTo: endMin, youLabel: timeLabel, tP, youP: p });
   })();
   // T does the stop on another day: the two chances plainly and what T's plan does at your time (the same words as Details)
+  const mb = other && tripDate ? mineBest(week, stopId, tripDate) : null;
   const otherWhy = other && !over ? [
-    !isLightOnly(other.run) && other.visit.p_good != null && p != null ? chanceCmp(other.visit.p_good, p) : null,
+    // one rule with Details (round 14, N6-1): two visits of the place on your day = compared with the better one, by its time
+    !isLightOnly(other.run) && other.visit.p_good != null && p != null
+      ? (mb && mb.count > 1 ? chanceCmp(other.visit.p_good, mb.visit.p_good, mb.visit.start ? clock12(mb.visit.start, tz) : null) : chanceCmp(other.visit.p_good, p)) : null,
     // a reason only when T's plan is at another stop during your time (round 13: a wait or a free slot is no reason)
     timeLabel ? takenBy(route, youMin, endMin, timeLabel) : null,
   ].filter(Boolean).join(' · ') : '';
