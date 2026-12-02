@@ -65,7 +65,7 @@ const rT = moveReasons([
   { kind: 'skipped', stop_id: 's1', name: 'Snake River Overlook', was: '8:00 AM', now: null, wasP: 0.35 },
   { kind: 'skipped', stop_id: 's2', name: 'Snake River Overlook', was: '4:00 PM', now: null, wasP: 0.40 },
 ], thu, D3);
-eq('Thu: one line for both visits', rT, ['Snake River Overlook (both visits) → Wed 9:30 AM instead: better there (50% vs 40% here)']);
+eq('Thu: one line for both visits', rT, ['Snake River Overlook (both visits) → Wed 9:30 AM instead: better there (50% vs 40% at your 4:00 PM)']);
 
 // NEWER-4: places under way or still ahead today are never "left out" of T's week, on any day's bar.
 const days = [{ date: '2026-12-01', stops: tue }, { date: '2026-12-02', stops: [

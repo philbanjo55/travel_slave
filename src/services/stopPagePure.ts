@@ -232,13 +232,16 @@ export function takenBy(route: RouteStop[], youFrom: number | null | undefined, 
 }
 export const LOWER_WORDS = 'T moved it to a lower chance';
 // The two chances side by side, as the cards show them (whole percents). there = where T does it, here = your time.
-export function chanceCmp(there: number | null | undefined, here: number | null | undefined): string {
+// hereAt (round 14, N6-1): your visit's time, named when the place has two or more visits on your list that day
+// ("26% there vs 56% at your 4:30 PM"), so every screen says which visit the move is compared with.
+export function chanceCmp(there: number | null | undefined, here: number | null | undefined, hereAt?: string | null): string {
   const t = there == null ? null : Math.round(100 * there), h = here == null ? null : Math.round(100 * here);
-  if (t == null) return h == null ? '' : `${h}% here`;
+  const hw = hereAt ? `at your ${hereAt}` : 'here';
+  if (t == null) return h == null ? '' : `${h}% ${hw}`;
   if (h == null) return `${t}%`;
   if (t === h) return `same chance (${t}%)`;
-  if (Math.abs(t - h) <= 2) return `about the same (${t}% there, ${h}% here)`;
-  return t > h ? `better there (${t}% vs ${h}% here)` : `${LOWER_WORDS} (${t}% there vs ${h}% here)`;
+  if (Math.abs(t - h) <= 2) return `about the same (${t}% there, ${h}% ${hw})`;
+  return t > h ? `better there (${t}% vs ${h}% ${hw})` : `${LOWER_WORDS} (${t}% there vs ${h}% ${hw})`;
 }
 
 // Why T goes at a time outside the day's best window (S6 / R3-3, round 10, 1 Dec 2026: North of Kelly "T goes 7:30 AM ·

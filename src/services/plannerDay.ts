@@ -4,7 +4,7 @@
 import { DayChange, Plan, PlanRun, PlanVisit, clockAt, labelMinutes, mineReason, tzMinutes } from './planner';
 import { LOWER_WORDS, RouteStop, chanceCmp, endsAfterDark, takenBy } from './stopPagePure';
 import { VERDICT_TEXT, chancePct, countText, dayTen, expShots, isBig, isLightOnly, lateReplan, verdictOf } from './plannerWords';
-import { TWeek, WeekTotals, mineVisit, movedTo, samePlace, weekTotals } from './plannerWeekPure';
+import { TWeek, WeekTotals, mineBest, movedTo, samePlace, weekTotals } from './plannerWeekPure';
 import { shortStop } from './dayOrder';
 
 export type DayCore = {
@@ -114,11 +114,13 @@ export function moveReasons(changes: DayChange[], planner: DayCore, date: string
       const fromDate = c.fromDay ? dateOfDay(c.fromDay) : null;
       // A day that is over is never named as where T takes a stop from (walk-through T6): the stop just reads as added.
       const from = fromDate && fromDate >= today && fromDate !== date ? fromDate : null;
-      const there = from ? mineVisit(week, c.stop_id, from) : null;
+      // your best visit of the place on that day, with its time (round 14, N6-1 / N6-2: one rule on every screen)
+      const there = from ? mineBest(week, c.stop_id, from) : null;
       const fromRun = from ? week?.byDate.get(from)?.run : null;
+      const thereAt = there?.visit.start ? clockOf(there.visit.start, fromRun?.params?.tz ?? run?.params?.tz) : null;
       const here = short({ p_good: c.p_good ?? 0 }, run);
       return from
-        ? `${c.name} from ${wd(from)} at ${c.now ?? '?'}: ${here} here${there ? `, vs ${short(there, fromRun)} on ${wd(from)}` : ''}`
+        ? `${c.name} from ${wd(from)} at ${c.now ?? '?'}: ${here} here${there ? `, vs ${short(there.visit, fromRun)} at your ${wd(from)}${thereAt ? ` ${thereAt}` : ''}` : ''}`
         : `${c.name} added at ${c.now ?? '?'}: ${here}${isLightOnly(run) ? '' : ' chance'}`;
     }
     // Skipped: where T does it instead, if anywhere.
@@ -138,7 +140,8 @@ export function moveReasons(changes: DayChange[], planner: DayCore, date: string
     if (other) {
       const when = `${wd(other.date)}${other.visit.start ? ` ${clockOf(other.visit.start, other.run?.params?.tz ?? run?.params?.tz)}` : ''}`;
       if (isLightOnly(other.run)) return `${nm} → ${when} instead: no forecast there yet (typical light)${here ? `, ${here} here` : ''}${at ? `; ${at}` : ''}`;
-      const cmp = isLightOnly(run) ? `${short(other.visit, other.run)} there${here ? `, ${here} here` : ''}` : chanceCmp(other.visit.p_good, c.wasP);
+      // two visits of the place: compared with the better one, named by its time (round 14, N6-1)
+      const cmp = isLightOnly(run) ? `${short(other.visit, other.run)} there${here ? `, ${here} here` : ''}` : chanceCmp(other.visit.p_good, c.wasP, (c.visits ?? 1) > 1 ? c.was : null);
       return `${nm} → ${when} instead: ${cmp}${at ? `; ${at}` : ''}`;
     }
     return `${nm}: left out${here ? `, ${here} here` : ''}; no other day ahead has it${at ? `; ${at}` : ''}`;

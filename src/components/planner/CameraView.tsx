@@ -222,9 +222,12 @@ export function FrameModal({ item, onClose, status }: { item: CameraFrame | null
 // Small thumbnail tile: image, camera, time, label.
 // status / uri (round 13, N5-4: the Planner overview said Kelly "6 h 36 min old" while Feeds said "Night there · live picture
 // 6 min old"): the camera's status in Feeds' own words (showFor) and the picture it is about, from the caller.
-export function FrameTile({ item, onPress, wide, status, uri }: { item: CameraFrame; onPress: () => void; wide?: boolean; status?: string | null; uri?: string | null }) {
+// reading (round 14, N6-7): the words under the picture when the caller shows a live picture (tileReading: which saved
+// picture the reading is from); undefined = the saved frame's own reading.
+export function FrameTile({ item, onPress, wide, status, uri, reading }: { item: CameraFrame; onPress: () => void; wide?: boolean; status?: string | null; uri?: string | null; reading?: string | null }) {
   const { camera, frame } = item;
   const pic = uri ?? frame?.url ?? null;
+  const read = reading !== undefined ? reading : `${frameSummary(frame)}${frame?.phil_label ? ' · you ✓' : ''}`;
   return (
     <TouchableOpacity onPress={onPress} activeOpacity={0.85} style={[styles.tile, wide && styles.tileWide]}>
       {pic ? <Image source={{ uri: pic }} style={[styles.tileImage, wide && styles.tileImageWide]} />
@@ -233,9 +236,7 @@ export function FrameTile({ item, onPress, wide, status, uri }: { item: CameraFr
       <Text style={styles.tileMeta} numberOfLines={2}>
         {camera.distance_km != null ? `${camera.distance_km} km · ` : ''}{status ?? (frame ? oldText(minSince(frame.taken_at ?? frame.captured_at, Date.now()) ?? 0) : '—')}
       </Text>
-      <Text style={styles.tileLabel} numberOfLines={1}>
-        {frameSummary(frame)}{frame?.phil_label ? ' · you ✓' : ''}
-      </Text>
+      {read ? <Text style={styles.tileLabel} numberOfLines={2}>{read}</Text> : null}
     </TouchableOpacity>
   );
 }

@@ -165,6 +165,16 @@ export function readingLine(read: string | null, savedClock: string | null, live
   return liveOnShow && savedClock ? `Read on the ${savedClock} picture: ${read.charAt(0).toLowerCase()}${read.slice(1)}` : read;
 }
 
+// The reading under a small camera tile (round 14, N6-7: the Planner overview showed "Cloud on the hills", read on Kelly's
+// 3:35 PM picture, under the camera's black live night picture, with no time). The reading belongs to the picture shown:
+// under the saved picture it is that picture's reading; under a live picture it says which picture it was read on, and
+// with no time for that picture it says nothing.
+export function tileReading(read: string | null, savedClock: string | null, liveOnShow: boolean): string | null {
+  if (!read) return null;
+  if (!liveOnShow) return read;
+  return savedClock ? readingLine(read, savedClock, true) : null;
+}
+
 // ---- What the cameras see now, beside the forecast (round 10, R3-2, 1 Dec 2026) -------------------------------------
 // Tue 3:21 PM: Jenny Lake read "all 6 say peaks out · Good bet 77%" and the day weather "Afternoon: all 6 say peaks out"
 // while every camera's 3:35 PM picture read the peaks hidden. T's chance stays T's (it plans on its sources, and the

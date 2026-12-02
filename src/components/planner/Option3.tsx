@@ -9,7 +9,7 @@ import { VERDICT_COLOR, VERDICT_TEXT, dayTen, isLightOnly, planKindPlain, tenPct
 import { TWeek, movedTo, samePlace } from '../../services/plannerWeekPure';
 import { failReplanNow, useReplanNow } from '../../services/replanNowStore';
 import { usePlanningStatus, weatherOf } from '../../services/planningStatus';
-import { useReplanMode, MODE_SUB } from '../../services/onePass';
+import { useReplanMode, MODE_SUB, replanTitle } from '../../services/onePass';
 import { replanFromNow } from '../../services/replanFromNow';
 import { errText } from '../../utils/errText';
 import ProgressBar from '../ProgressBar';
@@ -87,16 +87,16 @@ export function ReplanFromNowBar({ tripId, tripTitle, run, tz, forecastTo, nowLa
   const wx = weatherOf(tripId);
   const clockNow = useNow(30_000);
   const wxOld = oldWords(wx.at, clockNow);
-  const planned = run ? `T planned ${agoWords(run.created_at, clockNow)}${wxOld ? ` · weather ${wxOld}` : ''} · ${forecastTo ? `forecast ${forecastTo}` : isLightOnly(run) ? 'typical weather' : 'forecast'}` : 'Not planned yet';
+  const planned = run ? `T planned ${agoWords(run.created_at, clockNow)}${wxOld ? ` · T's forecast ${wxOld}` : ''} · ${forecastTo ? `forecast ${forecastTo}` : isLightOnly(run) ? 'typical weather' : 'forecast'}` : 'Not planned yet';
   return (
     <View style={styles.rpWrap}>
       <TouchableOpacity onPress={go} disabled={busy} style={[styles.rpCard, busy && { opacity: 0.75 }]} activeOpacity={0.8} accessibilityRole="button"
-        accessibilityState={{ disabled: busy, busy }} accessibilityLabel={`Re-plan: from now on${mode ? `, ${MODE_SUB[mode]}` : ''}. ${busy ? 'Re-planning now' : 'Plan again and Re-plan now with the cameras in one'}`}>
+        accessibilityState={{ disabled: busy, busy }} accessibilityLabel={`Re-plan: ${mode === 'rest' ? 'from tomorrow on' : 'from now on'}${mode ? `, ${MODE_SUB[mode]}` : ''}. ${busy ? 'Re-planning now' : 'Plan again and Re-plan now with the cameras in one'}`}>
         <View style={styles.rpGo}>
           {busy || later ? <ActivityIndicator size="small" color="#000000" /> : <Ionicons name="refresh" size={17} color="#000000" />}
         </View>
         <View style={{ flex: 1, gap: 2 }}>
-          <Text style={styles.rpText}>{busy || later ? 'Re-planning…' : 'Re-plan from now on'}</Text>
+          <Text style={styles.rpText}>{busy || later ? 'Re-planning…' : replanTitle(mode)}</Text>
           {now.phase === 'error' ? <Text style={styles.rpErr} numberOfLines={3}>{now.message}</Text>
             : now.phase === 'running' || later ? null
             : wx.pulling ? <Text style={[styles.rpLine, styles.rpThere]} numberOfLines={1} accessibilityLabel="Getting the newest weather">Getting the newest weather…</Text>
@@ -153,7 +153,7 @@ export function weekTiles(week: TWeek | null, days: any[], tierOf: (id: string) 
     if (past) { out.set(d.date, { t: null, changes: 0, moves: 0, planned: !!td?.best, past, curve: null, light: false }); continue; }
     if (!td?.best) { out.set(d.date, { t: null, changes: 0, moves: 0, planned: false, past, curve: null, light: true, unknown: !week }); continue; }
     const t = dayTen(td.best, tierOf);
-    const ch: DayChange[] = past ? [] : dayChanges(d.stops ?? [], days, td.mine, td.best, td.run?.params?.tz ?? tz, tierOf, d.date === today ? nowMin : null);
+    const ch: DayChange[] = past ? [] : dayChanges(d.stops ?? [], days, td.mine, td.best, td.run?.params?.tz ?? tz, tierOf, d.date === today ? nowMin : null, today);
     // The tile's curve: T's chance at each of its visits, in time order (cheap: from the plan the page already has).
     const vs = td.best.visits.filter(v => v.p_good != null && v.start).sort((a, b) => a.start!.localeCompare(b.start!));
     const curve = vs.length >= 2 ? vs.map(v => Math.round((v.p_good ?? 0) * 100)) : vs.length === 1 ? [Math.round((vs[0].p_good ?? 0) * 100), Math.round((vs[0].p_good ?? 0) * 100)] : null;

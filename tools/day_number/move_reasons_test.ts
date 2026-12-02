@@ -46,7 +46,7 @@ eq('about the same', r[0], 'Snake River Overlook → Wed 9:30 AM instead: about 
 eq('same', r[1], 'Shane Cabins → Wed 9:30 AM instead: same chance (40%)');
 eq('moved: T counts dropped', r[2], 'Teton Point Turnout 8:55 AM → 12:00 PM: 41% chance, vs 38% at your time');
 eq('added from a day that is over: not named', r[3], 'Elk Ranch Flats added at 9:30 AM: 33% chance');
-eq('added from a day ahead', r[4], 'Teton Point Turnout from Wed at 8:45 AM: 41% here, vs 38% on Wed');
+eq('added from a day ahead', r[4], 'Teton Point Turnout from Wed at 8:45 AM: 41% here, vs 38% at your Wed 9:30 AM');
 eq('other day typical light', r[5], 'Jenny Lake → Thu 9:30 AM instead: no forecast there yet (typical light), 38% here');
 eq('left out', r[6], 'Cunningham Cabin: left out, 27% here; no other day ahead has it');
 eq("T's own words without counts kept", r[7], 'Moulton barns: kept with its pair');

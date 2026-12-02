@@ -5,7 +5,7 @@ import { colors, typography, spacing, radius } from '../theme';
 import {
   WeatherRow, fetchLatestWeatherForStop,
   conditionsText, tempText, windText, windDir, visibilityText, clockFromISO, fogBadge,
-  conditionIcon, readScore, forecastMode, forecastConfidence, shortDate, updatedAgoText,
+  conditionIcon, readScore, forecastMode, forecastConfidence, shortDate, stopWeatherAge,
   buildSourceComparison, cToF, kmhToMph, rainCell, inchesText, kmToMiles,
   verifyStopWeather, VerifyResult, verificationStatus,
   allFields, fieldLabel, fieldValueText, SourceReading, middleOfModels, rainAmountText, forecastLocalDate,
@@ -219,8 +219,8 @@ export default function StopWeatherCard({ stopId, shotType, dayDate, weather, fo
       <View style={styles.headerCol}>
         <View style={styles.titleRow}>
           <Text style={styles.label}>WEATHER</Text>
-          {updatedAgoText(row?.fetched_at) ? (
-            <Text style={styles.updatedText}>· {updatedAgoText(row?.fetched_at)}</Text>
+          {stopWeatherAge(row?.fetched_at) ? (
+            <Text style={styles.updatedText}>· {stopWeatherAge(row?.fetched_at)}</Text>
           ) : null}
           {foldable ? (
             <TouchableOpacity onPress={() => setFolded(true)} style={styles.foldBtn} hitSlop={10}

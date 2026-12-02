@@ -23,7 +23,7 @@ import { IS_TEST_APP, OPTION3_UI, PLANNER_ON } from '../utils/variant';
 import StopsView, { StopsTab } from '../components/StopsView';
 import {
   fetchClaudeSpend, spendLine, fetchDayRuns, dayChanges, applyWeek, isPastDay, canApply, changesLine,
-  labelMinutes, clockAt, DayChange, earlierDiff,
+  labelMinutes, clockAt, DayChange, earlierDiff, tStayFor,
 } from '../services/planner';
 import { DayScoreCard, dayScore, moveReasons, useDayPlanner } from '../components/planner/DayPlannerHints';
 import { VERDICT_TEXT, isLightOnly, shotsText, verdictOf } from '../services/plannerWords';
@@ -132,8 +132,8 @@ export default function TripScreen() {
   const clock = useTripClock(planTz);   // the time where the trip is
   const shownNow = shownDay?.date && shownDay.date === clock.date ? clock.min : null;   // today: what is over is no change
   const changes = useMemo<DayChange[]>(() => (PLANNER_ON && planner?.best
-    ? dayChanges(shownStops, tripDays, planner.mine, planner.best, planTz, id => planner.tiers.get(id) ?? null, shownNow) : []),
-    [planner, shownStops, currentTripData, planTz, shownNow]);
+    ? dayChanges(shownStops, tripDays, planner.mine, planner.best, planTz, id => planner.tiers.get(id) ?? null, shownNow, clock.date) : []),
+    [planner, shownStops, currentTripData, planTz, shownNow, clock.date]);
   const score = PLANNER_ON && shownDay?.date ? dayScore(planner, shownDay.date, shownStops, changes) : null;
   // Today: what T's plan and your list did differently in the part of the day that is over (NEWER-1, round 8).
   const earlier = useMemo(() => (PLANNER_ON && planner?.best && shownNow != null
@@ -193,7 +193,11 @@ export default function TripScreen() {
     let last = -1;
     shownStops.forEach((s: any, i: number) => {
       const c = byId.get(s.id);
-      const item = c?.kind === 'moved' ? { ...s, time_label: c.now } : s;
+      // a row on T's day (on both lists, or at T's new time) runs as long as T plans it (round 14: T rounds a stay up to
+      // a whole 15 min, so Moulton 245 min is 255 on T's plan); a faded row keeps your own length
+      const at = c?.kind === 'moved' ? { ...s, time_label: c.now } : s;
+      const tLen = c?.kind !== 'skipped' ? tStayFor(at, planner.best, planTz) : null;
+      const item = tLen && tLen !== Number(s.duration_minutes ?? 0) ? { ...at, duration_minutes: tLen } : at;
       const m = labelMinutes(item.time_label);
       const k = i === 0 && m == null ? -1 : i === shownStops.length - 1 && m == null ? 1e5 : m ?? last;
       if (m != null) last = m;
