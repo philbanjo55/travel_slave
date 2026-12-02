@@ -3,7 +3,7 @@
 // saying where the stop went and why, and a flag when the morning re-plan came too late.
 import { DayChange, Plan, PlanRun, PlanVisit, clockAt, labelMinutes, mineReason, tzMinutes } from './planner';
 import { DarkEnd, LOWER_WORDS, RouteStop, chanceCmp, endsAfterDark, takenBy } from './stopPagePure';
-import { VERDICT_TEXT, chancePct, countText, dayTen, expShots, isBig, isLightOnly, lateReplan, verdictOf } from './plannerWords';
+import { VERDICT_TEXT, chancePct, countText, expShots, isBig, isLightOnly, lateReplan, planTen, verdictOf } from './plannerWords';
 import { Placement, TWeek, WeekTotals, mineLeftOut, mineVisit, movedTo, samePlace, weekTotals } from './plannerWeekPure';
 import { shortStop } from './dayOrder';
 
@@ -197,7 +197,7 @@ export function lowerWhyLine(changes: DayChange[], planner: DayCore, date: strin
   return 'T saves big subjects for better days';
 }
 
-export function dayScore(planner: DayCore | null, date: string, dayStops: any[], changes: DayChange[]): DayScore | null {
+export function dayScore(planner: DayCore | null, date: string, dayStops: any[], changes: DayChange[], nowMs: number = Date.now()): DayScore | null {
   if (!planner?.run || !planner.best) return null;
   const tierOf = (id: string) => planner.tiers.get(id) ?? null;
   const tz: string | undefined = planner.run.params?.tz;
@@ -220,7 +220,9 @@ export function dayScore(planner: DayCore | null, date: string, dayStops: any[],
   }
   return {
     mine, best, others: expShots(planner.best, tierOf, false), bigOnDay, reason, changes,
-    ten: dayTen(planner.best, tierOf), tenMine: reason ? null : dayTen(planner.mine, tierOf),
+    // the week tile's own number (parity Q-03): T's plan by the opened day's rules, the clock on today
+    ten: planTen(planner.best, tierOf, { mine: planner.mine, nailed: planner.nailed, nowMs: date === today ? nowMs : null }),
+    tenMine: reason ? null : planTen(planner.mine, tierOf, { nailed: planner.nailed, nowMs: date === today ? nowMs : null }),
     // every change T makes on the day, once each (round 12, R4-1: Wed's Details left out North of Kelly and Oxbow Bend)
     reasons: moveReasons(changes, planner, date),
     week, late: lateReplan(planner.run, [planner.best, planner.mine]), first, lowerWhy,

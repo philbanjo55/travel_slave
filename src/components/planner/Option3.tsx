@@ -5,7 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { format, parseISO } from 'date-fns';
 import { colors, spacing, radius } from '../../theme';
 import { ClaudeSpend, DayChange, EarlierDiff, PlanRun, clock12, clockAt, dateAt, dayChanges, dayClockAt, earlierDiff, earlierDiffers, earlierWords, fetchClaudeSpend, labelMinutes, spendLine, tzMinutes } from '../../services/planner';
-import { VERDICT_COLOR, VERDICT_TEXT, dayTen, isLightOnly, planKindPlain, tenPct, tenShown, tenText, tenVerdict, tileWords } from '../../services/plannerWords';
+import { VERDICT_COLOR, VERDICT_TEXT, isLightOnly, planTen, planVisits, planKindPlain, tenPct, tenShown, tenText, tenVerdict, tileWords } from '../../services/plannerWords';
 import { TWeek, samePlace } from '../../services/plannerWeekPure';
 import { failReplanNow, useReplanNow } from '../../services/replanNowStore';
 import { usePlanningStatus, weatherOf } from '../../services/planningStatus';
@@ -144,7 +144,9 @@ export type WeekTile = { t: number | null; changes: number; moves: number; plann
 
 // One tile per trip day from the week of T plans the trip page already reads (planner.week): the day number (how good
 // the day is for shooting, out of 10) and how many stops T's plan changes on that day against the day as it stands.
-export function weekTiles(week: TWeek | null, days: any[], tierOf: (id: string) => string | null | undefined, today: string, tz?: string, todayOver = false, nowMin?: number | null): Map<string, WeekTile> {
+// extra (parity Q-03 / Q-14): the nailed places and the time now, so a tile's number and curve are the opened day's.
+export function weekTiles(week: TWeek | null, days: any[], tierOf: (id: string) => string | null | undefined, today: string, tz?: string, todayOver = false, nowMin?: number | null,
+  extra: { nailed?: Set<string> | null; nowMs?: number | null } = {}): Map<string, WeekTile> {
   const out = new Map<string, WeekTile>();
   for (const d of days) {
     if (!d.date) continue;
@@ -154,11 +156,14 @@ export function weekTiles(week: TWeek | null, days: any[], tierOf: (id: string) 
     // only because T's week still held plans for Sun and Mon): history, no chance number, no curve.
     if (past) { out.set(d.date, { t: null, changes: 0, moves: 0, planned: !!td?.best, past, curve: null, light: false }); continue; }
     if (!td?.best) { out.set(d.date, { t: null, changes: 0, moves: 0, planned: false, past, curve: null, light: true, unknown: !week }); continue; }
-    const t = dayTen(td.best, tierOf);
+    // ONE day number with the day bar (parity Q-03): T's plan by the opened day's rules (plannerWords planTen)
+    const ten = { mine: td.mine, nailed: extra.nailed ?? null, nowMs: d.date === today ? extra.nowMs ?? null : null };
+    const t = planTen(td.best, tierOf, ten);
     const ch: DayChange[] = past ? [] : dayChanges(d.stops ?? [], days, td.mine, td.best, td.run?.params?.tz ?? tz, tierOf, d.date === today ? nowMin : null, today);
-    // The tile's curve: T's chance at each of its visits, in time order (cheap: from the plan the page already has).
-    const vs = td.best.visits.filter(v => v.p_good != null && v.start).sort((a, b) => a.start!.localeCompare(b.start!));
-    const curve = vs.length >= 2 ? vs.map(v => Math.round((v.p_good ?? 0) * 100)) : vs.length === 1 ? [Math.round((vs[0].p_good ?? 0) * 100), Math.round((vs[0].p_good ?? 0) * 100)] : null;
+    // The tile's curve: the chance at each visit the number counts, in time order (parity Q-14: today's visits that are
+    // over leave the curve as they leave the number).
+    const vs = planVisits(td.best, tierOf, ten).filter(v => v.start).sort((a, b) => a.start!.localeCompare(b.start!));
+    const curve = vs.length >= 2 ? vs.map(v => Math.round(v.shown * 100)) : vs.length === 1 ? [Math.round(vs[0].shown * 100), Math.round(vs[0].shown * 100)] : null;
     // The count is places in or out of the day; a stop only shifted in time is not a 'change' on the tile (Sat read "12
     // changes"). ONE count with the day card (round 12, R4-7: Wed "7 changes" over a card of 2 chips): plannerDay changeCount,
     // a place once (two left-out visits of it are one change), and the card shows a chip for each.

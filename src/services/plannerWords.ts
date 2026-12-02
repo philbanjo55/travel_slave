@@ -282,6 +282,42 @@ export function dayTen(plan: Plan | undefined | null, tierOf: (id: string) => st
   }
   return tenOfShown([...best.values()]);
 }
+// ---- ONE day number for the week tile and the day bar (parity Q-03, Phil 2 Dec 2026) ----------------------------------
+// A closed tile read dayTen(T's plan) and an opened day with no changes read its cards (stopHint cardsTen), so today's
+// tile changed when tapped: T's visits over since the last re-plan still counted closed and not open, and a place on the
+// day twice counted twice closed and once open. Now both read T's plan by the opened day's rules: the visits still ahead
+// by the clock (nowMs, today only; T's own `done` too), each place once at its better visit, nailed places and unrated
+// stops left out. A T visit that is your own row too (same place, starting within 10 min: not a change) counts with the
+// number your card shows for it (your plan's visit), so the day bar matches the cards on a day that is T's plan.
+// planVisits = exactly the visits the number counts (the tile's curve draws the same ones: parity Q-14).
+type DayVisit = { stop_id: string; name?: string | null; start?: string | null; end?: string | null; p_good?: number | null; done?: boolean; booked?: boolean };
+export type PlanTenOpts = { mine?: { visits: DayVisit[] } | null; nailed?: Set<string> | null; nowMs?: number | null };
+const placeKeyOf = (v: DayVisit) => String(v.name ?? '').trim().toLowerCase() || v.stop_id;
+export function planVisits<V extends DayVisit>(plan: { visits: V[] } | undefined | null, tierOf: (id: string) => string | null | undefined,
+  opts: PlanTenOpts = {}): (V & { shown: number })[] {
+  const out: (V & { shown: number })[] = [];
+  for (const v of plan?.visits ?? []) {
+    if (!v || v.booked || v.done || v.p_good == null || !tierOf(v.stop_id) || opts.nailed?.has(v.stop_id)) continue;
+    const a = Date.parse(v.start ?? '');
+    const e = Date.parse(v.end ?? v.start ?? '');
+    if (opts.nowMs != null && Number.isFinite(e) && e <= opts.nowMs) continue;   // over: history
+    let shown = v.p_good;
+    if (opts.mine && Number.isFinite(a)) {
+      const twin = opts.mine.visits.find(m => m && m.p_good != null && !m.done && placeKeyOf(m) === placeKeyOf(v)
+        && Math.abs(Date.parse(m.start ?? '') - a) < 10 * 60_000);
+      if (twin) shown = twin.p_good!;
+    }
+    out.push({ ...v, shown });
+  }
+  return out;
+}
+export function planTen(plan: { visits: DayVisit[] } | undefined | null, tierOf: (id: string) => string | null | undefined,
+  opts: PlanTenOpts = {}): number | null {
+  const best = new Map<string, number>();
+  for (const v of planVisits(plan, tierOf, opts)) best.set(placeKeyOf(v), Math.max(best.get(placeKeyOf(v)) ?? 0, v.shown));
+  return tenOfShown([...best.values()]);
+}
+
 // The day number from the chances AS THE CARDS SHOW THEM (whole percents), out of 10 (round 10, 1 Dec 2026: Thu's
 // cards read 39%, 39%, 40%, 40%, 40%, 40% under "3/10 · Long shot day"; the day must be read off the same numbers the
 // reader sees). null = no chance.

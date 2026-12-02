@@ -115,11 +115,13 @@ export function overlapsByList(rows: ListRow[], kinds: RowKind[] | null,
 // screen (else it was "18 min" between 3:03 PM and 3:08 PM, or "21 min" between 8:35 AM and 12:10 PM); the trip's
 // drive matrix (RPC t_day_drives) gives the real leg when the app has it. gap = minutes between the earlier row's end
 // and this row's start (null when either has no time).
+// matrixOnly (parity Q-05, Phil 2 Dec 2026; the new look): only T's own drive matrix (or its copy saved on the phone),
+// never the stop's stored leg (it read 4 min where T's matrix says 22): no minutes until the matrix is there.
 export function driveBetween(prev: any, row: any, storedPrev: any, matrix: Map<string, number> | null | undefined,
-                             minutesOf: (label?: string | null) => number | null): { min: number | null; gap: number | null } {
+                             minutesOf: (label?: string | null) => number | null, matrixOnly = false): { min: number | null; gap: number | null } {
   if (!prev || !row) return { min: null, gap: null };
   const m = matrix?.get(`${prev.id}>${row.id}`);
-  const min = m != null ? m : storedPrev && storedPrev.id === prev.id ? (row.drive_override_minutes ?? null) : null;
+  const min = m != null ? m : !matrixOnly && storedPrev && storedPrev.id === prev.id ? (row.drive_override_minutes ?? null) : null;
   const a = minutesOf(prev.time_label), b = minutesOf(row.time_label);
   const gap = a == null || b == null ? null : b - (a + Number(prev.duration_minutes ?? 0));
   return { min, gap };
