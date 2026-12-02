@@ -2330,8 +2330,11 @@ Deno.serve(async (req) => {
           st = p0.routes[0] ?? null;
           if (!st) throw new Error("today's plan could not be rebuilt");
         } else if (stage != null) {
-          const vis = (pend.visits as any[]).map(v => ({ n: pos.get(v.id)!, startMs: v.startMs, drive: v.drive, anchor: v.anchor }));
-          list = (pend.units as string[][]).map(ids => ids.map(id => pos.get(id)!));
+          // 2 Dec 2026: a stop set aside after the evening plan (an Accept's set-aside, a stop taken off its day) is no
+          // longer a node: skip it, as the Re-plan now path does, instead of failing the dawn step ('dur' of undefined:
+          // the robot trip's live run stopped for good on 1 Dec this way).
+          const vis = (pend.visits as any[]).filter(v => pos.has(v.id)).map(v => ({ n: pos.get(v.id)!, startMs: v.startMs, drive: v.drive, anchor: v.anchor }));
+          list = (pend.units as string[][]).map(ids => ids.filter(id => pos.has(id)).map(id => pos.get(id)!)).filter(u => u.length);
           // Rebuilt with the same required places, so its score (j) is the original's.
           // skip too (30 Oct 2026): without it a keep-together pair whose once-only half was
           // done earlier failed the all-or-none check and the night came back 'no route'.
