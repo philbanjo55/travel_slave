@@ -958,6 +958,7 @@ def walk_this_day():
     # plan from now on, the same as THIS DAY for these checks.
     rest = 'REST OF TODAY' in tx and any('Earlier today' in t for t in tx)
     this_day, t_plan = 'THIS DAY' in tx or rest, "T'S PLAN" in tx
+    walk_newer1(tx, rest)
     cmp_words = sorted({t[:50] for t in tx if re.search(r'than your|your order|your own list|Below: your list', t)})
     if this_day:
         V.check('proof-T3-robot', not cmp_words, f'THIS DAY after Accept; compare words {cmp_words}')
@@ -977,6 +978,37 @@ def walk_this_day():
     want = int(sum(vals) / len(vals) + 0.5 + 1e-9) // 10
     V.check('proof-T5-robot', num == want and word == band,
             f'cards {cards} average {avg:.2f}, day number {num} (rounded: {want}), word {word!r} (band of {num}: {band})')
+
+
+def walk_newer1(tx, rest):
+    """NEWER-1 (round 14: proven only at 1-3 AM, when nothing of today was over): after Accept on a day in progress, the part
+    of today that is over may differ from T's plan (Accept never moves a stop that has begun). Then the bar says REST OF
+    TODAY with one "Earlier today ..." line that names only stops whose time has passed, and nothing still ahead reads as
+    left out of T's plan; never "matches T" over a list that differs ahead."""
+    try:
+        now = datetime.datetime.now(ZoneInfo(PREP.get('tz') or 'America/Denver'))
+    except Exception:
+        now = datetime.datetime.now(ZoneInfo('America/Denver'))
+    nm = now.hour * 60 + now.minute
+    def mins(lbl):
+        m = re.match(r'^(\d{1,2}):(\d\d) ([AP]M)$', lbl.strip())
+        return None if not m else (int(m.group(1)) % 12 + (12 if m.group(3) == 'PM' else 0)) * 60 + int(m.group(2))
+    rows = [ROW_RE.match(t) for t in tx]
+    rows = [(mins(m.group(1)), m.group(2), m.group(3) or '') for m in rows if m]
+    over = [r for r in rows if r[0] is not None and r[0] <= nm]
+    if not over:
+        V.check('proof-NEWER1-robot', None, f'nothing of the day read is over at {now.strftime("%I:%M %p")} (needs a run after the first stop)')
+        return
+    ahead_out = [f'{r[0] // 60}:{r[0] % 60:02d} {r[1][:20]}' for r in rows if r[0] is not None and r[0] > nm and r[2] == ", not in T's plan"]
+    if rest:
+        line = next((t for t in tx if 'Earlier today' in t), '')
+        named = [mins(x) for x in re.findall(r'\((\d{1,2}:\d\d [AP]M)\)', line)]
+        late = [x for x in named if x is not None and x > nm]
+        V.check('proof-NEWER1-robot', not late and not ahead_out,
+                f'REST OF TODAY at {now.strftime("%I:%M %p")}: {line[:160]!r}; named after now {late}; rows ahead left out of T {ahead_out[:3]}')
+    else:
+        V.check('proof-NEWER1-robot', not ahead_out,
+                f'THIS DAY at {now.strftime("%I:%M %p")} with {len(over)} rows over (the earlier part matched T); rows ahead left out of T {ahead_out[:3]}')
 
 
 def walk_hold_mark():
