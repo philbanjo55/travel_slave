@@ -11,6 +11,8 @@ import { sunPosition, parseTimeLabel, SUN_UP_GEO } from '../../utils/sunEngine';
 import { OPTION3_UI } from '../../utils/variant';
 import { MarkPill } from './MarkShot';
 import { shortStop } from '../../services/dayOrder';
+import { Pos, tripMs, weatherAt } from '../../services/cardWeather';
+import { CamNow, camNowText, camerasDisagree } from '../../services/cameraAge';
 
 const AMBER = '#e0b34a';
 // A stop's name, short: "Shane Cabins + Gros Ventre River" -> "Shane Cabins", "Teton Park Road (Signal Mountain end)" -> "Teton Park Road".
@@ -57,8 +59,13 @@ export type GhostTag = { kind: 'same' | 'moved' | 'added' | 'skipped'; change?: 
 // left column, each stop is a dot on the line with the drive between stops on
 // the line itself; shoot stops are cards with their weather at their time and
 // the planner's chance, logistics stops stay one thin row.
-export function TimelineRow({ item, index, isLast, weather, planner, onPress, ghost, change, onChip, popover, dayDate, onHold, drive: driveIn, overlap, past, over, underWay }: {
+export function TimelineRow({ item, index, isLast, weather, planner, onPress, ghost, change, onChip, popover, dayDate, onHold, drive: driveIn, overlap, past, over, underWay, dayRows, posOf, camNow }: {
   item: any; index: number; isLast: boolean; weather?: WeatherRow; planner: DayPlanner | null; onPress: () => void; dayDate?: string | null;
+  // Every stop's weather row of the day and where each stop is: a card whose time is not its row's own (T moved it)
+  // shows the reading for the time it shows (cardWeather weatherAt, round 10 R3-1).
+  dayRows?: Record<string, WeatherRow>; posOf?: (stopId: string) => Pos;
+  // today: what the cameras see now (round 10, R3-2), said on the card when it reads against the card's chance
+  camNow?: CamNow | null;
   // Hold a shoot card: mark how the shot went (x, y = where the finger is).
   onHold?: (x: number, y: number) => void;
   ghost?: GhostTag | null; change?: DayChange | null; onChip?: () => void; popover?: React.ReactNode;
@@ -112,7 +119,7 @@ export function TimelineRow({ item, index, isLast, weather, planner, onPress, gh
           </View>
         )}
         <View style={styles.body}>
-          {shoot && OPTION3_UI ? <ShootCard3 item={item} weather={weather} planner={planner} ghost={ghost} dayDate={dayDate} overlap={ov} past={past} over={over} underWay={underWay} /> : shoot ? <ShootCard item={item} weather={weather} planner={planner} ghost={ghost} change={change} onChip={onChip} dayDate={dayDate} /> : (
+          {shoot && OPTION3_UI ? <ShootCard3 item={item} weather={weather} planner={planner} ghost={ghost} dayDate={dayDate} overlap={ov} past={past} over={over} underWay={underWay} dayRows={dayRows} posOf={posOf} camNow={camNow} /> : shoot ? <ShootCard item={item} weather={weather} planner={planner} ghost={ghost} change={change} onChip={onChip} dayDate={dayDate} /> : (
             <View style={[styles.logRow, fresh && styles.ghostLog]}>
               <Text style={styles.logEmoji}>{item.emoji || '📍'}</Text>
               <Text style={styles.logName} numberOfLines={1}>{item.name}</Text>
@@ -203,10 +210,14 @@ function ShootCard({ item, weather: w, planner, ghost, change, onChip, dayDate }
 // Planner look round 2 (Phil, 28 Nov 2026): no dots on a line; each shoot card shows its chance at its time as a number on
 // the right ("61%" over CHANCE, green for a good bet, amber for a long shot) and a thin bar along its bottom. T's added
 // stops are dashed green, your stops T leaves out are faded and struck with where they went.
-function ShootCard3({ item, weather: w, planner, ghost, dayDate, overlap, past, over, underWay }: {
+function ShootCard3({ item, weather: own, planner, ghost, dayDate, overlap, past, over, underWay, dayRows, posOf, camNow }: {
   item: any; weather?: WeatherRow; planner: DayPlanner | null; ghost?: GhostTag | null; dayDate?: string | null;
   overlap?: string | null; past?: boolean; over?: boolean; underWay?: boolean;
+  dayRows?: Record<string, WeatherRow>; posOf?: (stopId: string) => Pos; camNow?: CamNow | null;
 }) {
+  // the reading for the time this card shows (T's time when T moved the stop), never another hour's (R3-1)
+  const w = weatherAt(own, dayRows ? Object.values(dayRows) : null,
+    tripMs(dayDate, parseTimeLabel(item.time_label), planner?.run?.params?.tz), posOf, item.id) ?? undefined;
   const tier = planner?.tiers.get(item.id) ?? null;
   const hint = stopHint(item.id, planner, item.name, item.time_label);
   const g = ghost?.kind;
@@ -277,6 +288,8 @@ function ShootCard3({ item, weather: w, planner, ghost, dayDate, overlap, past, 
           {lateEnd && !gone ? <Text style={[styles.meta3, { color: AMBER }]} accessibilityLabel="Ends after sunset">Ends after sunset</Text> : null}
           {underWay && !gone ? <Text style={[styles.meta3, { color: colors.signalOk, fontWeight: '700' }]} accessibilityLabel="Under way">Under way</Text> : null}
         </View>
+        {/* The cameras now read against this card's chance (R3-2): said, the chance stays T's. */}
+        {!gone && pct != null && camerasDisagree(camNow, pct) ? <Text style={[styles.meta3, { color: AMBER, fontWeight: '600' }]} accessibilityLabel={camNowText(camNow!)}>{camNowText(camNow!)}</Text> : null}
         {/* Phil's own row overlaps another, faded (T leaves it out) or not: it is still on his day, so it says so (T1). */}
         {overlap ? <Text style={[styles.meta3, { color: AMBER }]} numberOfLines={3}>{overlap}</Text> : null}
         {!gone && hint?.chip && mark !== 'nailed' && !past ? <Text style={styles.chip3} numberOfLines={1}>{hint.chip}</Text> : null}

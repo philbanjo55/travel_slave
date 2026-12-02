@@ -160,3 +160,8 @@ export function stayBestAt(slots: { t: string; out: number }[] | null | undefine
 export function weatherFromT(plannerOn: boolean, planner: { run?: unknown; week?: { byDate?: { size: number } } | null } | null | undefined): boolean {
   return plannerOn && (planner == null || !!planner.run || !!planner.week?.byDate?.size);
 }
+
+// The long stay's best moment in words (round 10, R3-11: "All 6 say peaks hidden at 3:15 PM, best of your stay" read as
+// if a hidden moment were good): "best of your stay" only when that moment is at least a Toss-up (40%), else it is only
+// the stay's highest chance. out = the moment's chance, 0-100.
+export const stayBestWords = (out: number | null | undefined) => (out != null && Math.round(out) >= 40 ? 'best of your stay' : "your stay's highest chance");

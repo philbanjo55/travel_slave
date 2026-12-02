@@ -113,3 +113,32 @@ export function readingLine(read: string | null, savedClock: string | null, live
   if (!read) return null;
   return liveOnShow && savedClock ? `Read on the ${savedClock} picture: ${read.charAt(0).toLowerCase()}${read.slice(1)}` : read;
 }
+
+// ---- What the cameras see now, beside the forecast (round 10, R3-2, 1 Dec 2026) -------------------------------------
+// Tue 3:21 PM: Jenny Lake read "all 6 say peaks out · Good bet 77%" and the day weather "Afternoon: all 6 say peaks out"
+// while every camera's 3:35 PM picture read the peaks hidden. T's chance stays T's (it plans on its sources, and the
+// camera look re-plans); the screen says what the cameras see when their majority reads against it.
+// frames: the trip's cameras' newest daylight readings (solver-actions frames {trip_id}); only readings of the last
+// CAM_NOW_MIN minutes count, at least two cameras must read, and a tie says nothing.
+export const CAM_NOW_MIN = 75;
+export type CamNow = { peaks: 'hidden' | 'clear'; count: number; of: number };
+export function camerasNow(frames: { frame: { hills_visible: boolean | null; taken_at?: string | null; captured_at?: string | null } | null }[] | null | undefined,
+  now: number, maxMin = CAM_NOW_MIN): CamNow | null {
+  let hid = 0, clear = 0;
+  for (const c of frames ?? []) {
+    const f = c?.frame;
+    if (!f || f.hills_visible == null) continue;
+    const m = minSince(f.taken_at ?? f.captured_at ?? null, now);
+    if (m == null || m > maxMin) continue;
+    if (f.hills_visible) clear++; else hid++;
+  }
+  const of = hid + clear;
+  if (of < 2 || hid === clear) return null;
+  return hid > clear ? { peaks: 'hidden', count: hid, of } : { peaks: 'clear', count: clear, of };
+}
+// "Cameras now: peaks hidden (3 of 3)"
+export const camNowText = (c: CamNow) => `Cameras now: peaks ${c.peaks} (${c.count} of ${c.of})`;
+// The cameras read against a chance (0-100) when they say hidden beside a Toss-up or better, or clear beside a Long shot
+// or Skip (the band edge of the sources' words, plannerWords countDisagrees).
+export const camerasDisagree = (c: CamNow | null | undefined, pct: number | null | undefined) =>
+  !!c && pct != null && Number.isFinite(pct) && ((c.peaks === 'hidden' && Math.round(pct) >= 40) || (c.peaks === 'clear' && Math.round(pct) < 40));

@@ -37,23 +37,36 @@ export const verdictOf = (p: number | null | undefined): Verdict => {
 // beside 47-49%. When the count's direction disagrees with the chance's band (most / all "hidden" while the chance is
 // 40%+, or most / all "out" while it is under 40%) the words say "sources split on the peaks" instead of a count.
 // n = sources saying out, of = sources, pct = the chance shown beside it (0-100).
+// Round 10 (1 Dec 2026, NEW-3 again: "all 6 say peaks hidden" beside 34%, "6 of 7 say peaks hidden" beside 39%, "all 6"
+// beside 23%): the direction rule above let through a count whose SIZE reads against the chance. A reader takes
+// "6 of 7 hidden" as about 1 in 7 (14%), not 39%. The cause: the count is how many sources give the peaks better-than-even
+// odds, the chance is the average of their odds; six sources each at 30-45% are "all hidden" by count and 39% by chance.
+// So below the Good bet line a count is also refused when its share (n of of) is more than COUNT_SLACK points from the
+// chance shown. Unanimous sources then read "sources unsure about the peaks" (they agree, none is sure), mixed ones
+// "sources split on the peaks". At 70%+ "all 6 say peaks out" stays (the chance is a good bet either way).
 export const SPLIT_WORDS = 'sources split on the peaks';
+export const UNSURE_WORDS = 'sources unsure about the peaks';
+export const COUNT_SLACK = 15;
 export function countDisagrees(n: number, of: number, pct: number | null | undefined): boolean {
   if (pct == null || !Number.isFinite(pct) || !(of > 0)) return false;
   const hid = of - n;
-  return (hid > n && pct >= EVEN_AT * 100) || (n > hid && pct < EVEN_AT * 100);
+  if ((hid > n && pct >= EVEN_AT * 100) || (n > hid && pct < EVEN_AT * 100)) return true;
+  return Math.round(pct) < Math.round(GOOD_AT * 100) && Math.abs((100 * n) / of - pct) > COUNT_SLACK;
 }
-// "5 of 6 say peaks hidden" / "all 6 say peaks out" / "sources split on the peaks".
+// The words for a count that does not fit the chance beside it.
+export const notFitWords = (n: number, of: number) => (n === 0 || n === of ? UNSURE_WORDS : SPLIT_WORDS);
+// "5 of 6 say peaks hidden" / "all 6 say peaks out" / "sources split on the peaks" / "sources unsure about the peaks".
 export function peaksWords(n: number, of: number, pct?: number | null): string {
   const hid = of - n;
-  if (n === hid || countDisagrees(n, of, pct)) return SPLIT_WORDS;
+  if (n === hid) return SPLIT_WORDS;
+  if (countDisagrees(n, of, pct)) return notFitWords(n, of);
   if (n === of) return `all ${of} say peaks out`;
   if (hid === of) return `all ${of} say peaks hidden`;
   return n > hid ? `${n} of ${of} say peaks out` : `${hid} of ${of} say peaks hidden`;
 }
-// "peaks out in 2 of 6 forecasts" (the best-window line, the chart's tooltip), or the split words.
+// "peaks out in 2 of 6 forecasts" (the best-window line, the chart's tooltip), or the split / unsure words.
 export function peaksOutIn(n: number, of: number, pct?: number | null, unit = ' forecasts'): string {
-  return countDisagrees(n, of, pct) ? SPLIT_WORDS : `peaks out in ${n} of ${of}${unit}`;
+  return countDisagrees(n, of, pct) ? notFitWords(n, of) : `peaks out in ${n} of ${of}${unit}`;
 }
 
 export const BIG = new Set(['GOD', 'S']);

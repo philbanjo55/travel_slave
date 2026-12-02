@@ -1,8 +1,8 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Image, ScrollView, ActivityIndicator, Dimensions } from 'react-native';
 import { colors, spacing, radius } from '../../theme';
-import { CameraFrame, ago, clockAt, fetchFrames } from '../../services/planner';
-import { cachedNear, storeFrames } from '../../services/cameraCache';
+import { CameraFrame, ago, clockAt, fetchFrames, fetchTripFrames } from '../../services/planner';
+import { cachedNear, cachedTrip, storeFrames } from '../../services/cameraCache';
 import { WeatherRow, conditionsText, tempText, windText, visibilityText, kmhToMph, forecastTag } from '../../services/weather';
 import { format } from 'date-fns';
 import { FrameModal, useLive, useNow, showFor } from './CameraView';
@@ -25,6 +25,22 @@ export function useNearbyFrames(coords: { lat: number; lng: number } | null) {
   }, [coords?.lat, coords?.lng]);
   useEffect(load, [load]);
   return { cams, reload: load };
+}
+
+// The trip's cameras' newest readings, for "Cameras now: ..." on today's day page (round 10, R3-2): read every 5 min while
+// on (today shown), the phone's saved copy first. null = off or nothing yet.
+export function useTripCamerasNow(tripId: string | null) {
+  const [cams, setCams] = useState<CameraFrame[] | null>(null);
+  useEffect(() => {
+    if (!tripId) { setCams(null); return; }
+    let alive = true, fresh = false;
+    cachedTrip(tripId).then(c => { if (alive && !fresh && c) setCams(c); }).catch(() => {});
+    const load = () => fetchTripFrames(tripId).then(r => { if (alive) { fresh = true; setCams(r); } }).catch(() => {});
+    load();
+    const id = setInterval(load, 5 * 60_000);
+    return () => { alive = false; clearInterval(id); };
+  }, [tripId]);
+  return cams;
 }
 
 const W = Dimensions.get('window').width - spacing.xl * 2;

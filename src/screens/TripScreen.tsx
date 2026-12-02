@@ -12,7 +12,10 @@ import { calculateDriveTimesForTrip, recalculateTimeLabels } from '../services/d
 import { pullWeatherForTrip, WeatherRow, conditionIcon, readScore, cToF } from '../services/weather';
 import { getCacheStatus } from '../services/database';
 import DaySummary from '../components/DaySummary';
-import DayWeatherOverview, { TDayWeather } from '../components/DayWeatherOverview';
+import DayWeatherOverview, { SkyCard, TDayWeather } from '../components/DayWeatherOverview';
+import { tripMs } from '../services/cardWeather';
+import { CamNow, camNowText, camerasDisagree, camerasNow } from '../services/cameraAge';
+import { useTripCamerasNow } from '../components/planner/StopCameraHero';
 import { colors, typography, spacing, radius } from '../theme';
 import { minutesToHoursMin, addMinutesToTimeLabel } from '../utils/helpers';
 import { format, parseISO } from 'date-fns';
@@ -34,7 +37,7 @@ import { acceptedText } from '../components/planner/PlanView';
 import ProgressBar from '../components/ProgressBar';
 import { errText } from '../utils/errText';
 import { DayBar, NowLine, ReplanFromNowBar, TripMenu, WeekStrip, skipWords, weekTiles } from '../components/planner/Option3';
-import { cardsTen } from '../services/stopHint';
+import { cardsTen, stopHint } from '../services/stopHint';
 import { clockOrder, dayOver, driveBetween, drivePrev, nowPlace, overlapsByList, useDayDrives, useTripClock } from '../services/tripClock';
 import { auditLines, busyToday, tierWords, useWeekAudit } from '../services/weekAudit';
 import { useTripPlaces } from '../services/stopsPage';
@@ -70,6 +73,12 @@ export default function TripScreen() {
   // one day holds two stops at position 2, two at 4, two at 7. The page orders by each row's own time instead.
   const tripDays = useMemo(() => (currentTripData?.days ?? []).map((d: any) => ({ ...d, stops: clockOrder(d.stops ?? [], labelMinutes) })),
     [currentTripData]);
+  // where each stop of the trip is (a card borrows a close-by stop's reading for its time: cardWeather, R3-1)
+  const posOf = useMemo(() => {
+    const m = new Map<string, { lat: number; lng: number }>();
+    for (const d of currentTripData?.days ?? []) for (const st of d?.stops ?? []) if (st?.id && st.lat != null && st.lng != null) m.set(st.id, { lat: Number(st.lat), lng: Number(st.lng) });
+    return (id: string) => m.get(id) ?? null;
+  }, [currentTripData]);
   const tabScrollRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const [activeDay, setActiveDay] = useState(0);
   // TEST app (Stops page, design "FINAL", Phil 16 Nov 2026): a first tab before the days shows every rated place
@@ -280,6 +289,10 @@ export default function TripScreen() {
     });
     return () => { off(); if (t) clearTimeout(t); };
   }, [tripId]);
+  // What the cameras see now, today only (round 10, R3-2): said beside the forecast where their majority reads against it.
+  const camToday = OPTION3_UI && !!shownDay?.date && shownDay.date === clock.date && !pastDay;
+  const tripCams = useTripCamerasNow(camToday ? tripId : null);
+  const camNow = camToday ? camerasNow(tripCams, Date.now()) : null;
   const dayDrives = useDayDrives(OPTION3_UI ? tripId : null, shownDay?.date, shownStops.map((x: any) => x.id));
   const { count: placeCount } = useTripPlaces(OPTION3_UI ? tripId : null, currentTripData);
   const tiles = useMemo(() => weekTiles(planner?.week ?? null, tripDays, id => planner?.tiers.get(id) ?? null, todayDate, planTz, todayOver, clock.min),
@@ -526,6 +539,23 @@ export default function TripScreen() {
   // overlap marks: dayOrder drivePrev / shownList).
   const prevOf = drivePrev(nowRows.length, rowKinds);
   const driveOf = (i: number) => prevOf[i] >= 0 ? driveBetween(nowRows[prevOf[i]], nowRows[i], storedPrev.get(nowRows[i]?.id) ?? null, dayDrives, labelMinutes) : null;
+  // The day's cards as shown (time and the CHANCE each shows): the day weather's Morning / Afternoon words read off them,
+  // the same count against the same number (round 10, T10; DayWeatherOverview skyParts).
+  const skyCards: SkyCard[] = (!planner?.run || isLightOnly(planner.run) || pastDay) ? [] : nowRows.flatMap((r: any, i: number) => {
+    if (!r?.shot_type || r.shot_type === 'logistics' || !planner.tiers.get(r.id) || rowKinds?.[i]?.kind === 'skipped' || nowAt?.passed[i]) return [];
+    if (planner.nailed?.has(r.id) || planner.cloudOk?.has(r.id)) return [];
+    const h = stopHint(r.id, planner, r.name, r.time_label);
+    const at = tripMs(day?.date, labelMinutes(r.time_label), planTz);
+    return h && !h.done && !h.dark && at != null ? [{ at, pct: Math.round(h.p * 100) }] : [];
+  });
+  // The forecast for this hour (the day's sky slot nearest now) against the cameras: the day weather says what they see.
+  const skyNowPct = (() => {
+    if (!camNow || !planner?.sky?.slots?.length) return null;
+    let best: { out: number } | null = null, gap = 31 * 60_000;
+    for (const x of planner.sky.slots) { const d = Math.abs(Date.parse(x.t) - Date.now()); if (d < gap) { gap = d; best = x; } }
+    return best ? best.out : null;
+  })();
+  const camLine = camNow && camerasDisagree(camNow, skyNowPct) ? camNowText(camNow) : null;
   // Press and hold (T12): a stop's mark only once its time has come (trip time); before that the bubble says so.
   const notYet = (item: any): string | null => {
     if (!day?.date || pastDay || day.date < clock.date) return null;
@@ -699,7 +729,7 @@ export default function TripScreen() {
             {day?.date ? (
               <DayBar tripId={tripId} date={day.date} planner={planner} score={scoreShown} past={pastDay} places={places3}
                 details={score?.reasons ?? []} days={days} weekSame={weekSame} earlier={earlier} onUse={() => { setPop(null); setGhost(true); }}
-                weather={<TDayWeather stops={stops} weather={dayWeather} sky={planner?.sky ?? null} tz={planTz} />} />
+                weather={<TDayWeather stops={stops} weather={dayWeather} sky={planner?.sky ?? null} tz={planTz} cards={skyCards} camLine={camLine} />} />
             ) : null}
           </View>
         ) : PLANNER_ON ? (
@@ -718,6 +748,9 @@ export default function TripScreen() {
           {nowAt && nowAt.index === index ? <NowLine label={clock.label} /> : null}
           <View style={nowAt?.passed[index] ? styles.passedRow : null}>
           <TimelineRow item={item} index={index} isLast={index === (ghostRows ?? stops).length - 1} weather={dayWeather[item.id]} dayDate={day?.date}
+            dayRows={dayWeather} posOf={posOf}
+            // the cameras now, on today's card that is under way or starts within the hour (R3-2)
+            camNow={camNow && !nowAt?.passed[index] && (labelMinutes(item.time_label) ?? 1e9) <= clock.min + 60 ? camNow : null}
             planner={planner} ghost={ghostRows ? ghostRows[index]?.tag : null}
             // any photo stop, at once: waiting for T's plan to load made an early hold open the stop page (emulator, 29 Nov 2026)
             onHold={OPTION3_UI ? (x, y) => setMarkFor({ stopId: item.id, name: item.name, x, y, notYet: notYet(item),
