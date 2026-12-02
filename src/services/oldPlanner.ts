@@ -60,9 +60,13 @@ export function tenPair(ten: number | null, tenMine: number | null): string {
 // another day"); a count of forecasts is dropped, so only the one CHANCE number on the row speaks. today = the trip's
 // date (YYYY-MM-DD); the year of a named day is today's (or the next, across New Year).
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
-export function moveWhyPlain(why: string | null | undefined, today: string): string | null {
+// onDay: the place (another entry of it) is already on Phil's list for that date (round 10, R3-7: Tue's Snake River
+// Overlook and Jenny Lake read "Moved here from another day" while both were on Tuesday; T's plan had used the trip's
+// entry of the place from another day). Then the place was not moved here, and no "moved here" is said.
+export function moveWhyPlain(why: string | null | undefined, today: string, onDay = false): string | null {
   if (!why) return null;
-  let t = String(why).replace(/[:,;]?\s*(good|a good shot)?\s*in \d+ of \d+ forecasts( today| there| here)?/gi, '').trim();
+  if (onDay && /^\s*moved here from\b/i.test(String(why))) return null;
+  let t = String(why).replace(/[:,;]?\s*(good|a good shot)?\s*in \d+ of \d+ forecasts( today| there| here| then)?(\s*vs \d+ of \d+( forecasts)?( at yours| there| here)?)?/gi, '').trim();
   t = t.replace(/from your (Mon|Tue|Wed|Thu|Fri|Sat|Sun)\w*,? (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w* (\d{1,2})/gi, (all, wd: string, mon: string, d: string) => {
     const y = Number(today.slice(0, 4)), m = MONTHS.indexOf(mon.slice(0, 3).toLowerCase()) + 1;
     let iso = `${y}-${String(m).padStart(2, '0')}-${String(Number(d)).padStart(2, '0')}`;

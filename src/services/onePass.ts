@@ -16,9 +16,10 @@ export const ONE_PASS_UI = true;   // Phil OK'd the before / after, 18 Nov 2026
 export type ReplanMode = 'today' | 'rest';
 
 // What the button does right now (RPC planner_t_replan_mode): today + the rest, or tomorrow on.
-export async function replanMode(tripId: string): Promise<ReplanMode> {
+// null = not known (no signal): never guess "Tomorrow on" (round 10, R3-13: the offline start said "Tomorrow on" mid-day).
+export async function replanMode(tripId: string): Promise<ReplanMode | null> {
   const { data, error } = await supabase.rpc('planner_t_replan_mode', { p_trip: tripId });
-  if (error || !data?.ok) return 'rest';
+  if (error || !data?.ok) return null;
   return data.mode === 'today' ? 'today' : 'rest';
 }
 

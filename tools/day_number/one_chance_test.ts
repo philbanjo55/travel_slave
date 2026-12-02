@@ -67,9 +67,10 @@ const shown = mine.visits.filter((x: any) => tierOf(x.stop_id) && x.p_good != nu
 const avg = shown.reduce((a: number, b: number) => a + b, 0) / shown.length;
 eq('day number = average of the cards', dayTen(mine, tierOf)!, avg / 10);
 eq('Tue: cards 33/34/34/40 average 35%', Math.round(avg), 35);
-eq('Tue reads 3, not 4', tenText(dayTen(mine, tierOf)), '3');
-eq('and its word is the stops\' word', tenVerdict(dayTen(mine, tierOf)), verdictOf(avg / 100));
-eq('Long shot', tenVerdict(dayTen(mine, tierOf)), 'long');
+// round 10: the average 3.525 rounds to the nearest (4) and the word is the band of the number shown
+eq('Tue reads 4 (3.525 rounded)', tenText(dayTen(mine, tierOf)), '4');
+eq('and its word is the number\'s band', tenVerdict(dayTen(mine, tierOf)), verdictOf(4 / 10));
+eq('Toss-up', tenVerdict(dayTen(mine, tierOf)), 'even');
 // Old plans with only the calibrated chance keep it (withChance behaviour)
 const old = { visits: [{ stop_id: 'cun', start: iso(9), p_good: 0.17, chance: 0.5 }] } as any;
 oneChance([old]);

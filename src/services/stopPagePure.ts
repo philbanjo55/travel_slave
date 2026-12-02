@@ -160,3 +160,41 @@ export function stayBestAt(slots: { t: string; out: number }[] | null | undefine
 export function weatherFromT(plannerOn: boolean, planner: { run?: unknown; week?: { byDate?: { size: number } } | null } | null | undefined): boolean {
   return plannerOn && (planner == null || !!planner.run || !!planner.week?.byDate?.size);
 }
+
+// The long stay's best moment in words (round 10, R3-11: "All 6 say peaks hidden at 3:15 PM, best of your stay" read as
+// if a hidden moment were good): "best of your stay" only when that moment is at least a Toss-up (40%), else it is only
+// the stay's highest chance. out = the moment's chance, 0-100.
+export const stayBestWords = (out: number | null | undefined) => (out != null && Math.round(out) >= 40 ? 'best of your stay' : "your stay's highest chance");
+
+// Why T goes at a time outside the day's best window (S6 / R3-3, round 10, 1 Dec 2026: North of Kelly "T goes 7:30 AM ·
+// 23% · Long shot · its best hour goes to Snake River Overlook": the shared best window 4:00-4:45 PM goes to Cunningham
+// Cabin at 4:30 PM in T's plan, Snake River ends at 4:10 PM; and T moved the stop off 44% at Phil's 2:00 PM to 23%, which
+// no best-window reason explains). Only from T's own plan:
+//   - the best window goes to the T visit that holds MOST of it ("its best hour goes to <that stop>");
+//   - when T's time is a clearly lower chance than Phil's own time, the best window is not the reason: the reason is what
+//     holds Phil's time in T's plan ("your 2:00 PM goes to <that stop>"), else no reason is given (never a false one).
+// visits: T's plan for the day, other places only; minutes are trip-local; tP / youP = the chances (0-1) at T's time / yours.
+export type WhyVisit = { name: string | null | undefined; from: number | null; to: number | null };
+export function tMoveWhy(o: {
+  visits: WhyVisit[]; winFrom: number; winTo: number; youFrom: number | null; youTo: number | null; youLabel?: string | null;
+  tP: number | null; youP: number | null;
+}): string | null {
+  const overlap = (v: WhyVisit, a: number, b: number) => (v.from == null || v.to == null ? 0 : Math.max(0, Math.min(v.to, b) - Math.max(v.from, a)));
+  const most = (a: number, b: number) => {
+    let best: WhyVisit | null = null, bo = 0;
+    for (const v of o.visits) { const x = overlap(v, a, b); if (v.name && x > bo) { bo = x; best = v; } }
+    return best;
+  };
+  const lower = o.tP != null && o.youP != null && Math.round(100 * o.tP) < Math.round(100 * o.youP) - 2;
+  if (lower) {
+    if (o.youFrom == null) return null;
+    const holds = most(o.youFrom, Math.max(o.youTo ?? o.youFrom + 15, o.youFrom + 15));
+    return holds?.name && o.youLabel ? `your ${o.youLabel} goes to ${holds.name}` : null;
+  }
+  const taken = most(o.winFrom, o.winTo);
+  return taken?.name ? `its best hour goes to ${taken.name}` : "fits T's route that day";
+}
+
+// Total cloud that is mostly high cloud (above the peaks) with little low cloud: S2, round 10. All in percent.
+export const cloudHigh = (total: number | null | undefined, low: number | null | undefined, high: number | null | undefined) =>
+  total != null && low != null && high != null && total >= 60 && low < 60 && high >= 50 && high > low;

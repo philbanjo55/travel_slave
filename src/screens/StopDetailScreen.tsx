@@ -12,7 +12,7 @@ import { usePhotoUpload } from '../hooks/usePhotoUpload';
 import { useTripStore } from '../store/tripStore';
 import StopTCard from '../components/planner/StopTCard';
 import { labelMinutes, minutesLabel, skyAt, skyWords, tzMinutes } from '../services/planner';
-import { daylit, judgeStay, weatherFromT } from '../services/stopPagePure';
+import { daylit, judgeStay, stayBestWords, weatherFromT } from '../services/stopPagePure';
 import StopWeatherCard from '../components/StopWeatherCard';
 import StopWeatherCompact from '../components/StopWeatherCompact';
 import MissingScreen from '../components/MissingScreen';
@@ -27,6 +27,7 @@ import StopLocationEditor from '../components/StopLocationEditor';
 import StopDurationEditor from '../components/StopDurationEditor';
 import StopPlannerSection from '../components/planner/StopPlannerSection';
 import StopCameraHero, { useNearbyFrames } from '../components/planner/StopCameraHero';
+import { camerasNow } from '../services/cameraAge';
 import { stopHint, useDayPlanner } from '../components/planner/DayPlannerHints';
 import { OPTION3_UI, PLANNER_ON } from '../utils/variant';
 import { colors, typography, spacing, radius } from '../theme';
@@ -246,11 +247,11 @@ export default function StopDetailScreen() {
       <ScrollView showsVerticalScrollIndicator={false} directionalLockEnabled disableScrollViewPanResponder
         onScroll={pingNearView} scrollEventThrottle={100}
         contentContainerStyle={{ paddingBottom: insets.bottom + 16 }}>
-        {hero ? <StopCameraHero cams={cams} weather={OPTION3_UI ? null : stop.weather ?? null} timeLabel={stop.time_label} onClosed={reloadCams} dayDate={day?.date} compact={OPTION3_UI} /> : null}
+        {hero ? <StopCameraHero cams={cams} weather={OPTION3_UI ? null : stop.weather ?? null} timeLabel={stop.time_label} onClosed={reloadCams} dayDate={day?.date} compact={OPTION3_UI} tripId={currentTripData?.trip?.id ?? null} /> : null}
         {/* Option 3 (Phil, 29 Nov 2026): the weather is a small card that is always there, More opens the full one. */}
         {OPTION3_UI ? <StopWeatherCompact stopId={stop.id} shotType={stop.shot_type} dayDate={day?.date} weather={stop.weather ?? null} timeLabel={stop.time_label}
           skyText={stayRead.long && stayRead.best && !stopDark ? skyWords(stayRead.best.slot) : stopSky ? skyWords(stopSky.start, stopHintNow && !stopHintNow.done ? Math.round(stopHintNow.p * 100) : null) : stopDark ? stopDark : null}
-          skyAtLabel={stayRead.long && stayRead.best && !stopDark ? `${minutesLabel(stayRead.best.min)}, best of your stay` : null} fromT={wxFromT} sky={planner?.sky ?? null} tz={planner?.run?.params?.tz ?? currentTripData?.trip?.timezone ?? undefined}
+          skyAtLabel={stayRead.long && stayRead.best && !stopDark ? `${minutesLabel(stayRead.best.min)}, ${stayBestWords(stayRead.best.slot.out)}` : null} fromT={wxFromT} sky={planner?.sky ?? null} tz={planner?.run?.params?.tz ?? currentTripData?.trip?.timezone ?? undefined}
           sunAt={stop.lat != null && stop.lng != null ? { lat: stop.lat, lng: stop.lng } : null} /> : null}
         {PLANNER_ON && !OPTION3_UI && !hero ? (
           <StopWeatherCard stopId={stop.id} shotType={stop.shot_type} dayDate={day?.date} weather={stop.weather ?? null} />
@@ -309,7 +310,7 @@ export default function StopDetailScreen() {
         {PLANNER_ON && OPTION3_UI ? (
           <StopTCard stopId={stop.id} planner={planner} tripId={currentTripData?.trip?.id ?? null} tripDate={day?.date ?? null}
             days={currentTripData?.days ?? []} timeLabel={stop.time_label ?? null} tz={currentTripData?.trip?.timezone ?? undefined}
-            name={stop.name} duration={stop.duration_minutes ?? null} />
+            name={stop.name} duration={stop.duration_minutes ?? null} camNow={camerasNow(cams, Date.now())} />
         ) : null}
         {PLANNER_ON && !OPTION3_UI && (
           <StopPlannerSection stopId={stop.id} planner={planner} tripId={currentTripData?.trip?.id ?? null} tripDate={day?.date ?? null}

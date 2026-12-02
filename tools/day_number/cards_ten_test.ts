@@ -30,10 +30,10 @@ const rows = [
   { id: 'jen', name: 'Jenny Lake', time_label: '10:45 AM', duration_minutes: 390, shot_type: 'lake' },
 ];
 const tierOf = (id: string) => tiers.get(id) ?? null;
-eq("T's plan alone (old number, done visit left out now; rounded down, round 8)", tenText(dayTen(best, tierOf)), '7');
+eq("T's plan alone (old number, done visit left out now; rounded to nearest, round 10)", tenText(dayTen(best, tierOf)), '8');
 const t = cardsTen(rows, planner, { nowMin: 9 * 60 + 13, minutesOf: labelMinutes });
 eq('cards average (76, 76, 77)', t, 10 * (0.76 + 0.76 + 0.77) / 3);
-eq('shown 7 (7.6 rounds down, round 8)', tenText(t), '7'); eq('Good bet day', tenVerdict(t), 'good');
+eq('shown 8 (7.6 rounds to 8, round 10)', tenText(t), '8'); eq('Good bet day', tenVerdict(t), 'good');
 // later in the day: Taggart over (1:10 PM), Snake River over: only Jenny Lake's card has a number
 eq('2 PM: only the card still ahead', cardsTen(rows, planner, { nowMin: 14 * 60, minutesOf: labelMinutes }), 7.7);
 // a nailed place shows no number: left out

@@ -9,7 +9,7 @@ import { countDisagrees, peaksOutIn, peaksWords } from '../../src/services/plann
 import { judgeStay } from '../../src/services/stopPagePure';
 let fail = 0;
 const eq = (name: string, got: any, want: any) => { const ok = JSON.stringify(got) === JSON.stringify(want); if (!ok) fail++; console.log(ok ? 'PASS' : 'FAIL', name, JSON.stringify(got), 'want', JSON.stringify(want)); };
-eq('all 6 hidden beside 40% (Toss-up): split', peaksWords(0, 6, 40), 'sources split on the peaks');
+eq('all 6 hidden beside 40% (Toss-up): unsure (round 10: unanimous sources, none sure)', peaksWords(0, 6, 40), 'sources unsure about the peaks');
 eq('2 of 6 out beside 47%: split', peaksOutIn(2, 6, 47), 'sources split on the peaks');
 eq('5 of 6 hidden beside 23% (Long shot): the count', peaksWords(1, 6, 23), '5 of 6 say peaks hidden');
 eq('all 6 hidden beside 9%: the count', peaksWords(0, 6, 9), 'all 6 say peaks hidden');
