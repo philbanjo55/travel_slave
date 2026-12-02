@@ -4534,7 +4534,9 @@ def pf_stop(s, tag, weather=True):
         # 7:00 AM and the row read "7:00 AM T.A. Moulton Barn, ..." (S9 'page did not open'). From the top again, any
         # time, only when the day holds that place once (a repeat needs its own time to pick the right visit).
         same = [x for x in srv_day_stops(s) if x['name'] == s['name']]
-        if len(same) != 1:
+        # run 18 (X2): Thu held Snake River twice on the server (your 7:05 AM entry that T moves to Wed, and T's own
+        # 7:30 AM entry), drawn as one row at T's time; only for a check that reads the place, not the visit (weather off)
+        if len(same) != 1 and weather:
             return None
         scroll_top()
         loose = lambda l, nm=s['name']: bool(re.match(r'^\d{1,2}:\d\d [AP]M ' + re.escape(nm[:50]), l))
@@ -6376,9 +6378,15 @@ def pf_feeds():
         fl = lines.get(name)
         if not fl:
             continue
-        live_f = 'live picture' in fl or fl.startswith('Live')
-        live_o = re.search(r'\blive\b', meta) is not None
-        (bad4 if live_f != live_o else ev4).append(f'{name[:26]}: overview {meta!r} / Feeds {fl!r}')
+        if 'prints its time' in fl:
+            # run 18: Feeds badge "Time on picture" (line "Live picture: the camera prints its time on it") and the
+            # overview's "time on the picture" are the same status in both places
+            same = 'time on the picture' in meta.lower()
+        else:
+            live_f = 'live picture' in fl or fl.startswith('Live')
+            live_o = re.search(r'\blive\b', meta) is not None
+            same = live_f == live_o
+        (bad4 if not same else ev4).append(f'{name[:26]}: overview {meta!r} / Feeds {fl!r}')
     pf_check('N5-4', not bad4 if (bad4 or ev4) else None, '; '.join(bad4 or ev4)[:600] or 'no camera read on both the overview and Feeds')
     PF['X6'] = (not bad and bool(cards), f"{'; '.join(bad)} " + f"cards {[(k[:28], v['km'], v['badge']) for k, v in list(cards.items())[:8]]}; sun at Moran {alt:.0f}°")
     pf_check('X6', PF['X6'][0], PF['X6'][1], caps[0])
