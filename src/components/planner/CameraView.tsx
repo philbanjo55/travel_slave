@@ -162,7 +162,8 @@ export function useLive(camera: CameraFrame['camera'] | undefined, on: boolean, 
 }
 
 // Full-size frame with Live (straight from the camera now) and labels.
-export function FrameModal({ item, onClose }: { item: CameraFrame | null; onClose: () => void }) {
+// status: the Feeds page's word on this camera (its picture's source time, stuck), so the big picture says the same (R3-6).
+export function FrameModal({ item, onClose, status }: { item: CameraFrame | null; onClose: () => void; status?: { status: string; sourceIso: string | null } | null }) {
   const [live, setLive] = useState(false);
   const liveView = useLive(item?.camera, live);
   const now = useNow();
@@ -170,7 +171,7 @@ export function FrameModal({ item, onClose }: { item: CameraFrame | null; onClos
   const { camera, frame } = item;
   const uri = live ? liveView?.uri : frame?.url ?? undefined;
   // Live was asked for: show the camera's picture as it is, with its own age (no saved stand-in).
-  const lv = live ? showFor({ camera, frame: null }, liveView, now, { printsClock: !!(frame as any)?.has_clock }) : null;
+  const lv = live ? showFor({ camera, frame: null }, liveView, now, { printsClock: !!(frame as any)?.has_clock, sourceIso: status?.sourceIso ?? null, stuck: status?.status === 'frozen' }) : null;
   const savedMin = frame ? minSince(frame.taken_at ?? frame.captured_at, now) : null;
   const liveMeta = !lv ? '' : lv.badge === 'loading' ? 'loading live' : lv.line.charAt(0).toLowerCase() + lv.line.slice(1);
   return (

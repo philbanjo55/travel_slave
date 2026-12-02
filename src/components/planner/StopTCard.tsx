@@ -12,7 +12,7 @@ import { VERDICT_TEXT, Verdict, isLightOnly, peaksOutIn, verdictOf } from '../..
 import { mineVisit, movedTo, samePlace } from '../../services/plannerWeek';
 import { bestDayAhead, placeOnDay } from '../../services/bestDay';
 import { TCurve, bestWindow, daylit, useSkyCurves } from '../../services/tCurve';
-import { judgeStay } from '../../services/stopPagePure';
+import { judgeStay, tMoveWhy } from '../../services/stopPagePure';
 import { replanFromNow } from '../../services/replanFromNow';
 import { failReplanNow, useReplanNow } from '../../services/replanNowStore';
 import { useTripStore } from '../../store/tripStore';
@@ -118,9 +118,9 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
   const tWhy = (() => {
     if (!tDiffers || tMin == null || winFrom == null || winTo == null || (tMin >= winFrom - 10 && tMin <= winTo + 10)) return null;
     if (cloudOk) return 'fine in cloud, so any hour works';
-    const taken = planner?.best?.visits.find(v => !samePlace(week, v.stop_id, stopId) && !v.booked && v.start && v.end
-      && (tzMinutes(v.start, tz) ?? 9999) <= winFrom + 15 && (tzMinutes(v.end, tz) ?? -1) >= winFrom);
-    return taken?.name ? `its best hour goes to ${taken.name}` : "fits T's route that day";
+    const visits = (planner?.best?.visits ?? []).filter(v => !samePlace(week, v.stop_id, stopId) && !v.booked && v.start && v.end)
+      .map(v => ({ name: v.name, from: tzMinutes(v.start!, tz), to: tzMinutes(v.end!, tz) }));
+    return tMoveWhy({ visits, winFrom, winTo, youFrom: youMin, youTo: endMin, youLabel: timeLabel, tP, youP: p });
   })();
   const tLine: React.ReactNode = !week || !tripDate || over ? null
     : bestV?.start ? (tDiffers ? <>T goes <Text style={st.yoursB}>{clock12(bestV.start, tz)}</Text>{tPct ? ` · ${tPct}` : ''}{bestVd && !cloudOk && !typicalDay ? <Text style={{ color: VCOLOR[bestVd], fontWeight: '700' }}> · {VERDICT_TEXT[bestVd]}</Text> : null}{tWhy ? ` · ${tWhy}` : ''}</> : null)

@@ -6,7 +6,7 @@ import { dayTen, peaksWords, peaksOutIn, tenText, tenVerdict, verdictOf, SPLIT_W
 import { skyParts } from '../../src/services/daySky';
 import { tripMs, weatherAt } from '../../src/services/cardWeather';
 import { camNowText, camerasDisagree, camerasNow } from '../../src/services/cameraAge';
-import { stayBestWords } from '../../src/services/stopPagePure';
+import { stayBestWords, tMoveWhy } from '../../src/services/stopPagePure';
 
 let fail = 0;
 const eq = (name: string, got: any, want: any) => { const ok = JSON.stringify(got) === JSON.stringify(want); if (!ok) fail++; console.log(ok ? 'PASS' : 'FAIL', name, JSON.stringify(got), ok ? '' : `want ${JSON.stringify(want)}`); };
@@ -87,6 +87,18 @@ eq('clear 2 of 3 against 23%', cc && camerasDisagree(cc, 23) ? camNowText(cc) : 
 // R3-11: a long stay's best moment that is still a Long shot is not "best"
 eq('best of your stay at 45%', stayBestWords(45), 'best of your stay');
 eq('all hidden at 12%: highest chance', stayBestWords(12), "your stay's highest chance");
+
+// S6 / R3-3: the reason names the stop that really holds the best window, and a move to a lower chance never borrows it
+const hm = (h: number, m = 0) => h * 60 + m;
+const wed = [{ name: 'Snake River Overlook', from: hm(14, 30), to: hm(16, 10) }, { name: 'Cunningham Cabin', from: hm(16, 30), to: hm(17, 10) },
+  { name: 'T.A. Moulton Barn', from: hm(8, 15), to: hm(12, 20) }];
+eq('Moulton: best 4:00-4:45 PM goes to Cunningham', tMoveWhy({ visits: wed, winFrom: hm(16), winTo: hm(16, 45), youFrom: hm(8), youTo: hm(12, 5), youLabel: '8:00 AM', tP: 0.34, youP: 0.34 }),
+  'its best hour goes to Cunningham Cabin');
+eq('North of Kelly 44% at 2 PM -> 23% at 7:30 AM: what holds 2 PM', tMoveWhy({ visits: wed, winFrom: hm(16), winTo: hm(16, 45), youFrom: hm(14), youTo: hm(14, 30), youLabel: '2:00 PM', tP: 0.23, youP: 0.44 }),
+  null);
+eq('lower chance, your time held by Snake River', tMoveWhy({ visits: wed, winFrom: hm(16), winTo: hm(16, 45), youFrom: hm(15), youTo: hm(15, 30), youLabel: '3:00 PM', tP: 0.23, youP: 0.44 }),
+  'your 3:00 PM goes to Snake River Overlook');
+eq('window free: route', tMoveWhy({ visits: [], winFrom: hm(16), winTo: hm(16, 45), youFrom: hm(9), youTo: hm(9, 30), youLabel: '9:00 AM', tP: 0.5, youP: 0.48 }), "fits T's route that day");
 
 console.log(fail ? `${fail} FAILED` : 'ALL PASS');
 if (fail) process.exit(1);
