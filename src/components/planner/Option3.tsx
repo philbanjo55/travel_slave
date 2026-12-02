@@ -6,7 +6,7 @@ import { format, parseISO } from 'date-fns';
 import { colors, spacing, radius } from '../../theme';
 import { ClaudeSpend, DayChange, EarlierDiff, PlanRun, clock12, clockAt, dateAt, dayChanges, dayClockAt, earlierDiff, earlierDiffers, earlierWords, fetchClaudeSpend, labelMinutes, spendLine, tzMinutes } from '../../services/planner';
 import { VERDICT_COLOR, VERDICT_TEXT, dayTen, isLightOnly, planKindPlain, tenPct, tenShown, tenText, tenVerdict, tileWords } from '../../services/plannerWords';
-import { TWeek, movedTo, samePlace } from '../../services/plannerWeekPure';
+import { TWeek, samePlace } from '../../services/plannerWeekPure';
 import { failReplanNow, useReplanNow } from '../../services/replanNowStore';
 import { usePlanningStatus, weatherOf } from '../../services/planningStatus';
 import { useReplanMode, MODE_SUB, replanTitle } from '../../services/onePass';
@@ -17,7 +17,8 @@ import { ReplanProgress, DayPlanner } from './DayPlannerHints';
 import { MiniCurve } from './TChart';
 import { PlanCheckRow, headline, scopeWords, usePlanReview } from './PlanCheck';
 import { auditLines, busyToday, missingWords, tierWords, useWeekAudit } from '../../services/weekAudit';
-import { changeCount, lowerWhyLine, moveReasons, placeChanges, skipWhy, weekdayOf } from '../../services/plannerDay';
+import { DARK_HEAD, changeCount, darkPart, lowerWhyLine, mineDarkPlaces, moveReasons, placeChanges, skipWhy, weekdayOf } from '../../services/plannerDay';
+import { tripMs } from '../../services/cardWeather';
 import { endsAfterDark } from '../../services/stopPagePure';
 import { TellTRow } from './TellT';
 import { shortStop } from './DayTimeline';
@@ -262,24 +263,32 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
     ...(planner?.best?.visits ?? []).map(v => v.name),
     ...busyToday(days, planner?.week?.byDate.get(todayB)?.best?.visits as any, todayB, tzMinutes(new Date(nowB * 60000).toISOString(), tzB) ?? 0, nowB * 60000, labelMinutes),
   ], [days, date, planner?.best, planner?.week, todayB, Math.floor(nowB / 5), tzB]);
-  const aud = useMemo(() => auditLines(missing, date, onDayNames, days), [missing, date, onDayNames, days]);
+  // T's visits this day and the places busy today: never "left out" of this day (round 15, N7-9)
+  const heldNames = useMemo(() => [
+    ...(planner?.best?.visits ?? []).map(v => v.name),
+    ...busyToday(days, planner?.week?.byDate.get(todayB)?.best?.visits as any, todayB, tzMinutes(new Date(nowB * 60000).toISOString(), tzB) ?? 0, nowB * 60000, labelMinutes),
+  ], [days, planner?.best, planner?.week, todayB, Math.floor(nowB / 5), tzB]);
+  const aud = useMemo(() => auditLines(missing, date, onDayNames, days, heldNames), [missing, date, onDayNames, days, heldNames]);
   const [missOpen, setMissOpen] = useState(false);
   const tz: string | undefined = planner?.run?.params?.tz;
   const dayWords = format(parseISO(date), 'EEE d MMM');
   const nowMinB = tzMinutes(new Date(nowB * 60000).toISOString(), tzB);
-  const dayStops = useMemo(() => {
-    const out: string[] = [];
-    for (const st of (days ?? []).find((d: any) => d.date === date)?.stops ?? []) {
+  // Tell T's examples (services/tellHint). Today (round 15, R3-8: "skip T.A. Moulton Barn today" named the stop under way,
+  // "nailed Shane Cabins" a stop not yet shot): dayStops = stops not begun yet, shotStops = stops already begun.
+  const { dayStops, shotStops } = useMemo(() => {
+    const out: string[] = [], shot: string[] = [];
+    const rows = [...((days ?? []).find((d: any) => d.date === date)?.stops ?? [])]
+      .sort((x: any, y: any) => (labelMinutes(x.time_label) ?? 1e4) - (labelMinutes(y.time_label) ?? 1e4));
+    for (const st of rows) {
       // a place already nailed is no example ("nailed Glacier View" on Thu for a nailed place: T20, round 8)
       if (!st.shot_type || st.shot_type === 'logistics' || planner?.nailed?.has(st.id)) continue;
-      // today: only stops still ahead or under way (round 10, R3-8: "skip Taggart & Bradley Lakes today" at 3:21 PM, its
-      // 6:30 AM-1:10 PM stay over)
       const a = labelMinutes(st.time_label);
-      if (date === todayB && a != null && nowMinB != null && a + Number(st.duration_minutes ?? 0) <= nowMinB) continue;
       const n = shortStop(st.name);
-      if (n && !out.includes(n)) out.push(n);
+      if (!n) continue;
+      if (date === todayB && a != null && nowMinB != null && a <= nowMinB) { if (!shot.includes(n)) shot.push(n); continue; }
+      if (!out.includes(n)) out.push(n);
     }
-    return out;
+    return { dayStops: out, shotStops: date === todayB ? shot.filter(n => !out.includes(n)) : null };
   }, [days, date, planner?.nailed, todayB, nowMinB != null ? Math.floor(nowMinB / 5) : null]);
   const dayFc = useDayForecast(past ? null : tripId, date, planner?.run?.created_at ?? null);
   const clockNow = useNow(30_000);
@@ -317,7 +326,9 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
   const posOf = new Map<string, any>((days ?? []).flatMap((d: any) => d.stops ?? []).map((x: any) => [x.id, x]));
   const tDark = endsAfterDark((planner.best?.visits ?? []).filter(v => !v.booked && !v.done && v.start && v.end && planner.tiers.get(v.stop_id))
     .map(v => ({ name: v.name, start: Date.parse(v.start!), end: Date.parse(v.end!), lat: posOf.get(v.stop_id)?.lat, lng: posOf.get(v.stop_id)?.lng })));
-  const tDarkText = tDark.length ? `T's plan ends after dark: ${tDark.map(x => `${shortName(x.name)} to ${clockAt(new Date(x.end), tz)}`).join(', ')} (sunset ${clockAt(new Date(tDark[0].sunset), tz)})` : null;
+  // round 15 (R3-4): sunset and T's dark (civil dusk) both named, and "on your list too" where your own row ends after sunset
+  const mineDark = tDark.length ? mineDarkPlaces((days ?? []).find((d: any) => d.date === date)?.stops ?? [], l => tripMs(date, labelMinutes(l), tz)) : null;
+  const tDarkText = tDark.length ? `${DARK_HEAD}: ${tDark.map(x => darkPart(x, tz, !!mineDark?.has(shortStop(x.name).toLowerCase()))).join('; ')}` : null;
   const reasonOf = (c: DayChange) => moveReasons([c], planner, date)[0] ?? null;
   // the plan on screen, for the plan check to say whether it checked this one (round 13, N5-1)
   const shownPlan = { id: planner.run.id ?? null, made: planner.run.created_at ?? null, visits: (planner.best?.visits ?? []) as any[] };
@@ -475,7 +486,7 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
       ) : null}
       {flagged && checkOpen ? <PlanCheckRow tripId={tripId} date={date} tz={tz} onTellT={setTell} startOpen plan={shownPlan} /> : null}
       {past ? <Text style={styles.barSub}>This day is over: nothing to change.</Text> : (
-        <TellTRow tripId={tripId} date={date} dayLabel={dayWords} places={places} open={tell} onOpened={() => setTell(null)} dayStops={dayStops}
+        <TellTRow tripId={tripId} date={date} dayLabel={dayWords} places={places} open={tell} onOpened={() => setTell(null)} dayStops={dayStops} shotStops={shotStops}
           when={date === todayB ? 'today' : format(parseISO(date), 'EEE')}
           side={weekSame ? (
             <View style={[styles.useBtn, styles.useSame]} accessibilityRole="button" accessibilityState={{ disabled: true }}

@@ -176,7 +176,8 @@ export default function StopWeatherCompact({ stopId, shotType, dayDate, weather,
           </View>
         ) : null}
         <View style={st.nums}>
-          <Num k="Cloud" v={cloudV != null && highCloud ? `${pctT(cloudV)} high` : pctT(cloudV)} />
+          {/* "high" on a small line of its own (round 15, N7-7: "90% high" squeezed the row to "Wind 3 mph …", "Sun 7:39–4:…") */}
+          <Num k="Cloud" v={pctT(cloudV)} sub={cloudV != null && highCloud ? 'high cloud' : null} />
           <Num k="Low cloud" v={pctT(mid ? mid.low : row.cloud_cover_low_pct)} />
           <Num k="Rain chance" v={pctT(rainChanceOf(row))} />
           <Num k="Wind" v={wind} />
@@ -194,11 +195,13 @@ export default function StopWeatherCompact({ stopId, shotType, dayDate, weather,
   );
 }
 
-function Num({ k, v }: { k: string; v: string }) {
+// One number of the row: never cut with "…" (round 15, N7-7): a value too wide for its column is drawn smaller.
+function Num({ k, v, sub }: { k: string; v: string; sub?: string | null }) {
   return (
     <View style={st.num}>
-      <Text style={st.numK}>{k}</Text>
-      <Text style={st.numV} numberOfLines={1}>{v}</Text>
+      <Text style={st.numK} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{k}</Text>
+      <Text style={st.numV} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{v}</Text>
+      {sub ? <Text style={st.numS} numberOfLines={1}>{sub}</Text> : null}
     </View>
   );
 }
@@ -226,6 +229,7 @@ const st = StyleSheet.create({
   num: { flexShrink: 1 },
   numK: { fontSize: 12, color: colors.textSecondary },
   numV: { fontSize: 15, color: colors.textPrimary, fontWeight: '500', marginTop: 1 },
+  numS: { fontSize: 10, color: colors.textSecondary, marginTop: 1 },
   foot: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 10, gap: 8 },
   footText: { fontSize: 11, color: '#666666', flexShrink: 1 },
   more: { fontSize: 12, color: colors.signalOk, fontWeight: '600' },

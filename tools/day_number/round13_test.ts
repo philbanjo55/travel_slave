@@ -56,7 +56,8 @@ eq('no reason argues against the move', r.some(x => /waits at|is free on T|is dr
 const pos = (id: string) => (id === 'snake' ? { lat: 43.754, lng: -110.624 } : id === 'tp' ? { lat: 43.718, lng: -110.66 } : { lat: 43.66, lng: -110.66 });
 const tiers = new Map<string, string | null>([['moul', 'GOD'], ['tp', 'S'], ['snake', 'GOD']]);
 const wd = weekDark(week, '2026-12-01', Date.parse(at('2026-12-01', '22:00')), tiers, pos, tz);
-eq('accept bar: Wed Snake River after dark', /^T's plan ends after dark: Wed Snake River Overlook to 5:15 PM \(sunset 4:4[5-8] PM\)$/.test(String(wd).replace(/[  ]/g, ' ')), true);
+// round 15 (R3-4): "after sunset", with T's own dark (civil dusk) named
+eq('accept bar: Wed Snake River after sunset', /^T's plan ends after sunset: Wed Snake River Overlook to 5:15 PM \(sunset 4:4[5-8] PM, dark 5:1[4-9] PM\)$/.test(String(wd).replace(/[  ]/g, ' ')), true);
 eq('after Snake River has ended today, nothing to warn', weekDark(week, D, Date.parse(at(D, '17:30')), tiers, pos, tz), null);
 
 // 3. NEW-3: Wed Moulton 2 of 7 out beside 36%, Thu Shane 2 of 7 beside 34%: 2 of 7 reads 29%: unsure

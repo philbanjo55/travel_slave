@@ -2,7 +2,7 @@
 // big subjects on T's plan and on Phil's own day, the week from today, one line per change
 // saying where the stop went and why, and a flag when the morning re-plan came too late.
 import { DayChange, Plan, PlanRun, PlanVisit, clockAt, labelMinutes, mineReason, tzMinutes } from './planner';
-import { LOWER_WORDS, RouteStop, chanceCmp, endsAfterDark, takenBy } from './stopPagePure';
+import { DarkEnd, LOWER_WORDS, RouteStop, chanceCmp, endsAfterDark, takenBy } from './stopPagePure';
 import { VERDICT_TEXT, chancePct, countText, dayTen, expShots, isBig, isLightOnly, lateReplan, verdictOf } from './plannerWords';
 import { Placement, TWeek, WeekTotals, mineLeftOut, mineVisit, movedTo, samePlace, weekTotals } from './plannerWeekPure';
 import { shortStop } from './dayOrder';
@@ -228,12 +228,33 @@ export function dayScore(planner: DayCore | null, date: string, dayStops: any[],
 }
 
 
+// ---- After sunset, in plain and true words (round 15, R3-4) ----------------------------------------------------------------
+// "T's plan ends after dark: Cunningham Cabin to 5:15 PM (sunset 4:45 PM)" used sunset while T's own rule is done by civil
+// dusk (5:16 PM there), and blamed T for a visit your own list has too (your 4:30-5:10 PM Cunningham). Now: "T's plan ends
+// after sunset: Cunningham Cabin to 5:15 PM (sunset 4:45 PM, dark 5:16 PM), on your list too". mine = whether your own
+// list has that place ending after sunset too (by place name); wd = the weekday, for the Accept bar's lines.
+export function darkPart(x: DarkEnd, tz: string | null | undefined, mine: boolean, wd?: string | null): string {
+  const c = (ms: number) => clockAt(new Date(ms), tz);
+  return `${wd ? `${wd} ` : ''}${shortStop(x.name)} to ${c(x.end)} (sunset ${c(x.sunset)}${x.dark ? `, dark ${c(x.dark)}` : ''})${mine ? ', on your list too' : ''}`;
+}
+export const DARK_HEAD = "T's plan ends after sunset";
+// Your rows of a day that end after sunset there, by place (lower-case short name): the "on your list too" test.
+export function mineDarkPlaces(rows: { name?: string | null; time_label?: string | null; duration_minutes?: number | null; lat?: number | null; lng?: number | null }[],
+                               startMs: (label: string | null | undefined) => number | null): Set<string> {
+  const vs = rows.flatMap(r => {
+    const a = startMs(r.time_label), d = Number(r.duration_minutes ?? 0);
+    return a != null && d > 0 ? [{ name: String(r.name ?? ''), start: a, end: a + d * 60_000, lat: r.lat, lng: r.lng }] : [];
+  });
+  return new Set(endsAfterDark(vs).map(x => shortStop(x.name).toLowerCase()));
+}
+
 // ---- The Accept bar says what Accept does (round 13, fifth review, 2 Dec 2026) --------------------------------------------
 // R3-4: T's own Wed plan runs Snake River Overlook to 5:15 PM (sunset 4:46 PM); the day bar said so, but the Accept bar
 // ("Accept T's plan from now on") offered the whole week with no word. weekDark: every T row Accept would apply (today's
 // still ahead, every later day's) that runs past sunset, in the day bar's own words, one line for the bar.
 export function weekDark(week: TWeek | null | undefined, today: string, nowMs: number, tiers: Map<string, string | null> | null | undefined,
-  posOf: (stopId: string) => { lat?: number | null; lng?: number | null } | null | undefined, tz?: string | null): string | null {
+  posOf: (stopId: string) => { lat?: number | null; lng?: number | null } | null | undefined, tz?: string | null,
+  mineOn?: (date: string) => Set<string>): string | null {
   const parts: string[] = [];
   let sunsetAt: number | null = null;
   for (const d of week?.days ?? []) {
@@ -241,12 +262,13 @@ export function weekDark(week: TWeek | null | undefined, today: string, nowMs: n
     const vs = (d.best.visits ?? []).filter(v => !v.booked && !(v as any).done && v.start && v.end && tiers?.get(v.stop_id)
       && (d.date !== today || Date.parse(v.end) > nowMs));
     const dk = endsAfterDark(vs.map(v => ({ name: v.name, start: Date.parse(v.start!), end: Date.parse(v.end!), lat: posOf(v.stop_id)?.lat, lng: posOf(v.stop_id)?.lng })));
+    const mine = mineOn ? mineOn(d.date) : new Set<string>();
     for (const x of dk) {
-      parts.push(`${weekdayOf(d.date)} ${shortStop(x.name)} to ${clockAt(new Date(x.end), tz)} (sunset ${clockAt(new Date(x.sunset), tz)})`);
+      parts.push(darkPart(x, tz, mine.has(shortStop(x.name).toLowerCase()), weekdayOf(d.date)));
       sunsetAt = sunsetAt ?? x.sunset;
     }
   }
-  return parts.length ? `T's plan ends after dark: ${parts.join('; ')}` : null;
+  return parts.length ? `${DARK_HEAD}: ${parts.join('; ')}` : null;
 }
 // N5-3: the robot trip's preview read "4 moved or added · 4 new times" (8) and Accept then changed 14 stops: the line
 // counted only stops that change day or time, while Accept (solver_apply_plan's stops_changed) also counts stops whose

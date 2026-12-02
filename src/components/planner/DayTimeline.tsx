@@ -11,7 +11,7 @@ import { sunPosition, parseTimeLabel, SUN_UP_GEO } from '../../utils/sunEngine';
 import { OPTION3_UI } from '../../utils/variant';
 import { MarkPill } from './MarkShot';
 import { driveWords, shortStop } from '../../services/dayOrder';
-import { Pos, tripMs, weatherAt } from '../../services/cardWeather';
+import { Pos, noTempText, tripMs, weatherAt } from '../../services/cardWeather';
 import { CamNow, camNowText, camerasDisagree } from '../../services/cameraAge';
 
 const AMBER = '#e0b34a';
@@ -234,10 +234,12 @@ function ShootCard3({ item, weather: own, planner, ghost, dayDate, overlap, past
   // sat beside T's 38% from all of them): "26°F · 5 of 6 say peaks hidden". The old one-source word stays only where T
   // has no sky for the day (a trip T does not plan); a typical-light day shows the temperature alone.
   const sk = typical ? null : skyAt(planner?.sky, item.time_label, item.duration_minutes, planner?.run?.params?.tz, hint && !hint.dark ? Math.round(hint.p * 100) : null);
-  const temp = w && w.temperature_c != null ? `${Math.round(cToF(w.temperature_c))}°F` : null;
+  // no reading near the card's time: said, not left out (round 15, N7-8)
+  const tempF = w && w.temperature_c != null ? `${Math.round(cToF(w.temperature_c))}°F` : null;
+  const temp = tempF ?? (typical || !planner?.run ? null : noTempText(w, dayRows ? Object.values(dayRows) : null, item.time_label));
   // the count's words read against the card's own number: "sources split on the peaks" when they point different ways
   const wx = sk ? [temp, skyWords(sk.start, hint && !hint.dark ? Math.round(hint.p * 100) : null)].filter(Boolean).join(' · ')
-    : temp ? (planner?.run ? temp : `${temp} · ${conditionsText(w!.weather_code).toLowerCase()}`) : null;
+    : temp ? (planner?.run || !tempF ? temp : `${temp} · ${conditionsText(w!.weather_code).toLowerCase()}`) : null;
   // One number, called CHANCE (Phil, 30 Nov 2026: "we are looking at the percent chance of a hit shot, with that
   // percent being decided upon mainly by are the peaks out"): the visit's p_good, which the plan loaders set to the
   // chance the peaks are out at its time (plannerWords oneChance), so the card, the day number, the tiles and the stop

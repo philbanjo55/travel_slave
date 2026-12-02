@@ -28,7 +28,7 @@ import {
 import { DayScoreCard, dayScore, moveReasons, useDayPlanner } from '../components/planner/DayPlannerHints';
 import { VERDICT_TEXT, isLightOnly, shotsText, verdictOf } from '../services/plannerWords';
 import { bestDayAhead } from '../services/bestDay';
-import { acceptLine, weekDark } from '../services/plannerDay';
+import { acceptLine, mineDarkPlaces, weekDark } from '../services/plannerDay';
 import { briefSeenAt } from '../services/plannerSeen';
 import { GhostTag, TimelineRow, shortStop } from '../components/planner/DayTimeline';
 import { MarkShotLayer, MarkTarget } from '../components/planner/MarkShot';
@@ -220,7 +220,9 @@ export default function TripScreen() {
   const acceptDark = useMemo(() => {
     if (!ghost || !planner?.week) return null;
     const pos = new Map<string, any>(tripDays.flatMap((d: any) => d.stops ?? []).map((x: any) => [x.id, x]));
-    return weekDark(planner.week, clock.date, Date.now(), planner.tiers, id => pos.get(id), planTz);
+    // "on your list too" where your own rows of that day end after sunset at the same place (round 15, R3-4)
+    const mineOn = (date: string) => mineDarkPlaces(tripDays.find((d: any) => d.date === date)?.stops ?? [], l => tripMs(date, labelMinutes(l), planTz));
+    return weekDark(planner.week, clock.date, Date.now(), planner.tiers, id => pos.get(id), planTz, mineOn);
   }, [ghost, planner, tripDays, clock.date, planTz]);
   const acceptAll = useCallback(async () => {
     setAccepting(true);

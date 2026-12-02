@@ -297,7 +297,16 @@ export const cloudHigh = (total: number | null | undefined, low: number | null |
 // late), "Use T's plan" offered it with no word, and Phil's own faded Cunningham Cabin 4:30-5:10 PM had no warning. One
 // test for every row on both lists: the sun is up at the stop when the row starts and down when it ends. sunset = the
 // minute the sun goes down there (found by halving the stay), for the words "sunset 4:47 PM".
-export type DarkEnd = { name: string; end: number; sunset: number };
+// dark (round 15, R3-4): civil dusk there (the sun 6 deg down), T's own "done by dark" rule, so a line can say both.
+export type DarkEnd = { name: string; end: number; sunset: number; dark?: number | null };
+export const CIVIL_DUSK_GEO = -6;
+export function civilDusk(after: number, lat: number, lng: number): number | null {
+  let lo = after, hi = after + 2 * 3600_000;
+  if (sunPosition(hi, lat, lng).geo >= CIVIL_DUSK_GEO) return null;
+  if (sunPosition(lo, lat, lng).geo < CIVIL_DUSK_GEO) return lo;
+  while (hi - lo > 30_000) { const m = (lo + hi) / 2; if (sunPosition(m, lat, lng).geo >= CIVIL_DUSK_GEO) lo = m; else hi = m; }
+  return hi;
+}
 export function sunsetWithin(a: number, b: number, lat: number, lng: number): number | null {
   if (!(b > a) || sunPosition(a, lat, lng).geo < SUN_UP_GEO || sunPosition(b, lat, lng).geo >= SUN_UP_GEO) return null;
   let lo = a, hi = b;
@@ -310,7 +319,7 @@ export function endsAfterDark(visits: { name: string; start: number; end: number
     const la = Number(v.lat), lo = Number(v.lng);
     if (v.lat == null || v.lng == null || !Number.isFinite(la) || !Number.isFinite(lo) || !Number.isFinite(v.start) || !Number.isFinite(v.end)) continue;
     const s = sunsetWithin(v.start, v.end, la, lo);
-    if (s != null && sunPosition(v.end, la, lo).az > 180) out.push({ name: v.name, end: v.end, sunset: s });
+    if (s != null && sunPosition(v.end, la, lo).az > 180) out.push({ name: v.name, end: v.end, sunset: s, dark: civilDusk(s, la, lo) });
   }
   return out;
 }
