@@ -128,7 +128,7 @@ export default function StopDetailScreen() {
   // TEST app only (mockup S3e): the nearest camera's picture on top with the
   // forecast over it, the planner's chance for this stop, the weather folded.
   const planner = useDayPlanner(PLANNER_ON ? currentTripData?.trip?.id ?? null : null, day?.date, currentTripData?.days ?? []);
-  const stopSky = skyAt(planner?.sky, stop?.time_label, stop?.duration_minutes, planner?.run?.params?.tz);
+
   // The weather headline reads the stay as the T card does (stopPagePure judgeStay, S9 round 5): a stay of 45 min or
   // more at its best moment ("4 of 6 say peaks hidden at 9:00 AM, best of your stay"), a shorter one at its start.
   const skyTz = planner?.run?.params?.tz;
@@ -138,6 +138,9 @@ export default function StopDetailScreen() {
     stayLit ? (s => stayLit(s.t)) : null);
   // a stay wholly before sunrise / after sunset says so in the weather line too (the card's own words, oneChance)
   const stopHintNow = stop ? stopHint(stop.id, planner, stop.name, stop.time_label) : null;
+  // the words are read at the moment of the chance shown beside them (round 12, NEW-3; the trip card does the same)
+  const stopSky = skyAt(planner?.sky, stop?.time_label, stop?.duration_minutes, planner?.run?.params?.tz,
+    stopHintNow && !stopHintNow.done && !stopHintNow.dark ? Math.round(stopHintNow.p * 100) : null);
   // The weather card keeps to plain facts on a trip T plans (S1). Decided before T's plan has loaded too (round 9, run
   // 10: the first seconds of Jenny Lake's page showed "EXCELLENT · Dry, calm, clear — go · 9 of 10 shootable" because
   // the card took "no plan yet" for "T does not plan this trip"); a trip T has no plan for at all shows the stars once

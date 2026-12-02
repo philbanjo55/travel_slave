@@ -12,7 +12,7 @@ import { VERDICT_TEXT, Verdict, isLightOnly, peaksOutIn, verdictOf } from '../..
 import { mineVisit, movedTo, samePlace } from '../../services/plannerWeek';
 import { bestDayAhead, placeOnDay } from '../../services/bestDay';
 import { TCurve, bestWindow, daylit, useSkyCurves } from '../../services/tCurve';
-import { judgeStay, tMoveWhy } from '../../services/stopPagePure';
+import { atYourTime, chanceCmp, freeOnT, judgeStay, numberRepeats, tMoveWhy } from '../../services/stopPagePure';
 import { CamNow, camNowText, camerasDisagree } from '../../services/cameraAge';
 import { replanFromNow } from '../../services/replanFromNow';
 import { failReplanNow, useReplanNow } from '../../services/replanNowStore';
@@ -118,16 +118,26 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
   const bestVd = tP != null ? verdictOf(tP) : null;
   const tPct = tP != null && !typicalDay ? `${Math.round(tP * 100)}%` : null;
   // S6: when T goes at a time outside the day's best window, a few words why, only from what the plan shows.
+  // T's plan for the day as a route in trip minutes (where T is, waits or drives at any time): the true reasons below
+  // (round 12, R3-3 / S6: say what T's plan does at your time, never a made-up reason)
+  const route = useMemo(() => (planner?.best?.visits ?? []).filter(v => !samePlace(week, v.stop_id, stopId) && v.start)
+    .map(v => ({ name: v.name, arrive: v.arrive ? tzMinutes(v.arrive, tz) : null, from: tzMinutes(v.start!, tz), to: v.end ? tzMinutes(v.end, tz) : null,
+      drive: v.drive_min ?? null })), [planner?.best, week, stopId, tz]);
+  const tLower = tP != null && p != null && Math.round(100 * tP) < Math.round(100 * p) - 2;
   const tWhy = (() => {
-    if (!tDiffers || tMin == null || winFrom == null || winTo == null || (tMin >= winFrom - 10 && tMin <= winTo + 10)) return null;
+    if (!tDiffers || tMin == null) return null;
+    if (!tLower && (winFrom == null || winTo == null || (tMin >= winFrom - 10 && tMin <= winTo + 10))) return null;
     if (cloudOk) return 'fine in cloud, so any hour works';
-    const visits = (planner?.best?.visits ?? []).filter(v => !samePlace(week, v.stop_id, stopId) && !v.booked && v.start && v.end)
-      .map(v => ({ name: v.name, from: tzMinutes(v.start!, tz), to: tzMinutes(v.end!, tz) }));
-    return tMoveWhy({ visits, winFrom, winTo, youFrom: youMin, youTo: endMin, youLabel: timeLabel, tP, youP: p });
+    return tMoveWhy({ visits: route.filter(v => v.to != null), winFrom, winTo, youFrom: youMin, youTo: endMin, youLabel: timeLabel, tP, youP: p });
   })();
+  // T does the stop on another day: the two chances plainly and what T's plan does at your time (the same words as Details)
+  const otherWhy = other && !over ? [
+    !isLightOnly(other.run) && other.visit.p_good != null && p != null ? chanceCmp(other.visit.p_good, p) : null,
+    timeLabel ? (atYourTime(route, youMin, endMin, timeLabel) ?? (other.visit.p_good != null && p != null && other.visit.p_good < p ? freeOnT(timeLabel) : null)) : null,
+  ].filter(Boolean).join(' · ') : '';
   const tLine: React.ReactNode = !week || !tripDate || over ? null
     : bestV?.start ? (tDiffers ? <>T goes <Text style={st.yoursB}>{clock12(bestV.start, tz)}</Text>{tPct ? ` · ${tPct}` : ''}{bestVd && !cloudOk && !typicalDay ? <Text style={{ color: VCOLOR[bestVd], fontWeight: '700' }}> · {VERDICT_TEXT[bestVd]}</Text> : null}{tWhy ? ` · ${tWhy}` : ''}</> : null)
-    : other ? <>T does it <Text style={st.yoursB}>{shortDay(other.date)}{other.visit.start ? ` ${clock12(other.visit.start, other.run?.params?.tz ?? tz)}` : ''}</Text> instead</>
+    : other ? <>T does it <Text style={st.yoursB}>{shortDay(other.date)}{other.visit.start ? ` ${clock12(other.visit.start, other.run?.params?.tz ?? tz)}` : ''}</Text> instead{otherWhy ? ` · ${otherWhy}` : ''}</>
     : planner?.nailed?.has(stopId) ? <>Nailed: T leaves it out</>
     : planner?.best ? <>Not in T's plan this day</> : null;
   const pressAt = useRef<{ x: number; y: number } | null>(null);
@@ -167,7 +177,9 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
                   <Text style={st.numK}>CHANCE</Text>
                 </View>
               ) : !planner ? <Text style={st.q}>Loading T's chances…</Text>
-              : <Text style={st.q}>No chance for this stop at this time.</Text>}
+              : !planner.tiers?.get(stopId) && !days.flatMap((d: any) => d.stops ?? []).some((x: any) => x.id === stopId && x.shot_type && x.shot_type !== 'logistics')
+                ? <Text style={st.q}>Not a photo stop: T gives it no chance.</Text>
+                : <Text style={st.q}>No chance for this stop at this time.</Text>}
           </View>
           {youText ? <Text style={st.yours} numberOfLines={2}>{youText}</Text> : null}
           {!over && tripDate === today && youMin != null && youMin <= clock.min + 60 && p != null && !typicalDay && camerasDisagree(camNow, Math.round(p * 100))
@@ -178,7 +190,7 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
               {` · best of the day, ${peaksOutIn(slots![win![0]].good, slots![win![0]].of, slots![win![0]].pct)}`}
             </Text>
           ) : null}
-          {tLine ? <Text style={st.yours} numberOfLines={2} accessibilityLabel="When T plans this stop">{tLine}</Text> : null}
+          {tLine ? <Text style={st.yours} numberOfLines={4} accessibilityLabel="When T plans this stop">{tLine}</Text> : null}
           <View style={st.chart}>
             <TDayChart lit={lit} tMin={tDiffers && !over ? tMin : null} goodAt={70} slots={slots} typical={typical ? typical.map(s => ({ t: s.slot_at, pct: Math.round(s.p_good * 100) })) : null}
               tz={tz} nowMin={tripDate === today ? clock.min : null} nowLabel={clock.label.replace(' AM', '').replace(' PM', '')} youMin={youMin} youLabel={youMin != null ? minutesLabel(youMin).replace(' AM', '').replace(' PM', '') : null} />
@@ -266,8 +278,10 @@ function SettingsFold({ stopId, tripId, setting, shots, onSetting: setSetting }:
   const tier = setting?.tier ?? null;
   const lights = setting?.light_wanted ?? [];
   const star = shots.find(x => x.vantage_id === setting?.star_vantage_id) ?? null;
+  // repeated names numbered so each shot can be told apart (round 12, R4-3)
+  const shotNames = numberRepeats(shots.map(x => shotLabel(x.name)));
   const lightWords = LIGHT_CHOICES.filter(c => lights.includes(c.key)).map(c => c.text);
-  const summary = [tier ?? 'Not rated', lightWords.length ? lightWords.join(', ') : null, star ? `★ ${shotLabel(star.name)}` : null].filter(Boolean).join(' · ');
+  const summary = [tier ?? 'Not rated', lightWords.length ? lightWords.join(', ') : null, star ? `★ ${shotNames[shots.indexOf(star)]}` : null].filter(Boolean).join(' · ');
   const statusText = status === 'nailed' ? 'Nailed it' : status === 'got' ? 'Go back for better' : 'Not shot yet';
   const toggleLight = (l: Light) => {
     const next = lights.includes(l) ? lights.filter(x => x !== l) : [...lights, l];
@@ -310,8 +324,8 @@ function SettingsFold({ stopId, tripId, setting, shots, onSetting: setSetting }:
       {shots.length ? (
         <Row k="★ SHOT">
           <View style={st.tg}>
-            {shots.map(x => (
-              <Tog key={x.vantage_id} t={`${x.vantage_id === setting?.star_vantage_id ? '★ ' : ''}${shotLabel(x.name)}`} on={x.vantage_id === setting?.star_vantage_id}
+            {shots.map((x, i) => (
+              <Tog key={x.vantage_id} t={`${x.vantage_id === setting?.star_vantage_id ? '★ ' : ''}${shotNames[i]}`} on={x.vantage_id === setting?.star_vantage_id}
                 onPress={() => x.vantage_id !== setting?.star_vantage_id && save({ star_vantage_id: x.vantage_id })} disabled={saving} />
             ))}
           </View>

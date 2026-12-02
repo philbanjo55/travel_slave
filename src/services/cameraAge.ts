@@ -14,6 +14,7 @@ import { sunPosition } from '../utils/sunEngine';
 export const LIVE_MAX_MIN = 20;
 // A picture older than this while the camera answers: it is stuck on an old picture.
 export const STUCK_MIN = 45;
+export const STOPPED_MIN = 75;
 
 export function oldText(min: number): string {
   if (min < 1) return 'just taken';
@@ -29,6 +30,16 @@ export function minSince(iso: string | null | undefined, now: number): number | 
   if (!iso) return null;
   const t = Date.parse(iso);
   return Number.isFinite(t) ? Math.max(0, (now - t) / 60000) : null;
+}
+
+// Minutes since the sun went down at the camera (0 while it is up; null with no position). Round 12, R4-6: a camera that
+// stopped long before dusk is a stopped camera, not "night there".
+export function minSinceSunDown(lat: number | null | undefined, lng: number | null | undefined, now: number): number | null {
+  if (lat == null || lng == null || !Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+  if (sunPosition(now, lat, lng).alt >= 0) return 0;
+  let t = now;
+  for (let i = 0; i < 24 * 12 && sunPosition(t, lat, lng).alt < 0; i++) t -= 5 * 60_000;
+  return (now - t) / 60000;
 }
 
 // Sun below the horizon at the camera. null when the camera has no position.
@@ -68,9 +79,22 @@ export type CamShow = {
 // printsClock (round 8, S11 / X6): the camera prints its own clock on its pictures (the labeller read one,
 // webcam_frames.camera_time from camera_time_text). A live still with no time the app can read then says that its time is
 // on the picture, never "time unknown" under a picture that shows "12:14:44 PM".
+// Round 12 (fourth review): R3-6 Kelly read "● live · 9 min old" on a stop page over a black night picture while Feeds said
+// "Night · live picture 7 min old": a live picture at night now says "night there · live, 9 min old" on the picture too (one
+// status, Feeds' words). R4-6 Moran stopped near noon and was called "night there / last daylight picture, 7 h old":
+// sunDownMin = minutes since the sun went down at the camera, savedClock = the saved picture's time there; when the saved
+// picture is older than the dark by more than STOPPED_MIN (the archive saves about hourly, so its last daylight picture
+// can be up to an hour before sunset), the camera stopped in daylight: "stopped at 12:05 PM".
 export function camShow(p: {
   loaded: boolean; failed: boolean; liveMin: number | null; night: boolean; stuck: boolean; savedMin: number | null; printsClock?: boolean;
+  sunDownMin?: number | null; savedClock?: string | null;
 }): CamShow {
+  // stopped before dark: the newest saved daylight picture is well older than the time since sunset
+  const stoppedDay = p.night && p.savedMin != null && p.sunDownMin != null && p.savedMin > p.sunDownMin + STOPPED_MIN;
+  const stoppedAt = (lineTail: string): CamShow => {
+    const saved = oldText(p.savedMin!), at = p.savedClock ? `stopped at ${p.savedClock}` : 'stopped before dark';
+    return { live: false, useSaved: true, badge: 'stuck', chip: `${at} · ${saved}`, short: `${at}, ${saved}`, line: `Camera ${at}${lineTail}: last new picture, ${saved}` };
+  };
   const saved = p.savedMin != null ? oldText(p.savedMin) : null;
   // The saved daylight picture with its own age; without one, the live picture as it is.
   const savedOr = (badge: CamBadge, chip: string, lineSaved: string, lineNone: string): CamShow => saved
@@ -89,14 +113,17 @@ export function camShow(p: {
   if (p.liveMin != null) {
     const age = oldText(p.liveMin);
     if (p.liveMin <= LIVE_MAX_MIN) {
-      return { live: true, useSaved: false, badge: p.night ? 'night' : 'live', chip: `● live · ${age}`, short: `live, ${age}`,
-               line: p.night ? `Night there · live picture ${age}` : `Live · picture ${age}` };
+      return p.night
+        ? { live: true, useSaved: false, badge: 'night', chip: `night there · live, ${age}`, short: `night there, live, ${age}`, line: `Night there · live picture ${age}` }
+        : { live: true, useSaved: false, badge: 'live', chip: `● live · ${age}`, short: `live, ${age}`, line: `Live · picture ${age}` };
     }
+    if (stoppedDay) return stoppedAt('');
     if (p.night && saved) return savedOr('night', 'night there', 'Night there: last daylight picture', '');
     return { live: false, useSaved: false, badge: p.liveMin > STUCK_MIN ? 'stuck' : 'old', chip: `picture ${age}`, short: age,
              line: `Picture ${age}: the camera is behind` };
   }
   // No time of its own on the picture.
+  if (stoppedDay) return stoppedAt('');
   if (p.night) return savedOr('night', 'night there', 'Night there: last daylight picture', 'Night there · picture time unknown');
   if (p.stuck) return savedOr('stuck', 'looks stuck', 'Camera looks stuck: last new picture', 'Camera looks stuck · picture time unknown');
   if (p.printsClock) {

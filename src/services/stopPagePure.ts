@@ -176,6 +176,49 @@ export function staySkyLine(words: string, atLabel: string, out: number | null |
   return `Even at ${atLabel}, your stay's best moment: ${w}`;
 }
 
+// ---- Why T moved a stop, in true words only (round 12, fourth review, S6 / R3-3 / R4-1, 2 Dec 2026) -------------------
+// Run 13: T moved North of Kelly from Wed 2:00 PM (38%) to Thu 1:45 PM (35%) and Shane Cabins from Wed 2:45 PM (38%) to
+// Thu 8:15 AM (32%); nothing on the stop page said why, Details skipped some moves and read "Long shot, 32% there vs 38%
+// here" as if that were the reason. T publishes no reason for these, so the app says only what T's own plan shows:
+//   - the chances, compared plainly (chanceCmp: "lower there (35% vs 38% here)", never dressed up as a reason);
+//   - what T's plan for the day does at your time (atYourTime: "at your 2:00 PM T waits at Teton Point Turnout for 3:45 PM",
+//     "... T is at Snake River Overlook", "... T is driving to X"), or that the time is free on T's plan.
+// route: T's plan for the day in trip minutes (arrive = when T gets there, from / to = the visit, drive = minutes before it).
+export type RouteStop = { name: string | null | undefined; arrive?: number | null; from: number | null; to: number | null; drive?: number | null };
+const hhmmLabel = (min: number) => { const h = Math.floor(min / 60) % 24, m = Math.round(min % 60); return `${h % 12 === 0 ? 12 : h % 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; };
+export function atYourTime(route: RouteStop[], youFrom: number | null | undefined, youTo: number | null | undefined, youLabel: string | null | undefined): string | null {
+  if (youFrom == null || !youLabel) return null;
+  const a = youFrom, b = Math.max(youTo ?? a + 15, a + 15);
+  const ov = (x: number | null | undefined, y: number | null | undefined) => (x == null || y == null ? 0 : Math.max(0, Math.min(y, b) - Math.max(x, a)));
+  let best: RouteStop | null = null, bo = 0, kind: 'at' | 'waits' | 'driving' = 'at';
+  for (const v of route) {
+    if (!v.name) continue;
+    const stay = ov(v.from, v.to), wait = ov(v.arrive ?? v.from, v.from), there = Math.max(stay, 0) + wait;
+    if (there > bo) { bo = there; best = v; kind = stay >= wait ? 'at' : 'waits'; }
+  }
+  if (!best) {
+    for (const v of route) {
+      const ar = v.arrive ?? v.from;
+      const d = ar != null && v.drive ? ov(ar - v.drive, ar) : 0;
+      if (v.name && d > bo) { bo = d; best = v; kind = 'driving'; }
+    }
+  }
+  if (!best) return null;
+  return kind === 'at' ? `at your ${youLabel} T is at ${best.name}`
+    : kind === 'waits' ? `at your ${youLabel} T waits at ${best.name}${best.from != null ? ` for ${hhmmLabel(best.from)}` : ''}`
+    : `at your ${youLabel} T is driving to ${best.name}`;
+}
+export const freeOnT = (youLabel: string) => `your ${youLabel} is free on T's plan`;
+// The two chances side by side, as the cards show them (whole percents). there = where T does it, here = your time.
+export function chanceCmp(there: number | null | undefined, here: number | null | undefined): string {
+  const t = there == null ? null : Math.round(100 * there), h = here == null ? null : Math.round(100 * here);
+  if (t == null) return h == null ? '' : `${h}% here`;
+  if (h == null) return `${t}%`;
+  if (t === h) return `same chance (${t}%)`;
+  if (Math.abs(t - h) <= 2) return `about the same (${t}% there, ${h}% here)`;
+  return t > h ? `better there (${t}% vs ${h}% here)` : `lower there (${t}% vs ${h}% here)`;
+}
+
 // Why T goes at a time outside the day's best window (S6 / R3-3, round 10, 1 Dec 2026: North of Kelly "T goes 7:30 AM ·
 // 23% · Long shot · its best hour goes to Snake River Overlook": the shared best window 4:00-4:45 PM goes to Cunningham
 // Cabin at 4:30 PM in T's plan, Snake River ends at 4:10 PM; and T moved the stop off 44% at Phil's 2:00 PM to 23%, which
@@ -184,9 +227,10 @@ export function staySkyLine(words: string, atLabel: string, out: number | null |
 //   - when T's time is a clearly lower chance than Phil's own time, the best window is not the reason: the reason is what
 //     holds Phil's time in T's plan ("your 2:00 PM goes to <that stop>"), else no reason is given (never a false one).
 // visits: T's plan for the day, other places only; minutes are trip-local; tP / youP = the chances (0-1) at T's time / yours.
-export type WhyVisit = { name: string | null | undefined; from: number | null; to: number | null };
+// Round 12: a lower chance says so plainly ("lower than at your 2:00 PM"), then what T's plan does at your time (atYourTime).
+export type WhyVisit = RouteStop;
 export function tMoveWhy(o: {
-  visits: WhyVisit[]; winFrom: number; winTo: number; youFrom: number | null; youTo: number | null; youLabel?: string | null;
+  visits: WhyVisit[]; winFrom: number | null; winTo: number | null; youFrom: number | null; youTo: number | null; youLabel?: string | null;
   tP: number | null; youP: number | null;
 }): string | null {
   const overlap = (v: WhyVisit, a: number, b: number) => (v.from == null || v.to == null ? 0 : Math.max(0, Math.min(v.to, b) - Math.max(v.from, a)));
@@ -197,10 +241,11 @@ export function tMoveWhy(o: {
   };
   const lower = o.tP != null && o.youP != null && Math.round(100 * o.tP) < Math.round(100 * o.youP) - 2;
   if (lower) {
-    if (o.youFrom == null) return null;
-    const holds = most(o.youFrom, Math.max(o.youTo ?? o.youFrom + 15, o.youFrom + 15));
-    return holds?.name && o.youLabel ? `your ${o.youLabel} goes to ${holds.name}` : null;
+    if (o.youFrom == null || !o.youLabel) return null;
+    const at = atYourTime(o.visits, o.youFrom, o.youTo, o.youLabel);
+    return `lower than at your ${o.youLabel}; ${at ?? freeOnT(o.youLabel)}`;
   }
+  if (o.winFrom == null || o.winTo == null) return null;
   const taken = most(o.winFrom, o.winTo);
   return taken?.name ? `its best hour goes to ${taken.name}` : "fits T's route that day";
 }
@@ -208,3 +253,39 @@ export function tMoveWhy(o: {
 // Total cloud that is mostly high cloud (above the peaks) with little low cloud: S2, round 10. All in percent.
 export const cloudHigh = (total: number | null | undefined, low: number | null | undefined, high: number | null | undefined) =>
   total != null && low != null && high != null && total >= 60 && low < 60 && high >= 50 && high > low;
+
+// ---- Rows that run past sunset (round 12, R3-4 / T17 / R4-5, 2 Dec 2026) ---------------------------------------------
+// Run 13: T's own Wed plan ran Snake River Overlook to 5:15 PM after the 4:47 PM sunset (and reached the motel 31 min
+// late), "Use T's plan" offered it with no word, and Phil's own faded Cunningham Cabin 4:30-5:10 PM had no warning. One
+// test for every row on both lists: the sun is up at the stop when the row starts and down when it ends. sunset = the
+// minute the sun goes down there (found by halving the stay), for the words "sunset 4:47 PM".
+export type DarkEnd = { name: string; end: number; sunset: number };
+export function sunsetWithin(a: number, b: number, lat: number, lng: number): number | null {
+  if (!(b > a) || sunPosition(a, lat, lng).geo < SUN_UP_GEO || sunPosition(b, lat, lng).geo >= SUN_UP_GEO) return null;
+  let lo = a, hi = b;
+  while (hi - lo > 30_000) { const m = (lo + hi) / 2; if (sunPosition(m, lat, lng).geo >= SUN_UP_GEO) lo = m; else hi = m; }
+  return hi;
+}
+export function endsAfterDark(visits: { name: string; start: number; end: number; lat?: number | null; lng?: number | null }[]): DarkEnd[] {
+  const out: DarkEnd[] = [];
+  for (const v of visits) {
+    const la = Number(v.lat), lo = Number(v.lng);
+    if (v.lat == null || v.lng == null || !Number.isFinite(la) || !Number.isFinite(lo) || !Number.isFinite(v.start) || !Number.isFinite(v.end)) continue;
+    const s = sunsetWithin(v.start, v.end, la, lo);
+    if (s != null && sunPosition(v.end, la, lo).az > 180) out.push({ name: v.name, end: v.end, sunset: s });
+  }
+  return out;
+}
+
+// Shots with the same name on one stop (round 12, R4-3: Moulton's ★ SHOT list read "barn from the north-east (your photo)"
+// three times; they are three different shots, other stand pins and subjects, named alike in the data): the list numbers
+// the repeats in its own order ("... (2)", "... (3)") so each chip can be told apart. Display only: the names are Phil's.
+export function numberRepeats(names: string[]): string[] {
+  const total = new Map<string, number>(), seen = new Map<string, number>();
+  for (const n of names) total.set(n, (total.get(n) ?? 0) + 1);
+  return names.map(n => {
+    if ((total.get(n) ?? 0) < 2) return n;
+    const k = (seen.get(n) ?? 0) + 1; seen.set(n, k);
+    return k === 1 ? n : `${n} (${k})`;
+  });
+}

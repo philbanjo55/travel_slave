@@ -44,14 +44,23 @@ export const verdictOf = (p: number | null | undefined): Verdict => {
 // So below the Good bet line a count is also refused when its share (n of of) is more than COUNT_SLACK points from the
 // chance shown. Unanimous sources then read "sources unsure about the peaks" (they agree, none is sure), mixed ones
 // "sources split on the peaks". At 70%+ "all 6 say peaks out" stays (the chance is a good bet either way).
-export const SPLIT_WORDS = 'sources split on the peaks';
+// Round 12 (fourth review, T16: "sources unsure about the peaks" beside "sources split on the peaks", two near-twins a
+// reader had to guess apart): ONE phrase for both, "sources unsure about the peaks" (T's sources give no clear answer:
+// they disagree, or none is sure). Day weather says what it means once (UNSURE_MEANS).
 export const UNSURE_WORDS = 'sources unsure about the peaks';
+export const SPLIT_WORDS = UNSURE_WORDS;
+export const UNSURE_MEANS = "Unsure: T's weather sources disagree about the peaks, or none is sure. CHANCE is their average.";
+// Round 12 (fourth review, NEW-3: Thu Cunningham "5 of 7 say peaks hidden" over 39%: 2 of 7 out reads as 29%, ten points
+// off, inside the old 15-point slack). A count is a whole number of sources, so it can only be as close to the chance as
+// half of one source's share: the slack is that half share plus a point for rounding (6 sources 9.3 points, 7 sources
+// 8.1); a count further off reads "sources unsure about the peaks".
 export const COUNT_SLACK = 15;
+export const countSlack = (of: number) => (of > 0 ? Math.min(COUNT_SLACK, 100 / (2 * of) + 1) : COUNT_SLACK);
 export function countDisagrees(n: number, of: number, pct: number | null | undefined): boolean {
   if (pct == null || !Number.isFinite(pct) || !(of > 0)) return false;
   const hid = of - n;
   if ((hid > n && pct >= EVEN_AT * 100) || (n > hid && pct < EVEN_AT * 100)) return true;
-  return Math.round(pct) < Math.round(GOOD_AT * 100) && Math.abs((100 * n) / of - pct) > COUNT_SLACK;
+  return Math.round(pct) < Math.round(GOOD_AT * 100) && Math.abs((100 * n) / of - pct) > countSlack(of);
 }
 // The words for a count that does not fit the chance beside it.
 export const notFitWords = (n: number, of: number) => (n === 0 || n === of ? UNSURE_WORDS : SPLIT_WORDS);
@@ -271,10 +280,8 @@ export function tenOfShown(ps: number[]): number | null {
 // The day's word is the stops' word on the day's exact average (the same thresholds as a stop's chance), and the number
 // shown stays inside that word's band (App walk-through, 1 Dec 2026: "4/10 Toss-up day" sat over stops reading 33%,
 // 34%, 34% Long shot, because 3.5 rounded up into Toss-up): Good bet 7-10, Toss-up 4-6, Long shot 1-3, Skip 0.
-// One rule (round 10, 1 Dec 2026, Phil's reviewers: rounding down called a day of 39-40% cards "3/10 · Long shot day"
-// and a 77% stop "7/10"): the number shown is the average ROUNDED TO THE NEAREST whole (3.97 -> 4, 7.7 -> 8, 3.5 -> 4),
-// and the word is the band of the number shown (7-10 Good bet, 4-6 Toss-up, 1-3 Long shot, 0 Skip), so the number and
-// its word can never disagree.
+// Round 10 rounded the average to the nearest whole; round 12 replaced that (see tenShown below): the number is the tens
+// of the average percent, the word that percent's word, so the number, its word and the stops' words share one band.
 // The week tile's last line and what a screen reader hears for it (round 9, run 10: today's tile read "same from now",
 // a word the review had flagged on the tiles; the day bar for the same state says "REST OF TODAY" and "Matches T from
 // now on"). past = done; no plan; stops in or out; only new times; today's morning differed but the rest matches; matches.
@@ -289,7 +296,16 @@ export function tileWords(tile: { past: boolean; planned: boolean; changes: numb
   return { text: 'matches T', label: 'matches T' };
 }
 
-export const tenShown = (x: number) => Math.max(0, Math.min(10, Math.round(x + 1e-9)));
+// Round 12 (fourth review, 2 Dec 2026, T5 / R3-10 again: Thu read "4/10 · Toss-up day" over four Long shot stops of 32,
+// 39, 38 and 35%; their average 36% rounded to 4, inside the Toss-up band). Rounding to the nearest whole cannot keep the
+// day's word with its stops: an average of 35-39% always rounds into Toss-up, 65-69% into Good bet. ONE rule since: the
+// day is read like one stop at its average chance. The average of the shown percents is rounded to a whole percent (the
+// way every card shows its chance), its word is that percent's word (Good bet 70+, Toss-up 40-69, Long shot 10-39, Skip
+// under 10), and the number out of 10 is that percent's tens (36% -> 3, 39.7% -> 40% -> 4, 77% -> 7, 100% -> 10). The
+// number and its word share the stops' bands, so a day of Long shot stops can never read Toss-up, nor a day of Toss-ups
+// Long shot. tenPct gives the average percent for the Details line ("average chance 36%").
+export const tenPct = (x: number) => Math.max(0, Math.min(100, Math.round(10 * x + 1e-9)));
+export const tenShown = (x: number) => Math.floor(tenPct(x) / 10 + 1e-9);
 export const tenText = (x: number | null | undefined) => (x == null ? '–' : String(tenShown(x)));
 export const tenVerdict = (x: number | null | undefined): Verdict | null => (x == null ? null : verdictOf(tenShown(x) / 10));
 

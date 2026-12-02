@@ -20,8 +20,8 @@ const plan = (ps: number[]) => ({ visits: ps.map((p, i) => ({ stop_id: `s${i}`, 
 const all = () => 'A';
 eq('Thu number', tenText(dayTen(plan([0.391, 0.389, 0.40, 0.402, 0.399, 0.40]), all)), '4');
 eq('Thu word', tenVerdict(dayTen(plan([0.391, 0.389, 0.40, 0.402, 0.399, 0.40]), all)), 'even');
-eq('Tue one 77% stop', tenText(dayTen(plan([0.77]), all)) + tenVerdict(dayTen(plan([0.77]), all)), '8good');
-eq('Wed 23 / 34 / 50 / 50 -> 39.25 -> 4', tenText(dayTen(plan([0.23, 0.34, 0.5, 0.5]), all)), '4');
+eq('Tue one 77% stop (round 12: 7)', tenText(dayTen(plan([0.77]), all)) + tenVerdict(dayTen(plan([0.77]), all)), '7good');
+eq('Wed 23 / 34 / 50 / 50 -> 39% -> 3 (round 12)', tenText(dayTen(plan([0.23, 0.34, 0.5, 0.5]), all)), '3');
 eq('a 39.6% card reads 40% and Toss-up', verdictOf(0.396), 'even');
 eq('a 69.6% card reads 70% and Good bet', verdictOf(0.696), 'good');
 eq('9.4% is Skip', verdictOf(0.094), 'skip');
@@ -32,7 +32,8 @@ eq('North of Kelly all 6 hidden / 23%', peaksWords(0, 6, 23), UNSURE_WORDS);
 eq('Thu Oxbow 6 of 7 hidden / 39%', peaksWords(1, 7, 39), SPLIT_WORDS);
 eq('Teton Point 6 of 7 hidden / 35%', peaksWords(1, 7, 35), SPLIT_WORDS);
 eq('all 6 hidden / 5% stays', peaksWords(0, 6, 5), 'all 6 say peaks hidden');
-eq('all 6 hidden / 12% stays', peaksWords(0, 6, 12), 'all 6 say peaks hidden');
+eq('all 6 hidden / 12%: 12 points off, more than half a source (round 12)', peaksWords(0, 6, 12), UNSURE_WORDS);
+eq('all 6 hidden / 8% stays', peaksWords(0, 6, 8), 'all 6 say peaks hidden');
 eq('5 of 6 hidden / 25% stays', peaksWords(1, 6, 25), '5 of 6 say peaks hidden');
 eq('all 6 out / 77% stays (Good bet)', peaksWords(6, 6, 77), 'all 6 say peaks out');
 eq('all 6 out / 50% (Toss-up, count says sure)', peaksWords(6, 6, 50), UNSURE_WORDS);
@@ -97,10 +98,10 @@ const wed = [{ name: 'Snake River Overlook', from: hm(14, 30), to: hm(16, 10) },
   { name: 'T.A. Moulton Barn', from: hm(8, 15), to: hm(12, 20) }];
 eq('Moulton: best 4:00-4:45 PM goes to Cunningham', tMoveWhy({ visits: wed, winFrom: hm(16), winTo: hm(16, 45), youFrom: hm(8), youTo: hm(12, 5), youLabel: '8:00 AM', tP: 0.34, youP: 0.34 }),
   'its best hour goes to Cunningham Cabin');
-eq('North of Kelly 44% at 2 PM -> 23% at 7:30 AM: what holds 2 PM', tMoveWhy({ visits: wed, winFrom: hm(16), winTo: hm(16, 45), youFrom: hm(14), youTo: hm(14, 30), youLabel: '2:00 PM', tP: 0.23, youP: 0.44 }),
-  null);
+eq('North of Kelly 44% at 2 PM -> 23% at 7:30 AM: lower, and 2 PM is free on T (round 12)', tMoveWhy({ visits: wed, winFrom: hm(16), winTo: hm(16, 45), youFrom: hm(14), youTo: hm(14, 30), youLabel: '2:00 PM', tP: 0.23, youP: 0.44 }),
+  "lower than at your 2:00 PM; your 2:00 PM is free on T's plan");
 eq('lower chance, your time held by Snake River', tMoveWhy({ visits: wed, winFrom: hm(16), winTo: hm(16, 45), youFrom: hm(15), youTo: hm(15, 30), youLabel: '3:00 PM', tP: 0.23, youP: 0.44 }),
-  'your 3:00 PM goes to Snake River Overlook');
+  'lower than at your 3:00 PM; at your 3:00 PM T is at Snake River Overlook');
 eq('window free: route', tMoveWhy({ visits: [], winFrom: hm(16), winTo: hm(16, 45), youFrom: hm(9), youTo: hm(9, 30), youLabel: '9:00 AM', tP: 0.5, youP: 0.48 }), "fits T's route that day");
 
 // R3-7: no "Moved here" for a place already on Phil's list that day
