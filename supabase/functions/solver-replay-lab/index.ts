@@ -2458,7 +2458,14 @@ Deno.serve(async (req) => {
           const E = new Set<number>([...s.route.filter(v => nodes[v.n].free).map(v => v.n), ...mustN]);
           const addUnit = (x: number) => { for (const y of freeNodes) if (y === x || (nodes[x].together && nodes[y].together === nodes[x].together)) E.add(y); };
           [...E].forEach(addUnit);
-          const others = freeNodes.filter(x => !E.has(x) && !skip.has(x)).sort((a, b) => best(b, 0) - best(a, 0));
+          // Run config polish_fresh (lab, 2 Dec 2026, Phil: "Yes"): the shortlist of extra places
+          // skips more entries of a place (subject group) the day already holds, so places not yet
+          // in the day get the free slots (Teton Live Wed 2 Dec: repeat Cunningham / Snake River /
+          // Teton Point entries filled them and Shane Cabins / North of Kelly were never tried while
+          // T waited 110 min at Teton Point). Off = unchanged.
+          const inGroups = new Set<number>([...E].map(x => nodes[x].group));
+          const others = freeNodes.filter(x => !E.has(x) && !skip.has(x) && !(cfg.polish_fresh && inGroups.has(nodes[x].group)))
+            .sort((a, b) => best(b, 0) - best(a, 0));
           for (const x of others) { if (E.size >= k) break; addUnit(x); }
           // Run config polish_max (v74, worksheet B1, 6 Nov 2026): the search gave up silently above
           // 9 stops, so polish_k 10 (Y) never polished. Default 9 keeps every earlier result; the
