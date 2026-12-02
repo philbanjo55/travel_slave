@@ -14,7 +14,15 @@ import { sunPosition } from '../utils/sunEngine';
 export const LIVE_MAX_MIN = 20;
 // A picture older than this while the camera answers: it is stuck on an old picture.
 export const STUCK_MIN = 45;
-export const STOPPED_MIN = 75;
+// Round 13 (fifth review, N5-2): the Rendezvous panorama's 3:30 PM picture read "Stuck · Camera stopped at 3:30 PM" at
+// ~10:00 PM and "Night · last daylight picture" at ~10:17 PM. The camera was fine: the archive saves about hourly (:37) and
+// only pictures with the sun more than 3 deg up count as daylight (solver-actions frames), so on 1 Dec its 4:30 PM picture
+// (sun 0.8 deg) was not daylight and 3:30 PM was its last one, 77 min before sunset. The old test measured against sunset
+// in 5-minute steps with a 75-minute margin, so it flipped as the clock moved. Now ONE rule for Feeds, the stop page and
+// the Planner overview, measured to the minute against the time the sun went below DAYLIGHT_ALT at the camera: a camera
+// stopped in daylight only when its last daylight picture is more than STOPPED_MIN (one hourly save + 5 min) before that.
+export const DAYLIGHT_ALT = 3;
+export const STOPPED_MIN = 65;
 
 export function oldText(min: number): string {
   if (min < 1) return 'just taken';
@@ -40,6 +48,19 @@ export function minSinceSunDown(lat: number | null | undefined, lng: number | nu
   let t = now;
   for (let i = 0; i < 24 * 12 && sunPosition(t, lat, lng).alt < 0; i++) t -= 5 * 60_000;
   return (now - t) / 60000;
+}
+
+// Minutes since the sun went below `deg` at the camera, to the half minute (0 while it is above; null with no position).
+export function minSinceSunBelow(lat: number | null | undefined, lng: number | null | undefined, now: number, deg = DAYLIGHT_ALT): number | null {
+  if (lat == null || lng == null || !Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+  const up = (t: number) => sunPosition(t, lat, lng).alt >= deg;
+  if (up(now)) return 0;
+  let hi = now, lo = now;
+  for (let i = 0; i < 24 * 12 && !up(lo); i++) { hi = lo; lo -= 5 * 60_000; }
+  if (!up(lo)) return null;
+  // up at lo, down at hi: the crossing to 30 s
+  while (hi - lo > 30_000) { const m = (lo + hi) / 2; if (up(m)) lo = m; else hi = m; }
+  return (now - hi) / 60000;
 }
 
 // Sun below the horizon at the camera. null when the camera has no position.
@@ -88,9 +109,12 @@ export type CamShow = {
 export function camShow(p: {
   loaded: boolean; failed: boolean; liveMin: number | null; night: boolean; stuck: boolean; savedMin: number | null; printsClock?: boolean;
   sunDownMin?: number | null; savedClock?: string | null;
+  // minutes since the sun went below DAYLIGHT_ALT at the camera (the end of daylight pictures); else sunDownMin is used
+  lowSunMin?: number | null;
 }): CamShow {
-  // stopped before dark: the newest saved daylight picture is well older than the time since sunset
-  const stoppedDay = p.night && p.savedMin != null && p.sunDownMin != null && p.savedMin > p.sunDownMin + STOPPED_MIN;
+  // stopped in daylight: the newest saved daylight picture is more than one hourly save older than the end of daylight
+  const endMin = p.lowSunMin ?? p.sunDownMin ?? null;
+  const stoppedDay = p.night && p.savedMin != null && endMin != null && p.savedMin > endMin + STOPPED_MIN;
   const stoppedAt = (lineTail: string): CamShow => {
     const saved = oldText(p.savedMin!), at = p.savedClock ? `stopped at ${p.savedClock}` : 'stopped before dark';
     return { live: false, useSaved: true, badge: 'stuck', chip: `${at} · ${saved}`, short: `${at}, ${saved}`, line: `Camera ${at}${lineTail}: last new picture, ${saved}` };

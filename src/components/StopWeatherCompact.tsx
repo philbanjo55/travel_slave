@@ -10,6 +10,7 @@ import { DaySky, dateAt, labelMinutes, tzMinutes } from '../services/planner';
 import { cloudHigh, skyHours } from '../services/stopPagePure';
 import { dayEvents, dayStartMs, fmtMinute } from '../utils/sunEngine';
 import StopWeatherCard from './StopWeatherCard';
+import { sourcesLine } from '../services/plannerWords';
 
 // T's peaks-out chance averaged per local hour (stopPagePure.skyHours, trip time).
 export const skyByHour = (sky: DaySky | null | undefined, tz?: string) => skyHours(sky?.slots, t => tzMinutes(t, tz));
@@ -186,6 +187,8 @@ export default function StopWeatherCompact({ stopId, shotType, dayDate, weather,
           <Text style={st.more}>{open ? 'Less ▴' : 'More ▾'}</Text>
         </View>
       </TouchableOpacity>
+      {/* how many sources the count is out of and why it can differ by day (round 13, N5-7), once, under More */}
+      {open && fromT && sky?.slots?.length ? <Text style={st.footText} accessibilityLabel={sourcesLine(Math.max(...sky.slots.map(x => x.of ?? 0)))}>{sourcesLine(Math.max(...sky.slots.map(x => x.of ?? 0)))}</Text> : null}
       {open ? <View style={st.full}><StopWeatherCard stopId={stopId} shotType={shotType} dayDate={dayDate} weather={row} hideHeadline fromT={fromT} timeLabel={timeLabel} sunAt={sunAt} tz={tz} /></View> : null}
     </View>
   );

@@ -312,3 +312,21 @@ export function numberRepeats(names: string[]): string[] {
     return k === 1 ? n : `${n} (${k})`;
   });
 }
+
+// ---- Which plan a plan check covers (round 13, fifth review N5-1, 2 Dec 2026) ----------------------------------------------
+// Wed's Details read "This day's plan: week plan · forecast, made Tue 9:24 PM" and below it "Plan check · Tue 9:13 PM:
+// Nothing found to change": Claude checked T's 8:45 PM evening plan (t_reviews.run_id), and the 9:24 PM week plan came
+// after. The row now says which plan it checked: the plan on screen ('this'); an earlier plan with the very same stops and
+// times ('same': the check covers it); or an older, different plan ('older': said, and not shown as covering this one).
+export type CheckedPlan = { id: string | null; made: string | null; visits: { stop_id?: string | null; start?: string | null }[] | null };
+export type CheckScope = 'this' | 'same' | 'older';
+export function checkScope(checkRunId: string | null | undefined, checkDone: string | null | undefined, checked: CheckedPlan | null | undefined,
+  shown: CheckedPlan | null | undefined): CheckScope {
+  if (!shown?.id) return 'this';
+  if (checkRunId && checkRunId === shown.id) return 'this';
+  const key = (p: CheckedPlan | null | undefined) => (p?.visits ?? []).filter(v => v.start).map(v => `${v.stop_id}@${Date.parse(v.start!)}`).join('|');
+  if (checked?.visits && shown.visits && key(checked) === key(shown)) return 'same';
+  // no record of what was checked: a check done before the plan was made cannot cover it
+  if (!checkRunId) return checkDone && shown.made && Date.parse(checkDone) < Date.parse(shown.made) ? 'older' : 'this';
+  return 'older';
+}

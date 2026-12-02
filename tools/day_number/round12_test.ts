@@ -28,6 +28,9 @@ for (let k = 0; k <= 1000; k++) { const x = k / 100; if (tenVerdict(x) !== verdi
 // 4. NEW-3: "5 of 7 say peaks hidden" beside 39% (2 of 7 = 29%) is refused; the count sits within half a source's share
 eq('Cunningham 2 of 7 / 39%', peaksWords(2, 7, 39), UNSURE_WORDS);
 eq('2 of 7 / 33% stays a count', peaksWords(2, 7, 33), '5 of 7 say peaks hidden');
+// round 13 (NEW-3, fifth review): Wed Moulton 2 of 7 beside 36%, Thu Shane 2 of 7 beside 34% (2 of 7 reads 29%)
+eq('Moulton 2 of 7 / 36%', peaksWords(2, 7, 36), UNSURE_WORDS);
+eq('Shane 2 of 7 / 34%', peaksWords(2, 7, 34), UNSURE_WORDS);
 eq('4 of 6 hidden / 34% stays', peaksWords(2, 6, 34), '4 of 6 say peaks hidden');
 eq('one phrase only (T16)', SPLIT_WORDS, UNSURE_WORDS);
 // the words are read at the slot of the chance shown beside them, not at the stay's start
@@ -37,7 +40,7 @@ const sky = { made: '', of: 7, slots: [
 ] };
 const sk = skyAt(sky as any, '10:15 AM', 60, tz, 39)!;
 eq('slot of the 39% chance', sk.start.out, 39);
-eq('its words fit 39%', peaksWords(sk.start.n, sk.start.of, 39), '4 of 7 say peaks hidden');
+eq('its words fit 39% (3 of 7 = 43%, 4 off)', peaksWords(sk.start.n, sk.start.of, 39), '4 of 7 say peaks hidden');
 eq('no chance given: the start slot', skyAt(sky as any, '10:15 AM', 60, tz)!.start.out, 29);
 
 // 2. S6 / R3-3 / R4-1: true reasons only. Wed (T's plan, made Tue 4:34 PM): Moulton 6:53 (arrive) 8:00-12:15, ski return
