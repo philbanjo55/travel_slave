@@ -284,7 +284,7 @@ export default function WeatherGridScreen() {
                         <TouchableOpacity key={h.start} onPress={() => setSheet({ rowId: r.id, date: d.date, hi: k })}
                           style={[styles.cell, styles.hrCell, { width: cw, backgroundColor: shade(v) }, k === bi && styles.cellBest,
                                   hourPast(h, nowMs) && styles.past]}
-                          accessibilityLabel={`${r.name} ${h.label}: ${cellText(v)}`}>
+                          accessibilityLabel={`${r.name} ${h.label}: ${cellText(v)}${k === bi ? ', best' : ''}`}>
                           <Text style={[styles.cellText, (inPart || k === bi) && styles.cellTextOn, k === bi && styles.cellTextBest]}>{pct(v)}</Text>
                         </TouchableOpacity>
                       );
