@@ -3819,12 +3819,68 @@ def weather_grid():
             V.check('wg-real-3-days', sum(1 for t in w.all_texts if t == 'No forecast') == 3 or len(offs) == 3,
                     ' | '.join(w.all_texts[:12])[:200])
             V.check('wg-real-range', any(re.match(r'^\w{3} \d{1,2} \w{3} to \w{3} \d{1,2} \w{3}', t) for t in w.all_texts), ' | '.join(w.all_texts[:4])[:160])
-            cut_off('wg-real-grid', w)
+            _wg_end_cut('wg-real-grid')
             V.back(); time.sleep(1)
         else:
             V.check('wg-real-3-days', False, 'no Weather grid button on the real trip')
     else:
         V.check('wg-real-3-days', None, 'real trip row not found')
+    # Faroes Live: sources that differ by day (8 / 5) and stories, the parts Teton Live's last day cannot show
+    s = V.home()
+    if V.has(s, 'Training trips') or V.find_scroll('Training trips'):
+        s = C.capture(1)
+        if V.has(s, 'Training trips'):
+            V.tap_text(s, 'Training trips')
+        t = C.capture(3)
+        if V.tap_text(t, 'Faroes Live'):
+            time.sleep(5); scroll_top()
+            f = _wg_open()
+            if f is not None:
+                tour_shot('wg-faroes', f)
+                fewer = [x for x in f.all_texts if re.search(r'\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun): \d+ of \d+', x)]
+                fdays = len({m.group(2) for _l, c in _wg_cells(f) for m in [WG_CELL.match(c['label'].split(' | ')[0])] if m})
+                V.check('wg-fo-fewer', bool(fewer) or fdays < 2, ' | '.join(fewer)[:160] or f'{fdays} forecast days')
+                st = [c for c in f.clickables if c['label'].startswith('Story: ')]
+                print('INFO wg faroes stories: ' + ' ; '.join(c['label'] for c in st)[:300], flush=True)
+                V.check('wg-fo-stories', bool(st), ' ; '.join(c['label'][:70] for c in st)[:240] or 'no story rows')
+                if st:
+                    C.tap(st[0]['xy']); f2 = C.capture(2); tour_shot('wg-faroes-story', f2)
+                    a = next((c for c in f2.clickables if c['label'].startswith('All ')), None)
+                    if a:
+                        C.tap(a['xy']); C.capture(1)
+                dh = next((c for c in C.capture(1).clickables if re.match(r'^Open .+ by the hour$', c['label'].split(' | ')[0])), None)
+                if dh:
+                    C.tap(dh['xy']); fd = C.capture(3); tour_shot('wg-faroes-day', fd)
+                    hrs = [c for c in fd.clickables if WG_HOUR.match(c['label'].split(' | ')[0])]
+                    if hrs:
+                        C.tap(hrs[len(hrs) // 2]['xy']); sh = C.capture(2); tour_shot('wg-faroes-sheet', sh)
+                        boxes = [x for x in sh.all_texts if re.match(r'^\d+ of \d+ say$', x.strip())]
+                        named = [x for x in sh.all_texts if re.search(r'(Grey|Mixed|Clear|grey|mixed|clear)', x)]
+                        V.check('wg-sheet-names', bool(boxes) and len(named) >= len(boxes), ' | '.join(sh.all_texts)[:220])
+                        cut_off('wg-faroes-sheet', sh)
+                        cl = next((c for c in sh.clickables if c['label'].startswith('Close')), None)
+                        if cl:
+                            C.tap(cl['xy']); C.capture(1)
+                    _wg_end_cut('wg-faroes-day')
+                V.back(); time.sleep(1)
+            else:
+                V.check('wg-fo-stories', False, 'no Weather grid button on Faroes Live')
+        else:
+            V.check('wg-fo-stories', None, 'no Faroes Live row')
+    V.check('wg-alive-end', C.app_alive())
+
+
+def _wg_end_cut(tag):
+    """Swipe to the page's end (rows pass under the buttons mid-way by design), then the cut-off check."""
+    prev = None
+    for _ in range(12):
+        e = C.capture(0.6)
+        if prev is not None and e.all_texts == prev:
+            break
+        prev = e.all_texts
+        C.adb('shell', 'input', 'swipe', '540', '1700', '540', '700', '450')
+    cut_off(tag, C.capture(1))
+    scroll_top()
 
 
 # ---- sense tour ------------------------------------------------------------------------------------------------
