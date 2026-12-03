@@ -191,6 +191,8 @@ export function buildGrid(r: GridReply | null | undefined): GridModel | null {
                                   : Math.max(0, ...fdays.map(d => d.of));
   const model: GridModel = { tz, N, days, rows, stories: [], forecastAt };
   model.stories = makeStories(model);
+  // one story holding every source is the All row again (emulator 3 Dec: "6 of 6, Grey all Thu" beside "All 6"): drop it
+  if (model.stories.length === 1 && model.stories[0].n >= model.N) model.stories = [];
   return model;
 }
 

@@ -3768,7 +3768,6 @@ def weather_grid():
     md = re.match(r'^Open (\w{3}) (\d{1,2}) ', dh['label'])
     if srv and md and hours:
         try:
-            from zoneinfo import ZoneInfo
             tz = ZoneInfo(srv.get('tz') or 'UTC')
             day = next((d for d in srv.get('days') or [] if int(d['date'][8:10]) == int(md.group(2))), None)
             per = {}
