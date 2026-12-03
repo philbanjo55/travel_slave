@@ -9,3 +9,4 @@ Findings from `scratchpad/wgrid/review2.json`, checked in `verify2.json`. Phil d
 | N2-5 | Story rows + info lines take ~40% of the first screen and repeat above the day view | Fix (Phil, 3 Dec): story rows on the grid only; the day view opens on its hours |
 | N2-6 | Sun line is for the trip's middle point | Leave (Phil, 3 Dec: "Ok" after seeing 30 Dec: every Teton stop within 1 min of the line) |
 | N2-7 | Fine-in-cloud names cut to one line | Fix (Phil, 3 Dec): small cloud mark beside the tier letter in place of the "Fine in cloud" line, name gets two lines like every row; row height and number cells unchanged |
+| N2-8 | No-forecast trip shows the "best slot · tap for hours" key and "typical light" | Fix (Phil, 3 Dec): key hidden until a day has a forecast; days say "No forecast yet" |
