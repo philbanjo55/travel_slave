@@ -3840,6 +3840,8 @@ def weather_grid():
                 fewer = [x for x in f.all_texts if re.search(r'\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun): \d+ of \d+', x)]
                 fdays = len({m.group(2) for _l, c in _wg_cells(f) for m in [WG_CELL.match(c['label'].split(' | ')[0])] if m})
                 V.check('wg-fo-fewer', bool(fewer) or fdays < 2, ' | '.join(fewer)[:160] or f'{fdays} forecast days')
+                # review 2, N2-2: the line says what the numbers are ("Fri: 4 of 8 sources")
+                V.check('wg-fo-fewer-words', all(re.search(r': \d+ of \d+ sources', x) for x in fewer) if fewer else None, ' | '.join(fewer)[:160])
                 st = [c for c in f.clickables if c['label'].startswith('Story: ')]
                 print('INFO wg faroes stories: ' + ' ; '.join(c['label'] for c in st)[:300], flush=True)
                 V.check('wg-fo-stories', bool(st), ' ; '.join(c['label'][:70] for c in st)[:240] or 'no story rows')
@@ -3851,6 +3853,9 @@ def weather_grid():
                 dh = next((c for c in C.capture(1).clickables if re.match(r'^Open .+ by the hour$', c['label'].split(' | ')[0])), None)
                 if dh:
                     C.tap(dh['xy']); fd = C.capture(3); tour_shot('wg-faroes-day', fd)
+                    # review 2, N2-1: a story none of whose sources reaches this day is not offered ("Story: 0 of 4")
+                    zero = [c['label'] for c in fd.clickables if re.match(r'^Story: 0 of', c['label'])]
+                    V.check('wg-fo-no-zero-story', not zero, ' ; '.join(zero)[:200] or 'no 0-source story rows')
                     hrs = [c for c in fd.clickables if WG_HOUR.match(c['label'].split(' | ')[0])]
                     if hrs:
                         C.tap(hrs[len(hrs) // 2]['xy']); sh = C.capture(2); tour_shot('wg-faroes-sheet', sh)

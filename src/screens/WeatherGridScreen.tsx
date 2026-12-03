@@ -140,6 +140,7 @@ export default function WeatherGridScreen() {
             </TouchableOpacity>
             {g.stories.map(s => {
               const k = dayOpen ? storyOn(g, s.key, dayOpen) : s.n;
+              if (dayOpen && !k) return null;   // review 2, N2-1: a story with no source that day is not offered ("0 of 4")
               return (
                 <TouchableOpacity key={s.key} onPress={() => setKey(s.key)} style={[styles.setRow, key === s.key && styles.setOn]}
                   accessibilityLabel={`Story: ${k} of ${N}, ${s.name}`} accessibilityState={{ selected: key === s.key }}>
@@ -328,7 +329,7 @@ export default function WeatherGridScreen() {
         </View>
         {g.stories.length ? (
           <View style={styles.cmp}>
-            {g.stories.map(s => {
+            {g.stories.filter(s => storyOn(g, s.key, d) > 0).map(s => {
               const y = hourValue(g, d, sheet.hi, s.key);
               const yc = chanceVerdict(y);
               const k = storyOn(g, s.key, d);
