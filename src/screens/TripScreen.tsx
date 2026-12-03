@@ -42,6 +42,7 @@ import { stopHint } from '../services/stopHint';
 import { clockOrder, dayOver, driveBetween, drivePrev, nowPlace, overlapsByList, useDayDrives, useTripClock } from '../services/tripClock';
 import { auditLines, busyToday, tierWords, useWeekAudit } from '../services/weekAudit';
 import { useTripPlaces } from '../services/stopsPage';
+import { useTPlans } from '../services/weatherGridData';
 
 // Accept T's plan from now on (27 Nov 2026: Phil's tap was applied on the server but the screen gave no sign and kept the
 // old day): each real step of the accept as a bar. Checking = T's apply run as a preview on the server (rolled back),
@@ -64,6 +65,8 @@ export default function TripScreen() {
   const insets = useSafeAreaInsets();
   const route = useRoute<any>();
   const { tripId } = route.params;
+  // The weather grid button shows on trips T plans (its numbers are T's sources).
+  const tPlans = useTPlans(OPTION3_UI ? tripId : null);
   const jumpDate: string | undefined = route.params?.date;
   const { loadTrip, isSyncing, setCurrentDay } = useTripStore();
   // Only this trip's data: while another trip is in memory the page shows its spinner.
@@ -622,6 +625,12 @@ export default function TripScreen() {
           <TouchableOpacity onPress={() => navigation.navigate('Feeds', { tripId })} style={styles.plannerBtn}
             accessibilityLabel="Open the live feeds">
             <Ionicons name="videocam-outline" size={18} color={colors.textPrimary} />
+          </TouchableOpacity>
+        )}
+        {OPTION3_UI && tPlans && (
+          <TouchableOpacity onPress={() => navigation.navigate('WeatherGrid', { tripId })} style={styles.plannerBtn}
+            accessibilityLabel="Weather grid">
+            <Ionicons name="partly-sunny-outline" size={18} color={colors.textPrimary} />
           </TouchableOpacity>
         )}
         {PLANNER_ON && !OPTION3_UI && (

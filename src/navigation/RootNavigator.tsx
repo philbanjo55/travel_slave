@@ -18,6 +18,7 @@ import DayCompareScreen from '../screens/DayCompareScreen';
 import PlannerScreen from '../screens/PlannerScreen';
 import TrainingScreen from '../screens/TrainingScreen';
 import FeedsScreen from '../screens/FeedsScreen';
+import WeatherGridScreen from '../screens/WeatherGridScreen';
 import PhotoSpotScreen from '../screens/PhotoSpotScreen';
 import { resumePhotoSpots } from '../services/photoSpot';
 import { colors } from '../theme';
@@ -39,6 +40,8 @@ export type RootStackParamList = {
   Training: undefined;
   // Every live feed for a trip (cameras, airport, last updated), TEST app only.
   Feeds: { tripId: string };
+  // Every rated place's peaks-out chance for the next 3 days, from T's sources (read only), TEST app only.
+  WeatherGrid: { tripId: string };
   // Find my spot: where a stop photo was taken from (both apps).
   PhotoSpot: { jobId: string; stopName?: string | null };
 };
@@ -119,6 +122,8 @@ export default function RootNavigator() {
         <Stack.Screen name="Planner" component={PlannerScreen} options={{ gestureEnabled: false }} />
         <Stack.Screen name="Training" component={TrainingScreen} />
         <Stack.Screen name="Feeds" component={FeedsScreen} />
+        {/* No swipe-back: the hours scroll sideways. */}
+        <Stack.Screen name="WeatherGrid" component={WeatherGridScreen} options={{ gestureEnabled: false }} />
         <Stack.Screen name="PhotoSpot" component={PhotoSpotScreen} />
       </Stack.Navigator>
     </NavigationContainer>
