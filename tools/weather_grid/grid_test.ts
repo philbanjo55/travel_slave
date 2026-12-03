@@ -112,7 +112,7 @@ const solo = clone(miss);   // every other source the same as ECMWF: two stories
 for (const d of solo.days) for (const s of d.slots) if (d.models) d.models.forEach((m, k) => { if (m !== 'gem_seamless') s.m![k] = s.m![0]; });
 const gso = buildGrid(solo)!;
 const gemSolo = gso.stories.find(s => s.models.includes('gem_seamless'))!;
-eq('Canada alone, missing Thu: named from Wed only', gemSolo.models.length === 1 ? gemSolo.name : gemSolo.models.join(), 'Grey all Wed');
+eq('Canada alone, missing Thu: named from Wed only', gemSolo.models.length === 1 ? gemSolo.name : gemSolo.models.join(), 'Grey all Wed, no Thu forecast');
 eq('Canada alone has no Thu number', partValue(gso, gso.days[1], 0, gemSolo.key), null);
 
 // models null on one shown forecast day -> All only
@@ -183,7 +183,7 @@ eq('R1-1 best hour at 1 PM Wed is 1 PM or later', bh != null && wed.hours[bh].en
 // R1-2: each day counts its own sources (Thu: US HRRR does not reach it)
 eq('R1-2 per-day source count', g.days.map(d => d.of), [7, 6]);
 eq('R1-2 Thu says 6 sources', sourcesText(g, 'all', thu), '6 sources');
-eq('R1-2 the grid says which day has fewer', fewerSources(g, g.days), ['Thu: 6 of 7']);
+eq('R1-2 the grid says which day has fewer', fewerSources(g, g.days), ['Thu: 6 of 7 sources']);
 // R1-3: a story counts only its sources with a number that day, and is named from days where half of them have one
 const r3 = clone(named);
 for (const sl of r3.days[1].slots) for (const j of [0, 2, 3, 4]) sl.m![j] = null;   // Thu: only Canada, US HRRR, UK left
@@ -207,6 +207,17 @@ const gmd = buildGrid(made)!;
 eq('R1-12 two forecasts: oldest to newest', forecastText(gmd.days, 'America/Denver'), 'forecasts Wed 8:56 AM to Wed 8:45 PM');
 eq('R1-12 one day: its own', forecastText([gmd.days[0]], 'America/Denver'), 'forecast Wed 8:56 AM');
 
+// review 2: a story none of whose sources reaches a day says so, and is not offered on that day
+const gn = buildGrid(named)!;
+const bigN = gn.stories.find(s => s.models.includes('ecmwf_ifs025'))!;
+const r4 = clone(named);
+const thuIdx = bigN.models.map(m => r4.days[1].models!.indexOf(m)).filter(j => j >= 0);
+for (const sl of r4.days[1].slots) for (const j of thuIdx) sl.m![j] = null;   // Thu: none of that story's sources
+const g4 = buildGrid(r4)!;
+const big4 = g4.stories.find(s => !(s.src[g4.days[1].date]?.length))!;   // regrouped: UK alone has no Thu
+eq('review 2: a story with no Thu source exists', !!big4, true);
+eq('review 2: story with no Thu source names it', big4.name.endsWith('no Thu forecast'), true);
+eq('review 2: that story has 0 sources on Thu', storyOn(g4, big4.key, g4.days[1]), 0);
 console.log(fail ? `${fail} FAILED` : 'ALL PASS');
 
 function LIGHTW(c: string) { return ({ f: 'front light', s: 'side light', b: 'backlit', h: 'in shade' } as any)[c] ?? c; }

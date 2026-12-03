@@ -347,8 +347,11 @@ export function makeStories(g: GridModel): GridStory[] {
       return v;
     }));
     const mean = cells.flat();
-    return { key: String(k), n: x.models.length, models: x.models, sig: mean.map(cls).join(''), mean, src,
-             name: storyName(fdays.map((d, i) => ({ dow: d.dow, cls: enough(d) ? cells[i].map(cls) : ['-', '-', '-'] }))) };
+    // a day none of the story's sources reaches says so (review 2, R1-3: the 4 sources with no Fri forecast)
+    const none = fdays.filter(d => !(src[d.date]?.length)).map(d => d.dow);
+    const base = storyName(fdays.map((d, i) => ({ dow: d.dow, cls: enough(d) ? cells[i].map(cls) : ['-', '-', '-'] })));
+    const name = none.length ? `${base === 'No numbers' ? '' : `${base}, `}no ${none.join(' or ')} forecast` : base;
+    return { key: String(k), n: x.models.length, models: x.models, sig: mean.map(cls).join(''), mean, src, name: cap(name) };
   });
 }
 
@@ -414,7 +417,7 @@ export function fewerSources(g: GridModel, days: GridDay[]): string[] {
   const all = f.every(d => d.models) ? [...new Set(f.flatMap(d => d.have.map(j => d.models![j])))] : null;
   return f.filter(d => d.of < g.N).map(d => {
     const miss = all ? all.filter(m => !d.have.some(j => d.models![j] === m)).map(modelName) : [];
-    return `${d.dow}: ${d.of} of ${g.N}${miss.length && miss.length <= 2 ? ` (no ${miss.join(', ')})` : ''}`;
+    return `${d.dow}: ${d.of} of ${g.N} sources${miss.length && miss.length <= 4 ? ` (no ${miss.join(', ')})` : ''}`;
   });
 }
 // "Wed 2 Dec" / "Wed 2 Dec to Fri 4 Dec" (R1-11: what is shown, not "Next 3 days").
