@@ -1,4 +1,4 @@
--- Round 14 (sixth review, N6-4; NOT applied: for review). Before dawn on a trip day, Re-plan answered "Tomorrow on" and
+-- Round 14 (sixth review, N6-4; APPLIED 3 Dec 2026 ~3:20 PM ET, Phil: "Ok yes put it in"). Before dawn on a trip day, Re-plan answered "Tomorrow on" and
 -- took the later-days route: planner_t_replan_mode counts today only once T has a live day step for it
 -- (replay_live_today: written by the dawn, camera and now steps), and planner_t_now refused without one ("T has not made
 -- today's morning re-plan yet"). Wed 2 Dec at 1:56 AM Jackson: every stop of the day still ahead, the evening plan for
