@@ -2,7 +2,7 @@
 // npx esbuild tools/weather_grid/grid_test.ts --bundle --platform=node --outfile=/tmp/wg_test.js && node /tmp/wg_test.js
 import {
   buildGrid, partValue, hourValue, bestPart, bestHour, hourLight, storyName, dayNames, hourText, chanceWord, sourcesText,
-  storyLabel, GridReply, Part, sunRiseSet, tripClockText, fewerSources, rangeText, forecastText, storyOn,
+  storyLabel, GridReply, Part, sunRiseSet, tripClockText, fewerSources, rangeText, forecastText, storyOn, noDaysText, hourPast,
 } from '../../src/services/weatherGrid';
 import sampleJson from './sample.json';
 import namedJson from './sample_two_days_named.json';
@@ -218,6 +218,38 @@ const big4 = g4.stories.find(s => !(s.src[g4.days[1].date]?.length))!;   // regr
 eq('review 2: a story with no Thu source exists', !!big4, true);
 eq('review 2: story with no Thu source names it', big4.name.endsWith('no Thu forecast'), true);
 eq('review 2: that story has 0 sources on Thu', storyOn(g4, big4.key, g4.days[1]), 0);
+
+// ---- review 2 leftovers (3 Dec 2026) -------------------------------------------------------------------------------
+{
+  // N2-4: a third that has begun counts only the hours still ahead; one wholly over keeps its whole number
+  const gw = buildGrid(named)!;
+  const d0 = gw.days[0];
+  const ks = d0.parts[0];
+  const hv = ks.map(k => hourValue(gw, d0, k));
+  const cut = d0.hours[ks[0]].end;                    // just after the first morning hour ends
+  const want = Math.max(...hv.slice(1).filter((x): x is number => x != null));
+  eq('N2-4: begun morning = best of the hours ahead', partValue(gw, d0, 0, 'all', cut), want);
+  eq('N2-4: no now = best of every hour (unchanged)', partValue(gw, d0, 0, 'all', 0), Math.max(...hv.filter((x): x is number => x != null)));
+  const after = d0.hours[ks[ks.length - 1]].end;
+  eq('N2-4: morning over = its whole number', partValue(gw, d0, 0, 'all', after), partValue(gw, d0, 0));
+  eq('N2-4: first hour past at the cut', hourPast(d0.hours[ks[0]], cut), true);
+  // the case the review named: a past hour higher than every hour ahead
+  const r5 = clone(named);
+  const g5a = buildGrid(r5)!;
+  const day5 = g5a.days[0], h0 = day5.hours[day5.parts[0][0]];
+  for (const i of h0.idx) { (r5.days[0].slots as any)[i].out = 99; }
+  const g5 = buildGrid(r5)!;
+  eq('N2-4: a gone 99 is not shown once the morning has begun', partValue(g5, g5.days[0], 0, 'all', h0.end) !== 99, true);
+  eq('N2-4: ... but is before it begins', partValue(g5, g5.days[0], 0, 'all', h0.start), 99);
+  // N2-3: an old saved copy mid-trip vs a finished trip
+  const last = gw.days[gw.days.length - 1].date;
+  const later = (dd: string, n: number) => new Date(Date.parse(dd + 'T12:00:00Z') + n * 86400000).toISOString().slice(0, 10);
+  const gm = { ...gw, last: later(last, 3) };
+  eq('N2-3: mid-trip old copy', noDaysText(gm, later(last, 1)), `Saved weather is from ${gw.days[gw.days.length - 1].full} · nothing saved for today`);
+  eq('N2-3: after the last day', noDaysText(gm, later(last, 4)), "This trip's days are over.");
+  eq('N2-3: last day itself is mid-trip', noDaysText(gm, later(last, 3)).startsWith('Saved weather is from'), true);
+  eq('N2-3: model keeps the reply last', buildGrid({ ...named, last: '2027-01-04' })!.last, '2027-01-04');
+}
 console.log(fail ? `${fail} FAILED` : 'ALL PASS');
 
 function LIGHTW(c: string) { return ({ f: 'front light', s: 'side light', b: 'backlit', h: 'in shade' } as any)[c] ?? c; }

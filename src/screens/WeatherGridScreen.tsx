@@ -10,7 +10,7 @@ import { useTripClock } from '../services/tripClock';
 import { VERDICT_COLOR } from '../services/plannerWords';
 import {
   buildGrid, partValue, hourValue, hourLight, bestPart, bestHour, partPast, hourPast, shade, chanceWord, chanceVerdict,
-  sourcesText, sourcesOn, storyOn, fewerSources, rangeText, forecastText, tripClockText, LIGHT_WORDS, PART_NAMES, PART_SHORT,
+  sourcesText, sourcesOn, storyOn, fewerSources, rangeText, forecastText, tripClockText, noDaysText, LIGHT_WORDS, PART_NAMES, PART_SHORT,
   GridModel, GridRow, GridDay, Part, SetKey,
 } from '../services/weatherGrid';
 import { fetchGrid, savedGrid, SavedGrid, GridFail } from '../services/weatherGridData';
@@ -26,6 +26,7 @@ const DAY_W_MIN = 70;
 const NAMES_MIN = 120;   // the 3-day grid keeps at least this much for the names
 const ROW_H = 40;
 const GAP = 2;
+const CLOUD_C = '#9fb7c9';
 
 const tierStyle = (t: string | null) => (t === 'GOD' ? { borderColor: colors.signalOk, color: colors.signalOk } : null);
 const pct = (v: number | null) => (v == null ? '–' : String(v));
@@ -158,16 +159,22 @@ export default function WeatherGridScreen() {
   const nameCell = (r: GridRow, style?: any) => (
     <View key={r.id} style={[styles.nm, style]}>
       <View style={styles.nmRow}>
-        {r.tier ? <View style={[styles.tier, tierStyle(r.tier)]}><Text style={[styles.tierText, tierStyle(r.tier)]}>{r.tier}</Text></View> : null}
-        <Text style={styles.nmText} numberOfLines={r.cloudOk ? 1 : 2}>{r.name}</Text>
+        {/* review 2, N2-7: fine-in-cloud is a small cloud mark under the tier letter, so the name keeps two lines and the
+            row its height */}
+        {r.tier || r.cloudOk ? (
+          <View style={styles.marks}>
+            {r.tier ? <View style={[styles.tier, tierStyle(r.tier)]}><Text style={[styles.tierText, tierStyle(r.tier)]}>{r.tier}</Text></View> : null}
+            {r.cloudOk ? <Ionicons name="cloud-outline" size={12} color={CLOUD_C} accessible accessibilityLabel="Fine in cloud" /> : null}
+          </View>
+        ) : null}
+        <Text style={styles.nmText} numberOfLines={2}>{r.name}</Text>
       </View>
-      {r.cloudOk ? <Text style={styles.cloud}>Fine in cloud</Text> : null}
     </View>
   );
 
   const noFc = shownDays.filter(d => !d.forecast);
   const noFcLine = noFc.length ? (
-    <Text style={styles.legendText}>{noFc.map(d => d.dow).join(', ')}: No forecast yet · typical light</Text>
+    <Text style={styles.legendText}>{noFc.map(d => d.dow).join(', ')}: No forecast yet</Text>
   ) : null;
 
   // ---- the 3-day grid ------------------------------------------------------------------------------------------------
@@ -176,7 +183,7 @@ export default function WeatherGridScreen() {
   const grid = () => (
     <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + spacing.xl }} refreshControl={refresh}>
       {intro(null)}
-      {!shownDays.length ? <Text style={[styles.pad, styles.mid]}>This trip's days are over.</Text> : null}
+      {!shownDays.length ? <Text style={[styles.pad, styles.mid]}>{noDaysText(g, today)}</Text> : null}
       <View style={[styles.pad, styles.gh]}>
         <View style={{ flex: 1 }} />
         {shownDays.map(d => d.forecast ? (
@@ -200,7 +207,7 @@ export default function WeatherGridScreen() {
             {shownDays.map(d => (
               <View key={d.date} style={[styles.tri, { width: DAY_W }]}>
                 {d.forecast ? ([0, 1, 2] as Part[]).map(p => {
-                  const v = partValue(g, d, p, key);
+                  const v = partValue(g, d, p, key, nowMs);
                   const best = !!b && b.date === d.date && b.part === p;
                   const past = partPast(d, p, nowMs);
                   return (
@@ -218,9 +225,12 @@ export default function WeatherGridScreen() {
           </View>
         );
       })}
-      <View style={[styles.pad, styles.legend]}>
-        <View style={styles.legendBox} /><Text style={styles.legendText}>best slot still ahead · tap for hours</Text>
-      </View>
+      {/* review 2, N2-8: no key while no day has a number to tap */}
+      {fdays.length ? (
+        <View style={[styles.pad, styles.legend]}>
+          <View style={styles.legendBox} /><Text style={styles.legendText}>best slot still ahead · tap for hours</Text>
+        </View>
+      ) : null}
       <View style={styles.pad}>{noFcLine}</View>
     </ScrollView>
   );
@@ -234,7 +244,8 @@ export default function WeatherGridScreen() {
     const sunUp = d.sun ?? (d.rise != null && d.set != null ? { rise: d.rise, set: d.set } : null);
     return (
       <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + spacing.xl }} refreshControl={refresh}>
-        {intro(d)}
+        {/* review 2, N2-5: the stories are picked on the grid; the day view opens straight on its hours */}
+        {fail ? <Text style={[styles.pad, styles.offline]}>{failText(true)}</Text> : null}
         <View style={[styles.pad, styles.dhead]}>
           <TouchableOpacity onPress={() => setView(null)} style={styles.backPill} accessibilityLabel="Back to 3 days">
             <Text style={styles.backPillText}>‹ {shownDays.length === 1 ? 'Grid' : `${shownDays.length} days`}</Text>
@@ -400,9 +411,9 @@ const styles = StyleSheet.create({
   nm: { justifyContent: 'center', minWidth: 0 },
   nmText: { flex: 1, fontSize: 12, fontWeight: '600', color: colors.textPrimary, lineHeight: 15 },
   nmRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 4 },
+  marks: { alignItems: 'center', gap: 2 },
   tier: { borderWidth: 1, borderColor: '#444', borderRadius: 5, paddingHorizontal: 3, marginTop: 2 },
   tierText: { fontSize: 8.5, fontWeight: '800', color: '#ccc', letterSpacing: 0.3, borderWidth: 0 },
-  cloud: { fontSize: 9.5, fontWeight: '500', color: '#9fb7c9', marginTop: 1 },
   tri: { flexDirection: 'row', gap: GAP },
   cell: { flex: 1, height: 30, borderWidth: 1, borderColor: 'transparent', borderRadius: 5, alignItems: 'center', justifyContent: 'center' },
   cellNone: { backgroundColor: '#141414' },
