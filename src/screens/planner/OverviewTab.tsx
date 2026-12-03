@@ -93,7 +93,7 @@ export default function OverviewTab({ tripId, days, goPlans, goTab, extra }: {
       // The brief is for the next day still ahead where the trip is (never a day that is over).
       const nextDay = aheadRef.current;
       if (nextDay?.date) {
-        const b = await fetchBrief(tripId, nextDay.date, id => tiers.get(id) ?? null).catch(() => null);
+        const b = await fetchBrief(tripId, nextDay.date, id => tiers.get(id) ?? null, days).catch(() => null);
         setBrief(b);
         if (b) markBriefSeen(tripId, b.runAt);
       } else setBrief(null);

@@ -35,44 +35,120 @@ export function forecastLocalDate(row: { forecast_valid_for?: string | null } | 
 
 
 // ─────────────────────────────────────────
-// THE CARD'S NUMBERS: THE MIDDLE OF THE MODELS (walk-through S2, 1 Dec 2026)
-// Every number on the stop's weather card used to be ONE model's (the "primary", picked per pull by a skill score;
-// on 30 Nov Canada's GEM), and that model's own fields don't agree with each other: its total cloud (44%) sat below
-// its own mid layer (52%), its rain chance (99%) sat beside its own 0 mm for the hour, and its low cloud read 0% while
-// 9 other centres had a median of 93% (Willow Flats, 11 AM): "Low 0%" on a page where T's sources say the peaks are
-// hidden. The pull already stores the spread across centres (one model per forecasting centre) for this hour, so the
-// card shows the middle of those instead, says so, and keeps the one-model numbers for the compare table only.
+// THE CARD'S NUMBERS: THE MIDDLE OF T'S OWN SOURCES (parity Q-01, Phil 2 Dec 2026)
+// Walk-through S2 (1 Dec 2026) moved the card's numbers from ONE model (the pull's "primary", picked by a skill score)
+// to the middle of the pull's ~10 forecasting centres. The parity check (2 Dec) found that still mixed sources: the
+// temperature and wind were one model's (HRRR on the Teton rows), cloud / rain / gusts the middle of 10 centres that
+// include models T never plans on (MET Norway, ECMWF AIFS, CMA, NBM), and the words and hourly strip T's own. Phil:
+// "every number = middle value of T's own models for the trip". The stored pull already keeps every model's reading
+// for the hour (raw.models), so every number on the card (and the day's weather line) is now the middle (median) of
+// T's own sources there; the centres' middle stays only as the fallback for an old row without per-model readings.
+// T's sources are the models T downloads for the trip's forecast cell (replay_setup / replay_live_queue: the same
+// list per region): Wyoming ECMWF, GFS, ICON, GEM, UK Met Office, Meteo-France, JMA and HRRR (HRRR only reaches the
+// next ~2 days, so it counts where the pull has it); the Faroes (north of 55 N) the same less HRRR, plus MET Norway
+// and DMI. ECMWF's fresh 00 UTC run (T's "ecmwf_ifs" member) is the same centre as ecmwf_ifs025 here.
 // ─────────────────────────────────────────
+export const T_SOURCES_SOUTH = ['ecmwf_ifs025', 'gfs_seamless', 'icon_seamless', 'ukmo_seamless', 'meteofrance_seamless',
+  'gem_seamless', 'jma_seamless', 'ncep_hrrr_conus'];
+export const T_SOURCES_NORTH = ['ecmwf_ifs025', 'gfs_seamless', 'icon_seamless', 'ukmo_seamless', 'meteofrance_seamless',
+  'gem_seamless', 'jma_seamless', 'metno_seamless', 'dmi_seamless'];
+// T's sources for a place: the same latitude rule T's setup uses (replay_setup: a point north of 55 N is the Faroes list).
+export function tSourcesAt(lat: number | null | undefined): string[] {
+  return Number(lat) > 55 ? T_SOURCES_NORTH : T_SOURCES_SOUTH;
+}
+// The models T plans on that this stored reading has (raw.models), for the place the pull was made for.
+function tReadings(row: unknown): any[] {
+  const raw = (row as any)?.raw;
+  const models = raw?.models;
+  if (!models || typeof models !== 'object') return [];
+  const lat = raw?.provenance?.source_lat ?? (row as any)?.lat ?? null;
+  return tSourcesAt(lat).map(m => models[m]).filter(x => x && typeof x === 'object');
+}
+export function medianOf(xs: (number | null | undefined)[]): number | null {
+  const v = xs.map(n).filter((x): x is number => x != null).sort((a, b) => a - b);
+  if (!v.length) return null;
+  const h = Math.floor(v.length / 2);
+  return v.length % 2 ? v[h] : (v[h - 1] + v[h]) / 2;
+}
+// Wind direction across sources: the speed-weighted average direction (a median of compass bearings is meaningless).
+function meanDir(rs: any[]): number | null {
+  let x = 0, y = 0, k = 0;
+  for (const r of rs) {
+    const d = n(r?.wind_direction_deg), sp = n(r?.wind_speed_kmh);
+    if (d == null) continue;
+    const w = sp != null && sp > 0 ? sp : 0.1;
+    x += w * Math.sin(d * Math.PI / 180); y += w * Math.cos(d * Math.PI / 180); k++;
+  }
+  if (!k || (x === 0 && y === 0)) return null;
+  return Math.round((Math.atan2(x, y) * 180 / Math.PI + 360) % 360);
+}
+
 export type MiddleOfModels = {
-  cloud: number | null;        // total cloud %, median across centres
+  cloud: number | null;        // total cloud %, median across T's sources (else across centres)
   low: number | null;          // low cloud % (the layer that hides a summit)
+  high: number | null;         // high cloud %
   rainChance: number | null;   // chance of rain or snow this hour, %
   rainMm: number | null;       // how much, mm in the hour
   gustKmh: number | null;
-  centres: number | null;      // how many centres the cloud number is the middle of
+  tempC: number | null;        // temperature, feels-like, wind, direction, humidity, visibility, pressure: T's sources only
+  feelsC: number | null;
+  windKmh: number | null;
+  windDeg: number | null;
+  humidity: number | null;
+  visibilityM: number | null;
+  pressureHpa: number | null;
+  centres: number | null;      // how many sources the cloud number is the middle of
+  fromT: boolean;              // true = T's own sources; false = the older middle of the forecasting centres
 };
 export function middleOfModels(row: unknown): MiddleOfModels | null {
   if (!row) return null;
+  const rs = tReadings(row);
+  const withCloud = rs.filter(r => n(r.cloud_cover_pct) != null);
+  if (withCloud.length >= 2) {
+    const med = (k: string) => medianOf(rs.map(r => r?.[k]));
+    return {
+      cloud: med('cloud_cover_pct'), low: med('cloud_cover_low_pct'), high: med('cloud_cover_high_pct'),
+      rainChance: med('precip_probability_pct'), rainMm: med('precip_mm'), gustKmh: med('wind_gusts_kmh'),
+      tempC: med('temperature_c'), feelsC: med('apparent_temperature_c'), windKmh: med('wind_speed_kmh'), windDeg: meanDir(rs),
+      humidity: med('relative_humidity_pct'), visibilityM: med('visibility_m'), pressureHpa: med('surface_pressure_hpa'),
+      centres: withCloud.length, fromT: true,
+    };
+  }
+  // An older row without per-model readings: the middle of the forecasting centres, as before.
   const cons: any = (row as any).display?.consensus ?? (row as any).raw?.consensus?.by_variable ?? null;
   if (!cons || typeof cons !== 'object') return null;
   const med = (k: string): number | null => n(cons?.[k]?.median);
   const out: MiddleOfModels = {
-    cloud: med('cloud_cover'), low: med('cloud_cover_low'), rainChance: med('precipitation_probability'),
+    cloud: med('cloud_cover'), low: med('cloud_cover_low'), high: null, rainChance: med('precipitation_probability'),
     rainMm: med('precipitation'), gustKmh: med('wind_gusts_10m'),
-    centres: n(cons?.cloud_cover?.centres_reporting) ?? n(cons?.precipitation?.centres_reporting),
+    tempC: null, feelsC: null, windKmh: null, windDeg: null, humidity: null, visibilityM: null, pressureHpa: null,
+    centres: n(cons?.cloud_cover?.centres_reporting) ?? n(cons?.precipitation?.centres_reporting), fromT: false,
   };
   return out.cloud == null && out.rainChance == null && out.low == null ? null : out;
 }
-// ONE rain chance and ONE gust per stop reading (round 15, N7-2: Moulton's card said "Rain chance 81%", the middle of the
-// forecast centres, while the day's weather said "rain or snow chance up to 33%" from the one model the row is labelled
-// with, UK Met Office, the dry outlier). The stop card and the day line both read these: the middle of the centres, else
-// the row's own field.
+// ONE rain chance and ONE gust per stop reading (round 15, N7-2), now T's sources' middle (Q-01): the stop card and the
+// day line both read these, else the row's own field.
 export function rainChanceOf(row: unknown): number | null {
   const v = middleOfModels(row)?.rainChance ?? n((row as any)?.precip_probability_pct);
   return v == null ? null : v;
 }
 export function gustKmhOf(row: unknown): number | null {
   const v = middleOfModels(row)?.gustKmh ?? n((row as any)?.wind_gusts_kmh);
+  return v == null ? null : v;
+}
+// ONE temperature and ONE wind per stop reading (parity Q-01 / Q-13): the trip page's stop card, the stop page's weather
+// card and the day's weather line all read these (T's sources' middle, else the row's own one-model field).
+export function tempCOf(row: unknown): number | null {
+  const v = middleOfModels(row)?.tempC ?? n((row as any)?.temperature_c);
+  return v == null ? null : v;
+}
+export function windKmhOf(row: unknown): number | null {
+  const v = middleOfModels(row)?.windKmh ?? n((row as any)?.wind_speed_kmh);
+  return v == null ? null : v;
+}
+export function windDegOf(row: unknown): number | null {
+  const m = middleOfModels(row);
+  const v = m?.fromT ? m.windDeg : n((row as any)?.wind_direction_deg);
   return v == null ? null : v;
 }
 // "about 0.1 mm at 3:30 PM" / "none in most at 3:30 PM": the amount beside a chance, so 94% never sits beside

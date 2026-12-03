@@ -6,7 +6,7 @@ import { colors, spacing, radius, typography } from '../../theme';
 import { format, isToday } from 'date-fns';
 import {
   DayChange, DaySky, GridCell, labelMinutes, tzMinutes, Plan, PlanRun, PlanVisit, TripSetting, fetchDayRuns, fetchDaySky, fetchPlans, fetchSubjectGrid, fetchTripSettings,
-  latestByDay, LIGHT_WORDS, mineReason, clock12, joinRepeats, dateAt,
+  latestByDay, LIGHT_WORDS, mineReason, clock12, joinRepeats, dateAt, chanceFor, withTripTz,
 } from '../../services/planner';
 import { VERDICT_COLOR, VERDICT_TEXT, countText, isBig, oneChance, placesOf, planKindPlain, shotsText, verdictOf } from '../../services/plannerWords';
 import { TDay, TWeek, tripWeek } from '../../services/plannerWeek';
@@ -23,6 +23,7 @@ import { covers, useNotes } from '../../services/tNotes';
 import { placements, samePlace } from '../../services/plannerWeekPure';
 import { markedVisitDates } from '../../services/dayOrder';
 import { errText } from '../../utils/errText';
+import { forgetTripSettings, onTripSettingsChange, tripSettingsRows } from '../../services/tripSettings';
 export { dayScore, moveReasons } from '../../services/plannerDay';
 import { stopHint, StopHint } from '../../services/stopHint';
 export { stopHint };
@@ -95,23 +96,10 @@ export function tripGrid(tripId: string) {
 // plan this day"): a failed read gave an empty list, which was kept for 10 minutes and replaced the tiers on screen, so
 // every stop looked unrated. Now a read that fails is never kept: the tiers saved on the phone stand in (each good read
 // is saved), and with none saved the caller gets null and keeps what it shows.
-const tierCache = new Map<string, { at: number; rows: Promise<TripSetting[] | null> }>();
-const TIERS_KEY = (tripId: string) => `pf_trip_tiers_${tripId}`;
-function tripTiers(tripId: string): Promise<TripSetting[] | null> {
-  const hit = tierCache.get(tripId);
-  if (hit && Date.now() - hit.at < 10 * 60_000) return hit.rows;
-  const rows = fetchTripSettings(tripId).then(r => {
-    AsyncStorage.setItem(TIERS_KEY(tripId), JSON.stringify(r)).catch(() => {});
-    return r;
-  }).catch(async () => {
-    if (tierCache.get(tripId)?.rows === rows) tierCache.delete(tripId);
-    try { const v = await AsyncStorage.getItem(TIERS_KEY(tripId)); return v ? (JSON.parse(v) as TripSetting[]) : null; } catch { return null; }
-  });
-  tierCache.set(tripId, { at: Date.now(), rows });
-  return rows;
-}
-const tierListeners = new Set<() => void>();
-export function forgetTiers() { tierCache.clear(); tierListeners.forEach(f => f()); }
+// Parity Q-06 (2 Dec 2026): the trip's ONE settings store (services/tripSettings), shared with the Stops page; every write
+// of a setting or mark anywhere clears it (forgetTiers is kept for the screens that call it).
+const tripTiers = (tripId: string): Promise<TripSetting[] | null> => tripSettingsRows(tripId);
+export function forgetTiers() { forgetTripSettings(); }
 
 // A stop's tier on a trip (for the % scale's fallback ceiling); refreshed after a settings save.
 export function useTierOf(tripId: string | null | undefined): (stopId: string) => string | null {
@@ -119,8 +107,7 @@ export function useTierOf(tripId: string | null | undefined): (stopId: string) =
   const [saves, setSaves] = useState(0);
   useEffect(() => {
     const f = () => setSaves(n => n + 1);
-    tierListeners.add(f);
-    return () => { tierListeners.delete(f); };
+    return onTripSettingsChange(f);
   }, []);
   useEffect(() => {
     if (!tripId) return;
@@ -141,6 +128,23 @@ function tierState(rows: TripSetting[], run: PlanRun | null, days?: any[]) {
   return { tiers, changed, nailed, got, cloudOk, markedOn };
 }
 
+// The trip's own time zone (parity Q-17): the trip held by the app, when it is this trip.
+function tripTzOf(tripId: string | null | undefined): string | null {
+  const d = useTripStore.getState().currentTripData;
+  return tripId && d?.trip?.id === tripId ? d.trip.timezone ?? null : null;
+}
+// A copy saved on the phone gets the same chance rule as a fresh read (idempotent), each week day with the sky saved with
+// it (parity Q-02); a copy saved by an older app has no week skies and reads as it did.
+function savedChance(saved: DayPlanner, days: any[], tz: string | null) {
+  const place = placesOf(days);
+  saved.run = withTripTz(saved.run, tz);
+  oneChance([saved.mine, saved.best], { sky: saved.sky, place });
+  for (const d of saved.week?.days ?? []) {
+    d.run = withTripTz(d.run, tz);
+    oneChance([d.mine, d.best], d.sky !== undefined ? { sky: d.sky, place } : { place });
+  }
+}
+
 export function useDayPlanner(tripId: string | null, date: string | null | undefined, days: any[]): DayPlanner | null {
   const [state, setState] = useState<DayPlanner | null>(null);
   const focused = useIsFocused();
@@ -149,8 +153,7 @@ export function useDayPlanner(tripId: string | null, date: string | null | undef
   const [saves, setSaves] = useState(0);
   useEffect(() => {
     const f = () => setSaves(n => n + 1);
-    tierListeners.add(f);
-    return () => { tierListeners.delete(f); };
+    return onTripSettingsChange(f);
   }, []);
   // Read the plan again when the trip page comes back into view or the app comes back to the
   // front (at most once a minute), so the morning re-plan shows without leaving the trip.
@@ -175,21 +178,19 @@ export function useDayPlanner(tripId: string | null, date: string | null | undef
     // the server's plan replaces it when it comes.
     loadDayPlanner(tripId, date).then(saved => {
       if (!alive || !saved) return;
-      oneChance([saved.mine, saved.best], { sky: saved.sky, place: placesOf(daysRef.current) });
-      for (const d of saved.week?.days ?? []) oneChance([d.mine, d.best], { place: placesOf(daysRef.current) });
+      savedChance(saved, daysRef.current, tripTzOf(tripId));
       saved.betterDay = betterDays(saved.week ?? null, saved.byStop, date, saved.run);
       setState(s => s ?? { ...saved, offline: false });
     }).catch(() => {});
     (async () => {
       try {
         const m = latestByDay(await withTimeout(fetchDayRuns(tripId))).get(date) ?? {};
-        const run = m.forecast ?? m.light ?? null;
+        const run = withTripTz(m.forecast ?? m.light ?? null, tripTzOf(tripId));
         const plans = run ? await withTimeout(fetchPlans(run.id)) : [];
         const mine = plans.find(p => p.rank === 0), best = plans.find(p => p.rank === 1);
-        // A day planned on typical light has no weather behind it: no sky either.
-        const sky = run && !run.stats?.days?.[0]?.light_only ? await withTimeout(fetchDaySky(tripId, date), 8000).catch(() => null) : null;
-        // The one CHANCE number on every visit (plannerWords oneChance): peaks out, else the day's sky, dark stays low.
-        oneChance([mine, best], { sky, place: placesOf(daysRef.current) });
+        // The one CHANCE number on every visit (planner chanceFor, the same for every loader, parity Q-02): peaks out, else
+        // the day's sky (none on a day planned on typical light), dark stays low.
+        const sky = run ? await chanceFor(tripId, run, [mine, best], daysRef.current) : null;
         // Each stop's chance at its own time ("your day", rank 0); T runs from before v51 have
         // only the best plan, so its visits stand in until the next plan.
         const byStop = new Map((mine ? mine.visits.filter(v => v.rated) : (best?.visits ?? []).filter(v => v.p_good != null)).map(v => [v.stop_id, v]));
@@ -210,8 +211,7 @@ export function useDayPlanner(tripId: string | null, date: string | null | undef
         const saved = await loadDayPlanner(tripId, date);
         // A copy saved by an older app holds the old number: the same rule again (it is idempotent).
         if (saved) {
-          oneChance([saved.mine, saved.best], { sky: saved.sky, place: placesOf(daysRef.current) });
-          for (const d of saved.week?.days ?? []) oneChance([d.mine, d.best], { place: placesOf(daysRef.current) });
+          savedChance(saved, daysRef.current, tripTzOf(tripId));
           saved.betterDay = betterDays(saved.week ?? null, saved.byStop, date, saved.run);
         }
         // nothing saved and nothing shown: say so (offline, no plan), not "loading" for ever
