@@ -873,6 +873,7 @@ Deno.serve(async (req) => {
     const unitInWin = (u: number[], td: string) => (nodes[u[0]].together ? u.every(x => inWin(x, td)) : u.some(x => inWin(x, td)));
     // Held for a better day (set by the every-place planner): node -> the date it is kept off.
     const heldOn = new Map<number, string>();
+    let protDbg: { name: string; day: string | null }[] | null = null;  // protect_long_big: places protected this night (stats.protect_big)
     // Tell T: a trip day's rules on the plan's nodes (null = no note that day: nothing changes).
     const lockedIds = new Set<string>(lockedInputs.map(r => r.stop_id));
     const notesCache = new Map<string, DayNotes | null>();
@@ -2138,7 +2139,26 @@ Deno.serve(async (req) => {
           return l.map((u, i) => ({ u, i })).sort((a, b) => wOf(b.u) - wOf(a.u) || a.i - b.i).map(o => o.u);
         };
         // Only once-only outings (skis) need a protected day: repeatable places get many chances.
-        const longs = open.filter(u => durOf(u) >= 90 && (fmv < 3 || u.some(x => nodes[x].once)));
+        const longs0 = open.filter(u => durOf(u) >= 90 && (fmv < 3 || u.some(x => nodes[x].once)));
+        // protect_long_big (run config; tested on the lab lane 1 Dec 2026, live since 1 Dec 2026, Phil: "Yes put it in T"; gauntlet
+        // g2 sleep_in: with "leave after 9 AM" the Moulton barns (GOD, 245 min) fit only the 3-4 full days and were planned in 5
+        // of 12 weeks, because a repeatable place "can go later" while a once-only outing took its last day): a long GOD / S
+        // place (>= 90 min, not once-only) whose days left that can hold it (winOn: daylight, landing / flight, notes, windows,
+        // day size) are down to ONE joins the protected outings: the outing-day search gives it that day and a candidate that
+        // leaves no room for it is dropped (fitsLater). It is not offered as an extra outing candidate. protect_big_days
+        // (default 1) protects it from that many days left instead. Off = plans unchanged. 56 winter weeks (pw0 / pw1):
+        // leave after 9 AM barns planned 33 -> 56 weeks, GOD +0.09 a week; normal start Jenny Lake unplanned in 8 weeks.
+        const protBig: number[][] = [];
+        if (cfg.protect_long_big && fmv >= 3) {
+          const kDays = Number(cfg.protect_big_days ?? 1);
+          for (const u of open) {
+            if (longs0.includes(u) || durOf(u) < 90 || !hiU(u)) continue;
+            let nf = 0;
+            for (let i = 0; i < remaining.length; i++) if (winOn(i, u) >= durOf(u)) nf++;
+            if (nf >= 1 && nf <= kDays) protBig.push(u);
+          }
+        }
+        const longs = protBig.length ? [...longs0, ...protBig] : longs0;
         const prior = (u: number[]) => { const vs = days.map((_, h) => val(u, h)).filter(v => v >= 0); return vs.length ? vs.reduce((t, v) => t + v, 0) / vs.length : 0.4; };
         const score = (u: number[], i: number) => (i < days.length ? val(u, i) : prior(u)) - 0.001 * i;
         const win = longs.map(u => remaining.map((_, i) => winOn(i, u)));
@@ -2154,16 +2174,24 @@ Deno.serve(async (req) => {
             if (used[i] + d > win[k][i]) continue;
             used[i] += d; assign.push(i); dfs(k + 1, sc + gainT[k][i]); assign.pop(); used[i] -= d; any = true;
           }
-          if (!any) { assign.push(-1); dfs(k + 1, sc - 10); assign.pop(); }
+          // A long outing left out costs 10; with tier_first a higher tier costs more to leave out (29 Nov 2026, lab; live with
+          // protect_long_big 1 Dec 2026: with no weather in either, Taggart & Bradley (B) kept the last ski day and Jenny Lake
+          // (A) was left out of the week). With a protected place on the list (protect_long_big), any outing may also be left
+          // out at its penalty, so a GOD place outranks lower-tier outings for its last day.
+          if (!any || protBig.length) { assign.push(-1); dfs(k + 1, sc - (tierFirst ? 10 * (1 + Math.max(...u.map(x => nodes[x].ws))) : 10)); assign.pop(); }
         };
         dfs(0, 0);
+        protDbg = !protBig.length ? null : protBig.map(u => ({ name: u.map(x => nodes[x].name).filter((x, i, a) => a.indexOf(x) === i).join(' + '),
+                                                            day: remaining[bestA[longs.indexOf(u)]] ?? null }));
         await mark('dfs');
         let req: number[][], want: number[][];
         if (fmv >= 3) {
           req = open.filter(u => !longs.includes(u) && lastDay(u) === 0);
           // When a day cannot hold them all, the most urgent stays: fewest days left that fit it, then the longest.
           const daysLeft = (u: number[]) => { const k = longs.indexOf(u); return win[k].filter(w => w >= durOf(u)).length; };
-          want = longs.filter((_, k) => bestA[k] === 0).sort((a, b) => daysLeft(a) - daysLeft(b) || durOf(b) - durOf(a));
+          // tier_first: highest tier first, then the most urgent (29 Nov 2026, lab; live 1 Dec 2026).
+          const tw = (u: number[]) => tierFirst ? Math.max(...u.map(x => nodes[x].ws)) : 0;
+          want = longs.filter((_, k) => bestA[k] === 0).sort((a, b) => tw(b) - tw(a) || daysLeft(a) - daysLeft(b) || durOf(b) - durOf(a));
         } else if (fmv === 2) {
           req = open.filter(u => durOf(u) < 90 && lastDay(u) === 0);
           want = longs.filter((_, k) => bestA[k] === 0).sort((a, b) => durOf(b) - durOf(a));
@@ -2302,8 +2330,11 @@ Deno.serve(async (req) => {
           st = p0.routes[0] ?? null;
           if (!st) throw new Error("today's plan could not be rebuilt");
         } else if (stage != null) {
-          const vis = (pend.visits as any[]).map(v => ({ n: pos.get(v.id)!, startMs: v.startMs, drive: v.drive, anchor: v.anchor }));
-          list = (pend.units as string[][]).map(ids => ids.map(id => pos.get(id)!));
+          // 2 Dec 2026: a stop set aside after the evening plan (an Accept's set-aside, a stop taken off its day) is no
+          // longer a node: skip it, as the Re-plan now path does, instead of failing the dawn step ('dur' of undefined:
+          // the robot trip's live run stopped for good on 1 Dec this way).
+          const vis = (pend.visits as any[]).filter(v => pos.has(v.id)).map(v => ({ n: pos.get(v.id)!, startMs: v.startMs, drive: v.drive, anchor: v.anchor }));
+          list = (pend.units as string[][]).map(ids => ids.filter(id => pos.has(id)).map(id => pos.get(id)!)).filter(u => u.length);
           // Rebuilt with the same required places, so its score (j) is the original's.
           // skip too (30 Oct 2026): without it a keep-together pair whose once-only half was
           // done earlier failed the all-or-none check and the night came back 'no route'.
@@ -2475,7 +2506,7 @@ Deno.serve(async (req) => {
           const tMc = performance.now(), S = 51;
           // Run config mc_outings caps the outing candidates (the best tomorrow, in their
           // usual order); default: every open outing.
-          const outs = longs.filter(u => !want.includes(u) && okOn(u, remaining[0]) && !held.includes(u));
+          const outs = longs.filter(u => !want.includes(u) && okOn(u, remaining[0]) && !held.includes(u) && !protBig.includes(u));
           const nOut = Number(cfg.mc_outings ?? Infinity);
           const keepOut = new Set([...outs].sort((a, b) => gainT[longs.indexOf(b)][0] - gainT[longs.indexOf(a)][0]).slice(0, nOut));
           // Best V per free node per later day per version (0-250), versions shuffled beyond the forecast.
@@ -3013,7 +3044,7 @@ Deno.serve(async (req) => {
         return record(st ? routeOf(p0, st) : [], {
           predicted: st ? r3(st.mean) : null, drive_minutes: st ? Math.round(st.drive) : null, visits: st ? visitsOf(p0, st) : [],
           stats: { members: fcB[0]?.members ?? 51, required: req.length, wanted: want.length, kept: list.length, open: open.length,
-                   ms: p0.ms, ...(winSt ? { windows: winSt } : {}), ...(mustRescued ? { must_rescued: mustRescued } : {}), ...(exStats ? { exact: exStats } : {}), ...(polStats ? { polish: polStats } : {}), ...(mcStats ? { mc: mcStats } : {}), ...(mrStats ? { mr: mrStats } : {}), ...(st ? {} : { error: 'no route', why: whyNot(days[0]) }) },
+                   ms: p0.ms, ...(winSt ? { windows: winSt } : {}), ...(protDbg ? { protect_big: protDbg } : {}), ...(mustRescued ? { must_rescued: mustRescued } : {}), ...(exStats ? { exact: exStats } : {}), ...(polStats ? { polish: polStats } : {}), ...(mcStats ? { mc: mcStats } : {}), ...(mrStats ? { mr: mrStats } : {}), ...(st ? {} : { error: 'no route', why: whyNot(days[0]) }) },
         });
       };
       let shot: Record<string, number>;

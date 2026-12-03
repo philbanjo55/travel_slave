@@ -10,17 +10,20 @@ import { useTripClock } from '../services/tripClock';
 import { VERDICT_COLOR } from '../services/plannerWords';
 import {
   buildGrid, partValue, hourValue, hourLight, bestPart, bestHour, partPast, hourPast, shade, chanceWord, chanceVerdict,
-  sourcesText, tripClockText, LIGHT_WORDS, PART_NAMES, PART_SHORT, GridModel, GridRow, GridDay, Part, SetKey,
+  sourcesText, sourcesOn, storyOn, fewerSources, rangeText, forecastText, tripClockText, LIGHT_WORDS, PART_NAMES, PART_SHORT,
+  GridModel, GridRow, GridDay, Part, SetKey,
 } from '../services/weatherGrid';
-import { fetchGrid, savedGrid, SavedGrid } from '../services/weatherGridData';
+import { fetchGrid, savedGrid, SavedGrid, GridFail } from '../services/weatherGridData';
 
 // Weather grid (TEST app, read only; Phil picked the drill-down mockup, 2 Dec 2026): every rated place's chance the
 // peaks are out for today and the next 2 days, morning / midday / afternoon (thirds of the daylight); tap a day or a
 // cell for that day by the hour, sunrise to sunset; tap an hour for what each story of T's sources says. Numbers and
 // stories: services/weatherGrid. Nothing here changes a plan (no Tell T in this version).
 
-const NAME_W = 104;      // the day view's fixed names column
-const DAY_W = 84;        // one day in the 3-day grid (three cells)
+const NAME_W = 140;      // the day view's fixed names column (R1-8: 104 split names mid-word)
+const DAY_W_MAX = 84;    // one day in the 3-day grid (three cells); narrower on a small phone with 3 days (R1-9)
+const DAY_W_MIN = 70;
+const NAMES_MIN = 120;   // the 3-day grid keeps at least this much for the names
 const ROW_H = 40;
 const GAP = 2;
 
@@ -35,7 +38,7 @@ export default function WeatherGridScreen() {
   const { width } = useWindowDimensions();
 
   const [saved, setSaved] = useState<SavedGrid | null>(null);
-  const [offline, setOffline] = useState(false);
+  const [fail, setFail] = useState<GridFail | null>(null);   // why the last ask got no answer (no signal / server error)
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [key, setKey] = useState<SetKey>('all');
@@ -52,11 +55,11 @@ export default function WeatherGridScreen() {
     if (pull) setRefreshing(true);
     try {
       const x = await fetchGrid(tripId);
-      setSaved(x); setOffline(false);
-    } catch {
+      setSaved(x); setFail(null);
+    } catch (e) {
       const s = await savedGrid(tripId);
       setSaved(prev => prev ?? s);
-      setOffline(true);
+      setFail((e as any)?.kind ?? 'error');
     } finally { setLoading(false); setRefreshing(false); }
   }, [tripId]);
 
@@ -70,7 +73,7 @@ export default function WeatherGridScreen() {
   // a story that is no longer there (new forecast) falls back to All
   useEffect(() => { if (g && key !== 'all' && !g.stories.some(s => s.key === key)) setKey('all'); }, [g, key]);
   // a day that is no longer shown closes the day view
-  useEffect(() => { if (g && view && !g.days.some(d => d.date === view.date && d.forecast)) setView(null); }, [g, view]);
+  useEffect(() => { if (g && view && !g.days.some(d => d.date === view.date && d.forecast && d.date >= today)) setView(null); }, [g, view, today]);
 
   // Android back: the day view goes back to the 3 days first
   useEffect(() => {
@@ -84,15 +87,23 @@ export default function WeatherGridScreen() {
 
   const refresh = <RefreshControl refreshing={refreshing} onRefresh={() => load(true)} tintColor={colors.textSecondary} colors={[colors.textSecondary]} />;
 
+  // the day open in the day view (its own source count and forecast time)
+  const vd0 = g && view ? g.days.find(d => d.date === view.date && d.forecast && d.date >= today) ?? null : null;
   const header = (
     <View style={styles.top}>
       <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backBtn} accessibilityLabel="Back">
         <Ionicons name="chevron-back" size={22} color={colors.textPrimary} />
       </TouchableOpacity>
       <Text style={styles.title}>Weather</Text>
-      {g && g.N > 0 ? <Text style={styles.src}>{sourcesText(g, key)}</Text> : null}
+      {g && sourcesOn(g, vd0) > 0 ? <Text style={styles.src}>{sourcesText(g, key, vd0)}</Text> : null}
     </View>
   );
+  // R1-14: no signal and a server error are different things
+  const failText = (has: boolean) => fail === 'offline'
+    ? (has ? `Saved ${tripClockText(saved?.at, tz)}, no signal` : 'No signal and nothing saved yet. Pull to try again.')
+    : fail === 'none' ? 'T has no weather for this trip yet.'
+    : fail ? (has ? `Could not load new numbers (server error). Saved ${tripClockText(saved?.at, tz)}` : 'Could not load the weather (server error). Pull to try again.')
+    : '';
 
   if (!g) {
     return (
@@ -100,41 +111,48 @@ export default function WeatherGridScreen() {
         {header}
         <ScrollView contentContainerStyle={styles.empty} refreshControl={refresh}>
           {loading ? <ActivityIndicator color={colors.textSecondary} />
-            : <Text style={styles.mid}>{offline ? 'No signal and nothing saved yet. Pull to try again.' : 'No weather yet. Pull to try again.'}</Text>}
+            : <Text style={styles.mid}>{failText(false) || 'No weather yet. Pull to try again.'}</Text>}
         </ScrollView>
       </View>
     );
   }
 
-  const shownDays = g.days;
+  // R1-10: days before today (an older saved copy) are not shown at all
+  const shownDays = g.days.filter(d => !today || d.date >= today);
   const fdays = shownDays.filter(d => d.forecast);
-  const story = key === 'all' ? null : g.stories.find(s => s.key === key) ?? null;
+  const fewer = fewerSources(g, shownDays);
 
-  const intro = (
-    <View style={styles.pad}>
-      <Text style={styles.when}>
-        Next {shownDays.length} day{shownDays.length === 1 ? '' : 's'}
-        {g.forecastAt ? ` · forecast ${tripClockText(g.forecastAt, tz)}` : ''}
-      </Text>
-      {offline && saved ? <Text style={styles.offline}>Saved {tripClockText(saved.at, tz)}, no signal</Text> : null}
-      {g.N > 0 ? (
-        <View style={styles.pills}>
-          <TouchableOpacity onPress={() => setKey('all')} style={[styles.pill, key === 'all' && styles.pillOn]}
-            accessibilityLabel={`All ${g.N} sources`} accessibilityState={{ selected: key === 'all' }}>
-            <Text style={[styles.pillText, key === 'all' && styles.pillTextOn]}>All {g.N}</Text>
-          </TouchableOpacity>
-          {g.stories.map(s => (
-            <TouchableOpacity key={s.key} onPress={() => setKey(s.key)} style={[styles.seg, { flex: s.n + 1.2 }, key === s.key && styles.segOn]}
-              accessibilityLabel={`Story: ${s.n} of ${g.N}, ${s.name}`} accessibilityState={{ selected: key === s.key }}>
-              <Text style={styles.segN}>{s.n} of {g.N}</Text>
-              <Text style={styles.segName} numberOfLines={2}>{s.name}</Text>
+  // R1-6: the stories as full-width rows (whole names), with All first
+  const intro = (dayOpen: GridDay | null) => {
+    const N = sourcesOn(g, dayOpen);
+    const fc = forecastText(dayOpen ? [dayOpen] : shownDays, tz);
+    return (
+      <View style={styles.pad}>
+        <Text style={styles.when}>{dayOpen ? dayOpen.full : rangeText(shownDays)}{fc ? ` · ${fc}` : ''}</Text>
+        {fail ? <Text style={styles.offline}>{failText(true)}</Text> : null}
+        {!dayOpen && fewer.length ? <Text style={styles.when}>{fewer.join(' · ')}</Text> : null}
+        {N > 0 ? (
+          <View style={styles.sets}>
+            <TouchableOpacity onPress={() => setKey('all')} style={[styles.setRow, key === 'all' && styles.setOn]}
+              accessibilityLabel={`All ${N} sources`} accessibilityState={{ selected: key === 'all' }}>
+              <Text style={styles.setN}>All {N}</Text>
+              <Text style={styles.setName}>average of every source</Text>
             </TouchableOpacity>
-          ))}
-        </View>
-      ) : null}
-      {story ? <Text style={styles.sline} numberOfLines={2}>{story.name}</Text> : null}
-    </View>
-  );
+            {g.stories.map(s => {
+              const k = dayOpen ? storyOn(g, s.key, dayOpen) : s.n;
+              return (
+                <TouchableOpacity key={s.key} onPress={() => setKey(s.key)} style={[styles.setRow, key === s.key && styles.setOn]}
+                  accessibilityLabel={`Story: ${k} of ${N}, ${s.name}`} accessibilityState={{ selected: key === s.key }}>
+                  <Text style={styles.setN}>{k} of {N}</Text>
+                  <Text style={styles.setName} numberOfLines={2}>{s.name}</Text>
+                </TouchableOpacity>
+              );
+            })}
+          </View>
+        ) : null}
+      </View>
+    );
+  };
 
   const nameCell = (r: GridRow, style?: any) => (
     <View key={r.id} style={[styles.nm, style]}>
@@ -152,35 +170,38 @@ export default function WeatherGridScreen() {
   ) : null;
 
   // ---- the 3-day grid ------------------------------------------------------------------------------------------------
+  const DAY_W = Math.max(DAY_W_MIN, Math.min(DAY_W_MAX,
+    Math.floor((width - 2 * spacing.md - NAMES_MIN - 5 * shownDays.length) / Math.max(1, shownDays.length))));
   const grid = () => (
     <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + spacing.xl }} refreshControl={refresh}>
-      {intro}
+      {intro(null)}
+      {!shownDays.length ? <Text style={[styles.pad, styles.mid]}>This trip's days are over.</Text> : null}
       <View style={[styles.pad, styles.gh]}>
         <View style={{ flex: 1 }} />
         {shownDays.map(d => d.forecast ? (
-          <TouchableOpacity key={d.date} style={styles.dayb} onPress={() => setView({ date: d.date, part: null })}
+          <TouchableOpacity key={d.date} style={[styles.dayb, { width: DAY_W }]} onPress={() => setView({ date: d.date, part: null })}
             accessibilityLabel={`Open ${d.full} by the hour`}>
             <Text style={styles.daybText}>{d.dow.toUpperCase()} {d.full.split(' ')[1]}<Text style={{ color: colors.signalOk }}> ›</Text></Text>
             <View style={styles.daybParts}>{PART_SHORT.map(p => <Text key={p} style={styles.daybPart}>{p}</Text>)}</View>
           </TouchableOpacity>
         ) : (
-          <View key={d.date} style={[styles.dayb, styles.daybOff]} accessibilityLabel="No forecast yet">
+          <View key={d.date} style={[styles.dayb, styles.daybOff, { width: DAY_W }]} accessibilityLabel="No forecast yet">
             <Text style={[styles.daybText, { color: colors.textSecondary }]}>{d.dow.toUpperCase()} {d.full.split(' ')[1]}</Text>
             <Text style={styles.daybPart}>No forecast</Text>
           </View>
         ))}
       </View>
       {g.rows.map(r => {
-        const b = bestPart(g, r, key);
+        const b = bestPart(g, r, key, nowMs, shownDays);
         return (
           <View key={r.id} style={[styles.pad, styles.gr]}>
             {nameCell(r, { flex: 1 })}
             {shownDays.map(d => (
-              <View key={d.date} style={styles.tri}>
+              <View key={d.date} style={[styles.tri, { width: DAY_W }]}>
                 {d.forecast ? ([0, 1, 2] as Part[]).map(p => {
                   const v = partValue(g, d, p, key);
                   const best = !!b && b.date === d.date && b.part === p;
-                  const past = d.date === today && partPast(d, p, nowMs);
+                  const past = partPast(d, p, nowMs);
                   return (
                     <TouchableOpacity key={p} onPress={() => setView({ date: d.date, part: p })}
                       style={[styles.cell, { backgroundColor: shade(v) }, best && styles.cellBest, past && styles.past]}
@@ -197,7 +218,7 @@ export default function WeatherGridScreen() {
         );
       })}
       <View style={[styles.pad, styles.legend]}>
-        <View style={styles.legendBox} /><Text style={styles.legendText}>best slot · tap for hours</Text>
+        <View style={styles.legendBox} /><Text style={styles.legendText}>best slot still ahead · tap for hours</Text>
       </View>
       <View style={styles.pad}>{noFcLine}</View>
     </ScrollView>
@@ -209,13 +230,13 @@ export default function WeatherGridScreen() {
     const avail = width - NAME_W - spacing.md;
     const cw = Math.max(28, Math.min(46, Math.floor((avail - (n - 1) * GAP) / Math.max(1, n))));
     const partW = (p: Part) => d.parts[p].length * cw + Math.max(0, d.parts[p].length - 1) * GAP;
-    const rise = d.hours[0], set = d.rise != null && d.set != null ? d.set : null;
+    const sunUp = d.sun ?? (d.rise != null && d.set != null ? { rise: d.rise, set: d.set } : null);
     return (
       <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + spacing.xl }} refreshControl={refresh}>
-        {intro}
+        {intro(d)}
         <View style={[styles.pad, styles.dhead]}>
           <TouchableOpacity onPress={() => setView(null)} style={styles.backPill} accessibilityLabel="Back to 3 days">
-            <Text style={styles.backPillText}>‹ {shownDays.length} days</Text>
+            <Text style={styles.backPillText}>‹ {shownDays.length === 1 ? 'Grid' : `${shownDays.length} days`}</Text>
           </TouchableOpacity>
           <Text style={styles.dtitle}>{d.full}</Text>
           <View style={styles.dn}>
@@ -227,9 +248,9 @@ export default function WeatherGridScreen() {
             ))}
           </View>
         </View>
-        {rise && set != null ? (
+        {sunUp ? (
           <Text style={[styles.pad, styles.sun]}>
-            Sun up {tripClockText(new Date(d.rise!).toISOString(), tz, false)} to {tripClockText(new Date(set).toISOString(), tz, false)} · {n} hours
+            Sunrise {tripClockText(new Date(sunUp.rise).toISOString(), tz, false)} · sunset {tripClockText(new Date(sunUp.set).toISOString(), tz, false)}
           </Text>
         ) : null}
         <View style={styles.dayRow}>
@@ -249,11 +270,11 @@ export default function WeatherGridScreen() {
               </View>
               <View style={styles.hrsHead}>
                 {d.hours.map(h => (
-                  <Text key={h.start} style={[styles.hrLabel, { width: cw }, d.date === today && hourPast(h, nowMs) && styles.past]}>{h.rise ? 'rise' : h.short}</Text>
+                  <Text key={h.start} style={[styles.hrLabel, { width: cw }, hourPast(h, nowMs) && styles.past]}>{h.rise ? 'rise' : h.short}</Text>
                 ))}
               </View>
               {g.rows.map(r => {
-                const bi = bestHour(g, r, d, key);
+                const bi = bestHour(g, r, d, key, nowMs);
                 return (
                   <View key={r.id} style={styles.hrsRow}>
                     {d.hours.map((h, k) => {
@@ -262,8 +283,8 @@ export default function WeatherGridScreen() {
                       return (
                         <TouchableOpacity key={h.start} onPress={() => setSheet({ rowId: r.id, date: d.date, hi: k })}
                           style={[styles.cell, styles.hrCell, { width: cw, backgroundColor: shade(v) }, k === bi && styles.cellBest,
-                                  d.date === today && hourPast(h, nowMs) && styles.past]}
-                          accessibilityLabel={`${r.name} ${h.label}: ${cellText(v)}`}>
+                                  hourPast(h, nowMs) && styles.past]}
+                          accessibilityLabel={`${r.name} ${h.label}: ${cellText(v)}${k === bi ? ', best' : ''}`}>
                           <Text style={[styles.cellText, (inPart || k === bi) && styles.cellTextOn, k === bi && styles.cellTextBest]}>{pct(v)}</Text>
                         </TouchableOpacity>
                       );
@@ -275,13 +296,13 @@ export default function WeatherGridScreen() {
           </ScrollView>
         </View>
         <View style={[styles.pad, styles.legend]}>
-          <View style={styles.legendBox} /><Text style={styles.legendText}>best hour that day</Text>
+          <View style={styles.legendBox} /><Text style={styles.legendText}>best hour still ahead</Text>
         </View>
       </ScrollView>
     );
   };
 
-  const vd = view ? shownDays.find(d => d.date === view.date && d.forecast) ?? null : null;
+  const vd = vd0;
 
   // ---- one hour, read only --------------------------------------------------------------------------------------------
   const sheetView = () => {
@@ -303,17 +324,21 @@ export default function WeatherGridScreen() {
         <View style={styles.big}>
           <Text style={[styles.bigNum, { color: col }]}>{v == null ? '–' : `${v}%`}</Text>
           <Text style={[styles.bigWord, { color: col }]}>{chanceWord(v)}</Text>
-          <Text style={styles.bigSrc}>{key === 'all' ? `all ${g.N} sources` : sourcesText(g, key)}</Text>
+          <Text style={styles.bigSrc}>{key === 'all' ? `all ${d.of} sources` : sourcesText(g, key, d)}</Text>
         </View>
         {g.stories.length ? (
           <View style={styles.cmp}>
             {g.stories.map(s => {
               const y = hourValue(g, d, sheet.hi, s.key);
               const yc = chanceVerdict(y);
+              const k = storyOn(g, s.key, d);
               return (
-                <View key={s.key} style={styles.cmpBox} accessibilityLabel={`${s.n} of ${g.N} say ${cellText(y)}`}>
+                <View key={s.key} style={styles.cmpRow} accessibilityLabel={`${k} of ${d.of} say ${cellText(y)}: ${s.name}`}>
                   <Text style={[styles.cmpNum, { color: yc ? VERDICT_COLOR[yc] : colors.textSecondary }]}>{y == null ? '–' : `${y}%`}</Text>
-                  <Text style={styles.cmpSay}>{s.n} of {g.N} say</Text>
+                  <View style={{ flex: 1, minWidth: 0 }}>
+                    <Text style={styles.cmpSay}>{k} of {d.of} say</Text>
+                    <Text style={styles.cmpName} numberOfLines={2}>{s.name}</Text>
+                  </View>
                 </View>
               );
             })}
@@ -331,7 +356,7 @@ export default function WeatherGridScreen() {
       {header}
       {!g.rows.length ? (
         <ScrollView contentContainerStyle={styles.empty} refreshControl={refresh}>
-          {intro}<Text style={styles.mid}>No rated places on this trip.</Text>
+          {intro(null)}<Text style={styles.mid}>No rated places on this trip.</Text>
         </ScrollView>
       ) : vd ? dayView(vd, view!.part) : grid()}
       <Modal visible={!!sheet} transparent animationType="fade" onRequestClose={() => setSheet(null)}>
@@ -353,19 +378,19 @@ const styles = StyleSheet.create({
   src: { fontSize: 11, color: colors.textSecondary, paddingRight: spacing.sm },
   when: { color: colors.textSecondary, fontSize: 11.5, marginBottom: 4 },
   offline: { color: '#d9a441', fontSize: 11.5, marginBottom: 4 },
-  pills: { flexDirection: 'row', alignItems: 'stretch', gap: 3, marginTop: 6, marginBottom: 6 },
+  sets: { gap: 4, marginTop: 6, marginBottom: 8 },
+  setRow: { flexDirection: 'row', alignItems: 'center', gap: 10, borderWidth: 1, borderColor: '#262626', backgroundColor: colors.surface,
+            borderRadius: 9, paddingVertical: 6, paddingHorizontal: 10 },
+  setOn: { borderColor: colors.signalOk, backgroundColor: '#0f1712' },
+  setN: { width: 52, fontSize: 12, fontWeight: '700', color: colors.textPrimary },
+  setName: { flex: 1, minWidth: 0, fontSize: 12, color: colors.textSecondary },
   pill: { borderWidth: 1, borderColor: '#262626', borderRadius: 14, paddingVertical: 3, paddingHorizontal: 11, justifyContent: 'center' },
   pillSm: { paddingHorizontal: 9 },
   pillOn: { backgroundColor: '#fff', borderColor: '#fff' },
   pillText: { color: colors.textSecondary, fontSize: 12 },
   pillTextOn: { color: '#000', fontWeight: '600' },
-  seg: { borderWidth: 1, borderColor: '#262626', backgroundColor: colors.surface, borderRadius: 9, paddingVertical: 5, paddingHorizontal: 7, minWidth: 0 },
-  segOn: { borderColor: colors.signalOk, backgroundColor: '#0f1712' },
-  segN: { fontSize: 11, fontWeight: '700', color: colors.textPrimary },
-  segName: { fontSize: 10, color: colors.textSecondary },
-  sline: { fontSize: 12, color: colors.textPrimary, fontWeight: '600', marginBottom: 6 },
   gh: { flexDirection: 'row', alignItems: 'center', gap: 5, marginTop: 4, marginBottom: 2 },
-  dayb: { width: DAY_W, borderWidth: 1, borderColor: '#262626', backgroundColor: colors.surface, borderRadius: 8, paddingTop: 4, paddingBottom: 3, alignItems: 'center' },
+  dayb: { borderWidth: 1, borderColor: '#262626', backgroundColor: colors.surface, borderRadius: 8, paddingTop: 4, paddingBottom: 3, alignItems: 'center' },
   daybOff: { backgroundColor: 'transparent' },
   daybText: { fontSize: 10, fontWeight: '800', letterSpacing: 0.8, color: colors.textPrimary },
   daybParts: { flexDirection: 'row', justifyContent: 'space-around', alignSelf: 'stretch', marginTop: 2 },
@@ -377,7 +402,7 @@ const styles = StyleSheet.create({
   tier: { borderWidth: 1, borderColor: '#444', borderRadius: 5, paddingHorizontal: 3, marginTop: 2 },
   tierText: { fontSize: 8.5, fontWeight: '800', color: '#ccc', letterSpacing: 0.3, borderWidth: 0 },
   cloud: { fontSize: 9.5, fontWeight: '500', color: '#9fb7c9', marginTop: 1 },
-  tri: { width: DAY_W, flexDirection: 'row', gap: GAP },
+  tri: { flexDirection: 'row', gap: GAP },
   cell: { flex: 1, height: 30, borderWidth: 1, borderColor: 'transparent', borderRadius: 5, alignItems: 'center', justifyContent: 'center' },
   cellNone: { backgroundColor: '#141414' },
   cellBest: { borderColor: '#fff' },
@@ -413,10 +438,11 @@ const styles = StyleSheet.create({
   bigNum: { fontFamily: 'Georgia', fontSize: 38, lineHeight: 42 },
   bigWord: { fontSize: 13, fontWeight: '600' },
   bigSrc: { fontSize: 13, color: colors.textSecondary },
-  cmp: { flexDirection: 'row', gap: 6, marginBottom: 14 },
-  cmpBox: { flex: 1, backgroundColor: '#1c1c1c', borderRadius: 9, paddingVertical: 6, paddingHorizontal: 8 },
-  cmpNum: { fontFamily: 'Georgia', fontSize: 17 },
+  cmp: { gap: 6, marginBottom: 14 },
+  cmpRow: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: '#1c1c1c', borderRadius: 9, paddingVertical: 7, paddingHorizontal: 10 },
+  cmpNum: { fontFamily: 'Georgia', fontSize: 17, width: 46 },
   cmpSay: { fontSize: 10.5, color: colors.textSecondary },
+  cmpName: { fontSize: 12, color: colors.textPrimary },
   closeBtn: { borderWidth: 1, borderColor: '#262626', borderRadius: 12, paddingVertical: 12, alignItems: 'center' },
   closeText: { color: colors.textSecondary, fontSize: 14.5, fontWeight: '600' },
 });

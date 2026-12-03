@@ -198,7 +198,7 @@ Deno.serve(async (req) => {
           const l = await resolveRoundshot({ url: c0.live_url, time: c0.live_time });
           const c = { ...c0, live_url: l.url, live_time: l.time };
           const { data: f } = await db.from('webcam_frames')
-            .select('id, captured_at, fetched_at, camera_time, storage_path, label, hills_visible, cloud_on_hills, sun_on_land, label_note, label_model, label_error, phil_label, edge_top')
+            .select('id, captured_at, fetched_at, camera_time, source_time, storage_path, label, hills_visible, cloud_on_hills, sun_on_land, label_note, label_model, label_error, phil_label, edge_top')
             .eq('camera_code', c.code).not('storage_path', 'is', null).gt('sun_altitude', 3).eq('stale', false)
             .lte('captured_at', body.at ?? new Date().toISOString())
             .order('captured_at', { ascending: false }).limit(1).maybeSingle();
@@ -209,7 +209,7 @@ Deno.serve(async (req) => {
           }
           // has_clock (round 8, S11 / X6): the camera prints its own clock (the labeller read it into camera_time), so a
           // live still with no time of its own shows it on the picture; the app says so instead of "time unknown".
-          return { camera: c, frame: f ? { ...f, url: signed, taken_at: f.camera_time ?? f.fetched_at ?? f.captured_at, has_clock: f.camera_time != null,
+          return { camera: c, frame: f ? { ...f, url: signed, taken_at: f.camera_time ?? f.source_time ?? f.fetched_at ?? f.captured_at, has_clock: f.camera_time != null,
                                            label_error: f.label_error ? 'not labelled yet' : null } : null };
         }));
         return json({ ok: true, cameras: out });
@@ -350,7 +350,7 @@ Deno.serve(async (req) => {
           return d <= maxKm ? Math.round(d * 10) / 10 : null;
         };
         const { data: cams, error } = await db.from('webcam_cameras')
-          .select('code, name, island, lat, lng, image_url, source, tz').eq('active', true);
+          .select('code, name, island, lat, lng, image_url, source, tz, votes').eq('active', true);
         if (error) throw error;
         const listed = (cams ?? []).filter(c => c.lat != null).map(c => ({ c, d: near(c, MAX_CAMERA_KM) }))
           .filter(x => x.d != null).sort((a, b) => a.d! - b.d!).slice(0, 12);
@@ -408,9 +408,19 @@ Deno.serve(async (req) => {
         const ens = await one(db.from('weather_ensemble_pulls').select('pulled_at, run_at').order('pulled_at', { ascending: false }));
         const build = await one(db.from('solver_score_builds').select('built_at').eq('trip_id', body.trip_id).eq('variant', 'raw').order('built_at', { ascending: false }));
         const plan = await one(db.from('solver_runs').select('created_at').eq('trip_id', body.trip_id).eq('stats->>planner', 'T').order('created_at', { ascending: false }));
+        // T's own times (parity Q-04, Phil 2 Dec 2026): when T's forecast was last downloaded for the trip's points (the
+        // same number the trip page's "T's forecast" line shows: planner_t_refresh_status.forecast_at) and when the
+        // nearby voting cameras were last read (the readings T's camera look and Re-plan use). `ensemble` and
+        // `planner_scores` (the old planner's feeds, which T does not use) stay in the answer for older app builds only.
+        const { data: rs } = await db.rpc('planner_t_refresh_status', { p_trip: body.trip_id });
+        const voting = listed.filter(x => (x.c as any).votes !== false).map(x => x.c.code);
+        const read = voting.length ? await one(db.from('webcam_frames').select('captured_at, fetched_at').in('camera_code', voting)
+          .not('label', 'is', null).order('captured_at', { ascending: false })) : null;
         return json({ ok: true, now: now.toISOString(), cameras, stations,
                       updated: { forecast: fc?.fetched_at ?? null, ensemble: ens?.pulled_at ?? null, ensemble_run: ens?.run_at ?? null,
-                                 planner_scores: build?.built_at ?? null, plan: plan?.created_at ?? null } });
+                                 planner_scores: build?.built_at ?? null, plan: plan?.created_at ?? null,
+                                 t_forecast: (rs as any)?.forecast_at ?? null, t_pulling: (rs as any)?.pulling ?? null,
+                                 cameras_read: read ? (read.fetched_at ?? read.captured_at) : null } });
       }
 
       case 'stop_curve': {

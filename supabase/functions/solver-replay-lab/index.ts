@@ -908,6 +908,7 @@ Deno.serve(async (req) => {
     // Held for a better day (set by the every-place planner): node -> the date it is kept off.
     const heldOn = new Map<number, string>();
     let clearDbg: { name: string; v0: number; why: string }[] | null = null;  // clear_hold: what each night decided (stats.clear_hold)
+    let protDbg: { name: string; day: string | null }[] | null = null;  // protect_long_big: places protected this night (stats.protect_big)
     // Tell T: a trip day's rules on the plan's nodes (null = no note that day: nothing changes).
     const lockedIds = new Set<string>(lockedInputs.map(r => r.stop_id));
     const notesCache = new Map<string, DayNotes | null>();
@@ -1852,6 +1853,7 @@ Deno.serve(async (req) => {
         row = { run_id: runId, night: n, kind, replay_date: days[0].date, trip_date: days[0].tripDate, realized: realized == null ? null : r3(realized), ...extra };
         if (Array.isArray(row.visits) && row.stats) row.stats = { ...row.stats, ...goodShots(row.visits) };
         if (row.stats && missedNode != null) row.stats = { ...row.stats, missed: nodes[missedNode].name };
+        if (row.stats && cfg.miss_good) { const mi = (nextSets as any)?.miss; if (mi) row.stats = { ...row.stats, miss_good: mi }; }
         if (row.stats && days[0].notes && Array.isArray(row.visits)) row.stats = { ...row.stats, notes: noteCheck(days[0], row.visits) };
         if (row.stats && walkStats) row.stats = { ...row.stats, walk: walkStats };
         // sim_info (v102, bench only): what the one-pass checks need to know about every rated stop.
@@ -2178,7 +2180,25 @@ Deno.serve(async (req) => {
           return l.map((u, i) => ({ u, i })).sort((a, b) => wOf(b.u) - wOf(a.u) || a.i - b.i).map(o => o.u);
         };
         // Only once-only outings (skis) need a protected day: repeatable places get many chances.
-        const longs = open.filter(u => durOf(u) >= 90 && (fmv < 3 || u.some(x => nodes[x].once)));
+        const longs0 = open.filter(u => durOf(u) >= 90 && (fmv < 3 || u.some(x => nodes[x].once)));
+        // protect_long_big (run config, 1 Dec 2026, lab only; gauntlet g2 sleep_in: with "leave after 9 AM" the Moulton barns
+        // (GOD, 245 min) fit only the 3-4 full days and were planned in 5 of 12 weeks, because a repeatable place "can go
+        // later" while a once-only outing took its last day): a long GOD / S place (>= 90 min, not once-only) whose days
+        // left that can hold it (winOn: daylight, landing / flight, notes, windows, day size) are down to ONE joins the
+        // protected outings: the outing-day search gives it that day and a candidate that leaves no room for it is dropped
+        // (fitsLater). It is not offered as an extra outing candidate. protect_big_days (default 1) protects it from that
+        // many days left instead (2 = the search picks the better of its last two days). Off = plans unchanged.
+        const protBig: number[][] = [];
+        if (cfg.protect_long_big && fmv >= 3) {
+          const kDays = Number(cfg.protect_big_days ?? 1);
+          for (const u of open) {
+            if (longs0.includes(u) || durOf(u) < 90 || !hiU(u)) continue;
+            let nf = 0;
+            for (let i = 0; i < remaining.length; i++) if (winOn(i, u) >= durOf(u)) nf++;
+            if (nf >= 1 && nf <= kDays) protBig.push(u);
+          }
+        }
+        const longs = protBig.length ? [...longs0, ...protBig] : longs0;
         const prior = (u: number[]) => { const vs = days.map((_, h) => val(u, h)).filter(v => v >= 0); return vs.length ? vs.reduce((t, v) => t + v, 0) / vs.length : 0.4; };
         const score = (u: number[], i: number) => (i < days.length ? val(u, i) : prior(u)) - 0.001 * i;
         const win = longs.map(u => remaining.map((_, i) => winOn(i, u)));
@@ -2196,9 +2216,14 @@ Deno.serve(async (req) => {
           }
           // A long outing left out costs 10; with tier_first a higher tier costs more to leave out (29 Nov 2026: with no
           // weather in either, Taggart & Bradley (B) kept the last ski day and Jenny Lake (A) was left out of the week).
-          if (!any) { assign.push(-1); dfs(k + 1, sc - (tierFirst ? 10 * (1 + Math.max(...u.map(x => nodes[x].ws))) : 10)); assign.pop(); }
+          // protect_long_big (1 Dec 2026, round 2): with a protected place on the list, any outing may also be left out at its
+          // penalty, so a GOD place outranks lower-tier outings for its last day (round 1: Teton Park Road + Emily's Pond
+          // filled the barns' last full day, because a place was only left out when no day had room for it).
+          if (!any || protBig.length) { assign.push(-1); dfs(k + 1, sc - (tierFirst ? 10 * (1 + Math.max(...u.map(x => nodes[x].ws))) : 10)); assign.pop(); }
         };
         dfs(0, 0);
+        protDbg = !protBig.length ? null : protBig.map(u => ({ name: u.map(x => nodes[x].name).filter((x, i, a) => a.indexOf(x) === i).join(' + '),
+                                                            day: remaining[bestA[longs.indexOf(u)]] ?? null }));
         await mark('dfs');
         let req: number[][], want: number[][];
         if (fmv >= 3) {
@@ -2555,7 +2580,7 @@ Deno.serve(async (req) => {
           const tMc = performance.now(), S = 51;
           // Run config mc_outings caps the outing candidates (the best tomorrow, in their
           // usual order); default: every open outing.
-          const outs = longs.filter(u => !want.includes(u) && okOn(u, remaining[0]) && !held.includes(u));
+          const outs = longs.filter(u => !want.includes(u) && okOn(u, remaining[0]) && !held.includes(u) && !protBig.includes(u));
           const nOut = Number(cfg.mc_outings ?? Infinity);
           const keepOut = new Set([...outs].sort((a, b) => gainT[longs.indexOf(b)][0] - gainT[longs.indexOf(a)][0]).slice(0, nOut));
           // Best V per free node per later day per version (0-250), versions shuffled beyond the forecast.
@@ -3136,8 +3161,21 @@ Deno.serve(async (req) => {
           st = { ...(st ?? ({} as State)), route, visited, mean: 0, drive: route.reduce((t, v) => t + v.drive, 0), t: route.length ? route[route.length - 1].end : 0 } as State;
         }
         const winSt = winOf.size ? winStatsOf(list, st) : null;  // v103: before tonight's visits count as done
-        if (st) { missedNode = pickMissed(st.route); for (const v of st.route) if (v.n !== missedNode) seenIds.add(nodes[v.n].id); }
-        nextSets = { seen: [...seenIds] };
+        // miss_good (run config, lab bench only, 1 Dec 2026, Phil: redo the miss-a-top-stop test): the FIRST visit of the week
+        // to a GOD / S place that the truth says was a good shot, on a night with 2+ trip days after it, is missed (not shot,
+        // not seen, marked Missed it); stats.missed keeps its name, truth and date, so the later nights show whether T goes back.
+        // The miss_seed test (3 Nov) picked a night by hash and mostly fell on hidden days or the last days: void.
+        const missDone = !!(ks.sets as any)?.miss_done;
+        let missInfo: any = null;
+        if (st && cfg.miss_good && !cfg.publish && truthN && !missDone && run.nights - 1 - n >= 2) {
+          for (const v of st.route) {
+            if (nodes[v.n].w < 5) continue;
+            const t = truthAt(truthN, { n: v.n, startMs: p0.dayStart + v.start * 60000 });
+            if (t >= GOOD) { missedNode = v.n; missInfo = { name: nodes[v.n].name, id: nodes[v.n].id, truth: r2(t / 250), date: days[0].tripDate ?? days[0].date, night: n }; break; }
+          }
+        } else if (st && !cfg.miss_good) missedNode = pickMissed(st.route);
+        if (st) for (const v of st.route) if (v.n !== missedNode) seenIds.add(nodes[v.n].id);
+        nextSets = { seen: [...seenIds], ...((missDone || missInfo) ? { miss_done: true, miss: missInfo ?? (ks.sets as any)?.miss } : {}) } as any;
         if (walk) {
           // The evening marks (walk): each rated visit of the day, scored on the truth at its time.
           const nailAt = Number(cfg.walk_nail ?? 0.9), goodAt = 0.6;
@@ -3171,7 +3209,7 @@ Deno.serve(async (req) => {
         return record(st ? routeOf(p0, st) : [], {
           predicted: st ? r3(st.mean) : null, drive_minutes: st ? Math.round(st.drive) : null, visits: st ? visitsOf(p0, st) : [],
           stats: { members: fcB[0]?.members ?? 51, required: req.length, wanted: want.length, kept: list.length, open: open.length,
-                   ms: p0.ms, ...(winSt ? { windows: winSt } : {}), ...(clearDbg ? { clear_hold: clearDbg } : {}), ...(oracleMiss != null ? { oracle: { missing: oracleMiss } } : {}), ...(ownDay ? { own_day: ownDay } : {}), ...(mustRescued ? { must_rescued: mustRescued } : {}), ...(exStats ? { exact: exStats } : {}), ...(polStats ? { polish: polStats } : {}), ...(mcStats ? { mc: mcStats } : {}), ...(mrStats ? { mr: mrStats } : {}), ...(st ? {} : { error: 'no route', why: whyNot(days[0]) }) },
+                   ms: p0.ms, ...(winSt ? { windows: winSt } : {}), ...(clearDbg ? { clear_hold: clearDbg } : {}), ...(protDbg ? { protect_big: protDbg } : {}), ...(oracleMiss != null ? { oracle: { missing: oracleMiss } } : {}), ...(ownDay ? { own_day: ownDay } : {}), ...(mustRescued ? { must_rescued: mustRescued } : {}), ...(exStats ? { exact: exStats } : {}), ...(polStats ? { polish: polStats } : {}), ...(mcStats ? { mc: mcStats } : {}), ...(mrStats ? { mr: mrStats } : {}), ...(st ? {} : { error: 'no route', why: whyNot(days[0]) }) },
         });
       };
       let shot: Record<string, number>;

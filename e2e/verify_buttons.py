@@ -3661,6 +3661,10 @@ def _wg_open():
     return g
 
 
+def _wg_tz():
+    return 'America/Denver'
+
+
 def _wg_server():
     try:
         return R._req(f'{R.HOST}/rest/v1/rpc/t_weather_grid', {'p_trip': TETON_LIVE})
@@ -3696,6 +3700,10 @@ def weather_grid():
     bests = {p: sum(1 for x in v if x[3]) for p, v in rows.items()}
     V.check('wg-best-per-row', bests and all(b <= 1 for b in bests.values()) and any(b == 1 for b in bests.values()),
             ' ; '.join(f'{p[:18]} {b}' for p, b in list(bests.items())[:6]))
+    # R1-11: the dates shown, never 'Next N days'
+    V.check('wg-range', not any(t.startswith('Next ') and 'day' in t for t in g.all_texts)
+            and any(re.match(r'^(Mon|Tue|Wed|Thu|Fri|Sat|Sun) \d{1,2} [A-Z][a-z]{2}', t) for t in g.all_texts),
+            ' | '.join(g.all_texts[:4])[:160])
     seen, _ = V.texts_all(2)
     V.check('wg-no-object-text', not seen_has(seen, '[object Object]') and not seen_has(seen, 'undefined') and not seen_has(seen, 'NaN'))
     # a scrolling page: rows pass under the buttons mid-way by design; the page's END must clear them
@@ -3732,6 +3740,17 @@ def weather_grid():
     hours = [(m.groups(), c) for c in h.clickables for m in [WG_HOUR.match(c['label'].split(' | ')[0])] if m]
     V.check('wg-day-open', len(hours) >= 4 or V.has(h, 'No forecast yet'), f"{dh['label']}: {len(hours)} hour cells")
     V.check('wg-back-button', any(c['label'].startswith('Back to 3 days') for c in h.clickables))
+    # R1-5: sunrise / sunset in words (the Sun & Moon maths), no hour count
+    V.check('wg-sun-line', any(re.match(r'^Sunrise \d{1,2}:\d{2} [AP]M · sunset \d{1,2}:\d{2} [AP]M$', t) for t in h.all_texts),
+            ' | '.join(t for t in h.all_texts if 'un' in t)[:160])
+    # R1-1: on today, every row's best hour is still ahead (or there is none)
+    now_d = datetime.datetime.now(ZoneInfo(_wg_tz()))
+    mt = re.match(r'^Open \w{3} (\d{1,2}) ', dh['label'])
+    if mt and int(mt.group(1)) == now_d.day:
+        late = [f'{p[:14]} {hh} {ap}' for (p, hh, ap, n, b), _c in hours if b and (int(hh) % 12 + (12 if ap == 'PM' else 0)) < now_d.hour]
+        V.check('wg-best-ahead', not late, f"now {now_d:%H:%M}, best hours: " + ('; '.join(late[:4]) or 'none over'))
+    else:
+        V.check('wg-best-ahead', None, 'the day opened is not today')
     # the day view scrolls too: its END must clear the buttons
     prev = None
     for _ in range(12):
@@ -3771,6 +3790,13 @@ def weather_grid():
         tour_shot('wg-sheet', sh)
         V.check('wg-sheet', any(re.match(r'^\d{1,3}%$', t.strip()) for t in sh.all_texts) and any(c['label'].startswith('Close') for c in sh.clickables),
                 ' | '.join(sh.all_texts)[:160])
+        # R1-7: each story box names its story
+        boxes = [t for t in sh.all_texts if re.match(r'^\d+ of \d+ say$', t.strip())]
+        if boxes:
+            V.check('wg-sheet-names', len([t for t in sh.all_texts if re.search(r'(Grey|Mixed|Clear|grey|mixed|clear)', t)]) >= len(boxes),
+                    ' | '.join(sh.all_texts)[:200])
+        else:
+            V.check('wg-sheet-names', None, 'no story boxes (sources agree, or model names unknown)')
         cut_off('wg-sheet', sh)
         cl = next((c for c in sh.clickables if c['label'].startswith('Close')), None)
         if cl:
@@ -3782,6 +3808,24 @@ def weather_grid():
         V.check('wg-back', bool(_wg_cells(g2)) or V.has(g2, 'No forecast yet'))
     V.back(); time.sleep(2)
     V.check('wg-alive', C.app_alive())
+    # R1-9: the 3-day layout (Teton Live's last days show fewer): the real trip, whose first 3 days have no forecast yet
+    s = V.home()
+    if V.find_scroll(TRIP_TETON, exact=True) or V.find_scroll(TRIP_TETON):
+        time.sleep(3)
+        scroll_top()
+        w = _wg_open()
+        if w is not None:
+            tour_shot('wg-real-trip', w)
+            offs = [c for c in w.all_nodes if (c.get('label') or '').startswith('No forecast yet')] if hasattr(w, 'all_nodes') else []
+            V.check('wg-real-3-days', sum(1 for t in w.all_texts if t == 'No forecast') == 3 or len(offs) == 3,
+                    ' | '.join(w.all_texts[:12])[:200])
+            V.check('wg-real-range', any(re.match(r'^\w{3} \d{1,2} \w{3} to \w{3} \d{1,2} \w{3}', t) for t in w.all_texts), ' | '.join(w.all_texts[:4])[:160])
+            cut_off('wg-real-grid', w)
+            V.back(); time.sleep(1)
+        else:
+            V.check('wg-real-3-days', False, 'no Weather grid button on the real trip')
+    else:
+        V.check('wg-real-3-days', None, 'real trip row not found')
 
 
 # ---- sense tour ------------------------------------------------------------------------------------------------
