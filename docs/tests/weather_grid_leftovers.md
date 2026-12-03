@@ -5,3 +5,4 @@ Findings from `scratchpad/wgrid/review2.json`, checked in `verify2.json`. Phil d
 | Id | Finding | Decision |
 |---|---|---|
 | N2-3 | Offline saved copy older than today says "This trip's days are over." mid-trip | Fix (Phil, 3 Dec ~3:50 PM ET): say "Saved weather is from <day> · nothing saved for today"; "days are over" only after the trip's last day |
+| N2-4 | Today's partly-over third shows the best of all its hours, past ones included | Fix (Phil, 3 Dec): on today, a partly-over third counts only the hours still ahead |
