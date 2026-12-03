@@ -9,7 +9,8 @@
 //   - words come from plannerWords.verdictOf (Good bet >= 70, Toss-up 40-69, Long shot 10-39, Skip < 10).
 // Every place shares one sky (one forecast cell), so rows differ only by light: light is used for the best-slot pick and
 // the sheet's light words only.
-import { verdictOf, VERDICT_TEXT } from './plannerWords';
+import { verdictOf, VERDICT_TEXT, GOOD_AT, EVEN_AT } from './plannerWords';
+import { dayEvents, dayStartMs } from '../utils/sunEngine';
 
 // ---- the RPC's reply ---------------------------------------------------------------------------------------------
 export type GridSlotRaw = { t: string; out: number; m: (number | null)[] | null };
@@ -17,13 +18,14 @@ export type GridDayRaw = { date: string; build?: string | null; kind?: string | 
                            models?: string[] | null; slots: GridSlotRaw[] };
 export type GridStopRaw = { id: string; name: string; tier: string | null; cloud_ok?: boolean | null;
                             light?: Record<string, { t0: string; s: string } | null> | null };
-export type GridReply = { trip?: string; tz: string; from: string; to: string; first?: string | null; last?: string | null;
+export type GridReply = { trip?: string; tz: string; at?: { lat: number; lng: number } | null; from: string; to: string; first?: string | null; last?: string | null;
                           days: GridDayRaw[]; stops: GridStopRaw[] };
 
 // ---- names and words ---------------------------------------------------------------------------------------------
 const MODEL_NAMES: Record<string, string> = {
   ecmwf_ifs025: 'ECMWF', gem_seamless: 'Canada', gfs_seamless: 'US GFS', icon_seamless: 'Germany',
   meteofrance_seamless: 'France', ncep_hrrr_conus: 'US HRRR', ukmo_seamless: 'UK', jma_seamless: 'Japan',
+  dmi_seamless: 'Denmark', metno_seamless: 'Norway', knmi_seamless: 'Netherlands',
 };
 export const modelName = (m: string): string => MODEL_NAMES[m] ?? m;
 
@@ -55,6 +57,25 @@ export function tzParts(iso: string | number, tz?: string | null): { date: strin
     return { date: d.toISOString().slice(0, 10), hour: d.getHours(), minute: d.getMinutes() };
   }
 }
+// Minutes the trip's clock is ahead of UTC on a date (at local noon; DST changes happen at night).
+export function tzOffsetMin(date: string, tz?: string | null): number {
+  const [y, mo, d] = date.split('-').map(Number);
+  const noon = Date.UTC(y, (mo || 1) - 1, d || 1, 12);
+  const p = tzParts(noon, tz);
+  const [py, pm, pd] = p.date.split('-').map(Number);
+  return Math.round((Date.UTC(py, pm - 1, pd, p.hour, p.minute) - noon) / 60000);
+}
+// Sunrise / sunset (ms) where the trip is, with the same sun maths as Sun & Moon (finding R1-5: the 15-min light slots put
+// sunset up to ~15 min late). null without a place.
+export function sunRiseSet(at: { lat: number; lng: number } | null | undefined, date: string, tz?: string | null): { rise: number; set: number } | null {
+  if (!at || !Number.isFinite(at.lat) || !Number.isFinite(at.lng)) return null;
+  try {
+    const day0 = dayStartMs(date, tzOffsetMin(date, tz));
+    const ev = dayEvents(at, day0);
+    return ev.rise != null && ev.set != null ? { rise: day0 + ev.rise * 60000, set: day0 + ev.set * 60000 } : null;
+  } catch { return null; }
+}
+
 // "Wed 4:31 PM" in the trip's time (plain spaces: Android's Intl writes a narrow no-break space before AM / PM).
 export function tripClockText(iso: string | null | undefined, tz?: string | null, withDay = true): string {
   const d = new Date(iso ?? '');
@@ -90,6 +111,8 @@ export type GridDay = {
   slots: { t: string; ms: number; out: number; m: (number | null)[] }[];
   hours: GridHour[]; parts: number[][];          // hour indices per third
   rise: number | null; set: number | null;       // first daylight quarter start, last daylight quarter end (ms)
+  sun: { rise: number; set: number } | null;      // real sunrise / sunset (ms), when the reply gives a place
+  have: number[];                                 // sources (indices into m) with a number in this day's daylight
 };
 export type GridRow = { id: string; name: string; tier: string | null; cloudOk: boolean; light: Record<string, { t0: number; s: string }> };
 export type GridStory = { key: string; n: number; name: string; models: string[]; sig: string; mean: (number | null)[];
@@ -149,17 +172,25 @@ export function buildGrid(r: GridReply | null | undefined): GridModel | null {
         hours.forEach((h, k) => { h.part = (k < a ? 0 : k < hours.length - c ? 1 : 2) as Part; parts[h.part].push(k); });
       }
     }
-    const of = Number(d.of ?? 0) || Math.max(0, ...slots.map(s => s.m.length));
+    const width = Number(d.of ?? 0) || Math.max(0, ...slots.map(s => s.m.length));
+    // a source counts on a day only when it gives a number there (finding R1-2 / R1-3: a source the build lists can have
+    // no number on a later day; the stop cards count the day's own sources)
+    const have: number[] = [];
+    for (let j = 0; j < width; j++) if (daySlots.some(({ s }) => s.m[j] != null && Number.isFinite(Number(s.m[j])))) have.push(j);
+    const of = forecast ? (have.length || width) : 0;
     const models = Array.isArray(d.models) && d.models.length ? d.models : null;
-    return { date: d.date, dow: nm.dow, full: nm.full, forecast, made: d.made ?? null, of, models, slots, hours, parts, rise, set };
+    return { date: d.date, dow: nm.dow, full: nm.full, forecast, made: d.made ?? null, of, models, slots, hours, parts, rise, set,
+             sun: sunRiseSet(r.at ?? null, d.date, tz), have };
   });
 
   const fdays = days.filter(d => d.forecast);
   const made = fdays.map(d => d.made).filter((x): x is string => !!x && Number.isFinite(Date.parse(x)));
   const forecastAt = made.length ? made.reduce((a, b) => (Date.parse(b) > Date.parse(a) ? b : a)) : null;
-  const model: GridModel = { tz, N: Math.max(0, ...fdays.map(d => d.of)), days, rows, stories: [], forecastAt };
+  const named = fdays.every(d => d.models);
+  const N = named && fdays.length ? new Set(fdays.flatMap(d => d.have.map(j => d.models![j]).filter(Boolean))).size
+                                  : Math.max(0, ...fdays.map(d => d.of));
+  const model: GridModel = { tz, N, days, rows, stories: [], forecastAt };
   model.stories = makeStories(model);
-  if (model.stories.length) model.N = new Set(model.stories.flatMap(s => s.models)).size;
   return model;
 }
 
@@ -216,18 +247,24 @@ const hourScore = (g: GridModel, row: GridRow, day: GridDay, hi: number, key: Se
   const v = hourValue(g, day, hi, key);
   return v == null ? null : v + LIGHT_BONUS * lightScore(hourLight(g, row, day, hi, key));
 };
-// A place's best hour of one day: chance + a small light bonus; the earliest wins a tie.
-export function bestHour(g: GridModel, row: GridRow, day: GridDay, key: SetKey = 'all'): number | null {
+// A place's best hour of one day still ahead (finding R1-1: never an hour that is over): chance + a small light bonus;
+// the earliest wins a tie. nowMs 0 = every hour counts.
+export function bestHour(g: GridModel, row: GridRow, day: GridDay, key: SetKey = 'all', nowMs = 0): number | null {
   let best: number | null = null, bv = -Infinity;
-  day.hours.forEach((_, k) => { const s = hourScore(g, row, day, k, key); if (s != null && s > bv) { bv = s; best = k; } });
+  day.hours.forEach((h, k) => {
+    if (hourPast(h, nowMs)) return;
+    const s = hourScore(g, row, day, k, key);
+    if (s != null && s > bv) { bv = s; best = k; }
+  });
   return best;
 }
 // A place's best third over every day shown (the white-bordered cell of its row).
-export function bestPart(g: GridModel, row: GridRow, key: SetKey = 'all'): { date: string; part: Part } | null {
+export function bestPart(g: GridModel, row: GridRow, key: SetKey = 'all', nowMs = 0, days?: GridDay[]): { date: string; part: Part } | null {
   let best: { date: string; part: Part } | null = null, bv = -Infinity;
-  for (const day of g.days) {
+  for (const day of days ?? g.days) {
     if (!day.forecast) continue;
     for (const p of [0, 1, 2] as Part[]) for (const k of day.parts[p]) {
+      if (hourPast(day.hours[k], nowMs)) continue;
       const s = hourScore(g, row, day, k, key);
       if (s != null && s > bv) { bv = s; best = { date: day.date, part: p }; }
     }
@@ -236,7 +273,10 @@ export function bestPart(g: GridModel, row: GridRow, key: SetKey = 'all'): { dat
 }
 
 // ---- stories: the sources grouped by how they see the days ---------------------------------------------------------
-const cls = (v: number | null): string => (v == null ? '-' : v < 35 ? 'g' : v < 65 ? 'm' : 'c');
+// grey / mixed / clear on the same cut-offs as the chance words (finding R1-4): Long shot or Skip under 40 = grey,
+// Toss-up 40-69 = mixed, Good bet 70+ = clear
+const GREY_BELOW = Math.round(EVEN_AT * 100), CLEAR_FROM = Math.round(GOOD_AT * 100);
+const cls = (v: number | null): string => (v == null ? '-' : v < GREY_BELOW ? 'g' : v < CLEAR_FROM ? 'm' : 'c');
 const MAX_STORIES = 3;
 
 export function makeStories(g: GridModel): GridStory[] {
@@ -258,7 +298,7 @@ export function makeStories(g: GridModel): GridStory[] {
   const groups = new Map<string, G>();
   for (const name of names) {
     const src: Record<string, number[]> = {};
-    for (const d of fdays) { const j = d.models!.indexOf(name); if (j >= 0) src[d.date] = [j]; }
+    for (const d of fdays) { const j = d.models!.indexOf(name); if (j >= 0 && d.have.includes(j)) src[d.date] = [j]; }
     const v = vec(src);
     const sig = v.map(cls).join('');
     const x = groups.get(sig) ?? { models: [], vecs: [] };
@@ -293,10 +333,20 @@ export function makeStories(g: GridModel): GridStory[] {
   list.sort((a, b) => b.models.length - a.models.length || names.indexOf(a.models[0]) - names.indexOf(b.models[0]));
   return list.map((x, k) => {
     const src: Record<string, number[]> = {};
-    for (const d of fdays) src[d.date] = x.models.map(m => d.models!.indexOf(m)).filter(j => j >= 0);
-    const mean = x.mean.map(v => (v == null ? null : Math.round(v)));
+    for (const d of fdays) src[d.date] = x.models.map(m => d.models!.indexOf(m)).filter(j => j >= 0 && d.have.includes(j));
+    // the name reads the story's own cell numbers (best of the story's average per third, as the grid shows it; R1-4),
+    // and only on days where at least half of the story's sources give a number (R1-3: not one source's view)
+    const enough = (d: GridDay) => (src[d.date]?.length ?? 0) * 2 >= x.models.length;
+    const cells = fdays.map(d => ([0, 1, 2] as Part[]).map(p => {
+      const s = src[d.date];
+      if (!s || !s.length) return null;
+      let v: number | null = null;
+      for (const kk of d.parts[p]) { const y = hourBest(d, d.hours[kk], s).v; if (y != null && (v == null || y > v)) v = y; }
+      return v;
+    }));
+    const mean = cells.flat();
     return { key: String(k), n: x.models.length, models: x.models, sig: mean.map(cls).join(''), mean, src,
-             name: storyName(fdays.map((d, i) => ({ dow: d.dow, cls: mean.slice(3 * i, 3 * i + 3).map(cls) }))) };
+             name: storyName(fdays.map((d, i) => ({ dow: d.dow, cls: enough(d) ? cells[i].map(cls) : ['-', '-', '-'] }))) };
   });
 }
 
@@ -345,10 +395,39 @@ export function storyName(days: { dow: string; cls: string[] }[]): string {
 
 // ---- small helpers for the screen ---------------------------------------------------------------------------------
 export const storyLabel = (g: GridModel, s: GridStory) => `${s.n} of ${g.N} · ${s.name}`;
-export const sourcesText = (g: GridModel, key: SetKey) => {
+// How many sources give a number: on one day (the day view, the hour sheet) or over the days shown (the grid).
+export const sourcesOn = (g: GridModel, day?: GridDay | null) => (day ? day.of : g.N);
+// A story's sources with a number on a day.
+export const storyOn = (g: GridModel, key: SetKey, day: GridDay) => (storyOf(g, key)?.src[day.date]?.length ?? 0);
+export const sourcesText = (g: GridModel, key: SetKey, day?: GridDay | null) => {
   const st = storyOf(g, key);
-  return st ? `${st.n} of ${g.N} sources` : `${g.N} source${g.N === 1 ? '' : 's'}`;
+  const N = sourcesOn(g, day);
+  if (st) return `${day ? storyOn(g, key, day) : st.n} of ${N} sources`;
+  return `${N} source${N === 1 ? '' : 's'}`;
 };
+// The days shown that have fewer sources than the most (R1-2): "Thu: 6 of 7 (no US HRRR)".
+export function fewerSources(g: GridModel, days: GridDay[]): string[] {
+  const f = days.filter(d => d.forecast);
+  if (f.length < 2) return [];
+  const all = f.every(d => d.models) ? [...new Set(f.flatMap(d => d.have.map(j => d.models![j])))] : null;
+  return f.filter(d => d.of < g.N).map(d => {
+    const miss = all ? all.filter(m => !d.have.some(j => d.models![j] === m)).map(modelName) : [];
+    return `${d.dow}: ${d.of} of ${g.N}${miss.length && miss.length <= 2 ? ` (no ${miss.join(', ')})` : ''}`;
+  });
+}
+// "Wed 2 Dec" / "Wed 2 Dec to Fri 4 Dec" (R1-11: what is shown, not "Next 3 days").
+export function rangeText(days: GridDay[]): string {
+  if (!days.length) return '';
+  return days.length === 1 ? days[0].full : `${days[0].full} to ${days[days.length - 1].full}`;
+}
+// When the numbers were made (R1-12): one time when every day shown is from one forecast, else oldest to newest.
+export function forecastText(days: GridDay[], tz?: string | null): string {
+  const ms = days.filter(d => d.forecast && d.made && Number.isFinite(Date.parse(d.made))).map(d => Date.parse(d.made!));
+  if (!ms.length) return '';
+  const lo = Math.min(...ms), hi = Math.max(...ms);
+  const t = (x: number) => tripClockText(new Date(x).toISOString(), tz);
+  return hi - lo < 60_000 ? `forecast ${t(hi)}` : `forecasts ${t(lo)} to ${t(hi)}`;
+}
 // Is the hour over (trip time)? nowMs = Date.now(); the hour has ended when its last quarter has.
 export const hourPast = (h: GridHour, nowMs: number) => h.end <= nowMs;
 export const partPast = (day: GridDay, p: Part, nowMs: number) => day.parts[p].length > 0 && day.parts[p].every(k => hourPast(day.hours[k], nowMs));

@@ -2,7 +2,7 @@
 // npx esbuild tools/weather_grid/grid_test.ts --bundle --platform=node --outfile=/tmp/wg_test.js && node /tmp/wg_test.js
 import {
   buildGrid, partValue, hourValue, bestPart, bestHour, hourLight, storyName, dayNames, hourText, chanceWord, sourcesText,
-  storyLabel, GridReply, Part,
+  storyLabel, GridReply, Part, sunRiseSet, tripClockText, fewerSources, rangeText, forecastText, storyOn,
 } from '../../src/services/weatherGrid';
 import sampleJson from './sample.json';
 import namedJson from './sample_two_days_named.json';
@@ -75,7 +75,7 @@ eq('N = 7 named sources', n.N, 7);
 // per source (Wed thirds / Thu thirds): ECMWF 4/14/14 7/0/0, Canada 7/12/1 93/100/100, US GFS 37/24/15 77/0/0,
 // Germany 5/5/9 63/53/37, France 6/6/13 17/30/27, US HRRR 0/100/100 77/0/0, UK 14/14/46 14/14/14: six shapes, merged to 3
 eq('story names', n.stories.map(s => storyLabel(n, s)), [
-  '5 of 7 · Grey Wed, clouds over Thu midday',
+  '5 of 7 · Grey both days',   // Thu morning 33 is under 40: grey on the chance words' cut-offs (review R1-4)
   '1 of 7 · Grey Wed, clear all Thu',
   '1 of 7 · Grey Wed morning, clears midday, clouds over Thu midday',
 ]);
@@ -171,6 +171,41 @@ fo.stops = [{ id: 'x', name: 'Múlafossur', tier: 'GOD', light: { '2027-05-18': 
 const gf = buildGrid(fo)!;
 eq('Faroes May day (4:45 AM to 11:15 PM local): 20 hour columns', gf.days[0].hours.map(h => h.h), Array.from({ length: 20 }, (_, i) => 4 + i));
 eq('thirds share the hours', gf.days[0].parts.map(p => p.length), [7, 6, 7]);
+
+// ---- review fixes (3 Dec 2026) -----------------------------------------------------------------------------------------
+// R1-1: the best slot is never one that is over. At 9:30 PM Wed every Wed hour is past, so the best moves to Thu.
+const wed930 = Date.parse('2026-12-03T04:30:00Z');
+eq('R1-1 best slot after Wed is over = Thu', bestPart(g, glacier, 'all', wed930)?.date, '2026-12-03');
+eq('R1-1 no best hour on a day that is over', bestHour(g, glacier, wed, 'all', wed930), null);
+const wed1pm = Date.parse('2026-12-02T20:00:00Z');
+const bh = bestHour(g, glacier, wed, 'all', wed1pm);
+eq('R1-1 best hour at 1 PM Wed is 1 PM or later', bh != null && wed.hours[bh].end > wed1pm, true);
+// R1-2: each day counts its own sources (Thu: US HRRR does not reach it)
+eq('R1-2 per-day source count', g.days.map(d => d.of), [7, 6]);
+eq('R1-2 Thu says 6 sources', sourcesText(g, 'all', thu), '6 sources');
+eq('R1-2 the grid says which day has fewer', fewerSources(g, g.days), ['Thu: 6 of 7']);
+// R1-3: a story counts only its sources with a number that day, and is named from days where half of them have one
+const r3 = clone(named);
+for (const sl of r3.days[1].slots) for (const j of [0, 2, 3, 4]) sl.m![j] = null;   // Thu: only Canada, US HRRR, UK left
+const g3 = buildGrid(r3)!;
+eq('R1-3 Thu counts 3 sources', g3.days[1].of, 3);
+const big3 = g3.stories.find(s => s.models.includes('ecmwf_ifs025'))!;
+eq('R1-3 the ECMWF story on Thu: its sources with a number', storyOn(g3, big3.key, g3.days[1]), big3.models.filter(m => ['gem_seamless', 'ncep_hrrr_conus', 'ukmo_seamless'].includes(m)).length);
+eq('R1-3 a story with under half its sources on Thu is not named from Thu',
+   big3.name.includes('Thu') === (storyOn(g3, big3.key, g3.days[1]) * 2 >= big3.n), true);
+// R1-5: sunrise / sunset from the sun maths (Grand Teton, 2 Dec: ~7:38 AM and ~4:46 PM)
+const sun = sunRiseSet({ lat: 43.75, lng: -110.6 }, '2026-12-02', 'America/Denver')!;
+eq('R1-5 sunrise / sunset Teton 2 Dec', [tripClockText(new Date(sun.rise).toISOString(), 'America/Denver', false),
+   tripClockText(new Date(sun.set).toISOString(), 'America/Denver', false)], ['7:38 AM', '4:46 PM']);   // the same sun maths as Sun & Moon
+eq('R1-5 no place, no sun line', sunRiseSet(null, '2026-12-02', 'America/Denver'), null);
+const withAt = clone(sample); (withAt as any).at = { lat: 43.75, lng: -110.6 };
+eq('R1-5 the day carries the sun times', !!buildGrid(withAt)!.days[0].sun, true);
+// R1-11 / R1-12: the dates shown and when the numbers were made
+eq('R1-11 range text', [rangeText(g.days), rangeText([g.days[0]])], ['Wed 2 Dec to Thu 3 Dec', 'Wed 2 Dec']);
+const made = clone(sample); made.days[0].made = '2026-12-02T15:56:00Z'; made.days[1].made = '2026-12-03T03:45:00Z';
+const gmd = buildGrid(made)!;
+eq('R1-12 two forecasts: oldest to newest', forecastText(gmd.days, 'America/Denver'), 'forecasts Wed 8:56 AM to Wed 8:45 PM');
+eq('R1-12 one day: its own', forecastText([gmd.days[0]], 'America/Denver'), 'forecast Wed 8:56 AM');
 
 console.log(fail ? `${fail} FAILED` : 'ALL PASS');
 
