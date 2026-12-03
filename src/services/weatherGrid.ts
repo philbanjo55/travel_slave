@@ -117,7 +117,8 @@ export type GridDay = {
 export type GridRow = { id: string; name: string; tier: string | null; cloudOk: boolean; light: Record<string, { t0: number; s: string }> };
 export type GridStory = { key: string; n: number; name: string; models: string[]; sig: string; mean: (number | null)[];
                           src: Record<string, number[]> };   // per date: indices into that day's m
-export type GridModel = { tz: string; N: number; days: GridDay[]; rows: GridRow[]; stories: GridStory[]; forecastAt: string | null };
+export type GridModel = { tz: string; N: number; days: GridDay[]; rows: GridRow[]; stories: GridStory[]; forecastAt: string | null;
+  last: string | null };   // the trip's last day (review 2, N2-3: 'days are over' only after it)
 export type SetKey = 'all' | string;
 
 const TIER_ORDER: Record<string, number> = { GOD: 0, S: 1, A: 2, B: 3, C: 4 };
@@ -189,7 +190,7 @@ export function buildGrid(r: GridReply | null | undefined): GridModel | null {
   const named = fdays.every(d => d.models);
   const N = named && fdays.length ? new Set(fdays.flatMap(d => d.have.map(j => d.models![j]).filter(Boolean))).size
                                   : Math.max(0, ...fdays.map(d => d.of));
-  const model: GridModel = { tz, N, days, rows, stories: [], forecastAt };
+  const model: GridModel = { tz, N, days, rows, stories: [], forecastAt, last: r.last ?? null };
   model.stories = makeStories(model);
   // one story holding every source is the All row again (emulator 3 Dec: "6 of 6, Grey all Thu" beside "All 6"): drop it
   if (model.stories.length === 1 && model.stories[0].n >= model.N) model.stories = [];
@@ -225,9 +226,14 @@ export function hourValue(g: GridModel, day: GridDay, hi: number, key: SetKey = 
   if (src === undefined || !day.hours[hi]) return null;
   return hourBest(day, day.hours[hi], src).v;
 }
-export function partValue(g: GridModel, day: GridDay, p: Part, key: SetKey = 'all'): number | null {
+// A third's number = its best hour. Review 2, N2-4: once a third has begun (today), only the hours still ahead count, so
+// the cell never shows an hour that is gone; a third that is wholly over keeps its whole-day number (faded on screen).
+// nowMs 0 = every hour counts.
+export function partValue(g: GridModel, day: GridDay, p: Part, key: SetKey = 'all', nowMs = 0): number | null {
+  const ks = day.parts[p] ?? [];
+  const ahead = ks.filter(k => !hourPast(day.hours[k], nowMs));
   let v: number | null = null;
-  for (const k of day.parts[p] ?? []) { const x = hourValue(g, day, k, key); if (x != null && (v == null || x > v)) v = x; }
+  for (const k of ahead.length ? ahead : ks) { const x = hourValue(g, day, k, key); if (x != null && (v == null || x > v)) v = x; }
   return v;
 }
 // The light letter on a place's starred shot at a moment ('n' when not known).
@@ -432,6 +438,13 @@ export function forecastText(days: GridDay[], tz?: string | null): string {
   const lo = Math.min(...ms), hi = Math.max(...ms);
   const t = (x: number) => tripClockText(new Date(x).toISOString(), tz);
   return hi - lo < 60_000 ? `forecast ${t(hi)}` : `forecasts ${t(lo)} to ${t(hi)}`;
+}
+// Review 2, N2-3: what to say when no day of the reply is today or later (an old saved copy). "Days are over" only
+// once the trip itself is (today after its last day); mid-trip the copy is just old.
+export function noDaysText(g: GridModel, today: string | null): string {
+  if (!g.days.length || (g.last && today && today > g.last)) return "This trip's days are over.";
+  const newest = g.days.reduce((a, b) => (b.date > a.date ? b : a));
+  return `Saved weather is from ${newest.full} · nothing saved for today`;
 }
 // Is the hour over (trip time)? nowMs = Date.now(); the hour has ended when its last quarter has.
 export const hourPast = (h: GridHour, nowMs: number) => h.end <= nowMs;

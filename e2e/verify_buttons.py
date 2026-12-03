@@ -3706,6 +3706,11 @@ def weather_grid():
             ' | '.join(g.all_texts[:4])[:160])
     seen, _ = V.texts_all(2)
     V.check('wg-no-object-text', not seen_has(seen, '[object Object]') and not seen_has(seen, 'undefined') and not seen_has(seen, 'NaN'))
+    # review 2, N2-7: fine-in-cloud is a cloud mark by the tier letter (label 'Fine in cloud'), never a text line under
+    # the name; Teton Live has Swan Lake / Emily's Pond marked
+    marks = [n for n in g.root.iter('node') if (n.get('content-desc') or '').strip() == 'Fine in cloud'] if g.root is not None else []
+    lines = [n for n in g.root.iter('node') if (n.get('text') or '').strip() == 'Fine in cloud'] if g.root is not None else []
+    V.check('wg-cloud-mark', bool(marks) and not lines, f'{len(marks)} cloud marks, {len(lines)} "Fine in cloud" text lines')
     # a scrolling page: rows pass under the buttons mid-way by design; the page's END must clear them
     prev = None
     for _ in range(12):
@@ -3740,6 +3745,10 @@ def weather_grid():
     hours = [(m.groups(), c) for c in h.clickables for m in [WG_HOUR.match(c['label'].split(' | ')[0])] if m]
     V.check('wg-day-open', len(hours) >= 4 or V.has(h, 'No forecast yet'), f"{dh['label']}: {len(hours)} hour cells")
     V.check('wg-back-button', any(c['label'].startswith('Back to 3 days') for c in h.clickables))
+    # review 2, N2-5: the day view opens straight on its hours: no story rows above it, the hours in the top half
+    srows = [c['label'][:40] for c in h.clickables if c['label'].startswith('Story: ') or re.match(r'^All \d+ sources', c['label'])]
+    top_y = min((c['xy'][1] for _g, c in hours), default=9999)
+    V.check('wg-day-no-stories', not srows and top_y < 1300, f'story rows {srows[:3]}, first hour row at y {top_y}')
     # R1-5: sunrise / sunset in words (the Sun & Moon maths), no hour count
     V.check('wg-sun-line', any(re.match(r'^Sunrise \d{1,2}:\d{2} [AP]M · sunset \d{1,2}:\d{2} [AP]M$', t) for t in h.all_texts),
             ' | '.join(t for t in h.all_texts if 'un' in t)[:160])
@@ -3819,6 +3828,14 @@ def weather_grid():
             V.check('wg-real-3-days', sum(1 for t in w.all_texts if t == 'No forecast') == 3 or len(offs) == 3,
                     ' | '.join(w.all_texts[:12])[:200])
             V.check('wg-real-range', any(re.match(r'^\w{3} \d{1,2} \w{3} to \w{3} \d{1,2} \w{3}', t) for t in w.all_texts), ' | '.join(w.all_texts[:4])[:160])
+            # review 2, N2-8: no forecast on any day = no 'best slot' key, and the days say only 'No forecast yet'
+            if not _wg_cells(w):
+                seen_w, _ = V.texts_all(2)
+                V.check('wg-real-no-key', not seen_has(seen_w, 'best slot still ahead') and not seen_has(seen_w, 'typical light')
+                        and seen_has(seen_w, 'No forecast yet'), ' | '.join(t for t in seen_w if 'forecast' in t or 'best' in t or 'typical' in t)[:200])
+                scroll_top()
+            else:
+                V.check('wg-real-no-key', None, 'the real trip has a forecast day now')
             _wg_end_cut('wg-real-grid')
             V.back(); time.sleep(1)
         else:
