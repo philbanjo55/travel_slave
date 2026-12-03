@@ -3642,7 +3642,8 @@ WG_HOUR = re.compile(r'^(.+) (\d{1,2}) (AM|PM): (\d{1,3})%(, best)?$')
 
 
 def _wg_cells(st):
-    return [(m.groups(), c) for c in st.clickables for m in [WG_CELL.match(c['label'])] if m]
+    # a control's label is its accessibility text, then ' | ' and the text it shows ("... Wed morning: 20% | 20")
+    return [(m.groups(), c) for c in st.clickables for m in [WG_CELL.match(c['label'].split(' | ')[0])] if m]
 
 
 def _wg_open():
@@ -3697,9 +3698,17 @@ def weather_grid():
             ' ; '.join(f'{p[:18]} {b}' for p, b in list(bests.items())[:6]))
     seen, _ = V.texts_all(2)
     V.check('wg-no-object-text', not seen_has(seen, '[object Object]') and not seen_has(seen, 'undefined') and not seen_has(seen, 'NaN'))
+    # a scrolling page: rows pass under the buttons mid-way by design; the page's END must clear them
+    prev = None
+    for _ in range(12):
+        e = C.capture(0.6)
+        if prev is not None and e.all_texts == prev:
+            break
+        prev = e.all_texts
+        C.adb('shell', 'input', 'swipe', '540', '1700', '540', '700', '450')
+    cut_off('wg-grid-end', C.capture(1))
     scroll_top()
     g = C.capture(1)
-    cut_off('wg-grid', g)
     # stories: a story pill shows that story's numbers; All brings the all-sources numbers back
     pills = [c for c in g.clickables if c['label'].startswith('Story: ')]
     print('INFO wg stories: ' + ' ; '.join(c['label'] for c in pills)[:300], flush=True)
@@ -3715,12 +3724,12 @@ def weather_grid():
         V.check('wg-story', None, 'no story pills (sources agree, or model names unknown)')
     # a day by the hour
     g = C.capture(1)
-    dh = next((c for c in g.clickables if re.match(r'^Open .+ by the hour$', c['label'])), None)
+    dh = next((c for c in g.clickables if re.match(r'^Open .+ by the hour$', c['label'].split(' | ')[0])), None)
     if dh is None:
         V.check('wg-day-open', False, 'no day header to open'); return
     C.tap(dh['xy']); h = C.capture(3)
     tour_shot('wg-day', h)
-    hours = [(m.groups(), c) for c in h.clickables for m in [WG_HOUR.match(c['label'])] if m]
+    hours = [(m.groups(), c) for c in h.clickables for m in [WG_HOUR.match(c['label'].split(' | ')[0])] if m]
     V.check('wg-day-open', len(hours) >= 4 or V.has(h, 'No forecast yet'), f"{dh['label']}: {len(hours)} hour cells")
     V.check('wg-back-button', any(c['label'].startswith('Back to 3 days') for c in h.clickables))
     cut_off('wg-day', h)
