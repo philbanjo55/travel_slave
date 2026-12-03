@@ -3405,7 +3405,9 @@ def option3_checks():
             V.check('o3-wx-more', any('Compare models' in t or 'Compare the models' in t or 'Check this forecast' in t for t in wo.all_texts),
                     ' | '.join(t for t in wo.all_texts if 'ompare' in t or 'Check this' in t)[:120])
             C.screenshot('o3-wx-open')
-            less = next((c for c in wo.clickables if c['label'].startswith('Weather') and 'Show less' in c['label']), None)
+            # the label is cut at 90 characters, so a long sky line loses "Show less" too (parity run 3, 3 Dec 2026): the
+            # same header (same start of label) is the fold button
+            less = next((c for c in wo.clickables if c['label'].startswith('Weather') and ('Show less' in c['label'] or c['label'][:60] == wx['label'][:60])), None)
             if less is not None:
                 C.tap(less['xy']); time.sleep(1.5)
             V.check('o3-wx-less', less is not None and not any('Compare models' in t or 'Check this forecast' in t for t in C.capture(1).all_texts), 'folds back')
