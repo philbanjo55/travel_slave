@@ -15,6 +15,10 @@ const READ_RPCS = new Set([
   // 36 x POST /rest/v1/rpc/t_day_drives", run 9) and every day whose stored order is not its clock order lost its drive
   // lines on the emulator (review round 8, T15 / NEWER-6: only Fri and Sun had them); Phil's phone was never blocked.
   't_day_drives',
+  // parity fixes (2 Dec 2026): T's camera vote now (Q-11) and T's light-only score for a stop (Q-09 / Q-10), STABLE reads.
+  // Missing here until 3 Dec, so on Teton Live the emulator showed their fallbacks; Phil's phone was never blocked.
+  't_cameras_now', 't_stop_typical',
+  't_weather_grid',   // the weather grid page (3 Dec 2026), a STABLE read
 ]);
 // Read-only solver-actions requests.
 const READ_ACTIONS = new Set(['subject_grid', 'stop_settings', 'frames', 'planning_status', 'stop_curve', 'feeds']);
