@@ -7,3 +7,4 @@ Findings from `scratchpad/wgrid/review2.json`, checked in `verify2.json`. Phil d
 | N2-3 | Offline saved copy older than today says "This trip's days are over." mid-trip | Fix (Phil, 3 Dec ~3:50 PM ET): say "Saved weather is from <day> · nothing saved for today"; "days are over" only after the trip's last day |
 | N2-4 | Today's partly-over third shows the best of all its hours, past ones included | Fix (Phil, 3 Dec): on today, a partly-over third counts only the hours still ahead |
 | N2-5 | Story rows + info lines take ~40% of the first screen and repeat above the day view | Fix (Phil, 3 Dec): story rows on the grid only; the day view opens on its hours |
+| N2-6 | Sun line is for the trip's middle point | Leave (Phil, 3 Dec: "Ok" after seeing 30 Dec: every Teton stop within 1 min of the line) |
