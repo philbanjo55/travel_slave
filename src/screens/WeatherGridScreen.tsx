@@ -1,0 +1,422 @@
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import {
+  View, Text, StyleSheet, ScrollView, TouchableOpacity, RefreshControl, ActivityIndicator, Modal, BackHandler, useWindowDimensions,
+} from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import { Ionicons } from '@expo/vector-icons';
+import { colors, spacing } from '../theme';
+import { useTripClock } from '../services/tripClock';
+import { VERDICT_COLOR } from '../services/plannerWords';
+import {
+  buildGrid, partValue, hourValue, hourLight, bestPart, bestHour, partPast, hourPast, shade, chanceWord, chanceVerdict,
+  sourcesText, tripClockText, LIGHT_WORDS, PART_NAMES, PART_SHORT, GridModel, GridRow, GridDay, Part, SetKey,
+} from '../services/weatherGrid';
+import { fetchGrid, savedGrid, SavedGrid } from '../services/weatherGridData';
+
+// Weather grid (TEST app, read only; Phil picked the drill-down mockup, 2 Dec 2026): every rated place's chance the
+// peaks are out for today and the next 2 days, morning / midday / afternoon (thirds of the daylight); tap a day or a
+// cell for that day by the hour, sunrise to sunset; tap an hour for what each story of T's sources says. Numbers and
+// stories: services/weatherGrid. Nothing here changes a plan (no Tell T in this version).
+
+const NAME_W = 104;      // the day view's fixed names column
+const DAY_W = 84;        // one day in the 3-day grid (three cells)
+const ROW_H = 40;
+const GAP = 2;
+
+const tierStyle = (t: string | null) => (t === 'GOD' ? { borderColor: colors.signalOk, color: colors.signalOk } : null);
+const pct = (v: number | null) => (v == null ? '–' : String(v));
+const cellText = (v: number | null) => (v == null ? 'no number' : `${v}%`);
+
+export default function WeatherGridScreen() {
+  const navigation = useNavigation<any>();
+  const { tripId } = (useRoute().params ?? {}) as { tripId: string };
+  const insets = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
+
+  const [saved, setSaved] = useState<SavedGrid | null>(null);
+  const [offline, setOffline] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
+  const [key, setKey] = useState<SetKey>('all');
+  const [view, setView] = useState<{ date: string; part: Part | null } | null>(null);
+  const [sheet, setSheet] = useState<{ rowId: string; date: string; hi: number } | null>(null);
+
+  const g: GridModel | null = useMemo(() => buildGrid(saved?.reply), [saved]);
+  const tz = g?.tz ?? null;
+  const clock = useTripClock(tz);
+  const nowMs = useMemo(() => Date.now(), [clock.min, clock.date]);   // past hours fade (absolute time, so no zone mix-up)
+  const today = clock.date;
+
+  const load = useCallback(async (pull = false) => {
+    if (pull) setRefreshing(true);
+    try {
+      const x = await fetchGrid(tripId);
+      setSaved(x); setOffline(false);
+    } catch {
+      const s = await savedGrid(tripId);
+      setSaved(prev => prev ?? s);
+      setOffline(true);
+    } finally { setLoading(false); setRefreshing(false); }
+  }, [tripId]);
+
+  useEffect(() => {
+    let live = true;
+    savedGrid(tripId).then(s => { if (live && s) setSaved(prev => prev ?? s); }).catch(() => {});
+    load();
+    return () => { live = false; };
+  }, [tripId, load]);
+
+  // a story that is no longer there (new forecast) falls back to All
+  useEffect(() => { if (g && key !== 'all' && !g.stories.some(s => s.key === key)) setKey('all'); }, [g, key]);
+  // a day that is no longer shown closes the day view
+  useEffect(() => { if (g && view && !g.days.some(d => d.date === view.date && d.forecast)) setView(null); }, [g, view]);
+
+  // Android back: the day view goes back to the 3 days first
+  useEffect(() => {
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      if (sheet) { setSheet(null); return true; }
+      if (view) { setView(null); return true; }
+      return false;
+    });
+    return () => sub.remove();
+  }, [view, sheet]);
+
+  const refresh = <RefreshControl refreshing={refreshing} onRefresh={() => load(true)} tintColor={colors.textSecondary} colors={[colors.textSecondary]} />;
+
+  const header = (
+    <View style={styles.top}>
+      <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backBtn} accessibilityLabel="Back">
+        <Ionicons name="chevron-back" size={22} color={colors.textPrimary} />
+      </TouchableOpacity>
+      <Text style={styles.title}>Weather</Text>
+      {g && g.N > 0 ? <Text style={styles.src}>{sourcesText(g, key)}</Text> : null}
+    </View>
+  );
+
+  if (!g) {
+    return (
+      <View style={[styles.screen, { paddingTop: insets.top }]}>
+        {header}
+        <ScrollView contentContainerStyle={styles.empty} refreshControl={refresh}>
+          {loading ? <ActivityIndicator color={colors.textSecondary} />
+            : <Text style={styles.mid}>{offline ? 'No signal and nothing saved yet. Pull to try again.' : 'No weather yet. Pull to try again.'}</Text>}
+        </ScrollView>
+      </View>
+    );
+  }
+
+  const shownDays = g.days;
+  const fdays = shownDays.filter(d => d.forecast);
+  const story = key === 'all' ? null : g.stories.find(s => s.key === key) ?? null;
+
+  const intro = (
+    <View style={styles.pad}>
+      <Text style={styles.when}>
+        Next {shownDays.length} day{shownDays.length === 1 ? '' : 's'}
+        {g.forecastAt ? ` · forecast ${tripClockText(g.forecastAt, tz)}` : ''}
+      </Text>
+      {offline && saved ? <Text style={styles.offline}>Saved {tripClockText(saved.at, tz)}, no signal</Text> : null}
+      {g.N > 0 ? (
+        <View style={styles.pills}>
+          <TouchableOpacity onPress={() => setKey('all')} style={[styles.pill, key === 'all' && styles.pillOn]}
+            accessibilityLabel={`All ${g.N} sources`} accessibilityState={{ selected: key === 'all' }}>
+            <Text style={[styles.pillText, key === 'all' && styles.pillTextOn]}>All {g.N}</Text>
+          </TouchableOpacity>
+          {g.stories.map(s => (
+            <TouchableOpacity key={s.key} onPress={() => setKey(s.key)} style={[styles.seg, { flex: s.n + 1.2 }, key === s.key && styles.segOn]}
+              accessibilityLabel={`Story: ${s.n} of ${g.N}, ${s.name}`} accessibilityState={{ selected: key === s.key }}>
+              <Text style={styles.segN}>{s.n} of {g.N}</Text>
+              <Text style={styles.segName} numberOfLines={2}>{s.name}</Text>
+            </TouchableOpacity>
+          ))}
+        </View>
+      ) : null}
+      {story ? <Text style={styles.sline} numberOfLines={2}>{story.name}</Text> : null}
+    </View>
+  );
+
+  const nameCell = (r: GridRow, style?: any) => (
+    <View key={r.id} style={[styles.nm, style]}>
+      <View style={styles.nmRow}>
+        {r.tier ? <View style={[styles.tier, tierStyle(r.tier)]}><Text style={[styles.tierText, tierStyle(r.tier)]}>{r.tier}</Text></View> : null}
+        <Text style={styles.nmText} numberOfLines={r.cloudOk ? 1 : 2}>{r.name}</Text>
+      </View>
+      {r.cloudOk ? <Text style={styles.cloud}>Fine in cloud</Text> : null}
+    </View>
+  );
+
+  const noFc = shownDays.filter(d => !d.forecast);
+  const noFcLine = noFc.length ? (
+    <Text style={styles.legendText}>{noFc.map(d => d.dow).join(', ')}: No forecast yet · typical light</Text>
+  ) : null;
+
+  // ---- the 3-day grid ------------------------------------------------------------------------------------------------
+  const grid = () => (
+    <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + spacing.xl }} refreshControl={refresh}>
+      {intro}
+      <View style={[styles.pad, styles.gh]}>
+        <View style={{ flex: 1 }} />
+        {shownDays.map(d => d.forecast ? (
+          <TouchableOpacity key={d.date} style={styles.dayb} onPress={() => setView({ date: d.date, part: null })}
+            accessibilityLabel={`Open ${d.full} by the hour`}>
+            <Text style={styles.daybText}>{d.dow.toUpperCase()} {d.full.split(' ')[1]}<Text style={{ color: colors.signalOk }}> ›</Text></Text>
+            <View style={styles.daybParts}>{PART_SHORT.map(p => <Text key={p} style={styles.daybPart}>{p}</Text>)}</View>
+          </TouchableOpacity>
+        ) : (
+          <View key={d.date} style={[styles.dayb, styles.daybOff]} accessibilityLabel="No forecast yet">
+            <Text style={[styles.daybText, { color: colors.textSecondary }]}>{d.dow.toUpperCase()} {d.full.split(' ')[1]}</Text>
+            <Text style={styles.daybPart}>No forecast</Text>
+          </View>
+        ))}
+      </View>
+      {g.rows.map(r => {
+        const b = bestPart(g, r, key);
+        return (
+          <View key={r.id} style={[styles.pad, styles.gr]}>
+            {nameCell(r, { flex: 1 })}
+            {shownDays.map(d => (
+              <View key={d.date} style={styles.tri}>
+                {d.forecast ? ([0, 1, 2] as Part[]).map(p => {
+                  const v = partValue(g, d, p, key);
+                  const best = !!b && b.date === d.date && b.part === p;
+                  const past = d.date === today && partPast(d, p, nowMs);
+                  return (
+                    <TouchableOpacity key={p} onPress={() => setView({ date: d.date, part: p })}
+                      style={[styles.cell, { backgroundColor: shade(v) }, best && styles.cellBest, past && styles.past]}
+                      accessibilityLabel={`${r.name} ${d.dow} ${PART_NAMES[p]}: ${cellText(v)}${best ? ', best' : ''}`}>
+                      <Text style={[styles.cellText, best && styles.cellTextBest]}>{pct(v)}</Text>
+                    </TouchableOpacity>
+                  );
+                }) : (
+                  <View style={[styles.cell, styles.cellNone]} accessible={false}><Text style={styles.cellText}>–</Text></View>
+                )}
+              </View>
+            ))}
+          </View>
+        );
+      })}
+      <View style={[styles.pad, styles.legend]}>
+        <View style={styles.legendBox} /><Text style={styles.legendText}>best slot · tap for hours</Text>
+      </View>
+      <View style={styles.pad}>{noFcLine}</View>
+    </ScrollView>
+  );
+
+  // ---- one day by the hour ------------------------------------------------------------------------------------------
+  const dayView = (d: GridDay, part: Part | null) => {
+    const n = d.hours.length;
+    const avail = width - NAME_W - spacing.md;
+    const cw = Math.max(28, Math.min(46, Math.floor((avail - (n - 1) * GAP) / Math.max(1, n))));
+    const partW = (p: Part) => d.parts[p].length * cw + Math.max(0, d.parts[p].length - 1) * GAP;
+    const rise = d.hours[0], set = d.rise != null && d.set != null ? d.set : null;
+    return (
+      <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + spacing.xl }} refreshControl={refresh}>
+        {intro}
+        <View style={[styles.pad, styles.dhead]}>
+          <TouchableOpacity onPress={() => setView(null)} style={styles.backPill} accessibilityLabel="Back to 3 days">
+            <Text style={styles.backPillText}>‹ {shownDays.length} days</Text>
+          </TouchableOpacity>
+          <Text style={styles.dtitle}>{d.full}</Text>
+          <View style={styles.dn}>
+            {fdays.map(x => (
+              <TouchableOpacity key={x.date} onPress={() => setView({ date: x.date, part: null })}
+                style={[styles.pill, styles.pillSm, x.date === d.date && styles.pillOn]} accessibilityLabel={`Show ${x.full}`}>
+                <Text style={[styles.pillText, x.date === d.date && styles.pillTextOn]}>{x.dow}</Text>
+              </TouchableOpacity>
+            ))}
+          </View>
+        </View>
+        {rise && set != null ? (
+          <Text style={[styles.pad, styles.sun]}>
+            Sun up {tripClockText(new Date(d.rise!).toISOString(), tz, false)} to {tripClockText(new Date(set).toISOString(), tz, false)} · {n} hours
+          </Text>
+        ) : null}
+        <View style={styles.dayRow}>
+          {/* names stay put; the hours scroll sideways when they do not fit */}
+          <View style={{ width: NAME_W }}>
+            <View style={{ height: 16 }} /><View style={{ height: 16 }} />
+            {g.rows.map(r => nameCell(r, { height: ROW_H, paddingLeft: spacing.md, paddingRight: 6, borderTopWidth: 1, borderTopColor: '#161616' }))}
+          </View>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingRight: spacing.md }}>
+            <View>
+              <View style={[styles.partbar]}>
+                {([0, 1, 2] as Part[]).map(p => d.parts[p].length ? (
+                  <View key={p} style={[styles.partSeg, { width: partW(p) }, part === p && styles.partOn]}>
+                    <Text style={[styles.partText, part === p && styles.partTextOn]} numberOfLines={1}>{PART_SHORT[p]}</Text>
+                  </View>
+                ) : null)}
+              </View>
+              <View style={styles.hrsHead}>
+                {d.hours.map(h => (
+                  <Text key={h.start} style={[styles.hrLabel, { width: cw }, d.date === today && hourPast(h, nowMs) && styles.past]}>{h.rise ? 'rise' : h.short}</Text>
+                ))}
+              </View>
+              {g.rows.map(r => {
+                const bi = bestHour(g, r, d, key);
+                return (
+                  <View key={r.id} style={styles.hrsRow}>
+                    {d.hours.map((h, k) => {
+                      const v = hourValue(g, d, k, key);
+                      const inPart = part != null && h.part === part;
+                      return (
+                        <TouchableOpacity key={h.start} onPress={() => setSheet({ rowId: r.id, date: d.date, hi: k })}
+                          style={[styles.cell, styles.hrCell, { width: cw, backgroundColor: shade(v) }, k === bi && styles.cellBest,
+                                  d.date === today && hourPast(h, nowMs) && styles.past]}
+                          accessibilityLabel={`${r.name} ${h.label}: ${cellText(v)}`}>
+                          <Text style={[styles.cellText, (inPart || k === bi) && styles.cellTextOn, k === bi && styles.cellTextBest]}>{pct(v)}</Text>
+                        </TouchableOpacity>
+                      );
+                    })}
+                  </View>
+                );
+              })}
+            </View>
+          </ScrollView>
+        </View>
+        <View style={[styles.pad, styles.legend]}>
+          <View style={styles.legendBox} /><Text style={styles.legendText}>best hour that day</Text>
+        </View>
+      </ScrollView>
+    );
+  };
+
+  const vd = view ? shownDays.find(d => d.date === view.date && d.forecast) ?? null : null;
+
+  // ---- one hour, read only --------------------------------------------------------------------------------------------
+  const sheetView = () => {
+    if (!sheet) return null;
+    const r = g.rows.find(x => x.id === sheet.rowId);
+    const d = shownDays.find(x => x.date === sheet.date);
+    const h = d?.hours[sheet.hi];
+    if (!r || !d || !h) return null;
+    const v = hourValue(g, d, sheet.hi, key);
+    const lw = LIGHT_WORDS[hourLight(g, r, d, sheet.hi, key)] ?? '';
+    const vc = chanceVerdict(v);
+    const col = vc ? VERDICT_COLOR[vc] : colors.textSecondary;
+    return (
+      <View style={[styles.sheet, { paddingBottom: spacing.lg + insets.bottom }]}>
+        <Text style={styles.sheetTitle}>{r.name}</Text>
+        <Text style={styles.sheetWhen}>
+          {d.full} · {h.rise ? 'at sunrise' : h.label}{lw ? ` · ${lw}` : ''}{r.cloudOk ? ' · fine in cloud' : ''}
+        </Text>
+        <View style={styles.big}>
+          <Text style={[styles.bigNum, { color: col }]}>{v == null ? '–' : `${v}%`}</Text>
+          <Text style={[styles.bigWord, { color: col }]}>{chanceWord(v)}</Text>
+          <Text style={styles.bigSrc}>{key === 'all' ? `all ${g.N} sources` : sourcesText(g, key)}</Text>
+        </View>
+        {g.stories.length ? (
+          <View style={styles.cmp}>
+            {g.stories.map(s => {
+              const y = hourValue(g, d, sheet.hi, s.key);
+              const yc = chanceVerdict(y);
+              return (
+                <View key={s.key} style={styles.cmpBox} accessibilityLabel={`${s.n} of ${g.N} say ${cellText(y)}`}>
+                  <Text style={[styles.cmpNum, { color: yc ? VERDICT_COLOR[yc] : colors.textSecondary }]}>{y == null ? '–' : `${y}%`}</Text>
+                  <Text style={styles.cmpSay}>{s.n} of {g.N} say</Text>
+                </View>
+              );
+            })}
+          </View>
+        ) : null}
+        <TouchableOpacity onPress={() => setSheet(null)} style={styles.closeBtn} accessibilityLabel="Close">
+          <Text style={styles.closeText}>Close</Text>
+        </TouchableOpacity>
+      </View>
+    );
+  };
+
+  return (
+    <View style={[styles.screen, { paddingTop: insets.top }]}>
+      {header}
+      {!g.rows.length ? (
+        <ScrollView contentContainerStyle={styles.empty} refreshControl={refresh}>
+          {intro}<Text style={styles.mid}>No rated places on this trip.</Text>
+        </ScrollView>
+      ) : vd ? dayView(vd, view!.part) : grid()}
+      <Modal visible={!!sheet} transparent animationType="fade" onRequestClose={() => setSheet(null)}>
+        <TouchableOpacity style={styles.scrim} activeOpacity={1} onPress={() => setSheet(null)} accessible={false} />
+        {sheetView()}
+      </Modal>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, backgroundColor: colors.background },
+  pad: { paddingHorizontal: spacing.md },
+  empty: { padding: spacing.xl, alignItems: 'center', gap: spacing.md },
+  mid: { color: colors.textSecondary, fontSize: 13 },
+  top: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: spacing.sm, paddingVertical: spacing.sm, gap: spacing.xs },
+  backBtn: { padding: spacing.xs },
+  title: { fontFamily: 'Georgia', fontSize: 21, color: colors.textPrimary, flex: 1 },
+  src: { fontSize: 11, color: colors.textSecondary, paddingRight: spacing.sm },
+  when: { color: colors.textSecondary, fontSize: 11.5, marginBottom: 4 },
+  offline: { color: '#d9a441', fontSize: 11.5, marginBottom: 4 },
+  pills: { flexDirection: 'row', alignItems: 'stretch', gap: 3, marginTop: 6, marginBottom: 6 },
+  pill: { borderWidth: 1, borderColor: '#262626', borderRadius: 14, paddingVertical: 3, paddingHorizontal: 11, justifyContent: 'center' },
+  pillSm: { paddingHorizontal: 9 },
+  pillOn: { backgroundColor: '#fff', borderColor: '#fff' },
+  pillText: { color: colors.textSecondary, fontSize: 12 },
+  pillTextOn: { color: '#000', fontWeight: '600' },
+  seg: { borderWidth: 1, borderColor: '#262626', backgroundColor: colors.surface, borderRadius: 9, paddingVertical: 5, paddingHorizontal: 7, minWidth: 0 },
+  segOn: { borderColor: colors.signalOk, backgroundColor: '#0f1712' },
+  segN: { fontSize: 11, fontWeight: '700', color: colors.textPrimary },
+  segName: { fontSize: 10, color: colors.textSecondary },
+  sline: { fontSize: 12, color: colors.textPrimary, fontWeight: '600', marginBottom: 6 },
+  gh: { flexDirection: 'row', alignItems: 'center', gap: 5, marginTop: 4, marginBottom: 2 },
+  dayb: { width: DAY_W, borderWidth: 1, borderColor: '#262626', backgroundColor: colors.surface, borderRadius: 8, paddingTop: 4, paddingBottom: 3, alignItems: 'center' },
+  daybOff: { backgroundColor: 'transparent' },
+  daybText: { fontSize: 10, fontWeight: '800', letterSpacing: 0.8, color: colors.textPrimary },
+  daybParts: { flexDirection: 'row', justifyContent: 'space-around', alignSelf: 'stretch', marginTop: 2 },
+  daybPart: { fontSize: 8.5, fontWeight: '500', color: '#555' },
+  gr: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingVertical: 4, borderTopWidth: 1, borderTopColor: '#161616' },
+  nm: { justifyContent: 'center', minWidth: 0 },
+  nmText: { flex: 1, fontSize: 12, fontWeight: '600', color: colors.textPrimary, lineHeight: 15 },
+  nmRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 4 },
+  tier: { borderWidth: 1, borderColor: '#444', borderRadius: 5, paddingHorizontal: 3, marginTop: 2 },
+  tierText: { fontSize: 8.5, fontWeight: '800', color: '#ccc', letterSpacing: 0.3, borderWidth: 0 },
+  cloud: { fontSize: 9.5, fontWeight: '500', color: '#9fb7c9', marginTop: 1 },
+  tri: { width: DAY_W, flexDirection: 'row', gap: GAP },
+  cell: { flex: 1, height: 30, borderWidth: 1, borderColor: 'transparent', borderRadius: 5, alignItems: 'center', justifyContent: 'center' },
+  cellNone: { backgroundColor: '#141414' },
+  cellBest: { borderColor: '#fff' },
+  cellText: { fontFamily: 'Georgia', fontSize: 11.5, color: 'rgba(255,255,255,0.55)' },
+  cellTextOn: { color: '#fff' },
+  cellTextBest: { color: '#fff', fontSize: 13 },
+  past: { opacity: 0.35 },
+  legend: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: spacing.md },
+  legendBox: { width: 12, height: 12, borderWidth: 1, borderColor: '#fff', borderRadius: 3 },
+  legendText: { fontSize: 11, color: colors.textSecondary, marginTop: 4 },
+  dhead: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 2, marginBottom: 4 },
+  backPill: { borderWidth: 1, borderColor: '#262626', backgroundColor: colors.surface, borderRadius: 14, paddingVertical: 4, paddingHorizontal: 12 },
+  backPillText: { color: colors.textPrimary, fontSize: 12 },
+  dtitle: { fontFamily: 'Georgia', fontSize: 18, color: colors.textPrimary },
+  dn: { marginLeft: 'auto', flexDirection: 'row', gap: 4 },
+  sun: { fontSize: 11.5, color: colors.textSecondary, marginBottom: 8 },
+  dayRow: { flexDirection: 'row' },
+  partbar: { flexDirection: 'row', gap: GAP, height: 16 },
+  partSeg: { borderBottomWidth: 2, borderBottomColor: '#2a2a2a', alignItems: 'center' },
+  partOn: { borderBottomColor: colors.signalOk },
+  partText: { fontSize: 8.5, fontWeight: '800', letterSpacing: 0.8, color: colors.textSecondary },
+  partTextOn: { color: colors.signalOk },
+  hrsHead: { flexDirection: 'row', gap: GAP, height: 16, alignItems: 'center' },
+  hrLabel: { fontSize: 9, color: '#555', textAlign: 'center', fontWeight: '700' },
+  hrsRow: { flexDirection: 'row', gap: GAP, height: ROW_H, alignItems: 'center', borderTopWidth: 1, borderTopColor: '#161616' },
+  hrCell: { flex: 0, height: 28 },
+  scrim: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.55)' },
+  sheet: { position: 'absolute', left: 0, right: 0, bottom: 0, backgroundColor: '#151515', borderTopWidth: 1, borderTopColor: '#2a2a2a',
+           borderTopLeftRadius: 18, borderTopRightRadius: 18, paddingTop: spacing.lg, paddingHorizontal: 18 },
+  sheetTitle: { fontFamily: 'Georgia', fontSize: 20, color: colors.textPrimary, marginBottom: 2 },
+  sheetWhen: { color: colors.textSecondary, fontSize: 13, marginBottom: 12 },
+  big: { flexDirection: 'row', alignItems: 'baseline', gap: 10, marginBottom: 10, flexWrap: 'wrap' },
+  bigNum: { fontFamily: 'Georgia', fontSize: 38, lineHeight: 42 },
+  bigWord: { fontSize: 13, fontWeight: '600' },
+  bigSrc: { fontSize: 13, color: colors.textSecondary },
+  cmp: { flexDirection: 'row', gap: 6, marginBottom: 14 },
+  cmpBox: { flex: 1, backgroundColor: '#1c1c1c', borderRadius: 9, paddingVertical: 6, paddingHorizontal: 8 },
+  cmpNum: { fontFamily: 'Georgia', fontSize: 17 },
+  cmpSay: { fontSize: 10.5, color: colors.textSecondary },
+  closeBtn: { borderWidth: 1, borderColor: '#262626', borderRadius: 12, paddingVertical: 12, alignItems: 'center' },
+  closeText: { color: colors.textSecondary, fontSize: 14.5, fontWeight: '600' },
+});

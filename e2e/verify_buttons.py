@@ -3550,6 +3550,9 @@ def offline_o3():
     name = _o3_open_shoot_stop()
     if name:
         C.capture(8); V.back(); time.sleep(2)
+    scroll_top()
+    if _wg_open() is not None:   # the weather grid once online, so the phone saves it
+        C.capture(3); V.back(); time.sleep(2)
     orig = V.check
     C.adb('shell', 'svc', 'wifi', 'disable'); C.adb('shell', 'svc', 'data', 'disable'); time.sleep(6)
     ping = (C.adb('shell', 'ping', '-c', '1', '-W', '2', '8.8.8.8') or '').strip().splitlines()
@@ -3618,9 +3621,148 @@ def offline_o3():
                  ' | '.join(t for t in seen_r if 'out of 10' in t or 'nothing to shoot' in t or t in ("T'S PLAN", 'THIS DAY'))[:200])
         else:
             orig('offo3-replan-says-why', False, 'no Re-plan card offline')
+        # the weather grid from what the phone saved (opened online before the network went off)
+        V.back(); time.sleep(2); C.launch()
+        if open_live() is not None:
+            scroll_top()
+            wg = _wg_open()
+            orig('offo3-wg', wg is not None and (bool(_wg_cells(wg)) or V.has(wg, 'No forecast yet')),
+                 ' ; '.join(c['label'] for _, c in _wg_cells(wg)[:2])[:120] if wg else 'no Weather grid button offline')
+            if wg is not None:
+                orig('offo3-wg-says-saved', any(re.search(r'signal|saved', t, re.I) for t in wg.all_texts), ' | '.join(t for t in wg.all_texts if re.search(r'signal|saved', t, re.I))[:120])
+                V.back(); time.sleep(1)
         orig('offo3-alive', C.app_alive())
     finally:
         C.adb('shell', 'svc', 'wifi', 'enable'); C.adb('shell', 'svc', 'data', 'enable'); time.sleep(10)
+
+
+# ---- weather grid (open-list item 3, Phil 30 Nov / 2 Dec 2026) -------------------------------------------------------
+WG_CELL = re.compile(r'^(.+) (Mon|Tue|Wed|Thu|Fri|Sat|Sun) (morning|midday|afternoon): (\d{1,3})%(, best)?$')
+WG_HOUR = re.compile(r'^(.+) (\d{1,2}) (AM|PM): (\d{1,3})%(, best)?$')
+
+
+def _wg_cells(st):
+    return [(m.groups(), c) for c in st.clickables for m in [WG_CELL.match(c['label'])] if m]
+
+
+def _wg_open():
+    """From Teton Live's trip page to the weather grid; the grid's capture or None."""
+    s = C.capture(2)
+    b = next((c for c in s.clickables if c['label'].startswith('Weather grid')), None)
+    if b is None:
+        return None
+    C.tap(b['xy'])
+    g = C.capture(5)
+    for _ in range(4):
+        if _wg_cells(g) or V.has(g, 'No forecast yet'):
+            break
+        g = C.capture(3)
+    return g
+
+
+def _wg_server():
+    try:
+        return R._req(f'{R.HOST}/rest/v1/rpc/t_weather_grid', {'p_trip': TETON_LIVE})
+    except Exception as e:
+        print(f'INFO wg server: {e!r}', flush=True)
+        return None
+
+
+def weather_grid():
+    """The weather grid page (read only): the 3-day grid of thirds, one sky for every row, a day by the hour that
+    matches T's own numbers on the server, the hour sheet, the stories, cut-offs."""
+    if open_live() is None:
+        return
+    scroll_top()
+    g = _wg_open()
+    V.check('wg-button', g is not None, 'Weather grid button in the trip header')
+    if g is None:
+        return
+    tour_shot('wg-grid', g)
+    cells = _wg_cells(g)
+    V.check('wg-open', len(cells) >= 6 or V.has(g, 'No forecast yet'), ' ; '.join(c['label'] for _, c in cells[:4])[:200] or 'no grid cells')
+    V.check('wg-all-pill', any(re.match(r'^All \d+ sources', c['label']) for c in g.clickables), ' ; '.join(c['label'][:40] for c in g.clickables if c['label'].startswith(('All ', 'Story:')))[:200])
+    rows = {}
+    for (place, day, third, n, best), _c in cells:
+        rows.setdefault(place, []).append((day, third, int(n), bool(best)))
+    by_slot = {}
+    for place, v in rows.items():
+        for day, third, n, _b in v:
+            by_slot.setdefault((day, third), set()).add(n)
+    # every place shares one sky: one number per day-third whatever the row
+    split = {k: sorted(v) for k, v in by_slot.items() if len(v) > 1}
+    V.check('wg-one-sky', not split, f'{len(by_slot)} day-thirds, all rows the same' if not split else f'rows differ: {split}')
+    bests = {p: sum(1 for x in v if x[3]) for p, v in rows.items()}
+    V.check('wg-best-per-row', bests and all(b <= 1 for b in bests.values()) and any(b == 1 for b in bests.values()),
+            ' ; '.join(f'{p[:18]} {b}' for p, b in list(bests.items())[:6]))
+    seen, _ = V.texts_all(2)
+    V.check('wg-no-object-text', not seen_has(seen, '[object Object]') and not seen_has(seen, 'undefined') and not seen_has(seen, 'NaN'))
+    scroll_top()
+    g = C.capture(1)
+    cut_off('wg-grid', g)
+    # stories: a story pill shows that story's numbers; All brings the all-sources numbers back
+    pills = [c for c in g.clickables if c['label'].startswith('Story: ')]
+    print('INFO wg stories: ' + ' ; '.join(c['label'] for c in pills)[:300], flush=True)
+    if pills:
+        before = {(d, t): n for (p, d, t, n, b), _c in _wg_cells(g)}
+        C.tap(pills[0]['xy']); st = C.capture(2)
+        after = {(d, t): n for (p, d, t, n, b), _c in _wg_cells(st)}
+        V.check('wg-story', bool(after), f"{pills[0]['label'][:60]}: {len(after)} cells, {sum(1 for k in after if before.get(k) != after[k])} differ from All")
+        a = next((c for c in st.clickables if c['label'].startswith('All ')), None)
+        if a:
+            C.tap(a['xy']); C.capture(2)
+    else:
+        V.check('wg-story', None, 'no story pills (sources agree, or model names unknown)')
+    # a day by the hour
+    g = C.capture(1)
+    dh = next((c for c in g.clickables if re.match(r'^Open .+ by the hour$', c['label'])), None)
+    if dh is None:
+        V.check('wg-day-open', False, 'no day header to open'); return
+    C.tap(dh['xy']); h = C.capture(3)
+    tour_shot('wg-day', h)
+    hours = [(m.groups(), c) for c in h.clickables for m in [WG_HOUR.match(c['label'])] if m]
+    V.check('wg-day-open', len(hours) >= 4 or V.has(h, 'No forecast yet'), f"{dh['label']}: {len(hours)} hour cells")
+    V.check('wg-back-button', any(c['label'].startswith('Back to 3 days') for c in h.clickables))
+    cut_off('wg-day', h)
+    # the hour cells are T's own numbers: the max of the hour's quarter-hours of t_weather_grid (the all-sources 'out',
+    # the stop cards' number)
+    srv = _wg_server()
+    md = re.match(r'^Open (\w{3}) (\d{1,2}) ', dh['label'])
+    if srv and md and hours:
+        try:
+            from zoneinfo import ZoneInfo
+            tz = ZoneInfo(srv.get('tz') or 'UTC')
+            day = next((d for d in srv.get('days') or [] if int(d['date'][8:10]) == int(md.group(2))), None)
+            per = {}
+            for sl in (day or {}).get('slots') or []:
+                lt = datetime.datetime.fromisoformat(str(sl['t']).replace('Z', '+00:00')).astimezone(tz)
+                per.setdefault(lt.hour, []).append(int(sl['out']))
+            bad = []
+            for (place, hh, ap, n, _b), _c in hours:
+                hr = int(hh) % 12 + (12 if ap == 'PM' else 0)
+                if hr in per and int(n) != max(per[hr]):
+                    bad.append(f'{place[:14]} {hh} {ap} app {n} server {max(per[hr])} ({per[hr]})')
+            V.check('wg-hour-matches-server', bool(day) and not bad, f"{len(hours)} hour cells vs server: " + ('; '.join(bad[:4]) or 'all equal'))
+        except Exception as e:
+            V.check('wg-hour-matches-server', None, f'could not compare: {e!r}')
+    else:
+        V.check('wg-hour-matches-server', None, 'no server reply or no hour cells')
+    if hours:
+        C.tap(hours[0][1]['xy']); sh = C.capture(2)
+        tour_shot('wg-sheet', sh)
+        V.check('wg-sheet', any(re.match(r'^\d{1,3}%$', t.strip()) for t in sh.all_texts) and any(c['label'].startswith('Close') for c in sh.clickables),
+                ' | '.join(sh.all_texts)[:160])
+        cut_off('wg-sheet', sh)
+        cl = next((c for c in sh.clickables if c['label'].startswith('Close')), None)
+        if cl:
+            C.tap(cl['xy']); C.capture(1)
+    h = C.capture(1)
+    bk = next((c for c in h.clickables if c['label'].startswith('Back to 3 days')), None)
+    if bk:
+        C.tap(bk['xy']); g2 = C.capture(2)
+        V.check('wg-back', bool(_wg_cells(g2)) or V.has(g2, 'No forecast yet'))
+    V.back(); time.sleep(2)
+    V.check('wg-alive', C.app_alive())
 
 
 # ---- sense tour ------------------------------------------------------------------------------------------------
@@ -7545,7 +7687,7 @@ def pf_final():
 
 
 def main():
-    sections = R.SECTIONS + (trip_order, find_spot, sun_3d, overhead_walk, stops_page, today_auto_open, side_by_side_card, plan_check_card, replan_now_card, ghost_accept, plans_tab, tell_t, tell_t_setup, faroes_3d, emily_3d, offline_3d, jenny_3d, offline_jenny, option3_shots, option3_checks, offline_o3, sense_tour, sense_tour_deep, sense_tour_deep2, sense_proof)
+    sections = R.SECTIONS + (trip_order, find_spot, sun_3d, overhead_walk, stops_page, today_auto_open, side_by_side_card, plan_check_card, replan_now_card, ghost_accept, plans_tab, tell_t, tell_t_setup, faroes_3d, emily_3d, offline_3d, jenny_3d, offline_jenny, option3_shots, option3_checks, weather_grid, offline_o3, sense_tour, sense_tour_deep, sense_tour_deep2, sense_proof)
     # E2E_ONLY = comma list of section names: the workflow runs the sections on several emulators at once (16 Nov 2026)
     only = [x.strip() for x in os.environ.get('E2E_ONLY', '').split(',') if x.strip()]
     if only:
