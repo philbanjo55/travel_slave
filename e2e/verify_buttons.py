@@ -3732,7 +3732,17 @@ def weather_grid():
     hours = [(m.groups(), c) for c in h.clickables for m in [WG_HOUR.match(c['label'].split(' | ')[0])] if m]
     V.check('wg-day-open', len(hours) >= 4 or V.has(h, 'No forecast yet'), f"{dh['label']}: {len(hours)} hour cells")
     V.check('wg-back-button', any(c['label'].startswith('Back to 3 days') for c in h.clickables))
-    cut_off('wg-day', h)
+    # the day view scrolls too: its END must clear the buttons
+    prev = None
+    for _ in range(12):
+        e = C.capture(0.6)
+        if prev is not None and e.all_texts == prev:
+            break
+        prev = e.all_texts
+        C.adb('shell', 'input', 'swipe', '540', '1700', '540', '700', '450')
+    cut_off('wg-day-end', C.capture(1))
+    scroll_top()
+    h = C.capture(1)
     # the hour cells are T's own numbers: the max of the hour's quarter-hours of t_weather_grid (the all-sources 'out',
     # the stop cards' number)
     srv = _wg_server()
