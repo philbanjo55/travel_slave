@@ -462,15 +462,18 @@ Deno.serve(async (req) => {
     // copyfix (run config, 3 Dec 2026, Phil: "add a way to determine this automatically and to filter those out ... exact"):
     // builds at lead + 2^26 x 10 leave out a source that copies a higher-ranked one hour by hour (replay_model_copies).
     const CPF = cfg.copyfix ? 671088640 : 0;
+    // look_margin (run config, 3 Dec 2026, Phil: test on Teton Live): the camera look counts only when two-thirds of the
+    // cameras and the airport agree (replay_build, lead + 83886080 = the top bit of the ideal_set range).
+    const LMG = cfg.look_margin ? 83886080 : 0;
     const FADE = cfg.fade && !cfg.draft ? 160 : 0, SUN = (cfg.sun && !cfg.draft ? 320 : 0) + (cfg.vfit && !cfg.draft ? 640 : 0) + (cfg.nopk && !cfg.draft ? 1280 : 0) + (cfg.cons && !cfg.draft ? 2560 : 0) + (cfg.sbfix && !cfg.draft ? 5120 : 0) + (cfg.blue && !cfg.draft ? 10240 : 0) + (cfg.layers && !cfg.draft ? 40960 : 0) + (cfg.runs && !cfg.draft ? 81920 : 0) + (cfg.slay && !cfg.draft ? 163840 : 0) + (cfg.svis && !cfg.draft ? 327680 : 0) + (cfg.ideal && !cfg.draft ? 655360 : 0) + (cfg.ideal_strong && !cfg.draft ? 1310720 : 0)
       // ideal_set (18 Nov 2026, test lane): a test set of ideal sun positions (ideal_test_sets) instead of the saved ones.
       + (cfg.ideal && !cfg.draft ? Math.max(0, Math.trunc(Number(cfg.ideal_set ?? 0))) * 2621440 : 0)
       // light_tb (run config, 30 Nov 2026, Phil: "I'd rather worse lighting and clear peaks on a god than better light on a B"):
       // builds at lead + 2^28 ('big': GOD / S stops) or + 2^29 ('all': every rated stop) count a clear-peaks moment as
       // nearly full whatever the light (0.9 + 0.1 x the light term), so light only breaks ties.
-      + LTB + CPF;
+      + LTB + CPF + LMG;
     // The same switches as a live (non-draft) build carries: what a draft reads on its forecast days (fc_live).
-    const SUN_LIVE = (cfg.sun ? 320 : 0) + (cfg.vfit ? 640 : 0) + (cfg.nopk ? 1280 : 0) + (cfg.cons ? 2560 : 0) + (cfg.sbfix ? 5120 : 0) + (cfg.blue ? 10240 : 0) + (cfg.layers ? 40960 : 0) + (cfg.runs ? 81920 : 0) + (cfg.slay ? 163840 : 0) + (cfg.svis ? 327680 : 0) + LTB + CPF;
+    const SUN_LIVE = (cfg.sun ? 320 : 0) + (cfg.vfit ? 640 : 0) + (cfg.nopk ? 1280 : 0) + (cfg.cons ? 2560 : 0) + (cfg.sbfix ? 5120 : 0) + (cfg.blue ? 10240 : 0) + (cfg.layers ? 40960 : 0) + (cfg.runs ? 81920 : 0) + (cfg.slay ? 163840 : 0) + (cfg.svis ? 327680 : 0) + LTB + CPF + LMG;
     const leadOf = (l: number) => (l === 1 && cfg.day1_lead != null ? Number(cfg.day1_lead) : l) + (cfg.calsun ? 10 : 0) + (cfg.learn ? 40 : 0) + WX + FOG + SUN;
     const { data: blds } = await db.from('replay_builds').select('id, replay_day_id, kind, lead, members, look_at, created_at')
       .in('replay_day_id', horizon.map(h => h.dayId).filter(x => x != null)).order('created_at', { ascending: false });
