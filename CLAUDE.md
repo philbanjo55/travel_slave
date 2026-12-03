@@ -32,7 +32,7 @@ In order (30 Nov 2026, ~10 PM ET):
 
 **Closed 2 Dec 2026 (Phil: "Yes"):** item 6, the miss-a-top-stop redo: T goes back for a missed top place in 49 of 50 weeks (good shot 44); the `missed_first` rule he OK'd was built on the lab and made things worse (45 of 50, all-GOD weeks 18 -> 13), so it stays off; `docs/tests/miss_top_redo_2026-12-01.md`.
 
-Later, dated: Thu 3 Dec 20:02 UTC second `fc_live` regression read (scheduled); week of 21 Dec pre-trip readiness check; `planner_versions` filled from `bench_gates`, mid-day Re-plan in the bench kit, the Faroes in `bench_weeks`. Phil's own calls (his list, do not nag): park ranger 307-739-3399 (Signal Mountain / Colter Bay lots plowed, Taggart trails open for skiing), Teton County Parks 307-733-5056.
+`fc_live` second regression read done 3 Dec 2026 (`lab_fc_grade()`: 17 pairs, 45 graded days; with the later-day forecast 30 places / 147 points vs 25 / 94 without; Teton Live 6 better, 2 tie, 0 worse; Faroes Live mixed, net ahead): no regression, kept, cron `lab-fc-shadow` left running. Later, dated: week of 21 Dec pre-trip readiness check; `planner_versions` filled from `bench_gates`, mid-day Re-plan in the bench kit, the Faroes in `bench_weeks`. Phil's own calls (his list, do not nag): park ranger 307-739-3399 (Signal Mountain / Colter Bay lots plowed, Taggart trails open for skiing), Teton County Parks 307-733-5056.
 
 ## Data safety (hard rules)
 
