@@ -3922,6 +3922,7 @@ def tour_shot(tag, state=None, run=None):
     import base64, io
     TOUR_N[0] += 1
     s = state if state is not None else C.capture(1)
+    TOUR_CAPS.append((tag, s, SW2_CTX.get('day')))   # the sweep 2 checks read the tour's screens afterwards
     ts = [t for t in s.all_texts if t.strip()]
     print(f'TEXT [tour-{TOUR_N[0]:02d}-{tag}] ' + ' ¦ '.join(t.replace("\n", " ")[:110] for t in ts[:90]), flush=True)
     # Round 10 (run 11: every proof picture after #429 was the same Wednesday trip page): a capture holds the screen's
@@ -4168,6 +4169,7 @@ def sense_tour_deep():
     today = datetime.datetime.now(ZoneInfo('America/Denver')).strftime('%Y-%m-%d')
     tour_like_phone()
     LOG = ('Motel', 'Dinner', 'JAC', 'Skinny', 'Sleep', 'Depart', 'Check Out', 'Check In', 'Arrive')
+    TOUR_CAPS.clear(); SW2_CTX.clear()
     tour_shot('trips-home', V.home())
     if open_live() is None:
         return
@@ -4231,6 +4233,7 @@ def sense_tour_deep():
                 continue
             seen_stops.add(key)
             slug = re.sub(r'[^a-z0-9]+', '-', key)[:22]
+            SW2_CTX['day'] = n
             s1 = C.capture(6)
             tour_shot(f'stop-{slug}-top', s1)
             wx = next((c for c in s1.clickables if c['label'].startswith('Weather')), None)
@@ -4280,8 +4283,13 @@ def sense_tour_deep():
         feeds = next((c for c in s.clickables if c['label'].startswith('Open the live feeds')), None)
         if feeds:
             C.tap(feeds['xy']); C.capture(9); tour_page('feeds', max_swipes=15); V.back()
+    SW2_CTX.clear()
     tour_blocked_report()
     V.check('tour-deep-alive', C.app_alive(), f'{TOUR_N[0]} screens saved, {len(seen_stops)} stop pages')
+    try:
+        sw2_checks('deep')
+    except Exception as e:
+        V.check('sw2-error-deep', False, f'sweep 2 checks broke: {e!r}')
 
 
 def tour_back_on_trip(n=None):
@@ -4301,6 +4309,7 @@ def sense_tour_deep2():
     subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'pillow'], check=False)
     os.makedirs(os.path.join(os.environ.get('OUT', 'out'), 'shots'), exist_ok=True)
     TOUR_N[0] = 100
+    TOUR_CAPS.clear(); SW2_CTX.clear()
     tour_like_phone()
     row_of = lambda name: (lambda l: name[:22] in l and bool(re.match(r'\d{1,2}:\d{2} [AP]M', l)))
     for n in (6, 7):
@@ -4325,6 +4334,7 @@ def sense_tour_deep2():
             continue
         if not tour_tap_label(row_of(name), f'stop {name}', tries=10):
             continue
+        SW2_CTX['day'] = n
         slug = re.sub(r'[^a-z0-9]+', '-', name.lower())[:22]
         s1 = C.capture(6)
         tour_shot(f'stop-{slug}-top', s1)
@@ -4367,9 +4377,352 @@ def sense_tour_deep2():
         feeds = next((c for c in s.clickables if c['label'].startswith('Open the live feeds')), None)
         if feeds:
             C.tap(feeds['xy']); C.capture(10); tour_page('feeds', max_swipes=15)
+    SW2_CTX.clear()
     tour_blocked_report()
     V.check('tour-deep2-alive', C.app_alive(), f'{TOUR_N[0] - 100} screens saved')
+    try:
+        sw2_checks('deep2')
+    except Exception as e:
+        V.check('sw2-error-deep2', False, f'sweep 2 checks broke: {e!r}')
 
+
+# ---- sweep 2 proof checks (3 Dec 2026) -----------------------------------------------------------------------------
+# The second walk-through's fixes (app branch claude/sense-sweep2): each check reads the screens the deep tours already
+# saved (TOUR_CAPS: tag, capture, trip day of a stop page) against Teton Live as the server has it now. A state that is
+# not on screen is a SKIP with its reason, never a pass.
+TOUR_CAPS = []        # (tag, capture, day number or None), filled by tour_shot
+SW2_CTX = {}          # 'day': the trip day whose stop page the tour is reading
+SW2_NAILED_DAY = r'^Nailed (Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b'
+SW2_WD = r'(Today|Yesterday|Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b'
+ROBOT_TRIP = '7e57bed0-0000-4000-8000-000000000004'
+
+
+def sw2_slug(name):
+    return re.sub(r'[^a-z0-9]+', '-', (name or '').lower())[:22]
+
+
+def sw2_texts(c):
+    """Every text and accessibility label of the app's nodes on a capture (labels hold words the plain texts may not)."""
+    out = []
+    for n in (c.root.iter('node') if c.root is not None else []):
+        if n.get('package') != V.PKG:
+            continue
+        for k in ('text', 'content-desc'):
+            v = (n.get(k) or '').strip()
+            if v:
+                out.append(v)
+    return out
+
+
+def sw2_caps(rx):
+    return [(t, c, d) for t, c, d in TOUR_CAPS if re.match(rx, t)]
+
+
+def sw2_check(name, ok, detail, cap=None):
+    V.check(name, ok, re.sub(r'\s+', ' ', str(detail))[:600])
+    if cap is not None and ok is not None:
+        try:
+            tour_shot(f'{name}', cap, run='sw2')
+        except Exception as e:
+            print(f'INFO sw2 shot {name}: {e!r}', flush=True)
+
+
+def sw2_stop_pages(srv):
+    """The stop pages the tour read: {(day, slug): {'stop': server stop or None, 'caps': [...]}}."""
+    pages = {}
+    for tag, c, day in sw2_caps(r'^stop-'):
+        m = re.match(r'^stop-(.+?)-(top|weather-more|\d+)$', tag)
+        if not m:
+            continue
+        slug = m.group(1)
+        pg = pages.setdefault((day, slug), {'stop': None, 'caps': []})
+        pg['caps'].append(c)
+        if pg['stop'] is None:
+            d = srv['by_n'].get(day) if day is not None else None
+            pool = (d['stops'] if d else []) or [s for dd in srv['days'] for s in dd['stops']]
+            pg['stop'] = next((s for s in pool if sw2_slug(s['name']) == slug), None)
+    return pages
+
+
+def sw2_checks(leg):
+    """sw2-* checks on the screens this tour leg saved (leg 'deep' or 'deep2')."""
+    try:
+        srv = pf_server()
+    except Exception as e:
+        V.check(f'sw2-server-{leg}', False, f'Teton Live not read from the server: {e!r}'); return
+    days = srv['days']
+    trip_over = bool(days) and all(srv['finished'](d['date']) for d in days)
+    fin_n = {d['day_number'] for d in days if srv['finished'](d['date'])}
+    day_caps = [(t, c, int(re.match(r'^d(\d+)-', t).group(1))) for t, c, _ in sw2_caps(r'^d\d+-(page|details)-')]
+    trip_caps = [c for t, c, _ in sw2_caps(r'^(trip-open|d\d+-page-\d+)$')]
+    top_caps = [c for t, c, _ in sw2_caps(r'^(trip-open|d\d+-page-[12])$')]
+    fin_caps = [(c, n) for t, c, n in day_caps if n in fin_n]
+    pages = sw2_stop_pages(srv)
+    print(f'INFO sw2 ({leg}): trip over {trip_over}, finished days {sorted(fin_n)}, {len(TOUR_CAPS)} screens, '
+          f'{len(pages)} stop pages: ' + ', '.join(f"d{k[0]} {k[1]}" for k in pages), flush=True)
+
+    # sw2-trip-over: the bar says 'The trip is over' and offers nothing (sweep 2, A-1 / C-1)
+    if not top_caps:
+        sw2_check('sw2-trip-over', None, 'trip page not read')
+    else:
+        said = [c for c in top_caps if any('The trip is over' in t for t in sw2_texts(c))]
+        tom = [t for c in trip_caps for t in sw2_texts(c) if 'Re-plan from tomorrow on' in t or t.startswith('Re-plan: from tomorrow on')]
+        every = [t[:80] for c in trip_caps for t in sw2_texts(c) if 'covers every day left' in t]
+        if trip_over:
+            sw2_check('sw2-trip-over', bool(said) and not tom and not every,
+                      f"server: every day over; 'The trip is over' on {len(said)} of {len(top_caps)} top screens; "
+                      f"'Re-plan from tomorrow on' {tom[:2]}; 'covers every day left' {every[:2]}", said[0] if said else top_caps[0])
+        else:
+            sw2_check('sw2-trip-over', False if said else None,
+                      f"server: the trip is not over (today {srv['today']}); 'The trip is over' shown on {len(said)} screens",
+                      said[0] if said else None)
+
+    # sw2-not-marked: a past unmarked row reads 'Not marked', no history card 'Done' (sweep 2 #2)
+    need = [s for d in days if d['day_number'] in fin_n for s in d['stops'] if s['shoot'] and s['tier'] and not s['status']]
+    if not fin_caps:
+        sw2_check('sw2-not-marked', None, f'no finished day read (finished days {sorted(fin_n)})')
+    else:
+        nm = [(c, n) for c, n in fin_caps if 'Not marked' in c.all_texts]
+        done = [f'day {n}' for c, n in fin_caps if 'Done' in c.all_texts]
+        if done:
+            ok = False
+        elif need:
+            ok = bool(nm)
+        else:
+            ok = None
+        sw2_check('sw2-not-marked', ok, f"server: {len(need)} unmarked rated rows on finished days ({', '.join(s['name'][:18] for s in need[:4])}); "
+                  f"'Not marked' on {len(nm)} screens (days {sorted({n for _, n in nm})}); history 'Done' on {done[:4]}",
+                  (nm[0][0] if nm else fin_caps[0][0]))
+
+    # sw2-no-amber-past: drives into rows of a finished day give minutes only (sweep 2, A-3)
+    drives, amber = [], []
+    for c, n in fin_caps:
+        for t in c.all_texts:
+            m = PF_DRIVE.match(t.strip())
+            if m:
+                drives.append(t)
+                if m.group(4):
+                    amber.append(f'day {n}: {t[:70]}')
+            elif re.search(r'drive, (arrives .* late|but the stops overlap)', t):
+                amber.append(f'day {n}: {t[:70]}')
+    sw2_check('sw2-no-amber-past', (not amber) if (drives or amber) else None,
+              f"finished days: {len(drives)} drive lines ({', '.join(sorted(set(drives))[:4])}); late / overlap lines {amber[:4]}"
+              if (drives or amber) else 'no drive line read on a finished day',
+              next((c for c, n in fin_caps if any(PF_DRIVE.match(t.strip()) for t in c.all_texts)), None))
+
+    # sw2-stop-not-marked: the page of an unmarked visit that is over says 'Not marked'; no tile 'Over' / 'Earlier' (#2)
+    old_tile, ev, bad, evcap = [], [], [], None
+    for (day, slug), pg in pages.items():
+        tx = [t for c in pg['caps'] for t in sw2_texts(c)]
+        old_tile += [f'{slug}: {t}' for t in tx if t in ('Over', 'Earlier')]
+        s = pg['stop']
+        if s and s['shoot'] and s['tier'] and not s['status'] and srv['over'](s):
+            if 'Not marked' in tx and 'Not shot yet' not in tx:
+                ev.append(f"{s['date']} {s['name'][:22]}"); evcap = evcap or next((c for c in pg['caps'] if 'Not marked' in sw2_texts(c)), None)
+            else:
+                bad.append(f"{s['date']} {s['name'][:22]}: Not marked {'Not marked' in tx}, Not shot yet {'Not shot yet' in tx}")
+                evcap = evcap or pg['caps'][0]
+    ok = False if (old_tile or bad) else (True if ev else None)
+    sw2_check('sw2-stop-not-marked', ok, f"over + unmarked pages saying 'Not marked': {ev[:4]}; wrong {bad[:3]}; old tile words {old_tile[:4]}"
+              if (ev or bad or old_tile) else f'no stop page of an unmarked visit that is over was read ({len(pages)} pages)', evcap)
+
+    # sw2-nailed-day: a nailed place's page names the day ('Nailed Sat', 'Nailed Sat 28 Nov'), not 'Nailed it' (#8)
+    good, bad, cap = [], [], None
+    for (day, slug), pg in pages.items():
+        s = pg['stop']
+        if not s or s['status'] != 'nailed':
+            continue
+        tx = [t for c in pg['caps'] for t in sw2_texts(c)]
+        named = sorted({t[:40] for t in tx if re.match(SW2_NAILED_DAY, t)})
+        own = any(t.startswith('You marked this visit') for t in tx)
+        old = sorted({t[:40] for t in tx if t in ('Nailed it', 'Nailed: done for this trip') or t.startswith('You marked it: ')})
+        if named:
+            good.append(f"{s['date']} {s['name'][:20]}: {named[:2]}"); cap = cap or next(c for c in pg['caps'] if any(re.match(SW2_NAILED_DAY, t) for t in sw2_texts(c)))
+        elif old and not own:
+            bad.append(f"{s['date']} {s['name'][:20]}: {old[:2]}"); cap = cap or pg['caps'][0]
+    sw2_check('sw2-nailed-day', False if bad else (True if good else None),
+              f'nailed pages naming the day: {good[:3]}; old words {bad[:3]}' if (good or bad) else 'no stop page of a nailed place was read (or only its own visit day)', cap)
+
+    # sw2-no-model-talk: no 'hPa' / 'Open-Meteo' / 'models' on a stop page (#10)
+    seen_wx, talk, cap = 0, [], None
+    for (day, slug), pg in pages.items():
+        for c in pg['caps']:
+            tx = sw2_texts(c)
+            if any(t.startswith('Weather') or 'Compare forecasts' in t or "Peaks: T's forecast" in t or 'Check this forecast' in t for t in tx):
+                seen_wx += 1
+            for t in tx:
+                if re.search(r'\bhPa\b|open-meteo|\bmodels\b', t, re.I):
+                    talk.append(f'{slug}: {t[:60]}'); cap = cap or c
+    sw2_check('sw2-no-model-talk', (not talk) if seen_wx else (False if talk else None),
+              f'{seen_wx} stop-page screens with weather; model / hPa / Open-Meteo words {talk[:4]}' if (seen_wx or talk) else 'no stop page weather read',
+              cap or next((c for pg in pages.values() for c in pg['caps'] if any('Compare forecasts' in t for t in sw2_texts(c))), None))
+
+    # sw2-chart-labels: 'BEST OF DAY', never 'BEST' alone; labels not drawn on each other (#9 / #11)
+    good, bad, cap = [], [], None
+    for (day, slug), pg in pages.items():
+        labs, over = pf_chart_overlap(pg['caps'])
+        alone = [t for c in pg['caps'] for t in c.all_texts if t == 'BEST']
+        named = [t for c in pg['caps'] for t in c.all_texts if t == 'BEST OF DAY']
+        if not labs and not alone:
+            if named:   # the band's label read, but no GOOD BET line to measure the labels' places against
+                good.append(f"{slug}: 'BEST OF DAY' (no GOOD BET line: overlap not measured)")
+                cap = cap or next((c for c in pg['caps'] if 'BEST OF DAY' in c.all_texts), None)
+            continue
+        if over or alone:
+            bad.append(f"{slug}: overlaps {over[:2]}, 'BEST' alone {len(alone)}")
+            cap = cap or next((c for c in pg['caps'] if any(t.startswith('GOOD BET') for t in c.all_texts)), pg['caps'][0])
+        else:
+            good.append(f"{slug}: {[l[0] for l in labs][:4]}")
+            cap = cap or next((c for c in pg['caps'] if any(t.startswith('GOOD BET') for t in c.all_texts)), None)
+    sw2_check('sw2-chart-labels', False if bad else (True if good else None),
+              f'charts: {good[:3]}; problems {bad[:3]}' if (good or bad) else 'no stop page chart read', cap)
+
+    # sw2-past-camera-day: an over visit's picture chip names its day, never 'live' (#14)
+    good, bad, cap = [], [], None
+    for (day, slug), pg in pages.items():
+        s = pg['stop']
+        if not s or not srv['over'](s):
+            continue
+        for c in pg['caps']:
+            tx = sw2_texts(c)
+            for t in tx:
+                m = re.match(r'^\d+ cameras? · (.+?)(?: ›)?$', t)
+                if m:
+                    rest = m.group(1)
+                    if re.match(SW2_WD, rest) and not re.search(r'\blive\b', rest, re.I):
+                        good.append(f'{slug}: {t[:44]}'); cap = cap or c
+                    else:
+                        bad.append(f'{slug}: {t[:44]}'); cap = c
+                elif t.startswith('Picture taken '):
+                    good.append(f'{slug}: {t[:44]}'); cap = cap or c
+                elif re.match(r'^live\b', t, re.I) and len(t) < 25:
+                    bad.append(f'{slug}: chip {t!r}'); cap = c
+    sw2_check('sw2-past-camera-day', False if bad else (True if good else None),
+              f'over visits: {sorted(set(good))[:3]}; wrong {bad[:3]}' if (good or bad) else 'no camera line on a stop page of a visit that is over', cap)
+
+    # sw2-3d-if-clear: '· if clear' beside 'in the sun' in the 3D status line (#15)
+    good, bad, cap = [], [], None
+    for (day, slug), pg in pages.items():
+        for c in pg['caps']:
+            for t in sw2_texts(c):
+                if 'You: ' in t and re.search(r'in the sun|in shad|no sun', t) and 'in the sun' in t:
+                    if 'if clear' in t or 'if the sky is clear' in t:
+                        good.append(f'{slug}: {t[:70]}'); cap = cap or c
+                    else:
+                        bad.append(f'{slug}: {t[:70]}'); cap = c
+    if bad and good:
+        # the plain text and its label are two nodes: a text without the tag is fine when its own label carries it
+        bad = [b for b in bad if not any(g.split(': ', 1)[0] == b.split(': ', 1)[0] for g in good)]
+    sw2_check('sw2-3d-if-clear', False if bad else (True if good else None),
+              f'3D sun lines: {sorted(set(good))[:2]}; without "if clear" {bad[:2]}' if (good or bad) else 'no 3D line with something in the sun was read', cap)
+
+    # sw2-tally-not-marked: the Stops page counts unmarked places that are over as 'N not marked' (C-3)
+    places = {}
+    for d in days:
+        for s in d['stops']:
+            if not (s['shoot'] and s['tier']):
+                continue
+            k = s.get('photo_group') or s['name'].strip().lower()
+            p = places.setdefault(k, {'name': s['name'], 'status': None, 'over': True})
+            p['status'] = p['status'] or s['status']
+            p['over'] = p['over'] and srv['over'](s)
+    unm = [p['name'] for p in places.values() if not p['status'] and p['over']]
+    todo = [p['name'] for p in places.values() if not p['status'] and not p['over']]
+    stops_caps = [c for t, c, _ in sw2_caps(r'^stops-\d+$')]
+    tallies = [t for c in stops_caps for t in c.all_texts if re.match(r'^\d+ (to shoot|not marked|to redo|nailed)( · |$)', t)]
+    order = ['to shoot', 'not marked', 'to redo', 'nailed']
+    disorder = [t for t in tallies if [order.index(w) for w in re.findall(r'\d+ (to shoot|not marked|to redo|nailed)', t)]
+                != sorted(order.index(w) for w in re.findall(r'\d+ (to shoot|not marked|to redo|nailed)', t))]
+    nm_n = sum(int(x) for t in tallies for x in re.findall(r'(\d+) not marked', t))
+    ts_n = sum(int(x) for t in tallies for x in re.findall(r'(\d+) to shoot', t))
+    if not tallies:
+        ok = None
+    elif disorder or (not todo and ts_n):
+        ok = False
+    elif unm:
+        ok = nm_n > 0
+    else:
+        ok = None
+    sw2_check('sw2-tally-not-marked', ok, f"server: {len(unm)} unmarked places all over ({', '.join(x[:16] for x in unm[:4])}), {len(todo)} with a visit ahead; "
+              f"tallies {tallies[:6]} (not marked {nm_n}, to shoot {ts_n}); out of order {disorder[:2]}" if tallies else 'Stops page tallies not read',
+              next((c for c in stops_caps if any(re.match(r'^\d+ (to shoot|not marked|to redo|nailed)', t) for t in c.all_texts)), None))
+
+    # sw2-trips-count: the Training trips row leaves the robot trip out of its counts (C-14)
+    home = [c for t, c, _ in sw2_caps(r'^trips-home$')]
+    shown = None
+    for c in home:
+        for t in c.all_texts:
+            m = re.search(r'(\d+) running on live weather', t)
+            if m:
+                shown = (int(m.group(1)), t)
+            elif t.startswith('None running'):
+                shown = (0, t)
+    try:
+        tr = R.rest('trips?select=id,training_of,training_until,archived&training_of=not.is.null') or []
+    except Exception as e:
+        tr = None; print(f'INFO sw2 trips: {e!r}', flush=True)
+    if not home or shown is None or tr is None:
+        sw2_check('sw2-trips-count', None, 'trips list not read' if not home else ('no running count on it' if shown is None else 'training trips not read from the server'))
+    else:
+        dates = {datetime.datetime.now(ZoneInfo('America/Denver')).strftime('%Y-%m-%d'), datetime.datetime.utcnow().strftime('%Y-%m-%d')}
+        run = lambda t, today: not t.get('archived') and bool(t.get('training_until')) and today <= t['training_until']
+        new = {sum(1 for t in tr if t['id'] != ROBOT_TRIP and run(t, dt)) for dt in dates}
+        old = {sum(1 for t in tr if run(t, dt)) for dt in dates}
+        robot_runs = any(run(t, dt) for t in tr if t['id'] == ROBOT_TRIP for dt in dates)
+        ok = None if not robot_runs else (shown[0] in new and shown[0] not in old)
+        sw2_check('sw2-trips-count', ok, f"shown {shown[1]!r}; server running without the robot trip {sorted(new)}, with it {sorted(old)}"
+                  + ('' if robot_runs else ' (robot trip not running: the two counts are the same, nothing to tell)'), home[0])
+
+    # sw2-dark-camera: a picture labelled dark reads 'Too dark to read', never 'Peaks hidden' (C-9)
+    cam_caps = [c for t, c, _ in sw2_caps(r'^(feeds-\d+|planner-overview-\d+|stop-.+)$')]
+    try:
+        since = (datetime.datetime.utcnow() - datetime.timedelta(hours=30)).strftime('%Y-%m-%dT%H:%M:%SZ')
+        fr = R.rest(f'webcam_frames?select=camera_code,label,captured_at,stale&camera_code=like.GT-*&label=not.is.null&captured_at=gte.{since}'
+                    f'&order=captured_at.desc&limit=600') or []
+        cams = R.rest('webcam_cameras?select=code,name&code=like.GT-*') or []
+    except Exception as e:
+        fr, cams = None, []; print(f'INFO sw2 frames: {e!r}', flush=True)
+    newest = {}
+    for f in fr or []:
+        if not f.get('stale'):
+            newest.setdefault(f['camera_code'], f['label'])
+    dark = [c for c in cams if newest.get(c['code']) == 'dark']
+    too, hid, cap = [], [], None
+    for c in cam_caps:
+        tx = c.all_texts
+        if any('Too dark to read' in t for t in tx):
+            too.append(next(t[:50] for t in tx if 'Too dark to read' in t)); cap = cap or c
+        if any(re.match(r'^Too dark\b(?! to read)', t) for t in tx):
+            hid.append('old word: ' + next(t[:40] for t in tx if re.match(r'^Too dark\b(?! to read)', t))); cap = c
+        for i, t in enumerate(tx):
+            cam = next((k for k in dark if k['name'][:18] and k['name'][:18] in t), None)
+            if cam:
+                near = tx[i + 1:i + 6]
+                if any(x.startswith('Peaks hidden') for x in near):
+                    hid.append(f"{cam['code']}: {[x[:30] for x in near if x.startswith('Peaks hidden')][:1]}"); cap = c
+                elif any('Too dark to read' in x for x in near):
+                    too.append(f"{cam['code']} reads Too dark to read")
+    sw2_check('sw2-dark-camera', False if hid else (True if too else None),
+              f"server newest readings labelled dark: {[k['code'] for k in dark]}; 'Too dark to read' {sorted(set(too))[:3]}; wrong {hid[:3]}"
+              if (too or hid) else f"no dark picture on the camera screens read (server: newest labelled dark {[k['code'] for k in dark]}, {len(cam_caps)} screens)", cap)
+
+    # sw2-old-planner-words: T's guesses, not 'my guesses' / 'MY GUESS'; 'OUT OF 10' only over numbers (C-6 / C-7)
+    pl = [(t, c) for t, c, _ in sw2_caps(r'^planner-')]
+    if not pl:
+        sw2_check('sw2-old-planner-words', None, 'old Planner screens not read')
+    else:
+        bad = sorted({t[:40] for _, c in pl for t in sw2_texts(c) if re.search(r'\bmy guess(es)?\b', t, re.I)})
+        ov = [c for t, c in pl if t.startswith('planner-overview')]
+        ovx = [t for c in ov for t in c.all_texts]
+        head = next((t for t in ovx if t.startswith('ALL DAYS')), None)
+        nums = [t for t in ovx if re.search(r'\b\d+/10\b', t)]
+        if head and 'OUT OF 10' in head and not nums:
+            bad.append(f'{head!r} with no N/10 on the Overview')
+        if 'Day over' in ovx:
+            bad.append("Overview still says 'Day over'")
+        tg = sorted({t[:40] for _, c in pl for t in c.all_texts if "T's guess" in t or "T'S GUESS" in t})
+        sw2_check('sw2-old-planner-words', not bad, f"Overview heading {head!r} ({len(nums)} N/10 numbers); T's guesses words {tg[:3]}; wrong {bad[:4]}",
+                  next((c for _, c in pl if any(re.search(r'\bmy guess', t, re.I) for t in c.all_texts)), ov[0] if ov else pl[0][1]))
 
 # ---- sense proof ---------------------------------------------------------------------------------------------------
 # Phil, 30 Nov / 1 Dec 2026: the 50 walk-through findings are fixed on claude/sense-fixes; nothing reaches his phone until
