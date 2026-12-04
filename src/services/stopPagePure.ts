@@ -258,10 +258,13 @@ export const stayBestWords = (out: number | null | undefined) => (out != null &&
 // time other than the stop's, read as a contradiction). A good moment (40%+) keeps "<words> at 9:00 AM, best of your
 // stay"; a moment that is still a long shot leads with the time and says it is the stay's best and still not good:
 // "Even at 12:00 PM, your stay's best moment: 5 of 6 say peaks hidden". words = the sources' words at that moment.
+// Sweep 2 (#9, B-4): "Even at 7:45 AM, your stay's best moment: sources unsure about the peaks" read as a verdict with no
+// number (the card hides the chance on a visit that is over): the line now carries the moment's chance,
+// "Even at 7:45 AM, your stay's best: 27% · all 6 lean hidden".
 export function staySkyLine(words: string, atLabel: string, out: number | null | undefined): string {
   if (out != null && Math.round(out) >= 40) return `${words ? words.charAt(0).toUpperCase() + words.slice(1) : 'No sky reading'} at ${atLabel}, best of your stay`;
   const w = words ? words.charAt(0).toLowerCase() + words.slice(1) : 'no sky reading';
-  return `Even at ${atLabel}, your stay's best moment: ${w}`;
+  return out != null ? `Even at ${atLabel}, your stay's best: ${Math.round(out)}% · ${w}` : `Even at ${atLabel}, your stay's best moment: ${w}`;
 }
 
 // ---- Why T moved a stop, in true words only (round 12, fourth review, S6 / R3-3 / R4-1, 2 Dec 2026) -------------------
@@ -365,8 +368,11 @@ export function tMoveWhy(o: {
 }
 
 // Total cloud that is mostly high cloud (above the peaks) with little low cloud: S2, round 10. All in percent.
+// Sweep 2 (#12, B-10): "low cloud 57% · mostly high cloud" on Jenny Lake: low cloud under 60 let a sky with more than half
+// its low layer covered read as high cloud. Little low cloud now means under 30.
+export const HIGH_CLOUD_LOW_MAX = 30;
 export const cloudHigh = (total: number | null | undefined, low: number | null | undefined, high: number | null | undefined) =>
-  total != null && low != null && high != null && total >= 60 && low < 60 && high >= 50 && high > low;
+  total != null && low != null && high != null && total >= 60 && low < HIGH_CLOUD_LOW_MAX && high >= 50 && high > low;
 
 // ---- Rows that run past sunset (round 12, R3-4 / T17 / R4-5, 2 Dec 2026) ---------------------------------------------
 // Run 13: T's own Wed plan ran Snake River Overlook to 5:15 PM after the 4:47 PM sunset (and reached the motel 31 min
@@ -429,4 +435,110 @@ export function checkScope(checkRunId: string | null | undefined, checkDone: str
   // no record of what was checked: a check done before the plan was made cannot cover it
   if (!checkRunId) return checkDone && shown.made && Date.parse(checkDone) < Date.parse(shown.made) ? 'older' : 'this';
   return 'older';
+}
+
+// ---- Sweep 2 (3-4 Dec 2026, stop pages) -------------------------------------------------------------------------------
+// A trip date as Phil reads it: "Sat" / "Sat 28 Nov" (the date is the trip's own, so no time zone enters).
+const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+export const weekdayOf = (iso: string) => { const [y, m, d] = iso.split('-').map(Number); return WD[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]; };
+export const dayMonthOf = (iso: string) => { const [, m, d] = iso.split('-').map(Number); return `${weekdayOf(iso)} ${d} ${MON[m - 1]}`; };
+
+// Is a visit over? Its day is before today, or today and the trip's clock is past its end (its start when it has no length).
+// Dates are the trip's own (YYYY-MM-DD), minutes the trip's clock.
+export function visitOver(date: string | null | undefined, startMin: number | null | undefined, endMin: number | null | undefined,
+                          today: string, nowMin: number): boolean {
+  if (!date) return false;
+  if (date < today) return true;
+  const e = endMin ?? startMin;
+  return date === today && e != null && nowMin > e;
+}
+
+// Phil's mark in words, the same set on every screen (sweep 2 #2 / #8; Phil 3 Dec: a past visit he never marked reads
+// "Not marked"; a mark names the day it was made, as the day page's "Nailed Sat"). markOn = the date of the visit that
+// earned the mark (dayOrder markedVisitDates), thisDate = the visit on screen.
+//   pill: the short word beside the card's title; line: the line under "This visit is over" (or the settings summary);
+//   tile: one word for a day tile of a day / visit that is over.
+export type MarkStatus = 'nailed' | 'got' | null | undefined;
+export function markWords(mark: MarkStatus, markOn: string | null | undefined, thisDate: string | null | undefined): { pill: string; line: string; tile: string } {
+  if (mark !== 'nailed' && mark !== 'got') return { pill: 'Not marked', line: 'Not marked', tile: 'Not marked' };
+  const nailed = mark === 'nailed';
+  const tile = nailed ? 'Nailed' : 'Go back';
+  if (!markOn) return { pill: nailed ? 'Nailed it' : 'Go back for better', line: `You marked it: ${nailed ? 'Nailed it' : 'Go back for better'}`, tile };
+  if (thisDate && markOn === thisDate) return { pill: nailed ? 'Nailed it' : 'Go back for better', line: `You marked this visit: ${nailed ? 'Nailed it' : 'Go back for better'}`, tile };
+  return nailed
+    ? { pill: `Nailed ${weekdayOf(markOn)}`, line: `Nailed ${dayMonthOf(markOn)}`, tile }
+    : { pill: `Go back (${weekdayOf(markOn)})`, line: `Go back for better (${dayMonthOf(markOn)})`, tile };
+}
+
+// The weather card's ages (sweep 2 #10, B-6: the foot said "stop weather 47m old" while its peaks words came from T's
+// forecast, 8 h older). Each part says where it comes from and how old it is: the peaks words from T's sky (t_day_sky
+// `made`), the temperature / cloud / wind numbers from the stop's own weather pull. now = Date.now().
+export function ageWords(iso: string | null | undefined, now: number): string | null {
+  const t = iso ? Date.parse(iso) : NaN;
+  if (!Number.isFinite(t)) return null;
+  const m = Math.max(0, Math.round((now - t) / 60000));
+  if (m < 2) return 'just in';
+  if (m < 60) return `${m} min old`;
+  const h = Math.round(m / 60);
+  return h < 48 ? `${h} h old` : `${Math.round(h / 24)} days old`;
+}
+export function weatherAgesLine(skyMade: string | null | undefined, pulled: string | null | undefined, now: number): string | null {
+  const sky = ageWords(skyMade, now), wx = ageWords(pulled, now);
+  if (sky && wx) return `Peaks: T's forecast, ${sky} · numbers: ${wx}`;
+  if (wx) return `Numbers: ${wx}`;
+  return sky ? `Peaks: T's forecast, ${sky}` : null;
+}
+
+// Sweep 2 (#14, B-13): a past visit's camera picture. The stop page of a visit that is over showed the camera's picture of
+// today (live, "1 min ago") as if it were that day's sky. Now it asks the archive for each camera's picture at that
+// visit's time and keeps one only when it was taken on the visit's own day (trip time); a camera with none keeps today's
+// picture, labelled with its own day.
+export type FrameLike = { camera: { code: string }; frame: { taken_at?: string | null; captured_at: string; url?: string | null } | null };
+const dayIn = (ms: number, tz: string | null | undefined) => {
+  try { return new Intl.DateTimeFormat('en-CA', { timeZone: tz || undefined }).format(new Date(ms)); } catch { return null; }
+};
+const shotMs = (f: FrameLike['frame']) => f ? Date.parse(f.taken_at ?? f.captured_at) : NaN;
+// lists = the archive's answers (one per time asked); per camera the picture on dayDate nearest midMs, in camera order of
+// the first list
+export function visitDayFrames<T extends FrameLike>(lists: T[][], dayDate: string, tz: string | null | undefined, midMs: number): T[] {
+  const best = new Map<string, T>();
+  const order: string[] = [];
+  for (const list of lists) for (const c of list) {
+    if (!order.includes(c.camera.code)) order.push(c.camera.code);
+    const t = shotMs(c.frame);
+    if (!c.frame?.url || !Number.isFinite(t) || dayIn(t, tz) !== dayDate) continue;
+    const had = best.get(c.camera.code);
+    if (!had || Math.abs(t - midMs) < Math.abs(shotMs(had.frame) - midMs)) best.set(c.camera.code, c);
+  }
+  return order.filter(k => best.has(k)).map(k => best.get(k)!);
+}
+// The picture's own day and time where the trip is: "Today 4:35 PM", "Tue 1 Dec 10:45 AM".
+export function pictureDayClock(iso: string | null | undefined, tz: string | null | undefined, now: number): string | null {
+  const t = iso ? Date.parse(iso) : NaN;
+  if (!Number.isFinite(t)) return null;
+  try {
+    const o = { timeZone: tz || undefined } as const;
+    const hm = new Intl.DateTimeFormat('en-US', { ...o, hour: 'numeric', minute: '2-digit', hour12: true }).format(new Date(t)).replace(/[  ]/g, ' ');
+    const d = dayIn(t, tz);
+    if (d === dayIn(now, tz)) return `Today ${hm}`;
+    if (d === dayIn(now - 86400000, tz)) return `Yesterday ${hm}`;
+    return d ? `${dayMonthOf(d)} ${hm}` : hm;
+  } catch { return null; }
+}
+
+// Sweep 2 (#7, B-16): a stay that starts in daylight and runs past sunset says so on its stop page, as its trip-page card
+// does ("Ends after sunset"), with the sunset time; a visit that is over says it in the past. start / end in ms, clockOf
+// writes a time where the trip is.
+export function lateEndLine(start: number | null, end: number | null, lat: number | null | undefined, lng: number | null | undefined,
+  over: boolean, clockOf: (ms: number) => string): string | null {
+  if (start == null || end == null) return null;
+  const d = endsAfterDark([{ name: '', start, end, lat, lng }])[0];
+  return d ? `${over ? 'Ended' : 'Ends'} after sunset (${clockOf(d.sunset)})` : null;
+}
+
+// Sweep 2 (#7, B-16): the route's own time and the stop's length were two numbers with no label ("~4 h" in the head,
+// "6h 30m at this stop" in the foot). One line names both: "Ski ~4 h of a 6h 30m stop".
+export function trailTimeLine(word: string, routeTime: string, stayText: string | null | undefined): string {
+  return stayText ? `${word} ${routeTime} of a ${stayText} stop` : `${word} ${routeTime}`;
 }

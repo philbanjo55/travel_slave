@@ -2,7 +2,8 @@ import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { colors } from '../theme';
-import { feet, miles, trailIcon, trailLine, TrailInfo, trailWord } from '../services/trailInfo';
+import { feet, miles, trailIcon, trailLine, trailTime, TrailInfo, trailWord } from '../services/trailInfo';
+import { trailTimeLine } from '../services/stopPagePure';
 import { minutesToHoursMin } from '../utils/helpers';
 
 // The stop page's hike / ski card (Phil, 26 Nov 2026, option 3 "profile card"): the activity, length, climb and rough
@@ -24,7 +25,7 @@ export default function TrailCard({ trail, stayMin }: { trail: TrailInfo; stayMi
           <MaterialCommunityIcons name={trailIcon(trail) as any} size={14} color="#ffffff" />
           <Text style={styles.pillText}>{trail.activity === 'ski' ? 'XC SKI' : 'HIKE'}</Text>
         </View>
-        <Text style={styles.headText} numberOfLines={1}>{miles(trail.length_m)} mi{trail.loop ? ' loop' : ' out & back'} · {feet(trail.climb_m)} ft up · {trailLine(trail).split(' · ')[1]}</Text>
+        <Text style={styles.headText} numberOfLines={1}>{miles(trail.length_m)} mi{trail.loop ? ' loop' : ' out & back'} · {feet(trail.climb_m)} ft up</Text>
       </View>
       {prof ? (
         <>
@@ -51,9 +52,12 @@ export default function TrailCard({ trail, stayMin }: { trail: TrailInfo; stayMi
           </View>
         </>
       ) : null}
+      {/* sweep 2 (#7, B-16): the route's time and the stop's length on one labelled line, not two bare numbers */}
+      <Text style={styles.time} accessibilityLabel={trailTimeLine(trailWord(trail), trailTime(trail), stayMin ? minutesToHoursMin(stayMin) : null)}>
+        {trailTimeLine(trailWord(trail), trailTime(trail), stayMin ? minutesToHoursMin(stayMin) : null)}
+      </Text>
       <Text style={styles.foot} numberOfLines={2}>
         {prof ? `High point ${feet(hi).toLocaleString()} ft · low ${feet(lo).toLocaleString()} ft` : trail.name}
-        {stayMin ? ` · ${minutesToHoursMin(stayMin)} at this stop` : ''}
       </Text>
     </View>
   );
@@ -70,6 +74,7 @@ const styles = StyleSheet.create({
   pill: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: colors.signalOk, borderRadius: 11, paddingHorizontal: 8, paddingVertical: 3 },
   pillText: { color: '#ffffff', fontSize: 11, fontWeight: '700' },
   headText: { flex: 1, color: '#ffffff', fontSize: 13, fontWeight: '700' },
+  time: { color: '#ffffff', fontSize: 12, fontWeight: '600', marginTop: 6 },
   graph: { flex: 1, flexDirection: 'row', alignItems: 'flex-end', gap: 1, borderBottomWidth: 1, borderBottomColor: '#3a3a3a' },
   bar: { flex: 1, backgroundColor: '#2f5a42', borderTopWidth: 2, borderTopColor: colors.signalOk },
   axisRow: { flexDirection: 'row', justifyContent: 'space-between' },

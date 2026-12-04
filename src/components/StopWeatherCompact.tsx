@@ -7,7 +7,7 @@ import {
   readScore, forecastConfidence, stopWeatherAge, buildSourceComparison, middleOfModels, forecastLocalDate,
 } from '../services/weather';
 import { DaySky, dateAt, labelMinutes, tzMinutes } from '../services/planner';
-import { cloudHigh, rainChanceOf, skyHours, tempCOf, windKmhOf, windDegOf } from '../services/stopPagePure';
+import { cloudHigh, rainChanceOf, skyHours, tempCOf, weatherAgesLine, windKmhOf, windDegOf } from '../services/stopPagePure';
 import { dayEvents, dayStartMs, fmtMinute } from '../utils/sunEngine';
 import StopWeatherCard from './StopWeatherCard';
 import { sourcesLine } from '../services/plannerWords';
@@ -119,7 +119,9 @@ export default function StopWeatherCompact({ stopId, shotType, dayDate, weather,
   const rise = (row as any).raw?.sunrise ?? row.sunrise, set = (row as any).raw?.sunset ?? row.sunset;
   const sunText = sun ? `${fmtMinute(sun.rise).replace(/\s?[AP]M$/, '')}–${fmtMinute(sun.set).replace(/\s?[AP]M$/, '')}`
     : rise && set ? `${sunShort(rise)}–${sunShort(set)}` : '—';
-  const updated = stopWeatherAge(row.fetched_at);
+  // Sweep 2 (#10, B-6): the foot said "stop weather 47m old" while the peaks words above came from T's forecast, 8 h
+  // older. On a trip T plans, each part says where it is from and its age: "Peaks: T's forecast, 8 h old · numbers: 47 min old".
+  const updated = fromT && sky?.made ? weatherAgesLine(sky.made, row.fetched_at, Date.now()) : stopWeatherAge(row.fetched_at);
   const foot = [conf ? `Forecast ${conf.daysOut === 0 ? 'today' : `${conf.daysOut} day${conf.daysOut === 1 ? '' : 's'} out`}` : null,
     updated].filter(Boolean).join(' · ');
   const outShade = (v: number | null) => (v == null ? '#1a1a1a' : `rgba(90,170,122,${(0.12 + 0.88 * Math.max(0, Math.min(100, v)) / 100).toFixed(2)})`);
@@ -130,7 +132,11 @@ export default function StopWeatherCompact({ stopId, shotType, dayDate, weather,
         accessibilityState={{ expanded: open }}
         accessibilityLabel={`Weather${timeLabel ? ` at ${timeLabel}` : ''}: ${tempText(tempC)}, ${skyLine ?? `${words}${skyAtLabel ? ` at ${skyAtLabel}` : ''}`}${score ? `, ${score.label}` : ''}. ${open ? 'Show less' : 'Show more'}`}>
         <View style={st.r1}>
-          <Text style={st.temp}>{tempText(tempC)}</Text>
+          <View>
+            <Text style={st.temp}>{tempText(tempC)}</Text>
+            {/* the temperature is the stop's own hour; the line beside it may be another moment of the stay (sweep 2, B-4) */}
+            {skyLine && timeLabel ? <Text style={st.tempAt}>at {timeLabel}</Text> : null}
+          </View>
           <Text style={st.cond} numberOfLines={2}>{skyLine ?? `${words}${skyAtLabel ? ` at ${skyAtLabel}` : timeLabel ? ` at ${timeLabel}` : ''}`}</Text>
         </View>
         {score ? (
@@ -213,6 +219,7 @@ const st = StyleSheet.create({
           borderRadius: radius.md, paddingHorizontal: 14, paddingVertical: 12 },
   r1: { flexDirection: 'row', alignItems: 'baseline', gap: 10 },
   temp: { fontSize: 24, color: colors.textPrimary },
+  tempAt: { fontSize: 10, color: colors.textSecondary, marginTop: -2 },
   cond: { fontSize: 14, color: '#dddddd', flexShrink: 1 },
   rate: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 6 },
   stars: { flexDirection: 'row', gap: 1 },
