@@ -134,8 +134,8 @@ export default function OverviewTab({ tripId, days, goPlans, goTab, extra }: {
   const missing = rows.filter(r => !r.run && !clock.over(r.date)).length;
   const guesses = settings.filter(s => s.source === 'suggested').length;
   // Places, not visits: the Stops page's own grouping and words ("2 to shoot · 1 nailed").
-  const groups: RankGroup[] = rankGroups(tripPlaces({ days }, new Map(settings.map(x => [x.stop_id, x])), () => null));
-  const big = (t: string) => groups.find(g => g.tier === t) ?? { tier: t, places: [], todo: 0, redo: 0, nailed: 0 };
+  const groups: RankGroup[] = rankGroups(tripPlaces({ days }, new Map(settings.map(x => [x.stop_id, x])), () => null, { date: clock.today, min: clock.min }));
+  const big = (t: string) => groups.find(g => g.tier === t) ?? { tier: t, places: [], todo: 0, unmarked: 0, redo: 0, nailed: 0 };
   const god = big('GOD'), sTier = big('S');
   const isToday = next?.date === clock.today;
 

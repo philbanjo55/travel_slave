@@ -253,7 +253,8 @@ function ShootCard3({ item, weather: own, planner, ghost, dayDate, overlap, past
   const mark = planner?.nailed?.has(item.id) ? 'nailed' as const : planner?.got?.has(item.id) ? 'got' as const : null;
   const markOn = mark ? planner?.markedOn?.get(item.id) ?? null : null;
   // A stop that is over (a finished day, or today past its time) is history: what was there and Phil's mark, else
-  // "Done"; no chance, no verdict, no advice (App walk-through T7 / T11, 1 Dec 2026).
+  // "Not marked" (Phil, 3 Dec 2026: one word everywhere for a visit that is over with no mark; it was "Done" here while the
+  // stop page said "Not marked"); no chance, no verdict, no advice (App walk-through T7 / T11, 1 Dec 2026).
   const history = !!(past || over || hint?.done) && !fresh && !gone;
   const main = hint ? hint.p : 0;
   // a nailed place has no chance word (round 13, N5-6: Thu "Glacier View Turnout · GOD · T leaves it out: nailed · Long shot")
@@ -275,7 +276,7 @@ function ShootCard3({ item, weather: own, planner, ghost, dayDate, overlap, past
               (round 10, T11: NAILED on Glacier View's Fri and Sat alike) */}
           {mark && markOn && dayDate && markOn !== dayDate
             ? <Text style={styles.meta3} accessibilityLabel={markOnText(mark, markOn)}>{markOnText(mark, markOn)}</Text>
-            : mark ? <MarkPill status={mark} /> : <Text style={styles.meta3} accessibilityLabel="Done">Done</Text>}
+            : mark ? <MarkPill status={mark} /> : <Text style={styles.meta3} accessibilityLabel="Not marked">Not marked</Text>}
           {/* no overlap line: a stop that is over has nothing to act on (emulator run 7, 1 Dec 2026) */}
         </View>
       </View>
