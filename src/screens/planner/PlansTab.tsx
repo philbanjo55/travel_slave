@@ -7,7 +7,8 @@ import { useTierOf } from '../../components/planner/DayPlannerHints';
 import { PlanRun } from '../../services/planner';
 import { usePlanningStatus } from '../../services/planningStatus';
 import { tripWeek } from '../../services/plannerWeek';
-import { DAY_TAG_TEXT, TAG_COLOR, dayScores, dayTag, outOf10 } from '../../services/oldPlanner';
+import { DAY_TAG_TEXT, TAG_COLOR, dayLabel, dayScores, dayTag, outOf10 } from '../../services/oldPlanner';
+import { useStripScroll } from './useStripScroll';
 import { useTripDayState } from '../../services/tripDayState';
 import { useTripStore } from '../../store/tripStore';
 
@@ -26,6 +27,7 @@ export default function PlansTab({ tripId, days, date, setDate, goMap }: {
   const planning = usePlanningStatus(tripId);
   const tz = useTripStore(st => st.currentTripData?.trip?.timezone);
   const clock = useTripDayState(days, tz);
+  const strip = useStripScroll(cur);
   const [best, setBest] = useState<Map<string, { ten: number | null; run: PlanRun }>>(new Map());
   // Changes once the tiers have loaded.
   const tierKey = dated.flatMap((d: any) => d.stops ?? []).map((x: any) => tierOf(x.id) ?? '-').join(',');
@@ -55,14 +57,14 @@ export default function PlansTab({ tripId, days, date, setDate, goMap }: {
         </TouchableOpacity>
       </View>
 
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.days}>
+      <ScrollView ref={strip.ref} horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.days}>
         {dated.map((d: any) => {
           const on = span === 1 ? d.date === cur : three.includes(d.date);
           const over = clock.over(d.date);
           const b = best.get(d.date);
           const tag = dayTag(over, b?.run);
           return (
-            <TouchableOpacity key={d.id} onPress={() => setDate(d.date)} style={[styles.day, on && styles.dayOn]}
+            <TouchableOpacity key={d.id} onPress={() => setDate(d.date)} onLayout={strip.at(d.date)} style={[styles.day, on && styles.dayOn]}
               accessibilityLabel={`${format(parseISO(d.date), 'EEE d MMM')}${tag ? `, ${DAY_TAG_TEXT[tag].toLowerCase()}` : ''}`}>
               <Text style={[styles.dayNum, on && styles.dayTextOn]}>{format(parseISO(d.date), 'EEE')}</Text>
               <Text style={[styles.dayDate, on && styles.dayTextOn]}>{format(parseISO(d.date), 'd MMM')}</Text>
@@ -73,6 +75,10 @@ export default function PlansTab({ tripId, days, date, setDate, goMap }: {
         })}
       </ScrollView>
 
+      {/* the plan below names its day (C-5: "T's morning re-plan (cameras), made 8:56 AM" said no day) */}
+      {cur && (span === 1 || three.length > 1) ? (
+        <Text style={styles.dayHead} accessibilityRole="header">{span === 1 ? dayLabel(cur) : `${dayLabel(three[0])} to ${dayLabel(three[three.length - 1])}`}</Text>
+      ) : null}
       {!cur ? <Text style={styles.hint}>This trip has no dated days.</Text>
         : span === 1 ? <DayPlanView tripId={tripId} tripDate={cur} />
         : three.length > 1 ? <MultiPlanView tripId={tripId} tripDates={three} />
@@ -99,4 +105,5 @@ const styles = StyleSheet.create({
   dayBadge: { fontSize: 8, fontWeight: '800', letterSpacing: 0.6 },
   dayPct: { fontSize: 12, fontWeight: '700', color: colors.signalOk },
   hint: { fontSize: 12, color: colors.textTertiary },
+  dayHead: { fontSize: 15, fontWeight: '700', color: colors.textPrimary },
 });

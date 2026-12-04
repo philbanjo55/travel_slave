@@ -5,7 +5,7 @@ import { AppState } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { supabase } from './supabase';
 import { VERDICT_TEXT, countText, expShots, isLightOnly, oneChance, peaksWords, placesOf, verdictOf, withChance } from './plannerWords';
-import { peaksWords as cameraWords } from './cameraAge';
+import { peaksWords as cameraWords, UNREADABLE } from './cameraAge';
 
 const ACTIONS_URL = 'https://ohshrzlvvxyovcjmdajc.supabase.co/functions/v1/solver-actions';
 
@@ -55,7 +55,9 @@ export type PlanRun = { id: string; created_at: string; plan_date: string; param
 export type RunMode = 'forecast' | 'light' | 'preview';
 
 export type CameraFrame = {
-  camera: { code: string; name: string; island: string; lat: number; lng: number; image_url: string; live_url?: string; live_time?: string | null; distance_km: number | null; tz?: string | null };
+  camera: { code: string; name: string; island: string; lat: number; lng: number; image_url: string; live_url?: string; live_time?: string | null; distance_km: number | null; tz?: string | null;
+    // the trip's stop the distance is from (solver-actions frames {trip_id}; sweep 2, C-13)
+    near_stop?: string | null };
   frame: null | {
     // taken_at: the camera's own time when known, else when it was fetched
     // (captured_at is only the hourly slot).
@@ -474,12 +476,14 @@ export const LIGHT_WORDS: Record<string, string> = {
 // own words only when it has none (too dark, camera problem, not read yet).
 export function frameSummary(f: CameraFrame['frame']): string {
   if (!f) return 'No frame yet';
+  // a picture too dark (or broken) to read says so, whatever hills_visible holds (sweep 2, C-9)
+  if (f.label && UNREADABLE[f.label]) return UNREADABLE[f.label];
   const peaks = cameraWords(f.hills_visible, f.cloud_on_hills);
   if (peaks) return peaks;
   // 14 Nov 2026 (offload step 2): pictures the planner doesn't need now are read by the nightly sessions
   if (!f.label) return f.label_error === 'read tonight' ? 'Read tonight' : 'Not labelled yet';
   const what: Record<string, string> = {
-    clear: 'Clear', haze: 'Hazy', low_cloud: 'Cloud on the hills', fog: 'Fog', dark: 'Too dark', camera_problem: 'Camera problem',
+    clear: 'Clear', haze: 'Hazy', low_cloud: 'Cloud on the hills', fog: 'Fog',
   };
   const parts = [what[f.label] ?? f.label];
   if (f.sun_on_land) parts.push('sun on the land');

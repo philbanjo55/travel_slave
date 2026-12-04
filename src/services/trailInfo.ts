@@ -87,3 +87,6 @@ export const trailWord = (t: TrailInfo) => (t.activity === 'ski' ? 'Ski' : 'Hike
 export const trailIcon = (t: TrailInfo) => (t.activity === 'ski' ? 'ski-cross-country' : 'hiking');
 // "9.2 mi loop · ~4 h"
 export const trailLine = (t: TrailInfo) => `${miles(t.length_m)} mi${t.loop ? ' loop' : ' out & back'} · ${trailTime(t)}`;
+// The Stops page card (sweep 2, C-4: "Ski 3.8 mi loop · ~2 h" over "4 shots · 6h 40m" read as two lengths of one
+// outing): the route and its own time named, "3.8 mi loop · ski ~2 h"; the card's stay then says "planned".
+export const trailSpan = (t: TrailInfo) => `${miles(t.length_m)} mi${t.loop ? ' loop' : ' out & back'} · ${t.activity === 'ski' ? 'ski' : 'hike'} ${trailTime(t)}`;

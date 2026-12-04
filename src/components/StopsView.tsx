@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { TrailInfo, trailFor, trailIcon, trailLine, trailWord, useTrailInfo } from '../services/trailInfo';
+import { TrailInfo, trailFor, trailIcon, trailSpan, trailWord, useTrailInfo } from '../services/trailInfo';
 import { View, Text, StyleSheet, TouchableOpacity, ScrollView, Image, useWindowDimensions } from 'react-native';
 import { colors, spacing, radius } from '../theme';
 import { getPhotoUri } from '../services/photoCache';
@@ -58,7 +58,9 @@ function StopCard({ p, width, onOpen, trail, best }: { p: Place; width: number; 
   const better = p.status === 'got';
   // (the "3/3 framed" count and its green bar were taken off, Phil 25 Nov 2026: "I don't need it anymore")
   // how many shots: every framing of every shot, a shot not framed yet once (Phil, 25 Nov 2026)
-  const line = [p.shotsKnown ? `${p.takes} ${p.takes === 1 ? 'shot' : 'shots'}` : null, p.lengthText].filter(Boolean).join(' · ');
+  // beside a route's own time the stay is named "planned" (sweep 2, C-4: "~2 h" and "6h 40m" read as one outing's two lengths)
+  const stay = p.lengthText && trail ? `${p.lengthText} planned` : p.lengthText;
+  const line = [p.shotsKnown ? `${p.takes} ${p.takes === 1 ? 'shot' : 'shots'}` : null, stay].filter(Boolean).join(' · ');
   return (
     <TouchableOpacity style={[styles.card, { width }, nailed && styles.faded]} onPress={() => onOpen(p)} onLongPress={() => { cyclePlaceMark(p); }} activeOpacity={0.8}
       accessibilityRole="button" accessibilityLabel={`Stop card: ${p.name}${p.checked ? ', reviewed' : p.review ? ', working on it' : ''}`}
@@ -77,14 +79,14 @@ function StopCard({ p, width, onOpen, trail, best }: { p: Place; width: number; 
         ) : null}
         {p.checked || p.review ? <View style={[styles.markDot, { backgroundColor: p.checked ? colors.signalOk : WORKING }]} /> : null}
       </View>
-      <Text style={styles.name} numberOfLines={2}>{p.name}</Text>
+      <Text style={styles.name} numberOfLines={3}>{p.name}</Text>
       {trail ? (
         <View style={styles.trailRow}>
           <MaterialCommunityIcons name={trailIcon(trail) as any} size={12} color={colors.signalOk} />
-          <Text style={styles.trailText} numberOfLines={1}>{trailWord(trail)} {trailLine(trail)}</Text>
+          <Text style={styles.trailText} numberOfLines={2} accessibilityLabel={`${trailWord(trail)} route: ${trailSpan(trail)}`}>{trailSpan(trail)}</Text>
         </View>
       ) : null}
-      {line ? <Text style={styles.line} numberOfLines={1}>{line}</Text> : null}
+      {line ? <Text style={styles.line} numberOfLines={2}>{line}</Text> : null}
       {best ? <Text style={styles.best} numberOfLines={1}>{best}</Text> : null}
     </TouchableOpacity>
   );

@@ -21,7 +21,9 @@ export const STUCK_MIN = 45;
 // in 5-minute steps with a 75-minute margin, so it flipped as the clock moved. Now ONE rule for Feeds, the stop page and
 // the Planner overview, measured to the minute against the time the sun went below DAYLIGHT_ALT at the camera: a camera
 // stopped in daylight only when its last daylight picture is more than STOPPED_MIN (one hourly save + 5 min) before that.
-export const DAYLIGHT_ALT = 3;
+// Sweep 2 (C-12, 3 Dec 2026): 0, not 3: the last hour of daylight (Kelly's 4:35 PM picture, sun 0.6 deg) was never shown or
+// counted as "last daylight picture". Matches solver-actions frames / feeds (sun_altitude > 0).
+export const DAYLIGHT_ALT = 0;
 export const STOPPED_MIN = 65;
 
 export function oldText(min: number): string {
@@ -77,6 +79,13 @@ const CLOUD: Record<string, string> = {
 };
 export function cloudWords(code: string | null | undefined): string | null {
   return code ? CLOUD[code] ?? null : null;
+}
+// A picture the labeller could not read (sweep 2, C-9: Moran's black noon picture, labelled 'dark' with hills_visible false,
+// read "Peaks hidden"): says so, never a peaks word. T's vote skips these labels too (t_truth).
+export const UNREADABLE: Record<string, string> = { dark: 'Too dark to read', camera_problem: "Camera problem, can't read" };
+export const unreadable = (label: string | null | undefined) => !!label && label in UNREADABLE;
+export function pictureWords(label: string | null | undefined, hillsVisible: boolean | null | undefined, cloud: string | null | undefined): string | null {
+  return label && UNREADABLE[label] ? UNREADABLE[label] : peaksWords(hillsVisible, cloud);
 }
 // "Peaks hidden, cloud covering the peaks" from a picture's reading.
 export function peaksWords(hillsVisible: boolean | null | undefined, cloud: string | null | undefined): string | null {
@@ -200,12 +209,12 @@ export const CAM_NOW_MIN = 75;
 // which (parity Q-11, 2 Dec 2026): the line says which cameras it counts ("Nearest 3 cameras now", "T's cameras + airport
 // now"); the trip page and a stop page counted different sets under the same words.
 export type CamNow = { peaks: 'hidden' | 'clear'; count: number; of: number; which?: string };
-export function camerasNow(frames: { frame: { hills_visible: boolean | null; taken_at?: string | null; captured_at?: string | null } | null }[] | null | undefined,
+export function camerasNow(frames: { frame: { hills_visible: boolean | null; taken_at?: string | null; captured_at?: string | null; label?: string | null } | null }[] | null | undefined,
   now: number, maxMin = CAM_NOW_MIN, which?: string): CamNow | null {
   let hid = 0, clear = 0;
   for (const c of frames ?? []) {
     const f = c?.frame;
-    if (!f || f.hills_visible == null) continue;
+    if (!f || f.hills_visible == null || unreadable(f.label)) continue;
     const m = minSince(f.taken_at ?? f.captured_at ?? null, now);
     if (m == null || m > maxMin) continue;
     if (f.hills_visible) clear++; else hid++;

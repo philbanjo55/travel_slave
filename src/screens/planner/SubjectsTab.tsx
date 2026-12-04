@@ -5,7 +5,7 @@ import { TripSetting, clock12, fetchTripSettings } from '../../services/planner'
 import { VERDICT_COLOR, VERDICT_TEXT, countText, verdictOf } from '../../services/plannerWords';
 import { TWeek, mineVisit, placements, tripWeek } from '../../services/plannerWeek';
 import { bestDayAhead } from '../../services/bestDay';
-import { dayLabel } from '../../services/oldPlanner';
+import { dayLabel, tripIsOver } from '../../services/oldPlanner';
 import { useTripDayState } from '../../services/tripDayState';
 import { format, parseISO } from 'date-fns';
 
@@ -64,6 +64,16 @@ export default function SubjectsTab({ tripId, days, tz, goPlans }: {
   const keyOf = (s: any) => (s.name ?? '').toLowerCase().replace(/\s+/g, ' ').trim();
   const bestOf = (id: string, s: any, st: TripSetting | undefined) =>
     st?.shot_status === 'nailed' ? null : bestDayAhead(week, idsOf.get(keyOf(s)) ?? [id], clock.today, new Date());
+
+  // The trip is over (sweep 2, C-8: on the last evening every day was blank, so only outlines were left): say so.
+  if (tripIsOver(days, clock.today, clock.min)) {
+    return (
+      <ScrollView contentContainerStyle={styles.body}>
+        <Text style={styles.headline}>Where T puts each subject</Text>
+        <Text style={styles.hint}>The trip is over.</Text>
+      </ScrollView>
+    );
+  }
 
   return (
     <ScrollView contentContainerStyle={styles.body}

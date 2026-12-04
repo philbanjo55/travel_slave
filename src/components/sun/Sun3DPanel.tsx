@@ -1406,10 +1406,14 @@ export default function Sun3DPanel({ pair, tripId, stopId, sun, day0, height = 2
         </ScrollView>
       ) : null}
       {ready && lit ? (
-        <Text style={[styles.status, pad]}>
+        // Sweep 2 (#15, B-17): the 3D view draws a clear sky, so "in the sun" is geometry only; the tag says so (the
+        // stop's CHANCE above is the weather)
+        <Text style={[styles.status, pad]}
+          accessibilityLabel={`${capFirst(subject)}: ${lit.subjectLit ? 'in the sun' : lit.up ? 'in shadow' : 'no sun'}. You: ${lit.hereLit ? 'in the sun' : lit.up ? 'in shade' : 'no sun'}${lit.subjectLit || lit.hereLit ? '. Sun position only, if the sky is clear' : ''}${rough ? '. Rough until the mountains load' : ''}`}>
           <Text style={lit.subjectLit ? styles.sunOn : undefined}>{capFirst(subject)}: {lit.subjectLit ? 'in the sun' : lit.up ? 'in shadow' : 'no sun'}</Text>
           <Text>  ·  </Text>
           <Text style={lit.hereLit ? styles.sunOn : undefined}>You: {lit.hereLit ? 'in the sun' : lit.up ? 'in shade' : 'no sun'}</Text>
+          {lit.subjectLit || lit.hereLit ? <Text style={styles.roughText}>  · if clear</Text> : null}
           {rough ? <Text style={styles.roughText}>  · rough until the mountains load</Text> : null}
         </Text>
       ) : phase === 'error' && problem ? (

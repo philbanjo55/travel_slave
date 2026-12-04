@@ -40,6 +40,7 @@ import { errText } from '../utils/errText';
 import { DayBar, NowLine, ReplanFromNowBar, TripMenu, WeekStrip, skipWords, weekTiles } from '../components/planner/Option3';
 import { stopHint } from '../services/stopHint';
 import { clockOrder, dayOver, driveBetween, drivePrev, nowPlace, overlapsByList, useDayDrives, useTripClock } from '../services/tripClock';
+import { tripIsOver } from '../services/oldPlanner';
 import { auditLines, busyToday, tierWords, useWeekAudit } from '../services/weekAudit';
 import { useTripPlaces } from '../services/stopsPage';
 import { useTPlans } from '../services/weatherGridData';
@@ -161,6 +162,9 @@ export default function TripScreen() {
   const todayStops = tripDays.find((d: any) => d.date === clock.date)?.stops ?? [];
   const todayOver = OPTION3_UI && dayOver(todayStops, clock.min, labelMinutes);
   const pastDay = !!shownDay?.date && (isPastDay(shownDay.date, planTz) || (todayOver && shownDay.date === clock.date));
+  // The whole trip is over (sweep 2, A-1): after its last day, or its last day with every shoot stop ended. The Re-plan bar
+  // then says so and offers nothing; the old Planner reads the same rule (oldPlanner tripIsOver).
+  const tripOver = OPTION3_UI && tripIsOver(tripDays, clock.date, clock.min);
   // What accepting T's plan for the rest of the trip does (every day it changes, set aside,
   // tight connections), shown before Accept.
   // A preview that fails (no signal, server error, 20 s timeout) says so and can be tried again (27 Nov 2026: the
@@ -346,13 +350,15 @@ export default function TripScreen() {
   // The last trip day T planned on a real forecast (the rest are typical light): "forecast to Mon".
   // Round 12 (T16: "forecast to Thu" was a guess for a reader): "forecast reaches Thu", or "forecast covers every day left"
   // when it reaches the trip's last day.
+  // Only days still ahead count (sweep 2, A-1: on the last evening, today alone read "covers every day left").
   const forecastTo = useMemo(() => {
-    const ds = (planner?.week?.days ?? []).filter(d => d.date >= todayDate && d.run && !isLightOnly(d.run)).map(d => d.date).sort();
+    if (tripOver) return null;
+    const ds = (planner?.week?.days ?? []).filter(d => (todayOver ? d.date > todayDate : d.date >= todayDate) && d.run && !isLightOnly(d.run)).map(d => d.date).sort();
     if (!ds.length) return null;
     const last = ds[ds.length - 1];
     const lastTrip = tripDays.map((d: any) => d.date).filter(Boolean).sort().pop();
     return lastTrip && last >= lastTrip ? 'covers every day left' : `reaches ${format(parseISO(last), 'EEE')}`;
-  }, [planner?.week, todayDate, tripDays]);
+  }, [planner?.week, todayDate, tripDays, todayOver, tripOver]);
   const places3 = useMemo(() => {
     const names = new Set<string>();
     for (const d of tripDays) for (const st of d.stops ?? []) if (planner?.tiers.has(st.id) && !st.time_locked) names.add(st.name);
@@ -584,6 +590,11 @@ export default function TripScreen() {
     return best ? best.out : null;
   })();
   const camLine = camNow && camerasDisagree(camNow, skyNowPct) ? camNowText(camNow) : null;
+  // How many visits of a place the trip has (a mark follows the place to all of them: the hold bubble says so, A-8).
+  const visitsOf = (name: string | null | undefined): number => {
+    const k = String(name ?? '').trim().toLowerCase();
+    return k ? tripDays.reduce((n: number, d: any) => n + (d.stops ?? []).filter((x: any) => String(x.name ?? '').trim().toLowerCase() === k).length, 0) : 1;
+  };
   // Press and hold (T12): a stop's mark only once its time has come (trip time); before that the bubble says so.
   const notYet = (item: any): string | null => {
     if (!day?.date || pastDay || day.date < clock.date) return null;
@@ -654,7 +665,7 @@ export default function TripScreen() {
           onOpenPlanner={() => navigation.navigate('Planner', { tripId })} />
       ) : null}
 
-      {OPTION3_UI ? <ReplanFromNowBar tripId={tripId} tripTitle={trip.title} run={newestRun} tz={planTz} forecastTo={forecastTo} nowLabel={clock.label !== clockAt(new Date()) ? clock.label : null} />
+      {OPTION3_UI ? <ReplanFromNowBar tripId={tripId} tripTitle={trip.title} run={newestRun} tz={planTz} forecastTo={forecastTo} nowLabel={clock.label !== clockAt(new Date()) ? clock.label : null} over={tripOver} />
         : PLANNER_ON ? <PlanningStrip tripId={tripId} onView={() => navigation.navigate('Planner', { tripId, tab: 'plans', date: day?.date })} /> : null}
 
       <View style={styles.tabBarWrapper}>
@@ -780,14 +791,15 @@ export default function TripScreen() {
         renderItem={({ item, index }: { item: any; index: number }) => PLANNER_ON ? (
           <View>
           {nowAt && nowAt.index === index ? <NowLine label={clock.label} /> : null}
-          <View style={nowAt?.passed[index] ? styles.passedRow : null}>
-          <TimelineRow item={item} index={index} isLast={index === (ghostRows ?? stops).length - 1} weather={dayWeather[item.id]} dayDate={day?.date}
+          {/* one look for 'over' (sweep 2, A-7): a finished earlier day fades like today's passed rows */}
+          <View style={pastDay || nowAt?.passed[index] ? styles.passedRow : null}>
+          <TimelineRow item={item} index={index} isLast={index === (ghostRows ?? stops).length - 1} weather={dayWeather[item.id]} dayDate={day?.date} tz={planTz}
             dayRows={dayWeather} posOf={posOf}
             // the cameras now, on today's card that is under way or starts within the hour (R3-2)
             camNow={camNow && !nowAt?.passed[index] && (labelMinutes(item.time_label) ?? 1e9) <= clock.min + 60 ? camNow : null}
             planner={planner} ghost={ghostRows ? ghostRows[index]?.tag : null}
             // any photo stop, at once: waiting for T's plan to load made an early hold open the stop page (emulator, 29 Nov 2026)
-            onHold={OPTION3_UI ? (x, y) => setMarkFor({ stopId: item.id, name: item.name, x, y, notYet: notYet(item),
+            onHold={OPTION3_UI ? (x, y) => setMarkFor({ stopId: item.id, name: item.name, x, y, notYet: notYet(item), visits: visitsOf(item.name),
               status: planner?.nailed?.has(item.id) ? 'nailed' : planner?.got?.has(item.id) ? 'got' : null }) : undefined}
             // a finished day, or a row whose time is over, is history: no overlap advice (rule 6; emulator run 7, 1 Dec 2026)
             drive={OPTION3_UI ? driveOf(index) : undefined} overlap={pastDay || nowAt?.passed[index] ? null : overlaps.get(index) ?? null}
@@ -1080,7 +1092,7 @@ const styles = StyleSheet.create({
   mapBtnText: { ...typography.labelMedium, color: colors.textPrimary },
   deleteDayBtn: { padding: spacing.sm, marginRight: spacing.sm },
   stopList: { paddingHorizontal: spacing.xl, paddingTop: spacing.sm, paddingBottom: 100 },
-  passedRow: { opacity: 0.45 },
+  passedRow: { opacity: 0.6 },
   connector: { height: 28, flexDirection: 'row', alignItems: 'center', paddingLeft: 84, position: 'relative' },
   connectorLine: { position: 'absolute', left: 91, top: 0, bottom: 0, width: StyleSheet.hairlineWidth, backgroundColor: colors.border },
   driveBadge: {

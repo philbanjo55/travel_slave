@@ -16,6 +16,9 @@ import { logLaunch, checkAndFetch, restartNow } from '../services/updateInfo';
 import { PLANNER_ON } from '../utils/variant';
 import { isTrainingRunning } from './TrainingScreen';
 
+// Test robot trip (emulator only, never Phil's).
+const ROBOT_TRIP_ID = '7e57bed0-0000-4000-8000-000000000004';
+
 export default function TripsScreen() {
   const navigation = useNavigation<any>();
   const { trips, loadTrips, isOffline } = useTripStore();
@@ -53,7 +56,10 @@ export default function TripsScreen() {
   const activeTrips = mainTrips.filter((t: any) => !t.archived);
   const archivedTrips = mainTrips.filter((t: any) => t.archived);
   const trainingTrips = PLANNER_ON ? trips.filter((t: any) => t.training_of) : [];
-  const trainingRunning = trainingTrips.filter((t: any) => isTrainingRunning(t));
+  // The emulator's test robot trip is a practice copy too, but it is not one
+  // of Phil's: leave it out of the counts on this row.
+  const counted = trainingTrips.filter((t: any) => t.id !== ROBOT_TRIP_ID);
+  const trainingRunning = counted.filter((t: any) => isTrainingRunning(t));
 
   const archiveTrip = async (item: any, archive: boolean) => {
     try {
@@ -217,7 +223,7 @@ export default function TripsScreen() {
                   <Text style={styles.trainingTitle}>Training trips</Text>
                   <Text style={styles.trainingSub}>
                     {trainingRunning.length ? `${trainingRunning.length} running on live weather` : 'None running'}
-                    {trainingTrips.length > trainingRunning.length ? ` · ${trainingTrips.length - trainingRunning.length} finished` : ''}
+                    {counted.length > trainingRunning.length ? ` · ${counted.length - trainingRunning.length} finished` : ''}
                   </Text>
                 </View>
                 <Ionicons name="chevron-forward" size={16} color={colors.textSecondary} />

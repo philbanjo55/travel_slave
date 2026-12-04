@@ -6,7 +6,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { format } from 'date-fns';
 import { solverAction, ago } from '../services/planner';
 import { useLive, useNow, showFor } from '../components/planner/CameraView';
-import { nightAt, peaksWords, pictureClock, readingLine, CamBadge } from '../services/cameraAge';
+import { nightAt, pictureClock, pictureWords, readingLine, CamBadge } from '../services/cameraAge';
 import { colors, typography, spacing } from '../theme';
 
 // Feeds (TEST app only, Phil 3 Nov 2026): every live feed for the trip on one page, an addition to
@@ -103,12 +103,13 @@ function CameraCard({ c, tz, paused, view }: { c: FeedCamera; tz: string | null;
   const st = paused ? { text: 'Paused', color: colors.textSecondary } : BADGE[show.badge];
   const fresh = paused ? `Paused · ${show.line}` : show.line;
   // The reading belongs to the saved picture: no second age, but say which picture when the live one is on show.
-  const read = peaksWords(c.frame?.hills_visible, c.frame?.cloud_on_hills);
-  const savedClock = c.frame ? clock(c.frame.taken_at, ctz) : null;
+  const read = pictureWords(c.frame?.label, c.frame?.hills_visible, c.frame?.cloud_on_hills);
+  // with its day when it is not today there (sweep 2, C-10)
+  const savedClock = c.frame ? pictureClock(c.frame.taken_at, ctz, now) : null;
   const usingSaved = show.useSaved || !live || live.failed;
   // a stuck camera names its picture's time (round 15, N7-6), with the day when it is not today there
   const stuckNow = show.badge === 'stuck';
-  const peaks = readingLine(read, stuckNow ? pictureClock(c.frame?.taken_at, ctz, now) : savedClock, !usingSaved, stuckNow);
+  const peaks = readingLine(read, savedClock, !usingSaved, stuckNow);
   const uri = !usingSaved && live ? live.uri : shown.current.url ?? live?.uri ?? undefined;
   return (
     <View style={styles.card} onLayout={e => setBox({ y: e.nativeEvent.layout.y, h: e.nativeEvent.layout.height })}>

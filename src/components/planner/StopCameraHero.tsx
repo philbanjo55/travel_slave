@@ -7,7 +7,7 @@ import { WeatherRow, conditionsText, tempText, windText, visibilityText, kmhToMp
 import { format } from 'date-fns';
 import { FrameModal, useLive, useNow, showFor } from './CameraView';
 import { TVote, minSince, nightAt, oldText } from '../../services/cameraAge';
-import { tempCOf } from '../../services/stopPagePure';
+import { tempCOf, visitDayFrames, pictureDayClock } from '../../services/stopPagePure';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { supabase } from '../../services/supabase';
 
@@ -28,6 +28,27 @@ export function useNearbyFrames(coords: { lat: number; lng: number } | null) {
   }, [coords?.lat, coords?.lng]);
   useEffect(load, [load]);
   return { cams, reload: load };
+}
+
+// Sweep 2 (#14, B-13): the cameras' pictures from a visit that is over, taken on its own day nearest its time. Two asks of
+// the archive (the newest daylight picture up to half an hour after the visit ends, and up to 4 h after it starts, for a
+// visit before first light); per camera the one on the visit's day nearest the visit's middle. null while loading or when
+// off; [] when no camera has a picture from that day (the page then shows today's pictures, labelled with their day).
+// Nothing is saved to the phone's camera store: it keeps each camera's newest picture.
+export function useVisitFrames(coords: { lat: number; lng: number } | null, visit: { date: string; startMs: number; endMs: number; tz: string | null } | null) {
+  const [cams, setCams] = useState<CameraFrame[] | null>(null);
+  const key = coords && visit ? `${coords.lat},${coords.lng},${visit.date},${visit.startMs},${visit.endMs}` : null;
+  useEffect(() => {
+    if (!coords || !visit) { setCams(null); return; }
+    let alive = true;
+    setCams(null);
+    const ask = (at: number) => solverAction<{ cameras: CameraFrame[] }>({ action: 'frames', lat: coords.lat, lng: coords.lng, n: 3, at: new Date(at).toISOString() })
+      .then(j => j.cameras ?? []).catch(() => [] as CameraFrame[]);
+    Promise.all([ask(visit.endMs + 30 * 60000), ask(visit.startMs + 240 * 60000)])
+      .then(lists => { if (alive) setCams(visitDayFrames(lists, visit.date, visit.tz, (visit.startMs + visit.endMs) / 2)); });
+    return () => { alive = false; };
+  }, [key]);
+  return cams;
 }
 
 // The trip's cameras' newest readings, for "Cameras now: ..." on today's day page (round 10, R3-2): read every 5 min while
@@ -111,9 +132,11 @@ const H = Math.round(W * 0.66);
 // the full frame with Live and the label buttons.
 // compact (planner look round 2, Phil 28 Nov 2026): the band under the picture is the temperature, one weather line and
 // "3 cameras · 7:10 AM ›" (opens the picture with Live).
-export default function StopCameraHero({ cams: camsIn, weather, timeLabel, onClosed, dayDate, compact, tripId }: {
+// past (sweep 2 #14, B-13): the visit is over. No live picture; each picture carries its own day and time ("Tue 1 Dec
+// 10:45 AM" when the archive had one from the visit's day, else "Today 4:35 PM": today's sky, not the visit's).
+export default function StopCameraHero({ cams: camsIn, weather, timeLabel, onClosed, dayDate, compact, tripId, past }: {
   cams: CameraFrame[] | null; weather: WeatherRow | null; timeLabel?: string | null; onClosed: () => void; dayDate?: string | null; compact?: boolean;
-  tripId?: string | null;
+  tripId?: string | null; past?: { tz: string | null; onDay: boolean } | null;
 }) {
   const feed = useFeedStatus(tripId);
   // the cameras in distance order, a working one first (R3-6)
@@ -125,13 +148,14 @@ export default function StopCameraHero({ cams: camsIn, weather, timeLabel, onClo
   // only, every 60 s), not the saved frame (up to an hour old); the saved picture only when
   // the camera doesn't answer.
   const cur = cams?.[page];
-  const live = useLive(cur?.camera, !!cur && !open, 60_000);
+  const live = useLive(cur?.camera, !!cur && !open && !past, 60_000);
   const now = useNow();
   // Walk-through S11 (1 Dec 2026): "live" only for a picture whose own time is recent; a still with no time
   // says so, and at night there the last saved daylight picture shows with its own age.
   const fs = cur ? feed?.get(cur.camera.code) : undefined;
   // one status per camera with Feeds (round 12, R3-6): its night and stuck come from the same feeds answer
   const show = cur ? showFor(cur, live, now, { sourceIso: fs?.sourceIso ?? null, stuck: fs?.status === 'frozen', night: nightAt(cur.camera.lat, cur.camera.lng, now) ?? (fs ? fs.status === 'night' : null) }) : null;
+  const pastChip = (c: CameraFrame) => pictureDayClock(c.frame?.taken_at ?? c.frame?.captured_at, past?.tz ?? c.camera.tz, now) ?? 'time unknown';
   const savedChip = (c: CameraFrame) => { const m = minSince(c.frame!.taken_at ?? c.frame!.captured_at, now); return `saved · ${m != null ? oldText(m) : 'time unknown'}`; };
   if (cams == null) {
     return <View style={[styles.box, styles.loading]}><ActivityIndicator color={colors.textTertiary} /></View>;
@@ -152,14 +176,15 @@ export default function StopCameraHero({ cams: camsIn, weather, timeLabel, onClo
         {cams.map(c => (
           <TouchableOpacity key={c.camera.code} activeOpacity={0.9} onPress={() => setOpen(c)}
             accessibilityLabel={`Camera ${c.camera.name}. Tap for the full picture and Live.`}>
-            <Image source={{ uri: c === cur && live && !live.failed && show && !show.useSaved ? live.uri : c.frame!.url! }} style={styles.image} resizeMode="cover" />
+            <Image source={{ uri: !past && c === cur && live && !live.failed && show && !show.useSaved ? live.uri : c.frame!.url! }} style={styles.image} resizeMode="cover" />
             <View style={styles.topRow}>
               {/* the camera's name in full, no code (round 10, NEWER-8: "GT-MORAN · Teton Range from Moran (Buffalo Valle…") */}
               <Text style={styles.chip} numberOfLines={2}>
                 {c.camera.name}{c.camera.distance_km != null ? ` · ${c.camera.distance_km} km` : ''}
               </Text>
-              <Text style={[styles.chip, styles.chipTime, c === cur && show?.live && styles.chipLive]}>
-                {c === cur && show ? show.chip : savedChip(c)}
+              <Text style={[styles.chip, styles.chipTime, !past && c === cur && show?.live && styles.chipLive]}
+                accessibilityLabel={past ? `Picture taken ${pastChip(c)}${past.onDay ? '' : ', not on this visit\'s day'}` : undefined}>
+                {past ? pastChip(c) : c === cur && show ? show.chip : savedChip(c)}
               </Text>
             </View>
           </TouchableOpacity>
@@ -178,7 +203,7 @@ export default function StopCameraHero({ cams: camsIn, weather, timeLabel, onClo
           <View style={{ flex: 1 }}>
             {w ? <Text style={styles.line} numberOfLines={1}>{conditionsText(w.weather_code)}{w.wind_speed_kmh != null ? ` · wind ${windText(w.wind_speed_kmh).replace(' mph', '')}` : ''}{forecastTag(w, dayDate) ? ` · ${forecastTag(w, dayDate)}` : ''}</Text> : null}
             <Text style={styles.forecastLabel} numberOfLines={1}>
-              {cams.length} camera{cams.length === 1 ? '' : 's'}{show ? ` · ${show.short}` : ''} ›
+              {cams.length} camera{cams.length === 1 ? '' : 's'}{past ? (cur ? ` · ${pastChip(cur)}` : '') : show ? ` · ${show.short}` : ''} ›
             </Text>
           </View>
         </TouchableOpacity>
