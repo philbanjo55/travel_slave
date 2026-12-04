@@ -42,16 +42,13 @@ export async function fetchTWeek(tripId: string, days: any[]): Promise<TWeek> {
   return { days: out, byDate: new Map(out.map(d => [d.date, d])), at: Date.now() };
 }
 
-// One read per trip per minute, shared by every screen showing it. Shared only for the same trip dates: the week is
-// read for the dates it is given, and right after a practice round rolls the phone's saved trip still has last
-// week's dates for a moment (4 Dec 2026: every tile read "no plan" until a Re-plan).
-const cache = new Map<string, { at: number; p: Promise<TWeek>; dates: string }>();
+// One read per trip per minute, shared by every screen showing it.
+const cache = new Map<string, { at: number; p: Promise<TWeek> }>();
 export function tripWeek(tripId: string, days: any[], fresh = false): Promise<TWeek> {
   const hit = cache.get(tripId);
-  const dates = days.map((d: any) => d?.date).filter(Boolean).join(',');
-  if (!fresh && hit && hit.dates === dates && Date.now() - hit.at < 60_000) return hit.p;
+  if (!fresh && hit && Date.now() - hit.at < 60_000) return hit.p;
   const p = fetchTWeek(tripId, days);
-  cache.set(tripId, { at: Date.now(), p, dates });
+  cache.set(tripId, { at: Date.now(), p });
   p.catch(() => { if (cache.get(tripId)?.p === p) cache.delete(tripId); });
   return p;
 }
