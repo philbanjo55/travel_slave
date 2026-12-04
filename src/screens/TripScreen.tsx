@@ -786,7 +786,8 @@ export default function TripScreen() {
         renderItem={({ item, index }: { item: any; index: number }) => PLANNER_ON ? (
           <View>
           {nowAt && nowAt.index === index ? <NowLine label={clock.label} /> : null}
-          <View style={nowAt?.passed[index] ? styles.passedRow : null}>
+          {/* one look for 'over' (sweep 2, A-7): a finished earlier day fades like today's passed rows */}
+          <View style={pastDay || nowAt?.passed[index] ? styles.passedRow : null}>
           <TimelineRow item={item} index={index} isLast={index === (ghostRows ?? stops).length - 1} weather={dayWeather[item.id]} dayDate={day?.date}
             dayRows={dayWeather} posOf={posOf}
             // the cameras now, on today's card that is under way or starts within the hour (R3-2)
@@ -1086,7 +1087,7 @@ const styles = StyleSheet.create({
   mapBtnText: { ...typography.labelMedium, color: colors.textPrimary },
   deleteDayBtn: { padding: spacing.sm, marginRight: spacing.sm },
   stopList: { paddingHorizontal: spacing.xl, paddingTop: spacing.sm, paddingBottom: 100 },
-  passedRow: { opacity: 0.45 },
+  passedRow: { opacity: 0.6 },
   connector: { height: 28, flexDirection: 'row', alignItems: 'center', paddingLeft: 84, position: 'relative' },
   connectorLine: { position: 'absolute', left: 91, top: 0, bottom: 0, width: StyleSheet.hairlineWidth, backgroundColor: colors.border },
   driveBadge: {
