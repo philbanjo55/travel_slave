@@ -24,6 +24,10 @@ export const STUCK_MIN = 45;
 // Sweep 2 (C-12, 3 Dec 2026): 0, not 3: the last hour of daylight (Kelly's 4:35 PM picture, sun 0.6 deg) was never shown or
 // counted as "last daylight picture". Matches solver-actions frames / feeds (sun_altitude > 0).
 export const DAYLIGHT_ALT = 0;
+// The stopped-camera test measures from the sun at 3 deg, not 0 (sweep 2 review, N1): while the server still sent daylight
+// pictures only above 3 deg, every camera read "Stuck · stopped at 3:32 PM" at night (its 4:37 PM picture was never sent).
+// Measuring from 3 deg is right with either server cut, so a camera is called stopped only when it truly stopped early.
+export const STOPPED_ALT = 3;
 export const STOPPED_MIN = 65;
 
 export function oldText(min: number): string {

@@ -21,7 +21,7 @@ eq('tomorrow', visitOver('2026-12-04', 425, 510, '2026-12-03', 1013), false);
 
 // #10 B-6: two ages, each with its source
 const now = Date.parse('2026-12-03T23:53:00Z');
-eq('two ages', weatherAgesLine('2026-12-03T15:56:00Z', '2026-12-03T23:06:00Z', now), "Peaks: T's forecast, 8 h old · numbers: 47 min old");
+eq('two ages', weatherAgesLine('2026-12-03T15:56:00Z', '2026-12-03T23:06:00Z', now), "Peaks: forecast T used, 8 h old · numbers: 47 min old");
 eq('numbers only', weatherAgesLine(null, '2026-12-03T23:06:00Z', now), 'Numbers: 47 min old');
 
 // #12 B-10: Jenny Lake 100% cloud, low 57%: not "mostly high cloud"

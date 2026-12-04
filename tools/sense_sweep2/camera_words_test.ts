@@ -1,7 +1,7 @@
 // Sweep 2 #17 camera words (services/cameraAge): a dark / broken picture is never "Peaks hidden"; a stopped camera's time
 // carries its day; the daylight cut is the horizon.
 // npx esbuild tools/sense_sweep2/camera_words_test.ts --bundle --platform=node --outfile=/tmp/t.js && node /tmp/t.js
-import { DAYLIGHT_ALT, camShow, camerasNow, pictureClock, pictureWords, minSinceSunBelow } from '../../src/services/cameraAge';
+import { DAYLIGHT_ALT, STOPPED_ALT, camShow, camerasNow, pictureClock, pictureWords, minSinceSunBelow } from '../../src/services/cameraAge';
 let fail = 0;
 const eq = (name: string, got: any, want: any) => { const ok = JSON.stringify(got) === JSON.stringify(want); if (!ok) fail++; console.log(ok ? 'PASS' : 'FAIL', name, JSON.stringify(got), 'want', JSON.stringify(want)); };
 const tz = 'America/Denver';
@@ -22,5 +22,14 @@ eq('stopped line carries the day', s.line, 'Camera stopped at Wed 3:46 PM: last 
 eq('daylight cut is the horizon', DAYLIGHT_ALT, 0);
 // Kelly 43.66, -110.72 at 23:37 UTC 3 Dec: sun ~0.6 deg up, still daylight by the new cut
 eq('4:37 PM picture counts as daylight', minSinceSunBelow(43.66, -110.72, Date.parse('2026-12-03T23:37:00Z')), 0);
-console.log(fail ? `${fail} FAILED` : 'ALL PASS');
 process.exit(fail ? 1 : 0);
+// N1: the server still cutting at 3 deg: last picture 3:32 PM, now 9:24 PM: not stopped
+{
+  const now2 = Date.parse('2026-12-04T04:24:00Z');
+  const low = minSinceSunBelow(43.66, -110.72, now2, STOPPED_ALT);
+  const s2 = camShow({ loaded: true, failed: false, liveMin: null, night: true, stuck: false, savedMin: (now2 - Date.parse('2026-12-03T22:32:00Z')) / 60000, lowSunMin: low, savedClock: '3:32 PM' });
+  eq('3:32 PM last picture is not a stopped camera', s2.badge === 'stuck', false);
+  const s3 = camShow({ loaded: true, failed: false, liveMin: null, night: true, stuck: false, savedMin: (now2 - Date.parse('2026-12-03T19:05:00Z')) / 60000, lowSunMin: low, savedClock: '12:05 PM' });
+  eq('12:05 PM last picture is a stopped camera', s3.badge, 'stuck');
+}
+console.log(fail ? `${fail} FAILED` : 'ALL PASS');
