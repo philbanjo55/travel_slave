@@ -526,3 +526,19 @@ export function pictureDayClock(iso: string | null | undefined, tz: string | nul
     return d ? `${dayMonthOf(d)} ${hm}` : hm;
   } catch { return null; }
 }
+
+// Sweep 2 (#7, B-16): a stay that starts in daylight and runs past sunset says so on its stop page, as its trip-page card
+// does ("Ends after sunset"), with the sunset time; a visit that is over says it in the past. start / end in ms, clockOf
+// writes a time where the trip is.
+export function lateEndLine(start: number | null, end: number | null, lat: number | null | undefined, lng: number | null | undefined,
+  over: boolean, clockOf: (ms: number) => string): string | null {
+  if (start == null || end == null) return null;
+  const d = endsAfterDark([{ name: '', start, end, lat, lng }])[0];
+  return d ? `${over ? 'Ended' : 'Ends'} after sunset (${clockOf(d.sunset)})` : null;
+}
+
+// Sweep 2 (#7, B-16): the route's own time and the stop's length were two numbers with no label ("~4 h" in the head,
+// "6h 30m at this stop" in the foot). One line names both: "Ski ~4 h of a 6h 30m stop".
+export function trailTimeLine(word: string, routeTime: string, stayText: string | null | undefined): string {
+  return stayText ? `${word} ${routeTime} of a ${stayText} stop` : `${word} ${routeTime}`;
+}

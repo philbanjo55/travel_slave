@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native';
 import { format, parseISO } from 'date-fns';
 import { colors, spacing, radius } from '../../theme';
 import {
-  LIGHT_CHOICES, Light, ShotStatus, StopSettings, StopShot, TIER_CHOICES, clock12, dayChanges,
+  LIGHT_CHOICES, Light, clockAt, ShotStatus, StopSettings, StopShot, TIER_CHOICES, clock12, dayChanges,
   fetchStopSettings, labelMinutes, markShot, minutesLabel, saveStopSettings, tStaysTo, tzMinutes,
 } from '../../services/planner';
 import { skipWhy } from '../../services/plannerDay';
@@ -13,7 +13,8 @@ import { VERDICT_TEXT, Verdict, isLightOnly, peaksOutIn, verdictOf } from '../..
 import { mineLeftOut, mineVisit, movedTo, samePlace } from '../../services/plannerWeek';
 import { bestDayAhead, placeOnDay } from '../../services/bestDay';
 import { TCurve, TypicalSlot, bestWindow, daylit, fetchTypicalCurve, useSkyCurves } from '../../services/tCurve';
-import { chanceCmp, judgeStay, markWords, numberRepeats, tMoveWhy, takenBy, visitOver } from '../../services/stopPagePure';
+import { chanceCmp, judgeStay, lateEndLine, markWords, numberRepeats, tMoveWhy, takenBy, visitOver } from '../../services/stopPagePure';
+import { tripMs } from '../../services/cardWeather';
 import { CamNow, camNowText, camerasDisagree } from '../../services/cameraAge';
 import { replanFromNow } from '../../services/replanFromNow';
 import { failReplanNow, useReplanNow } from '../../services/replanNowStore';
@@ -93,6 +94,13 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
     return daylit(st?.lat, st?.lng);
   }, [days, stopId]);
   const stay = judgeStay(slots, s => at(s.t), s => s.pct, youMin, duration, lit ? (s => lit(s.t)) : null);
+  // a stay that runs past sunset says so, as the trip page's card does (sweep 2 #7, B-16: Jenny Lake 10:45 AM - 5:15 PM,
+  // sunset 4:47 PM, no word on its page)
+  const lateEnd = useMemo(() => {
+    const st: any = days.flatMap((d: any) => d.stops ?? []).find((x: any) => x.id === stopId);
+    return lateEndLine(tripMs(tripDate, youMin, tz), tripMs(tripDate, endMin, tz), st?.lat, st?.lng, over,
+      ms => clockAt(new Date(ms), tz));
+  }, [days, stopId, tripDate, youMin, endMin, tz, over]);
   // exactly the card's number: none where the card has none (no other source is filled in here)
   const p: number | null = hint && !hint.done ? hint.p : null;
   const dark = hint?.dark ?? null;
@@ -215,6 +223,7 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
                 : <Text style={st.q}>No chance for this stop at this time.</Text>}
           </View>
           {youText ? <Text style={st.yours} numberOfLines={2}>{youText}</Text> : null}
+          {lateEnd ? <Text style={[st.yours, { color: AMBER, fontWeight: '600' }]} accessibilityLabel={lateEnd}>{lateEnd}</Text> : null}
           {staysTo ? <Text style={st.yours} accessibilityLabel={`T stays to ${staysTo}`}>T stays to {staysTo}</Text> : null}
           {!over && tripDate === today && youMin != null && youMin <= clock.min + 60 && p != null && !typicalDay && camerasDisagree(camNow, Math.round(p * 100))
             ? <Text style={[st.yours, { color: AMBER, fontWeight: '600' }]} accessibilityLabel={camNowText(camNow!)}>{camNowText(camNow!)}</Text> : null}

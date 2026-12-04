@@ -1,5 +1,5 @@
 // Sweep 2, helper B (stop pages): npx esbuild tools/sense_sweep2/stop_b_test.ts --bundle --platform=node --outfile=/tmp/sb.js && node /tmp/sb.js
-import { markWords, visitOver, weatherAgesLine, cloudHigh, staySkyLine, visitDayFrames, pictureDayClock } from '../../src/services/stopPagePure';
+import { markWords, visitOver, weatherAgesLine, cloudHigh, staySkyLine, visitDayFrames, pictureDayClock, lateEndLine, trailTimeLine } from '../../src/services/stopPagePure';
 import { peaksWords, peaksOutIn, sourcesLine } from '../../src/services/plannerWords';
 import { placeLabels } from '../../src/components/planner/chartLabels';
 let fail = 0;
@@ -72,6 +72,19 @@ eq('sources line short', sourcesLine(6).length < 90, true);
   eq('picture today', pictureDayClock('2026-12-03T23:35:00Z', tz, now), 'Today 4:35 PM');
   eq('picture on the visit day', pictureDayClock('2026-12-01T18:37:00Z', tz, now), 'Tue 1 Dec 11:37 AM');
   eq('picture yesterday', pictureDayClock('2026-12-02T18:37:00Z', tz, now), 'Yesterday 11:37 AM');
+}
+// #7 B-16: Jenny Lake Tue 1 Dec 10:45 AM - 5:15 PM MST (43.75, -110.72); sunset ~4:47 PM
+{
+  const tz = 'America/Denver';
+  const clk = (ms: number) => new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', minute: '2-digit', hour12: true }).format(new Date(ms)).replace(/[\u00a0\u202f]/g, ' ');
+  const a = Date.parse('2026-12-01T17:45:00Z'), b = Date.parse('2026-12-02T00:15:00Z');
+  const ahead = lateEndLine(a, b, 43.75, -110.72, false, clk);
+  eq('ends after sunset, with the time', /^Ends after sunset \(4:4\d PM\)$/.test(ahead ?? ''), true);
+  eq('past tense when over', (lateEndLine(a, b, 43.75, -110.72, true, clk) ?? '').startsWith('Ended after sunset'), true);
+  eq('in daylight: nothing', lateEndLine(a, Date.parse('2026-12-01T21:00:00Z'), 43.75, -110.72, false, clk), null);
+  eq('no pin: nothing', lateEndLine(a, b, null, null, false, clk), null);
+  eq('trail line names both', trailTimeLine('Ski', '~4 h', '6h 30m'), 'Ski ~4 h of a 6h 30m stop');
+  eq('trail line, no stay', trailTimeLine('Hike', '~2 h', null), 'Hike ~2 h');
 }
 console.log(fail ? `${fail} FAILED` : 'all pass');
 if (fail) process.exit(1);
