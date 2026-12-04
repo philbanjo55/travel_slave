@@ -12,7 +12,9 @@ import { usePhotoUpload } from '../hooks/usePhotoUpload';
 import { useTripStore } from '../store/tripStore';
 import StopTCard from '../components/planner/StopTCard';
 import { labelMinutes, minutesLabel, skyAt, skyWords, tzMinutes } from '../services/planner';
-import { daylit, judgeStay, staySkyLine, weatherFromT } from '../services/stopPagePure';
+import { daylit, judgeStay, staySkyLine, visitOver, weatherFromT } from '../services/stopPagePure';
+import { driveBetween, overlapsOf, useDayDrives, useTripClock } from '../services/tripClock';
+import { driveWords } from '../services/dayOrder';
 import StopWeatherCard from '../components/StopWeatherCard';
 import StopWeatherCompact from '../components/StopWeatherCompact';
 import MissingScreen from '../components/MissingScreen';
@@ -148,6 +150,13 @@ export default function StopDetailScreen() {
   const wxFromT = weatherFromT(PLANNER_ON, planner);
 
   const stopDark = stopHintNow?.dark ?? null;
+  // Is this visit over (trip time)? A visit that is over is history: no overlap or late-arrival line (sweep 2 #3).
+  const clock = useTripClock(skyTz);
+  const startMin = labelMinutes(stop?.time_label);
+  const endMin = startMin != null ? startMin + Math.max(0, Number(stop?.duration_minutes ?? 0)) : null;
+  const stopOver = visitOver(day?.date, startMin, endMin, clock.date, clock.min);
+  // T's drive minutes between the day's stops (the trip page's own matrix), for the leg from the stop before by the clock
+  const dayDrives = useDayDrives(OPTION3_UI ? currentTripData?.trip?.id ?? null : null, day?.date, stops.map((x: any) => x.id));
   const { cams, reload: reloadCams } = useNearbyFrames(PLANNER_ON && stop?.lat != null && stop?.lng != null
     ? { lat: stop.lat, lng: stop.lng } : null);
   // While cameras load the picture's space is kept; with none near, the full
@@ -162,6 +171,23 @@ export default function StopDetailScreen() {
 
   if (!stop) return <MissingScreen loading={!currentTripData} what="stop" />;
   const trail = trailFor(trails, [stop.id], stop.name);
+  // Sweep 2 #3 (B-5): the trip page said "20 min drive, but the stops overlap by 1h" and the stop page nothing. For a visit
+  // still ahead, the same words from the same functions (dayOrder driveBetween + driveWords: the leg from the stop before by
+  // the clock); with no drive minutes yet, the trip page's overlap note ("Overlaps Oxbow Bend", dayOrder overlapsOf).
+  const legLine = (() => {
+    if (stopOver || !PLANNER_ON) return null;
+    if (prevStop) {
+      const storedPrev = stopIndex > 0 ? stops[stopIndex - 1] : null;
+      const leg = driveBetween(prevStop, stop, storedPrev, dayDrives, labelMinutes, OPTION3_UI);
+      if (leg.min != null) {
+        const dw = driveWords(leg.min, leg.gap);
+        if (dw.late) return `From ${prevStop.name}: ${dw.text}`;
+      }
+    }
+    const i = stops.findIndex((x: any) => x.id === stop.id);
+    const names = overlapsOf(stops, labelMinutes).get(i) ?? [];
+    return names.length ? `Overlaps ${names.join(', ')}` : null;
+  })();
 
   const allPhotos = photoGroupPhotos(groupStops);
   const { ref: refPhotos, field: fieldPhotos } = splitStopPhotos(allPhotos);   // also what the 3D view's photo card shows
@@ -246,6 +272,7 @@ export default function StopDetailScreen() {
           <Ionicons name="pencil" size={10} color={colors.textTertiary} />
         </TouchableOpacity>
       </View>
+      {legLine ? <Text style={styles.legLine} numberOfLines={2} accessibilityLabel={legLine}>{legLine}</Text> : null}
 
       <ScrollView showsVerticalScrollIndicator={false} directionalLockEnabled disableScrollViewPanResponder
         onScroll={pingNearView} scrollEventThrottle={100}
@@ -598,6 +625,8 @@ const styles = StyleSheet.create({
     paddingVertical: 3,
   },
   durText: { ...typography.labelMedium, color: colors.textTertiary },
+  // the trip page's amber drive words (sweep 2 #3)
+  legLine: { fontSize: 12, fontWeight: '600', color: '#e0b34a', paddingHorizontal: spacing.xl, marginTop: -spacing.xs, marginBottom: spacing.sm },
 
   nameRow: { flexDirection: 'row', alignItems: 'flex-start', paddingHorizontal: spacing.xl, paddingBottom: spacing.lg, gap: 14 },
   nameSection: { flex: 1, minWidth: 0, gap: spacing.sm },
