@@ -466,6 +466,8 @@ def robot_replan():
     s = find('Re-plan: ', 8)
     if s is None:
         over = find("Today's stops are done", 2)
+        if over is None and find('The trip is over', 2) is not None:
+            V.check('robot-replan-shown', None, 'the trip is over: nothing left to re-plan'); return
         V.check('robot-replan-shown', over is not None, "no Re-plan button and the card does not say today is over")
         return
     b = replan_button(s)
@@ -845,6 +847,8 @@ def _robot_walk():
     seen = {r['id'] for r in state().get('runs', [])}
     b = safe_tap('Re-plan: ', 'walk-1')
     if b is None:
+        if find('The trip is over', 2) is not None:
+            V.check('walk-1-tap', None, 'the trip is over: nothing left to re-plan'); return
         V.check('walk-1-tap', False, 'no Re-plan button'); return
     time.sleep(2); C.screenshot('walk-1-bar')
     wait_replan('1', seen)

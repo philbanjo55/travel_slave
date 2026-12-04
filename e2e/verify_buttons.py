@@ -307,6 +307,9 @@ def replan_now_card():
         scroll_top()
         if scroll_find("Today's stops are done") is not None:
             V.check('btn-replan-now-on-card', None, "today's stops are over: the card rightly has no Re-plan now"); return
+        scroll_top()
+        if V.has(C.capture(1), 'The trip is over'):
+            V.check('btn-replan-now-on-card', None, 'the trip is over: nothing left to re-plan'); return
     V.check('btn-replan-now-on-card', s is not None, "today's card on the trip page")
     if s is None:
         seen, _ = V.texts_all(6)
@@ -461,6 +464,11 @@ def today_auto_open():
         scroll_top()
         # In the evening (after today's last stop) the card says the day is done and has no Re-plan now.
         r = scroll_find("Today's stops are done")
+    if r is None:
+        scroll_top()
+        if V.has(C.capture(1), 'The trip is over'):
+            # sweep 2 (C-1): after the last day the page says the trip is over and has no today's card
+            V.check('today-auto-open', None, "the trip is over: no today's card to open on"); V.check('today-alive', C.app_alive()); return
     V.check('today-auto-open', r is not None, "opened on today's card without tapping a tab")
     V.check('today-alive', C.app_alive())
 
@@ -3277,7 +3285,10 @@ def option3_checks():
     # sweep 2 (C-1): once the trip is over the card says 'The trip is over' / 'Nothing left to re-plan' and has no button
     V.check('o3-replan-card', V.has(s, 'Re-plan from now on') or V.has(s, 'Re-plan from tomorrow on') or V.has(s, 'The trip is over', 'Nothing left to re-plan'),
             'the re-plan card at the top: ' + ' | '.join(t for t in s.all_texts if 'Re-plan' in t or 'trip is over' in t)[:120])
-    V.check('o3-planned-line', any(t.startswith('T planned') or t.startswith('Not planned') for t in s.all_texts), ' | '.join(t for t in s.all_texts if 'planned' in t)[:120])
+    if V.has(s, 'The trip is over'):
+        V.check('o3-planned-line', None, 'the trip is over: the card has no planned line')
+    else:
+        V.check('o3-planned-line', any(t.startswith('T planned') or t.startswith('Not planned') for t in s.all_texts), ' | '.join(t for t in s.all_texts if 'planned' in t)[:120])
     tiles = [c for c in s.clickables if re.match(r'Day \d+, ', c['label'])]
     V.check('o3-week-tiles', len(tiles) >= 3, f'{len(tiles)} day tiles: ' + ' ; '.join(c['label'][:50] for c in tiles[:4]))
     # 4 Dec 2026 (tiles 'no plan' after a roll): once the week is read no tile of a coming day says 'no plan', and the
@@ -3637,6 +3648,8 @@ def offline_o3():
             kept = any(re.search(r'\b\d+ out of 10\b', t) or t.strip() == '/10' for t in seen_r) or any(re.match(r'^\d+%$', t.strip()) for t in seen_r)
             orig('offo3-replan-keeps-plan', not seen_has(seen_r, "nothing to shoot on T's plan") and kept,
                  ' | '.join(t for t in seen_r if 'out of 10' in t or 'nothing to shoot' in t or t in ("T'S PLAN", 'THIS DAY'))[:200])
+        elif V.has(s, 'The trip is over'):
+            orig('offo3-replan-says-why', None, 'the trip is over: no Re-plan to try offline')
         else:
             orig('offo3-replan-says-why', False, 'no Re-plan card offline')
         # the weather grid from what the phone saved (opened online before the network went off)
