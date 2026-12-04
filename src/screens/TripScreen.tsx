@@ -590,6 +590,11 @@ export default function TripScreen() {
     return best ? best.out : null;
   })();
   const camLine = camNow && camerasDisagree(camNow, skyNowPct) ? camNowText(camNow) : null;
+  // How many visits of a place the trip has (a mark follows the place to all of them: the hold bubble says so, A-8).
+  const visitsOf = (name: string | null | undefined): number => {
+    const k = String(name ?? '').trim().toLowerCase();
+    return k ? tripDays.reduce((n: number, d: any) => n + (d.stops ?? []).filter((x: any) => String(x.name ?? '').trim().toLowerCase() === k).length, 0) : 1;
+  };
   // Press and hold (T12): a stop's mark only once its time has come (trip time); before that the bubble says so.
   const notYet = (item: any): string | null => {
     if (!day?.date || pastDay || day.date < clock.date) return null;
@@ -794,7 +799,7 @@ export default function TripScreen() {
             camNow={camNow && !nowAt?.passed[index] && (labelMinutes(item.time_label) ?? 1e9) <= clock.min + 60 ? camNow : null}
             planner={planner} ghost={ghostRows ? ghostRows[index]?.tag : null}
             // any photo stop, at once: waiting for T's plan to load made an early hold open the stop page (emulator, 29 Nov 2026)
-            onHold={OPTION3_UI ? (x, y) => setMarkFor({ stopId: item.id, name: item.name, x, y, notYet: notYet(item),
+            onHold={OPTION3_UI ? (x, y) => setMarkFor({ stopId: item.id, name: item.name, x, y, notYet: notYet(item), visits: visitsOf(item.name),
               status: planner?.nailed?.has(item.id) ? 'nailed' : planner?.got?.has(item.id) ? 'got' : null }) : undefined}
             // a finished day, or a row whose time is over, is history: no overlap advice (rule 6; emulator run 7, 1 Dec 2026)
             drive={OPTION3_UI ? driveOf(index) : undefined} overlap={pastDay || nowAt?.passed[index] ? null : overlaps.get(index) ?? null}
