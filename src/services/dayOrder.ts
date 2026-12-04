@@ -117,14 +117,20 @@ export function overlapsByList(rows: ListRow[], kinds: RowKind[] | null,
 // and this row's start (null when either has no time).
 // matrixOnly (parity Q-05, Phil 2 Dec 2026; the new look): only T's own drive matrix (or its copy saved on the phone),
 // never the stop's stored leg (it read 4 min where T's matrix says 22): no minutes until the matrix is there.
+// overlap (only when gap < 0; sweep 2, N8-2 / A-3): how long the two stays really share, min(end A, end B) - start B. Sun's
+// Snake River Overlook 7:45-8:15 AM inside Jenny Lake 7:00 AM-1:30 PM overlaps by 30 min, not "5h 45m" (end A - start B).
+// 0 = this row has no length (a Sleep stop): it simply starts before the row above ends.
 export function driveBetween(prev: any, row: any, storedPrev: any, matrix: Map<string, number> | null | undefined,
-                             minutesOf: (label?: string | null) => number | null, matrixOnly = false): { min: number | null; gap: number | null } {
+                             minutesOf: (label?: string | null) => number | null, matrixOnly = false): { min: number | null; gap: number | null; overlap?: number } {
   if (!prev || !row) return { min: null, gap: null };
   const m = matrix?.get(`${prev.id}>${row.id}`);
   const min = m != null ? m : !matrixOnly && storedPrev && storedPrev.id === prev.id ? (row.drive_override_minutes ?? null) : null;
   const a = minutesOf(prev.time_label), b = minutesOf(row.time_label);
   const gap = a == null || b == null ? null : b - (a + Number(prev.duration_minutes ?? 0));
-  return { min, gap };
+  if (gap == null || gap >= 0 || a == null || b == null) return { min, gap };
+  const endA = a + Number(prev.duration_minutes ?? 0), dB = Number(row.duration_minutes ?? 0);
+  const endB = b + (dB > 0 ? dB : 0);
+  return { min, gap, overlap: Math.max(0, Math.min(endA, endB) - Math.max(a, b)) };
 }
 
 
@@ -133,9 +139,12 @@ export function driveBetween(prev: any, row: any, storedPrev: any, matrix: Map<s
 // held). A drive that fits says only the drive; one longer than the gap says how late it gets there; rows that overlap say
 // the overlap. min = drive minutes, gap = minutes from the end of the row above to the start of this one (null = unknown).
 const hm = (m: number) => (m < 60 ? `${m} min` : m % 60 ? `${Math.floor(m / 60)}h ${m % 60}m` : `${Math.floor(m / 60)}h`);
-export function driveWords(min: number, gap: number | null | undefined): { text: string; late: boolean } {
+// overlap = driveBetween's real shared time (sweep 2, N8-2); not given = -gap (old callers). A row with no length that
+// starts inside the row above (overlap 0) arrives late: the drive starts when the row above ends.
+export function driveWords(min: number, gap: number | null | undefined, overlap?: number | null): { text: string; late: boolean } {
   if (gap == null || min <= gap + 2) return { text: hm(min), late: false };
-  if (gap < 0) return { text: `${hm(min)} drive, but the stops overlap by ${hm(-gap)}`, late: true };
+  const ov = gap < 0 ? (overlap ?? -gap) : 0;
+  if (gap < 0 && ov > 0) return { text: `${hm(min)} drive, but the stops overlap by ${hm(ov)}`, late: true };
   return { text: `${hm(min)} drive, arrives ${hm(min - gap)} late`, late: true };
 }
 

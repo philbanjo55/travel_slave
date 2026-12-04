@@ -74,7 +74,7 @@ export function TimelineRow({ item, index, isLast, weather, planner, onPress, gh
   onHold?: (x: number, y: number) => void;
   ghost?: GhostTag | null; change?: DayChange | null; onChip?: () => void; popover?: React.ReactNode;
   // The drive from the row above in clock order (tripClock driveBetween); undefined = the stored leg (old callers).
-  drive?: { min: number | null; gap: number | null } | null;
+  drive?: { min: number | null; gap: number | null; overlap?: number } | null;
   // Names of the rows this one overlaps in time (tripClock overlapsOf).
   overlap?: string[] | null;
   // The day is over (history: what was there and Phil's marks, nothing to act on); over = this row's own time has passed.
@@ -88,7 +88,9 @@ export function TimelineRow({ item, index, isLast, weather, planner, onPress, gh
   const drive = index === 0 ? null : driveIn === undefined ? item.drive_override_minutes : driveIn?.min ?? null;
   // A drive longer than the time between the two stops: the times on the list cannot both hold. Rows that overlap say so
   // (round 8, NEWER-6); a drive that does not fit says how late it arrives (round 10, R3-4), never "5 min between stops".
-  const dw = drive ? driveWords(drive, driveIn ? driveIn.gap : null) : null;
+  // A drive into a row that is over (a finished day, or today's row whose time has passed) is history: the minutes only,
+  // no amber "late" / "overlap" advice (sweep 2, A-3: finished days kept "overlap by 5h 45m" under "This day is over").
+  const dw = drive ? (past || over ? driveWords(drive, null) : driveWords(drive, driveIn ? driveIn.gap : null, driveIn?.overlap)) : null;
   // A faded row is Phil's own list, checked at his own times (round 10, R3-9): it says the clash is on his list, since the
   // row it names may show at T's time on screen.
   const ov = overlap?.length ? `${g === 'skipped' ? 'On your list it overlaps' : 'Overlaps'} ${overlap.map(shortStop).join(', ')}` : null;
