@@ -1,0 +1,243 @@
+[
+ {
+  "id": "B-1",
+  "title": "Same past visit reads 'Done' on the day page but 'Not marked' / 'Not shot yet' on its stop page",
+  "screens": [
+   "a/020_d7-page-1.jpg",
+   "a/021_d7-page-2.jpg",
+   "a/026_stop-snake-river-overlook-2.jpg",
+   "a/035_stop-oxbow-bend-2.jpg",
+   "a/043_stop-teton-point-turnout-2.jpg",
+   "a/051_stop-willow-flats-overlook-2.jpg",
+   "b/109_stop-snake-river-overlook-2.jpg",
+   "b/115_stop-jenny-lake-2.jpg"
+  ],
+  "quote": "Day page: 'Snake River Overlook GOD Done', 'Oxbow Bend A Done', 'Teton Point Turnout S Done'. Stop page: 'This visit is over / Not marked' and in the settings row 'Not shot yet'.",
+  "why": "Three words for one state. 'Done' on the day reads as 'I got it'; the stop page says nothing was marked and the place is not shot yet (T still wants it). Phil cannot tell from the day page that these places are still open, and the two screens contradict each other.",
+  "checked": "Code: DayTimeline.tsx writes 'Done' for any past unmarked row (comment line 256), StopTCard.tsx line 198 writes 'Not marked'. solver_stop_settings for these stops has no shot_status (unmarked).",
+  "sure": "sure",
+  "weight": "high"
+ },
+ {
+  "id": "B-2",
+  "title": "Glacier View stop page says this Thursday visit was marked Nailed; it was nailed on Saturday",
+  "screens": [
+   "a/055_stop-glacier-view-turnout-top.jpg",
+   "a/058_stop-glacier-view-turnout-2.jpg",
+   "a/021_d7-page-2.jpg"
+  ],
+  "quote": "Stop page (Thu 3 Dec visit 2:05 PM): pill 'Nailed it', 'This visit is over / You marked it: Nailed it', tile 'Thu 3 Nailed'. Day page, same row: 'Glacier View Turnout GOD Nailed Sat'.",
+  "why": "The stop page reads as if he nailed it at this Thursday visit; the day page (correctly) says Saturday. Same mark, two different stories; the stop page should say when.",
+  "checked": "solver_stop_settings for stop 75d5662a: shot_status nailed, shot_at 2026-11-29 02:05 UTC = Sat 28 Nov 7:05 PM Jackson time.",
+  "sure": "sure",
+  "weight": "medium"
+ },
+ {
+  "id": "B-3",
+  "title": "'Sources unsure about the peaks' when all 6 sources lean hidden; 10 minutes later the same sources read 'All 6 say peaks hidden'",
+  "screens": [
+   "a/048_stop-willow-flats-overlook-top.jpg",
+   "a/040_stop-teton-point-turnout-top.jpg",
+   "a/023_stop-snake-river-overlook-top.jpg",
+   "a/032_stop-oxbow-bend-top.jpg"
+  ],
+  "quote": "Willow Flats 8:45 AM: 'Sources unsure about the peaks at 8:45 AM'. Teton Point 8:55 AM: 'All 6 say peaks hidden at 8:55 AM'. Snake River / Oxbow: '... sources unsure about the peaks'.",
+  "why": "At 8:45 none of the 6 sources says the peaks are out, yet the words say the sources are 'unsure'; at 8:55 the same 6 sources become 'All 6 say peaks hidden'. To Phil the sources flip from undecided to unanimous in 10 minutes on one sky. The page never shows the number (24% vs 6%) that drives the switch, so the words cannot be checked against anything on screen.",
+  "checked": "t_day_sky(Teton Live, 3 Dec): 14:45-15:45 UTC (7:45-8:45 AM) out 27/24% with n=0 of 6; 16:00 UTC (9:00 AM) out 6%, n=0. plannerWords.countDisagrees: n=0 beside 24-27% is refused (|0-24|>4) -> 'sources unsure'; n=0 beside 6% (<10) -> 'all 6 say peaks hidden'. Teton Point 8:55 is read at the 9:00 slot (nearest), so it is also labelled with a time that is not the slot's.",
+  "sure": "sure",
+  "weight": "medium"
+ },
+ {
+  "id": "B-4",
+  "title": "Weather headline 'Even at 7:45 AM, your stay's best moment: ...' reads as a verdict and gives no number; temperature and words are for different times",
+  "screens": [
+   "a/023_stop-snake-river-overlook-top.jpg",
+   "a/032_stop-oxbow-bend-top.jpg"
+  ],
+  "quote": "'28°F  Even at 7:45 AM, your stay's best moment: sources unsure about the peaks'",
+  "why": "'Even' is the first word Phil sees, next to where the verdict usually is: it reads like 'even odds' (the old Toss-up idea), while it means 'even at the best moment it is poor' (27%). No percentage appears on the card or the over-visit T card, so 'best moment' has nothing to compare. The 28°F is at 7:05 (stop start) while the words are for 7:45, in one line.",
+  "checked": "stopPagePure.staySkyLine: below 40% the line starts 'Even at <time>, your stay's best moment'. Data: 7:45 AM = 27% (t_day_sky). StopTCard hides the CHANCE number for a visit that is over.",
+  "sure": "sure",
+  "weight": "medium"
+ },
+ {
+  "id": "B-5",
+  "title": "Stop pages show overlapping visits with no warning ('From' the previous stop that is still running)",
+  "screens": [
+   "a/023_stop-snake-river-overlook-top.jpg",
+   "a/032_stop-oxbow-bend-top.jpg",
+   "a/040_stop-teton-point-turnout-top.jpg",
+   "a/048_stop-willow-flats-overlook-top.jpg",
+   "b/106_stop-snake-river-overlook-top.jpg",
+   "b/112_stop-jenny-lake-top.jpg",
+   "a/020_d7-page-1.jpg"
+  ],
+  "quote": "Snake River '7:05 AM — 8:30 AM'; Oxbow '7:30 AM — 8:15 AM · From Snake River Overlook'. Willow Flats '8:45 AM — 9:05 AM'; Teton Point '8:55 AM — 9:15 AM · From Willow Flats Overlook'. Tue Snake River '9:30 AM — 10:00 AM · From Taggart & Bradley Lakes'. Day page: '20 min drive, but the stops overlap by 1h'.",
+  "why": "The day page says the stops overlap; the stop pages present each time as if it were possible (Oxbow starts while he is still at Snake River until 8:30; Tue Snake River at 9:30 while Taggart & Bradley runs 6:30 AM to 1:10 PM and Jenny Lake starts 10:45). On the stop page, where he edits the time, nothing tells him.",
+  "checked": "stops table, Teton Live 3 Dec: Snake River 7:05 85 min, Oxbow 7:30 45 min, Willow Flats 8:45 20 min, Teton Point 8:55 20 min; 1 Dec: Taggart & Bradley 6:30 AM 400 min, Snake River 9:30 30 min, Jenny Lake 10:45 390 min.",
+  "sure": "sure",
+  "weight": "medium"
+ },
+ {
+  "id": "B-6",
+  "title": "Weather card says 'stop weather 47m old' but its peaks words come from T's forecast, which the trip page calls 20 h old",
+  "screens": [
+   "a/023_stop-snake-river-overlook-top.jpg",
+   "a/040_stop-teton-point-turnout-top.jpg",
+   "a/020_d7-page-1.jpg"
+  ],
+  "quote": "Stop card: 'Forecast today · stop weather 47m old'. Trip page: 'T planned 8 h ago · T's forecast 20 h old'.",
+  "why": "The only age on the card is 47 min, so the peaks line under it reads as fresh. The line actually comes from T's build made at 8:56 AM (about 8 h before) on a forecast the trip page calls 20 h old. Two ages for 'the forecast' on two screens, and the card's age does not apply to its own headline.",
+  "checked": "t_day_sky(3 Dec) returns made 2026-12-03 15:56 UTC (8:56 AM MST, kind earlyf); the 47m age is the display weather pull (weather_forecasts), a different source.",
+  "sure": "sure",
+  "weight": "medium"
+ },
+ {
+  "id": "B-7",
+  "title": "Chart labels 'BEST' and 'YOU 7:30' drawn on top of each other",
+  "screens": [
+   "a/032_stop-oxbow-bend-top.jpg",
+   "a/035_stop-oxbow-bend-2.jpg"
+  ],
+  "quote": "'BEYOU 7:30' (BEST half hidden under YOU 7:30)",
+  "why": "Unreadable label at the one moment that matters (his time vs the best time).",
+  "checked": "TChart.tsx: the BEST label is right-aligned to the end of the best window; when the window is the first slots its box goes left of the chart and the overlap test does not catch the clipped text.",
+  "sure": "sure",
+  "weight": "low"
+ },
+ {
+  "id": "B-8",
+  "title": "Snake River 7:05 AM visit: no YOU mark on the chart",
+  "screens": [
+   "a/026_stop-snake-river-overlook-2.jpg",
+   "a/027_stop-snake-river-overlook-3.jpg"
+  ],
+  "quote": "Chart shows 'BEST' and 'GOOD BET · 70%' only; Oxbow 7:30 on the same morning shows 'YOU 7:30'.",
+  "why": "His own stop time is missing from the chart on this page while it shows on the next stop's page; he cannot see where his 7:05-8:30 stay sits against the line.",
+  "checked": "TChart.tsx: the chart keeps only daylight slots; YOU is drawn only within 20 min of a slot, and the first daylight slot is ~7:45, 40 min after 7:05.",
+  "sure": "sure",
+  "weight": "low"
+ },
+ {
+  "id": "B-9",
+  "title": "Jenny Lake: headline 'best of your stay' at 10:45 while the chart's BEST mark sits at about 9:15, before his stay",
+  "screens": [
+   "b/112_stop-jenny-lake-top.jpg",
+   "b/115_stop-jenny-lake-2.jpg",
+   "b/116_stop-jenny-lake-3.jpg"
+  ],
+  "quote": "'Sources unsure about the peaks at 10:45 AM, best of your stay' vs chart 'BEST' band ~9:00-9:45 and 'YOU 10:45'",
+  "why": "Two 'best' times on one page with nothing saying one is the day's and one is the stay's. And 'best of your stay' sits beside 'sources unsure' with no number, so it is unclear whether the best is any good.",
+  "checked": "t_day_sky(1 Dec): 9:00-9:45 AM 42%, 10:00-10:45 AM 40%; staySkyLine writes 'best of your stay' at 40% or more.",
+  "sure": "sure",
+  "weight": "low"
+ },
+ {
+  "id": "B-10",
+  "title": "Jenny Lake weather: 'low cloud 57%' next to 'mostly high cloud'",
+  "screens": [
+   "b/112_stop-jenny-lake-top.jpg",
+   "b/113_stop-jenny-lake-weather-more.jpg"
+  ],
+  "quote": "'Cloud 100% / high cloud' and 'low cloud 57% · mostly high cloud'",
+  "why": "57% low cloud is enough to hide the peaks; calling the sky 'mostly high cloud' (meaning above the peaks, harmless) right beside it contradicts itself.",
+  "checked": "stopPagePure.cloudHigh: says high cloud whenever total >= 60, low < 60, high >= 50 and high > low, so 57% low still qualifies.",
+  "sure": "sure",
+  "weight": "low"
+ },
+ {
+  "id": "B-11",
+  "title": "Stop notes give numbers that disagree with the app's own",
+  "screens": [
+   "a/061_stop-glacier-view-turnout-5.jpg",
+   "a/056_stop-glacier-view-turnout-weather-more.jpg",
+   "a/039_stop-oxbow-bend-6.jpg",
+   "a/036_stop-oxbow-bend-3.jpg"
+  ],
+  "quote": "Glacier View note 'Sunset ~4:58' vs card 'SUNSET 4:46 PM'. Oxbow note 'Moran ~259°, 5.5° high, 18 mi away' vs 3D 'Mount Moran W · 18.6 km away'.",
+  "why": "Same fact, two values on one page. 18 mi is about 29 km; the 3D's 18.6 km matches the map. Sunset is 12 minutes off.",
+  "checked": "Rough distance Oxbow Bend (43.866,-110.548) to Mount Moran summit (43.835,-110.776): about 18.6 km. Notes are stored text (stops.info), not computed.",
+  "sure": "sure",
+  "weight": "low"
+ },
+ {
+  "id": "B-12",
+  "title": "Stop notes use internal words and old labels",
+  "screens": [
+   "a/030_stop-snake-river-overlook-6.jpg",
+   "a/047_stop-teton-point-turnout-6.jpg",
+   "a/028_stop-snake-river-overlook-4.jpg"
+  ],
+  "quote": "'CAMERAS TO CHECK (added 9 Nov 2026, Feeds page in the TEST app):' and 'Vantages A/B/C as Day 2.'",
+  "why": "'TEST app' and 'Feeds page' are build words; 'Vantages A/B/C' match no shot on the page (the shots are 'low on the river', 's curve', 'retake of last year').",
+  "checked": "stops.info of c648570d starts '[S] · MOVABLE · Second look in different weather. Vantages A/B/C as Day 2.'",
+  "sure": "sure",
+  "weight": "low"
+ },
+ {
+  "id": "B-13",
+  "title": "Past day's stop page shows today's camera picture above that day's weather",
+  "screens": [
+   "b/106_stop-snake-river-overlook-top.jpg",
+   "b/112_stop-jenny-lake-top.jpg"
+  ],
+  "quote": "Tue 1 Dec visit 9:30 AM: camera picture stamped '2026-12-03 03:33:51 PM', 'night there · 1 h 23 min old'; weather card below 'stop weather 2d old'.",
+  "why": "The top of a Tuesday visit's page is a Thursday-afternoon picture. Phil could read it as what the sky did at his Tuesday visit. The same happens on Thursday's morning visits (afternoon picture over 7 AM weather), though there it is at least the same day.",
+  "checked": "not checked in code beyond the on-screen stamp",
+  "sure": "sure",
+  "weight": "low"
+ },
+ {
+  "id": "B-14",
+  "title": "Weather 'More' panel: technical words and a long sentence",
+  "screens": [
+   "a/024_stop-snake-river-overlook-weather-more.jpg",
+   "b/113_stop-jenny-lake-weather-more.jpg"
+  ],
+  "quote": "'786 hPa', 'Compare models', 'Check this forecast against Open-Meteo', '6 weather sources for this day. The count can change from day to day: a source with no forecast for the day, or one that only repeats another's, is left out.'",
+  "why": "786 hPa is the pressure at 6,800 ft and looks wrong to anyone used to ~1013; 'models' and 'Open-Meteo' are internal names; the source-count sentence is long text Phil asked to avoid.",
+  "checked": "not checked",
+  "sure": "sure",
+  "weight": "low"
+ },
+ {
+  "id": "B-15",
+  "title": "Day tile word for the page's own day differs from the card's pill; Jenny Lake's Thursday tile is a bare dash",
+  "screens": [
+   "a/026_stop-snake-river-overlook-2.jpg",
+   "b/109_stop-snake-river-overlook-2.jpg",
+   "b/116_stop-jenny-lake-3.jpg"
+  ],
+  "quote": "Thu visit: pill 'Over', tile 'Thu 3 Earlier'. Tue visit: tile 'Tue 1 Over', 'Thu 3 Earlier'. Jenny Lake: tile 'Thu 3 –'.",
+  "why": "Over and Earlier mean the same thing here; the dash means 'not in T's plan' but only the screen-reader label says so.",
+  "checked": "StopTCard.tsx tile word: past -> 'Over', today's over visit -> 'Earlier', nothing -> '–'.",
+  "sure": "sure",
+  "weight": "low"
+ },
+ {
+  "id": "B-16",
+  "title": "Jenny Lake stay runs past sunset with no word on the stop page; ski loop '~4 h' vs '6h 30m at this stop'",
+  "screens": [
+   "b/112_stop-jenny-lake-top.jpg",
+   "b/115_stop-jenny-lake-2.jpg"
+  ],
+  "quote": "'10:45 AM — 5:15 PM', 'Sun 7:37–4:47', 'XC SKI 9.2 mi loop · 250 ft up · ~4 h', '6h 30m at this stop'",
+  "why": "The stay ends 28 min after sunset on a page that knows the sunset time. The loop time and stop length differ by 2.5 h without saying the rest is shooting time. The visit is over, so it matters less here, but the same page reads the same way before a visit.",
+  "checked": "stops: Jenny Lake 1 Dec 10:45 AM, 390 min.",
+  "sure": "unsure",
+  "weight": "low"
+ },
+ {
+  "id": "B-17",
+  "title": "3D says the subject and you are 'in the sun' under a clear sky while the card above says all sources have the peaks hidden",
+  "screens": [
+   "a/045_stop-teton-point-turnout-4.jpg",
+   "a/040_stop-teton-point-turnout-top.jpg"
+  ],
+  "quote": "3D: 'The slopes below the Grand: in the sun · You: in the sun' (bright yellow), clear blue rendered sky; weather card: 'All 6 say peaks hidden at 8:55 AM', 'Cloud 85%'.",
+  "why": "The 3D is sun geometry only, but nothing says so near those lines; in bold yellow it reads as a forecast and contradicts the card.",
+  "checked": "not checked",
+  "sure": "unsure",
+  "weight": "low"
+ }
+]
