@@ -6,7 +6,7 @@ import { format } from 'date-fns';
 import { CameraFrame, PhilLabel, labelFrame, frameSummary, ago, clockAt, solverAction } from '../../services/planner';
 import { colors, spacing, radius, typography } from '../../theme';
 import { shortStop } from '../../services/dayOrder';
-import { STOPPED_ALT, camShow, minSince, minSinceSunBelow, minSinceSunDown, nightAt, oldText, pictureClock } from '../../services/cameraAge';
+import { STOPPED_ALT, YT_LAG_MIN, isYouTubeStill, camShow, minSince, minSinceSunBelow, minSinceSunDown, nightAt, oldText, pictureClock } from '../../services/cameraAge';
 
 const LABELS: { key: PhilLabel; text: string }[] = [
   { key: 'clear', text: 'Hills clear' },
@@ -93,7 +93,7 @@ export function liveMin(live: { picture: string | null }, tz: string | null | un
   return minSince(sourceIso, now);
 }
 // The words for one camera's picture on show: live (with its own age), saved (with its own age), or neither.
-export function showFor(c: CameraFrame, live: { picture: string | null; failed: boolean } | null, now: number, opts?: { sourceIso?: string | null; stuck?: boolean; night?: boolean | null; printsClock?: boolean }) {
+export function showFor(c: CameraFrame, live: { picture: string | null; failed: boolean; at?: Date } | null, now: number, opts?: { sourceIso?: string | null; stuck?: boolean; night?: boolean | null; printsClock?: boolean }) {
   const savedAt = c.frame ? c.frame.taken_at ?? c.frame.captured_at : null;
   const night = opts?.night ?? nightAt(c.camera.lat, c.camera.lng, now) ?? false;
   // (round 12, R4-6) how long it has been dark at the camera, and the saved picture's time there: a camera that stopped in
@@ -104,8 +104,13 @@ export function showFor(c: CameraFrame, live: { picture: string | null; failed: 
   const lowSunMin = hasPos ? minSinceSunBelow(c.camera.lat, c.camera.lng, now, STOPPED_ALT) : null;
   // with its day when it is not today there (sweep 2, C-10: "Camera stopped at 3:46 PM" was yesterday's 3:46 PM)
   const savedClock = pictureClock(savedAt, c.camera.tz, now);
+  let lm = live && !live.failed ? liveMin(live, c.camera.tz, now, opts?.sourceIso) : null;
+  // A YouTube still has no time of its own: since this phone downloaded it + the measured lag (YT_LAG_MIN), in daylight
+  // and while the camera is not stuck (those keep the saved daylight picture).
+  const est = lm == null && !!live && !live.failed && !!live.at && !night && !opts?.stuck && isYouTubeStill(c.camera.image_url);
+  if (est) lm = Math.max(0, (now - live!.at!.getTime()) / 60000) + YT_LAG_MIN;
   return camShow({
-    loaded: !!live, failed: !!live?.failed, liveMin: live && !live.failed ? liveMin(live, c.camera.tz, now, opts?.sourceIso) : null,
+    loaded: !!live, failed: !!live?.failed, liveMin: lm, liveEst: est,
     night, stuck: !!opts?.stuck, savedMin: c.frame?.url ? minSince(savedAt, now) : null, sunDownMin, lowSunMin, savedClock,
     // the camera prints its own clock (solver-actions has_clock, from the labeller's camera_time_text)
     printsClock: opts?.printsClock ?? !!(c.frame as any)?.has_clock,
