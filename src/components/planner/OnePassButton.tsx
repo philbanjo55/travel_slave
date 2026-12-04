@@ -7,6 +7,7 @@ import { failReplanNow, useReplanNow } from '../../services/replanNowStore';
 import { useTripStore } from '../../store/tripStore';
 import { errText } from '../../utils/errText';
 import { supabase } from '../../services/supabase';
+import { useTripOver } from '../../services/tripOver';
 
 // Re-plan taps go to app_logs (27 Nov 2026: on Phil's phone the card's Re-plan sent no request, on the emulator it
 // failed once and worked once): each touch, whether it became a press, and what the server said.
@@ -23,6 +24,7 @@ export function OnePassButton({ tripId, variant, onStarted, onError, disabled }:
   onStarted?: (s: OnePassStart) => void; onError?: (message: string) => void; disabled?: boolean;
 }) {
   const mode = useReplanMode(tripId);
+  const tripOver = useTripOver(tripId);
   const now = useReplanNow(tripId);
   const { currentTripData } = useTripStore();
   const [starting, setStarting] = useState(false);
@@ -41,6 +43,15 @@ export function OnePassButton({ tripId, variant, onStarted, onError, disabled }:
   const off = busy || !!disabled;
   // the button's state as it changes (a tap on a disabled button reaches neither log above)
   useEffect(() => { if (variant === 'card') tapLog('Re-plan button', { trip: tripId, mode, phase: now.phase, off }); }, [off, mode, variant]);
+  // The trip is over (sweep 2, C-1): nothing left to re-plan, so no button (the server would still answer "Tomorrow on").
+  if (tripOver) {
+    if (variant === 'link') return null;
+    return (
+      <View style={variant === 'pill' ? styles.pill : [styles.card, { opacity: 0.6 }]} accessibilityLabel="The trip is over: nothing left to re-plan">
+        <Text style={variant === 'pill' ? styles.pillText : styles.cardText}>Trip over</Text>
+      </View>
+    );
+  }
   if (variant === 'link') {
     return (
       <TouchableOpacity onPress={go} disabled={off} accessibilityRole="button" accessibilityLabel={label} style={styles.linkBtn}>

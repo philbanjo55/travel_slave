@@ -40,6 +40,7 @@ import { errText } from '../utils/errText';
 import { DayBar, NowLine, ReplanFromNowBar, TripMenu, WeekStrip, skipWords, weekTiles } from '../components/planner/Option3';
 import { stopHint } from '../services/stopHint';
 import { clockOrder, dayOver, driveBetween, drivePrev, nowPlace, overlapsByList, useDayDrives, useTripClock } from '../services/tripClock';
+import { tripIsOver } from '../services/oldPlanner';
 import { auditLines, busyToday, tierWords, useWeekAudit } from '../services/weekAudit';
 import { useTripPlaces } from '../services/stopsPage';
 import { useTPlans } from '../services/weatherGridData';
@@ -161,6 +162,9 @@ export default function TripScreen() {
   const todayStops = tripDays.find((d: any) => d.date === clock.date)?.stops ?? [];
   const todayOver = OPTION3_UI && dayOver(todayStops, clock.min, labelMinutes);
   const pastDay = !!shownDay?.date && (isPastDay(shownDay.date, planTz) || (todayOver && shownDay.date === clock.date));
+  // The whole trip is over (sweep 2, A-1): after its last day, or its last day with every shoot stop ended. The Re-plan bar
+  // then says so and offers nothing; the old Planner reads the same rule (oldPlanner tripIsOver).
+  const tripOver = OPTION3_UI && tripIsOver(tripDays, clock.date, clock.min);
   // What accepting T's plan for the rest of the trip does (every day it changes, set aside,
   // tight connections), shown before Accept.
   // A preview that fails (no signal, server error, 20 s timeout) says so and can be tried again (27 Nov 2026: the
@@ -346,13 +350,15 @@ export default function TripScreen() {
   // The last trip day T planned on a real forecast (the rest are typical light): "forecast to Mon".
   // Round 12 (T16: "forecast to Thu" was a guess for a reader): "forecast reaches Thu", or "forecast covers every day left"
   // when it reaches the trip's last day.
+  // Only days still ahead count (sweep 2, A-1: on the last evening, today alone read "covers every day left").
   const forecastTo = useMemo(() => {
-    const ds = (planner?.week?.days ?? []).filter(d => d.date >= todayDate && d.run && !isLightOnly(d.run)).map(d => d.date).sort();
+    if (tripOver) return null;
+    const ds = (planner?.week?.days ?? []).filter(d => (todayOver ? d.date > todayDate : d.date >= todayDate) && d.run && !isLightOnly(d.run)).map(d => d.date).sort();
     if (!ds.length) return null;
     const last = ds[ds.length - 1];
     const lastTrip = tripDays.map((d: any) => d.date).filter(Boolean).sort().pop();
     return lastTrip && last >= lastTrip ? 'covers every day left' : `reaches ${format(parseISO(last), 'EEE')}`;
-  }, [planner?.week, todayDate, tripDays]);
+  }, [planner?.week, todayDate, tripDays, todayOver, tripOver]);
   const places3 = useMemo(() => {
     const names = new Set<string>();
     for (const d of tripDays) for (const st of d.stops ?? []) if (planner?.tiers.has(st.id) && !st.time_locked) names.add(st.name);
@@ -654,7 +660,7 @@ export default function TripScreen() {
           onOpenPlanner={() => navigation.navigate('Planner', { tripId })} />
       ) : null}
 
-      {OPTION3_UI ? <ReplanFromNowBar tripId={tripId} tripTitle={trip.title} run={newestRun} tz={planTz} forecastTo={forecastTo} nowLabel={clock.label !== clockAt(new Date()) ? clock.label : null} />
+      {OPTION3_UI ? <ReplanFromNowBar tripId={tripId} tripTitle={trip.title} run={newestRun} tz={planTz} forecastTo={forecastTo} nowLabel={clock.label !== clockAt(new Date()) ? clock.label : null} over={tripOver} />
         : PLANNER_ON ? <PlanningStrip tripId={tripId} onView={() => navigation.navigate('Planner', { tripId, tab: 'plans', date: day?.date })} /> : null}
 
       <View style={styles.tabBarWrapper}>

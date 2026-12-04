@@ -68,7 +68,9 @@ function useDayForecast(tripId: string | null, date: string, planAt: string | nu
 
 // ----- Re-plan from now on --------------------------------------------------------------------------------------------
 
-export function ReplanFromNowBar({ tripId, tripTitle, run, tz, forecastTo, nowLabel }: { tripId: string; tripTitle?: string; run: PlanRun | null; tz?: string; forecastTo?: string | null; nowLabel?: string | null }) {
+// over: the trip is over (oldPlanner tripIsOver; sweep 2, A-1): the bar says so and offers no Re-plan (the server's mode
+// still reads "tomorrow on" after the last day: T's routing is not changed here).
+export function ReplanFromNowBar({ tripId, tripTitle, run, tz, forecastTo, nowLabel, over }: { tripId: string; tripTitle?: string; run: PlanRun | null; tz?: string; forecastTo?: string | null; nowLabel?: string | null; over?: boolean }) {
   const now = useReplanNow(tripId);
   const planning = usePlanningStatus(tripId);
   const mode = useReplanMode(tripId);
@@ -88,6 +90,19 @@ export function ReplanFromNowBar({ tripId, tripTitle, run, tz, forecastTo, nowLa
   const wx = weatherOf(tripId);
   const clockNow = useNow(30_000);
   const wxOld = oldWords(wx.at, clockNow);
+  if (over) {
+    return (
+      <View style={styles.rpWrap}>
+        <View style={styles.rpCard} accessibilityLabel={`The trip is over. Nothing left to re-plan${nowLabel ? `. ${nowLabel} there now` : ''}`}>
+          <View style={[styles.rpGo, styles.rpGoOff]}><Ionicons name="checkmark" size={17} color={colors.textSecondary} /></View>
+          <View style={{ flex: 1, gap: 2 }}>
+            <Text style={styles.rpText}>The trip is over</Text>
+            <Text style={styles.rpLine} numberOfLines={1}>Nothing left to re-plan</Text>
+          </View>
+        </View>
+      </View>
+    );
+  }
   const planned = run ? `T planned ${agoWords(run.created_at, clockNow)}${wxOld ? ` · T's forecast ${wxOld}` : ''} · ${forecastTo ? `forecast ${forecastTo}` : isLightOnly(run) ? 'typical weather' : 'forecast'}` : 'Not planned yet';
   return (
     <View style={styles.rpWrap}>
@@ -562,6 +577,7 @@ const styles = StyleSheet.create({
     borderWidth: 1, borderColor: '#262626', backgroundColor: '#131313' },
   rpGo: { width: 30, height: 30, borderRadius: 15, backgroundColor: colors.textPrimary, alignItems: 'center', justifyContent: 'center' },
   rpText: { fontSize: 14, fontWeight: '700', color: colors.textPrimary },
+  rpGoOff: { backgroundColor: '#262626' },
   rpSub: { fontSize: 11, color: colors.textSecondary },
   rpLine: { fontSize: 11, color: colors.textSecondary },
   rpThere: { color: colors.signalOk, fontWeight: '700' },

@@ -32,6 +32,14 @@ export function aheadDay<D extends { date?: string | null; stops?: any[] | null 
     .find(d => !dayIsOver(d, today, nowMin)) ?? null;
 }
 
+// The whole trip is over (sweep 2, A-1 / C-1 / C-8: the last evening's bar offered "Re-plan from tomorrow on" with no day
+// left): it has dated days and none is still ahead (after its last day, or its last day with every shoot stop ended).
+// One rule for the trip page bar, the Re-plan buttons and the old Planner tabs. Nothing to re-plan then.
+export function tripIsOver(days: { date?: string | null; stops?: any[] | null }[] | null | undefined, today: string, nowMin: number): boolean {
+  const ds = (days ?? []).filter(d => d.date);
+  return ds.length > 0 && aheadDay(ds, today, nowMin) == null;
+}
+
 // "Tue 1 Dec": every day label on these screens (no "DAY 5", no "D5").
 export const dayLabel = (date: string) => format(parseISO(date), 'EEE d MMM');
 
