@@ -4,6 +4,7 @@ import { colors } from '../../theme';
 import { minutesLabel, tzMinutes } from '../../services/planner';
 import { TSlot, bestWindow } from '../../services/tCurve';
 import { peaksOutIn } from '../../services/plannerWords';
+import { placeLabels } from './chartLabels';
 
 // Charts for the planner look round 2 (Phil, 28 Nov 2026; mockup https://claude.ai/artifact/5o13SQdCPoAyhJzDwwez9P), drawn
 // with plain Views (no SVG package in the app): an area (thin columns) under a line (short rotated bars), the GOOD line
@@ -11,7 +12,7 @@ import { peaksOutIn } from '../../services/plannerWords';
 
 const GREEN = colors.signalOk;
 const H = 128, L = 6, R = 6, T = 16, B = 18;
-const LAB_H = 11, LAB_ROW = 14;
+const LAB_H = 11;
 
 type Pt = { x: number; y: number };
 function Segment({ a, b, color, width = 2 }: { a: Pt; b: Pt; color: string; width?: number }) {
@@ -99,23 +100,11 @@ export function TDayChart({ slots, typical, tz, youMin, youLabel, tMin, goodAt =
   if (tAt != null) wants.push({ key: 't', text: 'T', x: x(tAt), right: x(tAt) > w - 40, color: GREEN, weight: '700' });
   if (nowX != null) wants.push({ key: 'now', text: `NOW${nowLabel ? ` ${nowLabel}` : ''}`, x: nowX, right: nowX > w - 80, color: GREEN, weight: '800' });
   const goodTop = y(goodAt) - 13;
-  const placed: { l: number; r: number; top: number }[] = [{ l: L + 2, r: L + 2 + (goodAt === 70 ? 82 : 40), top: goodTop }];
+  const placed = [{ l: L + 2, r: L + 2 + (goodAt === 70 ? 82 : 40), top: goodTop }];
   // A label is LAB_H tall (fixed line height, no font padding) and rows are LAB_ROW apart, so two labels in one column
   // never share a pixel (emulator run 2, 1 Dec 2026: rows 12 apart with ~13-high text, "BEST" touched "YOU 9:30").
-  // Sweep 2 (#11, B-7): each label is kept inside the chart BEFORE the clash test (it was clamped after it: BEST, right of
-  // a best window at the first slot, sat left of the chart, "missed" YOU 7:30, then was pushed onto it: "BEYOU 7:30").
-  const labs = wants.map(lb => {
-    const wd = lb.text.length * 6.2 + 4;
-    const l0 = lb.right ? lb.x - 4 - wd : lb.x + 4;
-    const l = Math.max(0, Math.min(l0, Math.max(0, w - wd))), r = l + wd;
-    let top = 0;
-    for (const t of [0, 1, 2, 3, 4].map(k => k * LAB_ROW)) {
-      top = t;
-      if (!placed.some(b => b.l < r && l < b.r && Math.abs(b.top - t) < LAB_ROW)) break;
-    }
-    placed.push({ l, r, top });
-    return { ...lb, left: l, top };
-  });
+  // Sweep 2 (#11, B-7): placed by chartLabels.placeLabels, which keeps a label inside the chart before the clash test.
+  const labs = placeLabels(wants, w, placed);
   const pick = (px: number) => Math.max(0, Math.min(n - 1, Math.round(((px - L) / Math.max(1, w - L - R)) * (n - 1))));
   const colW = n > 1 ? (w - L - R) / (n - 1) : 4;
   const tip = touch != null && n ? data[touch] : null;

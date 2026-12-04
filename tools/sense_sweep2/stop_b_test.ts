@@ -1,6 +1,7 @@
 // Sweep 2, helper B (stop pages): npx esbuild tools/sense_sweep2/stop_b_test.ts --bundle --platform=node --outfile=/tmp/sb.js && node /tmp/sb.js
 import { markWords, visitOver, weatherAgesLine, cloudHigh, staySkyLine } from '../../src/services/stopPagePure';
 import { peaksWords, peaksOutIn, sourcesLine } from '../../src/services/plannerWords';
+import { placeLabels } from '../../src/components/planner/chartLabels';
 let fail = 0;
 const eq = (name: string, got: any, want: any) => { const ok = JSON.stringify(got) === JSON.stringify(want); if (!ok) fail++; console.log(ok ? 'PASS' : 'FAIL', name, ok ? '' : `got ${JSON.stringify(got)} want ${JSON.stringify(want)}`); };
 
@@ -40,5 +41,20 @@ eq('even-at line has the number', staySkyLine('all 6 lean hidden', '7:45 AM', 27
 eq('good stay line', staySkyLine('4 of 6 say peaks out', '9:00 AM', 66), '4 of 6 say peaks out at 9:00 AM, best of your stay');
 // #12 B-14: short sources line
 eq('sources line short', sourcesLine(6).length < 90, true);
+// #11 B-7: BEST at the chart's left edge (7:30 AM, first slot) and YOU 7:30 beside it must not share a row
+{
+  const w = 320;
+  const labs = placeLabels([
+    { key: 'best', text: 'BEST OF DAY', x: 2, right: true },
+    { key: 'you', text: 'YOU 7:30', x: 6, right: false },
+  ], w, []);
+  const [a, b] = labs;
+  const touch = a.left < b.left + b.text.length * 6.2 + 4 && b.left < a.left + a.text.length * 6.2 + 4 && a.top === b.top;
+  eq('BEST and YOU do not overlap', touch, false);
+  eq('BEST kept inside the chart', a.left >= 0, true);
+  // a label near the right edge is pulled in, never past it
+  const r = placeLabels([{ key: 't', text: 'T 4:30 PM', x: w - 3, right: false }], w, [])[0];
+  eq('right label inside', r.left + r.text.length * 6.2 + 4 <= w, true);
+}
 console.log(fail ? `${fail} FAILED` : 'all pass');
 if (fail) process.exit(1);
