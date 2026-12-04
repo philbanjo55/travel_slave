@@ -1933,6 +1933,13 @@ Deno.serve(async (req) => {
       // mean as a % of that ceiling. v52: a week draft counts its own earlier days as shot (to
       // plan the week), which made "your day" worth ~0 wherever T went earlier: drafts score
       // both plans and the ceiling on the day's own merit (live nights keep the real shots).
+      // early_rest (with one_pass): the dawn and camera re-plans, once published, start a rest-of-trip draft seeded from
+      // them (planner_t_rest), as a Re-plan now does. Live publish runs only; an error never fails the day step.
+      const chainRest = async (): Promise<any> => {
+        if (!cfg.early_rest || cfg.one_pass !== true || lab || !cfg.publish || !live || draft || cfg.whatif) return null;
+        const { data: rest, error: rErr } = await db.rpc('planner_t_rest', { p_trip: tripId, p_at: new Date().toISOString(), p_req: null });
+        return rErr ? { error: String(rErr.message ?? rErr).slice(0, 200) } : rest;
+      };
       const publish = async (step: 'night' | 'morning' | 'early' | 'now' | 'week', p: DayPlan, s: State, extra: any = {}, atMsPub?: number) => {
         // v91 (Phil, 8 Nov 2026: "add the version label"): every published plan carries the planner
         // version it ran as = the winner in planner_versions (what the live planner runs); the app shows it.
@@ -2916,7 +2923,7 @@ Deno.serve(async (req) => {
           // 'departure') by then are kept, so the sunrise spot stays. Live: the dawn re-plan goes to the
           // app now and is saved (stage 'morning'); the tick calls again once the pictures are in.
           if (stage !== 'morning' && (live || (split && !goOn()))) {
-            if (live) { await publish('morning', p0, st, mrStats ? { mr: mrStats } : {}); await saveToday(p0, st, list, 'morning', mrStats); }
+            if (live) { await publish('morning', p0, st, mrStats ? { mr: mrStats } : {}); await saveToday(p0, st, list, 'morning', mrStats); await chainRest(); }
             return await save('morning');
           }
           if (!eSc.length) throw new Error('early build missing');
@@ -3046,6 +3053,11 @@ Deno.serve(async (req) => {
         }
         if (st) await publish(draft ? 'week' : earlyOn ? 'early' : 'morning', p0, st, mrStats ? { mr: mrStats } : {});
         if (st && !draft) await saveToday(p0, st, list, earlyOn ? 'early' : 'morning', mrStats);
+        // Camera look chains the rest of the trip (run config early_rest, with one_pass): as a Re-plan now does, the
+        // published camera re-plan starts a rest-of-trip draft seeded from it (planner_t_rest), so a place the cameras
+        // made unlikely today is wanted again on a later day at once, not at the next forecast refresh. Off = as before.
+        // An error there never fails the camera look.
+        if (st && !draft && earlyOn) { const rest = await chainRest(); if (rest) mrStats = { ...(mrStats ?? {}), rest }; }
         return record(st ? routeOf(p0, st) : [], {
           predicted: st ? r3(st.mean) : null, drive_minutes: st ? Math.round(st.drive) : null, visits: st ? visitsOf(p0, st) : [],
           stats: { members: fcB[0]?.members ?? 51, required: req.length, wanted: want.length, kept: list.length, open: open.length,
