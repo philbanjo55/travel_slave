@@ -37,11 +37,11 @@ function LiveCamTile({ item, feed, paused, onPress }: { item: CameraFrame; feed?
   const f = item.frame;
   const liveOnShow = !!uri && uri !== f?.url;
   const savedAt = f ? f.taken_at ?? f.captured_at : null;
-  const savedClock = savedAt && Number.isFinite(Date.parse(savedAt)) ? clockAt(new Date(savedAt), item.camera.tz) : null;
+  const savedClock = pictureClock(savedAt, item.camera.tz, now);   // with its day when not today there (C-10)
   const read = f ? `${frameSummary(f)}${f.phil_label ? ' · you ✓' : ''}` : null;
   // a stuck camera's reading names its picture's time (round 15, N7-6)
   const stuck = show.badge === 'stuck';
-  return <FrameTile item={item} onPress={onPress} status={show.short} uri={uri} reading={tileReading(read, stuck ? pictureClock(savedAt, item.camera.tz, now) : savedClock, liveOnShow, stuck)} />;
+  return <FrameTile item={item} onPress={onPress} status={show.short} uri={uri} reading={tileReading(read, savedClock, liveOnShow, stuck)} />;
 }
 
 export default function OverviewTab({ tripId, days, goPlans, goTab, extra }: {
@@ -226,7 +226,8 @@ export default function OverviewTab({ tripId, days, goPlans, goTab, extra }: {
       ) : null}
 
       <Text style={[styles.label, { marginTop: spacing.xl }]}>CAMERAS NOW</Text>
-      <Text style={styles.hint}>Tap one and say what you see.</Text>
+      {/* only where a tap lets you say it: a camera in daylight with a saved picture (sweep 2, C-13: it showed at night) */}
+      {cams?.some(c => c.frame && nightAt(c.camera.lat, c.camera.lng, Date.now()) === false) ? <Text style={styles.hint}>Tap one and say what you see.</Text> : null}
       {cams == null ? <ActivityIndicator color={colors.textTertiary} style={{ marginVertical: spacing.md }} />
         : cams.length === 0 ? <Text style={styles.hint}>No cameras near this trip's stops yet.</Text> : (
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing.md, paddingVertical: spacing.sm }}>
@@ -235,7 +236,7 @@ export default function OverviewTab({ tripId, days, goPlans, goTab, extra }: {
       )}
       {spend ? <Text style={styles.hint}>{spendLine(spend)}</Text> : null}
       {extra}
-      <FrameModal item={open} onClose={() => { setOpen(null); loadCams(); }} />
+      <FrameModal item={open} fromStop onClose={() => { setOpen(null); loadCams(); }} />
     </ScrollView>
   );
 }
