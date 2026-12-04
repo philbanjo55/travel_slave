@@ -430,3 +430,56 @@ export function checkScope(checkRunId: string | null | undefined, checkDone: str
   if (!checkRunId) return checkDone && shown.made && Date.parse(checkDone) < Date.parse(shown.made) ? 'older' : 'this';
   return 'older';
 }
+
+// ---- Sweep 2 (3-4 Dec 2026, stop pages) -------------------------------------------------------------------------------
+// A trip date as Phil reads it: "Sat" / "Sat 28 Nov" (the date is the trip's own, so no time zone enters).
+const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+export const weekdayOf = (iso: string) => { const [y, m, d] = iso.split('-').map(Number); return WD[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]; };
+export const dayMonthOf = (iso: string) => { const [, m, d] = iso.split('-').map(Number); return `${weekdayOf(iso)} ${d} ${MON[m - 1]}`; };
+
+// Is a visit over? Its day is before today, or today and the trip's clock is past its end (its start when it has no length).
+// Dates are the trip's own (YYYY-MM-DD), minutes the trip's clock.
+export function visitOver(date: string | null | undefined, startMin: number | null | undefined, endMin: number | null | undefined,
+                          today: string, nowMin: number): boolean {
+  if (!date) return false;
+  if (date < today) return true;
+  const e = endMin ?? startMin;
+  return date === today && e != null && nowMin > e;
+}
+
+// Phil's mark in words, the same set on every screen (sweep 2 #2 / #8; Phil 3 Dec: a past visit he never marked reads
+// "Not marked"; a mark names the day it was made, as the day page's "Nailed Sat"). markOn = the date of the visit that
+// earned the mark (dayOrder markedVisitDates), thisDate = the visit on screen.
+//   pill: the short word beside the card's title; line: the line under "This visit is over" (or the settings summary);
+//   tile: one word for a day tile of a day / visit that is over.
+export type MarkStatus = 'nailed' | 'got' | null | undefined;
+export function markWords(mark: MarkStatus, markOn: string | null | undefined, thisDate: string | null | undefined): { pill: string; line: string; tile: string } {
+  if (mark !== 'nailed' && mark !== 'got') return { pill: 'Not marked', line: 'Not marked', tile: 'Not marked' };
+  const nailed = mark === 'nailed';
+  const tile = nailed ? 'Nailed' : 'Go back';
+  if (!markOn) return { pill: nailed ? 'Nailed it' : 'Go back for better', line: `You marked it: ${nailed ? 'Nailed it' : 'Go back for better'}`, tile };
+  if (thisDate && markOn === thisDate) return { pill: nailed ? 'Nailed it' : 'Go back for better', line: `You marked this visit: ${nailed ? 'Nailed it' : 'Go back for better'}`, tile };
+  return nailed
+    ? { pill: `Nailed ${weekdayOf(markOn)}`, line: `Nailed ${dayMonthOf(markOn)}`, tile }
+    : { pill: `Go back (${weekdayOf(markOn)})`, line: `Go back for better (${dayMonthOf(markOn)})`, tile };
+}
+
+// The weather card's ages (sweep 2 #10, B-6: the foot said "stop weather 47m old" while its peaks words came from T's
+// forecast, 8 h older). Each part says where it comes from and how old it is: the peaks words from T's sky (t_day_sky
+// `made`), the temperature / cloud / wind numbers from the stop's own weather pull. now = Date.now().
+export function ageWords(iso: string | null | undefined, now: number): string | null {
+  const t = iso ? Date.parse(iso) : NaN;
+  if (!Number.isFinite(t)) return null;
+  const m = Math.max(0, Math.round((now - t) / 60000));
+  if (m < 2) return 'just in';
+  if (m < 60) return `${m} min old`;
+  const h = Math.round(m / 60);
+  return h < 48 ? `${h} h old` : `${Math.round(h / 24)} days old`;
+}
+export function weatherAgesLine(skyMade: string | null | undefined, pulled: string | null | undefined, now: number): string | null {
+  const sky = ageWords(skyMade, now), wx = ageWords(pulled, now);
+  if (sky && wx) return `Peaks: T's forecast, ${sky} · numbers: ${wx}`;
+  if (wx) return `Numbers: ${wx}`;
+  return sky ? `Peaks: T's forecast, ${sky}` : null;
+}

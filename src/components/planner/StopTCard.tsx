@@ -13,7 +13,7 @@ import { VERDICT_TEXT, Verdict, isLightOnly, peaksOutIn, verdictOf } from '../..
 import { mineLeftOut, mineVisit, movedTo, samePlace } from '../../services/plannerWeek';
 import { bestDayAhead, placeOnDay } from '../../services/bestDay';
 import { TCurve, TypicalSlot, bestWindow, daylit, fetchTypicalCurve, useSkyCurves } from '../../services/tCurve';
-import { chanceCmp, judgeStay, numberRepeats, tMoveWhy, takenBy } from '../../services/stopPagePure';
+import { chanceCmp, judgeStay, markWords, numberRepeats, tMoveWhy, takenBy, visitOver } from '../../services/stopPagePure';
 import { CamNow, camNowText, camerasDisagree } from '../../services/cameraAge';
 import { replanFromNow } from '../../services/replanFromNow';
 import { failReplanNow, useReplanNow } from '../../services/replanNowStore';
@@ -34,7 +34,6 @@ import { shotLabel } from '../sun/sunStyle';
 const AMBER = '#e0b34a';
 const VCOLOR: Record<Verdict, string> = { good: colors.signalOk, even: colors.textPrimary, long: AMBER, skip: '#8a8a8a' };
 const SHORT: Record<Verdict, string> = { good: 'Good bet', even: 'Toss-up', long: 'Long shot', skip: 'Skip' };
-const MARK_TEXT: Record<string, string> = { nailed: 'Nailed it', got: 'Go back for better' };
 // T writes "back" for backlit on some plans ("toss-up · back" on Swan Lake's page)
 const lightWord = (x: string | null | undefined) => (!x ? null : x === 'back' ? 'backlit' : x);
 const shortDay = (d: string) => format(parseISO(d), 'EEE');
@@ -81,7 +80,7 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
   const at = (t: string) => tzMinutes(t, tz);
   const youMin = labelMinutes(timeLabel);
   const endMin = youMin != null ? youMin + Math.max(0, duration ?? 0) : null;
-  const over = !!tripDate && (tripDate < today || (tripDate === today && (endMin ?? youMin) != null && clock.min > (endMin ?? youMin)!));
+  const over = visitOver(tripDate, youMin, endMin, today, clock.min);
   // The one number: the same stopHint the trip page's card reads (same plan, same visit, same time).
   const hint = stopHint(stopId, planner, name, timeLabel);
   const cloudOk = !!planner?.cloudOk?.has(stopId);
@@ -100,10 +99,16 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
   // a day T planned on typical light shows no number, as on the trip page ("No forecast yet · typical light")
   const typicalDay = lightOnly || (!run && curve === null);
   const light = lightWord(hint?.light);
-  const mark = setting?.shot_status ?? null;
+  // Phil's mark for the place: his settings row, else the plan's own reading of the marks (round 14 used both)
+  const mark = setting?.shot_status ?? (planner?.nailed?.has(stopId) ? 'nailed' : planner?.got?.has(stopId) ? 'got' : null);
   // round 14 (N5-6: nailed Glacier View's page read "Long shot · 30% CHANCE" and "Thursday 3 Dec: Long shot, best day"):
   // a nailed place is done for the trip: "Nailed", no chance word, no number and no best day
   const nailedHere = mark === 'nailed' || !!planner?.nailed?.has(stopId);
+  // sweep 2 (#2 / #8): one set of words for the mark, as the day page: "Not marked" for a past visit Phil never marked
+  // (not "Over" / "Not shot yet"), and a mark names the day of the visit that earned it ("Nailed Sat", "Nailed Sat 28 Nov";
+  // Glacier View's Thursday page said "Nailed it" for a Saturday nail)
+  const mw = markWords(mark, planner?.markedOn?.get(stopId) ?? null, tripDate);
+  const nailedLine = mw.line.startsWith('Nailed ') ? mw.line : 'Nailed';
   const vd: Verdict | null = p != null && !dark && !cloudOk && !typicalDay && !nailedHere ? verdictOf(p) : null;
 
   const win = slots ? bestWindow(slots, lit) : null;
@@ -166,8 +171,8 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
     : planner?.best ? <>Not in T's plan this day</> : null;
   const pressAt = useRef<{ x: number; y: number } | null>(null);
   const pill: { text: string; color: string; solid?: boolean } | null =
-    over ? { text: mark ? MARK_TEXT[mark] : 'Over', color: mark === 'nailed' ? colors.signalOk : '#8a8a8a', solid: mark === 'nailed' }
-    : nailedHere ? { text: MARK_TEXT.nailed, color: colors.signalOk, solid: true }
+    over ? { text: mw.pill, color: mark === 'nailed' ? colors.signalOk : mark === 'got' ? AMBER : '#8a8a8a', solid: mark === 'nailed' }
+    : nailedHere ? { text: mw.pill, color: colors.signalOk, solid: true }
     : cloudOk && p != null && !typicalDay ? { text: 'Fine in cloud', color: colors.textPrimary }
     : dark ? { text: dark === 'before sunrise' ? 'Before sunrise' : 'After sunset', color: '#8a8a8a' }
     : vd ? { text: VERDICT_TEXT[vd], color: VCOLOR[vd], solid: vd === 'good' } : null;
@@ -195,9 +200,9 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
             {over ? (
               <>
                 <Text style={st.overT}>This visit is over</Text>
-                <Text style={st.q}>{mark ? `You marked it: ${MARK_TEXT[mark]}` : 'Not marked'}</Text>
+                <Text style={st.q} accessibilityLabel={mw.line}>{mw.line}</Text>
               </>
-            ) : nailedHere ? <Text style={st.q} accessibilityLabel="Nailed: done for this trip">Nailed: done for this trip</Text>
+            ) : nailedHere ? <Text style={st.q} accessibilityLabel={`${nailedLine}: done for this trip`}>{nailedLine}: done for this trip</Text>
               : typicalDay ? <Text style={st.q} accessibilityLabel="No forecast yet">No forecast yet · typical light</Text>
               : p != null ? (
                 <View style={st.numRow} accessibilityLabel={`${Math.round(p * 100)} percent chance${cloudOk ? ', fine in cloud' : vd ? `, ${VERDICT_TEXT[vd]}` : ''}`}>
@@ -249,7 +254,10 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
                 ? td?.best?.visits.find(x => samePlace(week, x.stop_id, stopId) && x.start && ((x as any).done || Date.parse(x.start) <= Date.now())) ?? null : null;
               const pick = d.date === bestDay;
               const here = d.date === tripDate;
-              const word = past ? 'Over' : nailedHere ? 'Nailed' : cloudOk && v && !typ ? 'Fine in cloud' : k ? SHORT[k] : tEarlier || mineEarlier ? 'Earlier' : typ ? 'Typical' : '–';
+              // sweep 2 (#2, B-15): a day or visit that is over reads the mark's word, as the pill and the day page ("Not
+              // marked", "Nailed", "Go back"), not "Over" / "Earlier"; a day T leaves it out reads "Not planned", never a bare dash
+              const done = past || !!tEarlier || mineEarlier;
+              const word = nailedHere ? 'Nailed' : done ? mw.tile : cloudOk && v && !typ ? 'Fine in cloud' : k ? SHORT[k] : typ ? 'Typical' : 'Not planned';
               return (
                 <TouchableOpacity key={d.id} style={[st.dy, pick && st.dyPick, here && !pick && st.dyHere]} activeOpacity={0.8}
                   onPressIn={e => { pressAt.current = { x: e.nativeEvent.pageX, y: e.nativeEvent.pageY }; }}
@@ -259,7 +267,7 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
                     if (pp && (Math.abs(e.nativeEvent.pageX - pp.x) > 10 || Math.abs(e.nativeEvent.pageY - pp.y) > 10)) return;
                     if (tripId) (navigation as any).popTo('Trip', { tripId, date: d.date });
                   }}
-                  accessibilityRole="button" accessibilityLabel={`${format(parseISO(d.date), 'EEEE d MMM')}: ${past ? 'over' : nailedHere ? 'nailed' : k ? VERDICT_TEXT[k] : cloudOk && v && !typ ? 'fine in cloud' : tEarlier ? `T had it at ${clock12(tEarlier.start, tz)}, already over` : mineEarlier ? `your ${timeLabel ?? 'visit'}, already over` : typ ? 'typical light' : "not in T's plan"}${pick ? ', best day' : ''}. Open that day`}>
+                  accessibilityRole="button" accessibilityLabel={`${format(parseISO(d.date), 'EEEE d MMM')}: ${nailedHere ? 'nailed' : past ? `over, ${mw.tile.toLowerCase()}` : k ? VERDICT_TEXT[k] : cloudOk && v && !typ ? 'fine in cloud' : tEarlier ? `T had it at ${clock12(tEarlier.start, tz)}, already over, ${mw.tile.toLowerCase()}` : mineEarlier ? `your ${timeLabel ?? 'visit'}, already over, ${mw.tile.toLowerCase()}` : typ ? 'typical light' : "not in T's plan"}${pick ? ', best day' : ''}. Open that day`}>
                   <Text style={[st.dyA, here && { color: colors.textPrimary }]}>{format(parseISO(d.date), 'EEE d')}{pick ? ' · best' : ''}</Text>
                   <Text style={[st.dyV, { color: k ? VCOLOR[k] : '#666666' }]} numberOfLines={1} adjustsFontSizeToFit>{word}</Text>
                   <MiniCurve values={c ? c.slots.map(x => x.pct) : null} width={64} height={16} dim={past || !k || k === 'skip'} />
@@ -269,15 +277,18 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
           </ScrollView>
         </>
       )}
-      <SettingsFold stopId={stopId} tripId={tripId} setting={setting} shots={shots} onSetting={setSetting} />
+      <SettingsFold stopId={stopId} tripId={tripId} setting={setting} shots={shots} onSetting={setSetting}
+        markText={mark ? mw.line.replace(/^You marked (it|this visit): /, '') : over ? 'Not marked' : null} />
     </View>
   );
 }
 
 // One summary line that opens into segmented rows. Every change is saved as Phil's own setting and T re-plans by itself
 // 4 s after the last tap (one request for several taps).
-function SettingsFold({ stopId, tripId, setting, shots, onSetting: setSetting }: {
+function SettingsFold({ stopId, tripId, setting, shots, onSetting: setSetting, markText }: {
   stopId: string; tripId: string | null; setting: StopSettings | null; shots: StopShot[]; onSetting: (s: StopSettings | null) => void;
+  // the mark as the card above says it ("Nailed Sat 28 Nov", "Not marked" on a visit that is over); null = the plain words
+  markText?: string | null;
 }) {
   const [open, setOpen] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -311,7 +322,7 @@ function SettingsFold({ stopId, tripId, setting, shots, onSetting: setSetting }:
   const shotNames = numberRepeats(shots.map(x => shotLabel(x.name)));
   const lightWords = LIGHT_CHOICES.filter(c => lights.includes(c.key)).map(c => c.text);
   const summary = [tier ?? 'Not rated', lightWords.length ? lightWords.join(', ') : null, star ? `★ ${shotNames[shots.indexOf(star)]}` : null].filter(Boolean).join(' · ');
-  const statusText = status === 'nailed' ? 'Nailed it' : status === 'got' ? 'Go back for better' : 'Not shot yet';
+  const statusText = markText ?? (status === 'nailed' ? 'Nailed it' : status === 'got' ? 'Go back for better' : 'Not shot yet');
   const toggleLight = (l: Light) => {
     const next = lights.includes(l) ? lights.filter(x => x !== l) : [...lights, l];
     save({ light_wanted: LIGHT_CHOICES.map(c => c.key).filter(k => next.includes(k)) });
