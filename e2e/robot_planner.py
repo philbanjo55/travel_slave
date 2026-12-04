@@ -23,7 +23,8 @@ KEY = 'sb_publishable_T0_nU1MSX1HaW3EOVZ4y_Q_07yC-Jb2'
 # What a rated stop card says about its chance (walk-through fixes, 1 Dec 2026): a verdict word; "Fine in cloud" (no verdict);
 # "No forecast yet · typical light"; "Before sunrise" / "After sunset"; a stop that is over: "Done" or its mark (was
 # "Done · this time has passed"); a place nailed on another visit: "Already nailed".
-VERDICTS = ('Good bet', 'Toss-up', 'Long shot', 'Skip', 'Done', 'NAILED', 'GO BACK FOR BETTER', 'Already nailed', 'Fine in cloud',
+# sweep 2 (#2): an unmarked visit that is over reads "Not marked" (was "Done"; "Done" kept for the old card).
+VERDICTS = ('Good bet', 'Toss-up', 'Long shot', 'Skip', 'Not marked', 'Done', 'NAILED', 'GO BACK FOR BETTER', 'Already nailed', 'Fine in cloud',
             'No forecast yet', 'Before sunrise', 'After sunset',
             # round 10 (T11): a place's other visits name the day its mark was earned
             'Nailed Mon', 'Nailed Tue', 'Nailed Wed', 'Nailed Thu', 'Nailed Fri', 'Nailed Sat', 'Nailed Sun', 'Go back for better (')
@@ -969,7 +970,7 @@ def walk_this_day():
             pct = next((int(x.group(1)) for t in inner for x in [re.match(r'^(\d{1,3})%$', t.strip())] if x), None)
             if pct is not None and any(t in ('GOD', 'S', 'A', 'B', 'C') for t in inner):   # a rated photo stop
                 cards[m.group(2)] = max(cards.get(m.group(2), 0), pct)
-            elif any(t in ('GOD', 'S', 'A', 'B', 'C') for t in inner) and not any(t in ('Done', 'NAILED ✓', 'GO BACK FOR BETTER') or MARK_ON.match(t) for t in inner):
+            elif any(t in ('GOD', 'S', 'A', 'B', 'C') for t in inner) and not any(t in ('Not marked', 'Done', 'NAILED ✓', 'GO BACK FOR BETTER') or MARK_ON.match(t) for t in inner):
                 cards.setdefault(m.group(2), None)
         C.swipe_up()
     # round 8 (NEWER-1): after an Accept on a day in progress the part that is over can still differ from T's plan (Accept

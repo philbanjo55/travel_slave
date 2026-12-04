@@ -1941,7 +1941,8 @@ def stops_page(fresh=True):
     order = ['GOD', 'S', 'A', 'B', 'C', 'D', 'F']
     ranks = [t.split()[0] for t in heads]
     V.check('stops-headings', bool(heads) and ranks == sorted(ranks, key=order.index), ', '.join(heads) or 'no rank heading')
-    tally = [t for t in v.all_texts if re.search(r'\d+ (to shoot|to redo|nailed)', t)]
+    # sweep 2 (C-3): a place whose visits are all over and unmarked reads "N not marked" (order: to shoot · not marked · to redo · nailed)
+    tally = [t for t in v.all_texts if re.search(r'\d+ (to shoot|not marked|to redo|nailed)', t)]
     V.check('stops-tally', bool(tally), (tally[0] if tally else 'no "N to shoot" line')[:80])
     cards = [c for c in v.clickables if 'stop card:' in c['label'].lower()]
     V.check('stops-cards', len(cards) > 0, f'{len(cards)} cards on screen: ' + ', '.join(c['label'].split('|')[0].replace('Stop card: ', '') for c in cards[:6])[:300])
@@ -3273,7 +3274,9 @@ def option3_checks():
     if open_live() is None:
         return
     s = C.capture(2)
-    V.check('o3-replan-card', V.has(s, 'Re-plan from now on') or V.has(s, 'Re-plan from tomorrow on'), 'the re-plan card at the top')
+    # sweep 2 (C-1): once the trip is over the card says 'The trip is over' / 'Nothing left to re-plan' and has no button
+    V.check('o3-replan-card', V.has(s, 'Re-plan from now on') or V.has(s, 'Re-plan from tomorrow on') or V.has(s, 'The trip is over', 'Nothing left to re-plan'),
+            'the re-plan card at the top: ' + ' | '.join(t for t in s.all_texts if 'Re-plan' in t or 'trip is over' in t)[:120])
     V.check('o3-planned-line', any(t.startswith('T planned') or t.startswith('Not planned') for t in s.all_texts), ' | '.join(t for t in s.all_texts if 'planned' in t)[:120])
     tiles = [c for c in s.clickables if re.match(r'Day \d+, ', c['label'])]
     V.check('o3-week-tiles', len(tiles) >= 3, f'{len(tiles)} day tiles: ' + ' ; '.join(c['label'][:50] for c in tiles[:4]))
@@ -3398,11 +3401,14 @@ def option3_checks():
             # The star row is gone on trips T plans (walk-through S1, 1 Dec 2026): T's sky words stand in its place.
             V.check('o3-wx-stars', False if re.search(r'(Poor|Fair|Good|Excellent)', wx['label']) else None, 'stars on a T trip: ' + wx['label'][:120]
                     if re.search(r'(Poor|Fair|Good|Excellent)', wx['label']) else 'no star row on a trip T plans (by design): ' + wx['label'][:100])
-            V.check('o3-wx-updated', any('updated ' in t or 'stop weather ' in t for t in wst.all_texts), ' | '.join(t for t in wst.all_texts if 'updated' in t or 'stop weather' in t)[:120])
+            # sweep 2 (#10): on a trip T plans the foot names both ages: "Peaks: T's forecast, 8 h old · numbers: 47 min old"
+            ageln = lambda t: 'updated ' in t or 'stop weather ' in t or "Peaks: T's forecast" in t or re.search(r'\b[Nn]umbers: ', t) is not None
+            V.check('o3-wx-updated', any(ageln(t) for t in wst.all_texts), ' | '.join(t for t in wst.all_texts if ageln(t))[:120])
             C.tap(wx['xy']); time.sleep(2)
             wo = C.capture(1)
             # 'N SOURCES' / VERIFIED / LIVE · became "Compare models" and "Check this forecast ›" (walk-through S14 / S21)
-            V.check('o3-wx-more', any('Compare models' in t or 'Compare the models' in t or 'Check this forecast' in t for t in wo.all_texts),
+            # sweep 2 (#10): "Compare models" -> "Compare forecasts"
+            V.check('o3-wx-more', any(re.search(r'Compare (the )?(models|forecasts)', t) or 'Check this forecast' in t for t in wo.all_texts),
                     ' | '.join(t for t in wo.all_texts if 'ompare' in t or 'Check this' in t)[:120])
             C.screenshot('o3-wx-open')
             # the label is cut at 90 characters, so a long sky line loses "Show less" too (parity run 3, 3 Dec 2026): the
@@ -3410,7 +3416,7 @@ def option3_checks():
             less = next((c for c in wo.clickables if c['label'].startswith('Weather') and ('Show less' in c['label'] or c['label'][:60] == wx['label'][:60])), None)
             if less is not None:
                 C.tap(less['xy']); time.sleep(1.5)
-            V.check('o3-wx-less', less is not None and not any('Compare models' in t or 'Check this forecast' in t for t in C.capture(1).all_texts), 'folds back')
+            V.check('o3-wx-less', less is not None and not any(re.search(r'Compare (models|forecasts)', t) or 'Check this forecast' in t for t in C.capture(1).all_texts), 'folds back')
         st = C.capture(1)
         cards = [t for t in st.all_texts if t.endswith('. Open that day')]
         # The day strip starts at today (walk-through S15, 1 Dec 2026): on the trip's last day only that day is left.
@@ -3572,7 +3578,7 @@ def offline_o3():
         orig('offo3-no-not-planned', not np_, f"first reads after the offline start: {np_ or 'no not-planned words'}")
         orig('proof-R3-13', not np_, f"(offline section) first reads after the offline start: {np_ or 'no not-planned words'}")
         orig('offo3-trip-opens', True)
-        orig('offo3-replan-card', V.has(s, 'Re-plan from now on') or V.has(s, 'Re-plan from tomorrow on'))
+        orig('offo3-replan-card', V.has(s, 'Re-plan from now on') or V.has(s, 'Re-plan from tomorrow on') or V.has(s, 'The trip is over', 'Nothing left to re-plan'))
         tiles = [c for c in s.clickables if re.match(r'Day \d+, ', c['label'])]
         orig('offo3-week-tiles', len(tiles) >= 3, ' ; '.join(c['label'][:46] for c in tiles[:4]))
         orig('offo3-today-tile', _o3_today_tile())
@@ -4759,7 +4765,8 @@ def pf_card_pct(r):
 
 def pf_history(r):
     # round 10 (T11): the place's other visits read "Nailed Sat" / "Go back for better (Sat)"
-    return any(t in ('Done', 'NAILED ✓', 'GO BACK FOR BETTER') or re.match(r'^(Nailed|Go back for better \() ?(Mon|Tue|Wed|Thu|Fri|Sat|Sun)', t) for t in r['texts'])
+    # sweep 2 (#2): an unmarked visit that is over reads 'Not marked' (was 'Done', still the old Planner's word)
+    return any(t in ('Not marked', 'Done', 'NAILED ✓', 'GO BACK FOR BETTER') or re.match(r'^(Nailed|Go back for better \() ?(Mon|Tue|Wed|Thu|Fri|Sat|Sun)', t) for t in r['texts'])
 
 
 SPLIT_RE = r'sources (split on|unsure about) the peaks'   # round 12: the app says only "sources unsure about the peaks"
@@ -4913,7 +4920,7 @@ def pf_chart_overlap(caps):
         gb = next((b for t, b in nodes if t.startswith('GOOD BET')), None)
         if gb is None:
             continue
-        labs = [(t, b) for t, b in nodes if (t in ('BEST', 'T') or re.match(r'^(YOU|NOW)( \d|$)', t) or t.startswith('GOOD BET')) and abs(b[1] - gb[1]) < 220]
+        labs = [(t, b) for t, b in nodes if (t in ('BEST', 'BEST OF DAY', 'T') or re.match(r'^(YOU|NOW)( \d|$)', t) or t.startswith('GOOD BET')) and abs(b[1] - gb[1]) < 220]
         bad = [(a[0], z[0]) for i, a in enumerate(labs) for z in labs[i + 1:]
                if a[1][0] < z[1][2] and z[1][0] < a[1][2] and a[1][1] < z[1][3] and z[1][1] < a[1][3]]
         return labs, bad
@@ -5195,7 +5202,7 @@ def pf_days():
         ev.append(f"{date} ({len(r['rows'])} rows)")
     fin = [r for r in days.values() if r['finished']]
     pf_check('T7', (not v7) if fin else None, '; '.join(v7) or ('finished days read: ' + ', '.join(ev)) if fin else 'no finished day', fin[-1]['caps'][0] if fin else None)
-    pf_check('T11', (not v11) if fin else None, '; '.join(v11) or 'every stop of a finished day shows its mark or "Done"' if fin else 'no finished day',
+    pf_check('T11', (not v11) if fin else None, '; '.join(v11) or 'every stop of a finished day shows its mark or "Not marked"' if fin else 'no finished day',
              fin[-1]['caps'][-1] if fin else None)
     # ---- T8 one weather age on the trip page
     kinds = {}
@@ -6068,7 +6075,7 @@ def pf_stops_page(read_only=False):
             m = re.match(r'^(GOD|S|A|B|C|D) TIER$', x)
             if m:
                 nxt = t[i + 1] if i + 1 < len(t) else ''
-                tallies[m.group(1)] = nxt if re.match(r'^\d+ (to shoot|to redo|nailed)', nxt) else ''
+                tallies[m.group(1)] = nxt if re.match(r'^\d+ (to shoot|not marked|to redo|nailed)', nxt) else ''
     PF['stops_cards'], PF['stops_tallies'] = cards, tallies
     PF['stops_stamp'] = pf_plan_stamp()
     if read_only:   # X2's second reading: the cards only, no second X8
@@ -6248,8 +6255,8 @@ def pf_menu_planner():
         if i is None:
             bad.append(f'no {tier} line on Overview'); continue
         n = int(re.match(rf'^{tier} (\d+)', ov[i]).group(1))
-        tally = ov[i + 1] if i + 1 < len(ov) and re.match(r'^\d+ (to shoot|to redo|nailed)', ov[i + 1]) else ''
-        total = sum(int(x) for x in re.findall(r'(\d+) (?:to shoot|to redo|nailed)', st_t.get(tier, '')))
+        tally = ov[i + 1] if i + 1 < len(ov) and re.match(r'^\d+ (to shoot|not marked|to redo|nailed)', ov[i + 1]) else ''
+        total = sum(int(x) for x in re.findall(r'(\d+) (?:to shoot|not marked|to redo|nailed)', st_t.get(tier, '')))
         if tally != st_t.get(tier) or n != total or n >= 13:
             bad.append(f'{tier}: Overview {ov[i]!r} {tally!r} vs Stops page {st_t.get(tier)!r}')
         else:
@@ -6511,14 +6518,14 @@ def pf_round14_stops():
     vw = [t for t in tc if t in VERDICT_WORDS] + [l[:50] for l in labels if l.endswith('Open that day') and any(f': {w}' in l for w in VERDICT_WORDS)]
     pct = [t for t in tc if PF_PCT.match(t.strip())]
     best = [l[:60] for l in labels if ', best day' in l]
-    nailed = any(t in ('Nailed it', 'Nailed: done for this trip') for t in p['texts'])
+    nailed = any(t in ('Nailed it', 'Nailed: done for this trip') or re.match(SW2_NAILED_DAY, t) for t in p['texts'])
     ok = nailed and not vw and not pct and not best
     pf_check('N5-6b', ok, f"{s['date']} {s['name'][:26]}: Nailed shown {nailed}; chance words {vw}; numbers {pct[:2]}; best day {best[:2]}", p['caps'][0] if p['caps'] else None)
     # round 15 (N5-6 leftover): its chart draws the sky only, no BEST band and no GOOD BET line
-    chart = [t for t in p['texts'] if t == 'BEST' or t.startswith('GOOD BET')]
+    chart = [t for t in p['texts'] if t in ('BEST', 'BEST OF DAY') or t.startswith('GOOD BET')]
     seen = any(re.match(r'^(YOU|NOW)( \d|$)', t) for t in p['texts']) or any('How good each 15 minutes is' in c['label'] for cp in p['caps'] for c in cp.clickables)
     pf_check('N5-6c', None if not (chart or seen) else not chart, f"{s['date']} {s['name'][:26]}: chart labels {sorted(set(chart)) or 'none of BEST / GOOD BET'}",
-             pf_cap_with(lambda t: t == 'BEST' or t.startswith('GOOD BET') or re.match(r'^YOU( \d|$)', t) is not None, p['caps']))
+             pf_cap_with(lambda t: t in ('BEST', 'BEST OF DAY') or t.startswith('GOOD BET') or re.match(r'^YOU( \d|$)', t) is not None, p['caps']))
     pf_back_to_trip()
 
 
@@ -6591,11 +6598,12 @@ def pf_round14_late():
     bar = PF.get('r14_bar')
     old_bar = bar is not None and re.search(r'· weather \d', bar) is not None
     old = sorted({t[:50] for t in tx if re.search(r'\b[Uu]pdated (just now|\d+[mhd] ago)', t)})
-    new = sorted({t[:50] for t in tx if 'stop weather ' in t})
+    # sweep 2 (#10): the foot now names both sources and ages ("Peaks: T's forecast, 8 h old · numbers: 47 min old")
+    new = sorted({t[:50] for t in tx if 'stop weather ' in t or "Peaks: T's forecast" in t or re.search(r'\b[Nn]umbers: \d', t)})
     seen6 = bar is not None or old or new
     pf_check('N6-6', None if not seen6 else not old and not old_bar,
              f"Re-plan bar {bar!r}; stop pages: old 'updated' words {old[:3]}; 'stop weather' words {new[:3]}",
-             pf_cap_with(lambda t: 'stop weather ' in t or re.search(r'\b[Uu]pdated \d', t) is not None))
+             pf_cap_with(lambda t: 'stop weather ' in t or "Peaks: T's forecast" in t or re.search(r'\b[Uu]pdated \d', t) is not None))
     try:
         dd = [d for d in srv['days'] if d['date'] >= srv['today']][:2]
         ids = [x['id'] for d in dd for x in d['stops'] if x.get('lat') is not None]
@@ -7135,14 +7143,14 @@ def pf_stop_pages():
             # '★ cabin' in the stop's settings line is the starred SHOT, not a star rating (run 1, 1 Dec 2026): a star
             # followed by a word is a shot name; rating stars come as a row of symbols.
             s1 = sorted({t for t in wx if 'EXCELLENT' in t or 'shootable' in t or ('★' in t and not re.search(r'★ ?[A-Za-z]', t))})
-            opened = any('Compare models' in t or 'Compare the models' in t or 'Check this forecast' in t for t in wx)
+            opened = any(re.search(r'Compare (the )?(models|forecasts)', t) or 'Check this forecast' in t for t in wx)
             pf_check('S1', opened and not s1, f"weather opened: {opened}; old verdict words {s1}", pg['caps'][0])
             head = [t for t in wx if re.search(r'\bsay peaks\b', t) and ' at ' in t]
             src = sorted({t for t in wx if re.search(r'\d+ SOURCES', t)})
             one = all(len(re.findall(r'\d+ of \d+', h)) <= 1 and 'models' not in h for h in head)
-            cmpm = any('Compare models' in t or 'Compare the models' in t for t in wx)
+            cmpm = any(re.search(r'Compare (the )?(models|forecasts)', t) for t in wx)   # sweep 2: 'Compare forecasts'
             # round 5: the card's face carries ONE count, T's sources: no "middle of N models" (it lives inside Compare models)
-            face_models = sorted({t[:60] for t in wx if 'middle of' in t and 'models' in t and not t.startswith("The card's numbers")})
+            face_models = sorted({t[:60] for t in wx if 'middle of' in t and ('models' in t or 'forecasts' in t) and not t.startswith("The card's numbers")})
             pf_check('S14', one and not src and cmpm and not face_models,
                      f'headline {head[:1]}; SOURCES {src}; Compare models {cmpm}; "middle of N models" on the face {face_models}', pg['caps'][0])
             caps0 = pg['caps']
@@ -7181,7 +7189,7 @@ def pf_stop_pages():
     else:
         tx = pg['texts']
         bad = [t for t in tx if 'Typical light only' in t or 'not scored yet' in t]
-        chart = any(t.startswith('GOOD BET') for t in tx) and any(t == 'BEST' or re.match(r'^YOU( \d|$)', t) for t in tx)
+        chart = any(t.startswith('GOOD BET') for t in tx) and any(t in ('BEST', 'BEST OF DAY') or re.match(r'^YOU( \d|$)', t) for t in tx)
         pf_check('X1', chart and not bad, f"{j['date']} Jenny Lake: chart {chart}; T card {pg['tcard'][:6]}; old words {bad}", pg['caps'][-1])
         if not srv['over'](j):
             ahead_pages.append(pg)
