@@ -181,6 +181,8 @@ async function guarded(input: any, init: any, faultDone = false): Promise<Respon
 }
 
 globalThis.fetch = ((input: any, init?: any) => guarded(input, init)) as typeof fetch;
+// the app lists the robot trip on the practice list only in this build (TrainingScreen, sweep 2 #18)
+(globalThis as any).__PF_E2E__ = true;
 
 console.warn('E2E_GUARD installed: Supabase writes are blocked in this build, except on the test robot trip');
 pollFaults();

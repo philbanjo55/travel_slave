@@ -6,7 +6,7 @@ import { format } from 'date-fns';
 import { CameraFrame, PhilLabel, labelFrame, frameSummary, ago, clockAt, solverAction } from '../../services/planner';
 import { colors, spacing, radius, typography } from '../../theme';
 import { shortStop } from '../../services/dayOrder';
-import { camShow, minSince, minSinceSunBelow, minSinceSunDown, nightAt, oldText, pictureClock } from '../../services/cameraAge';
+import { STOPPED_ALT, camShow, minSince, minSinceSunBelow, minSinceSunDown, nightAt, oldText, pictureClock } from '../../services/cameraAge';
 
 const LABELS: { key: PhilLabel; text: string }[] = [
   { key: 'clear', text: 'Hills clear' },
@@ -100,8 +100,8 @@ export function showFor(c: CameraFrame, live: { picture: string | null; failed: 
   // daylight says "stopped at 12:05 PM", not "night there"
   const hasPos = !!c.camera.lat || !!c.camera.lng;
   const sunDownMin = hasPos ? minSinceSunDown(c.camera.lat, c.camera.lng, now) : null;
-  // the end of daylight pictures at the camera (sun below 3 deg), to the minute: the one stopped-camera rule (round 13, N5-2)
-  const lowSunMin = hasPos ? minSinceSunBelow(c.camera.lat, c.camera.lng, now) : null;
+  // minutes since the sun went below 3 deg at the camera, to the minute: the one stopped-camera rule (round 13, N5-2; sweep 2 N1)
+  const lowSunMin = hasPos ? minSinceSunBelow(c.camera.lat, c.camera.lng, now, STOPPED_ALT) : null;
   // with its day when it is not today there (sweep 2, C-10: "Camera stopped at 3:46 PM" was yesterday's 3:46 PM)
   const savedClock = pictureClock(savedAt, c.camera.tz, now);
   return camShow({

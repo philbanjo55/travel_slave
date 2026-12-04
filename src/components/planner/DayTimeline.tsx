@@ -272,6 +272,8 @@ function ShootCard3({ item, weather: own, planner, ghost, dayDate, overlap, past
     // a stay of Phil's that ran on after sunset, said on the history card too (sweep 2, A-9: Jenny Lake 10:45 AM-5:15 PM and
     // Emily's Pond to 5:50 PM, sunset ~4:47 PM, said nothing once over)
     const ranLate = endsAfterSunset(item, dayDate, tz ?? planner?.run?.params?.tz);
+    // one that started after sunset says so too (sweep 2 review, N3: Fri Oxbow Bend 5:27-6:37 PM, sunset 4:46 PM, said nothing)
+    const afterDark = !ranLate && !!tier && afterSunset(item, dayDate, tz ?? planner?.run?.params?.tz);
     return (
       <View style={[styles.card3, styles.card3Past]}>
         <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
@@ -285,6 +287,7 @@ function ShootCard3({ item, weather: own, planner, ghost, dayDate, overlap, past
             ? <Text style={styles.meta3} accessibilityLabel={markOnText(mark, markOn)}>{markOnText(mark, markOn)}</Text>
             : mark ? <MarkPill status={mark} /> : <Text style={styles.meta3} accessibilityLabel="Not marked">Not marked</Text>}
           {ranLate ? <Text style={styles.meta3} accessibilityLabel="Ran past sunset">Ran past sunset</Text> : null}
+          {afterDark ? <Text style={styles.meta3} accessibilityLabel="After sunset">After sunset</Text> : null}
           {/* no overlap line: a stop that is over has nothing to act on (emulator run 7, 1 Dec 2026) */}
         </View>
       </View>

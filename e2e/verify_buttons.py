@@ -4724,6 +4724,75 @@ def sw2_checks(leg):
         sw2_check('sw2-old-planner-words', not bad, f"Overview heading {head!r} ({len(nums)} N/10 numbers); T's guesses words {tg[:3]}; wrong {bad[:4]}",
                   next((c for _, c in pl if any(re.search(r'\bmy guess', t, re.I) for t in c.all_texts)), ov[0] if ov else pl[0][1]))
 
+    # sweep 2 review leftovers (4 Dec 2026, df2c88f) ------------------------------------------------------------------
+    # sw2-no-false-stuck (N1): a camera that saved pictures until near sunset never reads 'stopped at <earlier time>'
+    try:
+        since2 = (datetime.datetime.utcnow() - datetime.timedelta(hours=30)).strftime('%Y-%m-%dT%H:%M:%SZ')
+        fr2 = R.rest(f'webcam_frames?select=camera_code,captured_at,stale&camera_code=like.GT-*&captured_at=gte.{since2}&order=captured_at.desc&limit=1000') or []
+    except Exception as e:
+        fr2 = None; print(f'INFO sw2 frames2: {e!r}', flush=True)
+    den = ZoneInfo('America/Denver')
+    late = {}  # camera code -> local dates with a picture at or after 4 PM
+    for f in fr2 or []:
+        if f.get('stale'):
+            continue
+        lt = datetime.datetime.fromisoformat(f['captured_at'].replace('Z', '+00:00')).astimezone(den)
+        if lt.hour >= 16:
+            late.setdefault(f['camera_code'], set()).add(lt.strftime('%Y-%m-%d'))
+    false_stuck, stuck_ok, cap = [], [], None
+    for c in cam_caps:
+        tx = c.all_texts
+        for i, t in enumerate(tx):
+            m = re.search(r'stopped at (?:\w{3} )?(\d{1,2}):(\d\d) ([AP]M)', t)
+            if not m:
+                continue
+            h = int(m.group(1)) % 12 + (12 if m.group(3) == 'PM' else 0)
+            near = ' '.join(tx[max(0, i - 4):i + 1])
+            cam = next((k for k in cams if k['name'][:18] and k['name'][:18] in near), None)
+            if not cam:
+                continue
+            if h < 16 and late.get(cam['code']):
+                false_stuck.append(f"{cam['code']}: {t[:50]}"); cap = cap or c
+            else:
+                stuck_ok.append(f"{cam['code']}: {t[:40]}")
+    sw2_check('sw2-no-false-stuck', False if false_stuck else (True if cam_caps and fr2 is not None else None),
+              f"'stopped at' on cameras that saved a picture after 4 PM: {false_stuck[:4]}; other stopped words {stuck_ok[:3]}; "
+              f"{len(cam_caps)} camera screens, cameras with a picture after 4 PM {sorted(late)[:8]}", cap)
+
+    # sw2-forecast-age (N2): the stop card says 'forecast T used', never "Peaks: T's forecast" (Feeds' word for the newest pull)
+    used, old_w, cap = [], [], None
+    for (day, slug), pg in pages.items():
+        for c in pg['caps']:
+            for t in sw2_texts(c):
+                if 'Peaks: forecast T used' in t:
+                    used.append(f'{slug}: {t[:50]}')
+                if "Peaks: T's forecast" in t:
+                    old_w.append(f'{slug}: {t[:50]}'); cap = cap or c
+    sw2_check('sw2-forecast-age', False if old_w else (True if used else None),
+              f"'forecast T used' {used[:2]}; old words {old_w[:2]}" if (used or old_w) else 'no stop-page weather foot read', cap)
+
+    # sw2-after-sunset-past (N3): a finished row that started after sunset reads 'After sunset'
+    dp = [(t, c) for t, c, _ in sw2_caps(r'^d\d+-page')]
+    aft = sorted({t for t, c in dp if any(x == 'After sunset' for x in sw2_texts(c))})
+    sw2_check('sw2-after-sunset-past', True if aft else None,
+              f"day-page screens with 'After sunset': {aft[:4]}" if aft else f'no After sunset row on the {len(dp)} day-page screens read',
+              next((c for t, c in dp if t in aft), None))
+
+    # sw2-nailed-tile (N4): a nailed place's day tiles name the day it was nailed ('Thursday 3 Dec: nailed Friday')
+    named_t, bare_t, cap = [], [], None
+    for (day, slug), pg in pages.items():
+        s = pg['stop']
+        if not s or s['status'] != 'nailed':
+            continue
+        for c in pg['caps']:
+            for t in sw2_texts(c):
+                if re.match(r'^\w+day \d+ \w+: nailed \w+day\b', t):
+                    named_t.append(t[:45]); cap = cap or c
+                elif re.match(r'^\w+day \d+ \w+: nailed\.', t):
+                    bare_t.append(t[:45])
+    sw2_check('sw2-nailed-tile', True if named_t else None,
+              f'tiles naming the nailed day {sorted(set(named_t))[:3]}; tiles of the nail day itself {sorted(set(bare_t))[:2]}', cap)
+
 # ---- sense proof ---------------------------------------------------------------------------------------------------
 # Phil, 30 Nov / 1 Dec 2026: the 50 walk-through findings are fixed on claude/sense-fixes; nothing reaches his phone until
 # each is proven on the emulator. One CHECK proof-<id> per item of scratchpad/sense/PROOF.md, each with the text it read

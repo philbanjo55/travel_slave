@@ -483,11 +483,13 @@ export function ageWords(iso: string | null | undefined, now: number): string | 
   const h = Math.round(m / 60);
   return h < 48 ? `${h} h old` : `${Math.round(h / 24)} days old`;
 }
+// Sweep 2 review (N2): "T's forecast, 11 h old" here vs "T's forecast 7:36 PM" on Feeds (the newest download): the card's
+// peaks come from the forecast the shown plan was made on, so it says that: "forecast T used".
 export function weatherAgesLine(skyMade: string | null | undefined, pulled: string | null | undefined, now: number): string | null {
   const sky = ageWords(skyMade, now), wx = ageWords(pulled, now);
-  if (sky && wx) return `Peaks: T's forecast, ${sky} · numbers: ${wx}`;
+  if (sky && wx) return `Peaks: forecast T used, ${sky} · numbers: ${wx}`;
   if (wx) return `Numbers: ${wx}`;
-  return sky ? `Peaks: T's forecast, ${sky}` : null;
+  return sky ? `Peaks: forecast T used, ${sky}` : null;
 }
 
 // Sweep 2 (#14, B-13): a past visit's camera picture. The stop page of a visit that is over showed the camera's picture of
