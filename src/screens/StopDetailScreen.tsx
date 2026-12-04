@@ -28,7 +28,8 @@ import { pingNearView } from '../components/sun/nearView';
 import StopLocationEditor from '../components/StopLocationEditor';
 import StopDurationEditor from '../components/StopDurationEditor';
 import StopPlannerSection from '../components/planner/StopPlannerSection';
-import StopCameraHero, { useNearbyFrames } from '../components/planner/StopCameraHero';
+import StopCameraHero, { useNearbyFrames, useVisitFrames } from '../components/planner/StopCameraHero';
+import { tripMs } from '../services/cardWeather';
 import { CAM_NOW_MIN, camerasNow } from '../services/cameraAge';
 import { stopHint, useDayPlanner } from '../components/planner/DayPlannerHints';
 import { OPTION3_UI, PLANNER_ON } from '../utils/variant';
@@ -157,8 +158,18 @@ export default function StopDetailScreen() {
   const stopOver = visitOver(day?.date, startMin, endMin, clock.date, clock.min);
   // T's drive minutes between the day's stops (the trip page's own matrix), for the leg from the stop before by the clock
   const dayDrives = useDayDrives(OPTION3_UI ? currentTripData?.trip?.id ?? null : null, day?.date, stops.map((x: any) => x.id));
-  const { cams, reload: reloadCams } = useNearbyFrames(PLANNER_ON && stop?.lat != null && stop?.lng != null
+  const { cams: camsNow, reload: reloadCams } = useNearbyFrames(PLANNER_ON && stop?.lat != null && stop?.lng != null
     ? { lat: stop.lat, lng: stop.lng } : null);
+  // Sweep 2 (#14, B-13): a visit that is over shows the cameras' pictures from its own day near its time, else today's
+  // pictures labelled with their day (never today's live picture as if it were that day's sky)
+  const visitStartMs = stopOver ? tripMs(day?.date, startMin, skyTz) : null;
+  const visitEndMs = stopOver ? tripMs(day?.date, endMin, skyTz) : null;
+  const pastAsk = PLANNER_ON && stopOver && stop?.lat != null && stop?.lng != null && !!day?.date && visitStartMs != null && visitEndMs != null;
+  const visitCams = useVisitFrames(pastAsk ? { lat: stop.lat, lng: stop.lng } : null,
+    pastAsk ? { date: day!.date, startMs: visitStartMs!, endMs: visitEndMs!, tz: skyTz ?? null } : null);
+  const pastOnDay = pastAsk && !!visitCams && visitCams.length > 0;
+  // while the visit's pictures load the space stays (null = loading); with none from that day, today's
+  const cams = pastAsk ? (visitCams == null ? null : pastOnDay ? visitCams : camsNow) : camsNow;
   // While cameras load the picture's space is kept; with none near, the full
   // weather card takes the top instead.
   const hero = PLANNER_ON && (cams == null || cams.length > 0);
@@ -277,7 +288,8 @@ export default function StopDetailScreen() {
       <ScrollView showsVerticalScrollIndicator={false} directionalLockEnabled disableScrollViewPanResponder
         onScroll={pingNearView} scrollEventThrottle={100}
         contentContainerStyle={{ paddingBottom: insets.bottom + 16 }}>
-        {hero ? <StopCameraHero cams={cams} weather={OPTION3_UI ? null : stop.weather ?? null} timeLabel={stop.time_label} onClosed={reloadCams} dayDate={day?.date} compact={OPTION3_UI} tripId={currentTripData?.trip?.id ?? null} /> : null}
+        {hero ? <StopCameraHero cams={cams} weather={OPTION3_UI ? null : stop.weather ?? null} timeLabel={stop.time_label} onClosed={reloadCams} dayDate={day?.date} compact={OPTION3_UI} tripId={currentTripData?.trip?.id ?? null}
+          past={stopOver ? { tz: skyTz ?? null, onDay: pastOnDay } : null} /> : null}
         {/* Option 3 (Phil, 29 Nov 2026): the weather is a small card that is always there, More opens the full one. */}
         {OPTION3_UI ? <StopWeatherCompact stopId={stop.id} shotType={stop.shot_type} dayDate={day?.date} weather={stop.weather ?? null} timeLabel={stop.time_label}
           skyText={stayRead.long && stayRead.best && !stopDark ? skyWords(stayRead.best.slot) : stopSky ? skyWords(stopSky.start, stopHintNow && !stopHintNow.done ? Math.round(stopHintNow.p * 100) : null) : stopDark ? stopDark : null}

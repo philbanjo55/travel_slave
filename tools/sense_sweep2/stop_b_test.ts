@@ -1,5 +1,5 @@
 // Sweep 2, helper B (stop pages): npx esbuild tools/sense_sweep2/stop_b_test.ts --bundle --platform=node --outfile=/tmp/sb.js && node /tmp/sb.js
-import { markWords, visitOver, weatherAgesLine, cloudHigh, staySkyLine } from '../../src/services/stopPagePure';
+import { markWords, visitOver, weatherAgesLine, cloudHigh, staySkyLine, visitDayFrames, pictureDayClock } from '../../src/services/stopPagePure';
 import { peaksWords, peaksOutIn, sourcesLine } from '../../src/services/plannerWords';
 import { placeLabels } from '../../src/components/planner/chartLabels';
 let fail = 0;
@@ -55,6 +55,23 @@ eq('sources line short', sourcesLine(6).length < 90, true);
   // a label near the right edge is pulled in, never past it
   const r = placeLabels([{ key: 't', text: 'T 4:30 PM', x: w - 3, right: false }], w, [])[0];
   eq('right label inside', r.left + r.text.length * 6.2 + 4 <= w, true);
+}
+// #14 B-13: Oxbow Bend Tue 1 Dec 10:45-11:45 AM MST, page opened Thu 3 Dec 4:53 PM MST
+{
+  const tz = 'America/Denver';
+  const f = (code: string, iso: string) => ({ camera: { code }, frame: { taken_at: iso, captured_at: iso, url: 'u' } });
+  const mid = Date.parse('2026-12-01T18:15:00Z');
+  const lists = [
+    [f('KELLY', '2026-12-01T18:37:00Z'), f('MOOSE', '2026-11-30T23:40:00Z')],   // Moose's newest before the time: the day before
+    [f('KELLY', '2026-12-01T21:37:00Z'), f('MOOSE', '2026-12-01T21:40:00Z')],
+  ];
+  const got = visitDayFrames(lists, '2026-12-01', tz, mid);
+  eq('visit day: Kelly nearest the visit', got.map(c => [c.camera.code, c.frame!.taken_at]), [['KELLY', '2026-12-01T18:37:00Z'], ['MOOSE', '2026-12-01T21:40:00Z']]);
+  eq('no picture from that day', visitDayFrames([[f('KELLY', '2026-12-03T22:00:00Z')]], '2026-12-01', tz, mid), []);
+  const now = Date.parse('2026-12-03T23:53:00Z');
+  eq('picture today', pictureDayClock('2026-12-03T23:35:00Z', tz, now), 'Today 4:35 PM');
+  eq('picture on the visit day', pictureDayClock('2026-12-01T18:37:00Z', tz, now), 'Tue 1 Dec 11:37 AM');
+  eq('picture yesterday', pictureDayClock('2026-12-02T18:37:00Z', tz, now), 'Yesterday 11:37 AM');
 }
 console.log(fail ? `${fail} FAILED` : 'all pass');
 if (fail) process.exit(1);

@@ -489,3 +489,40 @@ export function weatherAgesLine(skyMade: string | null | undefined, pulled: stri
   if (wx) return `Numbers: ${wx}`;
   return sky ? `Peaks: T's forecast, ${sky}` : null;
 }
+
+// Sweep 2 (#14, B-13): a past visit's camera picture. The stop page of a visit that is over showed the camera's picture of
+// today (live, "1 min ago") as if it were that day's sky. Now it asks the archive for each camera's picture at that
+// visit's time and keeps one only when it was taken on the visit's own day (trip time); a camera with none keeps today's
+// picture, labelled with its own day.
+export type FrameLike = { camera: { code: string }; frame: { taken_at?: string | null; captured_at: string; url?: string | null } | null };
+const dayIn = (ms: number, tz: string | null | undefined) => {
+  try { return new Intl.DateTimeFormat('en-CA', { timeZone: tz || undefined }).format(new Date(ms)); } catch { return null; }
+};
+const shotMs = (f: FrameLike['frame']) => f ? Date.parse(f.taken_at ?? f.captured_at) : NaN;
+// lists = the archive's answers (one per time asked); per camera the picture on dayDate nearest midMs, in camera order of
+// the first list
+export function visitDayFrames<T extends FrameLike>(lists: T[][], dayDate: string, tz: string | null | undefined, midMs: number): T[] {
+  const best = new Map<string, T>();
+  const order: string[] = [];
+  for (const list of lists) for (const c of list) {
+    if (!order.includes(c.camera.code)) order.push(c.camera.code);
+    const t = shotMs(c.frame);
+    if (!c.frame?.url || !Number.isFinite(t) || dayIn(t, tz) !== dayDate) continue;
+    const had = best.get(c.camera.code);
+    if (!had || Math.abs(t - midMs) < Math.abs(shotMs(had.frame) - midMs)) best.set(c.camera.code, c);
+  }
+  return order.filter(k => best.has(k)).map(k => best.get(k)!);
+}
+// The picture's own day and time where the trip is: "Today 4:35 PM", "Tue 1 Dec 10:45 AM".
+export function pictureDayClock(iso: string | null | undefined, tz: string | null | undefined, now: number): string | null {
+  const t = iso ? Date.parse(iso) : NaN;
+  if (!Number.isFinite(t)) return null;
+  try {
+    const o = { timeZone: tz || undefined } as const;
+    const hm = new Intl.DateTimeFormat('en-US', { ...o, hour: 'numeric', minute: '2-digit', hour12: true }).format(new Date(t)).replace(/[  ]/g, ' ');
+    const d = dayIn(t, tz);
+    if (d === dayIn(now, tz)) return `Today ${hm}`;
+    if (d === dayIn(now - 86400000, tz)) return `Yesterday ${hm}`;
+    return d ? `${dayMonthOf(d)} ${hm}` : hm;
+  } catch { return null; }
+}
