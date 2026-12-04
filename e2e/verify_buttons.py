@@ -3280,6 +3280,18 @@ def option3_checks():
     V.check('o3-planned-line', any(t.startswith('T planned') or t.startswith('Not planned') for t in s.all_texts), ' | '.join(t for t in s.all_texts if 'planned' in t)[:120])
     tiles = [c for c in s.clickables if re.match(r'Day \d+, ', c['label'])]
     V.check('o3-week-tiles', len(tiles) >= 3, f'{len(tiles)} day tiles: ' + ' ; '.join(c['label'][:50] for c in tiles[:4]))
+    # 4 Dec 2026 (tiles 'no plan' after a roll): once the week is read no tile of a coming day says 'no plan', and the
+    # top line never ends in a bare 'forecast'. Waits for the read (fresh install: the week arrives a few s after the trip).
+    t0, nop, line = time.time(), None, ''
+    while time.time() - t0 < 25:
+        s2 = C.capture(1.5)
+        nop = sum(1 for t in s2.all_texts if t == 'no plan')
+        line = next((t for t in s2.all_texts if t.startswith('T planned')), '')
+        if nop == 0 and line:
+            break
+        time.sleep(2)
+    V.check('o3-tiles-planned', nop == 0, f"{nop} tile(s) read 'no plan' {time.time() - t0:.0f} s after open")
+    V.check('o3-planned-line-ends', bool(line) and not line.endswith(' · forecast'), line[:140] or 'no T planned line')
     # today's tile, or tomorrow's once today is done (Snake River Overlook is on Teton Live's Saturday; Jenny Lake's 3D is a known emulator freeze)
     hit = _o3_today_tile(); s = C.capture(1)
     V.check('o3-tomorrow-tile', hit, 'today, or tomorrow once today is done')
