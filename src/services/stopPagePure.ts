@@ -258,10 +258,13 @@ export const stayBestWords = (out: number | null | undefined) => (out != null &&
 // time other than the stop's, read as a contradiction). A good moment (40%+) keeps "<words> at 9:00 AM, best of your
 // stay"; a moment that is still a long shot leads with the time and says it is the stay's best and still not good:
 // "Even at 12:00 PM, your stay's best moment: 5 of 6 say peaks hidden". words = the sources' words at that moment.
+// Sweep 2 (#9, B-4): "Even at 7:45 AM, your stay's best moment: sources unsure about the peaks" read as a verdict with no
+// number (the card hides the chance on a visit that is over): the line now carries the moment's chance,
+// "Even at 7:45 AM, your stay's best: 27% · all 6 lean hidden".
 export function staySkyLine(words: string, atLabel: string, out: number | null | undefined): string {
   if (out != null && Math.round(out) >= 40) return `${words ? words.charAt(0).toUpperCase() + words.slice(1) : 'No sky reading'} at ${atLabel}, best of your stay`;
   const w = words ? words.charAt(0).toLowerCase() + words.slice(1) : 'no sky reading';
-  return `Even at ${atLabel}, your stay's best moment: ${w}`;
+  return out != null ? `Even at ${atLabel}, your stay's best: ${Math.round(out)}% · ${w}` : `Even at ${atLabel}, your stay's best moment: ${w}`;
 }
 
 // ---- Why T moved a stop, in true words only (round 12, fourth review, S6 / R3-3 / R4-1, 2 Dec 2026) -------------------
@@ -365,8 +368,11 @@ export function tMoveWhy(o: {
 }
 
 // Total cloud that is mostly high cloud (above the peaks) with little low cloud: S2, round 10. All in percent.
+// Sweep 2 (#12, B-10): "low cloud 57% · mostly high cloud" on Jenny Lake: low cloud under 60 let a sky with more than half
+// its low layer covered read as high cloud. Little low cloud now means under 30.
+export const HIGH_CLOUD_LOW_MAX = 30;
 export const cloudHigh = (total: number | null | undefined, low: number | null | undefined, high: number | null | undefined) =>
-  total != null && low != null && high != null && total >= 60 && low < 60 && high >= 50 && high > low;
+  total != null && low != null && high != null && total >= 60 && low < HIGH_CLOUD_LOW_MAX && high >= 50 && high > low;
 
 // ---- Rows that run past sunset (round 12, R3-4 / T17 / R4-5, 2 Dec 2026) ---------------------------------------------
 // Run 13: T's own Wed plan ran Snake River Overlook to 5:15 PM after the 4:47 PM sunset (and reached the motel 31 min

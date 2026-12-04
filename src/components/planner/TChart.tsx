@@ -57,11 +57,17 @@ export function TDayChart({ slots, typical, tz, youMin, youLabel, tMin, goodAt =
   const mins = data.map(s => tzMinutes(s.t, tz) ?? 0);
   const best = sl && !done ? bestWindow(sl, lit) : null;
   let you: number | null = null;
+  // Sweep 2 (#11, B-8): a visit before the chart's first slot (the chart starts at sunrise: Snake River 7:05 AM, sunrise
+  // 7:39) or after its last one had no YOU mark at all. It is pinned to that edge and says why ("YOU 7:05 · before sunrise").
+  let youEdge: 'before' | 'after' | null = null;
   if (youMin != null && n) {
     let bi = 0;
     mins.forEach((m, i) => { if (Math.abs(m - youMin) < Math.abs(mins[bi] - youMin)) bi = i; });
     if (Math.abs(mins[bi] - youMin) <= 20) you = bi;
+    else if (youMin < mins[0]) { you = 0; youEdge = 'before'; }
+    else if (youMin > mins[n - 1]) { you = n - 1; youEdge = 'after'; }
   }
+  const edgeWords = youEdge ? (lit ? (youEdge === 'before' ? ' · before sunrise' : ' · after sunset') : youEdge === 'before' ? ' · earlier' : ' · later') : '';
   let tAt: number | null = null;
   if (tMin != null && n) {
     let bi = 0;
@@ -83,17 +89,25 @@ export function TDayChart({ slots, typical, tz, youMin, youLabel, tMin, goodAt =
   // another (walk-through S15: "BEST" was drawn on top of "YOU 7:15"). Widths are estimated from the text.
   type Lab = { key: string; text: string; x: number; right: boolean; color: string; weight: '700' | '800' };
   const wants: Lab[] = [];
-  if (best) wants.push({ key: 'best', text: 'BEST', x: x(best[1]) + 3, right: true, color: GREEN, weight: '800' });
-  if (you != null) wants.push({ key: 'you', text: `YOU${youLabel ? ` ${youLabel}` : ''}`, x: x(you), right: x(you) > w - 70, color: '#dddddd', weight: '700' });
+  // Sweep 2 (#9, B-9): the band is the day's best window; the page's "best of your stay" can be another time (Jenny Lake:
+  // band 9:00-9:45 AM, stay 10:45 AM-5:15 PM), so the label says whose best it is.
+  if (best) wants.push({ key: 'best', text: 'BEST OF DAY', x: x(best[1]) + 3, right: true, color: GREEN, weight: '800' });
+  if (you != null) {
+    const yt = `YOU${youLabel ? ` ${youLabel}` : ''}${edgeWords}`;
+    wants.push({ key: 'you', text: yt, x: x(you), right: youEdge === 'after' || (youEdge !== 'before' && x(you) > w - (yt.length * 6.2 + 10)), color: '#dddddd', weight: '700' });
+  }
   if (tAt != null) wants.push({ key: 't', text: 'T', x: x(tAt), right: x(tAt) > w - 40, color: GREEN, weight: '700' });
   if (nowX != null) wants.push({ key: 'now', text: `NOW${nowLabel ? ` ${nowLabel}` : ''}`, x: nowX, right: nowX > w - 80, color: GREEN, weight: '800' });
   const goodTop = y(goodAt) - 13;
   const placed: { l: number; r: number; top: number }[] = [{ l: L + 2, r: L + 2 + (goodAt === 70 ? 82 : 40), top: goodTop }];
   // A label is LAB_H tall (fixed line height, no font padding) and rows are LAB_ROW apart, so two labels in one column
   // never share a pixel (emulator run 2, 1 Dec 2026: rows 12 apart with ~13-high text, "BEST" touched "YOU 9:30").
+  // Sweep 2 (#11, B-7): each label is kept inside the chart BEFORE the clash test (it was clamped after it: BEST, right of
+  // a best window at the first slot, sat left of the chart, "missed" YOU 7:30, then was pushed onto it: "BEYOU 7:30").
   const labs = wants.map(lb => {
     const wd = lb.text.length * 6.2 + 4;
-    const l = lb.right ? lb.x - 4 - wd : lb.x + 4, r = l + wd;
+    const l0 = lb.right ? lb.x - 4 - wd : lb.x + 4;
+    const l = Math.max(0, Math.min(l0, Math.max(0, w - wd))), r = l + wd;
     let top = 0;
     for (const t of [0, 1, 2, 3, 4].map(k => k * LAB_ROW)) {
       top = t;
@@ -162,7 +176,7 @@ export function TDayChart({ slots, typical, tz, youMin, youLabel, tMin, goodAt =
               S15: the YOU and T lines crossed "GOOD BET · 70%" on Moulton's page) */}
           {done ? null : <Text style={[s.goodLab, { top: goodTop }]}>{goodAt === 70 ? 'GOOD BET · 70%' : 'GOOD'}</Text>}
           {labs.map(lb => (
-            <Text key={lb.key} pointerEvents="none" style={[s.lab, { left: Math.max(0, lb.left), top: lb.top, color: lb.color, fontWeight: lb.weight }]}>{lb.text}</Text>
+            <Text key={lb.key} pointerEvents="none" numberOfLines={1} style={[s.lab, { left: lb.left, top: lb.top, color: lb.color, fontWeight: lb.weight }]}>{lb.text}</Text>
           ))}
           {mins.map((m, i) => (m % 120 === 0 ? (
             <Text key={`t${i}`} pointerEvents="none" style={[s.tick, { left: x(i) - 12 }]}>{String(((Math.floor(m / 60) + 11) % 12) + 1)}</Text>
