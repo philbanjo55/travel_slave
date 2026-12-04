@@ -4273,7 +4273,7 @@ def sense_tour_deep():
         s = C.capture(1)
         feeds = next((c for c in s.clickables if c['label'].startswith('Open the live feeds')), None)
         if feeds:
-            C.tap(feeds['xy']); C.capture(9); tour_page('feeds', max_swipes=6); V.back()
+            C.tap(feeds['xy']); C.capture(9); tour_page('feeds', max_swipes=15); V.back()
     tour_blocked_report()
     V.check('tour-deep-alive', C.app_alive(), f'{TOUR_N[0]} screens saved, {len(seen_stops)} stop pages')
 
@@ -4360,7 +4360,7 @@ def sense_tour_deep2():
         s = C.capture(1)
         feeds = next((c for c in s.clickables if c['label'].startswith('Open the live feeds')), None)
         if feeds:
-            C.tap(feeds['xy']); C.capture(10); tour_page('feeds', max_swipes=7)
+            C.tap(feeds['xy']); C.capture(10); tour_page('feeds', max_swipes=15)
     tour_blocked_report()
     V.check('tour-deep2-alive', C.app_alive(), f'{TOUR_N[0] - 100} screens saved')
 
