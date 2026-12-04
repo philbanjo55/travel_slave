@@ -172,7 +172,8 @@ export default function OverviewTab({ tripId, days, goPlans, goTab, extra }: {
       ) : rows.length ? <Text style={styles.hint}>The trip is over.</Text> : null}
 
       <View style={styles.sectionHead}>
-        <Text style={styles.label}>ALL DAYS · OUT OF 10</Text>
+        {/* "out of 10" only over numbers (sweep 2, C-6: on the last evening every row was over and none had one) */}
+        <Text style={styles.label}>{rows.some(r => !clock.over(r.date) && r.run) ? 'ALL DAYS · OUT OF 10' : 'ALL DAYS'}</Text>
         {missing > 0 && !planning ? (
           <TouchableOpacity onPress={planMissing} style={styles.smallBtn}>
             <Text style={styles.smallBtnText}>Plan {missing} days</Text>
@@ -189,7 +190,8 @@ export default function OverviewTab({ tripId, days, goPlans, goTab, extra }: {
               <Text style={styles.dayDate}>{dayLabel(r.date)}</Text>
             </View>
             <View style={{ flex: 1 }}>
-              {over ? <Text style={styles.dayTop}>Day over</Text> : r.run ? (
+              {/* a day that is over: the OVER badge alone says it (C-6: "Day over" and "OVER" on one row) */}
+              {over ? null : r.run ? (
                 <>
                   <View style={styles.dayScoreRow}>
                     <Text style={styles.dayScore}>{outOf10(r.ten)}{r.tenMine != null && outOf10(r.tenMine) !== outOf10(r.ten) ? <Text style={styles.dayMine}>{`  your own list ${outOf10(r.tenMine)}`}</Text> : null}</Text>
@@ -218,7 +220,7 @@ export default function OverviewTab({ tripId, days, goPlans, goTab, extra }: {
       </TouchableOpacity>
       {guesses > 0 ? (
         <TouchableOpacity style={styles.nudge} onPress={() => goTab('setup')} activeOpacity={0.85}>
-          <Text style={styles.nudgeText}>{guesses} stops still use my guesses</Text>
+          <Text style={styles.nudgeText}>{guesses} stops still use T's guesses</Text>
           <Text style={styles.link}>Tier and light · 2 minutes to confirm ›</Text>
         </TouchableOpacity>
       ) : null}

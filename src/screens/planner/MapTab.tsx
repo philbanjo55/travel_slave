@@ -7,6 +7,7 @@ import { Plan, PlanRun, TripSetting, fetchDayRuns, fetchPlans, fetchTripSettings
 import { PlanBody } from '../../components/planner/PlanView';
 import { dayLabel } from '../../services/oldPlanner';
 import { darkMapStyle } from '../DayScreen';
+import { useStripScroll } from './useStripScroll';
 import { VERDICT_TEXT, verdictOf } from '../../services/plannerWords';
 
 // The chosen day's plan as a route: numbered stops in order, rated stops the
@@ -25,6 +26,7 @@ export default function MapTab({ tripId, days, date, setDate, goPlans }: {
   const dated = days.filter((d: any) => d.date);
   const cur = date ?? dated[0]?.date ?? null;
   const day = dated.find((d: any) => d.date === cur);
+  const strip = useStripScroll(cur);
   const stops = useMemo(() => {
     const m = new Map<string, any>();
     for (const d of days) for (const s of d.stops ?? []) m.set(s.id, s);
@@ -61,9 +63,9 @@ export default function MapTab({ tripId, days, date, setDate, goPlans }: {
   const first = coords[0] ?? (others[0] ? { latitude: others[0].lat, longitude: others[0].lng } : { latitude: 20, longitude: 0 });
   return (
     <View style={styles.wrap}>
-      <ScrollView horizontal style={{ flexGrow: 0 }} showsHorizontalScrollIndicator={false} contentContainerStyle={styles.days}>
+      <ScrollView ref={strip.ref} horizontal style={{ flexGrow: 0 }} showsHorizontalScrollIndicator={false} contentContainerStyle={styles.days}>
         {dated.map((d: any) => (
-          <TouchableOpacity key={d.id} onPress={() => setDate(d.date)} style={[styles.day, d.date === cur && styles.dayOn]}>
+          <TouchableOpacity key={d.id} onPress={() => setDate(d.date)} onLayout={strip.at(d.date)} style={[styles.day, d.date === cur && styles.dayOn]}>
             <Text style={[styles.dayText, d.date === cur && styles.dayTextOn]}>{dayLabel(d.date)}</Text>
           </TouchableOpacity>
         ))}
@@ -91,6 +93,8 @@ export default function MapTab({ tripId, days, date, setDate, goPlans }: {
 
       {/* Only the list scrolls: a map inside a scrolling page fights it for the finger. */}
       <ScrollView style={{ flex: 1 }} contentContainerStyle={styles.list}>
+      {/* the plan below names its day (C-5) */}
+      {cur ? <Text style={styles.dayHead} accessibilityRole="header">{dayLabel(cur)}</Text> : null}
       {loading ? <ActivityIndicator color={colors.accent} style={{ marginTop: spacing.lg }} />
         : error ? <Text style={styles.error}>{error}</Text>
         : !run ? (
@@ -120,4 +124,5 @@ const styles = StyleSheet.create({
   planText: { fontSize: 14, fontWeight: '600', color: colors.accent },
   error: { color: '#e74c3c', fontSize: 12 },
   hint: { fontSize: 12, color: colors.textTertiary },
+  dayHead: { fontSize: 15, fontWeight: '700', color: colors.textPrimary },
 });
