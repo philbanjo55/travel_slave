@@ -43,7 +43,7 @@ names (data: look-alike Moulton names, 'beach ahot', 't a mouton').
 
 ## D. Planner side (server; nothing changes without Phil's OK)
 
-1. Re-plan before dawn routes to 'tomorrow on' (`planner_t_replan_one`;
+1. DONE 3 Dec (applied). Re-plan before dawn routes to 'tomorrow on' (`planner_t_replan_one`;
    fix written as `supabase/migrations/20261202140000_replan_before_dawn.sql`,
    NOT applied; dry test on the robot trip, then ask Phil).
 2. N7-3: the camera-look build loses the dawn conditioning before 9 AM.
