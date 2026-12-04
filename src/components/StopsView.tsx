@@ -79,7 +79,7 @@ function StopCard({ p, width, onOpen, trail, best }: { p: Place; width: number; 
         ) : null}
         {p.checked || p.review ? <View style={[styles.markDot, { backgroundColor: p.checked ? colors.signalOk : WORKING }]} /> : null}
       </View>
-      <Text style={styles.name} numberOfLines={2}>{p.name}</Text>
+      <Text style={styles.name} numberOfLines={3}>{p.name}</Text>
       {trail ? (
         <View style={styles.trailRow}>
           <MaterialCommunityIcons name={trailIcon(trail) as any} size={12} color={colors.signalOk} />
