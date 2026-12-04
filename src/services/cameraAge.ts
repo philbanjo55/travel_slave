@@ -5,13 +5,19 @@
 //   - ONE age per picture, the picture's own time (the camera's clock, its file name, its
 //     server's Last-Modified). When the picture was fetched is never its age.
 //   - "live" only when that own time is within LIVE_MAX_MIN.
-//   - No own time (YouTube stills): "time unknown", never "live"; at night there (sun below
+//   - No own time (YouTube stills): since 4 Dec 2026 an estimated age, "about N min old" (YT_LAG_MIN below); at night there (sun below
 //     the horizon at the camera) or when the archive says the camera is stuck, the last
 //     daylight picture we saved is shown instead, with its own age.
 // Pure: no React, so tools/camera_age/camera_age_test.ts can check every case.
 import { sunPosition } from '../utils/sunEngine';
 
 export const LIVE_MAX_MIN = 20;
+// YouTube live stills carry no time (Phil, 4 Dec 2026: "I want to see the same s***" on every card): their age is
+// estimated as the minutes since this phone downloaded the picture plus YT_LAG_MIN, the typical lag measured on 479
+// YouTube pictures the archive read the printed clock of (27 Nov - 4 Dec 2026: median 3.1 min, 90% under 5.5), and is
+// shown as "about N min old". Not at night or when the camera is stuck: those keep the last saved daylight picture.
+export const YT_LAG_MIN = 3;
+export const isYouTubeStill = (url: string | null | undefined) => !!url && /(^|\/\/)i\.ytimg\.com\//.test(url);
 // A picture older than this while the camera answers: it is stuck on an old picture.
 export const STUCK_MIN = 45;
 // Round 13 (fifth review, N5-2): the Rendezvous panorama's 3:30 PM picture read "Stuck · Camera stopped at 3:30 PM" at
@@ -124,6 +130,8 @@ export function camShow(p: {
   sunDownMin?: number | null; savedClock?: string | null;
   // minutes since the sun went below DAYLIGHT_ALT at the camera (the end of daylight pictures); else sunDownMin is used
   lowSunMin?: number | null;
+  // liveMin is an estimate (YouTube still: since download + YT_LAG_MIN): "about N min old"
+  liveEst?: boolean;
 }): CamShow {
   // stopped in daylight: the newest saved daylight picture is more than one hourly save older than the end of daylight
   const endMin = p.lowSunMin ?? p.sunDownMin ?? null;
@@ -148,7 +156,7 @@ export function camShow(p: {
       : { live: false, useSaved: false, badge: 'off', chip: 'not answering', short: 'not answering', line: 'Camera not answering' };
   }
   if (p.liveMin != null) {
-    const age = oldText(p.liveMin);
+    const age = `${p.liveEst ? 'about ' : ''}${oldText(p.liveMin)}`;
     if (p.liveMin <= LIVE_MAX_MIN) {
       return p.night
         ? { live: true, useSaved: false, badge: 'night', chip: `night there · live, ${age}`, short: `night there, live, ${age}`, line: `Night there · live picture ${age}` }
