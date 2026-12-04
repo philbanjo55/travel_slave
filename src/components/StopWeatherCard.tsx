@@ -177,7 +177,6 @@ export default function StopWeatherCard({ stopId, shotType, dayDate, weather, fo
   const dir = windDir(windDegOf(row));
   const visM = mid?.fromT ? (mid.visibilityM ?? row.visibility_m) : row.visibility_m;
   const humid = mid?.fromT ? (mid.humidity ?? row.relative_humidity_pct) : row.relative_humidity_pct;
-  const hpa = mid?.fromT ? (mid.pressureHpa ?? row.surface_pressure_hpa) : row.surface_pressure_hpa;
   const prov = row.raw?.provenance;
   const score = fromT ? null : readScore(shotType ?? null, row);
   const mode = forecastMode(row, dayDate);
@@ -252,12 +251,12 @@ export default function StopWeatherCard({ stopId, shotType, dayDate, weather, fo
               activeOpacity={0.7}
               onPress={() => setShowCompare(v => !v)}
               style={[styles.badge, styles.vBadge, { borderColor: cmp.cloudOutlier ? colors.signalWarning : colors.textTertiary }]}
-              accessibilityRole="button" accessibilityLabel={showCompare ? 'Hide the models side by side' : 'Compare the models side by side'}
+              accessibilityRole="button" accessibilityLabel={showCompare ? 'Hide the forecasts side by side' : 'Compare the forecasts side by side'}
             >
               <Ionicons name="git-compare-outline" size={9}
                 color={cmp.cloudOutlier ? colors.signalWarning : colors.textSecondary} />
               <Text style={[styles.badgeText, { color: cmp.cloudOutlier ? colors.signalWarning : colors.textSecondary }]}>
-                Compare models
+                Compare forecasts
               </Text>
               <Ionicons name={showCompare ? 'chevron-up' : 'chevron-down'} size={9}
                 color={cmp.cloudOutlier ? colors.signalWarning : colors.textSecondary} />
@@ -353,7 +352,7 @@ export default function StopWeatherCard({ stopId, shotType, dayDate, weather, fo
         <Metric icon="sunny-outline" label="SUNRISE" value={sun ? fmtMinute(sun.rise) : clockFromISO(row.raw?.sunrise ?? row.sunrise)}
           sub={row.uv_index != null ? `UV ${Math.round(row.uv_index)}` : ' '} />
         <Metric icon="moon-outline" label="SUNSET" value={sun ? fmtMinute(sun.set) : clockFromISO(row.raw?.sunset ?? row.sunset)}
-          sub={hpa != null ? `${Math.round(hpa)} hPa` : ' '} />
+          sub=" " />
       </View>
 
       {/* Source comparison dropdown — toggled by the SOURCES badge.
@@ -364,7 +363,7 @@ export default function StopWeatherCard({ stopId, shotType, dayDate, weather, fo
         <View style={styles.compareWrap}>
           {/* How many models the card's numbers are the middle of: here only, so the card's face carries one count, T's
               sources (S14, round 5). */}
-          {mid?.centres ? <Text style={styles.voteNote}>{mid.fromT ? `The card's numbers are the middle of T's ${mid.centres} models.` : `The card's numbers are the middle of ${mid.centres} models.`}</Text> : null}
+          {mid?.centres ? <Text style={styles.voteNote}>{mid.fromT ? `The card's numbers are the middle of T's ${mid.centres} forecasts.` : `The card's numbers are the middle of ${mid.centres} forecasts.`}</Text> : null}
           {/* The centre vote now reads on the face of the card, so it is not
               repeated here. What is left is the one thing this dropdown knows
               and the face does not: a single source sitting far off the others
@@ -614,18 +613,17 @@ export default function StopWeatherCard({ stopId, shotType, dayDate, weather, fo
           </TouchableOpacity>
           {showKey ? (
           <Text style={styles.cmpFootnote}>
-            Units are in the header. Everything is imperial except GRID, which stays
-            in km because that is how every forecast centre names its models — the
-            2 km one really is called the 2 km model. Scroll sideways for the rest of
-            the columns; tap a source for every field it reported. Sorted by grid
-            size, then distance: a coarse model whose sampled point happens to land
-            nearby is still averaging over its whole cell. Compare BASE to the height
+            Units are in the header. Everything is imperial except GRID (how fine each
+            forecast's map is, in km). Scroll sideways for the rest of the columns; tap
+            a source for every field it reported. Sorted by grid size, then distance: a
+            coarse forecast whose point lands nearby still averages over its whole
+            square. Compare BASE to the height
             of what you are shooting. FOG is cloud at 2 m, which only DMI reports (northern Europe; blank elsewhere).
-            RAIN is fall for the hour, POP the chance of any — most models report one
+            RAIN is fall for the hour, POP the chance of any — most sources report one
             or the other, not both. CLOUD is every layer stacked; LOW is the one that
             hides a summit, MID flattens the light, HIGH is cirrus and gives the sky
             texture without taking the light away. Tap a source for dew point, humidity
-            and pressure. * gust estimated from mean wind.
+            and air pressure. * gust estimated from mean wind.
             {cmp.fromContract ? '' : ' (Cached before source detail existed — pull to refresh.)'}
           </Text>
           ) : null}
@@ -634,7 +632,7 @@ export default function StopWeatherCard({ stopId, shotType, dayDate, weather, fo
 
       {/* The pull's own check (was a VERIFIED / UNVERIFIED badge in the header): a plain link at the end */}
       <TouchableOpacity onPress={() => setShowVerify(v => !v)} hitSlop={{ top: 8, bottom: 8 }} accessibilityRole="button"
-        accessibilityLabel={showVerify ? 'Hide the forecast check' : 'Check this forecast against Open-Meteo'}>
+        accessibilityLabel={showVerify ? 'Hide the forecast check' : 'Check this forecast against the weather service'}>
         <Text style={styles.cmpKeyLink}>{showVerify ? 'Hide the check' : 'Check this forecast ›'}</Text>
       </TouchableOpacity>
       {showVerify ? (
@@ -675,7 +673,7 @@ export default function StopWeatherCard({ stopId, shotType, dayDate, weather, fo
             {verifying
               ? <ActivityIndicator size="small" color={colors.textSecondary} />
               : <Ionicons name="sync-outline" size={13} color={colors.textSecondary} />}
-            <Text style={styles.verifyBtnText}>{verifying ? 'CHECKING…' : 'RE-CHECK AGAINST OPEN-METEO'}</Text>
+            <Text style={styles.verifyBtnText}>{verifying ? 'CHECKING…' : 'CHECK AGAIN NOW'}</Text>
           </TouchableOpacity>
 
           {verify ? (
@@ -694,7 +692,7 @@ export default function StopWeatherCard({ stopId, shotType, dayDate, weather, fo
                   </View>
                 ))}
                 {!verify.ok ? (
-                  <Text style={styles.verifyMuted}>Open-Meteo has a newer forecast than the pull. Refresh the day to sync.</Text>
+                  <Text style={styles.verifyMuted}>The weather service has a newer forecast; the next update brings it in.</Text>
                 ) : null}
               </>
             )

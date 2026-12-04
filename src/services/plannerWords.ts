@@ -49,7 +49,7 @@ export const verdictOf = (p: number | null | undefined): Verdict => {
 // they disagree, or none is sure). Day weather says what it means once (UNSURE_MEANS).
 export const UNSURE_WORDS = 'sources unsure about the peaks';
 export const SPLIT_WORDS = UNSURE_WORDS;
-export const UNSURE_MEANS = "Unsure: T's weather sources disagree about the peaks, or none is sure. CHANCE is their average.";
+export const UNSURE_MEANS = "Unsure: T's weather sources disagree about the peaks. CHANCE is their average.";
 // Round 12 (fourth review, NEW-3: Thu Cunningham "5 of 7 say peaks hidden" over 39%: 2 of 7 out reads as 29%, ten points
 // off, inside the old 15-point slack). A count is a whole number of sources, so it can only be as close to the chance as
 // half of one source's share: the slack is that half share plus a point for rounding (6 sources 9.3 points, 7 sources
@@ -75,22 +75,32 @@ export function countDisagrees(n: number, of: number, pct: number | null | undef
 // said "All 6 say ..." and the days ahead "5 of 7 say ...", and no screen said why). T's builds leave out a source that has
 // no forecast for the day, and one that only repeats another source's forecast that day (Teton Live, Mon / Tue: the US
 // short-range model repeated another and was counted once: 6 sources; Wed / Thu: 7).
+// Sweep 2 (#12, B-14): short. "6 weather sources this day (one with no forecast, or a copy of another, is left out)."
 export const sourcesLine = (of: number) =>
-  `${of} weather sources for this day. The count can change from day to day: a source with no forecast for the day, or one that only repeats another's, is left out.`;
-// The words for a count that does not fit the chance beside it.
-export const notFitWords = (n: number, of: number) => (n === 0 || n === of ? UNSURE_WORDS : SPLIT_WORDS);
+  `${of} weather sources this day (one with no forecast, or a copy of another, is left out).`;
+// The words for a count that does not fit the chance beside it. Sweep 2 (#9, B-3): sources that all point the same way
+// are not "unsure" (8:45 AM read "sources unsure about the peaks" with 0 of 6 saying out, 8:55 AM "all 6 say peaks hidden"):
+// they all lean that way, none of them sure, and the chance beside the words says how far: "all 6 lean hidden" (24%).
+// Only sources that point different ways are "unsure".
+// A lean that points against the number beside it (a chance read at another moment) stays "unsure".
+export const notFitWords = (n: number, of: number, pct?: number | null) => {
+  const q = pct == null || !Number.isFinite(pct) ? null : Math.round(pct);
+  if (n === 0 && (q == null || q < 50)) return of === 2 ? 'both lean hidden' : `all ${of} lean hidden`;
+  if (n === of && (q == null || q >= 50)) return of === 2 ? 'both lean out' : `all ${of} lean out`;
+  return SPLIT_WORDS;
+};
 // "5 of 6 say peaks hidden" / "all 6 say peaks out" / "sources split on the peaks" / "sources unsure about the peaks".
 export function peaksWords(n: number, of: number, pct?: number | null): string {
   const hid = of - n;
   if (n === hid) return SPLIT_WORDS;
-  if (countDisagrees(n, of, pct)) return notFitWords(n, of);
+  if (countDisagrees(n, of, pct)) return notFitWords(n, of, pct);
   if (n === of) return `all ${of} say peaks out`;
   if (hid === of) return `all ${of} say peaks hidden`;
   return n > hid ? `${n} of ${of} say peaks out` : `${hid} of ${of} say peaks hidden`;
 }
 // "peaks out in 2 of 6 forecasts" (the best-window line, the chart's tooltip), or the split / unsure words.
 export function peaksOutIn(n: number, of: number, pct?: number | null, unit = ' forecasts'): string {
-  return countDisagrees(n, of, pct) ? notFitWords(n, of) : `peaks out in ${n} of ${of}${unit}`;
+  return countDisagrees(n, of, pct) ? notFitWords(n, of, pct) : `peaks out in ${n} of ${of}${unit}`;
 }
 
 export const BIG = new Set(['GOD', 'S']);

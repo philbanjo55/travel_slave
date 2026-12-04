@@ -14,8 +14,9 @@ import { useTripClock } from './tripClock';
 // the trip as the app holds it (phone cache included), the stops' settings (saved on the phone for no signal) and
 // the trip's sun plan (its own saved copy). Nothing here writes to the server.
 
-export const RANKS = ['GOD', 'S', 'A', 'B', 'C', 'D'];
-const rankIndex = (t: string) => { const i = RANKS.indexOf(t); return i < 0 ? RANKS.length : i; };
+// The rank groups and their counts are pure (stopsTally, tested in tools/sense_sweep2).
+import { RANKS, rankIndex, rankGroups as rankGroupsOf, tallyText as tallyOf, TallyGroup } from './stopsTally';
+export { RANKS };
 
 export type Place = {
   key: string;
@@ -32,10 +33,13 @@ export type Place = {
   minutes: number | null;       // the length of the next visit still ahead (trip time), else the last visit's
   lengthText: string | null;    // "45 min", or "2 visits: 30-45 min" when the visits ahead differ (walk-through X8)
   stopIds: string[];            // every visit of the place (the Stops page marks set all of them)
+  over: boolean;                // every visit is over in trip time (false when 'now' is not known)
   checked: boolean;             // green: reviewed, good to go (stops.checked)
   review: boolean;              // yellow: working on it (stops.review)
 };
-export type RankGroup = { tier: string; places: Place[]; todo: number; redo: number; nailed: number };
+export type RankGroup = TallyGroup<Place>;
+export const rankGroups = (places: Place[]): RankGroup[] => rankGroupsOf(places);
+export const tallyText = (g: RankGroup): string => tallyOf(g);
 
 // Same place = the same name (parity Q-18, 2 Dec 2026): the server mirrors tiers and marks between visits by name only
 // (stop_place_key), so the Stops page joins visits the same way; a photo group shares photos, not marks.
@@ -78,29 +82,11 @@ export function tripPlaces(tripData: any, settings: Map<string, TripSetting>, pa
       takes: pairs.reduce((n, p) => n + Math.max(1, framingsOf(p).length), 0),
       minutes: len.minutes, lengthText: len.text,
       stopIds: g.map(v => v.s.id),
+      over: !!now && len.ahead === 0,
       checked: g.some(v => !!v.s.checked), review: !g.some(v => !!v.s.checked) && g.some(v => !!v.s.review),
     });
   }
   return out;
-}
-
-const statusOrder = (s: ShotStatus) => (s === 'nailed' ? 2 : s === 'got' ? 1 : 0);
-
-// GOD, S, A, B, C, D (any other rank after them); inside a rank: not shot, could do better, nailed.
-export function rankGroups(places: Place[]): RankGroup[] {
-  const tiers = [...new Set(places.map(p => p.tier))].sort((a, b) => rankIndex(a) - rankIndex(b) || a.localeCompare(b));
-  return tiers.map(tier => {
-    const ps = places.filter(p => p.tier === tier).sort((a, b) => statusOrder(a.status) - statusOrder(b.status));
-    return {
-      tier, places: ps,
-      todo: ps.filter(p => !p.status).length, redo: ps.filter(p => p.status === 'got').length, nailed: ps.filter(p => p.status === 'nailed').length,
-    };
-  });
-}
-
-export function tallyText(g: RankGroup): string {
-  return [g.todo ? `${g.todo} to shoot` : null, g.redo ? `${g.redo} to redo` : null, g.nailed ? `${g.nailed} nailed` : null]
-    .filter(Boolean).join(' · ');
 }
 
 // The trip's stop settings (tier, shot status): the trip's ONE settings store (services/tripSettings, parity Q-06), the

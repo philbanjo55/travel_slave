@@ -5,7 +5,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { format } from 'date-fns';
 import { CameraFrame, PhilLabel, labelFrame, frameSummary, ago, clockAt, solverAction } from '../../services/planner';
 import { colors, spacing, radius, typography } from '../../theme';
-import { camShow, minSince, minSinceSunBelow, minSinceSunDown, nightAt, oldText } from '../../services/cameraAge';
+import { shortStop } from '../../services/dayOrder';
+import { STOPPED_ALT, camShow, minSince, minSinceSunBelow, minSinceSunDown, nightAt, oldText, pictureClock } from '../../services/cameraAge';
 
 const LABELS: { key: PhilLabel; text: string }[] = [
   { key: 'clear', text: 'Hills clear' },
@@ -99,9 +100,10 @@ export function showFor(c: CameraFrame, live: { picture: string | null; failed: 
   // daylight says "stopped at 12:05 PM", not "night there"
   const hasPos = !!c.camera.lat || !!c.camera.lng;
   const sunDownMin = hasPos ? minSinceSunDown(c.camera.lat, c.camera.lng, now) : null;
-  // the end of daylight pictures at the camera (sun below 3 deg), to the minute: the one stopped-camera rule (round 13, N5-2)
-  const lowSunMin = hasPos ? minSinceSunBelow(c.camera.lat, c.camera.lng, now) : null;
-  const savedClock = savedAt && Number.isFinite(Date.parse(savedAt)) ? clockAt(new Date(savedAt), c.camera.tz) : null;
+  // minutes since the sun went below 3 deg at the camera, to the minute: the one stopped-camera rule (round 13, N5-2; sweep 2 N1)
+  const lowSunMin = hasPos ? minSinceSunBelow(c.camera.lat, c.camera.lng, now, STOPPED_ALT) : null;
+  // with its day when it is not today there (sweep 2, C-10: "Camera stopped at 3:46 PM" was yesterday's 3:46 PM)
+  const savedClock = pictureClock(savedAt, c.camera.tz, now);
   return camShow({
     loaded: !!live, failed: !!live?.failed, liveMin: live && !live.failed ? liveMin(live, c.camera.tz, now, opts?.sourceIso) : null,
     night, stuck: !!opts?.stuck, savedMin: c.frame?.url ? minSince(savedAt, now) : null, sunDownMin, lowSunMin, savedClock,
@@ -170,7 +172,8 @@ export function useLive(camera: CameraFrame['camera'] | undefined, on: boolean, 
 
 // Full-size frame with Live (straight from the camera now) and labels.
 // status: the Feeds page's word on this camera (its picture's source time, stuck), so the big picture says the same (R3-6).
-export function FrameModal({ item, onClose, status }: { item: CameraFrame | null; onClose: () => void; status?: { status: string; sourceIso: string | null } | null }) {
+// fromStop: the distance is from the trip's nearest stop (the Planner overview), named (sweep 2, C-13); else "km away".
+export function FrameModal({ item, onClose, status, fromStop }: { item: CameraFrame | null; onClose: () => void; status?: { status: string; sourceIso: string | null } | null; fromStop?: boolean }) {
   const [live, setLive] = useState(false);
   const liveView = useLive(item?.camera, live);
   const now = useNow();
@@ -189,7 +192,7 @@ export function FrameModal({ item, onClose, status }: { item: CameraFrame | null
             <View style={{ flex: 1 }}>
               <Text style={styles.camName}>{camera.name}</Text>
               <Text style={styles.camMeta}>
-                {[camera.island, camera.distance_km != null ? `${camera.distance_km} km away` : null,
+                {[camera.island, camera.distance_km != null ? (fromStop ? distFrom(camera) : `${camera.distance_km} km away`) : null,
                   live ? liveMeta : savedMin != null ? `saved picture ${oldText(savedMin)}` : 'no frame'].filter(Boolean).join(' · ')}
               </Text>
             </View>
@@ -219,6 +222,10 @@ export function FrameModal({ item, onClose, status }: { item: CameraFrame | null
   );
 }
 
+// "0.2 km from Snake River Overlook" (sweep 2, C-13: the tile said "0.2 km" from nothing); "from a stop" until the server
+// names the stop.
+export const distFrom = (c: CameraFrame['camera']) => `${c.distance_km} km from ${c.near_stop ? shortStop(c.near_stop) : 'a stop'}`;
+
 // Small thumbnail tile: image, camera, time, label.
 // status / uri (round 13, N5-4: the Planner overview said Kelly "6 h 36 min old" while Feeds said "Night there · live picture
 // 6 min old"): the camera's status in Feeds' own words (showFor) and the picture it is about, from the caller.
@@ -234,7 +241,7 @@ export function FrameTile({ item, onPress, wide, status, uri, reading }: { item:
         : <View style={[styles.tileImage, wide && styles.tileImageWide, styles.empty]}><ActivityIndicator color={colors.textTertiary} /></View>}
       <Text style={styles.tileName} numberOfLines={1}>{camera.name}</Text>
       <Text style={styles.tileMeta} numberOfLines={2}>
-        {camera.distance_km != null ? `${camera.distance_km} km · ` : ''}{status ?? (frame ? oldText(minSince(frame.taken_at ?? frame.captured_at, Date.now()) ?? 0) : '—')}
+        {camera.distance_km != null ? `${distFrom(camera)} · ` : ''}{status ?? (frame ? oldText(minSince(frame.taken_at ?? frame.captured_at, Date.now()) ?? 0) : '—')}
       </Text>
       {read ? <Text style={styles.tileLabel} numberOfLines={2}>{read}</Text> : null}
     </TouchableOpacity>

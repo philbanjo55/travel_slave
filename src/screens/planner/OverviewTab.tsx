@@ -37,11 +37,11 @@ function LiveCamTile({ item, feed, paused, onPress }: { item: CameraFrame; feed?
   const f = item.frame;
   const liveOnShow = !!uri && uri !== f?.url;
   const savedAt = f ? f.taken_at ?? f.captured_at : null;
-  const savedClock = savedAt && Number.isFinite(Date.parse(savedAt)) ? clockAt(new Date(savedAt), item.camera.tz) : null;
+  const savedClock = pictureClock(savedAt, item.camera.tz, now);   // with its day when not today there (C-10)
   const read = f ? `${frameSummary(f)}${f.phil_label ? ' · you ✓' : ''}` : null;
   // a stuck camera's reading names its picture's time (round 15, N7-6)
   const stuck = show.badge === 'stuck';
-  return <FrameTile item={item} onPress={onPress} status={show.short} uri={uri} reading={tileReading(read, stuck ? pictureClock(savedAt, item.camera.tz, now) : savedClock, liveOnShow, stuck)} />;
+  return <FrameTile item={item} onPress={onPress} status={show.short} uri={uri} reading={tileReading(read, savedClock, liveOnShow, stuck)} />;
 }
 
 export default function OverviewTab({ tripId, days, goPlans, goTab, extra }: {
@@ -134,8 +134,8 @@ export default function OverviewTab({ tripId, days, goPlans, goTab, extra }: {
   const missing = rows.filter(r => !r.run && !clock.over(r.date)).length;
   const guesses = settings.filter(s => s.source === 'suggested').length;
   // Places, not visits: the Stops page's own grouping and words ("2 to shoot · 1 nailed").
-  const groups: RankGroup[] = rankGroups(tripPlaces({ days }, new Map(settings.map(x => [x.stop_id, x])), () => null));
-  const big = (t: string) => groups.find(g => g.tier === t) ?? { tier: t, places: [], todo: 0, redo: 0, nailed: 0 };
+  const groups: RankGroup[] = rankGroups(tripPlaces({ days }, new Map(settings.map(x => [x.stop_id, x])), () => null, { date: clock.today, min: clock.min }));
+  const big = (t: string) => groups.find(g => g.tier === t) ?? { tier: t, places: [], todo: 0, unmarked: 0, redo: 0, nailed: 0 };
   const god = big('GOD'), sTier = big('S');
   const isToday = next?.date === clock.today;
 
@@ -172,7 +172,8 @@ export default function OverviewTab({ tripId, days, goPlans, goTab, extra }: {
       ) : rows.length ? <Text style={styles.hint}>The trip is over.</Text> : null}
 
       <View style={styles.sectionHead}>
-        <Text style={styles.label}>ALL DAYS · OUT OF 10</Text>
+        {/* "out of 10" only over numbers (sweep 2, C-6: on the last evening every row was over and none had one) */}
+        <Text style={styles.label}>{rows.some(r => !clock.over(r.date) && r.run) ? 'ALL DAYS · OUT OF 10' : 'ALL DAYS'}</Text>
         {missing > 0 && !planning ? (
           <TouchableOpacity onPress={planMissing} style={styles.smallBtn}>
             <Text style={styles.smallBtnText}>Plan {missing} days</Text>
@@ -189,7 +190,8 @@ export default function OverviewTab({ tripId, days, goPlans, goTab, extra }: {
               <Text style={styles.dayDate}>{dayLabel(r.date)}</Text>
             </View>
             <View style={{ flex: 1 }}>
-              {over ? <Text style={styles.dayTop}>Day over</Text> : r.run ? (
+              {/* a day that is over: the OVER badge alone says it (C-6: "Day over" and "OVER" on one row) */}
+              {over ? null : r.run ? (
                 <>
                   <View style={styles.dayScoreRow}>
                     <Text style={styles.dayScore}>{outOf10(r.ten)}{r.tenMine != null && outOf10(r.tenMine) !== outOf10(r.ten) ? <Text style={styles.dayMine}>{`  your own list ${outOf10(r.tenMine)}`}</Text> : null}</Text>
@@ -218,13 +220,14 @@ export default function OverviewTab({ tripId, days, goPlans, goTab, extra }: {
       </TouchableOpacity>
       {guesses > 0 ? (
         <TouchableOpacity style={styles.nudge} onPress={() => goTab('setup')} activeOpacity={0.85}>
-          <Text style={styles.nudgeText}>{guesses} stops still use my guesses</Text>
+          <Text style={styles.nudgeText}>{guesses} stops still use T's guesses</Text>
           <Text style={styles.link}>Tier and light · 2 minutes to confirm ›</Text>
         </TouchableOpacity>
       ) : null}
 
       <Text style={[styles.label, { marginTop: spacing.xl }]}>CAMERAS NOW</Text>
-      <Text style={styles.hint}>Tap one and say what you see.</Text>
+      {/* only where a tap lets you say it: a camera in daylight with a saved picture (sweep 2, C-13: it showed at night) */}
+      {cams?.some(c => c.frame && nightAt(c.camera.lat, c.camera.lng, Date.now()) === false) ? <Text style={styles.hint}>Tap one and say what you see.</Text> : null}
       {cams == null ? <ActivityIndicator color={colors.textTertiary} style={{ marginVertical: spacing.md }} />
         : cams.length === 0 ? <Text style={styles.hint}>No cameras near this trip's stops yet.</Text> : (
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing.md, paddingVertical: spacing.sm }}>
@@ -233,7 +236,7 @@ export default function OverviewTab({ tripId, days, goPlans, goTab, extra }: {
       )}
       {spend ? <Text style={styles.hint}>{spendLine(spend)}</Text> : null}
       {extra}
-      <FrameModal item={open} onClose={() => { setOpen(null); loadCams(); }} />
+      <FrameModal item={open} fromStop onClose={() => { setOpen(null); loadCams(); }} />
     </ScrollView>
   );
 }

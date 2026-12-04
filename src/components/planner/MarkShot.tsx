@@ -14,7 +14,9 @@ import { replanFromNow } from '../../services/replanFromNow';
 // settings: Nailed it (done for the trip), Got it, go back for better (only a clearly better day), Missed it (still wanted).
 
 // notYet: the stop's time has not come ("tomorrow at 7:15 AM"): the bubble says so and offers no marks (T12, 1 Dec 2026).
-export type MarkTarget = { stopId: string; name: string; status: ShotStatus; x: number; y: number; notYet?: string | null };
+// visits: how many visits of the place the trip has; a mark is per place (it follows to every visit), so with 2 or more the
+// bubble says so (sweep 2, A-8: Thu held Snake River at 7:05 and 9:45 AM and the bubble did not say which).
+export type MarkTarget = { stopId: string; name: string; status: ShotStatus; x: number; y: number; notYet?: string | null; visits?: number };
 type Done = { stopId: string; name: string; status: ShotStatus; prev: ShotStatus; error?: string; at: number };
 
 const CHOICES: { s: ShotStatus; icon: string; text: string; long: string }[] = [
@@ -65,7 +67,9 @@ export function MarkShotLayer({ tripId, tripTitle, target, onClose }: {
         {target ? (() => {
           // Above the finger, kept on screen; below it when the finger is near the top.
           const left = Math.min(Math.max(12, target.x - BUBBLE_W / 2), win.width - BUBBLE_W - 12);
-          const top = target.y - BUBBLE_H - 24 > insets.top + 8 ? target.y - BUBBLE_H - 24 : target.y + 24;
+          const many = (target.visits ?? 1) > 1;
+          const h = BUBBLE_H + (many ? 16 : 0);
+          const top = target.y - h - 24 > insets.top + 8 ? target.y - h - 24 : target.y + 24;
           // The bubble names the stop (T12): "How did Cunningham Cabin go?". A stop not marked yet has nothing lit
           // (Missed was lit before: no mark and Missed it are both stored as none).
           if (target.notYet) return (
@@ -75,9 +79,10 @@ export function MarkShotLayer({ tripId, tripTitle, target, onClose }: {
             </View>
           );
           return (
-            <View style={[st.bubble, { left, top }]} accessibilityLabel={`How did ${target.name} go?`}>
+            <View style={[st.bubble, { left, top }]} accessibilityLabel={`How did ${target.name} go?${many ? ` Same mark on all ${target.visits} visits` : ''}`}>
               {/* the place's short name, on up to two lines (T18, round 5: "How did T.A. Moulton Barn, John Moulton …") */}
               <Text style={st.name} numberOfLines={2}>How did {shortStop(target.name)} go?</Text>
+              {many ? <Text style={st.every} numberOfLines={1}>Same mark on all {target.visits} visits</Text> : null}
               <View style={st.opts}>
                 {CHOICES.map(c => {
                   const on = target.status != null && target.status === c.s;
@@ -137,6 +142,7 @@ const st = StyleSheet.create({
   opts: { flexDirection: 'row', alignSelf: 'stretch', justifyContent: 'space-around' },
   name: { fontSize: 12, fontWeight: '700', color: colors.textPrimary, maxWidth: BUBBLE_W - 24 },
   note: { fontSize: 12, color: colors.textSecondary, marginTop: 4, lineHeight: 17 },
+  every: { fontSize: 11, color: colors.textSecondary, marginTop: 1 },
   opt: { width: 74, height: 64, borderRadius: 32, alignItems: 'center', justifyContent: 'center' },
   optOn: { backgroundColor: 'rgba(90,170,122,0.18)' },
   optIcon: { fontSize: 26, color: colors.textPrimary },

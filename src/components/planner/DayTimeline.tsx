@@ -63,8 +63,10 @@ export type GhostTag = { kind: 'same' | 'moved' | 'added' | 'skipped'; change?: 
 // left column, each stop is a dot on the line with the drive between stops on
 // the line itself; shoot stops are cards with their weather at their time and
 // the planner's chance, logistics stops stay one thin row.
-export function TimelineRow({ item, index, isLast, weather, planner, onPress, ghost, change, onChip, popover, dayDate, onHold, drive: driveIn, overlap, past, over, underWay, dayRows, posOf, camNow }: {
+export function TimelineRow({ item, index, isLast, weather, planner, onPress, ghost, change, onChip, popover, dayDate, onHold, drive: driveIn, overlap, past, over, underWay, dayRows, posOf, camNow, tz }: {
   item: any; index: number; isLast: boolean; weather?: WeatherRow; planner: DayPlanner | null; onPress: () => void; dayDate?: string | null;
+  // the trip's time zone (a finished day may have no plan to read it from)
+  tz?: string | null;
   // Every stop's weather row of the day and where each stop is: a card whose time is not its row's own (T moved it)
   // shows the reading for the time it shows (cardWeather weatherAt, round 10 R3-1).
   dayRows?: Record<string, WeatherRow>; posOf?: (stopId: string) => Pos;
@@ -74,7 +76,7 @@ export function TimelineRow({ item, index, isLast, weather, planner, onPress, gh
   onHold?: (x: number, y: number) => void;
   ghost?: GhostTag | null; change?: DayChange | null; onChip?: () => void; popover?: React.ReactNode;
   // The drive from the row above in clock order (tripClock driveBetween); undefined = the stored leg (old callers).
-  drive?: { min: number | null; gap: number | null } | null;
+  drive?: { min: number | null; gap: number | null; overlap?: number } | null;
   // Names of the rows this one overlaps in time (tripClock overlapsOf).
   overlap?: string[] | null;
   // The day is over (history: what was there and Phil's marks, nothing to act on); over = this row's own time has passed.
@@ -88,7 +90,9 @@ export function TimelineRow({ item, index, isLast, weather, planner, onPress, gh
   const drive = index === 0 ? null : driveIn === undefined ? item.drive_override_minutes : driveIn?.min ?? null;
   // A drive longer than the time between the two stops: the times on the list cannot both hold. Rows that overlap say so
   // (round 8, NEWER-6); a drive that does not fit says how late it arrives (round 10, R3-4), never "5 min between stops".
-  const dw = drive ? driveWords(drive, driveIn ? driveIn.gap : null) : null;
+  // A drive into a row that is over (a finished day, or today's row whose time has passed) is history: the minutes only,
+  // no amber "late" / "overlap" advice (sweep 2, A-3: finished days kept "overlap by 5h 45m" under "This day is over").
+  const dw = drive ? (past || over ? driveWords(drive, null) : driveWords(drive, driveIn ? driveIn.gap : null, driveIn?.overlap)) : null;
   // A faded row is Phil's own list, checked at his own times (round 10, R3-9): it says the clash is on his list, since the
   // row it names may show at T's time on screen.
   const ov = overlap?.length ? `${g === 'skipped' ? 'On your list it overlaps' : 'Overlaps'} ${overlap.map(shortStop).join(', ')}` : null;
@@ -123,7 +127,7 @@ export function TimelineRow({ item, index, isLast, weather, planner, onPress, gh
           </View>
         )}
         <View style={styles.body}>
-          {shoot && OPTION3_UI ? <ShootCard3 item={item} weather={weather} planner={planner} ghost={ghost} dayDate={dayDate} overlap={ov} past={past} over={over} underWay={underWay} dayRows={dayRows} posOf={posOf} camNow={camNow} /> : shoot ? <ShootCard item={item} weather={weather} planner={planner} ghost={ghost} change={change} onChip={onChip} dayDate={dayDate} /> : (
+          {shoot && OPTION3_UI ? <ShootCard3 item={item} weather={weather} planner={planner} ghost={ghost} dayDate={dayDate} overlap={ov} past={past} over={over} underWay={underWay} dayRows={dayRows} posOf={posOf} camNow={camNow} tz={tz} /> : shoot ? <ShootCard item={item} weather={weather} planner={planner} ghost={ghost} change={change} onChip={onChip} dayDate={dayDate} /> : (
             <View style={[styles.logRow, fresh && styles.ghostLog]}>
               <Text style={styles.logEmoji}>{item.emoji || '📍'}</Text>
               <Text style={styles.logName} numberOfLines={1}>{item.name}</Text>
@@ -215,8 +219,8 @@ function ShootCard({ item, weather: w, planner, ghost, change, onChip, dayDate }
 // Planner look round 2 (Phil, 28 Nov 2026): no dots on a line; each shoot card shows its chance at its time as a number on
 // the right ("61%" over CHANCE, green for a good bet, amber for a long shot) and a thin bar along its bottom. T's added
 // stops are dashed green, your stops T leaves out are faded and struck with where they went.
-function ShootCard3({ item, weather: own, planner, ghost, dayDate, overlap, past, over, underWay, dayRows, posOf, camNow }: {
-  item: any; weather?: WeatherRow; planner: DayPlanner | null; ghost?: GhostTag | null; dayDate?: string | null;
+function ShootCard3({ item, weather: own, planner, ghost, dayDate, overlap, past, over, underWay, dayRows, posOf, camNow, tz }: {
+  item: any; weather?: WeatherRow; planner: DayPlanner | null; ghost?: GhostTag | null; dayDate?: string | null; tz?: string | null;
   overlap?: string | null; past?: boolean; over?: boolean; underWay?: boolean;
   dayRows?: Record<string, WeatherRow>; posOf?: (stopId: string) => Pos; camNow?: CamNow | null;
 }) {
@@ -253,7 +257,8 @@ function ShootCard3({ item, weather: own, planner, ghost, dayDate, overlap, past
   const mark = planner?.nailed?.has(item.id) ? 'nailed' as const : planner?.got?.has(item.id) ? 'got' as const : null;
   const markOn = mark ? planner?.markedOn?.get(item.id) ?? null : null;
   // A stop that is over (a finished day, or today past its time) is history: what was there and Phil's mark, else
-  // "Done"; no chance, no verdict, no advice (App walk-through T7 / T11, 1 Dec 2026).
+  // "Not marked" (Phil, 3 Dec 2026: one word everywhere for a visit that is over with no mark; it was "Done" here while the
+  // stop page said "Not marked"); no chance, no verdict, no advice (App walk-through T7 / T11, 1 Dec 2026).
   const history = !!(past || over || hint?.done) && !fresh && !gone;
   const main = hint ? hint.p : 0;
   // a nailed place has no chance word (round 13, N5-6: Thu "Glacier View Turnout · GOD · T leaves it out: nailed · Long shot")
@@ -264,6 +269,11 @@ function ShootCard3({ item, weather: own, planner, ghost, dayDate, overlap, past
   // Phil's own row that starts in daylight and runs past sunset (T17): said, display only (T never plans past dark).
   const lateEnd = !history && !dark && !hint?.dark && endsAfterSunset(item, dayDate, planner?.run?.params?.tz);
   if (history) {
+    // a stay of Phil's that ran on after sunset, said on the history card too (sweep 2, A-9: Jenny Lake 10:45 AM-5:15 PM and
+    // Emily's Pond to 5:50 PM, sunset ~4:47 PM, said nothing once over)
+    const ranLate = endsAfterSunset(item, dayDate, tz ?? planner?.run?.params?.tz);
+    // one that started after sunset says so too (sweep 2 review, N3: Fri Oxbow Bend 5:27-6:37 PM, sunset 4:46 PM, said nothing)
+    const afterDark = !ranLate && !!tier && afterSunset(item, dayDate, tz ?? planner?.run?.params?.tz);
     return (
       <View style={[styles.card3, styles.card3Past]}>
         <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
@@ -275,7 +285,9 @@ function ShootCard3({ item, weather: own, planner, ghost, dayDate, overlap, past
               (round 10, T11: NAILED on Glacier View's Fri and Sat alike) */}
           {mark && markOn && dayDate && markOn !== dayDate
             ? <Text style={styles.meta3} accessibilityLabel={markOnText(mark, markOn)}>{markOnText(mark, markOn)}</Text>
-            : mark ? <MarkPill status={mark} /> : <Text style={styles.meta3} accessibilityLabel="Done">Done</Text>}
+            : mark ? <MarkPill status={mark} /> : <Text style={styles.meta3} accessibilityLabel="Not marked">Not marked</Text>}
+          {ranLate ? <Text style={styles.meta3} accessibilityLabel="Ran past sunset">Ran past sunset</Text> : null}
+          {afterDark ? <Text style={styles.meta3} accessibilityLabel="After sunset">After sunset</Text> : null}
           {/* no overlap line: a stop that is over has nothing to act on (emulator run 7, 1 Dec 2026) */}
         </View>
       </View>

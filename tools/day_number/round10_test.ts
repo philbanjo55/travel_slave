@@ -27,18 +27,18 @@ eq('a 69.6% card reads 70% and Good bet', verdictOf(0.696), 'good');
 eq('9.4% is Skip', verdictOf(0.094), 'skip');
 
 // NEW-3: the count's size must fit the chance beside it
-eq('Moulton all 6 hidden / 34%', peaksWords(0, 6, 34), UNSURE_WORDS);
-eq('North of Kelly all 6 hidden / 23%', peaksWords(0, 6, 23), UNSURE_WORDS);
+eq('Moulton all 6 hidden / 34% (sweep 2 B-3: lean)', peaksWords(0, 6, 34), 'all 6 lean hidden');
+eq('North of Kelly all 6 hidden / 23% (sweep 2: lean)', peaksWords(0, 6, 23), 'all 6 lean hidden');
 eq('Thu Oxbow 6 of 7 hidden / 39%', peaksWords(1, 7, 39), SPLIT_WORDS);
 eq('Teton Point 6 of 7 hidden / 35%', peaksWords(1, 7, 35), SPLIT_WORDS);
 eq('all 6 hidden / 5% stays', peaksWords(0, 6, 5), 'all 6 say peaks hidden');
-eq('all 6 hidden / 12%: 12 points off, more than half a source (round 12)', peaksWords(0, 6, 12), UNSURE_WORDS);
+eq('all 6 hidden / 12%: 12 points off, more than half a source (round 12)', peaksWords(0, 6, 12), 'all 6 lean hidden');
 eq('all 6 hidden / 8% stays', peaksWords(0, 6, 8), 'all 6 say peaks hidden');
 eq('5 of 6 hidden / 25%: 8 points off the 17% it reads as, unsure (round 13)', peaksWords(1, 6, 25), 'sources unsure about the peaks');
 eq('all 6 out / 77% stays (Good bet)', peaksWords(6, 6, 77), 'all 6 say peaks out');
-eq('all 6 out / 50% (Toss-up, count says sure)', peaksWords(6, 6, 50), UNSURE_WORDS);
+eq('all 6 out / 50% (Toss-up: lean, sweep 2)', peaksWords(6, 6, 50), 'all 6 lean out');
 eq('4 of 6 out / 64% stays', peaksWords(4, 6, 64), '4 of 6 say peaks out');
-eq('round 5 direction: all 6 hidden / 40%', peaksWords(0, 6, 40), UNSURE_WORDS);
+eq('round 5 direction: all 6 hidden / 40% (lean)', peaksWords(0, 6, 40), 'all 6 lean hidden');
 eq('round 5 direction: 4 of 6 hidden / 47%', peaksWords(2, 6, 47), SPLIT_WORDS);
 eq('no chance given: the count as is', peaksWords(0, 6, null), 'all 6 say peaks hidden');
 eq('best window 1 of 6 / 35%', peaksOutIn(1, 6, 35), SPLIT_WORDS);
@@ -46,7 +46,8 @@ eq('best window 2 of 6 / 30% stays', peaksOutIn(2, 6, 30), 'peaks out in 2 of 6 
 // every combination: a count is never shown whose share is > 15 points off a chance under 70%, nor one pointing the other way
 for (let of = 2; of <= 8; of++) for (let n = 0; n <= of; n++) for (let pct = 0; pct <= 100; pct++) {
   const w = peaksWords(n, of, pct);
-  if (w === SPLIT_WORDS || w === UNSURE_WORDS) continue;
+  if (w === SPLIT_WORDS || w === UNSURE_WORDS || / lean (hidden|out)$/.test(w)) continue;   // a lean says 'none sure' with the number beside it
+  if (/lean hidden$/.test(w) && (n !== 0 || pct >= 50)) eq(`lean hidden ${n}/${of} beside ${pct}%`, w, 'only when none out and under 50');
   const share = (100 * n) / of;
   const wrongWay = (of - n > n && pct >= 40) || (n > of - n && pct < 40);
   if (wrongWay || (pct < 70 && Math.abs(share - pct) > 15)) eq(`count ${n}/${of} beside ${pct}%`, w, 'split or unsure');
@@ -136,7 +137,8 @@ eq("T's Moulton (green) names no faded row", ov.get(1), undefined);
 eq('unknown tile', tileWords({ past: false, planned: false, changes: 0, moves: 0, unknown: true }).text, '');
 eq('not planned tile', tileWords({ past: false, planned: false, changes: 0, moves: 0 }).text, 'not planned');
 // S2: mostly high cloud
-eq('Jenny 100 / low 22 / high 100: high cloud', cloudHigh(96, 39, 100), true);
+eq('Jenny 96 / low 39 / high 100: not mostly high (sweep 2 B-10: low under 30)', cloudHigh(96, 39, 100), false);
+eq('Jenny 96 / low 22 / high 100: high cloud', cloudHigh(96, 22, 100), true);
 eq('Oxbow 100 / low 100: not high', cloudHigh(100, 100, 100), false);
 eq('Willow 95 / low 93 / high 11: not high', cloudHigh(95, 93, 11), false);
 

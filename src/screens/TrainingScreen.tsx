@@ -6,6 +6,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { format, parseISO } from 'date-fns';
 import { useTripStore } from '../store/tripStore';
 import { supabase } from '../services/supabase';
+const ROBOT_TRIP_ID = '7e57bed0-0000-4000-8000-000000000004';
 import { colors, typography, spacing } from '../theme';
 
 // TEST app only: the live training trips (trips.training_of set), kept off
@@ -20,7 +21,9 @@ export default function TrainingScreen() {
   const { trips, loadTrips } = useTripStore();
   useEffect(() => { loadTrips(); }, []);
 
-  const training = trips.filter((t: any) => t.training_of);
+  // the emulator's own robot trip is left out of Phil's list (sweep 2 review, #18: "2 running" above 3 rows); the
+  // emulator build marks itself (e2e/fetchGuard.ts sets __PF_E2E__) and still lists it, its tests open it from here
+  const training = trips.filter((t: any) => t.training_of && (t.id !== ROBOT_TRIP_ID || (globalThis as any).__PF_E2E__));
   const running = training.filter((t: any) => isTrainingRunning(t));
   const finished = training.filter((t: any) => !isTrainingRunning(t));
   const parentTitle = (id: string) => trips.find((t: any) => t.id === id)?.title ?? 'a trip';
