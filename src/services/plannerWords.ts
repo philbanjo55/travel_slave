@@ -85,8 +85,8 @@ export const sourcesLine = (of: number) =>
 // A lean that points against the number beside it (a chance read at another moment) stays "unsure".
 export const notFitWords = (n: number, of: number, pct?: number | null) => {
   const q = pct == null || !Number.isFinite(pct) ? null : Math.round(pct);
-  if (n === 0 && (q == null || q < 50)) return `all ${of} lean hidden`;
-  if (n === of && (q == null || q >= 50)) return `all ${of} lean out`;
+  if (n === 0 && (q == null || q < 50)) return of === 2 ? 'both lean hidden' : `all ${of} lean hidden`;
+  if (n === of && (q == null || q >= 50)) return of === 2 ? 'both lean out' : `all ${of} lean out`;
   return SPLIT_WORDS;
 };
 // "5 of 6 say peaks hidden" / "all 6 say peaks out" / "sources split on the peaks" / "sources unsure about the peaks".

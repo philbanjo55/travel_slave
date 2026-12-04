@@ -68,7 +68,7 @@ eq('all 6 hidden beside a Skip stays', peaksWords(0, 6, 5), 'all 6 say peaks hid
 eq('all 6 out beside a Good bet stays', peaksWords(6, 6, 77), 'all 6 say peaks out');
 
 // 4. N5-7: why the count is out of 6 one day and 7 another, once, in plain words
-eq('sources line', sourcesLine(6).startsWith('6 weather sources for this day. The count can change from day to day'), true);
+eq('sources line (sweep 2 B-14: short)', sourcesLine(6).startsWith('6 weather sources this day'), true);
 
 // 5. N5-1: the plan check says which plan it covers
 const shown = { id: 'a752', made: '2026-12-02T04:24:52Z', visits: tWed.map(v => ({ stop_id: v.stop_id, start: v.start })) };
@@ -80,17 +80,18 @@ eq('no record, checked after', checkScope(null, '2026-12-02T04:40:00Z', null, sh
 
 // 6. N5-2: GT-JHMR-RENDEZVOUS, last daylight picture 3:30 PM (sun 9.4 deg; the 4:30 PM one had 0.8 deg, under the 3 deg
 // daylight line): "night there" at 10:00 PM and at 10:17 PM alike, never "stopped at 3:30 PM"
-const R = { lat: 43.6012, lng: -110.8545 }, saved = '2026-12-01T22:32:36Z';
+// Sweep 2 (C-12): the daylight line is now sun > 0 deg, so the 4:30 PM picture (0.8 deg) is the last daylight one.
+const R = { lat: 43.6012, lng: -110.8545 }, saved = '2026-12-01T23:32:36Z';
 for (const t of ['2026-12-02T05:00:00Z', '2026-12-02T05:17:00Z', '2026-12-02T05:03:00Z', '2026-12-02T08:00:00Z']) {
   const now = Date.parse(t);
   const k = camShow({ loaded: true, failed: false, liveMin: 400, night: !!nightAt(R.lat, R.lng, now), stuck: false, savedMin: minSince(saved, now),
-    lowSunMin: minSinceSunBelow(R.lat, R.lng, now), savedClock: '3:32 PM' });
+    lowSunMin: minSinceSunBelow(R.lat, R.lng, now), savedClock: '4:32 PM' });
   eq(`rendezvous at ${t.slice(11, 16)} UTC: night`, [k.badge, k.line.startsWith('Night there: last daylight picture')], ['night', true]);
 }
 const low = minSinceSunBelow(R.lat, R.lng, Date.parse('2026-12-02T05:00:00Z'))!;
 const lowAt = new Date(Date.parse('2026-12-02T05:00:00Z') - low * 60000).toLocaleTimeString('en-US', { timeZone: tz, hour: 'numeric', minute: '2-digit' });
-console.log('sun below 3 deg at Rendezvous on 1 Dec:', lowAt);
-eq('sun below 3 deg about 4:20 PM', /^4:(1\d|2\d) PM$/.test(lowAt.replace(/[  ]/g, ' ')), true);
+console.log('sun below 0 deg at Rendezvous on 1 Dec:', lowAt);
+eq('sun below 0 deg about 4:40-4:59 PM', /^4:(4\d|5\d) PM$/.test(lowAt.replace(/[  ]/g, ' ')), true);
 // a camera that really stopped near noon still says so
 const moran = camShow({ loaded: true, failed: false, liveMin: null, night: true, stuck: false, savedMin: 600, lowSunMin: low, savedClock: '12:05 PM' });
 eq('moran stopped', moran.chip, 'stopped at 12:05 PM · 10 h old');
