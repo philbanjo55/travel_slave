@@ -788,7 +788,7 @@ export default function TripScreen() {
           {nowAt && nowAt.index === index ? <NowLine label={clock.label} /> : null}
           {/* one look for 'over' (sweep 2, A-7): a finished earlier day fades like today's passed rows */}
           <View style={pastDay || nowAt?.passed[index] ? styles.passedRow : null}>
-          <TimelineRow item={item} index={index} isLast={index === (ghostRows ?? stops).length - 1} weather={dayWeather[item.id]} dayDate={day?.date}
+          <TimelineRow item={item} index={index} isLast={index === (ghostRows ?? stops).length - 1} weather={dayWeather[item.id]} dayDate={day?.date} tz={planTz}
             dayRows={dayWeather} posOf={posOf}
             // the cameras now, on today's card that is under way or starts within the hour (R3-2)
             camNow={camNow && !nowAt?.passed[index] && (labelMinutes(item.time_label) ?? 1e9) <= clock.min + 60 ? camNow : null}
