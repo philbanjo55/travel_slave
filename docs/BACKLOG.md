@@ -1,7 +1,7 @@
 # Backlog
 
 Phil's list of what's open. Current and upcoming only: an item leaves when it's done and Phil has been told.
-Updated: Fri 4 Dec 2026, ~10:15 PM ET. The live page: https://claude.ai/artifact/VkQUAzvQkHiBLKsWkonQKH Times are US Eastern.
+Updated: Fri 4 Dec 2026, ~10:25 PM ET. This is the one list (the old Planner Tracker is history). The live page: https://claude.ai/artifact/VkQUAzvQkHiBLKsWkonQKH Times are US Eastern.
 Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `backlog`). Ask Claude "what's on the backlog?" for the latest.
 
 ## Now: being worked on
@@ -11,6 +11,7 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 | 1 | **Look-around fixes** (numbers instead of words in 9 places) + **green box = the day you opened** | On your TEST app since ~9 PM. Emulator running (no-signal part passed, 5 parts still going). Anything it breaks gets undone. |
 | 2 | **White "T 3:00 PM" tag** on T's days (option A) | On your TEST app since ~10 PM. Emulator next. |
 | 3 | **Before / after page** for tonight's app changes | After both emulator runs. |
+| 4a | **Nightly review of the practice trips** | Every night 7:41 PM ET, pings your phone. |
 | 4 | **Why morning odds run hopeful** | Working on it. Lead: odds learned from the high cameras; valley cameras see the peaks less in the morning. Then three independent checks, then to you. |
 
 ## Next
@@ -74,4 +75,7 @@ Ways to fix it:
 - Turn off the old comparison planners (after the trip).
 - Watch on your phone: Jenny Lake 3D with the split map (froze on the emulator sometimes; if it hangs, I undo the split view); about 1 in 4 no-signal starts flashed "Not planned yet" for a second.
 - Faroes Live: stop weather not refreshing on most days (Teton fine).
-- Faroes items (Teton only for now): shot review, book the boat trips and send their times, days 8-15 forecast, spring camera reading.
+- Places page + Itinerary page (the app redesign), after the Teton trip.
+- 3D view: tidy the look.
+- Ideal light / sunrise-sunset per shot (parked 19 Nov).
+- Faroes items (Teton only for now): shot review (22 doubtful), shots off your AllTrails routes, clear-day hold for hikes, days 8-15 forecast, spring cameras + cloud rule + Climbers' Ranch camera, book the boat trips and send their times, days 8-15 forecast, spring camera reading.
