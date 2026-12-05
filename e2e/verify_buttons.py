@@ -5763,7 +5763,9 @@ def pf_days():
             if gap < 0:
                 # rows that overlap say so (round 8, NEWER-6: Sunday read "32 min drive, 0 min between stops" for rows
                 # overlapping by almost six hours)
-                if 'overlap' not in t:
+                # a row with no length that starts inside the row above says how late it gets there (sweep 2, N8-2):
+                # "53 min drive, arrives 1h late" into the 5:08 PM motel row (run 47464313327)
+                if 'overlap' not in t and not (re.search(r'arrives .* late', t) and pf_row_end(b) == pf_min(b['time'])):
                     bad6.append(f"{date}: {t!r} between {a['desc']} (to {pf_row_end(a)}) and {b['desc']}: overlap not said")
                 elif said_overlap(t) is not None and abs(said_overlap(t) + gap) > 1:
                     bad6.append(f"{date}: {t!r} but {a['desc']} (to {pf_row_end(a)}) and {b['desc']} overlap by {-gap} min")
@@ -7811,7 +7813,10 @@ def pf_stop_pages():
                  f'highest shown chance by day {hi[1] if hi else "not read"} -> {hi[0] if hi else None!r}', pg['caps'][-1] if pg else None)
     if pg is not None:
         # look-around (5 Dec 2026): the green box = the day of the page you opened, and no tile claims a best day
-        labs_ = [cc['label'].split(' | ')[0] for cp in pg['caps'] for cc in cp.clickables if cc['label'].split(' | ')[0].endswith('Open that day')]
+        # uiautomator cuts a label at ~90 characters, so the opened day's long label loses its "Open that day" end (run
+        # 47464313327): take every day tile by its "Saturday 5 Dec: " start
+        labs_ = list(dict.fromkeys(cc['label'].split(' | ')[0] for cp in pg['caps'] for cc in cp.clickables
+                                   if re.match(r'^[A-Z][a-z]+day \d{1,2} [A-Z][a-z]{2}: ', cc['label'].split(' | ')[0])))
         if labs_:
             d0 = datetime.date.fromisoformat(sr['date'])
             opened = [l for l in labs_ if ', the day you opened' in l]
@@ -8091,7 +8096,11 @@ def pf_deep_pages():
 
     def read_sun():
         """Open the visit, bring Sun & Moon up and read three screens: (caps, page date) or a failure word."""
-        if not pf_to_day(cu['day']) or not tour_tap_label(lambda l: l.startswith(f"{cu.get('time_label')} {cu['name']}"[:60]), 'proof cunningham', tries=12):
+        # the card reads T's time when T moved the visit within the day ("12:30 PM Cunningham Cabin, new time in T's plan"
+        # for a 7:30 AM row, run 47464313327): match the name after any time
+        if not pf_to_day(cu['day']) or not tour_tap_label(lambda l: l.startswith(f"{cu.get('time_label')} {cu['name']}"[:60])
+                                                          or bool(re.match(r'^\d{1,2}:\d{2} [AP]M ' + re.escape(cu['name']) + r'(,|$)', l)),
+                                                          'proof cunningham', tries=12):
             return 'Cunningham Cabin page did not open'
         C.capture(5)
         st = scroll_find('SUN & MOON', 14)
