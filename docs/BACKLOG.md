@@ -1,7 +1,7 @@
 # Backlog
 
 Phil's list of what's open. Current and upcoming only: an item leaves when it's done and Phil has been told.
-Updated: Fri 4 Dec 2026, ~9:40 PM ET. The live page: https://claude.ai/artifact/VkQUAzvQkHiBLKsWkonQKH Times are US Eastern.
+Updated: Fri 4 Dec 2026, ~9:55 PM ET. The live page: https://claude.ai/artifact/VkQUAzvQkHiBLKsWkonQKH Times are US Eastern.
 Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `backlog`). Ask Claude "what's on the backlog?" for the latest.
 
 ## Now: being tested or worked on
@@ -25,6 +25,8 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 | 10 | **Pre-trip readiness check** | Week of 21 Dec. |
 | 10a | **Re-check morning odds after a week of the copy filter** | ~10 Dec. |
 | 10b | **Call the park road line 307-739-3682** (you) | Mid-December, then the night before each ski day. |
+| 10c | **Backup airport (Driggs) quiet since 2 Dec** | Jackson is reporting fine; Driggs is only the fallback. Find out why. |
+| 10d | **Which app you carry on the trip** (you, by 21 Dec) | Everything since 16 Nov is TEST-app only; the main app is 3 weeks behind. |
 | 11 | **The real trip** | 29 Dec – 4 Jan. |
 
 ## Decision needed (you)
@@ -70,4 +72,5 @@ Ways to fix it:
 - Jenny Lake never fits a day after a 9 AM start (sleep-in days only).
 - Teton shot questions: Bradley Lake 'east shore' is a map guess; one uncropped 4x5 scan with the lens noted settles the 3D frame size.
 - Turn off the old comparison planners (after the trip).
+- Faroes Live: stop weather not refreshing on most days (Teton fine).
 - Faroes items (Teton only for now): shot review, boat dates, days 8-15 forecast, spring camera reading.
