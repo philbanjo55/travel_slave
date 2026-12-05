@@ -1,16 +1,13 @@
 # Backlog
 
 Phil's list of what's open. Current and upcoming only: an item leaves when it's done and Phil has been told.
-Updated: Sat 5 Dec 2026, ~10:45 AM ET.
+Updated: Sat 5 Dec 2026, ~10:50 AM ET.
 Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `backlog`). Ask Claude "what's on the backlog?" for the latest.
 
 ## Now: being worked on
 
 | # | Item | Status |
 |---|------|--------|
-| 1 | **Look-around fixes** (numbers instead of words in 9 places) + **green box = the day you opened** | On your TEST app. Both emulator runs clean. Before / after: https://claude.ai/artifact/TdBD7w6RkvJbLxbHCNaBBT |
-| 2 | **White "T 3:00 PM" tag** on T's days (option A) | On your TEST app. Emulator clean; card 1 of the before / after. |
-| 3 | **Before / after page** for tonight's app changes | Ready (link above), waiting for your look. |
 | 4a | **Nightly review of the practice trips** | Every night 7:41 PM ET, pings your phone. |
 | 4 | **Why morning odds run hopeful** | Working on it. Lead: odds learned from the high cameras; valley cameras see the peaks less in the morning. Then three independent checks, then to you. |
 
