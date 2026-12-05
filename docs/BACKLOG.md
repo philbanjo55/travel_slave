@@ -1,7 +1,7 @@
 # Backlog
 
 Phil's list of what's open. Current and upcoming only: an item leaves when it's done and Phil has been told.
-Updated: Sat 5 Dec 2026, ~10:50 AM ET.
+Updated: Sat 5 Dec 2026, ~11:50 AM ET.
 Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `backlog`). Ask Claude "what's on the backlog?" for the latest.
 
 ## Now: being worked on
@@ -9,7 +9,7 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 | # | Item | Status |
 |---|------|--------|
 | 4a | **Nightly review of the practice trips** | Every night 7:41 PM ET, pings your phone. |
-| 4 | **Why morning odds run hopeful** | Working on it. Lead: odds learned from the high cameras; valley cameras see the peaks less in the morning. Then three independent checks, then to you. |
+| 4 | **Why morning odds run hopeful** | Done (triple-checked): the autumn odds Teton Live used ignore the hour of day; the winter odds the real trip uses show no morning lean. Rec: leave T, recheck ~10 Dec. |
 
 ## Next
 
