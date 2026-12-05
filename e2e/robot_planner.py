@@ -490,7 +490,25 @@ def wanted_check():
         return
     V.check('robot-wanted-today', len(shown) == len(wanted) and not extra,
             f'server {wanted}; shown {shown}; extra rows {extra}')
-    if shown and safe_tap(f'Wanted, not today: {shown[0]}'[:60], 'wanted-open'):
+    # The list sits at the very bottom of the page, so it can't be scrolled to mid-screen (run 47559226906):
+    # tap it where it is once the page stops moving, as long as it is above the navigation buttons.
+    tapped = None
+    if shown:
+        pre = f'Wanted, not today: {shown[0]}'[:60]
+        s = C.capture(1)
+        for _ in range(4):
+            b = button(s, pre)
+            if b is not None and b['xy'][1] < 0.88 * screen_h():
+                time.sleep(1.0); s = C.capture(0.5); b = button(s, pre) or b
+                C.tap(b['xy']); tapped = b
+                print(f"INFO tapped {b['label'][:70]!r} at {b['xy']} (wanted-open)", flush=True)
+                break
+            C.swipe_up(); s = C.capture(1)
+        if tapped is None:
+            tapped = safe_tap(pre, 'wanted-open')
+        if tapped is None:
+            V.check('robot-wanted-opens-stop', False, 'the Wanted row could not be tapped')
+    if shown and tapped:
         p = C.capture(4)
         V.check('robot-wanted-opens-stop', V.has(p, shown[0][:20]) and V.has(p, 'Change time at this stop'),
                 ' | '.join(t[:40] for t in p.all_texts[:12]))

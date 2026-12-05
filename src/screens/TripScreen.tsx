@@ -29,7 +29,7 @@ import { DayScoreCard, dayScore, moveReasons, useDayPlanner } from '../component
 import { chancePct, isLightOnly } from '../services/plannerWords';
 import { bestDayRead } from '../services/bestDay';
 import { acceptLine, mineDarkPlaces, weekDark } from '../services/plannerDay';
-import { asideSplit, placeNameKey, wantedDayId, wantedLine, wantedLines } from '../services/wantedPure';
+import { AsideCtx, asideSplit, lengthsFrom, placeNameKey, wantedDayId, wantedLine, wantedLines } from '../services/wantedPure';
 import { briefSeenAt } from '../services/plannerSeen';
 import { GhostTag, TimelineRow, WantedHead, WantedRow, shortStop } from '../components/planner/DayTimeline';
 import { useWanted } from '../services/wanted';
@@ -234,6 +234,11 @@ export default function TripScreen() {
     const mineOn = (date: string) => mineDarkPlaces(tripDays.find((d: any) => d.date === date)?.stops ?? [], l => tripMs(date, labelMinutes(l), planTz));
     return weekDark(planner.week, clock.date, Date.now(), planner.tiers, id => pos.get(id), planTz, mineOn);
   }, [ghost, planner, tripDays, clock.date, planTz]);
+  // The trip's clock for Accept's "Wanted, not today" words (TEST app): a visit already over keeps no place (F5).
+  const asideLen = useMemo(() => lengthsFrom(tripDays), [tripDays]);
+  const asideCtx = useMemo<AsideCtx>(() => ({ today: clock.date, min: clock.min, lengthOf: asideLen }), [clock.date, clock.min, asideLen]);
+  const asideCtxRef = useRef(asideCtx);
+  asideCtxRef.current = asideCtx;
   const acceptAll = useCallback(async () => {
     setAccepting(true);
     const at = Date.now();
@@ -263,7 +268,7 @@ export default function TripScreen() {
       setGhost(false);
       const n = j.result?.stops_changed ?? 0;
       setAcceptStep({ step: 3, text: `Done · ${n} stop${n === 1 ? '' : 's'} changed`, at });
-      Alert.alert('Plan accepted', acceptedText(j.result));
+      Alert.alert('Plan accepted', acceptedText(j.result, OPTION3_UI, asideCtxRef.current));
     } catch (e: any) {
       const words = String(e?.message ?? e);
       setAcceptStep(a => ({ step: a?.step ?? 0, error: words, at }));
@@ -301,7 +306,7 @@ export default function TripScreen() {
   // today's page (before the trip: its first day; after it: nowhere). Each with the day T left it off when this phone saw
   // it there, and its best day in T's plans (the Stops page's own rule: forecast days only).
   const wantedOn = OPTION3_UI ? wantedDayId(tripDays, clock.date) : null;
-  const wanted = useWanted(tripId, currentTripData, clock.date, OPTION3_UI);
+  const wanted = useWanted(tripId, currentTripData, clock.date, OPTION3_UI, clock.min);
   const wantedRows = useMemo(() => {
     if (!wantedOn || !wanted.length) return [];
     return wanted.map(w => {
@@ -971,7 +976,7 @@ export default function TripScreen() {
               <Text style={styles.ghostNote} numberOfLines={2}>
                 {/* Accept's own total first, then what it is made of (round 13, N5-3: "4 moved or added · 4 new times" before
                     an Accept that changed 14 stops; Phil, 28 Nov 2026: moves, then new times, then set asides) */}
-                {acceptLine(ghostPreview)}
+                {acceptLine(ghostPreview, OPTION3_UI, asideCtx)}
                 {ghostPreview.clashes?.length ? ` · ${ghostPreview.clashes.length} tight` : ''}
               </Text>
             ) : <ActivityIndicator size="small" color={colors.textTertiary} />}
@@ -989,16 +994,19 @@ export default function TripScreen() {
                   .map(dt => tripDays.find((d: any) => d.date === dt)?.date).filter(Boolean).map((dt: string) => format(parseISO(dt), 'EEE'));
                 return from.length ? <Text style={styles.ghostNote}>Takes stops from {from.join(', ')}</Text> : null;
               })() : null}
-              {/* What Accept takes off a day stays rated (Wanted, not today, Phil 5 Dec 2026): never "Sets aside" */}
-              {ghostPreview?.set_aside?.length ? (() => {
-                const { wanted, extra } = asideSplit(ghostPreview);
+              {/* What Accept takes off a day stays rated (Wanted, not today, Phil 5 Dec 2026): never "Sets aside" in the TEST
+                  app; the main app keeps its words */}
+              {ghostPreview?.set_aside?.length ? (OPTION3_UI ? (() => {
+                const { wanted, extra } = asideSplit(ghostPreview, asideCtx);
                 return (
                   <>
-                    {wantedLines(wanted).map(l => <Text key={l} style={styles.ghostNote} accessibilityLabel={l}>{l}</Text>)}
+                    {wantedLines(wanted).map((l, i) => <Text key={`wanted-${i}`} style={styles.ghostNote} accessibilityLabel={l}>{l}</Text>)}
                     {extra.length ? <Text style={styles.ghostNote}>Extra visits off (the place stays on another day): {extra.map((x: any) => x.name).join(', ')}</Text> : null}
                   </>
                 );
-              })() : null}
+              })() : (
+                <Text style={styles.ghostNote}>Sets aside: {ghostPreview.set_aside.map((x: any) => x.name).join(', ')}</Text>
+              )) : null}
               {(() => {
                 // the same reasons as the day bar (X3), for the week being accepted
                 // a place on T's plan for this day is not "left out" (NEW-4)

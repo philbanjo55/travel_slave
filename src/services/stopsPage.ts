@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useIsFocused } from '@react-navigation/native';
 import { ShotStatus, TripSetting } from './planner';
 import { onTripSettingsChange, savedTripSettings, tripSettingsRows } from './tripSettings';
@@ -80,8 +80,9 @@ export function tripPlaces(tripData: any, settings: Map<string, TripSetting>, pa
     const seen = new Map<string, Pair>();
     let known = false;
     for (const v of g) {
-      if (v.off) continue;   // a stop on no day is not in the trip's sun plan (its shots are not known here)
       const ps = pairsOf(v.s.id);
+      // a stop on no day counts only once the sun plan lists it (trip_sun_plan_off_day): before that its shots are not known
+      if (v.off && !ps?.length) continue;
       if (ps) known = true;
       for (const p of ps ?? []) if (p?.vantage_id && !seen.has(p.vantage_id)) seen.set(p.vantage_id, p);
     }
@@ -118,7 +119,9 @@ export function useTripSettings(tripId: string | null | undefined): { settings: 
     tripSettingsRows(tripId, 20_000).then(put).catch(() => {});
     return () => { alive = false; };
   }, [tripId, focused, changes]);
-  return { settings: new Map((rows ?? []).map(r => [r.stop_id, r])), ready: rows != null };
+  // one Map per settings read, not per render (the wanted list and the Stops page key their memos on it)
+  const settings = useMemo(() => new Map((rows ?? []).map(r => [r.stop_id, r])), [rows]);
+  return { settings, ready: rows != null };
 }
 
 // Everything the Stops view shows for a trip.
@@ -132,7 +135,7 @@ export function useTripPlaces(tripId: string | null | undefined, tripData: any):
     const s = plan.stops?.[id];
     return Array.isArray(s?.pairs) ? s!.pairs : [];
   };
-  const wanted = OPTION3_UI ? wantedStops(tripData, settings, clock.date) : [];
+  const wanted = OPTION3_UI ? wantedStops(tripData, settings, clock.date, null, clock.min) : [];
   const places = tripPlaces(tripData, settings, pairsOf, { date: clock.date, min: clock.min }, wanted);
   return { groups: rankGroups(places), count: places.length, ready };
 }

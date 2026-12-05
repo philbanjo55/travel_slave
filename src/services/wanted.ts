@@ -39,15 +39,16 @@ export function useLastDays(tripId: string | null | undefined, tripData: any): R
 }
 
 // The wanted stops of the trip (one per place, highest tier first), with the day each was last seen on.
-// today = the trip's own date. on = false asks nothing (the main app).
-export function useWanted(tripId: string | null | undefined, tripData: any, today: string, on = true): WantedItem[] {
+// today = the trip's own date, nowMin = the trip's clock (a visit today already over does not hide its place).
+// on = false asks nothing (the main app).
+export function useWanted(tripId: string | null | undefined, tripData: any, today: string, on = true, nowMin: number | null = null): WantedItem[] {
   const { settings } = useTripSettings(on ? tripId : null);
   const lastDays = useLastDays(on ? tripId : null, tripData);
   return useMemo(() => {
     if (!on || !tripData) return [];
     const dateOf = new Map<string, string>((tripData?.days ?? []).filter((d: any) => d?.id && d?.date).map((d: any) => [d.id, d.date]));
-    return wantedStops(tripData, settings, today).map(s => ({
+    return wantedStops(tripData, settings, today, null, nowMin).map(s => ({
       stop: s, tier: settings.get(s.id)?.tier ?? '', leftDate: dateOf.get(lastDays[s.id]) ?? null,
     }));
-  }, [on, tripData, settings, today, lastDays]);
+  }, [on, tripData, settings, today, nowMin, lastDays]);
 }
