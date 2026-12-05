@@ -8,7 +8,7 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 
 | # | Item | Status |
 |---|------|--------|
-| 1 | **"Wanted, not today" list for stops T skips** | You OK\'d the look (5 Dec): faded at the bottom of today\'s page, best day shown; Stops page unchanged. Building on a test branch, then the full tests. Until then, don\'t tap "Use T\'s plan" on Teton Live. |
+| 1 | **"Wanted, not today" list for stops T skips** | Fixing all 8 review findings; nothing goes to your phone or the live system until you OK it. Done: the practice-trip copy no longer wipes a set-aside stop's rating (tested in throw-away runs). App fixes being built, then emulator beside today's app, then results to you. Until then, don't tap "Use T's plan" on Teton Live. |
 | 4a | **Nightly review of the practice trips** | Every night 7:41 PM ET, pings your phone. |
 
 ## Next
