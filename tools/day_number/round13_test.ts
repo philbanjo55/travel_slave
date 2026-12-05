@@ -101,7 +101,7 @@ const pv = { stops_changed: 14, set_aside: [], days: [{ stops: [
   { moved_from: '2026-12-03' }, { moved_from: '2026-12-03' }, { kind: 'new' }, { kind: 'new' },
   { retimed: true }, { retimed: true }, { retimed: true }, { retimed: true }, {}, {}, {} ] }] };
 eq('robot preview line', acceptLine(pv), '14 stops change: 4 moved or added · 4 new times · 6 only reordered or new drive time');
-eq('with set asides', acceptLine({ ...pv, set_aside: [{ name: 'x' }, { name: 'y' }] }), '14 stops change: 4 moved or added · 4 new times · 2 set aside · 4 only reordered or new drive time');
+eq('with set asides', acceptLine({ ...pv, set_aside: [{ name: 'x' }, { name: 'y' }] }), '14 stops change: 4 moved or added · 4 new times · 2 to Wanted, not today · 4 only reordered or new drive time');   // Wanted, not today (5 Dec 2026): never 'set aside'
 eq('older answer without a total', acceptLine({ days: pv.days, set_aside: [] }), '8 stops change: 4 moved or added · 4 new times');
 
 console.log(fail ? `${fail} FAILED` : 'ALL PASS');

@@ -122,7 +122,10 @@ export default function StopDetailScreen() {
   const [infoOpen, setInfoOpen] = useState(false);
 
   const day = currentTripData?.days.find((d: any) => d.id === dayId);
-  const stops = day?.stops || [];
+  // A stop on no day (TEST app, "Wanted, not today", Phil 5 Dec 2026: a rated stop an Accept took off its day) opens
+  // from the trip's aside list, on its own (no day, no stop before it).
+  const offDay = !day ? (currentTripData as any)?.aside?.find((s: any) => s.id === stopId) ?? null : null;
+  const stops = day?.stops || (offDay ? [offDay] : []);
   const stopIndex = stops.findIndex((s: any) => s.id === stopId);
   const stop = stops[stopIndex];
   // the stop before this one by the clock (walk-through S8: list order after Accepts is not time order)

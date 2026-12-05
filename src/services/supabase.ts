@@ -230,6 +230,9 @@ export async function fetchFullTrip(tripId: string) {
       ...day,
       stops: stopsByDay[day.id] || [],
     })),
+    // Stops on no day (set aside, saved ideas, and the rated stops an Accept took off their day). The screens only draw
+    // stops on a day; the TEST app's "Wanted, not today" list reads this (services/wantedPure, Phil 5 Dec 2026).
+    aside: (stopsData as any[]).filter((s: any) => s.day_id == null),
   };
 }
 

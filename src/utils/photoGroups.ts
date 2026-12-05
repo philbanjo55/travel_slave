@@ -43,6 +43,8 @@ export function stopPagePhotos(tripData: any, stopId: string): any[] {
     stop = (day?.stops ?? []).find((s: any) => s?.id === stopId) ?? null;
     if (stop) break;
   }
+  // a stop on no day (the TEST app's "Wanted, not today" list): the trip's aside list
+  if (!stop) stop = (tripData?.aside ?? []).find((s: any) => s?.id === stopId) ?? null;
   if (!stop) return [];
   const { ref, field } = splitStopPhotos(photoGroupPhotos(photoGroupStops(tripData, stop)));
   return [...ref, ...field];

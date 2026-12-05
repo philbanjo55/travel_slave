@@ -346,8 +346,48 @@ function ShootCard3({ item, weather: own, planner, ghost, dayDate, overlap, past
   );
 }
 
+// "Wanted, not today" (TEST app, Phil 5 Dec 2026, mockup "Wanted, Not Today"): at the bottom of today's page, the rated
+// stops an Accept took off their day (still rated: T can put them on a later day). A small grey head, then one faded card
+// each, the look of a row T leaves out: name + tier, one line ("T left it off Tue · it can go on a later day · Best Wed
+// 74%"). A tap opens the stop's page.
+export function WantedHead() {
+  return (
+    <View style={styles.row}>
+      <View style={styles.gutter} />
+      <Text style={styles.wantedHead} accessibilityRole="header">WANTED, NOT TODAY</Text>
+    </View>
+  );
+}
+export function WantedRow({ item, tier, lead, best, bestPct, onPress }: {
+  item: any; tier: string | null; lead: string; best: string | null; bestPct: number | null; onPress: () => void;
+}) {
+  const vd = bestPct != null ? verdictOf(bestPct / 100) : null;
+  const col = vd === 'good' ? colors.signalOk : vd === 'even' ? colors.textPrimary : vd === 'long' ? AMBER : '#8a8a8a';
+  const said = [lead, best].filter(Boolean).join(' · ');
+  return (
+    <View style={styles.wantedRow}>
+      <View style={styles.gutter} />
+      <TouchableOpacity style={[styles.card3, styles.card3Wanted]} onPress={onPress} activeOpacity={0.75} accessibilityRole="button"
+        accessibilityLabel={`Wanted, not today: ${item.name}${tier ? `, ${tier}` : ''}. ${said}`}>
+        <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
+          <View style={styles.cardHead}>
+            <Text style={styles.cardName} numberOfLines={2}>{item.name}</Text>
+            {tier ? <Text style={styles.tier3}>{tier}</Text> : null}
+          </View>
+          <Text style={styles.meta3} numberOfLines={2}>
+            {lead}{best ? ' · ' : ''}{best ? <Text style={{ color: col, fontWeight: '700' }}>{best}</Text> : null}
+          </Text>
+        </View>
+      </TouchableOpacity>
+    </View>
+  );
+}
+
 const GUTTER = 58;
 const styles = StyleSheet.create({
+  wantedHead: { flex: 1, paddingLeft: 6, paddingTop: spacing.lg, paddingBottom: 4, fontSize: 10, fontWeight: '700', letterSpacing: 1.2, color: colors.textTertiary },
+  wantedRow: { flexDirection: 'row', paddingVertical: 3 },
+  card3Wanted: { flex: 1, marginLeft: 6, opacity: 0.55 },
   card3Nailed: { opacity: 0.55 },
   card3Past: { opacity: 0.7, paddingBottom: 9 },
   darkLine: { fontSize: 11, color: colors.textSecondary, marginTop: 4 },
