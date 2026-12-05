@@ -27,16 +27,14 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 | 9 | **Test tool fix**: "nailed again" flag from a rounded number | Not started. Test lane only. |
 | 9a | **Backup airport (Driggs) quiet since 2 Dec** | Not started. Jackson is fine; Driggs is only the fallback. |
 | 9b | **Which app you carry on the trip** (you) | By 21 Dec. Everything since 16 Nov is TEST-app only. |
+| 9b2 | **Two park calls** (you, weekdays; not done yet) | Ranger 307-739-3399: Signal Mountain / Colter Bay lots plowed, Taggart trails open for skiing. Teton County Parks 307-733-5056: Emily Stevens lot plowed, levee groomed. |
 | 9c | **Call the park road line 307-739-3682** (you) | Mid-December, then the night before each ski day. |
 | 10 | **Pre-trip readiness check** | Week of 21 Dec. |
 | 11 | **The real trip** | 29 Dec - 4 Jan. Watchdogs set; T plans each evening from 28 Dec. |
 
 ## Decision needed (you)
 
-| # | Item |
-|---|------|
-| C | Did you make the 23 Nov calls? Ranger 307-739-3399 (Signal Mountain / Colter Bay lots plowed, Taggart trails open for skiing); Teton County Parks 307-733-5056 (Emily Stevens lot plowed, levee groomed). |
-| B | Optional: Emily's Pond to Wednesday morning (frees Tuesday sunrise, 87%, for a GOD). One Tell T note does it. |
+Nothing right now.
 
 ### Item 6 explained
 
