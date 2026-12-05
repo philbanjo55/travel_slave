@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { View, Text, StyleSheet, TouchableOpacity, ScrollView, ActivityIndicator, Modal, Alert } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
@@ -22,9 +22,6 @@ import { OnePassButton } from './OnePassButton';
 import { useTripStore } from '../../store/tripStore';
 import { useTierOf, forgetTiers, ReplanProgress } from './DayPlannerHints';
 import { errText } from '../../utils/errText';
-import { AsideCtx, asideSplit, lengthsFrom, wantedLines } from '../../services/wantedPure';
-import { useTripClock } from '../../services/tripClock';
-import { OPTION3_UI } from '../../utils/variant';
 
 const MODE_TEXT: Record<string, string> = {
   forecast: 'Forecast for this day',
@@ -400,11 +397,6 @@ export function ApplySheet({ apply, onClose, tripId, run, plan, mine, onAccepted
   const insets = useSafeAreaInsets();   // the sheet's buttons stay above Android's Home / Back buttons
   const { currentTripData, loadTrip } = useTripStore();
   const [busy, setBusy] = useState(false);
-  // the trip's clock for the "Wanted, not today" words (TEST app): a visit already over keeps no place
-  const aclock = useTripClock(currentTripData?.trip?.timezone ?? null);
-  const tdays = currentTripData?.days;
-  const lengthOf = useMemo(() => lengthsFrom(tdays ?? []), [tdays]);
-  const asideCtx: AsideCtx = { today: aclock.date, min: aclock.min, lengthOf };
   const tierOf = useTierOf(tripId);
   const mineS = mine ? dayScores(mine, undefined, tierOf).ten : null, planS = plan ? dayScores(plan, undefined, tierOf).ten : null;
   const pOf = (p: Plan | undefined, name: string) => p?.visits.find(v => v.name === name)?.p_good;
@@ -427,7 +419,7 @@ export function ApplySheet({ apply, onClose, tripId, run, plan, mine, onAccepted
       forgetWeek(tripId);
       onClose();
       onAccepted?.(j.result);
-      Alert.alert('Plan accepted', acceptedText(j.result, OPTION3_UI, asideCtx));
+      Alert.alert('Plan accepted', acceptedText(j.result));
     } catch (e: any) { Alert.alert('Not applied', errText(e)); }
     setBusy(false);
   };
@@ -484,9 +476,7 @@ export function ApplySheet({ apply, onClose, tripId, run, plan, mine, onAccepted
             ))}
             {apply?.set_aside?.length ? (
               <Text style={[styles.hint, { marginTop: spacing.md }]}>
-                {OPTION3_UI ? (() => { const { wanted, extra } = asideSplit(apply, asideCtx); return [...wantedLines(wanted),
-                  ...(extra.length ? [`Extra visits off (the place stays on another day): ${extra.map((x: any) => x.name).join(', ')}`] : [])].join('\n'); })()
-                  : `Set aside (another visit of the same place): ${apply.set_aside.map((x: any) => x.name).join(', ')}`}
+                Set aside (another visit of the same place): {apply.set_aside.map((x: any) => x.name).join(', ')}
               </Text>
             ) : null}
             {apply?.clashes?.length ? (
@@ -508,22 +498,12 @@ export function ApplySheet({ apply, onClose, tripId, run, plan, mine, onAccepted
 }
 
 // "Day 2 updated · 4 stops moved" from solver_apply_plan's result.
-// wanted = the TEST app's words (Wanted, not today, Phil 5 Dec 2026: what Accept took off a day stays rated; counted in
-// places; ctx = the trip's clock, so a visit already over keeps no place); the main app keeps "Set aside: ...".
-export function acceptedText(r: any, wanted = false, ctx: AsideCtx | null = null): string {
+export function acceptedText(r: any): string {
   const days = (r?.days ?? []).map((d: any) => `Day ${d.day_number}`).join(', ');
   const n = r?.stops_changed ?? 0;
-  const head = `${days || 'Trip'} updated · ${n} stop${n === 1 ? '' : 's'} changed`;
-  let aside: string;
-  if (wanted) {
-    const split = asideSplit(r, ctx);
-    aside = (split.wanted.length ? `\nTo Wanted, not today: ${split.wanted.map((x: any) => x.name).join(', ')}` : '')
-      + (split.extra.length ? `\nExtra visits off: ${split.extra.map((x: any) => x.name).join(', ')}` : '');
-  } else {
-    const names = (r?.set_aside ?? []).map((x: any) => x.name);
-    aside = names.length ? `\nSet aside: ${names.join(', ')}` : '';
-  }
-  return head + aside
+  const aside = (r?.set_aside ?? []).map((x: any) => x.name);
+  return `${days || 'Trip'} updated · ${n} stop${n === 1 ? '' : 's'} changed`
+    + (aside.length ? `\nSet aside: ${aside.join(', ')}` : '')
     + (r?.clashes?.length ? `\nCheck: ${r.clashes.length} tight connection${r.clashes.length === 1 ? '' : 's'}` : '');
 }
 

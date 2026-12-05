@@ -1,7 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as FileSystem from 'expo-file-system/legacy';
 import { T_SOURCES_NORTH, T_SOURCES_SOUTH } from './stopPagePure';
-import { OPTION3_UI } from '../utils/variant';
 
 // WHERE THINGS LIVE
 //
@@ -210,19 +209,7 @@ export async function cacheFullTrip(tripId: string, tripData: any): Promise<bool
       if (wroteWeather === 0) return false;
     }
 
-    // Stops on no day (the "Wanted, not today" list): photos into the same photo file, no weather.
-    // (TEST app only: the main app keeps no aside list)
-    const strippedAside = (OPTION3_UI ? tripData.aside || [] : []).map((stop: any) => {
-      if (stop.stop_photos?.length) {
-        photoMap[stop.id] = stop.stop_photos.map((p: any) => ({
-          id: p.id, stop_id: p.stop_id, storage_url: p.storage_url, position: p.position,
-          photo_type: p.photo_type, ...(p.borrowed ? { borrowed: true } : null),
-        }));
-      }
-      return { ...stop, stop_photos: [], weather: null };
-    });
-
-    await writeJson(tripFile(tripId), { ...tripData, days: strippedDays, ...(OPTION3_UI ? { aside: strippedAside } : null), cachedAt: Date.now() });
+    await writeJson(tripFile(tripId), { ...tripData, days: strippedDays, cachedAt: Date.now() });
     await writeJson(photosFile(tripId), photoMap);
 
     // Trips list stays in AsyncStorage: a few kilobytes.
@@ -295,8 +282,6 @@ export async function getCachedFullTrip(tripId: string): Promise<any | null> {
       })),
     };
   });
-  if (OPTION3_UI) tripData.aside = (tripData.aside || []).map((stop: any) => ({ ...stop, stop_photos: photoMap[stop.id] || [] }));
-  else delete tripData.aside;
   return tripData;
 }
 

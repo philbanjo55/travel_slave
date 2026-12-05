@@ -33,7 +33,6 @@ import { tripMs } from '../services/cardWeather';
 import { CAM_NOW_MIN, camerasNow } from '../services/cameraAge';
 import { stopHint, useDayPlanner } from '../components/planner/DayPlannerHints';
 import { OPTION3_UI, PLANNER_ON } from '../utils/variant';
-import { offDaySunDate } from '../services/wantedPure';
 import { colors, typography, spacing, radius } from '../theme';
 import { minutesToHoursMin, addMinutesToTimeLabel } from '../utils/helpers';
 import { photoGroupPhotos, photoGroupStops, splitStopPhotos } from '../utils/photoGroups';
@@ -123,10 +122,7 @@ export default function StopDetailScreen() {
   const [infoOpen, setInfoOpen] = useState(false);
 
   const day = currentTripData?.days.find((d: any) => d.id === dayId);
-  // A stop on no day (TEST app, "Wanted, not today", Phil 5 Dec 2026: a rated stop an Accept took off its day) opens
-  // from the trip's aside list, on its own (no day, no stop before it).
-  const offDay = !day ? (currentTripData as any)?.aside?.find((s: any) => s.id === stopId) ?? null : null;
-  const stops = day?.stops || (offDay ? [offDay] : []);
+  const stops = day?.stops || [];
   const stopIndex = stops.findIndex((s: any) => s.id === stopId);
   const stop = stops[stopIndex];
   // the stop before this one by the clock (walk-through S8: list order after Accepts is not time order)
@@ -275,27 +271,17 @@ export default function StopDetailScreen() {
         <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backBtn}>
           <Ionicons name="chevron-back" size={22} color={colors.textPrimary} />
         </TouchableOpacity>
-        {/* A stop on no day ("Wanted, not today"): its old time and length mean nothing now and there is no day to time it
-            on, so no times and no editor; T puts it on a later day. */}
-        {offDay ? (
-          <View style={styles.timeRow}>
-            <Text style={styles.timeLabel} accessibilityLabel="Wanted, not today">Wanted, not today</Text>
-          </View>
-        ) : (
-          <>
-            {/* Tap the time to change how long this stop takes. */}
-            <TouchableOpacity style={styles.timeRow} onPress={() => setEditingDuration(true)} accessibilityLabel="Change time at this stop">
-              <Text style={styles.timeLabel}>{stop.time_label || ''}</Text>
-              {stop.duration_minutes && stop.time_label ? (
-                <Text style={styles.timeEndLabel}>— {addMinutesToTimeLabel(stop.time_label, stop.duration_minutes)}</Text>
-              ) : null}
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.durBadge} onPress={() => setEditingDuration(true)} hitSlop={8}>
-              <Text style={styles.durText}>{stop.duration_minutes ? minutesToHoursMin(stop.duration_minutes).toUpperCase() : 'SET TIME'}</Text>
-              <Ionicons name="pencil" size={10} color={colors.textTertiary} />
-            </TouchableOpacity>
-          </>
-        )}
+        {/* Tap the time to change how long this stop takes. */}
+        <TouchableOpacity style={styles.timeRow} onPress={() => setEditingDuration(true)} accessibilityLabel="Change time at this stop">
+          <Text style={styles.timeLabel}>{stop.time_label || ''}</Text>
+          {stop.duration_minutes && stop.time_label ? (
+            <Text style={styles.timeEndLabel}>— {addMinutesToTimeLabel(stop.time_label, stop.duration_minutes)}</Text>
+          ) : null}
+        </TouchableOpacity>
+        <TouchableOpacity style={styles.durBadge} onPress={() => setEditingDuration(true)} hitSlop={8}>
+          <Text style={styles.durText}>{stop.duration_minutes ? minutesToHoursMin(stop.duration_minutes).toUpperCase() : 'SET TIME'}</Text>
+          <Ionicons name="pencil" size={10} color={colors.textTertiary} />
+        </TouchableOpacity>
       </View>
       {legLine ? <Text style={styles.legLine} numberOfLines={2} accessibilityLabel={legLine}>{legLine}</Text> : null}
 
@@ -383,8 +369,7 @@ export default function StopDetailScreen() {
         ) : null}
 
         {/* Sun & Moon — or a small "add vantage" button when the stop has none */}
-        <SunPlannerSection tripId={currentTripData?.trip?.id} stopId={stop.id} timeLabel={offDay ? null : stop.time_label} stopName={stop.name} stopPhotos={[...refPhotos, ...fieldPhotos]}
-          offDayDate={offDay ? offDaySunDate(currentTripData?.days ?? [], clock.date) : null}
+        <SunPlannerSection tripId={currentTripData?.trip?.id} stopId={stop.id} timeLabel={stop.time_label} stopName={stop.name} stopPhotos={[...refPhotos, ...fieldPhotos]}
           stopCoords={stop.lat != null && stop.lng != null ? { lat: stop.lat, lng: stop.lng }
             : (() => { const o = stops.find((x: any) => x.lat != null && x.lng != null); return o ? { lat: o.lat, lng: o.lng } : null; })()}
         />
@@ -592,7 +577,7 @@ export default function StopDetailScreen() {
 
         <View style={{ height: 80 }} />
       </ScrollView>
-      {offDay ? null : <StopDurationEditor visible={editingDuration} onClose={() => setEditingDuration(false)} stop={stop} dayStops={stops} />}
+      <StopDurationEditor visible={editingDuration} onClose={() => setEditingDuration(false)} stop={stop} dayStops={stops} />
       <StopLocationEditor
         visible={editingLocation}
         onClose={() => setEditingLocation(false)}

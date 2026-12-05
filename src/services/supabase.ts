@@ -188,10 +188,7 @@ export async function deletePhoto(photoId: string) {
 // ─────────────────────────────────────────
 // FULL TRIP SYNC (for offline cache)
 // ─────────────────────────────────────────
-// withAside (TEST app only, "Wanted, not today", Phil 5 Dec 2026): also the trip's RATED stops on no day (the ones an
-// Accept took off their day), as `aside`. Phil's own set-asides (no tier), "Idea: ..." stops and logistics stay out; the
-// main app asks for none (no `aside` key).
-export async function fetchFullTrip(tripId: string, withAside = false) {
+export async function fetchFullTrip(tripId: string) {
   const [trip, days] = await Promise.all([
     fetchTrip(tripId),
     fetchDays(tripId),
@@ -233,27 +230,7 @@ export async function fetchFullTrip(tripId: string, withAside = false) {
       ...day,
       stops: stopsByDay[day.id] || [],
     })),
-    // The screens only draw stops on a day; the TEST app's "Wanted, not today" list reads this (services/wantedPure).
-    ...(withAside ? { aside: await ratedOffDay(stopsData as any[]) } : null),
   };
-}
-
-// The trip's stops on no day that are rated (solver_stop_settings.tier not null, read with the app's own read policy),
-// not logistics, not a saved "Idea: ..." stop. A failed read gives none (the list waits for the next load).
-async function ratedOffDay(stops: any[]): Promise<any[]> {
-  const off = (stops ?? []).filter((s: any) => s?.id && s.day_id == null && s.shot_type !== 'logistics'
-    && !/^\s*idea\s*:/i.test(String(s.name ?? '')));
-  if (!off.length) return [];
-  try {
-    const { data, error } = await supabase.from('solver_stop_settings').select('stop_id')
-      .in('stop_id', off.map((s: any) => s.id)).not('tier', 'is', null);
-    if (error) throw error;
-    const rated = new Set((data ?? []).map((r: any) => r.stop_id));
-    return off.filter((s: any) => rated.has(s.id));
-  } catch (e) {
-    console.warn('[trip] stops on no day not read:', e);
-    return [];
-  }
 }
 
 export async function calculateDriveTimes(tripId: string): Promise<any> {
