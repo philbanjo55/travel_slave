@@ -156,11 +156,16 @@ export default function StopWeatherCompact({ stopId, shotType, dayDate, weather,
         {tStrip && tStrip.length ? (
           <View style={st.hoursWrap}>
             <Text style={st.hoursCap}>Chance the peaks are out, by hour</Text>
-            <View style={st.hours} accessibilityLabel={`Chance the peaks are out by hour: ${tStrip.map(x => `${hourText(x.h)} ${x.out == null ? 'dark' : `${x.out}%`}`).join(', ')}`}>
+            <View style={st.hours} accessibilityLabel={`Chance the peaks are out by hour: ${tStrip.map(x => `${hourText(x.h)} ${x.out == null || (!!sun && ((x.h + 1) * 60 <= sun.rise || x.h * 60 >= sun.set)) ? 'dark' : `${Math.round(x.out)}%`}`).join(', ')}`}>
               {tStrip.map((x, i) => {
                 const on = x.h === hourNow;
+                // each hour's number over its bar (look-around #8: shaded bars only); an hour wholly before sunrise or
+                // after sunset stays blank
+                const darkH = !!sun && ((x.h + 1) * 60 <= sun.rise || x.h * 60 >= sun.set);
+                const pctH = x.out != null && !darkH ? `${Math.round(x.out)}%` : '';
                 return (
                   <View key={x.h} style={st.hr}>
+                    <Text style={[st.hrPct, on && st.hrTextOn]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{pctH}</Text>
                     <View style={[st.hrBar, { backgroundColor: outShade(x.out) }, on && st.hrOn]} />
                     <Text style={[st.hrText, on && st.hrTextOn]}>{i === 0 ? hourText(x.h) : shortHour(x.h)}</Text>
                   </View>
@@ -233,6 +238,7 @@ const st = StyleSheet.create({
   hrBar: { alignSelf: 'stretch', height: 14, borderRadius: 3 },
   hrOn: { borderWidth: 1, borderColor: colors.signalOk },
   hrText: { fontSize: 10, color: '#777777', marginTop: 3 },
+  hrPct: { fontSize: 10, color: '#aaaaaa', marginBottom: 2, minHeight: 13 },
   hrTextOn: { color: colors.textPrimary, fontWeight: '700' },
   nums: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 10, gap: 6 },
   num: { flexShrink: 1 },

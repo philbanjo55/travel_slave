@@ -11,9 +11,9 @@ import { skipWhy } from '../../services/plannerDay';
 import { useTripClock } from '../../services/tripClock';
 import { VERDICT_TEXT, Verdict, isLightOnly, peaksOutIn, verdictOf } from '../../services/plannerWords';
 import { mineLeftOut, mineVisit, movedTo, samePlace } from '../../services/plannerWeek';
-import { bestDayAhead, placeOnDay } from '../../services/bestDay';
+import { placeOnDay } from '../../services/bestDay';
 import { TCurve, TypicalSlot, bestWindow, daylit, fetchTypicalCurve, useSkyCurves } from '../../services/tCurve';
-import { chanceCmp, judgeStay, lateEndLine, markWords, numberRepeats, tMoveWhy, takenBy, visitOver } from '../../services/stopPagePure';
+import { chanceCmp, judgeStay, lateEndLine, markWords, numberRepeats, rowChance, tMoveWhy, takenBy, visitOver } from '../../services/stopPagePure';
 import { tripMs } from '../../services/cardWeather';
 import { CamNow, camNowText, camerasDisagree } from '../../services/cameraAge';
 import { replanFromNow } from '../../services/replanFromNow';
@@ -30,7 +30,7 @@ import { shotLabel } from '../sun/sunStyle';
 // stop at its time (CHANCE = the chance the peaks are out, plannerWords oneChance, read through the same stopHint),
 // a fine-in-cloud stop shows that number with a "Fine in cloud" badge and no verdict word, a long stay is judged over
 // the whole stay, a visit that is over says so and shows Phil's mark with no advice, the chart plots the same number
-// (the day's sky), and the day strip starts today and marks the best day still ahead (services/bestDay).
+// (the day's sky), and the day strip starts today and marks the day of the stop you opened (green box; Phil, 5 Dec 2026).
 
 const AMBER = '#e0b34a';
 const VCOLOR: Record<Verdict, string> = { good: colors.signalOk, even: colors.textPrimary, long: AMBER, skip: '#8a8a8a' };
@@ -101,12 +101,19 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
     return lateEndLine(tripMs(tripDate, youMin, tz), tripMs(tripDate, endMin, tz), st?.lat, st?.lng, over,
       ms => clockAt(new Date(ms), tz));
   }, [days, stopId, tripDate, youMin, endMin, tz, over]);
-  // exactly the card's number: none where the card has none (no other source is filled in here)
-  const p: number | null = hint && !hint.done ? hint.p : null;
-  const dark = hint?.dark ?? null;
+  // A photo stop (rated, or a shot row on the trip): the only kind T gives a chance.
+  const photo = !!planner?.tiers?.get(stopId) || days.flatMap((d: any) => d.stops ?? []).some((x: any) => x.id === stopId && x.shot_type && x.shot_type !== 'logistics');
+  // exactly the card's number when T has a visit of the place at this row's time. When it has none within 20 min (a row
+  // added or moved after T planned, or T's visit at another time of day: stopHint offTime), the row's own time is read off
+  // this page's day curve, the same sky the card's number comes from (look-around #4 / #5); "No chance for this stop at
+  // this time." only when there is no curve either.
+  const own = (!hint || hint.offTime) && !over && photo && slots
+    ? rowChance(slots, s => at(s.t), s => s.pct, youMin, duration, lit ? (s => lit(s.t)) : null) : null;
+  const p: number | null = own ? own.p : hint && !hint.done ? hint.p : null;
+  const dark = own ? own.dark : hint?.dark ?? null;
   // a day T planned on typical light shows no number, as on the trip page ("No forecast yet · typical light")
   const typicalDay = lightOnly || (!run && curve === null);
-  const light = lightWord(hint?.light);
+  const light = own ? null : lightWord(hint?.light);   // the light word belongs to T's visit, not to a curve reading
   // Phil's mark for the place: his settings row, else the plan's own reading of the marks (round 14 used both)
   const mark = setting?.shot_status ?? (planner?.nailed?.has(stopId) ? 'nailed' : planner?.got?.has(stopId) ? 'got' : null);
   // round 14 (N5-6: nailed Glacier View's page read "Long shot · 30% CHANCE" and "Thursday 3 Dec: Long shot, best day"):
@@ -135,8 +142,6 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
   const bestV0 = planner?.best?.visits.find(v => samePlace(week, v.stop_id, stopId) && v.p_good != null) ?? null;
   // left out and taken to another day: no "T goes" at another visit of this day
   const bestV = why && why.kind !== 'kept' ? null : why?.kind === 'kept' ? why.visit : bestV0;
-  // The best day still ahead (S5 / X2): the one rule every screen uses (services/bestDay); never a day that is over.
-  const bestDay = nailedHere ? null : bestDayAhead(week, stopId, today, new Date())?.date ?? null;
   // When T itself plans this stop: this day at another time than yours, else the day T does it, else that T leaves it out.
   const tMin = bestV?.start ? tzMinutes(bestV.start, tz) : null;
   const tDiffers = tMin != null && (youMin == null || Math.abs(tMin - youMin) >= 10);
@@ -219,7 +224,7 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
                   <Text style={st.numK}>CHANCE</Text>
                 </View>
               ) : !planner ? <Text style={st.q}>Loading T's chances…</Text>
-              : !planner.tiers?.get(stopId) && !days.flatMap((d: any) => d.stops ?? []).some((x: any) => x.id === stopId && x.shot_type && x.shot_type !== 'logistics')
+              : !photo
                 ? <Text style={st.q}>Not a photo stop: T gives it no chance.</Text>
                 : <Text style={st.q}>No chance for this stop at this time.</Text>}
           </View>
@@ -231,7 +236,8 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
           {!over && !nailedHere && winText && curve ? (
             <Text style={st.yours} numberOfLines={2} accessibilityLabel={`Best time ${winText}`}>
               <Text style={st.yoursB}>{winText}</Text>
-              {` · best of the day, ${peaksOutIn(slots![win![0]].good, slots![win![0]].of, slots![win![0]].pct)}`}
+              {/* the count and the number (look-around #10): "· best of the day, peaks out in 5 of 6 forecasts · 64%" */}
+              {` · best of the day, ${peaksOutIn(slots![win![0]].good, slots![win![0]].of, slots![win![0]].pct)} · ${Math.round(slots![win![0]].pct)}%`}
             </Text>
           ) : null}
           {tLine ? <Text style={st.yours} numberOfLines={4} accessibilityLabel="When T plans this stop">{tLine}</Text> : null}
@@ -262,7 +268,8 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
               // in T's plan" while T's plan for Tue had it at 7:15 AM, done): say it was earlier, not that T left it out.
               const tEarlier = !v && !past && d.date === today
                 ? td?.best?.visits.find(x => samePlace(week, x.stop_id, stopId) && x.start && ((x as any).done || Date.parse(x.start) <= Date.now())) ?? null : null;
-              const pick = d.date === bestDay;
+              // the green box marks the day of the stop you opened (Phil, 5 Dec 2026), not a "best day": the strip shows
+              // every day's number, so no day is singled out as best; "· T" says the days T goes there
               const here = d.date === tripDate;
               // sweep 2 (#2, B-15): a day or visit that is over reads the mark's word, as the pill and the day page ("Not
               // marked", "Nailed", "Go back"), not "Over" / "Earlier"; a day T leaves it out reads "Not planned", never a bare dash
@@ -276,7 +283,7 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
               const word = nailedHere ? (markOn && markOn !== d.date ? `Nailed ${format(parseISO(markOn), 'EEE')}` : 'Nailed') : done ? mw.tile : typ ? 'Typical' : odds != null ? `${odds}%` : 'No forecast';
               const tGoes = !!ahead && !done && !nailedHere;
               return (
-                <TouchableOpacity key={d.id} style={[st.dy, pick && st.dyPick, here && !pick && st.dyHere]} activeOpacity={0.8}
+                <TouchableOpacity key={d.id} style={[st.dy, here && st.dyPick]} activeOpacity={0.8}
                   onPressIn={e => { pressAt.current = { x: e.nativeEvent.pageX, y: e.nativeEvent.pageY }; }}
                   onPress={e => {
                     // a swipe that ended on a card is not a tap (emulator run 186: a page swipe opened Sunday)
@@ -284,7 +291,7 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
                     if (pp && (Math.abs(e.nativeEvent.pageX - pp.x) > 10 || Math.abs(e.nativeEvent.pageY - pp.y) > 10)) return;
                     if (tripId) (navigation as any).popTo('Trip', { tripId, date: d.date });
                   }}
-                  accessibilityRole="button" accessibilityLabel={`${format(parseISO(d.date), 'EEEE d MMM')}: ${nailedHere ? (markOn && markOn !== d.date ? `nailed ${format(parseISO(markOn), 'EEEE')}` : 'nailed') : past ? `over, ${mw.tile.toLowerCase()}` : tEarlier ? `T had it at ${clock12(tEarlier.start, tz)}, already over, ${mw.tile.toLowerCase()}` : mineEarlier ? `your ${timeLabel ?? 'visit'}, already over, ${mw.tile.toLowerCase()}` : typ ? 'typical light' : odds != null ? `${odds} percent chance, ${VERDICT_TEXT[ko!]}${tGoes ? ", T goes this day" : ", not in T's plan"}` : "no forecast"}${pick ? ', best day' : ''}. Open that day`}>
+                  accessibilityRole="button" accessibilityLabel={`${format(parseISO(d.date), 'EEEE d MMM')}: ${nailedHere ? (markOn && markOn !== d.date ? `nailed ${format(parseISO(markOn), 'EEEE')}` : 'nailed') : past ? `over, ${mw.tile.toLowerCase()}` : tEarlier ? `T had it at ${clock12(tEarlier.start, tz)}, already over, ${mw.tile.toLowerCase()}` : mineEarlier ? `your ${timeLabel ?? 'visit'}, already over, ${mw.tile.toLowerCase()}` : typ ? 'typical light' : odds != null ? `${odds} percent chance, ${VERDICT_TEXT[ko!]}${tGoes ? ", T goes this day" : ", not in T's plan"}` : "no forecast"}${here ? ', the day you opened' : ''}. Open that day`}>
                   <Text style={[st.dyA, here && { color: colors.textPrimary }]}>{format(parseISO(d.date), 'EEE d')}{tGoes ? ' · T' : ''}</Text>
                   <Text style={[st.dyV, ko && st.dyPct, { color: ko ? VCOLOR[ko] : '#666666' }]} numberOfLines={1} adjustsFontSizeToFit>{word}</Text>
                   <MiniCurve values={c ? c.slots.map(x => x.pct) : null} width={64} height={16} dim={past || !ko || ko === 'skip'} />
@@ -441,7 +448,6 @@ const st = StyleSheet.create({
   days: { gap: 6, paddingHorizontal: 12, paddingTop: 10 },
   dy: { width: 78, borderRadius: 10, borderWidth: 1, borderColor: '#262626', paddingHorizontal: 6, paddingTop: 6, paddingBottom: 5, backgroundColor: '#171717' },
   dyPick: { borderColor: colors.signalOk, backgroundColor: '#0f1913' },
-  dyHere: { borderColor: '#555555' },
   dyA: { fontSize: 10, color: '#8a8a8a', fontWeight: '700' },
   dyV: { fontSize: 11, fontWeight: '800', marginTop: 1, marginBottom: 4 },
   dyPct: { fontSize: 15, marginTop: 0, marginBottom: 2 },

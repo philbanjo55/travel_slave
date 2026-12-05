@@ -58,11 +58,11 @@ const at = (h: number, m = 0) => new Date(Date.UTC(2026, 11, 3, 7 + h, m)).toISO
 const slot = (h: number, m: number, out: number, n: number, of = 7) => ({ t: at(h, m), out, n, of });
 const sky = { slots: [slot(9, 0, 30, 1), slot(12, 0, 30, 1), slot(12, 45, 31, 1), slot(15, 0, 20, 1), slot(20, 0, 2, 0), slot(22, 0, 1, 0)] };
 const cards = [{ at: Date.parse(at(12, 0)), pct: 40 }, { at: Date.parse(at(12, 45)), pct: 40 }];
-eq('Thu afternoon reads its 12:00 / 12:45 cards', skyParts(sky, tz, { cards })[1], `Afternoon: ${SPLIT_WORDS}`);
+eq('Thu afternoon reads its 12:00 / 12:45 cards', skyParts(sky, tz, { cards })[1], `Afternoon: ${SPLIT_WORDS} · 40%`);   // look-around #9: the chance follows the words
 eq('the card words at the same slot', peaksWords(1, 7, 40), SPLIT_WORDS);
 const lit = (iso: string) => { const h = (Date.parse(iso) / 3600000 - 7 + 48) % 24; return h >= 7.6 && h <= 16.75; };
-eq('no cards: daylight slots only (night slots left out)', skyParts(sky, tz, { lit })[1], `Afternoon: ${peaksWords(1, 7, Math.round((30 + 31 + 20) / 3))}`);
-eq('morning with no card', skyParts(sky, tz, { cards, lit })[0], `Morning: ${peaksWords(1, 7, 30)}`);
+eq('no cards: daylight slots only (night slots left out)', skyParts(sky, tz, { lit })[1], `Afternoon: ${peaksWords(1, 7, Math.round((30 + 31 + 20) / 3))} · ${Math.round((30 + 31 + 20) / 3)}%`);
+eq('morning with no card', skyParts(sky, tz, { cards, lit })[0], `Morning: ${peaksWords(1, 7, 30)} · 30%`);
 
 // R3-1: a card shows the reading for its own time
 const row = (stop_id: string, h: number, c: number) => ({ stop_id, forecast_valid_for: `${at(h)}`, temperature_c: c });

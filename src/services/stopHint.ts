@@ -8,7 +8,10 @@ import type { DayPlanner } from '../components/planner/DayPlannerHints';
 // day, else a better trip day (both from T's own plans).
 export type StopHint = { p: number; light: string | null; chip: string | null; changed?: boolean; done?: boolean; count: string; peaks?: number | null;
   // The whole stay is in the dark: the card says so instead of a verdict (plannerWords oneChance).
-  dark?: 'before sunrise' | 'after sunset' | null };
+  dark?: 'before sunrise' | 'after sunset' | null;
+  // No visit of the place within 20 min of the row's time: p is another time of day's chance (the stop page then reads the
+  // row's own time off the day's curve instead, look-around #5).
+  offTime?: boolean };
 // A visit of the same place counts too (27 Nov 2026, Phil: only Snake River had a chip after Accept): the trip holds one
 // entry per visit of a place, and an Accept can put a different entry of the place on the day than the one T's plan
 // named, so a miss by entry falls back to the plan's visit with the same name.
@@ -45,12 +48,13 @@ export function stopHint(stopId: string, planner: DayPlanner | null, name?: stri
   if (v.done && !offTime) return { p: v.p_good, light: null, chip: null, done: true, count: '' };
   const peaks = typeof v.peaks === 'number' && Number.isFinite(v.peaks) ? v.peaks : null;
   const dark = v.dark ?? null;
-  if (planner?.changed.has(stopId)) return { p: v.p_good, light, chip: null, changed: true, count, peaks, dark };
+  if (planner?.changed.has(stopId)) return { p: v.p_good, light, chip: null, changed: true, count, peaks, dark, offTime };
   const better = planner?.betterDay.get(stopId);
   const tryAt = v.best && v.best.p_good != null && verdictOf(v.best.p_good) !== verdictOf(v.p_good) && v.best.p_good > v.p_good ? v.best : null;
   const chip = dark ? null : tryAt ? `Try ${clock12(tryAt.start, tz)} · ${VERDICT_TEXT[verdictOf(tryAt.p_good)]}`
-    : better ? `Better ${better.day ?? (better.dayNumber != null ? `Day ${better.dayNumber}` : '')} · ${VERDICT_TEXT[verdictOf(better.p_good)]}` : null;
-  return { p: v.p_good, light, chip, count, peaks, dark };
+    // the other day's number, not its word (look-around #2: "Better Wed · 68%"); betterDays decides on a real gain
+    : better ? `Better ${better.day ?? (better.dayNumber != null ? `Day ${better.dayNumber}` : '')} · ${Math.round(100 * better.p_good)}%` : null;
+  return { p: v.p_good, light, chip, count, peaks, dark, offTime };
 }
 
 
