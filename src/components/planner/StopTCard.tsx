@@ -267,7 +267,14 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
               // sweep 2 (#2, B-15): a day or visit that is over reads the mark's word, as the pill and the day page ("Not
               // marked", "Nailed", "Go back"), not "Over" / "Earlier"; a day T leaves it out reads "Not planned", never a bare dash
               const done = past || !!tEarlier || mineEarlier;
-              const word = nailedHere ? (markOn && markOn !== d.date ? `Nailed ${format(parseISO(markOn), 'EEE')}` : 'Nailed') : done ? mw.tile : cloudOk && v && !typ ? 'Fine in cloud' : k ? SHORT[k] : typ ? 'Typical' : 'Not planned';
+              // Phil, 5 Dec 2026 ("I would really just wanna see the odds in those days"): every day still ahead shows its
+              // odds, T's day its visit's chance, any other day the day's best peaks-out chance in daylight (the same sky the
+              // chart draws), never "Not planned"; a day T goes there says "· T" by the date.
+              const dayPct = !v && c && c.slots.length ? Math.max(-1, ...c.slots.filter(x => !lit || lit(x.t)).map(x => x.pct)) : -1;
+              const odds = v && v.p_good != null ? Math.round(v.p_good * 100) : dayPct >= 0 ? dayPct : null;
+              const ko = !done && !typ && !nailedHere && odds != null ? verdictOf(odds / 100) : null;
+              const word = nailedHere ? (markOn && markOn !== d.date ? `Nailed ${format(parseISO(markOn), 'EEE')}` : 'Nailed') : done ? mw.tile : typ ? 'Typical' : odds != null ? `${odds}%` : 'No forecast';
+              const tGoes = !!ahead && !done && !nailedHere;
               return (
                 <TouchableOpacity key={d.id} style={[st.dy, pick && st.dyPick, here && !pick && st.dyHere]} activeOpacity={0.8}
                   onPressIn={e => { pressAt.current = { x: e.nativeEvent.pageX, y: e.nativeEvent.pageY }; }}
@@ -277,10 +284,10 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
                     if (pp && (Math.abs(e.nativeEvent.pageX - pp.x) > 10 || Math.abs(e.nativeEvent.pageY - pp.y) > 10)) return;
                     if (tripId) (navigation as any).popTo('Trip', { tripId, date: d.date });
                   }}
-                  accessibilityRole="button" accessibilityLabel={`${format(parseISO(d.date), 'EEEE d MMM')}: ${nailedHere ? (markOn && markOn !== d.date ? `nailed ${format(parseISO(markOn), 'EEEE')}` : 'nailed') : past ? `over, ${mw.tile.toLowerCase()}` : k ? VERDICT_TEXT[k] : cloudOk && v && !typ ? 'fine in cloud' : tEarlier ? `T had it at ${clock12(tEarlier.start, tz)}, already over, ${mw.tile.toLowerCase()}` : mineEarlier ? `your ${timeLabel ?? 'visit'}, already over, ${mw.tile.toLowerCase()}` : typ ? 'typical light' : "not in T's plan"}${pick ? ', best day' : ''}. Open that day`}>
-                  <Text style={[st.dyA, here && { color: colors.textPrimary }]}>{format(parseISO(d.date), 'EEE d')}{pick ? ' · best' : ''}</Text>
-                  <Text style={[st.dyV, { color: k ? VCOLOR[k] : '#666666' }]} numberOfLines={1} adjustsFontSizeToFit>{word}</Text>
-                  <MiniCurve values={c ? c.slots.map(x => x.pct) : null} width={64} height={16} dim={past || !k || k === 'skip'} />
+                  accessibilityRole="button" accessibilityLabel={`${format(parseISO(d.date), 'EEEE d MMM')}: ${nailedHere ? (markOn && markOn !== d.date ? `nailed ${format(parseISO(markOn), 'EEEE')}` : 'nailed') : past ? `over, ${mw.tile.toLowerCase()}` : tEarlier ? `T had it at ${clock12(tEarlier.start, tz)}, already over, ${mw.tile.toLowerCase()}` : mineEarlier ? `your ${timeLabel ?? 'visit'}, already over, ${mw.tile.toLowerCase()}` : typ ? 'typical light' : odds != null ? `${odds} percent chance, ${VERDICT_TEXT[ko!]}${tGoes ? ", T goes this day" : ", not in T's plan"}` : "no forecast"}${pick ? ', best day' : ''}. Open that day`}>
+                  <Text style={[st.dyA, here && { color: colors.textPrimary }]}>{format(parseISO(d.date), 'EEE d')}{tGoes ? ' · T' : ''}</Text>
+                  <Text style={[st.dyV, ko && st.dyPct, { color: ko ? VCOLOR[ko] : '#666666' }]} numberOfLines={1} adjustsFontSizeToFit>{word}</Text>
+                  <MiniCurve values={c ? c.slots.map(x => x.pct) : null} width={64} height={16} dim={past || !ko || ko === 'skip'} />
                 </TouchableOpacity>
               );
             })}
@@ -437,6 +444,7 @@ const st = StyleSheet.create({
   dyHere: { borderColor: '#555555' },
   dyA: { fontSize: 10, color: '#8a8a8a', fontWeight: '700' },
   dyV: { fontSize: 11, fontWeight: '800', marginTop: 1, marginBottom: 4 },
+  dyPct: { fontSize: 15, marginTop: 0, marginBottom: 2 },
   set: { marginTop: 12, borderTopWidth: 1, borderTopColor: '#262626', paddingHorizontal: 12, paddingTop: 10, paddingBottom: 12, flexDirection: 'row', alignItems: 'center', gap: 8 },
   sum: { fontSize: 12, color: '#dddddd', lineHeight: 18 },
   sumSub: { fontSize: 12, color: '#8a8a8a', lineHeight: 18 },

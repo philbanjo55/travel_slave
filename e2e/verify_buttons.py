@@ -3451,6 +3451,13 @@ def option3_checks():
         if left < 2:
             print(f'INFO o3-day-cards: {left} trip day(s) left from today, so one day card is right', flush=True)
         V.check('o3-day-cards', len(cards) >= 2 if left >= 2 else (len(cards) >= 1 or None), ' ; '.join(cards)[:160] or 'no day cards')
+        # Phil, 5 Dec 2026 ("I would really just wanna see the odds in those days"): every day card still ahead shows that
+        # day's odds (a number), never "Not planned"; T's own day keeps its own visit's chance
+        bare = [c for c in cards if "not in T's plan" in c and 'percent chance' not in c]
+        shown_np = [t for t in st.all_texts if t.strip() == 'Not planned']
+        pctc = [c for c in cards if re.search(r': \d{1,3} percent chance', c)]
+        V.check('o3-day-odds', (not bare and not shown_np and bool(pctc)) if cards else None,
+                f"{len(pctc)} of {len(cards)} cards with a number; bare {bare[:1]}; 'Not planned' shown {len(shown_np)}; " + ' ; '.join(c[:48] for c in cards[:4]))
         C.screenshot('o3-stop-closed')
         if V.tap_text(mid_screen(st, 'Stop settings:'), 'Stop settings:'):
             g = C.capture(2)
