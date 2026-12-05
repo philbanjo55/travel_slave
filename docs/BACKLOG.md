@@ -20,7 +20,7 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 |---|------|--------|
 | 5 | **Light tie-break off on every trip: bench test** | Not started (you said yes). |
 | 5a | **Two shots inside the winter closure** (we'll go through it together) | Park said no entry to the Snake River floodplain 15 Dec - 1 Apr; S10 (Snake River 'Grand (your photo)') and B2 (Blacktail 'river foreground') stand inside it. |
-| 6 | **Accept never removes a rated stop** (held, off) | Needs your pick (see below). Until then, don't tap "Use T's plan" on Teton Live. |
+| 6 | **"Wanted, not today" list for stops T skips** | You picked option 3 (4 Dec). Next: before / after picture for your OK, then build and test. Until then, don't tap "Use T's plan" on Teton Live. |
 | 7 | **Camera-look margin** on Teton Live | Running since the 4 Dec roll; compare on mixed mornings, then report. |
 | 8 | **Re-plan before dawn**, first real check | Scheduled, Sat 5 Dec ~7:30 AM. |
 | 8a | **Re-check morning odds** after a week of the copy filter | ~10 Dec. |
@@ -35,7 +35,6 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 
 | # | Item |
 |---|------|
-| A | **How Accept should treat a rated stop T skips** (item 6). See below. |
 | C | Did you make the 23 Nov calls? Ranger 307-739-3399 (Signal Mountain / Colter Bay lots plowed, Taggart trails open for skiing); Teton County Parks 307-733-5056 (Emily Stevens lot plowed, levee groomed). |
 | B | Optional: Emily's Pond to Wednesday morning (frees Tuesday sunrise, 87%, for a GOD). One Tell T note does it. |
 
