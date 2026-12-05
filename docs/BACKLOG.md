@@ -1,34 +1,34 @@
 # Backlog
 
 Phil's list of what's open. Current and upcoming only: an item leaves when it's done and Phil has been told.
-Updated: Fri 4 Dec 2026, ~9:55 PM ET. The live page: https://claude.ai/artifact/VkQUAzvQkHiBLKsWkonQKH Times are US Eastern.
+Updated: Fri 4 Dec 2026, ~10:05 PM ET. The live page: https://claude.ai/artifact/VkQUAzvQkHiBLKsWkonQKH Times are US Eastern.
 Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `backlog`). Ask Claude "what's on the backlog?" for the latest.
 
-## Now: being tested or worked on
+## Now: being worked on
 
 | # | Item | Status |
 |---|------|--------|
-| 1 | **Look-around fixes** (numbers instead of words in 9 places) + **green box = the day you opened** | On your TEST app since ~9 PM. Emulator double-checking now; anything it breaks gets undone. |
-| 2 | **White "T 3:00 PM" tag** on the days T goes (option A) | On your TEST app since ~10 PM. Emulator runs after #1's. |
-| 3 | **Before / after page** for tonight's app changes | After the emulator runs. |
-| 4 | **Why morning odds run hopeful** (item 9) | Lead: the odds were learned from the high cameras (resort, Idaho side); the valley cameras see the peaks less often in the morning. Next: a fuller check, then three independent checkers, then to you. |
+| 1 | **Look-around fixes** (numbers instead of words in 9 places) + **green box = the day you opened** | On your TEST app since ~9 PM. Emulator running (no-signal part passed, 5 parts still going). Anything it breaks gets undone. |
+| 2 | **White "T 3:00 PM" tag** on T's days (option A) | On your TEST app since ~10 PM. Emulator next. |
+| 3 | **Before / after page** for tonight's app changes | After both emulator runs. |
+| 4 | **Why morning odds run hopeful** | Working on it. Lead: odds learned from the high cameras; valley cameras see the peaks less in the morning. Then three independent checks, then to you. |
 
 ## Next
 
 | # | Item | Status |
 |---|------|--------|
-| 5 | **Accept never removes a rated stop** (held, off) | Built and tested, turned off at your word. Problem and fix to decide: see "Decision needed" below. Until it's on, don't tap "Use T's plan" on Teton Live. |
-| 5a | **Two shots inside the winter closure** (we'll go through it together): the park said no entry to the Snake River floodplain 15 Dec - 1 Apr; shots S10 (Snake River 'Grand (your photo)') and B2 (Blacktail 'river foreground') stand inside it. |
-| 6 | **Light tie-break: test turning it off on every trip** | You said yes (5 Dec). Bench runs on today's live T, Teton + Faroes, graded per shot (the Bøur double count is fixed in the test tools). |
-| 7 | **Camera-look margin** on Teton Live | Compare its plans with T's on mixed mornings, then report. |
-| 8 | **Re-plan before dawn**, first real check | Sat 5 Dec ~7:30 AM: a Re-plan before dawn should re-plan today, not "tomorrow on". |
-| 9 | **Test tool fix**: the rule audit flags "nailed again" from a rounded number (Fossá) | Test lane only. |
+| 5 | **Light tie-break off on every trip: bench test** | Not started (you said yes). |
+| 5a | **Two shots inside the winter closure** (we'll go through it together) | Park said no entry to the Snake River floodplain 15 Dec - 1 Apr; S10 (Snake River 'Grand (your photo)') and B2 (Blacktail 'river foreground') stand inside it. |
+| 6 | **Accept never removes a rated stop** (held, off) | Needs your pick (see below). Until then, don't tap "Use T's plan" on Teton Live. |
+| 7 | **Camera-look margin** on Teton Live | Running since the 4 Dec roll; compare on mixed mornings, then report. |
+| 8 | **Re-plan before dawn**, first real check | Scheduled, Sat 5 Dec ~7:30 AM. |
+| 8a | **Re-check morning odds** after a week of the copy filter | ~10 Dec. |
+| 9 | **Test tool fix**: "nailed again" flag from a rounded number | Not started. Test lane only. |
+| 9a | **Backup airport (Driggs) quiet since 2 Dec** | Not started. Jackson is fine; Driggs is only the fallback. |
+| 9b | **Which app you carry on the trip** (you) | By 21 Dec. Everything since 16 Nov is TEST-app only. |
+| 9c | **Call the park road line 307-739-3682** (you) | Mid-December, then the night before each ski day. |
 | 10 | **Pre-trip readiness check** | Week of 21 Dec. |
-| 10a | **Re-check morning odds after a week of the copy filter** | ~10 Dec. |
-| 10b | **Call the park road line 307-739-3682** (you) | Mid-December, then the night before each ski day. |
-| 10c | **Backup airport (Driggs) quiet since 2 Dec** | Jackson is reporting fine; Driggs is only the fallback. Find out why. |
-| 10d | **Which app you carry on the trip** (you, by 21 Dec) | Everything since 16 Nov is TEST-app only; the main app is 3 weeks behind. |
-| 11 | **The real trip** | 29 Dec – 4 Jan. |
+| 11 | **The real trip** | 29 Dec - 4 Jan. Watchdogs set; T plans each evening from 28 Dec. |
 
 ## Decision needed (you)
 
@@ -73,4 +73,4 @@ Ways to fix it:
 - Teton shot questions: Bradley Lake 'east shore' is a map guess; one uncropped 4x5 scan with the lens noted settles the 3D frame size.
 - Turn off the old comparison planners (after the trip).
 - Faroes Live: stop weather not refreshing on most days (Teton fine).
-- Faroes items (Teton only for now): shot review, boat dates, days 8-15 forecast, spring camera reading.
+- Faroes items (Teton only for now): shot review, book the boat trips and send their times, days 8-15 forecast, spring camera reading.
