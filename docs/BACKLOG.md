@@ -34,11 +34,11 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 
 | # | Item |
 |---|------|
-| A | **How Accept should treat a rated stop T skips** (item 5). See below. |
+| A | **How Accept should treat a rated stop T skips** (item 6). See below. |
 | C | Did you make the 23 Nov calls? Ranger 307-739-3399 (Signal Mountain / Colter Bay lots plowed, Taggart trails open for skiing); Teton County Parks 307-733-5056 (Emily Stevens lot plowed, levee groomed). |
 | B | Optional: Emily's Pond to Wednesday morning (frees Tuesday sunrise, 87%, for a GOD). One Tell T note does it. |
 
-### Item 5 explained
+### Item 6 explained
 
 What happens today: "Use T's plan" applies T's whole week to your itinerary. Any rated stop T's week leaves out is
 set aside (taken off its day). That's how Taggart & Bradley disappeared from Teton Live twice.
