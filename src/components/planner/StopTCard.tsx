@@ -268,10 +268,10 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
               // marked", "Nailed", "Go back"), not "Over" / "Earlier"; a day T leaves it out reads "Not planned", never a bare dash
               const done = past || !!tEarlier || mineEarlier;
               // Phil, 5 Dec 2026 ("I would really just wanna see the odds in those days"): every day still ahead shows its
-              // odds, T's day its visit's chance, any other day the day's best peaks-out chance in daylight (the same sky the
-              // chart draws), never "Not planned"; a day T goes there says "· T" by the date.
-              const dayPct = !v && c && c.slots.length ? Math.max(-1, ...c.slots.filter(x => !lit || lit(x.t)).map(x => x.pct)) : -1;
-              const odds = v && v.p_good != null ? Math.round(v.p_good * 100) : dayPct >= 0 ? dayPct : null;
+              // odds, one reading on every card: the day's best peaks-out chance in daylight (the same sky the chart draws;
+              // T's visit's own chance only when that day has no curve), never "Not planned"; a day T goes there says "· T".
+              const dayPct = c && c.slots.length ? Math.max(-1, ...c.slots.filter(x => !lit || lit(x.t)).map(x => x.pct)) : -1;
+              const odds = dayPct >= 0 ? dayPct : v && v.p_good != null ? Math.round(v.p_good * 100) : null;
               const ko = !done && !typ && !nailedHere && odds != null ? verdictOf(odds / 100) : null;
               const word = nailedHere ? (markOn && markOn !== d.date ? `Nailed ${format(parseISO(markOn), 'EEE')}` : 'Nailed') : done ? mw.tile : typ ? 'Typical' : odds != null ? `${odds}%` : 'No forecast';
               const tGoes = !!ahead && !done && !nailedHere;
