@@ -6,6 +6,7 @@ import { DarkEnd, LOWER_WORDS, RouteStop, chanceCmp, endsAfterDark, takenBy } fr
 import { VERDICT_TEXT, chancePct, countText, expShots, isBig, isLightOnly, lateReplan, planTen, verdictOf } from './plannerWords';
 import { Placement, TWeek, WeekTotals, mineLeftOut, mineVisit, movedTo, samePlace, weekTotals } from './plannerWeekPure';
 import { shortStop } from './dayOrder';
+import { asideSplit } from './wantedPure';
 
 export type DayCore = {
   run: PlanRun | null; mine?: Plan; best?: Plan; tiers: Map<string, string>; week?: TWeek | null; nailed?: Set<string>;
@@ -297,7 +298,12 @@ export function acceptLine(r: any): string {
   const aside = (r?.set_aside ?? []).length;
   const total = Number.isFinite(Number(r?.stops_changed)) && r?.stops_changed != null ? Number(r.stops_changed) : moved + retimed + aside;
   const other = Math.max(0, total - moved - retimed - aside);
+  // What Accept takes off a day keeps its rating (Wanted, not today, Phil 5 Dec 2026): never "set aside" (it read as gone
+  // for good). A place T keeps on another day only loses this entry ("extra visit off").
+  const { wanted, extra } = asideSplit(r);
   const bits = [`${moved} moved or added`, ...(retimed ? [`${retimed} new time${retimed === 1 ? '' : 's'}`] : []),
-    ...(aside ? [`${aside} set aside`] : []), ...(other ? [`${other} only reordered or new drive time`] : [])];
+    ...(wanted.length ? [`${wanted.length} to Wanted, not today`] : []),
+    ...(extra.length ? [`${extra.length} extra visit${extra.length === 1 ? '' : 's'} off`] : []),
+    ...(other ? [`${other} only reordered or new drive time`] : [])];
   return `${total} stop${total === 1 ? '' : 's'} change: ${bits.join(' · ')}`;
 }

@@ -1,0 +1,92 @@
+// "Wanted, not today" (Phil, 5 Dec 2026, mockup "Wanted, Not Today"): "Use T's plan" (solver_apply_week with
+// solver.aside_unplanned) takes a rated stop T's week leaves out off its day (stops.day_id null, tier KEPT). T still plans
+// from it (solver_stop_inputs has no day filter), but the app only drew stops on a day, so it vanished. The TEST app now
+// shows such stops at the bottom of today's page and on the Stops page. Display only: nothing here writes.
+// Pure (no React, no network): tools/day_number/wanted_test.ts.
+import { rankIndex } from './stopsTally';
+
+export type WantedSetting = { tier?: string | null; star_vantage_id?: string | null; shot_status?: string | null };
+
+// Same place = the same name (as the Stops page and the server's stop_place_key join visits).
+export const placeNameKey = (n: any) => String(n ?? '').trim().toLowerCase();
+
+const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+// "2026-12-08" -> "Tue" (no time zone: the date is already the trip's own)
+export function weekdayOf(date: string | null | undefined): string | null {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(date ?? ''));
+  if (!m) return null;
+  return WD[new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay()];
+}
+
+// The wanted stops of a trip, one per place, highest tier first:
+// - off every day (day_id null: the trip data's `aside` list), not a logistics stop;
+// - rated (tier not null: a stop Phil set aside himself has tier null and stays out);
+// - has a starred shot (the setting's star, else a shot of its own; hasShot null = not known yet = counted, since the
+//   server's resolved star falls back to the stop's first shot and every rated stop has one);
+// - not nailed (on any visit of the place: marks follow the place);
+// - and no other stop of the same place sits on a day dated `today` or later (it shows on that day instead).
+// today = the trip's own date (YYYY-MM-DD in the trip's zone).
+export function wantedStops(tripData: any, settings: Map<string, WantedSetting>, today: string,
+                            hasShot?: (stopId: string) => boolean | null): any[] {
+  const days: any[] = tripData?.days ?? [];
+  const onDayAhead = new Set<string>();
+  const nailed = new Set<string>();
+  for (const d of days) for (const s of d?.stops ?? []) {
+    if (!s?.id) continue;
+    if (d?.date && d.date >= today) onDayAhead.add(placeNameKey(s.name));
+    if (settings.get(s.id)?.shot_status === 'nailed') nailed.add(placeNameKey(s.name));
+  }
+  const best = new Map<string, any>();
+  for (const s of tripData?.aside ?? []) {
+    if (!s?.id || s.day_id != null || s.shot_type === 'logistics') continue;
+    const set = settings.get(s.id);
+    if (!set?.tier) continue;
+    const key = placeNameKey(s.name) || s.id;
+    if (set.shot_status === 'nailed' || nailed.has(key) || onDayAhead.has(key)) continue;
+    if (!set.star_vantage_id && hasShot && hasShot(s.id) === false) continue;
+    const was = best.get(key);
+    if (!was || rankIndex(set.tier) < rankIndex(settings.get(was.id)?.tier ?? '')) best.set(key, s);
+  }
+  return [...best.values()].sort((a, b) => rankIndex(settings.get(a.id)?.tier ?? '') - rankIndex(settings.get(b.id)?.tier ?? '')
+    || String(a.name ?? '').localeCompare(String(b.name ?? '')));
+}
+
+// The day page that shows the wanted list: today in the trip's zone; before the trip its first day; after it none.
+export function wantedDayId(days: any[], today: string): string | null {
+  const dated = (days ?? []).filter((d: any) => d?.id && d?.date).sort((a: any, b: any) => String(a.date).localeCompare(String(b.date)));
+  if (!dated.length) return null;
+  if (today < dated[0].date) return dated[0].id;
+  if (today > dated[dated.length - 1].date) return null;
+  return dated.find((d: any) => d.date === today)?.id ?? null;
+}
+
+// The card's one line: "T left it off Tue · it can go on a later day · Best Wed 74%" (each part only when known).
+export function wantedLine(leftDate: string | null | undefined, best: { date: string; pct: number } | null): { lead: string; best: string | null } {
+  const off = weekdayOf(leftDate);
+  const lead = off ? `T left it off ${off} · it can go on a later day` : 'It can go on a later day';
+  const bd = best ? weekdayOf(best.date) : null;
+  return { lead, best: best && bd ? `Best ${bd} ${best.pct}%` : null };
+}
+
+// Accept's set-aside list split in two. Neither loses its rating (Accept sets the day only):
+// - wanted: no entry of the same place is on any day after the Accept -> "to Wanted, not today";
+// - extra: another visit of a place T keeps on a day (the place is not lost, only this entry).
+export function asideSplit(r: any): { wanted: any[]; extra: any[] } {
+  const kept = new Set<string>();
+  for (const d of r?.days ?? []) for (const s of d?.stops ?? []) if (s?.kind !== 'aside') kept.add(placeNameKey(s?.name));
+  const wanted: any[] = [], extra: any[] = [];
+  for (const x of r?.set_aside ?? []) (kept.has(placeNameKey(x?.name)) ? extra : wanted).push(x);
+  return { wanted, extra };
+}
+
+// The Accept sheet's detail lines for the wanted ones:
+// one stop: "Taggart & Bradley Lakes leaves Tue. It stays rated; T can put it on a later day."
+// several: "<name> leaves Tue." each, then "They stay rated; T can put them on a later day."
+export function wantedLines(wanted: any[], max = 6): string[] {
+  const leaves = (x: any) => { const d = weekdayOf(x?.from); return `${x?.name ?? 'A stop'} leaves ${d ?? 'its day'}.`; };
+  if (!wanted?.length) return [];
+  if (wanted.length === 1) return [`${leaves(wanted[0])} It stays rated; T can put it on a later day.`];
+  const shown = wanted.slice(0, max).map(leaves);
+  if (wanted.length > max) shown.push(`And ${wanted.length - max} more.`);
+  return [...shown, 'They stay rated; T can put them on a later day.'];
+}

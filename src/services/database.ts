@@ -209,7 +209,18 @@ export async function cacheFullTrip(tripId: string, tripData: any): Promise<bool
       if (wroteWeather === 0) return false;
     }
 
-    await writeJson(tripFile(tripId), { ...tripData, days: strippedDays, cachedAt: Date.now() });
+    // Stops on no day (the "Wanted, not today" list): photos into the same photo file, no weather.
+    const strippedAside = (tripData.aside || []).map((stop: any) => {
+      if (stop.stop_photos?.length) {
+        photoMap[stop.id] = stop.stop_photos.map((p: any) => ({
+          id: p.id, stop_id: p.stop_id, storage_url: p.storage_url, position: p.position,
+          photo_type: p.photo_type, ...(p.borrowed ? { borrowed: true } : null),
+        }));
+      }
+      return { ...stop, stop_photos: [], weather: null };
+    });
+
+    await writeJson(tripFile(tripId), { ...tripData, days: strippedDays, aside: strippedAside, cachedAt: Date.now() });
     await writeJson(photosFile(tripId), photoMap);
 
     // Trips list stays in AsyncStorage: a few kilobytes.
@@ -282,6 +293,7 @@ export async function getCachedFullTrip(tripId: string): Promise<any | null> {
       })),
     };
   });
+  tripData.aside = (tripData.aside || []).map((stop: any) => ({ ...stop, stop_photos: photoMap[stop.id] || [] }));
   return tripData;
 }
 

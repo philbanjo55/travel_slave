@@ -6,7 +6,8 @@ import { refreshSunPlan } from '../services/sunPlan';
 import { calculateDriveTimesForTrip } from '../services/driveTimes';
 import { downloadAllPhotos } from '../services/photoCache';
 
-type TripData = { trip: any; days: any[] };
+// aside = the trip's stops on no day (fetchFullTrip; older saved copies have none)
+type TripData = { trip: any; days: any[]; aside?: any[] };
 
 // Fold weather into a trip, stop by stop, returning a NEW structure so the
 // store sees a change. Stops with no fresh row keep whatever they had - the

@@ -22,6 +22,7 @@ import { OnePassButton } from './OnePassButton';
 import { useTripStore } from '../../store/tripStore';
 import { useTierOf, forgetTiers, ReplanProgress } from './DayPlannerHints';
 import { errText } from '../../utils/errText';
+import { asideSplit, wantedLines } from '../../services/wantedPure';
 
 const MODE_TEXT: Record<string, string> = {
   forecast: 'Forecast for this day',
@@ -476,7 +477,8 @@ export function ApplySheet({ apply, onClose, tripId, run, plan, mine, onAccepted
             ))}
             {apply?.set_aside?.length ? (
               <Text style={[styles.hint, { marginTop: spacing.md }]}>
-                Set aside (another visit of the same place): {apply.set_aside.map((x: any) => x.name).join(', ')}
+                {(() => { const { wanted, extra } = asideSplit(apply); return [...wantedLines(wanted),
+                  ...(extra.length ? [`Extra visits off (the place stays on another day): ${extra.map((x: any) => x.name).join(', ')}`] : [])].join('\n'); })()}
               </Text>
             ) : null}
             {apply?.clashes?.length ? (
@@ -501,9 +503,11 @@ export function ApplySheet({ apply, onClose, tripId, run, plan, mine, onAccepted
 export function acceptedText(r: any): string {
   const days = (r?.days ?? []).map((d: any) => `Day ${d.day_number}`).join(', ');
   const n = r?.stops_changed ?? 0;
-  const aside = (r?.set_aside ?? []).map((x: any) => x.name);
+  // what Accept took off a day stays rated (Wanted, not today, Phil 5 Dec 2026)
+  const { wanted, extra } = asideSplit(r);
   return `${days || 'Trip'} updated · ${n} stop${n === 1 ? '' : 's'} changed`
-    + (aside.length ? `\nSet aside: ${aside.join(', ')}` : '')
+    + (wanted.length ? `\nTo Wanted, not today: ${wanted.map((x: any) => x.name).join(', ')}` : '')
+    + (extra.length ? `\nExtra visits off: ${extra.map((x: any) => x.name).join(', ')}` : '')
     + (r?.clashes?.length ? `\nCheck: ${r.clashes.length} tight connection${r.clashes.length === 1 ? '' : 's'}` : '');
 }
 

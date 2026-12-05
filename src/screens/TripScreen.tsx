@@ -29,8 +29,10 @@ import { DayScoreCard, dayScore, moveReasons, useDayPlanner } from '../component
 import { chancePct, isLightOnly } from '../services/plannerWords';
 import { bestDayRead } from '../services/bestDay';
 import { acceptLine, mineDarkPlaces, weekDark } from '../services/plannerDay';
+import { asideSplit, placeNameKey, wantedDayId, wantedLine, wantedLines } from '../services/wantedPure';
 import { briefSeenAt } from '../services/plannerSeen';
-import { GhostTag, TimelineRow, shortStop } from '../components/planner/DayTimeline';
+import { GhostTag, TimelineRow, WantedHead, WantedRow, shortStop } from '../components/planner/DayTimeline';
+import { useWanted } from '../services/wanted';
 import { MarkShotLayer, MarkTarget } from '../components/planner/MarkShot';
 import { onPlanLanded } from '../services/replanNowStore';
 import PlanningStrip from '../components/planner/PlanningStrip';
@@ -294,6 +296,24 @@ export default function TripScreen() {
     const t = setTimeout(() => goToDay(todayIndex), 50);  // after the tab bar has laid out
     return () => clearTimeout(t);
   }, [tripId, todayDate, todayIndex, goToDay]));
+
+  // Wanted, not today (TEST app, Phil 5 Dec 2026): rated stops an Accept took off their day, listed faded at the bottom of
+  // today's page (before the trip: its first day; after it: nowhere). Each with the day T left it off when this phone saw
+  // it there, and its best day in T's plans (the Stops page's own rule: forecast days only).
+  const wantedOn = OPTION3_UI ? wantedDayId(tripDays, clock.date) : null;
+  const wanted = useWanted(tripId, currentTripData, clock.date, OPTION3_UI);
+  const wantedRows = useMemo(() => {
+    if (!wantedOn || !wanted.length) return [];
+    return wanted.map(w => {
+      const k = placeNameKey(w.stop.name);
+      const ids = [w.stop.id, ...tripDays.flatMap((d: any) => d.stops ?? []).filter((x: any) => placeNameKey(x.name) === k).map((x: any) => x.id)];
+      const top = bestDayRead(planner?.week ?? null, ids, clock.date, new Date()).top;
+      const pct = top ? Math.round((top.visit.p_good ?? 0) * 100) : null;
+      const line = wantedLine(w.leftDate, top && pct != null ? { date: top.date, pct } : null);
+      return { ...w, ...line, pct };
+    });
+  }, [wantedOn, wanted, tripDays, planner, clock.date]);
+  const wantedHere = !stopsOn && !!shownDay?.id && shownDay.id === wantedOn && wantedRows.length > 0;
 
   // Option 3: a stop page's days row opens this page on that day (route param date).
   useEffect(() => {
@@ -787,7 +807,20 @@ export default function TripScreen() {
           </View>
         ) : undefined}
         contentContainerStyle={[styles.stopList, ghostRows && (ghost || !OPTION3_UI) ? { paddingBottom: ghostDetails ? 260 : 130 } : null]}
-        ListFooterComponent={nowAt && nowAt.index < 0 && nowRows.length ? <NowLine label={clock.label} /> : undefined}
+        ListFooterComponent={(nowAt && nowAt.index < 0 && nowRows.length) || wantedHere ? (
+          <View>
+            {nowAt && nowAt.index < 0 && nowRows.length ? <NowLine label={clock.label} /> : null}
+            {wantedHere ? (
+              <View>
+                <WantedHead />
+                {wantedRows.map(w => (
+                  <WantedRow key={w.stop.id} item={w.stop} tier={w.tier || null} lead={w.lead} best={w.best} bestPct={w.pct}
+                    onPress={() => navigation.navigate('StopDetail', { stopId: w.stop.id, dayId: null })} />
+                ))}
+              </View>
+            ) : null}
+          </View>
+        ) : undefined}
         renderItem={({ item, index }: { item: any; index: number }) => PLANNER_ON ? (
           <View>
           {nowAt && nowAt.index === index ? <NowLine label={clock.label} /> : null}
@@ -956,9 +989,16 @@ export default function TripScreen() {
                   .map(dt => tripDays.find((d: any) => d.date === dt)?.date).filter(Boolean).map((dt: string) => format(parseISO(dt), 'EEE'));
                 return from.length ? <Text style={styles.ghostNote}>Takes stops from {from.join(', ')}</Text> : null;
               })() : null}
-              {ghostPreview?.set_aside?.length ? (
-                <Text style={styles.ghostNote}>Sets aside: {ghostPreview.set_aside.map((x: any) => x.name).join(', ')}</Text>
-              ) : null}
+              {/* What Accept takes off a day stays rated (Wanted, not today, Phil 5 Dec 2026): never "Sets aside" */}
+              {ghostPreview?.set_aside?.length ? (() => {
+                const { wanted, extra } = asideSplit(ghostPreview);
+                return (
+                  <>
+                    {wantedLines(wanted).map(l => <Text key={l} style={styles.ghostNote} accessibilityLabel={l}>{l}</Text>)}
+                    {extra.length ? <Text style={styles.ghostNote}>Extra visits off (the place stays on another day): {extra.map((x: any) => x.name).join(', ')}</Text> : null}
+                  </>
+                );
+              })() : null}
               {(() => {
                 // the same reasons as the day bar (X3), for the week being accepted
                 // a place on T's plan for this day is not "left out" (NEW-4)

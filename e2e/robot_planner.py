@@ -394,6 +394,10 @@ def robot_accept():
     if line is None:
         print('INFO accept preview: bar texts ' + ' | '.join(t[:60] for t in (s.all_texts if s else []) if t)[-900:], flush=True)
     V.check('robot-accept-preview', line is not None, line or (f'the bar says {err!r}' if err else 'no preview line in 60 s (spinner)'))
+    # Wanted, not today (5 Dec 2026, Phil): nothing Accept takes off a day loses its rating, so the words "set aside"
+    # are gone from the preview; a rated place leaving every day reads "N to Wanted, not today"
+    if line:
+        V.check('robot-accept-wanted-words', 'set aside' not in line, line)
     n_pre = None
     if line:
         m = re.search(PREV, line)
@@ -435,6 +439,7 @@ def robot_accept():
         a2 = C.capture(6)
         V.check('robot-accept-again-no-object-text', not V.has(a2, '[object Object]'))
         V.back()
+    wanted_check()
     V.check('robot-accept-alive', C.app_alive())
     r = prepare('accept-undo')   # the robot back to the itinerary: the reset must undo what Accept moved
     if r:
@@ -451,6 +456,46 @@ def robot_accept():
             print('INFO reset differs: ' + '; '.join(f'{k[:8]} {before[k]} -> {back.get(k)}' for k in diff[:12]), flush=True)
         V.check('robot-accept-reset', len(diff) <= 1 and not extra,
                 f"after the reset {len(diff)} stops differ from before Accept, {len(extra)} extra visits still on a day")
+
+
+def wanted_check():
+    """Wanted, not today (5 Dec 2026, Phil OK'd the look): after an Accept, every rated place that is on no day from
+    today on shows faded at the bottom of today's page (the first day before the trip), labelled
+    'Wanted, not today: <name>, <tier>. <line>', and a tap opens its stop page."""
+    days, stops, tiers = robot_days(), robot_stops(), robot_tiers()
+    dates = [d['date'] for d in days]
+    today = PREP.get('today')
+    show = today if today in dates else (dates[0] if dates and today and today < dates[0] else None)
+    if show is None:
+        V.check('robot-wanted-today', None, 'the trip is over: nothing shows'); return
+    ahead = {d['id'] for d in days if d['date'] >= show}
+    on_day = {(x['name'] or '').strip().lower() for x in stops if x['day_id'] in ahead}
+    wanted = sorted({x['name'] for x in stops if x['day_id'] is None and tiers.get(x['id'])
+                     and (x.get('shot_type') or '') != 'logistics' and (x['name'] or '').strip().lower() not in on_day})
+    print(f'INFO wanted on the server after Accept: {wanted}', flush=True)
+    if open_day(show, 'wanted') is None:
+        return
+    scroll_top()
+    s = find('WANTED, NOT TODAY', 24)
+    labels = []
+    if s is not None:
+        for _ in range(3):
+            labels += [c['label'].split(' | ')[0] for c in s.clickables if c['label'].startswith('Wanted, not today: ')]
+            C.swipe_up(); s = C.capture(1)
+    labels = list(dict.fromkeys(labels))
+    shown = [w for w in wanted if any(l.startswith(f'Wanted, not today: {w}'[:80]) for l in labels)]
+    extra = [l[:60] for l in labels if not any(l.startswith(f'Wanted, not today: {w}'[:80]) for w in wanted)]
+    if not wanted:
+        V.check('robot-wanted-today', not labels, f'nothing wanted on the server; rows shown: {extra}')
+        return
+    V.check('robot-wanted-today', len(shown) == len(wanted) and not extra,
+            f'server {wanted}; shown {shown}; extra rows {extra}')
+    if shown and safe_tap(f'Wanted, not today: {shown[0]}'[:60], 'wanted-open'):
+        p = C.capture(4)
+        V.check('robot-wanted-opens-stop', V.has(p, shown[0][:20]) and V.has(p, 'Change time at this stop'),
+                ' | '.join(t[:40] for t in p.all_texts[:12]))
+        V.check('robot-wanted-no-object-text', not V.has(p, '[object Object]'))
+        V.back(); time.sleep(1)
 
 
 def replan_button(s):

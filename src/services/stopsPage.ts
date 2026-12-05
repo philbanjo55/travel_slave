@@ -8,6 +8,8 @@ import { stopPagePhotos } from '../utils/photoGroups';
 import type { Pair } from '../utils/sunEngine';
 import { placeLength, TripNow } from './placeLength';
 import { useTripClock } from './tripClock';
+import { wantedStops } from './wantedPure';
+import { OPTION3_UI } from '../utils/variant';
 
 // The trip page's Stops view (TEST app, Phil 15-16 Nov 2026, design "FINAL"): every rated place of the trip once,
 // grouped by rank, with its first photo, how many of its shots are framed and what is left to shoot. Read only:
@@ -45,9 +47,12 @@ export const tallyText = (g: RankGroup): string => tallyOf(g);
 // (stop_place_key), so the Stops page joins visits the same way; a photo group shares photos, not marks.
 const nameKey = (n: any) => String(n ?? '').trim().toLowerCase();
 
+// wanted (TEST app, "Wanted, not today", Phil 5 Dec 2026): rated stops an Accept took off their day (services/wantedPure);
+// they are listed in their tier like any other place (no day: dayId '', the stop page opens them from the aside list).
+// Other stops on no day (Phil's own set-asides: no tier) stay out.
 export function tripPlaces(tripData: any, settings: Map<string, TripSetting>, pairsOf: (stopId: string) => Pair[] | null,
-                           now: TripNow | null = null): Place[] {
-  const visits: { s: any; dayId: string; date: string | null; tier: string; status: ShotStatus }[] = [];
+                           now: TripNow | null = null, wanted: any[] = []): Place[] {
+  const visits: { s: any; dayId: string; date: string | null; tier: string; status: ShotStatus; off?: boolean }[] = [];
   for (const d of tripData?.days ?? []) {
     for (const s of d?.stops ?? []) {
       if (!s?.id || !d?.id || s.shot_type === 'logistics') continue;
@@ -55,6 +60,11 @@ export function tripPlaces(tripData: any, settings: Map<string, TripSetting>, pa
       if (!set?.tier) continue;
       visits.push({ s, dayId: d.id, date: d.date ?? null, tier: set.tier, status: set.shot_status ?? null });
     }
+  }
+  for (const s of wanted) {
+    const set = settings.get(s?.id);
+    if (!s?.id || !set?.tier) continue;
+    visits.push({ s, dayId: '', date: null, tier: set.tier, status: set.shot_status ?? null, off: true });
   }
   // Join visits of the same name (trip order kept).
   const groups = new Map<string, typeof visits>();
@@ -70,6 +80,7 @@ export function tripPlaces(tripData: any, settings: Map<string, TripSetting>, pa
     const seen = new Map<string, Pair>();
     let known = false;
     for (const v of g) {
+      if (v.off) continue;   // a stop on no day is not in the trip's sun plan (its shots are not known here)
       const ps = pairsOf(v.s.id);
       if (ps) known = true;
       for (const p of ps ?? []) if (p?.vantage_id && !seen.has(p.vantage_id)) seen.set(p.vantage_id, p);
@@ -121,6 +132,7 @@ export function useTripPlaces(tripId: string | null | undefined, tripData: any):
     const s = plan.stops?.[id];
     return Array.isArray(s?.pairs) ? s!.pairs : [];
   };
-  const places = tripPlaces(tripData, settings, pairsOf, { date: clock.date, min: clock.min });
+  const wanted = OPTION3_UI ? wantedStops(tripData, settings, clock.date) : [];
+  const places = tripPlaces(tripData, settings, pairsOf, { date: clock.date, min: clock.min }, wanted);
   return { groups: rankGroups(places), count: places.length, ready };
 }

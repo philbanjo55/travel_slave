@@ -58,8 +58,7 @@ export async function downloadPhoto(photoId: string, url: string): Promise<strin
 export async function downloadAllPhotos(tripData: any): Promise<void> {
   try {
     await ensureDir();
-    const photos = tripData.days
-      .flatMap((d: any) => d.stops || [])
+    const photos = [...tripData.days.flatMap((d: any) => d.stops || []), ...(tripData.aside || [])]
       .flatMap((s: any) => s.stop_photos || [])
       .filter((p: any) => p.storage_url && p.id);
 
