@@ -204,7 +204,9 @@ begin
   get diagnostics v_aside = row_count;
   update solver_stop_settings ss set tier = null
     from stops t where t.id = ss.stop_id and t.trip_id = p_trip and t.day_id is null and ss.tier is not null
-     and not (t.id = any(v_acc)
+     and not ((t.id = any(v_acc)
+               -- or its real twin was set aside by the real trip's own Accept (copies that follow the real order)
+               or exists (select 1 from unnest(v_mid, v_tid) x(mid, tid) where x.tid = t.id and x.mid = any(v_acc)))
               and exists (select 1 from stops m join solver_stop_settings ms on ms.stop_id = m.id
                            where m.trip_id = v_main and ms.tier is not null
                              and (m.day_id is not null or m.id = any(v_acc))

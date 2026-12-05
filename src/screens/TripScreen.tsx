@@ -29,7 +29,7 @@ import { DayScoreCard, dayScore, moveReasons, useDayPlanner } from '../component
 import { chancePct, isLightOnly } from '../services/plannerWords';
 import { bestDayRead } from '../services/bestDay';
 import { acceptLine, mineDarkPlaces, weekDark } from '../services/plannerDay';
-import { AsideCtx, asideSplit, lengthsFrom, placeNameKey, wantedDayId, wantedLine, wantedLines } from '../services/wantedPure';
+import { AsideCtx, asideSplit, lengthsFrom, nailedFrom, placeNameKey, wantedDayId, wantedLine, wantedLines } from '../services/wantedPure';
 import { briefSeenAt } from '../services/plannerSeen';
 import { GhostTag, TimelineRow, WantedHead, WantedRow, shortStop } from '../components/planner/DayTimeline';
 import { useWanted } from '../services/wanted';
@@ -44,7 +44,7 @@ import { stopHint } from '../services/stopHint';
 import { clockOrder, dayOver, driveBetween, drivePrev, nowPlace, overlapsByList, useDayDrives, useTripClock } from '../services/tripClock';
 import { tripIsOver } from '../services/oldPlanner';
 import { auditLines, busyToday, tierWords, useWeekAudit } from '../services/weekAudit';
-import { useTripPlaces } from '../services/stopsPage';
+import { useTripPlaces, useTripSettings } from '../services/stopsPage';
 import { useTPlans } from '../services/weatherGridData';
 
 // Accept T's plan from now on (27 Nov 2026: Phil's tap was applied on the server but the screen gave no sign and kept the
@@ -236,7 +236,9 @@ export default function TripScreen() {
   }, [ghost, planner, tripDays, clock.date, planTz]);
   // The trip's clock for Accept's "Wanted, not today" words (TEST app): a visit already over keeps no place (F5).
   const asideLen = useMemo(() => lengthsFrom(tripDays), [tripDays]);
-  const asideCtx = useMemo<AsideCtx>(() => ({ today: clock.date, min: clock.min, lengthOf: asideLen }), [clock.date, clock.min, asideLen]);
+  const { settings: asideSet } = useTripSettings(OPTION3_UI ? tripId : null);
+  const asideNailed = useMemo(() => nailedFrom(currentTripData, asideSet), [currentTripData, asideSet]);
+  const asideCtx = useMemo<AsideCtx>(() => ({ today: clock.date, min: clock.min, lengthOf: asideLen, nailed: asideNailed }), [clock.date, clock.min, asideLen, asideNailed]);
   const asideCtxRef = useRef(asideCtx);
   asideCtxRef.current = asideCtx;
   const acceptAll = useCallback(async () => {

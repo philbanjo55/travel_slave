@@ -90,7 +90,18 @@ export function wantedLine(leftDate: string | null | undefined, best: { date: st
 
 // The trip's clock for Accept's words: a visit on the preview that is already over does not keep its place (F5).
 // lengthOf(name, date) = the visit's length in minutes from the trip as the phone holds it (the preview has none).
-export type AsideCtx = { today: string; min: number; lengthOf?: (name: string, date: string | null) => number | null };
+export type AsideCtx = { today: string; min: number; lengthOf?: (name: string, date: string | null) => number | null;
+  // a place nailed on any visit (marks follow the place): Accept taking its entry off is an extra visit off, never
+  // "to Wanted, not today" (the wanted list leaves nailed places out)
+  nailed?: (name: string) => boolean };
+
+// Names of the places nailed on any visit of the trip (days and stops on no day), for AsideCtx.nailed.
+export function nailedFrom(tripData: any, settings: Map<string, WantedSetting> | null | undefined): (name: string) => boolean {
+  const out = new Set<string>();
+  const all = [...(tripData?.days ?? []).flatMap((d: any) => d?.stops ?? []), ...(tripData?.aside ?? [])];
+  for (const s of all) if (s?.id && settings?.get(s.id)?.shot_status === 'nailed') out.add(placeNameKey(s.name));
+  return name => out.has(placeNameKey(name));
+}
 
 // Lengths of the trip's visits by place and date (for AsideCtx.lengthOf): the visit of that place on that date, else
 // any visit of that place.
@@ -131,7 +142,7 @@ export function asideSplit(r: any, ctx: AsideCtx | null = null): { wanted: any[]
     kept.add(placeNameKey(s?.name));
   }
   const wanted: any[] = [], extra: any[] = [];
-  for (const x of r?.set_aside ?? []) (kept.has(placeNameKey(x?.name)) ? extra : wanted).push(x);
+  for (const x of r?.set_aside ?? []) (kept.has(placeNameKey(x?.name)) || ctx?.nailed?.(x?.name) ? extra : wanted).push(x);
   return { wanted: onePerPlace(wanted), extra: onePerPlace(extra) };
 }
 

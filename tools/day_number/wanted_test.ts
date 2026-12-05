@@ -3,7 +3,7 @@
 // npx esbuild tools/day_number/wanted_test.ts --bundle --platform=node --outfile=/tmp/w.js \
 //   --alias:react-native=./tools/day_number/stubs/react-native.js \
 //   --alias:@react-native-async-storage/async-storage=./tools/day_number/stubs/async-storage.js && node /tmp/w.js
-import { asideSplit, lengthsFrom, offDaySunDate, visitIsOver, wantedDayId, wantedLine, wantedLines, wantedStops } from '../../src/services/wantedPure';
+import { asideSplit, lengthsFrom, nailedFrom, offDaySunDate, visitIsOver, wantedDayId, wantedLine, wantedLines, wantedStops } from '../../src/services/wantedPure';
 import { acceptLine } from '../../src/services/plannerDay';
 import { photoGroupStops, stopPagePhotos } from '../../src/utils/photoGroups';
 let fail = 0;
@@ -127,5 +127,13 @@ eq('F8 no group: own + the place by name', ids(photoGroupStops(tripP, tripP.asid
 eq('F8 group with no mate on a day: own + by name', ids(photoGroupStops(tripP, tripP.aside[2])), ['cX']);
 eq('F8 a photo shows once', ids(stopPagePhotos(tripP, 'bX')), ['pb1', 'pbX']);
 eq('F8 day stop with no group: unchanged', ids(photoGroupStops(tripP, tripP.days[0].stops[1])), ['b1']);
+// Checkers 5 Dec: a nailed place's entry Accept takes off is an extra visit off, never "to Wanted, not today"
+const nTrip = { days: [{ id: 'n1', date: '2026-12-04', stops: [{ id: 'gv1', name: 'Glacier View Turnout' }] }], aside: [] };
+const nSet = new Map<string, any>([['gv1', { stop_id: 'gv1', tier: 'S', shot_status: 'nailed' }]]);
+const nPv = { days: [{ date: '2026-12-08', stops: [] }], set_aside: [{ id: 'gv9', name: 'glacier view turnout', from: '2026-12-08' },
+                                                                    { id: 'tg9', name: 'Taggart & Bradley Lakes', from: '2026-12-08' }] };
+const nCtx = { today: '2026-12-05', min: 600, nailed: nailedFrom(nTrip, nSet) };
+eq('nailed: extra, not wanted', [asideSplit(nPv, nCtx).wanted.map(x => x.id), asideSplit(nPv, nCtx).extra.map(x => x.id)], [['tg9'], ['gv9']]);
+eq('nailed: without settings unchanged', asideSplit(nPv, { today: '2026-12-05', min: 600 }).wanted.length, 2);
 console.log(fail ? `${fail} FAILED` : 'ALL PASS');
 process.exit(fail ? 1 : 0);

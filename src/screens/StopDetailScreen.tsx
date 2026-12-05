@@ -182,7 +182,10 @@ export default function StopDetailScreen() {
   // the early return below: a stop that leaves its day while open (reload, move, a practice
   // trip rolling its days) otherwise renders one hook fewer and crashes the screen.
   const groupStops = photoGroupStops(currentTripData, stop);
-  const { pickAndUpload, takePhoto, deletePhoto, makeFirst, uploading, uploadProgress, uploadCount, error } = usePhotoUpload(stop?.id ?? '', groupStops.map((s: any) => s.id));
+  // Delete / Make first only reach this stop and its own photo group: the by-name photos a stop on no day borrows from
+  // the place's day visits (photoGroupStops' fallback) are shown, never changed from here (checkers, 5 Dec 2026).
+  const ownIds = groupStops.filter((s: any) => s.id === stop?.id || (stop?.photo_group && s.photo_group === stop.photo_group)).map((s: any) => s.id);
+  const { pickAndUpload, takePhoto, deletePhoto, makeFirst, uploading, uploadProgress, uploadCount, error } = usePhotoUpload(stop?.id ?? '', ownIds.length ? ownIds : [stop?.id ?? '']);
 
   if (!stop) return <MissingScreen loading={!currentTripData} what="stop" />;
   const trail = trailFor(trails, [stop.id], stop.name);
@@ -302,10 +305,11 @@ export default function StopDetailScreen() {
       <ScrollView showsVerticalScrollIndicator={false} directionalLockEnabled disableScrollViewPanResponder
         onScroll={pingNearView} scrollEventThrottle={100}
         contentContainerStyle={{ paddingBottom: insets.bottom + 16 }}>
-        {hero ? <StopCameraHero cams={cams} weather={OPTION3_UI ? null : stop.weather ?? null} timeLabel={stop.time_label} onClosed={reloadCams} dayDate={day?.date} compact={OPTION3_UI} tripId={currentTripData?.trip?.id ?? null}
+        {hero ? <StopCameraHero cams={cams} weather={OPTION3_UI ? null : stop.weather ?? null} timeLabel={offDay ? null : stop.time_label} onClosed={reloadCams} dayDate={day?.date} compact={OPTION3_UI} tripId={currentTripData?.trip?.id ?? null}
           past={stopOver ? { tz: skyTz ?? null, onDay: pastOnDay } : null} /> : null}
         {/* Option 3 (Phil, 29 Nov 2026): the weather is a small card that is always there, More opens the full one. */}
-        {OPTION3_UI ? <StopWeatherCompact stopId={stop.id} shotType={stop.shot_type} dayDate={day?.date} weather={stop.weather ?? null} timeLabel={stop.time_label}
+        {/* a stop on no day has no time and only its old day's weather: no weather card (its best day is on the trip page) */}
+        {OPTION3_UI && !offDay ? <StopWeatherCompact stopId={stop.id} shotType={stop.shot_type} dayDate={day?.date} weather={stop.weather ?? null} timeLabel={stop.time_label}
           skyText={stayRead.long && stayRead.best && !stopDark ? skyWords(stayRead.best.slot) : stopSky ? skyWords(stopSky.start, stopHintNow && !stopHintNow.done ? Math.round(stopHintNow.p * 100) : null) : stopDark ? stopDark : null}
           skyLine={stayRead.long && stayRead.best && !stopDark ? staySkyLine(skyWords(stayRead.best.slot), minutesLabel(stayRead.best.min), stayRead.best.slot.out) : null} fromT={wxFromT} sky={planner?.sky ?? null} tz={currentTripData?.trip?.timezone ?? planner?.run?.params?.tz ?? undefined}
           sunAt={stop.lat != null && stop.lng != null ? { lat: stop.lat, lng: stop.lng } : null} /> : null}
