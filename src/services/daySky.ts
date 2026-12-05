@@ -1,7 +1,7 @@
 // The day weather's Morning / Afternoon words (pure: tools/day_number/round10_test.ts).
 import { peaksWords } from './plannerWords';
 
-// "Morning: 5 of 6 say peaks hidden", "Afternoon: 4 of 6 say peaks out", from T's sources per 15 minutes (t_day_sky).
+// "Morning: 5 of 6 say peaks hidden · 41%", "Afternoon: 4 of 6 say peaks out · 62%", from T's sources per 15 minutes (t_day_sky).
 // One rule and one source with the cards (round 10, T10: Thu's "Afternoon: 6 of 7 say peaks hidden" sat over 12:00 PM and
 // 12:45 PM cards reading "sources split on the peaks · 40%": the summary averaged every afternoon slot, night ones too,
 // against the slots' own chance, while each card reads the count at its time against the number it shows). A part of the
@@ -39,8 +39,9 @@ export function skyParts(sky: { slots: { t: string; out: number; n: number; of: 
       n = Math.round(sl.reduce((t, x) => t + x.n, 0) / sl.length);
       pct = Math.round(sl.reduce((t, x) => t + x.out, 0) / sl.length);
     }
-    // the count's words agree with the chance beside them, else "sources split" / "sources unsure" (peaksWords)
-    out.push(`${name}: ${peaksWords(n, of, pct)}`);
+    // the count's words agree with the chance beside them, else "sources split" / "sources unsure" (peaksWords); the chance
+    // itself follows the words (look-around #9, 5 Dec 2026: it was worked out and dropped): "Morning: 5 of 6 say peaks hidden · 41%"
+    out.push(`${name}: ${peaksWords(n, of, pct)} · ${pct}%`);
   }
   return out;
 }

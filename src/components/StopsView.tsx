@@ -87,7 +87,8 @@ function StopCard({ p, width, onOpen, trail, best }: { p: Place; width: number; 
         </View>
       ) : null}
       {line ? <Text style={styles.line} numberOfLines={2}>{line}</Text> : null}
-      {best ? <Text style={styles.best} numberOfLines={1}>{best}</Text> : null}
+      {/* "No forecast yet" (every day ahead on typical light) is grey: it names no day */}
+      {best ? <Text style={[styles.best, !best.startsWith('Best:') && styles.bestNone]} numberOfLines={1}>{best}</Text> : null}
     </TouchableOpacity>
   );
 }
@@ -165,5 +166,6 @@ const styles = StyleSheet.create({
   trailText: { flexShrink: 1, fontSize: 11, fontWeight: '700', color: colors.signalOk },
   line: { fontSize: 11, color: colors.textSecondary },
   best: { fontSize: 11, fontWeight: '700', color: colors.signalOk },
+  bestNone: { fontWeight: '400', color: colors.textSecondary },
   empty: { fontSize: 13, color: colors.textSecondary, paddingTop: spacing.xl, textAlign: 'center' },
 });

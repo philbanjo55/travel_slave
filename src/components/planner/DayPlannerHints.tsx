@@ -8,9 +8,9 @@ import {
   DayChange, DaySky, GridCell, labelMinutes, tzMinutes, Plan, PlanRun, PlanVisit, TripSetting, fetchDayRuns, fetchDaySky, fetchPlans, fetchSubjectGrid, fetchTripSettings,
   latestByDay, LIGHT_WORDS, mineReason, clock12, joinRepeats, dateAt, chanceFor, withTripTz,
 } from '../../services/planner';
-import { VERDICT_COLOR, VERDICT_TEXT, countText, isBig, oneChance, placesOf, planKindPlain, shotsText, verdictOf } from '../../services/plannerWords';
+import { VERDICT_COLOR, VERDICT_TEXT, countText, isBig, isLightOnly, oneChance, placesOf, planKindPlain, shotsText, verdictOf } from '../../services/plannerWords';
 import { TDay, TWeek, tripWeek } from '../../services/plannerWeek';
-import { bestDayAhead } from '../../services/bestDay';
+import { betterDays } from '../../services/bestDay';
 import { DayScore, tripToday } from '../../services/plannerDay';
 import { onPlanLanded, startReplanNow, failReplanNow, useReplanNow, replanProgress, REPLAN_STEPS } from '../../services/replanNowStore';
 import ProgressBar from '../ProgressBar';
@@ -231,21 +231,8 @@ export function useDayPlanner(tripId: string | null, date: string | null | undef
   return state;
 }
 
-// "Better on Wed": the stop's best day still ahead in T's plans (services/bestDay, the one best-day rule) when it is
-// another day, a higher chance and another verdict than here. Never a day that is over, never on a day that is over.
-export function betterDays(week: TWeek | null, byStop: Map<string, PlanVisit>, date: string, run: PlanRun | null,
-                           now: Date = new Date()): Map<string, { date: string; dayNumber: number | null; p_good: number; day: string }> {
-  const out = new Map<string, { date: string; dayNumber: number | null; p_good: number; day: string }>();
-  const today = dateAt(run?.params?.tz, now);
-  if (!week || date < today) return out;
-  for (const [stopId, v] of byStop) {
-    const o = bestDayAhead(week, stopId, today, now);
-    const here = v.p_good ?? 0, there = o?.visit.p_good ?? 0;
-    if (!o || o.date === date || there <= here || verdictOf(there) === verdictOf(here)) continue;
-    out.set(stopId, { date: o.date, dayNumber: o.dayNumber, p_good: there, day: format(new Date(`${o.date}T12:00:00`), 'EEE') });
-  }
-  return out;
-}
+// betterDays lives in services/bestDay (pure, tested by tools/day_number/look_around_test.ts); kept exported here.
+export { betterDays, BETTER_GAIN } from '../../services/bestDay';
 
 // The day card on the trip page (Phil, 11 Nov 2026, after his first real use: "the UI is terrible and crowded",
 // "how do I view T?", "I do like the side by side"). The card is YOUR DAY VS T'S DAY: his own stops next to T's

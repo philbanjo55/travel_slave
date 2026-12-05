@@ -26,8 +26,8 @@ import {
   labelMinutes, clockAt, DayChange, earlierDiff, tStayFor, tStaysTo,
 } from '../services/planner';
 import { DayScoreCard, dayScore, moveReasons, useDayPlanner } from '../components/planner/DayPlannerHints';
-import { VERDICT_TEXT, isLightOnly, verdictOf } from '../services/plannerWords';
-import { bestDayAhead } from '../services/bestDay';
+import { chancePct, isLightOnly } from '../services/plannerWords';
+import { bestDayRead } from '../services/bestDay';
 import { acceptLine, mineDarkPlaces, weekDark } from '../services/plannerDay';
 import { briefSeenAt } from '../services/plannerSeen';
 import { GhostTag, TimelineRow, shortStop } from '../components/planner/DayTimeline';
@@ -1027,13 +1027,15 @@ function dayStopsLine(stops: any[]): string {
   return names.join(' · ');
 }
 
-// Option 3, ALL tile: a place's best day still ahead in T's plans, e.g. "Best: Sat · Good bet" (services/bestDay, the
-// one best-day rule every screen uses: never a day or a visit that is over).
+// Option 3, ALL tile: a place's best day still ahead in T's plans with its chance, e.g. "Best: Sat · 72%" (services/bestDay,
+// the one best-day rule every screen uses: never a day or a visit that is over, never a day planned on typical light; the
+// number is that visit's CHANCE, the one its card shows). Every day ahead on typical light: "No forecast yet" (look-around
+// #6 / #7, 5 Dec 2026: "Best: Sat · Good bet" hid the number the page had).
 function bestDayLine(planner: any, stopIds: string[], today: string): string | null {
   if (p3Status(planner, stopIds)) return null;
-  const top = bestDayAhead(planner?.week ?? null, stopIds, today, new Date());
-  if (!top) return null;
-  return `Best: ${format(parseISO(top.date), 'EEE')} · ${VERDICT_TEXT[verdictOf(top.visit.p_good)]}`;
+  const { top, typicalOnly } = bestDayRead(planner?.week ?? null, stopIds, today, new Date());
+  if (!top) return typicalOnly ? 'No forecast yet' : null;
+  return `Best: ${format(parseISO(top.date), 'EEE')} · ${chancePct(top.visit.p_good)}`;
 }
 const p3Status = (planner: any, stopIds: string[]) => stopIds.some(id => planner?.nailed?.has(id));
 

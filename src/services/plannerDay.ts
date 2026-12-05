@@ -62,6 +62,21 @@ export function skipWhy(planner: DayCore | null | undefined, stopId: string, dat
   return to ? { kind: 'moved', to } : { kind: 'none' };
 }
 
+// The numbers on one of your rows T leaves out (look-around #1, 5 Dec 2026: the faded row said "T moved it to Wed" with no
+// number while both chances were loaded): your row's own chance and, when T takes the place to another day, T's chance
+// there, "23% here · Wed 61%". `p` = the row's own chance (null when it has none at its own time: then only T's day). No
+// numbers on a typical-light day or for a nailed place; a day T plans on typical light gets no number either.
+export function goneNumbers(planner: DayCore | null | undefined, stopId: string, date: string, today: string,
+                            p: number | null | undefined, name?: string | null): string | null {
+  if (isLightOnly(planner?.run) || planner?.nailed?.has(stopId)) return null;
+  const here = p != null && Number.isFinite(p) ? `${Math.round(100 * p)}% here` : null;
+  const w = skipWhy(planner, stopId, date, today, name);
+  if (w.kind === 'nailed') return null;
+  const there = w.kind === 'moved' && w.to.visit.p_good != null && !isLightOnly(w.to.run)
+    ? `${weekdayOf(w.to.date)} ${Math.round(100 * w.to.visit.p_good)}%` : null;
+  return [here, there].filter(Boolean).join(' · ') || null;
+}
+
 // "4:30 PM" in the plan's time zone.
 const clockOf = (iso: string | null | undefined, tz?: string) => {
   try { return iso ? new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', minute: '2-digit', hour12: true }).format(new Date(iso)).replace(/[\u00a0\u202f]/g, ' ') : null; }

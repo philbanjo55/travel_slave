@@ -5,7 +5,8 @@ import { colors, spacing, radius } from '../../theme';
 import { WeatherRow, conditionIcon, conditionsText, readScore, kmhToMph, visibilityText, cToF, forecastTag } from '../../services/weather';
 import { minutesToHoursMin, addMinutesToTimeLabel } from '../../utils/helpers';
 import { ChanceLine, DayPlanner, stopHint } from './DayPlannerHints';
-import { DayChange, skyAt, skyWords } from '../../services/planner';
+import { DayChange, dateAt, skyAt, skyWords } from '../../services/planner';
+import { goneNumbers } from '../../services/plannerDay';
 import { VERDICT_TEXT, verdictOf, isLightOnly } from '../../services/plannerWords';
 import { sunPosition, parseTimeLabel, SUN_UP_GEO } from '../../utils/sunEngine';
 import { OPTION3_UI } from '../../utils/variant';
@@ -268,6 +269,12 @@ function ShootCard3({ item, weather: own, planner, ghost, dayDate, overlap, past
   const dark = !history && !hint && !ghost && tier && afterSunset(item, dayDate, planner?.run?.params?.tz);
   // Phil's own row that starts in daylight and runs past sunset (T17): said, display only (T never plans past dark).
   const lateEnd = !history && !dark && !hint?.dark && endsAfterSunset(item, dayDate, planner?.run?.params?.tz);
+  // A row T leaves out shows the numbers next to where it went (look-around #1): "23% here · Wed 61%", in its own Text
+  // after T's words (the line itself stays as it is). Not on a typical-light day, a nailed place, a row in the dark or one
+  // that is over.
+  // A row with no chance of its own (no hint) still shows T's day: "Wed 61%".
+  const goneNums = gone && !hint?.done && !hint?.dark && !(!hint && afterSunset(item, dayDate, planner?.run?.params?.tz)) && !typical && mark !== 'nailed' && !past && !over && dayDate
+    ? goneNumbers(planner, item.id, dayDate, dateAt(tz ?? planner?.run?.params?.tz), !hint || hint.offTime ? null : hint.p, item.name) : null;
   if (history) {
     // a stay of Phil's that ran on after sunset, said on the history card too (sweep 2, A-9: Jenny Lake 10:45 AM-5:15 PM and
     // Emily's Pond to 5:50 PM, sunset ~4:47 PM, said nothing once over)
@@ -307,6 +314,7 @@ function ShootCard3({ item, weather: own, planner, ghost, dayDate, overlap, past
           ) : null}
           {/* A fine-under-cloud stop is there because cloud suits it: the badge speaks, not "Skip". */}
           {vd && !cloudOk ? <Text style={[styles.meta3, { color: col, fontWeight: '700' }]}>{VERDICT_TEXT[vd]}</Text> : null}
+          {goneNums ? <Text style={styles.meta3} accessibilityLabel={goneNums}>{goneNums}</Text> : null}
           {cloudOk && !gone ? <Text style={styles.badge3} accessibilityLabel="Fine in cloud">Fine in cloud</Text> : null}
           {typical && hint && !gone ? <Text style={styles.meta3} accessibilityLabel="No forecast yet">No forecast yet · typical light</Text> : null}
           {dark ? <Text style={styles.meta3} accessibilityLabel="After sunset">After sunset</Text> : null}

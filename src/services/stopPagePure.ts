@@ -184,6 +184,26 @@ export function judgeStay<S>(slots: S[] | null | undefined, minuteOf: (s: S) => 
   return { long, from, to, best };
 }
 
+// The chance of the row's OWN time read off the page's day curve (look-around #4 / #5, 5 Dec 2026: a row with no T visit
+// within 20 min of its time read "No chance for this stop at this time." or the chance of another time of day, while the
+// day's curve was loaded): one reading with judgeStay, the slot at the row's time (short stay) or the stay's best daylight
+// moment (45 min or more). A stay read wholly in the dark says so instead (dark, no verdict). null = no slot to read.
+export function rowChance<S>(slots: S[] | null | undefined, minuteOf: (s: S) => number | null, value: (s: S) => number,
+                             from: number | null | undefined, minutes: number | null | undefined,
+                             lit?: ((s: S) => boolean) | null): { p: number; dark: 'before sunrise' | 'after sunset' | null } | null {
+  if (!slots?.length || from == null) return null;
+  const darkWord = from < 12 * 60 ? 'before sunrise' as const : 'after sunset' as const;
+  const stay = judgeStay(slots, minuteOf, value, from, minutes, lit);
+  if (stay.best) {
+    const inDark = !!lit && !lit(stay.best.slot);
+    return { p: value(stay.best.slot) / 100, dark: inDark ? darkWord : null };
+  }
+  if (!stay.long) return null;
+  // a long stay with no daylight slot in it: dark the whole stay (when the curve covers it at all)
+  const near = judgeStay(slots, minuteOf, value, from, minutes, null).best;
+  return near ? { p: value(near.slot) / 100, dark: darkWord } : null;
+}
+
 // The best slot inside a stay [from, to] (minutes of the day, trip time): "best around 8:00 AM, inside your stay"
 // (walk-through S9: a 6:25-10:30 AM visit was judged by its first minute only).
 export function bestInStay(slots: TSlot[] | null | undefined, minuteOf: (t: string) => number | null, from: number, to: number,
