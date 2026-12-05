@@ -281,7 +281,11 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
               const odds = dayPct >= 0 ? dayPct : v && v.p_good != null ? Math.round(v.p_good * 100) : null;
               const ko = !done && !typ && !nailedHere && odds != null ? verdictOf(odds / 100) : null;
               const word = nailedHere ? (markOn && markOn !== d.date ? `Nailed ${format(parseISO(markOn), 'EEE')}` : 'Nailed') : done ? mw.tile : typ ? 'Typical' : odds != null ? `${odds}%` : 'No forecast';
-              const tGoes = !!ahead && !done && !nailedHere;
+              // T's own visit of the place that day (T's plan only, not your own rows), still ahead: the white "T 3 PM"
+              // tag (Phil, 5 Dec 2026, option A of the T-marker mockups: "Make t more obvious")
+              const tVisit = !done && !nailedHere ? (td?.best?.visits ?? []).find(x => samePlace(week, x.stop_id, stopId) && x.start && !x.booked && !(x as any).done
+                && Date.parse((x as any).end ?? x.start) > Date.now()) ?? null : null;
+              const tGoes = !!tVisit;
               return (
                 <TouchableOpacity key={d.id} style={[st.dy, here && st.dyPick]} activeOpacity={0.8}
                   onPressIn={e => { pressAt.current = { x: e.nativeEvent.pageX, y: e.nativeEvent.pageY }; }}
@@ -291,8 +295,9 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
                     if (pp && (Math.abs(e.nativeEvent.pageX - pp.x) > 10 || Math.abs(e.nativeEvent.pageY - pp.y) > 10)) return;
                     if (tripId) (navigation as any).popTo('Trip', { tripId, date: d.date });
                   }}
-                  accessibilityRole="button" accessibilityLabel={`${format(parseISO(d.date), 'EEEE d MMM')}: ${nailedHere ? (markOn && markOn !== d.date ? `nailed ${format(parseISO(markOn), 'EEEE')}` : 'nailed') : past ? `over, ${mw.tile.toLowerCase()}` : tEarlier ? `T had it at ${clock12(tEarlier.start, tz)}, already over, ${mw.tile.toLowerCase()}` : mineEarlier ? `your ${timeLabel ?? 'visit'}, already over, ${mw.tile.toLowerCase()}` : typ ? 'typical light' : odds != null ? `${odds} percent chance, ${VERDICT_TEXT[ko!]}${tGoes ? ", T goes this day" : ", not in T's plan"}` : "no forecast"}${here ? ', the day you opened' : ''}. Open that day`}>
-                  <Text style={[st.dyA, here && { color: colors.textPrimary }]}>{format(parseISO(d.date), 'EEE d')}{tGoes ? ' · T' : ''}</Text>
+                  accessibilityRole="button" accessibilityLabel={`${format(parseISO(d.date), 'EEEE d MMM')}: ${nailedHere ? (markOn && markOn !== d.date ? `nailed ${format(parseISO(markOn), 'EEEE')}` : 'nailed') : past ? `over, ${mw.tile.toLowerCase()}` : tEarlier ? `T had it at ${clock12(tEarlier.start, tz)}, already over, ${mw.tile.toLowerCase()}` : mineEarlier ? `your ${timeLabel ?? 'visit'}, already over, ${mw.tile.toLowerCase()}` : typ ? 'typical light' : odds != null ? `${odds} percent chance, ${VERDICT_TEXT[ko!]}${tGoes ? `, T goes at ${clock12(tVisit!.start, tz)}` : ", not in T's plan"}` : "no forecast"}${here ? ', the day you opened' : ''}. Open that day`}>
+                  <Text style={[st.dyA, here && { color: colors.textPrimary }]}>{format(parseISO(d.date), 'EEE d')}</Text>
+                  {tGoes ? <Text style={st.tTag} numberOfLines={1} accessibilityLabel={`T goes at ${clock12(tVisit!.start, tz)}`}>T {clock12(tVisit!.start, tz)}</Text> : <View style={st.tTagGap} />}
                   <Text style={[st.dyV, ko && st.dyPct, { color: ko ? VCOLOR[ko] : '#666666' }]} numberOfLines={1} adjustsFontSizeToFit>{word}</Text>
                   <MiniCurve values={c ? c.slots.map(x => x.pct) : null} width={64} height={16} dim={past || !ko || ko === 'skip'} />
                 </TouchableOpacity>
@@ -451,6 +456,8 @@ const st = StyleSheet.create({
   dyA: { fontSize: 10, color: '#8a8a8a', fontWeight: '700' },
   dyV: { fontSize: 11, fontWeight: '800', marginTop: 1, marginBottom: 4 },
   dyPct: { fontSize: 15, marginTop: 0, marginBottom: 2 },
+  tTag: { alignSelf: 'flex-start', backgroundColor: '#ffffff', color: '#000000', fontSize: 10, fontWeight: '800', borderRadius: 4, paddingHorizontal: 4, paddingVertical: 1, marginTop: 2, overflow: 'hidden' },
+  tTagGap: { height: 15, marginTop: 2 },
   set: { marginTop: 12, borderTopWidth: 1, borderTopColor: '#262626', paddingHorizontal: 12, paddingTop: 10, paddingBottom: 12, flexDirection: 'row', alignItems: 'center', gap: 8 },
   sum: { fontSize: 12, color: '#dddddd', lineHeight: 18 },
   sumSub: { fontSize: 12, color: '#8a8a8a', lineHeight: 18 },
