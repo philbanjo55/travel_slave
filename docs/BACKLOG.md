@@ -18,6 +18,7 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 | # | Item | Status |
 |---|------|--------|
 | 5 | **Accept never removes a rated stop** (held, off) | Built and tested, turned off at your word. Problem and fix to decide: see "Decision needed" below. Until it's on, don't tap "Use T's plan" on Teton Live. |
+| 5a | **Two shots inside the winter closure** (we'll go through it together): the park said no entry to the Snake River floodplain 15 Dec - 1 Apr; shots S10 (Snake River 'Grand (your photo)') and B2 (Blacktail 'river foreground') stand inside it. |
 | 6 | **Light tie-break: test turning it off on every trip** | You said yes (5 Dec). Bench runs on today's live T, Teton + Faroes, graded per shot (the Bøur double count is fixed in the test tools). |
 | 7 | **Camera-look margin** on Teton Live | Compare its plans with T's on mixed mornings, then report. |
 | 8 | **Re-plan before dawn**, first real check | Sat 5 Dec ~7:30 AM: a Re-plan before dawn should re-plan today, not "tomorrow on". |
@@ -33,7 +34,6 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 
 | # | Item |
 |---|------|
-| 0 | **Take off the 2 shots inside the winter closure**: the park said no (1 Dec) to the Snake River floodplain 15 Dec - 1 Apr. Shots S10 (Snake River 'Grand (your photo)', on the terrace) and B2 (Blacktail 'river foreground'). Blocked by the session's safety check when I tried; needs your yes. Neither is starred, so T's plans don't change. |
 | A | **How Accept should treat a rated stop T skips** (item 5). See below. |
 | C | Did you make the 23 Nov calls? Ranger 307-739-3399 (Signal Mountain / Colter Bay lots plowed, Taggart trails open for skiing); Teton County Parks 307-733-5056 (Emily Stevens lot plowed, levee groomed). |
 | B | Optional: Emily's Pond to Wednesday morning (frees Tuesday sunrise, 87%, for a GOD). One Tell T note does it. |
