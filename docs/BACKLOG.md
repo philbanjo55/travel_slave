@@ -1,14 +1,14 @@
 # Backlog
 
 Phil's list of what's open. Current and upcoming only: an item leaves when it's done and Phil has been told.
-Updated: Sat 5 Dec 2026, ~12:20 PM ET.
+Updated: Sat 5 Dec 2026, ~12:40 PM ET.
 Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `backlog`). Ask Claude "what's on the backlog?" for the latest.
 
 ## Now: being worked on
 
 | # | Item | Status |
 |---|------|--------|
-| 1 | **"Wanted, not today" list for stops T skips** | You said option 3, vigorous tests (5 Dec). T already plans from every rated stop; Accept is what takes skipped ones off your days and out of sight. Next: before / after picture for your OK, then build and test. Until then, don't tap "Use T's plan" on Teton Live. |
+| 1 | **"Wanted, not today" list for stops T skips** | You OK\'d the look (5 Dec): faded at the bottom of today\'s page, best day shown; Stops page unchanged. Building on a test branch, then the full tests. Until then, don\'t tap "Use T\'s plan" on Teton Live. |
 | 4a | **Nightly review of the practice trips** | Every night 7:41 PM ET, pings your phone. |
 
 ## Next
