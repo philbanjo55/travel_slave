@@ -1,14 +1,14 @@
 # Backlog
 
 Phil's list of what's open. Current and upcoming only: an item leaves when it's done and Phil has been told.
-Updated: Fri 4 Dec 2026, ~11:15 PM ET. This is the one list (the old Planner Tracker is history). The live page: https://claude.ai/artifact/VkQUAzvQkHiBLKsWkonQKH Times are US Eastern.
+Updated: Sat 5 Dec 2026, ~12:05 AM ET.
 Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `backlog`). Ask Claude "what's on the backlog?" for the latest.
 
 ## Now: being worked on
 
 | # | Item | Status |
 |---|------|--------|
-| 1 | **Look-around fixes** (numbers instead of words in 9 places) + **green box = the day you opened** | On your TEST app since ~9 PM. Emulator running (no-signal part passed, 5 parts still going). Anything it breaks gets undone. |
+| 1 | **Look-around fixes** (numbers instead of words in 9 places) + **green box = the day you opened** | On your TEST app since ~9 PM. Emulator done: all 10 fixes pass, no app breakage (5 extra misses were the test itself, fixed). Rerun with the new "T 3:00 PM" tag going now, then before / after. |
 | 2 | **White "T 3:00 PM" tag** on T's days (option A) | On your TEST app since ~10 PM. Emulator next. |
 | 3 | **Before / after page** for tonight's app changes | After both emulator runs. |
 | 4a | **Nightly review of the practice trips** | Every night 7:41 PM ET, pings your phone. |
