@@ -1,7 +1,7 @@
 # Backlog
 
 Phil's list of what's open. Current and upcoming only: an item leaves when it's done and Phil has been told.
-Updated: Sat 5 Dec 2026, ~7:35 AM ET.
+Updated: Sat 5 Dec 2026, ~10:15 AM ET.
 Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `backlog`). Ask Claude "what's on the backlog?" for the latest.
 
 ## Now: being worked on
@@ -21,7 +21,6 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 | 5 | **Light tie-break off on every trip: bench test** | Not started (you said yes). |
 | 6 | **"Wanted, not today" list for stops T skips** | You picked option 3 (4 Dec). Next: before / after picture for your OK, then build and test. Until then, don't tap "Use T's plan" on Teton Live. |
 | 7 | **Camera-look margin** on Teton Live | Running since the 4 Dec roll; compare on mixed mornings, then report. |
-| 8 | **Re-plan before dawn**, first real check | Passed at 7:30 AM: a Re-plan now re-plans today. Last step: the dawn plan comes out cleanly (~9:45 AM). |
 | 8a | **Re-check morning odds** after a week of the copy filter | ~10 Dec. |
 | 9 | **Test tool fix**: "nailed again" flag from a rounded number | Not started. Test lane only. |
 | 9a | **Backup airport (Driggs) quiet since 2 Dec** | Not started. Jackson is fine; Driggs is only the fallback. |
