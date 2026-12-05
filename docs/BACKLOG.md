@@ -1,7 +1,7 @@
 # Backlog
 
 Phil's list of what's open. Current and upcoming only: an item leaves when it's done and Phil has been told.
-Updated: 5 Dec 2026, ~10:15 PM ET. Times are US Eastern.
+Updated: Fri 4 Dec 2026, ~9:40 PM ET. The live page: https://claude.ai/artifact/VkQUAzvQkHiBLKsWkonQKH Times are US Eastern.
 Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `backlog`). Ask Claude "what's on the backlog?" for the latest.
 
 ## Now: being tested or worked on
@@ -23,13 +23,17 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 | 8 | **Re-plan before dawn**, first real check | Sat 5 Dec ~7:30 AM: a Re-plan before dawn should re-plan today, not "tomorrow on". |
 | 9 | **Test tool fix**: the rule audit flags "nailed again" from a rounded number (Fossá) | Test lane only. |
 | 10 | **Pre-trip readiness check** | Week of 21 Dec. |
+| 10a | **Re-check morning odds after a week of the copy filter** | ~10 Dec. |
+| 10b | **Call the park road line 307-739-3682** (you) | Mid-December, then the night before each ski day. |
 | 11 | **The real trip** | 29 Dec – 4 Jan. |
 
 ## Decision needed (you)
 
 | # | Item |
 |---|------|
+| 0 | **Take off the 2 shots inside the winter closure**: the park said no (1 Dec) to the Snake River floodplain 15 Dec - 1 Apr. Shots S10 (Snake River 'Grand (your photo)', on the terrace) and B2 (Blacktail 'river foreground'). Blocked by the session's safety check when I tried; needs your yes. Neither is starred, so T's plans don't change. |
 | A | **How Accept should treat a rated stop T skips** (item 5). See below. |
+| C | Did you make the 23 Nov calls? Ranger 307-739-3399 (Signal Mountain / Colter Bay lots plowed, Taggart trails open for skiing); Teton County Parks 307-733-5056 (Emily Stevens lot plowed, levee groomed). |
 | B | Optional: Emily's Pond to Wednesday morning (frees Tuesday sunrise, 87%, for a GOD). One Tell T note does it. |
 
 ### Item 5 explained
@@ -62,4 +66,8 @@ Ways to fix it:
 - Stops page "Best: Sat · 72%": every place shares one sky, so "best day" is mostly T's pick for that place. Wording may
   need a rethink.
 - App walk-through, next sweep: `docs/tests/app_sense_tour/PARKED.md`.
+- Trip note, Moulton barn (park, 1 Dec): most construction fencing gone; reach the viewing area over a bridge near the entrance; stay inside the lowered rope fence.
+- Jenny Lake never fits a day after a 9 AM start (sleep-in days only).
+- Teton shot questions: Bradley Lake 'east shore' is a map guess; one uncropped 4x5 scan with the lens noted settles the 3D frame size.
+- Turn off the old comparison planners (after the trip).
 - Faroes items (Teton only for now): shot review, boat dates, days 8-15 forecast, spring camera reading.
