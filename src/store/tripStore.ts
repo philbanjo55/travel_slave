@@ -5,6 +5,7 @@ import { getCachedFullTrip, getCachedTrips, cacheFullTrip, cacheTrips } from '..
 import { refreshSunPlan } from '../services/sunPlan';
 import { calculateDriveTimesForTrip } from '../services/driveTimes';
 import { downloadAllPhotos } from '../services/photoCache';
+import { OPTION3_UI } from '../utils/variant';
 
 // aside = the trip's stops on no day (fetchFullTrip; older saved copies have none)
 type TripData = { trip: any; days: any[]; aside?: any[] };
@@ -139,7 +140,7 @@ export const useTripStore = create<TripState>((set, get) => ({
     if (mine()) set({ isSyncing: true });
     let fresh: TripData;
     try {
-      fresh = await fetchFullTrip(tripId);
+      fresh = await fetchFullTrip(tripId, OPTION3_UI);
       // On screen now, carrying whatever weather the cache had for each stop.
       fresh = attachWeather(fresh, weatherByStop(cached));
       if (mine()) set({ currentTripData: fresh, currentTrip: fresh.trip });
@@ -162,7 +163,7 @@ export const useTripStore = create<TripState>((set, get) => ({
     if (!driveTimesTried.has(tripId) && hasMissingDriveTimes(fresh)) {
       driveTimesTried.add(tripId);
       calculateDriveTimesForTrip(tripId)
-        .then(() => fetchFullTrip(tripId))
+        .then(() => fetchFullTrip(tripId, OPTION3_UI))
         .then(t => { if (get().currentTripId === tripId) set({ currentTripData: attachWeather(t, weatherByStop(get().currentTripData)) }); })
         .catch(e => console.error('Drive times failed:', e));
     }
@@ -198,7 +199,7 @@ export const useTripStore = create<TripState>((set, get) => ({
     let fresh: TripData;
     try {
       const own = get().currentTripData?.trip?.id === tripId ? get().currentTripData : null;
-      fresh = attachWeather(await fetchFullTrip(tripId), weatherByStop(own));
+      fresh = attachWeather(await fetchFullTrip(tripId, OPTION3_UI), weatherByStop(own));
       if (onScreen()) set({ currentTripData: fresh, currentTrip: fresh.trip });  // render before weather, before persisting
     } catch (e) {
       reportSilently('syncTrip', e);

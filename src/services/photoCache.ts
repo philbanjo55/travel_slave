@@ -1,4 +1,5 @@
 import * as FileSystem from 'expo-file-system/legacy';
+import { OPTION3_UI } from '../utils/variant';
 
 const PHOTO_DIR = `${FileSystem.documentDirectory}pf_photos/`;
 const SUPABASE_URL = 'https://ohshrzlvvxyovcjmdajc.supabase.co';
@@ -58,7 +59,8 @@ export async function downloadPhoto(photoId: string, url: string): Promise<strin
 export async function downloadAllPhotos(tripData: any): Promise<void> {
   try {
     await ensureDir();
-    const photos = [...tripData.days.flatMap((d: any) => d.stops || []), ...(tripData.aside || [])]
+    // + the stops on no day of the TEST app's "Wanted, not today" list (the main app has none)
+    const photos = [...tripData.days.flatMap((d: any) => d.stops || []), ...(OPTION3_UI ? tripData.aside || [] : [])]
       .flatMap((s: any) => s.stop_photos || [])
       .filter((p: any) => p.storage_url && p.id);
 
