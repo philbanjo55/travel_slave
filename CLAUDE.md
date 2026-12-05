@@ -15,6 +15,8 @@ Philm+Frame trip planner: Expo/React Native app (`src/`), static web viewers (`f
 - **Triple check (Phil, 5 Dec 2026: "Always triple check findings independently"):** every finding (reviewer, test, bug claim) is checked by three independent checkers who don't see each other's work, code and live data, before it goes to Phil or gets fixed; report only what holds up and say where they disagree.
 - **Status updates (Phil, 9 Nov 2026):** when he asks what's on the board / what's running, list only current and upcoming items. Leave out anything finished, retired or left off.
 
+**Backlog for Phil (5 Dec 2026: "Make it a markdown file we save and update to my database so I can ask and get updates from it"):** `docs/BACKLOG.md` = Phil's view (Now / Next / Decision needed / Later, plain words, current and upcoming only), mirrored to table `backlog_docs` (key `backlog`, upsert the file's text base64 via `convert_from(decode(...))`). Update both whenever an item starts, gets a result, finishes or Phil decides; when he asks what's on, read and show it.
+
 ## Open list (keep this current)
 
 Phil, 30 Nov 2026: "save this todo list so we don't forget like you just did" (two test flags, the Moulton barns with a late start and the void miss-a-top-stop test, had been reported and then dropped from the list). Rules: (1) anything I say I will look into, redo or come back to gets a line here AND a tracker step in the same turn; (2) read this list at the start of a session and before answering "what's open"; (3) a line leaves only when the work is done and Phil has been told; (4) Phil wants ONE item talked about at a time ("Let's do 1 at a time I'm getting confused and overwhelmed"): work the list in order, bring him one result or one question, never a menu.

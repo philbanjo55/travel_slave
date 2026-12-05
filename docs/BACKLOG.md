@@ -1,0 +1,65 @@
+# Backlog
+
+Phil's list of what's open. Current and upcoming only: an item leaves when it's done and Phil has been told.
+Updated: 5 Dec 2026, ~10:15 PM ET. Times are US Eastern.
+Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `backlog`). Ask Claude "what's on the backlog?" for the latest.
+
+## Now: being tested or worked on
+
+| # | Item | Status |
+|---|------|--------|
+| 1 | **Look-around fixes** (numbers instead of words in 9 places) + **green box = the day you opened** | On your TEST app since ~9 PM. Emulator double-checking now; anything it breaks gets undone. |
+| 2 | **White "T 3:00 PM" tag** on the days T goes (option A) | On your TEST app since ~10 PM. Emulator runs after #1's. |
+| 3 | **Before / after page** for tonight's app changes | After the emulator runs. |
+| 4 | **Why morning odds run hopeful** (item 9) | Lead: the odds were learned from the high cameras (resort, Idaho side); the valley cameras see the peaks less often in the morning. Next: a fuller check, then three independent checkers, then to you. |
+
+## Next
+
+| # | Item | Status |
+|---|------|--------|
+| 5 | **Accept never removes a rated stop** (held, off) | Built and tested, turned off at your word. Problem and fix to decide: see "Decision needed" below. Until it's on, don't tap "Use T's plan" on Teton Live. |
+| 6 | **Light tie-break: test turning it off on every trip** | You said yes (5 Dec). Bench runs on today's live T, Teton + Faroes, graded per shot (the Bøur double count is fixed in the test tools). |
+| 7 | **Camera-look margin** on Teton Live | Compare its plans with T's on mixed mornings, then report. |
+| 8 | **Re-plan before dawn**, first real check | Sat 5 Dec ~7:30 AM: a Re-plan before dawn should re-plan today, not "tomorrow on". |
+| 9 | **Test tool fix**: the rule audit flags "nailed again" from a rounded number (Fossá) | Test lane only. |
+| 10 | **Pre-trip readiness check** | Week of 21 Dec. |
+| 11 | **The real trip** | 29 Dec – 4 Jan. |
+
+## Decision needed (you)
+
+| # | Item |
+|---|------|
+| A | **How Accept should treat a rated stop T skips** (item 5). See below. |
+| B | Optional: Emily's Pond to Wednesday morning (frees Tuesday sunrise, 87%, for a GOD). One Tell T note does it. |
+
+### Item 5 explained
+
+What happens today: "Use T's plan" applies T's whole week to your itinerary. Any rated stop T's week leaves out is
+set aside (taken off its day). That's how Taggart & Bradley disappeared from Teton Live twice.
+
+What the held fix did: leave a skipped rated stop on its day, so T can still use it in a later re-plan. Tested on
+Teton Live (rolled back after): Taggart stayed on Tue at 6:30 AM, rated B, nothing lost. Two side effects:
+
+1. **Leave-motel time follows the skipped stop.** Accept sets "Leave motel" from the first stop on the day. Taggart
+   (6:30 AM) is first, so it says leave at 6:01 AM, though T's first real stop is Swan Lake at 7:45 AM.
+2. **A clash warning.** Taggart runs 6:30 AM to 1:10 PM, over the top of T's Tuesday stops, so Accept lists it as a
+   clash, even though T isn't planning it that day.
+
+Ways to fix it:
+
+- **Option 1 (my pick): skipped stops are ignored for times.** Leave-motel and back-at-motel times follow T's
+  planned stops only; a skipped stop keeps its own time, shows faded ("T skips this"), and isn't counted as a clash.
+  Smallest change, nothing else moves.
+- **Option 2: move skipped stops to the end of the day**, after T's stops, keeping their time label. Times stay
+  right, but the day list gets out of clock order.
+- **Option 3: a "wanted, not today" list.** Skipped stops leave the day but stay rated in a list T plans from.
+  Cleanest picture, but a bigger change to the app and to T.
+
+## Later (parked)
+
+- Look-around leftovers: "Not in T's week" lists could show each place's best %; old Planner screens and the main
+  app's stop section still show words (left on purpose).
+- Stops page "Best: Sat · 72%": every place shares one sky, so "best day" is mostly T's pick for that place. Wording may
+  need a rethink.
+- App walk-through, next sweep: `docs/tests/app_sense_tour/PARKED.md`.
+- Faroes items (Teton only for now): shot review, boat dates, days 8-15 forecast, spring camera reading.
