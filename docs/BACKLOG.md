@@ -1,7 +1,7 @@
 # Backlog
 
 Phil's list of what's open. Current and upcoming only: an item leaves when it's done and Phil has been told.
-Updated: Fri 4 Dec 2026, ~10:05 PM ET. The live page: https://claude.ai/artifact/VkQUAzvQkHiBLKsWkonQKH Times are US Eastern.
+Updated: Fri 4 Dec 2026, ~10:15 PM ET. The live page: https://claude.ai/artifact/VkQUAzvQkHiBLKsWkonQKH Times are US Eastern.
 Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `backlog`). Ask Claude "what's on the backlog?" for the latest.
 
 ## Now: being worked on
@@ -72,5 +72,6 @@ Ways to fix it:
 - Jenny Lake never fits a day after a 9 AM start (sleep-in days only).
 - Teton shot questions: Bradley Lake 'east shore' is a map guess; one uncropped 4x5 scan with the lens noted settles the 3D frame size.
 - Turn off the old comparison planners (after the trip).
+- Watch on your phone: Jenny Lake 3D with the split map (froze on the emulator sometimes; if it hangs, I undo the split view); about 1 in 4 no-signal starts flashed "Not planned yet" for a second.
 - Faroes Live: stop weather not refreshing on most days (Teton fine).
 - Faroes items (Teton only for now): shot review, book the boat trips and send their times, days 8-15 forecast, spring camera reading.
