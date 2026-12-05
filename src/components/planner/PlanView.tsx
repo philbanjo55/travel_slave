@@ -22,7 +22,8 @@ import { OnePassButton } from './OnePassButton';
 import { useTripStore } from '../../store/tripStore';
 import { useTierOf, forgetTiers, ReplanProgress } from './DayPlannerHints';
 import { errText } from '../../utils/errText';
-import { AsideCtx, asideSplit, lengthsFrom, wantedLines } from '../../services/wantedPure';
+import { AsideCtx, asideSplit, lengthsFrom, nailedFrom, wantedLines } from '../../services/wantedPure';
+import { useTripSettings } from '../../services/stopsPage';
 import { useTripClock } from '../../services/tripClock';
 import { OPTION3_UI } from '../../utils/variant';
 
@@ -404,7 +405,9 @@ export function ApplySheet({ apply, onClose, tripId, run, plan, mine, onAccepted
   const aclock = useTripClock(currentTripData?.trip?.timezone ?? null);
   const tdays = currentTripData?.days;
   const lengthOf = useMemo(() => lengthsFrom(tdays ?? []), [tdays]);
-  const asideCtx: AsideCtx = { today: aclock.date, min: aclock.min, lengthOf };
+  const { settings: aset } = useTripSettings(OPTION3_UI ? (currentTripData?.trip?.id ?? null) : null);
+  const anailed = useMemo(() => nailedFrom(currentTripData, aset), [currentTripData, aset]);
+  const asideCtx: AsideCtx = { today: aclock.date, min: aclock.min, lengthOf, nailed: anailed };
   const tierOf = useTierOf(tripId);
   const mineS = mine ? dayScores(mine, undefined, tierOf).ten : null, planS = plan ? dayScores(plan, undefined, tierOf).ten : null;
   const pOf = (p: Plan | undefined, name: string) => p?.visits.find(v => v.name === name)?.p_good;

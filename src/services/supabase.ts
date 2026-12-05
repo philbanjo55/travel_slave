@@ -234,13 +234,13 @@ export async function fetchFullTrip(tripId: string, withAside = false) {
       stops: stopsByDay[day.id] || [],
     })),
     // The screens only draw stops on a day; the TEST app's "Wanted, not today" list reads this (services/wantedPure).
-    ...(withAside ? { aside: await ratedOffDay(stopsData as any[]) } : null),
+    ...(withAside ? { aside: (await ratedOffDay(stopsData as any[])) ?? (await savedAside(tripId)) } : null),
   };
 }
 
 // The trip's stops on no day that are rated (solver_stop_settings.tier not null, read with the app's own read policy),
-// not logistics, not a saved "Idea: ..." stop. A failed read gives none (the list waits for the next load).
-async function ratedOffDay(stops: any[]): Promise<any[]> {
+// not logistics, not a saved "Idea: ..." stop. A failed read gives null (the caller keeps the saved list).
+async function ratedOffDay(stops: any[]): Promise<any[] | null> {
   const off = (stops ?? []).filter((s: any) => s?.id && s.day_id == null && s.shot_type !== 'logistics'
     && !/^\s*idea\s*:/i.test(String(s.name ?? '')));
   if (!off.length) return [];
@@ -252,8 +252,16 @@ async function ratedOffDay(stops: any[]): Promise<any[]> {
     return off.filter((s: any) => rated.has(s.id));
   } catch (e) {
     console.warn('[trip] stops on no day not read:', e);
-    return [];
+    return null;
   }
+}
+
+// The list saved on the phone with the trip, when the read above failed (the saved copy is not emptied by one bad read).
+async function savedAside(tripId: string): Promise<any[]> {
+  try {
+    const { getCachedFullTrip } = require('./database');
+    return (await getCachedFullTrip(tripId))?.aside ?? [];
+  } catch { return []; }
 }
 
 export async function calculateDriveTimes(tripId: string): Promise<any> {
