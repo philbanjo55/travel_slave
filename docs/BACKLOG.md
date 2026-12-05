@@ -1,7 +1,7 @@
 # Backlog
 
 Phil's list of what's open. Current and upcoming only: an item leaves when it's done and Phil has been told.
-Updated: Fri 4 Dec 2026, ~10:25 PM ET. This is the one list (the old Planner Tracker is history). The live page: https://claude.ai/artifact/VkQUAzvQkHiBLKsWkonQKH Times are US Eastern.
+Updated: Fri 4 Dec 2026, ~11:15 PM ET. This is the one list (the old Planner Tracker is history). The live page: https://claude.ai/artifact/VkQUAzvQkHiBLKsWkonQKH Times are US Eastern.
 Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `backlog`). Ask Claude "what's on the backlog?" for the latest.
 
 ## Now: being worked on
@@ -19,7 +19,6 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 | # | Item | Status |
 |---|------|--------|
 | 5 | **Light tie-break off on every trip: bench test** | Not started (you said yes). |
-| 5a | **Two shots inside the winter closure** (we'll go through it together) | Park said no entry to the Snake River floodplain 15 Dec - 1 Apr; S10 (Snake River 'Grand (your photo)') and B2 (Blacktail 'river foreground') stand inside it. |
 | 6 | **"Wanted, not today" list for stops T skips** | You picked option 3 (4 Dec). Next: before / after picture for your OK, then build and test. Until then, don't tap "Use T's plan" on Teton Live. |
 | 7 | **Camera-look margin** on Teton Live | Running since the 4 Dec roll; compare on mixed mornings, then report. |
 | 8 | **Re-plan before dawn**, first real check | Scheduled, Sat 5 Dec ~7:30 AM. |
