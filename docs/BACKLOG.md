@@ -8,7 +8,7 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 
 | # | Item | Status |
 |---|------|--------|
-| 1 | **"Wanted, not today" list for stops T skips** | Ready, waiting for your OK. All 8 fixed + 4 from the checkers; 44 logic checks pass; emulator beside today's app: every Wanted check passes, no new fail at the same time of day. To send on your OK: 2 database changes + the app update. You can Re-plan; don't tap "Use T's plan" on Teton Live until then. |
+| 1 | **"Wanted, not today" list for stops T skips** | Ready, fully tested (6 Dec): two rounds of three checkers, logic checks, database changes tested without saving, emulator beside today's app (every Wanted check passes, Accept's numbers add up). Waiting for your OK to send 2 database changes + the app update. You can Re-plan; don't tap "Use T's plan" on Teton Live until then. |
 | 4a | **Nightly review of the practice trips** | Every night 7:41 PM ET, pings your phone. |
 
 ## Next
@@ -71,3 +71,5 @@ Ways to fix it:
 - 3D view: tidy the look.
 - Ideal light / sunrise-sunset per shot (parked 19 Nov).
 - Faroes items (Teton only for now): shot review (22 doubtful), shots off your AllTrails routes, clear-day hold for hikes, days 8-15 forecast, spring cameras + cloud rule + Climbers' Ranch camera, book the boat trips and send their times, days 8-15 forecast, spring camera reading.
+
+| - | **Two things the emulator found** (6 Dec, not from the Wanted change) | 1. A moved stop shows two numbers for your time: Details 47% (your start) vs stop page 59% (best of your stay), Shane Cabins Mon 7 Dec. 2. Robot trip: T's week once left Jenny Lake (S) out (server check). Look into later. |
