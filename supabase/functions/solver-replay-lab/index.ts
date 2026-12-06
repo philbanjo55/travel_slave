@@ -2333,7 +2333,13 @@ Deno.serve(async (req) => {
               return z.some(w => w >= durOf(longs[k])) ? z : row;
             })
           : winRaw;
-        const gainT = longs.map(u => remaining.map((_, i) => (PF ? twS(u) : 1) * score(u, i)));
+        // photo_now (with photo_first; off = 0): a long photo place takes the FIRST good day. It can go again after a miss, so
+        // waiting for a later day that reads as good only risks it (bench pf1b_photo, 6 Dec 2026: the barns were given one
+        // planned day like a ski outing, a later one in 3 weeks that then turned grey, while Jenny Lake and Taggart & Bradley
+        // took the clear days). Tomorrow good for it (photo_min) = its tier weight x photo_now on top of tomorrow's gain.
+        const PF_NOW = PF ? Number(cfg.photo_now ?? 0) : 0;
+        const gainT = longs.map((u, k) => remaining.map((_, i) => (PF ? twS(u) : 1) * score(u, i)
+          + (PF_NOW > 0 && i === 0 && nFcD > 0 && pfBig.includes(u) && win[k][0] >= durOf(u) && mfPg(u, 0) >= PF_MIN ? twS(u) * PF_NOW : 0)));
         // photo_first (2): how good tomorrow is for the photo places still open.
         const pfPhoto = PF ? open.filter(u => hiU(u) && !u.some(x => nodes[x].once)) : [];
         const pgNew = (p: DayPlan, x: number, lo: number) => {
