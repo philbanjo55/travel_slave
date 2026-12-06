@@ -122,9 +122,17 @@ export function MarkShotLayer({ tripId, tripTitle, target, onClose }: {
   );
 }
 
-// The mark on a stop card ("NAILED ✓" / "GO BACK FOR BETTER").
-export function MarkPill({ status }: { status: ShotStatus }) {
+// The mark on a stop card ("NAILED ✓" / "GO BACK FOR BETTER"), and "MISSED" for a stop the end-of-day review marked as
+// missed (Phil, 6 Dec 2026: the stop itself stores no mark for a miss, the day's review does).
+export function MarkPill({ status }: { status: ShotStatus | 'missed' }) {
   if (!status) return null;
+  if (status === 'missed') {
+    return (
+      <View style={[st.pill, st.pillR]} accessibilityLabel="Missed">
+        <Text style={[st.pillText, { color: MISSED_RED }]}>MISSED</Text>
+      </View>
+    );
+  }
   const nailed = status === 'nailed';
   return (
     <View style={[st.pill, nailed ? st.pillG : st.pillY]} accessibilityLabel={nailed ? 'Nailed' : 'Go back for better'}>
@@ -132,6 +140,7 @@ export function MarkPill({ status }: { status: ShotStatus }) {
     </View>
   );
 }
+export const MISSED_RED = '#d98080';
 
 const st = StyleSheet.create({
   shade: { flex: 1, backgroundColor: 'rgba(0,0,0,0.45)' },
@@ -156,5 +165,6 @@ const st = StyleSheet.create({
   pill: { alignSelf: 'flex-start', borderRadius: 6, paddingHorizontal: 8, paddingVertical: 3, marginTop: 4 },
   pillG: { backgroundColor: '#1d3a2a' },
   pillY: { backgroundColor: '#3a321d' },
+  pillR: { backgroundColor: '#2a1616' },
   pillText: { fontSize: 11, fontWeight: '700', letterSpacing: 1 },
 });

@@ -4,7 +4,7 @@ import {
   FlatList, ActivityIndicator, Alert, AppState,
 } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useFocusEffect, useNavigation, useRoute } from '@react-navigation/native';
+import { useFocusEffect, useIsFocused, useNavigation, useRoute } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTripStore, useTripData } from '../store/tripStore';
 import { supabase, checkDayForDelete, deleteDay } from '../services/supabase';
@@ -46,6 +46,8 @@ import { tripIsOver } from '../services/oldPlanner';
 import { auditLines, busyToday, tierWords, useWeekAudit } from '../services/weekAudit';
 import { useTripPlaces, useTripSettings } from '../services/stopsPage';
 import { useTPlans } from '../services/weatherGridData';
+import { saveDayReview, useDayReviews } from '../services/dayReview';
+import { backOnLine, dayStatuses, laterDays, replanLine, reviewBar, reviewStops, reviewSummary } from '../services/dayReviewPure';
 
 // Accept T's plan from now on (27 Nov 2026: Phil's tap was applied on the server but the screen gave no sign and kept the
 // old day): each real step of the accept as a bar. Checking = T's apply run as a preview on the server (rolled back),
@@ -163,7 +165,12 @@ export default function TripScreen() {
   // Today counts as over once its last shoot stop has ended.
   const todayStops = tripDays.find((d: any) => d.date === clock.date)?.stops ?? [];
   const todayOver = OPTION3_UI && dayOver(todayStops, clock.min, labelMinutes);
-  const pastDay = !!shownDay?.date && (isPastDay(shownDay.date, planTz) || (todayOver && shownDay.date === clock.date));
+  // End-of-day review (Phil, 6 Dec 2026): "Done for today" ends today's page early (the day bar and its rows read as
+  // over). The week tiles, the forecast line and T's own re-plan keep going by the clock (todayOver).
+  const focused = useIsFocused();
+  const reviews = useDayReviews(OPTION3_UI ? tripId : null, focused);
+  const doneEarly = OPTION3_UI && !todayOver && !!reviews.byDate.get(clock.date)?.done_at;
+  const pastDay = !!shownDay?.date && (isPastDay(shownDay.date, planTz) || ((todayOver || doneEarly) && shownDay.date === clock.date));
   // The whole trip is over (sweep 2, A-1): after its last day, or its last day with every shoot stop ended. The Re-plan bar
   // then says so and offers nothing; the old Planner reads the same rule (oldPlanner tripIsOver).
   const tripOver = OPTION3_UI && tripIsOver(tripDays, clock.date, clock.min);
@@ -238,6 +245,18 @@ export default function TripScreen() {
   const asideLen = useMemo(() => lengthsFrom(tripDays), [tripDays]);
   const { settings: asideSet } = useTripSettings(OPTION3_UI ? tripId : null);
   const asideNailed = useMemo(() => nailedFrom(currentTripData, asideSet), [currentTripData, asideSet]);
+  // The shown day's review (services/dayReviewPure): its rated places, what each is marked (the stop's mark, a mark
+  // still waiting for signal, or "Missed it" from the review's record), and what the day bar says once the day is over.
+  const [doneAsk, setDoneAsk] = useState(false);
+  useEffect(() => { setDoneAsk(false); }, [activeDay]);
+  const reviewCards = useMemo(() => (OPTION3_UI && shownDay ? reviewStops(shownDay, asideSet) : []), [shownDay, asideSet]);
+  const shownReview = shownDay?.date ? reviews.byDate.get(shownDay.date) ?? null : null;
+  const reviewMarks = useMemo(() => dayStatuses(reviewCards, shownReview?.items, reviews.pending), [reviewCards, shownReview, reviews.pending]);
+  const reviewBarNow = useMemo(() => (OPTION3_UI && shownDay?.date ? reviewBar({ date: shownDay.date, today: clock.date, clockOver: todayOver, review: shownReview, counts: reviewSummary(reviewMarks) }) : null),
+    [shownDay?.date, clock.date, todayOver, shownReview, reviewMarks]);
+  // rows of a place reviewed as missed carry a "Missed" pill (every visit of the place that day)
+  const missedIds = useMemo(() => new Set(reviewCards.filter(c => reviewMarks[c.stopId]?.status === 'missed').flatMap(c => c.stopIds)), [reviewCards, reviewMarks]);
+  const openReview = useCallback((date: string) => navigation.navigate('DayReview', { tripId, date }), [navigation, tripId]);
   const asideCtx = useMemo<AsideCtx>(() => ({ today: clock.date, min: clock.min, lengthOf: asideLen, nailed: asideNailed }), [clock.date, clock.min, asideLen, asideNailed]);
   const asideCtxRef = useRef(asideCtx);
   asideCtxRef.current = asideCtx;
@@ -386,6 +405,20 @@ export default function TripScreen() {
     const lastTrip = tripDays.map((d: any) => d.date).filter(Boolean).sort().pop();
     return lastTrip && last >= lastTrip ? 'covers every day left' : `reaches ${format(parseISO(last), 'EEE')}`;
   }, [planner?.week, todayDate, tripDays, todayOver, tripOver]);
+  // Under "<Weekday> reviewed": T's re-plan from the marks, then where a missed place went ("... is back on Tue").
+  const reviewLine = useMemo(() => {
+    if (reviewBarNow?.kind !== 'reviewed' || !shownDay?.date) return null;
+    // "T re-planned Mon–Thu" goes by the plan of the last later day, not T's newest plan of the trip: a Save made while
+    // today still has stops re-plans today first, and that plan (ready in ~20 s) read "T re-planned Mon–Thu" a minute
+    // before the later days were planned (emulator, 6 Dec 2026).
+    const lastLater = (planner?.week?.days ?? []).filter((d: any) => d.date > shownDay.date && d.run).sort((x: any, y: any) => x.date.localeCompare(y.date)).pop();
+    const line = replanLine({ replan: shownReview?.replan ?? null, newestPlanAt: lastLater?.run?.created_at ?? null, nowMs: Date.now(),
+      range: laterDays(tripDays.map((d: any) => d.date), shownDay.date) });
+    if (!line || !line.startsWith('T re-planned')) return line;
+    const back = backOnLine(reviewCards.filter(c => reviewMarks[c.stopId]?.status === 'missed').map(c => c.name),
+      (planner?.week?.days ?? []).map((d: any) => ({ date: d.date, names: (d.best?.visits ?? []).map((v: any) => v.name) })), shownDay.date);
+    return back ? `${line} · ${back}` : line;
+  }, [reviewBarNow, shownDay?.date, shownReview, tripDays, reviewCards, reviewMarks, planner?.week, clock.min]);
   const places3 = useMemo(() => {
     const names = new Set<string>();
     for (const d of tripDays) for (const st of d.stops ?? []) if (planner?.tiers.has(st.id) && !st.time_locked) names.add(st.name);
@@ -589,6 +622,10 @@ export default function TripScreen() {
   // Today only: where "now" (trip time) falls among the rows, and which rows are over.
   const nowRows: any[] = ghostRows ? ghostRows.map(r => r.item) : stops;
   const nowAt = OPTION3_UI && !stopsOn && !!day?.date && day.date === clock.date ? nowPlace(nowRows, clock.min, labelMinutes) : null;
+  // "Done for today" under today's last stop, while today is not over and not shown as T's plan to accept (the Accept
+  // bar open). Not `!ghostRows`: on this look the timeline is always T's day merged with yours, so ghostRows is set on
+  // every day T has a plan for, and the link never showed (emulator, 6 Dec 2026).
+  const doneLink = OPTION3_UI && !stopsOn && !ghost && !!day?.date && day.date === clock.date && !pastDay && reviewCards.length > 0;
   // Rows that overlap in time (T1), and each row's drive from the row above it in clock order (T15).
   // On the merged timeline only rows of the same list (yours, or T's) are checked against each other (NEW-1, round 5).
   const rowKinds = ghostRows ? ghostRows.map(r => ({ kind: r.tag.kind, mineTime: r.tag.change?.was ?? null })) : null;
@@ -801,6 +838,8 @@ export default function TripScreen() {
             {day?.date ? (
               <DayBar tripId={tripId} date={day.date} planner={planner} score={scoreShown} past={pastDay} places={places3}
                 details={score?.reasons ?? []} days={days} weekSame={weekSame} earlier={earlier} newestAt={newestRun?.created_at ?? null} onUse={() => { setPop(null); setGhost(true); }}
+                dayReview={reviewBarNow} reviewLine={reviewLine} onReview={() => openReview(day.date)}
+                onNotDone={() => { saveDayReview(tripId, day.date, { done: false }).catch(() => {}); }}
                 weather={<TDayWeather stops={stops} weather={dayWeather} sky={planner?.sky ?? null} tz={planTz} cards={skyCards} camLine={camLine} />} />
             ) : null}
           </View>
@@ -814,9 +853,28 @@ export default function TripScreen() {
           </View>
         ) : undefined}
         contentContainerStyle={[styles.stopList, ghostRows && (ghost || !OPTION3_UI) ? { paddingBottom: ghostDetails ? 260 : 130 } : null]}
-        ListFooterComponent={(nowAt && nowAt.index < 0 && nowRows.length) || wantedHere ? (
+        ListFooterComponent={(nowAt && nowAt.index < 0 && nowRows.length) || wantedHere || doneLink ? (
           <View>
             {nowAt && nowAt.index < 0 && nowRows.length ? <NowLine label={clock.label} /> : null}
+            {/* End-of-day review: today can be called done before its last stop ends (a tap asks once, then opens the review) */}
+            {doneLink && day?.date ? (
+              doneAsk ? (
+                <View style={styles.doneRow}>
+                  <Text style={styles.doneAsk}>Done shooting today?</Text>
+                  <TouchableOpacity hitSlop={{ top: 10, bottom: 10, left: 8, right: 8 }} accessibilityRole="button" accessibilityLabel="Yes, done for today"
+                    onPress={() => { setDoneAsk(false); saveDayReview(tripId, day.date, { done: true }).catch(() => {}); openReview(day.date); }}>
+                    <Text style={styles.doneYes}>Yes, done</Text>
+                  </TouchableOpacity>
+                  <TouchableOpacity hitSlop={{ top: 10, bottom: 10, left: 8, right: 8 }} accessibilityRole="button" accessibilityLabel="Not yet" onPress={() => setDoneAsk(false)}>
+                    <Text style={styles.doneNo}>Not yet</Text>
+                  </TouchableOpacity>
+                </View>
+              ) : (
+                <TouchableOpacity style={styles.doneRow} hitSlop={{ top: 10, bottom: 10 }} accessibilityRole="button" accessibilityLabel="Done for today" onPress={() => setDoneAsk(true)}>
+                  <Text style={styles.doneYes}>Done for today</Text>
+                </TouchableOpacity>
+              )
+            ) : null}
             {wantedHere ? (
               <View>
                 <WantedHead />
@@ -843,7 +901,7 @@ export default function TripScreen() {
               status: planner?.nailed?.has(item.id) ? 'nailed' : planner?.got?.has(item.id) ? 'got' : null }) : undefined}
             // a finished day, or a row whose time is over, is history: no overlap advice (rule 6; emulator run 7, 1 Dec 2026)
             drive={OPTION3_UI ? driveOf(index) : undefined} overlap={pastDay || nowAt?.passed[index] ? null : overlaps.get(index) ?? null}
-            past={pastDay} over={!!nowAt?.passed[index]}
+            past={pastDay} over={!!nowAt?.passed[index]} missed={missedIds.has(item.id)}
             underWay={!!nowAt && !nowAt.passed[index] && (labelMinutes(item.time_label) ?? 1e9) <= clock.min}
             change={changes.find(c => c.stop_id === item.id && c.kind !== 'added') ?? null}
             onChip={pastDay ? undefined : () => setPop(p => (p === item.id ? null : item.id))}
@@ -1145,6 +1203,10 @@ const styles = StyleSheet.create({
   deleteDayBtn: { padding: spacing.sm, marginRight: spacing.sm },
   stopList: { paddingHorizontal: spacing.xl, paddingTop: spacing.sm, paddingBottom: 100 },
   passedRow: { opacity: 0.6 },
+  doneRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 18, minHeight: 44, marginTop: spacing.xs },
+  doneAsk: { fontSize: 12, color: colors.textSecondary },
+  doneYes: { fontSize: 12, fontWeight: '700', color: colors.signalOk },
+  doneNo: { fontSize: 12, fontWeight: '600', color: colors.textSecondary },
   connector: { height: 28, flexDirection: 'row', alignItems: 'center', paddingLeft: 84, position: 'relative' },
   connectorLine: { position: 'absolute', left: 91, top: 0, bottom: 0, width: StyleSheet.hairlineWidth, backgroundColor: colors.border },
   driveBadge: {
