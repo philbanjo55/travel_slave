@@ -408,13 +408,17 @@ export default function TripScreen() {
   // Under "<Weekday> reviewed": T's re-plan from the marks, then where a missed place went ("... is back on Tue").
   const reviewLine = useMemo(() => {
     if (reviewBarNow?.kind !== 'reviewed' || !shownDay?.date) return null;
-    const line = replanLine({ replan: shownReview?.replan ?? null, newestPlanAt: newestRun?.created_at ?? null, nowMs: Date.now(),
+    // "T re-planned Mon–Thu" goes by the plan of the last later day, not T's newest plan of the trip: a Save made while
+    // today still has stops re-plans today first, and that plan (ready in ~20 s) read "T re-planned Mon–Thu" a minute
+    // before the later days were planned (emulator, 6 Dec 2026).
+    const lastLater = (planner?.week?.days ?? []).filter((d: any) => d.date > shownDay.date && d.run).sort((x: any, y: any) => x.date.localeCompare(y.date)).pop();
+    const line = replanLine({ replan: shownReview?.replan ?? null, newestPlanAt: lastLater?.run?.created_at ?? null, nowMs: Date.now(),
       range: laterDays(tripDays.map((d: any) => d.date), shownDay.date) });
     if (!line || !line.startsWith('T re-planned')) return line;
     const back = backOnLine(reviewCards.filter(c => reviewMarks[c.stopId]?.status === 'missed').map(c => c.name),
       (planner?.week?.days ?? []).map((d: any) => ({ date: d.date, names: (d.best?.visits ?? []).map((v: any) => v.name) })), shownDay.date);
     return back ? `${line} · ${back}` : line;
-  }, [reviewBarNow, shownDay?.date, shownReview, newestRun, tripDays, reviewCards, reviewMarks, planner?.week, clock.min]);
+  }, [reviewBarNow, shownDay?.date, shownReview, tripDays, reviewCards, reviewMarks, planner?.week, clock.min]);
   const places3 = useMemo(() => {
     const names = new Set<string>();
     for (const d of tripDays) for (const st of d.stops ?? []) if (planner?.tiers.has(st.id) && !st.time_locked) names.add(st.name);
