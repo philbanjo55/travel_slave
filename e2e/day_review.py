@@ -514,6 +514,12 @@ def _run(cut_off):
     sent = len([l for l in R.robot_logs('planner_t_replan_one') if 'E2E_ROBOT' in l]) - sent0
     new_runs = [r for r in R.state().get('runs', []) if r['id'] not in seen_runs]
     started = sent >= 1 or bool(new_runs)
+    line0 = next((t for t in s.all_texts if re.search(r'^T (is re-planning|re-planned|has not re-planned)', t)), None)
+    busy = [r for r in new_runs if r['status'] not in ('done', 'error', 'stopped')]
+    if replans and started:
+        # while the later days are still being planned the bar must not say they have been
+        V.check('dr-save-replan-line', None if not busy else (line0 or '').startswith('T is re-planning'),
+                f"right after Save, T's later-days run {[(r.get('name'), r['status']) for r in new_runs]}: the bar says {line0!r}")
     V.check('dr-save', back_on_trip and line_ok and bool(row.get('reviewed_at')) and (started or not replans),
             f"{save_label!r}: back on the trip page {back_on_trip} ({secs_back:.0f} s); bar {bar_words(s)} (want {weekday + ' reviewed'!r} + {want_parts!r}); "
             f"server reviewed_at {row.get('reviewed_at')}; re-plan requests sent {sent}, new T runs {len(new_runs)}" + ('' if replans else ' (last day: nothing to re-plan)'))
@@ -526,10 +532,15 @@ def _run(cut_off):
             runs = [r for r in R.state().get('runs', []) if r['id'] not in seen_runs and r.get('name') != 'app_T']
             if runs and all(r['status'] in ('done', 'error', 'stopped') for r in runs):
                 done = runs; break
-        s = bar_top()
-        line = next((t for t in s.all_texts if re.search(r'^T (is re-planning|re-planned|has not re-planned)', t)), None)
+        line = None
+        for _ in range(8):   # the page reads T's new plans when the planning strip ends
+            s = bar_top()
+            line = next((t for t in s.all_texts if re.search(r'^T (is re-planning|re-planned|has not re-planned)', t)), None)
+            if not done or (line or '').startswith('T re-planned'):
+                break
+            time.sleep(8)
         print(f'INFO dr re-plan after Save: runs {done} after {time.time() - t0:.0f} s; bar line {line!r}; bar {bar_words(s)}', flush=True)
-        V.check('dr-save-replan-done', bool(done) and done[-1]['status'] == 'done' and not any(r['status'] == 'error' for r in done),
+        V.check('dr-save-replan-done', bool(done) and done[-1]['status'] == 'done' and not any(r['status'] == 'error' for r in done) and (line or '').startswith('T re-planned'),
                 f"T runs {[(r.get('name'), r['status']) for r in done or []]} in {time.time() - t0:.0f} s; the bar says {line!r}")
         shot('dr-bar-replanned', s)
 

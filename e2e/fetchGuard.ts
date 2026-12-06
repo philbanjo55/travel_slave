@@ -123,6 +123,19 @@ async function guarded(input: any, init: any, faultDone = false): Promise<Respon
     console.warn(`E2E_ROBOT ${method} ${path.slice(0, 80)} ${body?.action ?? ''}`);
     return readAndLearn(input, init);
   }
+  // A write that names a stop this build has not seen (6 Dec 2026, day review offline): after a fresh start with no signal
+  // the trip comes from the phone's copy, so no robot id was learned, and a mark waiting to be sent was answered "blocked"
+  // (a refusal: the app gave the mark up) where a phone gets a network error (and keeps it for later). Ask the server whose
+  // stop it is: with no signal this read fails like the real request would; a robot stop is learned and let through.
+  const sid = body && typeof body === 'object' ? (body.stop_id ?? body.p_stop) : null;
+  if (typeof sid === 'string' && /^[0-9a-f-]{36}$/i.test(sid) && !robotIds.has(sid)) {
+    const who = await realFetch(`https://${SUPABASE_HOST}/rest/v1/stops?id=eq.${sid}&select=id,trip_id`, { headers: { apikey: KEY, Authorization: `Bearer ${KEY}` } });
+    try { if (who.ok) learn(await who.json()); } catch { /* not JSON */ }
+    if (robotIds.has(sid)) {
+      console.warn(`E2E_ROBOT ${method} ${path.slice(0, 80)} ${body?.action ?? ''} (stop looked up)`);
+      return readAndLearn(input, init);
+    }
+  }
   const rpc = path.match(/^\/rest\/v1\/rpc\/([a-z0-9_]+)/i);
   if (rpc && READ_RPCS.has(rpc[1])) return readAndLearn(input, init);
   // Tell T (11 Nov 2026): the box shows only where notes are switched on. This test build says "on" for every trip so
