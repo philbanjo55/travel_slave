@@ -69,7 +69,7 @@ const pv2 = {
 };
 eq('F4 split counts places', [asideSplit(pv2).wanted.length, asideSplit(pv2).extra.length], [1, 1]);
 eq('F4 wanted keeps the earliest day', asideSplit(pv2).wanted[0].from, '2026-12-08');
-eq('F4 Accept line in places', acceptLine(pv2, true), '6 stops change: 0 moved or added · 1 to Wanted, not today · 1 extra visit off · 2 only reordered or new drive time');
+eq('F4 Accept line: Wanted in places, the other entries extra visits, parts add up', acceptLine(pv2, true), '6 stops change: 0 moved or added · 1 to Wanted, not today · 3 extra visits off · 2 only reordered or new drive time');
 eq('F4 detail: one place, one line', wantedLines(pv2.set_aside.slice(0, 2)), ['taggart & bradley lakes  leaves Tue. It stays rated; T can put it on a later day.']);
 
 // F5: a visit already over does not keep its place

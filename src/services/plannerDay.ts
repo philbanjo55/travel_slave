@@ -300,13 +300,15 @@ export function acceptLine(r: any, wanted = false, ctx: AsideCtx | null = null):
   const aside = (r?.set_aside ?? []).length;
   const total = Number.isFinite(Number(r?.stops_changed)) && r?.stops_changed != null ? Number(r.stops_changed) : moved + retimed + aside;
   const other = Math.max(0, total - moved - retimed - aside);
-  // What Accept takes off a day keeps its rating: never "set aside" in the TEST app (it read as gone for good). Counted
-  // in places (two entries of one place are one). A place T keeps on another day only loses this entry ("extra visit off").
+  // What Accept takes off a day keeps its rating: never "set aside" in the TEST app (it read as gone for good). Wanted is
+  // counted in places (two entries of one place are one); the other entries taken off are extra visits.
   const split = wanted ? asideSplit(r, ctx) : null;
   const bits = [`${moved} moved or added`, ...(retimed ? [`${retimed} new time${retimed === 1 ? '' : 's'}`] : []),
     ...(split ? [
       ...(split.wanted.length ? [`${split.wanted.length} to Wanted, not today`] : []),
-      ...(split.extra.length ? [`${split.extra.length} extra visit${split.extra.length === 1 ? '' : 's'} off`] : []),
+      // every other entry taken off is an extra visit (checkers, 5 Dec 2026: counted in places, the parts did not add
+      // up to the total), so the parts always add up to Accept's own total
+      ...(aside - split.wanted.length > 0 ? [`${aside - split.wanted.length} extra visit${aside - split.wanted.length === 1 ? '' : 's'} off`] : []),
     ] : aside ? [`${aside} set aside`] : []),
     ...(other ? [`${other} only reordered or new drive time`] : [])];
   return `${total} stop${total === 1 ? '' : 's'} change: ${bits.join(' · ')}`;

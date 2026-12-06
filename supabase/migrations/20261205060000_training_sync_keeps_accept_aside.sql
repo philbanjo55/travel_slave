@@ -94,7 +94,7 @@ begin
      where ts.stop_id is null
         or (ts.tier, ts.light_wanted, ts.fog_wanted, ts.source, ts.together, ts.once, ts.needs_peaks, ts.window_from, ts.window_to)
            is distinct from (case when m.day_id is null and not (m.id = any(v_acc)) then null
-                                  when t.day_id is null and (t.id = any(v_acc) or m.id = any(v_acc)) and ts.tier is null then null else ms.tier end, ms.light_wanted, ms.fog_wanted, ms.source, ms.together, ms.once, ms.needs_peaks,
+                                  when t.day_id is null and (t.id = any(v_acc) or (m.id = any(v_acc) and m.day_id is null)) and ts.tier is null then null else ms.tier end, ms.light_wanted, ms.fog_wanted, ms.source, ms.together, ms.once, ms.needs_peaks,
                              ms.window_from + v_off, ms.window_to + v_off)
         or vantage_place(ti.star_vantage_id) is distinct from vantage_place(mi.star_vantage_id);
     return jsonb_build_object('trip', p_trip, 'dry_run', true, 'linked', coalesce(cardinality(v_mid), 0), 'new', v_new,
@@ -158,7 +158,7 @@ begin
                                     window_from, window_to)
   select x.tid, case when m.day_id is null and not (m.id = any(v_acc)) then null
                      -- a set-aside copy stop whose rating Phil cleared stays unrated (the real twin is still rated)
-                     when t.day_id is null and (t.id = any(v_acc) or m.id = any(v_acc)) and ts0.tier is null then null
+                     when t.day_id is null and (t.id = any(v_acc) or (m.id = any(v_acc) and m.day_id is null)) and ts0.tier is null then null
                      else ms.tier end, ms.light_wanted, ms.fog_wanted,
          case when exists (select 1 from stop_sun_pairs q where q.stop_id = x.tid and q.vantage_id = mi.star_vantage_id)
               then mi.star_vantage_id end,
@@ -206,7 +206,8 @@ begin
     from stops t where t.id = ss.stop_id and t.trip_id = p_trip and t.day_id is null and ss.tier is not null
      and not ((t.id = any(v_acc)
                -- or its real twin was set aside by the real trip's own Accept (copies that follow the real order)
-               or exists (select 1 from unnest(v_mid, v_tid) x(mid, tid) where x.tid = t.id and x.mid = any(v_acc)))
+               or exists (select 1 from unnest(v_mid, v_tid) x(mid, tid) join stops rm on rm.id = x.mid
+                          where x.tid = t.id and x.mid = any(v_acc) and rm.day_id is null))
               and exists (select 1 from stops m join solver_stop_settings ms on ms.stop_id = m.id
                            where m.trip_id = v_main and ms.tier is not null
                              and (m.day_id is not null or m.id = any(v_acc))
