@@ -8,7 +8,7 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 
 | # | Item | Status |
 |---|------|--------|
-| 0 | **T wasted a clear day** (Sun 6 Dec, Teton Live, 83%): Emily's Pond (C) at 6:45 AM before sunrise, Jenny Lake (S) out of the week, barns (GOD) on a 65% day | Cause found in T's record: it builds each day around one ski outing and picks the one that leaves the most GOD time; the short fine-in-cloud outing wins because it may start in the dark at no cost. Not from past days' shots. Next: three checkers, then lab tests of fixes (no outing before sunrise; clear day to GOD / S and clear-needing outings first). Nothing into T without your OK. |
+| 0 | **T builds the day around photos, not the ski outing** (you, 6 Dec: "build around the photos"; no stop before sunrise) | Building on the test lane: a clear day goes to GOD / S photo places first (barns included); an outing takes a clear day only if it is a GOD / S place that needs the peaks; lowest tier dropped first; nothing before sunrise except a GOD / S sunrise shot. Jenny Lake set to 5 hours on all three trips. Then replay of the 6 Dec plan, bench weeks, three checkers, results to you. Nothing into live T without your OK. |
 
 ## Next
 
