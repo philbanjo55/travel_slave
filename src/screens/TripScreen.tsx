@@ -618,8 +618,10 @@ export default function TripScreen() {
   // Today only: where "now" (trip time) falls among the rows, and which rows are over.
   const nowRows: any[] = ghostRows ? ghostRows.map(r => r.item) : stops;
   const nowAt = OPTION3_UI && !stopsOn && !!day?.date && day.date === clock.date ? nowPlace(nowRows, clock.min, labelMinutes) : null;
-  // "Done for today" under today's last stop, while today is not over and not shown as T's plan to accept
-  const doneLink = OPTION3_UI && !stopsOn && !ghostRows && !!day?.date && day.date === clock.date && !pastDay && reviewCards.length > 0;
+  // "Done for today" under today's last stop, while today is not over and not shown as T's plan to accept (the Accept
+  // bar open). Not `!ghostRows`: on this look the timeline is always T's day merged with yours, so ghostRows is set on
+  // every day T has a plan for, and the link never showed (emulator, 6 Dec 2026).
+  const doneLink = OPTION3_UI && !stopsOn && !ghost && !!day?.date && day.date === clock.date && !pastDay && reviewCards.length > 0;
   // Rows that overlap in time (T1), and each row's drive from the row above it in clock order (T15).
   // On the merged timeline only rows of the same list (yours, or T's) are checked against each other (NEW-1, round 5).
   const rowKinds = ghostRows ? ghostRows.map(r => ({ kind: r.tag.kind, mineTime: r.tag.change?.was ?? null })) : null;

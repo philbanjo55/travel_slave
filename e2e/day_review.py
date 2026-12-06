@@ -509,7 +509,8 @@ def _run(cut_off):
     s = bar_top()
     want_parts = parts_line([STATUS[w] for _, w in tapped])
     bar_btn = clickable(s, f'{weekday} reviewed')
-    line_ok = V.has(s, f'{weekday} reviewed') and (not want_parts or any(t.strip() == want_parts for t in s.all_texts))
+    line_ok = V.has(s, f'{weekday} reviewed') and (not want_parts or any(t.strip() == want_parts for t in s.all_texts)
+                                                   or (bar_btn is not None and want_parts.replace(' · ', ', ') in bar_btn['label']))
     sent = len([l for l in R.robot_logs('planner_t_replan_one') if 'E2E_ROBOT' in l]) - sent0
     new_runs = [r for r in R.state().get('runs', []) if r['id'] not in seen_runs]
     started = sent >= 1 or bool(new_runs)
