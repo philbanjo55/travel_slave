@@ -15,7 +15,6 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 | # | Item | Status |
 |---|------|--------|
 | 4a | **End-of-day review** (new, 5 Dec) | After the last stop or a 'Day done' tap: walk each stop, mark Nailed / Go back for better / Missed, photos, a note; T re-plans from the marks. Before / after drawn 6 Dec: https://claude.ai/artifact/6QNDBWcp7hu7YQnu4ZFb8t. You OK'd it 6 Dec ("End of day review looks good"). Built and passed the emulator (every review check, online and offline; two small bugs it found fixed). Before / after from the real app: https://claude.ai/artifact/AiyrbthMzfWQSRwKtzAXjN. You OK'd it 6 Dec evening; sent to your TEST app (instant update). Wording of the top line to tidy in the next batch. |
-| 5 | **Light tie-break off on every trip: bench test** | Running since 5 Dec ~9:30 PM ET: on vs off, 76 Teton weeks, graded per place; Faroes pair re-graded per place. Report only. |
 | 7 | **Camera-look margin** on Teton Live | Running since the 4 Dec roll; compare on mixed mornings, then report. |
 | 8a | **Re-check morning odds** after a week of the copy filter | ~10 Dec, on winter-odds days (you OK'd leaving T as is, 5 Dec). If still hopeful: bench-test an hour-of-day term. |
 | 9 | **Test tool fix**: "nailed again" flag from a rounded number | Not started. Test lane only. |
@@ -28,7 +27,7 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 
 ## Decision needed (you)
 
-Nothing right now.
+**Light tie-break: turn it off on every trip?** (test you OK'd 5 Dec; 76 Teton weeks, three checkers agree, 6 Dec ~7 PM ET.) Off vs on, a week: GOD the same (+0.03 +/- 0.03; all three GODs 57 vs 59 weeks, within noise), S the same, A +0.26 good shots, all good shots +0.32 +/- 0.13, sunrise / sunset good shots +1.4; on mostly adds midday repeat visits to places already shot. No rule breaks. My pick: off, every trip. Then the Faroes weeks and the clear-day fix rerun with it off before anything goes live.
 
 ### Item 6 explained
 
