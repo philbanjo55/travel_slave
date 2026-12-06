@@ -8,14 +8,13 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 
 | # | Item | Status |
 |---|------|--------|
-| 1 | **"Wanted, not today" list for stops T skips** | Ready, fully tested (6 Dec): two rounds of three checkers, logic checks, database changes tested without saving, emulator beside today's app (every Wanted check passes, Accept's numbers add up). Waiting for your OK to send 2 database changes + the app update. You can Re-plan; don't tap "Use T's plan" on Teton Live until then. |
 | 4a | **Nightly review of the practice trips** | Every night 7:41 PM ET, pings your phone. |
 
 ## Next
 
 | # | Item | Status |
 |---|------|--------|
-| 4a | **End-of-day review** (new, 5 Dec) | After the last stop or a 'Day done' tap: walk each stop, mark Nailed / Go back for better / Missed, photos, a note; T re-plans from the marks. Before / after for your OK first. Up next after Wanted, not today. |
+| 4a | **End-of-day review** (new, 5 Dec) | After the last stop or a 'Day done' tap: walk each stop, mark Nailed / Go back for better / Missed, photos, a note; T re-plans from the marks. Before / after for your OK first. Next up (Wanted, not today shipped 6 Dec). |
 | 5 | **Light tie-break off on every trip: bench test** | Running since 5 Dec ~9:30 PM ET: on vs off, 76 Teton weeks, graded per place; Faroes pair re-graded per place. Report only. |
 | 7 | **Camera-look margin** on Teton Live | Running since the 4 Dec roll; compare on mixed mornings, then report. |
 | 8a | **Re-check morning odds** after a week of the copy filter | ~10 Dec, on winter-odds days (you OK'd leaving T as is, 5 Dec). If still hopeful: bench-test an hour-of-day term. |
