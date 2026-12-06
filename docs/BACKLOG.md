@@ -8,7 +8,7 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 
 | # | Item | Status |
 |---|------|--------|
-| 1 | **"Wanted, not today" list for stops T skips** | Fixing all 8 review findings; nothing goes to your phone or the live system until you OK it. Done: the practice-trip copy no longer wipes a set-aside stop's rating (tested in throw-away runs). App fixes being built, then emulator beside today's app, then results to you. Until then, don't tap "Use T's plan" on Teton Live. |
+| 1 | **"Wanted, not today" list for stops T skips** | Ready, waiting for your OK. All 8 fixed + 4 from the checkers; 44 logic checks pass; emulator beside today's app: every Wanted check passes, no new fail at the same time of day. To send on your OK: 2 database changes + the app update. You can Re-plan; don't tap "Use T's plan" on Teton Live until then. |
 | 4a | **Nightly review of the practice trips** | Every night 7:41 PM ET, pings your phone. |
 
 ## Next
@@ -16,7 +16,7 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 | # | Item | Status |
 |---|------|--------|
 | 4a | **End-of-day review** (new, 5 Dec) | After the last stop or a 'Day done' tap: walk each stop, mark Nailed / Go back for better / Missed, photos, a note; T re-plans from the marks. Before / after for your OK first. Up next after Wanted, not today. |
-| 5 | **Light tie-break off on every trip: bench test** | Not started (you said yes). |
+| 5 | **Light tie-break off on every trip: bench test** | Running since 5 Dec ~9:30 PM ET: on vs off, 76 Teton weeks, graded per place; Faroes pair re-graded per place. Report only. |
 | 7 | **Camera-look margin** on Teton Live | Running since the 4 Dec roll; compare on mixed mornings, then report. |
 | 8a | **Re-check morning odds** after a week of the copy filter | ~10 Dec, on winter-odds days (you OK'd leaving T as is, 5 Dec). If still hopeful: bench-test an hour-of-day term. |
 | 9 | **Test tool fix**: "nailed again" flag from a rounded number | Not started. Test lane only. |
