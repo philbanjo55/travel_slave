@@ -8,7 +8,7 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 
 | # | Item | Status |
 |---|------|--------|
-| 0 | **T builds the day around photos, not the ski outing** (you, 6 Dec: "build around the photos"; no stop before sunrise) | Building on the test lane: a clear day goes to GOD / S photo places first (barns included); an outing takes a clear day only if it is a GOD / S place that needs the peaks; lowest tier dropped first; nothing before sunrise except a GOD / S sunrise shot. Jenny Lake set to 5 hours on all three trips. Then replay of the 6 Dec plan, bench weeks, three checkers, results to you. Nothing into live T without your OK. |
+| 0 | **T builds the day around photos, not the ski outing** (you, 6 Dec: "build around the photos"; no stop before sunrise) | Building on the test lane: a clear day goes to GOD / S photo places first (barns included); an outing takes a clear day only if it is a GOD / S place that needs the peaks; lowest tier dropped first; nothing before sunrise except a GOD / S sunrise shot. Jenny Lake set to 5 hours on all three trips. Then replay of the 6 Dec plan, bench weeks, three checkers, results to you. Nothing into live T without your OK. First count over 76 past weeks of T as it is (one pass, not cross-checked yet): Emily's Pond before sunrise on 47 of 81 days planned; barns on a day forecast under 25% on 29 days, never got in 17 weeks; Jenny Lake never got in 30 weeks; a mid-day wait of 1 h+ on 70 of 532 days. The fix must bring these down. |
 
 ## Next
 
