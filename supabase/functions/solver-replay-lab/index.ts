@@ -1105,7 +1105,11 @@ Deno.serve(async (req) => {
       const sunMs = SUN_START ? sunrise(day.date, mid.lat, mid.lng, tz!) : 0;
       const sunSlot = SUN_START ? Math.max(0, Math.ceil((sunMs - dayStart) / (SLOT * 60000))) : 0;
       const sunEarly = SUN_START && cfg.sunrise_early_min != null ? Math.max(0, Math.ceil((sunMs - Number(cfg.sunrise_early_min) * 60000 - dayStart) / (SLOT * 60000))) : 0;
-      const loOf = (n: number) => !SUN_START || noteBand.has(nodes[n].group) ? 0 : nodes[n].w >= 5 && !nodes[n].once ? sunEarly : sunSlot;
+      // sunrise_outing_min (off = unset): a GOD / S once-only outing (Jenny Lake) may start that many minutes before sunrise
+      // (first light: the ski in comes before the shot). Bench pf1b_photo: without it Jenny Lake lost its 7:15 AM start on the
+      // ski-return morning, where it had been got in 5 of 76 weeks.
+      const sunOuting = SUN_START && cfg.sunrise_outing_min != null ? Math.max(0, Math.ceil((sunMs - Number(cfg.sunrise_outing_min) * 60000 - dayStart) / (SLOT * 60000))) : sunSlot;
+      const loOf = (n: number) => !SUN_START || noteBand.has(nodes[n].group) ? 0 : nodes[n].w >= 5 ? (nodes[n].once ? sunOuting : sunEarly) : sunSlot;
 
       // V per node per slot, W = best V over the visit window starting there.
       const V: (Uint8Array | null)[][] = nodes.map(() => new Array(nSlots).fill(null));
