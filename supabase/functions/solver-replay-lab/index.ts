@@ -2180,10 +2180,18 @@ Deno.serve(async (req) => {
         // How good each place looks on each of the next 3 days (best moment, forecast mean).
         const atH = (h: number) => (h < nFc ? fcSc[h] : ltSc[h]);
         const looks = days.map((d, h) => planDay({ ...d, light: h >= nFc }, atH(h), false));
+        // far_w / later_w (lab, off = 1; 6 Dec 2026): the days ahead read rosier than tomorrow, so 'save the GOD place for
+        // later' beat 'go tomorrow' (bench pf3_now week 2024-12-09: the barns candidate lost to Jenny Lake on a clear day, GOD
+        // 7.1 vs 8.7, and the barns were never got). Two causes: (1) a forecast made 4+ days ahead has no rain / wind
+        // markdown (no such data at those leads), so its values average ~25% above the day-ahead ones (76 weeks: 0.49 / 0.51 /
+        // 0.54 at leads 1-3, 0.63 / 0.59 / 0.64 at 4-6): far_w scales those days; (2) the Monte Carlo stand-in gives every
+        // place its best moment of a later day, while tomorrow's plan is a real route: later_w scales the stand-in's later days.
+        const FAR_W = Number(cfg.far_w ?? 1), LATER_W = Number(cfg.later_w ?? 1);
+        const farOf = (h: number) => (h >= 3 && h < nFc ? FAR_W : 1);
         const best = (x: number, h: number) => {
           const p = looks[h]; let b = 0;
           for (let i = p.winLo; i <= p.winHi; i++) { const w = p.W(x, i); if (!w) continue; let t = 0; for (const v of w) t += v; b = Math.max(b, t / w.length / 250); }
-          return b;
+          return b * farOf(h);
         };
         const val = (u: number[], h: number) => h < days.length && okOn(u, remaining[h]) ? Math.max(...u.map(x => best(x, h))) : -1;
         // Long places (>= 90 min) are spread over the days left: each on a day it
@@ -2792,6 +2800,8 @@ Deno.serve(async (req) => {
             for (const x of freeNodes) {
               const b = new Uint8Array(S);
               for (let i = p.winLo; i <= p.winHi; i++) { const w = p.W(x, i); if (!w) continue; for (let k = 0; k < S; k++) { const v = w[k % w.length]; if (v > b[k]) b[k] = v; } }
+              const sc = h >= 1 ? LATER_W * farOf(h) : 1;
+              if (sc !== 1) for (let k = 0; k < S; k++) b[k] = Math.round(b[k] * sc);
               if (h >= nFc) { const sh = new Uint8Array(S); for (let k = 0; k < S; k++) sh[k] = b[(k * 7 + h * 13) % S]; m.set(x, sh); } else m.set(x, b);
             }
             return m;
