@@ -2404,6 +2404,10 @@ Deno.serve(async (req) => {
           // tier_first: highest tier first, then the most urgent.
           const tw = (u: number[]) => tierFirst ? Math.max(...u.map(x => nodes[x].ws)) : 0;
           want = longs.filter((_, k) => bestA[k] === 0).sort((a, b) => tw(b) - tw(a) || daysLeft(a) - daysLeft(b) || durOf(b) - durOf(a));
+          // long_cands: a long photo place (barns) on its last day that the day search could not seat (a short day, e.g. the
+          // ski-return morning) is still required tomorrow, as it is when it is not a long place (bench pfL2_long, 6 Dec 2026:
+          // 4 weeks lost the barns on exactly that morning).
+          if (LC) for (const u of pfBig) if (!want.includes(u) && lastDay(u) === 0 && !req.includes(u)) req.push(u);
         } else if (fmv === 2) {
           req = open.filter(u => durOf(u) < 90 && lastDay(u) === 0);
           want = longs.filter((_, k) => bestA[k] === 0).sort((a, b) => durOf(b) - durOf(a));
