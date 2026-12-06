@@ -1,6 +1,6 @@
 #!/bin/bash
 # usage: mkdraft.sh <name> '<extra json>' -> a lab copy of the week draft draft_T 14728 (made 04:23 UTC 6 Dec), status 'stopped', local only.
-: "${Q:?set Q to a script that runs one SQL statement and prints JSON}
+: "${Q:?set Q to a script that runs one SQL statement and prints JSON}"
 SP=${SP:-.}
 NAME=$1; EXTRA=${2:-'{}'}
 CFG=$(jq -c '.[] | .row_to_json | select(.id == 14728) | .config' $SP/runs_live.json)

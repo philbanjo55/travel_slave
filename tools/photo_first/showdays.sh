@@ -1,4 +1,4 @@
 #!/bin/bash
 # usage: showdays.sh <run_id> -> each planned night of a run (local times)
-: "${Q:?set Q to a script that runs one SQL statement and prints JSON}
+: "${Q:?set Q to a script that runs one SQL statement and prints JSON}"
 bash $Q "select d.night, d.replay_date, d.stats -> 'mc' ->> 'chose' chose, d.stats -> 'photo_first' ->> 'odds' odds, d.stats -> 'photo_first' ->> 'good' good, d.stats -> 'pol' -> 'fill' fill, (select string_agg(to_char((e ->> 'start')::timestamptz at time zone 'America/Denver', 'HH24:MI') || ' ' || left(e ->> 'name', 22) || coalesce(' [' || ss.tier || ']', ''), ' | ' order by (e ->> 'start')::timestamptz) from jsonb_array_elements(d.visits) e left join solver_stop_settings ss on ss.stop_id = (e ->> 'stop_id')::uuid where coalesce((e ->> 'booked')::boolean, false) = false) v from replay_run_days d where d.run_id = $1 and d.kind = 'mrmc' order by d.night" | jq -r '.[] | "\(.replay_date) chose=\(.chose) odds=\(.odds) good=\(.good) fill=\(.fill|tostring|.[0:160])\n    \(.v)"'

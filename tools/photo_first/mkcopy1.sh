@@ -1,6 +1,6 @@
 #!/bin/bash
 # usage: mkcopy.sh <name> '<extra json>'  -> prints new run id. A lab copy of live run 14428 at night 1 (state of night 2: smoke test of the re-plan steps) (evening of 5 Dec), status 'stopped' so no cron touches it.
-: "${Q:?set Q to a script that runs one SQL statement and prints JSON}
+: "${Q:?set Q to a script that runs one SQL statement and prints JSON}"
 SP=${SP:-.}
 NAME=$1; EXTRA=${2:-'{}'}
 STATE=$(jq -c '.[0].row_to_json.state' $SP/state_14428_night2.json)

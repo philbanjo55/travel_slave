@@ -1,6 +1,6 @@
 #!/bin/bash
 # usage: step.sh <run_id> [max steps]  -> POSTs the run to the LOCAL lab planner until its night plan is saved (stage night) or the night moves on. Lab runs only.
-: "${Q:?set Q to a script that runs one SQL statement and prints JSON}
+: "${Q:?set Q to a script that runs one SQL statement and prints JSON}"
 RUN=$1; MAX=${2:-12}
 LANE=$(bash $Q "select config ->> 'lane' lane, config ->> 'publish' pub from replay_runs where id = $RUN" | jq -r '.[0] | .lane + "/" + (.pub // "null")')
 if [ "$LANE" != "lab/false" ]; then echo "refusing: run $RUN is $LANE"; exit 1; fi

@@ -1,6 +1,6 @@
 #!/bin/bash
 # usage: stepall.sh <run_id> [max] -> POST a LAB run to the local planner until every night is planned
-: "${Q:?set Q to a script that runs one SQL statement and prints JSON}
+: "${Q:?set Q to a script that runs one SQL statement and prints JSON}"
 RUN=$1; MAX=${2:-60}
 LANE=$(bash $Q "select config ->> 'lane' lane, config ->> 'publish' pub from replay_runs where id = $RUN" | jq -r '.[0] | .lane + "/" + (.pub // "null")')
 if [ "$LANE" != "lab/false" ]; then echo "refusing: run $RUN is $LANE"; exit 1; fi
