@@ -2812,6 +2812,13 @@ Deno.serve(async (req) => {
           const outs = longs.filter((u, k) => !want.includes(u) && okOn(u, remaining[0]) && !held.includes(u) && !protBig.includes(u) && !mfAdd.includes(u)
                                             && !pfLow.includes(u) && !pfNoOut.includes(u) && !(pfBig.includes(u) && win[k][0] === 0));
           const candTag = (u: number[]) => (pfBig.includes(u) ? 'photo ' : 'outing ') + nodes[u[0]].name;
+          // dyn_cands (run config, Phil 6 Dec 2026: "The plans should be absolutely dynamic and not preset"): besides T's own
+          // best route and the ski outings, tomorrow's options include the best day built around EACH GOD / S place still
+          // wanted that night (short or long, skied or not), made afresh from the night's state. A 4-hour place (the barns) is
+          // otherwise cut early by the route search, which keeps routes of quick high-value stops.
+          const dynU = cfg.dyn_cands && tierFirst
+            ? open.filter(u => hiU(u) && okOn(u, remaining[0]) && !held.includes(u) && !req.includes(u) && !want.includes(u) && !outs.includes(u) && !u.every(x => skip.has(x)))
+            : [];
           // photo_first (3): a candidate is polished before it is scored (photo_polish_cands false = as the beam left it).
           const pfPol = PF && !!cfg.polish_k && cfg.photo_polish_cands !== false;
           const polC = (p: DayPlan, s: State, l: number[][]) => { if (!pfPol) return { p, st: s }; const r = polish(fcSc[0], p, s, l.flatMap(mustOf)); return { p: r.p, st: r.st }; };
@@ -3039,6 +3046,7 @@ Deno.serve(async (req) => {
             tryList([...req], 'no outing');
             if (tierFirst && [...req, ...want].some(u => !hiU(u))) tryList([...req, ...want].filter(hiU), 'big only');
             for (const u of outs) if (keepOut.has(u)) tryList([...req, u], candTag(u));
+            for (const u of dynU) tryList([...req, u], 'place ' + uName(u));
             await mark('cands');
             const vb = makeVb();
             await mark('vb');
@@ -3096,7 +3104,8 @@ Deno.serve(async (req) => {
               const ids = (l: number[][]) => l.map(u => u.map(x => nodes[x].id));
               todo = [{ tag: 'no outing', units: ids(byTier([...req])) },
                 ...(tierFirst && [...req, ...want].some(u => !hiU(u)) ? [{ tag: 'big only', units: ids(byTier([...req, ...want].filter(hiU))) }] : []),
-                ...outs.filter(u => keepOut.has(u)).map(u => ({ tag: candTag(u), units: ids(byTier([...req, u])) }))];
+                ...outs.filter(u => keepOut.has(u)).map(u => ({ tag: candTag(u), units: ids(byTier([...req, u])) })),
+                ...dynU.map(u => ({ tag: 'place ' + uName(u), units: ids(byTier([...req, u])) }))];
               await mark('cands');
               // Round-trip through JSON so the next step sees exactly what a saved stage holds.
               if (!goOn()) return await saveMc(cs, todo);
