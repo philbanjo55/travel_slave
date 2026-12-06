@@ -234,7 +234,7 @@ export async function fetchFullTrip(tripId: string, withAside = false) {
       stops: stopsByDay[day.id] || [],
     })),
     // The screens only draw stops on a day; the TEST app's "Wanted, not today" list reads this (services/wantedPure).
-    ...(withAside ? { aside: (await ratedOffDay(stopsData as any[])) ?? (await savedAside(tripId)) } : null),
+    ...(withAside ? { aside: (await ratedOffDay(stopsData as any[])) ?? (await savedAside(tripId, stopsData as any[])) } : null),
   };
 }
 
@@ -257,10 +257,12 @@ async function ratedOffDay(stops: any[]): Promise<any[] | null> {
 }
 
 // The list saved on the phone with the trip, when the read above failed (the saved copy is not emptied by one bad read).
-async function savedAside(tripId: string): Promise<any[]> {
+// Only the saved ones still on no day now, as the fresh rows (checkers, 5 Dec 2026: a stop back on a day showed twice).
+async function savedAside(tripId: string, stops: any[]): Promise<any[]> {
   try {
     const { getCachedFullTrip } = require('./database');
-    return (await getCachedFullTrip(tripId))?.aside ?? [];
+    const off = new Map((stops ?? []).filter((s: any) => s?.id && s.day_id == null).map((s: any) => [s.id, s]));
+    return ((await getCachedFullTrip(tripId))?.aside ?? []).filter((x: any) => off.has(x?.id)).map((x: any) => off.get(x.id));
   } catch { return []; }
 }
 

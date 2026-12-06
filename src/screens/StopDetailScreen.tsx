@@ -211,8 +211,14 @@ export default function StopDetailScreen() {
   const { ref: refPhotos, field: fieldPhotos } = splitStopPhotos(allPhotos);   // also what the 3D view's photo card shows
 
   const handlePhotoLongPress = (photoId: string, type: string, after?: () => void) => {
-    if (allPhotos.find((p: any) => p.id === photoId)?.borrowed) {
+    const ph = allPhotos.find((p: any) => p.id === photoId);
+    if (ph?.borrowed) {
       Alert.alert('From your real trip', 'This photo can only be removed on the real trip.');
+      return;
+    }
+    // a photo shown from another visit of the place (a stop on no day borrows them by name): removed there, not here
+    if (ph?.stop_id && ownIds.length && !ownIds.includes(ph.stop_id)) {
+      Alert.alert('From another visit', 'This photo belongs to another visit of this place. Remove it on that visit.');
       return;
     }
     Alert.alert('Delete Photo', `Remove this ${type} photo?`, [
