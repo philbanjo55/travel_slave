@@ -1,0 +1,202 @@
+[
+ {
+  "id": "T13",
+  "title": "A \"Fine in cloud\" stop shows 5%, and its own page says Toss-up",
+  "verdict": "CAN'T TELL",
+  "before": "No fine-in-cloud stop is on a day ahead (proof-T13 skipped). Swan Lake appears only on Mon 30 Nov (over): its stop page says 'Even at 3:15 PM, your stay's best moment: all 6 say peaks hidden', 'This visit is over', and shows no 'Fine in cloud' badge.",
+  "after": "'CHECK proof-T13 SKIP no fine-in-cloud stop ahead whose time has not passed' (logs19/proof_sense_proof.log). Swan Lake and Emily's Pond are on finished days only; no 'Fine in cloud' badge on any Wed or Thu card (after19/b/015-018, 073-076).",
+  "why": "Needs a fine-in-cloud stop (Swan Lake / Emily's Pond) on a day not yet over, with its trip card and stop page side by side."
+ },
+ {
+  "id": "T5b",
+  "title": "Jenny Lake shows no chance at all",
+  "verdict": "CAN'T TELL",
+  "before": "Tue is over; Jenny Lake reads '10:45 AM – 5:15 PM · Jenny Lake · S · Done' and is on no later day (Wed: 'Not in T's week: Jenny Lake').",
+  "after": "Jenny Lake is only on finished days: its page reads 'T · TUE 1 DEC · Over · This visit is over' (TEXT [tour-124-stop-jenny-lake-2]); Subjects tab 'Jenny Lake. No day ahead' (TEXT [tour-139-planner-subjects-1]); Stops page 'Jenny Lake · Ski 9.2 mi loop · ~4 h · 6 shots · 6h 30m' with no Best line (after19/a/128_stops-2.jpg). 'CHECK proof-T5b SKIP'.",
+  "why": "No live Jenny Lake visit to check. Needs Jenny Lake planned on a day ahead."
+ },
+ {
+  "id": "S17",
+  "title": "Swan Lake's climb is given three ways",
+  "verdict": "CAN'T TELL",
+  "before": "All on-screen numbers agree: '3.2 mi loop · 210 ft up · ~1.5 h' and 'Ski route: 3.2 mi loop · ~1.5 h, 210 feet of climbing'. The stop's own note (which held '300 ft' / '209 ft') was not opened in any screen. This is your own note text, not app code.",
+  "after": "Every app number agrees: 'Ski route: 3.2 mi loop · ~1.5 h, 210 feet of climbing' and '3.2 mi loop · 210 ft up · ~1.5 h' (proof stop-swan pages; 'CHECK proof-S17 PASS climb [210, 210, 210, 210]'); Stops page 'Swan Lake–Heron Pond Loop · Ski 3.2 mi loop · ~1.5 h'. The stop's own note (your text with '300 ft' / '209 ft') was not opened on any run-19 screen (the note opened, proof-S12, is another stop's: 'Parking (road shoulder, confirm): ... Spot A — roadside above the ...').",
+  "why": "App side agrees; your note text is still unread. Needs Swan Lake's info note opened in full."
+ },
+ {
+  "id": "NEW-6",
+  "title": "Thu: 'T'S PLAN 4/10 · your own list 5/10' and 'Use T's plan'; Details: 'Teton Point Turnou…",
+  "verdict": "CAN'T TELL",
+  "before": "No day where T's plan scores below your list: Wed T 4 vs your 3, Thu T 2 vs your 2 (equal; T saves 22 min of driving).",
+  "after": "No day ahead where T scores below your list: Wed 'T'S PLAN 3 /10 · Long shot day · your own list 2/10' (after19/b/015_d6-page-1.jpg), Thu 'T'S PLAN 2 /10 · Long shot day · your own list 2/10' with 'Use T's plan' and '1 h 12 driving · 50 min less than your own list (2 h 02)' (TEXT [tour-73-d7-page-1]). 'CHECK proof-NEW6 SKIP'.",
+  "why": "The case did not occur (Thu is a tie, T saves 50 min of driving, so offering Use T's plan is fair). Needs a day where T's number is below yours."
+ },
+ {
+  "id": "R3-2",
+  "title": "Today's card says peaks out, every camera says hidden",
+  "verdict": "PARTLY",
+  "before": "Today is over. Jenny Lake's page still reads 'Weather at 10:45 AM: 33°F, All 6 say peaks out at 10:45 AM, best of your stay' for the finished visit, while Feeds read the cameras' 3:35 PM pictures as 'peaks hidden, cloud covering the peaks'. No live 'today' card to judge.",
+  "after": "No card says 'peaks out' against the cameras. But at 11:03-11:08 AM Moulton, under way, reads '34°F · sources unsure about the peaks · Long shot · Under way · T stays to 12:15 PM · 20% CHANCE' (after19/b/016_d6-page-2.jpg; stop page 'Under way · At your 8:00 AM – 12:05 PM: best around 8:00 AM, inside your stay', after19/b/029) while every camera on Feeds reads 'Read on the 11:05 AM / 11:08 AM / 11:10 AM / 11:11 AM / 11:12 AM picture: peaks hidden, cloud covering the peaks' (TEXT [tour-143..150-feeds], a/143-150) and the Planner 'CAMERAS NOW ... cloud on the hills' (proof/380). 'CHECK proof-R3-2 PASS cameras now ('hidden', 8, 8) ... lines on screen []'.",
+  "why": "The card no longer contradicts the cameras outright, but the stop you are standing at still shows only the forecast sources ('unsure', 20%) while 8 of 8 cameras say hidden right now; nothing on the card or stop page mentions the cameras (see also N8-1)."
+ },
+ {
+  "id": "R3-3",
+  "title": "T moves North of Kelly from a Toss-up to a pre-sunrise Long shot, with a reason that does not fit",
+  "verdict": "PARTLY",
+  "before": "No pre-sunrise move now, and the move is explained in Wed Details: 'North of Kelly → Thu 8:15 AM instead: lower there (19% vs 51% here); at your 2:00 PM T waits at Teton Point Turnout for 3:45 PM'. So it still goes from a Toss-up (51%, Stops page 'Best: Wed · Toss-up') to a Long shot (19%), and the reason given says T is idle at that time (Plans tab: '110 min wait' at Teton Point).",
+  "after": "North of Kelly is now dropped from the trip, not moved: Wed card 'North of Kelly · A · T skips this · Long shot' and chip '− North of Kelly' (after19/b/017, 015); Details '· North of Kelly: left out, 30% here; no other day ahead has it' (TEXT [tour-19-d6-details-1]); its stop page 'T · WED 2 DEC · Long shot · 30% CHANCE · At your 2:00 PM · side light · Not in T's plan this day' and 'Thursday 3 Dec: not in T's plan' (TEXT [tour-53..56-stop-north-of-kelly]). No pre-sunrise slot, no invented reason.",
+  "why": "Wording is honest, but T now gives up an A place for the whole trip with no reason, at a time its own plan is idle (Plans tab '91 min wait', see N5-8). Phil decided to leave the planner side (2 Dec)."
+ },
+ {
+  "id": "R3-4",
+  "title": "T's own Wed plan does not fit its drive home",
+  "verdict": "FIXED",
+  "before": "T's own Wed plan still does not fit: 'Snake River Overlook 4:30 PM – 5:15 PM · Ends after sunset', then '31 min drive, arrives 31 min late' to 'Sleep — Mountain Modern Motel 5:15 PM'. It is flagged (amber line and '⚠ T's plan ends after dark: Snake River Overlook to 5:15 PM (sunset 4:46 PM)'), but 'Use T's plan' still offers it unchanged.",
+  "after": "Day bar and Accept bar: '⚠ T's plan ends after sunset: Cunningham Cabin to 5:15 PM (sunset 4:45 PM, dark 5:18 PM), on your list too' (after19/b/015_d6-page-1.jpg; TEXT [tour-22-d6-tplan-1] 'Wed Cunningham Cabin ... on your list too'). Card: '4:30 PM / 5:10 PM Cunningham Cabin · Long shot · Ends after sunset · 36% · T stays to 5:15 PM', then '41 min drive, arrives 36 min late' to '5:15 PM Sleep — Mountain Modern Motel' (TEXT [tour-18-d6-page-4]).",
+  "why": "The warning now says it is on your list too and that T is done before dark (5:15 < 5:18). The 'arrives 36 min late' line is your own list (your Cunningham ends 5:10, +41 min) against the placeholder Sleep row, and is shown as such."
+ },
+ {
+  "id": "R4-1",
+  "title": "Details don't explain every move, and one reason argues against it",
+  "verdict": "PARTLY",
+  "before": "Wed Details now list every move: Teton Point, Snake River, 'Oxbow Bend → Thu 12:45 PM instead: better there (26% vs 20% here)', 'Cunningham Cabin (both visits) → Thu 11:30 AM instead: lower there (26% vs 56% here)', 'North of Kelly … lower there (19% vs 51% here)', 'Shane Cabins … lower there (34% vs 52% here)'. Three of those reasons still argue against the move ('lower there'), with 'T waits at Teton Point Turnout for 3:45 PM' as the only explanation.",
+  "after": "Thu Details list every change with a reason (after19/b/078_d7-details-2.jpg: Shane, Teton Point, Cunningham, Snake River x2, Oxbow, Willow Flats, Glacier View). Wed Details: '· Snake River Overlook from Thu at 3:30 PM: 36% here, vs 25% at your Thu 7:05 AM', '· North of Kelly: left out, 30% here; no other day ahead has it', '· Shane Cabins + Gros Ventre River → Thu 7:15 AM instead: T moved it to a lower chance (25% there vs 30% here)' (TEXT [tour-19-d6-details-1]). Your 8:40 AM Cunningham, which Thu says T moved ('Cunningham Cabin from Wed at 9:45 AM: 28% here, vs 20% at your Wed 8:40 AM'), appears on Wed only as 'Earlier today your list had Oxbow Bend (7:10 AM), Cunningham Cabin (8:40 AM).'",
+  "why": "Two Wed moves (North of Kelly dropped, Shane to a lower chance) still have no reason, and Wed never says the 8:40 Cunningham went to Thursday."
+ },
+ {
+  "id": "N5-8",
+  "title": "T plans a long idle wait instead of shooting a better-chance stop",
+  "verdict": "NOT FIXED",
+  "before": "Plans tab, Wed: 'Teton Point Turnout … 25 min drive · 110 min wait' (about 1:55–3:45 PM). In that same window your North of Kelly (2:00 PM, 51%) and Shane Cabins (2:45 PM, 52%) are moved to Thu at 19% and 34%. Stops page: 'North of Kelly … Best: Wed · Toss-up', 'Shane Cabins … Best: Wed · Toss-up'.",
+  "after": "Plans tab Wed (T's morning re-plan (cameras), made 8:56 AM): '1:00p Skinny Skis — Return · 23 min drive · 22 min wait', then '3:30p Snake River Overlook · 36% chance · soft · best at 4:00 PM · Moved here from another day · 29 min drive · 91 min wait' (TEXT [tour-138-planner-plans-1]). In that idle window your North of Kelly (2:00 PM, 30%) is dropped from the trip ('left out, 30% here; no other day ahead has it') and Shane Cabins (S, 2:45 PM, 30%) goes to Thu 7:15 AM at 25% (TEXT [tour-19-d6-details-1]).",
+  "why": "T still idles ~1.5 h on Wednesday afternoon while giving up one place and moving an S place to a lower chance. Planner behaviour; Phil said leave it (2 Dec)."
+ },
+ {
+  "id": "N6-1",
+  "title": "Cunningham's move is 'worse' on one screen and 'better' on two others",
+  "verdict": "FIXED",
+  "before": "Wed Details: 'Cunningham Cabin (both visits) → Thu 11:30 AM instead: T moved it to a lower chance (26% there vs 56% here)'. Thu Details: 'Cunningham Cabin from Wed at 11:30 AM: 26% here, vs 20% on Wed'. Cunningham stop page (Wed 8:40 AM): 'T does it Thu 11:30 AM instead · better there (26% vs 20% here)'. Same move, Wed figure 56% on one screen and 20% on the others.",
+  "after": "Thu now pairs its Cunningham with the Wed visit T actually drops: Thu Details '· Cunningham Cabin from Wed at 9:45 AM: 28% here, vs 20% at your Wed 8:40 AM' (after19/b/078), chip '← Cunningham Cabin from Wed', card '9:45 AM Cunningham Cabin · 35°F · ... · T adds this (from Wed) · 28%' (b/075). Wed keeps T at 4:30 PM ('4:30 PM Cunningham Cabin ... 36% CHANCE · T stays to 5:15 PM', b/017) and no screen calls the move both better and worse.",
+  "why": "The two days now tell the same story about which visit moved. The remaining gap (Wed calls the moved 8:40 visit 'Done') is under N7-4."
+ },
+ {
+  "id": "N7-1",
+  "title": "Moulton's visit ends 12:15 PM on the trip page, 12:05 PM (4h 5m) on its own page",
+  "verdict": "FIXED",
+  "before": "Trip page Wed: '8:00 AM / 12:15 PM · T.A. Moulton Barn, John Moulton Barn + Pink House' (after18/deep/017_d6-page-2.jpg); Plans tab legs add up only with 12:15. Its stop page header: '8:00 AM — 12:05 PM · 4H 5M' and 'Under way · At your 8:00 AM – 12:05 PM' (deep/030_stop-t-a-moulton-barn-john--2.jpg, proof/438). Stops page: 'T.A. Moulton Barn ... 13 shots · 4h 5m' (TEXT [tour-120-stops-1]).",
+  "after": "Trip page: '8:00 AM / 12:05 PM T.A. Moulton Barn ... Long shot · Under way · T stays to 12:15 PM' (after19/b/016_d6-page-2.jpg). Stop page: '8:00 AM — 12:05 PM · 4H 5M', 'Under way · At your 8:00 AM – 12:05 PM ...', 'T stays to 12:15 PM' (after19/b/029; TEXT [tour-26/29-stop-t-a-moulton]). Stops page '13 shots · 4h 5m' (a/127). 'CHECK proof-N7-1 PASS'.",
+  "why": "Every screen shows your end 12:05 PM and labels T's 12:15 PM as T's."
+ },
+ {
+  "id": "N7-2",
+  "title": "Moulton says rain chance 81%; the day's weather says up to 33%",
+  "verdict": "FIXED",
+  "before": "Moulton stop card at 8:00 AM: 'Cloud 99% · Low cloud 92% · Rain chance 81% · 4 mph SW', 'about 0.1 mm at 8:00 AM' (deep/030, TEXT [tour-28-...-weather-more]). Same day, Details: 'DAY WEATHER 28–39°F · gusts to 9 mph · rain or snow chance up to 33%' (deep/021_d6-details-2.jpg). Cunningham, 3 km away, 40 min later: 'Rain chance 30%' (TEXT [tour-45-stop-cunningham-cabin-top]).",
+  "after": "Moulton stop card 'Cloud 99% · Low cloud 92% · Rain chance 81%' (after19/b/029) and Wed Details 'DAY WEATHER 33–41°F · gusts to 7 mph · rain or snow chance up to 81%' (TEXT [tour-20-d6-details-2]). Other Wed stops are lower (Oxbow 7:10 '68%', Cunningham 8:40 '37%', North of Kelly 2:00 '0%', Cunningham 4:30 '1%'), all inside 'up to 81%'.",
+  "why": "The day figure is now the highest of the stop cards, so the two screens agree."
+ },
+ {
+  "id": "N7-3",
+  "title": "After the camera re-plan saw hidden peaks, your under-way Cunningham went from 6% to 20%",
+  "verdict": "CAN'T TELL",
+  "before": "8:53 AM: 'Cunningham Cabin 8:40 AM · 33°F · all 7 say peaks hidden · Skip · Under way · 6% CHANCE' (after18/deep2/102_d6-page-2.jpg). 9:00 AM, after 'morning re-plan (cameras), made Wed 8:56 AM': same card '33°F · sources unsure about the peaks · Long shot · Under way · 20% CHANCE' (deep/017) and its page 'Under way · At your 8:40 AM · front light · 20%' (TEXT [tour-45]). Every camera at that hour: 'peaks hidden, cloud covering the peaks' (Feeds), 'cloud on the hills' (Planner).",
+  "after": "This run is 11:00-11:40 AM, long after the 8:56 AM camera re-plan; no camera re-plan happened while screens were taken. The 8:40 visit now reads 'Done' (b/016), and Thu quotes it as '20% at your Wed 8:40 AM' (b/078), the post-camera value; at 8:53 AM in run 18 it was 6%.",
+  "why": "Needs screens just before and after a camera re-plan with the cameras hidden, to see whether a visit's chance still rises and whether anything explains it."
+ },
+ {
+  "id": "N7-4",
+  "title": "T drops your 8:40 AM Cunningham, but the page shows it as kept, under way at the same time as Moulton",
+  "verdict": "PARTLY",
+  "before": "Wed: Moulton '8:00 AM–12:15 PM ... Long shot  Under way' and Cunningham '8:40 AM–9:20 AM ... Long shot  Under way · Overlaps T.A. Moulton Barn' both solid (not faded), above 'NOW 9:00 AM' (deep/017). T's own Wed plan has no 8:40 Cunningham: Plans tab '8:00a Moulton ... 1:00p Skinny Skis ... 3:30p Snake River ... 4:30p Cunningham' (deep/130), and its stop page 'T goes 4:30 PM'. The card says 'Below: your list, with T's changes in green and the stops T leaves out faded' and '3 changes: 1 in, 2 out' (deep/016), which leaves this one out; the Details list does not mention it either (deep/020-021). In 'Use T's plan' view it is still shown as a solid 'Under way' card (TEXT [tour-25-d6-tplan-3]).",
+  "after": "At 11:03 AM the dropped visit is now named: 'Earlier today your list had Oxbow Bend (7:10 AM), Cunningham Cabin (8:40 AM).' (after19/b/015). Moulton is the only 'Under way' row. But the 8:40 row itself reads 'Cunningham Cabin · S · Done' (b/016, also in the Use T's plan view, b/023), its stop page 'Over · This visit is over · Not marked' (TEXT [tour-45-stop-cunningham-cabin-top]), while Thu says T moved that very visit: 'Cunningham Cabin from Wed at 9:45 AM: 28% here, vs 20% at your Wed 8:40 AM'. Wed shows no chip or line saying it went to Thu. The 9 AM under-way overlap case was not on screen (run started after 9:20).",
+  "why": "The visit is no longer silently kept, but the same visit is 'Done' on the trip page, 'Not marked' on its own page, and 'moved to Thu' on Thursday; 'Earlier today your list had ...' does not say what happened to it."
+ },
+ {
+  "id": "N7-5",
+  "title": "Your Thu 9:45 AM Snake River visit: moved to Wed, or dropped to keep 7:30 AM?",
+  "verdict": "FIXED",
+  "before": "Wed Details: 'Snake River Overlook from Thu at 3:30 PM: 36% here, vs 31% at your Thu 9:45 AM' (deep/020). Thu chip: '− Snake River Overlook → Wed' (deep/075). But the Thu card for that visit: '9:45 AM Snake River Overlook · T keeps the 7:30 AM visit · Long shot' and Thu Details: 'Snake River Overlook 9:45 AM: T keeps the 7:30 AM visit instead (31% there vs 31% here)' (deep/077, 080). Thu's plan is 'week plan · forecast, made Wed 7:33 AM', Wed's is 'morning re-plan (cameras), made Wed 8:56 AM' (deep/079, 020).",
+  "after": "Thu 7:05 row 'Snake River Overlook · GOD · T moved it to Wed · Long shot' (after19/b/074), chip '− Snake River Overlook → Wed', Thu Details '· Snake River Overlook → Wed 3:30 PM instead: better there (36% vs 25% at your 7:05 AM); your 7:05 AM goes to Shane Cabins + Gros Ventre River' (b/078), its stop page 'T does it Wed 3:30 PM instead · better there (36% vs 25% at your 7:05 AM)' (TEXT [tour-84]); Wed Details '· Snake River Overlook from Thu at 3:30 PM: 36% here, vs 25% at your Thu 7:05 AM'. The 9:45 entry is the one T keeps, retimed: '· Snake River Overlook 9:45 AM → 10:45 AM: 28% chance, vs 28% at your time'.",
+  "why": "Each entry now has one story, the same on every screen. (CHECK proof-N7-5 FAIL is the test matching the day's subtitle line, not the app.)"
+ },
+ {
+  "id": "N7-6",
+  "title": "Feeds: a camera stuck for 21 hours still shows 'Peaks hidden' with no time",
+  "verdict": "FIXED",
+  "before": "'Teton Range from Moran (Buffalo Valley) · Stuck', black picture, 'Camera looks stuck: last new picture, 21 h 8 min old', then 'Peaks hidden' (after18/deep/142_feeds-7.jpg). Every other camera on Feeds says 'Read on the 9:3x AM picture: ...'.",
+  "after": "'Teton Range from Moran (Buffalo Valley) · Stuck', black picture, 'Camera looks stuck: last new picture, 22 h 38 min old', 'Read on the Tue 12:37 PM picture: peaks hidden' (after19/a/149_feeds-7.jpg). 11:15 AM minus 22 h 38 min = Tue 12:37 PM: the two agree.",
+  "why": "The old reading is now dated like every other camera. Small leftover: the dated picture is itself black, so 'peaks hidden' was read from a picture that shows nothing."
+ },
+ {
+  "id": "N7-7",
+  "title": "Willow Flats weather card cuts off its own numbers",
+  "verdict": "FIXED",
+  "before": "Willow Flats stop page: 'Cloud 90% hi…', 'Wind 3 mph …', 'Sun 7:39–4:…', with 'Low cloud' and 'Rain chance' wrapped onto two lines (after18/deep/106_stop-willow-flats-overlook-1.jpg; TEXT '90% high'). Other stop cards show 'Wind 4 mph SW', 'Sun 7:39–4:46' in full (deep/115).",
+  "after": "Willow Flats card: 'Cloud 90% · Low cloud 57% · Rain chance 0% · Wind 3 mph E · Sun 7:39–4:45', 'high cloud' on its own line under the cloud figure (after19/b/102_stop-willow-flats-overlook-top.jpg). 'CHECK proof-N7-7 PASS old squeezed values []'.",
+  "why": "All five numbers are whole and readable."
+ },
+ {
+  "id": "N7-8",
+  "title": "Thu Shane Cabins card has no temperature",
+  "verdict": "CAN'T TELL",
+  "before": "Thu T cards: Snake River '19°F · sources unsure...', Cunningham '20°F ...', Teton Point '24°F ...', North of Kelly '34°F ...', but Shane Cabins 'sources unsure about the peaks · T adds this (from Wed) · 30%' with no °F (after18/deep/077_d7-page-3.jpg; same at 8:53 AM, logs18/deep2.log Thu page, 8:53 AM).",
+  "after": "Every card ahead has a temperature, including both cards T adds from Wed: Thu 'Shane Cabins ... 31°F · sources unsure about the peaks · T adds this (from Wed) · 25%' at 7:15 AM and 'Cunningham Cabin 9:45 AM · 35°F ...' (after19/b/074-075). 'CHECK proof-N7-8 SKIP every card ahead has a temperature'. But both sit within minutes of one of your own Thu rows (7:05/7:30, 9:45), the case that worked before.",
+  "why": "Needs a T-added card more than ~50 min from any of your own rows that day (the old Shane 11:45 AM case)."
+ },
+ {
+  "id": "N7-9",
+  "title": "Wednesday's card says Willow Flats was left out 'for bigger shots'; Willow Flats is a Thursday stop with a different reason",
+  "verdict": "FIXED",
+  "before": "Wed T card: 'Left out for bigger shots: Willow Flats Overlook (A)' (after18/deep/016_d6-page-1.jpg) — Willow Flats is not on Wed's list ('Oxbow Bend · T.A. Moulton Barn · Cunningham Cabin · North of Kelly · Shane Cabins'). Thu, where it is: faded 'T skips this' and Details 'Willow Flats Overlook: left out, 31% here; no other day ahead has it; your 8:45 AM goes to Snake River Overlook' (deep/076, 080). Not on screen in run 17.",
+  "after": "No 'Left out for bigger shots' line on any day bar (after19/b/015, b/073; 'CHECK proof-N7-9 SKIP no left-out line on the days ahead'). Each left-out place is explained on its own day: Wed '· North of Kelly: left out, 30% here; no other day ahead has it'; Thu '· Willow Flats Overlook: left out, 26% here; no other day ahead has it; your 8:45 AM goes to Teton Point Turnout' and '· Oxbow Bend: left out, 25% here; ...' (b/078).",
+  "why": "The wrong-day note is gone and each reason sits on the day that holds the place. (Their stop pages still call that day 'best': see N8-4.)"
+ },
+ {
+  "id": "N8-1",
+  "title": "An under-way stop's big number is the chance at a moment three hours gone",
+  "verdict": "NEW",
+  "before": "",
+  "after": "11:08 AM, at Moulton (stay 8:00 AM – 12:05 PM): '20% CHANCE · Long shot', 'Under way · At your 8:00 AM – 12:05 PM: best around 8:00 AM, inside your stay', headline 'Weather at 8:00 AM: 34°F, Even at 8:00 AM, your stay's best moment: sources unsure about the peaks' (after19/b/029_stop-t-a-moulton-barn-john--2.jpg, TEXT [tour-26/28]); the chart on the same page puts 'NOW 11:08' where the line is lower than at 8:00 AM. Trip card the same: '20% CHANCE · Under way' (b/016). Cameras at that time: all 'peaks hidden, cloud covering the peaks' (Feeds 11:05-11:12).",
+  "why": "For a stop you are standing at, the only number shown is the chance at 8:00 AM, which is already past; what is left of the stay (11:08 to 12:05) is lower and the cameras say hidden. A photographer reads 20% as 'my chance now'."
+ },
+ {
+  "id": "N8-2",
+  "title": "'The stops overlap by 3h 25m' for a 40-minute stop",
+  "verdict": "NEW",
+  "before": "",
+  "after": "Wed: '8:00 AM / 12:05 PM T.A. Moulton Barn', then '22 min drive, but the stops overlap by 3h 25m', then '8:40 AM / 9:20 AM Cunningham Cabin' (after19/b/016_d6-page-2.jpg, proof/352). Sun: 'Jenny Lake 7:00 AM / 1:30 PM', '18 min drive, but the stops overlap by 5h 45m', 'Snake River Overlook 7:45 AM / 8:15 AM' (after19/proof/307_proof-day3-1.jpg). Tue: 'Taggart & Bradley Lakes 6:30 AM', '18 min drive, but the stops overlap by 3h 40m', 'Snake River Overlook 9:30 AM' (TEXT [tour-313-proof-day5-1]).",
+  "why": "The overlap is worked out as 'first stop's end minus second stop's start'. When the second stop sits inside the first, that is more than the second stop lasts: a 40-min Cunningham cannot overlap Moulton by 3h 25m (the real overlap is 40 min; Sunday's Snake River is 30 min, not 5h 45m)."
+ },
+ {
+  "id": "N8-3",
+  "title": "Planner and Feeds give the same camera different readings two minutes apart",
+  "verdict": "NEW",
+  "before": "",
+  "after": "Planner 'CAMERAS NOW' at 11:14 AM (phone 1:14): 'Teton Range from Kelly (air quality cam), 0.9 km · live, 2 min old, Read on the 11:11 AM picture: cloud on the hills · sun on the land' (after19/proof/380, TEXT [tour-380-proof-planner-overview-3]). Feeds at 11:16 AM: Kelly 'Live · picture 5 min old', 'Read on the 11:05 AM picture: peaks hidden, cloud covering the peaks' (after19/proof/391_proof-feeds-3.jpg). Same picture, different words: Dornan's 'Read on the 11:10 AM picture: cloud on the hills' (Planner) vs 'Read on the 11:10 AM picture: peaks hidden, cloud covering the peaks' (Feeds); Moose 11:12 the same pair.",
+  "why": "Feeds, opened later, shows an older Kelly reading (11:05) than the Planner (11:11), with the opposite feel ('sun on the land' vs 'peaks hidden'); and for the same picture the Planner leaves out 'peaks hidden', which is the one fact the photographer needs. Parity item: one camera, one reading, same words."
+ },
+ {
+  "id": "N8-4",
+  "title": "\"T's verdict ... best day\" on a day T leaves the stop out",
+  "verdict": "NEW",
+  "before": "",
+  "after": "Oxbow Bend page: day tiles 'Wed 2 Earlier' and 'Thu 3 · best · Long shot' (after19/b/040_stop-oxbow-bend-2.jpg), 'T's verdict for this stop on each day ... Thursday 3 Dec: Long shot, best day' (TEXT [tour-40]); but Thu: card 'Oxbow Bend · T skips this' and Details '· Oxbow Bend: left out, 25% here; no other day ahead has it' (b/074, b/078). Willow Flats: the same page says 'Not in T's plan this day' and 'Thursday 3 Dec: Long shot, best day' (TEXT [tour-102], [tour-105]). North of Kelly: 'Not in T's plan this day' and 'Wednesday 2 Dec: Long shot, best day' (TEXT [tour-53..56]). Teton Point, by contrast: 'Wednesday 2 Dec: not in T's plan'.",
+  "why": "A row headed 'T's verdict' names as the best day a day on which T does not go there at all and says no other day has it. 'not in T's plan' is shown only when the stop is not on your list that day, so a stop T drops from your list gets 'best day' instead."
+ },
+ {
+  "id": "N8-5",
+  "title": "A moved stop's end time belongs to neither plan",
+  "verdict": "NEW",
+  "before": "",
+  "after": "Thu trip page: '8:45 AM / 9:05 AM Teton Point Turnout · ... T moves it from 8:55 AM · Long shot · T stays to 9:15 AM' (after19/b/075_d7-page-3.jpg). Its stop page: '8:55 AM — 9:15 AM' and 'T goes 8:45 AM' (TEXT [tour-93-stop-teton-point-turnout-top], [tour-96]). Same for Snake River: '10:45 AM / 11:30 AM · T moves it from 9:45 AM · T stays to 12:30 PM' (b/075).",
+  "why": "9:05 AM is neither your end (9:15) nor T's (9:15); 11:30 is neither your 10:30 nor T's 12:30. The column shows T's start plus your length, a time nobody planned, right above 'T stays to ...'."
+ },
+ {
+  "id": "N8-6",
+  "title": "Tell T examples suggest things the day already has or cannot have",
+  "verdict": "NEW",
+  "before": "",
+  "after": "Wed Tell T: 'dinner at 7 · skip North of Kelly today · running an hour late · peaks are out · nailed T.A. Moulton Barn · why is North of Kelly first?' (TEXT [tour-21-d6-tell-t]) on a day that already has '7:00 PM Dinner — Gather' and where T already skips North of Kelly ('North of Kelly · T skips this'). Thu Tell T: 'dinner at 7 · skip Snake River Overlook on Thu · back by 4 · leave after 8 · why is Snake River Overlook first?' (TEXT [tour-79-d7-tell-t]) on the flight day ('3:05 PM JAC — Depart'), where T has already moved your first Snake River to Wed and starts with Shane Cabins.",
+  "why": "Dinner at 7 and back by 4 on a day that ends at the airport at 3:05 PM, and 'skip X' / 'why is X first?' for a place T already leaves out or does not put first, read as if the app has not looked at the day. Low impact."
+ }
+]

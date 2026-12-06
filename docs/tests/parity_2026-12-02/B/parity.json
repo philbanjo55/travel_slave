@@ -1,0 +1,430 @@
+[
+ {
+  "id": "P-01",
+  "fact": "Stop weather numbers (cloud, low cloud, rain chance, wind, temperature) on the stop page",
+  "places": [
+   {
+    "where": "src/components/StopWeatherCompact.tsx (temp, wind)",
+    "source": "weather_forecasts row via latest_weather_per_stop: temperature_c / wind_speed_kmh of raw.provenance.primary_model (live 3 Dec: ncep_hrrr_conus)",
+    "shown_as": "'26°F ... Wind 4 mph E'"
+   },
+   {
+    "where": "src/components/StopWeatherCompact.tsx (cloud, low cloud, rain)",
+    "source": "middleOfModels = median of ~10 Open-Meteo centres in raw.consensus (not T's 7 sources)",
+    "shown_as": "'Cloud 99% · Low cloud 92% · Rain chance 81%' (screenshot sense/after19/b)"
+   },
+   {
+    "where": "src/components/StopWeatherCompact.tsx words + hour strip",
+    "source": "t_day_sky (T's newest build) via planner.sky / skyByHour",
+    "shown_as": "'5 of 6 say peaks hidden', hourly strip"
+   }
+  ],
+  "same_source": false,
+  "mismatch": "One card shows three sources side by side: temp and wind from one model, cloud and rain from a median of other centres, words from T. Live 3 Dec Oxbow: HRRR cloud 100 vs median 92.5; T's out share is a third number.",
+  "single_model": true,
+  "severity": "high",
+  "fix_idea": "Feed cloud / low cloud / rain / wind from T's build (replay_builds members, or a t_day_wx RPC over T's 7 sources) or drop the numbers and keep T's words; temp as the median of T's sources."
+ },
+ {
+  "id": "P-02",
+  "fact": "Temperature on the trip-page stop card vs the stop page",
+  "places": [
+   {
+    "where": "src/components/planner/DayTimeline.tsx ShootCard3 ~l.230",
+    "source": "cardWeather.weatherAt on the trip store's stop.weather (can borrow a nearby stop's row within 50 min / 20 km, at T's time)",
+    "shown_as": "'26°F · ...'"
+   },
+   {
+    "where": "src/components/StopWeatherCompact.tsx",
+    "source": "newer of stop.weather and fetchLatestWeatherForStop, the row's own hour",
+    "shown_as": "'27°F'"
+   },
+   {
+    "where": "src/components/DayWeatherOverview.tsx TDayWeather l.154-195",
+    "source": "trip-store rows, primary model",
+    "shown_as": "day temp range"
+   }
+  ],
+  "same_source": false,
+  "mismatch": "Both single-model (HRRR primary); the card can use another stop's row or an older trip-store copy, so the two numbers can differ by a degree or two after a T move or a stale store.",
+  "single_model": true,
+  "severity": "medium",
+  "fix_idea": "One helper (temp at stop+time from T's sources) used by card, stop page and day line; same freshness rule (newest of store and server)."
+ },
+ {
+  "id": "P-03",
+  "fact": "Day weather line (temp range, gusts, rain) under the day bar",
+  "places": [
+   {
+    "where": "src/components/DayWeatherOverview.tsx TDayWeather",
+    "source": "temps: primary model rows; gust / rain: gustKmhOf / rainChanceOf = median of centres; sky words: skyParts(planner.sky)",
+    "shown_as": "'20-28°F · gusts 25 mph · rain 40% · mostly hidden morning'"
+   },
+   {
+    "where": "src/screens/TripScreen.tsx l.533-538 dayWeather",
+    "source": "stop.weather from trip store",
+    "shown_as": "feeds TDayWeather"
+   }
+  ],
+  "same_source": false,
+  "mismatch": "Same three-source mix as P-01 on the trip page.",
+  "single_model": true,
+  "severity": "high",
+  "fix_idea": "Same fix as P-01 (one T-sources weather feed)."
+ },
+ {
+  "id": "P-04",
+  "fact": "How old the weather is",
+  "places": [
+   {
+    "where": "src/components/planner/Option3.tsx ReplanFromNowBar",
+    "source": "planner_t_refresh_status.forecast_at (weatherOf)",
+    "shown_as": "'T's forecast 30 min old'"
+   },
+   {
+    "where": "src/components/planner/Option3.tsx useDayForecast / DayBar",
+    "source": "RPC t_day_forecast",
+    "shown_as": "forecast time on the day bar"
+   },
+   {
+    "where": "src/components/StopWeatherCompact.tsx footer",
+    "source": "weather_forecasts.fetched_at",
+    "shown_as": "'stop weather 35m old'"
+   }
+  ],
+  "same_source": false,
+  "mismatch": "Three ages for 'the forecast' on two screens (screenshot: 30 min vs 35 m at the same moment). Stop-weather age describes a different (non-T) feed.",
+  "single_model": false,
+  "severity": "medium",
+  "fix_idea": "Show one age (T's forecast_at) everywhere; once P-01 is fixed the stop-weather age disappears."
+ },
+ {
+  "id": "P-05",
+  "fact": "The one CHANCE number vs the chart / best window / words on the same stop",
+  "places": [
+   {
+    "where": "src/services/stopHint.ts stopHint -> ShootCard3 and StopTCard number",
+    "source": "visit.peaks from the plan's own build (per visit stop), via plannerWords.oneChance",
+    "shown_as": "'28%'"
+   },
+   {
+    "where": "src/components/planner/StopTCard.tsx chart + best window (useSkyCurves)",
+    "source": "t_day_sky (one fixed stop, newest build of ANY run incl. lab, rounded per slot), cache tsky: 5 min",
+    "shown_as": "'best 4:00-4:45 PM, peaks out in n of m', chart 27"
+   },
+   {
+    "where": "src/screens/StopDetailScreen.tsx l.129-149 judgeStay",
+    "source": "t_day_sky again via planner.sky (second cache)",
+    "shown_as": "stay verdict"
+   }
+  ],
+  "same_source": false,
+  "mismatch": "Live 3 Dec (week draft a8d0e395): Cunningham peaks 0.28 vs t_day_sky max over the stay 27; Snake River 28 vs 27; Glacier View 23 vs 22. Two caches of t_day_sky can also be from different moments.",
+  "single_model": false,
+  "severity": "low",
+  "fix_idea": "Publish the per-slot curve with the plan (or make t_day_sky take the plan's build_id and stop) and read one cached copy for card, chart, window and words."
+ },
+ {
+  "id": "P-06",
+  "fact": "Which build t_day_sky reads",
+  "places": [
+   {
+    "where": "RPC t_day_sky (live definition)",
+    "source": "newest replay_builds of kind forecast/morning/early/now(+f) with h for trip+date, order by created_at desc limit 1, any lead / run",
+    "shown_as": "sky words, chart, strip, sources count"
+   },
+   {
+    "where": "plan visits (peaks)",
+    "source": "the build the published live T run used",
+    "shown_as": "card number"
+   }
+  ],
+  "same_source": false,
+  "mismatch": "At 2026-12-02 15:56:05 three earlyf builds share one created_at (lead 335551381 live T, plus lab / other runs 7061, 5781); the pick between them is arbitrary. Identical today (out 8/28/29), not guaranteed: a lab build with other switches could feed the app's words.",
+  "single_model": false,
+  "severity": "low",
+  "fix_idea": "Filter t_day_sky to builds of the trip's live publish run lead (or the plan's build_id), tie-break deterministically."
+ },
+ {
+  "id": "P-07",
+  "fact": "Chance on the old Planner screens vs the trip page",
+  "places": [
+   {
+    "where": "src/services/planner.ts fetchPlans / fetchTDays / fetchScores / fetchBrief",
+    "source": "withChance = oneChance with no sky and no dark rule",
+    "shown_as": "Plans / Overview numbers and brief headline"
+   },
+   {
+    "where": "src/components/planner/PlanView.tsx l.286-289",
+    "source": "one-day view: oneChance with t_day_sky; three-day view: sky null",
+    "shown_as": "Plans tab cards"
+   },
+   {
+    "where": "src/components/planner/DayPlannerHints.tsx useDayPlanner",
+    "source": "oneChance with sky + place + dark rule",
+    "shown_as": "trip page cards"
+   }
+  ],
+  "same_source": false,
+  "mismatch": "Fine-under-cloud stops, visits without peaks and stays in the dark get the sky number / dark min on the trip page but calib/raw on the old Planner and the 3-day view.",
+  "single_model": false,
+  "severity": "medium",
+  "fix_idea": "Run oneChance with the day's sky (cached t_day_sky per date) in every fetcher; one helper chanceFor(run, date)."
+ },
+ {
+  "id": "P-08",
+  "fact": "Offline / saved copy of the week",
+  "places": [
+   {
+    "where": "src/components/planner/DayPlannerHints.tsx l.178-179",
+    "source": "saved copy: today's day reruns oneChance with sky; week days with place only, NO sky",
+    "shown_as": "other days' numbers offline"
+   },
+   {
+    "where": "src/services/plannerWeek.ts fetchTWeek",
+    "source": "online: oneChance with sky when needsSky",
+    "shown_as": "week tile curves / numbers online"
+   }
+  ],
+  "same_source": false,
+  "mismatch": "Offline (or before the fresh read lands), fine-under-cloud / unscored rows on other days fall back from the sky number to calib/raw, then jump when online.",
+  "single_model": false,
+  "severity": "medium",
+  "fix_idea": "Save each week day's sky with the copy (or save the computed p_good) and reuse it."
+ },
+ {
+  "id": "P-09",
+  "fact": "Day number (x/10) on a week tile vs the opened day",
+  "places": [
+   {
+    "where": "src/components/planner/Option3.tsx weekTiles",
+    "source": "dayTen(T's plan td.best)",
+    "shown_as": "tile '3'"
+   },
+   {
+    "where": "src/screens/TripScreen.tsx l.324-335 shownTen/tilesShown",
+    "source": "cardsTen (Phil's rows via stopHint) when the shown day has 0 changes, else score.ten",
+    "shown_as": "bar '3/10' and the shown day's tile"
+   }
+  ],
+  "same_source": false,
+  "mismatch": "A day with no changes shows dayTen(T) while closed and cardsTen(your rows) once opened; the two can differ (repeats, unrated rows, times differ from T's).",
+  "single_model": false,
+  "severity": "medium",
+  "fix_idea": "Compute one number per day with one rule (store it with the week) and use it for tile and bar."
+ },
+ {
+  "id": "P-10",
+  "fact": "Tier, marks (nailed / got) and settings",
+  "places": [
+   {
+    "where": "src/components/planner/DayPlannerHints.tsx tripTiers",
+    "source": "solver_stop_settings, 10-min memory + pf_trip_tiers_, cleared by forgetTiers",
+    "shown_as": "card tags, tier chips, faded NAILED"
+   },
+   {
+    "where": "src/services/stopsPage.ts useTripSettings",
+    "source": "same table, own memory + stopsPage:settings:, re-read on focus at most every 20 s, NOT cleared by forgetTiers",
+    "shown_as": "Stops page tier groups, tally, NAILED / GO BACK"
+   },
+   {
+    "where": "src/components/planner/StopTCard.tsx / SettingsEditor",
+    "source": "solver-actions stop_settings (fresh)",
+    "shown_as": "stop page tier / mark"
+   }
+  ],
+  "same_source": true,
+  "mismatch": "Same table, three caches with different expiry: after a mark or tier change the Stops page (and the WeekStrip ALL tile count) can lag the trip page until refocus / 20 s.",
+  "single_model": false,
+  "severity": "medium",
+  "fix_idea": "One settings store per trip (shared memory + key), invalidated by every writer."
+ },
+ {
+  "id": "P-11",
+  "fact": "Shot marks across repeat visits",
+  "places": [
+   {
+    "where": "src/components/planner/StopTCard.tsx nailedHere",
+    "source": "stop's own shot_status OR planner.nailed (place-level)",
+    "shown_as": "'Nailed it' on the stop page"
+   },
+   {
+    "where": "src/services/stopsPage.ts",
+    "source": "nailed if any visit of the place (photo_group or name) is nailed",
+    "shown_as": "Stops page NAILED"
+   },
+   {
+    "where": "DB trigger solver_shot_mirror",
+    "source": "mirrors marks to every visit of the same name",
+    "shown_as": ""
+   }
+  ],
+  "same_source": true,
+  "mismatch": "Place key differs: Stops page joins by photo_group OR name; the server mirrors by name only (stop_place_key since 18 Nov). Places sharing a photo_group but not a name (e.g. Chapel + Menor's Ferry history) can show one status on the Stops page and another on a stop page. Guess: depends on current photo_group data.",
+  "single_model": false,
+  "severity": "low",
+  "fix_idea": "Use stop_place_key (name) in stopsPage, as the server does."
+ },
+ {
+  "id": "P-12",
+  "fact": "Today / the clock (trip zone vs phone zone)",
+  "places": [
+   {
+    "where": "src/screens/TripScreen.tsx l.53-56",
+    "source": "tripToday(trip.timezone)",
+    "shown_as": "which day opens, TODAY tab"
+   },
+   {
+    "where": "src/screens/TripScreen.tsx l.130-137 clock",
+    "source": "run.params.tz ?? trip.timezone",
+    "shown_as": "NOW line, faded rows"
+   },
+   {
+    "where": "src/components/planner/DayPlannerHints.tsx DayScoreCard",
+    "source": "date-fns isToday (PHONE zone)",
+    "shown_as": "'planned' label"
+   },
+   {
+    "where": "src/components/planner/StopTCard.tsx",
+    "source": "tz prop = trip.timezone, run.params.tz first",
+    "shown_as": "NOW on the chart"
+   }
+  ],
+  "same_source": false,
+  "mismatch": "One label still uses the phone's date; zone source differs between trip.timezone and run.params.tz (same today, could diverge).",
+  "single_model": false,
+  "severity": "low",
+  "fix_idea": "dateAt(tz) everywhere, one tz source (trip.timezone)."
+ },
+ {
+  "id": "P-13",
+  "fact": "Drive minutes",
+  "places": [
+   {
+    "where": "src/components/planner/DayTimeline.tsx l.87 TimelineRow",
+    "source": "t_day_drives (solver_drive_matrix, same as T) else stops.drive_override_minutes (Google Directions, previous-stop leg)",
+    "shown_as": "'18 min drive' on the line"
+   },
+   {
+    "where": "src/components/planner/Option3.tsx l.339 DayBar",
+    "source": "planner.best.drive_minutes vs planner.mine.drive_minutes (solver)",
+    "shown_as": "'driving 1 h 10 vs yours 1 h 25'"
+   }
+  ],
+  "same_source": false,
+  "mismatch": "Mostly the same matrix; the fallback (RPC not answered, offline with nothing saved) shows Google's stored leg, which can differ from T's. Day-bar totals vs the sum of line drives also count different legs (hotel legs).",
+  "single_model": false,
+  "severity": "low",
+  "fix_idea": "Drop the drive_override fallback or save t_day_drives with the trip copy."
+ },
+ {
+  "id": "P-14",
+  "fact": "Cameras now (peaks out / hidden) on the trip page vs the stop page",
+  "places": [
+   {
+    "where": "src/screens/TripScreen.tsx l.312-313",
+    "source": "fetchTripFrames: every camera within 50 km of the trip's stops, camerasNow()",
+    "shown_as": "'Cameras now: peaks hidden on 3 of 5'"
+   },
+   {
+    "where": "src/screens/StopDetailScreen.tsx l.151, l.316",
+    "source": "fetchFrames nearest 3 to the stop, camerasNow()",
+    "shown_as": "StopTCard camNow line"
+   },
+   {
+    "where": "src/screens/planner/OverviewTab.tsx l.71",
+    "source": "fetchTripFrames",
+    "shown_as": "Planner camera strip"
+   }
+  ],
+  "same_source": false,
+  "mismatch": "Different camera sets for the same 'now' fact; a stop can say peaks out while the trip page says hidden. Probably intended (local view) but not labelled as such.",
+  "single_model": false,
+  "severity": "low",
+  "fix_idea": "Say which cameras ('3 nearest') or use the same set."
+ },
+ {
+  "id": "P-15",
+  "fact": "Camera status / picture time",
+  "places": [
+   {
+    "where": "src/screens/FeedsScreen.tsx l.153",
+    "source": "solver-actions feeds",
+    "shown_as": "live / frozen / night / offline + source time"
+   },
+   {
+    "where": "src/components/planner/StopCameraHero.tsx useFeedStatus",
+    "source": "same feeds answer, 2-min memo",
+    "shown_as": "stop hero badge"
+   },
+   {
+    "where": "src/services/cameraAge.ts camShow",
+    "source": "frames taken_at (camera time else fetch time) + feed status",
+    "shown_as": "chip 'live · 3 min old'"
+   }
+  ],
+  "same_source": true,
+  "mismatch": "Aligned since round 10 (stop hero reads feeds). Residual: the stop hero's picture comes from frames (near) while its status comes from feeds (2-min memo): a picture newer than the memo can carry an older status. Guess.",
+  "single_model": false,
+  "severity": "low",
+  "fix_idea": "Keep; read status and picture in one call."
+ },
+ {
+  "id": "P-16",
+  "fact": "Sources count ('n of m say')",
+  "places": [
+   {
+    "where": "src/services/plannerWords.ts forecastCount",
+    "source": "falls back to 6 (Wyoming) / 8 (Faroes) when no sky",
+    "shown_as": "'of 6' in Details"
+   },
+   {
+    "where": "t_day_sky of",
+    "source": "member count of the chosen build (6 or 7 live)",
+    "shown_as": "'5 of 6 say peaks hidden'"
+   }
+  ],
+  "same_source": false,
+  "mismatch": "Hard-coded fallback can disagree with the sky's own count (7 sources per brief).",
+  "single_model": false,
+  "severity": "low",
+  "fix_idea": "Use sky.of only; hide the count when unknown."
+ },
+ {
+  "id": "P-17",
+  "fact": "Best day for a place",
+  "places": [
+   {
+    "where": "src/services/bestDay.ts bestDayAhead",
+    "source": "T's week (plannerWeek)",
+    "shown_as": "trip hints, Stops page 'Best: Wed', StopTCard strip, Subjects tab"
+   }
+  ],
+  "same_source": true,
+  "mismatch": "One rule, one source (round fixes). Kept as a parity pass.",
+  "single_model": false,
+  "severity": "low",
+  "fix_idea": "None."
+ },
+ {
+  "id": "P-18",
+  "fact": "Changes count (in / out / new times)",
+  "places": [
+   {
+    "where": "src/services/plannerDay.ts changeCount / placeChanges",
+    "source": "dayChanges vs T's plan",
+    "shown_as": "tile 'N changes' and day bar chips"
+   },
+   {
+    "where": "src/services/plannerDay.ts acceptLine",
+    "source": "solver_apply_week preview stops_changed",
+    "shown_as": "Accept bar 'N moved or added'"
+   }
+  ],
+  "same_source": false,
+  "mismatch": "Tile / bar count place changes from the app's diff; Accept bar counts the server's preview. They can disagree (server sets aside / retimes rows the app does not count).",
+  "single_model": false,
+  "severity": "low",
+  "fix_idea": "Show the preview's counts in both, or label them differently."
+ }
+]

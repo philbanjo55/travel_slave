@@ -32,8 +32,8 @@ eq('the day ahead after 5:15 PM Tue is Wed', aheadDay(days, '2026-12-01', m(17, 
 eq('the day ahead at noon Tue is Tue', aheadDay(days, '2026-12-01', m(12))?.date, '2026-12-01');
 
 // 4. the long stay's headline: a moment that is still a long shot leads with the time and says it is still not good
-eq('8:00 AM stay, best at noon 17%', staySkyLine('5 of 6 say peaks hidden', '12:00 PM', 17), "Even at 12:00 PM, your stay's best moment: 5 of 6 say peaks hidden");
-eq('split words at 30%', staySkyLine('Sources split on the peaks', '12:00 PM', 30), "Even at 12:00 PM, your stay's best moment: sources split on the peaks");
+eq('8:00 AM stay, best at noon 17%', staySkyLine('5 of 6 say peaks hidden', '12:00 PM', 17), "Even at 12:00 PM, your stay's best: 17% · 5 of 6 say peaks hidden");
+eq('split words at 30%', staySkyLine('Sources split on the peaks', '12:00 PM', 30), "Even at 12:00 PM, your stay's best: 30% · sources split on the peaks");
 eq('a good moment keeps "best of your stay"', staySkyLine('5 of 6 say peaks out', '9:00 AM', 72), '5 of 6 say peaks out at 9:00 AM, best of your stay');
 eq('40% is a Toss-up: best', staySkyLine('sources split on the peaks', '9:00 AM', 40), 'Sources split on the peaks at 9:00 AM, best of your stay');
 eq('no chance known: not called best', staySkyLine('3 of 6 say peaks out', '9:00 AM', null), "Even at 9:00 AM, your stay's best moment: 3 of 6 say peaks out");

@@ -74,7 +74,7 @@ const f = (x: any) => ({ id: '1', captured_at: '', url: null, label: 'low_cloud'
   sun_on_land: false, label_note: null, label_model: null, label_error: null, phil_label: null, ...x });
 eq('reading = Feeds words', frameSummary(f({})), 'Peaks hidden, cloud covering the peaks');
 eq('clear', frameSummary(f({ label: 'clear', hills_visible: true, cloud_on_hills: null })), 'Peaks clear');
-eq('dark: the label', frameSummary(f({ label: 'dark', hills_visible: null })), 'Too dark');
+eq('dark: the label', frameSummary(f({ label: 'dark', hills_visible: null })), 'Too dark to read');
 eq('not read', frameSummary(f({ label: null, hills_visible: null, label_error: 'read tonight' })), 'Read tonight');
 
 // ---- Q-17: the trip's zone on a run -----------------------------------------------------------------------------------

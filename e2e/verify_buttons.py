@@ -13,6 +13,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import crawl as C
 import verify as V
 import robot_planner as R
+import day_review as DR
 
 
 OFFLINE = False   # set by offline_3d(): the network is off and every check name gets an 'offline-' prefix
@@ -35,6 +36,12 @@ def _plan_check_row_ahead(trip='7e57bed0-0000-4000-8000-000000000003', later=Fal
 
 def seen_has(seen, needle):
     return any(needle.lower() in t.lower() for t in seen)
+
+
+def day_over_words(seen):
+    """A finished day's bar: "This day is over." on an earlier day; on today "Today is done" (end-of-day review,
+    6 Dec 2026), and "<Weekday> reviewed" once its review is saved."""
+    return seen_has(seen, 'This day is over') or seen_has(seen, 'Today is done') or any(re.match(r'^[A-Z][a-z]+day reviewed', t) for t in seen)
 
 
 def scroll_find(needle, max_scrolls=10):
@@ -494,7 +501,7 @@ def plan_check_card():
         seen, _ = V.texts_all(6)
         scroll_top()
         top = C.capture(1)
-        today_over = any(re.search(r', today, done\b', c['label']) for c in top.clickables) or seen_has(seen, 'This day is over')
+        today_over = any(re.search(r', today, done\b', c['label']) for c in top.clickables) or day_over_words(seen)
         if today_over:
             V.check('plan-check-over-day-hidden', not any(t.startswith("Claude's plan check") or t.startswith('Plan check') for t in seen),
                     "today is over: no plan-check row on its bar")
@@ -3317,7 +3324,7 @@ def option3_checks():
     # 100 characters by this message, not on screen).
     on_t, differs = any(t in ('THIS DAY', 'REST OF TODAY') for t in seen), any(t == "T'S PLAN" for t in seen)
     head = next((t for t in seen if t in ('THIS DAY', 'REST OF TODAY', "T'S PLAN")), None)
-    V.check('o3-day-card', True if (on_t or differs) else (None if seen_has(seen, 'This day is over') else False),
+    V.check('o3-day-card', True if (on_t or differs) else (None if day_over_words(seen) else False),
             f"{head} on the day card" if head else ' | '.join(t[:60] for t in seen if 'day is over' in t.lower())[:160] or 'no day card heading')
     V.check('o3-day-yours', (not any('your own list' in t or 'your order' in t for t in seen)) if on_t else (seen_has(seen, 'your own list') if differs else None),
             ('your day is T\'s plan: no "your own list"' if on_t else '"your own list" beside T\'s plan') + ' | ' + ' | '.join(t for t in seen if 'your own list' in t or 'your order' in t)[:100])
@@ -3621,7 +3628,7 @@ def offline_o3():
         C.capture(3)
         seen, _ = V.texts_all(3)
         head = next((t for t in seen if t in ('THIS DAY', 'REST OF TODAY', "T'S PLAN")), None)
-        orig('offo3-day-card', head is not None or (None if seen_has(seen, 'This day is over') else False),
+        orig('offo3-day-card', head is not None or (None if day_over_words(seen) else False),
              f"{head} from the saved plan" if head else "no THIS DAY / REST OF TODAY / T'S PLAN from the saved plan")
         orig('offo3-chance-numbers', any(re.match(r'^\d+%$', t.strip()) for t in seen), 'a chance number on a stop card')
         orig('offo3-no-object-text', not seen_has(seen, '[object Object]') and not seen_has(seen, 'undefined') and not seen_has(seen, 'NaN'))
@@ -5657,8 +5664,10 @@ def pf_days():
         if not r['finished']:
             continue
         b = r['below']
-        if 'This day is over.' not in b:
-            v7.append(f'{date}: no "This day is over."')
+        # End-of-day review (6 Dec 2026): today, once over, reads "Today is done" (or "<Weekday> reviewed" after its
+        # review); an earlier day keeps "This day is over." until it is reviewed.
+        if 'This day is over.' not in b and not (date == srv['today'] and 'Today is done' in b) and not any(re.match(r'^[A-Z][a-z]+day reviewed$', x) for x in b):
+            v7.append(f'{date}: no "This day is over." / "Today is done"')
         adv = [t for t in b if re.match(r'^\d+%$', t) or 'CHANCE' in t or 'Re-plan' in t or re.search(r'\bWhy\b', t) or 'than your' in t or 'Tell T' in t]
         adv += [f"{x['desc']}: {t}" for x in r['rows'] for t in x['texts'] if t.startswith(OV_WORDS)]   # (run 7: Sat)
         if adv:
@@ -8426,8 +8435,13 @@ def pf_final():
     pf_check('S15', ok15, f'{s15[1]}; 3D markers: {mk[1]}', s15[2] or mk[2])
 
 
+def day_review():
+    """End-of-day review on the robot trip (e2e/day_review.py), checks dr-*."""
+    DR.run(cut_off)
+
+
 def main():
-    sections = R.SECTIONS + (trip_order, find_spot, sun_3d, overhead_walk, stops_page, today_auto_open, side_by_side_card, plan_check_card, replan_now_card, ghost_accept, plans_tab, tell_t, tell_t_setup, faroes_3d, emily_3d, offline_3d, jenny_3d, offline_jenny, option3_shots, option3_checks, weather_grid, offline_o3, sense_tour, sense_tour_deep, sense_tour_deep2, sense_proof)
+    sections = R.SECTIONS + (trip_order, find_spot, sun_3d, overhead_walk, stops_page, today_auto_open, side_by_side_card, plan_check_card, replan_now_card, ghost_accept, plans_tab, tell_t, tell_t_setup, faroes_3d, emily_3d, offline_3d, jenny_3d, offline_jenny, option3_shots, option3_checks, weather_grid, offline_o3, sense_tour, sense_tour_deep, sense_tour_deep2, sense_proof, day_review)
     # E2E_ONLY = comma list of section names: the workflow runs the sections on several emulators at once (16 Nov 2026)
     only = [x.strip() for x in os.environ.get('E2E_ONLY', '').split(',') if x.strip()]
     if only:

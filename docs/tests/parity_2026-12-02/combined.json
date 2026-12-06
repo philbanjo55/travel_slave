@@ -1,0 +1,378 @@
+[
+ {
+  "id": "Q-01",
+  "fact": "A stop's weather (temperature, wind, cloud, low cloud, rain chance, gusts, words, hourly strip) on the stop page card and the day's DAY WEATHER line",
+  "from": [
+   "A P-02",
+   "A P-03",
+   "B P-01",
+   "B P-03"
+  ],
+  "verdict": "CONFIRMED",
+  "severity": "high",
+  "phil_sees": true,
+  "single_model": true,
+  "example": "Live, Teton Live Thu 3 Dec, stop rows pulled 17:33 UTC 2 Dec: every row's primary model is ncep_hrrr_conus (not one of T's 7 sources). Oxbow Bend 8 AM: HRRR cloud 100 / low 46, median of 10 centres 92.5 / 78 (the card shows the median), T's sky for that hour 25% peaks out. Snake River 7 AM: HRRR low 10 vs median 71. Run 19 stop page: 'Cloud 99% · Low cloud 92% · Rain chance 81%' (median) beside the T words '5 of 6 say peaks hidden' and T's hourly strip.",
+  "cause": "StopWeatherCompact.tsx:90-112 takes temperature / wind from the stored row (one model, raw.provenance.primary_model), cloud / low cloud / rain / gust from middleOfModels / rainChanceOf / gustKmhOf (stopPagePure.ts:53-80, median of the display pull's ~10 centres), and the words + strip from t_day_sky (T's build). DayWeatherOverview.tsx TDayWeather (154-195) repeats the mix: temperature range from the rows, gusts / rain from the median, words from the sky.",
+  "fix_where": "server + app (display only, T untouched)",
+  "fix_idea": "Give the stop pull a consensus over T's 7 models only (weather-pull) or a new RPC from T's own downloads, and have StopWeatherCompact / TDayWeather / ShootCard3 read only that; until then label temperature/wind as one model."
+ },
+ {
+  "id": "Q-02",
+  "fact": "CHANCE (and the day number built from it) for visits with no peaks number of their own (fine-under-cloud stops, your rows T did not score) and stays in the dark",
+  "from": [
+   "A P-01",
+   "A P-12 (part)",
+   "B P-07",
+   "B P-08"
+  ],
+  "verdict": "CONFIRMED",
+  "severity": "medium",
+  "phil_sees": true,
+  "single_model": false,
+  "example": "Live, robot trip Tue 1 Dec, plan f1177302 (18:09 UTC 2 Dec): Emily's Pond Levee 6:45-9:45 AM, peaks null, calibrated chance 0.97; t_day_sky over the stay 33,33,33,30,...,76 -> trip card / stop page 76%, while the old Planner 3-day view, its Overview brief and the phone's saved week show 97%. Same stops on the real trip (Swan Lake, Emily's Pond are fine under cloud).",
+  "cause": "oneChance falls back from peaks to the sky only when it is given a sky, and to the dark rule only when it is given stop positions. Given both: useDayPlanner (DayPlannerHints.tsx:196-199) and fetchTWeek online (plannerWeek.ts:35-36). Given neither or only one: fetchPlans / fetchBrief / fetchTDays (planner.ts withChance, no sky, no positions), PlanView 3-day (PlanView.tsx:285: sky only when one date), and the saved copy re-run (DayPlannerHints.tsx:178-179 and 220-221: week days with positions but NO sky), which shows first on open and whenever there is no signal.",
+  "fix_where": "app only",
+  "fix_idea": "One helper chanceFor(run, date) that always loads (or reads the saved) day sky and the stop positions before oneChance; save each week day's sky with the phone copy; use it in fetchPlans / fetchBrief / PlanView 3-day / the saved path."
+ },
+ {
+  "id": "Q-03",
+  "fact": "The day number (N/10): a week tile when closed vs the same day opened (tile + day bar)",
+  "from": [
+   "A P-17",
+   "B P-09"
+  ],
+  "verdict": "CONFIRMED",
+  "severity": "medium",
+  "phil_sees": true,
+  "single_model": false,
+  "example": "No screenshot shows it: in run 19 both open days had changes (Wed 3 changes: tile 3, bar 3/10; Thu 6 changes: tile 2, bar 2/10), so the second rule was not in play and A's 'same source' was read off days where it cannot differ. Code path: today, a T visit that ended after the last re-plan is still counted by the closed tile (T marks visits 'done' only at a re-plan) but dropped from the opened day (rows over by the clock are left out), so today's tile number changes when you tap another day and back.",
+  "cause": "Closed tile: Option3.tsx:157 t = dayTen(T's plan) (plannerWords.ts:276-284: keyed by stop_id, drops only T's own `done`). Opened day with no changes: TripScreen.tsx:325-332 shownTen = cardsTen(your rows) (stopHint.ts:64-80: keyed by place name, drops rows over by the clock, nailed places, uses the visit nearest your row's time, up to 9 min from T's), and tilesShown writes it over the open day's tile. Other differences: two entries of one place count twice in dayTen, once in cardsTen.",
+  "fix_where": "app only",
+  "fix_idea": "One day-number function used by weekTiles and the day bar (cardsTen's rules applied to T's plan, with the clock), so a tile never changes on tap."
+ },
+ {
+  "id": "Q-04",
+  "fact": "How old the weather / plan is, and the update times on Feeds",
+  "from": [
+   "A P-04",
+   "B P-04"
+  ],
+  "verdict": "CONFIRMED",
+  "severity": "medium",
+  "phil_sees": true,
+  "single_model": false,
+  "example": "Run 19 trip page (b/015, 1:03): 'T's forecast 30 min old'; the stop page card at the same time: 'stop weather 35m old' (two feeds, labelled apart). Live now: Feeds 'Planner scores' reads solver_score_builds (the old raw-ECMWF solver, still built): 19:41 UTC = 12:41 PM MST, while T's newest Teton Live build and plan are 17:33 UTC = 10:33 AM MST. B's third age (t_day_forecast on the day bar) is wrong: the bar uses that RPC only for 'Too far out for a forecast' (Option3.tsx:350; comment 359: the bar no longer shows an age).",
+  "cause": "Re-plan bar = planner_t_refresh_status.forecast_at (Option3.tsx:88-91); stop card = weather_forecasts.fetched_at (weather.ts:819); Feeds = solver-actions feeds (index.ts:408-413): weather_forecasts, weather_ensemble_pulls, solver_score_builds raw, newest T run.",
+  "fix_where": "server (solver-actions feeds) + app",
+  "fix_idea": "Feeds 'Planner scores' from replay_builds / planner_t_refresh_status (T's own), drop or rename the old-solver and ensemble rows; the stop-weather age goes away once Q-01 feeds the card from T's sources."
+ },
+ {
+  "id": "Q-05",
+  "fact": "Drive minutes between two stops (timeline drive line vs T's legs / day bar total)",
+  "from": [
+   "A P-09",
+   "B P-13"
+  ],
+  "verdict": "CONFIRMED",
+  "severity": "medium",
+  "phil_sees": true,
+  "single_model": false,
+  "example": "Live, Teton Live Thu 3 Dec, stored leg vs T's matrix for the same stored pair: Willow Flats 4 vs 22 min, Teton Point 5 vs 23, Snake River (9:45) 21 vs 5, Glacier View 3 vs 8. These show while t_day_drives has not answered (first render) or offline with no saved copy, then jump to the matrix.",
+  "cause": "dayOrder.ts:118-126 driveBetween uses the matrix (RPC t_day_drives = solver_drive_matrix, what T uses), else stops.drive_override_minutes when the stored previous stop is the row above; useDayDrives (tripClock.ts:56-79) is null until the RPC or the saved copy answers. Day bar total = T plan drive_minutes (same matrix), so the two agree once the matrix is in.",
+  "fix_where": "app only",
+  "fix_idea": "Show no drive minutes until the matrix (or its saved copy) is there; never fall back to drive_override_minutes on the new look."
+ },
+ {
+  "id": "Q-06",
+  "fact": "A stop's tier and shot mark (Nailed / Go back / Missed) on the trip page, stop page and Stops page",
+  "from": [
+   "A P-11",
+   "B P-10"
+  ],
+  "verdict": "CONFIRMED",
+  "severity": "medium",
+  "phil_sees": true,
+  "single_model": false,
+  "example": "Code path, not seen on a screen: mark Nailed on a stop page, go back within 20 s of the Stops page's last read: trip cards update (forgetTiers), the Stops page keeps the old mark until a later focus.",
+  "cause": "One table (solver_stop_settings) behind three caches: tripTiers (DayPlannerHints, cleared by forgetTiers from MarkShot.tsx:48 / SettingsEditor), the Stops page store stopsPage.ts:116-135 (own memory + AsyncStorage, re-asked on focus at most every 20 s, never cleared by forgetTiers), and the stop page's fresh solver-actions stop_settings.",
+  "fix_where": "app only",
+  "fix_idea": "One settings store per trip shared by the planner and the Stops page; every writer clears it."
+ },
+ {
+  "id": "Q-07",
+  "fact": "The stop chart's dotted 'typical light' curve on days T has no forecast build for",
+  "from": [
+   "A P-06"
+  ],
+  "verdict": "CONFIRMED",
+  "severity": "medium",
+  "phil_sees": false,
+  "single_model": true,
+  "example": "Not on screen today (every Teton Live day is inside T's 7-day forecast). Live: solver_score_builds is still built for Teton Live (19:41 UTC today) and reaches ~15 days, so on the real trip from about 14 Dec to 22 Dec the later days' dotted 'typical' line will be the old solver's raw ECMWF ensemble forecast, under the words 'No forecast yet · typical light'.",
+  "cause": "StopTCard.tsx:63-70: when t_day_sky has no build (curve null) it draws fetchStopCurve -> solver-actions stop_curve -> solver_stop_curve, which takes the newest raw solver_score_builds build (one model, ECMWF members, value incl. light) and only falls back to light-only when that build does not cover the date.",
+  "fix_where": "app (or server: solver_stop_curve light-only)",
+  "fix_idea": "On a T light-only day draw only solver_light_scores (typical light), never the old raw ECMWF build."
+ },
+ {
+  "id": "Q-08",
+  "fact": "What the phone's saved (offline) copy shows across screens",
+  "from": [
+   "A P-12"
+  ],
+  "verdict": "UNPROVEN",
+  "severity": "medium",
+  "phil_sees": true,
+  "single_model": false,
+  "example": "Code read only: the day plan + week is saved per (trip, date) when that day was last opened, drives per date, camera pictures, weather and the Stops page settings each when last read; offline, two days' screens can come from different moments (week tiles saved with day X vs day Y's own saved plan). Not seen on a phone.",
+  "cause": "DayPlannerHints saveDayPlanner / loadDayPlanner, tripClock useDayDrives (daydrives:), stopsPage KEY, cameraCache, the trip store.",
+  "fix_where": "app only",
+  "fix_idea": "One trip snapshot per T plan version (all days' plans + skies + drives + settings), every offline screen reads it and says its time."
+ },
+ {
+  "id": "Q-09",
+  "fact": "A visit's CHANCE on the card vs the stop chart / best window / sky words at the same time",
+  "from": [
+   "A P-07",
+   "B P-05"
+  ],
+  "verdict": "CONFIRMED",
+  "severity": "low",
+  "phil_sees": true,
+  "single_model": false,
+  "example": "Live, Teton Live Thu 3 Dec plan a8d0e395 vs t_day_sky (build 17:33 UTC): Cunningham Cabin card 28% (visit peaks 0.28), chart max over the stay 27; Snake River Overlook 28 vs 27; Teton Point 26 vs 26; Shane Cabins 25 vs 25.",
+  "cause": "The card reads visit.peaks (the visit's own stop's h); t_day_sky averages h of ONE stop (the one with most slots) for the whole trip, rounded per slot.",
+  "fix_where": "server (t_day_sky, display RPC; T untouched)",
+  "fix_idea": "t_day_sky(trip, date, stop) reading the visit's own stop (or publish the per-slot curve with the plan) so card and chart read one row."
+ },
+ {
+  "id": "Q-10",
+  "fact": "Which T build feeds the sky words / chart (t_day_sky) vs the plan on screen",
+  "from": [
+   "A P-08",
+   "A P-16",
+   "B P-06"
+  ],
+  "verdict": "CONFIRMED",
+  "severity": "low",
+  "phil_sees": false,
+  "single_model": false,
+  "example": "Live: at 15:56:05.850546 UTC 2 Dec three earlyf builds for Teton Live share one created_at (leads 335551381 = live T, 7061 and 5781 = the old_model / god_first lab copies); the 03:55 UTC lab builds for 2-3 Dec were newer than live T's 03:45 builds, so for ~7.5 h t_day_sky read a lab build. The hidden-peak numbers were identical across those leads (checked Thu 3 Dec hour by hour), so nothing differed on screen. Robot trip: the 1 Dec sky is a build made 18:09 UTC 2 Dec (revival), after the day.",
+  "cause": "t_day_sky orders every forecast / morning / early / now build of the trip+date by created_at only (replay_days are shared by all runs, lab included); the cards come from the newest published T plan. Week drafts follow each refresh within seconds (17:33:36 build -> 17:33:41 plan), so normally they match.",
+  "fix_where": "server (t_day_sky)",
+  "fix_idea": "Read the build of the live publish run's lead (or the shown plan's build), with a fixed tie-break; for a past day, the build that plan used."
+ },
+ {
+  "id": "Q-11",
+  "fact": "'Cameras now: peaks hidden / clear' on the trip page vs a stop page (and what T counts)",
+  "from": [
+   "A P-05 (part)",
+   "B P-14"
+  ],
+  "verdict": "CONFIRMED",
+  "severity": "low",
+  "phil_sees": true,
+  "single_model": false,
+  "example": "Same words from two camera sets: trip page = up to 12 cameras within 50 km (solver-actions frames {trip_id}); stop page = the 3 nearest, keeping only ones with a picture (Oxbow Bend gets 2: GT-MORAN has no daylight picture today); T itself also counts the airport. Live 20:31 UTC: all 12 reading Teton cameras say hidden, so they agree today.",
+  "cause": "TripScreen.tsx:311-313 useTripCamerasNow vs StopDetailScreen.tsx:151 useNearbyFrames (StopCameraHero.tsx:21, n=3), both through camerasNow (cameraAge.ts:201-212, >= 2 cameras in 75 min, airport left out). Shown only today and only when the cameras read against the chance.",
+  "fix_where": "app (or server: one 'peaks now' RPC from t_truth)",
+  "fix_idea": "Say which cameras ('3 nearest cameras now') or use one set, ideally T's own t_truth majority."
+ },
+ {
+  "id": "Q-12",
+  "fact": "The words under a camera picture (its reading)",
+  "from": [
+   "A P-05 (part)"
+  ],
+  "verdict": "CONFIRMED",
+  "severity": "low",
+  "phil_sees": true,
+  "single_model": false,
+  "example": "Feeds and the stop hero: 'Peaks hidden, cloud covering the peaks' (hills_visible + cloud_on_hills); the full-picture modal and the old Planner Overview strip: 'Cloud on the hills' / 'Clear' (the label field). Already parked as N8-3.",
+  "cause": "cameraAge.ts:82 peaksWords vs planner.ts:404 frameSummary (CameraView.tsx:203, OverviewTab.tsx:41).",
+  "fix_where": "app only",
+  "fix_idea": "One words function (peaksWords) everywhere."
+ },
+ {
+  "id": "Q-13",
+  "fact": "Temperature on a trip-page stop card vs the same stop's page",
+  "from": [
+   "B P-02"
+  ],
+  "verdict": "CONFIRMED",
+  "severity": "low",
+  "phil_sees": true,
+  "single_model": true,
+  "example": "By design the card at T's time can borrow another stop's row within 50 min / 20 km, and the stop page shows the stop's own row at your time, the newer of the trip store and the server; after a T move or with a stale trip store (re-read every 15 min) the two can differ by a degree or two. Both are one model (HRRR). Not seen on a run 19 screen.",
+  "cause": "cardWeather.ts:35-50 weatherAt (DayTimeline.tsx:222) vs StopWeatherCompact.tsx:75-84.",
+  "fix_where": "app (with Q-01)",
+  "fix_idea": "Same row choice and freshness rule in both; fold into Q-01's one weather source."
+ },
+ {
+  "id": "Q-14",
+  "fact": "Today's week tile: its mini curve vs its number",
+  "from": [
+   "A P-15"
+  ],
+  "verdict": "CONFIRMED",
+  "severity": "low",
+  "phil_sees": true,
+  "single_model": false,
+  "example": "Code: on today's tile the curve draws every visit of T's plan, done ones included, while the number leaves T's done visits out.",
+  "cause": "Option3.tsx:157-161 (curve from td.best.visits with p_good, no `done` filter; t = dayTen without done).",
+  "fix_where": "app only",
+  "fix_idea": "Draw the curve from the same visits as the number (or grey the done part)."
+ },
+ {
+  "id": "Q-15",
+  "fact": "Good-shots number in the stop chip popover",
+  "from": [
+   "A P-10"
+  ],
+  "verdict": "CONFIRMED",
+  "severity": "low",
+  "phil_sees": false,
+  "single_model": false,
+  "example": "Old look only: the popover (TripScreen.tsx:788-793, score.mine/best = run.stats.exp_big from T's calibrated chance) is opened by onChip, which ShootCard3 (the TEST app card) never gets.",
+  "cause": "plannerDay.ts:205-206 exp_big vs oneChance peaks.",
+  "fix_where": "app only",
+  "fix_idea": "Drop it or compute it from the cards (cardsTen path)."
+ },
+ {
+  "id": "Q-16",
+  "fact": "Best time for a stop: 'Try 10:00' chip vs the stop page's best window",
+  "from": [
+   "A P-13"
+  ],
+  "verdict": "CONFIRMED",
+  "severity": "low",
+  "phil_sees": false,
+  "single_model": false,
+  "example": "Old look only: the chip comes from T's v.best (stopHint.ts:52-54) and is drawn by ChanceLine (DayPlannerHints.tsx:407-413) on the old ShootCard; the TEST app card does not show it. The stop page's window is the sky curve's best run (StopTCard.tsx:106).",
+  "cause": "two rules for 'best time'",
+  "fix_where": "app only",
+  "fix_idea": "If the chip comes back, take it from the same sky window."
+ },
+ {
+  "id": "Q-17",
+  "fact": "Today / time zone on the trip page and stop page",
+  "from": [
+   "A P-14",
+   "B P-12"
+  ],
+  "verdict": "UNPROVEN",
+  "severity": "low",
+  "phil_sees": false,
+  "single_model": false,
+  "example": "Two zone sources (run.params.tz ?? trip.timezone for the clock, trip.timezone for today's tab / stop page); live both are America/Denver on Teton Live, the robot trip and the real trip. B's phone-date isToday is in DayScoreCard, which renders only on the old look (TripScreen.tsx:763, the !OPTION3_UI branch).",
+  "cause": "TripScreen.tsx:130-131 vs 252",
+  "fix_where": "app only",
+  "fix_idea": "trip.timezone everywhere."
+ },
+ {
+  "id": "Q-18",
+  "fact": "A place's mark across repeat visits (Stops page vs stop page)",
+  "from": [
+   "B P-11"
+  ],
+  "verdict": "UNPROVEN",
+  "severity": "low",
+  "phil_sees": false,
+  "single_model": false,
+  "example": "Stops page joins visits by photo_group OR name (stopsPage.ts:40-59); the server mirrors marks by name only. Live, Teton Live: no photo_group spans two names, so no case exists today.",
+  "cause": "two place keys",
+  "fix_where": "app only",
+  "fix_idea": "Use the name key, as the server does."
+ },
+ {
+  "id": "Q-19",
+  "fact": "Sunrise / sunset on the stop weather card vs the day bar's 'sunset 4:45 PM'",
+  "from": [
+   "A P-19"
+  ],
+  "verdict": "WRONG",
+  "severity": "low",
+  "phil_sees": true,
+  "single_model": false,
+  "example": "Both from the app's sunEngine (dayEvents vs sunsetWithin/civilDusk); run 19's 4:47 vs 4:45 are two different stops' sunsets on the same day, not two sources.",
+  "cause": "different place, same engine",
+  "fix_where": "app (wording)",
+  "fix_idea": "Optional: name whose sunset ('sunset at Cunningham 4:45 PM')."
+ },
+ {
+  "id": "Q-20",
+  "fact": "How many sources a count is out of ('N of M say')",
+  "from": [
+   "B P-16"
+  ],
+  "verdict": "WRONG",
+  "severity": "low",
+  "phil_sees": true,
+  "single_model": false,
+  "example": "forecastCount's hard-coded 6 / 8 has no caller (grep: only its definition). Every count reads sky.of: StopWeatherCompact.tsx:192, DayWeatherOverview.tsx:181, StopTCard.tsx:216, TChart.tsx:175. Side note: M changes between builds (Thu 3 Dec: 7 in the 03:45 UTC build, 6 in the 17:33 build), but all screens read the same sky.",
+  "cause": "dead code",
+  "fix_where": "app (tidy only)",
+  "fix_idea": "Delete forecastCount."
+ },
+ {
+  "id": "Q-21",
+  "fact": "Change counts: week tile vs day bar vs Accept bar",
+  "from": [
+   "A P-20",
+   "B P-18"
+  ],
+  "verdict": "WRONG",
+  "severity": "low",
+  "phil_sees": true,
+  "single_model": false,
+  "example": "Tile vs day bar: one function (changeCount over dayChanges), run 19 Wed tile '3 changes' = bar '3 changes: 1 in, 2 out', Thu '6 changes' = '6 changes: 2 in, 4 out · 2 new times' (A right). Tile vs Accept bar (B): different facts, labelled apart: one day's places in / out vs the whole week's stop rows Accept rewrites ('N stops change: x moved or added · y new times · z set aside', acceptLine, plannerDay.ts:276-287).",
+  "cause": "not a parity gap",
+  "fix_where": "none",
+  "fix_idea": "None."
+ },
+ {
+  "id": "Q-22",
+  "fact": "A stop's CHANCE on the card, the stop page and Plans 1-day",
+  "from": [
+   "A P-18"
+  ],
+  "verdict": "PASS",
+  "severity": "low",
+  "phil_sees": true,
+  "single_model": false,
+  "example": "Same stopHint + oneChance with the sky; run 19 Moulton 20%, Snake 36%, Cunningham 36% on both. Breaks only on the Q-02 paths.",
+  "cause": "-",
+  "fix_where": "-",
+  "fix_idea": "-"
+ },
+ {
+  "id": "Q-23",
+  "fact": "Best day for a place",
+  "from": [
+   "B P-17"
+  ],
+  "verdict": "PASS",
+  "severity": "low",
+  "phil_sees": true,
+  "single_model": false,
+  "example": "One rule (bestDay.ts bestDayAhead over T's week) on the trip page, Stops page, stop page and Subjects tab.",
+  "cause": "-",
+  "fix_where": "-",
+  "fix_idea": "-"
+ },
+ {
+  "id": "Q-24",
+  "fact": "Camera status / picture age (Feeds vs stop hero)",
+  "from": [
+   "B P-15"
+  ],
+  "verdict": "PASS",
+  "severity": "low",
+  "phil_sees": true,
+  "single_model": false,
+  "example": "Stop hero reads the feeds answer (2-min memo); only a 2-min lag possible (guess).",
+  "cause": "-",
+  "fix_where": "-",
+  "fix_idea": "-"
+ }
+]

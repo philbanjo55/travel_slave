@@ -10,7 +10,8 @@ import postgres from 'npm:postgres@3.4.4';
 //                {trip_id}: cameras within MAX_CAMERA_KM of any of the
 //                trip's stops (the Planner's strip);
 //                {camera, at?}: that camera's frame at or before `at`.
-//                Daylight, fresh frames only (sun > 3 deg, not stale): at night
+//                Daylight, fresh frames only (sun > 0 deg, not stale; was 3 deg until sweep 2,
+//                C-12: the last daylight hour's pictures were never shown): at night
 //                or when a camera freezes, the tile shows the last good frame
 //                and its real age (taken_at: the camera's own time when known,
 //                else when it was fetched). camera.live_url is the camera's
@@ -177,20 +178,27 @@ Deno.serve(async (req) => {
         if (error) throw error;
         const now = new Date();
         const here = body.lat != null && body.lng != null ? { lat: Number(body.lat), lng: Number(body.lng) } : null;
-        let tripStops: { lat: number; lng: number }[] | null = null;
+        let tripStops: { lat: number; lng: number; name?: string | null }[] | null = null;
         if (body.trip_id) {
           // Stops on a day only (walk-through X6, 1 Dec 2026): set-aside ideas in Idaho made TetonCam
           // "2.5 km from a stop".
-          const { data: st, error: sErr } = await db.from('stops').select('lat, lng')
+          const { data: st, error: sErr } = await db.from('stops').select('lat, lng, name')
             .eq('trip_id', body.trip_id).not('lat', 'is', null).not('day_id', 'is', null);
           if (sErr) throw sErr;
           tripStops = st ?? [];
         }
         const dist = (c: any) => here ? km(here, c)
           : tripStops ? Math.min(Infinity, ...tripStops.map(s => km(s, c))) : null;
+        // near_stop (sweep 2, C-13): the trip's stop the distance is measured from ("0.2 km from Snake River Overlook")
+        const nearest = (c: any): string | null => {
+          if (here || !tripStops?.length) return null;
+          let best: { d: number; name: string | null } | null = null;
+          for (const s of tripStops) { const d = km(s, c); if (!best || d < best.d) best = { d, name: s.name ?? null }; }
+          return best?.name ?? null;
+        };
         const ranked = (cams ?? []).filter(c => c.lat != null && (!body.camera || c.code === body.camera))
           .map(c => { const d = dist(c); const l = liveUrl(c, now);
-            return { ...c, live_url: l.url, live_time: l.time, distance_km: d == null ? null : Math.round(d * 10) / 10 }; })
+            return { ...c, live_url: l.url, live_time: l.time, distance_km: d == null ? null : Math.round(d * 10) / 10, near_stop: nearest(c) }; })
           .filter(c => c.distance_km == null || c.distance_km <= MAX_CAMERA_KM)
           .sort((a, b) => (a.distance_km ?? 0) - (b.distance_km ?? 0))
           .slice(0, here ? Math.min(Number(body.n ?? 2), 8) : 12);
@@ -199,7 +207,7 @@ Deno.serve(async (req) => {
           const c = { ...c0, live_url: l.url, live_time: l.time };
           const { data: f } = await db.from('webcam_frames')
             .select('id, captured_at, fetched_at, camera_time, source_time, storage_path, label, hills_visible, cloud_on_hills, sun_on_land, label_note, label_model, label_error, phil_label, edge_top')
-            .eq('camera_code', c.code).not('storage_path', 'is', null).gt('sun_altitude', 3).eq('stale', false)
+            .eq('camera_code', c.code).not('storage_path', 'is', null).gt('sun_altitude', 0).eq('stale', false)
             .lte('captured_at', body.at ?? new Date().toISOString())
             .order('captured_at', { ascending: false }).limit(1).maybeSingle();
           let signed: string | null = null;
@@ -372,11 +380,11 @@ Deno.serve(async (req) => {
             .eq('camera_code', c.code).order('captured_at', { ascending: false }).limit(1).maybeSingle();
           const { data: good } = await db.from('webcam_frames')
             .select('captured_at, fetched_at, camera_time, source_time, storage_path, label, hills_visible, cloud_on_hills, label_note')
-            .eq('camera_code', c.code).eq('stale', false).not('storage_path', 'is', null).gt('sun_altitude', 3)
+            .eq('camera_code', c.code).eq('stale', false).not('storage_path', 'is', null).gt('sun_altitude', 0)
             .order('captured_at', { ascending: false }).limit(1).maybeSingle();
           const ageMin = (t?: string | null) => (t ? Math.round((now.getTime() - Date.parse(t)) / 60000) : null);
           const lastAt = last ? (last.fetched_at ?? last.captured_at) : null;
-          // good = the last saved DAYLIGHT picture (sun > 3 deg, as `frames`): what the app shows at night there.
+          // good = the last saved DAYLIGHT picture (sun > 0 deg, as `frames`): what the app shows at night there.
           // live: archived in the last 90 min and not frozen; frozen: the newest frame is stale;
           // night: sun below -6 deg (no captures); offline: daylight but nothing for over 90 min.
           const status = sun < -6 ? 'night' : last?.stale ? 'frozen' : (ageMin(lastAt) ?? 1e9) <= 90 ? 'live' : 'offline';

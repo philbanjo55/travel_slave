@@ -1,0 +1,515 @@
+[
+ {
+  "id": "T1",
+  "verdict": "FIXED",
+  "before": "Sat: 7:15, 8:15, 12:10, then 9:00 AM, 1:13 PM ... 4:45 PM after Dinner",
+  "after": "Every day in clock order (Sat 9:00, 10:15, 12:10, 12:30, 1:13 ...); overlapping stops say 'Overlaps North of Kelly'",
+  "before_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/tour/deep/A_trip_pages/006_d2-page-2.jpg",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654055020/006_d2-page-2.jpg",
+  "note": ""
+ },
+ {
+  "id": "T2",
+  "verdict": "FIXED",
+  "before": "Tue titled 'Taggart Lake · Taggart Lake sunrise'; Sun 'GOD: Teton Park Road Ski to Jenny Lake'",
+  "after": "Header is the date ('Tuesday 1 December') with the day's own stops under it",
+  "before_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/tour/deep/A_trip_pages/076_d5-page-1.jpg",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654055020/014_d5-page-1.jpg",
+  "note": "Long stop lists are cut with '…' (see T18)."
+ },
+ {
+  "id": "T3",
+  "verdict": "FIXED",
+  "before": "Tue: 'On T's plan ✓' + '37 min less than yours (1 h 47)' + 'your order 4'",
+  "after": "(logs5 text, newer build) Tue tile 'matches T', card 'THIS DAY 2/10 Long shot day · 1 h 03 driving', no 'yours' comparison",
+  "before_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/tour/deep/A_trip_pages/076_d5-page-1.jpg",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654055020/014_d5-page-1.jpg",
+  "note": "No screenshot of a matching day on Teton Live in after4 (no day matched then); judged from the logs5 screen text and the robot-trip check. The same Tue card also says 'Left out for bigger shots: Taggart & Bradley Lakes' while Taggart is on the list (NEW-4)."
+ },
+ {
+  "id": "S11",
+  "verdict": "FIXED",
+  "before": "GT-MORAN daylight picture at 8 PM: '● live · no clock · pulled just now'",
+  "after": "Same camera: 'night there · 18 h 57 min old'; daylight runs say 'Stuck: last new picture, 19 h 56 min old' / 'Time unknown'",
+  "before_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/tour/deep/C_stop_pages_2/067_stop-swan-lake-heron-pond-l-top.jpg",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654014964-proof/399_proof-stop-swan-1.jpg",
+  "note": ""
+ },
+ {
+  "id": "S1",
+  "verdict": "FIXED",
+  "before": "'★★★★ EXCELLENT · Dry, calm, clear — go · 9 of 10 shootable · GOLDEN HOUR' above T's Long shot",
+  "after": "Opened card: facts only (Cloud 94%, Rain chance 25%, Wind 1 mph, 'Compare models'), no stars, no verdict, no shootable count",
+  "before_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/tour/deep/C_stop_pages_2/091_stop-teton-point-turnout-weather-more.jpg",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654055020/083_stop-cunningham-cabin-weather-more.jpg",
+  "note": ""
+ },
+ {
+  "id": "T4",
+  "verdict": "FIXED",
+  "before": "'Week from today: T 3.6 · yours 2.3 good shots of big subjects' under 'T's day 4/10'",
+  "after": "Details: 'T's week plan · forecast · made Mon 9:24 PM' + per-stop reasons + day weather; no week line, no 'lower than yours'",
+  "before_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/tour/deep/A_trip_pages/078_d5-details-1.jpg",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654055020/017_d5-details-1.jpg",
+  "note": "Side effect: Thu now shows 'T's plan 4/10 · your own list 5/10' with a big 'Use T's plan' button and no reason (NEW-6)."
+ },
+ {
+  "id": "T5",
+  "verdict": "FIXED",
+  "before": "'4/10 Toss-up day' above 33%, 34%, 34% Long shot",
+  "after": "Tue '3/10 Long shot day' above 33%/39%/39%/38% Long shot; Wed '3/10' above 27/26/47/47%",
+  "before_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/tour/deep/A_trip_pages/076_d5-page-1.jpg",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654055020/014_d5-page-1.jpg",
+  "note": "Number is rounded down: Wed's cards average 3.7 and show 3. Word and number now agree."
+ },
+ {
+  "id": "T6",
+  "verdict": "FIXED",
+  "before": "Mon stops: 'Day 3: Toss-up' (a past day); tiles 'WED 2' vs hints 'Day 6'",
+  "after": "Hints read 'Better Thu · Toss-up', 'Better Wed · Toss-up'; none on finished days",
+  "before_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/tour/deep/A_trip_pages/011_d4-page-1.jpg",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654055020/015_d5-page-2.jpg",
+  "note": ""
+ },
+ {
+  "id": "T7",
+  "verdict": "FIXED",
+  "before": "Fri: 'Not planned yet: tap Re-plan from now on' + day weather; Sun: '← Teton Park Road from Mon'",
+  "after": "Fri/Sat/Sun/Mon: 'This day is over.' then stops with 'Done' or NAILED, nothing to act on",
+  "before_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/tour/deep/A_trip_pages/003_d1-page-1.jpg",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654055020/003_d1-page-1.jpg",
+  "note": ""
+ },
+ {
+  "id": "S5",
+  "verdict": "FIXED",
+  "before": "Shane Cabins Mon evening: Sun 29 tile 'Toss-up, best day'; 'At your 11:48 AM: skip'",
+  "after": "Past visit: 'T · MON 30 NOV · Over · This visit is over · Not marked'; tiles 'Mon 30 Over', 'Thu 3 · best'",
+  "before_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/tour/deep/B_stop_pages_1/027_stop-shane-cabins-gros-vent-2.jpg",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654014964-proof/406_proof-S2.jpg",
+  "note": "But the 'best' day ahead is not always the best chance (see X2)."
+ },
+ {
+  "id": "S3",
+  "verdict": "FIXED",
+  "before": "'7:45 AM – 9:00 AM / best light, 0 of 6 models', no percent",
+  "after": "'27% CHANCE · At your 8:40 AM · front light · 4:00 PM – 5:00 PM best of the day, peaks out in 2 of 6 forecasts'",
+  "before_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/tour/deep/C_stop_pages_2/062_stop-teton-park-road-signal-2.jpg",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654055020/084_stop-cunningham-cabin-1.jpg",
+  "note": "'peaks out in 2 of 6 forecasts' beside 47%/49% reads odd (NEW-3)."
+ },
+ {
+  "id": "S4",
+  "verdict": "FIXED",
+  "before": "Cunningham Tue 7:15: trip card 33%, page 'not scored yet'",
+  "after": "Snake River Tue 9:30: trip card 39%, page '39% CHANCE'; Cunningham Wed 8:40: page 27% = details '27% here'",
+  "before_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/tour/deep/C_stop_pages_2/085_stop-cunningham-cabin-2.jpg",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654014964-proof/390_proof-S1.jpg",
+  "note": ""
+ },
+ {
+  "id": "S9",
+  "verdict": "PARTLY",
+  "before": "Moulton 6:25–10:30: 'At your 6:25 AM: long shot · blue hour'",
+  "after": "Moulton 8:00–12:05: 'At your 8:00 AM – 12:05 PM: best around 9:00 AM, inside your stay'; but Jenny Lake 10:45 AM–5:15 PM still 'At your 10:45 AM · front light'",
+  "before_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/tour/deep/B_stop_pages_1/019_stop-t-a-moulton-barn-john--2.jpg",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654055020/068_stop-t-a-moulton-barn-john--2.jpg",
+  "note": "Jenny Lake (6 h 30 stay) is still judged at its first minute (A/047, and logs5 text), while the old Plans tab says its best is 4:15 PM, inside the stay. In the newer logs5 build Moulton also reads only 'At your 8:00 AM · front light'."
+ },
+ {
+  "id": "T10",
+  "verdict": "FIXED",
+  "before": "'Partly cloudy, calm · 42% cloud' + snowflake + 'high rain risk (100%)' above '5 of 6 say peaks hidden'",
+  "after": "'DAY WEATHER 22–31°F · gusts to 2 mph · snow chance up to 5% · Morning: 5 of 6 say peaks hidden · Afternoon: all 6 say peaks hidden'",
+  "before_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/tour/deep/A_trip_pages/078_d5-details-1.jpg",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654055020/017_d5-details-1.jpg",
+  "note": ""
+ },
+ {
+  "id": "S2",
+  "verdict": "FIXED",
+  "before": "Willow Flats 'RAIN 99% · none expected'; Shane 'CLOUD 44%' with 'L 0% · M 52% · H 0%'",
+  "after": "Willow Thu: 'Cloud 79% · Low cloud 76% · Rain chance 0% · most say none'; Shane Wed 'Cloud 55% · Low cloud 44% · Rain 2%'",
+  "before_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/tour/deep/B_stop_pages_1/051_stop-willow-flats-overlook-weather-more.jpg",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654055020/123_stop-willow-flats-overlook-weather-more.jpg",
+  "note": ""
+ },
+ {
+  "id": "S14",
+  "verdict": "PARTLY",
+  "before": "'15 models / 15 SOURCES', '9 of 10 shootable', 'All 6 say peaks hidden'",
+  "after": "'All 6 say peaks hidden' and 'peaks out in 2 of 6 forecasts' on the same card as 'Forecast 1 day out · middle of 10 models'",
+  "before_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/tour/deep/B_stop_pages_1/025_stop-shane-cabins-gros-vent-weather-more.jpg",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654055020/095_stop-shane-cabins-gros-vent-weather-more.jpg",
+  "note": "Still two counts on one card (6 and 10). The T count also changes by day: '5 of 6' on Tue, '5 of 7' / '6 of 7' on Thu. Shootable count is gone."
+ },
+ {
+  "id": "T8",
+  "verdict": "FIXED",
+  "before": "'Forecast 1 h old', 'weather 33 min old', 'Updated 20m ago' together",
+  "after": "One line in the Re-plan bar: 'T planned 2 h ago · weather 55 min old · forecast to Thu'",
+  "before_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/tour/deep/A_trip_pages/078_d5-details-1.jpg",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654055020/017_d5-details-1.jpg",
+  "note": "Stop pages still carry their own 'updated 7m ago' on the weather card; acceptable, it is that card's age."
+ },
+ {
+  "id": "S6",
+  "verdict": "FIXED",
+  "before": "'T goes 1:30 PM · Skip' under best 7:45–9:00 AM, no reason",
+  "after": "'T goes 7:00 AM · 27% · Long shot · its best hour goes to Snake River Overlook'; Teton Point 'T goes 12:00 PM · 40% · its best hour goes to Willow Flats Overlook'",
+  "before_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/tour/deep/C_stop_pages_2/062_stop-teton-park-road-signal-2.jpg",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654055020/069_stop-t-a-moulton-barn-john--3.jpg",
+  "note": ""
+ },
+ {
+  "id": "T13",
+  "verdict": "CAN'T TELL",
+  "before": "Swan Lake: trip page 'Fine in cloud · 5% CHANCE', stop page 'Toss-up', no badge",
+  "after": "No fine-in-cloud stop is ahead on Tue-Thu; Swan Lake (Mon) shows only 'This visit is over'",
+  "before_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/tour/deep/A_trip_pages/012_d4-page-2.jpg",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654014964-proof/400_proof-stop-swan-2.jpg",
+  "note": "Needs a screen of a future Swan Lake / Emily's Pond visit: trip card and its stop page side by side."
+ },
+ {
+  "id": "T11",
+  "verdict": "FIXED",
+  "before": "Finished day: 'Done · this time has passed' next to 'Toss-up 65% CHANCE' next to 'Long shot ... NAILED'",
+  "after": "Finished days: every stop 'Done' or 'NAILED ✓', no chance numbers",
+  "before_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/tour/deep/A_trip_pages/010_d3-page-2.jpg",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654055020/009_d3-page-1.jpg",
+  "note": ""
+ },
+ {
+  "id": "T12",
+  "verdict": "FIXED",
+  "before": "Hold tomorrow's Cunningham: Nailed / Go back / Missed with Missed lit, stop not named",
+  "after": "Future stop: 'Snake River Overlook · Not happened yet: today at 9:30 AM. Hold it again after.'; past stop: 'How did T.A. Moulton Barn, John Moulton ...' with nothing pre-selected",
+  "before_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/tour/deep/A_trip_pages/081_d5-hold-mark.jpg",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654014964-proof/353_proof-T12-later.jpg",
+  "note": "The past-stop bubble cuts the name ('John Moulton ...')."
+ },
+ {
+  "id": "T5b",
+  "verdict": "FIXED",
+  "before": "Jenny Lake Tue: no number, no word",
+  "after": "'Jenny Lake · 31°F · 5 of 6 say peaks hidden · Long shot · Ends after sunset · 38% CHANCE'",
+  "before_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/tour/deep/A_trip_pages/077_d5-page-2.jpg",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654055020/016_d5-page-3.jpg",
+  "note": "New gap on the same day: Taggart & Bradley Lakes (6:30 AM, under way) shows only '22°F' and no chance on the trip page while its stop page says 33% (NEW-4); the newer logs5 build shows 33% on the card."
+ },
+ {
+  "id": "T3b",
+  "verdict": "FIXED",
+  "before": "Sun: 'T's day 4/10 · your order 5' above your own list, T's stops nowhere",
+  "after": "'T'S PLAN 3/10 · your own list 3/10 ... Below: your list, with T's changes in green and the stops T leaves out faded.' T's added stops are dashed green cards with times",
+  "before_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/tour/deep/A_trip_pages/009_d3-page-1.jpg",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654055020/014_d5-page-1.jpg",
+  "note": ""
+ },
+ {
+  "id": "S7",
+  "verdict": "FIXED",
+  "before": "North of Kelly Mon 4:45 PM: 'PREVIEW · Dec 1' vs others 'LIVE · Nov 30'",
+  "after": "No PREVIEW / LIVE / date tags on the card; 'Forecast today · middle of 10 models'",
+  "before_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/tour/deep/B_stop_pages_1/035_stop-north-of-kelly-weather-more.jpg",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654014964-proof/410_proof-S7.jpg",
+  "note": ""
+ },
+ {
+  "id": "S8",
+  "verdict": "FIXED",
+  "before": "Oxbow 10:59 AM: 'From North of Kelly' (a 4:45 PM stop)",
+  "after": "Oxbow Mon 10:59: 'From T.A. Moulton Barn ...'; Moulton Wed 8:00: 'From Oxbow Bend' (7:10 AM)",
+  "before_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/tour/deep/B_stop_pages_1/042_stop-oxbow-bend-top.jpg",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654014964-proof/413_proof-S8.jpg",
+  "note": ""
+ },
+ {
+  "id": "T15",
+  "verdict": "FIXED",
+  "before": "Teton Park Road ends 3:03 PM, '18 min' drive, next starts 3:08 PM",
+  "after": "Drives that do not fit are said: '32 min drive, 0 min between stops' (orange); overlapping stops carry 'Overlaps ...'",
+  "before_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/tour/deep/A_trip_pages/012_d4-page-2.jpg",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654055020/009_d3-page-1.jpg",
+  "note": "The underlying itinerary still overlaps (Sun Jenny Lake 7:00 AM–1:30 PM with Snake River 7:45 AM); now visible instead of hidden."
+ },
+ {
+  "id": "S13",
+  "verdict": "PARTLY",
+  "before": "'main: in shadow' then 'main: in the sun' at 8:45; 'Last sun on main'",
+  "after": "Named where known ('Mount Moran: in the sun', 'First sun on the Grand: 7:36 AM'); elsewhere 'The subject: in the sun', 'First sun on the subject', 'The subject W · 13.6 km away'",
+  "before_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/tour/deep/C_stop_pages_2/094_stop-teton-point-turnout-3.jpg",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654055020/100_stop-shane-cabins-gros-vent-5.jpg",
+  "note": "Snake River, Teton Point, Shane Cabins and Willow Flats say 'the subject', not what it is. The flip at one time was not seen again. Cunningham's 'cabin' shot still gets Mount Moran's sun facts (owner's call)."
+ },
+ {
+  "id": "S15",
+  "verdict": "PARTLY",
+  "before": "Chart 'BEST' on 'YOU 7:15'; day strip starts with 3 past days, 'Tue 1 / Long sh'; 3D buttons over the picture",
+  "after": "Chart labels separate ('BEST', 'YOU 8:40', 'GOOD BET · 70%'), day strip 'Tue 1 / Wed 2 · best / Thu 3', 3D buttons above the picture; but Moulton's 3D shot markers pile up: 'T4 · 8 m', 'T12 · 94 m', 'T11 · 96 m' drawn over each other",
+  "before_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/tour/deep/C_stop_pages_2/087_stop-cunningham-cabin-4.jpg",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654055020/069_stop-t-a-moulton-barn-john--3.jpg",
+  "note": "The marker pile-up is in the small 3D view (terrain still loading on the emulator); recheck once terrain draws."
+ },
+ {
+  "id": "T16",
+  "verdict": "FIXED",
+  "before": "'your order 1', 'same', 'to Thu', 'T (BL)', 'covers ~3 of 6', '1 golden', 'UNVERIFIED', 'PREVIEW', 'HIGH · 0d', 'Clear-day hold'",
+  "after": "Trip page: 'your own list 3/10', 'N changes' / 'matches T', 'forecast to Thu'; none of the old words",
+  "before_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/tour/deep/A_trip_pages/013_d4-details-1.jpg",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654055020/017_d5-details-1.jpg",
+  "note": "Old words survive in the old Planner screens ('T (BM)', 'your order 3/10', 'Week draft'): counted under X4."
+ },
+ {
+  "id": "S21",
+  "verdict": "PARTLY",
+  "before": "'T3, T4 · Walk to T8', 'SIGNAL OK', '[STOP]', 'MOVABLE', 'VANTAGE A', 'Smoothness: 1322 ms', '22 min from inn'",
+  "after": "'PHONE SIGNAL', 'Walk to the shot', shot chips by name, 'Spot A', no Smoothness line; but 3D markers still show codes 'T3', 'T4', 'T11', 'T12' (Moulton) and 'C4', 'C5', 'C6', 'S4'",
+  "before_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/tour/deep/C_stop_pages_2/065_stop-teton-park-road-signal-5.jpg",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654055020/069_stop-t-a-moulton-barn-john--3.jpg",
+  "note": "The T-codes on the Moulton shots are exactly the planner-T confusion the item named."
+ },
+ {
+  "id": "S12",
+  "verdict": "FIXED",
+  "before": "Shane note '[B] · MOVABLE · OVERCAST-PROOF' while rated S",
+  "after": "Note starts 'Parking (road shoulder, confirm): ...', 'Spot A — roadside above the hollow'; no rating tags",
+  "before_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/tour/deep/B_stop_pages_1/032_stop-shane-cabins-gros-vent-7.jpg",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654055020/102_stop-shane-cabins-gros-vent-7.jpg",
+  "note": ""
+ },
+ {
+  "id": "T9",
+  "verdict": "FIXED",
+  "before": "'Plan check · 9:13 PM' on a screen saying '7:55 PM there', no date",
+  "after": "'Plan check · Mon 9:13 PM' (Tue morning)",
+  "before_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/tour/deep/A_trip_pages/013_d4-details-1.jpg",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654014964-proof/351_proof-X3.jpg",
+  "note": "Checked in the database: that check ran 04:13 UTC 1 Dec = Mon 9:13 PM Mountain, so the time was always trip time; the missing day was the fault."
+ },
+ {
+  "id": "T18",
+  "verdict": "PARTLY",
+  "before": "'Fog risk at several stops. 2 …', 'T.A. Moulton Barn, John Mou…', '7:52 PM / there' wrapped",
+  "after": "Stop names wrap in full, 'there' line on its own line, nothing under the phone's buttons; still cut: 'Overlaps Cunningham Cabin, Teton Point Turnout, Snak…', day subtitles 'Glacier View Turn…', 'Shane C…', 'Chapel of the Transfig…', hold bubble 'How did T.A. Moulton Barn, John Moulton …'",
+  "before_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/tour/deep/A_trip_pages/002_trip-open.jpg",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654055020/014_d5-page-1.jpg",
+  "note": ""
+ },
+ {
+  "id": "T17",
+  "verdict": "FIXED",
+  "before": "Jenny Lake to 5:15 PM, Emily's Pond to 5:50 PM with sunset ~4:46, nothing said",
+  "after": "'Jenny Lake ... Ends after sunset'; Cunningham Wed 4:30–5:10 'Ends after sunset'",
+  "before_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/tour/deep/A_trip_pages/004_d1-page-2.jpg",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654055020/016_d5-page-3.jpg",
+  "note": ""
+ },
+ {
+  "id": "T20",
+  "verdict": "FIXED",
+  "before": "Tue Tell T example 'skip Oxbow today' (no Oxbow on Tue)",
+  "after": "'skip Taggart & Bradley Lakes today · nailed Jenny Lake · why is Taggart & Bradley Lakes first?'; Thu uses Snake River / Glacier View",
+  "before_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/tour/deep/A_trip_pages/080_d5-tell-t.jpg",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654055020/019_d5-tell-t.jpg",
+  "note": ""
+ },
+ {
+  "id": "T21",
+  "verdict": "FIXED",
+  "before": "'Daily at 15:15 your time (13:15 trip time)'",
+  "after": "'Every day at 11:15 PM your time (9:15 PM there), after T's evening plan.'",
+  "before_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/tour/deep/D_leg2/130_menu.jpg",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654059719/132_menu.jpg",
+  "note": ""
+ },
+ {
+  "id": "S16",
+  "verdict": "FIXED",
+  "before": "'facing SW · 12.9 km' and 'Looking WSW 246°'",
+  "after": "'Mount Moran WNW · 18.6 km away' (where the subject is) and 'Looking W 264°' on the picture (where the camera points)",
+  "before_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/tour/deep/C_stop_pages_2/072_stop-swan-lake-heron-pond-l-4.jpg",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654014964-proof/424_proof-S16.jpg",
+  "note": ""
+ },
+ {
+  "id": "S17",
+  "verdict": "PARTLY",
+  "before": "'3.2 mi loop · 110 ft up' vs note '3.0 mi loop, 300 ft (NPS; AllTrails 3.2 mi, 209 ft)'",
+  "after": "Card now '3.2 mi loop · 210 ft up · ~1.5 h' (agrees with the AllTrails figure)",
+  "before_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/tour/deep/C_stop_pages_2/075_stop-swan-lake-heron-pond-l-7.jpg",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654014964-proof/402_proof-S17.jpg",
+  "note": "The note's own '3.0 mi, 300 ft (NPS)' was not on any after screen, so two figures may still show. Jenny Lake's climb changed 230 -> 250 ft by the same rule."
+ },
+ {
+  "id": "S18",
+  "verdict": "PARTLY",
+  "before": "Sunrise 7:34 vs 7:35; 'Wind 2 SW' no unit; 'VISIBILITY —'; 'Buildings 3 of 4' with 2 lit; 't a mouton', 'beach ahot'",
+  "after": "Sunrise 7:37 on card and slider; 'Wind 1 mph N'; no visibility tile; but shot names 't a mouton' and 'beach ahot' still on screen",
+  "before_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/tour/deep/B_stop_pages_1/024_stop-shane-cabins-gros-vent-top.jpg",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654014964-proof/400_proof-stop-swan-2.jpg",
+  "note": "Only the misspelt shot names remain (owner's data, a rename)."
+ },
+ {
+  "id": "T22",
+  "verdict": "FIXED",
+  "before": "'Claude this month: $0.00 of $200' at 9:26 PM ET on 30 Nov",
+  "after": "1 Dec 8:41 AM ET: 'Claude this month: $0.39 of $200 (today $0.39)'",
+  "before_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/tour/s36_menu.jpg",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654059719/132_menu.jpg",
+  "note": "Screens at this hour cannot show the boundary; the live claude_spend_summary() was read and now counts the month and the day in America/New_York."
+ },
+ {
+  "id": "T19",
+  "verdict": "FIXED",
+  "before": "'DEC 29 — JAN 4, 2027'; Fri/Sat tiles a dash; 'APP CODE: ?'",
+  "after": "'DEC 29, 2026 — JAN 4, 2027'; finished tiles all '✓ done'; 'APP CODE: BUILT IN'",
+  "before_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/tour/deep/A_trip_pages/001_trips-home.jpg",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654055020/001_trips-home.jpg",
+  "note": ""
+ },
+ {
+  "id": "S10",
+  "verdict": "FIXED",
+  "before": "Cunningham (7:15 AM stop) Sun & Moon at 2:10 PM",
+  "after": "Cunningham Fri visit: '3:37 PM your stop time' on the slider; Shane '2:45 PM your stop time'",
+  "before_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/tour/deep/B_stop_pages_1/021_stop-t-a-moulton-barn-john--4.jpg",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654014964-proof/423_proof-S10.jpg",
+  "note": ""
+ },
+ {
+  "id": "X4",
+  "verdict": "PARTLY",
+  "before": "Old Planner at 8:45 PM: 'LATEST BRIEF · DAY 4 · MON 30 NOV ... Leave 7:01 AM', 'Use this plan' on a finished day, 'Your day 0.2'",
+  "after": "Overview fixed: 'LATEST BRIEF · TODAY · TUE 1 DEC · Long shot: Teton Point Turnout at 8:45 AM (39% chance) · 3/10', finished days 'Day over'; but Plans tab still says 'T (BM): week plan', 'Week draft 3/10', 'moved here from your Fri, Nov 27: good in 0 of 51 forecasts today' beside '33% chance'",
+  "before_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/tour/deep/D_leg2/131_planner-open.jpg",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654059719/137_planner-plans-1.jpg",
+  "note": "Newer build (logs5) changed it to 'good in 0 of 6 forecasts today' beside '33% chance' — still contradictory; 'T (BM)' and 'your order 3/10' remain; 'moved here from your Fri' names a finished day."
+ },
+ {
+  "id": "X2",
+  "verdict": "PARTLY",
+  "before": "Snake River: Stops 'Best: Thu', own page 'Sun 29' best, Subjects 'Best: Day 3'",
+  "after": "All three agree on a day ahead (Snake River 'Best: Wed'); but 'best' is T's chosen day, not the best chance: Shane 'Best: Thu · Long shot' and its page tiles 'Wed 2 Toss-up / Thu 3 · best Long shot' (Wed 40% vs Thu 37%)",
+  "before_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/tour/deep/D_leg2/125_stops-1.jpg",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654055020/100_stop-shane-cabins-gros-vent-5.jpg",
+  "note": "Same for Snake River: 'Best: Wed' at 47% while Thu's slot reads 49% in the Thu details."
+ },
+ {
+  "id": "X1",
+  "verdict": "FIXED",
+  "before": "Jenny Lake: 'Typical light only: no forecast for this day yet', 'not scored yet', empty chart",
+  "after": "'T · TUE 1 DEC · 38% CHANCE · 9:00 AM – 11:00 AM best of the day, peaks out in 2 of 6 forecasts' with a full chart",
+  "before_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/tour/deep/D_leg2/122_stop-jenny-lake-2.jpg",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654055020/047_stop-jenny-lake-2.jpg",
+  "note": ""
+ },
+ {
+  "id": "X5",
+  "verdict": "FIXED",
+  "before": "Stops 'GOD 2 to shoot · 1 nailed' vs old Planner 'GOD 13 · 3 nailed · 10 to go', Setup '37 rated / All 42'",
+  "after": "Stops 'GOD TIER 2 to shoot · 1 nailed'; old Planner 'GOD 3 places · 2 to shoot · 1 nailed', 'S 4 places'; Setup '17 places rated ... Each row is one visit: 41 rated visits, 46 in all'",
+  "before_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/tour/deep/D_leg2/133_planner-overview-2.jpg",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654059719/135_planner-overview-2.jpg",
+  "note": ""
+ },
+ {
+  "id": "X6",
+  "verdict": "FIXED",
+  "before": "Moran daylight picture badged 'Night' + 'pulled just now' + 'picture 8 h 55 min old'; '(cloud covering_hills)'; TetonCam '2.5 km from a stop'",
+  "after": "'Night there: last daylight picture, 15 h 7 min old', 'Peaks hidden, cloud covering the peaks'; daylight run: 'Stuck: last new picture, 19 h 56 min old', 'Picture time unknown: this camera gives none'",
+  "before_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/tour/deep/D_leg2/148_feeds-8.jpg",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654059719/144_feeds-2.jpg",
+  "note": "TetonCam was not reached on any after screen (list stops at Cody Bowl, 10.1 km), so its distance is unseen. Kelly's card pairs 'Live · picture 17 min old' with a peaks reading '(3:35 PM picture)' from the day before: labelled, but a reader may take the live picture's sky as 'peaks hidden'."
+ },
+ {
+  "id": "X3",
+  "verdict": "FIXED",
+  "before": "Thu: 'Left out for bigger shots: Swan Lake (B), Teton Park Road (A)' (really: skis returned Wed)",
+  "after": "Thu: 'Needs the rental gear (back Wed 12:40 PM): Taggart & Bradley Lakes (B)'",
+  "before_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/tour/deep/D_leg2/108_d7-page-2.jpg",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654055020/107_d7-details-1.jpg",
+  "note": "Thu now ends 2:20 PM before the 3:05 PM flight; the old 4-hour gap is gone."
+ },
+ {
+  "id": "X7",
+  "verdict": "FIXED",
+  "before": "Wed '6 fog stops' with 4 stops; Thu '4 UNVERIFIED'; PREVIEW/LIVE",
+  "after": "Wed 'DAY WEATHER 28–40°F · gusts to 3 mph · rain or snow chance up to 69% · Morning: all 6 say peaks hidden'",
+  "before_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/tour/deep/D_leg2/104_d6-details-1.jpg",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654055020/059_d6-details-2.jpg",
+  "note": ""
+ },
+ {
+  "id": "X8",
+  "verdict": "FIXED",
+  "before": "Snake River '45 min' on Stops vs '30 MIN' on Tue; Oxbow '1h 10m' vs 45 min",
+  "after": "'3 shots · 3 visits: 30 min to 1h 25m', Oxbow '2 visits: 45 min to 1h 15m', Cunningham '40 min'",
+  "before_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/tour/deep/D_leg2/126_stops-2.jpg",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654059719/127_stops-1.jpg",
+  "note": ""
+ },
+ {
+  "id": "NEW-1",
+  "verdict": "NEW",
+  "before": "",
+  "after": "Wed: T's Moulton 7:00–11:05 'Overlaps Oxbow Bend, Cunningham Cabin' (both faded 'T moved it to Thu/Tue'); Thu: Shane 'Overlaps Snake River Overlook' (faded 'T moved it to Tue'); Tue: T's Cunningham/Teton Point 'Overlaps Taggart & Bradley Lakes' which T leaves out",
+  "before_img": "",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654055020/055_d6-page-2.jpg",
+  "note": "Overlap warnings name stops that T has moved off the day or leaves out (faded rows)"
+ },
+ {
+  "id": "NEW-2",
+  "verdict": "NEW",
+  "before": "",
+  "after": "Thu faded card: 'Snake River Overlook — T moved it to Tue'; Thu Details: 'Snake River Overlook → Wed instead (47% there, 46% here)' (twice)",
+  "before_img": "",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654055020/104_d7-page-2.jpg",
+  "note": "Two screens say different days for where T moved a stop"
+ },
+ {
+  "id": "NEW-3",
+  "verdict": "NEW",
+  "before": "",
+  "after": "Shane Wed: 'All 6 say peaks hidden at 2:45 PM' above '40% CHANCE · Toss-up'; Snake River Wed trip card 'all 6 say peaks hidden · Toss-up 47%'; 'peaks out in 2 of 6 forecasts' beside 47%/49%; old Plans 'good in 0 of 6 forecasts today' beside '33% chance'",
+  "before_img": "",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654055020/097_stop-shane-cabins-gros-vent-2.jpg",
+  "note": "Forecast counts contradict the CHANCE number next to them"
+ },
+ {
+  "id": "NEW-4",
+  "verdict": "NEW",
+  "before": "",
+  "after": "(logs5 text) Tue tile 'matches T' and card 'THIS DAY 2/10' with 'Left out for bigger shots: Taggart & Bradley Lakes (B)' while Taggart 6:30 AM is the day's first stop on the list; in after4 the same Taggart card (under way) shows only '22°F' and no chance, while its stop page says 33%",
+  "before_img": "",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654055020/014_d5-page-1.jpg",
+  "note": "Tue says the day matches T yet lists a stop as left out"
+ },
+ {
+  "id": "NEW-5",
+  "verdict": "NEW",
+  "before": "",
+  "after": "Tue 6:31 AM: bar 'T planned 2 h ago' but Details 'T's week plan · forecast · made Mon 9:24 PM'",
+  "before_img": "",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654055020/017_d5-details-1.jpg",
+  "note": "Plan times disagree on one screen"
+ },
+ {
+  "id": "NEW-6",
+  "verdict": "NEW",
+  "before": "",
+  "after": "Thu: 'T'S PLAN 4/10 · your own list 5/10' and 'Use T's plan'; Details: 'Teton Point Turnout 8:55 AM → 12:00 PM: 40% chance, vs 49% at your time' (the reason is only on the stop page)",
+  "before_img": "",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654055020/107_d7-details-1.jpg",
+  "note": "T's plan scored lower than your list with no reason, under a big 'Use T's plan'"
+ },
+ {
+  "id": "NEW-7",
+  "verdict": "NEW",
+  "before": "",
+  "after": "'Philm+Frame TEST isn't responding · Close app / Wait' while the 3D view loads; the CLAUDE.md notes say emulator software graphics cause these, so recheck on the phone before calling it an app bug",
+  "before_img": "",
+  "after_img": "/tmp/claude-0/-home-user/8a52edb1-f326-50db-9668-2666181de8d5/scratchpad/sense/after4/46654055020/071_stop-t-a-moulton-barn-john--5.jpg",
+  "note": "App hung on the Moulton stop page (3D)"
+ }
+]

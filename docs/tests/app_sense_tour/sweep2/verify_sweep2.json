@@ -1,0 +1,538 @@
+[
+ {
+  "id": "A-1",
+  "claim": "Last evening of the trip: bar offers 'Re-plan from tomorrow on' and says 'forecast covers every day left' with no day left",
+  "check": "CONFIRMED",
+  "origin": "PRE-EXISTING",
+  "parked": "new",
+  "cause": "ReplanFromNowBar (components/planner/Option3.tsx 71-96) has no trip-over state: its title comes from replanTitle(mode) and the server's planner_t_replan_mode returns mode 'rest' whenever today has no visit ahead, last day or not. forecastTo (screens/TripScreen.tsx 349-355) counts days >= today, so today alone (the last trip day) reads 'covers every day left'.",
+  "fix_where": "app: Option3.tsx ReplanFromNowBar + TripScreen forecastTo (a 'trip is over' state, no button); optionally server planner_t_replan_mode / planner_t_replan_one returning 'over' (needs Phil's OK, it is T's routing)",
+  "merge": [
+   "C-1"
+  ],
+  "evidence": "Screen 002/020 text: 'Re-plan from tomorrow on ¦ T planned 8 h ago · T's forecast 20 h old · forecast covers every day left ¦ 4:51 PM there' with 'JAC — Depart 3:05 PM' and 'NOW 4:58 PM' on Thu 3 Dec (trip end_date 2026-12-03). Live 4 Dec 00:32 UTC: planner_t_replan_mode(Teton Live) = {ok:true, mode:'rest'}; planner_t_replan_one in mode rest calls planner_t_replan (no last-day check). Old Planner Overview (OverviewTab.tsx 172) says 'The trip is over.' on the same evening."
+ },
+ {
+  "id": "A-2",
+  "claim": "Every unmarked past stop reads 'Done' while the planner treats it as 'Missed it' / still wanted",
+  "check": "CONFIRMED",
+  "origin": "PRE-EXISTING",
+  "parked": "new (the word 'Done' is the round-10 T7/T11 fix; R4-1/N7-4 names the same word for a stop T drops)",
+  "cause": "DayTimeline.tsx ShootCard3 history card (255-278): a past row with no mark shows the literal 'Done'. The stop page (StopTCard.tsx 198, 314) says 'Not marked' / 'Not shot yet' and the Stops page (stopsPage.ts 102) counts it 'to shoot': three words for one state (shot_status null).",
+  "fix_where": "app: DayTimeline.tsx history card wording (e.g. 'Not marked' as on the stop page), StopTCard.tsx, stopsPage.ts; one word chosen by Phil",
+  "merge": [
+   "B-1",
+   "C-3",
+   "B-15"
+  ],
+  "evidence": "Screens 003/005/010/016/020: 'Snake River Overlook ¦ GOD ¦ Done', 'Jenny Lake ¦ S ¦ Done' (Sun 29 and Tue 1). DB: every Teton Live Snake River / Jenny / Taggart / Moulton row has solver_stop_settings.shot_status null; only Glacier View (3 rows) and Blacktail (2 rows) are 'nailed'. Jenny Lake twice = Accept entry 303be9fe made 1 Dec 01:40 UTC (solver_applies b5001d90)."
+ },
+ {
+  "id": "A-3",
+  "claim": "Finished days still carry amber drive warnings ('overlap by 5h 45m', 'arrives 36 min late')",
+  "check": "CONFIRMED",
+  "origin": "PRE-EXISTING",
+  "parked": "N8-2 (overlap size counts the outer stop's rest) + new (no past-day rule for drive lines)",
+  "cause": "TripScreen passes drive={driveOf(index)} for every row (TripScreen.tsx 792) and DayTimeline TimelineRow draws driveWords (dayOrder.ts 136-140) in amber regardless of past/over; only the overlap NOTE is dropped for past rows (TripScreen 792, DayTimeline 279 comment). The size: gap = start(B) - end(A), so Snake River 7:45-8:15 inside Jenny Lake 7:00-1:30 reads 5h 45m, not 30 min (N8-2). The overlaps themselves come from the data (A-4).",
+  "fix_where": "app: TripScreen.tsx / DayTimeline.tsx (no amber drive words on a past day or passed row) and dayOrder.ts driveWords (N8-2 overlap size)",
+  "merge": [
+   "A-4",
+   "B-5",
+   "C-2",
+   "A-5"
+  ],
+  "evidence": "Screen texts: Sun '18 min drive, but the stops overlap by 5h 45m' (Jenny 7:00 AM 390 min, Snake River 7:45 AM 30 min); Mon '50 min drive, but the stops overlap by 1h 43m' (Swan Lake 3:08 PM 125 min, Shane 3:30 PM); Wed '22 min drive, but the stops overlap by 3h 25m' (Moulton 8:00 AM 245 min, Cunningham 8:40 AM 40 min); Wed '41 min drive, arrives 36 min late'; Thu '20 min drive, but the stops overlap by 1h', all under 'This day is over.'"
+ },
+ {
+  "id": "A-4",
+  "claim": "The same place twice on one past day, overlapping or back to back",
+  "check": "DATA",
+  "origin": "PRE-EXISTING",
+  "parked": "new",
+  "cause": "Teton Live keeps the extra entries earlier Accepts created (solver_apply_plan inserts) next to the twins training_sync re-copies from the real trip; both share a position number, so two orders interleave. The real trip has none of them (main trip day 7: Snake River 7:05, Teton Point 8:55, Glacier View 2:05, JAC Depart).",
+  "fix_where": "data / server: set aside Accept-made entries on Teton Live (day_id null, never delete), or have training_trip_roll / training_sync clear a round's Accept leftovers (server, Phil's call); app could name a place twice with its time (already done in overlap notes, round 15b)",
+  "merge": [
+   "C-2",
+   "A-3",
+   "B-5",
+   "A-5"
+  ],
+  "evidence": "stops on Teton Live: 28 Nov pos 1 Snake River 7:05 (100 min) + pos 2 Snake River 7:15 (30 min, id 17df540c, created 12 Nov 14:32 by an Accept); pos 5 North of Kelly 1:13 PM + pos 7 North of Kelly 12:30 PM (4a2f6b9a, created 27 Nov 20:00); 3 Dec pos 1 Snake River 7:05 + pos 1 Oxbow 7:30 (610e5a68, 12 Nov), pos 2 Willow Flats 8:45 (521e14fa, 12 Nov) + pos 2 Teton Point 8:55, pos 3 Snake River 9:45 (7afbc16f, 27 Nov) + pos 3 Glacier View 2:05; 2 Dec Cunningham 8:40 + Cunningham 4:30 PM (4cdc90d7, Accept 1 Dec 01:40 UTC)."
+ },
+ {
+  "id": "A-5",
+  "claim": "Wed 'Sleep' 5:15 PM is 5 min after the last stop although the drive is 41 min",
+  "check": "DATA",
+  "origin": "PRE-EXISTING",
+  "parked": "new (round 10 R3-4/T15 changed the wording to 'arrives N late'; data unchanged)",
+  "cause": "The 5:15 PM Sleep row is the real trip's time (copied by training_sync; on the real trip Cunningham is 8:40-9:20 AM, so 5:15 PM fits). On Teton Live an Accept left a second Cunningham at 4:30 PM (40 min) before it, so the drive cannot fit; the app reports that honestly.",
+  "fix_where": "data (same as A-4: the leftover 4:30 PM Cunningham entry)",
+  "merge": [
+   "A-4",
+   "A-3"
+  ],
+  "evidence": "Screen 019: '4:30 PM Cunningham Cabin 5:10 PM ¦ 41 min drive, arrives 36 min late ¦ 5:15 PM Sleep — Mountain Modern Motel'. DB: Teton Live 2 Dec pos 5 Cunningham 4:30 PM 40 min (4cdc90d7, inserted by Accept b5001d90 on 1 Dec) and pos 5 Sleep 5:15 PM; real trip 3 Jan: Cunningham 8:40 AM, Skinny Skis 1:00 PM, Sleep 5:15 PM."
+ },
+ {
+  "id": "A-6",
+  "claim": "'Sleep' rows sit before dinner and mid-afternoon",
+  "check": "DATA",
+  "origin": "PRE-EXISTING",
+  "parked": "new",
+  "cause": "The hotel return rows are named 'Sleep — Mountain Modern Motel' and the dinners (added 29 Nov) were put after them; the row means 'back at the motel'. Same on the real trip.",
+  "fix_where": "data (rename the rows, e.g. 'Back at Mountain Modern Motel', or a dinner before the last hotel row): Phil's call, it is his real trip's itinerary",
+  "merge": [],
+  "evidence": "Screen 010: '2:40 PM Sleep — Mountain Modern Motel ¦ 8:15 PM Dinner — FIGS'; screen 007: '5:58 PM Sleep — Mountain Modern Motel ¦ 7:30 PM Dinner — Bapp'. Real trip 30 Dec: Sleep 5:58 PM pos 8, Dinner — Bapp 7:30 PM pos 9."
+ },
+ {
+  "id": "A-7",
+  "claim": "Today's finished stops are faded, earlier days' finished stops at full brightness",
+  "check": "CONFIRMED",
+  "origin": "PRE-EXISTING",
+  "parked": "new",
+  "cause": "Today's passed rows are wrapped in styles.passedRow (opacity 0.45, TripScreen.tsx 783/1083) on top of the history card's card3Past (opacity 0.7, DayTimeline.tsx 332); a finished earlier day gets only card3Past. Two looks for 'over'.",
+  "fix_where": "app: TripScreen.tsx (same fade for a past day, or none for today's history cards)",
+  "merge": [],
+  "evidence": "Screen 020 (Thu, today): cards dim grey under 'This day is over.'; screen 018 (Wed): same 'This day is over.' and 'Done' cards with white names. Code as cited."
+ },
+ {
+  "id": "A-8",
+  "claim": "Hold-to-mark popup does not say which visit when a place is on the day twice",
+  "check": "CONFIRMED",
+  "origin": "PRE-EXISTING",
+  "parked": "new",
+  "cause": "MarkShot.tsx 78-80 shows only 'How did <short name> go?'. A mark is per place (solver_mark_shot + solver_shot_mirror), so either visit gives the same result, but the popup does not say so.",
+  "fix_where": "app: MarkShot.tsx (add the row's time or 'marks every visit')",
+  "merge": [
+   "A-4"
+  ],
+  "evidence": "Screen 022: 'How did Snake River Overlook go? ¦ Nailed ¦ Go back ¦ Missed' on Thu, which has Snake River at 7:05 AM and 9:45 AM."
+ },
+ {
+  "id": "A-9",
+  "claim": "Past ski outings run past dark with no word on the history card",
+  "check": "CONFIRMED",
+  "origin": "PRE-EXISTING",
+  "parked": "new (T17 'Ends after sunset' is hidden on history cards by design)",
+  "cause": "DayTimeline.tsx 265: lateEnd = !history && ...; a past row never shows 'Ends after sunset'. The rows themselves are Phil's itinerary data (Emily's Pond 3:00 PM 170 min, Jenny Lake 10:45 AM 390 min).",
+  "fix_where": "app: DayTimeline.tsx history card (optional); data: the stop times",
+  "merge": [
+   "B-16",
+   "C-4"
+  ],
+  "evidence": "Screens 007/014/016: '3:00 PM Emily's Pond Levee 5:50 PM', '3:08 PM Swan Lake–Heron Pond Loop 5:13 PM', '10:45 AM Jenny Lake 5:15 PM'. Stop page for 1 Dec shows 'Sun 7:37–4:47' (B-16), so Jenny ends 28 min after sunset."
+ },
+ {
+  "id": "B-1",
+  "claim": "Same past visit reads 'Done' on the day page but 'Not marked' / 'Not shot yet' on its stop page",
+  "check": "CONFIRMED",
+  "origin": "PRE-EXISTING",
+  "parked": "new (same as A-2)",
+  "cause": "DayTimeline.tsx 278 'Done' vs StopTCard.tsx 198 'Not marked' and 314 'Not shot yet' for shot_status null.",
+  "fix_where": "app: DayTimeline.tsx / StopTCard.tsx one word",
+  "merge": [
+   "A-2",
+   "C-3",
+   "B-15"
+  ],
+  "evidence": "Screens 020/021 'Done'; 026/035/043/051/109/115 'This visit is over ¦ Not marked' and 'Not shot yet' (screen 026, 035 seen)."
+ },
+ {
+  "id": "B-2",
+  "claim": "Glacier View stop page says this Thursday visit was nailed; it was nailed Saturday",
+  "check": "CONFIRMED",
+  "origin": "PRE-EXISTING",
+  "parked": "new (stop-page side of round-10 T11, fixed on the day page only)",
+  "cause": "StopTCard.tsx 169 / 198 print MARK_TEXT[mark] ('Nailed it') for any visit of a marked place; the day page uses markOnText with planner.markedOn ('Nailed Sat'), the stop page does not.",
+  "fix_where": "app: StopTCard.tsx (use markedOn: 'Nailed on Sat 28 Nov')",
+  "merge": [],
+  "evidence": "solver_stop_settings for 75d5662a (Thu 2:05 PM Glacier View): shot_status nailed, shot_at 2026-11-29 02:05:36 UTC = Sat 28 Nov 7:05 PM MST. Screen 021 day page: 'Glacier View Turnout ¦ GOD ¦ Nailed Sat'."
+ },
+ {
+  "id": "B-3",
+  "claim": "'Sources unsure about the peaks' at 8:45 (all 6 lean hidden, 24%) vs 'All 6 say peaks hidden' at 8:55 (6%)",
+  "check": "CONFIRMED",
+  "origin": "PRE-EXISTING",
+  "parked": "new (follows the round 10-13 NEW-3 count rule)",
+  "cause": "plannerWords.countDisagrees (66-73): a count is shown only within 4 points of the chance, except 'all hidden' beside a Skip (<10%). n=0 of 6 beside 24% is refused -> 'sources unsure'; n=0 beside 6% passes -> 'all 6 say peaks hidden'. Working as designed; the words flip at the 10% Skip line and no number is on the card to explain it.",
+  "fix_where": "app: plannerWords.ts peaksWords / countDisagrees (e.g. 'all 6 lean hidden, 24%')",
+  "merge": [
+   "B-4",
+   "B-9"
+  ],
+  "evidence": "t_day_sky(Teton Live, 2026-12-03) build 487cd344 made 15:56 UTC, of 6: 14:15-14:45 UTC out 27 n 0, 15:00-15:45 out 24 n 0, 16:00 onward out 5-6 n 0."
+ },
+ {
+  "id": "B-4",
+  "claim": "'Even at 7:45 AM, your stay's best moment: ...' reads as a verdict with no number; 28°F is for another time",
+  "check": "CONFIRMED",
+  "origin": "PRE-EXISTING",
+  "parked": "new (wording from round 11, stopPagePure staySkyLine)",
+  "cause": "stopPagePure.staySkyLine (260-264) writes 'Even at <time>, your stay's best moment: <words>' below 40%; StopTCard hides the chance for a visit that is over. The temperature is the stop weather row matched to the stop's start (StopWeatherCompact.tsx tempCOf(row), hour of timeLabel 7:05), the words are for the stay's best slot (7:45).",
+  "fix_where": "app: stopPagePure.ts staySkyLine + StopWeatherCompact.tsx (show the % or say the temperature's time)",
+  "merge": [
+   "B-3",
+   "B-9"
+  ],
+  "evidence": "Screen 023: '28°F  Even at 7:45 AM, your stay's best moment: sources unsure about the peaks'; t_day_sky 3 Dec 14:45 UTC (7:45 AM) out 27."
+ },
+ {
+  "id": "B-5",
+  "claim": "Stop pages show overlapping visits with no warning",
+  "check": "CONFIRMED",
+  "origin": "PRE-EXISTING",
+  "parked": "new",
+  "cause": "StopDetailScreen.tsx has no overlap check (only 'From <prevStop>' at 274); the overlap is said only on the trip page. The overlapping rows are the A-4 data. On these over visits the trip page drops its own overlap note too (rule: nothing to act on).",
+  "fix_where": "app: StopDetailScreen.tsx (overlap line beside the time editor, for visits ahead); data A-4",
+  "merge": [
+   "A-4",
+   "A-3",
+   "C-2"
+  ],
+  "evidence": "stops 3 Dec: Snake River 7:05 85 min, Oxbow 7:30 45 min, Willow Flats 8:45 20 min, Teton Point 8:55 20 min; 1 Dec: Taggart 6:30 400 min, Snake River 9:30 30 min, Jenny 10:45 390 min. grep 'overlap' in StopDetailScreen.tsx / StopTCard.tsx: no match."
+ },
+ {
+  "id": "B-6",
+  "claim": "Card says 'stop weather 47m old' but its peaks words come from T's forecast the trip page calls 20 h old",
+  "check": "CONFIRMED",
+  "origin": "PRE-EXISTING",
+  "parked": "new (round 14 N6-6 named the two ages; the card names only one)",
+  "cause": "StopWeatherCompact foot shows stopWeatherAge(row.fetched_at) (the weather_forecasts pull) while its headline is from t_day_sky (T's build). The trip bar's '20 h' is planner_t_refresh_status.forecast_at = newest replay_fetch kind 'live' only; the 8:56 AM build (kind earlyf) also used the fresh ECMWF run downloaded 07:04 UTC, which that age ignores.",
+  "fix_where": "app: StopWeatherCompact.tsx (say the words are T's, with T's age); server planner_t_refresh_status could count kind 'run' downloads (display only)",
+  "merge": [],
+  "evidence": "Screen 023: 'Forecast today · stop weather 47m old'; bar: 'T's forecast 20 h old'. t_day_sky 3 Dec made 15:56 UTC kind earlyf; planner_t_refresh_status = forecast_at 2026-12-03 03:35:35 UTC; replay_fetch kind 'run' ecmwf_ifs done 2026-12-03 07:04 UTC."
+ },
+ {
+  "id": "B-7",
+  "claim": "Chart labels 'BEST' and 'YOU 7:30' drawn on top of each other",
+  "check": "CONFIRMED",
+  "origin": "PRE-EXISTING",
+  "parked": "new (round-8 S15 fix incomplete)",
+  "cause": "TChart.tsx 86/96-103: BEST is right-aligned to x(best[1])+3; with the best window at the first slot its box lies left of the chart, so the overlap test sees no clash, then line 165 clamps left to Math.max(0, ...) and the text lands on YOU.",
+  "fix_where": "app: TChart.tsx (clamp before the overlap test)",
+  "merge": [],
+  "evidence": "Screen 035: 'BEYOU 7:30' at the chart's left edge."
+ },
+ {
+  "id": "B-8",
+  "claim": "Snake River 7:05 AM visit: no YOU mark on the chart",
+  "check": "CONFIRMED",
+  "origin": "PRE-EXISTING",
+  "parked": "new",
+  "cause": "TChart.tsx 58-63: YOU is drawn only within 20 min of a daylight slot; the chart starts at the first lit slot (~7:45, sunrise 7:39), 40 min after 7:05.",
+  "fix_where": "app: TChart.tsx (pin YOU to the left edge with 'before sunrise' / the stay's span)",
+  "merge": [],
+  "evidence": "Screen 026: chart shows 'BEST' and 'GOOD BET · 70%' only; screen 035 (Oxbow 7:30) shows 'YOU 7:30'."
+ },
+ {
+  "id": "B-9",
+  "claim": "Jenny Lake: headline 'best of your stay' at 10:45 while the chart's BEST sits ~9:00-9:45",
+  "check": "CONFIRMED",
+  "origin": "PRE-EXISTING",
+  "parked": "new",
+  "cause": "Two different 'best' rules on one page: the chart's BEST = bestWindow over the whole daylit day (TChart.tsx 57), the headline = stayBestAt within the stay (stopPagePure 232-243, 'best of your stay' at >=40%).",
+  "fix_where": "app: TChart.tsx / stopPagePure.ts (label BEST as the day's, or draw the stay's best)",
+  "merge": [
+   "B-4",
+   "B-3"
+  ],
+  "evidence": "t_day_sky(Teton Live, 2026-12-01): 16:00-16:45 UTC (9:00-9:45 AM) out 42, 17:00-17:45 (10:00-10:45) out 40. Side note: that day's sky now comes from build 4b3000ea created 2026-12-03 19:24 UTC for the 1 Dec 'early' plan b08aa72a (made 1 Dec 15:56): a past day's build was remade two days later, so the past page may not show the sky the plan saw (not checked further)."
+ },
+ {
+  "id": "B-10",
+  "claim": "Jenny Lake weather: 'low cloud 57%' next to 'mostly high cloud'",
+  "check": "CONFIRMED",
+  "origin": "PRE-EXISTING",
+  "parked": "new (round-10 S2 rule)",
+  "cause": "stopPagePure.cloudHigh (368-369): total >= 60, low < 60, high >= 50 and high > low -> 'mostly high cloud'; 57% low passes.",
+  "fix_where": "app: stopPagePure.ts cloudHigh (low cloud cap well under 57, e.g. < 30)",
+  "merge": [],
+  "evidence": "Screen 113 text 'low cloud 57%' with ' · mostly high cloud' (StopWeatherCard.tsx 341)."
+ },
+ {
+  "id": "B-11",
+  "claim": "Stop notes give numbers that disagree with the app's own",
+  "check": "DATA",
+  "origin": "PRE-EXISTING",
+  "parked": "new",
+  "cause": "stops.info is stored text written for the real trip's dates: 'Sunset ~4:58' (late Dec) vs 4:46 on 3 Dec; 'Moran ... 18 mi away' is a unit slip (18.6 km is ~11.6 mi). The same Glacier View note also starts '[A]' while its tier is GOD.",
+  "fix_where": "data: stops.info on the real trip (sync copies it): Phil's notes, his call",
+  "merge": [
+   "B-12"
+  ],
+  "evidence": "stops.info 75d5662a: '[A] · MOVABLE · Sunset ~4:58. ...'; 610e5a68: 'Moran ~259°, 5.5° high, 18 mi away'; solver_stop_settings tier GOD for 75d5662a."
+ },
+ {
+  "id": "B-12",
+  "claim": "Stop notes use internal words and old labels",
+  "check": "DATA",
+  "origin": "PRE-EXISTING",
+  "parked": "new",
+  "cause": "Note text added by migration 20261109090000 ('CAMERAS TO CHECK (added 9 Nov 2026, Feeds page in the TEST app):') and the old itinerary text 'Vantages A/B/C as Day 2.'",
+  "fix_where": "data: stops.info (re-run the f8 block with plain words; old vantage text is Phil's)",
+  "merge": [
+   "B-11"
+  ],
+  "evidence": "stops.info c648570d: '... Second look in different weather. Vantages A/B/C as Day 2.' and 'CAMERAS TO CHECK (added 9 Nov 2026, Feeds page in the TEST app):'."
+ },
+ {
+  "id": "B-13",
+  "claim": "Past day's stop page shows today's camera picture above that day's weather",
+  "check": "CONFIRMED",
+  "origin": "PRE-EXISTING",
+  "parked": "new",
+  "cause": "StopCameraHero (StopDetailScreen.tsx 253, useNearbyFrames) always shows the nearest cameras' newest frames; dayDate is used only for the forecast tag, not to pick a frame of the visit's day.",
+  "fix_where": "app: StopDetailScreen.tsx / StopCameraHero.tsx (for a past visit, the frame nearest the visit time, or a 'now' label)",
+  "merge": [],
+  "evidence": "Screen 023 (Thu 7:05 AM visit): picture stamped '2026-12-03 03:33:51 PM', 'night there · 1 h 27 min old'; reviewer's 106/112 (Tue visits) same."
+ },
+ {
+  "id": "B-14",
+  "claim": "Weather 'More' panel: '786 hPa', 'Compare models', 'Open-Meteo', long sources sentence",
+  "check": "CONFIRMED",
+  "origin": "PRE-EXISTING",
+  "parked": "new",
+  "cause": "StopWeatherCard.tsx 260 'Compare models', 356 hPa (surface pressure at ~6,800 ft, so 786 is correct but unfamiliar), 637 'Check this forecast against Open-Meteo'; plannerWords.sourcesLine (77-78) is the long sentence.",
+  "fix_where": "app: StopWeatherCard.tsx / plannerWords.ts wording",
+  "merge": [],
+  "evidence": "Code lines as cited; screens 024/113."
+ },
+ {
+  "id": "B-15",
+  "claim": "Tile word 'Earlier' vs pill 'Over'; Jenny Lake's Thursday tile a bare dash",
+  "check": "CONFIRMED",
+  "origin": "PRE-EXISTING",
+  "parked": "new",
+  "cause": "StopTCard.tsx 252: past day -> 'Over', today's over visit -> 'Earlier', nothing -> '–' (meaning only in the screen-reader label, 262); pill 169 says 'Over'.",
+  "fix_where": "app: StopTCard.tsx (one word; a visible word for the dash)",
+  "merge": [
+   "B-1",
+   "A-2"
+  ],
+  "evidence": "Screen 026: pill 'Over', tile 'Thu 3 ¦ Earlier'; screen 045 text 'Thursday 3 Dec: T had it at 9:30 AM, already over ... Thu 3 ¦ Earlier'."
+ },
+ {
+  "id": "B-16",
+  "claim": "Jenny Lake stay runs past sunset with no word; ski '~4 h' vs '6h 30m at this stop'",
+  "check": "CONFIRMED",
+  "origin": "PRE-EXISTING",
+  "parked": "new",
+  "cause": "StopTCard has no 'ends after sunset' line (only whole-stay dark, 99/172); endsAfterSunset is used only on the trip page and not on history rows. '~4 h' is trailInfo.trailTime (distance + climb), '6h 30m' the stop's stored length (390 min): two sources, no label.",
+  "fix_where": "app: StopTCard.tsx (late-end line); trail line wording ('ski ~4 h of a 6h 30m stop')",
+  "merge": [
+   "A-9",
+   "C-4"
+  ],
+  "evidence": "Screen 112/115: '10:45 AM — 5:15 PM', 'Sun 7:37–4:47', 'XC SKI 9.2 mi loop · 250 ft up · ~4 h', '6h 30m at this stop'; stops 303be9fe 10:45 AM 390 min."
+ },
+ {
+  "id": "B-17",
+  "claim": "3D says subject and you 'in the sun' under a clear sky while the card says all sources have the peaks hidden",
+  "check": "CONFIRMED",
+  "origin": "PRE-EXISTING",
+  "parked": "new",
+  "cause": "The 3D page's moments are sun geometry over terrain (app_view.js lit / subjLit); the normal view never says the light is calculated without weather (only the HD view carries 'Light, shadows and snow are calculated').",
+  "fix_where": "app: Sun3DPanel.tsx (a short 'sun position only, not the weather' tag)",
+  "merge": [],
+  "evidence": "Screen 045 text: 'The slopes below the Grand: in the sun' and 'You: in the sun'; screen 040: 'All 6 say peaks hidden at 8:55 AM', 'Cloud 85%'."
+ },
+ {
+  "id": "C-1",
+  "claim": "Last day: trip page offers re-plan from tomorrow, Planner says 'The trip is over.'",
+  "check": "CONFIRMED",
+  "origin": "PRE-EXISTING",
+  "parked": "new",
+  "cause": "As A-1; the old Planner's Overview (OverviewTab.tsx 172) knows the trip is over, the trip bar and Plans tab button (replanSub 'Tomorrow on') do not.",
+  "fix_where": "app: Option3.tsx ReplanFromNowBar, PlansTab one-pass button, TripScreen forecastTo",
+  "merge": [
+   "A-1"
+  ],
+  "evidence": "Screen 072: 'Re-plan ¦ Tomorrow on'; screen 068: 'The trip is over.'"
+ },
+ {
+  "id": "C-2",
+  "claim": "Thursday's itinerary has stops on top of each other (two lists merged)",
+  "check": "DATA",
+  "origin": "PRE-EXISTING",
+  "parked": "new",
+  "cause": "Same as A-4: Accept-made entries (Oxbow 7:30, Willow Flats 8:45, Snake River 9:45) share positions with the real-trip twins re-copied by training_sync.",
+  "fix_where": "data / server (as A-4)",
+  "merge": [
+   "A-4",
+   "A-3",
+   "B-5"
+  ],
+  "evidence": "3 Dec positions: 1 Snake River 7:05 + 1 Oxbow 7:30 (610e5a68, created 12 Nov); 2 Willow Flats 8:45 (521e14fa, 12 Nov) + 2 Teton Point 8:55; 3 Snake River 9:45 (7afbc16f, 27 Nov) + 3 Glacier View 2:05. Real trip 4 Jan holds only Snake River, Teton Point, Glacier View, Depart."
+ },
+ {
+  "id": "C-3",
+  "claim": "'To shoot' counts after the trip is over",
+  "check": "CONFIRMED",
+  "origin": "PRE-EXISTING",
+  "parked": "new",
+  "cause": "stopsPage.ts 102 counts a place 'to shoot' from its mark only (shot_status null); OverviewTab 136 reuses it. No 'trip over' wording. Same root as A-2 (unmarked = three different words).",
+  "fix_where": "app: stopsPage.ts (e.g. 'not marked' once a place has no visit ahead)",
+  "merge": [
+   "A-2",
+   "B-1"
+  ],
+  "evidence": "Screen 062/118: 'GOD TIER 2 to shoot · 1 nailed'; DB: every Snake River / Moulton row shot_status null."
+ },
+ {
+  "id": "C-4",
+  "claim": "Ski cards show two lengths for the same outing",
+  "check": "CONFIRMED",
+  "origin": "PRE-EXISTING",
+  "parked": "new",
+  "cause": "StopsView card shows trailLine (trailInfo.trailTime, distance / speed + climb) and the stop's stored duration with no labels.",
+  "fix_where": "app: StopsView.tsx / trailInfo.ts wording ('ski ~2 h · 6h 40m planned')",
+  "merge": [
+   "B-16",
+   "A-9"
+  ],
+  "evidence": "Screen 065: 'Taggart & Bradley Lakes ¦ Ski 3.8 mi loop · ~2 h ¦ 4 shots · 6h 40m' (stops b32c3c18 400 min); 'Swan Lake–Heron Pond Loop ¦ Ski 3.2 mi loop · ~1.5 h ¦ 1 shot · 2h 5m'."
+ },
+ {
+  "id": "C-5",
+  "claim": "Plans and Map tabs: the chosen day is off screen, the plan has no date",
+  "check": "CONFIRMED",
+  "origin": "PRE-EXISTING",
+  "parked": "new",
+  "cause": "PlansTab.tsx 58 / MapTab.tsx 64: horizontal day strips with no scrollTo the selected date; the plan header ('T's morning re-plan (cameras), made 8:56 AM') names no day.",
+  "fix_where": "app: screens/planner/PlansTab.tsx, MapTab.tsx (old Planner, under the trip menu)",
+  "merge": [],
+  "evidence": "Screen 072: tiles Fri 27 Nov .. Tue 1 Dec 'OVER', Wed cut at the edge, Thu off screen; 'T's morning re-plan (cameras), made 8:56 AM (8 h ago)'. (The red 'blocked by emulator test (read-only)' line on it is the test guard, not the app.)"
+ },
+ {
+  "id": "C-6",
+  "claim": "Planner overview heading 'out of 10' with no numbers, 'over' twice per row",
+  "check": "CONFIRMED",
+  "origin": "PRE-EXISTING",
+  "parked": "new",
+  "cause": "OverviewTab.tsx 175 heading 'ALL DAYS · OUT OF 10'; a past row prints 'Day over' (192) and the dayTag badge 'OVER' (oldPlanner.ts 40).",
+  "fix_where": "app: screens/planner/OverviewTab.tsx",
+  "merge": [],
+  "evidence": "Screen 068 text: 'ALL DAYS · OUT OF 10 · Fri 27 Nov  Day over  OVER ›' on all 7 rows."
+ },
+ {
+  "id": "C-7",
+  "claim": "Setup opens on an empty 'My guesses 0' filter",
+  "check": "CONFIRMED",
+  "origin": "PRE-EXISTING",
+  "parked": "new",
+  "cause": "SetupTab.tsx 19 useState<Filter>('guess') whatever the count; 55 'still my guesses' is the app's voice; the bar (57-61) has no label.",
+  "fix_where": "app: screens/planner/SetupTab.tsx (open on 'All' when there are no guesses; 'T's guesses')",
+  "merge": [],
+  "evidence": "Screen 076: '17 places rated · 0 still my guesses ... [My guesses 0] Confirmed 41 · Not rated 5 · All 46 · Nothing here.'"
+ },
+ {
+  "id": "C-8",
+  "claim": "Subjects tab on the last day is an empty grid",
+  "check": "CONFIRMED",
+  "origin": "PRE-EXISTING",
+  "parked": "new",
+  "cause": "SubjectsTab blanks days that are over (hint line 148); on the last evening every day is over, so only the outline marks of Phil's own days remain. Working as designed; a last-evening state is missing.",
+  "fix_where": "app: screens/planner/SubjectsTab.tsx (say 'trip over' instead of an empty grid)",
+  "merge": [
+   "A-1",
+   "C-6"
+  ],
+  "evidence": "Screen 073: outlines only, legend 'Good bet / Toss-up or long shot / Skip / your day for it', hint 'Days that are over are blank.'"
+ },
+ {
+  "id": "C-9",
+  "claim": "Moran camera: a black picture is reported as 'peaks hidden'",
+  "check": "CONFIRMED",
+  "origin": "PRE-EXISTING",
+  "parked": "N7-6 (round 15 made a stuck camera name its picture's time; the black-means-hidden part remains)",
+  "cause": "The labeller stored hills_visible = false on a frame it labelled 'dark' (data); the app's cameraWords/frameSummary (planner.ts 474-480, cameraAge readingLine) reads hills_visible before the label, so 'dark' becomes 'Peaks hidden'. T's vote (t_truth) skips label 'dark', so planning is not affected.",
+  "fix_where": "app: services/planner.ts frameSummary + Feeds reading (label 'dark' / 'camera_problem' -> 'Too dark to read'); optional data / webcam-archive: hills_visible null when dark",
+  "merge": [
+   "C-10"
+  ],
+  "evidence": "webcam_frames GT-MORAN 2026-12-01 19:00 UTC (12:37 PM MST capture, sun 24.3°): luma 20.19, label 'dark', hills_visible false, note 'The frame is uniformly black ... too dark to judge'; every later frame 'repeat image' stale (same luma). t_truth: 'coalesce(f.label, '') not in ('dark', 'camera_problem')'."
+ },
+ {
+  "id": "C-10",
+  "claim": "Stuck camera status gives yesterday's time as if today",
+  "check": "CONFIRMED",
+  "origin": "PRE-EXISTING",
+  "parked": "new (follow-on of R4-6 / N7-6)",
+  "cause": "FeedsScreen.tsx 107 passes savedClock = clock(taken_at) (time only) to camShow's 'stopped at' line (cameraAge.ts 117-120), while the reading line uses pictureClock (cameraAge.ts 172-181), which adds the weekday when not today.",
+  "fix_where": "app: FeedsScreen.tsx / CameraView.tsx / OverviewTab.tsx (pass pictureClock to camShow too)",
+  "merge": [
+   "C-9"
+  ],
+  "evidence": "Screen 080-082 text: 'Camera stopped at 3:46 PM: last new picture, 25 h 37 min old / Read on the Wed 3:46 PM picture'; also 'Camera stopped at 12:37 PM: last new picture, 2 days old ¦ Read on the Tue 12:37 PM picture'."
+ },
+ {
+  "id": "C-11",
+  "claim": "Kelly: 'Night · live picture 7 min old' over a daytime-looking picture",
+  "check": "UNPROVEN",
+  "origin": "PRE-EXISTING",
+  "parked": "new",
+  "cause": "The live picture is cache-busted (CameraView.tsx useLive, '?t=' + Date.now()), so it is NPS's current file; its age is the server's HEAD Last-Modified. A 5:01 PM and a 5:15 PM file looking identical could be NPS / its CDN serving an unchanged picture under a new time, or auto-exposure at dusk; nothing here proves which. The archive shows NPS writes a new file at least hourly (source_time :35, different sha each hour, 23:35 UTC luma 147 at sun 0.56°).",
+  "fix_where": "unknown until proven (server solver-actions feeds: compare ETag / sha of the live file between reloads)",
+  "merge": [
+   "C-12"
+  ],
+  "evidence": "Run b 00:06 UTC 'Night there · live picture 5 min old', run a 00:22 UTC '... 7 min old', both 'Read on the 3:35 PM picture'; reviewer measured mean pixel difference 2.6/255 between the two. webcam_frames GT-KELLY 3 Dec 19:00-23:00 UTC: source_time 19:35 / 20:35 / 21:35 / 22:35 / 23:35, five different sha."
+ },
+ {
+  "id": "C-12",
+  "claim": "The last hour of daylight is missing from 'last daylight picture'",
+  "check": "CONFIRMED",
+  "origin": "PRE-EXISTING",
+  "parked": "new",
+  "cause": "solver-actions frames keeps only sun_altitude > 3 deg (index.ts 13, 202, 375; app cameraAge DAYLIGHT_ALT = 3), so the 4:35 PM pictures (sun 0.3-0.7°) are never shown or used for 'last daylight picture'.",
+  "fix_where": "server display function solver-actions frames (not T): a lower cut such as sun > 0, with the app's DAYLIGHT_ALT to match",
+  "merge": [
+   "C-11"
+  ],
+  "evidence": "webcam_frames GT-KELLY 2026-12-03 23:00 UTC slot: fetched 23:37, source_time 23:35, sun 0.56°, label low_cloud, not stale; Feeds reads 'Read on the 3:35 PM picture' and 'last daylight picture, 1 h 50 min old'."
+ },
+ {
+  "id": "C-13",
+  "claim": "Planner camera tiles: '0.2 km' from what, and 'Tap one and say what you see' at night",
+  "check": "CONFIRMED",
+  "origin": "PRE-EXISTING",
+  "parked": "new",
+  "cause": "CameraView.tsx 237 prints '<distance_km> km' with no 'from your nearest stop' (Feeds says it); OverviewTab.tsx 227 always shows 'Tap one and say what you see.'",
+  "fix_where": "app: components/planner/CameraView.tsx, screens/planner/OverviewTab.tsx",
+  "merge": [],
+  "evidence": "Screen 070 text: 'Tap one and say what you see. ¦ Teton Range from Dornan's, Moose, 0.2 km · night there, 1 h 47 min old'."
+ },
+ {
+  "id": "C-14",
+  "claim": "Trips list: 'App code: built in' and the robot trip counted in '3 running'",
+  "check": "CONFIRMED",
+  "origin": "PRE-EXISTING",
+  "parked": "new",
+  "cause": "'App code: built in' shows when no instant update is running (TripsScreen.tsx 172): on the emulator build that is the test, on Phil's phone it shows an update id (EMULATOR part). The count (TripsScreen.tsx 56, 219) includes '🧪 Test robot (emulator only)', which is running and not archived, so Phil's phone also says 3.",
+  "fix_where": "app: TripsScreen.tsx (leave the robot trip out) or data: archive / hide the robot trip from the list (it must stay running for the emulator)",
+  "merge": [],
+  "evidence": "trips: 7e57bed0-...-0004 '🧪 Test robot (emulator only)' training_until 2026-12-28, archived false; Faroes Live and Teton Live running too."
+ },
+ {
+  "id": "C-15",
+  "claim": "Chapel card name cut off",
+  "check": "CONFIRMED",
+  "origin": "PRE-EXISTING",
+  "parked": "new",
+  "cause": "StopsView / StopCard name has numberOfLines={2}; the long place name needs three lines in a half-width card.",
+  "fix_where": "app: StopsView.tsx card name (3 lines or a smaller font)",
+  "merge": [],
+  "evidence": "Screen 065: 'Chapel of the Transfiguration & Menor's F...'."
+ },
+ {
+  "id": "C-note",
+  "claim": "Feeds airport report and data-age sections never appeared in either tour",
+  "check": "CONFIRMED (test coverage gap, not an app bug)",
+  "origin": "n/a",
+  "parked": "n/a",
+  "cause": "The tour script stops at its swipe cap: e2e/verify_buttons.py (branch claude/planner-option3-emu2 f5209d3) tour_page('feeds', max_swipes=6) in sense_tour_deep and max_swipes=7 in sense_tour_deep2 = at most 7 / 8 screens. Both runs used every screen (feeds-1..7, feeds-1..8) and the last screens are still in the camera list (run a ends at the Rendezvous card, run b at the Teton lift card); FeedsScreen.tsx draws AIRPORT REPORT (209) and LAST UPDATED (247) after all cameras.",
+  "fix_where": "test: raise max_swipes for feeds (e.g. 15; tour_page already stops when the page stops changing)",
+  "merge": [],
+  "evidence": "Log job_144696264144: last TEXT [tour-83-feeds-7] ends '... Jackson Hole Rendezvous panorama ... Night there: last daylight picture, 1 h 53 min old'; job_144696295070: last TEXT [tour-140-feeds-8] ends 'Top of the Teton lift ... Night'."
+ }
+]

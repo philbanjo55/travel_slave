@@ -19,6 +19,9 @@ const READ_RPCS = new Set([
   // Missing here until 3 Dec, so on Teton Live the emulator showed their fallbacks; Phil's phone was never blocked.
   't_cameras_now', 't_stop_typical',
   't_weather_grid',   // the weather grid page (3 Dec 2026), a STABLE read
+  // end-of-day review (6 Dec 2026): what the cameras saw on a day, a STABLE read. (The review's own save, day_review_save,
+  // is a write: let through for the robot trip only, by its p_trip; table day_reviews is read with GET.)
+  't_day_seen',
 ]);
 // Read-only solver-actions requests.
 const READ_ACTIONS = new Set(['subject_grid', 'stop_settings', 'frames', 'planning_status', 'stop_curve', 'feeds']);

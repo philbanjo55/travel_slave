@@ -1,0 +1,198 @@
+[
+ {
+  "id": "T3",
+  "title": "\"On T's plan\" sits next to \"37 min less driving than yours\"",
+  "before": "Tue: \"On T's plan \u2713\", tile says \"same\", yet \"1 h 10 driving \u00b7 37 min less than yours (1 h 47)\" and \"your order 4\".",
+  "after": "No day ahead is the same as T's plan, so 'On T's plan' never shows; Wed and Thu say 'T'S PLAN 4/10 \u00b7 your own list 3/10' and '112 min less than your own list', which agree.",
+  "prev_verdict": "CAN'T TELL"
+ },
+ {
+  "id": "T5",
+  "title": "The day number disagrees with its own stops",
+  "before": "Tue: \"4/10 Toss-up day\" above stops that read 33%, 34%, 34% \"Long shot\".",
+  "after": "Wed agrees (4/10 Toss-up over 31%, 40%, 40%). Thu: '4/10 \u00b7 Toss-up day' while all four of T's stops say Long shot (32%, 39%, 38%, 35%).",
+  "prev_verdict": "PARTLY"
+ },
+ {
+  "id": "S6",
+  "title": "T goes to a stop at a time it calls Skip",
+  "before": "Teton Park Road: \"T goes 1:30 PM \u00b7 Skip\" under a best window of 7:45-9:00 AM. Swan Lake: \"T goes 10:00 AM\" under best 3:00-4:00 PM.",
+  "after": "No 'Skip' times any more, but two moves go to lower chances with no reason on the stop page: North of Kelly 'At your 2:00 PM 38%' \u2192 'T does it Thu 1:45 PM instead' (35%); Shane 38% \u2192 Thu 8:15 AM (32%).",
+  "prev_verdict": "PARTLY"
+ },
+ {
+  "id": "T13",
+  "title": "A \"Fine in cloud\" stop shows 5%, and its own page says Toss-up",
+  "before": "Swan Lake on the trip page: \"all 6 say peaks hidden \u00b7 Fine in cloud \u00b7 5% CHANCE\". Its stop page says \"Toss-up\" with no fine-in-cloud badge. This is the same-number-plus-badge rule you chose tonight, as a cold reader sees it.",
+  "after": "No fine-in-cloud stop is on a day ahead; Swan Lake and Emily's Pond are only on finished days (Done).",
+  "prev_verdict": "CAN'T TELL"
+ },
+ {
+  "id": "T5b",
+  "title": "Jenny Lake shows no chance at all",
+  "before": "Tue: Jenny Lake, 10:45 AM-5:15 PM, has no number and no word, while the three stops before it do.",
+  "after": "Tue is over; Jenny Lake shows 'Done' like every other finished stop, and is on no later day.",
+  "prev_verdict": "CAN'T TELL"
+ },
+ {
+  "id": "T16",
+  "title": "Words a normal reader could not guess",
+  "before": "\"your order 1\", \"same\", \"to Thu\", \"T (BL)\", \"T covers ~3 of 6 left\", \"1 golden\", \"1 UNVERIFIED\", \"PREVIEW \u00b7 Nov 30\", \"HIGH \u00b7 0d\", \"Clear-day hold\".",
+  "after": "The old jargon is gone (no 'your order', 'T (BL)', 'UNVERIFIED', 'HIGH \u00b7 0d', 'Clear-day hold'); still left: 'forecast to Thu', and two near-twin phrases 'sources unsure about the peaks' vs 'sources split on the peaks' with no explanation.",
+  "prev_verdict": "PARTLY"
+ },
+ {
+  "id": "T9",
+  "title": "The plan check's time is later than the time \"there\"",
+  "before": "\"Plan check \u00b7 9:13 PM\" on a screen that says \"7:55 PM there\". No date on it.",
+  "after": "No plan-check line appears on any day ahead.",
+  "prev_verdict": "CAN'T TELL"
+ },
+ {
+  "id": "T17",
+  "title": "Stops on your list that run past dark",
+  "before": "Fri: \"Oxbow at last light\" 5:27-6:37 PM. Sat: Emily's Pond to 5:50 PM. Tue: Jenny Lake to 5:15 PM. Sunset is about 4:46 PM.",
+  "after": "T's own added Snake River (4:30\u20135:15 PM) says 'Ends after sunset', but your faded Wed Cunningham 4:30\u20135:10 PM row (sunset 4:47) has no warning.",
+  "prev_verdict": "PARTLY"
+ },
+ {
+  "id": "S17",
+  "title": "Swan Lake's climb is given three ways",
+  "before": "\"3.2 mi loop \u00b7 110 ft up\"; the note says \"3.0 mi loop, 300 ft (NPS; AllTrails 3.2 mi, 209 ft)\".",
+  "after": "Every number on screen now agrees ('3.2 mi loop \u00b7 210 ft up' four times), but the stop's own note was not opened, so the old '300 ft' note text could not be checked.",
+  "prev_verdict": "CAN'T TELL"
+ },
+ {
+  "id": "S18",
+  "title": "Small slips on the stop page",
+  "before": "Sunrise 7:34 on the card and 7:35 on the slider. Shot names \"t a mouton\", \"beach ahot\". \"Wind 2 SW\" with no unit. \"VISIBILITY \u2014\". Loading bar \"Buildings 3 of 4\" with 2 lit.",
+  "after": "Sunrise matches (7:38 on card and slider), wind has units ('0 mph E'), visibility is shown or hidden; but shot names are still misspelt: 't a mouton', 'beach ahot'.",
+  "prev_verdict": "PARTLY"
+ },
+ {
+  "id": "T22",
+  "title": "The month's Claude spend starts over at 7 PM Eastern",
+  "before": "\"Claude this month: $0.00 of $200\" at 9:26 PM ET on 30 Nov. November ended at $154.67; the counter's month runs on UTC.",
+  "after": "'Claude this month: $3.11 of $200 (today $3.11)' at ~9 PM ET on 1 Dec; month and day totals are equal, which fits either a UTC or an Eastern month.",
+  "prev_verdict": "CAN'T TELL"
+ },
+ {
+  "id": "NEW-3",
+  "title": "Shane Wed: 'All 6 say peaks hidden at 2:45 PM' above '40% CHANCE \u00b7 Toss-up'; Snake River W\u2026",
+  "before": "Shane Wed: 'All 6 say peaks hidden at 2:45 PM' above '40% CHANCE \u00b7 Toss-up'; Snake River Wed trip card 'all 6 say peaks hidden \u00b7 Toss-up 47%'; 'peaks out in 2 of 6 forecasts' beside 47%/49%; old Plans 'good in 0 of 6 forecasts today' beside '33% chance'",
+  "after": "Most cards now say 'sources split/unsure about the peaks'; but Thu Cunningham reads '5 of 7 say peaks hidden' above '39% CHANCE' (only 2 of 7 = 29% say out).",
+  "prev_verdict": "PARTLY"
+ },
+ {
+  "id": "NEW-6",
+  "title": "Thu: 'T'S PLAN 4/10 \u00b7 your own list 5/10' and 'Use T's plan'; Details: 'Teton Point Turnou\u2026",
+  "before": "Thu: 'T'S PLAN 4/10 \u00b7 your own list 5/10' and 'Use T's plan'; Details: 'Teton Point Turnout 8:55 AM \u2192 12:00 PM: 40% chance, vs 49% at your time' (the reason is only on the stop page)",
+  "after": "No day ahead where T's plan scores below your list (Wed 4 vs 3, Thu 4 vs 3).",
+  "prev_verdict": "CAN'T TELL"
+ },
+ {
+  "id": "NEW-7",
+  "title": "'Philm+Frame TEST isn't responding \u00b7 Close app / Wait' while the 3D view loads; the CLAUDE\u2026",
+  "before": "'Philm+Frame TEST isn't responding \u00b7 Close app / Wait' while the 3D view loads; the CLAUDE.md notes say emulator software graphics cause these, so recheck on the phone before calling it an app bug",
+  "after": "Emulator still shows 'Philm+Frame TEST isn't responding \u00b7 Close app / Wait' while 3D loads (North of Kelly, Willow Flats).",
+  "prev_verdict": "NOT FIXED"
+ },
+ {
+  "id": "NEWER-1",
+  "title": "Today says 'matches T' but T's plan for today is a different list",
+  "before": "Tue tile 'matches T', card 'THIS DAY 8/10'; the list is Taggart & Bradley 6:30 AM\u20131:10 PM, Snake River 9:30, Jenny Lake 10:45. Taggart's own page: 'Not in T's plan this day'. Old Planner Plans tab, T's morning re-plan for Tue: Cunningham Cabin 7:15, Snake River 9:30, Jenny Lake 10:45 (Day 8/10 \u00b7 63 ",
+  "after": "Today (Tue) is over: tile 'done', card 'This day is over'; no 'matches T' wording to compare.",
+  "prev_verdict": "CAN'T TELL"
+ },
+ {
+  "id": "R3-2",
+  "title": "Today's card says peaks out, every camera says hidden",
+  "before": "Tue 3:21 PM: Jenny Lake 'Under way \u00b7 all 6 say peaks out \u00b7 Good bet 77%'; Day weather 'Afternoon: all 6 say peaks out'. Same minutes: Feeds 'Read on the 3:35 PM picture: peaks hidden, cloud covering the peaks' (Dornan's, Moose, Golf, Lost Creek\u2026), Planner overview 'Cloud on the hills' on all three nearest cameras; Jenny's own hero picture shows cloud down to the trees.",
+  "after": "Today is over; Jenny Lake's page still reads 'All 6 say peaks out at 10:45 AM' for the finished visit while Feeds read the 3:35 PM pictures as peaks hidden.",
+  "prev_verdict": "CAN'T TELL"
+ },
+ {
+  "id": "R3-3",
+  "title": "T moves North of Kelly from a Toss-up to a pre-sunrise Long shot, with a reason that does not fit",
+  "before": "North of Kelly (Wed): 'At your 2:00 PM \u00b7 44% \u00b7 Toss-up'; 'T goes 7:30 AM \u00b7 23% \u00b7 Long shot \u00b7 its best hour goes to Snake River Overlook'. Sunrise 7:37 AM. The shared best window '4:00 PM \u2013 4:45 PM' goes to Cunningham (T 4:30), Snake River is 2:30\u20134:10.",
+  "after": "No pre-sunrise move or wrong reason now, but North of Kelly is moved from its 'best day' Wed (38%) to Thu 1:45 PM (35%), and Wednesday's Details don't mention the move at all.",
+  "prev_verdict": "PARTLY"
+ },
+ {
+  "id": "R3-4",
+  "title": "T's own Wed plan does not fit its drive home",
+  "before": "Wed (T's plan): Cunningham Cabin 4:30\u20135:10 PM 'Ends after sunset', then amber '41 min drive, 5 min between stops' to 'Sleep \u2014 Mountain Modern Motel 5:15 PM'.",
+  "after": "T's own Wed plan: Snake River 4:30\u20135:15 PM 'Ends after sunset', then '31 min drive, arrives 31 min late' to Sleep at 5:15 PM \u2014 now flagged, still in the plan T offers ('Use T's plan').",
+  "prev_verdict": "PARTLY"
+ },
+ {
+  "id": "R3-6",
+  "title": "Same camera, different status on two screens",
+  "before": "Kelly: Feeds 'Live \u00b7 picture 2 min old'; North of Kelly stop page hero 'GT-KELLY \u2026 time unknown', '3 cameras \u00b7 time unknown'. Moran: Feeds 'Stuck \u00b7 last new picture, 3 h 46 min old \u00b7 Peaks hidden'; Swan Lake / Oxbow stop pages lead with the Moran picture (dark frame) tagged only 'time unknown'.",
+  "after": "Stop pages and Feeds mostly agree ('night there \u00b7 3 h 35 min old' / 'Night there: last daylight picture'); but Kelly is '\u25cf live \u00b7 9 min old' (a black night frame) on the stop page and 'Night \u00b7 live picture 7 min old' in Feeds.",
+  "prev_verdict": "PARTLY"
+ },
+ {
+  "id": "R3-8",
+  "title": "Tell T example suggests skipping a stop that is already over",
+  "before": "Tue 3:21 PM, Tell T sheet: 'dinner at 7 \u00b7 skip Taggart & Bradley Lakes today \u00b7 running an hour late \u00b7 peaks are out \u00b7 nailed Jenny Lake'. Taggart (6:30 AM\u20131:10 PM) shows 'Done'.",
+  "after": "Today is over, so Tell T opens on Wed with 'skip Oxbow Bend on Wed' (a stop still ahead).",
+  "prev_verdict": "CAN'T TELL"
+ },
+ {
+  "id": "R3-10",
+  "title": "Day number word and stop words use different cut-offs",
+  "before": "Thu '3/10 \u00b7 Long shot day' over four 'Toss-up 40%' cards; Tue '7/10 \u00b7 Good bet day' from a single 77% stop (would round to 8).",
+  "after": "Thu '4/10 \u00b7 Toss-up day' over T's four stops all 'Long shot' (32%, 39%, 38%, 35%; average 36% rounds up to 4).",
+  "prev_verdict": "NOT FIXED"
+ },
+ {
+  "id": "R4-1",
+  "title": "Details don't explain every move, and one reason argues against it",
+  "before": "",
+  "after": "Wed Details list Teton Point, Snake River, Cunningham and Shane but say nothing about North of Kelly (\u2192 Thu) or Oxbow (skipped); Shane's line reads '\u2192 Thu instead: Long shot, 32% there vs 38% here'.",
+  "prev_verdict": "NEW"
+ },
+ {
+  "id": "R4-2",
+  "title": "Tell T's answer about Oxbow's best day contradicts the app",
+  "before": "",
+  "after": "Tell T answer: 'Oxbow Bend looks best on Wed 2 Dec around 3:30 PM; Tue 1 Dec is about as good. T has not put it on a day yet.' Stops page / stop strip: 'Best: Thu'; Oxbow is on your Wed and Thu lists; Tue is already over. (Screen text only.)",
+  "prev_verdict": "NEW"
+ },
+ {
+  "id": "R4-3",
+  "title": "Moulton has seven near-identical shot names",
+  "before": "",
+  "after": "Stop settings \u2605 SHOT list: 'barn from the north-east (your photo)' three times, 'barn from the east (your photo)' twice, 'barn from the south-east (your photo)' twice.",
+  "prev_verdict": "NEW"
+ },
+ {
+  "id": "R4-4",
+  "title": "Offline: stop page loses its chance; a failed Re-plan leaves 'nothing to shoot'",
+  "before": "",
+  "after": "Offline run (screen text only): Oxbow's stop card says 'No chance for this stop at this time.' while the trip card has the number; after tapping Re-plan offline the Wed card reads 'T'S PLAN \u00b7 nothing to shoot on T's plan this day'.",
+  "prev_verdict": "NEW"
+ },
+ {
+  "id": "R4-5",
+  "title": "Stop chart's line peaks after the 'BEST' band, past sunset",
+  "before": "",
+  "after": "Wed charts (Moulton, North of Kelly): BEST band 4:00\u20134:45 PM, but the green line climbs higher right after it at the right edge (after the 4:47 PM sunset), with nothing marking dark.",
+  "prev_verdict": "NEW"
+ },
+ {
+  "id": "R4-6",
+  "title": "A camera that stopped at midday is called the 'last daylight picture'",
+  "before": "",
+  "after": "Moran camera: Feeds 'Night there: last daylight picture, 7 h 15 min old' (others ~4 h); Willow's stop page 'night there \u00b7 7 h 1 min old' \u2014 the camera stopped around noon, hours before dark.",
+  "prev_verdict": "NEW"
+ },
+ {
+  "id": "R4-7",
+  "title": "Tile change count doesn't match the chips on the card",
+  "before": "",
+  "after": "Wed tile '7 changes' but the card shows two chips (\u2190 Teton Point, + Snake River); Thu '10 changes' with four chips. The rest only show as faded rows further down.",
+  "prev_verdict": "NEW"
+ }
+]

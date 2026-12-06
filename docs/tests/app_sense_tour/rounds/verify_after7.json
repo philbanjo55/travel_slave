@@ -1,0 +1,308 @@
+[
+ {
+  "id": "N7-4",
+  "claim": "T drops your 8:40 AM Cunningham, but the page shows it solid as 'Under way' beside Moulton, not faded, not counted, not explained",
+  "check": "CONFIRMED",
+  "kind": "app",
+  "evidence": "deep/017 (9:00 AM): Moulton 8:00-12:15 'Long shot Under way' and Cunningham 8:40-9:20 'Long shot Under way · Overlaps T.A. Moulton Barn', both solid; bar '3 changes: 1 in, 2 out' (deep/016). Same at 8:53 (deep2/102). DB: T's 8:56 camera re-plan ba0f3058 rank 1 = Moulton ea39ff42 8:00-12:15, Skinny Skis 1:00, Snake River 3:30, Cunningham 4cdc90d7 4:30 PM; no visit of the 8:40 entry 634eb4a3 (the 7:20 plan 9ac09ee9 also had none). Code: planner.ts dayChanges() skips any row of the day with over(labelMinutes(time_label)) = start <= now, so a begun-but-unfinished row T leaves out is never 'skipped' (no fade, no count, no Details line); earlierDiff() would name it ('your list had ... Cunningham (8:40 AM)') but Option3.tsx:390 shows that line only when the rest of the day matches T (rest), which it does not here. underWay is set from the row's own clock window, so two overlapping rows of your list both read 'Under way'.",
+  "cause": "dayChanges treats 'has begun' as 'over' (the 29 Nov rule: Accept never moves a begun stop), so an under-way row that T's plan does not hold falls between the cracks; the 'Earlier today' line that covers begun rows is only shown on a day that otherwise matches T. The overlap itself (Moulton 8:00-12:05 and Cunningham 8:40-9:20 on your list) comes from the 1 Dec Accept's new entries.",
+  "fix_where": "app: src/services/planner.ts dayChanges (a begun row that is not over and not in T's plan = 'skipped', or a third kind 'left out, begun'), src/components/planner/Option3.tsx:390 (show earlierWords whenever earlierDiffers, not only with rest), DayTimeline underWay (not under way when T leaves it out)"
+ },
+ {
+  "id": "N6-1",
+  "claim": "Thu pairs its Cunningham with Wed's 4:30 PM visit, which T keeps; comparison number drifted 19% -> 36%",
+  "check": "CONFIRMED",
+  "kind": "app",
+  "evidence": "deep/079 Thu Details: 'Cunningham Cabin from Wed at 9:30 AM: 31% here, vs 36% at your Wed 4:30 PM'; chip '← Cunningham Cabin from Wed'. Wed T plan (ba0f3058, 8:56) keeps the 4:30 PM entry 4cdc90d7; the Wed entry T really drops is 8:40 (634eb4a3) in both Wed plans (7:20 and 8:56). Thu plan 19a1d339 (made 7:33 AM) has one Cunningham at 9:30 (stop id 7805f876 = the Day 1 entry), your Thu list has none, your Wed list has two, T's Wed one: so one Wed visit does go to Thu, and it is the 8:40 one. Code: plannerDay.ts:118 'there = mineBest(week, stop, from)' = your BEST-chance visit of the place on the source day (4:30 PM, 36%), not the one T leaves out. The 19% -> 36% drift is real data: rank-0 'your day' Cunningham 4:30 PM peaks 0.19 in the 7:20 plan, 0.36 in the 8:56 plan (Wed re-planned between the two screenshots).",
+  "cause": "The 'from Wed' comparison picks your best visit of the place on that day, whether or not T keeps it; and Wed's own diff cannot name the dropped 8:40 visit (N7-4), so the two days' stories never join. Drift = TEST/TIMING (Wed's plan changed at 8:56).",
+  "fix_where": "app: src/services/plannerDay.ts (added-from line: prefer the source-day entry T leaves out, mineBest only as fallback); depends on the N7-4 fix in planner.ts dayChanges"
+ },
+ {
+  "id": "N7-5",
+  "claim": "Your Thu 9:45 Snake River: chip and Wed say 'moved to Wed', the Thu row and Details say 'T keeps the 7:30 AM visit'",
+  "check": "CONFIRMED",
+  "kind": "app",
+  "evidence": "deep/075 Thu chip '− Snake River Overlook → Wed'; deep/077 row '9:45 AM Snake River Overlook · T keeps the 7:30 AM visit'; deep/080 'Snake River Overlook 9:45 AM: T keeps the 7:30 AM visit instead (31% there vs 31% here)'; deep/020 Wed 'Snake River Overlook from Thu at 3:30 PM: 36% here, vs 31% at your Thu 9:45 AM'. Data agree with each other (not a timing artefact): both Wed plans (7:20 and 8:56) have Snake River 3:30 PM; Thu plan 19a1d339 (7:33 AM, made after the 7:20 Wed plan) has one Snake River (7:30-9:15) against your two (7:05, 9:45). Code: Option3.tsx DayBar outs chips call movedTo() directly ('→ Wed'), while the row (skipWords, Option3.tsx:207-215) and Details (plannerDay.ts:129-134) check keptToday() first. The 7:30 row ('new in T's plan · T moves it from 7:05 AM') is the OTHER entry (7:05 moved 25 min), so chip and that row do not contradict; the a11y label 'new in T's plan' on a time-moved row (DayTimeline.tsx fresh = moved||added) is a screen-reader-only mislabel.",
+  "cause": "Two reason functions in a different order: the chip uses movedTo, the row and Details use keptToday then movedTo. Both facts are true (T keeps one Thu visit and adds one on Wed); the screens pick different ones for the same entry.",
+  "fix_where": "app: src/components/planner/Option3.tsx DayBar outs chips (use skipWords / the same order), optionally DayTimeline.tsx accessibilityLabel ('new time in T's plan' for moved)"
+ },
+ {
+  "id": "N7-3",
+  "claim": "After the camera re-plan saw hidden peaks, under-way Cunningham went from 6% (all 7 say hidden, Skip) to 20% (sources unsure, Long shot)",
+  "check": "CONFIRMED",
+  "kind": "server (T build) + app (no explanation)",
+  "evidence": "deep2/102 (8:53 AM): 'all 7 say peaks hidden · Skip · Under way · 6%'; deep/017 (9:00 AM): 'sources unsure about the peaks · Long shot · Under way · 20%'. Numbers = rank 0 'your day' visit 634eb4a3: peaks 0.06 in the 7:20 morning plan 9ac09ee9, 0.20 in the 8:56 camera plan ba0f3058. replay_scores_c h for that stop: morning build 2fc69d62 (morningf, dawn look) 8:00-8:45 MST h = 230,247,219,232,232,250,233 (/250, hidden ~93%); camera build 9106a86f (earlyf, 15:56 UTC) 8:00-8:45 h = 188,222,154,193,197,250,200 (hidden ~80%, the plain forecast), conditioned again only from 9:00 (234,246,...). So the visit's best slot 8:45 went from ~7% to ~21% peaks out. The words follow the number (peaksWords: 0 of 7 say out beside 20% -> 'sources unsure'). Nothing on screen says the plan changed or why; Feeds / Planner cameras all read hidden at 9:3x.",
+  "cause": "The camera-look build (replay_build kind early/earlyf) re-conditions the odds only from the hour after its look (9:00); the hour before falls back to the raw forecast and loses the dawn look's conditioning, so a visit under way in that hour reads MORE hopeful after the cameras said hidden. The plan change is real (TEST/TIMING-free: it happened at 8:56 in the live run), the jump is a build artefact, and the card has no line saying the number came from a newer plan.",
+  "fix_where": "server: replay_build early/earlyf (keep the latest look's conditioning for slots before the new look's reach, or condition from now) = T, needs Phil's OK; app (optional): ShootCard3 for an under-way row could show the cameras' reading instead of a forecast chance"
+ },
+ {
+  "id": "N7-1",
+  "claim": "Moulton ends 12:15 PM on the trip page, 12:05 PM (4h 5m) on its stop page",
+  "check": "CONFIRMED",
+  "kind": "app",
+  "evidence": "deep/017 timeline '8:00 AM / 12:15 PM'; stop page '8:00 AM — 12:05 PM · 4H 5M' (deep/030, TEXT tour-28); stop f4d9cad9 duration_minutes 245; T's visit ea39ff42 15:00-19:15 UTC = 255 min. Code: TripScreen.tsx:196-200 replaces duration_minutes with tStayFor() (T's own stay, rounded up to 15 min) on every row T's plan holds; planner.ts tStayFor comment 'Moulton 245 min is 255 on T's plan'. The stop page and Stops page read the stop's own 245.",
+  "cause": "Round 14's N6-5 fix draws T's 15-minute-rounded stay on the merged timeline; the stop page keeps your stored length. Both are 'right' (your 245 vs T's 255) but one visit shows two ends with nothing saying which.",
+  "fix_where": "app: TripScreen.tsx ghostRows (keep your length on a row whose time T does not change, and put T's longer stay only in the drive leg / Plans tab) or StopTCard / stop header ('T plans to 12:15')"
+ },
+ {
+  "id": "N7-2",
+  "claim": "Moulton says rain chance 81%; the day's weather says up to 33%",
+  "check": "CONFIRMED",
+  "kind": "app (parity)",
+  "evidence": "weather_forecasts Moulton f4d9cad9 row valid 15:00 UTC, fetched 14:48 UTC: precip_probability_pct 33, primary_model ukmo_seamless; raw.consensus precipitation_probability median 81 (ECMWF 98, MET Norway 98, AIFS 90, Canada 81, UKMO 33, GFS 20, ICON 13). Stop card: StopWeatherCompact.tsx:181 'Rain chance' = middleOfModels(row).rainChance (median of 7 centres) -> 81%. Details DAY WEATHER: DayWeatherOverview.tsx TDayWeather 'wet = max(row.precip_probability_pct)' over the day's photo stops = UKMO's single value (Moulton 33, Oxbow 28, Cunningham 22) -> 'up to 33%'. Cunningham card 30% = its own median (15:00-16:00 row, median 30). Same table, different fields.",
+  "cause": "TDayWeather reads the one-model fields (precip_probability_pct, wind_gusts_kmh, temperature_c of the display row) while the stop card reads the median across centres; the day line therefore understates rain where the primary model (UKMO) is the dry outlier. Not T's sources at all.",
+  "fix_where": "app: src/components/DayWeatherOverview.tsx TDayWeather (use middleOfModels(row).rainChance / gustKmh like the stop card); parity item app-parity-audit"
+ },
+ {
+  "id": "N6-4",
+  "claim": "Robot trip offers 'Re-plan · Tomorrow on' at 9:02-9:17 AM with stops ahead; offline the label flips to 'from now on'",
+  "check": "WRONG",
+  "kind": "app is right; server/test-bed issue underneath",
+  "evidence": "logs18/r1.log 16:02-16:20 UTC 'Re-plan: from tomorrow on, Tomorrow on'. planner_t_replan_mode answers 'today' only when the trip has a RUNNING live publish T run with a replay_live_today row for today. Robot trip 7e57bed0-...-0004: its app_T run 9957 is status 'error' since 2026-12-01 14:42 UTC, note 'mrmc: Cannot read properties of undefined (reading 'dur')'; replay_live_today last row 30 Nov. So the server's answer at the run time was 'rest', and the Re-plan taps really did plan tomorrow on (draft_T runs 14123-14130, start_date 2026-12-03). The app shows what the server will do (onePass.ts replanMode / replanTitle, round 14). Offline: replanMode returns null and replanTitle(null) = 'Re-plan from now on' by design ('never guess Tomorrow on', onePass.ts:18-19). The REST OF TODAY / 'Matches T from now on' line on the robot comes from its Accept (solver_runs week_apply e581bc6c 15:59 UTC, 96e9dbab 16:19 UTC), not from a live today plan. The before-dawn Teton Live case was not on screen; that server fix (20261202140000) is not applied.",
+  "cause": "Label correct. Real finding: the robot trip's live T run crashed on 1 Dec (solver-replay mrmc error) and e2e_prepare does not restart it, so every robot 'today' Re-plan test since then exercises tomorrow-on only.",
+  "fix_where": "server/test bed: solver-replay (mrmc 'dur' crash on run 9957) and e2e_prepare (restart the robot's live run); app: none (optionally say 'Tomorrow on' offline only when last known)"
+ },
+ {
+  "id": "N7-6",
+  "claim": "Feeds: a camera stuck 21 h still shows 'Peaks hidden' with no picture time",
+  "check": "CONFIRMED",
+  "kind": "app + server truth",
+  "evidence": "deep/142: Moran (Buffalo Valley) 'Stuck', black picture, 'Camera looks stuck: last new picture, 21 h 8 min old', then bare 'Peaks hidden'. webcam_frames GT-MORAN: the same image sha aca31f7d (luma 20 = black) every hour since 2026-12-01 19:37 UTC; 14:00 UTC 2 Dec frame not stale (outside the 12 h repeat window) and labelled 'dark', hills_visible false; 15:00 / 16:00 'repeat image, not labelled'. Code: cameraAge.ts readingLine() returns the bare reading when the live picture is not shown (savedOr path for stuck), so no picture time; the other cameras get 'Read on the 9:3x AM picture'.",
+  "cause": "readingLine drops the picture time for a stuck / saved picture, and the reading itself is Claude's 'dark' on a frozen black still, which hills_visible=false turns into 'Peaks hidden'. Side effect to check: that 14:00 UTC frame (not stale) may have counted as a hidden vote in the camera majority.",
+  "fix_where": "app: src/services/cameraAge.ts readingLine / FeedsScreen.tsx (name the picture's time, or no reading for a stuck camera); server: webcam_frame_stale (a repeat older than 12 h should stay stale) / treat label 'dark' in daylight as no vote"
+ },
+ {
+  "id": "N7-7",
+  "claim": "Willow Flats weather card cuts off its numbers",
+  "check": "CONFIRMED",
+  "kind": "app",
+  "evidence": "deep/106 picture: 'Cloud 90% hi…', 'Wind 3 mph …', 'Sun 7:39–4:…', labels 'Low cloud' / 'Rain chance' wrapped. Text values '90% high', '3 mph NE', '7:39–4:45'. Every other stop card in deep.log has a plain cloud value; the two others with a 'high' suffix are on deep2 (past-day stops). Code: StopWeatherCompact.tsx:179 Cloud value gets ' high' when highCloud; Num value numberOfLines={1} in a row of five flexShrink columns (st.nums / st.num), so the longer value squeezes and truncates its neighbours.",
+  "cause": "Five fixed columns in one row with single-line values; the 'NN% high' cloud value is too wide for a 1080-px phone.",
+  "fix_where": "app: src/components/StopWeatherCompact.tsx nums row (two rows, or 'high' as a small second line)"
+ },
+ {
+  "id": "N7-8",
+  "claim": "Thu Shane Cabins card has no temperature",
+  "check": "CONFIRMED",
+  "kind": "app (by design gap)",
+  "evidence": "deep/077: Shane 11:45 AM 'sources unsure about the peaks · T adds this (from Wed) · 30%' with no °F; neighbours 19/20/24/34°F. T's Thu Shane is stop 40059ee7 (the 28 Nov entry), so it has no Thu weather row of its own. cardWeather.ts weatherAt borrows a row within WX_NEAR_MIN 50 min of the card's time from a stop within 20 km: Thu rows are at 7:05, 7:30, 8:45, 8:55, 9:45, 2:05 PM; nothing within 50 min of 11:45 (9:45 = 120 min, 2:05 = 140). Cunningham 9:30 borrows the 9:45 row, North of Kelly 1:45 the 2:05 row, hence their temperatures.",
+  "cause": "Stop weather is pulled only for your own stops at their own times; a stop T brings in at a time far from any of them gets no reading, and the card shows nothing in its place (designed 'no temperature when there is none', round 10), without saying why.",
+  "fix_where": "app: cardWeather / ShootCard3 (say 'no stop weather at 11:45'), or server weather_pull_trip (pull T's visit times too)"
+ },
+ {
+  "id": "N7-9",
+  "claim": "Wednesday's card says Willow Flats was left out 'for bigger shots'; Willow Flats is a Thursday stop with a different reason",
+  "check": "CONFIRMED",
+  "kind": "app",
+  "evidence": "deep/016 Wed bar 'Left out for bigger shots: Willow Flats Overlook (A)' (19 times in deep.log, 10 in deep2.log); t_week_audits 14:33:58 UTC: Willow Flats why 'lower', tier A, your_days ['2026-12-03']. Thu Details (deep/080) 'Willow Flats Overlook: left out, 31% here; no other day ahead has it; your 8:45 AM goes to Snake River Overlook'. Code: Option3.tsx DayBar onDayNames hides audit lines for places on THIS day (NEW-4), and weekAudit.ts auditLines labels every why='lower' place 'Left out for bigger shots'; so the line shows only on days that do NOT hold the place (Wed) and is hidden on Thu, where it belongs.",
+  "cause": "The week audit is week-wide and its line is suppressed on the day that holds the place, so it lands on the other day without naming its day; the 'for bigger shots' wording is a fixed label for why='lower', not T's reason.",
+  "fix_where": "app: src/services/weekAudit.ts auditLines + Option3.tsx (show it on the place's your_days, or add '(Thu)'; one reason text shared with Details)"
+ },
+ {
+  "id": "N7-10",
+  "claim": "Plans tab: 8:56 re-plan says 'leave 7:37 AM' for Moulton, a time already past and not what happened",
+  "check": "WRONG",
+  "kind": "display by design",
+  "evidence": "deep/130: '8:00a T.A. Moulton Barn ... 23 min drive · leave 7:37 AM'; the same screen ends 'Part of this plan is over: Re-plan from now on on the trip page.' PlanView.tsx:538-540: the first stop shows start minus drive ('leave') instead of T's long wait (12 Nov design). T's plan ba0f3058 starts the day at Moulton 8:00 (begun, kept by the camera re-plan); the trip page's 'Oxbow Bend Done' means its time passed on your list (practice trip, nobody marked it), not that it happened.",
+  "cause": "Shows T's plan as made; the page already says part of it is over. Polish only: grey / mark begun rows on the Plans tab.",
+  "fix_where": "none required (optional PlanView.tsx: mark rows that have begun)"
+ },
+ {
+  "id": "R3-2",
+  "claim": "Today's card speaks only for the forecast while every camera says hidden, and the camera look moved the number the wrong way",
+  "check": "CONFIRMED",
+  "kind": "server (same as N7-3)",
+  "evidence": "'peaks out' against hidden cameras is gone (deep/017: 'sources unsure', 20%). The wrong-way move is N7-3 (camera build artefact). The card adds a camera line only when the cameras disagree with its chance (DayTimeline.tsx:302 camerasDisagree); hidden cameras beside 20% Long shot do not disagree, so no line, by design.",
+  "cause": "See N7-3. 'Never mentions the cameras' alone is by design.",
+  "fix_where": "see N7-3"
+ },
+ {
+  "id": "R3-3",
+  "claim": "T moves North of Kelly off its best day (30% Wed -> 27% Thu) with no reason",
+  "check": "CONFIRMED",
+  "kind": "planner (T), Phil decided leave",
+  "evidence": "Text 'T moved it to a lower chance (27% there vs 30% here)' (tour-58, deep/020). DB: Wed rank 0 North of Kelly peaks 0.30 (8:56 plan), Thu T 125ff8ac peaks 0.27. T publishes no reason; the app now says so honestly.",
+  "cause": "T's choice (Monte Carlo / required list), not the app. Same family as N5-8; Phil closed the polish_fresh question 2 Dec ('Okay leave it').",
+  "fix_where": "none in app; planner only if Phil reopens"
+ },
+ {
+  "id": "N5-8",
+  "claim": "T waits ~1.5 h Wed afternoon while moving two of your afternoon stops to Thu at equal or lower chance",
+  "check": "CONFIRMED",
+  "kind": "planner (T), Phil decided leave",
+  "evidence": "ba0f3058 rank 1 Snake River arrive 20:59 UTC, wait 91, start 3:30 PM (deep/130). Note: the 7:20 Wed plan 9ac09ee9 had Cunningham at 2:15 PM in that gap (wait 6) and Snake River 3:30 (wait 17); the 8:56 camera re-plan moved Cunningham to 4:30 and opened the 91-min wait, while Thu's plan (made 7:33 from the 7:20 Wed plan) still holds North of Kelly / Shane. No rest-of-trip draft followed the 8:56 camera re-plan (draft_T runs 29 Nov - 2 Dec all come at the 7:30 / 10:30 / 1:30 refresh slots, never right after an 8:56 'early' step).",
+  "cause": "Planner behaviour (left by Phil), made larger here because the camera look re-plans today without re-planning the later days.",
+  "fix_where": "none in app; server note: camera look does not chain a rest-of-trip draft"
+ },
+ {
+  "id": "R3-4",
+  "claim": "T's Wed plan runs past dark; the late return is not flagged; the warning blames only T",
+  "check": "CONFIRMED",
+  "kind": "app (wording), partly wrong",
+  "evidence": "ba0f3058: Cunningham 4cdc90d7 4:30-5:15 PM; sunset 4:45. App warning (Option3.tsx tDark) uses endsAfterDark (stopPagePure.ts:295, sunset inside the visit). T's own rule is done by civil dusk (sun -6 deg, about 5:16 PM in Jackson on 2 Dec), so the plan obeys T. The '41 min late' is against your 'Sleep 5:15 PM' placeholder row, which Accept retimes (20261201030000), so that part is not a real problem. Your own 4:30 Cunningham (40 min, to 5:10) also ends after sunset, yet the line names T's plan only.",
+  "cause": "'after dark' in the app means after sunset, T's rule means civil dusk; the line says 'T's plan' for a visit both lists share.",
+  "fix_where": "app: Option3.tsx tDarkText ('after sunset', and 'both lists' when your row has it too)"
+ },
+ {
+  "id": "R4-1",
+  "claim": "Wed Details: two moves without reasons, the dropped 8:40 Cunningham missing",
+  "check": "CONFIRMED",
+  "kind": "app (missing line) + planner (no reasons)",
+  "evidence": "deep/020-021 three Wed lines (Snake River from Thu, North of Kelly lower, Shane same chance), no Cunningham 8:40 line. Missing line = N7-4 (dayChanges skips begun rows). 'No reason' = T publishes none (plannerDay.ts: only what T does at your time is given).",
+  "cause": "See N7-4; reasons are not in T's output.",
+  "fix_where": "app: planner.ts dayChanges (N7-4)"
+ },
+ {
+  "id": "N6-2",
+  "claim": "FIXED: moved stops say where they came from on both ends",
+  "check": "CONFIRMED",
+  "kind": "app",
+  "evidence": "deep.log: no 'added at' and no bare 'T adds this' anywhere; Thu chips '← Cunningham / Shane / North of Kelly from Wed', cards 'T adds this (from Wed)' (tour-77/78); Wed '← Snake River Overlook from Thu' (tour-16).",
+  "cause": "-",
+  "fix_where": "-"
+ },
+ {
+  "id": "N6-3",
+  "claim": "FIXED: every time-move line carries your-time figure; Oxbow left out with its number",
+  "check": "CONFIRMED",
+  "kind": "app",
+  "evidence": "tour-79/80: 'Snake River Overlook 7:05 AM → 7:30 AM: 31% chance, vs 27% at your time', 'Teton Point Turnout 8:55 AM → 10:45 AM: 31% chance, vs 31% at your time', 'Oxbow Bend: left out, 27% here; no other day ahead has it; your 7:30 AM goes to Snake River Overlook'. Thu plan 19a1d339 has no Oxbow (matches).",
+  "cause": "-",
+  "fix_where": "-"
+ },
+ {
+  "id": "N6-6",
+  "claim": "FIXED: the two weather ages are named",
+  "check": "CONFIRMED",
+  "kind": "app",
+  "evidence": "Bar 'T's forecast 1 h old' / '2 h old' (deep.log 47x), stop pages 'stop weather 1h old' / '2h old'. Stop weather pulled 14:32 and 14:48 UTC (weather_forecasts). The 'stop weather 16h old' lines (deep2 / proof) are on past-day stops (Snake River and Jenny Lake pages of finished days), not pulled any more by design.",
+  "cause": "-",
+  "fix_where": "-"
+ },
+ {
+  "id": "N6-7",
+  "claim": "FIXED: camera readings name their picture",
+  "check": "CONFIRMED",
+  "kind": "app",
+  "evidence": "'Read on the 9:37 AM picture: cloud on the hills' (deep.log 5x), '8:32 / 8:37 AM picture' (deep2, proof). Daylight run, so the black-night case itself was not on screen.",
+  "cause": "-",
+  "fix_where": "-"
+ },
+ {
+  "id": "N5-6",
+  "claim": "FIXED: nailed stop has no chance word",
+  "check": "CONFIRMED",
+  "kind": "app",
+  "evidence": "tour-113/116 Glacier View: 'Nailed: done for this trip', 'Nailed: T leaves it out'; Thu row 'Glacier View Turnout · T leaves it out: nailed' with no %. Leftover (chart still drawn under it) is the reviewer's, not checked further.",
+  "cause": "-",
+  "fix_where": "-"
+ },
+ {
+  "id": "S6",
+  "claim": "FIXED: no T time at a Skip chance",
+  "check": "CONFIRMED",
+  "kind": "app",
+  "evidence": "Thu T cards 31/31/31/30/27% (tour-75..78); Wed T 20/36/36% (ba0f3058 peaks 0.2, 0.36, 0.36). The only Skip is your own 8:40 Cunningham at 8:53 (N7-3/N7-4).",
+  "cause": "-",
+  "fix_where": "-"
+ },
+ {
+  "id": "NEW-7",
+  "claim": "FIXED on the emulator: no 'Philm+Frame TEST isn't responding'",
+  "check": "CONFIRMED",
+  "kind": "emulator",
+  "evidence": "All logs18 shards: the only dismissed dialogs are 'Pixel Launcher isn't responding' (6x, 15:52-16:57 UTC). Phone not checked.",
+  "cause": "-",
+  "fix_where": "-"
+ },
+ {
+  "id": "N6-5",
+  "claim": "FIXED: drive + wait fill each gap",
+  "check": "CONFIRMED",
+  "kind": "app",
+  "evidence": "ba0f3058: Moulton end 19:15, Skis arrive 19:38 wait 22 start 20:00; Skis end 20:30, Snake River arrive 20:59 wait 91 start 22:30; Snake end 23:15, Cunningham arrive 23:28 wait 2 start 23:30. Matches deep/130.",
+  "cause": "-",
+  "fix_where": "-"
+ },
+ {
+  "id": "N6-8",
+  "claim": "FIXED: overlap notes name your time",
+  "check": "CONFIRMED",
+  "kind": "app",
+  "evidence": "deep.log: 'On your list it overlaps Snake River Overlook at 7:05 AM' and '... at 7:05 AM, Teton Point Turnout at 8:55 AM'.",
+  "cause": "-",
+  "fix_where": "-"
+ },
+ {
+  "id": "R3-8",
+  "claim": "FIXED: Tell T examples never name a stop that is over",
+  "check": "CONFIRMED",
+  "kind": "app",
+  "evidence": "deep/022 'skip T.A. Moulton Barn today ...'; Option3.tsx dayStops keeps stops still ahead or under way on purpose (round 10), so naming the under-way Moulton is designed.",
+  "cause": "-",
+  "fix_where": "-"
+ },
+ {
+  "id": "N5-5",
+  "claim": "Day number rounded down (27% -> 2)",
+  "check": "WRONG",
+  "kind": "by design",
+  "evidence": "plannerWords.ts:315-323: since round 12 the number is the tens of the average percent (36% -> 3) so the number and its word share the stops' band; the reviewer's own text says number and word agree.",
+  "cause": "Deliberate rule, not a bug (Phil's call if he wants nearest).",
+  "fix_where": "none"
+ },
+ {
+  "id": "R4-3",
+  "claim": "Moulton has look-alike shot names",
+  "check": "DATA",
+  "kind": "data",
+  "evidence": "Names come from scout_vantages (Phil's); the app numbers repeats (stopPagePure.ts numberRepeats). '(2)' with no plain south-east beside it = the plain one sorts elsewhere or is not on this stop's list.",
+  "cause": "Phil's shot names.",
+  "fix_where": "data (Phil renames)"
+ },
+ {
+  "id": "S18",
+  "claim": "Misspelt shot names 'beach ahot', 't a mouton'",
+  "check": "DATA",
+  "kind": "data",
+  "evidence": "scout_vantages has rows named exactly 'beach ahot' and 't a mouton'; app slips (units, sunrise, visibility) fixed per tour-28.",
+  "cause": "Phil's data.",
+  "fix_where": "data"
+ },
+ {
+  "id": "S17",
+  "claim": "Swan Lake climb given three ways",
+  "check": "UNPROVEN",
+  "kind": "data",
+  "evidence": "App numbers agree (proof-S17 PASS 210 x3); the stop's own note (Phil's text) was not opened in run 18.",
+  "cause": "-",
+  "fix_where": "data if confirmed"
+ },
+ {
+  "id": "T13",
+  "claim": "Fine-in-cloud stop chance vs its page",
+  "check": "UNPROVEN",
+  "kind": "-",
+  "evidence": "proof-T13 SKIP: Swan Lake / Emily's Pond only on finished days.",
+  "cause": "-",
+  "fix_where": "-"
+ },
+ {
+  "id": "T5b",
+  "claim": "Jenny Lake shows no chance",
+  "check": "UNPROVEN",
+  "kind": "-",
+  "evidence": "Jenny Lake on no day ahead (Tue over, week audit 'Not in T's week').",
+  "cause": "-",
+  "fix_where": "-"
+ },
+ {
+  "id": "NEW-6",
+  "claim": "'Use T's plan' offered when T's day scores below yours",
+  "check": "UNPROVEN",
+  "kind": "-",
+  "evidence": "No such day: Wed 3 vs 2 (2 vs 2 at 8:53), Thu 3 vs 2.",
+  "cause": "-",
+  "fix_where": "-"
+ }
+]

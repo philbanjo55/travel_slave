@@ -1,0 +1,21 @@
+# Independent reviewer D: last screens (second leg, run 46569233015, 48 screens: days 6-7, Snake River and Jenny Lake pages, Stops page, menu, old Planner tabs, live feeds). Had seen no list.
+
+1. Stop weather card says "go" while the same card and T say the peaks are hidden (Snake River: "5 of 6 say peaks hidden at 9:30 AM" above "★★★★ EXCELLENT · Dry, calm, clear — go", "10 of 10 shootable"; T "long shot").
+2. Jenny Lake's T card says tomorrow has no forecast, yet gives a verdict, and the same page shows a forecast ("T · TUE 1 DEC · Toss-up", "Typical light only: no forecast for this day yet.", "At your 10:45 AM: not scored yet", empty chart; above it "Forecast 1 day out · 15 models"; Snake River has a full curve for the same day).
+3. Trip page says you are on T's plan and, on the same card, that T's plan is different and better ("On T's plan ✓" with "41 min less than yours (2 h 26)", "Week from today: T 3.6 · yours 2.3"; Planner "DAY 5 1.1 → 1.7"). The drives listed add up to the "yours" figure.
+4. Day titles do not match the stops under them (Wed "Oxbow Sunrise + Open Afternoon ... Teton Pines ski"; Thu "SRO reshoot · Teton Point · Glacier View · JAC 4:19 PM" over Oxbow, Willow Flats, Snake River, "3:05 PM JAC — Depart").
+5. "Best day" differs between screens and often points to a day that is over (Snake River: Stops "Best: Thu", stop page highlights "Sun 29 ... best day", Subjects "Best: Day 3"; "Teton Park Road… Best: Mon · Skip").
+6. Day numbers do not follow from the chances shown (Wed "4/10 Toss-up day", only chances shown "34% Long shot" twice; the GOD barns show "all 7 say peaks hidden" and no chance; trip tiles make Thu the best day left (5), the Planner makes it the worst ("0.6") and calls it "OUTLOOK").
+7. Flight day: over four empty hours while places are "left out" (Snake River ends 10:30 AM, then "3:05 PM JAC — Depart"; "Left out for bigger shots: Swan Lake (B), Teton Park Road (A)" on Wed and Thu; both are ski routes and the skis go back Wed 1 PM, so it cannot be acted on).
+8. The old Planner is stale and disagrees with the trip page (at 8:45 PM "LATEST BRIEF · DAY 4 · MON 30 NOV … Leave 7:01 AM for Snake River Overlook"; "Use this plan…" offered on a finished day; "Your day 0.2 / Morning re-plan 0.2" vs trip page "2/10 · your order 1"; Willow Flats "moved here from your Tue" (trip page: Thu); "T (BL)" vs "T (BM)").
+9. Counts of places and big subjects disagree (Stops "16 places", "GOD TIER 2 to shoot · 1 nailed"; Planner "GOD 13 · 3 nailed · 10 to go", "S 13"; Setup "37 rated", "All 42"; "T covers ~3 of 6 left").
+10. Cameras called live or current that are not (badge "live · no clock" on pictures that print a clock; Moran: bright daylight picture, badge "Night", "pulled just now", "picture 8 h 55 min old"; two ages on one card "Picture 4 min old" and "(picture 4 h 14 min old)"; raw codes "(cloud covering_hills)"; "TetonCam, Tetonia · 2.5 km from a stop").
+11. Weather age and source counts differ on one screen ("weather 1 h old", "Forecast 2 h old", "Updated 18m ago"; "all 7", "5 of 6", "0 of 6 models", "15 models", "10 of 10"; Wed "PREVIEW · Dec 2 · VERIFIED", the later Thu "LIVE · Dec 3 · 4 UNVERIFIED" (3 photo stops); "6 fog stops" on a day with 4; snowflake beside "0% max rain").
+12. Stop lengths differ between the Stops page and the days (Snake River "45 min" vs Tue "30 MIN"; Oxbow "1h 10m" vs 7:30–8:15; Cunningham "55 min" vs 4:30–5:10).
+13. Stops run past sunset (Jenny Lake 10:45 AM–5:15 PM; Cunningham 4:30–5:10 PM; Jenny "~4 h" loop vs "6h 30m at this stop").
+14. Alert time looks odd ("Daily at 15:15 your time (13:15 trip time), when T's plans are in"; only 24-hour times in the app).
+15. Small mismatches (moon 46% vs 45%; "facing NW" vs "Looking WNW 303°"; sunrise 7:36 vs 7:37; hour strip highlights "10" for 9:30).
+16. Words a normal reader could not guess ("same", "your order 4", "T (BM)", "SRO", "HIGH · 2d", "S10 · 316 m", "GT-LOSTCREEK", "My guesses 0", "● 4:02").
+17. Cut off or overlapping ("Fog risk at several stops. 2 s…", chips "FOREC", feed lines "0.2 km fro…", "Tue 1 Toss-up" clipped, frame-box line through "6×17").
+
+Checked and fine: trip-time clocks; sunrise / sunset; week tiles match day cards; tier rows on Stops add up to 16; no overlapping times on Wed or Thu; bookings in Setup match; verdict words match percentages.
