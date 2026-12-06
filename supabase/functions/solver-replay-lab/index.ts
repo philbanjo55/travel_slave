@@ -2275,7 +2275,13 @@ Deno.serve(async (req) => {
         // photo_first: the margin at a level is never more than 15% of one shot of that tier (0.3 at A, 0.15 at B / C); with
         // the flat 0.5 a whole B outing (1 point at most) was inside the margin and B and C could not be told apart.
         const tolAt = (i: number) => TOL_SHOT == null ? (PF && ladder ? Math.min(TIER_TOL, 0.15 * LADDER[i]) : TIER_TOL) : TOL_SHOT * (ladder ? LADDER[i] : DEFAULTS.TIER_W.S);
+        // god_now (run config, Phil 6 Dec 2026: "on a clear day take the GOD; don't hold it back on a guess that a later day
+        // is clear too"): before the ladder, options are kept by the GOD value they get TOMORROW itself (stored after the
+        // ladder levels in lv[nLv]); the rest of the trip only decides among those within god_now_tol of the best.
+        const GOD_NOW = !!cfg.god_now && ladder;
+        const GOD_NOW_TOL = cfg.god_now_tol != null ? Number(cfg.god_now_tol) : null;
         const tierKeep = <T,>(xs: T[], lvOf: (x: T) => number[]) => { let p = xs;
+          if (GOD_NOW) { const t = GOD_NOW_TOL ?? tolAt(0), mx = Math.max(...p.map(x => lvOf(x)[nLv] ?? 0)); p = p.filter(x => (lvOf(x)[nLv] ?? 0) >= mx - t); }
           for (let i = 0; i < nLv; i++) { const mx = Math.max(...p.map(x => lvOf(x)[i] ?? 0)); p = p.filter(x => (lvOf(x)[i] ?? 0) >= mx - tolAt(i)); }
           return p; };
         const hiN = (x: number) => nodes[x].ws >= DEFAULTS.TIER_W.S;
@@ -2921,6 +2927,7 @@ Deno.serve(async (req) => {
             const later = laterDay(c.st);
             const tot = new Float32Array(S);
             const lvSum: number[] = new Array(nLv).fill(0);
+            let godNow = 0;
             const we = cfg.week_exact ? { better: 0, gain: 0, tried: 0, capped: 0 } : null;
             for (let k = 0; k < S; k++) {
               const bestG = new Map<number, number>(groupBase);
@@ -2930,7 +2937,7 @@ Deno.serve(async (req) => {
                 const x = r.n; if (nodes[x].w <= 0) continue;
                 const w = c.p.W(x, Math.round(r.start / SLOT)); const val0 = w ? w[k % w.length] : 0;
                 const g = nodes[x].group, prev = bestG.get(g) ?? 0;
-                if (tierFirst) { const lv = levelOf(x); if (lv >= 0) lvSum[lv] += nodes[x].w * Math.max(0, val0 - prev) / 250; }
+                if (tierFirst) { const lv = levelOf(x); if (lv >= 0) lvSum[lv] += nodes[x].w * Math.max(0, val0 - prev) / 250; if (lv === 0) godNow += nodes[x].w * Math.max(0, val0 - prev) / 250; }
                 v += nodes[x].w * Math.max(0, val0 - prev) / 250; bestG.set(g, Math.max(prev, val0));
                 if (!mcWalk || !nodes[x].once || val0 >= GOOD) did.add(x);
               }
@@ -2959,7 +2966,7 @@ Deno.serve(async (req) => {
               }
               tot[k] = v;
             }
-            const m0 = metric(tot), m = tierFirst ? { ...m0, lv: lvSum.map(v => v / S) } : m0;
+            const m0 = metric(tot), m = tierFirst ? { ...m0, lv: [...lvSum.map(v => v / S), ...(GOD_NOW ? [godNow / S] : [])] } : m0;
             return we ? { ...m, we: { better: we.better, gain: r3(we.gain / S), tried: we.tried, capped: we.capped } } : m;
           };
           // Every ski outing must still fit after tomorrow: a candidate that leaves
