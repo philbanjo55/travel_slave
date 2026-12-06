@@ -26,8 +26,6 @@ import NightlyToggle from './NightlyToggle';
 import { useNow } from './CameraView';
 import { supabase } from '../../services/supabase';
 import type { DayScore } from '../../services/plannerDay';
-import type { ReviewBar } from '../../services/dayReviewPure';
-import { MISSED_RED } from './MarkShot';
 
 // Planner redesign, option 3 "Week strip on top" (Phil, 28 Nov 2026; mockup https://claude.ai/artifact/6bFbuwwtbZDFQLeDVYQ7Po).
 // The pieces the trip page uses when OPTION3_UI is on: the one Re-plan button with T's plan time under it, the week strip
@@ -247,21 +245,15 @@ export const sameStop = (planner: DayPlanner | null, a: string, b: string) => sa
 // ----- Day bar --------------------------------------------------------------------------------------------------------
 
 const AMBER = '#e0b34a';
-// the review's counts: nailed green, go back amber, missed red (mockup "End-of-Day Review")
-const REVIEW_TONE = { ok: colors.signalOk, warn: AMBER, bad: MISSED_RED } as const;
 const shortName = (n: string) => n.split(/\s+[—–-]\s+|\s+\+\s+/)[0];
 const hm = (m: number) => `${Math.floor(m / 60)} h ${String(Math.round(m % 60)).padStart(2, '0')}`;
 
 // The day card, planner look round 2 (Phil, 28 Nov 2026): T's number big with two thin bars against yours, the driving
 // against yours, T's changes as short chips (a tap says why), the plan check as one amber row only when it found
 // something, and Tell T | Use T's plan. Details holds the rest (every reason, the week, an OK plan check, day weather).
-export function DayBar({ tripId, date, planner, score, past, places, onUse, details, weather, days, weekSame, earlier, newestAt, dayReview, reviewLine, onReview, onNotDone }: {
+export function DayBar({ tripId, date, planner, score, past, places, onUse, details, weather, days, weekSame, earlier, newestAt }: {
   tripId: string; date: string; planner: DayPlanner | null; score: DayScore | null; past: boolean; places: string[];
   onUse: () => void; details: string[]; weather?: React.ReactNode; days?: any[]; weekSame?: boolean;
-  // End-of-day review (Phil, 6 Dec 2026; services/dayReviewPure reviewBar): what the bar of a day that is over says.
-  // done = "Today is done" + Review your day; reviewed = "<Weekday> reviewed" + the counts (reviewLine = T's re-plan
-  // from the marks); past = an earlier day never reviewed ("Review this day"). onNotDone undoes an early "Done for today".
-  dayReview?: ReviewBar | null; reviewLine?: string | null; onReview?: () => void; onNotDone?: () => void;
   // when T's newest plan of the trip was made (the Re-plan bar's "T planned ..."): today's Details says that plan kept
   // this day's when it is newer (round 10, NEW-5)
   newestAt?: string | null;
@@ -320,54 +312,11 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
   // Re-plan", "← Teton Park Road from Mon", "+1 time move", "59 min less driving than yours"): one line, and the
   // timeline below shows the stops, their times and Phil's marks.
   if (past) {
-    const rb = dayReview ?? null;
-    // The day's review is saved: "<Weekday> reviewed", the counts in their colours, T's re-plan from the marks. A tap
-    // opens the review again (marks and notes can still be changed).
-    if (rb?.kind === 'reviewed') {
-      return (
-        <TouchableOpacity key="reviewed" style={styles.bar} onPress={onReview} disabled={!onReview} activeOpacity={0.8}
-          accessibilityRole="button" accessibilityLabel={`${rb.label}${reviewLine ? `. ${reviewLine}` : ''}`}>
-          <Text style={styles.rvTitle}>{rb.title}</Text>
-          {rb.parts.length ? (
-            <Text style={styles.rvSum}>
-              {rb.parts.map((p, i) => (
-                <Text key={p.text}>{i ? <Text style={styles.rvDot}> · </Text> : null}<Text style={{ color: REVIEW_TONE[p.tone] }}>{p.text}</Text></Text>
-              ))}
-            </Text>
-          ) : null}
-          {reviewLine ? <Text style={styles.rvSub}>{reviewLine}</Text> : null}
-        </TouchableOpacity>
-      );
-    }
-    // Today is over (its last stop ended, or "Done for today"): one button opens the review.
-    if (rb?.kind === 'done') {
-      return (
-        <View key="done" style={styles.bar}>
-          <Text style={styles.rvTitle} accessibilityLabel={rb.title}>{rb.title}</Text>
-          <Text style={styles.rvSub}>{rb.sub}</Text>
-          {rb.canReview && onReview ? (
-            <TouchableOpacity style={styles.rvBtn} onPress={onReview} activeOpacity={0.85} accessibilityRole="button" accessibilityLabel="Review your day">
-              <Text style={styles.useText}>Review your day</Text>
-            </TouchableOpacity>
-          ) : null}
-          {rb.early && onNotDone ? (
-            <TouchableOpacity onPress={onNotDone} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }} accessibilityRole="button" accessibilityLabel="Not done yet">
-              <Text style={styles.link}>Not done yet</Text>
-            </TouchableOpacity>
-          ) : null}
-        </View>
-      );
-    }
     return (
       // own key: the bar of a day ahead is a different view, so this label is never left on it (emulator run 1 Dec 2026:
       // every day after a finished one still carried "This day is over" for screen readers)
       <View key="over" style={styles.bar} accessibilityLabel="This day is over">
-        <Text style={styles.rvSub}>This day is over.</Text>
-        {rb?.kind === 'past' && rb.canReview && onReview ? (
-          <TouchableOpacity style={[styles.rvBtn, styles.rvBtnQuiet]} onPress={onReview} activeOpacity={0.85} accessibilityRole="button" accessibilityLabel="Review this day">
-            <Text style={styles.rvBtnQuietText}>Review this day</Text>
-          </TouchableOpacity>
-        ) : null}
+        <Text style={styles.barSub}>This day is over.</Text>
       </View>
     );
   }
@@ -677,13 +626,6 @@ const styles = StyleSheet.create({
   warnText: { fontSize: 12, color: colors.textPrimary, borderLeftWidth: 2, borderLeftColor: colors.textPrimary, paddingLeft: 8 },
   barSub: { flex: 1, fontSize: 12, color: colors.textSecondary, lineHeight: 17 },
   link: { fontSize: 12, fontWeight: '700', color: colors.signalOk },
-  rvTitle: { fontSize: 15, fontWeight: '600', color: colors.textPrimary },
-  rvSub: { fontSize: 12, color: colors.textSecondary, lineHeight: 17 },
-  rvSum: { fontSize: 13, fontWeight: '600', color: '#dddddd' },
-  rvDot: { color: colors.textSecondary, fontWeight: '400' },
-  rvBtn: { minHeight: 44, alignItems: 'center', justifyContent: 'center', borderRadius: radius.sm, backgroundColor: colors.textPrimary },
-  rvBtnQuiet: { backgroundColor: 'transparent', borderWidth: 1, borderColor: '#333333' },
-  rvBtnQuietText: { fontSize: 14, fontWeight: '600', color: '#dddddd' },
   warn: { fontSize: 12, color: colors.textPrimary, borderLeftWidth: 2, borderLeftColor: colors.textPrimary, paddingLeft: 8 },
   useBtn: { flex: 1.4, minHeight: 44, alignItems: 'center', justifyContent: 'center', borderRadius: radius.sm, backgroundColor: colors.textPrimary },
   useSame: { backgroundColor: 'transparent', borderWidth: 1, borderColor: colors.border },
