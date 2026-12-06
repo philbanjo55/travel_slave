@@ -2324,8 +2324,14 @@ Deno.serve(async (req) => {
         // photo_first: B outranks C in the search (both weigh 1).
         const twS = (u: number[]) => twU(u) + (PF && rankU(u) === 2 ? 0.5 : 0);
         const winRaw = longs.map(u => remaining.map((_, i) => winOn(i, u)));
+        // A long photo place is kept off a forecast day that is hopeless for it, unless no other day can hold it: then a
+        // hopeless day is still better than none (protect_long_big's last-day guarantee stays; review 6 Dec 2026).
         const win = PF && PF_HOPE > 0 && pfBig.length
-          ? winRaw.map((row, k) => (pfBig.includes(longs[k]) ? row.map((w, i) => (i < nFcD && val(longs[k], i) >= 0 && mfPg(longs[k], i) < PF_HOPE ? 0 : w)) : row))
+          ? winRaw.map((row, k) => {
+              if (!pfBig.includes(longs[k])) return row;
+              const z = row.map((w, i) => (i < nFcD && val(longs[k], i) >= 0 && mfPg(longs[k], i) < PF_HOPE ? 0 : w));
+              return z.some(w => w >= durOf(longs[k])) ? z : row;
+            })
           : winRaw;
         const gainT = longs.map(u => remaining.map((_, i) => (PF ? twS(u) : 1) * score(u, i)));
         // photo_first (2): how good tomorrow is for the photo places still open.
@@ -2409,7 +2415,15 @@ Deno.serve(async (req) => {
           ? longs0.filter(u => hiU(u) && winRaw[longs.indexOf(u)].filter((w, i) => i > 0 && w >= durOf(u)).length > 0 && !(days[0].notes && u.some(x => days[0].notes!.mustG.has(nodes[x].group)))) : [];
         if (pfNoOut.length) want = want.filter(u => !pfNoOut.includes(u));
         const uName = (u: number[]) => u.map(x => nodes[x].name).filter((x, i, a) => a.indexOf(x) === i).join(' + ');
-        const pfUse = (good: boolean, keep: number[]) => { skip0 = PF && good && pfLowN.length ? new Set([...skip, ...pfLowN.filter(x => !keep.includes(x))]) : skip; };
+        // Tomorrow hopeless for a long photo place that has another day: the night plan's day search leaves it out too
+        // (it was only kept out of the outing-day search before, and the polish could still add it). A re-plan step
+        // (pfStep) judges afresh on its own look, so a surprise clear morning can bring it in.
+        const pfHopeN = PF ? longs.filter((u, k) => pfBig.includes(u) && winRaw[k][0] >= durOf(u) && win[k][0] === 0
+          && !(days[0].notes && u.some(x => days[0].notes!.mustG.has(nodes[x].group)))).flat() : [];
+        const pfUse = (good: boolean, keep: number[]) => {
+          const out = PF ? [...(good ? pfLowN : []), ...pfHopeN].filter(x => !keep.includes(x)) : [];
+          skip0 = out.length ? new Set([...skip, ...out]) : skip;
+        };
         pfDbg = !PF ? null : { odds: Math.round(pfOdds0 * 1000) / 1000, min: PF_MIN, good: pfGood0,
           long: longs.map((u, k) => ({ name: uName(u), tier: tierOf.get(nodes[u[0]].id) ?? null, photo: pfBig.includes(u), day: remaining[bestA[k]] ?? null })),
           ...(pfLow.length ? { fill_only: pfLow.map(uName) } : {}) };
