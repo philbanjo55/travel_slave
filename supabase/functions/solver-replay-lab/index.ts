@@ -2539,14 +2539,14 @@ Deno.serve(async (req) => {
         // try the exact search over just those places (as the audit tool does) before dropping one. On 2 of
         // 20 test nights Claude found such a day where the beam found none.
         let mustRescued = 0, rescueTries = 0;
-        const rescue = (scores: any[], light: boolean, mustN: number[], from?: From): { p: DayPlan; st: State } | null => {
+        const rescue = (scores: any[], light: boolean, mustN: number[], from?: From, force = false): { p: DayPlan; st: State } | null => {
           // v88: at most rescue_tries (2) exact searches per request, capped at rescue_cap (150k): v87 retried after
           // every dropped place at 400k and 16 of 112 test weeks ran out of time on the gear-pickup and flight days.
-          if (!cfg.mustfix || !mustN.length || rescueTries >= Number(cfg.rescue_tries ?? 2)) return null;
+          if (!cfg.mustfix || !mustN.length || (!force && rescueTries >= Number(cfg.rescue_tries ?? 2))) return null;
           // v89: skip when the request has used most of its CPU already (the gear-pickup and flight days sat
           // near the 2 s limit before the rescue and timed out on 12 of 168 test weeks): the plan then does
           // what it did before the fix.
-          if (performance.now() - tReq - tWait > Number(cfg.rescue_ms ?? 1000)) return null;
+          if (!force && performance.now() - tReq - tWait > Number(cfg.rescue_ms ?? 1000)) return null;
           rescueTries++;
           const E = [...new Set(mustN)].filter(n => nodes[n].free && !skip0.has(n));
           if (!E.length || E.length > 10) return null;
@@ -2558,13 +2558,13 @@ Deno.serve(async (req) => {
           return st ? { p: pe, st } : null;
         };
         // Plan tomorrow with these places required, dropping from the end when a day cannot hold them all.
-        const planList = (l0: number[][]) => {
+        const planList = (l0: number[][], force = false) => {
           let l = byTier(l0), pp: DayPlan, ss: State | null;
           for (;;) {
             pp = planDay({ ...days[0], light: draftLight }, fcSc[0], true, undefined, l.flatMap(mustOf), skip0);
             ss = pp.routes[0] ?? null;
             if (ss || !l.length) break;
-            { const r = rescue(fcSc[0], draftLight, l.flatMap(mustOf)); if (r) { pp = r.p; ss = r.st; break; } }
+            { const r = rescue(fcSc[0], draftLight, l.flatMap(mustOf), undefined, force); if (r) { pp = r.p; ss = r.st; break; } }
             l = l.slice(0, -1);
           }
           return { p: pp, st: ss, list: l };
@@ -3048,14 +3048,18 @@ Deno.serve(async (req) => {
               if (!cands.some(c => sameSet(c.st, alt))) cands.push({ p: p0, st: alt, tag: 'alt', list });
             }
             const tryList = (l: number[][], tag: string) => {
-              const r0 = planList(l), r = r0.st ? { ...polC(r0.p, r0.st, r0.list), list: r0.list } : r0;
+              const r0 = planList(l, !!cfg.dyn_cands && tag.startsWith('all ')), r = r0.st ? { ...polC(r0.p, r0.st, r0.list), list: r0.list } : r0;
               if (r.st && !cands.some(c => sameSet(c.st, r.st!))) cands.push({ p: r.p, st: r.st, tag, list: r.list });
             };
             tryList([...req], 'no outing');
             if (tierFirst && [...req, ...want].some(u => !hiU(u))) tryList([...req, ...want].filter(hiU), 'big only');
             for (const u of outs) if (keepOut.has(u)) tryList([...req, u], candTag(u));
             for (const u of dynU) tryList([...req, u], 'place ' + uName(u));
-            for (const o of dynAll) tryList([...req, ...o.l.filter(u => !req.includes(u))], o.tag);
+            for (const o of dynAll) {
+              const n0 = cands.length; tryList([...req, ...o.l.filter(u => !req.includes(u))], o.tag);
+              if (cfg.lab_dbg) console.log('DYNDBG', o.tag, o.l.map(uName).join(' / '), 'added', cands.length > n0);
+            }
+            if (cfg.lab_dbg) console.log('DYNDBG dynAll', dynAll.length, 'dynU', dynU.map(uName).join(' / '));
             await mark('cands');
             const vb = makeVb();
             await mark('vb');
@@ -3116,6 +3120,7 @@ Deno.serve(async (req) => {
                 ...outs.filter(u => keepOut.has(u)).map(u => ({ tag: candTag(u), units: ids(byTier([...req, u])) })),
                 ...dynU.map(u => ({ tag: 'place ' + uName(u), units: ids(byTier([...req, u])) })),
                 ...dynAll.map(o => ({ tag: o.tag, units: ids(byTier([...req, ...o.l.filter(u => !req.includes(u))])) }))];
+              if (cfg.lab_dbg) console.log('DYNDBG split', dynAll.map(o => o.tag + ': ' + o.l.map(uName).join(' / ')).join(' || '));
               await mark('cands');
               // Round-trip through JSON so the next step sees exactly what a saved stage holds.
               if (!goOn()) return await saveMc(cs, todo);
@@ -3135,9 +3140,13 @@ Deno.serve(async (req) => {
               if (searched && performance.now() - tB + slowest > budget) break;
               const l = (todo[k].units as string[][]).map(u => u.map(id => pos.get(id)!));
               const t1 = performance.now();
-              const pp = planDay({ ...days[0], light: draftLight }, fcSc[0], true, undefined, l.flatMap(mustOf), skip0);
+              let pp = planDay({ ...days[0], light: draftLight }, fcSc[0], true, undefined, l.flatMap(mustOf), skip0);
+              let ss = pp.routes[0] ?? null;
+              // dyn_cands: as planList does, the exact search gets a try before a place is dropped (the route search missed
+              // barns + Snake River + Glacier View on Sun 6 Dec 2026, which fit with hours to spare).
+              if (!ss && l.length && cfg.dyn_cands && todo[k].tag.startsWith('all ')) { const r = rescue(fcSc[0], draftLight, l.flatMap(mustOf), undefined, true); if (r) { pp = r.p; ss = r.st; } }
               searched++; slowest = Math.max(slowest, performance.now() - t1);
-              const ss = pp.routes[0] ?? null;
+              if (cfg.lab_dbg) console.log('DYNDBG try', todo[k].tag, '|', l.map(uName).join(' / '), '| found', !!ss, ss ? ss.route.map(v => nodes[v.n].name + '@' + v.start).join(', ') : '');
               if (!ss && l.length) { todo[k] = { ...todo[k], units: unitIds(l.slice(0, -1)) }; continue; }
               const pc = ss ? polC(pp, ss, l) : null;
               if (pc && !cs.some(c => sameIds(c, pc.st))) { const c = ser(pc.p, pc.st, l, todo[k].tag); scoreLite(c, getVb()); cs.push(c); }
