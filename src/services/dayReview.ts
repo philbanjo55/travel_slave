@@ -4,7 +4,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { supabase } from './supabase';
 import { markShot } from './planner';
 import { tripSettingsRows } from './tripSettings';
-import { isNoSignal } from '../utils/errText';
+import { errText, isNoSignal } from '../utils/errText';
 import { DayReview, MarkStatus, ReviewPatch, SeenHour, applyPatch, mergePatch } from './dayReviewPure';
 
 // End-of-day review (TEST app, Phil 6 Dec 2026; rules in services/dayReviewPure). The record of each trip day's review
@@ -88,7 +88,7 @@ async function send(j: Job): Promise<void> {
         afterMark(j.tripId, stopId, status ?? null);
       } catch (e: any) {
         if (offline(e)) throw e;                                           // no signal: the whole save waits
-        refused.set(j.tripId, String(e?.message ?? e ?? 'refused'));       // the server said no to this mark: said once
+        refused.set(j.tripId, errText(e, 'refused'));       // the server said no to this mark: said once
       }
     }
     const left = { ...(j.patch.marks ?? {}) };
@@ -138,7 +138,7 @@ async function flushOnce(): Promise<void> {
         if (offline(e)) break;
         // no review table on the server yet: this save waits (its marks have gone), the ones behind it still send theirs
         if (notThere(e)) { paused = true; at = q.indexOf(j) + 1; continue; }
-        refused.set(j.tripId, String(e?.message ?? e ?? 'refused'));   // the server said no: given up, and said once
+        refused.set(j.tripId, errText(e, 'refused'));   // the server said no: given up, and said once
       }
       const i = q.indexOf(j);
       if (i >= 0) { q.splice(i, 1); at = i; }
