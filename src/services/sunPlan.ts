@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import * as FileSystem from 'expo-file-system/legacy';
 import { supabase } from './supabase';
 import { downloadPhoto } from './photoCache';
 import { saveTripTerrain } from './terrain';
 import type { Pair } from '../utils/sunEngine';
 import { rememberSubjects } from '../components/sun/sunStyle';
+import { tzOffsetMin } from './weatherGrid';
 
 // Sun & Moon planner data: which vantage -> subject pairs each stop has, with
 // their pins and terrain skylines (public.trip_sun_plan). Kept entirely apart
@@ -16,7 +17,7 @@ import { rememberSubjects } from '../components/sun/sunStyle';
 export const SUN_PLANNER_ENABLED = true;
 
 export type SunStop = {
-  date: string;            // the stop's day, YYYY-MM-DD
+  date: string;            // the stop's day, YYYY-MM-DD (the server sends null for a rated stop on no day: useSunStopState fills it)
   tz: string;
   utc_offset_min: number;  // on that date, so summer time is right
   pairs: Pair[];
@@ -154,7 +155,10 @@ function saveTerrain(tripId: string, plan: SunPlan): void {
 // The pairs for one stop: from memory, else the saved file, then refreshed in
 // the background. `ready` turns true once the saved copy has been checked, so
 // callers can tell "no pairs" from "not loaded yet".
-export function useSunStopState(tripId: string | null | undefined, stopId: string): { stop: SunStop | null; ready: boolean; plan: SunPlan | null } {
+// offDayDate: a stop on no day (the TEST app's "Wanted, not today") has no date in the plan (trip_sun_plan_off_day sends
+// it with date null): it is drawn for this date (the trip's today; before the trip its first day), the offset worked out
+// for that date in the stop's zone. Without it such a stop has no sun data (null), as before.
+export function useSunStopState(tripId: string | null | undefined, stopId: string, offDayDate: string | null = null): { stop: SunStop | null; ready: boolean; plan: SunPlan | null } {
   const [plan, setPlan] = useState<SunPlan | null>(tripId ? memory[tripId] ?? null : null);
   const [ready, setReady] = useState<boolean>(!!(tripId && memory[tripId]));
 
@@ -181,7 +185,11 @@ export function useSunStopState(tripId: string | null | undefined, stopId: strin
   // the trip's named subjects, for naming a shot whose subject has no name of its own (sunStyle subjectName, round 8 S13)
   if (plan && plan !== remembered) { remembered = plan; rememberSubjects(Object.values(plan.stops ?? {}).flatMap(x => x?.pairs ?? [])); }
   const s = plan?.stops?.[stopId];
-  const stop = !s || !Array.isArray(s.pairs) || s.pairs.length === 0 || !s.date ? null : s;
+  const date = s?.date || offDayDate || null;
+  const off = !!s && !s.date && !!date;
+  // one object per plan / date, so the section's memos (sun events, tour) keep
+  const offStop = useMemo(() => (off && s ? { ...s, date: date!, utc_offset_min: tzOffsetMin(date!, s.tz) } : null), [off, s, date]);
+  const stop = !s || !Array.isArray(s.pairs) || s.pairs.length === 0 || !date ? null : off ? offStop : s;
   return { stop, ready, plan };   // plan: every stop's shots (the 3D view's next / previous shot)
 }
 

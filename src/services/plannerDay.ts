@@ -6,6 +6,7 @@ import { DarkEnd, LOWER_WORDS, RouteStop, chanceCmp, endsAfterDark, takenBy } fr
 import { VERDICT_TEXT, chancePct, countText, expShots, isBig, isLightOnly, lateReplan, planTen, verdictOf } from './plannerWords';
 import { Placement, TWeek, WeekTotals, mineLeftOut, mineVisit, movedTo, samePlace, weekTotals } from './plannerWeekPure';
 import { shortStop } from './dayOrder';
+import { AsideCtx, asideSplit } from './wantedPure';
 
 export type DayCore = {
   run: PlanRun | null; mine?: Plan; best?: Plan; tiers: Map<string, string>; week?: TWeek | null; nailed?: Set<string>;
@@ -290,14 +291,25 @@ export function weekDark(week: TWeek | null | undefined, today: string, nowMs: n
 // N5-3: the robot trip's preview read "4 moved or added · 4 new times" (8) and Accept then changed 14 stops: the line
 // counted only stops that change day or time, while Accept (solver_apply_plan's stops_changed) also counts stops whose
 // order or drive minutes change and the ones set aside. One line led by Accept's own total, then what it is made of.
-export function acceptLine(r: any): string {
+// wanted = the TEST app's words (Wanted, not today, Phil 5 Dec 2026; ctx = the trip's clock, so a visit already over keeps
+// no place); the main app keeps "N set aside".
+export function acceptLine(r: any, wanted = false, ctx: AsideCtx | null = null): string {
   const all = (r?.days ?? []).flatMap((d: any) => d.stops ?? []);
   const moved = all.filter((x: any) => x.moved_from || x.kind === 'new').length;
   const retimed = all.filter((x: any) => x.retimed && !x.moved_from && x.kind !== 'new').length;
   const aside = (r?.set_aside ?? []).length;
   const total = Number.isFinite(Number(r?.stops_changed)) && r?.stops_changed != null ? Number(r.stops_changed) : moved + retimed + aside;
   const other = Math.max(0, total - moved - retimed - aside);
+  // What Accept takes off a day keeps its rating: never "set aside" in the TEST app (it read as gone for good). Wanted is
+  // counted in places (two entries of one place are one); the other entries taken off are extra visits.
+  const split = wanted ? asideSplit(r, ctx) : null;
   const bits = [`${moved} moved or added`, ...(retimed ? [`${retimed} new time${retimed === 1 ? '' : 's'}`] : []),
-    ...(aside ? [`${aside} set aside`] : []), ...(other ? [`${other} only reordered or new drive time`] : [])];
+    ...(split ? [
+      ...(split.wanted.length ? [`${split.wanted.length} to Wanted, not today`] : []),
+      // every other entry taken off is an extra visit (checkers, 5 Dec 2026: counted in places, the parts did not add
+      // up to the total), so the parts always add up to Accept's own total
+      ...(aside - split.wanted.length > 0 ? [`${aside - split.wanted.length} extra visit${aside - split.wanted.length === 1 ? '' : 's'} off`] : []),
+    ] : aside ? [`${aside} set aside`] : []),
+    ...(other ? [`${other} only reordered or new drive time`] : [])];
   return `${total} stop${total === 1 ? '' : 's'} change: ${bits.join(' · ')}`;
 }

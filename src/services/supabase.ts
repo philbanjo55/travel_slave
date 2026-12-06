@@ -188,7 +188,10 @@ export async function deletePhoto(photoId: string) {
 // ─────────────────────────────────────────
 // FULL TRIP SYNC (for offline cache)
 // ─────────────────────────────────────────
-export async function fetchFullTrip(tripId: string) {
+// withAside (TEST app only, "Wanted, not today", Phil 5 Dec 2026): also the trip's RATED stops on no day (the ones an
+// Accept took off their day), as `aside`. Phil's own set-asides (no tier), "Idea: ..." stops and logistics stay out; the
+// main app asks for none (no `aside` key).
+export async function fetchFullTrip(tripId: string, withAside = false) {
   const [trip, days] = await Promise.all([
     fetchTrip(tripId),
     fetchDays(tripId),
@@ -230,7 +233,37 @@ export async function fetchFullTrip(tripId: string) {
       ...day,
       stops: stopsByDay[day.id] || [],
     })),
+    // The screens only draw stops on a day; the TEST app's "Wanted, not today" list reads this (services/wantedPure).
+    ...(withAside ? { aside: (await ratedOffDay(stopsData as any[])) ?? (await savedAside(tripId, stopsData as any[])) } : null),
   };
+}
+
+// The trip's stops on no day that are rated (solver_stop_settings.tier not null, read with the app's own read policy),
+// not logistics, not a saved "Idea: ..." stop. A failed read gives null (the caller keeps the saved list).
+async function ratedOffDay(stops: any[]): Promise<any[] | null> {
+  const off = (stops ?? []).filter((s: any) => s?.id && s.day_id == null && s.shot_type !== 'logistics'
+    && !/^\s*idea\s*:/i.test(String(s.name ?? '')));
+  if (!off.length) return [];
+  try {
+    const { data, error } = await supabase.from('solver_stop_settings').select('stop_id')
+      .in('stop_id', off.map((s: any) => s.id)).not('tier', 'is', null);
+    if (error) throw error;
+    const rated = new Set((data ?? []).map((r: any) => r.stop_id));
+    return off.filter((s: any) => rated.has(s.id));
+  } catch (e) {
+    console.warn('[trip] stops on no day not read:', e);
+    return null;
+  }
+}
+
+// The list saved on the phone with the trip, when the read above failed (the saved copy is not emptied by one bad read).
+// Only the saved ones still on no day now, as the fresh rows (checkers, 5 Dec 2026: a stop back on a day showed twice).
+async function savedAside(tripId: string, stops: any[]): Promise<any[]> {
+  try {
+    const { getCachedFullTrip } = require('./database');
+    const off = new Map((stops ?? []).filter((s: any) => s?.id && s.day_id == null).map((s: any) => [s.id, s]));
+    return ((await getCachedFullTrip(tripId))?.aside ?? []).filter((x: any) => off.has(x?.id)).map((x: any) => off.get(x.id));
+  } catch { return []; }
 }
 
 export async function calculateDriveTimes(tripId: string): Promise<any> {
