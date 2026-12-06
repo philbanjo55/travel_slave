@@ -17,7 +17,6 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 |---|------|--------|
 | 4a | **End-of-day review** (new, 5 Dec) | After the last stop or a 'Day done' tap: walk each stop, mark Nailed / Go back for better / Missed, photos, a note; T re-plans from the marks. Before / after drawn 6 Dec: https://claude.ai/artifact/6QNDBWcp7hu7YQnu4ZFb8t. You OK'd it 6 Dec ("End of day review looks good"). Built and passed the emulator (every review check, online and offline; two small bugs it found fixed). Before / after from the real app: https://claude.ai/artifact/AiyrbthMzfWQSRwKtzAXjN. You OK'd it 6 Dec evening; sent to your TEST app (instant update). Wording of the top line to tidy in the next batch. |
 | 7 | **Camera-look margin** on Teton Live | Running since the 4 Dec roll; compare on mixed mornings, then report. |
-| 9 | **Test tool fix**: "nailed again" flag from a rounded number | Not started. Test lane only. |
 | 9b2 | **Two park calls** (you, weekdays; not done yet) | Ranger 307-739-3399: Signal Mountain / Colter Bay lots plowed, Taggart trails open for skiing. Teton County Parks 307-733-5056: Emily Stevens lot plowed, levee groomed. |
 | 9c | **Call the park road line 307-739-3682** (you) | Mid-December, then the night before each ski day. |
 
