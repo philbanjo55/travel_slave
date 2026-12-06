@@ -2252,6 +2252,12 @@ Deno.serve(async (req) => {
         // places can give (52.9 of 30 on Teton Live, 6 Dec). The gain is now taken when the option is placed.
         // Off = plans unchanged.
         const PF = !!cfg.photo_first && tierFirst && fmv >= 3, MCD = PF || !!cfg.mc_dedupe;
+        // long_cands (lab, off = unchanged; Phil, 6 Dec 2026: "why aren't we treating the ski ones as photos, just the
+        // assumption that we wouldn't do them more than once?"): a long GOD / S place that is not once-only (the Moulton
+        // barns) is handled like a ski outing: it is in the outing-day search from the start and is a Monte Carlo option
+        // for tomorrow ("photo <name>"), judged GOD first like the others. Nothing else of photo_first (no fill-only rule,
+        // no candidate polish, no hopeless-day rule). Once-only still only means: not again once done.
+        const LC = !PF && !!cfg.long_cands && tierFirst && fmv >= 3;
         const PF_MIN = Number(cfg.photo_min ?? 0.5), PF_HOPE = Number(cfg.photo_hopeless ?? 0.25);
         const RANK5: Record<string, number> = { GOD: 5, S: 4, A: 3, B: 2, C: 1 };
         const rankN = (x: number) => RANK5[tierOf.get(nodes[x].id) ?? ''] ?? 0;
@@ -2330,8 +2336,8 @@ Deno.serve(async (req) => {
         const mfSeen = new Set<string>(MF ? [...(((ks.sets as any)?.visited ?? []) as string[]), ...(((ks.sets as any)?.seen ?? []) as string[]),
                                              ...((ks.sets as any)?.miss?.id ? [String((ks.sets as any).miss.id)] : [])] : []);
         const mfUnits = MF ? open.filter(u => hiU(u) && durOf(u) >= 90 && u.some(x => mfSeen.has(nodes[x].id))) : [];
-        const pfBig = PF ? open.filter(u => !longs0.includes(u) && durOf(u) >= 90 && hiU(u)) : [];
-        if (PF) protBig.length = 0;  // photo_first: such a place is on the list from the start
+        const pfBig = PF || LC ? open.filter(u => !longs0.includes(u) && durOf(u) >= 90 && hiU(u)) : [];
+        if (PF || LC) protBig.length = 0;  // photo_first: such a place is on the list from the start
         const mfAdd = mfUnits.filter(u => !longs0.includes(u) && !protBig.includes(u) && !pfBig.includes(u));
         const longs = protBig.length || mfAdd.length || pfBig.length ? [...longs0, ...pfBig, ...protBig, ...mfAdd] : longs0;
         const prior = (u: number[]) => { const vs = days.map((_, h) => val(u, h)).filter(v => v >= 0); return vs.length ? vs.reduce((t, v) => t + v, 0) / vs.length : 0.4; };
@@ -2376,7 +2382,7 @@ Deno.serve(async (req) => {
         // penalty, so a GOD place outranks lower-tier outings for its last day (round 1: Teton Park Road + Emily's Pond
         // filled the barns' last full day, because a place was only left out when no day had room for it).
         const mfIdx = mfUnits.map(u => longs.indexOf(u));
-        const os = outingSearch({ nDays: remaining.length, dur: longs.map(durOf), tw: longs.map(PF ? twS : twU), win, gain: gainT, tierFirst, leaveAny: PF || protBig.length > 0,
+        const os = outingSearch({ nDays: remaining.length, dur: longs.map(durOf), tw: longs.map(PF ? twS : twU), win, gain: gainT, tierFirst, leaveAny: PF || LC || protBig.length > 0,
                                   mf: mfUnits.length ? { units: mfIdx, fair: longs.map(u => remaining.map((_, i) => mfUnits.includes(u) && mfFair(u, i))) } : null });
         const bestA = os.assign;
         mfDbg = !mfUnits.length ? null : {
