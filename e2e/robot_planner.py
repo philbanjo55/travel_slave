@@ -339,6 +339,7 @@ def timeline_order_matches(day_id, tag):
     got = [n for i, n in enumerate(got) if got[:i].count(n) < max(1, want.count(n))]
     ok = [n for n in got if n in want] == [n for n in want if n in got] and len(set(got)) >= max(1, len(set(want)) - 1)
     V.check(f'robot-{tag}-order', ok, f'screen {got} vs server {want}')
+    if not ok: print('INFO order rows: ' + ' | '.join(f'{k}:{y}:{t[:40]}' for k, y, t in rows if TIME.match(t)), flush=True)
 
 
 # ---- sections ----------------------------------------------------------------------------------------------
@@ -510,7 +511,7 @@ def wanted_check():
             V.check('robot-wanted-opens-stop', False, 'the Wanted row could not be tapped')
     if shown and tapped:
         p = C.capture(4)
-        V.check('robot-wanted-opens-stop', V.has(p, shown[0][:20]) and V.has(p, 'Change time at this stop'),
+        V.check('robot-wanted-opens-stop', V.has(p, shown[0][:20]) and V.has(p, 'Wanted, not today'),  # an off-day stop page has no time row (by design)
                 ' | '.join(t[:40] for t in p.all_texts[:12]))
         V.check('robot-wanted-no-object-text', not V.has(p, '[object Object]'))
         V.back(); time.sleep(1)
