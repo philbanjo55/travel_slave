@@ -2336,8 +2336,10 @@ Deno.serve(async (req) => {
         const mfSeen = new Set<string>(MF ? [...(((ks.sets as any)?.visited ?? []) as string[]), ...(((ks.sets as any)?.seen ?? []) as string[]),
                                              ...((ks.sets as any)?.miss?.id ? [String((ks.sets as any).miss.id)] : [])] : []);
         const mfUnits = MF ? open.filter(u => hiU(u) && durOf(u) >= 90 && u.some(x => mfSeen.has(nodes[x].id))) : [];
-        const pfBig = PF || LC ? open.filter(u => !longs0.includes(u) && durOf(u) >= 90 && hiU(u)) : [];
-        if (PF || LC) protBig.length = 0;  // photo_first: such a place is on the list from the start
+        // long_cands keeps protect_long_big's last-day guarantee (bench pfL_long, 6 Dec 2026: clearing it lost a missed
+        // barns visit's retry on the ski-return morning in 4 weeks); a protected place is required, not an option.
+        const pfBig = PF || LC ? open.filter(u => !longs0.includes(u) && durOf(u) >= 90 && hiU(u) && !(LC && protBig.includes(u))) : [];
+        if (PF) protBig.length = 0;  // photo_first: such a place is on the list from the start
         const mfAdd = mfUnits.filter(u => !longs0.includes(u) && !protBig.includes(u) && !pfBig.includes(u));
         const longs = protBig.length || mfAdd.length || pfBig.length ? [...longs0, ...pfBig, ...protBig, ...mfAdd] : longs0;
         const prior = (u: number[]) => { const vs = days.map((_, h) => val(u, h)).filter(v => v >= 0); return vs.length ? vs.reduce((t, v) => t + v, 0) / vs.length : 0.4; };
