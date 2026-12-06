@@ -15,3 +15,17 @@ runs included, keeps going to `solver-replay`, which nobody touches for an exper
 - A winner moves into `solver-replay` once, after a bench run shows its switch-off plans are identical.
 
 Today's lab code = `solver-replay` (a42bf90e) + the ideal-light bits (`ideal` 655360, `ideal_strong` 1310720) + the lab guards.
+
+`outing_search.ts` (2 Dec 2026): the every-place planner's outing-day search, moved out of `index.ts` so it can be
+tested alone (`deno run --no-lock tools/missed_first/outing_search_test.ts`: with `missed_first` off it gives the old
+inline search's answer, call for call, on 60,000 random cases). Run config `missed_first` (+ `missed_min`, default 0.3):
+a long GOD / S place visited and missed gets a day ahead of lower-tier outings on the days it has a fair chance;
+`stats.missed_first` per night. Lab only, not in `solver-replay`.
+
+`photo_first`, `sunrise_start`, `mc_dedupe` (6 Dec 2026, lab only, off by default; `docs/tests/photo_first_2026-12-06.md`,
+`tools/photo_first/`): the Monte Carlo's later days counted every stop entry of a place in full (`mc_dedupe` fixes it);
+no stop before sunrise except a GOD / S photo place (`sunrise_start`); tomorrow built around the photo places, long
+ones included, with lower outings only in free daylight on a good photo day (`photo_first`, `stats.photo_first`).
+Lab fixtures for reproducing a live night: `lab_asof` (read only builds made up to that time), `lab_set`
+({stop_id: {dur, tier, shot_status, shot_value}} input overrides), `lab_dbg` (polish shortlist and the photo-first
+decision in the pending state). All three are read only for runs with `lane: 'lab'`.
