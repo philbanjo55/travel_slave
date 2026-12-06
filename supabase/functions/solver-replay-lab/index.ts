@@ -2819,6 +2819,14 @@ Deno.serve(async (req) => {
           const dynU = cfg.dyn_cands && tierFirst
             ? open.filter(u => hiU(u) && okOn(u, remaining[0]) && !held.includes(u) && !req.includes(u) && !want.includes(u) && !outs.includes(u) && !u.every(x => skip.has(x)))
             : [];
+          // ... and the best day holding EVERY GOD place still wanted (then every GOD and S place), lowest dropped only when
+          // they do not all fit (planList drops from the end of the tier order). Sunday 6 Dec 2026: the barns, Snake River and
+          // Glacier View fit in one clear day, but no one-place option grew into it.
+          const dynOk = (u: number[]) => okOn(u, remaining[0]) && !held.includes(u) && !u.every(x => skip.has(x));
+          const dynAll = cfg.dyn_cands && ladder
+            ? [{ tag: 'all GOD', l: open.filter(u => dynOk(u) && u.some(x => levelOf(x) === 0)) },
+               { tag: 'all GOD + S', l: open.filter(u => dynOk(u) && hiU(u)) }].filter(o => o.l.length > 1)
+            : [];
           // photo_first (3): a candidate is polished before it is scored (photo_polish_cands false = as the beam left it).
           const pfPol = PF && !!cfg.polish_k && cfg.photo_polish_cands !== false;
           const polC = (p: DayPlan, s: State, l: number[][]) => { if (!pfPol) return { p, st: s }; const r = polish(fcSc[0], p, s, l.flatMap(mustOf)); return { p: r.p, st: r.st }; };
@@ -3047,6 +3055,7 @@ Deno.serve(async (req) => {
             if (tierFirst && [...req, ...want].some(u => !hiU(u))) tryList([...req, ...want].filter(hiU), 'big only');
             for (const u of outs) if (keepOut.has(u)) tryList([...req, u], candTag(u));
             for (const u of dynU) tryList([...req, u], 'place ' + uName(u));
+            for (const o of dynAll) tryList([...req, ...o.l.filter(u => !req.includes(u))], o.tag);
             await mark('cands');
             const vb = makeVb();
             await mark('vb');
@@ -3105,7 +3114,8 @@ Deno.serve(async (req) => {
               todo = [{ tag: 'no outing', units: ids(byTier([...req])) },
                 ...(tierFirst && [...req, ...want].some(u => !hiU(u)) ? [{ tag: 'big only', units: ids(byTier([...req, ...want].filter(hiU))) }] : []),
                 ...outs.filter(u => keepOut.has(u)).map(u => ({ tag: candTag(u), units: ids(byTier([...req, u])) })),
-                ...dynU.map(u => ({ tag: 'place ' + uName(u), units: ids(byTier([...req, u])) }))];
+                ...dynU.map(u => ({ tag: 'place ' + uName(u), units: ids(byTier([...req, u])) })),
+                ...dynAll.map(o => ({ tag: o.tag, units: ids(byTier([...req, ...o.l.filter(u => !req.includes(u))])) }))];
               await mark('cands');
               // Round-trip through JSON so the next step sees exactly what a saved stage holds.
               if (!goOn()) return await saveMc(cs, todo);
