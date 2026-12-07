@@ -28,7 +28,9 @@ export type RootStackParamList = {
   Trips: undefined;
   Trip: { tripId: string };
   Day: { tripId: string; dayIndex: number };
-  StopDetail: { stopId: string; dayId: string };
+  // viewDate / tTime (TEST app, 7 Dec 2026): a stop page opened for one of T's visits (services/openVisit) shows that day
+  // and T's time there on the whole page, not the row's own day; dayId null = a stop on no day (or a place with no row ahead)
+  StopDetail: { stopId: string; dayId: string | null; viewDate?: string; tTime?: string };
   Reciprocity: undefined;
   FocusSpread: undefined;
   Exposures: undefined;
@@ -80,10 +82,13 @@ function usePlannerNotificationTaps() {
       return;
     }
     if (!PLANNER_ON || data?.kind !== 'planner_brief' || !data.tripId) return;
+    // F10 (7 Dec 2026): back to a Trip page already open instead of stacking another Trip + Planner on top (React
+    // Navigation 7 pushes by default), and the response is cleared once handled so it is never replayed.
     const go = () => {
       if (!navigationRef.isReady()) { setTimeout(go, 300); return; }
-      navigationRef.navigate('Trip', { tripId: data.tripId });
-      navigationRef.navigate('Planner', { tripId: data.tripId, tab: 'overview' });
+      navigationRef.navigate('Trip', { tripId: data.tripId }, { pop: true });
+      navigationRef.navigate('Planner', { tripId: data.tripId, tab: 'overview' }, { pop: true });
+      try { Notifications.clearLastNotificationResponse(); } catch { /* older module: nothing to clear */ }
     };
     go();
   }, [last?.notification.request.identifier, last?.actionIdentifier]);

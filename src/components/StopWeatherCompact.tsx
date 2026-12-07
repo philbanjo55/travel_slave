@@ -64,9 +64,12 @@ const sunShort = (iso: string | null) => clockFromISO(iso).replace(/\s?[AP]M$/i,
 // follows "at" in the headline ("9:00 AM, best of your stay"); else the stop's time.
 // skyLine (round 11): the whole sky line when the page has written it (a long stay's best moment, stopPagePure
 // staySkyLine); it then replaces "<words> at <time>".
-export default function StopWeatherCompact({ stopId, shotType, dayDate, weather, timeLabel, skyText, skyAtLabel, skyLine, sky, tz, sunAt, fromT: fromTIn }: {
+// numbersFrom (7 Dec 2026, F1): the stop page shows a day this place has no row on (a T visit there); the numbers row is
+// then the nearest stop's forecast of that day, named in the foot ("Numbers: Oxbow Bend's forecast, 9:00 AM").
+export default function StopWeatherCompact({ stopId, shotType, dayDate, weather, timeLabel, skyText, skyAtLabel, skyLine, sky, tz, sunAt, fromT: fromTIn, numbersFrom }: {
   stopId: string; shotType?: string | null; dayDate?: string | null; weather?: WeatherRow | null; timeLabel?: string | null;
   skyText?: string | null; skyAtLabel?: string | null; skyLine?: string | null; sky?: DaySky | null; tz?: string; sunAt?: { lat: number; lng: number } | null; fromT?: boolean;
+  numbersFrom?: string | null;
 }) {
   const [row, setRow] = useState<WeatherRow | null>(weather ?? null);
   const [open, setOpen] = useState(false);
@@ -123,7 +126,7 @@ export default function StopWeatherCompact({ stopId, shotType, dayDate, weather,
   // older. On a trip T plans, each part says where it is from and its age: "Peaks: T's forecast, 8 h old · numbers: 47 min old".
   const updated = fromT && sky?.made ? weatherAgesLine(sky.made, row.fetched_at, Date.now()) : stopWeatherAge(row.fetched_at);
   const foot = [conf ? `Forecast ${conf.daysOut === 0 ? 'today' : `${conf.daysOut} day${conf.daysOut === 1 ? '' : 's'} out`}` : null,
-    updated].filter(Boolean).join(' · ');
+    updated, numbersFrom ? `Numbers: ${numbersFrom}` : null].filter(Boolean).join(' · ');
   const outShade = (v: number | null) => (v == null ? '#1a1a1a' : `rgba(90,170,122,${(0.12 + 0.88 * Math.max(0, Math.min(100, v)) / 100).toFixed(2)})`);
 
   return (
@@ -197,7 +200,7 @@ export default function StopWeatherCompact({ stopId, shotType, dayDate, weather,
           <Num k="Sun" v={sunText} />
         </View>
         <View style={st.foot}>
-          <Text style={st.footText} numberOfLines={2}>{foot}</Text>
+          <Text style={st.footText} numberOfLines={3}>{foot}</Text>
           <Text style={st.more}>{open ? 'Less ▴' : 'More ▾'}</Text>
         </View>
       </TouchableOpacity>

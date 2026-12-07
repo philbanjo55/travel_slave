@@ -118,13 +118,16 @@ export function useTierOf(tripId: string | null | undefined): (stopId: string) =
   return (id: string) => m.get(id) ?? null;
 }
 
-function tierState(rows: TripSetting[], run: PlanRun | null, days?: any[]) {
+// week + tz (7 Dec 2026, F5): a mark dates by the visit that earned it, T's visits included (a Monday shot at a place T
+// added to Monday read "Nailed Sun", the last row of yours on or before it), in the trip's own zone (never the phone's)
+function tierState(rows: TripSetting[], run: PlanRun | null, days?: any[], week?: TWeek | null, tz?: string | null) {
   const tiers = new Map(rows.filter(t => t.tier).map(t => [t.stop_id, t.tier as string]));
   const changed = new Set(rows.filter(t => run && t.source === 'phil' && t.updated_at && Date.parse(t.updated_at) > Date.parse(run.created_at)).map(t => t.stop_id));
   const nailed = new Set(rows.filter(t => t.shot_status === 'nailed').map(t => t.stop_id));
   const got = new Set(rows.filter(t => t.shot_status === 'got').map(t => t.stop_id));
   const cloudOk = new Set(rows.filter(t => t.needs_peaks === false).map(t => t.stop_id));
-  const markedOn = markedVisitDates(rows, days ?? [], run?.params?.tz ?? null);
+  const tVisits = (week?.days ?? []).flatMap((d: any) => (d.best?.visits ?? []).map((v: any) => ({ name: v.name, date: d.date, start: v.start ?? null })));
+  const markedOn = markedVisitDates(rows, days ?? [], tz ?? run?.params?.tz ?? null, tVisits);
   return { tiers, changed, nailed, got, cloudOk, markedOn };
 }
 
@@ -146,7 +149,18 @@ function savedChance(saved: DayPlanner, days: any[], tz: string | null) {
 }
 
 export function useDayPlanner(tripId: string | null, date: string | null | undefined, days: any[]): DayPlanner | null {
-  const [state, setState] = useState<DayPlanner | null>(null);
+  // The plan is held with the trip and date it was read for (7 Dec 2026, F4: a day tab change showed the day before's
+  // plan on the new day until the server answered, and offline for good when the old day's run was the newer one): a
+  // plan of another day is never shown, and every update only ever touches the plan of the day it was read for.
+  const [held, setHeld] = useState<{ key: string; p: DayPlanner } | null>(null);
+  const key = `${tripId ?? ''}|${date ?? ''}`;
+  const state = held && held.key === key ? held.p : null;
+  const setFor = (k: string) => (f: DayPlanner | null | ((s: DayPlanner | null) => DayPlanner | null)) =>
+    setHeld(h => {
+      const cur = h && h.key === k ? h.p : null;
+      const next = typeof f === 'function' ? (f as (s: DayPlanner | null) => DayPlanner | null)(cur) : f;
+      return next ? { key: k, p: next } : h && h.key === k ? null : h;
+    });
   const focused = useIsFocused();
   const daysRef = useRef(days);
   daysRef.current = days;
@@ -171,7 +185,8 @@ export function useDayPlanner(tripId: string | null, date: string | null | undef
     return () => sub.remove();
   }, []);
   useEffect(() => {
-    if (!tripId || !date) { setState(null); return; }
+    if (!tripId || !date) { setHeld(null); return; }
+    const setState = setFor(key);
     let alive = true;
     lastRead.current = Date.now();
     // The plan saved on the phone shows at once (round 10, R3-13: an offline start said "not planned" for a few seconds);
@@ -201,7 +216,7 @@ export function useDayPlanner(tripId: string | null, date: string | null | undef
         // tiers not read (no signal): the plan is not complete either, so the saved one shows (catch below)
         const rows = await tripTiers(tripId);
         if (!rows) throw new Error('tiers not read');
-        const ts = tierState(rows, run, daysRef.current);
+        const ts = tierState(rows, run, daysRef.current, week, tripTzOf(tripId));
         const next: DayPlanner = { run, mine, best, byStop, betterDay, week, sky, ...ts };
         saveDayPlanner(tripId, date, next);
         if (alive) setState(next);
@@ -225,9 +240,10 @@ export function useDayPlanner(tripId: string | null, date: string | null | undef
   useEffect(() => {
     if (!tripId || !focused) return;
     let alive = true;
-    tripTiers(tripId).then(rows => { if (alive && rows) setState(s => s && { ...s, ...tierState(rows, s.run, daysRef.current) }); });
+    const setState = setFor(key);
+    tripTiers(tripId).then(rows => { if (alive && rows) setState(s => s && { ...s, ...tierState(rows, s.run, daysRef.current, s.week, tripTzOf(tripId)) }); });
     return () => { alive = false; };
-  }, [tripId, focused, saves]);
+  }, [tripId, focused, saves, key]);
   return state;
 }
 

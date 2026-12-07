@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
 import { format, parseISO } from 'date-fns';
 import { colors, spacing, radius } from '../../theme';
 import {
@@ -20,7 +19,7 @@ import { replanFromNow } from '../../services/replanFromNow';
 import { failReplanNow, useReplanNow } from '../../services/replanNowStore';
 import { useTripStore } from '../../store/tripStore';
 import { errText } from '../../utils/errText';
-import { DayPlanner, forgetTiers, stopHint } from './DayPlannerHints';
+import { DayPlanner, forgetTiers, stopHint, useDayPlanner } from './DayPlannerHints';
 import { MiniCurve, TDayChart } from './TChart';
 import { shotLabel } from '../sun/sunStyle';
 
@@ -39,26 +38,46 @@ const SHORT: Record<Verdict, string> = { good: 'Good bet', even: 'Toss-up', long
 const lightWord = (x: string | null | undefined) => (!x ? null : x === 'back' ? 'backlit' : x);
 const shortDay = (d: string) => format(parseISO(d), 'EEE');
 
-export default function StopTCard({ stopId, planner, tripId, tripDate, days, timeLabel, tz: tripTz, name, duration, camNow }: {
+export default function StopTCard({ stopId, planner: rowPlanner, tripId, tripDate: rowDate, days, timeLabel: rowTime, tz: tripTz, name,
+  duration: rowDuration, camNow, viewDate, tTime, viewPlanner, onShowDay }: {
   stopId: string; planner: DayPlanner | null; tripId: string | null; tripDate: string | null; days: any[];
   timeLabel: string | null; tz?: string; name?: string | null; duration?: number | null;
   // what the nearest cameras see now (round 10, R3-2): said under today's number when their majority reads against it
   camNow?: CamNow | null;
+  // the day to show first when it is not the row's own (a dashed "T adds this" card on another day, 7 Dec 2026) and T's
+  // time on that card
+  viewDate?: string | null; tTime?: string | null;
+  // the page's own read of viewDate's plan (7 Dec 2026: one read for the whole page), and the page's day switch: a tap on
+  // a day card shows that day on the WHOLE stop page, not only on this card (F1)
+  viewPlanner?: DayPlanner | null; onShowDay?: (date: string) => void;
 }) {
-  const navigation = useNavigation<any>();
-  const tz: string | undefined = tripTz ?? planner?.run?.params?.tz;   // the trip's own zone first (parity Q-17)
-  const week = planner?.week ?? null;
+  // The day shown on the card (Phil, 7 Dec 2026: a tap on a day card threw him back to the trip page; he wanted that day's
+  // chart here). The row's own day by default; a tap on a day card shows that day: its chart, T's visit that day, its
+  // number. Another day than the row's reads that day's own T plan (the trip page's numbers for it); no "your" time there.
+  const [sel, setSel] = useState<string | null>(viewDate ?? rowDate);
+  useEffect(() => { setSel(viewDate ?? rowDate); }, [viewDate, rowDate]);
+  const ownDay = sel === rowDate;
+  const [selPl, setSelPl] = useState<{ date: string; p: DayPlanner | null } | null>(null);
+  const usesView = !ownDay && viewPlanner !== undefined && sel === viewDate;
+  const planner: DayPlanner | null = ownDay ? rowPlanner : usesView ? viewPlanner ?? null : selPl && selPl.date === sel ? selPl.p : null;
+  const tripDate = sel;
+  const timeLabel = ownDay ? rowTime : null;
+  const duration = ownDay ? rowDuration : null;
+  const tz: string | undefined = tripTz ?? rowPlanner?.run?.params?.tz ?? planner?.run?.params?.tz;   // the trip's own zone first (parity Q-17)
+  const week = rowPlanner?.week ?? planner?.week ?? null;
   const run = planner?.run ?? null;
+  const rowRun = rowPlanner?.run ?? null;
   const clock = useTripClock(tz);
   const today = clock.date;   // the trip's date, not the phone's
   // The day strip starts today (S15: it opened on three days that were over and cut today's tile), plus this page's own
   // day when that is earlier, so a page for a past visit still shows its day.
-  const stripDays = useMemo(() => days.filter((d: any) => d.date && (d.date >= today || d.date === tripDate)), [days, today, tripDate]);
+  const stripDays = useMemo(() => days.filter((d: any) => d.date && (d.date >= today || d.date === rowDate || d.date === sel)), [days, today, rowDate, sel]);
   const stripDates = useMemo(() => stripDays.map((d: any) => d.date as string), [stripDays]);
   // each date's sky from the T plan shown for it (this page's day: the plan on screen; the strip's other days: the week's
-  // plan of that day), so the chart and the cards' CHANCE come from one build, weighed alike (parity Q-09 / Q-10)
-  const beforeOf = (d: string) => (d === tripDate ? run?.created_at : week?.byDate.get(d)?.run?.created_at) ?? null;
-  const curves = useSkyCurves(tripId, stripDates, run?.id ?? null, beforeOf);   // read again when T's plan changes
+  // plan of that day), so the chart and the cards' CHANCE come from one build, weighed alike (parity Q-09 / Q-10). Read
+  // once for the strip: a tap on a day card shows the same curve its card draws.
+  const beforeOf = (d: string) => (d === rowDate ? rowRun?.created_at : week?.byDate.get(d)?.run?.created_at) ?? null;
+  const curves = useSkyCurves(tripId, stripDates, rowRun?.id ?? null, beforeOf);   // read again when T's plan changes
   const lightOnly = isLightOnly(run);
   const got = tripDate ? curves.get(tripDate) : undefined;
   // a day T planned on typical light has no forecast behind it: no sky, whatever a build may hold
@@ -81,9 +100,30 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
   const at = (t: string) => tzMinutes(t, tz);
   const youMin = labelMinutes(timeLabel);
   const endMin = youMin != null ? youMin + Math.max(0, duration ?? 0) : null;
-  const over = visitOver(tripDate, youMin, endMin, today, clock.min);
-  // The one number: the same stopHint the trip page's card reads (same plan, same visit, same time).
-  const hint = stopHint(stopId, planner, name, timeLabel);
+  // the row's own visit (the strip's words and the settings' mark speak of it whatever day is shown). Opened from a card
+  // that T moves on this day (7 Dec 2026, F3: Mon's Moulton, your 8:30 AM, T's 11:30 AM): over / under way by T's time,
+  // the time the trip page's card shows (it read "This visit is over" at 12:35 PM while the trip page had it under way).
+  const rowYou = labelMinutes(rowTime);
+  const byT = viewDate === rowDate && !!tTime && labelMinutes(tTime) != null;
+  const judgeMin = byT ? labelMinutes(tTime) : rowYou;
+  // T's own stay at that time (Moulton 11:30 AM - 3:45 PM), else your row's length
+  const tStay = byT ? (rowPlanner?.best?.visits ?? []).find(v => v.start && v.end && samePlace(week, v.stop_id, stopId)
+    && Math.abs((tzMinutes(v.start, tz) ?? -999) - judgeMin!) < 10) : null;
+  const judgeEnd = judgeMin == null ? null : tStay ? tzMinutes(tStay.end!, tz) ?? judgeMin : judgeMin + Math.max(0, rowDuration ?? 0);
+  const rowOver = visitOver(rowDate, judgeMin, judgeEnd, today, clock.min);
+  // another day than the row's has no visit of yours: over only when the whole day is
+  const over = ownDay ? rowOver : !!tripDate && tripDate < today;
+  // T's visit of the place on another shown day (the one at the dashed card's time when opened from it)
+  const tOnSel = useMemo(() => {
+    if (ownDay) return null;
+    const vs = (planner?.best?.visits ?? []).filter(v => samePlace(week, v.stop_id, stopId) && v.p_good != null && v.start);
+    const want = tripDate === viewDate ? labelMinutes(tTime) : null;
+    if (want == null || vs.length < 2) return vs[0] ?? null;
+    return vs.reduce((a, b) => Math.abs((tzMinutes(b.start!, tz) ?? 0) - want) < Math.abs((tzMinutes(a.start!, tz) ?? 0) - want) ? b : a);
+  }, [ownDay, planner, week, stopId, tripDate, viewDate, tTime, tz]);
+  // The one number: the same stopHint the trip page's card reads (same plan, same visit, same time). On another day: T's
+  // visit there at T's time (the dashed card's own number).
+  const hint = stopHint(stopId, planner, name, ownDay ? timeLabel : tOnSel?.start ? clock12(tOnSel.start, tz) : tripDate === viewDate ? tTime ?? null : null);
   const cloudOk = !!planner?.cloudOk?.has(stopId);
   // one reading of the stay for this card and the weather card's headline (stopPagePure judgeStay): 45 min or more is
   // judged over the whole stay
@@ -97,10 +137,11 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
   // a stay that runs past sunset says so, as the trip page's card does (sweep 2 #7, B-16: Jenny Lake 10:45 AM - 5:15 PM,
   // sunset 4:47 PM, no word on its page)
   const lateEnd = useMemo(() => {
+    if (!ownDay) return null;
     const st: any = days.flatMap((d: any) => d.stops ?? []).find((x: any) => x.id === stopId);
     return lateEndLine(tripMs(tripDate, youMin, tz), tripMs(tripDate, endMin, tz), st?.lat, st?.lng, over,
       ms => clockAt(new Date(ms), tz));
-  }, [days, stopId, tripDate, youMin, endMin, tz, over]);
+  }, [days, stopId, tripDate, youMin, endMin, tz, over, ownDay]);
   // A photo stop (rated, or a shot row on the trip): the only kind T gives a chance.
   const photo = !!planner?.tiers?.get(stopId) || days.flatMap((d: any) => d.stops ?? []).some((x: any) => x.id === stopId && x.shot_type && x.shot_type !== 'logistics');
   // exactly the card's number when T has a visit of the place at this row's time. When it has none within 20 min (a row
@@ -123,13 +164,16 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
   // (not "Over" / "Not shot yet"), and a mark names the day of the visit that earned it ("Nailed Sat", "Nailed Sat 28 Nov";
   // Glacier View's Thursday page said "Nailed it" for a Saturday nail)
   const markOn = planner?.markedOn?.get(stopId) ?? null;
-  const mw = markWords(mark, markOn, tripDate);
+  const mw = markWords(mark, markOn, rowDate);
   const nailedLine = mw.line.startsWith('Nailed ') ? mw.line : 'Nailed';
   const vd: Verdict | null = p != null && !dark && !cloudOk && !typicalDay && !nailedHere ? verdictOf(p) : null;
 
   const win = slots ? bestWindow(slots, lit) : null;
   const winText = win && slots ? `${clock12(slots[win[0]].t, tz)} – ${minutesLabel((at(slots[win[1]].t) ?? 0) + 15)}` : null;
   const winFrom = win && slots ? at(slots[win[0]].t) : null, winTo = win && slots ? (at(slots[win[1]].t) ?? 0) + 15 : null;
+  // another day shown where T has no visit of the place: that day's best daylight chance, the number its day card shows
+  const dayBest = !ownDay && !!planner && p == null && slots && slots.length ? Math.max(-1, ...slots.filter(x => !lit || lit(x.t)).map(x => x.pct)) : -1;
+  const dayBestVd: Verdict | null = dayBest >= 0 && !cloudOk ? verdictOf(dayBest / 100) : null;
   // Is THIS row one T's plan leaves out (the trip page's faded row)? Then the page says what the faded row and the chip say
   // (round 15, N7-5: Thu's 9:45 AM Snake River read "T goes 7:30 AM" here, "→ Wed" on the chip): plannerDay skipWhy.
   const why = useMemo(() => {
@@ -141,12 +185,12 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
   }, [days, tripDate, planner, tz, today, Math.floor(clock.min / 5), stopId, name]);
   const bestV0 = planner?.best?.visits.find(v => samePlace(week, v.stop_id, stopId) && v.p_good != null) ?? null;
   // left out and taken to another day: no "T goes" at another visit of this day
-  const bestV = why && why.kind !== 'kept' ? null : why?.kind === 'kept' ? why.visit : bestV0;
+  const bestV = !ownDay ? tOnSel : why && why.kind !== 'kept' ? null : why?.kind === 'kept' ? why.visit : bestV0;
   // When T itself plans this stop: this day at another time than yours, else the day T does it, else that T leaves it out.
   const tMin = bestV?.start ? tzMinutes(bestV.start, tz) : null;
   const tDiffers = tMin != null && (youMin == null || Math.abs(tMin - youMin) >= 10);
   // where T does it instead: the day the trip page's faded card and Details name (plannerWeekPure movedTo)
-  const other = why ? (why.kind === 'moved' ? why.to : null) : !bestV && tripDate ? movedTo(week, stopId, tripDate, today) : null;
+  const other = !ownDay ? null : why ? (why.kind === 'moved' ? why.to : null) : !bestV && tripDate ? movedTo(week, stopId, tripDate, today) : null;
   // T's own visit at T's time: the same stopHint the trip page's T row reads at that time, so "T goes 4:30 PM · 47%" is the
   // card's own number (emulator run 3, 1 Dec 2026: Cunningham Wed, your 8:40 AM 27% here, T's 4:30 PM row 47%, and the
   // page showed T's time with a word but not the number).
@@ -162,7 +206,7 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
       drive: v.drive_min ?? null })), [planner?.best, week, stopId, tz]);
   const tLower = tP != null && p != null && Math.round(100 * tP) < Math.round(100 * p) - 2;
   const tWhy = (() => {
-    if (!tDiffers || tMin == null) return null;
+    if (!tDiffers || tMin == null || !ownDay) return null;   // another day: no time of yours to explain against
     if (!tLower && (winFrom == null || winTo == null || (tMin >= winFrom - 10 && tMin <= winTo + 10))) return null;
     if (cloudOk) return 'fine in cloud, so any hour works';
     return tMoveWhy({ visits: route.filter(v => v.to != null), winFrom, winTo, youFrom: youMin, youTo: endMin, youLabel: timeLabel, tP, youP: p });
@@ -192,7 +236,8 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
     : vd ? { text: VERDICT_TEXT[vd], color: VCOLOR[vd], solid: vd === 'good' } : null;
   // "At your 6:25 AM – 10:30 AM: best around 8:00 AM, inside your stay" (S9) / "At your 7:15 AM: before sunrise"
   // a stop under way today says so beside the same number its trip card shows (NEW-4, round 5)
-  const underWay = !over && !!tripDate && tripDate === today && youMin != null && clock.min >= youMin && clock.min < (endMin ?? youMin + 1);
+  // (by T's time when the page was opened for T's moved visit: no "Under way · At your 8:30 AM" before T's 11:30 AM, F3)
+  const underWay = !over && !!tripDate && tripDate === today && youMin != null && judgeMin === youMin && clock.min >= youMin && clock.min < (endMin ?? youMin + 1);
   const range = stay.long ? `${timeLabel} – ${minutesLabel(endMin!)}` : timeLabel;
   const youText0 = youMin == null ? null : over ? null
     : dark ? `At your ${range}: ${dark}`
@@ -204,6 +249,7 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
 
   return (
     <View style={st.card}>
+      {!ownDay && !usesView && sel && tripId ? <PlannerFor key={sel} tripId={tripId} date={sel} days={days} onPlanner={(date, p) => setSelPl({ date, p })} /> : null}
       <View style={st.hd}>
         <Text style={st.lbl}>T · {tripDate ? format(parseISO(tripDate), 'EEE d MMM').toUpperCase() : 'THIS STOP'}</Text>
         {pill ? <Text style={[st.pill, pill.solid ? st.pillOk : { color: pill.color, borderColor: pill.color }]}>{pill.text}</Text> : null}
@@ -222,6 +268,11 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
                 <View style={st.numRow} accessibilityLabel={`${Math.round(p * 100)} percent chance${cloudOk ? ', fine in cloud' : vd ? `, ${VERDICT_TEXT[vd]}` : ''}`}>
                   <Text style={[st.num, vd ? { color: VCOLOR[vd] } : null]}>{Math.round(p * 100)}%</Text>
                   <Text style={st.numK}>CHANCE</Text>
+                </View>
+              ) : dayBest >= 0 ? (
+                <View style={st.numRow} accessibilityLabel={`${dayBest} percent chance at best that day${cloudOk ? ', fine in cloud' : dayBestVd ? `, ${VERDICT_TEXT[dayBestVd]}` : ''}`}>
+                  <Text style={[st.num, dayBestVd ? { color: VCOLOR[dayBestVd] } : null]}>{dayBest}%</Text>
+                  <Text style={st.numK}>BEST THAT DAY</Text>
                 </View>
               ) : !planner ? <Text style={st.q}>Loading T's chances…</Text>
               : !photo
@@ -255,8 +306,8 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
               // Today, this page's own visit is over and nothing of the place is ahead: it was earlier, no verdict (round 10,
               // R3-12: Taggart's Tue tile read "Good bet" at 3:21 PM, its 6:30 AM stay over, while Cunningham's read "T had it
               // at 7:15 AM"). One wording for both: "Earlier".
-              const mineEarlier = !ahead && d.date === today && d.date === tripDate && over;
-              const v = ahead ?? (d.date === tripDate && !mineEarlier ? mineVisit(week, stopId, d.date) : null);
+              const mineEarlier = !ahead && d.date === today && d.date === rowDate && rowOver;
+              const v = ahead ?? (d.date === rowDate && !mineEarlier ? mineVisit(week, stopId, d.date) : null);
               const cg = curves.get(d.date);
               const c = cg === false ? undefined : cg;
               const typ = c === null || (td ? isLightOnly(td.run) : false);
@@ -268,9 +319,10 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
               // in T's plan" while T's plan for Tue had it at 7:15 AM, done): say it was earlier, not that T left it out.
               const tEarlier = !v && !past && d.date === today
                 ? td?.best?.visits.find(x => samePlace(week, x.stop_id, stopId) && x.start && ((x as any).done || Date.parse(x.start) <= Date.now())) ?? null : null;
-              // the green box marks the day of the stop you opened (Phil, 5 Dec 2026), not a "best day": the strip shows
-              // every day's number, so no day is singled out as best; "· T" says the days T goes there
-              const here = d.date === tripDate;
+              // the green box marks the day shown above (the day of the stop you opened until a card is tapped; Phil, 5 and
+              // 7 Dec 2026), not a "best day": the strip shows every day's number, so no day is singled out as best; "· T"
+              // says the days T goes there
+              const here = d.date === sel;
               // sweep 2 (#2, B-15): a day or visit that is over reads the mark's word, as the pill and the day page ("Not
               // marked", "Nailed", "Go back"), not "Over" / "Earlier"; a day T leaves it out reads "Not planned", never a bare dash
               const done = past || !!tEarlier || mineEarlier;
@@ -293,9 +345,10 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
                     // a swipe that ended on a card is not a tap (emulator run 186: a page swipe opened Sunday)
                     const pp = pressAt.current;
                     if (pp && (Math.abs(e.nativeEvent.pageX - pp.x) > 10 || Math.abs(e.nativeEvent.pageY - pp.y) > 10)) return;
-                    if (tripId) (navigation as any).popTo('Trip', { tripId, date: d.date });
+                    // shows that day here (Phil, 7 Dec 2026: it used to go back to the trip page), on the whole page
+                    if (onShowDay) onShowDay(d.date); else setSel(d.date);
                   }}
-                  accessibilityRole="button" accessibilityLabel={`${format(parseISO(d.date), 'EEEE d MMM')}: ${nailedHere ? (markOn && markOn !== d.date ? `nailed ${format(parseISO(markOn), 'EEEE')}` : 'nailed') : past ? `over, ${mw.tile.toLowerCase()}` : tEarlier ? `T had it at ${clock12(tEarlier.start, tz)}, already over, ${mw.tile.toLowerCase()}` : mineEarlier ? `your ${timeLabel ?? 'visit'}, already over, ${mw.tile.toLowerCase()}` : typ ? 'typical light' : odds != null ? `${odds} percent chance, ${VERDICT_TEXT[ko!]}${tGoes ? `, T goes at ${clock12(tVisit!.start, tz)}` : ", not in T's plan"}` : "no forecast"}${here ? ', the day you opened' : ''}. Open that day`}>
+                  accessibilityRole="button" accessibilityLabel={`${format(parseISO(d.date), 'EEEE d MMM')}: ${nailedHere ? (markOn && markOn !== d.date ? `nailed ${format(parseISO(markOn), 'EEEE')}` : 'nailed') : past ? `over, ${mw.tile.toLowerCase()}` : tEarlier ? `T had it at ${clock12(tEarlier.start, tz)}, already over, ${mw.tile.toLowerCase()}` : mineEarlier ? `your ${rowTime ?? 'visit'}, already over, ${mw.tile.toLowerCase()}` : typ ? 'typical light' : odds != null ? `${odds} percent chance, ${VERDICT_TEXT[ko!]}${tGoes ? `, T goes at ${clock12(tVisit!.start, tz)}` : ", not in T's plan"}` : "no forecast"}${d.date === rowDate ? ', the day you opened' : ''}${here && d.date !== rowDate ? ', shown above' : ''}. Show that day`}>
                   <Text style={[st.dyA, here && { color: colors.textPrimary }]}>{format(parseISO(d.date), 'EEE d')}</Text>
                   {tGoes ? <Text style={st.tTag} numberOfLines={1} accessibilityLabel={`T goes at ${clock12(tVisit!.start, tz)}`}>T {clock12(tVisit!.start, tz)}</Text> : <View style={st.tTagGap} />}
                   <Text style={[st.dyV, ko && st.dyPct, { color: ko ? VCOLOR[ko] : '#666666' }]} numberOfLines={1} adjustsFontSizeToFit>{word}</Text>
@@ -307,9 +360,17 @@ export default function StopTCard({ stopId, planner, tripId, tripDate, days, tim
         </>
       )}
       <SettingsFold stopId={stopId} tripId={tripId} setting={setting} shots={shots} onSetting={setSetting}
-        markText={mark ? mw.line.replace(/^You marked (it|this visit): /, '') : over ? 'Not marked' : null} />
+        markText={mark ? mw.line.replace(/^You marked (it|this visit): /, '') : rowOver ? 'Not marked' : null} />
     </View>
   );
+}
+
+// Reads one other day's T plan for the card (the trip page's useDayPlanner for that day), keyed by the date so a new day
+// never shows the last day's plan while it loads.
+function PlannerFor({ tripId, date, days, onPlanner }: { tripId: string; date: string; days: any[]; onPlanner: (date: string, p: DayPlanner | null) => void }) {
+  const p = useDayPlanner(tripId, date, days);
+  useEffect(() => { onPlanner(date, p); }, [p, date]);
+  return null;
 }
 
 // One summary line that opens into segmented rows. Every change is saved as Phil's own setting and T re-plans by itself

@@ -627,7 +627,8 @@ export type DayChange = {
 // was the 28 Nov row); a stop T brings in then comes from the day AHEAD that has the place on your list, and a stop that
 // keeps its place on this day is compared with your own entry's chance (Thu Oxbow: 26% vs your 34% at 7:30 AM).
 export function dayChanges(dayStops: any[], allDays: any[], mine: Plan | undefined, best: Plan | undefined, tz: string | undefined,
-                           tierOf: (stopId: string) => string | null | undefined, nowMin?: number | null, today?: string | null): DayChange[] {
+                           tierOf: (stopId: string) => string | null | undefined, nowMin?: number | null, today?: string | null,
+                           clockMin?: number | null): DayChange[] {
   if (!best) return [];
   const over = (m: number | null | undefined) => nowMin != null && m != null && m <= nowMin;
   const out: DayChange[] = [];
@@ -664,7 +665,7 @@ export function dayChanges(dayStops: any[], allDays: any[], mine: Plan | undefin
                    p_good: v.p_good ?? null, wasP: mineP.get(s.id) ?? mineP.get(v.stop_id) ?? null, dur: s.duration_minutes ?? null });
       }
     } else {
-      const f = fromDayOf(v, dayStops, allDays, today);
+      const f = fromDayOf(v, dayStops, allDays, today, clockMin ?? nowMin);
       out.push({ kind: 'added', stop_id: v.stop_id, name: v.name, was: null, now: now != null ? minutesLabel(now) : null,
                  fromDay: f.day?.day_number ?? null, fromStop: f.stop?.id ?? null, p_good: v.p_good ?? null });
     }
@@ -710,20 +711,27 @@ export function tStaysTo(row: { id: string; name?: string | null; time_label?: s
 // new places while the other day said "→ Wed" / "→ Thu": T's plan used entries of those places sitting on days that are
 // over). The day of T's own stop row when that day is not over; else the nearest day not over (not this one) that has the
 // place on your list, matched by name as everywhere else (stop_place_key). Without today: the stop row's own day.
-export function fromDayOf(v: { stop_id: string; name: string }, dayStops: any[], allDays: any[], today?: string | null): { day: any | null; stop: any | null } {
+// nowMin (7 Dec 2026, F1): the trip's minutes now; today's row whose stay has ended counts as over too (Wed's Teton Park
+// Road read "T adds this (from Mon)" after Monday's 1:30-4:15 PM row was over).
+export function fromDayOf(v: { stop_id: string; name: string }, dayStops: any[], allDays: any[], today?: string | null,
+                          nowMin?: number | null): { day: any | null; stop: any | null } {
   const key = (n: unknown) => String(n ?? '').trim().toLowerCase();
+  const ended = (d: any, x: any) => d.date === today && nowMin != null && labelMinutes(x?.time_label) != null
+    && labelMinutes(x.time_label)! + Number(x.duration_minutes ?? 0) <= nowMin;
   const own = allDays.find((d: any) => (d.stops ?? []).some((x: any) => x.id === v.stop_id)) ?? null;
-  if (!today || (own && own.date && own.date >= today)) return { day: own, stop: null };
+  const ownRow = own ? (own.stops ?? []).find((x: any) => x.id === v.stop_id) : null;
+  if (!today || (own && own.date && own.date >= today && !ended(own, ownRow))) return { day: own, stop: null };
   const here = new Set(dayStops.map((x: any) => x.id));
   const thisDay = allDays.find((d: any) => (d.stops ?? []).some((x: any) => here.has(x.id)));
   const near = (d: any) => (thisDay?.date && d.date ? Math.abs(Date.parse(d.date) - Date.parse(thisDay.date)) : 0);
   let best: { day: any; stop: any } | null = null;
   for (const d of allDays) {
     if (!d.date || d.date < today || d === thisDay) continue;
-    const st = (d.stops ?? []).find((x: any) => key(x.name) === key(v.name));
+    const st = (d.stops ?? []).find((x: any) => key(x.name) === key(v.name) && !ended(d, x));
     if (st && (!best || near(d) < near(best.day) || (near(d) === near(best.day) && d.date < best.day.date))) best = { day: d, stop: st };
   }
-  return best ?? { day: own, stop: null };
+  // today's row that has ended is no day to take it from (the card reads "T adds this")
+  return best ?? { day: own && ended(own, ownRow) ? null : own, stop: null };
 }
 
 // What T's plan and your list did differently EARLIER TODAY (round 8, NEWER-1, 1 Dec 2026). dayChanges leaves out what is
