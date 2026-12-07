@@ -322,7 +322,7 @@ export default function WeatherGridScreen() {
           {/* names stay put; the hours scroll sideways when they do not fit */}
           <View style={{ width: NAME_W }}>
             <View style={{ height: 16 }} /><View style={{ height: 16 }} />
-            {g.rows.map(r => nameCell(r, { height: ROW_H, paddingLeft: spacing.md, paddingRight: 6, borderTopWidth: 1, borderTopColor: '#161616' }))}
+            {g.rows.map(r => nameCell(r, { height: ROW_H, marginLeft: spacing.md, paddingRight: 6, borderTopWidth: 1, borderTopColor: '#161616' }))}
           </View>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingRight: spacing.md }}>
             <View>
