@@ -152,8 +152,11 @@ export function driveWords(min: number, gap: number | null | undefined, overlap?
 // alike, and on Blacktail Ponds' Sat and Sun). A mark follows the place to every visit (one shot status per place); the
 // visit that earned it is the latest visit of the place on or before the day Phil marked it (trip time), else the first.
 // Returns stop id -> that visit's date, for every entry of a marked place.
+// tVisits (7 Dec 2026, F5): T's visits by place name and date count as visits too (a Monday shot at Glacier View, a place
+// T added to Monday from Thursday, read "Nailed Sun": Sunday was the last row of yours on or before the mark).
 export function markedVisitDates(marks: { stop_id: string; shot_status?: string | null; shot_at?: string | null }[],
-  days: { date?: string | null; stops?: { id: string; name?: string | null }[] }[], tz?: string | null): Map<string, string> {
+  days: { date?: string | null; stops?: { id: string; name?: string | null }[] }[], tz?: string | null,
+  tVisits: { name?: string | null; date?: string | null; start?: string | null }[] = []): Map<string, string> {
   const out = new Map<string, string>();
   const nameOf = new Map<string, string>(), datesOf = new Map<string, string[]>(), idsOf = new Map<string, string[]>();
   for (const d of days ?? []) for (const st of d?.stops ?? []) {
@@ -162,6 +165,12 @@ export function markedVisitDates(marks: { stop_id: string; shot_status?: string 
     nameOf.set(st.id, k);
     datesOf.set(k, [...(datesOf.get(k) ?? []), d.date]);
     idsOf.set(k, [...(idsOf.get(k) ?? []), st.id]);
+  }
+  // T's visits that had begun by the mark (a Monday visit later than a Monday-morning mark of Sunday's shot does not count)
+  const tOf = new Map<string, { date: string; start: number | null }[]>();
+  for (const v of tVisits ?? []) {
+    const k = String(v.name ?? '').trim().toLowerCase();
+    if (k && v.date) tOf.set(k, [...(tOf.get(k) ?? []), { date: v.date, start: v.start ? Date.parse(v.start) : null }]);
   }
   const dateIn = (iso: string) => {
     try { return new Intl.DateTimeFormat('en-CA', { timeZone: tz || undefined, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(iso)); }
@@ -172,7 +181,9 @@ export function markedVisitDates(marks: { stop_id: string; shot_status?: string 
     const k = nameOf.get(m.stop_id);
     if (!k || out.has(m.stop_id)) continue;
     const on = dateIn(m.shot_at);
-    const ds = [...new Set(datesOf.get(k) ?? [])].sort();
+    const atMs = Date.parse(m.shot_at);
+    const tDates = (tOf.get(k) ?? []).filter(v => v.start == null || !Number.isFinite(atMs) || v.start <= atMs).map(v => v.date);
+    const ds = [...new Set([...(datesOf.get(k) ?? []), ...tDates])].sort();
     const pick = ds.filter(x => x <= on).pop() ?? ds[0];
     if (pick) for (const id of idsOf.get(k) ?? []) out.set(id, pick);
   }

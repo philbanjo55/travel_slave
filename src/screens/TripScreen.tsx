@@ -141,8 +141,8 @@ export default function TripScreen() {
   const clock = useTripClock(planTz);   // the time where the trip is
   const shownNow = shownDay?.date && shownDay.date === clock.date ? clock.min : null;   // today: what is over is no change
   const changes = useMemo<DayChange[]>(() => (PLANNER_ON && planner?.best
-    ? dayChanges(shownStops, tripDays, planner.mine, planner.best, planTz, id => planner.tiers.get(id) ?? null, shownNow, clock.date) : []),
-    [planner, shownStops, currentTripData, planTz, shownNow, clock.date]);
+    ? dayChanges(shownStops, tripDays, planner.mine, planner.best, planTz, id => planner.tiers.get(id) ?? null, shownNow, clock.date, clock.min) : []),
+    [planner, shownStops, currentTripData, planTz, shownNow, clock.date, clock.min]);
   const score = PLANNER_ON && shownDay?.date ? dayScore(planner, shownDay.date, shownStops, changes) : null;
   // Today: what T's plan and your list did differently in the part of the day that is over (NEWER-1, round 8).
   const earlier = useMemo(() => (PLANNER_ON && planner?.best && shownNow != null
