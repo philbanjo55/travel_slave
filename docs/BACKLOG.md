@@ -22,7 +22,7 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 
 ## Decision needed (you)
 
-Nothing right now.
+**The clear-day fix (#1 + #3): put it in T once the last checks pass?** (7 Dec ~12:30 AM ET; 76 weeks with gear all week, three checkers agree.) GOD places shot +0.17 a week, never worse in any week (9 better, 0 worse); all three GODs 65 vs 60 weeks. A not-yet-shot GOD left off a clear day: 49% -> 18% of chances (barns 74 -> 27 days, Snake River 39 -> 3, Glacier View 22 -> 4; the barns left-offs are now almost all arrival afternoons). Cost: B -0.25 good shots a week, about 2/3 place fewer a week (Taggart & Bradley good 40 -> 30 weeks, Swan Lake 43 -> 34). No rule breaks. Last checks: with the tie-break off, the planning-time cap, the live version vs today's T with the switches off, Faroes weeks, rolled-back live tests. My pick: yes.
 
 ## Later (parked)
 
