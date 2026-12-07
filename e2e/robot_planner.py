@@ -142,13 +142,25 @@ def tab_for(date_str):
 
 
 def open_day(date_str, tag):
+    """The week strip opens scrolled to today, so a day before it (Day 1 on day 4 of the trip) sits off the left edge:
+    swipe toward the past first for a past day (7 Dec 2026: 'no tab Dec 4', the swipes only ever went toward later
+    days), then the other way."""
     want = tab_for(date_str)
     s = C.capture(1)
-    for _ in range(5):
+    try:
+        today = datetime.datetime.now(ZoneInfo(PREP.get('tz') or 'America/Denver')).date()
+    except Exception:
+        today = datetime.date.today()
+    later = ('900', '200')   # finger right to left: later days come in
+    earlier = ('200', '900')
+    ways = [earlier] * 4 + [later] * 8 if datetime.date.fromisoformat(date_str) < today else [later] * 5 + [earlier] * 8
+    for i in range(len(ways) + 1):
         if tap_day(s, want):
             t = C.capture(4)
             V.check(f'robot-{tag}-tab', True, want); return t
-        C.adb('shell', 'input', 'swipe', '900', '700', '200', '700', '300'); s = C.capture(0.8)
+        if i == len(ways): break
+        a, b = ways[i]
+        C.adb('shell', 'input', 'swipe', a, '700', b, '700', '300'); s = C.capture(0.8)
     V.check(f'robot-{tag}-tab', False, 'no tab ' + want); return None
 
 
