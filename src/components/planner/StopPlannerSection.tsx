@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native';
 import { format, parseISO } from 'date-fns';
 import { colors, spacing, radius, typography } from '../../theme';
 import {
-  CurveSlot, StopSettings, ago, clock12, fetchStopCurve, fetchStopSettings, labelMinutes, minutesLabel, tzMinutes,
+  CurveSlot, StopSettings, ago, clock12, dateAt, fetchStopCurve, fetchStopSettings, labelMinutes, minutesLabel, tzMinutes,
   LIGHT_WORDS,
 } from '../../services/planner';
 import { VERDICT_COLOR, VERDICT_TEXT, countText, planKindPlain, reasonText, verdictOf } from '../../services/plannerWords';
@@ -19,6 +19,7 @@ import { forgetReplanSoon, replanSoon } from '../../services/replanSoon';
 import { useReplanNow } from '../../services/replanNowStore';
 import { useTripStore } from '../../store/tripStore';
 import { ScrollView } from 'react-native';
+import { pastVisitAt } from '../../services/cardWeather';
 
 type Tab = 'today' | 'trip' | 'settings';
 
@@ -50,6 +51,8 @@ export default function StopPlannerSection({ stopId, planner, tripId, tripDate, 
 
   const tz: string | undefined = planner?.run?.params?.tz ?? tripTz;
   const tier = setting?.tier ?? planner?.tiers.get(stopId) ?? null;
+  // a mark set here for a visit on a day already over is dated by that visit, not by now
+  const markAt = pastVisitAt(tripDate, labelMinutes(timeLabel), tz, dateAt(tz));
   const week = planner?.week ?? null;
   const run = planner?.run ?? null;
 
@@ -151,7 +154,7 @@ export default function StopPlannerSection({ stopId, planner, tripId, tripDate, 
               );
             })}
           </ScrollView>
-          <SettingsEditor stopId={stopId} initial={setting} onChange={s => { setSetting(s); setSaved(true); autoReplan(); }} />
+          <SettingsEditor stopId={stopId} initial={setting} markAt={markAt} onChange={s => { setSetting(s); setSaved(true); autoReplan(); }} />
           {nowRun.phase === 'running' ? <Text style={styles.replanText}>T is re-planning with this change…</Text>
             : saved ? <Text style={styles.replanText}>Saved. T re-plans with it in a moment.</Text>
             : nowRun.phase === 'error' ? <Text style={[styles.hint, { color: '#e74c3c' }]}>{nowRun.message}</Text> : null}
@@ -201,7 +204,7 @@ export default function StopPlannerSection({ stopId, planner, tripId, tripDate, 
         </View>
       ) : (
         <View style={{ gap: spacing.sm }}>
-          <SettingsEditor stopId={stopId} initial={setting} onChange={s => { setSetting(s); setSaved(true); }} />
+          <SettingsEditor stopId={stopId} initial={setting} markAt={markAt} onChange={s => { setSetting(s); setSaved(true); }} />
           {saved && tripId && ONE_PASS_UI ? (
             // One-pass Re-plan (flag off): today + the rest of the trip, or tomorrow on.
             <View style={styles.replan}>

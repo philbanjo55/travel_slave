@@ -29,8 +29,10 @@ export function settingsSummary(s: Pick<StopSettings, 'light_wanted' | 'fog_want
 // Tier, light, fog, starred shot and got/nailed for one stop. Every tap
 // saves straight away as Phil's own setting (source 'phil'); "Keep as is"
 // confirms Claude's guess unchanged. onChange reports each saved setting.
-export default function SettingsEditor({ stopId, initial, onChange }: {
+export default function SettingsEditor({ stopId, initial, onChange, markAt }: {
   stopId: string; initial?: StopSettings | null; onChange?: (s: StopSettings) => void;
+  // when a mark tapped here was earned: the visit's start on a day already over (cardWeather pastVisitAt), else now
+  markAt?: string | null;
 }) {
   const [setting, setSetting] = useState<StopSettings | null>(initial ?? null);
   const [shots, setShots] = useState<StopShot[]>([]);
@@ -51,7 +53,7 @@ export default function SettingsEditor({ stopId, initial, onChange }: {
   const save = (patch: Parameters<typeof saveStopSettings>[1]) => run(() => saveStopSettings(stopId, patch));
   const chooseShot = (s: ShotStatus) => {
     if (s === (setting?.shot_status ?? null)) return;
-    run(async () => { await markShot(stopId, s); return setting ? { ...setting, shot_status: s } : null; });
+    run(async () => { await markShot(stopId, s, markAt ?? null); return setting ? { ...setting, shot_status: s } : null; });
   };
   const toggleLight = (l: Light) => {
     const cur = setting?.light_wanted ?? [];

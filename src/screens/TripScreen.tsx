@@ -13,7 +13,7 @@ import { pullWeatherForTrip, WeatherRow, conditionIcon, readScore, cToF } from '
 import { getCacheStatus } from '../services/database';
 import DaySummary from '../components/DaySummary';
 import DayWeatherOverview, { SkyCard, TDayWeather } from '../components/DayWeatherOverview';
-import { tripMs } from '../services/cardWeather';
+import { pastVisitAt, tripMs } from '../services/cardWeather';
 import { CAM_NOW_MIN, CamNow, camNowText, camerasDisagree, camerasNow, tVoteNow } from '../services/cameraAge';
 import { useTCamerasNow, useTripCamerasNow } from '../components/planner/StopCameraHero';
 import { colors, typography, spacing, radius } from '../theme';
@@ -947,6 +947,7 @@ export default function TripScreen() {
             // any photo stop, at once: waiting for T's plan to load made an early hold open the stop page (emulator, 29 Nov 2026)
             // a T-added card marks the row its tap opens, the visit Phil acted on (F5: it marked Sunday's row)
             onHold={OPTION3_UI ? (x, y) => setMarkFor({ stopId: (ghostRows?.[index]?.tag.kind === 'added' ? ghostRows[index].tag.open?.stopId : null) ?? item.id, name: item.name, x, y, notYet: notYet(item), visits: visitsOf(item.name),
+              at: pastVisitAt(day?.date, labelMinutes(item.time_label), planTz, clock.date),   // a row of a day already over: dated by its visit
               status: planner?.nailed?.has(item.id) ? 'nailed' : planner?.got?.has(item.id) ? 'got' : null }) : undefined}
             // a finished day, or a row whose time is over, is history: no overlap advice (rule 6; emulator run 7, 1 Dec 2026)
             drive={OPTION3_UI ? driveOf(index) : undefined} overlap={pastDay || nowAt?.passed[index] ? null : overlaps.get(index) ?? null}

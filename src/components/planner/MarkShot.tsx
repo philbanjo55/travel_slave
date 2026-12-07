@@ -16,8 +16,9 @@ import { replanFromNow } from '../../services/replanFromNow';
 // notYet: the stop's time has not come ("tomorrow at 7:15 AM"): the bubble says so and offers no marks (T12, 1 Dec 2026).
 // visits: how many visits of the place the trip has; a mark is per place (it follows to every visit), so with 2 or more the
 // bubble says so (sweep 2, A-8: Thu held Snake River at 7:05 and 9:45 AM and the bubble did not say which).
-export type MarkTarget = { stopId: string; name: string; status: ShotStatus; x: number; y: number; notYet?: string | null; visits?: number };
-type Done = { stopId: string; name: string; status: ShotStatus; prev: ShotStatus; error?: string; at: number };
+// at: when the shot was taken, for a row of a day already over (its visit's start, cardWeather pastVisitAt); null = now
+export type MarkTarget = { stopId: string; name: string; status: ShotStatus; x: number; y: number; notYet?: string | null; visits?: number; at?: string | null };
+type Done = { stopId: string; name: string; status: ShotStatus; prev: ShotStatus; error?: string; at: number; markAt?: string | null };
 
 const CHOICES: { s: ShotStatus; icon: string; text: string; long: string }[] = [
   { s: 'nailed', icon: '🎯', text: 'Nailed', long: 'Nailed it' },
@@ -43,14 +44,14 @@ export function MarkShotLayer({ tripId, tripTitle, target, onClose }: {
     if (timer.current) clearTimeout(timer.current);
     timer.current = setTimeout(() => setDone(x => (x && x.at === d.at ? null : x)), 12_000);
   };
-  const save = async (stopId: string, name: string, s: ShotStatus, prev: ShotStatus) => {
+  const save = async (stopId: string, name: string, s: ShotStatus, prev: ShotStatus, markAt?: string | null) => {
     setBusy(true);
     try {
-      await markShot(stopId, s);
+      await markShot(stopId, s, markAt ?? null);
       forgetTiers();   // cards and T's numbers read the marks again
-      show({ stopId, name, status: s, prev, at: Date.now() });
+      show({ stopId, name, status: s, prev, at: Date.now(), markAt });
     } catch {
-      show({ stopId, name, status: s, prev, at: Date.now(), error: "Not saved: no connection. Try again." });
+      show({ stopId, name, status: s, prev, at: Date.now(), markAt, error: "Not saved: no connection. Try again." });
     } finally { setBusy(false); }
   };
   const choose = (s: ShotStatus) => {
@@ -58,7 +59,7 @@ export function MarkShotLayer({ tripId, tripTitle, target, onClose }: {
     const t = target;
     onClose();
     if (s === t.status) return;
-    save(t.stopId, t.name, s, t.status);
+    save(t.stopId, t.name, s, t.status, t.at ?? null);
   };
   return (
     <>
@@ -110,7 +111,7 @@ export function MarkShotLayer({ tripId, tripTitle, target, onClose }: {
                 accessibilityRole="button" accessibilityLabel="Re-plan now" disabled={busy}>
                 <Text style={st.link}>Re-plan now</Text>
               </TouchableOpacity>
-              <TouchableOpacity onPress={() => { const d = done; setDone(null); save(d.stopId, d.name, d.prev, d.status); }}
+              <TouchableOpacity onPress={() => { const d = done; setDone(null); save(d.stopId, d.name, d.prev, d.status, d.markAt ?? null); }}
                 accessibilityRole="button" accessibilityLabel="Undo" disabled={busy}>
                 <Text style={st.link}>Undo</Text>
               </TouchableOpacity>
