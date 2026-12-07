@@ -923,6 +923,19 @@ export default function TripScreen() {
               </View>
             ) : null}
             onPress={() => {
+              // A dashed "T adds this (from Thu)" card (Phil, 7 Dec 2026: Mon's 8:45 AM Glacier View opened Sunday's 7:45 AM
+              // row, "This visit is over", Sunday's chart): T's visit names the place's first row, so open your row on the
+              // day it comes from (dayChanges fromStop) and show THIS day on its T card, T's visit at T's time.
+              const g = ghostRows?.[index]?.tag;
+              if (g?.kind === 'added' && g.change) {
+                const c = g.change;
+                const dayOf = (id: string) => tripDays.find((x: any) => (x.stops ?? []).some((s: any) => s.id === id));
+                const sid = c.fromStop && dayOf(c.fromStop) ? c.fromStop : c.stop_id;
+                const d0 = dayOf(sid);
+                const viewDate = shownDay?.date ?? day?.date;
+                if (d0) navigation.navigate('StopDetail', { stopId: sid, dayId: d0.id, ...(viewDate ? { viewDate } : {}), ...(c.now ? { tTime: c.now } : {}) });
+                return;
+              }
               const d = ghostRows ? tripDays.find((x: any) => (x.stops ?? []).some((s: any) => s.id === item.id)) : day;
               if (d) navigation.navigate('StopDetail', { stopId: item.id, dayId: d.id });
             }} />

@@ -110,6 +110,9 @@ export default function StopDetailScreen() {
   const route = useRoute<any>();
   const insets = useSafeAreaInsets();   // the page draws under Android's Home / Back buttons: keep its end above them
   const { stopId, dayId } = route.params;
+  // opened from a dashed "T adds this" card on another day (TripScreen, 7 Dec 2026): that day on the T card, T at tTime
+  const viewDate: string | undefined = route.params?.viewDate;
+  const tTime: string | undefined = route.params?.tTime;
   const { currentTripData } = useTripStore();
   const trails = useTrailInfo();   // hike / ski routes linked to stops (Phil, 26 Nov 2026)
   const [fieldPhotoIndex, setFieldPhotoIndex] = useState(0);
@@ -376,7 +379,7 @@ export default function StopDetailScreen() {
         {PLANNER_ON && OPTION3_UI ? (
           <StopTCard stopId={stop.id} planner={planner} tripId={currentTripData?.trip?.id ?? null} tripDate={day?.date ?? null}
             days={currentTripData?.days ?? []} timeLabel={stop.time_label ?? null} tz={currentTripData?.trip?.timezone ?? undefined}
-            name={stop.name} duration={stop.duration_minutes ?? null} camNow={camerasNow(cams, Date.now(), CAM_NOW_MIN, cams?.length ? `Nearest ${cams.length} camera${cams.length === 1 ? '' : 's'} now` : undefined)} />
+            name={stop.name} duration={stop.duration_minutes ?? null} viewDate={viewDate ?? null} tTime={tTime ?? null} camNow={camerasNow(cams, Date.now(), CAM_NOW_MIN, cams?.length ? `Nearest ${cams.length} camera${cams.length === 1 ? '' : 's'} now` : undefined)} />
         ) : null}
         {PLANNER_ON && !OPTION3_UI && (
           <StopPlannerSection stopId={stop.id} planner={planner} tripId={currentTripData?.trip?.id ?? null} tripDate={day?.date ?? null}
