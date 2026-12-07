@@ -259,7 +259,7 @@ export default function StopTCard({ stopId, planner: rowPlanner, tripId, tripDat
               ) : dayBest >= 0 ? (
                 <View style={st.numRow} accessibilityLabel={`${dayBest} percent chance at best that day${cloudOk ? ', fine in cloud' : dayBestVd ? `, ${VERDICT_TEXT[dayBestVd]}` : ''}`}>
                   <Text style={[st.num, dayBestVd ? { color: VCOLOR[dayBestVd] } : null]}>{dayBest}%</Text>
-                  <Text style={st.numK}>BEST OF DAY</Text>
+                  <Text style={st.numK}>BEST THAT DAY</Text>
                 </View>
               ) : !planner ? <Text style={st.q}>Loading T's chances…</Text>
               : !photo
