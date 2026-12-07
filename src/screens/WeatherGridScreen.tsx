@@ -14,6 +14,8 @@ import {
   GridModel, GridRow, GridDay, Part, SetKey,
 } from '../services/weatherGrid';
 import { fetchGrid, savedGrid, SavedGrid, GridFail } from '../services/weatherGridData';
+import { useTripStore } from '../store/tripStore';
+import { openVisit } from '../services/openVisit';
 
 // Weather grid (TEST app, read only; Phil picked the drill-down mockup, 2 Dec 2026): every rated place's chance the
 // peaks are out for today and the next 2 days, morning / midday / afternoon (thirds of the daylight); tap a day or a
@@ -49,6 +51,8 @@ export default function WeatherGridScreen() {
   const g: GridModel | null = useMemo(() => buildGrid(saved?.reply), [saved]);
   const tz = g?.tz ?? null;
   const clock = useTripClock(tz);
+  // the trip's days, for a stop name tap (openStop below): read here, before the early return
+  const trip = useTripStore((st: any) => (st.currentTripData?.trip?.id === tripId ? st.currentTripData : null));
   const nowMs = useMemo(() => Date.now(), [clock.min, clock.date]);   // past hours fade (absolute time, so no zone mix-up)
   const today = clock.date;
 
@@ -156,8 +160,20 @@ export default function WeatherGridScreen() {
     );
   };
 
+  // A tap on a stop's name opens its stop page (Phil, 7 Dec 2026: "click in and go to that stop on the left bar"), through
+  // the one rule every screen uses (services/openVisit): on a day's hours, your row of the place on that day, else its
+  // next row not yet over with that day shown; on the 3-day grid, its next row not yet over.
+  const openStop = (r: GridRow) => {
+    const days = (trip?.days ?? []) as any[];
+    const o = openVisit({ stopId: r.id, name: r.name }, view?.date ? { date: view.date } : null, days,
+      { date: clock.date, min: clock.min }, (trip as any)?.aside ?? []);
+    navigation.navigate('StopDetail', o
+      ? { stopId: o.stopId, dayId: o.dayId, ...(o.viewDate ? { viewDate: o.viewDate } : {}) }
+      : { stopId: r.id, dayId: null });
+  };
   const nameCell = (r: GridRow, style?: any) => (
-    <View key={r.id} style={[styles.nm, style]}>
+    <TouchableOpacity key={r.id} style={[styles.nm, style]} onPress={() => openStop(r)} activeOpacity={0.6}
+      accessibilityRole="button" accessibilityLabel={`${r.name}. Open its stop page`}>
       <View style={styles.nmRow}>
         {/* review 2, N2-7: fine-in-cloud is a small cloud mark under the tier letter, so the name keeps two lines and the
             row its height */}
@@ -169,7 +185,7 @@ export default function WeatherGridScreen() {
         ) : null}
         <Text style={styles.nmText} numberOfLines={2}>{r.name}</Text>
       </View>
-    </View>
+    </TouchableOpacity>
   );
 
   const noFc = shownDays.filter(d => !d.forecast);
