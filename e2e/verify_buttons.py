@@ -3730,7 +3730,8 @@ def offline_o3():
 
 
 # ---- weather grid (open-list item 3, Phil 30 Nov / 2 Dec 2026) -------------------------------------------------------
-WG_CELL = re.compile(r'^(.+) (Mon|Tue|Wed|Thu|Fri|Sat|Sun) (morning|midday|afternoon): (\d{1,3})%(, best)?$')
+# score check (7 Dec 2026): a third that is over and graded by the cameras ends '; checked: peaks out | peaks hidden | cameras split'
+WG_CELL = re.compile(r'^(.+) (Mon|Tue|Wed|Thu|Fri|Sat|Sun) (morning|midday|afternoon): (\d{1,3})%(, best)?(?:; checked: [a-z ]+)?$')
 WG_HOUR = re.compile(r'^(.+) (\d{1,2}) (AM|PM): (\d{1,3})%(, best)?$')
 
 
@@ -3764,6 +3765,56 @@ def _wg_server():
     except Exception as e:
         print(f'INFO wg server: {e!r}', flush=True)
         return None
+
+
+def _wg_score_server(trip=None):
+    try:
+        return R._req(f'{R.HOST}/rest/v1/rpc/t_score_check', {'p_trip': trip or TETON_LIVE})
+    except Exception as e:
+        print(f'INFO wg score server: {e!r}', flush=True)
+        return None
+
+
+def wg_score(g):
+    """Score check (7 Dec 2026): T's record this round at the top, a mark on each third of today that is over and
+    graded, and a tap on one opens its hours ('8 AM · T said 62% · ✕ hidden from the valley'). Read only."""
+    sv = _wg_score_server()
+    rec = (sv or {}).get('record') or {}
+    now = datetime.datetime.now(ZoneInfo(_wg_tz()))
+    today = now.date().isoformat()
+    graded = [h for h in (sv or {}).get('hours') or [] if h.get('date') == today]
+    print(f"INFO wg score server: record n {rec.get('n')}, bands {rec.get('bands')}; today's graded hours "
+          + ', '.join(f"{h.get('hour')}h {h.get('said')}% {'out' if h.get('out') else 'hidden'}" for h in graded)[:300], flush=True)
+    box = [t for t in g.all_texts if t.startswith("T's record this round") or t == "T'S RECORD · THIS ROUND"]
+    if sv is None:
+        V.check('wg-score-record', None, 'no t_score_check on the server (migration not applied?)')
+    elif (rec.get('n') or 0) > 0:
+        V.check('wg-score-record', bool(box) and any(re.match(r'^Said .+%', t) or 'Said 80% or more' in t for t in g.all_texts),
+                (box[0] if box else 'no record box: ' + ' | '.join(g.all_texts[:6]))[:240])
+    else:
+        V.check('wg-score-record', not box, 'no graded hour this round: the box must not show' + (f' (shown: {box[0][:80]})' if box else ''))
+    marked = [c for c in g.clickables if '; checked: ' in c['label'].split(' | ')[0]]
+    print('INFO wg score marks: ' + ' ; '.join(c['label'].split(' | ')[0][-60:] for c in marked[:6])[:400], flush=True)
+    # a third is over and graded by ~11 AM when the morning's hours are graded (the morning third ends ~10:30)
+    expect = any(int(h.get('hour') or 99) <= 9 for h in graded) and now.hour >= 11
+    V.check('wg-score-mark', bool(marked) if expect else (None if not marked else True),
+            f'{len(marked)} marked cells' + ('' if expect else f' (not expected yet: {len(graded)} graded hours today, {now:%H:%M})'))
+    if not marked:
+        V.check('wg-score-sheet', None, 'no marked cell to tap'); return
+    tour_shot('ba-wg-score-grid', g, run='ba')
+    C.tap(marked[0]['xy']); sh = C.capture(2)
+    tour_shot('ba-wg-score-sheet', sh, run='ba')
+    tour_shot('wg-score-sheet', sh)
+    lines = [t for t in sh.all_texts if re.match(r'^\d{1,2} (AM|PM): (T said \d{1,3}%|T had no number), ', t) or re.match(r'^T said \d{1,3}%$', t)]
+    V.check('wg-score-sheet', bool(lines) and any(c['label'].startswith('Close') for c in sh.clickables)
+            and any(re.match(r'^(MON|TUE|WED|THU|FRI|SAT|SUN) \d{1,2} · (MORNING|MIDDAY|AFTERNOON)$', t) for t in sh.all_texts),
+            ' | '.join(sh.all_texts)[:300])
+    cut_off('wg-score-sheet', sh)
+    cl = next((c for c in sh.clickables if c['label'].startswith('Close')), None)
+    if cl:
+        C.tap(cl['xy']); C.capture(1)
+    else:
+        V.back(); time.sleep(1)
 
 
 def weather_grid():
@@ -3828,6 +3879,8 @@ def weather_grid():
             C.tap(a['xy']); C.capture(2)
     else:
         V.check('wg-story', None, 'no story pills (sources agree, or model names unknown)')
+    wg_score(g)
+    scroll_top()
     # a day by the hour
     g = C.capture(1)
     dh = next((c for c in g.clickables if re.match(r'^Open .+ by the hour$', c['label'].split(' | ')[0])), None)

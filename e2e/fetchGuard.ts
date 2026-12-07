@@ -22,6 +22,8 @@ const READ_RPCS = new Set([
   // end-of-day review (6 Dec 2026): what the cameras saw on a day, a STABLE read. (The review's own save, day_review_save,
   // is a write: let through for the robot trip only, by its p_trip; table day_reviews is read with GET.)
   't_day_seen',
+  // score check (7 Dec 2026): T's shown chance per ended daylight hour vs the cameras, and T's record, a STABLE read
+  't_score_check',
 ]);
 // Read-only solver-actions requests.
 const READ_ACTIONS = new Set(['subject_grid', 'stop_settings', 'frames', 'planning_status', 'stop_curve', 'feeds']);

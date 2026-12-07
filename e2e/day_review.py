@@ -649,6 +649,48 @@ def past_day(today, dates):
         leave_review('Later')
 
 
+SCORE_LINE = re.compile(r'^T said \d{1,3}% · (peaks out|peaks hidden|peaks hidden from the valley|hidden|peaks out, valley split|hidden, valley split)( · your report)?$')
+
+
+def score_expect(trip, date):
+    """Score check (7 Dec 2026): how many of the day's review cards should carry a 'T said N% · ...' line, from the
+    server (t_score_check: the hour the visit starts, else the next hour, with a number). None = the RPC is not there."""
+    try:
+        sv = R.rpc('t_score_check', {'p_trip': trip})
+    except Exception as e:
+        print(f'INFO dr score server: {e!r}', flush=True); return None, []
+    if not sv:
+        return None, []
+    hrs = {(h.get('date'), h.get('hour')): h for h in sv.get('hours') or [] if h.get('date') == date}
+    times = {x['id']: mins(x.get('time_label')) for x in day_stops(trip, date)}
+    want = []
+    for c in day_cards(trip, date):
+        m = times.get(c['id'])
+        if m is None:
+            continue
+        h = hrs.get((date, m // 60)) or hrs.get((date, m // 60 + 1))
+        if h and h.get('said') is not None:
+            want.append((c['name'], h.get('said'), h.get('out')))
+    return len(want), want
+
+
+def score_lines():
+    """Every 'T said N% · ...' line of the open review, scrolling from its top."""
+    review_top()
+    got, sigs = [], set()
+    for k in range(8):
+        s = C.capture(1)
+        for t in s.all_texts:
+            if SCORE_LINE.match(t.strip()) and t.strip() not in got:
+                got.append(t.strip())
+        if s.sig in sigs and k > 0:
+            break
+        sigs.add(s.sig)
+        C.swipe_up()
+    review_top()
+    return got
+
+
 def teton_readonly():
     """Teton Live is read only on the emulator: the bar and the review show, a mark and a Save are tried, and nothing
     reaches the server (the build's guard blocks every write)."""
@@ -680,6 +722,19 @@ def teton_readonly():
         V.check('dr-teton-readonly', False, f"{date}: bar {words}; {button!r} did not open the review"); return
     cards, first = all_cards()
     shown0 = {c['name']: status_of(c) for c in cards}
+    # score check: one line per card whose visit hour was graded with a number ('T said 63% · peaks hidden from the valley')
+    n_want, want_lines = score_expect(LIVE, date)
+    got_lines = score_lines()
+    print(f'INFO dr score: server {want_lines}; screen {got_lines}', flush=True)
+    if n_want is None:
+        V.check('dr-score-line', None, 't_score_check not on the server (migration not applied?)')
+    elif n_want == 0:
+        V.check('dr-score-line', not got_lines, f'{date}: no graded visit hour, lines shown {got_lines}')
+    else:
+        # (two cards can share an hour and so the same words: count distinct lines against distinct expectations)
+        distinct = {(sd, o) for _n, sd, o in want_lines}
+        V.check('dr-score-line', len(got_lines) >= len(distinct) and all(any(l.startswith(f'T said {sd}% · ') for l in got_lines) for sd, _o in distinct),
+                f'{date}: want {want_lines}, shown {got_lines}')
     pick = next((c for c in cards if not status_of(c) and len(c['buttons']) == 3), None) or (cards[0] if cards else None)
     blocked0 = V.blocked_count()
     after, said = [], []
