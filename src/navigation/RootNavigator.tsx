@@ -28,7 +28,9 @@ export type RootStackParamList = {
   Trips: undefined;
   Trip: { tripId: string };
   Day: { tripId: string; dayIndex: number };
-  StopDetail: { stopId: string; dayId: string };
+  // viewDate / tTime (TEST app, 7 Dec 2026): a dashed "T adds this" card opens its place's row with the card's own day
+  // shown on the T card (that day's chart, T's visit at tTime), not the row's own day
+  StopDetail: { stopId: string; dayId: string; viewDate?: string; tTime?: string };
   Reciprocity: undefined;
   FocusSpread: undefined;
   Exposures: undefined;

@@ -3448,7 +3448,7 @@ def option3_checks():
                 C.tap(less['xy']); time.sleep(1.5)
             V.check('o3-wx-less', less is not None and not any(re.search(r'Compare (models|forecasts)', t) or 'Check this forecast' in t for t in C.capture(1).all_texts), 'folds back')
         st = C.capture(1)
-        cards = [t for t in st.all_texts if t.endswith('. Open that day')]
+        cards = [t for t in st.all_texts if t.endswith('. Show that day')]
         # The day strip starts at today (walk-through S15, 1 Dec 2026): on the trip's last day only that day is left.
         try:
             left = len([d for d in (R.rest(f'days?trip_id=eq.{TETON_LIVE}&select=date') or [])
@@ -3505,7 +3505,7 @@ def option3_checks():
         for direction in (('540', '800', '540', '1500'), ('540', '1500', '540', '1100')):
             last = None
             for _ in range(30):
-                day = next((t for t in st.all_texts if t.endswith('. Open that day')), None)
+                day = next((t for t in st.all_texts if t.endswith('. Show that day')), None)
                 if day is not None:
                     break
                 C.adb('shell', 'input', 'swipe', *direction, '500'); st = C.capture(1.2)
@@ -3517,12 +3517,43 @@ def option3_checks():
                 break
         if day is None:
             print('INFO o3 day-jump: no day card; screen ' + ' | '.join(st.all_texts[:30])[:600], flush=True)
+        # 7 Dec 2026 (Phil: a day card threw him back to the trip page): a tap now shows that day on the stop page. Tap a
+        # card other than the opened day; the page stays and the T card's title turns to that date.
+        other = next((t for t in st.all_texts if t.endswith('. Show that day') and ', the day you opened' not in t), None)
+        day = other or day
         if day is not None and V.tap_text(mid_screen(st, day), day):
             t = C.capture(4)
-            V.check('o3-day-jump', o3_find_label(t, 'Trip menu') is not None or V.has(t, 'Trip menu'), day[:60])
+            m = re.match(r'(\w{3})\w* (\d{1,2}) (\w{3})', day)
+            want = f'T · {m.group(1).upper()} {m.group(2)} {m.group(3).upper()}' if m else None
+            seen_t, _ = V.texts_all(2)
+            stayed = o3_find_label(t, 'Trip menu') is None and not V.has(t, 'Trip menu')
+            V.check('o3-day-jump', stayed and (want is None or other is None or seen_has(seen_t, want)), f'{day[:40]} -> want {want}; stayed {stayed}')
         else:
             V.check('o3-day-jump', False, 'no day card to tap: ' + ' | '.join(st.all_texts[:8])[:160])
             V.back()
+    # 7 Dec 2026 (Phil: a dashed 'T adds this' card opened another day's visit of the place, 'This visit is over'): the
+    # stop page opens on the day tapped from and says 'T adds it <day> <time>'.
+    try:
+        if open_live() is not None and _o3_today_tile():
+            st, added = C.capture(3), None
+            for _ in range(12):
+                added = next((t for t in st.all_texts if 'T adds this' in t), None)
+                if added is not None:
+                    break
+                C.adb('shell', 'input', 'swipe', '540', '1500', '540', '900', '500'); st = C.capture(1.2)
+            if added is None:
+                V.check('o3-added-opens-day', None, 'no T-added card today')
+            elif V.tap_text(mid_screen(st, added), added):
+                C.capture(4)
+                seen_a, _ = V.texts_all(2)
+                V.check('o3-added-opens-day', any(t.startswith('T adds it ') for t in seen_a) and not seen_has(seen_a, 'This visit is over'),
+                        ' | '.join(t for t in seen_a if t.startswith('T ') or 'visit is over' in t)[:160])
+                C.screenshot('o3-added-stop')
+                V.back()
+            else:
+                V.check('o3-added-opens-day', False, 'tap failed: ' + added[:60])
+    except Exception as e:
+        V.check('o3-added-opens-day', None, f'error {e}'[:120])
     # ALL tile
     p = open_live() if o3_find_label(C.capture(1), 'Trip menu') is None else C.capture(1)
     if p is not None:
@@ -3642,7 +3673,7 @@ def offline_o3():
             ti = next((k for k, t in enumerate(seen_s) if t.startswith('T · ')), None)
             tcs = []
             for t in (seen_s[ti:] if ti is not None else []):
-                if t.endswith('Open that day') or t.startswith('Stop settings:') or t.startswith('GOOD BET'):
+                if t.endswith('Show that day') or t.startswith('Stop settings:') or t.startswith('GOOD BET'):
                     break
                 tcs.append(t)
             line = [t for t in tcs if re.match(r'^\d{1,2}:\d\d [AP]M – ', t) or re.match(r'^\d+%$', t) or 'No forecast yet' in t or 'This visit is over' in t
@@ -5374,7 +5405,7 @@ def pf_tcard(caps):
             continue
         seg = []
         for x in t[i:]:
-            if x.endswith('Open that day') or x.startswith('Stop settings:') or x.startswith('GOOD BET'):
+            if x.endswith('Show that day') or x.startswith('Stop settings:') or x.startswith('GOOD BET'):
                 break
             seg.append(x)
         # the screen whose segment holds the card's number wins, then the longer one (emulator run 7, 1 Dec 2026: the
@@ -6994,11 +7025,11 @@ def pf_round14_stops():
         pf_check('N5-6b', False, f"{s['date']} {s['name']}: page did not open"); pf_check('N5-6c', None, 'page did not open (see N5-6b)'); return
     labels = [c['label'] for cp in p['caps'] for c in cp.clickables]
     tc = p['tcard'] or []
-    vw = [t for t in tc if t in VERDICT_WORDS] + [l[:50] for l in labels if l.endswith('Open that day') and any(f': {w}' in l for w in VERDICT_WORDS)]
+    vw = [t for t in tc if t in VERDICT_WORDS] + [l[:50] for l in labels if l.endswith('Show that day') and any(f': {w}' in l for w in VERDICT_WORDS)]
     pct = [t for t in tc if PF_PCT.match(t.strip())]
     # look-around (5 Dec 2026): the strip's green box is the day you opened, no tile claims a best day any more; keep the
     # intent (a nailed page offers no day as worth going back for): no tile says best day or carries a chance number
-    best = [l[:60] for l in labels if l.endswith('Open that day') and (', best day' in l or re.search(r'\d+ percent chance', l))]
+    best = [l[:60] for l in labels if l.endswith('Show that day') and (', best day' in l or re.search(r'\d+ percent chance', l))]
     nailed = any(t in ('Nailed it', 'Nailed: done for this trip') or re.match(SW2_NAILED_DAY, t) for t in p['texts'])
     ok = nailed and not vw and not pct and not best
     pf_check('N5-6b', ok, f"{s['date']} {s['name'][:26]}: Nailed shown {nailed}; chance words {vw}; numbers {pct[:2]}; best day {best[:2]}", p['caps'][0] if p['caps'] else None)
@@ -7646,8 +7677,8 @@ def pf_stop_pages():
             wind = next((wind_of(c.all_texts) for c in caps0 if wind_of(c.all_texts)), None)
             vis = next((pf_after(c.all_texts, r'^visibility$') for c in caps0 if pf_after(c.all_texts, r'^visibility$')), None)
             pf_check('S18', bool(wind) and (wind == '—' or re.match(r'^\d+(/\d+)? mph', wind) is not None) and vis != '—', f'wind {wind!r}; visibility {vis!r}', caps0[0])
-            cards = [c['label'] for c in caps0[-1].clickables if c['label'].split(' | ')[0].endswith('Open that day')]
-            cards = cards or [c['label'] for cc in caps0 for c in cc.clickables if c['label'].split(' | ')[0].endswith('Open that day')]
+            cards = [c['label'] for c in caps0[-1].clickables if c['label'].split(' | ')[0].endswith('Show that day')]
+            cards = cards or [c['label'] for cc in caps0 for c in cc.clickables if c['label'].split(' | ')[0].endswith('Show that day')]
             past_tiles = []
             for lab in cards:
                 m = re.match(r'^\w+ (\d{1,2}) (Nov|Dec|Jan)', lab)
@@ -7746,7 +7777,7 @@ def pf_stop_pages():
         want = f"From {order[i - 1]['name']}" if i > 0 else None
         got = next((t for t in pg['first'].all_texts if t.startswith('From ')), None)
         pf_check('S8', got == want, f"{ox['date']} {ox['time_label']} Oxbow Bend: screen {got!r}, by the clock {want!r}", pg['first'])
-        labs = [c['label'].split(' | ')[0] for cc in pg['caps'] for c in cc.clickables if c['label'].split(' | ')[0].endswith('Open that day')]
+        labs = [c['label'].split(' | ')[0] for cc in pg['caps'] for c in cc.clickables if c['label'].split(' | ')[0].endswith('Show that day')]
         past_best = []
         for lab in labs:
             m = re.match(r'^\w+ (\d{1,2}) (Nov|Dec|Jan)', lab)
