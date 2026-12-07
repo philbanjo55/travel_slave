@@ -8,7 +8,8 @@
 import {
   cardStatus, dayStatuses, elsewhereHint, mergePatch, ownMark, reviewMarkDates, reviewSendsMark, reviewStops, reviewSummary, MarkStatus,
 } from '../../src/services/dayReviewPure';
-import { aheadOk, bestPct } from '../../src/services/stopPagePure';
+import { aheadOk, bestPct, judgeStay } from '../../src/services/stopPagePure';
+import { pastVisitAt } from '../../src/services/cardWeather';
 import { makeReplanSoon } from '../../src/services/replanSoonCore';
 import { uploadResultText } from '../../src/utils/uploadResult';
 
@@ -111,6 +112,23 @@ eq('R7 one photo', uploadResultText(0, 1, 'Network request failed'), 'Upload fai
   eq('R3 flush sends at once (app to the background)', sent, ['T1', 'T1', 'T2']);
   await new Promise(r => setTimeout(r, 60));
   eq('R3 no second send after a flush', sent.length, 3);
+  // ---- follow-up (reviewer of 300f4a0): a mark set on a past day's row is dated by that visit (trip time); a row of
+  // today or later, or with no time, is marked now (null).
+  eq('R2b past row: its 7:30 AM Jackson start', pastVisitAt('2026-12-06', 7 * 60 + 30, TZ, '2026-12-07'), '2026-12-06T14:30:00.000Z');
+  eq('R2b today row: now', pastVisitAt('2026-12-07', 7 * 60 + 30, TZ, '2026-12-07'), null);
+  eq('R2b later row: now', pastVisitAt('2026-12-08', 9 * 60, TZ, '2026-12-07'), null);
+  eq('R2b no time: now', pastVisitAt('2026-12-06', null, TZ, '2026-12-07'), null);
+  eq('R2b no date: now', pastVisitAt(null, 600, TZ, '2026-12-07'), null);
+  // ---- R4b: a long stay under way today (Moulton 9:00 AM - 1:00 PM, now 11:28 AM): best around 10:00 AM (73%) is behind
+  // you; read from now on it is the 11:15 AM slot (40%), still inside the stay.
+  const st = [{ m: 540, p: 50 }, { m: 600, p: 73 }, { m: 675, p: 40 }, { m: 720, p: 30 }];
+  const allStay = judgeStay(st, s => s.m, s => s.p, 540, 240, null);
+  const cut = aheadOk(null, 688, (m: any) => m as number);
+  const leftStay = judgeStay(st, s => s.m, s => s.p, 540, 240, cut ? (s => cut(s.m as any)) : null);
+  eq('R4b whole stay best (old reading)', allStay.best?.min, 600);
+  eq('R4b under way: best from now on', leftStay.best?.min, 675);
+  const lateCut = aheadOk(null, 800, (m: any) => m as number);
+  eq('R4b nothing left in the stay', judgeStay(st, s => s.m, s => s.p, 540, 240, lateCut ? (s => lateCut(s.m as any)) : null).best, null);
   console.log(fail ? `${fail} FAILED` : 'ALL PASS');
   if (fail) process.exit(1);
 })();

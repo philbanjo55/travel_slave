@@ -870,13 +870,21 @@ export const applyWeek = (tripId: string, apply: boolean) =>
 // Did an Accept reach the server after all (bug hunt 2, R6, 7 Dec 2026: on a weak signal the app gives up after 20 s and
 // said "Not applied" while the server had applied it)? Every applied whole-week Accept leaves a 'week_apply' run; one
 // made since sinceMs (less a margin for the phone's clock) means it did. null = could not ask (no signal).
-export async function weekAppliedSince(tripId: string, sinceMs: number): Promise<boolean | null> {
-  try {
-    const { data, error } = await supabase.from('solver_runs').select('id, created_at').eq('trip_id', tripId)
-      .eq('stats->>kind', 'week_apply').gte('created_at', new Date(sinceMs - 90_000).toISOString()).limit(1);
-    if (error) return null;
-    return (data ?? []).length > 0;
-  } catch { return null; }
+export async function weekAppliedSince(tripId: string, sinceMs: number, timeoutMs = 8_000): Promise<boolean | null> {
+  // Each check gives up after ~8 s (null = can't tell), so the Accept bar never sits at "Checking…" for ever.
+  const ctl = new AbortController();
+  let timer: ReturnType<typeof setTimeout> | null = null;
+  const late = new Promise<null>(res => { timer = setTimeout(() => { ctl.abort(); res(null); }, timeoutMs); });
+  const ask = (async (): Promise<boolean | null> => {
+    try {
+      const { data, error } = await supabase.from('solver_runs').select('id, created_at').eq('trip_id', tripId)
+        .eq('stats->>kind', 'week_apply').gte('created_at', new Date(sinceMs - 90_000).toISOString()).limit(1)
+        .abortSignal(ctl.signal);
+      if (error) return null;
+      return (data ?? []).length > 0;
+    } catch { return null; }
+  })();
+  try { return await Promise.race([ask, late]); } finally { if (timer) clearTimeout(timer); }
 }
 
 // Is this trip day already over (before today in the trip's timezone)?

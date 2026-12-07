@@ -76,12 +76,9 @@ export function usePhotoUpload(stopId: string, groupStopIds?: string[]) {
       .select('id')
       .single();
 
-    if (insertError) {
-      // the file is not listed anywhere: take it off again so a retry leaves no stray copy (bug hunt 2, R7)
-      const path = storage_url.split(`/public/${STORAGE_BUCKET}/`)[1];
-      if (path) supabase.storage.from(STORAGE_BUCKET).remove([path]).catch(() => {});
-      throw insertError;
-    }
+    // (the file is left in place when the insert fails: on a weak signal the row may have been saved and only the answer
+    // lost, and removing the file would leave a listed photo with no picture; a stray file costs only storage)
+    if (insertError) throw insertError;
 
     const dbId = inserted?.id || photoId;
     await downloadPhoto(dbId, storage_url).catch(() => {});

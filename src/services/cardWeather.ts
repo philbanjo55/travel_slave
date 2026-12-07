@@ -29,6 +29,16 @@ export function tripMs(date: string | null | undefined, minutes: number | null |
   } catch { return null; }
 }
 
+// When a mark tapped on a row was earned (bug hunt 2 follow-up, R2's class): a row of a day already over (date before
+// today, both the trip's own dates) is dated by its visit's start, so the mark lands on that day's visit, not on a later
+// visit of the place; today's or a later row (or no time) = null, the server dates it when it arrives.
+export function pastVisitAt(date: string | null | undefined, minutes: number | null | undefined, tz: string | null | undefined,
+                            today: string | null | undefined): string | null {
+  if (!date || !today || date >= today) return null;
+  const ms = tripMs(date, minutes, tz);
+  return ms != null ? new Date(ms).toISOString() : null;
+}
+
 // own = the stop's own row; rows = every stop's row of the day; atMs = the card's shown time; pos = where a stop is.
 export function weatherAt<T extends WxRowLike>(own: T | null | undefined, rows: T[] | null | undefined, atMs: number | null,
   pos?: (stopId: string) => Pos, ownId?: string): T | null {

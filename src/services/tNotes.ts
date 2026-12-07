@@ -142,6 +142,17 @@ export async function queueNote(tripId: string, date: string, text: string, mayH
   emit(tripId);
   if (mayHaveSent) later();
 }
+// A refused note put on another day and sent again (bug hunt 2 follow-up: a note refused with "That day is over" after
+// midnight can go on today instead of being lost).
+export async function moveWaiting(key: string, date: string) {
+  await loadWaiting();
+  const w = waiting.find(x => x.key === key);
+  if (!w) return;
+  waiting = waiting.map(x => (x.key === key ? { ...x, date, error: null, after: null } : x));
+  await saveWaiting();
+  emit(w.tripId);
+  await sendWaiting();
+}
 // Send a refused note again (Retry).
 export async function retryWaiting(key: string) {
   await loadWaiting();
