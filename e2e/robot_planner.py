@@ -511,7 +511,10 @@ def wanted_check():
             V.check('robot-wanted-opens-stop', False, 'the Wanted row could not be tapped')
     if shown and tapped:
         p = C.capture(4)
-        V.check('robot-wanted-opens-stop', V.has(p, shown[0][:20]) and V.has(p, 'Wanted, not today'),  # an off-day stop page has no time row (by design)
+        # 7 Dec 2026 (fix F7): a Wanted row opens on its best day, T's time there, with the line
+        # "T goes Mon 3:08 PM · not on a day of yours"; with no T visit ahead it still reads "Wanted, not today"
+        V.check('robot-wanted-opens-stop', V.has(p, shown[0][:20]) and (V.has(p, 'Wanted, not today')
+                or any(' · not on a day of yours' in t for t in p.all_texts)),
                 ' | '.join(t[:40] for t in p.all_texts[:12]))
         V.check('robot-wanted-no-object-text', not V.has(p, '[object Object]'))
         V.back(); time.sleep(1)
