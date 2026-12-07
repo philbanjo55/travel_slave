@@ -7,7 +7,7 @@ import { colors, spacing, radius, typography } from '../../theme';
 import {
   Plan, PlanRun, PlanVisit, applyPreview, fetchDayRuns, fetchMultiRuns, fetchPlans, hhmm, ago, latestByDay,
   planDay, planDays, planTitle, runTripDates, LIGHT_WORDS, usesT, latestT, waitForT, fetchTDays,
-  canApply, applyPlan, clock12, dateAt, joinRepeats, daySky, knownDaySky, runHasSky, DaySky,
+  canApply, applyPlan, clock12, dateAt, joinRepeats, daySky, knownDaySky, runHasSky, DaySky, tzMinutes,
 } from '../../services/planner';
 import { daylit, stayBestAt } from '../../services/stopPagePure';
 import { onPlanLanded, startReplanNow, failReplanNow, useReplanNow } from '../../services/replanNowStore';
@@ -26,6 +26,7 @@ import { AsideCtx, asideSplit, lengthsFrom, nailedFrom, wantedLines } from '../.
 import { useTripSettings } from '../../services/stopsPage';
 import { useTripClock } from '../../services/tripClock';
 import { OPTION3_UI } from '../../utils/variant';
+import { openVisit } from '../../services/openVisit';
 
 const MODE_TEXT: Record<string, string> = {
   forecast: 'Forecast for this day',
@@ -35,13 +36,18 @@ const MODE_TEXT: Record<string, string> = {
   preview: "Preview: this week's forecast played as this day",
 };
 
-// Opens a plan's stop on whichever trip day holds it now.
+// Opens a plan's visit as the trip page's cards do (services/openVisit, 7 Dec 2026, F6: Monday's Glacier View, Cunningham
+// and Teton Point opened Sunday's and Saturday's rows, over): your row of the place on the plan's day, else your row not
+// yet over, else the place on no day, with the plan's day and the visit's time shown on the whole stop page.
 function useOpenStop() {
   const navigation = useNavigation<any>();
   const { currentTripData } = useTripStore();
-  return (stopId: string) => {
-    const day = currentTripData?.days.find((d: any) => (d.stops || []).some((x: any) => x.id === stopId));
-    if (day) navigation.navigate('StopDetail', { stopId, dayId: day.id });
+  return (v: { stop_id: string; name?: string | null; start?: string | null }, date: string | null | undefined, tz?: string) => {
+    const ttz = currentTripData?.trip?.timezone ?? tz;
+    const nowIso = new Date().toISOString();
+    const o = openVisit({ stopId: v.stop_id, name: v.name }, { date: date ?? null, time: v.start ? clock12(v.start, ttz) : null },
+      currentTripData?.days ?? [], { date: dateAt(ttz), min: tzMinutes(nowIso, ttz) ?? 0 }, (currentTripData as any)?.aside ?? [], v.stop_id);
+    if (o) navigation.navigate('StopDetail', { stopId: o.stopId, dayId: o.dayId, ...(o.viewDate ? { viewDate: o.viewDate } : {}), ...(o.tTime ? { tTime: o.tTime } : {}) });
   };
 }
 
@@ -366,7 +372,7 @@ export function PlanBody({ tripId, run, plans, byDay, initialRank, onRank }: {
             return (
               <View key={`${v.stop_id}-${i}`}>
                 {head ? <Text style={[styles.label, { marginTop: spacing.md }]}>{dayLabel(head).toUpperCase()}</Text> : null}
-                <VisitRow v={v} tz={tz} mine={plan.rank === 0} run={run} dayFirst={i === 0 || !!head} over={clock.over(d)} bestAt={bestAtOf(v)} onDay={placeOnList(v)} onPress={() => openStop(v.stop_id)} />
+                <VisitRow v={v} tz={tz} mine={plan.rank === 0} run={run} dayFirst={i === 0 || !!head} over={clock.over(d)} bestAt={bestAtOf(v)} onDay={placeOnList(v)} onPress={() => openStop(v, d, tz)} />
               </View>
             );
           })}

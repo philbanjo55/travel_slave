@@ -8,6 +8,7 @@ import { solverAction, ago } from '../services/planner';
 import { useLive, useNow, showFor } from '../components/planner/CameraView';
 import { nightAt, pictureClock, pictureWords, readingLine, CamBadge } from '../services/cameraAge';
 import { colors, typography, spacing } from '../theme';
+import { useTripStore } from '../store/tripStore';
 
 // Feeds (TEST app only, Phil 3 Nov 2026): every live feed for the trip on one page, an addition to
 // the stop pages. Cameras within 50 km with what the archive saw (live, frozen, night, offline) and
@@ -61,6 +62,11 @@ function clock(iso: string | null | undefined, tz?: string | null, seconds = fal
     return new Intl.DateTimeFormat('en-US', { timeZone: tz ?? undefined, hour: 'numeric', minute: '2-digit', ...(seconds ? { second: '2-digit' } : {}) }).format(d)
       .replace(/[\u00a0\u202f\u2009]/g, ' ');
   } catch { return format(d, seconds ? 'h:mm:ss a' : 'h:mm a'); }
+}
+// "Dec 6": a date in the trip's time zone (never the phone's)
+function dayIn(iso: string, tz: string | null): string {
+  try { return new Intl.DateTimeFormat('en-US', { timeZone: tz ?? undefined, month: 'short', day: 'numeric' }).format(new Date(iso)); }
+  catch { return format(new Date(iso), 'MMM d'); }
 }
 function tzName(tz: string | null | undefined): string | null {
   if (!tz) return null;
@@ -162,7 +168,9 @@ export default function FeedsScreen() {
 
   const u = data?.updated;
   // The trip's time: the cameras' zone (all of a trip's cameras share one).
-  const tz = data?.cameras.find(c => c.tz)?.tz ?? null;
+  // the trip's own zone first (F11, 7 Dec 2026: 'silent since' read the phone's date), else the cameras'
+  const tripTz = useTripStore((st: any) => (st.currentTripData?.trip?.id === tripId ? st.currentTripData?.trip?.timezone ?? null : null));
+  const tz = tripTz ?? data?.cameras.find(c => c.tz)?.tz ?? null;
   const tzLabel = tzName(tz);
   // Stacked: the name on one line, the time under it, so nothing runs off a phone's edge
   // (3 Nov 2026: the Ensemble row ran past the right margin).
@@ -242,7 +250,7 @@ export default function FeedsScreen() {
           );
         })}
         {silent.length ? (
-          <Text style={styles.small}>Not reporting: {silent.map(s => `${s.name ?? s.icao} (${s.icao})${s.obs ? `, silent since ${format(new Date(s.obs.hr), 'MMM d')}` : ''}`).join('; ')}.</Text>
+          <Text style={styles.small}>Not reporting: {silent.map(s => `${s.name ?? s.icao} (${s.icao})${s.obs ? `, silent since ${dayIn(s.obs.hr, tz)}` : ''}`).join('; ')}.</Text>
         ) : null}
 
         {u ? <Text style={styles.section}>LAST UPDATED</Text> : null}
