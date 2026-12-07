@@ -14,8 +14,7 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 
 | # | Item | Status |
 |---|------|--------|
-| 4c | **Hunt for more bugs like the stop page one** (you, 7 Dec ~8:15 AM ET) | All 12 built with your stop fix. Emulator side by side with the old app (7 Dec ~1 PM ET): the new checks pass; every other fail was a server slowdown or test timing. Before / after for your OK: https://claude.ai/artifact/X6BwvDxj2fchfph3cJi5x1 . Also rides in this batch: the end-of-day review's top line said 'T re-planned' while the later days were still planning. |
-| 4b | **Stop page opens the wrong day** (you, 7 Dec ~7:40 AM ET) | Built with the 12 bug-hunt fixes (row 4c); before / after for your OK: https://claude.ai/artifact/X6BwvDxj2fchfph3cJi5x1 |
+| 4c | **End-of-day review: top line** (left from 6 Dec) | Right after Save it says 'T re-planned' while the later days are still planning. Fix next, small. |
 | 7 | **Camera-look margin** on Teton Live | Running since the 4 Dec roll; compare on mixed mornings, then report. |
 | 9b2 | **Two park calls** (you, weekdays; not done yet) | Ranger 307-739-3399: Signal Mountain / Colter Bay lots plowed, Taggart trails open for skiing. Teton County Parks 307-733-5056: Emily Stevens lot plowed, levee groomed. |
 | 9c | **Call the park road line 307-739-3682** (you) | Mid-December, then the night before each ski day. |
