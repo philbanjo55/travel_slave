@@ -14,7 +14,7 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 
 | # | Item | Status |
 |---|------|--------|
-| 4c | **Hunt for more bugs like the stop page one** (you, 7 Dec ~8:15 AM ET) | Three checkers done ~9:05 AM ET: 12 to fix confirmed. Today's stop fix is half-done (weather, Sun & Moon / 3D, cameras, routes stay on your row's day; Cunningham Mon and Jenny Lake Tue still open Sunday's finished visit); Stops page cards open a finished first visit; a moved card opens at your time; a day tab can show the previous day's plan; a Nailed mark from a T-added card reads the wrong day; the old Planner, Wanted rows, set-aside cards, menu and nightly alert open the wrong day or stack screens; Feeds / Find my spot dates. Left: 3 rare / tiny. Your call: fix all 12 together with the stop fix (one emulator run, then before / after)? Two design questions after that. |
+| 4c | **Hunt for more bugs like the stop page one** (you, 7 Dec ~8:15 AM ET) | Three checkers done ~9:05 AM ET: 12 to fix confirmed. Today's stop fix is half-done (weather, Sun & Moon / 3D, cameras, routes stay on your row's day; Cunningham Mon and Jenny Lake Tue still open Sunday's finished visit); Stops page cards open a finished first visit; a moved card opens at your time; a day tab can show the previous day's plan; a Nailed mark from a T-added card reads the wrong day; the old Planner, Wanted rows, set-aside cards, menu and nightly alert open the wrong day or stack screens; Feeds / Find my spot dates. Left: 3 rare / tiny. **You (7 Dec ~9:10 AM ET): yes, fix all 12.** Building on the stop-fix branch now; then one emulator run, then before / after for your OK. Two design questions after that. |
 | 4b | **Stop page opens the wrong day** (you, 7 Dec ~7:40 AM ET) | 1. A 'T adds this' card opened another visit of that place (Glacier View: Sunday's 7:45 AM row), so the page showed Sunday's chart and 'This visit is over'. Fix: open it for the day you tapped (Mon, T 8:45 AM). 2. Tapping a day card on the stop page threw you back to the trip page (built that way). Fix: it switches the chart to that day and stays. Built 7 Dec ~7:50 AM ET (branch claude/stop-day-view 930b0e2, display only): a T-added card opens on the day you tapped with T's time and a line 'T adds it Mon 8:45 AM · your row is Thu'; a day card shows that day's graph and you stay. Emulator run 47824508063 started 7:52 AM ET; then before / after for your OK. |
 | 4a | **End-of-day review** (new, 5 Dec) | After the last stop or a 'Day done' tap: walk each stop, mark Nailed / Go back for better / Missed, photos, a note; T re-plans from the marks. Before / after drawn 6 Dec: https://claude.ai/artifact/6QNDBWcp7hu7YQnu4ZFb8t. You OK'd it 6 Dec ("End of day review looks good"). Built and passed the emulator (every review check, online and offline; two small bugs it found fixed). Before / after from the real app: https://claude.ai/artifact/AiyrbthMzfWQSRwKtzAXjN. You OK'd it 6 Dec evening; sent to your TEST app (instant update). Wording of the top line to tidy in the next batch. |
 | 7 | **Camera-look margin** on Teton Live | Running since the 4 Dec roll; compare on mixed mornings, then report. |
@@ -23,7 +23,7 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 
 ## Decision needed (you)
 
-- **Fix the 12 confirmed bugs together with the stop fix?** My pick: yes, one emulator run, then before / after.
+Nothing right now.
 
 ## Later (parked)
 
