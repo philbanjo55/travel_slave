@@ -3546,7 +3546,7 @@ def option3_checks():
             elif V.tap_text(mid_screen(st, added), added):
                 C.capture(4)
                 seen_a, _ = V.texts_all(2)
-                V.check('o3-added-opens-day', any(t.startswith('T adds it ') for t in seen_a) and not seen_has(seen_a, 'This visit is over'),
+                V.check('o3-added-opens-day', any(t.startswith('T adds it ') or (t.startswith('T goes ') and ' · your row is ' in t) or t.startswith('Showing ') for t in seen_a) and not seen_has(seen_a, 'This visit is over'),
                         ' | '.join(t for t in seen_a if t.startswith('T ') or 'visit is over' in t)[:160])
                 C.screenshot('o3-added-stop')
                 V.back()
@@ -7873,7 +7873,8 @@ def pf_stop_pages():
     bad, ev = [], []
     for pg in ahead_pages:
         tx = pg['texts']
-        tl = next((t for t in tx if t.startswith('T goes ')), None)
+        # 7 Dec 2026: a page opened for a T visit also has a header line 'T goes 11:30 AM · your row is 8:30 AM'; read the T card's own line
+        tl = next((t for t in tx if t.startswith('T goes ') and ' · your row is ' not in t), None)
         win = next((m for t in tx for m in [re.match(r'^(\d{1,2}:\d\d [AP]M) – (\d{1,2}:\d\d [AP]M) · best of the day', t)] if m), None)
         if not tl or not win:
             continue
@@ -7924,7 +7925,8 @@ def pf_round10_stops():
     # ---- R3-3
     bad3, ev3 = [], []
     for st, tx, caps in pages:
-        tl = next((t for t in tx if t.startswith('T goes ')), None)
+        # 7 Dec 2026: a page opened for a T visit also has a header line 'T goes 11:30 AM · your row is 8:30 AM'; read the T card's own line
+        tl = next((t for t in tx if t.startswith('T goes ') and ' · your row is ' not in t), None)
         win = next((m for t in tx for m in [re.match(r'^(\d{1,2}:\d\d [AP]M) – (\d{1,2}:\d\d [AP]M) · best of the day', t)] if m), None)
         m = re.search(r'its best hour goes to (.+)$', tl or '')
         if not tl or not win or not m:

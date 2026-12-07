@@ -39,7 +39,7 @@ const lightWord = (x: string | null | undefined) => (!x ? null : x === 'back' ? 
 const shortDay = (d: string) => format(parseISO(d), 'EEE');
 
 export default function StopTCard({ stopId, planner: rowPlanner, tripId, tripDate: rowDate, days, timeLabel: rowTime, tz: tripTz, name,
-  duration: rowDuration, camNow, viewDate, tTime }: {
+  duration: rowDuration, camNow, viewDate, tTime, viewPlanner, onShowDay }: {
   stopId: string; planner: DayPlanner | null; tripId: string | null; tripDate: string | null; days: any[];
   timeLabel: string | null; tz?: string; name?: string | null; duration?: number | null;
   // what the nearest cameras see now (round 10, R3-2): said under today's number when their majority reads against it
@@ -47,6 +47,9 @@ export default function StopTCard({ stopId, planner: rowPlanner, tripId, tripDat
   // the day to show first when it is not the row's own (a dashed "T adds this" card on another day, 7 Dec 2026) and T's
   // time on that card
   viewDate?: string | null; tTime?: string | null;
+  // the page's own read of viewDate's plan (7 Dec 2026: one read for the whole page), and the page's day switch: a tap on
+  // a day card shows that day on the WHOLE stop page, not only on this card (F1)
+  viewPlanner?: DayPlanner | null; onShowDay?: (date: string) => void;
 }) {
   // The day shown on the card (Phil, 7 Dec 2026: a tap on a day card threw him back to the trip page; he wanted that day's
   // chart here). The row's own day by default; a tap on a day card shows that day: its chart, T's visit that day, its
@@ -55,7 +58,8 @@ export default function StopTCard({ stopId, planner: rowPlanner, tripId, tripDat
   useEffect(() => { setSel(viewDate ?? rowDate); }, [viewDate, rowDate]);
   const ownDay = sel === rowDate;
   const [selPl, setSelPl] = useState<{ date: string; p: DayPlanner | null } | null>(null);
-  const planner: DayPlanner | null = ownDay ? rowPlanner : selPl && selPl.date === sel ? selPl.p : null;
+  const usesView = !ownDay && viewPlanner !== undefined && sel === viewDate;
+  const planner: DayPlanner | null = ownDay ? rowPlanner : usesView ? viewPlanner ?? null : selPl && selPl.date === sel ? selPl.p : null;
   const tripDate = sel;
   const timeLabel = ownDay ? rowTime : null;
   const duration = ownDay ? rowDuration : null;
@@ -96,9 +100,17 @@ export default function StopTCard({ stopId, planner: rowPlanner, tripId, tripDat
   const at = (t: string) => tzMinutes(t, tz);
   const youMin = labelMinutes(timeLabel);
   const endMin = youMin != null ? youMin + Math.max(0, duration ?? 0) : null;
-  // the row's own visit (the strip's words and the settings' mark speak of it whatever day is shown)
+  // the row's own visit (the strip's words and the settings' mark speak of it whatever day is shown). Opened from a card
+  // that T moves on this day (7 Dec 2026, F3: Mon's Moulton, your 8:30 AM, T's 11:30 AM): over / under way by T's time,
+  // the time the trip page's card shows (it read "This visit is over" at 12:35 PM while the trip page had it under way).
   const rowYou = labelMinutes(rowTime);
-  const rowOver = visitOver(rowDate, rowYou, rowYou != null ? rowYou + Math.max(0, rowDuration ?? 0) : null, today, clock.min);
+  const byT = viewDate === rowDate && !!tTime && labelMinutes(tTime) != null;
+  const judgeMin = byT ? labelMinutes(tTime) : rowYou;
+  // T's own stay at that time (Moulton 11:30 AM - 3:45 PM), else your row's length
+  const tStay = byT ? (rowPlanner?.best?.visits ?? []).find(v => v.start && v.end && samePlace(week, v.stop_id, stopId)
+    && Math.abs((tzMinutes(v.start, tz) ?? -999) - judgeMin!) < 10) : null;
+  const judgeEnd = judgeMin == null ? null : tStay ? tzMinutes(tStay.end!, tz) ?? judgeMin : judgeMin + Math.max(0, rowDuration ?? 0);
+  const rowOver = visitOver(rowDate, judgeMin, judgeEnd, today, clock.min);
   // another day than the row's has no visit of yours: over only when the whole day is
   const over = ownDay ? rowOver : !!tripDate && tripDate < today;
   // T's visit of the place on another shown day (the one at the dashed card's time when opened from it)
@@ -224,7 +236,8 @@ export default function StopTCard({ stopId, planner: rowPlanner, tripId, tripDat
     : vd ? { text: VERDICT_TEXT[vd], color: VCOLOR[vd], solid: vd === 'good' } : null;
   // "At your 6:25 AM – 10:30 AM: best around 8:00 AM, inside your stay" (S9) / "At your 7:15 AM: before sunrise"
   // a stop under way today says so beside the same number its trip card shows (NEW-4, round 5)
-  const underWay = !over && !!tripDate && tripDate === today && youMin != null && clock.min >= youMin && clock.min < (endMin ?? youMin + 1);
+  // (by T's time when the page was opened for T's moved visit: no "Under way · At your 8:30 AM" before T's 11:30 AM, F3)
+  const underWay = !over && !!tripDate && tripDate === today && youMin != null && judgeMin === youMin && clock.min >= youMin && clock.min < (endMin ?? youMin + 1);
   const range = stay.long ? `${timeLabel} – ${minutesLabel(endMin!)}` : timeLabel;
   const youText0 = youMin == null ? null : over ? null
     : dark ? `At your ${range}: ${dark}`
@@ -236,7 +249,7 @@ export default function StopTCard({ stopId, planner: rowPlanner, tripId, tripDat
 
   return (
     <View style={st.card}>
-      {!ownDay && sel && tripId ? <PlannerFor key={sel} tripId={tripId} date={sel} days={days} onPlanner={(date, p) => setSelPl({ date, p })} /> : null}
+      {!ownDay && !usesView && sel && tripId ? <PlannerFor key={sel} tripId={tripId} date={sel} days={days} onPlanner={(date, p) => setSelPl({ date, p })} /> : null}
       <View style={st.hd}>
         <Text style={st.lbl}>T · {tripDate ? format(parseISO(tripDate), 'EEE d MMM').toUpperCase() : 'THIS STOP'}</Text>
         {pill ? <Text style={[st.pill, pill.solid ? st.pillOk : { color: pill.color, borderColor: pill.color }]}>{pill.text}</Text> : null}
@@ -332,8 +345,8 @@ export default function StopTCard({ stopId, planner: rowPlanner, tripId, tripDat
                     // a swipe that ended on a card is not a tap (emulator run 186: a page swipe opened Sunday)
                     const pp = pressAt.current;
                     if (pp && (Math.abs(e.nativeEvent.pageX - pp.x) > 10 || Math.abs(e.nativeEvent.pageY - pp.y) > 10)) return;
-                    // shows that day here (Phil, 7 Dec 2026: it used to go back to the trip page)
-                    setSel(d.date);
+                    // shows that day here (Phil, 7 Dec 2026: it used to go back to the trip page), on the whole page
+                    if (onShowDay) onShowDay(d.date); else setSel(d.date);
                   }}
                   accessibilityRole="button" accessibilityLabel={`${format(parseISO(d.date), 'EEEE d MMM')}: ${nailedHere ? (markOn && markOn !== d.date ? `nailed ${format(parseISO(markOn), 'EEEE')}` : 'nailed') : past ? `over, ${mw.tile.toLowerCase()}` : tEarlier ? `T had it at ${clock12(tEarlier.start, tz)}, already over, ${mw.tile.toLowerCase()}` : mineEarlier ? `your ${rowTime ?? 'visit'}, already over, ${mw.tile.toLowerCase()}` : typ ? 'typical light' : odds != null ? `${odds} percent chance, ${VERDICT_TEXT[ko!]}${tGoes ? `, T goes at ${clock12(tVisit!.start, tz)}` : ", not in T's plan"}` : "no forecast"}${d.date === rowDate ? ', the day you opened' : ''}${here && d.date !== rowDate ? ', shown above' : ''}. Show that day`}>
                   <Text style={[st.dyA, here && { color: colors.textPrimary }]}>{format(parseISO(d.date), 'EEE d')}</Text>

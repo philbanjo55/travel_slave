@@ -40,9 +40,11 @@ function lensPair(job: SpotJob, row: Lens): Pair {
   };
 }
 
-// A daylight moment for the picture: today's solar noon at the spot.
-function noonAt(lng: number) {
-  const d = new Date(); d.setUTCHours(12, 0, 0, 0);
+// A daylight moment for the picture: solar noon at the spot, on the stop's own day when known (F12, 7 Dec 2026: the lens
+// previews were lit at today's noon while Open in 3D used the stop's day), else today.
+function noonAt(lng: number, date?: string | null) {
+  const d = date && /^\d{4}-\d{2}-\d{2}$/.test(date) ? new Date(`${date}T12:00:00Z`) : new Date();
+  d.setUTCHours(12, 0, 0, 0);
   return d.getTime() - (lng / 15) * 3600e3;
 }
 
@@ -77,8 +79,6 @@ export default function PhotoSpotScreen() {
   const rows = r?.ok ? (r.lenses ?? []) : [];
   const row = rows.find(x => x.id === pick) ?? rows.find(x => x.best) ?? rows[0] ?? null;
   const pair = useMemo(() => (job && row && r?.ok ? lensPair(job, row) : null), [job?.id, row?.id, r?.ok]);
-  const t = useMemo(() => noonAt(row?.lng ?? 0), [row?.lng]);
-  const sun = useMemo(() => (row ? sunPosition(t, row.lat, row.lng) : null), [t, row?.lat, row?.lng]);
   const added = row ? job?.shots?.[row.id] : null;
   // The stop's trip (the trip on the phone when it holds the stop, else asked once), its sun plan and photos, for the
   // full screen's saves and reference photo.
@@ -96,6 +96,8 @@ export default function PhotoSpotScreen() {
   }, [stopId, inStore]);
   const tripId: string | null = inStore ? tripData?.trip?.id ?? null : askedTrip;
   const planStop = useSunStop(tripId, stopId ?? '');
+  const t = useMemo(() => noonAt(row?.lng ?? 0, planStop?.date), [row?.lng, planStop?.date]);
+  const sun = useMemo(() => (row ? sunPosition(t, row.lat, row.lng) : null), [t, row?.lat, row?.lng]);
   const livePair = added ? planStop?.pairs.find(p => p.vantage_id === added) ?? null : null;
   // The shot the full screen edits: the added shot as it stands now (its stand spot and framing may have been saved
   // since), else this lens's spot under the added shot's id, else the not-yet-added spot (made by the first save).

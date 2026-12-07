@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   View, Text, StyleSheet, ScrollView, TouchableOpacity,
   Image, Linking, Dimensions, Alert, ActivityIndicator,
@@ -11,7 +11,7 @@ import { getPhotoUri } from '../services/photoCache';
 import { usePhotoUpload } from '../hooks/usePhotoUpload';
 import { useTripStore } from '../store/tripStore';
 import StopTCard from '../components/planner/StopTCard';
-import { labelMinutes, minutesLabel, skyAt, skyWords, tzMinutes } from '../services/planner';
+import { clock12, labelMinutes, minutesLabel, skyAt, skyWords, tzMinutes } from '../services/planner';
 import { daylit, judgeStay, staySkyLine, visitOver, weatherFromT } from '../services/stopPagePure';
 import { driveBetween, overlapsOf, useDayDrives, useTripClock } from '../services/tripClock';
 import { driveWords } from '../services/dayOrder';
@@ -111,7 +111,7 @@ export default function StopDetailScreen() {
   const route = useRoute<any>();
   const insets = useSafeAreaInsets();   // the page draws under Android's Home / Back buttons: keep its end above them
   const { stopId, dayId } = route.params;
-  // opened from a dashed "T adds this" card on another day (TripScreen, 7 Dec 2026): that day on the T card, T at tTime
+  // opened for one of T's visits (services/openVisit, 7 Dec 2026): the day it is on (viewDate) and T's time there (tTime)
   const viewDate: string | undefined = route.params?.viewDate;
   const tTime: string | undefined = route.params?.tTime;
   const { currentTripData } = useTripStore();
@@ -126,32 +126,79 @@ export default function StopDetailScreen() {
   // through the app"). Its notes run long (parking, the CAMERAS TO CHECK block).
   const [infoOpen, setInfoOpen] = useState(false);
 
-  const day = currentTripData?.days.find((d: any) => d.id === dayId);
+  const allDays: any[] = currentTripData?.days ?? [];
+  const day = allDays.find((d: any) => d.id === dayId);
   // A stop on no day (TEST app, "Wanted, not today", Phil 5 Dec 2026: a rated stop an Accept took off its day) opens
   // from the trip's aside list, on its own (no day, no stop before it).
   const offDay = !day ? (currentTripData as any)?.aside?.find((s: any) => s.id === stopId) ?? null : null;
-  const stops = day?.stops || (offDay ? [offDay] : []);
+  // A place with no row of yours ahead, opened for T's visit on viewDate (7 Dec 2026, F1: Mon's dashed Cunningham Cabin
+  // opened Sunday's 4:30 PM row, over): the place on its own, from its last row, with no row's day or time.
+  const placeOnly = !day && !offDay ? allDays.flatMap((d: any) => d.stops ?? []).find((s: any) => s.id === stopId) ?? null : null;
+  const noRow = offDay ?? placeOnly;
+  const stops = day?.stops || (noRow ? [noRow] : []);
   const stopIndex = stops.findIndex((s: any) => s.id === stopId);
   const stop = stops[stopIndex];
-  // the stop before this one by the clock (walk-through S8: list order after Accepts is not time order)
-  const prevStop: any = stop ? previousByClock<any>(stops, stop.id) : null;
+
+  const tripId0: string | null = currentTripData?.trip?.id ?? null;
+  const tripTz: string | undefined = currentTripData?.trip?.timezone ?? undefined;
+  const clock = useTripClock(tripTz);
+  // The day the page shows (7 Dec 2026, F1, Phil: "the whole page follows the day"): the row's own day, else the day of
+  // the T visit it was opened for (viewDate, at T's time tTime), else (a stop on no day) the trip's today; a tap on a day
+  // card of the T card shows that day. The row's own day with no time = exactly the page as it was.
+  const defDate: string | null = viewDate ?? day?.date ?? (noRow ? offDaySunDate(allDays, clock.date) : null);
+  const [shown, setShown] = useState<{ date: string | null; time: string | null }>({ date: defDate, time: tTime ?? null });
+  useEffect(() => { setShown({ date: defDate, time: tTime ?? null }); }, [defDate, tTime]);
+  const showDay = (d: string) => setShown(x => (x.date === d ? x : { date: d, time: null }));
+  // another day than the row's (or no row at all): the page reads that day's plan, sky, sun, cameras and route
+  const away = !!shown.date && shown.date !== (day?.date ?? null);
 
   // TEST app only (mockup S3e): the nearest camera's picture on top with the
   // forecast over it, the planner's chance for this stop, the weather folded.
-  const planner = useDayPlanner(PLANNER_ON ? currentTripData?.trip?.id ?? null : null, day?.date, currentTripData?.days ?? []);
+  const rowPlanner = useDayPlanner(PLANNER_ON ? tripId0 : null, day?.date, allDays);
+  const viewPlanner = useDayPlanner(PLANNER_ON && away ? tripId0 : null, away ? shown.date : null, allDays);
+  const planner = away ? viewPlanner : rowPlanner;
 
   // The weather headline reads the stay as the T card does (stopPagePure judgeStay, S9 round 5): a stay of 45 min or
   // more at its best moment ("4 of 6 say peaks hidden at 9:00 AM, best of your stay"), a shorter one at its start.
-  const skyTz = currentTripData?.trip?.timezone ?? planner?.run?.params?.tz;   // the trip's own zone (parity Q-17)
+  const skyTz = tripTz ?? planner?.run?.params?.tz;   // the trip's own zone (parity Q-17)
+  // T's visit of this place on the day shown (another day: the one at T's time when opened from its card)
+  const key = (n: unknown) => String(n ?? '').trim().toLowerCase();
+  // (your own day opened from T's moved card: T's visit at T's time there, for its length, F3)
+  const tVisit = useMemo(() => {
+    if (!stop || (!away && !shown.time)) return null;
+    const vs = (planner?.best?.visits ?? []).filter(v => v.start && (v.stop_id === stop.id || key(v.name) === key(stop.name)));
+    const want = labelMinutes(shown.time);
+    if (!vs.length) return null;
+    const gap = (v: any) => (want == null ? 0 : Math.abs((tzMinutes(v.start!, skyTz) ?? 0) - want));
+    const v = vs.reduce((a, b) => (gap(b) < gap(a) ? b : a));
+    return away || gap(v) < 10 ? v : null;
+  }, [away, stop?.id, stop?.name, planner?.best, shown.time, skyTz]);
+  // The time and length the page reads: your row's (or T's time for your row when opened from T's moved card, F3); on
+  // another day T's visit there; none when T does not go there that day.
+  const atTime: string | null = !away ? (shown.time ?? stop?.time_label ?? null) : shown.time ?? (tVisit?.start ? clock12(tVisit.start, skyTz) : null);
+  const tLen = tVisit?.start && tVisit?.end ? Math.round((Date.parse(tVisit.end) - Date.parse(tVisit.start)) / 60000) : null;
+  const atDur: number | null = (away || shown.time) && tLen && tLen > 0 ? tLen : stop?.duration_minutes ?? null;
   // (the daylight rule of the T card, round 8 NEWER-2: a long stay's best moment is never after sunset)
   const stayLit = daylit(stop?.lat, stop?.lng);
-  const stayRead = judgeStay(planner?.sky?.slots, s => tzMinutes(s.t, skyTz), s => s.out, labelMinutes(stop?.time_label), stop?.duration_minutes,
+  const stayRead = judgeStay(planner?.sky?.slots, s => tzMinutes(s.t, skyTz), s => s.out, labelMinutes(atTime), atDur,
     stayLit ? (s => stayLit(s.t)) : null);
   // a stay wholly before sunrise / after sunset says so in the weather line too (the card's own words, oneChance)
-  const stopHintNow = stop ? stopHint(stop.id, planner, stop.name, stop.time_label) : null;
+  const stopHintNow = stop && atTime ? stopHint(stop.id, planner, stop.name, atTime) : null;
   // the words are read at the moment of the chance shown beside them (round 12, NEW-3; the trip card does the same)
-  const stopSky = skyAt(planner?.sky, stop?.time_label, stop?.duration_minutes, skyTz,
+  const stopSky = skyAt(planner?.sky, atTime, atDur, skyTz,
     stopHintNow && !stopHintNow.done && !stopHintNow.dark ? Math.round(stopHintNow.p * 100) : null);
+  // Another day: the numbers row is the forecast of your row of the place that day, else of that day's stop nearest to
+  // it (stops on a trip day have their own forecast; this place has none for that day), named in the card's foot.
+  const shownDay: any = away ? allDays.find((d: any) => d.date === shown.date) ?? null : day;
+  const wxStop: any = useMemo(() => {
+    if (!away) return stop;
+    const ds: any[] = (shownDay?.stops ?? []).filter((x: any) => x.weather && x.weather.temperature_c != null);
+    const same = ds.filter(x => key(x.name) === key(stop?.name));
+    if (same.length) return same[0];
+    if (stop?.lat == null || stop?.lng == null) return null;
+    const d2 = (x: any) => (x.lat == null || x.lng == null ? 1e9 : (x.lat - stop.lat) ** 2 + ((x.lng - stop.lng) * Math.cos(stop.lat * Math.PI / 180)) ** 2);
+    return ds.reduce((a: any, b: any) => (!a || d2(b) < d2(a) ? b : a), null);
+  }, [away, shownDay, stop]);
   // The weather card keeps to plain facts on a trip T plans (S1). Decided before T's plan has loaded too (round 9, run
   // 10: the first seconds of Jenny Lake's page showed "EXCELLENT · Dry, calm, clear — go · 9 of 10 shootable" because
   // the card took "no plan yet" for "T does not plan this trip"); a trip T has no plan for at all shows the stars once
@@ -159,22 +206,32 @@ export default function StopDetailScreen() {
   const wxFromT = weatherFromT(PLANNER_ON, planner);
 
   const stopDark = stopHintNow?.dark ?? null;
-  // Is this visit over (trip time)? A visit that is over is history: no overlap or late-arrival line (sweep 2 #3).
-  const clock = useTripClock(skyTz);
-  const startMin = labelMinutes(stop?.time_label);
-  const endMin = startMin != null ? startMin + Math.max(0, Number(stop?.duration_minutes ?? 0)) : null;
-  const stopOver = visitOver(day?.date, startMin, endMin, clock.date, clock.min);
+  // Is this visit over (trip time)? A visit that is over is history: no overlap or late-arrival line (sweep 2 #3). Judged
+  // at the time the page reads (T's on another day; a day shown with no T visit is over only once the day is).
+  const startMin = labelMinutes(atTime);
+  const endMin = startMin != null ? startMin + Math.max(0, Number(atDur ?? 0)) : null;
+  const stopOver = startMin == null && away ? !!shown.date && shown.date < clock.date : visitOver(shown.date, startMin, endMin, clock.date, clock.min);
   // T's drive minutes between the day's stops (the trip page's own matrix), for the leg from the stop before by the clock
   const dayDrives = useDayDrives(OPTION3_UI ? currentTripData?.trip?.id ?? null : null, day?.date, stops.map((x: any) => x.id));
+  // the stop before this one by the clock (walk-through S8: list order after Accepts is not time order); on another day
+  // the stop before it in T's plan of that day, and that plan's route as the day's route (7 Dec 2026, F1)
+  const tRoute: any[] = useMemo(() => {
+    if (!away || !tVisit) return [];
+    const byId = new Map<string, any>([...allDays.flatMap((d: any) => d.stops ?? []), ...((currentTripData as any)?.aside ?? [])].map((x: any) => [x.id, x]));
+    return [...(planner?.best?.visits ?? [])].filter(v => v.start).sort((a, b) => String(a.start).localeCompare(String(b.start)))
+      .map(v => (v === tVisit ? stop : byId.get(v.stop_id))).filter(Boolean);
+  }, [away, tVisit, planner?.best, allDays, currentTripData, stop]);
+  const prevStop: any = !stop ? null : away ? (tRoute.length ? tRoute[tRoute.indexOf(stop) - 1] ?? null : null) : previousByClock<any>(stops, stop.id);
   const { cams: camsNow, reload: reloadCams } = useNearbyFrames(PLANNER_ON && stop?.lat != null && stop?.lng != null
     ? { lat: stop.lat, lng: stop.lng } : null);
   // Sweep 2 (#14, B-13): a visit that is over shows the cameras' pictures from its own day near its time, else today's
-  // pictures labelled with their day (never today's live picture as if it were that day's sky)
-  const visitStartMs = stopOver ? tripMs(day?.date, startMin, skyTz) : null;
-  const visitEndMs = stopOver ? tripMs(day?.date, endMin, skyTz) : null;
-  const pastAsk = PLANNER_ON && stopOver && stop?.lat != null && stop?.lng != null && !!day?.date && visitStartMs != null && visitEndMs != null;
+  // pictures labelled with their day (never today's live picture as if it were that day's sky). The day shown's visit
+  // (7 Dec 2026, F1): a day still ahead shows the live view, never a past row's pictures.
+  const visitStartMs = stopOver ? tripMs(shown.date, startMin, skyTz) : null;
+  const visitEndMs = stopOver ? tripMs(shown.date, endMin, skyTz) : null;
+  const pastAsk = PLANNER_ON && stopOver && stop?.lat != null && stop?.lng != null && !!shown.date && visitStartMs != null && visitEndMs != null;
   const visitCams = useVisitFrames(pastAsk ? { lat: stop.lat, lng: stop.lng } : null,
-    pastAsk ? { date: day!.date, startMs: visitStartMs!, endMs: visitEndMs!, tz: skyTz ?? null } : null);
+    pastAsk ? { date: shown.date!, startMs: visitStartMs!, endMs: visitEndMs!, tz: skyTz ?? null } : null);
   const pastOnDay = pastAsk && !!visitCams && visitCams.length > 0;
   // while the visit's pictures load the space stays (null = loading); with none from that day, today's
   const cams = pastAsk ? (visitCams == null ? null : pastOnDay ? visitCams : camsNow) : camsNow;
@@ -196,11 +253,17 @@ export default function StopDetailScreen() {
   // Sweep 2 #3 (B-5): the trip page said "20 min drive, but the stops overlap by 1h" and the stop page nothing. For a visit
   // still ahead, the same words from the same functions (dayOrder driveBetween + driveWords: the leg from the stop before by
   // the clock); with no drive minutes yet, the trip page's overlap note ("Overlaps Oxbow Bend", dayOrder overlapsOf).
-  // "T adds it Mon 8:45 AM · your row is Thu" (7 Dec 2026): the header's times belong to the row opened, not the T card's day
-  const viewLine = viewDate && day?.date && viewDate !== day.date
-    ? `T adds it ${format(parseISO(viewDate), 'EEE')}${tTime ? ` ${tTime}` : ''} · your row is ${format(parseISO(day.date), 'EEE')}` : null;
+  // What the page is showing when it is not your row as it stands (7 Dec 2026, F1 / F3): "T goes Mon 8:45 AM · your row
+  // is Thu 1:45 PM", "T goes 11:30 AM · your row is 8:30 AM", "Showing Wed · T doesn't go there that day".
+  const ddd = (d: string) => format(parseISO(d), 'EEE');
+  const rowWords = day?.date ? `your row is ${away ? `${ddd(day.date)} ` : ''}${stop.time_label ?? ''}`.trim()
+    : offDay ? 'not on a day of yours' : 'no row of yours ahead';
+  const tWords = away && shown.date ? (atTime ? `T goes ${ddd(shown.date)} ${atTime}` : `Showing ${ddd(shown.date)} · T doesn't go there that day`) : null;
+  const movedHere = !away && !!shown.time && labelMinutes(shown.time) != null && labelMinutes(stop.time_label) != null
+    && Math.abs(labelMinutes(shown.time)! - labelMinutes(stop.time_label)!) >= 10;
+  const viewLine = tWords ? (offDay && !atTime ? null : `${tWords} · ${rowWords}`) : movedHere ? `T goes ${shown.time} · ${rowWords}` : null;
   const legLine = (() => {
-    if (stopOver || !PLANNER_ON) return null;
+    if (stopOver || !PLANNER_ON || away) return null;
     if (prevStop) {
       const storedPrev = stopIndex > 0 ? stops[stopIndex - 1] : null;
       const leg = driveBetween(prevStop, stop, storedPrev, dayDrives, labelMinutes, OPTION3_UI);
@@ -262,9 +325,10 @@ export default function StopDetailScreen() {
     Linking.openURL(url);
   };
 
-  // Full day route in Google Maps
+  // Full day route in Google Maps (another day: T's route that day, F1)
+  const routeStops: any[] = away ? tRoute : stops;
   const openFullDayRoute = () => {
-    const pts = clockOrder<any>(stops).filter((s: any) => s.lat && s.lng);
+    const pts = (away ? routeStops : clockOrder<any>(stops)).filter((s: any) => s.lat && s.lng);
     if (pts.length < 2) return;
     // geo: doesn't support waypoints, so use web URL (requires internet)
     const origin = `${pts[0].lat},${pts[0].lng}`;
@@ -293,9 +357,16 @@ export default function StopDetailScreen() {
         </TouchableOpacity>
         {/* A stop on no day ("Wanted, not today"): its old time and length mean nothing now and there is no day to time it
             on, so no times and no editor; T puts it on a later day. */}
-        {offDay ? (
+        {offDay && !(away && atTime) ? (
           <View style={styles.timeRow}>
             <Text style={styles.timeLabel} accessibilityLabel="Wanted, not today">Wanted, not today</Text>
+          </View>
+        ) : away && shown.date ? (
+          // another day shown (7 Dec 2026, F1): that day and T's time there, not your row's (its time is in the line below;
+          // the time editor belongs to your row, on its own day)
+          <View style={styles.timeRow}>
+            <Text style={styles.timeLabel} accessibilityLabel={`${format(parseISO(shown.date), 'EEEE')}${atTime ? ` ${atTime}` : ''}`}>{`${ddd(shown.date)}${atTime ? ` ${atTime}` : ''}`}</Text>
+            {atTime && atDur ? <Text style={styles.timeEndLabel}>— {addMinutesToTimeLabel(atTime, atDur)}</Text> : null}
           </View>
         ) : (
           <>
@@ -320,11 +391,13 @@ export default function StopDetailScreen() {
       <ScrollView showsVerticalScrollIndicator={false} directionalLockEnabled disableScrollViewPanResponder
         onScroll={pingNearView} scrollEventThrottle={100}
         contentContainerStyle={{ paddingBottom: insets.bottom + 16 }}>
-        {hero ? <StopCameraHero cams={cams} weather={OPTION3_UI ? null : stop.weather ?? null} timeLabel={offDay ? null : stop.time_label} onClosed={reloadCams} dayDate={day?.date} compact={OPTION3_UI} tripId={currentTripData?.trip?.id ?? null}
+        {hero ? <StopCameraHero cams={cams} weather={OPTION3_UI ? null : stop.weather ?? null} timeLabel={atTime} onClosed={reloadCams} dayDate={shown.date ?? day?.date} compact={OPTION3_UI} tripId={currentTripData?.trip?.id ?? null}
           past={stopOver ? { tz: skyTz ?? null, onDay: pastOnDay } : null} /> : null}
         {/* Option 3 (Phil, 29 Nov 2026): the weather is a small card that is always there, More opens the full one. */}
         {/* a stop on no day has no time and only its old day's weather: no weather card (its best day is on the trip page) */}
-        {OPTION3_UI && !offDay ? <StopWeatherCompact stopId={stop.id} shotType={stop.shot_type} dayDate={day?.date} weather={stop.weather ?? null} timeLabel={stop.time_label}
+        {/* another day (F1): that day's forecast at T's time (the numbers from your row of it that day, else the nearest stop's) */}
+        {OPTION3_UI && (!offDay || away) && wxStop ? <StopWeatherCompact key={`${wxStop.id}|${shown.date}`} stopId={wxStop.id} shotType={stop.shot_type} dayDate={shown.date ?? day?.date} weather={wxStop.weather ?? null} timeLabel={atTime}
+          numbersFrom={wxStop.id !== stop.id && key(wxStop.name) !== key(stop.name) ? `${wxStop.name}'s forecast${wxStop.time_label ? `, ${wxStop.time_label}` : ''}` : null}
           skyText={stayRead.long && stayRead.best && !stopDark ? skyWords(stayRead.best.slot) : stopSky ? skyWords(stopSky.start, stopHintNow && !stopHintNow.done ? Math.round(stopHintNow.p * 100) : null) : stopDark ? stopDark : null}
           skyLine={stayRead.long && stayRead.best && !stopDark ? staySkyLine(skyWords(stayRead.best.slot), minutesLabel(stayRead.best.min), stayRead.best.slot.out) : null} fromT={wxFromT} sky={planner?.sky ?? null} tz={currentTripData?.trip?.timezone ?? planner?.run?.params?.tz ?? undefined}
           sunAt={stop.lat != null && stop.lng != null ? { lat: stop.lat, lng: stop.lng } : null} /> : null}
@@ -385,7 +458,8 @@ export default function StopDetailScreen() {
         {PLANNER_ON && OPTION3_UI ? (
           <StopTCard stopId={stop.id} planner={planner} tripId={currentTripData?.trip?.id ?? null} tripDate={day?.date ?? null}
             days={currentTripData?.days ?? []} timeLabel={stop.time_label ?? null} tz={currentTripData?.trip?.timezone ?? undefined}
-            name={stop.name} duration={stop.duration_minutes ?? null} viewDate={viewDate ?? null} tTime={tTime ?? null} camNow={camerasNow(cams, Date.now(), CAM_NOW_MIN, cams?.length ? `Nearest ${cams.length} camera${cams.length === 1 ? '' : 's'} now` : undefined)} />
+            name={stop.name} duration={stop.duration_minutes ?? null} viewDate={shown.date} tTime={shown.time ?? (away ? atTime : null)}
+            viewPlanner={away ? viewPlanner : undefined} onShowDay={showDay} camNow={camerasNow(cams, Date.now(), CAM_NOW_MIN, cams?.length ? `Nearest ${cams.length} camera${cams.length === 1 ? '' : 's'} now` : undefined)} />
         ) : null}
         {PLANNER_ON && !OPTION3_UI && (
           <StopPlannerSection stopId={stop.id} planner={planner} tripId={currentTripData?.trip?.id ?? null} tripDate={day?.date ?? null}
@@ -402,8 +476,8 @@ export default function StopDetailScreen() {
         ) : null}
 
         {/* Sun & Moon — or a small "add vantage" button when the stop has none */}
-        <SunPlannerSection tripId={currentTripData?.trip?.id} stopId={stop.id} timeLabel={offDay ? null : stop.time_label} stopName={stop.name} stopPhotos={[...refPhotos, ...fieldPhotos]}
-          offDayDate={offDay ? offDaySunDate(currentTripData?.days ?? [], clock.date) : null}
+        <SunPlannerSection tripId={currentTripData?.trip?.id} stopId={stop.id} timeLabel={atTime} stopName={stop.name} stopPhotos={[...refPhotos, ...fieldPhotos]}
+          offDayDate={offDay ? offDaySunDate(currentTripData?.days ?? [], clock.date) : null} viewDate={away ? shown.date : null}
           stopCoords={stop.lat != null && stop.lng != null ? { lat: stop.lat, lng: stop.lng }
             : (() => { const o = stops.find((x: any) => x.lat != null && x.lng != null); return o ? { lat: o.lat, lng: o.lng } : null; })()}
         />
@@ -435,10 +509,10 @@ export default function StopDetailScreen() {
             </TouchableOpacity>
           )}
 
-          {stops.filter((s: any) => s.lat && s.lng).length > 2 && (
+          {routeStops.filter((s: any) => s.lat && s.lng).length > 2 && (
             <TouchableOpacity style={styles.actionBtn} onPress={openFullDayRoute}>
               <Ionicons name="map-outline" size={18} color={colors.textPrimary} />
-              <Text style={styles.actionText}>Full day route</Text>
+              <Text style={styles.actionText}>{away && shown.date ? `T's route ${ddd(shown.date)}` : 'Full day route'}</Text>
             </TouchableOpacity>
           )}
 
