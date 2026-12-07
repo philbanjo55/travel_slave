@@ -25,6 +25,9 @@ const READ_RPCS = new Set([
   // score check (7 Dec 2026): T's shown chance per ended daylight hour vs the cameras, and T's record, a STABLE read
   't_score_check',
 ]);
+// (bug hunt 2, 7 Dec 2026: the app's new reads are all GETs, which pass on every trip: t_notes looked up before a waiting
+// Tell T note is sent again, solver_runs per plan_date (T's day plans of one date) and the 'week_apply' run an Accept that
+// got no answer in time looks for. Their writes, t-notes 'read' and solver-actions 'apply_week', pass for the robot trip only.)
 // Read-only solver-actions requests.
 const READ_ACTIONS = new Set(['subject_grid', 'stop_settings', 'frames', 'planning_status', 'stop_curve', 'feeds']);
 
@@ -66,11 +69,24 @@ async function pollFaults() {
   } catch { /* keep the last list */ }
 }
 setInterval(pollFaults, 2000);
+// match: one token = the address holds it or the body holds it as a JSON string ("apply_week"); several tokens joined by
+// '&&' must all hold, and each may also be a raw piece of the body (bug hunt 2, 7 Dec 2026: 'apply_week&&"apply":true'
+// = Accept's real apply only, never its preview, which is the same action with "apply":false).
+function faultMatches(match: string, url: string, bodyText: string): boolean {
+  const toks = match.split('&&').map(t => t.trim()).filter(Boolean);
+  if (toks.length <= 1) return url.includes(match) || bodyText.includes(`"${match}"`);
+  return toks.every(t => url.includes(t) || bodyText.includes(`"${t}"`) || bodyText.includes(t));
+}
 function faultFor(url: string, bodyText: string): Fault | null {
   const now = Date.now();
   if (url.includes('/rest/v1/e2e_faults')) return null;
-  return faults.find(f => Date.parse(f.until) > now && (url.includes(f.match) || bodyText.includes(`"${f.match}"`))) ?? null;
+  return faults.find(f => Date.parse(f.until) > now && faultMatches(f.match, url, bodyText)) ?? null;
 }
+// 'slow' (bug hunt 2, R6): the request goes to the server at once (without the app's own abort, so the server does the
+// work whatever the app does), and its answer is held back this long: longer than the app's 20 s wait, so the app sees
+// "no answer in time" while the server has done it (a weak signal). (Until 7 Dec it waited 8 s and then sent; no check
+// used that.)
+const SLOW_HOLD_MS = 25_000;
 async function applyFault(f: Fault, input: any, init: any, method: string, url: string): Promise<Response> {
   console.warn(`E2E_FAULT ${f.kind} ${method} ${url.split(SUPABASE_HOST)[1] ?? url}`);
   if (f.kind === 'offline') throw new TypeError('Network request failed');
@@ -82,8 +98,16 @@ async function applyFault(f: Fault, input: any, init: any, method: string, url: 
       signal?.addEventListener?.('abort', () => { clearTimeout(t); rej(Object.assign(new Error('Aborted'), { name: 'AbortError' })); });
     });
   }
-  await new Promise(r => setTimeout(r, 8000));   // slow
-  return guarded(input, init, true);
+  // slow: sent now, answered late (SLOW_HOLD_MS), or never if the app gives up first
+  const real = guarded(input, { ...(init ?? {}), signal: undefined }, true);
+  real.then(r => console.warn(`E2E_FAULT slow: the server answered ${r.status}; held back ${SLOW_HOLD_MS / 1000} s`), () => {});
+  await new Promise<void>((res, rej) => {
+    const gaveUp = () => { clearTimeout(t); console.warn('E2E_FAULT slow: the app gave up waiting'); rej(Object.assign(new Error('Aborted'), { name: 'AbortError' })); };
+    const t = setTimeout(res, SLOW_HOLD_MS);
+    if (signal?.aborted) gaveUp();
+    signal?.addEventListener?.('abort', gaveUp);
+  });
+  return real;
 }
 
 function blocked(method: string, url: string, note: string): Response {

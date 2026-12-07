@@ -12,13 +12,12 @@ import { VERDICT_TEXT, Verdict, isLightOnly, peaksOutIn, verdictOf } from '../..
 import { mineLeftOut, mineVisit, movedTo, samePlace } from '../../services/plannerWeek';
 import { placeOnDay } from '../../services/bestDay';
 import { TCurve, TypicalSlot, bestWindow, daylit, fetchTypicalCurve, useSkyCurves } from '../../services/tCurve';
-import { chanceCmp, judgeStay, lateEndLine, markWords, numberRepeats, rowChance, tMoveWhy, takenBy, visitOver } from '../../services/stopPagePure';
+import { aheadOk, bestPct, chanceCmp, judgeStay, lateEndLine, markWords, numberRepeats, rowChance, tMoveWhy, takenBy, visitOver } from '../../services/stopPagePure';
 import { tripMs } from '../../services/cardWeather';
 import { CamNow, camNowText, camerasDisagree } from '../../services/cameraAge';
-import { replanFromNow } from '../../services/replanFromNow';
-import { failReplanNow, useReplanNow } from '../../services/replanNowStore';
+import { forgetReplanSoon, replanSoon as queueReplan, useReplanSoon } from '../../services/replanSoon';
+import { useReplanNow } from '../../services/replanNowStore';
 import { useTripStore } from '../../store/tripStore';
-import { errText } from '../../utils/errText';
 import { DayPlanner, forgetTiers, stopHint, useDayPlanner } from './DayPlannerHints';
 import { MiniCurve, TDayChart } from './TChart';
 import { shotLabel } from '../sun/sunStyle';
@@ -168,11 +167,14 @@ export default function StopTCard({ stopId, planner: rowPlanner, tripId, tripDat
   const nailedLine = mw.line.startsWith('Nailed ') ? mw.line : 'Nailed';
   const vd: Verdict | null = p != null && !dark && !cloudOk && !typicalDay && !nailedHere ? verdictOf(p) : null;
 
-  const win = slots ? bestWindow(slots, lit) : null;
+  // today: only what is still ahead (bug hunt 2, R4); another day: its whole daylight, as before
+  const isToday = !!tripDate && tripDate === today;
+  const litAhead = aheadOk(lit, isToday ? clock.min : null, at);
+  const win = slots ? bestWindow(slots, litAhead) : null;
   const winText = win && slots ? `${clock12(slots[win[0]].t, tz)} – ${minutesLabel((at(slots[win[1]].t) ?? 0) + 15)}` : null;
   const winFrom = win && slots ? at(slots[win[0]].t) : null, winTo = win && slots ? (at(slots[win[1]].t) ?? 0) + 15 : null;
   // another day shown where T has no visit of the place: that day's best daylight chance, the number its day card shows
-  const dayBest = !ownDay && !!planner && p == null && slots && slots.length ? Math.max(-1, ...slots.filter(x => !lit || lit(x.t)).map(x => x.pct)) : -1;
+  const dayBest = !ownDay && !!planner && p == null && slots && slots.length ? bestPct(slots, litAhead) : -1;
   const dayBestVd: Verdict | null = dayBest >= 0 && !cloudOk ? verdictOf(dayBest / 100) : null;
   // Is THIS row one T's plan leaves out (the trip page's faded row)? Then the page says what the faded row and the chip say
   // (round 15, N7-5: Thu's 9:45 AM Snake River read "T goes 7:30 AM" here, "→ Wed" on the chip): plannerDay skipWhy.
@@ -270,9 +272,9 @@ export default function StopTCard({ stopId, planner: rowPlanner, tripId, tripDat
                   <Text style={st.numK}>CHANCE</Text>
                 </View>
               ) : dayBest >= 0 ? (
-                <View style={st.numRow} accessibilityLabel={`${dayBest} percent chance at best that day${cloudOk ? ', fine in cloud' : dayBestVd ? `, ${VERDICT_TEXT[dayBestVd]}` : ''}`}>
+                <View style={st.numRow} accessibilityLabel={`${dayBest} percent chance at best ${isToday ? 'for the rest of today' : 'that day'}${cloudOk ? ', fine in cloud' : dayBestVd ? `, ${VERDICT_TEXT[dayBestVd]}` : ''}`}>
                   <Text style={[st.num, dayBestVd ? { color: VCOLOR[dayBestVd] } : null]}>{dayBest}%</Text>
-                  <Text style={st.numK}>BEST THAT DAY</Text>
+                  <Text style={st.numK}>{isToday ? 'BEST LEFT TODAY' : 'BEST THAT DAY'}</Text>
                 </View>
               ) : !planner ? <Text style={st.q}>Loading T's chances…</Text>
               : !photo
@@ -288,7 +290,7 @@ export default function StopTCard({ stopId, planner: rowPlanner, tripId, tripDat
             <Text style={st.yours} numberOfLines={2} accessibilityLabel={`Best time ${winText}`}>
               <Text style={st.yoursB}>{winText}</Text>
               {/* the count and the number (look-around #10): "· best of the day, peaks out in 5 of 6 forecasts · 64%" */}
-              {` · best of the day, ${peaksOutIn(slots![win![0]].good, slots![win![0]].of, slots![win![0]].pct)} · ${Math.round(slots![win![0]].pct)}%`}
+              {` · ${isToday ? 'best left today' : 'best of the day'}, ${peaksOutIn(slots![win![0]].good, slots![win![0]].of, slots![win![0]].pct)} · ${Math.round(slots![win![0]].pct)}%`}
             </Text>
           ) : null}
           {tLine ? <Text style={st.yours} numberOfLines={4} accessibilityLabel="When T plans this stop">{tLine}</Text> : null}
@@ -325,11 +327,15 @@ export default function StopTCard({ stopId, planner: rowPlanner, tripId, tripDat
               const here = d.date === sel;
               // sweep 2 (#2, B-15): a day or visit that is over reads the mark's word, as the pill and the day page ("Not
               // marked", "Nailed", "Go back"), not "Over" / "Earlier"; a day T leaves it out reads "Not planned", never a bare dash
-              const done = past || !!tEarlier || mineEarlier;
+              // today's card reads only the hours still ahead (bug hunt 2, R4: every TODAY card read the 7:15 AM 63% at 11:28 AM
+              // while the rest of the day was 26% or less); with no daylight left today the card reads as a day that is over
+              const cg0 = curves.get(d.date);
+              const todayLeft = d.date === today && cg0 && cg0.slots.length ? bestPct(cg0.slots, aheadOk(lit, clock.min, at)) : null;
+              const done = past || !!tEarlier || mineEarlier || todayLeft === -1;
               // Phil, 5 Dec 2026 ("I would really just wanna see the odds in those days"): every day still ahead shows its
               // odds, one reading on every card: the day's best peaks-out chance in daylight (the same sky the chart draws;
               // T's visit's own chance only when that day has no curve), never "Not planned"; a day T goes there says "· T".
-              const dayPct = c && c.slots.length ? Math.max(-1, ...c.slots.filter(x => !lit || lit(x.t)).map(x => x.pct)) : -1;
+              const dayPct = todayLeft != null ? todayLeft : c && c.slots.length ? bestPct(c.slots, lit) : -1;
               const odds = dayPct >= 0 ? dayPct : v && v.p_good != null ? Math.round(v.p_good * 100) : null;
               const ko = !done && !typ && !nailedHere && odds != null ? verdictOf(odds / 100) : null;
               const word = nailedHere ? (markOn && markOn !== d.date ? `Nailed ${format(parseISO(markOn), 'EEE')}` : 'Nailed') : done ? mw.tile : typ ? 'Typical' : odds != null ? `${odds}%` : 'No forecast';
@@ -386,16 +392,15 @@ function SettingsFold({ stopId, tripId, setting, shots, onSetting: setSetting, m
   const [changed, setChanged] = useState(false);
   const { currentTripData } = useTripStore();
   const nowRun = useReplanNow(tripId);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
+  // the 4 s wait lives outside this screen (services/replanSoon; bug hunt 2, R3): leaving the page within 4 s of a change
+  // still sends the re-plan, and the stop section's own changes share the same one request
+  const waiting = useReplanSoon(tripId);
+  const doneRef = useRef(() => setChanged(false));
+  useEffect(() => () => forgetReplanSoon(doneRef.current), []);
   const replanSoon = () => {
     if (!tripId) return;
     setChanged(true);
-    if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(() => {
-      timer.current = null;
-      replanFromNow(tripId, currentTripData?.trip?.title).then(() => setChanged(false)).catch((e: any) => failReplanNow(tripId, errText(e)));
-    }, 4000);
+    queueReplan(tripId, currentTripData?.trip?.title, doneRef.current);
   };
   const run = async (fn: () => Promise<StopSettings | null>) => {
     setSaving(true); setError(null);
@@ -427,7 +432,7 @@ function SettingsFold({ stopId, tripId, setting, shots, onSetting: setSetting, m
         accessibilityLabel={`Stop settings: ${summary}. ${statusText}. Open the settings`}>
         <View style={{ flex: 1, minWidth: 0 }}>
           <Text style={st.sum} numberOfLines={1}>{setting ? summary : 'Settings'}</Text>
-          <Text style={st.sumSub}>{changed || nowRun.phase === 'running' ? 'Saved · T is re-planning' : statusText}</Text>
+          <Text style={st.sumSub}>{changed || waiting || nowRun.phase === 'running' ? 'Saved · T is re-planning' : statusText}</Text>
         </View>
         <Text style={st.chev}>⌄</Text>
       </TouchableOpacity>

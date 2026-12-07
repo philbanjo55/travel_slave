@@ -3,7 +3,7 @@ import { View, Text, StyleSheet, TouchableOpacity, ScrollView, ActivityIndicator
 import MapView, { Marker, Polyline, PROVIDER_GOOGLE } from 'react-native-maps';
 import { format, parseISO } from 'date-fns';
 import { colors, spacing, radius } from '../../theme';
-import { Plan, PlanRun, TripSetting, fetchDayRuns, fetchPlans, fetchTripSettings, latestByDay } from '../../services/planner';
+import { Plan, PlanRun, TripSetting, fetchDayRunsFor, fetchPlans, fetchTripSettings, latestByDay } from '../../services/planner';
 import { PlanBody } from '../../components/planner/PlanView';
 import { dayLabel } from '../../services/oldPlanner';
 import { darkMapStyle } from '../DayScreen';
@@ -37,7 +37,7 @@ export default function MapTab({ tripId, days, date, setDate, goPlans }: {
     if (!cur) return;
     setLoading(true); setError(null);
     try {
-      const m = latestByDay(await fetchDayRuns(tripId)).get(cur) ?? {};
+      const m = latestByDay(await fetchDayRunsFor(tripId, [cur])).get(cur) ?? {};
       const r = m.forecast ?? m.light ?? null;
       // the one chance on the markers' words (parity Q-02): the day's sky and the stops' positions
       setRun(r); setPlans(r ? await fetchPlans(r.id, { tripId, run: r, days }) : []); setRank(1);

@@ -34,7 +34,7 @@ let sending: Job | null = null;                       // the save being sent rig
 let timer: ReturnType<typeof setInterval> | null = null;
 let started = false;
 let paused = false;                                   // the server has no review table yet: no retry timer
-const sentMarks = new Map<string, MarkStatus>();      // stop id -> a mark just sent, until the trip's settings are read again
+const sentMarks = new Map<string, { status: MarkStatus; date: string }>();   // stop id -> a mark just sent (and the reviewed day), until the trip's settings are read again
 const refused = new Map<string, string>();            // trip id -> why the server refused a save
 const listeners = new Set<() => void>();
 const tell = () => listeners.forEach(fn => { try { fn(); } catch { /* a screen gone */ } });
@@ -70,11 +70,12 @@ const withTimeout = <T,>(p: PromiseLike<T>): Promise<T> =>
   Promise.race([Promise.resolve(p), new Promise<never>((_, reject) => setTimeout(() => reject(new Error('timed out')), SEND_TIMEOUT_MS))]);
 
 // A mark just sent shows until the trip's settings (the marks every screen reads) have been read again.
-function afterMark(tripId: string, stopId: string, status: MarkStatus) {
-  sentMarks.set(stopId, status);
+function afterMark(tripId: string, date: string, stopId: string, status: MarkStatus) {
+  const entry = { status, date };
+  sentMarks.set(stopId, entry);
   // (a moment after the read: the screens' own readers of the same answer set their state first)
   tripSettingsRows(tripId).catch(() => null).then(() => setTimeout(() => {
-    if (sentMarks.has(stopId) && sentMarks.get(stopId) === status) { sentMarks.delete(stopId); tell(); }
+    if (sentMarks.get(stopId) === entry) { sentMarks.delete(stopId); tell(); }
   }, 400));
 }
 
@@ -84,16 +85,18 @@ async function send(j: Job): Promise<void> {
   for (const [stopId, status] of Object.entries(j.patch.marks ?? {})) {
     if (!old) {
       try {
-        await markShot(stopId, status ?? null);
-        afterMark(j.tripId, stopId, status ?? null);
+        // dated by the visit (the review's day), not by when it is sent (bug hunt 2, R2)
+        await markShot(stopId, status ?? null, j.patch.markAt?.[stopId] ?? null);
+        afterMark(j.tripId, j.date, stopId, status ?? null);
       } catch (e: any) {
         if (offline(e)) throw e;                                           // no signal: the whole save waits
         refused.set(j.tripId, errText(e, 'refused'));       // the server said no to this mark: said once
       }
     }
-    const left = { ...(j.patch.marks ?? {}) };
+    const left = { ...(j.patch.marks ?? {}) }, leftAt = { ...(j.patch.markAt ?? {}) };
     delete left[stopId];
-    j.patch = { ...j.patch, marks: left };
+    delete leftAt[stopId];
+    j.patch = { ...j.patch, marks: left, markAt: leftAt };
     await persist();
     tell();
   }
@@ -169,21 +172,23 @@ export async function saveDayReview(tripId: string, date: string, patch: ReviewP
   // a save of this day already waiting (and not being sent right now): the two become one
   const i = q.findIndex(x => x.tripId === tripId && x.date === date && x !== sending);
   if (i >= 0) q[i] = { ...q[i], patch: mergePatch(q[i].patch, patch) };
-  else q.push({ tripId, date, patch: { ...patch, marks: { ...(patch.marks ?? {}) } }, at: now });
+  else q.push({ tripId, date, patch: { ...patch, marks: { ...(patch.marks ?? {}) }, markAt: { ...(patch.markAt ?? {}) } }, at: now });
   await persist();
   tell();
   await flushDayReviews();
   return q.some(x => x.tripId === tripId && x.date === date) ? 'queued' : 'sent';
 }
 
-// A mark made in the review: the stop's mark (the app's one markShot, sent now or when there is signal) and, for
-// "Missed it", the review's own record (no mark and Missed it are both stored as no mark on the stop).
-// stopId = the place's first visit of the day; `clear` = the place has a mark now, so Missed it has one to take off.
-export function markInReview(tripId: string, date: string, stopId: string, status: 'nailed' | 'got' | 'missed', clear: boolean): Promise<'sent' | 'queued'> {
+// A mark made in the review: the review's own record of the day and, when `send` (dayReviewPure reviewSendsMark: never
+// a mark earned on another day cleared or lowered, bug hunt 2, R2), the stop's mark (the app's one markShot, sent now or
+// when there is signal), dated `at` = the visit's start (ISO; null = when sent).
+// stopId = the place's first visit of the day.
+export function markInReview(tripId: string, date: string, stopId: string, status: 'nailed' | 'got' | 'missed', send: boolean,
+                             at?: string | null): Promise<'sent' | 'queued'> {
   const mark: MarkStatus = status === 'missed' ? null : status;
   return saveDayReview(tripId, date, {
     items: { [stopId]: { status } },
-    ...(status !== 'missed' || clear ? { marks: { [stopId]: mark } } : {}),
+    ...(send ? { marks: { [stopId]: mark }, ...(at && mark ? { markAt: { [stopId]: at } } : {}) } : {}),
   });
 }
 
@@ -241,8 +246,9 @@ export async function readDayReviews(tripId: string, maxAgeMs = 20_000): Promise
 
 export type DayReviews = {
   byDate: Map<string, DayReview>;
-  // marks made in a review that the trip's settings do not show yet (waiting for signal, or just sent)
-  pending: Map<string, MarkStatus>;
+  // marks made in a review that the trip's settings do not show yet (waiting for signal, or just sent), per reviewed day
+  // (bug hunt 2, R2: a mark made in Sunday's review is not Tuesday's)
+  pendingOn: Map<string, Map<string, MarkStatus>>;
   waiting: number;   // saves of this trip still waiting for signal
 };
 // The trip's reviews as this phone knows them; re-renders on every save, send and read.
@@ -259,17 +265,23 @@ export function useDayReviews(tripId: string | null | undefined, focused = true)
   useEffect(() => { if (tripId && focused) readDayReviews(tripId).catch(() => {}); }, [tripId, focused]);
   return useMemo(() => {
     const byDate = new Map<string, DayReview>();
-    const pending = new Map<string, MarkStatus>(sentMarks);
+    const pendingOn = new Map<string, Map<string, MarkStatus>>();
+    const put = (date: string, id: string, s: MarkStatus) => {
+      const m = pendingOn.get(date) ?? new Map<string, MarkStatus>();
+      m.set(id, s);
+      pendingOn.set(date, m);
+    };
+    for (const [id, e] of sentMarks) put(e.date, id, e.status);
     let waiting = 0;
     if (tripId) {
       for (const v of Object.values(rows ?? {})) if (v.trip_id === tripId) byDate.set(v.trip_date, v);
       for (const j of queue ?? []) {
         if (j.tripId !== tripId) continue;
         waiting++;
-        for (const [id, s] of Object.entries(j.patch.marks ?? {})) pending.set(id, s ?? null);
+        for (const [id, s] of Object.entries(j.patch.marks ?? {})) put(j.date, id, s ?? null);
       }
     }
-    return { byDate, pending, waiting };
+    return { byDate, pendingOn, waiting };
   }, [tripId, n]);
 }
 

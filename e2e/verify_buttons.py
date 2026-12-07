@@ -14,6 +14,7 @@ import crawl as C
 import verify as V
 import robot_planner as R
 import day_review as DR
+import bug_hunt2 as BH2
 
 
 OFFLINE = False   # set by offline_3d(): the network is off and every check name gets an 'offline-' prefix
@@ -8543,8 +8544,13 @@ def day_review():
     DR.run(cut_off)
 
 
+def bug_hunt2():
+    """Bug hunt 2 fixes on the robot trip (e2e/bug_hunt2.py), checks bh2-*; before / after pictures ba-bh2-* (run '<id>-ba')."""
+    BH2.run(tour_shot)
+
+
 def main():
-    sections = R.SECTIONS + (trip_order, find_spot, sun_3d, overhead_walk, stops_page, today_auto_open, side_by_side_card, plan_check_card, replan_now_card, ghost_accept, plans_tab, tell_t, tell_t_setup, faroes_3d, emily_3d, offline_3d, jenny_3d, offline_jenny, option3_shots, option3_checks, weather_grid, offline_o3, sense_tour, sense_tour_deep, sense_tour_deep2, sense_proof, day_review)
+    sections = R.SECTIONS + (trip_order, find_spot, sun_3d, overhead_walk, stops_page, today_auto_open, side_by_side_card, plan_check_card, replan_now_card, ghost_accept, plans_tab, tell_t, tell_t_setup, faroes_3d, emily_3d, offline_3d, jenny_3d, offline_jenny, option3_shots, option3_checks, weather_grid, offline_o3, sense_tour, sense_tour_deep, sense_tour_deep2, sense_proof, day_review, bug_hunt2)
     # E2E_ONLY = comma list of section names: the workflow runs the sections on several emulators at once (16 Nov 2026)
     only = [x.strip() for x in os.environ.get('E2E_ONLY', '').split(',') if x.strip()]
     if only:

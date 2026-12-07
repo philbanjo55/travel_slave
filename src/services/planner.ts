@@ -143,7 +143,7 @@ export async function nowStatus(tripId: string): Promise<NowStatus | null> {
 }
 // T's newest plan for a trip day: the evening plan / morning re-plan, else the week draft.
 export async function latestT(tripId: string, tripDate: string): Promise<PlanRun | null> {
-  const m = latestByDay(await fetchDayRuns(tripId)).get(tripDate) ?? {};
+  const m = latestByDay(await fetchDayRunsFor(tripId, [tripDate])).get(tripDate) ?? {};
   return m.forecast ?? m.light ?? null;
 }
 
@@ -153,7 +153,7 @@ export async function latestT(tripId: string, tripDate: string): Promise<PlanRun
 // (Phil, 1 Nov 2026: nothing downloading in the background).
 export async function waitForT(tripId: string, tripDate: string, since: string, alive: () => boolean = () => true): Promise<PlanRun | null> {
   const t0 = Date.now(), after = new Date(since).getTime();
-  const find = async () => (await fetchDayRuns(tripId)).find(x => runTripDate(x) === tripDate && new Date(x.created_at).getTime() >= after) ?? null;
+  const find = async () => (await fetchDayRunsFor(tripId, [tripDate])).find(x => runTripDate(x) === tripDate && new Date(x.created_at).getTime() >= after) ?? null;
   while (Date.now() - t0 < 6 * 60000) {
     await new Promise(res => setTimeout(res, 6000));
     if (!alive()) return null;
@@ -172,7 +172,7 @@ export async function waitForT(tripId: string, tripDate: string, since: string, 
 // Several trip days of T's plans shown together (each day's newest T plan, joined).
 // days: the trip's days (stop positions for the dark rule); each day's chance reads that day's own sky (chanceFor).
 export async function fetchTDays(tripId: string, tripDates: string[], days?: any[] | null): Promise<{ run: PlanRun | null; plans: Plan[]; missing: string[] }> {
-  const latest = latestByDay(await fetchDayRuns(tripId));
+  const latest = latestByDay(await fetchDayRunsFor(tripId, tripDates));
   const runs = tripDates.map(d => { const m = latest.get(d) ?? {}; return m.forecast ?? m.light ?? null; });
   const missing = tripDates.filter((_, i) => !runs[i]);
   const plans = await Promise.all(runs.map(r => (r ? fetchPlans(r.id, { tripId, run: r, days }) : Promise.resolve([] as Plan[]))));
@@ -196,6 +196,30 @@ export async function fetchDayRuns(tripId: string, limit = 150): Promise<PlanRun
   if (error) throw error;
   const runs = (data ?? []).filter((r: any) => r.stats?.kind === 'day') as PlanRun[];
   return runs.some(isT) ? runs.filter(isT) : runs;
+}
+
+// T's day plans of the given trip dates, newest first (bug hunt 2, R1, 7 Dec 2026): fetchDayRuns reads the trip's 150
+// newest runs of every kind and T writes ~100 a day, so from the second day back a day's plans were not in the read (the
+// review's "T said" numbers, the old Planner and Map tabs went empty). Each date is read on its own (T's day plans of
+// that date only: plan_date is the trip day on every T run), the newest PER_DATE of it; a trip T does not plan gets the
+// old reader's runs, as before.
+const PER_DATE = 40;
+export async function fetchDayRunsFor(tripId: string, dates: (string | null | undefined)[]): Promise<PlanRun[]> {
+  const want = [...new Set(dates.filter((d): d is string => !!d))];
+  if (!want.length) return [];
+  const reads = await Promise.all(want.map(async d => {
+    const { data, error } = await supabase.from('solver_runs')
+      .select('id, created_at, plan_date, params, stats')
+      .eq('trip_id', tripId).eq('plan_date', d).eq('stats->>planner', 'T').eq('stats->>kind', 'day')
+      .order('created_at', { ascending: false }).limit(PER_DATE);
+    if (error) throw error;
+    return (data ?? []) as PlanRun[];
+  }));
+  const t = reads.flat().filter(r => isT(r) && r.stats?.kind === 'day' && want.includes(runTripDate(r) ?? ''));
+  if (t.length) return t.sort((a, b) => (a.created_at < b.created_at ? 1 : a.created_at > b.created_at ? -1 : 0));
+  // none of these dates has a T plan: T plans the trip (nothing to show), or it does not (the old planner's runs)
+  const all = await fetchDayRuns(tripId);
+  return all.some(isT) ? [] : all.filter(r => want.includes(runTripDate(r) ?? ''));
 }
 
 // The newest run per trip day and mode.
@@ -415,8 +439,10 @@ export function skyWords(sl: { n: number; of: number; out?: number }, pct?: numb
   return peaksWords(sl.n, sl.of, pct ?? sl.out ?? null);
 }
 
-export const markShot = (stopId: string, status: ShotStatus) =>
-  solverAction({ action: 'mark_shot', stop_id: stopId, status }).then(j => { settingsWritten(); return j; });
+// at (ISO): when the shot was taken (the end-of-day review sends the visit's start, bug hunt 2, R2); none = now. A server
+// without it (solver-actions before the R2 change) ignores it and dates the mark when it arrives.
+export const markShot = (stopId: string, status: ShotStatus, at?: string | null) =>
+  solverAction({ action: 'mark_shot', stop_id: stopId, status, ...(at && status ? { at } : {}) }).then(j => { settingsWritten(); return j; });
 
 export async function fetchFrames(near?: { lat: number; lng: number }, n = 2): Promise<CameraFrame[]> {
   const j = await solverAction<{ cameras: CameraFrame[] }>({ action: 'frames', ...(near ? { lat: near.lat, lng: near.lng, n } : {}) });
@@ -494,7 +520,7 @@ export function frameSummary(f: CameraFrame['frame']): string {
 // it (same kind), in plain lines. Built here from saved plans, no extra call.
 export type Brief = { tripDate: string; runAt: string; headline: string; leave: string | null; changes: string[] };
 export async function fetchBrief(tripId: string, tripDate: string, tierOf: (stopId: string) => string | null, days?: any[] | null): Promise<Brief | null> {
-  const runs = (await fetchDayRuns(tripId)).filter(r => runTripDate(r) === tripDate && runMode(r) !== 'preview');
+  const runs = (await fetchDayRunsFor(tripId, [tripDate])).filter(r => runTripDate(r) === tripDate && runMode(r) !== 'preview');
   if (!runs.length) return null;
   const mode = runMode(runs[0]);
   const [now, before] = runs.filter(r => runMode(r) === mode);
@@ -840,6 +866,18 @@ export const canApply = (tripId: string, trip?: any) => {
 export const applyWeek = (tripId: string, apply: boolean) =>
   solverAction<{ preview_only: boolean; result: any }>({ action: 'apply_week', trip_id: tripId, apply })
     .then(j => { if (apply) settingsWritten(); return j; });
+
+// Did an Accept reach the server after all (bug hunt 2, R6, 7 Dec 2026: on a weak signal the app gives up after 20 s and
+// said "Not applied" while the server had applied it)? Every applied whole-week Accept leaves a 'week_apply' run; one
+// made since sinceMs (less a margin for the phone's clock) means it did. null = could not ask (no signal).
+export async function weekAppliedSince(tripId: string, sinceMs: number): Promise<boolean | null> {
+  try {
+    const { data, error } = await supabase.from('solver_runs').select('id, created_at').eq('trip_id', tripId)
+      .eq('stats->>kind', 'week_apply').gte('created_at', new Date(sinceMs - 90_000).toISOString()).limit(1);
+    if (error) return null;
+    return (data ?? []).length > 0;
+  } catch { return null; }
+}
 
 // Is this trip day already over (before today in the trip's timezone)?
 export function isPastDay(date: string, tz?: string): boolean {
