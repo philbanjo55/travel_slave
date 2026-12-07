@@ -14,7 +14,7 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 
 | # | Item | Status |
 |---|------|--------|
-| #4 | **End-of-day review: top line** (left from 6 Dec) | Right after Save it says 'T re-planned' while the later days are still planning. Fix next, small. |
+| #4 | **End-of-day review: top line** (left from 6 Dec) | Fixed ~4:20 PM ET 7 Dec (claude/batch-1207 e15e8f9): 'T is re-planning … from your marks…' while the later days plan, 'T re-planned …' only when done, 'T has not re-planned yet: tap Re-plan' on failure. Same build as #2, #3, #5: emulator, before / after, your OK. |
 | #2 | **Bug hunt, round 2** (you, 7 Dec: 'Did you do more bug bashing') | You said yes (7 Dec). All 7 fixed (~4 PM ET, claude/bug-hunt2-fixes 300f4a0), logic tests pass; joined with #5 into one build (claude/batch-1207). Next: independent review, emulator checks, one emulator run, before / after, your OK. Still your call: day card 70% beside 'T 8:30 AM' (my pick: 'T 8:30 AM · 42%'). |
 | #5 | **Score check: did T's number hold up?** (you, 7 Dec; mockup https://claude.ai/artifact/6vtbbKnXafyGy6jNV3Ew1m, you: 'fine') | Building on a branch (~2:20 PM ET): ✓ / ✕ on past weather-grid cells (valley cameras vs Idaho side said plainly), a 'T's record' box, one line per stop in the end-of-day review. Display only, T unchanged. Then emulator and a before / after from the app. |
 | #3 | **Weather grid: tap a stop's name to open it** (you, 7 Dec) | Built on a branch (claude/grid-stop-tap); goes through the emulator with the next batch. |
