@@ -211,7 +211,11 @@ export function useDayPlanner(tripId: string | null, date: string | null | undef
         const byStop = new Map((mine ? mine.visits.filter(v => v.rated) : (best?.visits ?? []).filter(v => v.p_good != null)).map(v => [v.stop_id, v]));
         const fresh = freshWeek.current;
         freshWeek.current = false;
-        const week = await withTimeout(tripWeek(tripId, daysRef.current, fresh)).catch(() => null);
+        // A week read that fails (the signal went mid-read, or T was slow) never wipes the week saved on the phone: the
+        // day's plan read fine, so it is saved, and with week null the copy lost every tile (emulator 7 Dec 2026,
+        // offo3-replan-keeps-plan: the network went off during a refocus read, the offline start showed "loading" tiles).
+        const week = (await withTimeout(tripWeek(tripId, daysRef.current, fresh)).catch(() => null))
+          ?? (await loadDayPlanner(tripId, date).catch(() => null))?.week ?? null;
         const betterDay = betterDays(week, byStop, date, run);
         // tiers not read (no signal): the plan is not complete either, so the saved one shows (catch below)
         const rows = await tripTiers(tripId);
