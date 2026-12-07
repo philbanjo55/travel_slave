@@ -5,7 +5,7 @@ import { useNavigation } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
 import { colors, spacing, radius, typography } from '../../theme';
 import {
-  Plan, PlanRun, PlanVisit, applyPreview, fetchDayRuns, fetchMultiRuns, fetchPlans, hhmm, ago, latestByDay,
+  Plan, PlanRun, PlanVisit, applyPreview, fetchDayRuns, fetchDayRunsFor, fetchMultiRuns, fetchPlans, hhmm, ago, latestByDay,
   planDay, planDays, planTitle, runTripDates, LIGHT_WORDS, usesT, latestT, waitForT, fetchTDays,
   canApply, applyPlan, clock12, dateAt, joinRepeats, daySky, knownDaySky, runHasSky, DaySky, tzMinutes,
 } from '../../services/planner';
@@ -116,7 +116,7 @@ export function DayPlanView({ tripId, tripDate }: { tripId: string; tripDate: st
     try {
       let runId: string | null = null;
       if (!replan) {
-        const latest = latestByDay(await fetchDayRuns(tripId)).get(tripDate) ?? {};
+        const latest = latestByDay(await fetchDayRunsFor(tripId, [tripDate])).get(tripDate) ?? {};
         runId = (pv ? latest.preview : (latest.forecast ?? latest.light))?.id ?? null;
       }
       if (!runId) {

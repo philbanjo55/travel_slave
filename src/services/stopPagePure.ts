@@ -16,6 +16,22 @@ export function daylit(lat: number | null | undefined, lng: number | null | unde
     return Number.isFinite(t) && sunPosition(t + 7.5 * 60_000, la, lo).geo >= SUN_UP_GEO;
   };
 }
+// Today's "best" only from what is still ahead (bug hunt 2, R4, 7 Dec 2026: at 11:28 AM the stop page said "7:15 AM -
+// 7:45 AM · best of the day · 63%" and every TODAY card read 63% while the rest of the day was 26% or less). The daylight
+// rule plus, when nowMin is given (today, in trip minutes), only slots not over yet (a 15-min slot counts until it ends).
+// nowMin null (another day) = the daylight rule alone, as before.
+export function aheadOk(ok: ((iso: string) => boolean) | null | undefined, nowMin: number | null | undefined,
+                        minOf: (iso: string) => number | null): ((iso: string) => boolean) | null {
+  if (nowMin == null) return ok ?? null;
+  return (iso: string) => (!ok || ok(iso)) && ((minOf(iso) ?? -1) + 15 > nowMin);
+}
+// The highest chance among the slots the rule lets through (rounded as the cards show it); -1 when none.
+export function bestPct(slots: { t: string; pct: number }[] | null | undefined, ok?: ((iso: string) => boolean) | null): number {
+  let best = -1;
+  for (const s of slots ?? []) if (!ok || ok(s.t)) best = Math.max(best, s.pct);
+  return best;
+}
+
 const n = (v: any): number | null => {
   if (v == null) return null;
   const x = typeof v === 'number' ? v : parseFloat(v);

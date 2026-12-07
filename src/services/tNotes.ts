@@ -9,6 +9,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { supabase } from './supabase';
 import { startReplanNow } from './replanNowStore';
 import { startReplan } from './planningStatus';
+import { errText } from '../utils/errText';
 
 const NOTES_URL = 'https://ohshrzlvvxyovcjmdajc.supabase.co/functions/v1/t-notes';
 
@@ -35,6 +36,8 @@ async function call<T = any>(body: Record<string, any>, timeoutMs = 45_000): Pro
   } catch (e: any) {
     const err: any = new Error(ctl.signal.aborted ? 'No answer from T (weak signal?)' : 'No signal');
     err.offline = true;
+    // no answer in time: the server may still have read (and kept) the note (bug hunt 2, R8)
+    err.timeout = ctl.signal.aborted;
     throw err;
   } finally { clearTimeout(timer); }
   const j = await r.json().catch(() => ({}));
@@ -105,7 +108,11 @@ export function covers(n: TNote, date: string): boolean {
 export const restOfTrip = (n: TNote) => (n.rules ?? []).some((r: any) => !Array.isArray(r.dates));
 
 // ---- One shared store per trip (the day card, the sheet and the Setup tab show the same notes) ----
-export type Waiting = { key: string; tripId: string; date: string; text: string; at: number };
+// error: the server refused the note when it was sent (bug hunt 2, R8, 7 Dec 2026: a note typed with no signal was
+// dropped without a word when the server said no, e.g. "That day is over" after midnight); the note stays on the card
+// with the reason and Retry / Drop. after: a send that got no answer in time may still have been read, so the next try
+// waits until then and first looks for the note on the server (never read twice).
+export type Waiting = { key: string; tripId: string; date: string; text: string; at: number; error?: string | null; after?: number | null };
 const QKEY = 'tnotes_waiting';
 const notes = new Map<string, TNote[]>();
 const subs = new Map<string, Set<() => void>>();
@@ -127,11 +134,23 @@ export async function refreshNotes(tripId: string) {
 }
 
 // No signal: the note waits on the phone. It is read (never saved) once there is a connection; Phil still gives the OK.
-export async function queueNote(tripId: string, date: string, text: string) {
+// mayHaveSent: the sheet's own send got no answer in time (the server may have read it): wait a little, look first.
+export async function queueNote(tripId: string, date: string, text: string, mayHaveSent = false) {
   await loadWaiting();
-  waiting = [...waiting, { key: `${Date.now()}`, tripId, date, text, at: Date.now() }];
+  waiting = [...waiting, { key: `${Date.now()}`, tripId, date, text, at: Date.now(), after: mayHaveSent ? Date.now() + RECHECK_MS : null }];
   await saveWaiting();
   emit(tripId);
+  if (mayHaveSent) later();
+}
+// Send a refused note again (Retry).
+export async function retryWaiting(key: string) {
+  await loadWaiting();
+  const w = waiting.find(x => x.key === key);
+  if (!w) return;
+  waiting = waiting.map(x => (x.key === key ? { ...x, error: null } : x));
+  await saveWaiting();
+  emit(w.tripId);
+  await sendWaiting();
 }
 export async function dropWaiting(key: string) {
   await loadWaiting();
@@ -140,14 +159,50 @@ export async function dropWaiting(key: string) {
   await saveWaiting();
   if (w) emit(w.tripId);
 }
+// How long after a send with no answer the note is looked for and sent again (a note read takes up to about a minute).
+const RECHECK_MS = 2 * 60_000;
+let laterTimer: ReturnType<typeof setTimeout> | null = null;
+function later() {
+  if (laterTimer) return;
+  laterTimer = setTimeout(() => { laterTimer = null; sendWaiting(); }, RECHECK_MS + 1000);
+}
+// Is the note already on the server (an earlier send that got no answer in time was read after all)? null = can't tell.
+async function alreadyRead(w: Waiting): Promise<boolean | null> {
+  try {
+    const { data, error } = await supabase.from('t_notes').select('id').eq('trip_id', w.tripId).eq('typed_on', w.date).eq('text', w.text.trim().slice(0, 1000))
+      .gte('created_at', new Date(w.at - 3 * 60_000).toISOString()).limit(1);
+    if (error) return null;
+    return (data ?? []).length > 0;
+  } catch { return null; }
+}
+const errWords = (e: any) => errText(e, 'T could not read the note');
 export async function sendWaiting() {
   await loadWaiting();
   if (sending || !waiting.length || AppState.currentState !== 'active') return;
   sending = true;
   try {
-    for (const w of [...waiting]) {
-      try { await readNote(w.tripId, w.date, w.text); }
-      catch (e: any) { if (e?.offline) break; }   // still no signal: try again later. Any other answer: the note is dropped below.
+    for (const w0 of [...waiting]) {
+      const w = waiting.find(x => x.key === w0.key);
+      if (!w || w.error) continue;                                     // refused: waits for Retry or Drop
+      if (w.after && Date.now() < w.after) { later(); continue; }      // an earlier send may still be read: not yet
+      // looked for first, so a note the server already read is never read twice (a second draft, a second paid read)
+      const there = await alreadyRead(w);
+      if (there === null) break;                                       // no signal: try again later
+      if (!there) {
+        try { await readNote(w.tripId, w.date, w.text); }
+        catch (e: any) {
+          if (e?.timeout) {                                            // no answer in time: maybe read, look again later
+            waiting = waiting.map(x => (x.key === w.key ? { ...x, after: Date.now() + RECHECK_MS } : x));
+            await saveWaiting(); emit(w.tripId); later();
+            break;
+          }
+          if (e?.offline) break;                                       // still no signal: try again later
+          // the server said no: kept, with its reason, until Phil retries or drops it
+          waiting = waiting.map(x => (x.key === w.key ? { ...x, error: errWords(e), after: null } : x));
+          await saveWaiting(); emit(w.tripId);
+          continue;
+        }
+      }
       waiting = waiting.filter(x => x.key !== w.key);
       await saveWaiting();
       await refreshNotes(w.tripId);

@@ -246,7 +246,7 @@ export default function StopDetailScreen() {
   // Delete / Make first only reach this stop and its own photo group: the by-name photos a stop on no day borrows from
   // the place's day visits (photoGroupStops' fallback) are shown, never changed from here (checkers, 5 Dec 2026).
   const ownIds = groupStops.filter((s: any) => s.id === stop?.id || (stop?.photo_group && s.photo_group === stop.photo_group)).map((s: any) => s.id);
-  const { pickAndUpload, takePhoto, deletePhoto, makeFirst, uploading, uploadProgress, uploadCount, error } = usePhotoUpload(stop?.id ?? '', ownIds.length ? ownIds : [stop?.id ?? '']);
+  const { pickAndUpload, takePhoto, deletePhoto, makeFirst, uploading, uploadProgress, uploadCount, error, failedCount, retryFailed } = usePhotoUpload(stop?.id ?? '', ownIds.length ? ownIds : [stop?.id ?? '']);
 
   if (!stop) return <MissingScreen loading={!currentTripData} what="stop" />;
   const trail = trailFor(trails, [stop.id], stop.name);
@@ -449,8 +449,15 @@ export default function StopDetailScreen() {
         </View>
         {uploadCount && uploadCount.type === 'reference' ? <UploadBar n={uploadCount} /> : null}
         {error && (
-          <Text style={[styles.uploadError, { marginBottom: spacing.md }]}>{error}</Text>
+          <Text style={[styles.uploadError, { marginBottom: failedCount && !uploading ? spacing.xs : spacing.md }]}>{error}</Text>
         )}
+        {/* the photos of the last pick that failed, sent again on their own (bug hunt 2, R7) */}
+        {error && failedCount > 0 && !uploading ? (
+          <TouchableOpacity onPress={() => { retryFailed(); }} style={{ alignSelf: 'center', marginBottom: spacing.md, paddingVertical: 6, paddingHorizontal: 12 }}
+            accessibilityRole="button" accessibilityLabel={`Retry the ${failedCount === 1 ? 'photo' : `${failedCount} photos`} that failed`}>
+            <Text style={{ fontSize: 12, fontWeight: '600', color: colors.textPrimary }}>{failedCount === 1 ? 'Retry the photo that failed' : `Retry the ${failedCount} that failed`}</Text>
+          </TouchableOpacity>
+        ) : null}
         {trail ? <TrailCard trail={trail} stayMin={stop.duration_minutes ?? null} /> : null}
         <SpotFoundChip stopId={stop.id} stopName={stop.name} />
 

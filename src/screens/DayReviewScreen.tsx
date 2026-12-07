@@ -21,9 +21,10 @@ import { useDayPlanner } from '../components/planner/DayPlannerHints';
 import MissingScreen from '../components/MissingScreen';
 import { markInReview, marksWaiting, noteReviewReplan, saveDayReview, takeReviewRefusal, useDayReviews, useDaySeen } from '../services/dayReview';
 import {
-  ReviewCard, ReviewStatus, SEEN_TEXT, SeenWord, dayStatuses, dayTitle, markedLine, metaParts, oddsLine, reviewStops, reviewSummary,
-  saveLabel, seenWord,
+  ReviewCard, ReviewStatus, SEEN_TEXT, SeenWord, dayStatuses, dayTitle, elsewhereHint, markedLine, metaParts, oddsLine, reviewMarkDates,
+  reviewSendsMark, reviewStops, reviewSummary, saveLabel, seenWord,
 } from '../services/dayReviewPure';
+import { tripMs } from '../services/cardWeather';
 
 // End-of-day review (TEST app; Phil, 6 Dec 2026: "when a final stop is done or I mark the day done, I go thru and review
 // and mark etc."; mockup "End-of-Day Review"). Every rated place of one trip day on one screen: what T said, what the
@@ -44,7 +45,7 @@ function Thumb({ tripData, card }: { tripData: any; card: ReviewCard }) {
   const stop = useMemo(() => (tripData?.days ?? []).flatMap((d: any) => d?.stops ?? []).find((s: any) => s?.id === card.stopId) ?? null, [tripData, card.stopId]);
   const ownIds = useMemo(() => photoGroupStops(tripData, stop)
     .filter((s: any) => s.id === card.stopId || (stop?.photo_group && s.photo_group === stop.photo_group)).map((s: any) => s.id), [tripData, stop, card.stopId]);
-  const { pickAndUpload, takePhoto, uploading, error } = usePhotoUpload(card.stopId, ownIds.length ? ownIds : [card.stopId]);
+  const { pickAndUpload, takePhoto, uploading, error, failedCount, retryFailed } = usePhotoUpload(card.stopId, ownIds.length ? ownIds : [card.stopId]);
   const photo = useMemo(() => {
     const { ref, field } = splitStopPhotos(stopPagePhotos(tripData, card.stopId));
     return field[field.length - 1] ?? ref[0] ?? null;
@@ -56,7 +57,11 @@ function Thumb({ tripData, card }: { tripData: any; card: ReviewCard }) {
     if (photo) getPhotoUri(photo).then(u => { if (alive && u) setUri(u); }).catch(() => {});
     return () => { alive = false; };
   }, [photo?.id]);
-  useEffect(() => { if (error) Alert.alert('Photo not added', error); }, [error]);
+  useEffect(() => {
+    if (!error) return;
+    // the ones that failed can be sent again on their own (bug hunt 2, R7)
+    Alert.alert(/^\d+ of \d+ uploaded/.test(error) ? 'Not all photos added' : 'Photo not added', error, failedCount ? [{ text: 'Later', style: 'cancel' }, { text: 'Retry', onPress: () => { retryFailed(); } }] : undefined);
+  }, [error]);
   const add = () => {
     if (uploading) return;
     Alert.alert(card.name, 'Add a photo from today', [
@@ -79,6 +84,8 @@ function Card({ tripData, card, status, pct, seen, note, onMark, onNote, onNoteE
   onMark: (s: ReviewStatus) => void; onNote: (t: string) => void; onNoteEnd: () => void;
 }) {
   const meta = metaParts(card, pct);
+  // the place's mark earned on another day: a small hint, not this day's mark (bug hunt 2, R2)
+  const hint = elsewhereHint(card.elsewhere);
   return (
     <View style={styles.card}>
       <View style={styles.cardTop}>
@@ -92,6 +99,7 @@ function Card({ tripData, card, status, pct, seen, note, onMark, onNote, onNoteE
             {meta.join(' · ')}
             {seen ? <Text>{meta.length ? ' · ' : ''}<Text style={{ color: SEEN_COLOR[seen] }}>{SEEN_TEXT[seen]}</Text></Text> : null}
           </Text>
+          {hint ? <Text style={styles.hint} accessibilityLabel={`Marked on another day: ${hint}`}>{hint}</Text> : null}
         </View>
       </View>
       <View style={styles.seg}>
@@ -129,8 +137,13 @@ export default function DayReviewScreen() {
   const tPlans = useTPlans(tripId);
 
   const review = reviews.byDate.get(date) ?? null;
-  const cards = useMemo(() => reviewStops(day, settings), [day, settings]);
-  const statuses = useMemo(() => dayStatuses(cards, review?.items, reviews.pending), [cards, review, reviews.pending]);
+  // which day earned each place's mark (T's visits count): a card shows only this day's mark (bug hunt 2, R2)
+  const markOn = useMemo(() => reviewMarkDates(settings, tripDays, tz,
+    (planner?.week?.days ?? []).flatMap((d: any) => (d.best?.visits ?? []).map((v: any) => ({ name: v.name, date: d.date, start: v.start ?? null })))),
+    [settings, tripDays, tz, planner?.week]);
+  const cards = useMemo(() => reviewStops(day, settings, markOn), [day, settings, markOn]);
+  const pending = reviews.pendingOn.get(date) ?? null;
+  const statuses = useMemo(() => dayStatuses(cards, review?.items, pending), [cards, review, pending]);
   const counts = useMemo(() => reviewSummary(statuses), [statuses]);
   // "T said": the number the day page's card shows for this row (the same stopHint); none on a typical-light day
   const typical = !!planner?.run && isLightOnly(planner.run);
@@ -215,7 +228,12 @@ export default function DayReviewScreen() {
         {rows.length ? rows.map(({ card, pct, seen }) => (
           <Card key={card.key} tripData={tripData} card={card} status={(statuses[card.stopId]?.status ?? null) as ReviewStatus | null} pct={pct} seen={seen}
             note={noteOf(card)}
-            onMark={s => { setSaid(null); markInReview(tripId, date, card.stopId, s, !!statuses[card.stopId]?.status && statuses[card.stopId]?.status !== 'missed').catch(() => {}); }}
+            onMark={s => {
+              setSaid(null);
+              // the mark is dated by the visit (its start on this day, trip time), not by when it is sent (bug hunt 2, R2)
+              const ms = tripMs(date, card.startMin, tz ?? null);
+              markInReview(tripId, date, card.stopId, s, reviewSendsMark(card, s, pending), ms != null ? new Date(ms).toISOString() : null).catch(() => {});
+            }}
             onNote={t => setNotes(n => ({ ...n, [card.stopId]: t }))} onNoteEnd={saveNotes} />
         )) : <Text style={styles.empty}>No rated stops on this day.</Text>}
       </ScrollView>
@@ -254,6 +272,7 @@ const styles = StyleSheet.create({
   // the day card's tier tag (DayTimeline tier3)
   tier: { fontSize: 9, fontWeight: '800', borderWidth: 1, borderColor: '#444444', borderRadius: 5, paddingHorizontal: 4, color: '#cccccc' },
   meta: { fontSize: 11, color: '#aaaaaa', marginTop: 2, lineHeight: 16 },
+  hint: { fontSize: 11, color: '#888888', marginTop: 1 },
   seg: { flexDirection: 'row', gap: 6, marginTop: 9 },
   segBtn: { flex: 1, minHeight: 40, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: '#333333', borderRadius: 9, paddingHorizontal: 2 },
   segText: { fontSize: 12, color: '#bbbbbb' },

@@ -4,6 +4,7 @@ import * as FileSystem from 'expo-file-system/legacy';
 import { supabase } from '../services/supabase';
 import { useTripStore } from '../store/tripStore';
 import { downloadPhoto } from '../services/photoCache';
+import { uploadResultText } from '../utils/uploadResult';
 
 const STORAGE_BUCKET = 'photos';
 const SUPABASE_URL = 'https://ohshrzlvvxyovcjmdajc.supabase.co';
@@ -11,6 +12,9 @@ const SUPABASE_URL = 'https://ohshrzlvvxyovcjmdajc.supabase.co';
 export type PhotoType = 'reference' | 'field';
 
 export const BORROWED_MESSAGE = 'This photo is from your real trip. Open the real trip to change or remove it.';
+
+// The reason without a second "Upload failed:" in front (uploadToStorage already says it).
+const failReason = (err: any) => String(err?.message || 'unknown error').replace(/^Upload failed:\s*/i, '');
 
 async function uploadToStorage(stopId: string, uri: string): Promise<{ id: string; storage_url: string }> {
   const photoId = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
@@ -51,6 +55,8 @@ export function usePhotoUpload(stopId: string, groupStopIds?: string[]) {
   const [error, setError] = useState<string | null>(null);
   const { refreshCurrentTrip } = useTripStore();
   const ownStopIds = groupStopIds?.length ? groupStopIds : [stopId];
+  // the photos of the last pick that did not upload (Retry sends only these: no second copy of the ones that went)
+  const [failed, setFailed] = useState<{ uris: string[]; type: PhotoType } | null>(null);
 
   const uploadSinglePhoto = async (uri: string, photoType: PhotoType): Promise<{ id: string; storage_url: string }> => {
     const { id: photoId, storage_url } = await uploadToStorage(stopId, uri);
@@ -70,7 +76,12 @@ export function usePhotoUpload(stopId: string, groupStopIds?: string[]) {
       .select('id')
       .single();
 
-    if (insertError) throw insertError;
+    if (insertError) {
+      // the file is not listed anywhere: take it off again so a retry leaves no stray copy (bug hunt 2, R7)
+      const path = storage_url.split(`/public/${STORAGE_BUCKET}/`)[1];
+      if (path) supabase.storage.from(STORAGE_BUCKET).remove([path]).catch(() => {});
+      throw insertError;
+    }
 
     const dbId = inserted?.id || photoId;
     await downloadPhoto(dbId, storage_url).catch(() => {});
@@ -94,7 +105,7 @@ export function usePhotoUpload(stopId: string, groupStopIds?: string[]) {
       refreshCurrentTrip().catch(() => {});
       return photo;
     } catch (err: any) {
-      setError(`Upload failed: ${err.message || 'unknown error'}`);
+      setError(`Upload failed: ${failReason(err)}`);
       return null;
     } finally {
       setUploading(false);
@@ -115,28 +126,37 @@ export function usePhotoUpload(stopId: string, groupStopIds?: string[]) {
     });
 
     if (result.canceled || !result.assets?.length) return;
+    await uploadMany(result.assets.map(a => a.uri), photoType);
+  };
 
+  // Uploads each photo on its own (bug hunt 2, R7, 7 Dec 2026: one failure stopped the rest, the ones that had gone were
+  // not shown until the next reload, and picking them all again made copies): the stop's photos are read again whenever
+  // any went, the screen says "3 of 5 uploaded", and the failed ones are kept for Retry.
+  const uploadMany = async (uris: string[], photoType: PhotoType) => {
+    setError(null);
+    setFailed(null);
     setUploading(true);
-    const total = result.assets.length;
-    let uploaded = 0;
-
+    const total = uris.length;
+    const bad: string[] = [];
+    let reason: string | null = null;
     try {
-      for (const asset of result.assets) {
-        uploaded++;
-        setUploadProgress(total > 1 ? `${uploaded}/${total}` : '');
-        setUploadCount(total > 1 ? { done: uploaded - 1, total, type: photoType } : null);
-        await uploadSinglePhoto(asset.uri, photoType);
+      for (let i = 0; i < total; i++) {
+        setUploadProgress(total > 1 ? `${i + 1}/${total}` : '');
+        setUploadCount(total > 1 ? { done: i, total, type: photoType } : null);
+        try { await uploadSinglePhoto(uris[i], photoType); }
+        catch (err: any) { bad.push(uris[i]); reason = reason ?? failReason(err); }
       }
-      if (total > 1) setUploadCount({ done: total, total, type: photoType });
-      await refreshCurrentTrip();
-    } catch (err: any) {
-      setError(`Upload failed: ${err.message || 'unknown error'}`);
+      if (total > 1) setUploadCount({ done: total - bad.length, total, type: photoType });
+      if (bad.length < total) await refreshCurrentTrip().catch(() => {});
+      if (bad.length) { setFailed({ uris: bad, type: photoType }); setError(uploadResultText(total - bad.length, total, reason)); }
     } finally {
       setUploading(false);
       setUploadProgress('');
       setUploadCount(null);
     }
   };
+  // Sends again only the photos of the last pick that failed.
+  const retryFailed = async () => { if (failed && !uploading) await uploadMany(failed.uris, failed.type); };
 
   const takePhoto = async (photoType: PhotoType = 'field') => {
     setError(null);
@@ -146,15 +166,7 @@ export function usePhotoUpload(stopId: string, groupStopIds?: string[]) {
     const result = await ImagePicker.launchCameraAsync({ quality: 0.8 });
     if (result.canceled || !result.assets[0]) return;
 
-    setUploading(true);
-    try {
-      await uploadSinglePhoto(result.assets[0].uri, photoType);
-      await refreshCurrentTrip();
-    } catch (err: any) {
-      setError(`Upload failed: ${err.message || 'unknown error'}`);
-    } finally {
-      setUploading(false);
-    }
+    await uploadMany([result.assets[0].uri], photoType);
   };
 
   const deletePhoto = async (photoId: string) => {
@@ -217,5 +229,5 @@ export function usePhotoUpload(stopId: string, groupStopIds?: string[]) {
     }
   };
 
-  return { pickAndUpload, pickOne, takePhoto, deletePhoto, makeFirst, uploading, uploadProgress, uploadCount, error };
+  return { pickAndUpload, pickOne, takePhoto, deletePhoto, makeFirst, uploading, uploadProgress, uploadCount, error, failedCount: failed?.uris.length ?? 0, retryFailed };
 }

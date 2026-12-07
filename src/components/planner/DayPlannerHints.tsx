@@ -5,7 +5,7 @@ import { useIsFocused, useNavigation } from '@react-navigation/native';
 import { colors, spacing, radius, typography } from '../../theme';
 import { format, isToday } from 'date-fns';
 import {
-  DayChange, DaySky, GridCell, labelMinutes, tzMinutes, Plan, PlanRun, PlanVisit, TripSetting, fetchDayRuns, fetchDaySky, fetchPlans, fetchSubjectGrid, fetchTripSettings,
+  DayChange, DaySky, GridCell, labelMinutes, tzMinutes, Plan, PlanRun, PlanVisit, TripSetting, fetchDayRunsFor, fetchDaySky, fetchPlans, fetchSubjectGrid, fetchTripSettings,
   latestByDay, LIGHT_WORDS, mineReason, clock12, joinRepeats, dateAt, chanceFor, withTripTz,
 } from '../../services/planner';
 import { VERDICT_COLOR, VERDICT_TEXT, countText, isBig, isLightOnly, oneChance, placesOf, planKindPlain, shotsText, verdictOf } from '../../services/plannerWords';
@@ -199,7 +199,7 @@ export function useDayPlanner(tripId: string | null, date: string | null | undef
     }).catch(() => {});
     (async () => {
       try {
-        const m = latestByDay(await withTimeout(fetchDayRuns(tripId))).get(date) ?? {};
+        const m = latestByDay(await withTimeout(fetchDayRunsFor(tripId, [date]))).get(date) ?? {};
         const run = withTripTz(m.forecast ?? m.light ?? null, tripTzOf(tripId));
         const plans = run ? await withTimeout(fetchPlans(run.id)) : [];
         const mine = plans.find(p => p.rank === 0), best = plans.find(p => p.rank === 1);
@@ -217,6 +217,18 @@ export function useDayPlanner(tripId: string | null, date: string | null | undef
         const rows = await tripTiers(tripId);
         if (!rows) throw new Error('tiers not read');
         const ts = tierState(rows, run, daysRef.current, week, tripTzOf(tripId));
+        // A read that found no plan of the day never replaces a plan saved on the phone (bug hunt 2, R1: a day's plans
+        // fell out of the server read and the empty answer was saved over the phone's copy): the saved plan stays.
+        if (!run) {
+          const saved = await loadDayPlanner(tripId, date);
+          if (saved?.run) {
+            savedChance(saved, daysRef.current, tripTzOf(tripId));
+            saved.betterDay = betterDays(week ?? saved.week ?? null, saved.byStop, date, saved.run);
+            const kept: DayPlanner = { ...saved, week: week ?? saved.week, ...tierState(rows, saved.run, daysRef.current, week ?? saved.week, tripTzOf(tripId)), offline: false };
+            if (alive) setState(kept);
+            return;
+          }
+        }
         const next: DayPlanner = { run, mine, best, byStop, betterDay, week, sky, ...ts };
         saveDayPlanner(tripId, date, next);
         if (alive) setState(next);

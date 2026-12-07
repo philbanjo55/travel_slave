@@ -3,6 +3,7 @@ import { View, Text, StyleSheet, LayoutChangeEvent, PanResponder } from 'react-n
 import { colors } from '../../theme';
 import { minutesLabel, tzMinutes } from '../../services/planner';
 import { TSlot, bestWindow } from '../../services/tCurve';
+import { aheadOk } from '../../services/stopPagePure';
 import { peaksOutIn } from '../../services/plannerWords';
 import { placeLabels } from './chartLabels';
 
@@ -56,7 +57,8 @@ export function TDayChart({ slots, typical, tz, youMin, youLabel, tMin, goodAt =
   const x = (i: number) => L + (w - L - R) * (n > 1 ? i / (n - 1) : 0.5);
   const y = (v: number) => T + (H - T - B) * (1 - Math.max(0, Math.min(100, v)) / 100);
   const mins = data.map(s => tzMinutes(s.t, tz) ?? 0);
-  const best = sl && !done ? bestWindow(sl, lit) : null;
+  // today (nowMin given): the best of what is still ahead (bug hunt 2, R4), never an hour already past
+  const best = sl && !done ? bestWindow(sl, aheadOk(lit, nowMin, t => tzMinutes(t, tz))) : null;
   let you: number | null = null;
   // Sweep 2 (#11, B-8): a visit before the chart's first slot (the chart starts at sunrise: Snake River 7:05 AM, sunrise
   // 7:39) or after its last one had no YOU mark at all. It is pinned to that edge and says why ("YOU 7:05 · before sunrise").
@@ -92,7 +94,7 @@ export function TDayChart({ slots, typical, tz, youMin, youLabel, tMin, goodAt =
   const wants: Lab[] = [];
   // Sweep 2 (#9, B-9): the band is the day's best window; the page's "best of your stay" can be another time (Jenny Lake:
   // band 9:00-9:45 AM, stay 10:45 AM-5:15 PM), so the label says whose best it is.
-  if (best) wants.push({ key: 'best', text: 'BEST OF DAY', x: x(best[1]) + 3, right: true, color: GREEN, weight: '800' });
+  if (best) wants.push({ key: 'best', text: nowMin != null ? 'BEST LEFT' : 'BEST OF DAY', x: x(best[1]) + 3, right: true, color: GREEN, weight: '800' });
   if (you != null) {
     const yt = `YOU${youLabel ? ` ${youLabel}` : ''}${edgeWords}`;
     wants.push({ key: 'you', text: yt, x: x(you), right: youEdge === 'after' || (youEdge !== 'before' && x(you) > w - (yt.length * 6.2 + 10)), color: '#dddddd', weight: '700' });

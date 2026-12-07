@@ -15,9 +15,8 @@ import { OnePassButton } from './OnePassButton';
 import SettingsEditor, { settingsSummary } from './SettingsEditor';
 import { DayPlanner } from './DayPlannerHints';
 import { OPTION3_UI } from '../../utils/variant';
-import { replanFromNow } from '../../services/replanFromNow';
-import { failReplanNow, useReplanNow } from '../../services/replanNowStore';
-import { errText } from '../../utils/errText';
+import { forgetReplanSoon, replanSoon } from '../../services/replanSoon';
+import { useReplanNow } from '../../services/replanNowStore';
 import { useTripStore } from '../../store/tripStore';
 import { ScrollView } from 'react-native';
 
@@ -82,15 +81,12 @@ export default function StopPlannerSection({ stopId, planner, tripId, tripDate, 
   // Option 3 (Phil, 28 Nov 2026): a change to the stop's chips re-plans by itself, 4 s after the last tap.
   const { currentTripData } = useTripStore();
   const nowRun = useReplanNow(OPTION3_UI ? tripId : null);
-  const autoTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  useEffect(() => () => { if (autoTimer.current) clearTimeout(autoTimer.current); }, []);
+  // the wait lives outside this screen (services/replanSoon; bug hunt 2, R3): leaving within 4 s still sends the re-plan
+  const doneRef = useRef(() => setSaved(false));
+  useEffect(() => () => forgetReplanSoon(doneRef.current), []);
   const autoReplan = () => {
     if (!tripId) return;
-    if (autoTimer.current) clearTimeout(autoTimer.current);
-    autoTimer.current = setTimeout(() => {
-      autoTimer.current = null;
-      replanFromNow(tripId, currentTripData?.trip?.title).then(() => setSaved(false)).catch((e: any) => failReplanNow(tripId, errText(e)));
-    }, 4000);
+    replanSoon(tripId, currentTripData?.trip?.title, doneRef.current);
   };
   const tierDays = days.filter((d: any) => d.date);
 
