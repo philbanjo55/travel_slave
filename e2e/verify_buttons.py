@@ -3907,6 +3907,20 @@ def weather_grid():
     if bk:
         C.tap(bk['xy']); g2 = C.capture(2)
         V.check('wg-back', bool(_wg_cells(g2)) or V.has(g2, 'No forecast yet'))
+    # 7 Dec 2026 (Phil: "click in and go to that stop on the left bar"): a stop's name opens its stop page; Back returns
+    g3 = C.capture(1)
+    nm = next((c for c in g3.clickables if c['label'].endswith('. Open its stop page')), None)
+    if nm is None:
+        V.check('wg-name-opens-stop', False, 'no stop name to tap: ' + ' | '.join(c['label'][:30] for c in g3.clickables[:12]))
+    else:
+        place = nm['label'].split(' | ')[0][:-len('. Open its stop page')]
+        C.tap(nm['xy']); p3 = C.capture(4)
+        seen3, _ = V.texts_all(2)
+        V.check('wg-name-opens-stop', any(t.startswith(place[:18]) for t in seen3) and o3_find_label(p3, 'Weather grid') is None,
+                f'{place!r}: ' + ' | '.join(seen3[:8])[:200])
+        tour_shot('ba-grid-name-opened', p3, run='ba')
+        V.back(); g4 = C.capture(2)
+        V.check('wg-name-back', bool(_wg_cells(g4)) or V.has(g4, 'No forecast yet') or V.has(g4, 'Weather'), ' | '.join(g4.all_texts[:6])[:120])
     V.back(); time.sleep(2)
     V.check('wg-alive', C.app_alive())
     # R1-9: the 3-day layout (Teton Live's last days show fewer): the real trip, whose first 3 days have no forecast yet
