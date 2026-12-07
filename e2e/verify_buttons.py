@@ -3963,7 +3963,7 @@ def weather_grid():
         V.check('wg-back', bool(_wg_cells(g2)) or V.has(g2, 'No forecast yet'))
     # 7 Dec 2026 (Phil: "click in and go to that stop on the left bar"): a stop's name opens its stop page; Back returns
     g3 = C.capture(1)
-    nm = next((c for c in g3.clickables if c['label'].endswith('. Open its stop page')), None)
+    nm = next((c for c in g3.clickables if c['label'].split(' | ')[0].endswith('. Open its stop page')), None)
     if nm is None:
         V.check('wg-name-opens-stop', False, 'no stop name to tap: ' + ' | '.join(c['label'][:30] for c in g3.clickables[:12]))
     else:
