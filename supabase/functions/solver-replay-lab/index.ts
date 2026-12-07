@@ -2280,8 +2280,18 @@ Deno.serve(async (req) => {
         // ladder levels in lv[nLv]); the rest of the trip only decides among those within god_now_tol of the best.
         const GOD_NOW = !!cfg.god_now && ladder;
         const GOD_NOW_TOL = cfg.god_now_tol != null ? Number(cfg.god_now_tol) : null;
+        // god_now_min (run config, lab, 7 Dec 2026; off = unchanged): god_now filters only when the best option's GOD value
+        // tomorrow (mx, in godNow units: sum over tomorrow's GOD visits of w x value / 250, w = 10, averaged over the weather
+        // versions; one GOD shot ~ 10 x light x (0.1 + 0.9 x peaks-out chance), so ~3.5 at 30%, ~5.2 at 50%, ~7.8 at 80%) is at
+        // least god_now_min; below it the ladder decides as without god_now. Why: on the Faroes bench god_now put long GOD
+        // outings (Mýlingur 510 min, Trælanípa 300 min) on days the peaks stayed hidden. stats.mc.god_now = {mx, fired}.
+        const GOD_NOW_MIN = GOD_NOW && cfg.god_now_min != null ? Number(cfg.god_now_min) : null;
+        let godNowStat: { mx: number; min: number; fired: boolean } | null = null;
         const tierKeep = <T,>(xs: T[], lvOf: (x: T) => number[]) => { let p = xs;
-          if (GOD_NOW) { const t = GOD_NOW_TOL ?? tolAt(0), mx = Math.max(...p.map(x => lvOf(x)[nLv] ?? 0)); p = p.filter(x => (lvOf(x)[nLv] ?? 0) >= mx - t); }
+          if (GOD_NOW) { const t = GOD_NOW_TOL ?? tolAt(0), mx = Math.max(...p.map(x => lvOf(x)[nLv] ?? 0));
+            const fire = GOD_NOW_MIN == null || mx >= GOD_NOW_MIN;
+            if (GOD_NOW_MIN != null) godNowStat = { mx: Math.round(mx * 1000) / 1000, min: GOD_NOW_MIN, fired: fire };
+            if (fire) p = p.filter(x => (lvOf(x)[nLv] ?? 0) >= mx - t); }
           for (let i = 0; i < nLv; i++) { const mx = Math.max(...p.map(x => lvOf(x)[i] ?? 0)); p = p.filter(x => (lvOf(x)[i] ?? 0) >= mx - tolAt(i)); }
           return p; };
         const hiN = (x: number) => nodes[x].ws >= DEFAULTS.TIER_W.S;
@@ -3069,7 +3079,7 @@ Deno.serve(async (req) => {
             const scored = pool.map(c => ({ c, m: scoreCand(c, vb) }));
             const pick = (tierFirst ? tierKeep(scored, x => (x.m as any).lv as number[]) : scored).reduce((a, b) => (b.m.j > a.m.j ? b : a));
             mcStats = { dropped: cands.length - pool.length, cands: scored.map(x => ({ tag: x.c.tag, j: r3(x.m.j), mean: r3(x.m.mean), ...(tierFirst ? { lv: ((x.m as any).lv as number[]).map(r3) } : {}), stops: x.c.st.route.filter(v => nodes[v.n].w > 0).map(v => nodes[v.n].name), ...((x.m as any).we ? { we: (x.m as any).we } : {}) })),
-                        chose: pick.c.tag, ms: Math.round(performance.now() - tMc) };
+                        chose: pick.c.tag, ms: Math.round(performance.now() - tMc), ...(godNowStat ? { god_now: godNowStat } : {}) };
             p0 = pick.c.p; st = pick.c.st; list = pick.c.list;
           } else {
             // split_mc: the same candidates in the same order, one heavy step per request,
@@ -3158,7 +3168,7 @@ Deno.serve(async (req) => {
             const pool = ok.length ? ok : cs.slice(0, 1);
             const pick = (tierFirst ? tierKeep(pool, c => (c.m.lv ?? []) as number[]) : pool).reduce((a, b) => (b.m.j > a.m.j ? b : a));
             mcStats = { dropped: cs.length - pool.length, cands: pool.map(c => ({ tag: c.tag, j: r3(c.m.j), mean: r3(c.m.mean), ...(tierFirst ? { lv: ((c.m.lv ?? []) as number[]).map(r3) } : {}), stops: c.stops, ...(c.we ? { we: c.we } : {}) })),
-                        chose: pick.tag, ms: (pend?.ms ?? 0) + Math.round(performance.now() - tMc) };
+                        chose: pick.tag, ms: (pend?.ms ?? 0) + Math.round(performance.now() - tMc), ...(godNowStat ? { god_now: godNowStat } : {}) };
             const vis = (pick.visits as any[]).map(v => ({ n: pos.get(v.id)!, startMs: v.startMs, drive: v.drive, anchor: v.anchor }));
             list = (pick.units as string[][]).map(u => u.map(id => pos.get(id)!));
             p0 = planDay({ ...days[0], light: draftLight }, fcSc[0], false, undefined, list.flatMap(u => u), skip0, { visits: vis, atMs: 0 });
