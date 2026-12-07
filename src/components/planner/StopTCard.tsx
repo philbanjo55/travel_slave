@@ -104,8 +104,13 @@ export default function StopTCard({ stopId, planner: rowPlanner, tripId, tripDat
   // that T moves on this day (7 Dec 2026, F3: Mon's Moulton, your 8:30 AM, T's 11:30 AM): over / under way by T's time,
   // the time the trip page's card shows (it read "This visit is over" at 12:35 PM while the trip page had it under way).
   const rowYou = labelMinutes(rowTime);
-  const judgeMin = viewDate === rowDate && tTime && labelMinutes(tTime) != null ? labelMinutes(tTime) : rowYou;
-  const rowOver = visitOver(rowDate, judgeMin, judgeMin != null ? judgeMin + Math.max(0, rowDuration ?? 0) : null, today, clock.min);
+  const byT = viewDate === rowDate && !!tTime && labelMinutes(tTime) != null;
+  const judgeMin = byT ? labelMinutes(tTime) : rowYou;
+  // T's own stay at that time (Moulton 11:30 AM - 3:45 PM), else your row's length
+  const tStay = byT ? (rowPlanner?.best?.visits ?? []).find(v => v.start && v.end && samePlace(week, v.stop_id, stopId)
+    && Math.abs((tzMinutes(v.start, tz) ?? -999) - judgeMin!) < 10) : null;
+  const judgeEnd = judgeMin == null ? null : tStay ? tzMinutes(tStay.end!, tz) ?? judgeMin : judgeMin + Math.max(0, rowDuration ?? 0);
+  const rowOver = visitOver(rowDate, judgeMin, judgeEnd, today, clock.min);
   // another day than the row's has no visit of yours: over only when the whole day is
   const over = ownDay ? rowOver : !!tripDate && tripDate < today;
   // T's visit of the place on another shown day (the one at the dashed card's time when opened from it)

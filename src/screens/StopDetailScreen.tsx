@@ -163,18 +163,21 @@ export default function StopDetailScreen() {
   const skyTz = tripTz ?? planner?.run?.params?.tz;   // the trip's own zone (parity Q-17)
   // T's visit of this place on the day shown (another day: the one at T's time when opened from its card)
   const key = (n: unknown) => String(n ?? '').trim().toLowerCase();
+  // (your own day opened from T's moved card: T's visit at T's time there, for its length, F3)
   const tVisit = useMemo(() => {
-    if (!away || !stop) return null;
+    if (!stop || (!away && !shown.time)) return null;
     const vs = (planner?.best?.visits ?? []).filter(v => v.start && (v.stop_id === stop.id || key(v.name) === key(stop.name)));
     const want = labelMinutes(shown.time);
     if (!vs.length) return null;
-    return want == null ? vs[0] : vs.reduce((a, b) => Math.abs((tzMinutes(b.start!, skyTz) ?? 0) - want) < Math.abs((tzMinutes(a.start!, skyTz) ?? 0) - want) ? b : a);
+    const gap = (v: any) => (want == null ? 0 : Math.abs((tzMinutes(v.start!, skyTz) ?? 0) - want));
+    const v = vs.reduce((a, b) => (gap(b) < gap(a) ? b : a));
+    return away || gap(v) < 10 ? v : null;
   }, [away, stop?.id, stop?.name, planner?.best, shown.time, skyTz]);
   // The time and length the page reads: your row's (or T's time for your row when opened from T's moved card, F3); on
   // another day T's visit there; none when T does not go there that day.
   const atTime: string | null = !away ? (shown.time ?? stop?.time_label ?? null) : shown.time ?? (tVisit?.start ? clock12(tVisit.start, skyTz) : null);
   const tLen = tVisit?.start && tVisit?.end ? Math.round((Date.parse(tVisit.end) - Date.parse(tVisit.start)) / 60000) : null;
-  const atDur: number | null = away && tLen && tLen > 0 ? tLen : stop?.duration_minutes ?? null;
+  const atDur: number | null = (away || shown.time) && tLen && tLen > 0 ? tLen : stop?.duration_minutes ?? null;
   // (the daylight rule of the T card, round 8 NEWER-2: a long stay's best moment is never after sunset)
   const stayLit = daylit(stop?.lat, stop?.lng);
   const stayRead = judgeStay(planner?.sky?.slots, s => tzMinutes(s.t, skyTz), s => s.out, labelMinutes(atTime), atDur,
