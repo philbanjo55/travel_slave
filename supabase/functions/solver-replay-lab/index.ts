@@ -2579,6 +2579,45 @@ Deno.serve(async (req) => {
           }
           return { p: pp, st: ss, list: l };
         };
+        // keep_god_replan (run config, lab, 7 Dec 2026; off = unchanged). The re-plans of the day (dawn look, camera look,
+        // look before you leave, midday, hourly, Re-plan now) re-plan the rest of today by the route search's points and
+        // could drop a GOD place the plan had for several lower stops (bench pfDAg_dyn, 1 Jan 2026: the camera look, peaks
+        // clear, dropped the Moulton barns for 8 lower stops; the barns were never good again that week; 11 times in 76
+        // weeks). With the switch, a GOD place on the plan being replaced that is not begun and not yet got (got / nailed
+        // ticks; on the bench without ticks, not yet visited) stays required today, added after the step's own required
+        // places so it is the first to go when the day can no longer hold them all (the usual drop-from-the-end + mustfix
+        // rescue). Not when that step's look says the peaks are hidden (the same truth the step records in stats.mr), nor
+        // when a note / window / gear rule rules it out today, nor when clear_hold held it for a clearer day.
+        const KEEP_GOD = !!cfg.keep_god_replan;
+        const isHid = (h: any) => h === true || Number(h) >= 0.5;
+        const truthHid = async (atMs: number) => {
+          const { data } = await db.from('replay_hidden_truth').select('hr, hidden').eq('trip_id', tripId)
+            .gte('hr', new Date(atMs - 3600000).toISOString()).lte('hr', new Date(atMs).toISOString()).order('hr', { ascending: false }).limit(1);
+          return isHid(data?.[0]?.hidden);
+        };
+        const voteHid = async (atMs: number) => {
+          const { data: tt } = await db.rpc('t_truth', { p_trip: tripId, p_hr: new Date(Math.floor(atMs / 3600000) * 3600000).toISOString(), p_lat: mid.lat, p_lng: mid.lng });
+          return isHid((tt as any)?.a ?? (tt as any)?.old ?? null);
+        };
+        type GodHold = { add: number[][]; hidden: boolean; names: string[] };
+        const godHold = (l: number[][], s: State, before: { n: number }[], hidden: boolean): GodHold | null => {
+          if (!KEEP_GOD) return null;
+          const begun = new Set(before.map(v => v.n)), add: number[][] = [], names: string[] = [];
+          for (const v of s.route) {
+            const x = v.n;
+            if (!nodes[x].free || tierOf.get(nodes[x].id) !== 'GOD') continue;
+            const u = unitsAll.get(unitKey(x));
+            if (!u || add.includes(u) || covered(u) || u.some(y => begun.has(y)) || l.some(k => k.some(y => u.includes(y)))) continue;
+            if (u.some(y => skip0.has(y) || heldOn.get(y) === remaining[0]) || !okOn(u, remaining[0])) continue;
+            add.push(u); names.push(uName(u));
+          }
+          if (!names.length) return null;
+          return { add: hidden ? [] : add, hidden, names };
+        };
+        // What became of the held places (stats.mr ... kept_god): held = required today; kept = still required after the
+        // drop-from-the-end (the rest did not fit); planned = on the new plan.
+        const godInfo = (g: GodHold | null, lFin: number[][], s: State | null) => !g ? null : g.hidden ? { hidden: true, not_held: g.names }
+          : { held: g.names, kept: g.add.filter(u => lFin.includes(u)).map(uName), planned: g.add.filter(u => !!s && s.route.some(v => u.includes(v.n))).map(uName) };
         // split_morning (run config, 28 Oct 2026): the heaviest nights (Monte Carlo
         // + polish + morning re-plan, mostly the gear-pickup day) ran out of the
         // worker's CPU time. With it, the night plan is one request and the morning
@@ -2748,6 +2787,8 @@ Deno.serve(async (req) => {
             hereInfo = { ...(hereN != null ? { at: nodes[hereN].name } : {}), ...(lateMs ? { late_min: lateMs / 60000 } : {}), ...(stayMin ? { stay_min: stayMin } : {}), free_at: new Date(atMs).toISOString() };
           }
           let l = list, pn: DayPlan | null = null, sn: State | null = null;
+          const ghN = KEEP_GOD ? godHold(l, st, before, await voteHid(atMs)) : null;
+          if (ghN) l = [...l, ...ghN.add];
           pfStep(nSc, atMs);
           for (;;) {
             pn = planDay({ ...days[0], light: false }, nSc, true, undefined, l.flatMap(mustOf), skip0, { visits: before, atMs });
@@ -2761,6 +2802,8 @@ Deno.serve(async (req) => {
             const r = polish(nSc, pn, sn, l.flatMap(mustOf), { visits: before, atMs });
             gain = r.gain; pn = r.p; sn = r.st;
           }
+          const kgN = godInfo(ghN, l, sn);
+          if (ghN) l = l.filter(u => !ghN.add.includes(u));
           await mark('now');
           const { data: tt } = await db.rpc('t_truth', { p_trip: tripId, p_hr: new Date(Math.floor(atMs / 3600000) * 3600000).toISOString(), p_lat: mid.lat, p_lng: mid.lng });
           const show = (p: DayPlan, s: State) => s.route.filter(v => nodes[v.n].w > 0)
@@ -2770,7 +2813,7 @@ Deno.serve(async (req) => {
           const nd: any = { asked_at: new Date(askMs).toISOString(), hidden: (tt as any)?.a ?? (tt as any)?.old ?? null, majority: (tt as any)?.a ?? null,
                             cams: (tt as any)?.cams ?? null, cams_hidden: (tt as any)?.cams_hidden ?? null, airport: (tt as any)?.airport ?? null,
                             ...((tt as any)?.phil != null ? { phil: (tt as any).phil } : {}), ...(hereInfo ? { here: hereInfo } : {}),
-                            kept: before.length, was, ...(gain != null ? { polish: gain } : {}) };
+                            kept: before.length, was, ...(gain != null ? { polish: gain } : {}), ...(kgN ? { kept_god: kgN } : {}) };
           if (sn && pn) {
             const now = show(pn, sn);
             Object.assign(nd, { plan: now, changed: now.join('|') !== was.join('|'), dropped: list.length - l.length });
@@ -3269,6 +3312,8 @@ Deno.serve(async (req) => {
           const before = st!.route.filter(v => p0.dayStart + v.start * 60000 < atMs || leftBy(v))
             .map(v => ({ n: v.n, startMs: p0.dayStart + v.start * 60000, drive: v.drive, anchor: v.anchor }));
           let l = list, pp: DayPlan | null = null, sp: State | null = null;
+          const ghD = KEEP_GOD ? godHold(l, st!, before, await truthHid(atMs)) : null;
+          if (ghD) l = [...l, ...ghD.add];
           pfStep(sc, atMs);
           for (;;) {
             pp = planDay({ ...days[0], light: false }, sc, true, undefined, l.flatMap(mustOf), skip0, { visits: before, atMs });
@@ -3281,13 +3326,15 @@ Deno.serve(async (req) => {
             const r = polish(sc, pp, sp, l.flatMap(mustOf), { visits: before, atMs });
             polStats = { ...(polStats ?? {}), [key]: r.gain, ...(r.capped ? { [key + '_capped']: true } : {}) }; pp = r.p; sp = r.st;
           }
+          const kgD = godInfo(ghD, l, sp);
+          if (ghD) l = l.filter(u => !ghD.add.includes(u));
           await mark(key);
           const { data: look } = await db.from('replay_hidden_truth').select('hr, hidden').eq('trip_id', tripId)
             .gte('hr', new Date(atMs - 3600000).toISOString()).lte('hr', new Date(atMs).toISOString()).order('hr', { ascending: false }).limit(1);
           const show = (p: DayPlan, s: State) => s.route.filter(v => nodes[v.n].w > 0)
             .map(v => nodes[v.n].name + ' ' + new Date(p.dayStart + v.start * 60000).toISOString().slice(11, 16));
           const was = show(p0, st!);
-          const dd: any = { look_at: new Date(atMs).toISOString(), before_dawn: atMs < dawnAt, hidden: look?.[0]?.hidden ?? null, kept: before.length, was };
+          const dd: any = { look_at: new Date(atMs).toISOString(), before_dawn: atMs < dawnAt, hidden: look?.[0]?.hidden ?? null, kept: before.length, was, ...(kgD ? { kept_god: kgD } : {}) };
           if (sp && pp) {
             const now = show(pp, sp);
             Object.assign(dd, { plan: now, changed: now.join('|') !== was.join('|'), dropped: list.length - l.length });
@@ -3362,6 +3409,8 @@ Deno.serve(async (req) => {
           const before = st.route.filter(v => p0.dayStart + v.start * 60000 < atMs || leftBy(v))
             .map(v => ({ n: v.n, startMs: p0.dayStart + v.start * 60000, drive: v.drive, anchor: v.anchor }));
           let l = lookHold(list, mSc, before, 'dawn'), pm: DayPlan | null = null, sm: State | null = null;
+          const ghM = KEEP_GOD ? godHold(l, st, before, await truthHid(atMs)) : null;
+          if (ghM) l = [...l, ...ghM.add];
           pfStep(mSc, atMs);
           for (;;) {
             pm = planDay({ ...days[0], light: false }, mSc, true, undefined, l.flatMap(mustOf), skip0, { visits: before, atMs });
@@ -3378,12 +3427,14 @@ Deno.serve(async (req) => {
             const r = bruteOver(mSc, pm, sm, l.flatMap(mustOf), { visits: before, atMs });
             polStats = { ...(polStats ?? {}), brute_morning: r.gain, brute_morning_info: r.info }; pm = r.p; sm = r.st;
           }
+          const kgM = godInfo(ghM, l, sm);
+          if (ghM) l = l.filter(u => !ghM.add.includes(u));
           await mark('morning');
           const { data: look } = await db.from('replay_hidden_truth').select('hr, hidden').eq('trip_id', tripId)
             .gte('hr', new Date(atMs - 3600000).toISOString()).lte('hr', new Date(atMs).toISOString()).order('hr', { ascending: false }).limit(1);
           const show = (p: DayPlan, s: State) => s.route.filter(v => nodes[v.n].w > 0)
             .map(v => nodes[v.n].name + ' ' + new Date(p.dayStart + v.start * 60000).toISOString().slice(11, 16));
-          mrStats = { ...(mrStats ?? {}), look_at: new Date(atMs).toISOString(), hidden: look?.[0]?.hidden ?? null, kept: before.length, night: show(p0, st) };
+          mrStats = { ...(mrStats ?? {}), look_at: new Date(atMs).toISOString(), hidden: look?.[0]?.hidden ?? null, kept: before.length, night: show(p0, st), ...(kgM ? { kept_god: kgM } : {}) };
           if (sm && pm) {
             const morning = show(pm, sm);
             mrStats = { ...mrStats, morning, changed: morning.join('|') !== mrStats.night.join('|'), dropped: list.length - l.length };
@@ -3416,6 +3467,8 @@ Deno.serve(async (req) => {
           const before = st.route.filter(v => p0.dayStart + v.start * 60000 < atMs || leftBy(v))
             .map(v => ({ n: v.n, startMs: p0.dayStart + v.start * 60000, drive: v.drive, anchor: v.anchor }));
           let l = lookHold(list, eSc, before, 'cameras'), pe: DayPlan | null = null, se: State | null = null;
+          const ghE = KEEP_GOD ? godHold(l, st, before, await voteHid(atMs)) : null;
+          if (ghE) l = [...l, ...ghE.add];
           pfStep(eSc, atMs);
           for (;;) {
             pe = planDay({ ...days[0], light: false }, eSc, true, undefined, l.flatMap(mustOf), skip0, { visits: before, atMs });
@@ -3428,13 +3481,15 @@ Deno.serve(async (req) => {
             const r = polish(eSc, pe, se, l.flatMap(mustOf), { visits: before, atMs });
             polStats = { ...(polStats ?? {}), early: r.gain, ...(r.capped ? { early_capped: true } : {}) }; pe = r.p; se = r.st;
           }
+          const kgE = godInfo(ghE, l, se);
+          if (ghE) l = l.filter(u => !ghE.add.includes(u));
           await mark('early');
           const { data: tt } = await db.rpc('t_truth', { p_trip: tripId, p_hr: new Date(Math.floor(atMs / 3600000) * 3600000).toISOString(), p_lat: mid.lat, p_lng: mid.lng });
           const show = (p: DayPlan, s: State) => s.route.filter(v => nodes[v.n].w > 0)
             .map(v => nodes[v.n].name + ' ' + new Date(p.dayStart + v.start * 60000).toISOString().slice(11, 16));
           const was = show(p0, st);
           const ed: any = { look_at: new Date(atMs).toISOString(), hidden: (tt as any)?.a ?? (tt as any)?.old ?? null, majority: (tt as any)?.a ?? null,
-                            cams: (tt as any)?.cams ?? null, cams_hidden: (tt as any)?.cams_hidden ?? null, airport: (tt as any)?.airport ?? null, kept: before.length };
+                            cams: (tt as any)?.cams ?? null, cams_hidden: (tt as any)?.cams_hidden ?? null, airport: (tt as any)?.airport ?? null, kept: before.length, ...(kgE ? { kept_god: kgE } : {}) };
           if (se && pe) {
             const now = show(pe, se);
             Object.assign(ed, { plan: now, changed: now.join('|') !== was.join('|'), dropped: list.length - l.length });
@@ -3455,6 +3510,8 @@ Deno.serve(async (req) => {
           const before = st.route.filter(v => p0.dayStart + v.start * 60000 < atMs || leftBy(v))
             .map(v => ({ n: v.n, startMs: p0.dayStart + v.start * 60000, drive: v.drive, anchor: v.anchor }));
           let l = list, pd: DayPlan | null = null, sd: State | null = null;
+          const ghMd = KEEP_GOD ? godHold(l, st, before, await truthHid(atMs)) : null;
+          if (ghMd) l = [...l, ...ghMd.add];
           pfStep(dSc, atMs);
           for (;;) {
             pd = planDay({ ...days[0], light: false }, dSc, true, undefined, l.flatMap(mustOf), skip0, { visits: before, atMs });
@@ -3467,13 +3524,15 @@ Deno.serve(async (req) => {
             const r = polish(dSc, pd, sd, l.flatMap(mustOf), { visits: before, atMs });
             polStats = { ...(polStats ?? {}), midday: r.gain, ...(r.capped ? { midday_capped: true } : {}) }; pd = r.p; sd = r.st;
           }
+          const kgMd = godInfo(ghMd, l, sd);
+          if (ghMd) l = l.filter(u => !ghMd.add.includes(u));
           await mark('midday');
           const { data: look } = await db.from('replay_hidden_truth').select('hr, hidden').eq('trip_id', tripId)
             .gte('hr', new Date(atMs - 3600000).toISOString()).lte('hr', new Date(atMs).toISOString()).order('hr', { ascending: false }).limit(1);
           const show = (p: DayPlan, s: State) => s.route.filter(v => nodes[v.n].w > 0)
             .map(v => nodes[v.n].name + ' ' + new Date(p.dayStart + v.start * 60000).toISOString().slice(11, 16));
           const was = show(p0, st);
-          const md: any = { look_at: new Date(atMs).toISOString(), hidden: look?.[0]?.hidden ?? null, kept: before.length };
+          const md: any = { look_at: new Date(atMs).toISOString(), hidden: look?.[0]?.hidden ?? null, kept: before.length, ...(kgMd ? { kept_god: kgMd } : {}) };
           if (sd && pd) {
             const now = show(pd, sd);
             Object.assign(md, { plan: now, changed: now.join('|') !== was.join('|'), dropped: list.length - l.length });
