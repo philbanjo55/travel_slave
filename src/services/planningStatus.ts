@@ -133,6 +133,12 @@ export function weatherOf(tripId: string | null | undefined): { at: string | nul
   return { at: e.forecastAt ?? null, pulling: !!e.pulling };
 }
 
+// The last planning status read for the trip, as the server gave it (the end-of-day review's line tells a draft that
+// ended in an error from one that is done; viewOf shows neither).
+export function lastPlanningStatus(tripId: string | null | undefined): PlanningStatus | null {
+  return tripId ? entry(tripId).status : null;
+}
+
 export function usePlanningStatus(tripId: string | null | undefined): PlanningView {
   const focused = useIsFocused();
   const [, setTick] = useState(0);

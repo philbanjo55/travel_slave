@@ -119,6 +119,14 @@ eq('re-plan line: done', replanLine({ replan: rp, newestPlanAt: '2026-12-07T00:3
 eq('re-plan line: gone quiet after 15 min', replanLine({ replan: rp, newestPlanAt: '2026-12-07T00:10:00Z', nowMs: t0 + 16 * 60_000, range: 'Mon–Thu' }), null);
 eq('re-plan line: it did not start', replanLine({ replan: { ...rp, error: 'No signal' }, newestPlanAt: null, nowMs: t0 + 1000, range: 'Mon–Thu' }), 'T has not re-planned yet: tap Re-plan');
 eq('re-plan line: a failed start that got through after all', replanLine({ replan: { ...rp, error: 'No answer' }, newestPlanAt: '2026-12-07T00:31:00Z', nowMs: t0 + 90_000, range: 'Mon' }), 'T re-planned Mon from your marks');
+// batch 7 Dec 2026: a plan of the last later day newer than the Save while the draft is still out is not "re-planned"
+const late = '2026-12-07T00:31:10Z';
+eq('re-plan line: still planning, plan already newer', replanLine({ replan: rp, newestPlanAt: late, nowMs: t0 + 40_000, range: 'Mon–Thu', planning: { running: true } }), 'T is re-planning Mon–Thu from your marks…');
+eq('re-plan line: still planning, with progress', replanLine({ replan: rp, newestPlanAt: late, nowMs: t0 + 40_000, range: 'Mon–Thu', planning: { running: true, done: 2, total: 4 } }), 'T is re-planning Mon–Thu from your marks… · 2 of 4 days');
+eq('re-plan line: still planning, forecast first', replanLine({ replan: rp, newestPlanAt: null, nowMs: t0 + 20_000, range: 'Mon–Thu', planning: { running: true, forecast: true, total: 4 } }), 'T is re-planning Mon–Thu from your marks… · getting the newest forecast');
+eq('re-plan line: planning over, plan newer', replanLine({ replan: rp, newestPlanAt: late, nowMs: t0 + 90_000, range: 'Mon–Thu', planning: { running: false } }), 'T re-planned Mon–Thu from your marks');
+eq('re-plan line: planning over, week not read yet', replanLine({ replan: rp, newestPlanAt: '2026-12-07T00:10:00Z', nowMs: t0 + 90_000, range: 'Mon–Thu', planning: { running: false } }), 'T is re-planning Mon–Thu from your marks…');
+eq('re-plan line: the draft failed', replanLine({ replan: rp, newestPlanAt: late, nowMs: t0 + 90_000, range: 'Mon–Thu', planning: { running: false, failed: true } }), 'T has not re-planned yet: tap Re-plan');
 eq('re-plan line: none started, or the last day', [replanLine({ replan: null, newestPlanAt: null, nowMs: t0, range: 'Mon' }), replanLine({ replan: rp, newestPlanAt: null, nowMs: t0, range: null })], [null, null]);
 const week = [{ date: '2026-12-06', names: ['Teton Point Turnout'] }, { date: '2026-12-08', names: ['Oxbow Bend', 'teton point turnout'] }, { date: '2026-12-07', names: ['Snake River Overlook'] }];
 eq('back on: the first missed place with a later day', backOnLine(['Teton Point Turnout', 'Snake River Overlook'], week, '2026-12-06'), 'Teton Point Turnout is back on Tue');

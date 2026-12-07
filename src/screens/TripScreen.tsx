@@ -35,7 +35,8 @@ import { briefSeenAt } from '../services/plannerSeen';
 import { GhostTag, TimelineRow, WantedHead, WantedRow, shortStop } from '../components/planner/DayTimeline';
 import { useWanted } from '../services/wanted';
 import { MarkShotLayer, MarkTarget } from '../components/planner/MarkShot';
-import { onPlanLanded } from '../services/replanNowStore';
+import { onPlanLanded, useReplanNow } from '../services/replanNowStore';
+import { lastPlanningStatus, usePlanningStatus } from '../services/planningStatus';
 import PlanningStrip from '../components/planner/PlanningStrip';
 import { acceptedText } from '../components/planner/PlanView';
 import ProgressBar from '../components/ProgressBar';
@@ -443,6 +444,11 @@ export default function TripScreen() {
     const lastTrip = tripDays.map((d: any) => d.date).filter(Boolean).sort().pop();
     return lastTrip && last >= lastTrip ? 'covers every day left' : `reaches ${format(parseISO(last), 'EEE')}`;
   }, [planner?.week, todayDate, tripDays, todayOver, tripOver]);
+  // The Re-plan the review's Save started, as the Re-plan bar sees it (the shared stores: today's part, then the later
+  // days' draft): the reviewed bar says "T is re-planning ..." until both are over, never "T re-planned" while the later
+  // days are still being planned (batch 7 Dec 2026).
+  const reviewPlanning = usePlanningStatus(OPTION3_UI ? tripId : null);
+  const reviewNow = useReplanNow(OPTION3_UI ? tripId : null);
   // Under "<Weekday> reviewed": T's re-plan from the marks, then where a missed place went ("... is back on Tue").
   const reviewLine = useMemo(() => {
     if (reviewBarNow?.kind !== 'reviewed' || !shownDay?.date) return null;
@@ -450,13 +456,22 @@ export default function TripScreen() {
     // today still has stops re-plans today first, and that plan (ready in ~20 s) read "T re-planned Mon–Thu" a minute
     // before the later days were planned (emulator, 6 Dec 2026).
     const lastLater = (planner?.week?.days ?? []).filter((d: any) => d.date > shownDay.date && d.run).sort((x: any, y: any) => x.date.localeCompare(y.date)).pop();
+    const rpAt = shownReview?.replan?.at ? Date.parse(shownReview.replan.at) : NaN;
+    // only the Save's own Re-plan (a later tap of the Re-plan bar does not turn an old review's line back to "re-planning")
+    const recent = Number.isFinite(rpAt) && Date.now() - rpAt < 15 * 60_000;
+    const ps = reviewPlanning.kind === 'running' ? reviewPlanning.status : null;
+    const psActive = !!ps && (ps.status === 'queued' || ps.status === 'running');
+    const last = lastPlanningStatus(tripId);
+    const failed = !!last && last.status === 'error' && Number.isFinite(rpAt) && Date.parse(last.updated_at ?? last.made ?? '') >= rpAt - 5000;
     const line = replanLine({ replan: shownReview?.replan ?? null, newestPlanAt: lastLater?.run?.created_at ?? null, nowMs: Date.now(),
-      range: laterDays(tripDays.map((d: any) => d.date), shownDay.date) });
+      range: laterDays(tripDays.map((d: any) => d.date), shownDay.date),
+      planning: recent ? { running: reviewNow.phase === 'running' || reviewPlanning.kind === 'running', forecast: reviewPlanning.kind === 'running' && !!reviewPlanning.forecast,
+        done: psActive ? ps!.night : undefined, total: psActive ? ps!.nights : undefined, failed } : null });
     if (!line || !line.startsWith('T re-planned')) return line;
     const back = backOnLine(reviewCards.filter(c => reviewMarks[c.stopId]?.status === 'missed').map(c => c.name),
       (planner?.week?.days ?? []).map((d: any) => ({ date: d.date, names: (d.best?.visits ?? []).map((v: any) => v.name) })), shownDay.date);
     return back ? `${line} · ${back}` : line;
-  }, [reviewBarNow, shownDay?.date, shownReview, tripDays, reviewCards, reviewMarks, planner?.week, clock.min]);
+  }, [reviewBarNow, shownDay?.date, shownReview, tripDays, reviewCards, reviewMarks, planner?.week, clock.min, reviewPlanning, reviewNow.phase, tripId]);
   const places3 = useMemo(() => {
     const names = new Set<string>();
     for (const d of tripDays) for (const st of d.stops ?? []) if (planner?.tiers.has(st.id) && !st.time_locked) names.add(st.name);

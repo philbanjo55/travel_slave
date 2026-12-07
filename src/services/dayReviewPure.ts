@@ -273,15 +273,28 @@ export function saveLabel(o: { date: string; today: string; dates: (string | nul
 // The reviewed bar's last line: "T is re-planning Mon–Thu from your marks…" until T's newest plan is newer than the
 // review's Re-plan, then "T re-planned Mon–Thu from your marks". Nothing when the review started no Re-plan (or it is
 // 15 minutes old with no new plan: the Re-plan bar above says what happened).
+// planning (batch 7 Dec 2026): what the app's shared planning store says about the Re-plan the Save started. The line
+// read "T re-planned" a moment after Save while the later days were still being planned (the rest-of-trip draft takes
+// ~20-90 s and a plan of the last later day can be newer than the Save before the draft ends): while T is still at it
+// the line says so, with the same progress the Re-plan bar shows; a draft that ended in an error says T has not.
+export type ReviewReplanProgress = { running: boolean; forecast?: boolean; done?: number; total?: number; failed?: boolean };
 const REPLAN_WAIT_MS = 15 * 60_000;
-export function replanLine(o: { replan: DayReview['replan']; newestPlanAt: string | null | undefined; nowMs: number; range: string | null }): string | null {
+export function replanLine(o: { replan: DayReview['replan']; newestPlanAt: string | null | undefined; nowMs: number; range: string | null;
+                                 planning?: ReviewReplanProgress | null }): string | null {
   if (!o.replan?.at || !o.range) return null;
   const at = Date.parse(o.replan.at);
   if (!Number.isFinite(at)) return null;
+  const busy = `T is re-planning ${o.range} from your marks…`;
+  const pl = o.planning;
+  if (pl?.running) {
+    const step = pl.forecast ? 'getting the newest forecast' : pl.total ? `${Math.min(pl.done ?? 0, pl.total)} of ${pl.total} days` : null;
+    return step ? `${busy} · ${step}` : busy;
+  }
+  if (pl?.failed) return 'T has not re-planned yet: tap Re-plan';
   const newest = o.newestPlanAt ? Date.parse(o.newestPlanAt) : NaN;
   if (Number.isFinite(newest) && newest >= at - 5000) return `T re-planned ${o.range} from your marks`;
   if (o.replan.error) return 'T has not re-planned yet: tap Re-plan';
-  return o.nowMs - at < REPLAN_WAIT_MS ? `T is re-planning ${o.range} from your marks…` : null;
+  return o.nowMs - at < REPLAN_WAIT_MS ? busy : null;
 }
 // "Teton Point Turnout is back on Mon": the first missed place T's plans visit on a later day.
 export function backOnLine(missed: string[], week: { date: string; names: (string | null | undefined)[] }[], date: string): string | null {
