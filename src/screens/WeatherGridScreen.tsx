@@ -16,6 +16,10 @@ import {
 import { fetchGrid, savedGrid, SavedGrid, GridFail } from '../services/weatherGridData';
 import { useTripStore } from '../store/tripStore';
 import { openVisit } from '../services/openVisit';
+import { useScoreCheck } from '../services/scoreCheck';
+import {
+  MARK_COLOR, MARK_GLYPH, MARK_WORD, bandResult, bandText, cellMark, hoursOf, recordFoot, sheetFoot, sheetLines, showRecord,
+} from '../services/scoreCheckPure';
 
 // Weather grid (TEST app, read only; Phil picked the drill-down mockup, 2 Dec 2026): every rated place's chance the
 // peaks are out for today and the next 2 days, morning / midday / afternoon (thirds of the daylight); tap a day or a
@@ -47,6 +51,10 @@ export default function WeatherGridScreen() {
   const [key, setKey] = useState<SetKey>('all');
   const [view, setView] = useState<{ date: string; part: Part | null } | null>(null);
   const [sheet, setSheet] = useState<{ rowId: string; date: string; hi: number } | null>(null);
+  // score check (7 Dec 2026): a past third's hours, T's number before each vs what the cameras saw
+  const [scoreRev, setScoreRev] = useState(0);
+  const score = useScoreCheck(tripId, scoreRev);
+  const [scoreSheet, setScoreSheet] = useState<{ date: string; part: Part } | null>(null);
 
   const g: GridModel | null = useMemo(() => buildGrid(saved?.reply), [saved]);
   const tz = g?.tz ?? null;
@@ -57,7 +65,7 @@ export default function WeatherGridScreen() {
   const today = clock.date;
 
   const load = useCallback(async (pull = false) => {
-    if (pull) setRefreshing(true);
+    if (pull) { setRefreshing(true); setScoreRev(x => x + 1); }
     try {
       const x = await fetchGrid(tripId);
       setSaved(x); setFail(null);
@@ -84,11 +92,12 @@ export default function WeatherGridScreen() {
   useEffect(() => {
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
       if (sheet) { setSheet(null); return true; }
+      if (scoreSheet) { setScoreSheet(null); return true; }
       if (view) { setView(null); return true; }
       return false;
     });
     return () => sub.remove();
-  }, [view, sheet]);
+  }, [view, sheet, scoreSheet]);
 
   const refresh = <RefreshControl refreshing={refreshing} onRefresh={() => load(true)} tintColor={colors.textSecondary} colors={[colors.textSecondary]} />;
 
@@ -136,6 +145,19 @@ export default function WeatherGridScreen() {
         <Text style={styles.when}>{dayOpen ? dayOpen.full : rangeText(shownDays)}{fc ? ` · ${fc}` : ''}</Text>
         {fail ? <Text style={styles.offline}>{failText(true)}</Text> : null}
         {!dayOpen && fewer.length ? <Text style={styles.when}>{fewer.join(' · ')}</Text> : null}
+        {!dayOpen && score && showRecord(score) ? (
+          <View style={styles.rec} accessible
+            accessibilityLabel={`T's record this round. ${score.record.bands.map(b => `${bandText(b)}: ${bandResult(b)}`).join('. ')}. ${recordFoot(score)}`}>
+            <Text style={styles.recH}>T'S RECORD · THIS ROUND</Text>
+            {score.record.bands.map(b => (
+              <View key={b.lo} style={styles.recR}>
+                <Text style={styles.recL}>{bandText(b)}</Text>
+                <Text style={styles.recV}>{bandResult(b)}</Text>
+              </View>
+            ))}
+            <Text style={styles.recF}>{recordFoot(score)}</Text>
+          </View>
+        ) : null}
         {N > 0 ? (
           <View style={styles.sets}>
             <TouchableOpacity onPress={() => setKey('all')} style={[styles.setRow, key === 'all' && styles.setOn]}
@@ -226,12 +248,27 @@ export default function WeatherGridScreen() {
                   const v = partValue(g, d, p, key, nowMs);
                   const best = !!b && b.date === d.date && b.part === p;
                   const past = partPast(d, p, nowMs);
-                  return (
+                  // score check: a third that is over gets a mark from the cameras (its hours, graded by the server)
+                  const mk = past ? cellMark(hoursOf(score, d.date, d.parts[p].map(k => d.hours[k].h))) : null;
+                  const label = `${r.name} ${d.dow} ${PART_NAMES[p]}: ${cellText(v)}${best ? ', best' : ''}`;
+                  if (!mk) return (
                     <TouchableOpacity key={p} onPress={() => setView({ date: d.date, part: p })}
                       style={[styles.cell, { backgroundColor: shade(v) }, best && styles.cellBest, past && styles.past]}
-                      accessibilityLabel={`${r.name} ${d.dow} ${PART_NAMES[p]}: ${cellText(v)}${best ? ', best' : ''}`}>
+                      accessibilityLabel={label}>
                       <Text style={[styles.cellText, best && styles.cellTextBest]}>{pct(v)}</Text>
                     </TouchableOpacity>
+                  );
+                  return (
+                    <View key={p} style={styles.cellWrap}>
+                      <TouchableOpacity onPress={() => setScoreSheet({ date: d.date, part: p })}
+                        style={[styles.cell, styles.cellIn, { backgroundColor: shade(v) }, best && styles.cellBest, styles.past]}
+                        accessibilityLabel={`${label}; checked: ${MARK_WORD[mk]}`}>
+                        <Text style={[styles.cellText, best && styles.cellTextBest]}>{pct(v)}</Text>
+                      </TouchableOpacity>
+                      <View pointerEvents="none" style={[styles.mk, { backgroundColor: MARK_COLOR[mk] }]} accessible={false}>
+                        <Text style={styles.mkText}>{MARK_GLYPH[mk]}</Text>
+                      </View>
+                    </View>
                   );
                 }) : (
                   <View style={[styles.cell, styles.cellNone]} accessible={false}><Text style={styles.cellText}>–</Text></View>
@@ -332,6 +369,34 @@ export default function WeatherGridScreen() {
 
   const vd = vd0;
 
+  // ---- score check: one past third, hour by hour (T's number before each hour vs what the cameras saw) ---------------
+  const scoreView = () => {
+    if (!scoreSheet) return null;
+    const d = g.days.find(x => x.date === scoreSheet.date);
+    if (!d) return null;
+    const hrs = hoursOf(score, d.date, d.parts[scoreSheet.part].map(k => d.hours[k].h));
+    const lines = sheetLines(hrs);
+    const foot = sheetFoot(hrs, score?.far_name ?? 'far side');
+    return (
+      <View style={[styles.sheet, { paddingBottom: spacing.lg + insets.bottom }]}>
+        <Text style={styles.scTitle}>{`${d.dow.toUpperCase()} ${d.full.split(' ')[1] ?? ''} · ${PART_NAMES[scoreSheet.part].toUpperCase()}`}</Text>
+        <View style={styles.scRows}>
+          {lines.length ? lines.map((l, i) => (
+            <View key={l.time} style={[styles.scRow, i > 0 && styles.scRowLine]} accessible accessibilityLabel={l.label}>
+              <Text style={styles.scTime}>{l.time}</Text>
+              <Text style={styles.scSaid}>{l.said}</Text>
+              <Text style={[styles.scSeen, { color: MARK_COLOR[l.mark] }]}>{l.seen}</Text>
+            </View>
+          )) : <Text style={styles.mid}>No hours checked yet.</Text>}
+        </View>
+        {foot.map(f => <Text key={f} style={styles.scFoot}>{f}</Text>)}
+        <TouchableOpacity onPress={() => setScoreSheet(null)} style={[styles.closeBtn, { marginTop: 12 }]} accessibilityLabel="Close">
+          <Text style={styles.closeText}>Close</Text>
+        </TouchableOpacity>
+      </View>
+    );
+  };
+
   // ---- one hour, read only --------------------------------------------------------------------------------------------
   const sheetView = () => {
     if (!sheet) return null;
@@ -387,9 +452,9 @@ export default function WeatherGridScreen() {
           {intro(null)}<Text style={styles.mid}>No rated places on this trip.</Text>
         </ScrollView>
       ) : vd ? dayView(vd, view!.part) : grid()}
-      <Modal visible={!!sheet} transparent animationType="fade" onRequestClose={() => setSheet(null)}>
-        <TouchableOpacity style={styles.scrim} activeOpacity={1} onPress={() => setSheet(null)} accessible={false} />
-        {sheetView()}
+      <Modal visible={!!sheet || !!scoreSheet} transparent animationType="fade" onRequestClose={() => { setSheet(null); setScoreSheet(null); }}>
+        <TouchableOpacity style={styles.scrim} activeOpacity={1} onPress={() => { setSheet(null); setScoreSheet(null); }} accessible={false} />
+        {sheet ? sheetView() : scoreView()}
       </Modal>
     </View>
   );
@@ -438,6 +503,25 @@ const styles = StyleSheet.create({
   cellTextOn: { color: '#fff' },
   cellTextBest: { color: '#fff', fontSize: 13 },
   past: { opacity: 0.35 },
+  // score check
+  cellWrap: { flex: 1 },
+  cellIn: { flex: 0, alignSelf: 'stretch' },
+  mk: { position: 'absolute', top: -4, right: -3, width: 14, height: 14, borderRadius: 7, alignItems: 'center', justifyContent: 'center' },
+  mkText: { fontSize: 9, lineHeight: 12, fontWeight: '700', color: '#000' },
+  rec: { borderWidth: 1, borderColor: '#2f4a3a', backgroundColor: '#0f1a14', borderRadius: 12, paddingVertical: 9, paddingHorizontal: 12, marginTop: 4, marginBottom: 6 },
+  recH: { fontSize: 10, fontWeight: '700', letterSpacing: 1.2, color: colors.signalOk, marginBottom: 4 },
+  recR: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 2 },
+  recL: { fontSize: 12.5, color: '#dddddd' },
+  recV: { fontSize: 12.5, color: '#aaaaaa' },
+  recF: { fontSize: 11, color: '#777777', marginTop: 5 },
+  scTitle: { fontSize: 11, fontWeight: '700', letterSpacing: 1, color: colors.textSecondary, marginBottom: 6 },
+  scRows: { marginBottom: 6 },
+  scRow: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 7 },
+  scRowLine: { borderTopWidth: 1, borderTopColor: '#222222' },
+  scTime: { width: 52, fontSize: 12.5, color: colors.textSecondary },
+  scSaid: { flex: 1, fontSize: 12.5, color: colors.textPrimary },
+  scSeen: { flex: 1.3, fontSize: 12.5 },
+  scFoot: { fontSize: 11, color: '#777777', marginTop: 4 },
   legend: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: spacing.md },
   legendBox: { width: 12, height: 12, borderWidth: 1, borderColor: '#fff', borderRadius: 3 },
   legendText: { fontSize: 11, color: colors.textSecondary, marginTop: 4 },
