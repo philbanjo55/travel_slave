@@ -23,13 +23,12 @@ import { IS_TEST_APP, OPTION3_UI, PLANNER_ON } from '../utils/variant';
 import StopsView, { StopsTab } from '../components/StopsView';
 import {
   fetchClaudeSpend, spendLine, fetchDayRuns, dayChanges, applyWeek, isPastDay, canApply, changesLine,
-  labelMinutes, clockAt, clock12, DayChange, earlierDiff, tStayFor, tStaysTo,
+  labelMinutes, clockAt, DayChange, earlierDiff, tStayFor, tStaysTo,
 } from '../services/planner';
 import { DayScoreCard, dayScore, moveReasons, useDayPlanner } from '../components/planner/DayPlannerHints';
 import { chancePct, isLightOnly } from '../services/plannerWords';
 import { bestDayRead } from '../services/bestDay';
 import { acceptLine, mineDarkPlaces, weekDark } from '../services/plannerDay';
-import { openVisit } from '../services/openVisit';
 import { AsideCtx, asideSplit, lengthsFrom, nailedFrom, placeNameKey, wantedDayId, wantedLine, wantedLines } from '../services/wantedPure';
 import { briefSeenAt } from '../services/plannerSeen';
 import { GhostTag, TimelineRow, WantedHead, WantedRow, shortStop } from '../components/planner/DayTimeline';
@@ -142,8 +141,8 @@ export default function TripScreen() {
   const clock = useTripClock(planTz);   // the time where the trip is
   const shownNow = shownDay?.date && shownDay.date === clock.date ? clock.min : null;   // today: what is over is no change
   const changes = useMemo<DayChange[]>(() => (PLANNER_ON && planner?.best
-    ? dayChanges(shownStops, tripDays, planner.mine, planner.best, planTz, id => planner.tiers.get(id) ?? null, shownNow, clock.date, clock.min) : []),
-    [planner, shownStops, currentTripData, planTz, shownNow, clock.date, clock.min]);
+    ? dayChanges(shownStops, tripDays, planner.mine, planner.best, planTz, id => planner.tiers.get(id) ?? null, shownNow, clock.date) : []),
+    [planner, shownStops, currentTripData, planTz, shownNow, clock.date]);
   const score = PLANNER_ON && shownDay?.date ? dayScore(planner, shownDay.date, shownStops, changes) : null;
   // Today: what T's plan and your list did differently in the part of the day that is over (NEWER-1, round 8).
   const earlier = useMemo(() => (PLANNER_ON && planner?.best && shownNow != null
@@ -208,13 +207,6 @@ export default function TripScreen() {
     };
     const byId = new Map(changes.map(c => [c.stop_id, c]));
     const rows: { item: any; tag: GhostTag; k: number }[] = [];
-    // The stop page a T card opens (services/openVisit, one rule for every screen; 7 Dec 2026, F1 / F3 / F8): your row of the
-    // place on this day, else your row of it not yet over (the one the "(from Thu)" names), else the place on no day; with
-    // this day and T's time shown on it. A moved card opens your own row at T's time.
-    const aside: any[] = (currentTripData as any)?.aside ?? [];
-    const now = { date: today3, min: clock.min };
-    const openOf = (c: DayChange, prefer: string) =>
-      openVisit({ stopId: c.stop_id, name: c.name }, { date: shownDay?.date ?? null, time: c.now }, tripDays, now, aside, prefer);
     let last = -1;
     shownStops.forEach((s: any, i: number) => {
       const c = byId.get(s.id);
@@ -229,21 +221,18 @@ export default function TripScreen() {
       const m = labelMinutes(item.time_label);
       const k = i === 0 && m == null ? -1 : i === shownStops.length - 1 && m == null ? 1e5 : m ?? last;
       if (m != null) last = m;
-      rows.push({ item, tag: { kind: c ? c.kind : 'same', change: c, say: say(c, item), ...(c?.kind === 'moved' ? { open: openOf(c, s.id) } : {}) }, k });
+      rows.push({ item, tag: { kind: c ? c.kind : 'same', change: c, say: say(c, item) }, k });
     });
     for (const c of changes.filter(x => x.kind === 'added')) {
-      const open = openOf(c, c.fromStop ?? c.stop_id);
-      // the card is drawn from the row its tap opens (N1: it showed Sunday's notes and photos and opened Thursday's row)
-      const all = [...tripDays.flatMap((d: any) => d.stops ?? []), ...aside];
-      const src = (open ? all.find((x: any) => x.id === open.stopId) : null) ?? all.find((x: any) => x.id === c.stop_id);
+      const src = tripDays.flatMap((d: any) => d.stops ?? []).find((x: any) => x.id === c.stop_id);
       const v = planner.best.visits.find(x => x.stop_id === c.stop_id);
       // T's own stay length on its row (round 12, R3-4: the after-sunset test reads the row's end)
       const tLen = v?.start && v?.end ? Math.round((Date.parse(v.end) - Date.parse(v.start)) / 60000) : null;
-      rows.push({ item: { ...(src ?? { id: c.stop_id, name: c.name, shot_type: 'landscape' }), id: c.stop_id, time_label: c.now, ...(tLen && tLen > 0 ? { duration_minutes: tLen } : {}) }, tag: { kind: 'added', change: c, say: say(c, src ?? c), open },
+      rows.push({ item: { ...(src ?? { id: c.stop_id, name: c.name, shot_type: 'landscape' }), id: c.stop_id, time_label: c.now, ...(tLen && tLen > 0 ? { duration_minutes: tLen } : {}) }, tag: { kind: 'added', change: c, say: say(c, src ?? c) },
                   k: labelMinutes(c.now) ?? (v ? 0 : 1e4) });
     }
     return rows.sort((a, b) => a.k - b.k);
-  }, [ghost, merged, changes, shownStops, planner, currentTripData, planTz, shownDay?.date, Math.floor(clock.min / 5)]);
+  }, [ghost, merged, changes, shownStops, planner, currentTripData, planTz, shownDay?.date]);
   // T's plan past sunset on any day Accept would apply (the day bar's own test, every day from now on)
   const acceptDark = useMemo(() => {
     if (!ghost || !planner?.week) return null;
@@ -347,12 +336,9 @@ export default function TripScreen() {
       const top = bestDayRead(planner?.week ?? null, ids, clock.date, new Date()).top;
       const pct = top ? Math.round((top.visit.p_good ?? 0) * 100) : null;
       const line = wantedLine(w.leftDate, top && pct != null ? { date: top.date, pct } : null);
-      // the stop page opens on its best day at T's time there (F7, 7 Dec 2026: it opened on no day, no T card strip)
-      const open = openVisit({ stopId: w.stop.id, name: w.stop.name }, top ? { date: top.date, time: top.visit.start ? clock12(top.visit.start, planTz) : null } : null,
-        tripDays, { date: clock.date, min: clock.min }, (currentTripData as any)?.aside ?? [], w.stop.id);
-      return { ...w, ...line, pct, open };
+      return { ...w, ...line, pct };
     });
-  }, [wantedOn, wanted, tripDays, planner, clock.date, currentTripData, planTz]);
+  }, [wantedOn, wanted, tripDays, planner, clock.date]);
   const wantedHere = !stopsOn && !!shownDay?.id && shownDay.id === wantedOn && wantedRows.length > 0;
 
   // Option 3: a stop page's days row opens this page on that day (route param date).
@@ -740,8 +726,7 @@ export default function TripScreen() {
       </View>
       {OPTION3_UI ? (
         <TripMenu visible={menu} onClose={() => setMenu(false)} tripId={tripId} tripTitle={trip.title} tripTz={trip.timezone}
-          // the day open on this page (F9, 7 Dec 2026: it opened on the next day ahead)
-          onOpenPlanner={() => navigation.navigate('Planner', { tripId, ...(shownDay?.date ? { date: shownDay.date } : {}) })} />
+          onOpenPlanner={() => navigation.navigate('Planner', { tripId })} />
       ) : null}
 
       {OPTION3_UI ? <ReplanFromNowBar tripId={tripId} tripTitle={trip.title} run={newestRun} tz={planTz} forecastTo={forecastTo} nowLabel={clock.label !== clockAt(new Date()) ? clock.label : null} over={tripOver} />
@@ -793,15 +778,7 @@ export default function TripScreen() {
       {stopsOn ? (
         <StopsView tripId={tripId} tripData={currentTripData} bottomPad={0}
           bestOf={OPTION3_UI ? (p => bestDayLine(planner, p.stopIds, todayDate)) : undefined}
-          onOpen={p => {
-            // F2 (7 Dec 2026): the place's next visit not yet over, on its best day ahead when it has one (the card's
-            // "Best: Thu"), with that day on the page; it used to open the first visit in trip order, usually over
-            const top = bestDayRead(planner?.week ?? null, p.stopIds, todayDate, new Date()).top;
-            const o = openVisit({ stopId: p.stopId, name: p.name }, top ? { date: top.date, time: top.visit.start ? clock12(top.visit.start, planTz) : null } : null,
-              tripDays, { date: clock.date, min: clock.min }, (currentTripData as any)?.aside ?? []);
-            if (o) navigation.navigate('StopDetail', { stopId: o.stopId, dayId: o.dayId, ...(o.viewDate ? { viewDate: o.viewDate } : {}), ...(o.tTime ? { tTime: o.tTime } : {}) });
-            else navigation.navigate('StopDetail', { stopId: p.stopId, dayId: p.dayId || null });
-          }} />
+          onOpen={p => navigation.navigate('StopDetail', { stopId: p.stopId, dayId: p.dayId })} />
       ) : null}
 
       {!stopsOn && day && (
@@ -903,8 +880,7 @@ export default function TripScreen() {
                 <WantedHead />
                 {wantedRows.map(w => (
                   <WantedRow key={w.stop.id} item={w.stop} tier={w.tier || null} lead={w.lead} best={w.best} bestPct={w.pct}
-                    onPress={() => navigation.navigate('StopDetail', w.open?.viewDate ? { stopId: w.open.stopId, dayId: w.open.dayId, viewDate: w.open.viewDate, ...(w.open.tTime ? { tTime: w.open.tTime } : {}) }
-                      : { stopId: w.stop.id, dayId: null })} />
+                    onPress={() => navigation.navigate('StopDetail', { stopId: w.stop.id, dayId: null })} />
                 ))}
               </View>
             ) : null}
@@ -921,8 +897,7 @@ export default function TripScreen() {
             camNow={camNow && !nowAt?.passed[index] && (labelMinutes(item.time_label) ?? 1e9) <= clock.min + 60 ? camNow : null}
             planner={planner} ghost={ghostRows ? ghostRows[index]?.tag : null}
             // any photo stop, at once: waiting for T's plan to load made an early hold open the stop page (emulator, 29 Nov 2026)
-            // a T-added card marks the row its tap opens, the visit Phil acted on (F5: it marked Sunday's row)
-            onHold={OPTION3_UI ? (x, y) => setMarkFor({ stopId: (ghostRows?.[index]?.tag.kind === 'added' ? ghostRows[index].tag.open?.stopId : null) ?? item.id, name: item.name, x, y, notYet: notYet(item), visits: visitsOf(item.name),
+            onHold={OPTION3_UI ? (x, y) => setMarkFor({ stopId: item.id, name: item.name, x, y, notYet: notYet(item), visits: visitsOf(item.name),
               status: planner?.nailed?.has(item.id) ? 'nailed' : planner?.got?.has(item.id) ? 'got' : null }) : undefined}
             // a finished day, or a row whose time is over, is history: no overlap advice (rule 6; emulator run 7, 1 Dec 2026)
             drive={OPTION3_UI ? driveOf(index) : undefined} overlap={pastDay || nowAt?.passed[index] ? null : overlaps.get(index) ?? null}
@@ -948,17 +923,6 @@ export default function TripScreen() {
               </View>
             ) : null}
             onPress={() => {
-              // A dashed "T adds this (from Thu)" card (Phil, 7 Dec 2026: Mon's 8:45 AM Glacier View opened Sunday's 7:45 AM
-              // row, "This visit is over", Sunday's chart): T's visit names the place's first row, so open your row on the
-              // day it comes from (dayChanges fromStop) and show THIS day on its T card, T's visit at T's time.
-              // Every T card (added, moved, and an added one whose stop is set aside: F8, it did nothing) opens the row the
-              // one rule picks (services/openVisit), with this day and T's time shown on the whole stop page.
-              const g = ghostRows?.[index]?.tag;
-              if (g?.open) {
-                const o = g.open;
-                navigation.navigate('StopDetail', { stopId: o.stopId, dayId: o.dayId, ...(o.viewDate ? { viewDate: o.viewDate } : {}), ...(o.tTime ? { tTime: o.tTime } : {}) });
-                return;
-              }
               const d = ghostRows ? tripDays.find((x: any) => (x.stops ?? []).some((s: any) => s.id === item.id)) : day;
               if (d) navigation.navigate('StopDetail', { stopId: item.id, dayId: d.id });
             }} />

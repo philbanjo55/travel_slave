@@ -1,5 +1,4 @@
 import React from 'react';
-import type { OpenVisit } from '../../services/openVisit';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { colors, spacing, radius } from '../../theme';
@@ -59,8 +58,7 @@ export function afterSunset(item: any, date: string | null | undefined, tz: stri
 // Ghost mode (redesign C4): the day in T's best plan's order and times. moved / added stops
 // get a dashed green card and the new time; skipped ones stay, dimmed (applying keeps them).
 // say (option 3, the merged timeline): the card's own line instead of the ghost words ("T adds this", "T moved it to Mon").
-// open (7 Dec 2026): the stop page a T card opens (services/openVisit): which row, and the day / T's time it shows
-export type GhostTag = { kind: 'same' | 'moved' | 'added' | 'skipped'; change?: DayChange; say?: string | null; open?: OpenVisit | null };
+export type GhostTag = { kind: 'same' | 'moved' | 'added' | 'skipped'; change?: DayChange; say?: string | null };
 
 // TEST app only: one stop on the day timeline (mockup E5). Times sit in the
 // left column, each stop is a dot on the line with the drive between stops on

@@ -158,10 +158,7 @@ function saveTerrain(tripId: string, plan: SunPlan): void {
 // offDayDate: a stop on no day (the TEST app's "Wanted, not today") has no date in the plan (trip_sun_plan_off_day sends
 // it with date null): it is drawn for this date (the trip's today; before the trip its first day), the offset worked out
 // for that date in the stop's zone. Without it such a stop has no sun data (null), as before.
-// viewDate (7 Dec 2026, F1): the stop page shows another day than the stop's own (a T visit on that day): its sun is
-// drawn for that date, as a stop on no day is for offDayDate.
-export function useSunStopState(tripId: string | null | undefined, stopId: string, offDayDate: string | null = null,
-                                viewDate: string | null = null): { stop: SunStop | null; ready: boolean; plan: SunPlan | null } {
+export function useSunStopState(tripId: string | null | undefined, stopId: string, offDayDate: string | null = null): { stop: SunStop | null; ready: boolean; plan: SunPlan | null } {
   const [plan, setPlan] = useState<SunPlan | null>(tripId ? memory[tripId] ?? null : null);
   const [ready, setReady] = useState<boolean>(!!(tripId && memory[tripId]));
 
@@ -188,8 +185,8 @@ export function useSunStopState(tripId: string | null | undefined, stopId: strin
   // the trip's named subjects, for naming a shot whose subject has no name of its own (sunStyle subjectName, round 8 S13)
   if (plan && plan !== remembered) { remembered = plan; rememberSubjects(Object.values(plan.stops ?? {}).flatMap(x => x?.pairs ?? [])); }
   const s = plan?.stops?.[stopId];
-  const date = viewDate || s?.date || offDayDate || null;
-  const off = !!s && !!date && s.date !== date;
+  const date = s?.date || offDayDate || null;
+  const off = !!s && !s.date && !!date;
   // one object per plan / date, so the section's memos (sun events, tour) keep
   const offStop = useMemo(() => (off && s ? { ...s, date: date!, utc_offset_min: tzOffsetMin(date!, s.tz) } : null), [off, s, date]);
   const stop = !s || !Array.isArray(s.pairs) || s.pairs.length === 0 || !date ? null : off ? offStop : s;
