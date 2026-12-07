@@ -3505,7 +3505,7 @@ def option3_checks():
         for direction in (('540', '800', '540', '1500'), ('540', '1500', '540', '1100')):
             last = None
             for _ in range(30):
-                day = next((t for t in st.all_texts if t.endswith('. Show that day')), None)
+                day = next((t for t in st.all_texts if t.endswith('. Show that day') or t.endswith('. Open that day')), None)
                 if day is not None:
                     break
                 C.adb('shell', 'input', 'swipe', *direction, '500'); st = C.capture(1.2)
@@ -3519,10 +3519,12 @@ def option3_checks():
             print('INFO o3 day-jump: no day card; screen ' + ' | '.join(st.all_texts[:30])[:600], flush=True)
         # 7 Dec 2026 (Phil: a day card threw him back to the trip page): a tap now shows that day on the stop page. Tap a
         # card other than the opened day; the page stays and the T card's title turns to that date.
-        other = next((t for t in st.all_texts if t.endswith('. Show that day') and ', the day you opened' not in t), None)
+        other = next((t for t in st.all_texts if (t.endswith('. Show that day') or t.endswith('. Open that day')) and ', the day you opened' not in t), None)
         day = other or day
+        tour_shot('ba-daycards-before-tap', st, run='ba')
         if day is not None and V.tap_text(mid_screen(st, day), day):
             t = C.capture(4)
+            tour_shot('ba-daycards-after-tap', t, run='ba')
             m = re.match(r'(\w{3})\w* (\d{1,2}) (\w{3})', day)
             want = f'T · {m.group(1).upper()} {m.group(2)} {m.group(3).upper()}' if m else None
             seen_t, _ = V.texts_all(2)
@@ -3544,7 +3546,8 @@ def option3_checks():
             if added is None:
                 V.check('o3-added-opens-day', None, 'no T-added card today')
             elif V.tap_text(mid_screen(st, added), added):
-                C.capture(4)
+                tour_shot('ba-added-card', st, run='ba')
+                tour_shot('ba-added-opened', C.capture(4), run='ba')
                 seen_a, _ = V.texts_all(2)
                 V.check('o3-added-opens-day', any(t.startswith('T adds it ') or (t.startswith('T goes ') and ' · your row is ' in t) or t.startswith('Showing ') for t in seen_a) and not seen_has(seen_a, 'This visit is over'),
                         ' | '.join(t for t in seen_a if t.startswith('T ') or 'visit is over' in t)[:160])
