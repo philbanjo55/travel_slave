@@ -35,6 +35,7 @@ import { stopHint, useDayPlanner } from '../components/planner/DayPlannerHints';
 import { OPTION3_UI, PLANNER_ON } from '../utils/variant';
 import { offDaySunDate } from '../services/wantedPure';
 import { colors, typography, spacing, radius } from '../theme';
+import { format, parseISO } from 'date-fns';
 import { minutesToHoursMin, addMinutesToTimeLabel } from '../utils/helpers';
 import { photoGroupPhotos, photoGroupStops, splitStopPhotos } from '../utils/photoGroups';
 import { cleanNote, clockOrder, previousByClock } from '../services/stopNote';
@@ -195,6 +196,9 @@ export default function StopDetailScreen() {
   // Sweep 2 #3 (B-5): the trip page said "20 min drive, but the stops overlap by 1h" and the stop page nothing. For a visit
   // still ahead, the same words from the same functions (dayOrder driveBetween + driveWords: the leg from the stop before by
   // the clock); with no drive minutes yet, the trip page's overlap note ("Overlaps Oxbow Bend", dayOrder overlapsOf).
+  // "T adds it Mon 8:45 AM · your row is Thu" (7 Dec 2026): the header's times belong to the row opened, not the T card's day
+  const viewLine = viewDate && day?.date && viewDate !== day.date
+    ? `T adds it ${format(parseISO(viewDate), 'EEE')}${tTime ? ` ${tTime}` : ''} · your row is ${format(parseISO(day.date), 'EEE')}` : null;
   const legLine = (() => {
     if (stopOver || !PLANNER_ON) return null;
     if (prevStop) {
@@ -310,6 +314,8 @@ export default function StopDetailScreen() {
         )}
       </View>
       {legLine ? <Text style={styles.legLine} numberOfLines={2} accessibilityLabel={legLine}>{legLine}</Text> : null}
+      {/* opened from a dashed "T adds this" card on another day: the times above are your row's, on its own day */}
+      {viewLine ? <Text style={styles.viewLine} numberOfLines={1} accessibilityLabel={viewLine}>{viewLine}</Text> : null}
 
       <ScrollView showsVerticalScrollIndicator={false} directionalLockEnabled disableScrollViewPanResponder
         onScroll={pingNearView} scrollEventThrottle={100}
@@ -666,6 +672,7 @@ const styles = StyleSheet.create({
   },
   durText: { ...typography.labelMedium, color: colors.textTertiary },
   // the trip page's amber drive words (sweep 2 #3)
+  viewLine: { fontSize: 12, fontWeight: '600', color: colors.signalOk, paddingHorizontal: spacing.xl, marginTop: -spacing.xs, marginBottom: spacing.sm },
   legLine: { fontSize: 12, fontWeight: '600', color: '#e0b34a', paddingHorizontal: spacing.xl, marginTop: -spacing.xs, marginBottom: spacing.sm },
 
   nameRow: { flexDirection: 'row', alignItems: 'flex-start', paddingHorizontal: spacing.xl, paddingBottom: spacing.lg, gap: 14 },
