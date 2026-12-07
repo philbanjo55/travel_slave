@@ -15,7 +15,7 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 | # | Item | Status |
 |---|------|--------|
 | 4c | **End-of-day review: top line** (left from 6 Dec) | Right after Save it says 'T re-planned' while the later days are still planning. Fix next, small. |
-| 4d | **Bug hunt, round 2** (you, 7 Dec: 'Did you do more bug bashing') | Started ~1:30 PM ET: two fresh hunters on other kinds of bugs (two screens disagreeing, time zones and dates, stale saved data, actions that half-work, crashes waiting to happen). Then three checkers, then the confirmed list for you. Nothing fixed until you say. |
+| 4d | **Bug hunt, round 2** (you, 7 Dec: 'Did you do more bug bashing') | Done ~2:10 PM ET, three checkers agree: 7 real, 1 your call. Worst: (1) the day review's 'Missed it' erases a Go back earned on another day, on every visit of the place; (2) marking on the stop page then leaving within 4 s never re-plans; (3) days 2+ back lose T's plan (the app reads only the 150 newest plans). Also today's 'best of the day' shows hours already past; an offline Tell T note can vanish; 'Not applied' after it applied; partial photo uploads. Your call: day card 70% beside 'T 8:30 AM' while T's visit is 42%. Decision needed: fix the 7? |
 | 7 | **Camera-look margin** on Teton Live | Running since the 4 Dec roll; compare on mixed mornings, then report. |
 | 9b2 | **Two park calls** (you, weekdays; not done yet) | Ranger 307-739-3399: Signal Mountain / Colter Bay lots plowed, Taggart trails open for skiing. Teton County Parks 307-733-5056: Emily Stevens lot plowed, levee groomed. |
 | 9c | **Call the park road line 307-739-3682** (you) | Mid-December, then the night before each ski day. |
