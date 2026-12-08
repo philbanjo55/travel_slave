@@ -12,13 +12,12 @@ import { VERDICT_TEXT, Verdict, isLightOnly, peaksOutIn, verdictOf } from '../..
 import { mineLeftOut, mineVisit, movedTo, samePlace } from '../../services/plannerWeek';
 import { placeOnDay } from '../../services/bestDay';
 import { TCurve, TypicalSlot, bestWindow, daylit, fetchTypicalCurve, useSkyCurves } from '../../services/tCurve';
-import { chanceCmp, judgeStay, lateEndLine, markWords, numberRepeats, rowChance, tMoveWhy, takenBy, visitOver } from '../../services/stopPagePure';
-import { tripMs } from '../../services/cardWeather';
+import { aheadOk, bestPct, chanceCmp, judgeStay, lateEndLine, markWords, numberRepeats, rowChance, tMoveWhy, takenBy, visitOver } from '../../services/stopPagePure';
+import { pastVisitAt, tripMs } from '../../services/cardWeather';
 import { CamNow, camNowText, camerasDisagree } from '../../services/cameraAge';
-import { replanFromNow } from '../../services/replanFromNow';
-import { failReplanNow, useReplanNow } from '../../services/replanNowStore';
+import { forgetReplanSoon, replanSoon as queueReplan, useReplanSoon } from '../../services/replanSoon';
+import { useReplanNow } from '../../services/replanNowStore';
 import { useTripStore } from '../../store/tripStore';
-import { errText } from '../../utils/errText';
 import { DayPlanner, forgetTiers, stopHint, useDayPlanner } from './DayPlannerHints';
 import { MiniCurve, TDayChart } from './TChart';
 import { shotLabel } from '../sun/sunStyle';
@@ -133,7 +132,10 @@ export default function StopTCard({ stopId, planner: rowPlanner, tripId, tripDat
     const st: any = days.flatMap((d: any) => d.stops ?? []).find((x: any) => x.id === stopId);
     return daylit(st?.lat, st?.lng);
   }, [days, stopId]);
-  const stay = judgeStay(slots, s => at(s.t), s => s.pct, youMin, duration, lit ? (s => lit(s.t)) : null);
+  // a stay under way today is read from now on (its best moment can't be one already behind you)
+  const stayCut = !!tripDate && tripDate === today && youMin != null && clock.min > youMin;
+  const stayOk = aheadOk(lit, stayCut ? clock.min : null, at);
+  const stay = judgeStay(slots, s => at(s.t), s => s.pct, youMin, duration, stayOk ? (s => stayOk(s.t)) : null);
   // a stay that runs past sunset says so, as the trip page's card does (sweep 2 #7, B-16: Jenny Lake 10:45 AM - 5:15 PM,
   // sunset 4:47 PM, no word on its page)
   const lateEnd = useMemo(() => {
@@ -168,11 +170,14 @@ export default function StopTCard({ stopId, planner: rowPlanner, tripId, tripDat
   const nailedLine = mw.line.startsWith('Nailed ') ? mw.line : 'Nailed';
   const vd: Verdict | null = p != null && !dark && !cloudOk && !typicalDay && !nailedHere ? verdictOf(p) : null;
 
-  const win = slots ? bestWindow(slots, lit) : null;
+  // today: only what is still ahead (bug hunt 2, R4); another day: its whole daylight, as before
+  const isToday = !!tripDate && tripDate === today;
+  const litAhead = aheadOk(lit, isToday ? clock.min : null, at);
+  const win = slots ? bestWindow(slots, litAhead) : null;
   const winText = win && slots ? `${clock12(slots[win[0]].t, tz)} – ${minutesLabel((at(slots[win[1]].t) ?? 0) + 15)}` : null;
   const winFrom = win && slots ? at(slots[win[0]].t) : null, winTo = win && slots ? (at(slots[win[1]].t) ?? 0) + 15 : null;
   // another day shown where T has no visit of the place: that day's best daylight chance, the number its day card shows
-  const dayBest = !ownDay && !!planner && p == null && slots && slots.length ? Math.max(-1, ...slots.filter(x => !lit || lit(x.t)).map(x => x.pct)) : -1;
+  const dayBest = !ownDay && !!planner && p == null && slots && slots.length ? bestPct(slots, litAhead) : -1;
   const dayBestVd: Verdict | null = dayBest >= 0 && !cloudOk ? verdictOf(dayBest / 100) : null;
   // Is THIS row one T's plan leaves out (the trip page's faded row)? Then the page says what the faded row and the chip say
   // (round 15, N7-5: Thu's 9:45 AM Snake River read "T goes 7:30 AM" here, "→ Wed" on the chip): plannerDay skipWhy.
@@ -241,7 +246,8 @@ export default function StopTCard({ stopId, planner: rowPlanner, tripId, tripDat
   const range = stay.long ? `${timeLabel} – ${minutesLabel(endMin!)}` : timeLabel;
   const youText0 = youMin == null ? null : over ? null
     : dark ? `At your ${range}: ${dark}`
-    : stay.long ? (stay.best ? `At your ${range}: best around ${minutesLabel(stay.best.min)}, inside your stay` : `At your ${range}: judged over the whole stay`)
+    : stay.long ? (stay.best ? `At your ${range}: best around ${minutesLabel(stay.best.min)}, inside your stay`
+      : stayCut ? `At your ${range}: no daylight left in your stay` : `At your ${range}: judged over the whole stay`)
     : `At your ${timeLabel}${light ? ` · ${light}` : ''}`;
   const youText = youText0 && underWay ? `Under way · ${youText0}` : youText0;
   // T's plan holds this visit and stays longer than your end (round 15, N7-1): said under your times, as on the trip page
@@ -270,9 +276,9 @@ export default function StopTCard({ stopId, planner: rowPlanner, tripId, tripDat
                   <Text style={st.numK}>CHANCE</Text>
                 </View>
               ) : dayBest >= 0 ? (
-                <View style={st.numRow} accessibilityLabel={`${dayBest} percent chance at best that day${cloudOk ? ', fine in cloud' : dayBestVd ? `, ${VERDICT_TEXT[dayBestVd]}` : ''}`}>
+                <View style={st.numRow} accessibilityLabel={`${dayBest} percent chance at best ${isToday ? 'for the rest of today' : 'that day'}${cloudOk ? ', fine in cloud' : dayBestVd ? `, ${VERDICT_TEXT[dayBestVd]}` : ''}`}>
                   <Text style={[st.num, dayBestVd ? { color: VCOLOR[dayBestVd] } : null]}>{dayBest}%</Text>
-                  <Text style={st.numK}>BEST THAT DAY</Text>
+                  <Text style={st.numK}>{isToday ? 'BEST LEFT TODAY' : 'BEST THAT DAY'}</Text>
                 </View>
               ) : !planner ? <Text style={st.q}>Loading T's chances…</Text>
               : !photo
@@ -288,7 +294,7 @@ export default function StopTCard({ stopId, planner: rowPlanner, tripId, tripDat
             <Text style={st.yours} numberOfLines={2} accessibilityLabel={`Best time ${winText}`}>
               <Text style={st.yoursB}>{winText}</Text>
               {/* the count and the number (look-around #10): "· best of the day, peaks out in 5 of 6 forecasts · 64%" */}
-              {` · best of the day, ${peaksOutIn(slots![win![0]].good, slots![win![0]].of, slots![win![0]].pct)} · ${Math.round(slots![win![0]].pct)}%`}
+              {` · ${isToday ? 'best left today' : 'best of the day'}, ${peaksOutIn(slots![win![0]].good, slots![win![0]].of, slots![win![0]].pct)} · ${Math.round(slots![win![0]].pct)}%`}
             </Text>
           ) : null}
           {tLine ? <Text style={st.yours} numberOfLines={4} accessibilityLabel="When T plans this stop">{tLine}</Text> : null}
@@ -325,18 +331,25 @@ export default function StopTCard({ stopId, planner: rowPlanner, tripId, tripDat
               const here = d.date === sel;
               // sweep 2 (#2, B-15): a day or visit that is over reads the mark's word, as the pill and the day page ("Not
               // marked", "Nailed", "Go back"), not "Over" / "Earlier"; a day T leaves it out reads "Not planned", never a bare dash
-              const done = past || !!tEarlier || mineEarlier;
+              // today's card reads only the hours still ahead (bug hunt 2, R4: every TODAY card read the 7:15 AM 63% at 11:28 AM
+              // while the rest of the day was 26% or less); with no daylight left today the card reads as a day that is over
+              const cg0 = curves.get(d.date);
+              const todayLeft = d.date === today && cg0 && cg0.slots.length ? bestPct(cg0.slots, aheadOk(lit, clock.min, at)) : null;
+              // T's own visit of the place that day (T's plan only, not your own rows), still ahead: the white "T 3 PM"
+              // tag (Phil, 5 Dec 2026, option A of the T-marker mockups: "Make t more obvious"). A T visit still ahead keeps
+              // today's card on it even when no daylight slot is left to read (it runs past the last one).
+              const tAhead = !past && !tEarlier && !mineEarlier && !nailedHere ? (td?.best?.visits ?? []).find(x => samePlace(week, x.stop_id, stopId) && x.start && !x.booked && !(x as any).done
+                && Date.parse((x as any).end ?? x.start) > Date.now()) ?? null : null;
+              const done = past || !!tEarlier || mineEarlier || (todayLeft === -1 && !tAhead);
               // Phil, 5 Dec 2026 ("I would really just wanna see the odds in those days"): every day still ahead shows its
               // odds, one reading on every card: the day's best peaks-out chance in daylight (the same sky the chart draws;
               // T's visit's own chance only when that day has no curve), never "Not planned"; a day T goes there says "· T".
-              const dayPct = c && c.slots.length ? Math.max(-1, ...c.slots.filter(x => !lit || lit(x.t)).map(x => x.pct)) : -1;
-              const odds = dayPct >= 0 ? dayPct : v && v.p_good != null ? Math.round(v.p_good * 100) : null;
+              const dayPct = todayLeft != null ? todayLeft : c && c.slots.length ? bestPct(c.slots, lit) : -1;
+              const oddsV = dayPct < 0 && todayLeft === -1 && tAhead ? tAhead : v;   // no slot left: T's visit's own chance
+              const odds = dayPct >= 0 ? dayPct : oddsV && oddsV.p_good != null ? Math.round(oddsV.p_good * 100) : null;
               const ko = !done && !typ && !nailedHere && odds != null ? verdictOf(odds / 100) : null;
               const word = nailedHere ? (markOn && markOn !== d.date ? `Nailed ${format(parseISO(markOn), 'EEE')}` : 'Nailed') : done ? mw.tile : typ ? 'Typical' : odds != null ? `${odds}%` : 'No forecast';
-              // T's own visit of the place that day (T's plan only, not your own rows), still ahead: the white "T 3 PM"
-              // tag (Phil, 5 Dec 2026, option A of the T-marker mockups: "Make t more obvious")
-              const tVisit = !done && !nailedHere ? (td?.best?.visits ?? []).find(x => samePlace(week, x.stop_id, stopId) && x.start && !x.booked && !(x as any).done
-                && Date.parse((x as any).end ?? x.start) > Date.now()) ?? null : null;
+              const tVisit = !done ? tAhead : null;
               const tGoes = !!tVisit;
               return (
                 <TouchableOpacity key={d.id} style={[st.dy, here && st.dyPick]} activeOpacity={0.8}
@@ -348,7 +361,7 @@ export default function StopTCard({ stopId, planner: rowPlanner, tripId, tripDat
                     // shows that day here (Phil, 7 Dec 2026: it used to go back to the trip page), on the whole page
                     if (onShowDay) onShowDay(d.date); else setSel(d.date);
                   }}
-                  accessibilityRole="button" accessibilityLabel={`${format(parseISO(d.date), 'EEEE d MMM')}: ${nailedHere ? (markOn && markOn !== d.date ? `nailed ${format(parseISO(markOn), 'EEEE')}` : 'nailed') : past ? `over, ${mw.tile.toLowerCase()}` : tEarlier ? `T had it at ${clock12(tEarlier.start, tz)}, already over, ${mw.tile.toLowerCase()}` : mineEarlier ? `your ${rowTime ?? 'visit'}, already over, ${mw.tile.toLowerCase()}` : typ ? 'typical light' : odds != null ? `${odds} percent chance, ${VERDICT_TEXT[ko!]}${tGoes ? `, T goes at ${clock12(tVisit!.start, tz)}` : ", not in T's plan"}` : "no forecast"}${d.date === rowDate ? ', the day you opened' : ''}${here && d.date !== rowDate ? ', shown above' : ''}. Show that day`}>
+                  accessibilityRole="button" accessibilityLabel={`${format(parseISO(d.date), 'EEEE d MMM')}: ${nailedHere ? (markOn && markOn !== d.date ? `nailed ${format(parseISO(markOn), 'EEEE')}` : 'nailed') : past ? `over, ${mw.tile.toLowerCase()}` : tEarlier ? `T had it at ${clock12(tEarlier.start, tz)}, already over, ${mw.tile.toLowerCase()}` : mineEarlier ? `your ${rowTime ?? 'visit'}, already over, ${mw.tile.toLowerCase()}` : done ? `no daylight left, ${mw.tile.toLowerCase()}` : typ ? 'typical light' : odds != null ? `${odds} percent chance${ko ? `, ${VERDICT_TEXT[ko]}` : ''}${tGoes ? `, T goes at ${clock12(tVisit!.start, tz)}` : ", not in T's plan"}` : "no forecast"}${d.date === rowDate ? ', the day you opened' : ''}${here && d.date !== rowDate ? ', shown above' : ''}. Show that day`}>
                   <Text style={[st.dyA, here && { color: colors.textPrimary }]}>{format(parseISO(d.date), 'EEE d')}</Text>
                   {tGoes ? <Text style={st.tTag} numberOfLines={1} accessibilityLabel={`T goes at ${clock12(tVisit!.start, tz)}`}>T {clock12(tVisit!.start, tz)}</Text> : <View style={st.tTagGap} />}
                   <Text style={[st.dyV, ko && st.dyPct, { color: ko ? VCOLOR[ko] : '#666666' }]} numberOfLines={1} adjustsFontSizeToFit>{word}</Text>
@@ -360,6 +373,7 @@ export default function StopTCard({ stopId, planner: rowPlanner, tripId, tripDat
         </>
       )}
       <SettingsFold stopId={stopId} tripId={tripId} setting={setting} shots={shots} onSetting={setSetting}
+        markAt={pastVisitAt(rowDate, judgeMin, tz, today)}
         markText={mark ? mw.line.replace(/^You marked (it|this visit): /, '') : rowOver ? 'Not marked' : null} />
     </View>
   );
@@ -375,8 +389,10 @@ function PlannerFor({ tripId, date, days, onPlanner }: { tripId: string; date: s
 
 // One summary line that opens into segmented rows. Every change is saved as Phil's own setting and T re-plans by itself
 // 4 s after the last tap (one request for several taps).
-function SettingsFold({ stopId, tripId, setting, shots, onSetting: setSetting, markText }: {
+function SettingsFold({ stopId, tripId, setting, shots, onSetting: setSetting, markText, markAt }: {
   stopId: string; tripId: string | null; setting: StopSettings | null; shots: StopShot[]; onSetting: (s: StopSettings | null) => void;
+  // when a mark tapped here was earned: the visit's start on a day already over (cardWeather pastVisitAt), else null = now
+  markAt?: string | null;
   // the mark as the card above says it ("Nailed Sat 28 Nov", "Not marked" on a visit that is over); null = the plain words
   markText?: string | null;
 }) {
@@ -386,16 +402,15 @@ function SettingsFold({ stopId, tripId, setting, shots, onSetting: setSetting, m
   const [changed, setChanged] = useState(false);
   const { currentTripData } = useTripStore();
   const nowRun = useReplanNow(tripId);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
+  // the 4 s wait lives outside this screen (services/replanSoon; bug hunt 2, R3): leaving the page within 4 s of a change
+  // still sends the re-plan, and the stop section's own changes share the same one request
+  const waiting = useReplanSoon(tripId);
+  const doneRef = useRef(() => setChanged(false));
+  useEffect(() => () => forgetReplanSoon(doneRef.current), []);
   const replanSoon = () => {
     if (!tripId) return;
     setChanged(true);
-    if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(() => {
-      timer.current = null;
-      replanFromNow(tripId, currentTripData?.trip?.title).then(() => setChanged(false)).catch((e: any) => failReplanNow(tripId, errText(e)));
-    }, 4000);
+    queueReplan(tripId, currentTripData?.trip?.title, doneRef.current);
   };
   const run = async (fn: () => Promise<StopSettings | null>) => {
     setSaving(true); setError(null);
@@ -419,7 +434,7 @@ function SettingsFold({ stopId, tripId, setting, shots, onSetting: setSetting, m
   };
   const chooseShot = (s: ShotStatus) => {
     if (s === status) return;
-    run(async () => { await markShot(stopId, s); return setting ? { ...setting, shot_status: s } : null; });
+    run(async () => { await markShot(stopId, s, markAt ?? null); return setting ? { ...setting, shot_status: s } : null; });
   };
   if (!open) {
     return (
@@ -427,7 +442,7 @@ function SettingsFold({ stopId, tripId, setting, shots, onSetting: setSetting, m
         accessibilityLabel={`Stop settings: ${summary}. ${statusText}. Open the settings`}>
         <View style={{ flex: 1, minWidth: 0 }}>
           <Text style={st.sum} numberOfLines={1}>{setting ? summary : 'Settings'}</Text>
-          <Text style={st.sumSub}>{changed || nowRun.phase === 'running' ? 'Saved · T is re-planning' : statusText}</Text>
+          <Text style={st.sumSub}>{changed || waiting || nowRun.phase === 'running' ? 'Saved · T is re-planning' : statusText}</Text>
         </View>
         <Text style={st.chev}>⌄</Text>
       </TouchableOpacity>

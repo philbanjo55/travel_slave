@@ -3,7 +3,7 @@ import postgres from 'npm:postgres@3.4.4';
 
 // SOLVER ACTIONS: the TEST app's one door for writes and webcam images.
 // POST {action, ...}
-//   mark_shot    {stop_id, status: 'got' | 'nailed' | null}   tick on a stop
+//   mark_shot    {stop_id, status: 'got' | 'nailed' | null, at?}   tick on a stop (at = when shot, ISO; default now)
 //   frames       {lat?, lng?, n?}  latest frame of the n cameras nearest the
 //                point, within MAX_CAMERA_KM (all active cameras without a
 //                point), as signed URLs;
@@ -164,9 +164,14 @@ Deno.serve(async (req) => {
     switch (body.action) {
       case 'mark_shot': {
         if (!body.stop_id) return json({ error: 'stop_id required' }, 400);
+        // at (bug hunt 2, R2, 7 Dec 2026): when the shot was taken (the end-of-day review sends the visit's start), so a
+        // late review or a mark that waited for signal is not dated when it arrives; only a time in the last 30 days and
+        // not ahead of now is taken, else now
+        const atMs = body.at ? Date.parse(String(body.at)) : NaN;
+        const atOk = Number.isFinite(atMs) && atMs <= Date.now() && Date.now() - atMs < 30 * 86400_000;
         const { data, error } = await db.rpc('solver_mark_shot', {
           p_stop_id: body.stop_id, p_status: body.status ?? null,
-          p_at: body.status ? new Date().toISOString() : null,
+          p_at: body.status ? new Date(atOk ? atMs : Date.now()).toISOString() : null,
         });
         if (error) throw error;
         return json({ ok: true, setting: data });

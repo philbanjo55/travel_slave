@@ -5,13 +5,15 @@ import { useEffect, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 import { useIsFocused } from '@react-navigation/native';
 import { supabase } from './supabase';
-import { Plan, PlanRun, chanceFor, fetchDayRuns, latestByDay, withTripTz } from './planner';
+import { Plan, PlanRun, chanceFor, fetchDayRuns, fetchDayRunsFor, latestByDay, withTripTz } from './planner';
 import { TDay, TWeek } from './plannerWeekPure';
 import { useTripStore } from '../store/tripStore';
 export * from './plannerWeekPure';
 
 export async function fetchTWeek(tripId: string, days: any[]): Promise<TWeek> {
-  const latest = latestByDay(await fetchDayRuns(tripId));
+  // each trip date's own read (bug hunt 2, R1); with no trip dates given, the newest runs of any date, as before
+  const dates = days.map((d: any) => d?.date).filter(Boolean);
+  const latest = latestByDay(await (dates.length ? fetchDayRunsFor(tripId, dates) : fetchDayRuns(tripId)));
   const dayNo = new Map(days.filter((d: any) => d.date).map((d: any) => [d.date, d.day_number as number]));
   const runs: PlanRun[] = [];
   // the trip's own time zone on every run (parity Q-17)

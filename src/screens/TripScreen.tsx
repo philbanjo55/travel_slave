@@ -13,7 +13,7 @@ import { pullWeatherForTrip, WeatherRow, conditionIcon, readScore, cToF } from '
 import { getCacheStatus } from '../services/database';
 import DaySummary from '../components/DaySummary';
 import DayWeatherOverview, { SkyCard, TDayWeather } from '../components/DayWeatherOverview';
-import { tripMs } from '../services/cardWeather';
+import { pastVisitAt, tripMs } from '../services/cardWeather';
 import { CAM_NOW_MIN, CamNow, camNowText, camerasDisagree, camerasNow, tVoteNow } from '../services/cameraAge';
 import { useTCamerasNow, useTripCamerasNow } from '../components/planner/StopCameraHero';
 import { colors, typography, spacing, radius } from '../theme';
@@ -22,7 +22,7 @@ import { format, parseISO } from 'date-fns';
 import { IS_TEST_APP, OPTION3_UI, PLANNER_ON } from '../utils/variant';
 import StopsView, { StopsTab } from '../components/StopsView';
 import {
-  fetchClaudeSpend, spendLine, fetchDayRuns, dayChanges, applyWeek, isPastDay, canApply, changesLine,
+  fetchClaudeSpend, spendLine, fetchDayRuns, dayChanges, applyWeek, weekAppliedSince, isPastDay, canApply, changesLine,
   labelMinutes, clockAt, clock12, DayChange, earlierDiff, tStayFor, tStaysTo,
 } from '../services/planner';
 import { DayScoreCard, dayScore, moveReasons, useDayPlanner } from '../components/planner/DayPlannerHints';
@@ -35,7 +35,8 @@ import { briefSeenAt } from '../services/plannerSeen';
 import { GhostTag, TimelineRow, WantedHead, WantedRow, shortStop } from '../components/planner/DayTimeline';
 import { useWanted } from '../services/wanted';
 import { MarkShotLayer, MarkTarget } from '../components/planner/MarkShot';
-import { onPlanLanded } from '../services/replanNowStore';
+import { onPlanLanded, useReplanNow } from '../services/replanNowStore';
+import { lastPlanningStatus, usePlanningStatus } from '../services/planningStatus';
 import PlanningStrip from '../components/planner/PlanningStrip';
 import { acceptedText } from '../components/planner/PlanView';
 import ProgressBar from '../components/ProgressBar';
@@ -48,7 +49,7 @@ import { auditLines, busyToday, tierWords, useWeekAudit } from '../services/week
 import { useTripPlaces, useTripSettings } from '../services/stopsPage';
 import { useTPlans } from '../services/weatherGridData';
 import { saveDayReview, useDayReviews } from '../services/dayReview';
-import { backOnLine, dayStatuses, laterDays, replanLine, reviewBar, reviewStops, reviewSummary } from '../services/dayReviewPure';
+import { backOnLine, dayStatuses, laterDays, replanLine, reviewBar, reviewMarkDates, reviewStops, reviewSummary } from '../services/dayReviewPure';
 
 // Accept T's plan from now on (27 Nov 2026: Phil's tap was applied on the server but the screen gave no sign and kept the
 // old day): each real step of the accept as a bar. Checking = T's apply run as a preview on the server (rolled back),
@@ -260,9 +261,14 @@ export default function TripScreen() {
   // still waiting for signal, or "Missed it" from the review's record), and what the day bar says once the day is over.
   const [doneAsk, setDoneAsk] = useState(false);
   useEffect(() => { setDoneAsk(false); }, [activeDay]);
-  const reviewCards = useMemo(() => (OPTION3_UI && shownDay ? reviewStops(shownDay, asideSet) : []), [shownDay, asideSet]);
+  // a mark shows on the day of the visit that earned it (bug hunt 2, R2), as on the review
+  const reviewMarkOn = useMemo(() => (OPTION3_UI ? reviewMarkDates(asideSet, tripDays, planTz,
+    (planner?.week?.days ?? []).flatMap((d: any) => (d.best?.visits ?? []).map((v: any) => ({ name: v.name, date: d.date, start: v.start ?? null })))) : null),
+    [asideSet, tripDays, planTz, planner?.week]);
+  const reviewCards = useMemo(() => (OPTION3_UI && shownDay ? reviewStops(shownDay, asideSet, reviewMarkOn) : []), [shownDay, asideSet, reviewMarkOn]);
   const shownReview = shownDay?.date ? reviews.byDate.get(shownDay.date) ?? null : null;
-  const reviewMarks = useMemo(() => dayStatuses(reviewCards, shownReview?.items, reviews.pending), [reviewCards, shownReview, reviews.pending]);
+  const shownPending = shownDay?.date ? reviews.pendingOn.get(shownDay.date) ?? null : null;
+  const reviewMarks = useMemo(() => dayStatuses(reviewCards, shownReview?.items, shownPending), [reviewCards, shownReview, shownPending]);
   const reviewBarNow = useMemo(() => (OPTION3_UI && shownDay?.date ? reviewBar({ date: shownDay.date, today: clock.date, clockOver: todayOver, review: shownReview, counts: reviewSummary(reviewMarks) }) : null),
     [shownDay?.date, clock.date, todayOver, shownReview, reviewMarks]);
   // rows of a place reviewed as missed carry a "Missed" pill (every visit of the place that day)
@@ -281,7 +287,26 @@ export default function TripScreen() {
       if (pv.result?.nothing) throw new Error("T has no plan left to accept for this trip.");
       if (pv.result) setGhostPreview(pv.result);
       setAcceptStep({ step: 1, text: pv.result?.stops_changed != null ? `Moving ${pv.result.stops_changed} stops` : undefined, at });
-      const j = await applyWeek(tripId, true);
+      let j: { preview_only: boolean; result: any };
+      try { j = await applyWeek(tripId, true); }
+      catch (e: any) {
+        // no answer in time (weak signal): the server may have applied it (bug hunt 2, R6). Ask the server what happened
+        // before saying anything: applied -> carry on as accepted; not applied -> "Not applied"; can't tell -> say so.
+        if (!/no answer from t/i.test(String(e?.message ?? e))) throw e;
+        setAcceptStep({ step: 1, text: 'No answer in time: it may have applied. Checking…', at });
+        let did: boolean | null = null;
+        for (let i = 0; i < 3 && did !== true; i++) {
+          await new Promise(res => setTimeout(res, 4000));
+          const r = await weekAppliedSince(tripId, at);
+          if (r !== null) did = r;
+        }
+        if (did === null) {
+          loadTrip(tripId);
+          throw Object.assign(new Error('No answer from T in time, and no signal to check. It may have applied: the trip reloads when there is signal.'), { unsure: true });
+        }
+        if (!did) throw new Error('No answer from T in time, and the trip did not change on the server. Try again.');
+        j = { preview_only: false, result: pv.result };   // applied: the preview's own counts stand for it
+      }
       if (j.preview_only) throw new Error('This trip is preview only.');
       if (j.result?.nothing) throw new Error("T has no plan left to accept for this trip.");
       moved = true;
@@ -305,7 +330,7 @@ export default function TripScreen() {
       const words = String(e?.message ?? e);
       setAcceptStep(a => ({ step: a?.step ?? 0, error: words, at }));
       if (moved) loadTrip(tripId);   // applied on the server: show it even if the reload above failed
-      Alert.alert('Not applied', words);
+      Alert.alert(e?.unsure ? 'Not sure it applied' : 'Not applied', words);
     }
     setAccepting(false);
   }, [tripId]);
@@ -419,6 +444,11 @@ export default function TripScreen() {
     const lastTrip = tripDays.map((d: any) => d.date).filter(Boolean).sort().pop();
     return lastTrip && last >= lastTrip ? 'covers every day left' : `reaches ${format(parseISO(last), 'EEE')}`;
   }, [planner?.week, todayDate, tripDays, todayOver, tripOver]);
+  // The Re-plan the review's Save started, as the Re-plan bar sees it (the shared stores: today's part, then the later
+  // days' draft): the reviewed bar says "T is re-planning ..." until both are over, never "T re-planned" while the later
+  // days are still being planned (batch 7 Dec 2026).
+  const reviewPlanning = usePlanningStatus(OPTION3_UI ? tripId : null);
+  const reviewNow = useReplanNow(OPTION3_UI ? tripId : null);
   // Under "<Weekday> reviewed": T's re-plan from the marks, then where a missed place went ("... is back on Tue").
   const reviewLine = useMemo(() => {
     if (reviewBarNow?.kind !== 'reviewed' || !shownDay?.date) return null;
@@ -426,13 +456,22 @@ export default function TripScreen() {
     // today still has stops re-plans today first, and that plan (ready in ~20 s) read "T re-planned Mon–Thu" a minute
     // before the later days were planned (emulator, 6 Dec 2026).
     const lastLater = (planner?.week?.days ?? []).filter((d: any) => d.date > shownDay.date && d.run).sort((x: any, y: any) => x.date.localeCompare(y.date)).pop();
+    const rpAt = shownReview?.replan?.at ? Date.parse(shownReview.replan.at) : NaN;
+    // only the Save's own Re-plan (a later tap of the Re-plan bar does not turn an old review's line back to "re-planning")
+    const recent = Number.isFinite(rpAt) && Date.now() - rpAt < 15 * 60_000;
+    const ps = reviewPlanning.kind === 'running' ? reviewPlanning.status : null;
+    const psActive = !!ps && (ps.status === 'queued' || ps.status === 'running');
+    const last = lastPlanningStatus(tripId);
+    const failed = !!last && last.status === 'error' && Number.isFinite(rpAt) && Date.parse(last.updated_at ?? last.made ?? '') >= rpAt - 5000;
     const line = replanLine({ replan: shownReview?.replan ?? null, newestPlanAt: lastLater?.run?.created_at ?? null, nowMs: Date.now(),
-      range: laterDays(tripDays.map((d: any) => d.date), shownDay.date) });
+      range: laterDays(tripDays.map((d: any) => d.date), shownDay.date),
+      planning: recent ? { running: reviewNow.phase === 'running' || reviewPlanning.kind === 'running', forecast: reviewPlanning.kind === 'running' && !!reviewPlanning.forecast,
+        done: psActive ? ps!.night : undefined, total: psActive ? ps!.nights : undefined, failed } : null });
     if (!line || !line.startsWith('T re-planned')) return line;
     const back = backOnLine(reviewCards.filter(c => reviewMarks[c.stopId]?.status === 'missed').map(c => c.name),
       (planner?.week?.days ?? []).map((d: any) => ({ date: d.date, names: (d.best?.visits ?? []).map((v: any) => v.name) })), shownDay.date);
     return back ? `${line} · ${back}` : line;
-  }, [reviewBarNow, shownDay?.date, shownReview, tripDays, reviewCards, reviewMarks, planner?.week, clock.min]);
+  }, [reviewBarNow, shownDay?.date, shownReview, tripDays, reviewCards, reviewMarks, planner?.week, clock.min, reviewPlanning, reviewNow.phase, tripId]);
   const places3 = useMemo(() => {
     const names = new Set<string>();
     for (const d of tripDays) for (const st of d.stops ?? []) if (planner?.tiers.has(st.id) && !st.time_locked) names.add(st.name);
@@ -923,6 +962,7 @@ export default function TripScreen() {
             // any photo stop, at once: waiting for T's plan to load made an early hold open the stop page (emulator, 29 Nov 2026)
             // a T-added card marks the row its tap opens, the visit Phil acted on (F5: it marked Sunday's row)
             onHold={OPTION3_UI ? (x, y) => setMarkFor({ stopId: (ghostRows?.[index]?.tag.kind === 'added' ? ghostRows[index].tag.open?.stopId : null) ?? item.id, name: item.name, x, y, notYet: notYet(item), visits: visitsOf(item.name),
+              at: pastVisitAt(day?.date, labelMinutes(item.time_label), planTz, clock.date),   // a row of a day already over: dated by its visit
               status: planner?.nailed?.has(item.id) ? 'nailed' : planner?.got?.has(item.id) ? 'got' : null }) : undefined}
             // a finished day, or a row whose time is over, is history: no overlap advice (rule 6; emulator run 7, 1 Dec 2026)
             drive={OPTION3_UI ? driveOf(index) : undefined} overlap={pastDay || nowAt?.passed[index] ? null : overlaps.get(index) ?? null}

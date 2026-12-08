@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native';
 import { format, parseISO } from 'date-fns';
 import { colors, spacing, radius, typography } from '../../theme';
 import {
-  CurveSlot, StopSettings, ago, clock12, fetchStopCurve, fetchStopSettings, labelMinutes, minutesLabel, tzMinutes,
+  CurveSlot, StopSettings, ago, clock12, dateAt, fetchStopCurve, fetchStopSettings, labelMinutes, minutesLabel, tzMinutes,
   LIGHT_WORDS,
 } from '../../services/planner';
 import { VERDICT_COLOR, VERDICT_TEXT, countText, planKindPlain, reasonText, verdictOf } from '../../services/plannerWords';
@@ -15,11 +15,11 @@ import { OnePassButton } from './OnePassButton';
 import SettingsEditor, { settingsSummary } from './SettingsEditor';
 import { DayPlanner } from './DayPlannerHints';
 import { OPTION3_UI } from '../../utils/variant';
-import { replanFromNow } from '../../services/replanFromNow';
-import { failReplanNow, useReplanNow } from '../../services/replanNowStore';
-import { errText } from '../../utils/errText';
+import { forgetReplanSoon, replanSoon } from '../../services/replanSoon';
+import { useReplanNow } from '../../services/replanNowStore';
 import { useTripStore } from '../../store/tripStore';
 import { ScrollView } from 'react-native';
+import { pastVisitAt } from '../../services/cardWeather';
 
 type Tab = 'today' | 'trip' | 'settings';
 
@@ -51,6 +51,8 @@ export default function StopPlannerSection({ stopId, planner, tripId, tripDate, 
 
   const tz: string | undefined = planner?.run?.params?.tz ?? tripTz;
   const tier = setting?.tier ?? planner?.tiers.get(stopId) ?? null;
+  // a mark set here for a visit on a day already over is dated by that visit, not by now
+  const markAt = pastVisitAt(tripDate, labelMinutes(timeLabel), tz, dateAt(tz));
   const week = planner?.week ?? null;
   const run = planner?.run ?? null;
 
@@ -82,15 +84,12 @@ export default function StopPlannerSection({ stopId, planner, tripId, tripDate, 
   // Option 3 (Phil, 28 Nov 2026): a change to the stop's chips re-plans by itself, 4 s after the last tap.
   const { currentTripData } = useTripStore();
   const nowRun = useReplanNow(OPTION3_UI ? tripId : null);
-  const autoTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  useEffect(() => () => { if (autoTimer.current) clearTimeout(autoTimer.current); }, []);
+  // the wait lives outside this screen (services/replanSoon; bug hunt 2, R3): leaving within 4 s still sends the re-plan
+  const doneRef = useRef(() => setSaved(false));
+  useEffect(() => () => forgetReplanSoon(doneRef.current), []);
   const autoReplan = () => {
     if (!tripId) return;
-    if (autoTimer.current) clearTimeout(autoTimer.current);
-    autoTimer.current = setTimeout(() => {
-      autoTimer.current = null;
-      replanFromNow(tripId, currentTripData?.trip?.title).then(() => setSaved(false)).catch((e: any) => failReplanNow(tripId, errText(e)));
-    }, 4000);
+    replanSoon(tripId, currentTripData?.trip?.title, doneRef.current);
   };
   const tierDays = days.filter((d: any) => d.date);
 
@@ -155,7 +154,7 @@ export default function StopPlannerSection({ stopId, planner, tripId, tripDate, 
               );
             })}
           </ScrollView>
-          <SettingsEditor stopId={stopId} initial={setting} onChange={s => { setSetting(s); setSaved(true); autoReplan(); }} />
+          <SettingsEditor stopId={stopId} initial={setting} markAt={markAt} onChange={s => { setSetting(s); setSaved(true); autoReplan(); }} />
           {nowRun.phase === 'running' ? <Text style={styles.replanText}>T is re-planning with this change…</Text>
             : saved ? <Text style={styles.replanText}>Saved. T re-plans with it in a moment.</Text>
             : nowRun.phase === 'error' ? <Text style={[styles.hint, { color: '#e74c3c' }]}>{nowRun.message}</Text> : null}
@@ -205,7 +204,7 @@ export default function StopPlannerSection({ stopId, planner, tripId, tripDate, 
         </View>
       ) : (
         <View style={{ gap: spacing.sm }}>
-          <SettingsEditor stopId={stopId} initial={setting} onChange={s => { setSetting(s); setSaved(true); }} />
+          <SettingsEditor stopId={stopId} initial={setting} markAt={markAt} onChange={s => { setSetting(s); setSaved(true); }} />
           {saved && tripId && ONE_PASS_UI ? (
             // One-pass Re-plan (flag off): today + the rest of the trip, or tomorrow on.
             <View style={styles.replan}>

@@ -3,7 +3,7 @@ import { ActivityIndicator, Alert, KeyboardAvoidingView, Modal, Platform, Scroll
 import { colors, radius, spacing, typography } from '../../theme';
 import { errText } from '../../utils/errText';
 import {
-  TNote, QuickKind, clearNote, covers, dropWaiting, fetchNote, followReplan, queueNote, quickNote, readNote, refreshNotes, restOfTrip,
+  TNote, QuickKind, clearNote, covers, dropWaiting, fetchNote, followReplan, moveWaiting, queueNote, quickNote, readNote, refreshNotes, restOfTrip, retryWaiting,
   saveNote, useNotes, useNotesOn,
 } from '../../services/tNotes';
 
@@ -35,7 +35,7 @@ type Phase =
   | { k: 'asking'; note: TNote }
   | { k: 'answer'; note: TNote }
   | { k: 'saved'; lines: string[] }
-  | { k: 'error'; message: string; offline?: boolean };
+  | { k: 'error'; message: string; offline?: boolean; timeout?: boolean };
 
 function Lines({ note }: { note: TNote }) {
   return (
@@ -89,7 +89,7 @@ export function TellTSheet({ visible, onClose, tripId, date, dayLabel, places, s
   }, [pv?.id, pv?.cost]);
 
   const show = (note: TNote) => setPhase(note.status === 'asking' ? { k: 'asking', note } : note.status === 'answer' ? { k: 'answer', note } : { k: 'preview', note });
-  const fail = (e: any) => setPhase({ k: 'error', message: errText(e), offline: !!e?.offline });
+  const fail = (e: any) => setPhase({ k: 'error', message: errText(e), offline: !!e?.offline, timeout: !!e?.timeout });
   const send = async (answer?: { question: string; choice: string }) => {
     const t = text.trim();
     if (t.length < 2) return;
@@ -125,7 +125,8 @@ export function TellTSheet({ visible, onClose, tripId, date, dayLabel, places, s
     setPhase({ k: 'write' });
     clearNote(note.id).then(() => refreshNotes(tripId)).catch(() => {});
   };
-  const keep = async () => { await queueNote(tripId, date, text.trim()); onClose(); };
+  // (no answer in time: T may have read it already, so the waiting note is looked for before it is sent again; R8)
+  const keep = async () => { await queueNote(tripId, date, text.trim(), phase.k === 'error' && !!phase.timeout); onClose(); };
 
   return (
     <Modal visible={visible} animationType="fade" transparent onRequestClose={onClose}>
@@ -242,6 +243,13 @@ export function TellTSheet({ visible, onClose, tripId, date, dayLabel, places, s
   );
 }
 
+// "2026-12-06" -> "Sun 6 Dec" (the trip's own date: no time zone)
+const WDS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MOS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function shortDate(d: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d);
+  return m ? `${WDS[new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay()]} ${+m[3]} ${MOS[+m[2] - 1]}` : d;
+}
+
 // The row on a day card: the button, the notes in force for the day, notes waiting for the OK or for signal.
 export function TellTRow({ tripId, date, dayLabel, places, open, onOpened, above, side, dayStops, when, shotStops }: {
   tripId: string; date: string; dayLabel: string; places: string[];
@@ -264,7 +272,10 @@ export function TellTRow({ tripId, date, dayLabel, places, open, onOpened, above
   if (!on) return above || side ? <View style={{ gap: 8 }}>{above}{side ? <View style={styles.btnRow}>{side}</View> : null}</View> : null;
   const mine = notes.filter(n => n.status === 'active' && covers(n, date));
   const drafts = notes.filter(n => (n.status === 'draft' || n.status === 'asking') && n.typed_on === date);
-  const wait = waiting.filter(w => w.date === date);
+  // this day's waiting notes, plus notes for an earlier day the server refused (bug hunt 2 follow-up: "That day is over"
+  // after midnight, and a day that is over shows no Tell T row, so the note was kept but never seen): they show on the
+  // next day's card that is open, with the reason, "Send for today" (or this day) and ✕
+  const wait = waiting.filter(w => w.date === date || (!!w.error && w.date < date));
   const remove = (n: TNote) => Alert.alert('Remove this note?', `“${n.text}”\nT re-plans the days it touched.`, [
     { text: 'Keep it', style: 'cancel' },
     { text: 'Remove', style: 'destructive', onPress: () => clearNote(n.id).then(r => { followReplan(tripId, r); return refreshNotes(tripId); }).catch((e: any) => Alert.alert('Could not remove it', errText(e))) },
@@ -289,7 +300,20 @@ export function TellTRow({ tripId, date, dayLabel, places, open, onOpened, above
       ))}
       {wait.map(w => (
         <View key={w.key} style={styles.noteRow}>
-          <Text style={[styles.noteWhen, { flex: 1 }]}>Waiting for signal: “{w.text}”</Text>
+          {/* a note the server refused when it was sent stays, with the reason and Retry / Drop (bug hunt 2, R8) */}
+          <Text style={[styles.noteWhen, { flex: 1 }, w.error ? styles.refused : null]} accessibilityLabel={w.error ? `Note not sent: ${w.text}. ${w.error}` : undefined}>
+            {w.error ? `Not sent${w.date !== date ? ` (for ${shortDate(w.date)})` : ''}: “${w.text}” · ${w.error}` : `Waiting for signal: “${w.text}”`}
+          </Text>
+          {w.error && w.date !== date ? (
+            <TouchableOpacity onPress={() => { moveWaiting(w.key, date); }} hitSlop={{ top: 10, bottom: 10, left: 6, right: 6 }} accessibilityRole="button"
+              accessibilityLabel={when === 'today' ? 'Send the note for today' : 'Send the note for this day'}>
+              <Text style={styles.retry}>{when === 'today' ? 'Send for today' : 'Send for this day'}</Text>
+            </TouchableOpacity>
+          ) : w.error ? (
+            <TouchableOpacity onPress={() => { retryWaiting(w.key); }} hitSlop={{ top: 10, bottom: 10, left: 6, right: 6 }} accessibilityRole="button" accessibilityLabel="Retry sending the note">
+              <Text style={styles.retry}>Retry</Text>
+            </TouchableOpacity>
+          ) : null}
           <TouchableOpacity onPress={() => dropWaiting(w.key)} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }} accessibilityRole="button" accessibilityLabel="Drop the waiting note">
             <Text style={styles.x}>✕</Text>
           </TouchableOpacity>
@@ -346,6 +370,8 @@ const styles = StyleSheet.create({
   primaryText: { fontSize: 15, fontWeight: '800', color: colors.textInverse },
   label: { ...typography.labelMedium, color: colors.textSecondary },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  refused: { color: '#e0b34a' },
+  retry: { fontSize: 13, fontWeight: '600', color: colors.textPrimary, paddingHorizontal: 6 },
   chip: { minHeight: 44, justifyContent: 'center', paddingHorizontal: spacing.md, borderRadius: radius.full, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.border, backgroundColor: colors.surface },
   chipText: { fontSize: 14, fontWeight: '600', color: colors.textPrimary },
   small: { fontSize: 12, lineHeight: 17, color: colors.textSecondary },
