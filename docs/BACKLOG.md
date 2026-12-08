@@ -8,7 +8,7 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 
 | # | Item | Status |
 |---|------|--------|
-| #43 | **Fold the day card (T's plan vs yours) to one line** | Before / after ready for your OK: https://claude.ai/artifact/N1sB3CCbBJ5x16iktrBcEt. `claude/daybar-fold` b5f2683; fold checks pass on the emulator; robot-trip checks being rerun one at a time. Display only. |
+| #43 | **Fold the day card (T's plan vs yours) to one line** | You said OK (8 Dec): ships once the robot control run matches. Before / after: https://claude.ai/artifact/N1sB3CCbBJ5x16iktrBcEt. `claude/daybar-fold` b5f2683; fold checks pass on the emulator; robot-trip checks being rerun one at a time. Display only. |
 | #42 | **Stop page day cards: T's own % in the white tag** | Shipped to your TEST app 8 Dec ~1:30 AM ET (you: Yes): 'T 9:45 · 44%', big number stays the day's best. Work branch 354f2c0 = tested build. |
 | #6 | **Camera-look margin** on Teton Live | Watching. 5-7 Dec checked (3 checkers agree): same plans as T every morning, no clear-leaning split yet, so no evidence either way. Test copy re-made 7 Dec on T BR + the rule (run 18095); report on the next mixed morning. T unchanged. |
 
