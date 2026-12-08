@@ -14,4 +14,4 @@ runs included, keeps going to `solver-replay`, which nobody touches for an exper
 - Bench: any replay run with `lane: 'lab'` in its config.
 - A winner moves into `solver-replay` once, after a bench run shows its switch-off plans are identical.
 
-Today's lab code = `solver-replay` (a42bf90e) + the ideal-light bits (`ideal` 655360, `ideal_strong` 1310720) + the lab guards.
+Today's lab code (8 Dec 2026, branch claude/jenny-fix) = `solver-replay` (version BR, repo copy) with its own address, plus the lab switches `s_outing_guard` and `last_outing_first` (off = plans as BR; see docs/tests/jenny_fix_2026-12-08.md). The older lab-only switches (ideal light etc.) live on in BR's code where they were ported; anything lab-only from before 6 Dec that BR lacks is in git history.
