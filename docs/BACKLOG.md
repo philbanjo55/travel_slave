@@ -22,6 +22,7 @@ Shipped 7 Dec evening: #41 Tell T resent-request guard (t-notes, live ~9:15 PM E
 
 | # | Item | Status |
 |---|------|--------|
+| #44 | **Go through every stuck camera and find out why** (after #18) | Stuck now: both resort panoramas (Summit since 1 Dec, Rendezvous since 5 Dec; the source serves the old picture), Moran most hours, Dornan's / Golf now and then. T never votes with a stuck picture. Gap: a repeat is only caught within 12 h, so an overnight-stuck camera slips through on its first morning picture (Moran 5-7 Dec, labelled dark, no vote affected in 21 days). Fix the gap; check the resort's own archive as a source. |
 | #7 | **Two park calls** (you, weekdays; not done yet) | Ranger 307-739-3399: Signal Mountain / Colter Bay lots plowed, Taggart trails open for skiing. Teton County Parks 307-733-5056: Emily Stevens lot plowed, levee groomed. |
 | #8 | **Call the park road line 307-739-3682** (you) | Mid-December, then the night before each ski day. |
 
