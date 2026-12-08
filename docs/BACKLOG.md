@@ -8,7 +8,7 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 
 | # | Item | Status |
 |---|------|--------|
-| #42 | **Stop page day cards: T's own % in the white tag** | You picked A (7 Dec ~10:45 PM ET, https://claude.ai/artifact/XD9eUVt12TT4W9G3LNauMc): tag 'T 8:30 · 42%', big number stays the day's best. Built on `claude/day-card-tpct`; emulator full run + control started; then before / after for your OK. Display only. |
+| #42 | **Stop page day cards: T's own % in the white tag** | Before / after ready for your OK (https://claude.ai/artifact/L8SzZnMCYDLYqqXowL6UQX): 'T 9:45 · 44%' on Teton Point, same as the line above; four cards fit. Emulator: new checks pass, fail on the current app. Branch `claude/day-card-tpct` 4895c7f. Display only. |
 | #6 | **Camera-look margin** on Teton Live | Watching. 5-7 Dec checked (3 checkers agree): same plans as T every morning, no clear-leaning split yet, so no evidence either way. Test copy re-made 7 Dec on T BR + the rule (run 18095); report on the next mixed morning. T unchanged. |
 
 Shipped 7 Dec evening: #41 Tell T resent-request guard (t-notes, live ~9:15 PM ET, sha 92338ddc = repo; migration 20261208010000 t_notes_reqs), #1 T fix + A (live in T 6:55 PM ET), #2 bug hunt round 2 fixes, #3 weather grid stop tap, #4 review top line, #5 score check (TEST app ~8:45 PM ET; solver-actions mark time deployed, sha 2d12971c = repo).
