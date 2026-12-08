@@ -8558,8 +8558,46 @@ def bug_hunt2():
     BH2.run(tour_shot)
 
 
+def day_ttag():
+    """Phil, 7 Dec 2026 (option A): on a stop page, a day card T goes on carries T's own chance in its white tag
+    ("T 8:30 · 42%"), the big number staying the day's best. Opens places T plans on days ahead (Teton Live) until one
+    shows a T card; checks day-ttag-*; pictures ba-ttag-* (run '<id>-ba')."""
+    if open_live() is None:
+        return
+    found = False
+    for name in ('Teton Point', 'Glacier View', 'Shane', 'North of Kelly', 'Cunningham', 'Snake River'):
+        got = open_stop_card(name, 'day-ttag')
+        if got is None:
+            V.back(); time.sleep(1); open_live(); continue
+        cards = []
+        for _ in range(10):
+            st = C.capture(1)
+            cards = [t for t in st.all_texts if t.endswith('. Show that day')]
+            if cards and any(re.search(r'Show that day', c['label']) and 0.2 * 2400 <= c['xy'][1] <= 0.85 * 2400 for c in st.clickables):
+                break
+            C.adb('shell', 'input', 'swipe', '540', '1600', '540', '1000', '500')
+        tcards = [c for c in cards if ', T goes at ' in c]
+        print(f'INFO day-ttag {name}: ' + ' ; '.join(c[:110] for c in cards), flush=True)
+        if not tcards:
+            V.back(); time.sleep(1.5); open_live(); continue
+        found = True
+        tpct = [c for c in tcards if re.search(r', T goes at \d{1,2}:\d\d [AP]M at \d{1,3} percent', c)]
+        V.check('day-ttag-pct', bool(tpct), f"{name}: {len(tpct)} of {len(tcards)} T cards with T's %: " + ' ; '.join(c[:110] for c in tcards[:3]))
+        # the line above the chart names T's time and chance for the day shown; the card of that day carries the same number
+        line = next((t for t in st.all_texts if t.startswith('T goes ')), None)
+        sel = next((c for c in cards if 'the day you opened' in c or 'shown above' in c), None)
+        lm = re.search(r'· (\d{1,3})%', line or '')
+        cm = re.search(r'T goes at \d{1,2}:\d\d [AP]M at (\d{1,3}) percent', sel or '')
+        V.check('day-ttag-same', (lm.group(1) == cm.group(1)) if (lm and cm) else None, f'line {line!r} ; card {(sel or "")[:110]!r}')
+        tour_shot('ba-ttag-' + name.lower().replace(' ', '-'), st, run=os.environ.get('GITHUB_RUN_ID', 'local') + '-ba')
+        cut_off('day-ttag', st, False)
+        break
+    if not found:
+        V.check('day-ttag-pct', None, 'no stop with a T card on a day ahead')
+
+
 def main():
-    sections = R.SECTIONS + (trip_order, find_spot, sun_3d, overhead_walk, stops_page, today_auto_open, side_by_side_card, plan_check_card, replan_now_card, ghost_accept, plans_tab, tell_t, tell_t_setup, faroes_3d, emily_3d, offline_3d, jenny_3d, offline_jenny, option3_shots, option3_checks, weather_grid, offline_o3, sense_tour, sense_tour_deep, sense_tour_deep2, sense_proof, day_review, bug_hunt2)
+    sections = R.SECTIONS + (trip_order, find_spot, sun_3d, overhead_walk, stops_page, today_auto_open, side_by_side_card, plan_check_card, replan_now_card, ghost_accept, plans_tab, tell_t, tell_t_setup, faroes_3d, emily_3d, offline_3d, jenny_3d, offline_jenny, option3_shots, option3_checks, weather_grid, offline_o3, sense_tour, sense_tour_deep, sense_tour_deep2, sense_proof, day_review, bug_hunt2, day_ttag)
     # E2E_ONLY = comma list of section names: the workflow runs the sections on several emulators at once (16 Nov 2026)
     only = [x.strip() for x in os.environ.get('E2E_ONLY', '').split(',') if x.strip()]
     if only:
