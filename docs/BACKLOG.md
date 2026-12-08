@@ -6,11 +6,7 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 
 ## Now: being worked on
 
-| # | Item | Status |
-|---|------|--------|
-| #41 | **Tell T note can be read twice on a dropped connection** (emulator, 7 Dec) | The app sends once; the phone's network layer resends when the connection drops mid-send (function logs: two full t-notes calls, one gateway entry). Phil's current app can do it too. Fix: t-notes ignores a repeat (request key + table `t_notes_reqs`), needs a t-notes deploy. Building (Phil: "Go", 7 Dec ~8:50 PM ET): server only, t-notes answers a repeat of the same request (3 min) with the first note; tested on a t-notes-test copy, then live. |
-
-Shipped 7 Dec evening: #1 T fix + A (live in T 6:55 PM ET), #2 bug hunt round 2 fixes, #3 weather grid stop tap, #4 review top line, #5 score check (TEST app ~8:45 PM ET; solver-actions mark time deployed, sha 2d12971c = repo).
+Nothing in flight. Shipped 7 Dec evening: #41 Tell T resent-request guard (t-notes, live ~9:15 PM ET, sha 92338ddc = repo; migration 20261208010000 t_notes_reqs), #1 T fix + A (live in T 6:55 PM ET), #2 bug hunt round 2 fixes, #3 weather grid stop tap, #4 review top line, #5 score check (TEST app ~8:45 PM ET; solver-actions mark time deployed, sha 2d12971c = repo).
 
 | # | Item | Status |
 |---|------|--------|
