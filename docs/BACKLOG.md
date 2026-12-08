@@ -1,7 +1,7 @@
 # Backlog
 
 Phil's list of what's open. Current and upcoming only: an item leaves when it's done and Phil has been told.
-Updated: Mon 7 Dec 2026 ET. Every item has a fixed number (#1, #2 ...), the same as on the backlog page; numbers never change, new items get the next one (#41 on).
+Updated: Mon 7 Dec 2026, evening ET. Every item has a fixed number (#1, #2 ...), the same as on the backlog page; numbers never change, new items get the next one (#41 on).
 Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `backlog`). Ask Claude "what's on the backlog?" for the latest.
 
 ## Now: being worked on
@@ -18,6 +18,7 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 | #2 | **Bug hunt, round 2** (you, 7 Dec: 'Did you do more bug bashing') | You said yes (7 Dec). All 7 fixed (~4 PM ET, claude/bug-hunt2-fixes 300f4a0), logic tests pass; joined with #5 into one build (claude/batch-1207). Next: independent review, emulator checks, one emulator run, before / after, your OK. Still your call: day card 70% beside 'T 8:30 AM' (my pick: 'T 8:30 AM · 42%'). |
 | #5 | **Score check: did T's number hold up?** (you, 7 Dec; mockup https://claude.ai/artifact/6vtbbKnXafyGy6jNV3Ew1m, you: 'fine') | Building on a branch (~2:20 PM ET): ✓ / ✕ on past weather-grid cells (valley cameras vs Idaho side said plainly), a 'T's record' box, one line per stop in the end-of-day review. Display only, T unchanged. Then emulator and a before / after from the app. |
 | #3 | **Weather grid: tap a stop's name to open it** (you, 7 Dec) | Built on a branch (claude/grid-stop-tap); goes through the emulator with the next batch. |
+| #41 | **Tell T note can be read twice on a dropped connection** (emulator, 7 Dec) | The app sends once; the phone's network layer resends when the connection drops mid-send (function logs: two full t-notes calls, one gateway entry). Phil's current app can do it too. Fix: t-notes ignores a repeat (request key + table `t_notes_reqs`), needs a t-notes deploy. Next, after the app batch ships. |
 | #6 | **Camera-look margin** on Teton Live | Running since the 4 Dec roll; compare on mixed mornings, then report. |
 | #7 | **Two park calls** (you, weekdays; not done yet) | Ranger 307-739-3399: Signal Mountain / Colter Bay lots plowed, Taggart trails open for skiing. Teton County Parks 307-733-5056: Emily Stevens lot plowed, levee groomed. |
 | #8 | **Call the park road line 307-739-3682** (you) | Mid-December, then the night before each ski day. |
