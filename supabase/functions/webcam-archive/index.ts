@@ -93,7 +93,7 @@ label:
 hills_visible: the hills in view can be seen to their tops.
 cloud_on_hills: where the lowest cloud sits relative to the hills.
 sun_on_land: direct sunlight is falling on the land or sea in view (shadows, sunlit patches), not just a bright overcast sky.
-camera_time: the date and time printed on the image (caption bar or overlay), written YYYY-MM-DD HH:MM exactly as shown (do not convert time zones); an empty string if none is printed.
+camera_time: the date and time printed on the image (caption bar or overlay), written YYYY-MM-DD HH:MM in 24-hour time (do not convert time zones). A date printed like 12/04/2026 is month first (US style: 4 December). A time with AM or PM is a 12-hour clock: write 1:32 PM as 13:32. An empty string if none is printed.
 confidence: 0 to 1. note: one short sentence on what decided it.`;
 const PROMPT = (region: string, name: string, place: string, hint: string) => `You are labelling a ${region ? region + ' ' : ''}webcam frame for a landscape photographer's weather archive. The labels are scored against forecasts, so judge only what the image shows.
 ${CAMERA_LINE(name, place, hint)}
@@ -389,7 +389,12 @@ Deno.serve(async (req) => {
         const { data: same } = await supabase.from('webcam_frames').select('id')
           .eq('camera_code', cam.code).eq('image_sha256', sha).lt('captured_at', slot.toISOString())
           .gt('captured_at', new Date(slot.getTime() - 12 * 3600_000).toISOString()).limit(1);
-        const repeat = (same?.length ?? 0) > 0;
+        // 8 Dec 2026 (backlog #44): also the camera's previous saved picture, whatever its age. Night slots are skipped,
+        // so a camera frozen overnight was paid for and read again on its first morning picture (same rule in the
+        // webcam_frame_stale trigger).
+        const { data: prev } = await supabase.from('webcam_frames').select('image_sha256')
+          .eq('camera_code', cam.code).lt('captured_at', slot.toISOString()).order('captured_at', { ascending: false }).limit(1);
+        const repeat = (same?.length ?? 0) > 0 || prev?.[0]?.image_sha256 === sha;
 
         const path = `${cam.code}/${slot.toISOString().slice(0, 13)}.jpg`;
         const { error: upErr } = await supabase.storage.from(BUCKET)
