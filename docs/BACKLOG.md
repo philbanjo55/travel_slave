@@ -8,7 +8,7 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 
 | # | Item | Status |
 |---|------|--------|
-| #43 | **Fold the day card (T's plan vs yours) to one line** | You (8 Dec ~8:10 AM ET): 'way too big'. Mockup https://claude.ai/artifact/64KKqBbsZ7XUPdUdM1FNS3 waiting for your OK: tap the top row to fold to T's number + '11 changes: 5 in, 6 out' + Tell T / Use T's plan; warnings stay; the phone remembers. Display only. |
+| #43 | **Fold the day card (T's plan vs yours) to one line** | Building (you: Ya, 8 Dec): `claude/daybar-fold` b5f2683; emulator check running, then full run + before / after from the app. Display only. |
 | #42 | **Stop page day cards: T's own % in the white tag** | Shipped to your TEST app 8 Dec ~1:30 AM ET (you: Yes): 'T 9:45 · 44%', big number stays the day's best. Work branch 354f2c0 = tested build. |
 | #6 | **Camera-look margin** on Teton Live | Watching. 5-7 Dec checked (3 checkers agree): same plans as T every morning, no clear-leaning split yet, so no evidence either way. Test copy re-made 7 Dec on T BR + the rule (run 18095); report on the next mixed morning. T unchanged. |
 
