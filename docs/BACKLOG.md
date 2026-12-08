@@ -8,6 +8,7 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 
 | # | Item | Status |
 |---|------|--------|
+| #18 | **Things the emulator found** | Started 8 Dec: finding the cause of each, three checkers, then report. 1. Shane Cabins Mon 7 Dec: Details 47% vs stop page 59% for your time. 2. Robot trip: T's week once left Jenny Lake out. 3. Robot trip: after Use T's plan the bar still says T'S PLAN on a day T goes to Cunningham twice (Thu 10 Dec). T unchanged. |
 | #6 | **Camera-look margin** on Teton Live | Watching. 5-7 Dec checked (3 checkers agree): same plans as T every morning, no clear-leaning split yet, so no evidence either way. Test copy re-made 7 Dec on T BR + the rule (run 18095); report on the next mixed morning. T unchanged. |
 
 Shipped 8 Dec: #42 stop page day cards show T's own % in the white tag (~1:30 AM ET, work branch 354f2c0), #43 fold the day card to one line (~11:35 AM ET, work branch d120b95 = tested build).
@@ -41,5 +42,3 @@ Nothing right now.
 - #16 Places page + Itinerary page (the app redesign), after the Teton trip.
 - #17 Ideal light / sunrise-sunset per shot (parked 19 Nov).
 - #12 Faroes items (Teton only for now): shot review (22 doubtful), shots off your AllTrails routes, clear-day hold for hikes, days 8-15 forecast, spring cameras + cloud rule + Climbers' Ranch camera, book the boat trips and send their times, days 8-15 forecast, spring camera reading.
-
-| #18 | **Two things the emulator found** (6 Dec, not from the Wanted change) | 1. A moved stop shows two numbers for your time: Details 47% (your start) vs stop page 59% (best of your stay), Shane Cabins Mon 7 Dec. 2. Robot trip: T's week once left Jenny Lake (S) out (server check). Look into later. |
