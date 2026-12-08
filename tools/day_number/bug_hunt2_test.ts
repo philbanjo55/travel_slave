@@ -12,6 +12,7 @@ import { aheadOk, bestPct, judgeStay } from '../../src/services/stopPagePure';
 import { pastVisitAt } from '../../src/services/cardWeather';
 import { makeReplanSoon } from '../../src/services/replanSoonCore';
 import { uploadResultText } from '../../src/utils/uploadResult';
+import { addWaiting, makeFlusher, noteId } from '../../src/services/tNotesQueueCore';
 
 let fail = 0;
 const eq = (name: string, got: any, want: any) => { const ok = JSON.stringify(got) === JSON.stringify(want); if (!ok) fail++; console.log(ok ? 'PASS' : 'FAIL', name, JSON.stringify(got), 'want', JSON.stringify(want)); };
@@ -129,6 +130,30 @@ eq('R7 one photo', uploadResultText(0, 1, 'Network request failed'), 'Upload fai
   eq('R4b under way: best from now on', leftStay.best?.min, 675);
   const lateCut = aheadOk(null, 800, (m: any) => m as number);
   eq('R4b nothing left in the stay', judgeStay(st, s => s.m, s => s.p, 540, 240, lateCut ? (s => lateCut(s.m as any)) : null).best, null);
+  // ---- R8b (emulator run 47944925622, bh2-r8-retry-once): one Retry tap, two reads of the note. A waiting note is in
+  // flight at most once: flushes never overlap, a call during a flush runs once more after it (not beside it, not dropped),
+  // and the same note is never queued twice.
+  {
+    let running = 0, maxRunning = 0, runs = 0;
+    const flush = makeFlusher(async () => { runs++; running++; maxRunning = Math.max(maxRunning, running); await new Promise(r => setTimeout(r, 30)); running--; });
+    const a = flush();                         // the app comes to the front
+    const b = flush(), c = flush();            // Retry tapped (twice) while it runs
+    await Promise.all([a, b, c]);
+    eq('R8b flushes never overlap', maxRunning, 1);
+    eq('R8b calls during a flush = one more run after it', runs, 2);
+    await flush();
+    eq('R8b a later call runs again', runs, 3);
+    let n = 0;
+    const bad = makeFlusher(async () => { n++; if (n === 1) throw new Error('x'); });
+    await bad(); await bad();
+    eq('R8b a failed flush does not block the next', n, 2);
+    const w1 = { key: '1', tripId: 'R', date: '2026-12-08', text: 'Tuesday back at the hotel by 5 PM', at: 1, error: 'test fault: server error', after: null };
+    const w2 = { key: '2', tripId: 'R', date: '2026-12-08', text: ' Tuesday back at the hotel by 5 PM ', at: 2, after: null };
+    const q1 = addWaiting([w1], w2);
+    eq('R8b the same note is not queued twice', q1.map(x => [x.key, x.error]), [['1', null]]);
+    eq('R8b another day is another note', addWaiting([w1], { ...w2, date: '2026-12-09' }).length, 2);
+    eq('R8b note id trims the words', noteId(w1) === noteId(w2), true);
+  }
   console.log(fail ? `${fail} FAILED` : 'ALL PASS');
   if (fail) process.exit(1);
 })();
