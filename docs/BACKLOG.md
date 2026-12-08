@@ -8,7 +8,7 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 
 | # | Item | Status |
 |---|------|--------|
-| #18 | **Things the emulator found** | Checked by 3 checkers. 1. Shane Cabins two numbers: not an app bug (read 29 min apart across a new T plan); fix the test. 2. Jenny Lake (S, never shot) out of T's week again since 8 Dec ~7:25 AM MST, barns twice; cause today not proven; week check blind to it; Snake River Overlook (GOD) also in no day. 3. Robot test: two test misses + app wording clash ('On T's plan' button vs 'T'S PLAN · 1 change' bar when a begun stop is skipped). Jenny Lake to you first. T unchanged. |
+| #18 | **Things the emulator found** | Jenny Lake cause found (3 checkers agree), your call on testing fixes: Wed, T picks GOD value first, so a second barns day beats T's own best day (Snake River + Jenny Lake + Glacier View); Thu, Jenny Lake fits by the clock but is listed after the short last-chance stops and T's day search gives up early. Open: skis back Wed 1 PM on the itinerary vs all week in T. Shane Cabins two numbers = not a bug; robot test = two test misses + one wording clash. T unchanged. |
 | #6 | **Camera-look margin** on Teton Live | Watching. 5-7 Dec checked (3 checkers agree): same plans as T every morning, no clear-leaning split yet, so no evidence either way. Test copy re-made 7 Dec on T BR + the rule (run 18095); report on the next mixed morning. T unchanged. |
 
 Shipped 8 Dec: #42 stop page day cards show T's own % in the white tag (~1:30 AM ET, work branch 354f2c0), #43 fold the day card to one line (~11:35 AM ET, work branch d120b95 = tested build).
