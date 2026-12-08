@@ -369,7 +369,7 @@ export default function StopTCard({ stopId, planner: rowPlanner, tripId, tripDat
                   }}
                   accessibilityRole="button" accessibilityLabel={`${format(parseISO(d.date), 'EEEE d MMM')}: ${nailedHere ? (markOn && markOn !== d.date ? `nailed ${format(parseISO(markOn), 'EEEE')}` : 'nailed') : past ? `over, ${mw.tile.toLowerCase()}` : tEarlier ? `T had it at ${clock12(tEarlier.start, tz)}, already over, ${mw.tile.toLowerCase()}` : mineEarlier ? `your ${rowTime ?? 'visit'}, already over, ${mw.tile.toLowerCase()}` : done ? `no daylight left, ${mw.tile.toLowerCase()}` : typ ? 'typical light' : odds != null ? `${odds} percent chance${ko ? `, ${VERDICT_TEXT[ko]}` : ''}${tGoes ? `, T goes at ${clock12(tVisit!.start, tz)}${tVisitPct != null ? ` at ${tVisitPct} percent` : ''}` : ", not in T's plan"}` : "no forecast"}${d.date === rowDate ? ', the day you opened' : ''}${here && d.date !== rowDate ? ', shown above' : ''}. Show that day`}>
                   <Text style={[st.dyA, here && { color: colors.textPrimary }]}>{format(parseISO(d.date), 'EEE d')}</Text>
-                  {tGoes ? <Text style={st.tTag} numberOfLines={1} accessibilityLabel={`T goes at ${clock12(tVisit!.start, tz)}${tVisitPct != null ? `, ${tVisitPct} percent at T's time` : ''}`}>{tTagText}</Text> : <View style={st.tTagGap} />}
+                  {tGoes ? <Text style={st.tTag} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} accessibilityLabel={`T goes at ${clock12(tVisit!.start, tz)}${tVisitPct != null ? `, ${tVisitPct} percent at T's time` : ''}`}>{tTagText}</Text> : <View style={st.tTagGap} />}
                   <Text style={[st.dyV, ko && st.dyPct, { color: ko ? VCOLOR[ko] : '#666666' }]} numberOfLines={1} adjustsFontSizeToFit>{word}</Text>
                   <MiniCurve values={c ? c.slots.map(x => x.pct) : null} width={64} height={16} dim={past || !ko || ko === 'skip'} />
                 </TouchableOpacity>
@@ -533,7 +533,7 @@ const st = StyleSheet.create({
   yoursB: { color: '#dddddd', fontWeight: '600' },
   chart: { paddingHorizontal: 6, paddingTop: 6 },
   days: { gap: 6, paddingHorizontal: 12, paddingTop: 10 },
-  dy: { width: 84, borderRadius: 10, borderWidth: 1, borderColor: '#262626', paddingHorizontal: 6, paddingTop: 6, paddingBottom: 5, backgroundColor: '#171717' },
+  dy: { width: 80, borderRadius: 10, borderWidth: 1, borderColor: '#262626', paddingHorizontal: 6, paddingTop: 6, paddingBottom: 5, backgroundColor: '#171717' },
   dyPick: { borderColor: colors.signalOk, backgroundColor: '#0f1913' },
   dyA: { fontSize: 10, color: '#8a8a8a', fontWeight: '700' },
   dyV: { fontSize: 11, fontWeight: '800', marginTop: 1, marginBottom: 4 },
