@@ -351,6 +351,12 @@ export default function StopTCard({ stopId, planner: rowPlanner, tripId, tripDat
               const word = nailedHere ? (markOn && markOn !== d.date ? `Nailed ${format(parseISO(markOn), 'EEE')}` : 'Nailed') : done ? mw.tile : typ ? 'Typical' : odds != null ? `${odds}%` : 'No forecast';
               const tVisit = !done ? tAhead : null;
               const tGoes = !!tVisit;
+              // T's own chance at T's time on the tag (Phil, 7 Dec 2026, option A of https://claude.ai/artifact/XD9eUVt12TT4W9G3LNauMc):
+              // the big number is the day's best hour, so "T 8:30 AM" over a green 70% read as T's visit being a good bet
+              // while the line above said 42%. The day shown above uses the line's own number (tP); other days T's visit.
+              const tVisitP = !tGoes || typ ? null : d.date === sel && bestV && bestV.start === tVisit!.start && tP != null ? tP : tVisit!.p_good ?? null;
+              const tVisitPct = tVisitP != null ? Math.round(tVisitP * 100) : null;
+              const tTagText = tGoes ? (tVisitPct != null ? `T ${clock12(tVisit!.start, tz).replace(/ [AP]M$/, '')} · ${tVisitPct}%` : `T ${clock12(tVisit!.start, tz)}`) : '';
               return (
                 <TouchableOpacity key={d.id} style={[st.dy, here && st.dyPick]} activeOpacity={0.8}
                   onPressIn={e => { pressAt.current = { x: e.nativeEvent.pageX, y: e.nativeEvent.pageY }; }}
@@ -361,9 +367,9 @@ export default function StopTCard({ stopId, planner: rowPlanner, tripId, tripDat
                     // shows that day here (Phil, 7 Dec 2026: it used to go back to the trip page), on the whole page
                     if (onShowDay) onShowDay(d.date); else setSel(d.date);
                   }}
-                  accessibilityRole="button" accessibilityLabel={`${format(parseISO(d.date), 'EEEE d MMM')}: ${nailedHere ? (markOn && markOn !== d.date ? `nailed ${format(parseISO(markOn), 'EEEE')}` : 'nailed') : past ? `over, ${mw.tile.toLowerCase()}` : tEarlier ? `T had it at ${clock12(tEarlier.start, tz)}, already over, ${mw.tile.toLowerCase()}` : mineEarlier ? `your ${rowTime ?? 'visit'}, already over, ${mw.tile.toLowerCase()}` : done ? `no daylight left, ${mw.tile.toLowerCase()}` : typ ? 'typical light' : odds != null ? `${odds} percent chance${ko ? `, ${VERDICT_TEXT[ko]}` : ''}${tGoes ? `, T goes at ${clock12(tVisit!.start, tz)}` : ", not in T's plan"}` : "no forecast"}${d.date === rowDate ? ', the day you opened' : ''}${here && d.date !== rowDate ? ', shown above' : ''}. Show that day`}>
+                  accessibilityRole="button" accessibilityLabel={`${format(parseISO(d.date), 'EEEE d MMM')}: ${nailedHere ? (markOn && markOn !== d.date ? `nailed ${format(parseISO(markOn), 'EEEE')}` : 'nailed') : past ? `over, ${mw.tile.toLowerCase()}` : tEarlier ? `T had it at ${clock12(tEarlier.start, tz)}, already over, ${mw.tile.toLowerCase()}` : mineEarlier ? `your ${rowTime ?? 'visit'}, already over, ${mw.tile.toLowerCase()}` : done ? `no daylight left, ${mw.tile.toLowerCase()}` : typ ? 'typical light' : odds != null ? `${odds} percent chance${ko ? `, ${VERDICT_TEXT[ko]}` : ''}${tGoes ? `, T goes at ${clock12(tVisit!.start, tz)}${tVisitPct != null ? ` at ${tVisitPct} percent` : ''}` : ", not in T's plan"}` : "no forecast"}${d.date === rowDate ? ', the day you opened' : ''}${here && d.date !== rowDate ? ', shown above' : ''}. Show that day`}>
                   <Text style={[st.dyA, here && { color: colors.textPrimary }]}>{format(parseISO(d.date), 'EEE d')}</Text>
-                  {tGoes ? <Text style={st.tTag} numberOfLines={1} accessibilityLabel={`T goes at ${clock12(tVisit!.start, tz)}`}>T {clock12(tVisit!.start, tz)}</Text> : <View style={st.tTagGap} />}
+                  {tGoes ? <Text style={st.tTag} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} accessibilityLabel={`T goes at ${clock12(tVisit!.start, tz)}${tVisitPct != null ? `, ${tVisitPct} percent at T's time` : ''}`}>{tTagText}</Text> : <View style={st.tTagGap} />}
                   <Text style={[st.dyV, ko && st.dyPct, { color: ko ? VCOLOR[ko] : '#666666' }]} numberOfLines={1} adjustsFontSizeToFit>{word}</Text>
                   <MiniCurve values={c ? c.slots.map(x => x.pct) : null} width={64} height={16} dim={past || !ko || ko === 'skip'} />
                 </TouchableOpacity>
@@ -527,7 +533,7 @@ const st = StyleSheet.create({
   yoursB: { color: '#dddddd', fontWeight: '600' },
   chart: { paddingHorizontal: 6, paddingTop: 6 },
   days: { gap: 6, paddingHorizontal: 12, paddingTop: 10 },
-  dy: { width: 78, borderRadius: 10, borderWidth: 1, borderColor: '#262626', paddingHorizontal: 6, paddingTop: 6, paddingBottom: 5, backgroundColor: '#171717' },
+  dy: { width: 80, borderRadius: 10, borderWidth: 1, borderColor: '#262626', paddingHorizontal: 6, paddingTop: 6, paddingBottom: 5, backgroundColor: '#171717' },
   dyPick: { borderColor: colors.signalOk, backgroundColor: '#0f1913' },
   dyA: { fontSize: 10, color: '#8a8a8a', fontWeight: '700' },
   dyV: { fontSize: 11, fontWeight: '800', marginTop: 1, marginBottom: 4 },
