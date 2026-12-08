@@ -8595,8 +8595,54 @@ def day_ttag():
         V.check('day-ttag-pct', None, 'no stop with a T card on a day ahead')
 
 
+def day_fold():
+    """Phil, 8 Dec 2026 (#43): the trip page's day card folds to one line (T's number, the change count, Tell T / Use
+    T's plan) and opens again; checks fold-*; pictures ba-fold-* (run '<id>-ba'). Leaves the card open."""
+    if open_live() is None:
+        return
+    _o3_today_tile(); time.sleep(2)
+    run = os.environ.get('GITHUB_RUN_ID', 'local') + '-ba'
+    def find(prefix):
+        ok = (lambda l: l.endswith('Open the day card')) if prefix == 'OPEN' else (lambda l: l.startswith(prefix))
+        for _ in range(8):
+            st = C.capture(1)
+            hit = next((c for c in st.clickables if ok(c['label'])), None)
+            if hit is not None and 0.15 * R.screen_h() <= hit['xy'][1] <= 0.85 * R.screen_h():
+                return st, hit
+            C.adb('shell', 'input', 'swipe', '540', '1500', '540', '1100', '400')
+        return C.capture(1), None
+    st, fold = find('Fold the day card')
+    if fold is None:
+        # already folded on this phone: open it first
+        st, opn = find('OPEN')
+        if opn is not None:
+            C.tap(opn['xy']); time.sleep(1.5); st, fold = find('Fold the day card')
+    V.check('fold-button', fold is not None, 'no Fold button' if fold is None else fold['label'])
+    if fold is None:
+        return
+    tour_shot('ba-fold-open', st, run=run)
+    chips_before = len([c for c in st.clickables if c['label'].endswith('. Why')])
+    C.tap(fold['xy']); time.sleep(1.5)
+    f = C.capture(1)
+    opn = next((c for c in f.clickables if c['label'].endswith('Open the day card')), None)
+    chips_after = len([c for c in f.clickables if c['label'].endswith('. Why')])
+    tell = any(c['label'] == 'Tell T about this day' for c in f.clickables)
+    V.check('fold-folded', opn is not None and chips_after == 0, f'open row {opn["label"][:120] if opn else None}; chips {chips_before} -> {chips_after}')
+    V.check('fold-buttons-kept', tell, 'Tell T kept' if tell else 'no Tell T when folded')
+    if opn is not None:
+        tour_shot('ba-fold-folded', f, run=run)
+    # the choice is kept: a fresh app start opens the day folded
+    C.launch(); open_live(); _o3_today_tile(); time.sleep(2)
+    k, opn2 = find('OPEN')
+    V.check('fold-kept', opn2 is not None, opn2['label'][:120] if opn2 else 'not folded after a restart')
+    if opn2 is not None:
+        C.tap(opn2['xy']); time.sleep(1.5)
+        g, fold2 = find('Fold the day card')
+        V.check('fold-opens', fold2 is not None, 'Fold button back' if fold2 else 'did not open')
+
+
 def main():
-    sections = R.SECTIONS + (trip_order, find_spot, sun_3d, overhead_walk, stops_page, today_auto_open, side_by_side_card, plan_check_card, replan_now_card, ghost_accept, plans_tab, tell_t, tell_t_setup, faroes_3d, emily_3d, offline_3d, jenny_3d, offline_jenny, option3_shots, option3_checks, weather_grid, offline_o3, sense_tour, sense_tour_deep, sense_tour_deep2, sense_proof, day_review, bug_hunt2, day_ttag)
+    sections = R.SECTIONS + (trip_order, find_spot, sun_3d, overhead_walk, stops_page, today_auto_open, side_by_side_card, plan_check_card, replan_now_card, ghost_accept, plans_tab, tell_t, tell_t_setup, faroes_3d, emily_3d, offline_3d, jenny_3d, offline_jenny, option3_shots, option3_checks, weather_grid, offline_o3, sense_tour, sense_tour_deep, sense_tour_deep2, sense_proof, day_review, bug_hunt2, day_ttag, day_fold)
     # E2E_ONLY = comma list of section names: the workflow runs the sections on several emulators at once (16 Nov 2026)
     only = [x.strip() for x in os.environ.get('E2E_ONLY', '').split(',') if x.strip()]
     if only:
