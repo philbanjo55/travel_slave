@@ -6,7 +6,11 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 
 ## Now: being worked on
 
-Nothing in flight. Shipped 7 Dec evening: #41 Tell T resent-request guard (t-notes, live ~9:15 PM ET, sha 92338ddc = repo; migration 20261208010000 t_notes_reqs), #1 T fix + A (live in T 6:55 PM ET), #2 bug hunt round 2 fixes, #3 weather grid stop tap, #4 review top line, #5 score check (TEST app ~8:45 PM ET; solver-actions mark time deployed, sha 2d12971c = repo).
+| # | Item | Status |
+|---|------|--------|
+| #6 | **Camera-look margin** on Teton Live | Comparing (Phil: "Ok", 7 Dec ~9:20 PM ET): three independent checks of the test copy vs T on the 4-7 Dec mornings, then a report. T unchanged without Phil's OK. |
+
+Shipped 7 Dec evening: #41 Tell T resent-request guard (t-notes, live ~9:15 PM ET, sha 92338ddc = repo; migration 20261208010000 t_notes_reqs), #1 T fix + A (live in T 6:55 PM ET), #2 bug hunt round 2 fixes, #3 weather grid stop tap, #4 review top line, #5 score check (TEST app ~8:45 PM ET; solver-actions mark time deployed, sha 2d12971c = repo).
 
 | # | Item | Status |
 |---|------|--------|
@@ -15,7 +19,6 @@ Nothing in flight. Shipped 7 Dec evening: #41 Tell T resent-request guard (t-not
 
 | # | Item | Status |
 |---|------|--------|
-| #6 | **Camera-look margin** on Teton Live | Running since the 4 Dec roll; compare on mixed mornings, then report. |
 | #7 | **Two park calls** (you, weekdays; not done yet) | Ranger 307-739-3399: Signal Mountain / Colter Bay lots plowed, Taggart trails open for skiing. Teton County Parks 307-733-5056: Emily Stevens lot plowed, levee groomed. |
 | #8 | **Call the park road line 307-739-3682** (you) | Mid-December, then the night before each ski day. |
 
