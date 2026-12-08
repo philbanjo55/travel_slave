@@ -8590,7 +8590,6 @@ def day_ttag():
         cm = re.search(r'T goes at \d{1,2}:\d\d [AP]M at (\d{1,3}) percent', sel or '')
         V.check('day-ttag-same', (lm.group(1) == cm.group(1)) if (lm and cm) else None, f'line {line!r} ; card {(sel or "")[:110]!r}')
         tour_shot('ba-ttag-' + name.lower().replace(' ', '-'), st, run=os.environ.get('GITHUB_RUN_ID', 'local') + '-ba')
-        cut_off('day-ttag', st, False)
         break
     if not found:
         V.check('day-ttag-pct', None, 'no stop with a T card on a day ahead')
