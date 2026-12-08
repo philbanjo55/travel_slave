@@ -2315,8 +2315,10 @@ Deno.serve(async (req) => {
         // day, but planList sorted it after the short last-chance places of its tier, cut from the end and spent its 2 exact
         // rescues on lists that truly could not fit, so Jenny went although Jenny + a short stop fit. With the switch a GOD / S
         // once-only outing (>= 90 min) on its last chance (no later remaining day it fits: okOn and winOn >= its length) is
-        // (1) first within its tier in every required list (byTier), (2) the last thing cut: the other places go first,
-        // lowest tier, then shortest (cutOne), and (3) before a cut, once per outing a request, the exact search is run on a
+        // (1) first within its tier in every required list (byTier), (2) the last place of its tier to be cut: cuts keep the
+        // tier order (lowest tier first, then shortest, then the later one), so every higher-tier place (any GOD place for
+        // an S outing) outlives it; the outing goes only before the higher tiers (cutOne; 8 Dec correction, Phil: "GOD and
+        // S first"), and (3) before a cut, once per outing a request, the exact search is run on a
         // list still holding it even when rescue_tries / rescue_ms are spent (loRescue; capped at rescue_cap, only on a list
         // whose stops' minutes fit the day and only when the usual rescue did not just run on that list). stats.last_outing.
         const LOF = !!cfg.last_outing_first && fmv >= 3;
@@ -2335,14 +2337,15 @@ Deno.serve(async (req) => {
           return l.map((u, i) => ({ u, i })).sort((a, b) => wOf(b.u) - wOf(a.u) || a.i - b.i).map(o => o.u);
         };
         // The place a failing required list loses next: the last one (as before); with last_outing_first and a last-chance
-        // outing on the list, the lowest-tier other place, then the shortest, then the later one; the outing only when
-        // nothing else is left.
+        // outing on the list, the lowest tier first; within a tier the other places before the outing, the shortest first,
+        // then the later one. So the outing is cut only after every other place of its tier and of the tiers below.
         const cutOne = (l: number[][]) => {
           if (!LOF || !l.some(isLO)) return l.slice(0, -1);
           const tw = (u: number[]) => Math.max(...u.map(x => nodes[x].ws));
-          const os = l.map((u, i) => ({ u, i })).filter(o => !isLO(o.u));
-          if (!os.length) return l.slice(0, -1);
-          const c = os.reduce((a, b) => (tw(b.u) < tw(a.u) || (tw(b.u) === tw(a.u) && (durOf(b.u) < durOf(a.u) || (durOf(b.u) === durOf(a.u) && b.i > a.i))) ? b : a));
+          const os = l.map((u, i) => ({ u, i, lo: isLO(u) ? 1 : 0 }));
+          const c = os.reduce((a, b) => {
+            const d = tw(a.u) - tw(b.u) || a.lo - b.lo || durOf(a.u) - durOf(b.u) || b.i - a.i;  // > 0: b is cut before a
+            return d > 0 ? b : a; });
           return l.filter((_, i) => i !== c.i);
         };
         // Only once-only outings (skis) need a protected day: repeatable places get many chances.
@@ -2652,6 +2655,7 @@ Deno.serve(async (req) => {
             rescueRan = false;
             { const r = rescue(fcSc[0], draftLight, l.flatMap(mustOf), undefined, force); if (r) { pp = r.p; ss = r.st; break; } }
             if (LOF) { const r = loRescue(fcSc[0], draftLight, l); if (r) { pp = r.p; ss = r.st; break; } }
+            if (cfg.lab_dbg && LOF) console.log('LODBG fail', l.map(u => uName(u) + '/' + Math.max(...u.map(x => nodes[x].ws)) + '/' + durOf(u) + (isLO(u) ? '/LO' : '')).join(' | '));
             l = cutOne(l);
           }
           if (los.length && loMain) {
@@ -2989,37 +2993,40 @@ Deno.serve(async (req) => {
           // s_outing_guard (run config, lab, 8 Dec 2026; Phil: "Yes test both"; needs tier_ladder; off = unchanged). Teton Live
           // draft 18142, Wed 9 Dec: the option with Jenny Lake (S, once-only, never shot; j -2.3) lost to 'place T.A. Moulton
           // Barn...' (j -36.6, the Monte Carlo expects Jenny missed in every version) on the ladder's GOD level (14.0 vs 9.3),
-          // although the barns were already on that day's plan. Rule: a GOD place already being done (on today's plan / a
-          // value from earlier this trip: groupBase > 0, done, or on one of T's published plans of this trip up to today's)
-          // cannot beat the last chance at a never-shot GOD / S
-          // outing. For each open once-only GOD / S outing with no shot yet (sgUnits): the candidates that keep it are those
+          // although the barns were already on that day's plan. Rule: a GOD place already being done cannot beat the last
+          // chance at a never-shot GOD / S outing. 'Already being done' (a repeat; 8 Dec correction) = (a) marked got or nailed
+          // (Phil's ticks), or (b) on today's T plan still ahead of the draft's start (rest_of.at; not yet happened); on the
+          // bench (no ticks) a place with a value shot so far. A GOD place visited and missed is NOT a repeat (Phil, 1 Dec: "a
+          // GOD visited and missed comes before an S not yet visited"): it is a new GOD place. For each open once-only GOD / S outing with no shot yet (sgUnits): the candidates that keep it are those
           // that miss it in at most s_guard_keep (0.25) of the Monte Carlo's weather versions, those that drop it miss it in
           // at least s_guard_drop (0.75) (share = versions where the outing is never done, counted in scoreCand; the same
           // misses its MISS_PENALTY part of j comes from). When both exist, a dropper with no NEW GOD place on its route
-          // (a GOD place not visited / planned this trip so far) has its GOD level (and god_now
+          // (a GOD place that is not a repeat and is not on any keeper's route too: a GOD place the keepers
+          // also get is not what puts the dropper ahead) has its GOD level (and god_now
           // value) capped at the best keeper's, so it can no longer win on GOD; the next ladder levels decide. A dropper
           // that adds a new GOD place competes as before (GOD first). stats.mc.s_guard = {fired, outing, dropped}.
           const SG = !!cfg.s_outing_guard && ladder;
           const SG_KEEP = Number(cfg.s_guard_keep ?? 0.25), SG_DROP = Number(cfg.s_guard_drop ?? 0.75);
           const sgUnits = SG ? onceUnits.filter(u => hiU(u) && !u.every(x => skip.has(x)) && u.every(x => (groupBase.get(nodes[x].group) ?? 0) === 0)) : [];
           const sgKey = (u: number[]) => unitKey(u[0]);
-          // Places visited this trip or on today's plan: a draft (rest_of) reads T's published plans (rank 1, the newest of
-          // each trip day up to rest_of.date, made by rest_of.at): every visit of the past days and of today's plan. The
-          // bench has its own earlier nights (done) and what is shot (groupBase).
-          const sgSeen = new Set<number>();
+          // (b) today's plan ahead: a draft (rest_of) reads T's newest published plan of rest_of.date made by rest_of.at
+          // (rank 1; steps night / morning / early / now, as planner_t_rest_seed) and keeps its visits starting at or after
+          // rest_of.at.
+          const sgAhead = new Set<number>();
           if (SG && sgUnits.length && cfg.rest_of?.date) {
             const at = String(cfg.rest_of.at ?? new Date().toISOString());
-            const { data: rs } = await db.from('solver_runs').select('id, plan_date, created_at, params').eq('trip_id', tripId)
-              .eq('params->>planner', 'T').lte('plan_date', String(cfg.rest_of.date)).gte('plan_date', (tripDays as any[]).map(d => String(d.date)).filter(Boolean).sort()[0] ?? String(cfg.rest_of.date))
-              .lte('created_at', at).order('created_at', { ascending: false }).limit(200);
-            const newest = new Map<string, string>();
-            for (const r of (rs ?? []) as any[]) if (['night', 'morning', 'early', 'now'].includes(r.params?.step) && !newest.has(r.plan_date)) newest.set(r.plan_date, r.id);
-            if (newest.size) {
-              const { data: ps } = await db.from('solver_plans').select('visits').in('run_id', [...newest.values()]).eq('rank', 1);
-              for (const p of (ps ?? []) as any[]) for (const v of (p.visits ?? []) as any[]) { const x = pos.get(v.stop_id); if (x != null) sgSeen.add(nodes[x].group); }
+            const { data: rs } = await db.from('solver_runs').select('id, params').eq('trip_id', tripId).eq('plan_date', String(cfg.rest_of.date))
+              .eq('params->>planner', 'T').lte('created_at', at).order('created_at', { ascending: false }).limit(50);
+            const r0 = ((rs ?? []) as any[]).find(r => ['night', 'morning', 'early', 'now'].includes(r.params?.step));
+            if (r0) {
+              const { data: ps } = await db.from('solver_plans').select('visits').eq('run_id', r0.id).eq('rank', 1);
+              for (const p of (ps ?? []) as any[]) for (const v of (p.visits ?? []) as any[]) {
+                const x = pos.get(v.stop_id); if (x != null && v.start && Date.parse(v.start) >= Date.parse(at)) sgAhead.add(nodes[x].group);
+              }
             }
           }
-          const newGod = (x: number) => nodes[x].w > 0 && levelOf(x) === 0 && !done(x) && (groupBase.get(nodes[x].group) ?? 0) === 0 && !sgSeen.has(nodes[x].group);
+          const sgRepeat = (x: number) => tickedGroups.has(nodes[x].group) || sgAhead.has(nodes[x].group) || (!ticks && (groupBase.get(nodes[x].group) ?? 0) > 0);
+          const isGod = (x: number) => nodes[x].w > 0 && levelOf(x) === 0;
           const sGuard = <T,>(pool: T[], lvOf: (x: T) => number[], msOf: (x: T) => Record<string, number> | undefined,
                               routeOf: (x: T) => number[], tagOf: (x: T) => string) => {
             if (!SG) return { lvOf, stat: null as any };
@@ -3029,6 +3036,8 @@ Deno.serve(async (req) => {
               const keep = pool.filter(x => sh(x) <= SG_KEEP), drop = pool.filter(x => sh(x) >= SG_DROP);
               if (!keep.length || !drop.length) continue;
               const kG = Math.max(...keep.map(x => lvOf(x)[0] ?? 0)), kN = Math.max(...keep.map(x => lvOf(x)[nLv] ?? 0));
+              const keptG = new Set<number>(keep.flatMap(x => routeOf(x).filter(isGod).map(y => nodes[y].group)));
+              const newGod = (y: number) => isGod(y) && !sgRepeat(y) && !keptG.has(nodes[y].group);
               const hit = drop.filter(x => !routeOf(x).some(newGod) && ((lvOf(x)[0] ?? 0) > kG || (GOD_NOW && (lvOf(x)[nLv] ?? 0) > kN)));
               if (!hit.length) continue;
               outing.push(uName(u));
