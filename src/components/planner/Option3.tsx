@@ -28,7 +28,6 @@ import { supabase } from '../../services/supabase';
 import type { DayScore } from '../../services/plannerDay';
 import type { ReviewBar } from '../../services/dayReviewPure';
 import { MISSED_RED } from './MarkShot';
-import { useDayBarFolded } from '../../services/dayBarFold';
 
 // Planner redesign, option 3 "Week strip on top" (Phil, 28 Nov 2026; mockup https://claude.ai/artifact/6bFbuwwtbZDFQLeDVYQ7Po).
 // The pieces the trip page uses when OPTION3_UI is on: the one Re-plan button with T's plan time under it, the week strip
@@ -270,8 +269,6 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
   earlier?: EarlierDiff | null;
 }) {
   const [open, setOpen] = useState(false);
-  // folded to one line (Phil, 8 Dec 2026, #43): T's number, the change count and the buttons; warnings still show
-  const [folded, setFolded] = useDayBarFolded();
   // T re-planned after this day's plan was made and left this day as it was (a rest-of-trip re-plan starts from it)
   const keptBy = !!newestAt && !!planner?.run && !past && date === dateAt(planner.run.params?.tz)
     && Date.parse(newestAt) - Date.parse(planner.run.created_at) > 5 * 60_000;
@@ -420,8 +417,6 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
   const same = restSame;   // nothing ahead to compare with your own list
   const dd = tD != null && yD != null ? Math.round(tD - yD) : null;
   const selC = sel ? real.find(c => c.stop_id === sel) ?? outs.find(c => c.stop_id === sel) ?? null : null;
-  // the folded card's one count (#43): the same words as the open card's count line
-  const foldCount = cnt.total ? `${cnt.total} change${cnt.total === 1 ? '' : 's'}: ${cnt.in} in, ${cnt.out} out` : onT ? "Your list = T's plan" : rest ? 'Matches T from now on' : moves.length ? `${moves.length} new time${moves.length === 1 ? '' : 's'}` : 'Open';
   // When the forecast will reach a day too far out for one (Phil, 29 Nov 2026).
   const reachDay = dayFc?.reach_from && dayFc.reach_from > format(new Date(clockNow), 'yyyy-MM-dd') ? format(parseISO(dayFc.reach_from), 'EEE d MMM') : null;
   return (
@@ -434,17 +429,6 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
       ) : null}
       {/* One weather age on the page (T8, 1 Dec 2026: "Forecast 1 h old", "weather 33 min old" and "Updated 20m ago"
           together): the Re-plan bar's "weather N min old" is it; this bar no longer repeats it. */}
-      {folded ? (
-        <TouchableOpacity style={styles.vs} onPress={() => setFolded(false)} activeOpacity={0.8} accessibilityRole="button"
-          accessibilityLabel={`${onT ? 'This day' : rest ? 'Rest of today' : "T's day"}: ${tNum} out of 10${tV ? `, ${VERDICT_TEXT[tV]} day` : ''}. ${foldCount}. Open the day card`}>
-          <View>
-            <Text style={styles.vsLab}>{onT ? 'THIS DAY' : rest ? 'REST OF TODAY' : "T'S PLAN"}</Text>
-            <Text style={[styles.barBig, tV ? { color: VERDICT_COLOR[tV] } : null]}>{tNum}<Text style={styles.barOf}>{tNum === '–' ? '' : ' /10'}</Text></Text>
-          </View>
-          <Text style={[styles.foldWord, { flex: 1 }]} numberOfLines={1}>{typicalDay ? 'No forecast yet' : tV ? `${VERDICT_TEXT[tV]} day` : ''}</Text>
-          <Text style={styles.foldCnt} numberOfLines={1}>{foldCount} ⌄</Text>
-        </TouchableOpacity>
-      ) : (
       <View style={styles.vs}>
         <View accessibilityLabel={`${onT ? 'This day' : rest ? 'Rest of today' : "T's day"}: ${tNum} out of 10`}>
           <Text style={styles.vsLab}>{onT ? 'THIS DAY' : rest ? 'REST OF TODAY' : "T'S PLAN"}</Text>
@@ -468,19 +452,12 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
             </>
           ) : <Text style={styles.yoursLine}>nothing to shoot on T's plan this day</Text>}
         </View>
-        <View style={styles.foldCol}>
-          <TouchableOpacity onPress={() => setFolded(true)} hitSlop={{ top: 10, bottom: 6, left: 10, right: 6 }} accessibilityRole="button"
-            accessibilityLabel="Fold the day card to one line">
-            <Text style={styles.link}>Fold ⌃</Text>
-          </TouchableOpacity>
-          <TouchableOpacity onPress={() => setOpen(o => !o)} hitSlop={{ top: 6, bottom: 10, left: 10, right: 6 }} accessibilityRole="button"
-            accessibilityLabel={open ? 'Hide the details' : 'Show the details of this plan'}>
-            <Text style={styles.link}>{open ? 'Less' : 'Details'} ›</Text>
-          </TouchableOpacity>
-        </View>
+        <TouchableOpacity onPress={() => setOpen(o => !o)} hitSlop={{ top: 10, bottom: 10, left: 10, right: 6 }} accessibilityRole="button"
+          accessibilityLabel={open ? 'Hide the details' : 'Show the details of this plan'}>
+          <Text style={styles.link}>{open ? 'Less' : 'Details'} ›</Text>
+        </TouchableOpacity>
       </View>
-      )}
-      {!folded && tD != null ? (
+      {tD != null ? (
         <Text style={styles.drive} accessibilityLabel={`${same ? '' : "T's plan: "}${hm(tD)} driving${!same && dd ? `, ${Math.abs(dd)} minutes ${dd < 0 ? 'less' : 'more'} than your own list` : ''}`}>
           🚗  <Text style={styles.driveB}>{hm(tD)}</Text> driving
           {!same && dd != null && Math.abs(dd) >= 5 ? (
@@ -492,17 +469,17 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
         </Text>
       ) : null}
       {/* Which list is on screen (T3b): the timeline below is your list with T's changes drawn in. */}
-      {!folded && !same ? <Text style={styles.yoursLine}>Below: your list, with T's changes in green and the stops T leaves out faded.</Text> : null}
-      {!folded && rest && earlier ? <Text style={styles.yoursLine} accessibilityLabel={`Matches T from now on. ${earlierWords(earlier)}`}>Matches T from now on. {earlierWords(earlier)}</Text> : null}
+      {!same ? <Text style={styles.yoursLine}>Below: your list, with T's changes in green and the stops T leaves out faded.</Text> : null}
+      {rest && earlier ? <Text style={styles.yoursLine} accessibilityLabel={`Matches T from now on. ${earlierWords(earlier)}`}>Matches T from now on. {earlierWords(earlier)}</Text> : null}
       {/* what differed in the part of today that is over, also on a day that still has changes ahead (round 15, N7-4) */}
-      {!folded && !restSame && earlier && earlierDiffers(earlier) ? <Text style={styles.yoursLine} accessibilityLabel={earlierWords(earlier)}>{earlierWords(earlier)}</Text> : null}
+      {!restSame && earlier && earlierDiffers(earlier) ? <Text style={styles.yoursLine} accessibilityLabel={earlierWords(earlier)}>{earlierWords(earlier)}</Text> : null}
       {score.late ? <Text style={styles.warnText}>Re-plan came at {clock12(planner.run.created_at, tz)}, after the first stop: go by your plan for it.</Text> : null}
-      {!folded && cnt.total ? (
+      {cnt.total ? (
         <Text style={styles.cntLine} accessibilityLabel={`${cnt.total} change${cnt.total === 1 ? '' : 's'}: ${cnt.in} in, ${cnt.out} out`}>
           {cnt.total} change{cnt.total === 1 ? '' : 's'}: {cnt.in} in, {cnt.out} out{moves.length ? ` · ${moves.length} new time${moves.length === 1 ? '' : 's'}` : ''}
         </Text>
       ) : null}
-      {!folded && (adds.length || moves.length || outs.length) ? (
+      {adds.length || moves.length || outs.length ? (
         <View style={styles.chips}>
           {adds.map(c => {
             const fromD = c.fromDay ? dayOf(c.fromDay) : null;
@@ -535,8 +512,8 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
           ) : null}
         </View>
       ) : null}
-      {!folded && selC ? <Text style={styles.reason}>{reasonOf(selC)}</Text> : null}
-      {!folded && sel === 'moves' ? moves.map(c => <Text key={c.stop_id} style={styles.reason}>· {reasonOf(c)}</Text>) : null}
+      {selC ? <Text style={styles.reason}>{reasonOf(selC)}</Text> : null}
+      {sel === 'moves' ? moves.map(c => <Text key={c.stop_id} style={styles.reason}>· {reasonOf(c)}</Text>) : null}
       {!past && aud.big.length ? (
         <TouchableOpacity onPress={() => setMissOpen(o => !o)} style={styles.warnRow} accessibilityRole="button"
           accessibilityLabel={`Not in T's week: ${aud.big.map(x => x.place).join(', ')}`}>
@@ -548,17 +525,17 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
       ) : null}
       {/* The real reason a place is out of T's week, where the server gives it (X3, 1 Dec 2026). A, B, C left out of a
           full week is the tier rule working, a plain line, not a warning (Phil, 29 Nov 2026). */}
-      {!folded && !past && aud.gear.length ? (
+      {!past && aud.gear.length ? (
         <Text style={styles.leftOut} accessibilityLabel={`Needs the rental gear${aud.gearBack ? `, back ${aud.gearBack}` : ''}: ${tierWords(aud.gear)}`}>
           Needs the rental gear{aud.gearBack ? ` (back ${aud.gearBack})` : ''}: {tierWords(aud.gear)}
         </Text>
       ) : null}
-      {!folded && !past && aud.lower.length ? (
+      {!past && aud.lower.length ? (
         <Text style={styles.leftOut} accessibilityLabel={`Left out for bigger shots: ${tierWords(aud.lower)}`}>
           Left out for bigger shots: {tierWords(aud.lower)}
         </Text>
       ) : null}
-      {!folded && !past && aud.unknown.length ? (
+      {!past && aud.unknown.length ? (
         <Text style={styles.leftOut} accessibilityLabel={`Not in T's week: ${tierWords(aud.unknown)}`}>
           Not in T's week: {tierWords(aud.unknown)}
         </Text>
@@ -589,7 +566,7 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
             </TouchableOpacity>
           ) : null} />
       )}
-      {!folded && open ? (
+      {open ? (
         <View style={styles.details}>
           {/* This day's own plan time, said as such (NEW-5, round 5): the Re-plan bar's "T planned 2 h ago" is T's newest
               plan of the week, which can be newer than this day's ("made Mon 9:24 PM" read as a contradiction). */}
@@ -700,9 +677,6 @@ const styles = StyleSheet.create({
   warnText: { fontSize: 12, color: colors.textPrimary, borderLeftWidth: 2, borderLeftColor: colors.textPrimary, paddingLeft: 8 },
   barSub: { flex: 1, fontSize: 12, color: colors.textSecondary, lineHeight: 17 },
   link: { fontSize: 12, fontWeight: '700', color: colors.signalOk },
-  foldCol: { alignItems: 'flex-end', gap: 8 },
-  foldWord: { fontSize: 12, color: '#dddddd' },
-  foldCnt: { fontSize: 12, fontWeight: '700', color: colors.signalOk, flexShrink: 1, textAlign: 'right' },
   rvTitle: { fontSize: 15, fontWeight: '600', color: colors.textPrimary },
   rvSub: { fontSize: 12, color: colors.textSecondary, lineHeight: 17 },
   rvSum: { fontSize: 13, fontWeight: '600', color: '#dddddd' },
