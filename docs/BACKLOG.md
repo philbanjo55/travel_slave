@@ -6,7 +6,11 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 
 ## Now: being worked on
 
-Nothing in flight. Shipped 7 Dec evening: #1 T fix + A (live in T 6:55 PM ET), #2 bug hunt round 2 fixes, #3 weather grid stop tap, #4 review top line, #5 score check (TEST app ~8:45 PM ET; solver-actions mark time deployed, sha 2d12971c = repo).
+| # | Item | Status |
+|---|------|--------|
+| #41 | **Tell T note can be read twice on a dropped connection** (emulator, 7 Dec) | The app sends once; the phone's network layer resends when the connection drops mid-send (function logs: two full t-notes calls, one gateway entry). Phil's current app can do it too. Fix: t-notes ignores a repeat (request key + table `t_notes_reqs`), needs a t-notes deploy. Building (Phil: "Go", 7 Dec ~8:50 PM ET): server only, t-notes answers a repeat of the same request (3 min) with the first note; tested on a t-notes-test copy, then live. |
+
+Shipped 7 Dec evening: #1 T fix + A (live in T 6:55 PM ET), #2 bug hunt round 2 fixes, #3 weather grid stop tap, #4 review top line, #5 score check (TEST app ~8:45 PM ET; solver-actions mark time deployed, sha 2d12971c = repo).
 
 | # | Item | Status |
 |---|------|--------|
@@ -15,7 +19,6 @@ Nothing in flight. Shipped 7 Dec evening: #1 T fix + A (live in T 6:55 PM ET), #
 
 | # | Item | Status |
 |---|------|--------|
-| #41 | **Tell T note can be read twice on a dropped connection** (emulator, 7 Dec) | The app sends once; the phone's network layer resends when the connection drops mid-send (function logs: two full t-notes calls, one gateway entry). Phil's current app can do it too. Fix: t-notes ignores a repeat (request key + table `t_notes_reqs`), needs a t-notes deploy. Next, after the app batch ships. |
 | #6 | **Camera-look margin** on Teton Live | Running since the 4 Dec roll; compare on mixed mornings, then report. |
 | #7 | **Two park calls** (you, weekdays; not done yet) | Ranger 307-739-3399: Signal Mountain / Colter Bay lots plowed, Taggart trails open for skiing. Teton County Parks 307-733-5056: Emily Stevens lot plowed, levee groomed. |
 | #8 | **Call the park road line 307-739-3682** (you) | Mid-December, then the night before each ski day. |
