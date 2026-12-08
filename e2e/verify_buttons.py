@@ -3466,6 +3466,15 @@ def option3_checks():
         pctc = [c for c in cards if re.search(r': \d{1,3} percent chance', c)]
         V.check('o3-day-odds', (not bare and not shown_np and bool(pctc)) if cards else None,
                 f"{len(pctc)} of {len(cards)} cards with a number; bare {bare[:1]}; 'Not planned' shown {len(shown_np)}; " + ' ; '.join(c[:48] for c in cards[:4]))
+        # Phil, 7 Dec 2026 (option A): a day card T goes on carries T's own chance in its white tag ("T 8:30 · 42%"),
+        # not only the time over the day's best number; a typical-light day may show the time alone
+        tcards = [c for c in cards if ', T goes at ' in c]
+        tpct = [c for c in tcards if re.search(r', T goes at \d{1,2}:\d\d [AP]M at \d{1,3} percent', c)]
+        ttags = [t for t in st.all_texts if re.match(r'^T \d{1,2}:\d\d · \d{1,3}%$', t.strip())]
+        V.check('o3-day-ttag', bool(tpct) if tcards else None,
+                f"{len(tpct)} of {len(tcards)} T cards with T's %; tags {ttags[:3]}; " + ' ; '.join(c[:70] for c in tcards[:2]))
+        if tcards:
+            C.screenshot('ba-ttag')
         C.screenshot('o3-stop-closed')
         if V.tap_text(mid_screen(st, 'Stop settings:'), 'Stop settings:'):
             g = C.capture(2)
