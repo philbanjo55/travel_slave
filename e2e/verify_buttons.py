@@ -8602,8 +8602,9 @@ def day_fold():
         return
     _o3_today_tile(); time.sleep(2)
     run = os.environ.get('GITHUB_RUN_ID', 'local') + '-ba'
+    al = lambda c: c['label'].split(' | ')[0]   # a control's label is '<accessibility label> | <shown text>'
     def find(prefix):
-        ok = (lambda l: l.endswith('Open the day card')) if prefix == 'OPEN' else (lambda l: l.startswith(prefix))
+        ok = (lambda l: l.split(' | ')[0].endswith('Open the day card')) if prefix == 'OPEN' else (lambda l: l.startswith(prefix))
         for _ in range(8):
             st = C.capture(1)
             hit = next((c for c in st.clickables if ok(c['label'])), None)
@@ -8621,13 +8622,13 @@ def day_fold():
     if fold is None:
         return
     tour_shot('ba-fold-open', st, run=run)
-    chips_before = len([c for c in st.clickables if c['label'].endswith('. Why')])
+    chips_before = len([c for c in st.clickables if al(c).endswith('. Why')])
     C.tap(fold['xy']); time.sleep(1.5)
     f = C.capture(1)
-    opn = next((c for c in f.clickables if c['label'].endswith('Open the day card')), None)
-    chips_after = len([c for c in f.clickables if c['label'].endswith('. Why')])
-    tell = any(c['label'] == 'Tell T about this day' for c in f.clickables)
-    V.check('fold-folded', opn is not None and chips_after == 0, f'open row {opn["label"][:120] if opn else None}; chips {chips_before} -> {chips_after}')
+    opn = next((c for c in f.clickables if al(c).endswith('Open the day card')), None)
+    chips_after = len([c for c in f.clickables if al(c).endswith('. Why')])
+    tell = any(al(c) == 'Tell T about this day' for c in f.clickables)
+    V.check('fold-folded', opn is not None and chips_after == 0 and chips_before > 0, f'open row {opn["label"][:120] if opn else None}; chips {chips_before} -> {chips_after}')
     V.check('fold-buttons-kept', tell, 'Tell T kept' if tell else 'no Tell T when folded')
     if opn is not None:
         tour_shot('ba-fold-folded', f, run=run)
