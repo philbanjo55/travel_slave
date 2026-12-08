@@ -8,9 +8,9 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 
 | # | Item | Status |
 |---|------|--------|
-| #43 | **Fold the day card (T's plan vs yours) to one line** | You said OK (8 Dec): ships once the robot control run matches. Before / after: https://claude.ai/artifact/N1sB3CCbBJ5x16iktrBcEt. `claude/daybar-fold` b5f2683; fold checks pass on the emulator; robot-trip checks being rerun one at a time. Display only. |
-| #42 | **Stop page day cards: T's own % in the white tag** | Shipped to your TEST app 8 Dec ~1:30 AM ET (you: Yes): 'T 9:45 · 44%', big number stays the day's best. Work branch 354f2c0 = tested build. |
 | #6 | **Camera-look margin** on Teton Live | Watching. 5-7 Dec checked (3 checkers agree): same plans as T every morning, no clear-leaning split yet, so no evidence either way. Test copy re-made 7 Dec on T BR + the rule (run 18095); report on the next mixed morning. T unchanged. |
+
+Shipped 8 Dec: #42 stop page day cards show T's own % in the white tag (~1:30 AM ET, work branch 354f2c0), #43 fold the day card to one line (~11:35 AM ET, work branch d120b95 = tested build).
 
 Shipped 7 Dec evening: #41 Tell T resent-request guard (t-notes, live ~9:15 PM ET, sha 92338ddc = repo; migration 20261208010000 t_notes_reqs), #1 T fix + A (live in T 6:55 PM ET), #2 bug hunt round 2 fixes, #3 weather grid stop tap, #4 review top line, #5 score check (TEST app ~8:45 PM ET; solver-actions mark time deployed, sha 2d12971c = repo).
 
