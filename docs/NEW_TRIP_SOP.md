@@ -37,7 +37,7 @@ Cron times are UTC (give Phil Eastern times).
 | Notes ("Tell T") on or off, plan check on or off | section 7 | off |
 | How long the practice copy should run | section 8 | 14 days |
 | Web viewer wanted? | section 11 | skip |
-| **AllTrails GPX** for every stop with a hike, ski or snowshoe route (on the AllTrails page: Download route, GPX) | trail lines on the 3D overhead map, the exact far end / viewpoint of the route as the shot pin, length and climb in the stop notes | no route on the map, shot pins at a guess (Yosemite 9 Dec 2026: Artist Point was pinned 600 m off until the GPX came). AllTrails blocks automated reading: only Phil can export |
+| **AllTrails GPX** for every stop with a hike, ski or snowshoe route (on the AllTrails page: Download route, GPX) | trail lines on the 3D overhead map, the exact far end / viewpoint of the route as the shot pin, length and climb in the stop notes | no route on the map, shot pins at a guess (Yosemite 9 Dec 2026: Artist Point was pinned 170 m off, on the wrong slope, until the GPX came). AllTrails blocks automated reading: only Phil can export |
 
 ---
 
