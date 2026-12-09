@@ -1,3 +1,4 @@
+-- APPLIED 9 Dec 2026 (recorded as 20261209130000; 7 files uploaded)
 -- Yosemite 3D, second round (9 Dec 2026, not applied).
 -- Laser trees / brush from the 2019 point cloud tile 11SKB6377 (Tunnel View west part: Perch, Idiot's View) in
 --   1 close-up box(es) and 1 park-wide tree tile(s) (both levels).
