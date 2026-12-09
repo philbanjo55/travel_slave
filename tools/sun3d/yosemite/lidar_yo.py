@@ -89,6 +89,15 @@ class Grids:
 
     def __init__(s, paths):
         s.g = [dict(np.load(p)) for p in paths]
+        for g in s.g:
+            # cliffs: the cell's ground is the mean of its ground returns, filled from round about where it has none,
+            # so a tree on a ledge reads as tall as the wall under it (up to 78 m in 11SKB6377, on ground with 67 m of
+            # relief within 15 m). Where the ground drops more than 30 m within 15 m, a tree is measured from the
+            # highest ground within 2 m instead, and nothing is over 65 m (Yosemite's tallest pines and firs).
+            gr = g['ground'].astype(np.float64); rel = ndimage.maximum_filter(gr, 15) - ndimage.minimum_filter(gr, 15)
+            top = g['can'] + gr; hi = ndimage.maximum_filter(gr, 5); cliff = rel > 30
+            can = np.where(cliff & (g['can'] > 0), np.maximum(top - hi, 0), g['can'])
+            g['cliff_fixed'] = int((cliff & (g['can'] >= 2)).sum()); g['can'] = np.minimum(can, 65.0).astype(np.float32)
 
     def sample(s, LA, LO, key):
         out = np.full(LA.shape, np.nan, np.float32); cov = np.zeros(LA.shape, bool)

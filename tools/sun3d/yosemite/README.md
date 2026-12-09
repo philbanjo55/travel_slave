@@ -74,3 +74,17 @@ resumes, waits 2-5 min on a 429). `lidar_yo.py grid lidar <tile.laz>` = per 1 m 
 col/files/yosemite_z13.png` puts it into the close-up masks (yod2_*), brush and tree tiles (yoc2_*, yocc2_*, yol2_*,
 yoll2_*) where a tile covers them, the canopy model elsewhere. `sql_lidar_snow_yo.py lidar col out <migration>` = the
 update migration (updates only, new names) + `out/upload2.txt`.
+
+**Typical early March** (`typ_yo.py`, for the app's snow toggle; files `*_typ.jpg`, no migration: the app picks the
+set): per 20 m pixel, the share of its clear passes (92 passes of 11SKB + 11SKC, 20 Feb - 20 Mar 2017-2026, one per
+tile and date, cloud masked per pixel by SCL; 27-38 clear looks a pixel) that saw snow; white where that share is 0.5
+or more (eased over 0.4-0.6), steep ground keeps the rock colour. Wide ground from the 6 Mar 2026 picture (its own
+snow patches outside the typical snow replaced by the snow-free ground round them). Valley floor open ground white:
+1.6 % (6 Mar 2026: 1.4 %, 7 Mar 2023: 75.3 %); high country over 2,000 m 80 %. `typ_stats_yo.py` (run in the work
+root) prints these numbers.
+
+    python3 typ_yo.py freq col ; python3 typ_yo.py colour col --near range/near.json --near-files out --det det
+
+Laser tile 11SKB6377 (9 Dec): 57.0 M points, classes 1 15.6 M, 2 3.2 M, 3-5 38.1 M, 6 none. Cliff rule in `Grids`:
+where the ground drops over 30 m within 15 m a tree is measured from the highest ground within 2 m, cap 65 m. Masks
+keep the Teton format's limits (old mask 49.4 m, v6 48.6 m).
