@@ -1,3 +1,4 @@
+-- APPLIED 9 Dec 2026 (files uploaded to bucket terrain, 19 of 19)
 -- Yosemite 3D, second round (9 Dec 2026, not applied).
 -- Snowy-day colour: Sentinel-2 L2A 7 Mar 2023 (2 Mar 2023 where cloudy). Valley floor 42.6 % snow, its open ground 75.3 %,
 --   against 0.4 / 1.4 % on 6 Mar 2026 (the first build's pass). Wide region, 4 near and 14 close-up boxes.
