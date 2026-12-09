@@ -10,6 +10,7 @@
 //                   S3D.chunk(b64, 'detail') for the detail heights, S3D.chunk(b64, 'mask') for its class mask,
 //                   S3D.chunk(b64, 'trees') and S3D.chunk(b64, 'water') for the two files above; then S3D.done()
 //   S3D.ice(bool)   frozen lakes on / off
+//   Low brush (Yosemite, Dec 2026): fore({ detail: { ..., brush: true } }) + chunks 'brush' (see addBrush); drawn with the trees.
 //   S3D.trees(bool) every tree layer shown / hidden (Phil, 16 Nov 2026: a "no trees" foreground): the close-up box's
 //                   trees and their soft canopy shadow on its ground, and the park-wide trees. A visibility switch, no
 //                   rebuild; cfg.trees === false starts a page with them hidden. Trees never reach lit() / the sun times.
@@ -97,7 +98,7 @@
   const free = a => { try { const b = a && (a.buffer || a); if (b && typeof b.transfer === 'function' && b.byteLength) b.transfer(0); } catch (e) { /* left to the collector */ } };
   window.onerror = msg => { post({ type: 'error', msg: String(msg) }); };
 
-  let cfg = null, parts = [], nparts = [], dparts = [], mparts = [], tparts = [], wparts = [], cparts = [], ncparts = [], bparts = [], wcparts = [], FAR = null, NR = null, DT = null, ice = true, maxH = 4250, minH = 0, baseH = 0;
+  let cfg = null, parts = [], nparts = [], dparts = [], mparts = [], tparts = [], wparts = [], cparts = [], ncparts = [], bparts = [], brparts = [], wcparts = [], FAR = null, NR = null, DT = null, ice = true, maxH = 4250, minH = 0, baseH = 0;
   let foreState = 0, frames = 0, lastPath = null, touched = false, treesOn = true;
   // 14 Nov 2026: the 1.5 km boxes hold bare ground, so a subject pin on a barn or cabin was aimed at the ground at its
   // foot. Buildings near the eye are kept here (outline + roof top) and a close subject inside one is aimed at its roof.
@@ -807,6 +808,37 @@
     free(V); free(Hs); free(B); free(lab); free(next);
     return { count: m, X, Z, Y, H: Hh, CW: Cw, bare: Bb, EX: Ex };
   }
+  // Low brush (Yosemite, Dec 2026, Phil: brush and shrubs between knee and head high, which the trees, 2 m and up, leave
+  // out): fore({ detail: { ..., brush: true } }) and its chunks 'brush' = an 8-bit PNG over the detail box (dc.n x dc.n,
+  // north up like the mask; tools/sun3d/yosemite/brush_yo.py): 0 none, else one plant centred on that cell, bits 0-4 its
+  // height in 0.1 m (0.5-2 m), bit 5 bare in winter, bits 6-7 its width step (1 / 1.4 / 1.8 / 2.2 x its height). Drawn as
+  // small trees of the same shapes (a full, rounded evergreen or a bare lace), in the same mesh, so the trees switch, the
+  // close-up's 8 m clear zone and the thinning while moving all apply. Never in lit() / the sun times. A page sent no
+  // 'brush' chunk (every older app, every Teton / Faroes box) builds exactly as before; a bad file is left out.
+  async function addBrush(D, S, dc, fine, breathe) {
+    let k = null; const list = brparts; brparts = [];
+    try { k = await decodeMask(list, dc.n); } catch (e) { return S; }
+    const n = dc.n, cw = D.w / n, ch = D.d / n, band = D.band; let m = 0;
+    for (let i = 0; i < k.length; i++) if (k[i]) m++;
+    if (!m) { free(k); return S; }
+    const c0 = S.count, T = c0 + m, X = new Float32Array(T), Z = new Float32Array(T), Y = new Float32Array(T), H = new Float32Array(T), CW = new Float32Array(T), B = new Uint8Array(T), EX = new Float32Array(T);
+    X.set(S.X.subarray(0, c0)); Z.set(S.Z.subarray(0, c0)); Y.set(S.Y.subarray(0, c0)); H.set(S.H.subarray(0, c0)); CW.set(S.CW.subarray(0, c0)); B.set(S.bare.subarray(0, c0)); EX.set(S.EX.subarray(0, c0));
+    let j = c0;
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        const v = k[r * n + c]; if (!v) continue;
+        const h = (v & 31) / 10; if (h < 0.3) continue;
+        if (Math.min((c + 0.5) * cw, (n - c - 0.5) * cw, (r + 0.5) * ch, (n - r - 0.5) * ch) < band) continue;
+        const R_ = Math.min(D.n - 1, Math.floor(r / fine)), C_ = Math.min(D.n - 1, Math.floor(c / fine));
+        X[j] = D.x0 + (c + 0.5) * cw; Z[j] = D.z0 + (r + 0.5) * ch; Y[j] = D.HF[R_ * D.n + C_]; H[j] = h;
+        CW[j] = (1 + 0.4 * (v >> 6)) * h + 1.2;   // crownW() takes the cells' 1.2 m spread back off
+        B[j] = (v >> 5) & 1; EX[j] = 0.65; j++;
+      }
+      if (!(r & 255)) await breathe();
+    }
+    free(k);
+    return { count: j, X, Z, Y, H, CW, bare: B, EX, brush: j - c0 };
+  }
   // A2: an evergreen's outline from its own crown in the survey. Seen from above, a crown whose half-width at height y
   // (0 foot .. 1 top) is R (1 - y)^a has cells whose mean height is 1 / (2a + 1) of the top's: a cone (a = 1) a third,
   // a full, rounded crown (a = 0.5) a half. A closed stand's crowns meet high up, so they come out full and close the gaps.
@@ -1298,15 +1330,15 @@
       if (D.kind) {
         const tc = dc.trees || {}, cap = Math.max(1000, Math.min(520000, dc.maxTrees || (light ? TREE_LIGHT : TREE_MAX))); let blob = null;
         if (STYLE !== 'dots') {   // A / B: one drawn tree a surveyed tree (the returns file is not needed)
-          tparts = []; const S = await segTrees(D, breathe);
-          tp = S.count ? { inst: shapeGeo(S), count: S.count, real: true } : null;
+          tparts = []; const S0 = await segTrees(D, breathe), S = dc.brush && brparts.length ? await addBrush(D, S0, dc, fine, breathe) : S0;
+          tp = S.count ? { inst: shapeGeo(S), count: S.count, real: true, brush: S.brush || 0 } : null;
         } else {
         if (dc.trees && tparts.length) { list = tparts; tparts = []; blob = pack(list); list = null; }
         try { tp = await treePoints(D, blob, Math.min(64, tc.bins || 64), tc.bin || 0.6, cap, fine, breathe); }
         catch (e) { if (!blob) throw e; tp = await treePoints(D, null, 64, 0.6, cap, fine, breathe); }   // a bad tree file: made-up points under the canopy tops instead
         }
       }
-      tparts = [];
+      tparts = []; brparts = [];
       await step('trees');
       }
       // 4b. aerial photos (Faroes: the fine box's and the detail box's) and the houses. Colour and shapes only: the sun
@@ -1422,11 +1454,11 @@
       if (touched) focus(); else { aim(); heading(); }
       foreState = 2; relight = dirty = true;
       post({ type: 'detail', stage: 'done', ms: Math.round(performance.now() - t0) });
-      post({ type: 'foreground', ok: true, light, detail: D ? D.n : 0, trees: det ? det.count : 0, real: !!(tp && tp.real), water: wmap ? W.n : 0, ice, colour: !!(nph || dph || wph), photos: (nph ? 1 : 0) + (dph ? 1 : 0) + (wph ? 1 : 0), buildings: hs ? hs.count : 0, ms: Math.round(performance.now() - t0) });
+      post({ type: 'foreground', ok: true, light, detail: D ? D.n : 0, trees: det ? det.count : 0, real: !!(tp && tp.real), water: wmap ? W.n : 0, ice, colour: !!(nph || dph || wph), photos: (nph ? 1 : 0) + (dph ? 1 : 0) + (wph ? 1 : 0), buildings: hs ? hs.count : 0, brush: tp && tp.brush || 0, ms: Math.round(performance.now() - t0) });
       if (lastPath && hasDet) window.S3D.path(lastPath);   // the day's first / last light again, now from the survey's ground and buildings
     } catch (e) {
       for (const t of made) { try { t.dispose(); } catch (x) { /* nothing to let go */ } }
-      dparts = []; mparts = []; tparts = []; wparts = []; cparts = []; ncparts = []; bparts = []; wcparts = []; foreState = -1;
+      dparts = []; mparts = []; tparts = []; wparts = []; cparts = []; ncparts = []; bparts = []; brparts = []; wcparts = []; foreState = -1;
       post({ type: 'foreground', ok: false, msg: String(e && e.message || e), at: where });
     }
     if (cfg === my) setTimeout(afterFore, WIDE_WAIT);   // the park-wide trees last, on their own: whatever happened above, they may still come. A short wait first: the foreground's leftovers are let go before more is unpacked (a lower top of the page's memory)
@@ -2922,7 +2954,7 @@
   }
 
   window.S3D = {
-    init(c) { rparts = []; rangeState = 0; hsparts = {}; houseState = 0; cnparts = {}; cnbytes = {}; cnlast = -1; wideTiles = null; wideState = 0; wideRun++; cfg = c; bldNear = []; parts = []; nparts = []; dparts = []; mparts = []; tparts = []; wparts = []; cparts = []; ncparts = []; bparts = []; wcparts = []; foreState = 0; lastPath = null; touched = false; treesOn = c.trees !== false; ice = c.ice != null ? !!c.ice : c.ground !== 'green'; eye0 = c.eye; eye = c.start && Number.isFinite(+c.start.lat) && Number.isFinite(+c.start.lng) ? { lat: +c.start.lat, lng: +c.start.lng } : c.eye; target = c.target;   /* start: a walked-to spot kept through a restart (17 Nov 2026) */ framed = toFraming(c.view); act = null; if (c.level) for (const k of ['look', 'sun']) if (c.level[k] >= 0) lv[k] = Math.min(QL.length - 1, Math.floor(c.level[k])); focal = c.focal || 50; if (c.lens) lens = Object.assign({}, lens, c.lens); inline = !!c.inline; { const cv = document.getElementById('view'); if (cv) cv.style.touchAction = inline ? 'pan-y' : 'none'; } },
+    init(c) { rparts = []; rangeState = 0; hsparts = {}; houseState = 0; cnparts = {}; cnbytes = {}; cnlast = -1; wideTiles = null; wideState = 0; wideRun++; cfg = c; bldNear = []; parts = []; nparts = []; dparts = []; mparts = []; tparts = []; wparts = []; cparts = []; ncparts = []; bparts = []; brparts = []; wcparts = []; foreState = 0; lastPath = null; touched = false; treesOn = c.trees !== false; ice = c.ice != null ? !!c.ice : c.ground !== 'green'; eye0 = c.eye; eye = c.start && Number.isFinite(+c.start.lat) && Number.isFinite(+c.start.lng) ? { lat: +c.start.lat, lng: +c.start.lng } : c.eye; target = c.target;   /* start: a walked-to spot kept through a restart (17 Nov 2026) */ framed = toFraming(c.view); act = null; if (c.level) for (const k of ['look', 'sun']) if (c.level[k] >= 0) lv[k] = Math.min(QL.length - 1, Math.floor(c.level[k])); focal = c.focal || 50; if (c.lens) lens = Object.assign({}, lens, c.lens); inline = !!c.inline; { const cv = document.getElementById('view'); if (cv) cv.style.touchAction = inline ? 'pan-y' : 'none'; } },
     chunk(s, which) {
       if (typeof which === 'string' && which.startsWith('canopy:')) {   // a tree tile: packed as soon as the next one starts, so its text is let go at once
         const i = +which.slice(7);
@@ -2930,7 +2962,7 @@
         (cnparts[i] || (cnparts[i] = [])).push(s); return;
       }
       if (typeof which === 'string' && which.startsWith('house:')) { const i = +which.slice(6); (hsparts[i] || (hsparts[i] = [])).push(s); return; }
-      (which === 'range' ? rparts : which === 'near' ? nparts : which === 'detail' ? dparts : which === 'mask' ? mparts : which === 'trees' ? tparts : which === 'water' ? wparts : which === 'color' ? cparts : which === 'ncolor' ? ncparts : which === 'bld' ? bparts : which === 'wcolor' ? wcparts : parts).push(s); },
+      (which === 'range' ? rparts : which === 'near' ? nparts : which === 'detail' ? dparts : which === 'mask' ? mparts : which === 'trees' ? tparts : which === 'water' ? wparts : which === 'color' ? cparts : which === 'ncolor' ? ncparts : which === 'bld' ? bparts : which === 'brush' ? brparts : which === 'wcolor' ? wcparts : parts).push(s); },
     async done() {
       try {
         if (typeof DecompressionStream === 'undefined') return fail("This phone's web view is too old for the 3D view.");
@@ -2950,7 +2982,7 @@
     // fore({ detail, water, ice }): the foreground for the view that is up; its chunks follow, then foreDone()
     fore(c) { if (!cfg || foreState === 1) return; cfg.detail = c && c.detail; cfg.water = c && c.water;
       if (rangeState !== 1 && rangeState !== 2) { cfg.range = c && c.range; rparts = []; rangeState = 0; }
-      if (houseState !== 1 && houseState !== 2) { cfg.houses = c && c.houses; hsparts = {}; houseState = 0; } if (wideState !== 1 && wideState !== 2) { cfg.canopy = c && c.canopy; cnparts = {}; cnbytes = {}; cnlast = -1; wideTiles = null; wideState = 0; } if (c && c.ice != null) ice = !!c.ice; if (R) R.iceU.value = ice ? 1 : 0; dparts = []; mparts = []; tparts = []; wparts = []; cparts = []; ncparts = []; bparts = []; wcparts = []; if (foreState < 0) foreState = 0; },
+      if (houseState !== 1 && houseState !== 2) { cfg.houses = c && c.houses; hsparts = {}; houseState = 0; } if (wideState !== 1 && wideState !== 2) { cfg.canopy = c && c.canopy; cnparts = {}; cnbytes = {}; cnlast = -1; wideTiles = null; wideState = 0; } if (c && c.ice != null) ice = !!c.ice; if (R) R.iceU.value = ice ? 1 : 0; dparts = []; mparts = []; tparts = []; wparts = []; cparts = []; ncparts = []; bparts = []; brparts = []; wcparts = []; if (foreState < 0) foreState = 0; },
     foreDone() { if (R) queueFore(); },
     sun(az, alt) { sun = { az, alt }; relight = true; touch('sun'); },
     // ice(true): still water (lakes, ponds, backwaters) is drawn frozen under snow, only moving water stays open

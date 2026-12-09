@@ -73,6 +73,9 @@ export type TerrainDetail = {
   // trees review (15 Nov 2026, absent until its migration is applied): the mask again with each tree cell's bare-in-winter
   // bit (8 + 2 x height / 0.4 m + 1 if bare), read by the tree styles A / B (TREE_STYLE)
   leaf_mask_path?: string | null; leaf_mask_bytes?: number | null;
+  // low brush (Yosemite, Dec 2026, absent until its migration is applied): plants 0.5-2 m tall, one byte a cell
+  // (tools/sun3d/yosemite/brush_yo.py), drawn with the trees, never in the sun times
+  brush_path?: string | null; brush_bytes?: number | null; brush_count?: number | null;
 };
 export type TerrainTreeTile = {
   id: string; parent: string;
@@ -428,6 +431,10 @@ export function detailWater(d: TerrainDetail): TerrainFile | null {
 export function detailColor(d: TerrainDetail): TerrainFile | null {
   return d.color_path ? { id: `${d.id}_color`, path: d.color_path, bytes: d.color_bytes ?? null } : null;
 }
+// Low brush of a detail box (Yosemite), null when the row has none: the page then draws the box as before.
+export function detailBrush(d: TerrainDetail): TerrainFile | null {
+  return PER_TREE && d.brush_path ? { id: `${d.id}_brush`, path: d.brush_path, bytes: d.brush_bytes ?? null } : null;
+}
 export function detailBuildings(d: TerrainDetail): TerrainFile | null {
   return d.buildings_path ? { id: `${d.id}_bld`, path: d.buildings_path, bytes: d.buildings_bytes ?? null } : null;
 }
@@ -555,7 +562,7 @@ async function tripAreas(shots: Shot[]): Promise<TerrainFile[][]> {
     const nr = pickNear(allNear, r, sh.v, sh.s);
     if (nr) out.set(`n:${nr.id}`, [nr, nearColor(nr)].filter((f): f is TerrainFile => !!f));
     const dt = pickDetail(allDetail, r, nr, sh.v, sh.s);
-    if (dt) out.set(`d:${dt.id}`, [dt, detailMask(dt), detailTrees(dt), detailWater(dt), detailColor(dt), detailBuildings(dt)].filter((f): f is TerrainFile => !!f));
+    if (dt) out.set(`d:${dt.id}`, [dt, detailMask(dt), detailTrees(dt), detailWater(dt), detailColor(dt), detailBuildings(dt), detailBrush(dt)].filter((f): f is TerrainFile => !!f));
     for (const t of pickTreeTiles(allTrees, r, sh.v)) out.set(`t:${t.id}`, [treeTileFile(t)]);   // a tree tile is one area of its own
     const rg = pickRange(allRange, r, sh.v, sh.s);
     if (rg) out.set(`g:${rg.id}`, [rangeFile(rg)]);
