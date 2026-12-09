@@ -10,6 +10,9 @@
 //                   S3D.chunk(b64, 'detail') for the detail heights, S3D.chunk(b64, 'mask') for its class mask,
 //                   S3D.chunk(b64, 'trees') and S3D.chunk(b64, 'water') for the two files above; then S3D.done()
 //   S3D.ice(bool)   frozen lakes on / off
+//   S3D.recolor()   a snow look (9 Dec 2026): chunks 'recolor:w' / 'recolor:n' / 'recolor:d' (the wide / fine / detail
+//                   colour file of another look), then S3D.recolorDone(): the ground's colour textures are swapped in
+//                   place, the view is kept; answers `recolor` {ok, kinds}. See "Snow look" below.
 //   S3D.trees(bool) every tree layer shown / hidden (Phil, 16 Nov 2026: a "no trees" foreground): the close-up box's
 //                   trees and their soft canopy shadow on its ground, and the park-wide trees. A visibility switch, no
 //                   rebuild; cfg.trees === false starts a page with them hidden. Trees never reach lit() / the sun times.
@@ -1420,16 +1423,59 @@
       }
       if (oldT) oldT.dispose(); if (oldN) oldN.dispose();
       if (touched) focus(); else { aim(); heading(); }
+      // the colour textures as they went in, for a later snow look (S3D.recolor): each with the size it was decoded at
+      R.alb = { w: wph ? { tex: wph.tex, px: light ? 2048 : 0 } : null, n: nph ? { tex: nph.tex, px: light ? 1024 : 0 } : null, d: dph ? { tex: dph.tex, px: light || dc.n > 1024 ? 1024 : 0 } : null };
       foreState = 2; relight = dirty = true;
       post({ type: 'detail', stage: 'done', ms: Math.round(performance.now() - t0) });
       post({ type: 'foreground', ok: true, light, detail: D ? D.n : 0, trees: det ? det.count : 0, real: !!(tp && tp.real), water: wmap ? W.n : 0, ice, colour: !!(nph || dph || wph), photos: (nph ? 1 : 0) + (dph ? 1 : 0) + (wph ? 1 : 0), buildings: hs ? hs.count : 0, ms: Math.round(performance.now() - t0) });
       if (lastPath && hasDet) window.S3D.path(lastPath);   // the day's first / last light again, now from the survey's ground and buildings
+      if (rcWait) { const w = rcWait; rcWait = null; recolor(w); }   // a snow look chosen while the foreground was being built
     } catch (e) {
       for (const t of made) { try { t.dispose(); } catch (x) { /* nothing to let go */ } }
       dparts = []; mparts = []; tparts = []; wparts = []; cparts = []; ncparts = []; bparts = []; wcparts = []; foreState = -1;
       post({ type: 'foreground', ok: false, msg: String(e && e.message || e), at: where });
+      if (rcWait) { rcWait = null; post({ type: 'recolor', ok: false, msg: 'the foreground was dropped' }); }
     }
     if (cfg === my) setTimeout(afterFore, WIDE_WAIT);   // the park-wide trees last, on their own: whatever happened above, they may still come. A short wait first: the foreground's leftovers are let go before more is unpacked (a lower top of the page's memory)
+  }
+  // ---- Snow look (9 Dec 2026): another colour file for the same boxes, swapped in place ----
+  // S3D.recolor() starts, its files come as S3D.chunk(b64, 'recolor:w' | 'recolor:n' | 'recolor:d') (the wide grid's,
+  // the fine box's, the detail box's colour, as 'wcolor' / 'ncolor' / 'color'), then S3D.recolorDone(). Only the
+  // ground's colour changes: each new texture takes the old one's place in every material that reads it, the light
+  // passes run again, and the view (where you stand, where you look, the lens) stays as it is. Colour never reaches
+  // lit() / the sun times. A kind the page has no colour of is left out; sent while the foreground is still being
+  // built, it waits for it. Answers `recolor` {ok, kinds, ms} or {ok: false, msg}.
+  let rcparts = {}, rcWait = null, rcRun = 0;
+  async function recolor(p) {
+    if (foreState === 1) { rcWait = p; return; }
+    if (foreState !== 2 || !R || !R.alb) { post({ type: 'recolor', ok: false, msg: 'no colour drawn' }); return; }
+    const t0 = performance.now(), my = cfg, run = ++rcRun, A = R.alb, swaps = [], kinds = [];
+    try {
+      for (const k of ['w', 'n', 'd']) {
+        if (!p[k] || !p[k].length || !A[k]) continue;
+        const ph = await photoOf(p[k], A[k].px, () => false); p[k] = null;
+        if (cfg !== my || !R || run !== rcRun) { ph.tex.dispose(); for (const s of swaps) s[1].dispose(); return; }   // the view changed, or a newer look came
+        swaps.push([A[k].tex, ph.tex, k]); kinds.push(k);
+      }
+      if (!swaps.length) { post({ type: 'recolor', ok: false, msg: 'nothing to change' }); return; }
+      // every material that may hold one of the old textures: the meshes in the scene and the light passes
+      const mats = new Set(), add = m => { if (Array.isArray(m)) m.forEach(add); else if (m && m.uniforms) mats.add(m); };
+      R.scene.traverse(o => add(o.material));
+      for (const o of [R, R.near, R.range, R.det]) if (o) { add(o.lightMat); add(o.mat); add(o.terrMat); }
+      if (R.lightScene) R.lightScene.traverse(o => add(o.material));
+      const us = [...mats].map(m => m.uniforms); if (R.ctx && R.ctx.terrU) us.push(R.ctx.terrU);
+      for (const [old, nu, k] of swaps) {
+        for (const u of us) for (const key in u) if (u[key] && u[key].value === old) u[key].value = nu;
+        A[k].tex = nu;
+        if (k === 'w' && R.ctx && R.ctx.terrU && R.ctx.terrU.wlod) R.ctx.terrU.wlod.value = Math.log2((nu.image.width || 0) / R.hi.width);
+        try { old.dispose(); } catch (e) { /* already let go */ }
+      }
+      relight = dirty = true;
+      post({ type: 'recolor', ok: true, kinds, ms: Math.round(performance.now() - t0) });
+    } catch (e) {
+      for (const s of swaps) { try { s[1].dispose(); } catch (x) { /* nothing */ } }
+      post({ type: 'recolor', ok: false, msg: String(e && e.message || e) });
+    }
   }
   // base64 pieces -> bytes (each piece let go as it is used)
   function bytesOf(list) {
@@ -2922,7 +2968,7 @@
   }
 
   window.S3D = {
-    init(c) { rparts = []; rangeState = 0; hsparts = {}; houseState = 0; cnparts = {}; cnbytes = {}; cnlast = -1; wideTiles = null; wideState = 0; wideRun++; cfg = c; bldNear = []; parts = []; nparts = []; dparts = []; mparts = []; tparts = []; wparts = []; cparts = []; ncparts = []; bparts = []; wcparts = []; foreState = 0; lastPath = null; touched = false; treesOn = c.trees !== false; ice = c.ice != null ? !!c.ice : c.ground !== 'green'; eye0 = c.eye; eye = c.start && Number.isFinite(+c.start.lat) && Number.isFinite(+c.start.lng) ? { lat: +c.start.lat, lng: +c.start.lng } : c.eye; target = c.target;   /* start: a walked-to spot kept through a restart (17 Nov 2026) */ framed = toFraming(c.view); act = null; if (c.level) for (const k of ['look', 'sun']) if (c.level[k] >= 0) lv[k] = Math.min(QL.length - 1, Math.floor(c.level[k])); focal = c.focal || 50; if (c.lens) lens = Object.assign({}, lens, c.lens); inline = !!c.inline; { const cv = document.getElementById('view'); if (cv) cv.style.touchAction = inline ? 'pan-y' : 'none'; } },
+    init(c) { rcparts = {}; rcWait = null; rcRun++; rparts = []; rangeState = 0; hsparts = {}; houseState = 0; cnparts = {}; cnbytes = {}; cnlast = -1; wideTiles = null; wideState = 0; wideRun++; cfg = c; bldNear = []; parts = []; nparts = []; dparts = []; mparts = []; tparts = []; wparts = []; cparts = []; ncparts = []; bparts = []; wcparts = []; foreState = 0; lastPath = null; touched = false; treesOn = c.trees !== false; ice = c.ice != null ? !!c.ice : c.ground !== 'green'; eye0 = c.eye; eye = c.start && Number.isFinite(+c.start.lat) && Number.isFinite(+c.start.lng) ? { lat: +c.start.lat, lng: +c.start.lng } : c.eye; target = c.target;   /* start: a walked-to spot kept through a restart (17 Nov 2026) */ framed = toFraming(c.view); act = null; if (c.level) for (const k of ['look', 'sun']) if (c.level[k] >= 0) lv[k] = Math.min(QL.length - 1, Math.floor(c.level[k])); focal = c.focal || 50; if (c.lens) lens = Object.assign({}, lens, c.lens); inline = !!c.inline; { const cv = document.getElementById('view'); if (cv) cv.style.touchAction = inline ? 'pan-y' : 'none'; } },
     chunk(s, which) {
       if (typeof which === 'string' && which.startsWith('canopy:')) {   // a tree tile: packed as soon as the next one starts, so its text is let go at once
         const i = +which.slice(7);
@@ -2930,6 +2976,7 @@
         (cnparts[i] || (cnparts[i] = [])).push(s); return;
       }
       if (typeof which === 'string' && which.startsWith('house:')) { const i = +which.slice(6); (hsparts[i] || (hsparts[i] = [])).push(s); return; }
+      if (typeof which === 'string' && which.startsWith('recolor:')) { const k = which.slice(8); (rcparts[k] || (rcparts[k] = [])).push(s); return; }
       (which === 'range' ? rparts : which === 'near' ? nparts : which === 'detail' ? dparts : which === 'mask' ? mparts : which === 'trees' ? tparts : which === 'water' ? wparts : which === 'color' ? cparts : which === 'ncolor' ? ncparts : which === 'bld' ? bparts : which === 'wcolor' ? wcparts : parts).push(s); },
     async done() {
       try {
@@ -2952,6 +2999,9 @@
       if (rangeState !== 1 && rangeState !== 2) { cfg.range = c && c.range; rparts = []; rangeState = 0; }
       if (houseState !== 1 && houseState !== 2) { cfg.houses = c && c.houses; hsparts = {}; houseState = 0; } if (wideState !== 1 && wideState !== 2) { cfg.canopy = c && c.canopy; cnparts = {}; cnbytes = {}; cnlast = -1; wideTiles = null; wideState = 0; } if (c && c.ice != null) ice = !!c.ice; if (R) R.iceU.value = ice ? 1 : 0; dparts = []; mparts = []; tparts = []; wparts = []; cparts = []; ncparts = []; bparts = []; wcparts = []; if (foreState < 0) foreState = 0; },
     foreDone() { if (R) queueFore(); },
+    // recolor(): a snow look's colour files follow ('recolor:w' / 'n' / 'd'), then recolorDone() swaps them in place
+    recolor() { rcparts = {}; },
+    recolorDone() { const p = rcparts; rcparts = {}; recolor(p); },
     sun(az, alt) { sun = { az, alt }; relight = true; touch('sun'); },
     // ice(true): still water (lakes, ponds, backwaters) is drawn frozen under snow, only moving water stays open
     ice(v) { ice = !!v; if (R) { R.iceU.value = ice ? 1 : 0; relight = dirty = true; } },

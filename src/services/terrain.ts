@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import * as FileSystem from 'expo-file-system/legacy';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { supabase } from './supabase';
 import { PLANNER_ON } from '../utils/variant';
 
@@ -34,6 +35,16 @@ import { PLANNER_ON } from '../utils/variant';
 // Saved ahead (TEST app): whenever a trip's sun plan loads, saveTripTerrain
 // fetches every file that trip's stand spots need, one at a time in the
 // background, so a stop never opened at home still has its 3D view in the field.
+//
+// Snow looks (9 Dec 2026, Yosemite): a colour row (terrain_regions, terrain_near_regions, terrain_detail_regions_v4) may
+// carry color_alts = [{key, label, when, path, bytes}, ...], other ground colours of the same box (a deep-snow day, a
+// no-snow day...); the first is the default and equals color_path. The look is chosen per region (its id, the boxes'
+// parent) and kept on the phone; a box without that key takes its first look, a row without color_alts its color_path,
+// exactly as before. The range boxes have no colour.
+
+// One ground colour of a box (color_alts)
+export type ColorAlt = { key: string; label: string; when?: string | null; path: string; bytes?: number | null };
+type Colored = { color_path?: string | null; color_bytes?: number | null; color_alts?: ColorAlt[] | null };
 
 export type TerrainRegion = {
   id: string;
@@ -43,6 +54,7 @@ export type TerrainRegion = {
   // Grand Teton (13 Nov 2026, absent until its migration is applied): a winter colour file of the whole grid (JPEG,
   // a foreground file: sent after the plain view) and the credit line to show with it
   color_path?: string | null; color_bytes?: number | null; color_credit?: string | null;
+  color_alts?: ColorAlt[] | null;   // other looks of the same colour (9 Dec 2026)
 };
 
 export type TerrainNear = {
@@ -52,6 +64,7 @@ export type TerrainNear = {
   path: string; bytes: number | null;
   // Faroes (absent until its migration is applied): an aerial photo of the box, for colour beyond the detail box
   color_path?: string | null; color_bytes?: number | null;
+  color_alts?: ColorAlt[] | null;
 };
 export type TerrainDetail = {
   id: string; parent: string;
@@ -66,6 +79,7 @@ export type TerrainDetail = {
   // Faroes (13 Nov 2026): an aerial photo of the box (JPEG) and its building outlines (JSON, heights guessed: drawn,
   // never in the sun times); width_m / depth_m = the box's size in the files' own metres
   color_path?: string | null; color_bytes?: number | null;
+  color_alts?: ColorAlt[] | null;
   buildings_path?: string | null; buildings_bytes?: number | null;
   width_m?: number | null; depth_m?: number | null;
   // 1.5 km boxes (terrain_detail_regions_v4, 14 Nov 2026): buildings left out of the heights (drawn from terrain_house_tiles)
@@ -121,6 +135,10 @@ export const HOUSE_RANGE_M = 8000;
 export const TREE_RANGE_M = 12000;
 const TREE_NEAR_M = 3000;
 const CALL_TIMEOUT_MS = 12000;
+// A spot no saved list covers: the server is asked again (a box or region added since the list was saved, 9 Dec 2026),
+// at most once a minute per list, so a spot with no terrain at all does not wait for the server every time.
+const MISS_RETRY_MS = 60 * 1000;
+const NEAR_MISS_WAIT_MS = 2500;   // a fine box is an extra: no longer than this for the server's answer
 
 let regions: TerrainRegion[] | null = null;
 let nears: TerrainNear[] | null = null;
@@ -167,13 +185,19 @@ const REGION_COLS = '*';   // every column there is: naming one the table does n
 const NEAR_COLS = '*';   // every column there is: naming one the table does not have yet (color_path) would fail the whole list
 let regionsAsk: Promise<TerrainRegion[] | null> | null = null;
 let nearsAsk: Promise<TerrainNear[] | null> | null = null;
+let regionsTried = 0, nearsTried = 0;   // when the server was last asked for each list (answered or not)
 
 // The server's own list: one call at a time, kept in memory once it has answered.
-function freshRegions(): Promise<TerrainRegion[] | null> {
-  if (regions) return Promise.resolve(regions);
-  if (!regionsAsk) regionsAsk = askList<TerrainRegion>('terrain_regions', REGION_COLS, LIST_FILE)
-    .then(rows => { if (rows) regions = rows; regionsAsk = null; return rows; });
+function askRegions(): Promise<TerrainRegion[] | null> {
+  if (!regionsAsk) {
+    regionsTried = Date.now();
+    regionsAsk = askList<TerrainRegion>('terrain_regions', REGION_COLS, LIST_FILE)
+      .then(rows => { if (rows) regions = rows; regionsAsk = null; return rows; });
+  }
   return regionsAsk;
+}
+function freshRegions(): Promise<TerrainRegion[] | null> {
+  return regions ? Promise.resolve(regions) : askRegions();
 }
 
 async function loadRegions(): Promise<TerrainRegion[]> {
@@ -184,16 +208,25 @@ async function loadRegions(): Promise<TerrainRegion[]> {
 }
 
 // The fine boxes. None (no table yet, no signal and nothing saved) just means every shot draws from the wide grid.
+function askNear(): Promise<TerrainNear[] | null> {
+  if (!nearsAsk) {
+    nearsTried = Date.now();
+    nearsAsk = askList<TerrainNear>('terrain_near_regions', NEAR_COLS, NEAR_FILE)
+      .then(rows => { if (rows) nears = rows; nearsAsk = null; return rows; });
+  }
+  return nearsAsk;
+}
 async function loadNear(): Promise<TerrainNear[]> {
   if (nears) return nears;
-  const ask = () => {
-    if (!nearsAsk) nearsAsk = askList<TerrainNear>('terrain_near_regions', NEAR_COLS, NEAR_FILE)
-      .then(rows => { if (rows) nears = rows; nearsAsk = null; return rows; });
-    return nearsAsk;
-  };
   const saved = await readList<TerrainNear>(NEAR_FILE);
-  if (saved) { ask().catch(() => undefined); return saved; }
-  return (await ask()) ?? [];
+  if (saved) { askNear().catch(() => undefined); return saved; }
+  return (await askNear()) ?? [];
+}
+// No fine box in the list we have: the server's list once more (a box added since), waiting NEAR_MISS_WAIT_MS at most;
+// null = asked a moment ago, or no answer in time (no signal): the shot then simply has no fine box.
+async function nearsOnMiss(): Promise<TerrainNear[] | null> {
+  if (nearsAsk == null && Date.now() - nearsTried < MISS_RETRY_MS) return null;
+  return Promise.race([askNear(), new Promise<null>(res => setTimeout(() => res(null), NEAR_MISS_WAIT_MS))]);
 }
 
 // The detail boxes. None (no table yet, no signal and nothing saved) just means no real foreground is drawn.
@@ -290,16 +323,23 @@ export function inRegion(r: Box, p: Point): boolean {
 export async function regionFor(p: { lat: number; lng: number }): Promise<TerrainRegion | null> {
   const all = await loadRegions();
   const hit = all.find(r => inRegion(r, p));
-  if (hit || regions) return hit ?? null;
-  // Not in the saved list: a new area may have been added since it was saved, so this once wait for the server.
-  return ((await freshRegions()) ?? []).find(r => inRegion(r, p)) ?? null;
+  if (hit) return hit;
+  // Not in the list we have (saved, or the server's from earlier in this run): a new area may have been added since,
+  // so wait for the server (CALL_TIMEOUT_MS at most). 9 Dec 2026: once a list was in memory it was never asked again,
+  // and a region added while the app ran said "no 3D terrain for this area yet" until a restart. A list the server
+  // gave (or failed to give: no signal) less than a minute ago is taken as it is.
+  if (!regionsAsk && Date.now() - regionsTried < MISS_RETRY_MS) return null;
+  return ((await askRegions()) ?? []).find(r => inRegion(r, p)) ?? null;
 }
 
 // The fine box for a shot: the smallest one inside this region that holds the stand spot, taking first the ones
 // that hold the subject too (Faroes close-ups: both on the fine grid; Tetons: a sharp foreground, the peak far off).
 // A box whose edge is right by the stand spot is no use (the page draws the wide grid along the edge), so it is skipped.
 export async function nearFor(region: TerrainRegion, stand: Point, subject: Point): Promise<TerrainNear | null> {
-  return pickNear(await loadNear(), region, stand, subject);
+  const hit = pickNear(await loadNear(), region, stand, subject);
+  if (hit) return hit;
+  const fresh = await nearsOnMiss();
+  return fresh ? pickNear(fresh, region, stand, subject) : null;
 }
 function pickNear(all: TerrainNear[], region: TerrainRegion, stand: Point, subject: Point): TerrainNear | null {
   const edge = 4.2 * Math.max(region.width_m, region.depth_m) / 767 + 30;   // metres; the page's blend strip (tools/sun3d/app_view.js)
@@ -424,19 +464,86 @@ export function detailWater(d: TerrainDetail): TerrainFile | null {
     ? { id: `${d.id}_water`, path: d.water_path, bytes: d.water_bytes ?? null } : null;
 }
 
+// ---- Snow looks: the chosen ground colour per region (see the top of this file) ----
+const LOOKS_KEY = 'pf_snow_look';
+const looks: Record<string, string> = {};   // region id -> look key
+let looksLoad: Promise<void> | null = null;
+// The choices saved on the phone, read once (a choice made before they are read wins).
+export function snowLooksReady(): Promise<void> {
+  if (!looksLoad) looksLoad = AsyncStorage.getItem(LOOKS_KEY).then(t => {
+    try {
+      const o = t ? JSON.parse(t) : null;
+      if (o && typeof o === 'object') for (const k of Object.keys(o)) if (typeof o[k] === 'string' && !(k in looks)) looks[k] = o[k];
+    } catch { /* nothing usable saved */ }
+  }).catch(() => undefined);
+  return looksLoad;
+}
+export function snowLookChoice(regionId: string): string | null { return looks[regionId] ?? null; }
+// Every 3D panel that is up hears a change (the small view and full screen are two panels).
+const lookListeners = new Set<(regionId: string, key: string) => void>();
+export function onSnowLook(fn: (regionId: string, key: string) => void): () => void {
+  lookListeners.add(fn);
+  return () => { lookListeners.delete(fn); };
+}
+export function setSnowLook(regionId: string, key: string): void {
+  looks[regionId] = key;
+  AsyncStorage.setItem(LOOKS_KEY, JSON.stringify(looks)).catch(() => undefined);
+  lookListeners.forEach(fn => fn(regionId, key));
+}
+// The button's short word: the first word of the label, with the known keys spelled out
+export function snowLookShort(a: ColorAlt): string {
+  const known: Record<string, string> = { deep: 'Deep', none: 'None', typ: 'Typical' };
+  return known[a.key] ?? (a.label || a.key).split(/\s+/)[0];
+}
+// A row's looks in their order (only well-formed entries); [] = a row with one colour, as before.
+export function colorAlts(row: Colored | null | undefined): ColorAlt[] {
+  const a = row?.color_alts;
+  return Array.isArray(a) ? a.filter(x => x && typeof x.key === 'string' && x.key && typeof x.path === 'string' && x.path) : [];
+}
+// Every look of the boxes drawn together (region, fine box, detail box), merged by key in their first order.
+export function snowLooksOf(rows: (Colored | null | undefined)[]): ColorAlt[] {
+  const out: ColorAlt[] = [];
+  for (const r of rows) for (const a of colorAlts(r)) if (!out.some(o => o.key === a.key)) out.push(a);
+  return out;
+}
+// The look a region shows: the saved choice when one of the looks has it, else the first.
+export function snowLookOf(regionId: string, list: ColorAlt[]): ColorAlt | null {
+  return list.find(a => a.key === looks[regionId]) ?? list[0] ?? null;
+}
+const safeKey = (k: string) => k.replace(/[^A-Za-z0-9_-]/g, '_');
+// The colour file of a look (null look = the row's color_path). The default look keeps the old file name, so a phone
+// that saved it before keeps it.
+function colorFileOf(base: string, row: Colored, alt: ColorAlt | null): TerrainFile | null {
+  if (!alt) return row.color_path ? { id: `${base}_color`, path: row.color_path, bytes: row.color_bytes ?? null } : null;
+  const dflt = alt.path === row.color_path;
+  return { id: dflt ? `${base}_color` : `${base}_color_${safeKey(alt.key)}`, path: alt.path, bytes: alt.bytes ?? (dflt ? row.color_bytes ?? null : null) };
+}
+function chosenColor(base: string, regionId: string, row: Colored): TerrainFile | null {
+  const alts = colorAlts(row);
+  return colorFileOf(base, row, alts.length ? alts.find(a => a.key === looks[regionId]) ?? alts[0] : null);
+}
+// Every look's file of a row (the default first), for saving a trip ahead.
+function allColors(base: string, row: Colored): TerrainFile[] {
+  const out: TerrainFile[] = [], one = colorFileOf(base, row, null);
+  if (one) out.push(one);
+  for (const a of colorAlts(row)) { const f = colorFileOf(base, row, a); if (f && !out.some(o => o.path === f.path)) out.push(f); }
+  return out;
+}
+
 // The Faroes extras, each null when the row has none: the detail box's photo and buildings, the fine box's photo.
+// (Colour files: the chosen snow look's where the row has several.)
 export function detailColor(d: TerrainDetail): TerrainFile | null {
-  return d.color_path ? { id: `${d.id}_color`, path: d.color_path, bytes: d.color_bytes ?? null } : null;
+  return chosenColor(d.id, d.parent, d);
 }
 export function detailBuildings(d: TerrainDetail): TerrainFile | null {
   return d.buildings_path ? { id: `${d.id}_bld`, path: d.buildings_path, bytes: d.buildings_bytes ?? null } : null;
 }
 // The wide grid's winter colour (Grand Teton), null when the region has none.
 export function regionColor(r: TerrainRegion): TerrainFile | null {
-  return r.color_path ? { id: `${r.id}_color`, path: r.color_path, bytes: r.color_bytes ?? null } : null;
+  return chosenColor(r.id, r.id, r);
 }
 export function nearColor(n: TerrainNear): TerrainFile | null {
-  return n.color_path ? { id: `${n.id}_color`, path: n.color_path, bytes: n.color_bytes ?? null } : null;
+  return chosenColor(n.id, n.parent, n);
 }
 
 export type TerrainFile = { id: string; path: string; bytes: number | null };
@@ -531,7 +638,8 @@ export function terrainData(r: TerrainFile): Promise<string | null> {
 // building tiles); saved = how many are on the phone.
 // A detail box is one area with up to six files (heights, class mask, tree returns, wide water; Faroes: photo,
 // buildings), a fine box up to two (heights; Faroes: photo; Tetons: winter colour), a region up to two (heights;
-// Tetons: winter colour): an area counts as saved when all its files are there.
+// Tetons: winter colour): an area counts as saved when all its files are there. A box with snow looks (color_alts)
+// adds one area per look other than its default, so the line counts them and every look works with no signal.
 export type TripTerrain = { areas: number; saved: number; bytes: number; busy: boolean };
 const tripState: Record<string, TripTerrain | undefined> = {};
 const tripRun: Record<string, { again: Shot[] | null } | undefined> = {};
@@ -548,14 +656,16 @@ function setTrip(tripId: string, t: TripTerrain): void {
 async function tripAreas(shots: Shot[]): Promise<TerrainFile[][]> {
   const out = new Map<string, TerrainFile[]>();
   const [all, allNear, allDetail, allTrees, allRange, allHouses] = [await loadRegions(), await loadNear(), await loadDetail(), await loadTreeTiles(), await loadRanges(), await loadHouseTiles()];   // asked once, not per shot
+  // the default colour goes with its box; each other look is an area of its own
+  const looksOf = (base: string, row: Colored) => { const [first, ...rest] = allColors(base, row); for (const f of rest) out.set(`c:${f.id}`, [f]); return first ?? null; };
   for (const sh of shots) {
     const r = all.find(x => inRegion(x, sh.v));
     if (!r) continue;
-    out.set(`r:${r.id}`, [r, regionColor(r)].filter((f): f is TerrainFile => !!f));
+    out.set(`r:${r.id}`, [r, looksOf(r.id, r)].filter((f): f is TerrainFile => !!f));
     const nr = pickNear(allNear, r, sh.v, sh.s);
-    if (nr) out.set(`n:${nr.id}`, [nr, nearColor(nr)].filter((f): f is TerrainFile => !!f));
+    if (nr) out.set(`n:${nr.id}`, [nr, looksOf(nr.id, nr)].filter((f): f is TerrainFile => !!f));
     const dt = pickDetail(allDetail, r, nr, sh.v, sh.s);
-    if (dt) out.set(`d:${dt.id}`, [dt, detailMask(dt), detailTrees(dt), detailWater(dt), detailColor(dt), detailBuildings(dt)].filter((f): f is TerrainFile => !!f));
+    if (dt) out.set(`d:${dt.id}`, [dt, detailMask(dt), detailTrees(dt), detailWater(dt), looksOf(dt.id, dt), detailBuildings(dt)].filter((f): f is TerrainFile => !!f));
     for (const t of pickTreeTiles(allTrees, r, sh.v)) out.set(`t:${t.id}`, [treeTileFile(t)]);   // a tree tile is one area of its own
     const rg = pickRange(allRange, r, sh.v, sh.s);
     if (rg) out.set(`g:${rg.id}`, [rangeFile(rg)]);
@@ -597,6 +707,9 @@ export function saveTripTerrain(tripId: string, shots: Shot[]): void {
   })();
 }
 
+// The trip's count as it stands (tests; the panel uses useTripTerrain)
+export function tripTerrainNow(tripId: string): TripTerrain | null { return tripState[tripId] ?? null; }
+
 // For the 3D panel's status line: null until the trip's files have been counted.
 export function useTripTerrain(tripId: string | null | undefined): TripTerrain | null {
   const [t, setT] = useState<TripTerrain | null>(tripId ? tripState[tripId] ?? null : null);
@@ -636,10 +749,10 @@ function groupPick<T extends Box & { id: string }>(cands: T[], ok: (r: T, p: Poi
 }
 export async function nearForStop(region: TerrainRegion, stand: Point, subject: Point, group: ShotPoints[]): Promise<TerrainNear | null> {
   if (group.length < 2) return nearFor(region, stand, subject);
-  const all = await loadNear();
   const edge = 4.2 * Math.max(region.width_m, region.depth_m) / 767 + 30;
   const ok = (r: TerrainNear, p: Point) => inRegion(r, p) && insideM(r, p) >= edge;
-  const cands = all.filter(r => r.parent === region.id && ok(r, stand));
+  let cands = (await loadNear()).filter(r => r.parent === region.id && ok(r, stand));
+  if (!cands.length) { const fresh = await nearsOnMiss(); if (fresh) cands = fresh.filter(r => r.parent === region.id && ok(r, stand)); }   // a box added since
   return cands.length ? groupPick(cands, ok, group, r => (r.north - r.south) * (r.east - r.west)) : null;
 }
 export async function detailForStop(region: TerrainRegion, near: TerrainNear | null, stand: Point, subject: Point, group: ShotPoints[]): Promise<TerrainDetail | null> {
