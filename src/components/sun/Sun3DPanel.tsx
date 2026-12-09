@@ -5,7 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { colors } from '../../theme';
 import { SUN3D_HTML } from './sun3dHtml';
 import { SUN3D_GOOGLE_HTML } from './sun3dGoogleHtml';
-import { detailForStop, houseTilesForStop, nearForStop, rangeForStop, detailBuildings, detailColor, detailFor, detailLeaf, detailMask, detailTrees, TREE_STYLE, treeTilesLeaf, detailWater, houseTileFile, houseTilesFor, nearColor, nearFor, rangeFile, rangeFor, regionColor, regionFor, terrainData, TerrainDetail, TerrainFile, useTerrainProgress, TerrainHouseTile, TerrainNear, TerrainRange, TerrainRegion, TerrainTreeTile, treeTileFile, treeTilesFor, tripTerrainLine, useTripTerrain } from '../../services/terrain';
+import { detailForStop, houseTilesForStop, nearForStop, rangeForStop, detailBuildings, detailColor, detailFor, detailLeaf, detailMask, detailTrees, TREE_STYLE, treeTilesLeaf, detailWater, houseTileFile, houseTilesFor, nearColor, nearFor, rangeFile, rangeFor, regionColor, regionFor, onSnowLook, setSnowLook, snowLookChoice, snowLookOf, snowLooksOf, snowLooksReady, snowLookShort, terrainData, TerrainDetail, TerrainFile, useTerrainProgress, TerrainHouseTile, TerrainNear, TerrainRange, TerrainRegion, TerrainTreeTile, treeTileFile, treeTilesFor, tripTerrainLine, useTripTerrain } from '../../services/terrain';
 import { hdForget, hdLeftThisMonth, hdLeftToday, hdRoot, hdSetup, HdSetup } from '../../services/tiles3d';
 import { fmtMinute, sunPosition } from '../../utils/sunEngine';
 import { framingsOf, saveShot, takeRefusal, useShotSaves, waitingFor } from '../../services/shotSaves';
@@ -365,6 +365,8 @@ export default function Sun3DPanel({ pair, tripId, stopId, sun, day0, height = 2
   const [gen, setGen] = useState(0);                         // bumped to start the web view afresh after it died
   const [heavy, setHeavy] = useState(foregroundTooHeavy);
   const loaded = useRef<string | null>(null);   // the files the plain view holds: "<region>|<fine box or nothing>"
+  const colorLook = useRef<string | null>(null);  // the snow look the colour files held here are of (null = a row with one colour)
+  const foreKinds = useRef({ w: false, n: false, d: false });   // which colour files the page was sent with the foreground
   const loadedDetail = useRef('');               // the detail box whose files are loaded (or loading) for this shot
   const loadedHouses = useRef<Set<string>>(new Set());   // the building tiles the page holds (by id)
   const nearUsed = useRef<TerrainNear | null>(null);
@@ -581,6 +583,8 @@ export default function Sun3DPanel({ pair, tripId, stopId, sun, day0, height = 2
       // inside the fine box the page really has), its mask, the tree returns and the wide water; in the Faroes also the
       // detail box's photo and buildings, and the fine box's photo (which comes even without a detail box).
       const dt0 = await detailForStop(r, nearUsed.current, stand, { lat: sLat, lng: sLng }, group);
+      await snowLooksReady();   // the snow look saved on the phone picks the colour files below (9 Dec 2026)
+      const lk = r ? snowLookOf(r.id, snowLooksOf([r, nearUsed.current, dt0]))?.key ?? null : null;
       const nck = nearUsed.current ? nearColor(nearUsed.current) : null;
       const wck = r ? regionColor(r) : null;   // Tetons: the wide grid's winter colour, a foreground of its own
       const tts = r ? await treeTilesFor(r, stand) : [];   // Tetons: the park-wide tree tiles within reach of this stand spot
@@ -592,7 +596,8 @@ export default function Sun3DPanel({ pair, tripId, stopId, sun, day0, height = 2
       // hundred metres apart and the whole view restarted: Phil, 25 Nov 2026); a set the page already holds keeps it
       const hNew = hts.map(t => t.id).sort();
       const hKey = hNew.length && hNew.every(id => loadedHouses.current.has(id)) ? [...loadedHouses.current].sort().join(',') : hNew.join(',');
-      const key = `${dt0?.id ?? ''}|${nck?.id ?? ''}|${wck?.id ?? ''}|${tts.length ? 'trees' : ''}|${rg?.id ?? ''}|${hKey}`;
+      // (the colours by the box they belong to, not their file: another snow look is swapped in place, never a restart)
+      const key = `${dt0?.id ?? ''}|${nck ? nearUsed.current?.id : ''}|${wck && r ? r.id : ''}|${tts.length ? 'trees' : ''}|${rg?.id ?? ''}|${hKey}`;
       if (!alive || key === loadedDetail.current || (key === '|||||' && loadedDetail.current === '')) return;
       if (foreSent.current) {   // the page already holds another box's foreground: start it afresh for this one
         booted.current = false; sent.current = false; foreSent.current = false;
@@ -618,7 +623,7 @@ export default function Sun3DPanel({ pair, tripId, stopId, sun, day0, height = 2
       if (!dd && !ncd && !wcd && !tds.length && !rgd && !hds.length) { loadedDetail.current = ''; return; }   // not on the phone and no signal: tried again with the next shot
       setRangeBox(rg && rgd ? { r: rg, data: rgd } : null);
       setHouseTiles(hds.length ? { tiles: hds.map(x => x.t), data: hds.map(x => x.d) } : null);
-      setNearColorB64(ncd); setWideColorB64(wcd);
+      setNearColorB64(ncd); setWideColorB64(wcd); colorLook.current = lk;
       setTreeTiles(tds.length ? { tiles: tds.map(x => x.t), data: tds.map(x => x.d) } : null);
       if (dt0 && dd) { setMaskB64(md); setTreesB64(td); setWaterB64(wd); setColorB64(cd); setBldB64(bd); setDetailB64(dd); setDetail(dt0); }
     })();
@@ -692,6 +697,57 @@ export default function Sun3DPanel({ pair, tripId, stopId, sun, day0, height = 2
   // Frozen lakes: still water drawn as snow-covered ice, rivers open. Default from the area's ground; a tap changes it in place.
   const iceOn = iceChoice ?? (region ? region.ground !== 'green' : true);
   const setIce = useCallback((on: boolean) => { lastIce = on; setIceChoice(on); run(`window.S3D.ice(${on ? 'true' : 'false'})`); }, [run]);
+  // ---- Snow look (9 Dec 2026, Yosemite): other ground colours of the same boxes (color_alts), one per region, kept on
+  // the phone (services/terrain.ts). A tap swaps the colour files in the page that is up (S3D.recolor): where you
+  // stand, where you look and the lens stay. Only boxes with 2+ looks show the button; everything else is as before.
+  const lookList = useMemo(() => (region ? snowLooksOf([region, near, detail]) : []), [region, near, detail]);
+  const [lookKey, setLookKey] = useState<string | null>(null);
+  const [lookNote, setLookNote] = useState<string | null>(null);
+  useEffect(() => {
+    if (!region) return;
+    let alive = true;
+    snowLooksReady().then(() => { if (alive) setLookKey(snowLookChoice(region.id)); });
+    const off = onSnowLook((id, k) => { if (id === region.id) setLookKey(k); });   // the other panel (small view / full screen) too
+    return () => { alive = false; off(); };
+  }, [region]);
+  const lookNow = lookList.find(a => a.key === (lookKey ?? (region ? snowLookChoice(region.id) : null))) ?? lookList[0] ?? null;   // (the saved choice before its state has come)
+  const lookSeq = useRef(0);
+  const cycleLook = useCallback(() => {
+    if (!region || lookList.length < 2) return;
+    const i = lookList.findIndex(a => a.key === lookNow?.key);
+    setLookNote(null);
+    setSnowLook(region.id, lookList[(i + 1) % lookList.length].key);
+  }, [region, lookList, lookNow]);
+  // The colour files held here are of another look than the one chosen: fetch the chosen one's (from the phone when
+  // saved) and, when the page already has the foreground, swap them in there. Before anything is loaded the loading
+  // run above picks the chosen look itself.
+  useEffect(() => {
+    if (!region || !lookNow || lookList.length < 2 || colorLook.current === lookNow.key) return;
+    if (!wideColorB64 && !nearColorB64 && !colorB64) return;
+    const want = lookNow, seq = ++lookSeq.current, r = region, nr = near, dt = colorB64 ? detail : null;
+    (async () => {
+      const wf = wideColorB64 ? regionColor(r) : null, nf = nr && nearColorB64 ? nearColor(nr) : null, df = dt ? detailColor(dt) : null;
+      const [w, n, d] = await Promise.all([wf ? terrainData(wf) : null, nf ? terrainData(nf) : null, df ? terrainData(df) : null]);
+      if (seq !== lookSeq.current) return;   // another tap since
+      if ((wf && !w) || (nf && !n) || (df && !d)) {   // not on the phone and no signal: back to the look that is drawn
+        setLookNote(`The ${want.label.toLowerCase()} look isn't on this phone yet: it needs a signal once.`);
+        if (colorLook.current) setSnowLook(r.id, colorLook.current);
+        return;
+      }
+      colorLook.current = want.key;
+      if (w) setWideColorB64(w);
+      if (n) setNearColorB64(n);
+      if (d) setColorB64(d);
+      if (!foreSent.current) return;   // not sent yet: the foreground goes with the new colours
+      const k = foreKinds.current;
+      const feed = (data: string | null, kind: string) => { if (data) for (let i = 0; i < data.length; i += CHUNK) run(`window.S3D.chunk("${data.slice(i, i + CHUNK)}","${kind}")`); };
+      run('window.S3D.recolor && window.S3D.recolor()');
+      if (k.w) feed(w, 'recolor:w');
+      if (k.n) feed(n, 'recolor:n');
+      if (k.d) feed(d, 'recolor:d');
+      run('window.S3D.recolorDone && window.S3D.recolorDone()');
+    })();
+  }, [region, near, detail, lookNow, lookList.length, wideColorB64, nearColorB64, colorB64, run]);
   // HD is wanted and on its way: the offline page is not started just to be replaced
   // (one that is already showing stays up until the HD page takes over)
   const holding = want && !hd && hdCfg !== null && phase !== 'ready';
@@ -755,6 +811,7 @@ export default function Sun3DPanel({ pair, tripId, stopId, sun, day0, height = 2
     if (rangeBox) feed(rangeBox.data, 'range');   // first: the page builds it first, right after the plain view
     if (det) { feed(detailB64, 'detail'); feed(maskB64, 'mask'); feed(treesB64, 'trees'); feed(waterB64, 'water'); feed(colorB64, 'color'); feed(bldB64, 'bld'); }
     feed(nc, 'ncolor'); feed(wideColorB64, 'wcolor');
+    foreKinds.current = { w: !!wideColorB64, n: !!nc, d: !!(det && colorB64) };
     if (houseTiles) houseTiles.data.forEach((d, i) => feed(d, `house:${i}`));
     // last: the page builds them after everything else. Smaller pieces: the page's engine frees pieces under ~128 KB
     // soon after use (young objects), bigger ones only at a full clean-up, and a trip's tiles are a few MB of text
@@ -1249,6 +1306,18 @@ export default function Sun3DPanel({ pair, tripId, stopId, sun, day0, height = 2
                 <Ionicons name="snow-outline" size={17} color={iceOn ? '#000000' : '#ffffff'} />
               </TouchableOpacity>
             ) : null}
+            {lookList.length >= 2 && lookNow && !hd && !preview ? (
+              <TouchableOpacity
+                onPress={cycleLook}
+                style={[styles.hdBtn, styles.lookBtn]}
+                accessibilityRole="button"
+                accessibilityLabel={`Snow look: ${lookNow.label}${lookNow.when ? ` (${lookNow.when})` : ''}`}
+                hitSlop={6}
+              >
+                <Ionicons name="snow" size={13} color="#ffffff" />
+                <Text style={styles.lensText}>{snowLookShort(lookNow)}</Text>
+              </TouchableOpacity>
+            ) : null}
             {otherList.length && !hd ? (
               <TouchableOpacity
                 onPress={() => setOthersOn(!othersOn)}
@@ -1422,6 +1491,7 @@ export default function Sun3DPanel({ pair, tripId, stopId, sun, day0, height = 2
       {foreLost && foreground && !shapes && !hd ? <Text style={[styles.note, pad]}>Foreground didn't load. Turn it off and on to retry.</Text> : null}
       {heavy && !foreground && !hd ? <Text style={[styles.note, pad]}>Foreground too heavy for this phone: off.</Text> : null}
       {hdNote && !hd ? <Text style={[styles.note, pad]}>{hdNote}</Text> : null}
+      {lookNote && !hd ? <Text style={[styles.note, pad]}>{lookNote}</Text> : null}
       {walking && full && !hd ? (
         <View style={[styles.walkRow, pad]}>
           <Text style={styles.walkText}>
@@ -1567,6 +1637,9 @@ export default function Sun3DPanel({ pair, tripId, stopId, sun, day0, height = 2
           {shapes && photoFore && !hd ? (
             <Text style={styles.note}>{region?.color_credit || (region?.ground === 'green' ? FAROES_CREDIT : TETON_CREDIT)}</Text>
           ) : null}
+          {shapes && photoFore && !hd && lookList.length >= 2 && lookNow ? (
+            <Text style={styles.note}>Ground colour shown: {lookNow.label}{lookNow.when ? `, ${lookNow.when}` : ''}.</Text>
+          ) : null}
           {savedLine ? <Text style={styles.note} accessibilityLabel={savedLine}>{savedLine}</Text> : null}
           {/* a check for testing, not for the shoot (walk-through S21): only under About */}
           {perf && !hd ? (
@@ -1604,6 +1677,7 @@ const styles = StyleSheet.create({
   eyeBox: { position: 'absolute', top: 0, left: 0, right: 0 },
   rightBtns: { flexDirection: 'row', alignItems: 'center', gap: 6, flexWrap: 'wrap', justifyContent: 'flex-end', flexShrink: 1, marginLeft: 'auto' },
   hdBtn: { minWidth: 40, height: 32, borderRadius: 8, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 8, borderWidth: 1, borderColor: '#444444', backgroundColor: 'rgba(0,0,0,0.55)' },
+  lookBtn: { flexDirection: 'row', gap: 4 },
   fullBtn: { width: 36, height: 32, borderRadius: 8, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: '#444444', backgroundColor: 'rgba(0,0,0,0.55)' },
   // a dark pill, so the frame box's lines never run through the words (walk-through S15)
   caption: { position: 'absolute', left: 8, bottom: 8, maxWidth: '96%', color: '#ffffff', fontSize: 11, backgroundColor: 'rgba(0,0,0,0.6)', borderRadius: 4, overflow: 'hidden', paddingHorizontal: 6, paddingVertical: 2 },
