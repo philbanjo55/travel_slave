@@ -2110,6 +2110,103 @@ def emily_3d():
     print('INFO em3d texts: ' + ' | '.join(x for x in c.all_texts if len(x.strip()) > 2)[:1200], flush=True)
 
 
+TRIP_YOSEMITE = 'Yosemite Winter 2027'
+
+
+def snow_look(tag='snow-look'):
+    """Snow look (9 Dec 2026, branch claude/snow-looks): Yosemite Winter 2027 -> Tunnel View -> Sun & Moon -> 3D. Its boxes
+    carry 2+ ground colours (color_alts): the "Snow look: <label> (<when>)" button is there; a tap changes its label and
+    swaps the colour in the page that is up (no restart: the foreground stays 'showing', the view stays drawn); then it is
+    tapped round to the look it started on, so the next run starts the same. Checks snow-look-* (offline-snow-look-*)."""
+    s = V.home()
+    if not (V.find_scroll(TRIP_YOSEMITE, exact=True) or V.find_scroll(TRIP_YOSEMITE)):
+        V.check(f'{tag}-trip', False, 'no Yosemite Winter 2027 row: ' + ' | '.join(C.capture(0.5).all_texts)[:200]); return
+    p = C.capture(5)
+    V.check(f'{tag}-trip', V.has(p, 'DAY ') or any(c['label'].lower().startswith('stops: all') for c in p.clickables), 'Yosemite trip open')
+    stop = open_stop_card('Tunnel View', tag)
+    V.check(f'{tag}-stop', stop is not None, (stop or 'no Tunnel View card')[:80])
+    if stop is None:
+        return
+    time.sleep(4)
+    st = scroll_find('SUN & MOON', 14)
+    V.check(f'{tag}-section', st is not None, 'Sun & Moon section')
+    if st is None:
+        return
+    st = section_to(st, lo=0.22, hi=0.45)
+    V.tap_text(st, '3D', exact=True)   # 3D is the default tab; the tap does nothing then
+    f0 = scroll_find('Open the 3D view full screen', 8)
+    if f0 is not None:
+        mid_screen(f0, 'Open the 3D view full screen')
+    t0 = time.time(); ok = False; c = C.capture(2)
+    for _ in range(40):
+        if V.has(c, 'Looking '):
+            ok = True; break
+        c = C.capture(3)
+    V.check(f'{tag}-ready', ok, f'drawn {time.time() - t0:.0f} s after the tab tap' if ok else 'no caption')
+    if not ok:
+        print(f'INFO {tag} on screen: ' + ' | '.join(x for x in c.all_texts if len(x.strip()) > 2)[:1500], flush=True); return
+    # the foreground first (the colour files are part of it): the swap is then made in the page that is up
+    fg_label = 'Foreground (trees and buildings near you)'
+    fg = None; t1 = time.time()
+    for _ in range(60):
+        c = C.capture(2)
+        fg = next((x['label'] for x in c.clickables if fg_label in x['label']), None)
+        if fg is None or ', showing' in fg or V.has(c, "foreground didn't load") or V.has(c, 'foreground was too heavy'):
+            break
+        time.sleep(2)
+    print(f'INFO {tag} foreground: {(fg or "no Foreground button")[:90]} after {time.time() - t1:.0f} s', flush=True)
+    def look_btn(st):
+        return next((x for x in st.clickables if x['label'].startswith('Snow look:')), None)
+    def say(b):
+        return b['label'].split(' | ')[0] if b else None
+    b0 = look_btn(c)
+    V.check(f'{tag}-button', b0 is not None, say(b0) or ('buttons: ' + ' | '.join(x['label'][:24] for x in c.clickables)[:500]))
+    if b0 is None:
+        return
+    first = say(b0)
+    C.tap(b0['xy']); time.sleep(2.5)
+    c = C.capture(1); b1 = look_btn(c)
+    if b1 is not None and say(b1) == first:   # (the label follows the panel's state: give it a moment)
+        time.sleep(3); c = C.capture(1); b1 = look_btn(c)
+    V.check(f'{tag}-changed', b1 is not None and say(b1) != first, f'{first} -> {say(b1)}')
+    note = next((t for t in c.all_texts if "isn't on this phone yet" in t), None)
+    if note:
+        print(f'INFO {tag}: {note}', flush=True)
+    fg2 = next((x['label'] for x in c.clickables if fg_label in x['label']), None)
+    if fg and ', showing' in fg:   # in place: the foreground was not thrown away and rebuilt
+        V.check(f'{tag}-no-restart', fg2 is not None and ', showing' in fg2, (fg2 or 'no Foreground button')[:90])
+    time.sleep(5)
+    c = C.capture(1)
+    V.check(f'{tag}-view-alive', V.has(c, 'Looking ') and C.app_alive(), 'view still drawn 5 s after the new look')
+    V.show(f'{tag}-after', c)
+    print(f'INFO {tag} texts: ' + ' | '.join(x for x in c.all_texts if len(x.strip()) > 2)[:1000], flush=True)
+    # round to the look it started on (2 or 3 looks): at most 4 more taps
+    for _ in range(4):
+        b = look_btn(c)
+        if b is None or say(b) == first:
+            break
+        C.tap(b['xy']); time.sleep(3); c = C.capture(1)
+    V.check(f'{tag}-back', say(look_btn(c)) == first, f'back on {say(look_btn(c))}')
+    V.check(f'{tag}-alive', C.app_alive())
+    V.back(); time.sleep(2)
+
+
+def offline_snow_look():
+    """The snow look with no signal: every look's colour file was saved with the trip (saveTripTerrain), so the button
+    still changes the look. Network off, fresh start; checks offline-snow-look-*."""
+    global OFFLINE
+    orig = V.check
+    C.adb('shell', 'svc', 'wifi', 'disable'); C.adb('shell', 'svc', 'data', 'disable'); time.sleep(6)
+    OFFLINE = True
+    V.check = lambda name, ok=None, note='': orig('offline-' + name, ok, note)
+    try:
+        C.launch()
+        snow_look()
+    finally:
+        V.check = orig; OFFLINE = False
+        C.adb('shell', 'svc', 'wifi', 'enable'); C.adb('shell', 'svc', 'data', 'enable'); time.sleep(10)
+
+
 def faroes_3d():
     """Faroes foreground in the app (13 Nov 2026): on Faroes Live, today's first shot stop -> Sun & Moon -> 3D draws, the
     foreground (aerial photo colour, houses, water) comes in, and the Faroese agency's credit line shows."""
@@ -8643,7 +8740,7 @@ def day_fold():
 
 
 def main():
-    sections = R.SECTIONS + (trip_order, find_spot, sun_3d, overhead_walk, stops_page, today_auto_open, side_by_side_card, plan_check_card, replan_now_card, ghost_accept, plans_tab, tell_t, tell_t_setup, faroes_3d, emily_3d, offline_3d, jenny_3d, offline_jenny, option3_shots, option3_checks, weather_grid, offline_o3, sense_tour, sense_tour_deep, sense_tour_deep2, sense_proof, day_review, bug_hunt2, day_ttag, day_fold)
+    sections = R.SECTIONS + (trip_order, find_spot, sun_3d, overhead_walk, stops_page, today_auto_open, side_by_side_card, plan_check_card, replan_now_card, ghost_accept, plans_tab, tell_t, tell_t_setup, faroes_3d, emily_3d, offline_3d, jenny_3d, offline_jenny, option3_shots, option3_checks, weather_grid, offline_o3, sense_tour, sense_tour_deep, sense_tour_deep2, sense_proof, day_review, bug_hunt2, day_ttag, day_fold, snow_look, offline_snow_look)
     # E2E_ONLY = comma list of section names: the workflow runs the sections on several emulators at once (16 Nov 2026)
     only = [x.strip() for x in os.environ.get('E2E_ONLY', '').split(',') if x.strip()]
     if only:
@@ -8652,7 +8749,7 @@ def main():
     for st in sections:
         # Every section starts on a fresh app (16 Nov 2026): one software-graphics freeze in 3D used to leave the app hung
         # and fail every later section with 'no Training trips row'. offline_3d makes its own fresh start.
-        if st not in (offline_3d, offline_jenny):
+        if st not in (offline_3d, offline_jenny, offline_snow_look):
             try:
                 C.launch()
             except Exception as e:

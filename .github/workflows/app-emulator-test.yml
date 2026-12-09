@@ -90,7 +90,7 @@ jobs:
       # 28 Nov 2026: walk = 'walk like Phil' on the robot trip (Re-plan, nail, Re-plan, Use T's plan, checked against
       # the server). A dispatch with input 'only' runs just those sections on one emulator (the nightly walk).
       # 1 Dec 2026: proof = sense_proof, one check per walk-through fix (scratchpad/sense/PROOF.md) on Teton Live.
-      matrix: ${{ fromJSON(github.event.inputs.only && format('{{"include":[{{"shard":"pick","only":"{0}"}}]}}', github.event.inputs.only) || '{"include":[{"shard":"o3","only":"option3_checks,stops_page,weather_grid"},{"shard":"p1","only":"replan_now_card,ghost_accept,plan_check_card,tell_t,tell_t_setup,today_auto_open"},{"shard":"r1","only":"robot_chips,robot_accept,robot_replan,robot_replan_restart,robot_tell,robot_faults,robot_walk,day_review,bug_hunt2"},{"shard":"off","only":"offline_o3"},{"shard":"fo","only":"find_spot"},{"shard":"proof","only":"sense_proof"}]}') }}
+      matrix: ${{ fromJSON(github.event.inputs.only && format('{{"include":[{{"shard":"pick","only":"{0}"}}]}}', github.event.inputs.only) || '{"include":[{"shard":"o3","only":"option3_checks,stops_page,weather_grid"},{"shard":"p1","only":"replan_now_card,ghost_accept,plan_check_card,tell_t,tell_t_setup,today_auto_open"},{"shard":"r1","only":"robot_chips,robot_accept,robot_replan,robot_replan_restart,robot_tell,robot_faults,robot_walk,day_review,bug_hunt2"},{"shard":"off","only":"offline_o3"},{"shard":"fo","only":"find_spot"},{"shard":"proof","only":"sense_proof"},{"shard":"snow","only":"snow_look,offline_snow_look"}]}') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
