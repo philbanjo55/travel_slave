@@ -37,6 +37,7 @@ Cron times are UTC (give Phil Eastern times).
 | Notes ("Tell T") on or off, plan check on or off | section 7 | off |
 | How long the practice copy should run | section 8 | 14 days |
 | Web viewer wanted? | section 11 | skip |
+| **AllTrails GPX** for every stop with a hike, ski or snowshoe route (on the AllTrails page: Download route, GPX) | trail lines on the 3D overhead map, the exact far end / viewpoint of the route as the shot pin, length and climb in the stop notes | no route on the map, shot pins at a guess (Yosemite 9 Dec 2026: Artist Point was pinned 600 m off until the GPX came). AllTrails blocks automated reading: only Phil can export |
 
 ---
 
@@ -139,7 +140,17 @@ One script does it: `tools/sun3d/build_trip_terrain.py` (details in `tools/sun3d
 4. Apply `<work dir>/terrain_<region>.sql` as a migration (upload first: the app fetches a file as soon as its row exists).
 5. Look at two stops in the TEST app (Sun & Moon -> 3D): one close subject, one wide view. The line under the view says how many of the trip's areas are saved on the phone. Opening the trip once with signal saves them all.
 
-Check (Claude): every starred shot's stand pin falls inside a `terrain_regions` box. `trip_readiness` does not look at this.
+Check (Claude): every starred shot's stand pin falls inside a `terrain_regions` box.
+
+### 4c. Trail routes (AllTrails GPX, Phil exports, Claude loads)
+
+Phil, 9 Dec 2026: every trip gets its hiking / ski / snowshoe routes on the 3D overhead map. For each stop with a route:
+1. Phil exports the GPX from the AllTrails page (Download route) and sends the file.
+2. Claude uploads the raw file to bucket `uploads` at `alltrails/<trip>_<route>.gpx` and inserts a `trail_routes` row (trip_id, stop_id, name, kind public|own, source 'alltrails_gpx', alltrails_url, gpx_path, points, length_m, gain_m, climb_m, closed_loop, bounds, geom = GeoJSON LineString [lng, lat, ele], profile [[metres along, ele], ...], check_notes, activity hike|ski|snowshoe). Copy the shape of an existing row.
+3. The viewpoint at the far end of an out-and-back (or the named point on a loop) becomes / corrects the shot's stand pin (`coord_confidence 'confirmed'`); put length, climb and time in the stop's notes.
+4. Check in the app: the overhead 3D view draws the route; the 3D build's close-up boxes cover the viewpoint.
+
+ `trip_readiness` does not look at this.
 
 ## 5. Stop settings and drive matrix (Claude suggests, Phil confirms)
 
