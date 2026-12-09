@@ -44,10 +44,10 @@ for r in J('range/range.json'):
 DET = []
 for r in sorted(J('det/detail.json'), key=lambda r: r['id']):
     r = dict(r)
-    for k in ('path', 'mask_path', 'leaf_mask_path', 'water_path', 'color_path'): r[k.replace('path', 'bytes')] = take(f"{Yd}/det/files/{r[k]}")
+    for k in ('path', 'mask_path', 'leaf_mask_path', 'water_path', 'color_path') + (('brush_path',) if r.get('brush_path') else ()): r[k.replace('path', 'bytes')] = take(f"{Yd}/det/files/{r[k]}")
     r['note'] = ('USGS 3DEP 1 m DEM CA_YosemiteNP_2019_D19 (2019 lidar), 1.5 km at 1 m round the stand spots: bare ground and water. '
                  'Water: OpenStreetMap via Overture Maps (the Merced, creeks and falls as streams). Trees: Meta / WRI canopy height (satellite), '
-                 'bare or evergreen in early March from Sentinel-2 6 Mar 2026. Colour: USDA NAIP, snow from Sentinel-2. Buildings are the yob_* house tiles.')
+                 'bare or evergreen in early March from Sentinel-2 6 Mar 2026. Low brush 0.5-2 m (brush_path) from the same canopy model. Colour: USDA NAIP, snow from Sentinel-2. Buildings are the yob_* house tiles.')
     DET.append(r)
 HT = []
 for r in J('houses/house_tiles.json'):
@@ -75,7 +75,7 @@ C_R = ['id', 'north', 'south', 'west', 'east', 'n', 'width_m', 'depth_m', 'base_
 C_N = ['id', 'parent', 'north', 'south', 'west', 'east', 'n', 'width_m', 'depth_m', 'base_m', 'step_m', 'path', 'bytes', 'note', 'color_path', 'color_bytes']
 C_G = ['id', 'parent', 'north', 'south', 'west', 'east', 'n', 'width_m', 'depth_m', 'base_m', 'step_m', 'cell_m', 'path', 'bytes', 'note']
 C_D = ['id', 'parent', 'north', 'south', 'west', 'east', 'n', 'width_m', 'depth_m', 'base_m', 'step_m', 'cell_m', 'path', 'bytes', 'mask_path', 'mask_bytes', 'water_path', 'water_bytes',
-       'water_n', 'water_north', 'water_south', 'water_west', 'water_east', 'color_path', 'color_bytes', 'bare', 'leaf_mask_path', 'leaf_mask_bytes', 'note']
+       'water_n', 'water_north', 'water_south', 'water_west', 'water_east', 'color_path', 'color_bytes', 'bare', 'leaf_mask_path', 'leaf_mask_bytes', 'brush_path', 'brush_bytes', 'brush_count', 'note']
 C_H = ['id', 'parent', 'north', 'south', 'west', 'east', 'path', 'bytes', 'count', 'note']
 C_T = ['id', 'parent', 'north', 'south', 'west', 'east', 'n', 'lod', 'step_m', 'cell_m', 'path', 'bytes', 'trees', 'note', 'leaf_path', 'leaf_bytes']
 nb = sum(r['count'] for r in HT)
@@ -92,6 +92,8 @@ sql = f"""-- 3D sun view for 'Yosemite Winter 2027' (trip {Y.TRIP}, 3-7 Mar 2027
 --     mask v6 bare or evergreen from Sentinel-2 NDVI 6 Mar 2026, NAIP colour;
 --   {len(HT)} house tiles (yob_*, {nb:,} buildings): Overture Maps footprints (OSM, Microsoft, Esri, ODbL), heights mostly guessed;
 --   {len(TT) // 2} tree tiles x 2 levels (yoc_* / yocc_*, bare bit in yol_* / yoll_*): Meta / WRI canopy height.
+--   low brush (0.5-2 m) per close-up box: new columns brush_path / brush_bytes / brush_count on terrain_detail_regions_v4,
+--     read only by an app with the brush page (branch claude/sun3d-yosemite), older apps ignore them.
 -- Before applying: upload the {len(files)} files listed in upload.txt (bucket terrain, same names, {total:,} bytes).
 -- No other region's row is touched (dem_regions 'yosemite' is a different table and is left alone).
 insert into public.terrain_regions ({', '.join(C_R)}) values
@@ -103,6 +105,8 @@ on conflict (id) do nothing;
 insert into public.terrain_range_regions ({', '.join(C_G)}) values
 {vals(RANGE, C_G)}
 on conflict (id) do nothing;
+alter table public.terrain_detail_regions_v4 add column if not exists brush_path text,
+  add column if not exists brush_bytes integer, add column if not exists brush_count integer;
 insert into public.terrain_detail_regions_v4 ({', '.join(C_D)}) values
 {vals(DET, C_D)}
 on conflict (id) do nothing;
