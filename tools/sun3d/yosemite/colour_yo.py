@@ -37,10 +37,11 @@ log = tc.log
 class Winter:
     """tc.Winter with one pixel grid per scene (two tiles), plus NDVI (B04 / B08, 10 m) for the bare-or-evergreen call."""
 
-    def __init__(s, work, box=None, m=400):
+    def __init__(s, work, box=None, m=400, scenes=None):
         s.cache = os.path.join(work, 'cache', 's2'); box = box or REGION
         g = tc.latlng_grid(box, 64, 64); e, n = tc.TO_UTM.transform(g[0], g[1]); s.sc = []
-        for sid, url, saz, sel, X0, Y0 in SCENES:
+        for sc_ in (scenes or SCENES):
+            sid, url, saz, sel, X0, Y0 = sc_[:6]; off = sc_[6] if len(sc_) > 6 else 0.0   # reflectance offset (baseline 04.00 on: -0.1)
             c0, c1 = int((e.min() - m - X0) // 10), int((e.max() + m - X0) // 10) + 1
             r0, r1 = int((Y0 - n.max() - m) // 10), int((Y0 - n.min() + m) // 10) + 1
             if r1 <= 0 or r0 >= 10980: continue
@@ -50,7 +51,7 @@ class Winter:
             g20 = tc.cog_window(s.cache, url + 'B03.tif', 1, r0 // 2, r1 // 2 + 1, c0 // 2, c1 // 2 + 1)[..., 0]
             w20 = tc.cog_window(s.cache, url + 'B11.tif', 0, r0 // 2, r1 // 2 + 1, c0 // 2, c1 // 2 + 1)[..., 0]
             scl = tc.cog_window(s.cache, url + 'SCL.tif', 0, r0 // 2, r1 // 2 + 1, c0 // 2, c1 // 2 + 1)[..., 0]
-            s.sc.append(dict(id=sid, url=url, tci=tci, g=g20, w=w20, scl=scl, az=saz, el=sel, X0=X0, Y0=Y0, r0=r0, c0=c0, r1=r1, c1=c1))
+            s.sc.append(dict(id=sid, url=url, tci=tci, g=g20, w=w20, scl=scl, az=saz, el=sel, X0=X0, Y0=Y0, r0=r0, c0=c0, r1=r1, c1=c1, off=off))
 
     def _rc(s, sc, lng, lat):
         e, n = tc.TO_UTM.transform(lng, lat)
@@ -63,8 +64,8 @@ class Winter:
             r10, c10, r20, c20 = s._rc(sc, lng, lat)
             inside = (r10 >= 0) & (c10 >= 0) & (r10 < sc['tci'].shape[0] - 1) & (c10 < sc['tci'].shape[1] - 1)
             rgb = np.stack([ndimage.map_coordinates(sc['tci'][..., i].astype(np.float32), [r10, c10], order=1, mode='nearest') for i in range(3)], -1) / 255
-            g = ndimage.map_coordinates(sc['g'].astype(np.float32), [r20, c20], order=1, mode='nearest') * 1e-4
-            w = ndimage.map_coordinates(sc['w'].astype(np.float32), [r20, c20], order=1, mode='nearest') * 1e-4
+            g = ndimage.map_coordinates(sc['g'].astype(np.float32), [r20, c20], order=1, mode='nearest') * 1e-4 + sc.get('off', 0.0)
+            w = ndimage.map_coordinates(sc['w'].astype(np.float32), [r20, c20], order=1, mode='nearest') * 1e-4 + sc.get('off', 0.0)
             cl = ndimage.map_coordinates(sc['scl'], [np.round(r20), np.round(c20)], order=0, mode='nearest')
             raw = ndimage.map_coordinates(sc['tci'][..., 1], [np.round(r10), np.round(c10)], order=0, mode='nearest')
             ok = inside & (raw > 0) & ~np.isin(cl, [0, 1, 8, 9, 10]) & (used < 0)
@@ -88,7 +89,7 @@ class Winter:
         return out
 
 
-def wide(work, win=None):
+def wide(work, win=None, name='yosemite_s2_winter.jpg', ecache='wide_E.npy'):
     win = win or Winter(work); F = os.path.join(work, 'files'); n = tc.WIDE_PX
     lng, lat = tc.latlng_grid(REGION, n, n); col, ndsi, green, used = win.sample(lng, lat)
     log('wide: ' + ', '.join(f"{sc['id'][4:20]} {100 * np.mean(used == k):.1f} %" for k, sc in enumerate(win.sc)) + f", none {100 * np.mean(used < 0):.2f} %")
@@ -110,26 +111,26 @@ def wide(work, win=None):
         import build_detail as bd
         for i in range(3): seen[..., i] = np.where(miss, bd.fill(seen[..., i], ~miss), seen[..., i])
     log('wide: snow %.0f %% of the area, E 5/50/95 %%: %s' % (100 * fs.mean(), np.percentile(E, [5, 50, 95]).round(2)))
-    p = os.path.join(F, 'yosemite_s2_winter.jpg'); nb = tc.save_jpeg(p, seen, 84); log('wide file', p, nb, 'bytes')
-    np.save(os.path.join(work, 'cache', 'wide_E.npy'), E.astype(np.float16))
+    p = os.path.join(F, name); nb = tc.save_jpeg(p, seen, 84); log('wide file', p, nb, 'bytes')
+    np.save(os.path.join(work, 'cache', ecache), E.astype(np.float16))
     return win
 
 
-def ensure_E(work, win):
-    p = os.path.join(work, 'cache', 'wide_E.npy')
-    if not os.path.exists(p): wide(work, win)
+def ensure_E(work, win, ecache='wide_E.npy', name='yosemite_s2_winter.jpg'):
+    p = os.path.join(work, 'cache', ecache)
+    if not os.path.exists(p): wide(work, win, name, ecache)
     return np.load(p)
 
 
-def near(work, rows, win=None):
-    win = win or Winter(work); E = ensure_E(work, win); F = os.path.join(work, 'files'); out = []
+def near(work, rows, win=None, E=None, suffix=''):
+    win = win or Winter(work); E = ensure_E(work, win) if E is None else E; F = os.path.join(work, 'files'); out = []
     for r in rows:
         px = min(2048, 2 * r['n'])
         nb = tc.naip(work, r, px, px); fs, nd = tc.winter_at(win, E, r, px, px)
         seen, st = tc.winterize(nb, fs, nd)
-        p = os.path.join(F, f"{r['id']}_colour.jpg"); b = tc.save_jpeg(p, seen, 82)
+        p = os.path.join(F, f"{r['id']}_colour{suffix}.jpg"); b = tc.save_jpeg(p, seen, 82)
         out.append(dict(id=r['id'], color_path=os.path.basename(p), color_bytes=b, px=px, **st)); log('near', r['id'], px, b, st)
-    json.dump(out, open(os.path.join(work, 'near_colour.json'), 'w'), indent=1)
+    json.dump(out, open(os.path.join(work, f'near_colour{suffix}.json'), 'w'), indent=1)
     return out
 
 

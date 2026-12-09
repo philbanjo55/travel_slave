@@ -1,4 +1,4 @@
--- 3D sun view for 'Yosemite Winter 2027' (trip 9aafecb8-0444-4b9e-89f6-13070c54f350, 3-7 Mar 2027). DRAFT, NOT applied.
+-- 3D sun view for 'Yosemite Winter 2027' (trip 9aafecb8-0444-4b9e-89f6-13070c54f350, 3-7 Mar 2027). Applied 9 Dec 2026 (Phil: "put it there now").
 -- Built by tools/sun3d/yosemite/ (README.md there), the NEW_TRIP_SOP 4b stack, new rows only (ids 'yosemite', yo*):
 --   wide region 'yosemite' (67 x 52 km): public terrarium tiles zoom 13 at 2048 (~33 m), data check PASS (Copernicus -3.2 m,
 --     3DEP 1 m DEM +2.3 m at the stops). Colour: Sentinel-2 L2A 6 Mar 2026 (snow on the rims, light of 11 AM divided out);
