@@ -50,3 +50,27 @@ model, so grass is not called brush. Result: 2-10% of each box, 3,600-10,000 pla
 weak below 2 m, so this finds the larger shrub patches, not every bush. The page draws them as small trees in the tree
 mesh (same switch, 8 m clear zone, thinning while moving); measured on 6 shots: same sun times, same peak memory, the
 foreground ~0.3 s slower in a CPU-slowed headless browser.
+
+## Second round (9 Dec 2026): snowy-day colour, laser trees
+
+**Snowy day** (`snow_scan.py`, `snow_colour_yo.py`): the first build's pass (Sentinel-2, 6 Mar 2026) had a bare valley
+floor, so the close-ups lost the snow the plain first view paints. `snow_scan.py col` rated every 11SKB pass of 20 Feb -
+20 Mar 2017-2026 on the valley floor (37.712-37.756 N, 119.665-119.545 W, ground under 1,250 m: 11.3 km2 of 20 m pixels)
+by cloud (SCL 3 / 8 / 9 / 10) and snow (NDSI over 0.4, green over 0.15, the -0.1 offset of baseline 04.00 on taken off),
+also on the open ground the close-up masks know (no canopy, 2.3 km2). Winner: **7 Mar 2023**, 0 % cloud on the floor,
+snow on 42.6 % of the floor (forest included) and 75.3 % of its open ground; 6 Mar 2026: 0.4 / 1.4 %. 2 Mar 2023 fills
+(0 % cloud). Then the same Teton method with those scenes, plus one rule: ground steeper than 40-55 degrees (from the
+box's own DEM) keeps the photo's rock colour, so the walls and spires stay rock. Files `yosemite_s2_snow.jpg`,
+`<near id>_colour_snow.jpg`, `<detail id>_colour_snow.jpg`.
+
+    python3 snow_scan.py col
+    python3 snow_colour_yo.py col --near range/near.json --near-files out --det det [--masks lidar] [--only id --skip-wide]
+
+**Laser trees** (`lidar_yo.py`, `apply_lidar_yo.py`): the 2019 survey's point cloud (CA_YosemiteNP_2019_D19, 1 km LAZ
+tiles of 170-615 MB, only on rockyweb.usgs.gov, ~120 KB/s, 429 waiting room on quick repeats: `get_laz.sh` one stream,
+resumes, waits 2-5 min on a 429). `lidar_yo.py grid lidar <tile.laz>` = per 1 m cell ground (mean class 2), canopy
+(highest class 3-5 return above it), low vegetation 0.5-2 m, building class tops; `lidar_yo.py apply lidar --det det
+--trees trees --col-work col --grids <npz,...> --pins wide/pins.json --buildings houses/overture_buildings.json --wide
+col/files/yosemite_z13.png` puts it into the close-up masks (yod2_*), brush and tree tiles (yoc2_*, yocc2_*, yol2_*,
+yoll2_*) where a tile covers them, the canopy model elsewhere. `sql_lidar_snow_yo.py lidar col out <migration>` = the
+update migration (updates only, new names) + `out/upload2.txt`.
