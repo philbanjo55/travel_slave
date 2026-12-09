@@ -11,6 +11,7 @@ Faroes and Bethlehem builders are imported, never changed). Work dirs below are 
 | near (4 boxes, ~7 m) | `terrain_near_regions` `yo_*`, `yo_*_dem.png` + `_colour.jpg` | USGS 3DEP 1 m DEM CA_YosemiteNP_2019_D19 (`build_range_yo.py near`), NAIP to March (`colour_yo.py near`) | the terrarium z14 boxes FAILED (2 of 4 broken) and were replaced |
 | range (7 boxes, 10.24 km at 5 m; sun times) | `terrain_range_regions` `yor_*` | the same 1 m DEM (`build_range_yo.py build`) | Half Dome +0.3, El Capitan +0.6, Clouds Rest +1.4, Sentinel Dome +0.4 m: PASS |
 | close-up (14 boxes, 1.5 km at 1 m, bare) | `terrain_detail_regions_v4` `yod15_*` | 1 m DEM; water OpenStreetMap (Overture base/water); trees Meta / WRI canopy height; bare / evergreen Sentinel-2 NDVI 6 Mar 2026; NAIP colour (`build_detail_yo.py`) | ground vs the wide grid per box in `det/detail.json` |
+| low brush (0.5-2 m, close-up boxes) | `terrain_detail_regions_v4.brush_path` (new columns), `yod15_*_brush.png` | the same canopy model cell by cell, 2.5 m clear of crowns 3 m+, plant per local top (`brush_yo.py`) | drawn only, needs the brush page (branch commit b36c0ce); brush off = pixel-identical page |
 | houses (park) | `terrain_house_tiles` `yob_*` | Overture Maps footprints, heights mostly guessed (`houses_yo.py`) | |
 | trees (park, 12.5 km round the stand spots) | `terrain_tree_tiles` `yoc_*` / `yocc_*`, leaf `yol_*` / `yoll_*` | Meta / WRI canopy height California v5 at 2.4 m (`trees_yo.py`) | |
 
@@ -29,8 +30,10 @@ Order (work dirs under `yose3d/`):
         --buildings houses/overture_buildings.json --water water/overture_water.json
     python3 houses_yo.py build houses --buildings houses/overture_buildings.json --dem-work range --wide wide/files/yosemite_z13.png
     python3 trees_yo.py build trees --pins wide/pins.json --col-work col --wide wide/files/yosemite_z13.png
+    python3 brush_yo.py build det --col-work col --buildings houses/overture_buildings.json
     python3 sql_yo.py yose3d yose3d/out supabase/migrations/20261209100000_terrain_yosemite.sql
-    python3 render_jobs.py yose3d/out/rows.json wide/pins.json jobs.json ; node rv_yo.js page out renders jobs.json
+    python3 render_jobs.py yose3d/out/rows.json wide/pins.json jobs.json ; node rv_yo.js page out renders jobs.json   # BRUSH=0 leaves the brush out
+    python3 sheet_yo.py renders jobs.json renders/sheet
 
 Overture footprints / water: `release/2026-11-18.0` on `overturemaps-us-west-2` (S3, parquet row groups read by range
 request; scratchpad `ov_read.py` / `ov_water.py`). Credits (in the region row's `color_credit`): USGS 3DEP, Copernicus
@@ -39,3 +42,11 @@ Sentinel-2 (ESA), USDA NAIP, Meta / WRI canopy height (CC BY 4.0), Overture Maps
 Known limits: canopy heights are a model (tall conifers read low, ~30 m at most where real ones reach 40-50 m); house
 heights are guessed for four buildings in five; the bare / evergreen call is a satellite NDVI threshold, not a fitted
 model; stored stop heights (`stops.elevation_m`) are ~6 m above the DEM in the middle and up to 57 m off (not the DEM).
+
+Low brush (Phil, Dec 2026: the Teton build draws nothing under 2 m): `brush_yo.py` keeps model cells of 0.5-2 m that are
+not tree / water / stream / building, read as a plant on the summer photo and lie 2.5 m or more from any crown 3 m or
+taller (the model smooths every crown down to the ground over 1-3 m: that flank is not brush). Meadows read ~0 in the
+model, so grass is not called brush. Result: 2-10% of each box, 3,600-10,000 plants a box, 13-29 KB a file. The model is
+weak below 2 m, so this finds the larger shrub patches, not every bush. The page draws them as small trees in the tree
+mesh (same switch, 8 m clear zone, thinning while moving); measured on 6 shots: same sun times, same peak memory, the
+foreground ~0.3 s slower in a CPU-slowed headless browser.

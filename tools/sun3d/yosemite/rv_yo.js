@@ -5,7 +5,7 @@
 //   node rv_yo.js <page dir> <files dir> <out dir> <jobs.json> [only keys]
 // jobs (render_jobs.py): [{key, eye, target, focal, mins (local PST minutes on 5 Mar 2027), base: true = the plain wide
 //   grid only, region, near, range, detail (rows or null), houses, trees (row lists), W, H}]; files by name in <files dir>
-// env: WAIT (ms after the foreground, default 6000), BLOCK=1 (refuse every network request)
+// env: WAIT (ms after the foreground, default 6000), BLOCK=1 (refuse every network request), BRUSH=0 (leave the low brush out)
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path'), { execSync } = require('child_process');
 const [, , pageDir, FILES, outDir, jobsFile, only] = process.argv;
 const J = f => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -64,7 +64,7 @@ const rssNow = () => { try { const rows = execSync('ps -eo pid=,ppid=,rss=').toS
         const det = j.detail || null, rng = j.range || null;
         const hts = j.houses || [], tts = j.trees || [];
         const leaf = det && det.leaf_mask_path ? (/_mask_v6\.png$/.test(det.leaf_mask_path) ? 2 : 1) : undefined;
-        const fo = { detail: det ? { n: det.n, north: det.north, south: det.south, west: det.west, east: det.east, base: det.base_m, step: det.step_m, width: det.width_m, depth: det.depth_m, bare: det.bare, leaf } : undefined,
+        const fo = { detail: det ? { n: det.n, north: det.north, south: det.south, west: det.west, east: det.east, base: det.base_m, step: det.step_m, width: det.width_m, depth: det.depth_m, bare: det.bare, leaf, brush: det.brush_path && process.env.BRUSH !== '0' ? true : undefined } : undefined,
           water: det && det.water_path ? { n: det.water_n, north: det.water_north, south: det.water_south, west: det.water_west, east: det.water_east } : undefined, ice: R.ground !== 'green',
           canopy: tts.length ? { tiles: tts.map(t => ({ n: t.n, north: t.north, south: t.south, west: t.west, east: t.east, step: t.step_m, lod: t.lod ? 1 : 0 })), leaf: tts.every(t => !!t.leaf_path) } : undefined,
           range: rng ? { n: rng.n, north: rng.north, south: rng.south, west: rng.west, east: rng.east, base: rng.base_m, step: rng.step_m } : undefined,
@@ -73,7 +73,7 @@ const rssNow = () => { try { const rows = execSync('ps -eo pid=,ppid=,rss=').toS
         await p.evaluate(fo => window.S3D.fore(fo), fo);
         const DF = f => b64(f);
         if (rng) await feed(p, b64(rng.path), 'range');
-        if (det) { await feed(p, DF(det.path), 'detail'); await feed(p, DF(det.leaf_mask_path || det.mask_path), 'mask'); if (det.water_path) await feed(p, DF(det.water_path), 'water'); if (det.color_path) await feed(p, b64(det.color_path), 'color'); if (det.buildings_path) await feed(p, DF(det.buildings_path), 'bld'); }
+        if (det) { await feed(p, DF(det.path), 'detail'); await feed(p, DF(det.leaf_mask_path || det.mask_path), 'mask'); if (det.water_path) await feed(p, DF(det.water_path), 'water'); if (det.color_path) await feed(p, b64(det.color_path), 'color'); if (det.buildings_path) await feed(p, DF(det.buildings_path), 'bld'); if (det.brush_path && process.env.BRUSH !== '0') await feed(p, DF(det.brush_path), 'brush'); }
         if (N && N.color_path) await feed(p, b64(N.color_path), 'ncolor');
         if (R.color_path) await feed(p, b64(R.color_path), 'wcolor');
         for (let i = 0; i < hts.length; i++) await feed(p, b64(hts[i].path), 'house:' + i);
@@ -99,5 +99,5 @@ const rssNow = () => { try { const rows = execSync('ps -eo pid=,ppid=,rss=').toS
     } catch (e) { console.log(j.key, 'FAILED', String(e).slice(0, 300)); }
     clearInterval(timer); await b.close();
   }
-  fs.writeFileSync(path.join(outDir, `result${only ? '_' + only.replace(/,/g, '_') : ''}.json`), JSON.stringify(all, null, 1));
+  fs.writeFileSync(path.join(outDir, `result${only ? "_" + require("crypto").createHash("md5").update(only).digest("hex").slice(0, 10) : ""}.json`), JSON.stringify(all, null, 1));
 })();
