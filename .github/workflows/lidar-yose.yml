@@ -1,0 +1,80 @@
+name: lidar-yose
+
+# Yosemite laser trees (Phil, 9 Dec 2026: "run unattended"). One job per USGS laser tile under the stand spots:
+# download the tile from USGS, turn it into a 1 m grid (tools/sun3d/yosemite/lidar_yo.py grid), and save the grid to
+# storage uploads/lidar_yose/ through edge function lidar-upload. Runs on GitHub's machines, so it keeps going when no
+# Claude session is awake. Two tiles at a time (USGS throttles); a tile already saved is skipped, so a rerun resumes.
+# The repo is public: no secrets here, the run proves who it is with its OIDC token (audience lidar-upload).
+
+on:
+  push:
+    branches: [claude/lidar-yose]
+    paths: ['.github/workflows/lidar-yose.yml', 'tools/sun3d/yosemite/lidar_todo.json']
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: lidar-yose
+  cancel-in-progress: false
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      tiles: ${{ steps.t.outputs.tiles }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/sun3d/yosemite
+      - id: t
+        run: |
+          TOK=$(curl -sf -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=lidar-upload" | jq -r .value)
+          DONE=$(curl -sf -X POST -H "Authorization: Bearer $TOK" -H "Content-Type: application/json" -d '{"action":"list"}' https://ohshrzlvvxyovcjmdajc.supabase.co/functions/v1/lidar-upload | jq -c .done)
+          echo "already saved: $DONE"
+          echo "tiles=$(jq -c --argjson done "$DONE" '[.[] | select(.tile as $t | $done | index($t) | not) | .tile]' tools/sun3d/yosemite/lidar_todo.json)" >> "$GITHUB_OUTPUT"
+  tile:
+    needs: list
+    if: needs.list.outputs.tiles != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        tile: ${{ fromJson(needs.list.outputs.tiles) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/sun3d
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install "laspy[lazrs]" numpy scipy pyproj pillow
+      - name: Download ${{ matrix.tile }} from USGS
+        run: |
+          URL=$(jq -r --arg t "${{ matrix.tile }}" '.[] | select(.tile == $t) | .url' tools/sun3d/yosemite/lidar_todo.json)
+          BYTES=$(jq -r --arg t "${{ matrix.tile }}" '.[] | select(.tile == $t) | .bytes' tools/sun3d/yosemite/lidar_todo.json)
+          F=$RUNNER_TEMP/${{ matrix.tile }}.laz
+          for i in $(seq 1 30); do
+            code=$(curl -s -f -L -C - --max-time 3000 -o $F -w "%{http_code}" "$URL" || true)
+            have=$(stat -c %s $F 2>/dev/null || echo 0)
+            echo "try $i: http $code, $have of $BYTES bytes"
+            [ "$have" -ge "$BYTES" ] && break
+            if [ "$code" = 429 ]; then sleep $((600 + RANDOM % 300)); else sleep 60; fi
+          done
+          [ "$(stat -c %s $F)" -ge "$BYTES" ]
+          echo "LAZ=$F" >> "$GITHUB_ENV"
+      - name: Grid
+        run: |
+          mkdir -p $RUNNER_TEMP/grid
+          python tools/sun3d/yosemite/lidar_yo.py grid $RUNNER_TEMP/grid $LAZ
+          ls -la $RUNNER_TEMP/grid
+      - name: Save to storage
+        run: |
+          G=$RUNNER_TEMP/grid/${{ matrix.tile }}_grid.npz
+          TOK=$(curl -sf -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=lidar-upload" | jq -r .value)
+          SIGNED=$(curl -sf -X POST -H "Authorization: Bearer $TOK" -H "Content-Type: application/json" -d "{\"action\":\"sign\",\"tile\":\"${{ matrix.tile }}\"}" https://ohshrzlvvxyovcjmdajc.supabase.co/functions/v1/lidar-upload | jq -r .url)
+          curl -sf -X PUT -H "Content-Type: application/octet-stream" --data-binary @$G "$SIGNED" && echo saved
