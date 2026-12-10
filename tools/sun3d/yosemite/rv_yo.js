@@ -5,7 +5,8 @@
 //   node rv_yo.js <page dir> <files dir> <out dir> <jobs.json> [only keys]
 // jobs (render_jobs.py): [{key, eye, target, focal, mins (local PST minutes on 5 Mar 2027), base: true = the plain wide
 //   grid only, region, near, range, detail (rows or null), houses, trees (row lists), W, H}]; files by name in <files dir>
-// env: WAIT (ms after the foreground, default 6000), BLOCK=1 (refuse every network request), BRUSH=0 (leave the low brush out)
+// env: WAIT (ms after the foreground, default 6000), BLOCK=1 (refuse every network request), BRUSH=0 (leave the low brush out),
+//   TREES=0 (trees off, as the panel's buildings-only setting: to see what the ground draws)
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path'), { execSync } = require('child_process');
 const [, , pageDir, FILES, outDir, jobsFile, only] = process.argv;
 const J = f => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -49,7 +50,7 @@ const rssNow = () => { try { const rows = execSync('ps -eo pid=,ppid=,rss=').toS
       const R = j.region, N = j.base ? null : j.near;
       const lens = j.lens || { f: j.focal, fw: 120, fh: 96, box: true };
       const cfg = { n: R.n, north: R.north, south: R.south, west: R.west, east: R.east, W: R.width_m, D: R.depth_m, base: R.base_m, step: R.step_m, ground: R.ground,
-        eye: j.eye, target: j.target, focal: j.focal, lens, inline: false, treeStyle: 'shapes', trees: true, ice: R.ground !== 'green', view: j.view,
+        eye: j.eye, target: j.target, focal: j.focal, lens, inline: false, treeStyle: 'shapes', trees: process.env.TREES !== '0', ice: R.ground !== 'green', view: j.view,
         near: N ? { n: N.n, north: N.north, south: N.south, west: N.west, east: N.east, base: N.base_m, step: N.step_m } : undefined };
       await p.evaluate(c => window.S3D.init(c), cfg);
       await feed(p, b64(R.path)); if (N) await feed(p, b64(N.path), 'near');

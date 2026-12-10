@@ -108,20 +108,22 @@ def ease(f): return tc.smooth(f, 0.4, 0.6)
 def colour(a):
     F = os.path.join(a.work, 'files'); Q = Freq(a.work); rows = dict(wide=None, near=[], detail=[])
     # wide: the 6 Mar 2026 picture's ground (light divided out, as colour_yo.wide), snow laid where freq >= 0.5
+    only = a.only.split(',') if getattr(a, 'only', None) else None   # --only: just these close-up boxes (no wide, no near)
     win = cy.Winter(a.work); n = tc.WIDE_PX; lng, lat = tc.latlng_grid(cy.REGION, n, n)
-    if not os.path.exists(os.path.join(a.work, 'cache', 'wide_E.npy')): cy.wide(a.work, win, name='_wide_E_rebuild.jpg')   # the light of 6 Mar 2026 only
-    col, ndsi, green, used = win.sample(lng, lat); E = np.load(os.path.join(a.work, 'cache', 'wide_E.npy')).astype(np.float32)
-    E = np.clip(E, 0.22, 1.6); refl = col * 0.255
-    fs26 = tc.snow_frac(col, ndsi, green, E); ft = ease(Q.at(lng, lat))
-    bare = np.clip(refl / E[..., None] * 1.25, 0, 1); g = bare @ np.array([0.3, 0.59, 0.11]); bare = np.clip(g[..., None] + (bare - g[..., None]) * 0.8, 0, 1)
-    # where 6 Mar 2026 had snow but the typical day has none, its 'ground' is that snow: use the snow-free mean of the
-    # pixels round it (a dormant tan-grey) in its place
-    lowsnow = fs26 < 0.3
-    nb_ = np.stack([ndimage.uniform_filter(np.where(lowsnow, bare[..., i], 0), 31) / np.maximum(ndimage.uniform_filter(lowsnow.astype(float), 31), 1e-3) for i in range(3)], -1)
-    bare = np.where((fs26 >= 0.3)[..., None], nb_, bare)
-    alb = bare * (1 - ft[..., None]) + (tc.SNOW ** 1.613) * ft[..., None]; seen = alb ** 0.62
-    p = os.path.join(F, 'yosemite_s2_typ.jpg'); b = tc.save_jpeg(p, seen, 84); rows['wide'] = dict(id='yosemite', file=os.path.basename(p), bytes=b, white=float(ft.mean()))
-    print('wide', b, 'white', round(float(ft.mean()), 3), flush=True)
+    if not only:
+        if not os.path.exists(os.path.join(a.work, 'cache', 'wide_E.npy')): cy.wide(a.work, win, name='_wide_E_rebuild.jpg')   # the light of 6 Mar 2026 only
+        col, ndsi, green, used = win.sample(lng, lat); E = np.load(os.path.join(a.work, 'cache', 'wide_E.npy')).astype(np.float32)
+        E = np.clip(E, 0.22, 1.6); refl = col * 0.255
+        fs26 = tc.snow_frac(col, ndsi, green, E); ft = ease(Q.at(lng, lat))
+        bare = np.clip(refl / E[..., None] * 1.25, 0, 1); g = bare @ np.array([0.3, 0.59, 0.11]); bare = np.clip(g[..., None] + (bare - g[..., None]) * 0.8, 0, 1)
+        # where 6 Mar 2026 had snow but the typical day has none, its 'ground' is that snow: use the snow-free mean of the
+        # pixels round it (a dormant tan-grey) in its place
+        lowsnow = fs26 < 0.3
+        nb_ = np.stack([ndimage.uniform_filter(np.where(lowsnow, bare[..., i], 0), 31) / np.maximum(ndimage.uniform_filter(lowsnow.astype(float), 31), 1e-3) for i in range(3)], -1)
+        bare = np.where((fs26 >= 0.3)[..., None], nb_, bare)
+        alb = bare * (1 - ft[..., None]) + (tc.SNOW ** 1.613) * ft[..., None]; seen = alb ** 0.62
+        p = os.path.join(F, 'yosemite_s2_typ.jpg'); b = tc.save_jpeg(p, seen, 84); rows['wide'] = dict(id='yosemite', file=os.path.basename(p), bytes=b, white=float(ft.mean()))
+        print('wide', b, 'white', round(float(ft.mean()), 3), flush=True)
 
     def box(r, px, hpath, base, step, wm, dm, kind=None):
         if kind is None: nb = tc.naip(a.work, dict(id=r['id'], north=r['north'], south=r['south'], west=r['west'], east=r['east']), px, px)
@@ -136,12 +138,13 @@ def colour(a):
         w = st_[..., None] if kind is None else (st_ * (kind < 3))[..., None]
         return np.clip(seen * (1 - w) + rock * w, 0, 1), dict(st, white=float((ft * (1 - st_)).mean()), clear_passes_p50=float(np.median(Q.at(lo, la, 'cn'))))
 
-    for r in json.load(open(a.near)):
+    for r in ([] if only else json.load(open(a.near))):
         px = min(2048, 2 * r['n'])
         seen, st = box(r, px, os.path.join(a.near_files, r['path']), 0.0, 0.5, r['width_m'], r['depth_m'])
         p = os.path.join(F, f"{r['id']}_colour_typ.jpg"); b = tc.save_jpeg(p, seen, 82)
         rows['near'].append(dict(id=r['id'], file=os.path.basename(p), bytes=b, **st)); print('near', r['id'], b, st, flush=True)
     for r in json.load(open(os.path.join(a.det, 'detail.json'))):
+        if only and r['id'] not in only: continue
         mask = np.array(Image.open(os.path.join(a.det, 'files', r['mask_path'])))
         seen, st = box(r, r['n'], os.path.join(a.det, 'files', r['path']), r['base_m'], r['step_m'], r['width_m'], r['depth_m'], mask)
         p = os.path.join(F, f"{r['id']}_colour_typ.jpg"); b = tc.save_jpeg(p, seen, 82)
@@ -152,7 +155,7 @@ def colour(a):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['freq', 'colour']); ap.add_argument('work')
-    ap.add_argument('--near'); ap.add_argument('--near-files'); ap.add_argument('--det')
+    ap.add_argument('--near'); ap.add_argument('--near-files'); ap.add_argument('--det'); ap.add_argument('--only')
     a = ap.parse_args()
     if a.cmd == 'freq': freq(a.work)
     else: colour(a)

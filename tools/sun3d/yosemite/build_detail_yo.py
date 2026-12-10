@@ -3,6 +3,9 @@
 
   build_detail_yo.py plan  <work> --pins <pins.json> --near <near.json>
   build_detail_yo.py build <work> --pins <pins.json> --near <near.json> --dem-work <range work dir> --col-work <colour work dir> [--only id,id]
+        [--box id:north,south,west,east] [--fall-names 'Yosemite Creek' --fall-width 20]   (a box placed by hand; falls widened)
+  build_detail_yo.py falls <work> --rows <live detail rows json> --id <box> --files <dir of its live files> --water <json>
+        --fall-names 'Bridalveil Creek' --fall-width 15 [--fall-drop 40] [--prefix yod6]                     (an existing box's falls widened in place)
 
 There is no lidar POINT CLOUD to read here: the 2019 Yosemite survey's LAZ files are only on rockyweb.usgs.gov (refused
 by this environment's proxy) and the public Entwine bucket's Sierra Nevada survey has no points in or near the valley.
@@ -138,6 +141,61 @@ def wide_water(water, clat, clng):
     return dict(box=box, n=n, cls=cls, water_m2=float((cls > 0).sum() * WATER_CELL ** 2), still_m2=float((cls == 2).sum() * WATER_CELL ** 2))
 
 
+def given_boxes(specs, pins):
+    """Boxes placed by hand: 'id:north,south,west,east' (1 m cells, n = the side in metres): e.g. a fall's cliff that no
+    stand spot's own box reaches. The stand spots inside are listed for the pins report."""
+    out = []
+    for spec in specs:
+        bid, nums = spec.split(':'); box = tuple(float(v) for v in nums.split(','))
+        n = int(round((box[0] - box[1]) * Y.KZ / CELL)); st = [s for s in pins['shots'] if box[1] <= s['vlat'] <= box[0] and box[2] <= s['vlng'] <= box[3]]
+        stops = []
+        for s in st:
+            if s['stop'] not in stops: stops.append(s['stop'])
+        out.append(dict(id=bid, box=box, n=n, stops=stops, stands=sorted({(s['vlat'], s['vlng']) for s in st}), outside=[]))
+    return out
+
+
+def fall_cells(water, names, box, n, h, cell, width_m, slope_deg, min_drop=0.0):
+    """A fall as wide as it runs in spring: the named creeks' lines (OpenStreetMap) where they cross ground steeper than
+    slope_deg (or lie within 3 m of it), widened to width_m across, on steep ground only (the page draws a stream cell on
+    ground over 40 degrees, or just below one, as white falling water; a 2.5 m line is a hair at a kilometre)."""
+    nm = lambda w: (w.get('names') or {}).get('primary') if isinstance(w.get('names'), dict) else w.get('names')
+    sel = [w for w in water if nm(w) in names]
+    line = water_raster(sel, box, n) == 4
+    hs = ndimage.uniform_filter(h, 3); gy, gx = np.gradient(hs, cell); sl = np.degrees(np.arctan(np.hypot(gx, gy)))
+    steep = sl > slope_deg; near_steep = ndimage.binary_dilation(steep, iterations=max(1, int(round(3 / cell))))
+    seed = line & near_steep
+    if min_drop > 0:   # only where the creek goes over a real cliff: min_drop m of relief or more within 15 m (not a steep bank)
+        k = 2 * int(round(15 / cell)) + 1; seed &= (ndimage.maximum_filter(h, k) - ndimage.minimum_filter(h, k)) > min_drop
+    if not seed.any(): return np.zeros_like(line)
+    d = ndimage.distance_transform_edt(~seed) * cell
+    return (d <= width_m / 2) & ndimage.binary_dilation(steep, iterations=max(1, int(round(2 / cell))))
+
+
+def falls_patch(a):
+    """An existing box's falls widened in place (no rebuild): its live mask / mask_v6 / brush read from --files, fall_cells
+    added as stream (class 4; a tree or a brush plant on them removed), written under the new prefix (--prefix, so phones
+    fetch them again); heights, water and colour files unchanged. <work>/falls_updates.json = the row changes."""
+    from PIL import Image
+    rows = {r['id']: r for r in json.load(open(a.rows))}; r = rows[a.id]; box = (r['north'], r['south'], r['west'], r['east']); n = r['n']; cell = r['cell_m']
+    names = [x.strip() for x in a.fall_names.split(',') if x.strip()]; wat = json.load(open(a.water))
+    h = read_png(f"{a.files}/{r['path']}", r['base_m'], r['step_m']).astype(np.float64)
+    m = np.array(Image.open(f"{a.files}/{r['mask_path']}")); m6 = np.array(Image.open(f"{a.files}/{r['leaf_mask_path']}"))
+    br = np.array(Image.open(f"{a.files}/{r['brush_path']}")) if r.get('brush_path') else None
+    add = fall_cells(wat, names, box, n, h, cell, a.fall_width, a.fall_slope, a.fall_drop) & (m != 3) & (m != 4)
+    print(f"{a.id}: {int(add.sum()):,} cells to stream (trees on them {int((add & (m >= 8)).sum()):,}, brush plants {int((add & (br > 0)).sum()) if br is not None else 0})", flush=True)
+    F = f"{a.work}/files"; os.makedirs(F, exist_ok=True); stem = a.id.replace('yod15_', a.prefix + '_'); ch = {}
+    m = m.copy(); m[add] = 4; m6 = m6.copy(); m6[add] = 4
+    for k, arr, col in (('mask', m, 'mask_path'), ('mask_v6', m6, 'leaf_mask_path')):
+        p_ = f"{F}/{stem}_{k}.png"; bd.write_mask(p_, arr); ch[col] = os.path.basename(p_); ch[col.replace('path', 'bytes')] = os.path.getsize(p_)
+    if br is not None:
+        br = br.copy(); br[add] = 0; p_ = f"{F}/{stem}_brush.png"; bd.write_mask(p_, br)
+        ch.update(brush_path=os.path.basename(p_), brush_bytes=os.path.getsize(p_), brush_count=int((br > 0).sum()))
+    up_p = f"{a.work}/falls_updates.json"; ups = json.load(open(up_p)) if os.path.exists(up_p) else {}
+    ups[a.id] = dict(ch, added_cells=int(add.sum()), names=names, width_m=a.fall_width); json.dump(ups, open(up_p, 'w'), indent=1)
+    print(json.dumps(ups[a.id]))
+
+
 def plan(pins, nears):
     import argparse as ap_
     for r in nears: r['parent'] = Y.REGION
@@ -148,8 +206,10 @@ def plan(pins, nears):
 
 
 def build(a):
-    pins = json.load(open(a.pins)); nears = json.load(open(a.near)); boxes = plan(pins, nears)
+    pins = json.load(open(a.pins)); nears = json.load(open(a.near))
+    boxes = given_boxes(a.box, pins) if a.box else plan(pins, nears)
     if a.only: boxes = [b for b in boxes if b['id'] in a.only.split(',')]
+    fall_names = [x.strip() for x in (a.fall_names or '').split(',') if x.strip()]
     keys = ry.list_keys(a.dem_work); wide = read_png(f"{a.dem_work}/../wide/files/{Y.WIDE['path']}", Y.WIDE['base'], Y.WIDE['step'])
     blds = json.load(open(a.buildings)) if a.buildings else []
     wat = json.load(open(a.water))
@@ -175,6 +235,10 @@ def build(a):
             wl = ndimage.uniform_filter(bd.fill(np.where(area, lo9, 0.0), area), 15)
             water = area & (h - wl < 1.5)
         stream = (wr == 4) & ~water
+        if a.fall_width > 0 and fall_names:
+            add = fall_cells(wat, fall_names, box, n, h, cell, a.fall_width, a.fall_slope, a.fall_drop) & ~water & ~stream
+            print(f"  falls: {int(add.sum()):,} stream cells added on steep ground ({', '.join(fall_names)}, {a.fall_width:g} m wide)", flush=True)
+            stream |= add
         bl = buildings_raster(blds, box, n)
         can = canopy(f"{a.work}/chm", LA, LO)
         tree = (can >= 2.0) & (bd.box3(ndv) >= 0.08) & ~water & ~stream & ~ndimage.binary_dilation(bl, iterations=1)
@@ -235,10 +299,18 @@ def build(a):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['plan', 'build']); ap.add_argument('work')
-    ap.add_argument('--pins', required=True); ap.add_argument('--near', required=True); ap.add_argument('--dem-work'); ap.add_argument('--col-work')
+    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['plan', 'build', 'falls']); ap.add_argument('work')
+    ap.add_argument('--pins'); ap.add_argument('--near'); ap.add_argument('--dem-work'); ap.add_argument('--col-work')
+    ap.add_argument('--rows', help='falls: the live terrain_detail_regions_v4 rows (json)'); ap.add_argument('--id', help='falls: the box')
+    ap.add_argument('--files', help='falls: dir with the box\'s live files'); ap.add_argument('--prefix', default='yod6', help='falls: new file prefix')
     ap.add_argument('--buildings', help='Overture buildings json (footprints: no tree drawn on a roof)'); ap.add_argument('--only'); ap.add_argument('--water', help='Overture Maps water json (base theme, OpenStreetMap)')
+    ap.add_argument('--box', action='append', help="a box placed by hand, 'id:north,south,west,east' (replaces the plan)")
+    ap.add_argument('--fall-names', help='creeks (OpenStreetMap names, comma separated) whose falls are widened on steep ground')
+    ap.add_argument('--fall-width', type=float, default=0.0, help='fall width in m (0 = off: the 2.5 m line only)')
+    ap.add_argument('--fall-slope', type=float, default=40.0)
+    ap.add_argument('--fall-drop', type=float, default=0.0, help='falls: only where the ground drops this much within 15 m (0 = any steep crossing)')
     a = ap.parse_args(); os.makedirs(a.work, exist_ok=True)
+    if a.cmd == 'falls': falls_patch(a); return
     if a.cmd == 'plan':
         for b in plan(json.load(open(a.pins)), json.load(open(a.near))): print(b['id'], b['box'], b['n'], b['stops'], b['outside'])
         return

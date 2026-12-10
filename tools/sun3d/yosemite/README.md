@@ -88,3 +88,24 @@ root) prints these numbers.
 Laser tile 11SKB6377 (9 Dec): 57.0 M points, classes 1 15.6 M, 2 3.2 M, 3-5 38.1 M, 6 none. Cliff rule in `Grids`:
 where the ground drops over 30 m within 15 m a tree is measured from the highest ground within 2 m, cap 65 m. Masks
 keep the Teton format's limits (old mask 49.4 m, v6 48.6 m).
+
+## The falls (10 Dec 2026)
+
+The page draws a mask stream cell (4) on ground over 40 degrees, or just below one, as white falling water, and only inside
+a close-up box. Two problems kept Yosemite's falls from drawing: no stand spot's box reached Yosemite Falls (the footbridge
+shot used `yod15_sentinel_bridge`, whose north edge is at the foot of the lower fall), and a 2.5 m OpenStreetMap line is a
+hair at a kilometre; at Bridalveil the creek's water polygon above the brink covered the line, and the bank rule left the
+wall as plain ground.
+
+- `build_detail_yo.py build ... --box yod15_yosemite_falls:37.760467,37.746933,-119.605042,-119.587958 --fall-names "Yosemite Creek" --fall-width 20`:
+  a box placed by hand (upper fall, Middle Cascades, lower fall, the footbridge); the named creek widened to 20 m where it
+  crosses ground over 40 degrees (`fall_cells`), steep ground only. Then the usual stack: `brush_yo.py build`, the laser
+  (`apply_lidar_yo.detail` with tiles 11SKB7080 / 7180 / 7181, 51 % of the box), `snow_colour_yo.py --only ... --skip-wide`,
+  `typ_yo.py colour ... --only` (new: one box, no wide / near).
+- `build_detail_yo.py falls <work> --rows <live detail rows> --id yod15_bridalveil_fall_base --files <live files> --water ... --fall-names "Bridalveil Creek" --fall-width 15 --fall-drop 40`:
+  an existing box's masks patched in place (new names `yod6_*`; heights, water, colour unchanged); `--fall-drop` keeps the
+  widening to a real cliff (40 m of relief within 15 m), not the creek's steep banks above the brink.
+- `rv_yo.js` takes `TREES=0` (trees off) to see what the ground draws.
+
+Horsetail Fall (El Capitan's east face, 37.7313 N) is in no close-up box (the El Capitan boxes end at 37.7295 N) and no stand
+spot looks at it: not drawn.
