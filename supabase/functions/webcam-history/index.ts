@@ -20,6 +20,8 @@ import Anthropic from 'npm:@anthropic-ai/sdk';
 // POST {compare: 8, model: 'claude-haiku-5-5'} (v4, worksheet F1): labels up to compare (max 12) saved
 // frames again with another model into webcam_label_compare, to compare with the Opus labels. Its own
 // cap CLAUDE_COMPARE_CAP_USD (default 3), logged as purpose label_compare.
+// v5 (10 Dec 2026): a queued row whose image_path is set is labelled from Storage (Yosemite frames from the
+// halfdome.net archive, uploaded by halfdome-upload), not fetched from a template.
 
 const MODEL = Deno.env.get('CLAUDE_LABEL_MODEL') ?? 'claude-opus-5-5';
 const MONTHLY_CAP_USD = Number(Deno.env.get('CLAUDE_MONTHLY_CAP_USD') ?? 40);
@@ -195,7 +197,7 @@ Deno.serve(async (req) => {
     if (spentHistory >= HISTORY_CAP_USD) return json({ ok: false, error: 'history cap reached', spent: spentHistory });
 
     const { data: queued, error: qErr } = await supabase.from('webcam_history_labels')
-      .select('camera_code,taken_at,local_time').eq('status', 'queued').order('taken_at').limit(n);
+      .select('camera_code,taken_at,local_time,image_path').eq('status', 'queued').order('taken_at').limit(n);
     if (qErr) throw qErr;
     if (!queued?.length) return json({ ok: true, done: 0 });
     for (const f of queued) {
@@ -211,7 +213,16 @@ Deno.serve(async (req) => {
       let row: any;
       try {
         // webcam_cameras.history_url: the archive's address template when it differs from the live one.
-        const { buf } = await fetchFrame(cam.history_url ?? cam.image_url, f.local_time);
+        // v5 (10 Dec 2026, Yosemite halfdome.net frames): a row queued with image_path already saved in Storage
+        // (uploaded by halfdome-upload) is read from there; rows without one fetch the archive as before.
+        let buf: Uint8Array;
+        if (f.image_path) {
+          const { data: blob, error: dErr } = await supabase.storage.from('webcams').download(f.image_path);
+          if (dErr) throw dErr;
+          buf = new Uint8Array(await blob.arrayBuffer());
+        } else {
+          buf = (await fetchFrame(cam.history_url ?? cam.image_url, f.local_time)).buf;
+        }
         const l = await label(claude, cam, buf);
         const inTok = l.usage?.input_tokens ?? 0, outTok = l.usage?.output_tokens ?? 0;
         const cost = costUsd(l.model ?? MODEL, inTok, outTok);

@@ -1,0 +1,122 @@
+name: yose-halfdome-frames
+
+# Yosemite past-winter truth from the halfdome.net Yosemite Conservancy timelapse archive (Phil has the archive
+# owner's permission; Phil approved the study 10 Dec 2026). One job per camera x winter (Dec-Mar), 4 at a time,
+# one video at a time per job. For every daylight hour the frame nearest the hour (printed time read by OCR):
+#  - a cheap rims-visible metric -> tools/yose_truth/frames/<cam>/<YYYY-MM>.csv (committed here);
+#  - for the upload winters, the frame -> Storage webcams/history/<YO code>/<YYYY-MM-DD>/<HH-mm>.jpg and a queued
+#    webcam_history_labels row (Claude labels it, webcam-history), through edge function halfdome-upload.
+# The repo is public: no secrets here, the run proves who it is with its OIDC token (audience halfdome-upload).
+# Run by hand only.
+
+on:
+  workflow_dispatch:
+    inputs:
+      pairs:
+        description: 'JSON list of "cam:winter" (winter = year the winter ends), empty = every camera, every winter'
+        default: ''
+      upload_winters:
+        description: 'winters whose frames are uploaded for Claude labels'
+        default: '2025,2026'
+      max_days:
+        description: 'days per job (0 = all; for tests)'
+        default: '0'
+      probe:
+        description: 'comma list of cam:YYYY-MM-DD to save a sample frame of (no frames job when set)'
+        default: ''
+
+permissions:
+  id-token: write
+  contents: write
+
+concurrency:
+  group: yose-halfdome-frames
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      pairs: ${{ steps.p.outputs.pairs }}
+    steps:
+      - id: p
+        env:
+          PAIRS: ${{ inputs.pairs }}
+          UP: ${{ inputs.upload_winters }}
+        run: |
+          if [ -n "$PAIRS" ]; then echo "pairs=$(echo "$PAIRS" | jq -c .)" >> "$GITHUB_OUTPUT"; exit 0; fi
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          up = [int(x) for x in os.environ['UP'].split(',') if x.strip()]
+          winters = up + [w for w in range(2026, 2006, -1) if w not in up]
+          out = [f'{c}:{w}' for w in winters for c in ('ahw', 'tb', 'gp', 'falls') if not (c == 'falls' and w < 2013)]
+          print('pairs=' + json.dumps(out))
+          PY
+
+  probe:
+    if: inputs.probe != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sample frames
+        env:
+          PROBE: ${{ inputs.probe }}
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null
+          declare -A F=([tb]=inspiration_pt [gp]=glacier_point [falls]=yosfalls [ahw]=ahwahnee_meadow)
+          out=tools/yose_truth/halfdome/probe; mkdir -p $out
+          for p in ${PROBE//,/ }; do
+            c=${p%%:*}; d=${p#*:}; y=${d:0:4}; m=${d:5:2}; dd=${d:8:2}
+            u="https://halfdome.net/moviefiles/${F[$c]}/$y/${c}_${y}_${m}_${dd}.mp4"
+            curl -s -m 300 -A "travel-planner-research/1.0" -o /tmp/v.mp4 -w "$p %{http_code} %{content_type} %{size_download}\n" "$u"
+            n=$(ffprobe -v error -count_packets -select_streams v:0 -show_entries stream=nb_read_packets,width,height -of csv=p=0 /tmp/v.mp4 || echo 0)
+            echo "$p $n" >> $out/probe.txt
+            for fr in 0.55 0.62; do
+              k=$(python3 -c "print(int(${n##*,}*$fr))" 2>/dev/null || echo 300)
+              ffmpeg -v error -y -i /tmp/v.mp4 -vf "select=eq(n\,$k)" -frames:v 1 $out/${c}_${d}_$k.jpg || true
+            done
+            sleep 2
+          done
+          ls -la $out
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add tools/yose_truth/halfdome/probe
+          git commit -m "halfdome.net probe frames" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" -m "Claude-Session: https://claude.ai/code/session_019m1ysi8HENEvagfEKZ2HuZ" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase -q origin claude/yose-truth && git push -q origin HEAD:claude/yose-truth && break; sleep $((RANDOM % 20 + 5)); done
+
+  frames:
+    needs: plan
+    if: inputs.probe == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        pair: ${{ fromJson(needs.plan.outputs.pairs) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg tesseract-ocr >/dev/null
+          pip install -q numpy pillow
+      - name: Frames ${{ matrix.pair }}
+        env:
+          PAIR: ${{ matrix.pair }}
+          UP: ${{ inputs.upload_winters }}
+          MAXD: ${{ inputs.max_days }}
+        run: |
+          cam=${PAIR%%:*}; w=${PAIR#*:}
+          flag=""; case ",$UP," in *",$w,"*) flag="--upload";; esac
+          python3 tools/yose_truth/halfdome_frames.py $cam $w tools/yose_truth/frames $flag --max-days $MAXD
+      - name: Commit
+        if: always()
+        env:
+          PAIR: ${{ matrix.pair }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add tools/yose_truth/frames || true
+          git commit -q -m "halfdome frames metric $PAIR" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" -m "Claude-Session: https://claude.ai/code/session_019m1ysi8HENEvagfEKZ2HuZ" || exit 0
+          for i in 1 2 3 4 5 6 7 8; do git pull --rebase -q origin claude/yose-truth && git push -q origin HEAD:claude/yose-truth && break; sleep $((RANDOM % 30 + 5)); done
