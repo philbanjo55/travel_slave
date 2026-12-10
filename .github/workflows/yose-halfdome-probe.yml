@@ -29,6 +29,8 @@ jobs:
             curl -sSL -m 30 -A "$UA" -o "$f" "$u" || echo "fail $u" >> $out/errors.txt
             sleep 1
           done
+          curl -sSL -m 60 -A "$UA" -o $out/app.js https://halfdome.net/assets/index-BbHkEKVa.js || echo "fail js" >> $out/errors.txt
+          grep -oE '"(https?:)?//[^"]{4,200}"|"/[a-zA-Z0-9_./-]{3,120}"|`[^`]{0,200}\$\{[^`]{0,200}`' $out/app.js | sort -u > $out/js_strings.txt || true
           ls -la $out | head -80
       - name: Commit
         run: |
