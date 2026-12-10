@@ -1,0 +1,47 @@
+name: yose-goes
+on:
+  push:
+    branches: [claude/yose-truth]
+    paths-ignore: ['tools/yose_truth/goes/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: yose-goes
+  cancel-in-progress: false
+jobs:
+  month:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        month: ['2024-12','2025-01','2025-02','2025-03','2025-12','2026-01','2026-02','2026-03','2026-12']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/yose-truth
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install netCDF4 numpy
+      - name: Extract GOES clear-sky mask
+        run: python3 -I tools/yose_truth/goes_month.py ${{ matrix.month }} tools/yose_truth/goes/${{ matrix.month }}.csv "$RUNNER_TEMP/goes"
+      - name: Commit and push CSV
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          f=tools/yose_truth/goes/${{ matrix.month }}.csv
+          cp "$f" "$RUNNER_TEMP/out.csv"
+          for i in 1 2 3 4 5 6 7 8; do
+            git fetch -q origin claude/yose-truth
+            git reset -q --hard origin/claude/yose-truth
+            cp "$RUNNER_TEMP/out.csv" "$f"
+            git add "$f"
+            git diff --cached --quiet && exit 0
+            git commit -q -m "GOES rim cloud mask ${{ matrix.month }} [skip ci]"
+            git push -q origin HEAD:claude/yose-truth && exit 0
+            sleep $((RANDOM % 20 + 5))
+          done
+          exit 1
