@@ -12,7 +12,7 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 | #18 | **Things the emulator found** | Jenny Lake fixes (you: Yes, 8 Dec), test lane only. Replay of this week: fix 1 puts Jenny Lake Wed 9:15 AM, fix 2 Thu 7:15 AM, today's T leaves it out. 76 past weeks: a tie (fix 1 good shots +0.07 +/- 0.06 a week, 6 better / 4 worse; GOD 0, all-GOD weeks 65 in every arm; no rule breaks). Gauntlet done 8 Dec ~9:20 PM ET: 0 rule breaks, 0 notes broken, 0 route-less nights in all 72 runs, changes inside the noise. Faroes test done 10 Dec ~12:15 AM ET (33 periods x 3 arms, three independent checkers agree): a tie. Fix 1 GOD +0.06 +/- 0.06, good shots -0.06 +/- 0.06; both fixes GOD -0.06 +/- 0.06, good shots -0.36 +/- 0.40; S unchanged; no rule breaks, no worse days (no empty days, no early starts, waits unchanged). Fix 1 never fired on the Faroes (no case there), fix 2 on 62 of 495 nights; most changed nights are run-to-run variation. Left: rolled-back live tests on Teton Live / the robot trip, then your call. Nothing into T without your OK. Shane Cabins two numbers = not a bug; robot test = two test misses + one wording clash. |
 | #6 | **Camera-look margin** on Teton Live | Watching. 5-7 Dec checked (3 checkers agree): same plans as T every morning, no clear-leaning split yet, so no evidence either way. Test copy re-made 7 Dec on T BR + the rule (run 18095); report on the next mixed morning. T unchanged. |
 
-Closed 10 Dec: #44 stuck cameras (fixes A, B, C live since 8 Dec; A and B work on every trip, e.g. Yosemite's frozen Turtleback air-quality camera is marked stuck).
+Closed 10 Dec: #7 and #8 park / road calls (you: no calls, taken off). #44 stuck cameras (fixes A, B, C live since 8 Dec; A and B work on every trip, e.g. Yosemite's frozen Turtleback air-quality camera is marked stuck).
 
 Shipped 8 Dec: #42 stop page day cards show T's own % in the white tag (~1:30 AM ET, work branch 354f2c0), #43 fold the day card to one line (~11:35 AM ET, work branch d120b95 = tested build).
 
@@ -25,8 +25,6 @@ Shipped 7 Dec evening: #41 Tell T resent-request guard (t-notes, live ~9:15 PM E
 
 | # | Item | Status |
 |---|------|--------|
-| #7 | **Two park calls** (you, weekdays; not done yet) | Ranger 307-739-3399: Signal Mountain / Colter Bay lots plowed, Taggart trails open for skiing. Teton County Parks 307-733-5056: Emily Stevens lot plowed, levee groomed. |
-| #8 | **Call the park road line 307-739-3682** (you) | Mid-December, then the night before each ski day. |
 
 ## Decision needed (you)
 
