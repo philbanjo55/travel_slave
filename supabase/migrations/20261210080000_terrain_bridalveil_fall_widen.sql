@@ -1,4 +1,4 @@
--- NOT APPLIED (10 Dec 2026): render check of the Bridalveil shots was still running.
+-- Applied 10 Dec 2026 after the render check (base viewing platform: the fall now draws as a pale strip top to bottom).
 -- Bridalveil Creek widened to 15 m over the cliff (build_detail_yo.py falls, --fall-drop 40): 994 cells to stream. Files uploaded and sha-checked.
 -- Undo: set back yod5_bridalveil_fall_base_mask.png / _mask_v6.png / _brush.png (brush_bytes 31420, brush_count 10590).
 update public.terrain_detail_regions_v4 set mask_path = 'yod6_bridalveil_fall_base_mask.png', mask_bytes = 1273323, leaf_mask_path = 'yod6_bridalveil_fall_base_mask_v6.png', leaf_mask_bytes = 1011171, brush_path = 'yod6_bridalveil_fall_base_brush.png', brush_bytes = 31387, brush_count = 10578, note = note || ' Bridalveil Creek widened to 15 m where it goes over the cliff (40 m or more of relief within 15 m), 10 Dec: the fall draws white.' where id = 'yod15_bridalveil_fall_base';

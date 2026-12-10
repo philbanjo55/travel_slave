@@ -5,7 +5,7 @@
 --    (build_detail_yo.py --box / --fall-names / --fall-width). Same stack as the other boxes: 1 m bare ground, colour in three looks,
 --    laser trees and brush (tiles 11SKB7080 / 7180 / 7181, 51 pct of the box), the canopy model elsewhere. Only the shot
 --    'Lower Yosemite Fall / Footbridge at the base' picks it (it used yod15_sentinel_bridge).
--- (Bridalveil: see 20261210080000, not applied.) yod15_bridalveil_fall_base: Bridalveil Creek widened to 15 m over the cliff (build_detail_yo.py falls): new masks / brush
+-- (Bridalveil: see 20261210080000.) yod15_bridalveil_fall_base: Bridalveil Creek widened to 15 m over the cliff (build_detail_yo.py falls): new masks / brush
 --    yod6_bridalveil_fall_base_* (994 cells became stream). Heights, water and colour unchanged.
 -- Files: upload_falls.txt (11 files, 7,142,185 bytes, bucket terrain, uploaded and sha-checked before applying).
 -- Undo: remove the yod15_yosemite_falls row; bridalveil back to yod5_bridalveil_fall_base_mask.png / _mask_v6.png / _brush.png.
