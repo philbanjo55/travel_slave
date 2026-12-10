@@ -109,3 +109,20 @@ wall as plain ground.
 
 Horsetail Fall (El Capitan's east face, 37.7313 N) is in no close-up box (the El Capitan boxes end at 37.7295 N) and no stand
 spot looks at it: not drawn.
+
+## Waterfall ribbons (10 Dec 2026)
+
+Phil: falls must be obvious when framing, at any distance. Every named waterfall is now drawn as a ribbon in every level
+(wide grid, range, near and close-up boxes), not only as mask cells inside a close-up box.
+
+- `falls_yo.py <rows.json> <files dir> <overture_water.json> <out.json> [--region yosemite] [--report]`: each OpenStreetMap
+  waterfall node (Overture Maps water) is followed along its creek line to the steep run beside it (drop from the range
+  grids, else the wide grid), traced brink -> base every 5 m with the outward direction of the wall. Widths are guessed per
+  fall (`FALLS` table; Upper Yosemite 25 m, Bridalveil 15 m, unknown 8 m). 24 falls, 60 KB (`yo_falls.json`). Left out:
+  Carlon, Little Nellie, Quaking Aspen (no steep ground at the node), Cascade Fall and Tenaya Creek Waterslide (under 10 m).
+- Stored as `terrain_regions.falls_path` / `falls_bytes` (bucket `terrain`), saved with the trip's terrain for offline.
+- Page (`app_view.js`, "Waterfall ribbons"): `S3D.falls(base64 | json)` after `ready`; rebuilt when the range or close-up
+  level arrives, laid on the ground as drawn (search along the wall's outward line for the fall's height), pushed out
+  max(1 m, 0.4 % of the distance), unlit pure white with a 1 px dark edge, at least 3 px wide on screen, drawn after the
+  terrain. Never in `lit()` / first and last light. No file = nothing drawn (Grand Teton, Faroes unchanged).
+- `rv_yo.js` takes `FALLS=<json>`; renders in scratchpad `yose3d/ribbons/`.

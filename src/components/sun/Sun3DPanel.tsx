@@ -5,7 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { colors } from '../../theme';
 import { SUN3D_HTML } from './sun3dHtml';
 import { SUN3D_GOOGLE_HTML } from './sun3dGoogleHtml';
-import { detailForStop, houseTilesForStop, nearForStop, rangeForStop, detailBrush, detailBuildings, detailColor, detailFor, detailLeaf, detailMask, detailTrees, TREE_STYLE, treeTilesLeaf, detailWater, houseTileFile, houseTilesFor, nearColor, nearFor, rangeFile, rangeFor, regionColor, regionFor, terrainData, TerrainDetail, TerrainFile, useTerrainProgress, TerrainHouseTile, TerrainNear, TerrainRange, TerrainRegion, TerrainTreeTile, treeTileFile, treeTilesFor, tripTerrainLine, useTripTerrain } from '../../services/terrain';
+import { detailForStop, houseTilesForStop, nearForStop, rangeForStop, detailBrush, detailBuildings, detailColor, detailFor, detailLeaf, detailMask, detailTrees, TREE_STYLE, treeTilesLeaf, detailWater, houseTileFile, houseTilesFor, nearColor, nearFor, rangeFile, rangeFor, regionColor, regionFalls, regionFor, terrainData, TerrainDetail, TerrainFile, useTerrainProgress, TerrainHouseTile, TerrainNear, TerrainRange, TerrainRegion, TerrainTreeTile, treeTileFile, treeTilesFor, tripTerrainLine, useTripTerrain } from '../../services/terrain';
 import { hdForget, hdLeftThisMonth, hdLeftToday, hdRoot, hdSetup, HdSetup } from '../../services/tiles3d';
 import { fmtMinute, sunPosition } from '../../utils/sunEngine';
 import { framingsOf, saveShot, takeRefusal, useShotSaves, waitingFor } from '../../services/shotSaves';
@@ -265,6 +265,7 @@ export default function Sun3DPanel({ pair, tripId, stopId, sun, day0, height = 2
   const [brushB64, setBrushB64] = useState<string | null>(null);       // Yosemite: low brush (0.5-2 m), drawn with the trees           // Faroes: its building outlines
   const [nearColorB64, setNearColorB64] = useState<string | null>(null);   // Faroes: the fine box's aerial photo (Tetons: its winter colour)
   const [wideColorB64, setWideColorB64] = useState<string | null>(null);   // Tetons: the wide grid's winter colour (Sentinel-2)
+  const [fallsB64, setFallsB64] = useState<string | null>(null);   // Yosemite: the region's waterfall ribbons (small JSON, sent after every 'ready')
   const [treeTiles, setTreeTiles] = useState<{ tiles: TerrainTreeTile[]; data: string[] } | null>(null);   // Tetons: the park-wide tree tiles in range
   const [wideTrees, setWideTrees] = useState(0);   // how many park-wide trees the page drew (0 = none)
   const [rangeBox, setRangeBox] = useState<{ r: TerrainRange; data: string } | null>(null);   // Tetons: the sharp range around the subject
@@ -566,6 +567,8 @@ export default function Sun3DPanel({ pair, tripId, stopId, sun, day0, height = 2
         loaded.current = null; loadedDetail.current = ''; nearUsed.current = null; booted.current = false; sent.current = false; foreSent.current = false;
         setPhase('finding'); setRegion(null); setNear(null); setB64(null); setNearB64(null); setDetail(null); setDetailB64(null); setMaskB64(null); setTreesB64(null); setWaterB64(null); setColorB64(null); setBldB64(null); setBrushB64(null); setNearColorB64(null); setWideColorB64(null); setShapes(false); setWideTrees(0); setRangeIn(false); setHousesIn(0); setLaser(false); setPhotoFore(false); setForeBusy(false); setLit(null); setMoments(null);
         if (!r) { setPhase('none'); return; }
+        setFallsB64(null);
+        { const fk = regionFalls(r); if (fk) terrainData(fk).then(fd => { if (alive && fd) setFallsB64(fd); }); }   // never holds the plain view up
         setLoadFiles(nr ? [r, nr] : [r]); setDrawStage('send');
         setPhase('loading');
         // The fine file is an extra: with a weak signal it gets 10 s, then the wide grid draws alone (the download carries on).
@@ -764,6 +767,8 @@ export default function Sun3DPanel({ pair, tripId, stopId, sun, day0, height = 2
     run('window.S3D.foreDone()');
   }, [useDetail, detail, detailB64, maskB64, treesB64, waterB64, colorB64, bldB64, brushB64, nearColorB64, wideColorB64, treeTiles, rangeBox, houseTiles, near, nearB64, iceOn, run]);
   useEffect(() => { if (ready) sendFore(); }, [ready, sendFore]);
+  // The waterfall ribbons: to every page start (and when the file comes in after it), plain view or not; the HD page has none
+  useEffect(() => { if (ready && fallsB64 && !hd) run(`window.S3D.falls && window.S3D.falls("${fallsB64}")`); }, [ready, readyN, fallsB64, hd, run]);
   // The page answers every foreground request within its own minute (drawn, or dropped). If no answer comes at all
   // (the request never reached the page), stop saying "loading" and say the plain view is what is shown.
   const [foreLost, setForeLost] = useState(false);

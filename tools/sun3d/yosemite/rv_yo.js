@@ -5,7 +5,7 @@
 //   node rv_yo.js <page dir> <files dir> <out dir> <jobs.json> [only keys]
 // jobs (render_jobs.py): [{key, eye, target, focal, mins (local PST minutes on 5 Mar 2027), base: true = the plain wide
 //   grid only, region, near, range, detail (rows or null), houses, trees (row lists), W, H}]; files by name in <files dir>
-// env: WAIT (ms after the foreground, default 6000), BLOCK=1 (refuse every network request), BRUSH=0 (leave the low brush out),
+// env: FALLS=<falls json> (the region's waterfall ribbons, sent after 'ready' as the panel does), WAIT (ms after the foreground, default 6000), BLOCK=1 (refuse every network request), BRUSH=0 (leave the low brush out),
 //   TREES=0 (trees off, as the panel's buildings-only setting: to see what the ground draws)
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path'), { execSync } = require('child_process');
 const [, , pageDir, FILES, outDir, jobsFile, only] = process.argv;
@@ -57,6 +57,7 @@ const rssNow = () => { try { const rows = execSync('ps -eo pid=,ppid=,rss=').toS
       await p.evaluate(() => { window.__t = performance.now(); window.S3D.done(); });
       await p.waitForFunction(() => window.__m.some(m => m.type === 'ready' || m.type === 'error'), null, { timeout: 300000 });
       const readyMs = await p.evaluate(() => Math.round(performance.now() - window.__t));
+      if (process.env.FALLS) await p.evaluate(s => window.S3D.falls && window.S3D.falls(s), b64(process.env.FALLS));
       const pathArr = []; for (let m = 0; m < 1440; m += 4) { const q = sunPos(DAY0 + m * 60000, j.eye.lat, j.eye.lng); if (q.alt > -2.5) pathArr.push([m, Math.round(q.az * 100) / 100, Math.round(q.alt * 100) / 100]); }
       const sp = sunPos(DAY0 + j.mins * 60000, j.eye.lat, j.eye.lng);
       await p.evaluate(([az, alt, pa]) => { window.S3D.sun(az, alt); window.S3D.path(pa); }, [sp.az, sp.alt, pathArr]);
@@ -93,7 +94,7 @@ const rssNow = () => { try { const rows = execSync('ps -eo pid=,ppid=,rss=').toS
       const msgs = await p.evaluate(() => window.__m); const pick = t => msgs.filter(m => m.type === t).slice(-1)[0];
       const mo = pick('moments') || {}, heap = await p.evaluate(() => Math.round(window.__hp / 1048576));
       const res = { key: j.key, readyMs, foreMs, housesMs, wideMs, rssPeak: Math.round(rssPeak), heap, sun: { az: +sp.az.toFixed(1), alt: +sp.alt.toFixed(2) },
-        fore: pick('foreground') || null, houses: pick('houses') || null, range: pick('range') || null, wide: pick('wideTrees') || null, state: pick('state') || null,
+        fore: pick('foreground') || null, houses: pick('houses') || null, falls: pick('falls') || null, range: pick('range') || null, wide: pick('wideTrees') || null, state: pick('state') || null,
         moments: { firstSubject: hm(mo.firstSubject), firstHere: hm(mo.firstHere), lastHere: hm(mo.lastHere), lastSubject: hm(mo.lastSubject) },
         stages: msgs.filter(m => m.type === 'detail').map(m => m.stage + ':' + m.ms).join(' '), look: pick('look') || null, reqs, errs };
       all[j.key] = res; console.log(JSON.stringify(res));

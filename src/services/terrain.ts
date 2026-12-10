@@ -43,6 +43,9 @@ export type TerrainRegion = {
   // Grand Teton (13 Nov 2026, absent until its migration is applied): a winter colour file of the whole grid (JPEG,
   // a foreground file: sent after the plain view) and the credit line to show with it
   color_path?: string | null; color_bytes?: number | null; color_credit?: string | null;
+  // Waterfall ribbons (Yosemite, 10 Dec 2026, absent until its migration is applied): every named fall of the region as a
+  // small JSON file (tools/sun3d/yosemite/falls_yo.py), drawn white in every view at any distance; never in a sun time
+  falls_path?: string | null; falls_bytes?: number | null;
 };
 
 export type TerrainNear = {
@@ -442,6 +445,10 @@ export function detailBuildings(d: TerrainDetail): TerrainFile | null {
 export function regionColor(r: TerrainRegion): TerrainFile | null {
   return r.color_path ? { id: `${r.id}_color`, path: r.color_path, bytes: r.color_bytes ?? null } : null;
 }
+// the region's waterfall file (none = no ribbons: the view draws as before)
+export function regionFalls(r: TerrainRegion): TerrainFile | null {
+  return r.falls_path ? { id: `${r.id}_falls`, path: r.falls_path, bytes: r.falls_bytes ?? null } : null;
+}
 export function nearColor(n: TerrainNear): TerrainFile | null {
   return n.color_path ? { id: `${n.id}_color`, path: n.color_path, bytes: n.color_bytes ?? null } : null;
 }
@@ -558,7 +565,7 @@ async function tripAreas(shots: Shot[]): Promise<TerrainFile[][]> {
   for (const sh of shots) {
     const r = all.find(x => inRegion(x, sh.v));
     if (!r) continue;
-    out.set(`r:${r.id}`, [r, regionColor(r)].filter((f): f is TerrainFile => !!f));
+    out.set(`r:${r.id}`, [r, regionColor(r), regionFalls(r)].filter((f): f is TerrainFile => !!f));
     const nr = pickNear(allNear, r, sh.v, sh.s);
     if (nr) out.set(`n:${nr.id}`, [nr, nearColor(nr)].filter((f): f is TerrainFile => !!f));
     const dt = pickDetail(allDetail, r, nr, sh.v, sh.s);
