@@ -87,6 +87,7 @@ def _parse(txt):
     return None
 
 
+SLOPE = None  # median minutes per frame of the current video
 LIGHT = False  # True while a video is timed by light_map
 LABEL_BOX = None  # pixel box of the printed label, found once per video
 
@@ -96,9 +97,17 @@ def green_box(rgb):
     a = np.asarray(rgb, dtype=np.int16)
     h, w, _ = a.shape
     top = a[:h // 3]
-    g = (top[..., 1] > top[..., 0] + 25) & (top[..., 1] > top[..., 2] + 25)
+    g = (top[..., 1] > 90) & (top[..., 1] > top[..., 0] + 35) & (top[..., 1] > top[..., 2] + 35)
     rows = np.where(g.sum(1) > w * 0.08)[0]
-    cols = np.where(g.sum(0) > 3)[0]
+    if len(rows) < 8:
+        return None
+    r1 = rows[0]
+    for r in rows[1:]:  # first band of rows only
+        if r - r1 > 2:
+            break
+        r1 = r
+    rows = rows[(rows >= rows[0]) & (rows <= r1)]
+    cols = np.where(g[rows[0]:r1 + 1].sum(0) > (r1 - rows[0] + 1) * 0.5)[0]
     if len(rows) < 8 or len(cols) < 40:
         return None
     return (max(int(cols.min()) - 12, 0), max(int(rows.min()) - 12, 0), min(int(cols.max()) + 12, w), int(rows.max()) + 10)
@@ -165,7 +174,9 @@ def interp(pts, j):
     for (i0, t0), (i1, t1) in zip(pts, pts[1:]):
         if i0 <= j <= i1:
             if i1 - i0 > 40 and not LIGHT:
-                return None
+                # a long gap (caption unreadable for a while) is bridged only when its pace matches the video's own
+                if not SLOPE or abs((t1 - t0) / (i1 - i0) - SLOPE) > 0.15 * SLOPE:
+                    return None
             return t0 + (t1 - t0) * (j - i0) / max(i1 - i0, 1)
     return None
 
@@ -315,13 +326,17 @@ def main():
             print(day, 'no frames', flush=True); stats['missing'] += 1
             continue
         stats['days'] += 1
-        global LABEL_BOX, LIGHT
+        global LABEL_BOX, LIGHT, SLOPE
         LABEL_BOX = None
         LIGHT = False
         rise, sset = sun_times(day)
         pts = frame_map(files)
         lpts, _ = light_map(files, rise, sset)
         src = 'ocr'
+        sl = [(t1 - t0) / (i1 - i0) for (i0, t0), (i1, t1) in zip(pts, pts[1:]) if i1 > i0]
+        SLOPE = float(np.median(sl)) if len(sl) >= 5 else None
+        if day == days[0] or len(pts) < 20:
+            print('  times read (frame, min):', pts[:80], flush=True)
         if len(pts) < 6:
             pts, LIGHT, src = lpts, True, 'light'
         targets = [h for h in range(24) if rise <= dt.datetime(day.year, day.month, day.day, h, tzinfo=TZ) <= sset]
