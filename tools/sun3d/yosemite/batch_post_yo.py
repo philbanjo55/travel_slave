@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Batch 3 post-process: rename *2_ -> *4_ in lidar_b3 files + updates.json, write migration with batch-3 notes."""
+"""Laser batch post-process: rename *2_ -> *<N>_ in <work>/files + updates.json, write <work>/mig.sql and files/upload_lidar.txt.
+  batch_post_yo.py <work dir> <N> <batch number> <date text>   (batch 3: lidar_b3 4 3 "10 Dec"; batch 4: lidar_b4 5 4 "10 Dec")"""
 import json, os, re, subprocess, sys, hashlib
-B = os.path.dirname(os.path.abspath(__file__)); L = f"{B}/lidar_b3"; F = f"{L}/files"
-REN = [('yod2_', 'yod4_'), ('yocc2_', 'yocc4_'), ('yoc2_', 'yoc4_'), ('yoll2_', 'yoll4_'), ('yol2_', 'yol4_')]
+L = os.path.abspath(sys.argv[1]); NN = sys.argv[2]; BN = sys.argv[3]; DT = sys.argv[4]; F = f"{L}/files"
+REN = [(f'{p}2_', f'{p}{NN}_') for p in ('yod', 'yocc', 'yoc', 'yoll', 'yol')]
 def rn(s):
     for a, b in REN:
         if s.startswith(a): return b + s[len(a):]
@@ -18,9 +19,9 @@ for sect in U.values():
 json.dump(U, open(f"{L}/updates.json", 'w'), indent=1)
 q = lambda s: "'" + str(s).replace("'", "''") + "'"
 tiles = sorted(x[:9] for x in os.listdir(f"{L}/grids"))
-DN = (f" Trees and brush where the 2019 laser tiles cover the box (batch 3, 10 Dec: {len(tiles)} tiles {tiles[0]}-{tiles[-1]}): from its own points "
+DN = (f" Trees and brush where the 2019 laser tiles cover the box (batch {BN}, {DT}: {len(tiles)} tiles {tiles[0]}-{tiles[-1]}): from its own points "
       "(USGS LPC CA_YosemiteNP_2019_D19, vegetation returns 2 m up = trees, 0.5-2 m = brush), elsewhere the canopy model.")
-TN = f" Laser 2019 (batch 3, 10 Dec: tiles {tiles[0]}-{tiles[-1]}) where it covers the tile: the highest vegetation return in each cell, 3 m and up."
+TN = f" Laser 2019 (batch {BN}, {DT}: tiles {tiles[0]}-{tiles[-1]}) where it covers the tile: the highest vegetation return in each cell, 3 m and up."
 sql, files = [], []
 for rid, u in U['detail'].items():
     for k in ('mask_path', 'leaf_mask_path', 'brush_path'): files.append(f"{F}/{u[k]}")
@@ -32,9 +33,9 @@ for rid, u in U['tree'].items():
     sql.append(f"update public.terrain_tree_tiles set {', '.join(sets)} where id = {q(rid)};")
 for s in sql: assert ';' not in s.split(' where ')[0].replace("';", "'").rstrip(';'), s
 tot = sum(os.path.getsize(f) for f in files)
-head = [f"-- Yosemite 3D, laser batch 3 (10 Dec 2026: {len(tiles)} tiles, Tunnel View to Yosemite Village).",
+head = [f"-- Yosemite 3D, laser batch {BN} ({DT} 2026: {len(tiles)} tiles, Tunnel View to Curry Village).",
         f"-- Laser trees / brush from the 2019 point cloud in {len(U['detail'])} close-up box(es) and {len(U['tree']) // 2} park-wide tree tile(s) (both levels).",
-        "-- Updates only: every changed file has a new name (yod4_, yoc4_ / yocc4_ / yol4_ / yoll4_), so phones fetch them again.",
+        f"-- Updates only: every changed file has a new name (yod{NN}_, yoc{NN}_ / yocc{NN}_ / yol{NN}_ / yoll{NN}_), so phones fetch them again.",
         f"-- Before applying: upload the {len(files)} files in upload_lidar.txt (bucket terrain, same names, {tot:,} bytes).",
         "-- Undo: set the previous paths / bytes back from 20261209160000 / 20261209130000 / 20261209100000 (old files stay in the bucket)."]
 open(f"{L}/mig.sql", 'w').write('\n'.join(head + sql) + '\n')
