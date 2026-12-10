@@ -1,0 +1,39 @@
+name: yose-halfdome-probe
+on:
+  push:
+    branches: [claude/yose-truth]
+    paths: [.github/workflows/yose-halfdome-probe.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch halfdome.net pages (read only)
+        run: |
+          set -x
+          out=tools/yose_truth/halfdome
+          mkdir -p $out
+          UA="travel-planner-research/1.0"
+          for u in https://halfdome.net/ https://halfdome.net/highlights https://www.halfdome.net/ ; do
+            f=$out/$(echo "$u" | sed 's#https://##; s#[/:?=&]#_#g').html
+            curl -sSL -m 30 -A "$UA" -D "$f.headers" -o "$f" "$u" || echo "fail $u" >> $out/errors.txt
+          done
+          # follow up to 40 same-site links from the home page and highlights (one level)
+          cat $out/*.html | grep -oE 'href="[^"#]+"' | sed 's/href="//; s/"$//' | sort -u > $out/links.txt
+          grep -E '^(https?://(www\.)?halfdome\.net)?/' $out/links.txt | grep -viE '\.(jpg|jpeg|png|gif|mp4|webm|mov)$' | head -40 | while read l; do
+            case "$l" in http*) u="$l";; *) u="https://halfdome.net$l";; esac
+            f=$out/p_$(echo "$u" | sed 's#https\?://##; s#[/:?=&]#_#g' | cut -c1-120).html
+            curl -sSL -m 30 -A "$UA" -o "$f" "$u" || echo "fail $u" >> $out/errors.txt
+            sleep 1
+          done
+          ls -la $out | head -80
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add tools/yose_truth/halfdome
+          git commit -m "halfdome.net probe pages" || exit 0
+          for i in 1 2 3; do git pull --rebase origin claude/yose-truth && git push origin HEAD:claude/yose-truth && break; sleep 5; done
