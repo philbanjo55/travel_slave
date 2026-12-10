@@ -29,10 +29,12 @@ jobs:
       - name: Extract GOES clear-sky mask
         run: python3 -I tools/yose_truth/goes_month.py ${{ matrix.month }} tools/yose_truth/goes/${{ matrix.month }}.csv "$RUNNER_TEMP/goes"
       - name: Commit and push CSV
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           f=tools/yose_truth/goes/${{ matrix.month }}.csv
+          [ -f "$f" ] || exit 0
           cp "$f" "$RUNNER_TEMP/out.csv"
           for i in 1 2 3 4 5 6 7 8; do
             git fetch -q origin claude/yose-truth

@@ -4,7 +4,9 @@ Writes CSV rows source,at,value,extra_json (source goes_rims; value = share of g
 Resumable: hours already in out.csv are skipped. Days Dec-Mar only are expected; any month works."""
 import sys, os, re, math, time, json, csv, subprocess, datetime as dt
 from concurrent.futures import ThreadPoolExecutor
+import threading
 import numpy as np, netCDF4 as N
+NCLOCK=threading.Lock()  # netCDF4/HDF5 is not thread-safe: downloads run in parallel, reads one at a time
 PTS={'half_dome':(37.7459,-119.5332),'el_cap':(37.7340,-119.6377),'sentinel':(37.7230,-119.5844),
      'glacier_pt':(37.7310,-119.5740),'yosemite_pt':(37.7570,-119.5870),'cathedral':(37.7147,-119.6369)}
 def sun_alt(t, lat, lng):
@@ -39,6 +41,7 @@ def fixgrid(p, lat, lon):
     sx=H-rc*math.cos(pc)*math.cos(lam-l0); sy=-rc*math.cos(pc)*math.sin(lam-l0); sz=rc*math.sin(pc)
     return math.asin(-sy/math.sqrt(sx*sx+sy*sy+sz*sz)), math.atan(sz/sx)
 def readfile(path):
+  with NCLOCK:
     d=N.Dataset(path); d.set_auto_mask(False)
     p=d['goes_imager_projection']
     xs=np.asarray(d['x'][:],dtype=float); ys=np.asarray(d['y'][:],dtype=float)  # netCDF4 applies scale_factor itself
