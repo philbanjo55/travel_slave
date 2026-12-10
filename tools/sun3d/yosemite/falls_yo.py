@@ -15,8 +15,18 @@ lines that touch its ends, densified at 2 m; the ground's slope at each point (5
 = the ground's downhill direction (smoothed). A cascade never overlaps a fall drawn before it (Middle Cascades between the
 upper and lower Yosemite Falls).
 
-File: {v: 1, region, credit, falls: [{name, kind 'fall' | 'cascade', w (m, spring width), int (intermittent in OSM),
-drop (m), p: [lat, lng, h, ...] brink first, o: [outward azimuth deg per point]}]}
+File: {v: 1, region, credit, falls: [{name, kind 'fall' | 'cascade', w (m, width at the brink), wp ([[t, m], ...] width
+along the fall, t 0 = brink, 1 = base), ws (where the width comes from: photo / photo+ratio / guess), int (intermittent in
+OSM), drop (m), p: [lat, lng, h, ...] brink first, o: [outward azimuth deg per point]}]}
+
+Widths are TRUE SCALE for a typical early March (snowmelt starting; flow varies a lot by year). Measured on the trip's
+reference photos (falls_widths/measure.md): full width at half brightness per row, scaled by the fall's
+traced drop seen from the photo's stand spot (geo.py: brink / base distance and height). Bridalveil: two winter photos
+(snow on the ground; Clyde Butcher 'Bridal Veil Falls 68' from Tunnel View, 'Inspiration Point 26'). Upper / Lower
+Yosemite Fall: only late-spring photos (Swinging Bridge, Lower Yosemite footbridge), turned into March with Bridalveil's
+own winter / late-spring ratio at the same place along the fall (0.9 at the brink, ~0.65 lower down, where the spray
+spreads). Everything else: guessed brink width from the creek's size, widening toward the base like the measured ones
+(1 + drop / 165, at most 3.5x; a cascade 1.3x).
 """
 import json, math, sys, argparse
 import numpy as np
@@ -27,22 +37,42 @@ from build_trip_terrain import read_png
 KZ = 111132.0
 def KX(lat): return 111320 * math.cos(math.radians(lat))
 
-# name: (kind, width m, threshold deg, window m, gap m). Widths are the falls' look in spring flow (early March: snowmelt
-# starting), a guess from photos; a ribbon is never drawn narrower than ~3 px on screen anyway.
+# name: (kind, brink width m (early March, a guess unless WIDTHS has it), threshold deg, window m, gap m).
 FALLS = {
-    'Upper Yosemite Fall': ('fall', 25, 40, 150, 20), 'Lower Yosemite Fall': ('fall', 20, 40, 120, 15),
-    'Middle Cascades': ('cascade', 12, 25, 250, 40), 'Bridalveil Fall': ('fall', 15, 40, 150, 20),
-    'Ribbon Fall': ('fall', 8, 40, 200, 25), 'Horsetail Fall': ('fall', 6, 40, 150, 20), 'Sentinel Fall': ('fall', 8, 35, 300, 60),
-    'Staircase Falls': ('cascade', 6, 35, 300, 60), 'Royal Arch Cascade': ('cascade', 8, 35, 300, 60),
-    'Silver Strand Falls': ('fall', 5, 40, 250, 30), 'Lehamite Falls': ('fall', 6, 40, 300, 40),
-    'Illilouette Fall': ('fall', 15, 40, 150, 20), 'Vernal Fall': ('fall', 25, 40, 150, 15), 'Nevada Fall': ('fall', 20, 40, 250, 20),
-    'Silver Apron': ('cascade', 25, 15, 200, 40), 'Snow Creek Falls': ('cascade', 6, 30, 400, 60),
-    'Three Chute Falls': ('cascade', 10, 25, 150, 30), 'The Cascades': ('fall', 15, 40, 150, 20), 'Upper Cascades': ('cascade', 10, 25, 200, 30),
-    'Wildcat Falls': ('fall', 6, 40, 200, 30), 'Foresta Falls': ('cascade', 6, 25, 200, 30), 'Little Nellie Falls': ('fall', 5, 35, 200, 30),
-    'Carlon Falls': ('fall', 8, 30, 150, 20), 'Chinquapin Falls': ('fall', 6, 35, 200, 30), 'Quaking Aspen Falls': ('fall', 5, 35, 200, 30),
-    'Pywiack Cascade': ('cascade', 8, 25, 300, 40), 'Cascade Fall': ('cascade', 10, 20, 250, 40), 'Bunnell Cascade': ('cascade', 10, 20, 300, 40),
-    'Tenaya Creek Waterslide': ('cascade', 8, 15, 200, 40),
+    'Upper Yosemite Fall': ('fall', 5, 40, 150, 20), 'Lower Yosemite Fall': ('fall', 5.8, 40, 120, 15),
+    'Middle Cascades': ('cascade', 5, 25, 250, 40), 'Bridalveil Fall': ('fall', 6.5, 40, 150, 20),
+    'Ribbon Fall': ('fall', 2, 40, 200, 25), 'Horsetail Fall': ('fall', 1.5, 40, 150, 20), 'Sentinel Fall': ('fall', 2, 35, 300, 60),
+    'Staircase Falls': ('cascade', 1.5, 35, 300, 60), 'Royal Arch Cascade': ('cascade', 1.5, 35, 300, 60),
+    'Silver Strand Falls': ('fall', 1, 40, 250, 30), 'Lehamite Falls': ('fall', 1.5, 40, 300, 40),
+    'Illilouette Fall': ('fall', 5, 40, 150, 20), 'Vernal Fall': ('fall', 14, 40, 150, 15), 'Nevada Fall': ('fall', 8, 40, 250, 20),
+    'Silver Apron': ('cascade', 12, 15, 200, 40), 'Snow Creek Falls': ('cascade', 3, 30, 400, 60),
+    'Three Chute Falls': ('cascade', 5, 25, 150, 30), 'The Cascades': ('fall', 4, 40, 150, 20), 'Upper Cascades': ('cascade', 3, 25, 200, 30),
+    'Wildcat Falls': ('fall', 1.5, 40, 200, 30), 'Foresta Falls': ('cascade', 1.5, 25, 200, 30), 'Little Nellie Falls': ('fall', 1, 35, 200, 30),
+    'Carlon Falls': ('fall', 3, 30, 150, 20), 'Chinquapin Falls': ('fall', 1.5, 35, 200, 30), 'Quaking Aspen Falls': ('fall', 1, 35, 200, 30),
+    'Pywiack Cascade': ('cascade', 5, 25, 300, 40), 'Cascade Fall': ('cascade', 4, 20, 250, 40), 'Bunnell Cascade': ('cascade', 8, 20, 300, 40),
+    'Tenaya Creek Waterslide': ('cascade', 5, 15, 200, 40),
 }
+# Width along the fall, early March, [[t, m], ...] (t 0 = brink, 1 = base), and where it comes from.
+WIDTHS = {
+    # two winter photos, averaged (BV68: 1.47 m a pixel, IP26: 2.2): 6.8 / 8.2 / 10 / 13.4 / 15.4 / 12.3 m and
+    # 7.5 / 8.8 / 11.2 / 14.7 / 17.6 / 21 m at t 0.1 / 0.25 / 0.4 / 0.5 / 0.7 / 0.9
+    'Bridalveil Fall': ([[0, 6.5], [0.1, 7.2], [0.25, 8.5], [0.4, 10.6], [0.5, 14], [0.7, 16.5], [1, 17]],
+                        'photo: two winter photos from Tunnel View / Inspiration Point'),
+    # Swinging Bridge photo (late spring: leaves out, rafters; 2.11 m a pixel): 6.3 / 11.6 / 15.4 / 19.2 / 31 / 31 / 32 /
+    # 29.5 m at t 0.1-0.8, times Bridalveil's winter / spring ratio (0.89 / 0.70 / 0.63 / 0.67 / 0.66 / 0.54)
+    'Upper Yosemite Fall': ([[0, 5], [0.1, 5.6], [0.25, 9], [0.4, 12.5], [0.55, 18], [0.75, 20], [1, 20]],
+                            'photo + ratio: late-spring photo from the Swinging Bridge, scaled to winter flow by Bridalveil'),
+    # Lower Yosemite footbridge photo (spring, high flow; 0.13-0.14 m a pixel): ~6.5 m at the brink, 8.5 / 10.5 / 14 m at
+    # t 0.3 / 0.6 / 0.9 (spray), times the same ratio
+    'Lower Yosemite Fall': ([[0, 5.8], [0.3, 6.5], [0.6, 7], [0.9, 9], [1, 9.5]],
+                            'photo + ratio: spring photo from the footbridge, scaled to winter flow by Bridalveil'),
+}
+def width_profile(name, kind, brink, drop):
+    # a free fall widens with its drop (spray: Lower Yosemite 1.6x over 124 m, Bridalveil 2.6x over 191 m, Upper 4x over
+    # 438 m); a cascade slides on rock and widens little
+    if name in WIDTHS: return WIDTHS[name]
+    k = min(3.5, 1 + drop / 165) if kind == 'fall' else 1.3
+    return [[0, brink], [1, round(brink * k, 1)]], 'guess: brink width from the creek size, widening like the measured falls'
 DEFAULT = ('fall', 8, 35, 200, 30)
 
 
@@ -201,12 +231,13 @@ def main():
         inter = bool(any(l[2] for l in near if min(dist(P, qq) for qq in l[1]) < 5))
         flat = []
         for la, lo, hh_ in q: flat += [round(la, 6), round(lo, 6), round(hh_, 1)]
-        falls.append(dict(name=name, kind=spec[0], w=spec[1], int=inter, drop=round(drop), p=flat, o=sm))
+        wp, ws = width_profile(name, spec[0], spec[1], drop)
+        falls.append(dict(name=name, kind=spec[0], w=wp[0][1], wp=wp, ws=ws, int=inter, drop=round(drop), p=flat, o=sm))
         drawn.append(q)
         horiz = dist(q[0][:2], q[-1][:2])
         rep.append(f"{name}: {spec[0]}, brink {q[0][2]:.0f} m -> base {q[-1][2]:.0f} m = {drop:.0f} m drop over {horiz:.0f} m, {len(q)} points, "
-                   f"{spec[1]} m wide, heights {', '.join(src)}{', intermittent' if inter else ''}")
-    doc = dict(v=1, region=a.region, credit='Waterfalls: OpenStreetMap via Overture Maps (ODbL); heights USGS 3DEP. Widths guessed.', falls=falls)
+                   f"{wp[0][1]}-{max(v for _, v in wp)} m wide ({ws.split(':')[0]}), heights {', '.join(src)}{', intermittent' if inter else ''}")
+    doc = dict(v=1, region=a.region, credit='Waterfalls: OpenStreetMap via Overture Maps (ODbL); heights USGS 3DEP. Widths: early March, from photos where there are, else guessed.', falls=falls)
     Path(a.out).write_text(json.dumps(doc, separators=(',', ':')))
     txt = '\n'.join(rep) + f"\n{len(falls)} falls, {Path(a.out).stat().st_size:,} bytes"
     print(txt)

@@ -1559,14 +1559,25 @@
 
   // ---- Waterfall ribbons (Yosemite, 10 Dec 2026; Phil: falls must be obvious for framing, "even more obvious") ----
   // S3D.falls(doc) (doc = the region's falls file as base64, JSON text or an object; null = none) or cfg.falls at init:
-  // tools/sun3d/yosemite/falls_yo.py, {falls: [{name, w (m), p: [lat, lng, h, ...] brink first, o: [outward azimuth deg]}]}.
+  // tools/sun3d/yosemite/falls_yo.py, {falls: [{name, w (m at the brink), wp ([[t, m], ...] width along the fall, t 0 = brink,
+  // 1 = base; true scale, early March), p: [lat, lng, h, ...] brink first, o: [outward azimuth deg]}]}.
   // Each fall is drawn as a pure white ribbon (unlit: not shaded by the light pass, so it reads in shade too) with a thin
   // dark outline that keeps it apart from snow, hugging the ground AS DRAWN: each point is moved along its outward
   // direction to where the drawn surface (the finest mesh there: detail, fine box, range, or the wide grid) is at the
   // fall's height, and pushed out a little from it (1 m, more with distance: no z-fighting), so it lies on the cliff you
-  // see whichever level is in; it is laid again when the range or the close-up comes in. Width: the fall's own, never
-  // under FALL_MIN_PX CSS px on screen. Drawing only: lit(), the light passes and the sun times never see it.
-  const FALL_MIN_PX = 3, FALL_LINE_PX = 1;
+  // see whichever level is in; it is laid again when the range or the close-up comes in. Width: the fall's own (true
+  // scale; Phil, 10 Dec 2026: "accurate to real life"), with a FALL_MIN_PX floor so a far fall stays a hairline instead
+  // of vanishing; the dark outline is drawn outside it. Drawing only: lit(), the light passes and the sun times never see it.
+  const FALL_MIN_PX = 1, FALL_LINE_PX = 1;
+  function fallWidth(f, t) {   // metres across at t (0 brink, 1 base)
+    const wp = Array.isArray(f.wp) ? f.wp.filter(r => Array.isArray(r) && isFinite(r[0]) && isFinite(r[1])) : null;
+    if (wp && wp.length) {
+      if (t <= wp[0][0]) return +wp[0][1];
+      for (let i = 1; i < wp.length; i++) if (t <= wp[i][0]) { const a = wp[i - 1], b = wp[i], u = (t - a[0]) / Math.max(1e-6, b[0] - a[0]); return a[1] + (b[1] - a[1]) * u; }
+      return +wp[wp.length - 1][1];
+    }
+    return (+f.w || 8) * (0.85 + 0.35 * t);
+  }
   let fallsDoc = null, fallsDbg = [];
   const FALL_VS = `uniform float pixK; uniform float minPx; uniform float olPx; uniform float push0; uniform float pushK;
     attribute vec3 nrm; attribute vec3 acr; attribute vec2 sw; attribute float tv; varying float vS; varying float vHalf; varying float vOl; varying float vT; varying float vDist;
@@ -1638,7 +1649,7 @@
         }
         for (const q of pts) { q.X = q.x + q.ox * q.ss; q.Z = q.z + q.oz * q.ss; q.y = Math.max(q.h, groundAt(q.X, q.Z)); }   // (where a coarse mesh stands above the fall's height: on it, not buried)
         fallsDbg.push({ name: f.name, s: pts.map(q => Math.round(q.ss)), h: pts.map(q => Math.round(q.h)), lift: pts.map(q => Math.round(q.y - q.h)) });
-        const half = Math.max(0.5, (+f.w || 8) / 2), base = P.length / 3;
+        const base = P.length / 3;
         for (let k = 0; k < pts.length; k++) {
           const q = pts[k], e = DT && inG(DT, q.X, q.Z) ? 2 : 5;
           const gx = (groundAt(q.X + e, q.Z) - groundAt(q.X - e, q.Z)) / (2 * e), gz = (groundAt(q.X, q.Z + e) - groundAt(q.X, q.Z - e)) / (2 * e);
@@ -1650,7 +1661,7 @@
           let cx = ty * nz - tz * ny, cy = tz * nx - tx * nz, cz = tx * ny - ty * nx, cl = Math.hypot(cx, cy, cz);
           if (cl < 1e-6) { cx = -q.oz; cy = 0; cz = q.ox; cl = 1; }
           cx /= cl; cy /= cl; cz /= cl;
-          const t = k / (pts.length - 1), w = half * (0.85 + 0.35 * t);   // a little wider toward the foot
+          const t = k / (pts.length - 1), w = Math.max(0.25, fallWidth(f, t) / 2);   // half width, true scale
           for (const side of [-1, 1]) { P.push(q.X, q.y, q.Z); NN.push(nx, ny, nz); A.push(cx, cy, cz); SW.push(side, w); TV.push(t); }
           if (k) { const i = base + 2 * k; I.push(i - 2, i - 1, i, i - 1, i + 1, i); }
         }

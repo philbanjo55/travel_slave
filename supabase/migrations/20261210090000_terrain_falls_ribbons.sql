@@ -7,4 +7,4 @@
 alter table public.terrain_regions add column if not exists falls_path text;
 alter table public.terrain_regions add column if not exists falls_bytes bigint;
 
-update public.terrain_regions set falls_path = 'yo_falls.json', falls_bytes = 59562 where id = 'yosemite';
+update public.terrain_regions set falls_path = 'yo_falls.json', falls_bytes = 62215 where id = 'yosemite';
