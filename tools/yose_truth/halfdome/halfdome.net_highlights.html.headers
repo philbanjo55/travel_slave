@@ -1,0 +1,12 @@
+HTTP/2 200 
+last-modified: Fri, 04 Dec 2026 05:57:48 GMT
+etag: "363-661c88e42e439"
+accept-ranges: bytes
+content-length: 867
+cache-control: max-age=600
+expires: Thu, 10 Dec 2026 04:28:31 GMT
+vary: Accept-Encoding,User-Agent
+content-type: text/html
+date: Thu, 10 Dec 2026 04:18:31 GMT
+server: Apache
+
