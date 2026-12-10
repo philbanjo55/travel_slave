@@ -10,9 +10,6 @@ name: yose-halfdome-frames
 # Run by hand only.
 
 on:
-  push:  # only so GitHub registers the workflow; every job is skipped on push (removed again after)
-    branches: [claude/yose-truth]
-    paths: [.github/workflows/yose-halfdome-frames.yml]
   workflow_dispatch:
     inputs:
       pairs:
