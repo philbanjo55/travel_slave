@@ -1,0 +1,42 @@
+name: yose-halfdome-range
+on:
+  push:
+    branches: [claude/yose-truth]
+    paths: [.github/workflows/yose-halfdome-range.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  range:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check which winter days exist (HEAD only) + probe one video
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null
+          out=tools/yose_truth/halfdome; mkdir -p $out
+          declare -A F=([tb]=inspiration_pt [gp]=glacier_point [falls]=yosfalls [ahw]=ahwahnee_meadow)
+          echo "cam,date,status,bytes" > $out/range.csv
+          for y in $(seq 2000 2026); do
+            for md in 12_01 12_15 01_01 01_15 02_01 02_15 03_01 03_15; do
+              m=${md%_*}; d=${md#*_}; yy=$y; [ "$m" = "12" ] && yy=$((y-1)); [ $yy -lt 1999 ] && continue
+              for c in tb gp falls ahw; do
+                u="https://halfdome.net/moviefiles/${F[$c]}/$yy/${c}_${yy}_${m}_${d}.mp4"
+                r=$(curl -s -o /dev/null -I -m 20 -A "travel-planner-research/1.0" -w "%{http_code},%{size_download}" "$u")
+                len=$(curl -sI -m 20 -A "travel-planner-research/1.0" "$u" | grep -i '^content-length' | tr -dc 0-9)
+                echo "$c,$yy-$m-$d,${r%%,*},$len" >> $out/range.csv
+                sleep 0.2
+              done
+            done
+          done
+          u="https://halfdome.net/moviefiles/ahwahnee_meadow/2025/ahw_2025_01_15.mp4"
+          curl -s -m 120 -A "travel-planner-research/1.0" -o /tmp/s.mp4 "$u" && ffprobe -v error -show_entries format=duration:stream=nb_frames,r_frame_rate,width,height -of json /tmp/s.mp4 > $out/sample_probe.json || echo fail > $out/sample_probe.json
+          mkdir -p $out/sample && ffmpeg -v error -i /tmp/s.mp4 -vf "select=not(mod(n\,25))" -vsync vfr -frames:v 8 $out/sample/f%02d.jpg || true
+          grep -c ',200,' $out/range.csv || true
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add tools/yose_truth/halfdome
+          git commit -m "halfdome.net archive range check" || exit 0
+          for i in 1 2 3; do git pull --rebase origin claude/yose-truth && git push origin HEAD:claude/yose-truth && break; sleep 5; done
