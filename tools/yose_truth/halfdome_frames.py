@@ -87,6 +87,7 @@ def _parse(txt):
     return None
 
 
+LIGHT = False  # True while a video is timed by light_map
 LABEL_BOX = None  # pixel box of the printed label, found once per video
 
 
@@ -163,10 +164,17 @@ def interp(pts, j):
     """Time at frame j from the OCR'd points (None outside them or across a gap of more than 40 frames)."""
     for (i0, t0), (i1, t1) in zip(pts, pts[1:]):
         if i0 <= j <= i1:
-            if i1 - i0 > 40:
+            if i1 - i0 > 40 and not LIGHT:
                 return None
             return t0 + (t1 - t0) * (j - i0) / max(i1 - i0, 1)
     return None
+
+
+def interp_any(pts, j):
+    if len(pts) < 2:
+        return None
+    (i0, t0), (i1, t1) = pts[0], pts[-1]
+    return t0 + (t1 - t0) * (j - i0) / max(i1 - i0, 1)
 
 
 def nearest_frame(files, pts, target, cache):
@@ -189,13 +197,34 @@ def nearest_frame(files, pts, target, cache):
         if ti is None:
             continue
         if j not in cache:
-            cache[j] = ocr(files[j])[0]
+            cache[j] = None if LIGHT else ocr(files[j])[0]
         t = cache[j] if cache[j] is not None and abs(cache[j] - ti) <= 5 else round(ti)
         if best is None or abs(t - target) < abs(best[1] - target):
             best = (j, t)
     if best is None or abs(best[1] - target) > 6:
         return None
     return best
+
+
+def light_map(files, rise, sset):
+    """Fallback clock for videos whose printed time cannot be read (older caption styles): the first and last bright
+    frames of the day are taken as sunrise - 15 min and sunset + 15 min, linear between. Returns (pts, lumas)."""
+    lum = []
+    for f in files:
+        im = Image.open(f); im.draft('L', (im.width // 8, im.height // 8)); a = np.asarray(im.convert('L'), dtype=np.float32)
+        h, w = a.shape
+        lum.append(float(a[h // 5:h * 4 // 5, w // 5:w * 4 // 5].mean()))
+    lum = np.convolve(np.array(lum), np.ones(5) / 5, mode='same')
+    lo, hi = np.percentile(lum, 5), np.percentile(lum, 95)
+    if hi - lo < 20:
+        return [], lum
+    bright = np.where(lum > lo + 0.3 * (hi - lo))[0]
+    if len(bright) < 10:
+        return [], lum
+    d, e = int(bright[0]), int(bright[-1])
+    t0 = rise.hour * 60 + rise.minute - 15
+    t1 = sset.hour * 60 + sset.minute + 15
+    return [(d, t0), (e, t1)], lum
 
 
 def metric(path):
@@ -286,10 +315,15 @@ def main():
             print(day, 'no frames', flush=True); stats['missing'] += 1
             continue
         stats['days'] += 1
-        global LABEL_BOX
+        global LABEL_BOX, LIGHT
         LABEL_BOX = None
-        pts = frame_map(files)
+        LIGHT = False
         rise, sset = sun_times(day)
+        pts = frame_map(files)
+        lpts, _ = light_map(files, rise, sset)
+        src = 'ocr'
+        if len(pts) < 6:
+            pts, LIGHT, src = lpts, True, 'light'
         targets = [h for h in range(24) if rise <= dt.datetime(day.year, day.month, day.day, h, tzinfo=TZ) <= sset]
         cache = {}
         rows, ups = [], []
@@ -302,8 +336,12 @@ def main():
             local = dt.datetime(day.year, day.month, day.day, t // 60, t % 60, tzinfo=TZ)
             utc = local.astimezone(dt.timezone.utc)
             m = metric(files[j])
+            lt = interp_any(lpts, j)
             rows.append({'cam': cam, 'local_time': local.strftime('%Y-%m-%d %H:%M'), 'utc': utc.strftime('%Y-%m-%dT%H:%MZ'),
-                         'frame': j, 'n_frames': len(files), **m})
+                         'frame': j, 'n_frames': len(files), 'time_src': src,
+                         'light_min': '' if lt is None else round(lt - t), **m})
+            if upload and src != 'ocr':
+                continue
             if upload:
                 small = os.path.join(work, f'u{j}.jpg')
                 im = Image.open(files[j]).convert('RGB')
@@ -327,11 +365,11 @@ def main():
         os.makedirs(os.path.dirname(path), exist_ok=True)
         new = not os.path.exists(path)
         with open(path, 'a', newline='') as f:
-            w = csv.DictWriter(f, fieldnames=['cam', 'local_time', 'utc', 'frame', 'n_frames', 'luma', 'std', 'edge_top', 'edge', 'edge_grid', 'luma_grid'])
+            w = csv.DictWriter(f, fieldnames=['cam', 'local_time', 'utc', 'frame', 'n_frames', 'time_src', 'light_min', 'luma', 'std', 'edge_top', 'edge', 'edge_grid', 'luma_grid'])
             if new:
                 w.writeheader()
             w.writerows(rows)
-        print(day, f'{len(files)} frames, {len(pts)} times read, {len(rows)} of {len(targets)} hours', flush=True)
+        print(day, src, f'{len(files)} frames, {len(pts)} times, {len(rows)} of {len(targets)} hours', flush=True)
     print('STATS', cam, winter, json.dumps(stats), flush=True)
 
 
