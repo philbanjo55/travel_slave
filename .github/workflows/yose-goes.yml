@@ -1,8 +1,5 @@
 name: yose-goes
 on:
-  push:
-    branches: [claude/yose-truth]
-    paths-ignore: ['tools/yose_truth/goes/**']
   workflow_dispatch:
 permissions:
   contents: write
