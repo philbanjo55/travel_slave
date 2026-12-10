@@ -13,6 +13,7 @@
 //   S3D.recolor()   a snow look (9 Dec 2026): chunks 'recolor:w' / 'recolor:n' / 'recolor:d' (the wide / fine / detail
 //                   colour file of another look), then S3D.recolorDone(): the ground's colour textures are swapped in
 //                   place, the view is kept; answers `recolor` {ok, kinds}. See "Snow look" below.
+//   Low brush (Yosemite, Dec 2026): fore({ detail: { ..., brush: true } }) + chunks 'brush' (see addBrush); drawn with the trees.
 //   S3D.trees(bool) every tree layer shown / hidden (Phil, 16 Nov 2026: a "no trees" foreground): the close-up box's
 //                   trees and their soft canopy shadow on its ground, and the park-wide trees. A visibility switch, no
 //                   rebuild; cfg.trees === false starts a page with them hidden. Trees never reach lit() / the sun times.
@@ -100,7 +101,7 @@
   const free = a => { try { const b = a && (a.buffer || a); if (b && typeof b.transfer === 'function' && b.byteLength) b.transfer(0); } catch (e) { /* left to the collector */ } };
   window.onerror = msg => { post({ type: 'error', msg: String(msg) }); };
 
-  let cfg = null, parts = [], nparts = [], dparts = [], mparts = [], tparts = [], wparts = [], cparts = [], ncparts = [], bparts = [], wcparts = [], FAR = null, NR = null, DT = null, ice = true, maxH = 4250, minH = 0, baseH = 0;
+  let cfg = null, parts = [], nparts = [], dparts = [], mparts = [], tparts = [], wparts = [], cparts = [], ncparts = [], bparts = [], brparts = [], wcparts = [], FAR = null, NR = null, DT = null, ice = true, maxH = 4250, minH = 0, baseH = 0;
   let foreState = 0, frames = 0, lastPath = null, touched = false, treesOn = true;
   // 14 Nov 2026: the 1.5 km boxes hold bare ground, so a subject pin on a barn or cabin was aimed at the ground at its
   // foot. Buildings near the eye are kept here (outline + roof top) and a close subject inside one is aimed at its roof.
@@ -810,6 +811,37 @@
     free(V); free(Hs); free(B); free(lab); free(next);
     return { count: m, X, Z, Y, H: Hh, CW: Cw, bare: Bb, EX: Ex };
   }
+  // Low brush (Yosemite, Dec 2026, Phil: brush and shrubs between knee and head high, which the trees, 2 m and up, leave
+  // out): fore({ detail: { ..., brush: true } }) and its chunks 'brush' = an 8-bit PNG over the detail box (dc.n x dc.n,
+  // north up like the mask; tools/sun3d/yosemite/brush_yo.py): 0 none, else one plant centred on that cell, bits 0-4 its
+  // height in 0.1 m (0.5-2 m), bit 5 bare in winter, bits 6-7 its width step (1 / 1.4 / 1.8 / 2.2 x its height). Drawn as
+  // small trees of the same shapes (a full, rounded evergreen or a bare lace), in the same mesh, so the trees switch, the
+  // close-up's 8 m clear zone and the thinning while moving all apply. Never in lit() / the sun times. A page sent no
+  // 'brush' chunk (every older app, every Teton / Faroes box) builds exactly as before; a bad file is left out.
+  async function addBrush(D, S, dc, fine, breathe) {
+    let k = null; const list = brparts; brparts = [];
+    try { k = await decodeMask(list, dc.n); } catch (e) { return S; }
+    const n = dc.n, cw = D.w / n, ch = D.d / n, band = D.band; let m = 0;
+    for (let i = 0; i < k.length; i++) if (k[i]) m++;
+    if (!m) { free(k); return S; }
+    const c0 = S.count, T = c0 + m, X = new Float32Array(T), Z = new Float32Array(T), Y = new Float32Array(T), H = new Float32Array(T), CW = new Float32Array(T), B = new Uint8Array(T), EX = new Float32Array(T);
+    X.set(S.X.subarray(0, c0)); Z.set(S.Z.subarray(0, c0)); Y.set(S.Y.subarray(0, c0)); H.set(S.H.subarray(0, c0)); CW.set(S.CW.subarray(0, c0)); B.set(S.bare.subarray(0, c0)); EX.set(S.EX.subarray(0, c0));
+    let j = c0;
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        const v = k[r * n + c]; if (!v) continue;
+        const h = (v & 31) / 10; if (h < 0.3) continue;
+        if (Math.min((c + 0.5) * cw, (n - c - 0.5) * cw, (r + 0.5) * ch, (n - r - 0.5) * ch) < band) continue;
+        const R_ = Math.min(D.n - 1, Math.floor(r / fine)), C_ = Math.min(D.n - 1, Math.floor(c / fine));
+        X[j] = D.x0 + (c + 0.5) * cw; Z[j] = D.z0 + (r + 0.5) * ch; Y[j] = D.HF[R_ * D.n + C_]; H[j] = h;
+        CW[j] = (1 + 0.4 * (v >> 6)) * h + 1.2;   // crownW() takes the cells' 1.2 m spread back off
+        B[j] = (v >> 5) & 1; EX[j] = 0.65; j++;
+      }
+      if (!(r & 255)) await breathe();
+    }
+    free(k);
+    return { count: j, X, Z, Y, H, CW, bare: B, EX, brush: j - c0 };
+  }
   // A2: an evergreen's outline from its own crown in the survey. Seen from above, a crown whose half-width at height y
   // (0 foot .. 1 top) is R (1 - y)^a has cells whose mean height is 1 / (2a + 1) of the top's: a cone (a = 1) a third,
   // a full, rounded crown (a = 0.5) a half. A closed stand's crowns meet high up, so they come out full and close the gaps.
@@ -1301,15 +1333,15 @@
       if (D.kind) {
         const tc = dc.trees || {}, cap = Math.max(1000, Math.min(520000, dc.maxTrees || (light ? TREE_LIGHT : TREE_MAX))); let blob = null;
         if (STYLE !== 'dots') {   // A / B: one drawn tree a surveyed tree (the returns file is not needed)
-          tparts = []; const S = await segTrees(D, breathe);
-          tp = S.count ? { inst: shapeGeo(S), count: S.count, real: true } : null;
+          tparts = []; const S0 = await segTrees(D, breathe), S = dc.brush && brparts.length ? await addBrush(D, S0, dc, fine, breathe) : S0;
+          tp = S.count ? { inst: shapeGeo(S), count: S.count, real: true, brush: S.brush || 0 } : null;
         } else {
         if (dc.trees && tparts.length) { list = tparts; tparts = []; blob = pack(list); list = null; }
         try { tp = await treePoints(D, blob, Math.min(64, tc.bins || 64), tc.bin || 0.6, cap, fine, breathe); }
         catch (e) { if (!blob) throw e; tp = await treePoints(D, null, 64, 0.6, cap, fine, breathe); }   // a bad tree file: made-up points under the canopy tops instead
         }
       }
-      tparts = [];
+      tparts = []; brparts = [];
       await step('trees');
       }
       // 4b. aerial photos (Faroes: the fine box's and the detail box's) and the houses. Colour and shapes only: the sun
@@ -1421,18 +1453,19 @@
         R.det = det; R.scene.add(det.mesh); if (det.points) R.scene.add(det.points); if (det.houses) R.scene.add(det.houses);
         R.cam.near = 1; R.nearBase = 1;
       }
+      if (fallsDoc) fallsBuild();   // the falls laid again on the close-up's ground
       if (oldT) oldT.dispose(); if (oldN) oldN.dispose();
       if (touched) focus(); else { aim(); heading(); }
       // the colour textures as they went in, for a later snow look (S3D.recolor): each with the size it was decoded at
       R.alb = { w: wph ? { tex: wph.tex, px: light ? 2048 : 0 } : null, n: nph ? { tex: nph.tex, px: light ? 1024 : 0 } : null, d: dph ? { tex: dph.tex, px: light || dc.n > 1024 ? 1024 : 0 } : null };
       foreState = 2; relight = dirty = true;
       post({ type: 'detail', stage: 'done', ms: Math.round(performance.now() - t0) });
-      post({ type: 'foreground', ok: true, light, detail: D ? D.n : 0, trees: det ? det.count : 0, real: !!(tp && tp.real), water: wmap ? W.n : 0, ice, colour: !!(nph || dph || wph), photos: (nph ? 1 : 0) + (dph ? 1 : 0) + (wph ? 1 : 0), buildings: hs ? hs.count : 0, ms: Math.round(performance.now() - t0) });
+      post({ type: 'foreground', ok: true, light, detail: D ? D.n : 0, trees: det ? det.count : 0, real: !!(tp && tp.real), water: wmap ? W.n : 0, ice, colour: !!(nph || dph || wph), photos: (nph ? 1 : 0) + (dph ? 1 : 0) + (wph ? 1 : 0), buildings: hs ? hs.count : 0, brush: tp && tp.brush || 0, ms: Math.round(performance.now() - t0) });
       if (lastPath && hasDet) window.S3D.path(lastPath);   // the day's first / last light again, now from the survey's ground and buildings
       if (rcWait) { const w = rcWait; rcWait = null; recolor(w); }   // a snow look chosen while the foreground was being built
     } catch (e) {
       for (const t of made) { try { t.dispose(); } catch (x) { /* nothing to let go */ } }
-      dparts = []; mparts = []; tparts = []; wparts = []; cparts = []; ncparts = []; bparts = []; wcparts = []; foreState = -1;
+      dparts = []; mparts = []; tparts = []; wparts = []; cparts = []; ncparts = []; bparts = []; brparts = []; wcparts = []; foreState = -1;
       post({ type: 'foreground', ok: false, msg: String(e && e.message || e), at: where });
       if (rcWait) { rcWait = null; post({ type: 'recolor', ok: false, msg: 'the foreground was dropped' }); }
     }
@@ -1568,6 +1601,136 @@
     bmap.magFilter = bmap.minFilter = THREE.LinearFilter; bmap.wrapS = bmap.wrapT = THREE.ClampToEdgeWrapping; bmap.needsUpdate = true;
     R.renderer.initTexture(bmap); bmap.image = { data: null, width: n, height: n };
     return { geo, mat, bmap, count };
+  }
+
+  // ---- Waterfall ribbons (Yosemite, 10 Dec 2026; Phil: falls must be obvious for framing, "even more obvious") ----
+  // S3D.falls(doc) (doc = the region's falls file as base64, JSON text or an object; null = none) or cfg.falls at init:
+  // tools/sun3d/yosemite/falls_yo.py, {falls: [{name, w (m at the brink), wp ([[t, m], ...] width along the fall, t 0 = brink,
+  // 1 = base; true scale, early March), p: [lat, lng, h, ...] brink first, o: [outward azimuth deg]}]}.
+  // Each fall is drawn as a pure white ribbon (unlit: not shaded by the light pass, so it reads in shade too) with a thin
+  // dark outline that keeps it apart from snow, hugging the ground AS DRAWN: each point is moved along its outward
+  // direction to where the drawn surface (the finest mesh there: detail, fine box, range, or the wide grid) is at the
+  // fall's height, and pushed out a little from it (1 m, more with distance: no z-fighting), so it lies on the cliff you
+  // see whichever level is in; it is laid again when the range or the close-up comes in. Width: the fall's own (true
+  // scale; Phil, 10 Dec 2026: "accurate to real life"), with a FALL_MIN_PX floor so a far fall stays a hairline instead
+  // of vanishing; the dark outline is drawn outside it. Drawing only: lit(), the light passes and the sun times never see it.
+  const FALL_MIN_PX = 1, FALL_LINE_PX = 1;
+  function fallWidth(f, t) {   // metres across at t (0 brink, 1 base)
+    const wp = Array.isArray(f.wp) ? f.wp.filter(r => Array.isArray(r) && isFinite(r[0]) && isFinite(r[1])) : null;
+    if (wp && wp.length) {
+      if (t <= wp[0][0]) return +wp[0][1];
+      for (let i = 1; i < wp.length; i++) if (t <= wp[i][0]) { const a = wp[i - 1], b = wp[i], u = (t - a[0]) / Math.max(1e-6, b[0] - a[0]); return a[1] + (b[1] - a[1]) * u; }
+      return +wp[wp.length - 1][1];
+    }
+    return (+f.w || 8) * (0.85 + 0.35 * t);
+  }
+  let fallsDoc = null, fallsDbg = [];
+  const FALL_VS = `uniform float pixK; uniform float minPx; uniform float olPx; uniform float push0; uniform float pushK;
+    attribute vec3 nrm; attribute vec3 acr; attribute vec2 sw; attribute float tv; varying float vS; varying float vHalf; varying float vOl; varying float vT; varying float vDist;
+    void main() {
+      vec3 p = position; float dist = distance(cameraPosition, p), mpp = max(dist * pixK, 1e-5);
+      float hw = max(sw.y, mpp * minPx * .5) + mpp * olPx;   // the fall's half width (at least minPx across), plus the outline
+      p += nrm * max(push0, dist * pushK) + acr * (sw.x * hw);
+      vS = sw.x; vHalf = hw / mpp; vOl = olPx; vT = tv; vDist = distance(cameraPosition, p);
+      gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.);
+    }`;
+  const FALL_FS = `precision highp float; uniform vec3 fogCol; uniform float fogD;
+    varying float vS; varying float vHalf; varying float vOl; varying float vT; varying float vDist;
+    void main() {
+      float e = (1. - abs(vS)) * vHalf;   // pixels in from the ribbon's edge
+      if (e <= 0.) discard;
+      float core = smoothstep(vOl * .6, vOl + .6, e);   // the outer ~1 px is the dark outline, the rest pure white
+      float ends = smoothstep(0., .012, vT) * (1. - .45 * smoothstep(.9, 1., vT));   // a soft lip, the foot fading a little into its spray
+      vec3 c = mix(vec3(.13, .15, .19), vec3(1.), core);
+      float f = 1. - exp(-pow(fogD * vDist, 2.));
+      gl_FragColor = vec4(mix(c, fogCol, f * .3), clamp(e, 0., 1.) * mix(.7, 1., core) * ends);
+    }`;
+  function fallsParse(d) {
+    if (d == null || d === '') return null;
+    if (typeof d === 'object') return d;
+    const s = String(d).trim();
+    if (s[0] === '{') return JSON.parse(s);
+    const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+    return JSON.parse(new TextDecoder().decode(u));
+  }
+  function fallsDrop() { if (R && R.falls) { R.scene.remove(R.falls.mesh); R.falls.geo.dispose(); R.falls.mat.dispose(); R.falls = null; dirty = true; } }
+  function fallsBuild() {
+    fallsDrop();
+    const list = fallsDoc && Array.isArray(fallsDoc.falls) ? fallsDoc.falls : [];
+    if (!R || !FAR || !list.length) return;
+    fallsDbg = [];
+    try {
+      const kx = FAR.w / (FAR.east - FAR.west), kz = FAR.d / (FAR.north - FAR.south);
+      const P = [], NN = [], A = [], SW = [], TV = [], I = []; let nf = 0;
+      for (const f of list) {
+        const p = f.p || [], o = f.o || [], m = Math.floor(p.length / 3); if (m < 2) continue;
+        const pts = [];
+        for (let k = 0; k < m; k++) {
+          const lat = p[3 * k], lng = p[3 * k + 1], h = p[3 * k + 2];
+          if (!(lat < FAR.north && lat > FAR.south && lng > FAR.west && lng < FAR.east)) continue;
+          const az = (o[k] != null ? o[k] : o[o.length - 1] || 0) * Math.PI / 180;
+          pts.push({ x: (lng - FAR.west) * kx, z: (FAR.north - lat) * kz, h, ox: Math.sin(az), oz: -Math.cos(az) });
+        }
+        if (pts.length < 2) continue;
+        // onto the surface as drawn: along the outward direction to where it is at the fall's height, searched as far as
+        // the mesh there is coarse. From the brink down, the crossing nearest the last point's (one fall, not a zigzag over
+        // a coarse mesh's facets).
+        let prevS = 0;
+        for (const q of pts) {
+          const S = inG(DT, q.x, q.z) ? 12 : inG(NR, q.x, q.z) || inG(RG, q.x, q.z) ? 40 : 180, N = 80;
+          let best = null, prev = null;
+          for (let i = 0; i <= N; i++) {
+            const s = -S + 2 * S * i / N, v = groundAt(q.x + q.ox * s, q.z + q.oz * s) - q.h;
+            if (v === 0 || (prev && (prev.v > 0) !== (v > 0))) { const c = v === 0 ? s : prev.s + (s - prev.s) * prev.v / (prev.v - v); if (best === null || Math.abs(c - prevS) < Math.abs(best - prevS)) best = c; }
+            prev = { s, v };
+          }
+          // a crossing far from the last point's is a different facet of a coarse mesh: not taken; with none, the point
+          // eases back toward its own spot (and is lifted onto the surface below, if that stands above it)
+          const J = Math.max(20, S / 4);
+          q.s = best !== null && (q === pts[0] || Math.abs(best - prevS) <= J) ? best : Math.max(-S, Math.min(S, prevS * 0.7)); prevS = q.s;
+        }
+        for (let k = 0; k < pts.length; k++) {   // a little smoothing, so a coarse mesh's facets don't zigzag the ribbon
+          let a = 0, n = 0; for (let j = Math.max(0, k - 2); j <= Math.min(pts.length - 1, k + 2); j++) { a += pts[j].s; n++; }
+          pts[k].ss = a / n;
+        }
+        for (const q of pts) { q.X = q.x + q.ox * q.ss; q.Z = q.z + q.oz * q.ss; q.y = Math.max(q.h, groundAt(q.X, q.Z)); }   // (where a coarse mesh stands above the fall's height: on it, not buried)
+        fallsDbg.push({ name: f.name, s: pts.map(q => Math.round(q.ss)), h: pts.map(q => Math.round(q.h)), lift: pts.map(q => Math.round(q.y - q.h)) });
+        const base = P.length / 3;
+        for (let k = 0; k < pts.length; k++) {
+          const q = pts[k], e = DT && inG(DT, q.X, q.Z) ? 2 : 5;
+          const gx = (groundAt(q.X + e, q.Z) - groundAt(q.X - e, q.Z)) / (2 * e), gz = (groundAt(q.X, q.Z + e) - groundAt(q.X, q.Z - e)) / (2 * e);
+          let nx = -gx, ny = 1, nz = -gz; const nl = Math.hypot(nx, ny, nz); nx /= nl; ny /= nl; nz /= nl;
+          if (nx * q.ox + nz * q.oz < 0) { nx = q.ox * 0.7; nz = q.oz * 0.7; ny = 0.7; }   // facing into the wall: out and up instead
+          const a = pts[Math.max(0, k - 1)], b = pts[Math.min(pts.length - 1, k + 1)];
+          let tx = b.X - a.X, ty = b.y - a.y, tz = b.Z - a.Z;
+          // across = the flow direction x the surface normal: level along a wall, across the slope on a cascade
+          let cx = ty * nz - tz * ny, cy = tz * nx - tx * nz, cz = tx * ny - ty * nx, cl = Math.hypot(cx, cy, cz);
+          if (cl < 1e-6) { cx = -q.oz; cy = 0; cz = q.ox; cl = 1; }
+          cx /= cl; cy /= cl; cz /= cl;
+          const t = k / (pts.length - 1), w = Math.max(0.25, fallWidth(f, t) / 2);   // half width, true scale
+          for (const side of [-1, 1]) { P.push(q.X, q.y, q.Z); NN.push(nx, ny, nz); A.push(cx, cy, cz); SW.push(side, w); TV.push(t); }
+          if (k) { const i = base + 2 * k; I.push(i - 2, i - 1, i, i - 1, i + 1, i); }
+        }
+        nf++;
+      }
+      if (!nf) return;
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); geo.setAttribute('nrm', new THREE.Float32BufferAttribute(NN, 3));
+      geo.setAttribute('acr', new THREE.Float32BufferAttribute(A, 3)); geo.setAttribute('sw', new THREE.Float32BufferAttribute(SW, 2)); geo.setAttribute('tv', new THREE.Float32BufferAttribute(TV, 1));
+      geo.setIndex(I);
+      const fog = R.ctx.fog;
+      const mat = new THREE.ShaderMaterial({ uniforms: { pixK: { value: 0.001 }, minPx: { value: FALL_MIN_PX }, olPx: { value: FALL_LINE_PX }, push0: { value: 1 }, pushK: { value: 0.004 }, fogCol: fog.fogCol, fogD: fog.fogD },
+        vertexShader: FALL_VS, fragmentShader: FALL_FS, transparent: true, depthWrite: false, side: THREE.DoubleSide });
+      const mesh = new THREE.Mesh(geo, mat); mesh.frustumCulled = false; mesh.renderOrder = 10;
+      const vp = new THREE.Vector4();
+      // the pixel size for this camera and this picture (eye view, view from above, the split's two halves)
+      mesh.onBeforeRender = (r, s, cam) => {
+        r.getCurrentViewport(vp); const e5 = cam.projectionMatrix.elements[5], dpr = Math.max(0.5, (R.cw || 1) / (window.innerWidth || 1));
+        mat.uniforms.pixK.value = 2 / (Math.max(1e-6, e5) * Math.max(1, vp.w)); mat.uniforms.minPx.value = FALL_MIN_PX * dpr; mat.uniforms.olPx.value = FALL_LINE_PX * dpr;
+      };
+      R.scene.add(mesh); R.falls = { mesh, geo, mat, count: nf }; dirty = true;
+      post({ type: 'falls', ok: true, count: nf });
+    } catch (e) { fallsDrop(); post({ type: 'falls', ok: false, msg: String(e && e.message || e) }); }
   }
 
   // ---- Park-wide trees (Grand Teton, 13 Nov 2026) ----
@@ -1815,6 +1978,7 @@
       if (R.near) { Object.assign(R.near.mat.uniforms, { rmap: { value: rmap }, rrect: { value: rect }, rkeep: { value: Rg.keep }, rband: { value: Rg.band }, rlmap: { value: lo.texture } }); R.near.mat.defines.RNG = 1; R.near.mat.needsUpdate = true; }
       RG = Rg; maxH = Math.max(maxH, m.hi + 60); minH = Math.min(minH, m.lo); sunU.maxH.value = maxH;
       R.range = { lightMat, lo, hi, lite: [], mat, mesh }; R.scene.add(mesh);
+      if (fallsDoc) fallsBuild();   // the falls laid again on the sharp range
       if (touched) focus(); else { aim(); heading(); }
       rangeState = 2; relight = dirty = true;
       post({ type: 'range', ok: true, n, light, ms: Math.round(performance.now() - t0) });
@@ -2968,7 +3132,7 @@
   }
 
   window.S3D = {
-    init(c) { rcparts = {}; rcWait = null; rcRun++; rparts = []; rangeState = 0; hsparts = {}; houseState = 0; cnparts = {}; cnbytes = {}; cnlast = -1; wideTiles = null; wideState = 0; wideRun++; cfg = c; bldNear = []; parts = []; nparts = []; dparts = []; mparts = []; tparts = []; wparts = []; cparts = []; ncparts = []; bparts = []; wcparts = []; foreState = 0; lastPath = null; touched = false; treesOn = c.trees !== false; ice = c.ice != null ? !!c.ice : c.ground !== 'green'; eye0 = c.eye; eye = c.start && Number.isFinite(+c.start.lat) && Number.isFinite(+c.start.lng) ? { lat: +c.start.lat, lng: +c.start.lng } : c.eye; target = c.target;   /* start: a walked-to spot kept through a restart (17 Nov 2026) */ framed = toFraming(c.view); act = null; if (c.level) for (const k of ['look', 'sun']) if (c.level[k] >= 0) lv[k] = Math.min(QL.length - 1, Math.floor(c.level[k])); focal = c.focal || 50; if (c.lens) lens = Object.assign({}, lens, c.lens); inline = !!c.inline; { const cv = document.getElementById('view'); if (cv) cv.style.touchAction = inline ? 'pan-y' : 'none'; } },
+    init(c) { try { fallsDoc = fallsParse(c && c.falls); } catch (e) { fallsDoc = null; } rcparts = {}; rcWait = null; rcRun++; rparts = []; rangeState = 0; hsparts = {}; houseState = 0; cnparts = {}; cnbytes = {}; cnlast = -1; wideTiles = null; wideState = 0; wideRun++; cfg = c; bldNear = []; parts = []; nparts = []; dparts = []; mparts = []; tparts = []; wparts = []; cparts = []; ncparts = []; bparts = []; brparts = []; wcparts = []; foreState = 0; lastPath = null; touched = false; treesOn = c.trees !== false; ice = c.ice != null ? !!c.ice : c.ground !== 'green'; eye0 = c.eye; eye = c.start && Number.isFinite(+c.start.lat) && Number.isFinite(+c.start.lng) ? { lat: +c.start.lat, lng: +c.start.lng } : c.eye; target = c.target;   /* start: a walked-to spot kept through a restart (17 Nov 2026) */ framed = toFraming(c.view); act = null; if (c.level) for (const k of ['look', 'sun']) if (c.level[k] >= 0) lv[k] = Math.min(QL.length - 1, Math.floor(c.level[k])); focal = c.focal || 50; if (c.lens) lens = Object.assign({}, lens, c.lens); inline = !!c.inline; { const cv = document.getElementById('view'); if (cv) cv.style.touchAction = inline ? 'pan-y' : 'none'; } },
     chunk(s, which) {
       if (typeof which === 'string' && which.startsWith('canopy:')) {   // a tree tile: packed as soon as the next one starts, so its text is let go at once
         const i = +which.slice(7);
@@ -2977,7 +3141,7 @@
       }
       if (typeof which === 'string' && which.startsWith('house:')) { const i = +which.slice(6); (hsparts[i] || (hsparts[i] = [])).push(s); return; }
       if (typeof which === 'string' && which.startsWith('recolor:')) { const k = which.slice(8); (rcparts[k] || (rcparts[k] = [])).push(s); return; }
-      (which === 'range' ? rparts : which === 'near' ? nparts : which === 'detail' ? dparts : which === 'mask' ? mparts : which === 'trees' ? tparts : which === 'water' ? wparts : which === 'color' ? cparts : which === 'ncolor' ? ncparts : which === 'bld' ? bparts : which === 'wcolor' ? wcparts : parts).push(s); },
+      (which === 'range' ? rparts : which === 'near' ? nparts : which === 'detail' ? dparts : which === 'mask' ? mparts : which === 'trees' ? tparts : which === 'water' ? wparts : which === 'color' ? cparts : which === 'ncolor' ? ncparts : which === 'bld' ? bparts : which === 'brush' ? brparts : which === 'wcolor' ? wcparts : parts).push(s); },
     async done() {
       try {
         if (typeof DecompressionStream === 'undefined') return fail("This phone's web view is too old for the 3D view.");
@@ -2986,6 +3150,7 @@
         post({ type: 'drawStage', stage: 'unpack' });
         await load(); post({ type: 'drawStage', stage: 'build' });
         build(); aim(); wire(); resize(); say(''); relight = dirty = true; requestAnimationFrame(tick);
+        if (fallsDoc) fallsBuild();
         if (OH.on) ohApplyR(); else if (SPL.on) splitApply();
         const fore = !!((cfg.detail && dparts.length) || ncparts.length || wcparts.length || (cfg.canopy && cnAny()) || (cfg.range && rparts.length) || (cfg.houses && hsAny()));
         post({ type: 'ready', n: FAR.n, gl: 'webgl2', near: NR ? NR.n : 0, detail: 0, fore }); heading();
@@ -2997,11 +3162,14 @@
     // fore({ detail, water, ice }): the foreground for the view that is up; its chunks follow, then foreDone()
     fore(c) { if (!cfg || foreState === 1) return; cfg.detail = c && c.detail; cfg.water = c && c.water;
       if (rangeState !== 1 && rangeState !== 2) { cfg.range = c && c.range; rparts = []; rangeState = 0; }
-      if (houseState !== 1 && houseState !== 2) { cfg.houses = c && c.houses; hsparts = {}; houseState = 0; } if (wideState !== 1 && wideState !== 2) { cfg.canopy = c && c.canopy; cnparts = {}; cnbytes = {}; cnlast = -1; wideTiles = null; wideState = 0; } if (c && c.ice != null) ice = !!c.ice; if (R) R.iceU.value = ice ? 1 : 0; dparts = []; mparts = []; tparts = []; wparts = []; cparts = []; ncparts = []; bparts = []; wcparts = []; if (foreState < 0) foreState = 0; },
+      if (houseState !== 1 && houseState !== 2) { cfg.houses = c && c.houses; hsparts = {}; houseState = 0; } if (wideState !== 1 && wideState !== 2) { cfg.canopy = c && c.canopy; cnparts = {}; cnbytes = {}; cnlast = -1; wideTiles = null; wideState = 0; } if (c && c.ice != null) ice = !!c.ice; if (R) R.iceU.value = ice ? 1 : 0; dparts = []; mparts = []; tparts = []; wparts = []; cparts = []; ncparts = []; bparts = []; brparts = []; wcparts = []; if (foreState < 0) foreState = 0; },
     foreDone() { if (R) queueFore(); },
     // recolor(): a snow look's colour files follow ('recolor:w' / 'n' / 'd'), then recolorDone() swaps them in place
     recolor() { rcparts = {}; },
     recolorDone() { const p = rcparts; rcparts = {}; recolor(p); },
+    // falls(doc | null): the region's waterfall ribbons (see 'Waterfall ribbons'); null takes them away
+    _falls() { return fallsDbg; },   // for tests: how far each fall's points were moved onto the drawn surface (m) and their heights
+    falls(d) { try { fallsDoc = fallsParse(d); } catch (e) { fallsDoc = null; post({ type: 'falls', ok: false, msg: 'bad falls file' }); } if (R) { if (fallsDoc) fallsBuild(); else fallsDrop(); } },
     sun(az, alt) { sun = { az, alt }; relight = true; touch('sun'); },
     // ice(true): still water (lakes, ponds, backwaters) is drawn frozen under snow, only moving water stays open
     ice(v) { ice = !!v; if (R) { R.iceU.value = ice ? 1 : 0; relight = dirty = true; } },

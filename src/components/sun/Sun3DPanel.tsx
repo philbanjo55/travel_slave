@@ -5,7 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { colors } from '../../theme';
 import { SUN3D_HTML } from './sun3dHtml';
 import { SUN3D_GOOGLE_HTML } from './sun3dGoogleHtml';
-import { detailForStop, houseTilesForStop, nearForStop, rangeForStop, detailBuildings, detailColor, detailFor, detailLeaf, detailMask, detailTrees, TREE_STYLE, treeTilesLeaf, detailWater, houseTileFile, houseTilesFor, nearColor, nearFor, rangeFile, rangeFor, regionColor, regionFor, onSnowLook, setSnowLook, snowLookChoice, snowLookOf, snowLooksOf, snowLooksReady, snowLookShort, terrainData, TerrainDetail, TerrainFile, useTerrainProgress, TerrainHouseTile, TerrainNear, TerrainRange, TerrainRegion, TerrainTreeTile, treeTileFile, treeTilesFor, tripTerrainLine, useTripTerrain } from '../../services/terrain';
+import { detailForStop, houseTilesForStop, nearForStop, rangeForStop, detailBrush, detailBuildings, detailColor, detailFor, detailLeaf, detailMask, detailTrees, TREE_STYLE, treeTilesLeaf, detailWater, houseTileFile, houseTilesFor, nearColor, nearFor, rangeFile, rangeFor, regionColor, regionFalls, regionFor, onSnowLook, setSnowLook, snowLookChoice, snowLookOf, snowLooksOf, snowLooksReady, snowLookShort, terrainData, TerrainDetail, TerrainFile, useTerrainProgress, TerrainHouseTile, TerrainNear, TerrainRange, TerrainRegion, TerrainTreeTile, treeTileFile, treeTilesFor, tripTerrainLine, useTripTerrain } from '../../services/terrain';
 import { hdForget, hdLeftThisMonth, hdLeftToday, hdRoot, hdSetup, HdSetup } from '../../services/tiles3d';
 import { fmtMinute, sunPosition } from '../../utils/sunEngine';
 import { framingsOf, saveShot, takeRefusal, useShotSaves, waitingFor } from '../../services/shotSaves';
@@ -261,9 +261,11 @@ export default function Sun3DPanel({ pair, tripId, stopId, sun, day0, height = 2
   const [treesB64, setTreesB64] = useState<string | null>(null);
   const [waterB64, setWaterB64] = useState<string | null>(null);
   const [colorB64, setColorB64] = useState<string | null>(null);       // Faroes: the detail box's aerial photo
-  const [bldB64, setBldB64] = useState<string | null>(null);           // Faroes: its building outlines
+  const [bldB64, setBldB64] = useState<string | null>(null);
+  const [brushB64, setBrushB64] = useState<string | null>(null);       // Yosemite: low brush (0.5-2 m), drawn with the trees           // Faroes: its building outlines
   const [nearColorB64, setNearColorB64] = useState<string | null>(null);   // Faroes: the fine box's aerial photo (Tetons: its winter colour)
   const [wideColorB64, setWideColorB64] = useState<string | null>(null);   // Tetons: the wide grid's winter colour (Sentinel-2)
+  const [fallsB64, setFallsB64] = useState<string | null>(null);   // Yosemite: the region's waterfall ribbons (small JSON, sent after every 'ready')
   const [treeTiles, setTreeTiles] = useState<{ tiles: TerrainTreeTile[]; data: string[] } | null>(null);   // Tetons: the park-wide tree tiles in range
   const [wideTrees, setWideTrees] = useState(0);   // how many park-wide trees the page drew (0 = none)
   const [rangeBox, setRangeBox] = useState<{ r: TerrainRange; data: string } | null>(null);   // Tetons: the sharp range around the subject
@@ -565,8 +567,10 @@ export default function Sun3DPanel({ pair, tripId, stopId, sun, day0, height = 2
       if (!alive) return;
       if (!(r && loaded.current === `${r.id}|${nr?.id ?? ''}`)) {   // (same files: the page only gets the new view)
         loaded.current = null; loadedDetail.current = ''; nearUsed.current = null; booted.current = false; sent.current = false; foreSent.current = false;
-        setPhase('finding'); setRegion(null); setNear(null); setB64(null); setNearB64(null); setDetail(null); setDetailB64(null); setMaskB64(null); setTreesB64(null); setWaterB64(null); setColorB64(null); setBldB64(null); setNearColorB64(null); setWideColorB64(null); setShapes(false); setWideTrees(0); setRangeIn(false); setHousesIn(0); setLaser(false); setPhotoFore(false); setForeBusy(false); setLit(null); setMoments(null);
+        setPhase('finding'); setRegion(null); setNear(null); setB64(null); setNearB64(null); setDetail(null); setDetailB64(null); setMaskB64(null); setTreesB64(null); setWaterB64(null); setColorB64(null); setBldB64(null); setBrushB64(null); setNearColorB64(null); setWideColorB64(null); setShapes(false); setWideTrees(0); setRangeIn(false); setHousesIn(0); setLaser(false); setPhotoFore(false); setForeBusy(false); setLit(null); setMoments(null);
         if (!r) { setPhase('none'); return; }
+        setFallsB64(null);
+        { const fk = regionFalls(r); if (fk) terrainData(fk).then(fd => { if (alive && fd) setFallsB64(fd); }); }   // never holds the plain view up
         setLoadFiles(nr ? [r, nr] : [r]); setDrawStage('send');
         setPhase('loading');
         // The fine file is an extra: with a weak signal it gets 10 s, then the wide grid draws alone (the download carries on).
@@ -605,13 +609,13 @@ export default function Sun3DPanel({ pair, tripId, stopId, sun, day0, height = 2
       }
       loadedDetail.current = key;
       loadedHouses.current = new Set(hNew);
-      setDetail(null); setDetailB64(null); setMaskB64(null); setTreesB64(null); setWaterB64(null); setColorB64(null); setBldB64(null); setNearColorB64(null); setWideColorB64(null); setTreeTiles(null); setRangeBox(null); setHouseTiles(null);
+      setDetail(null); setDetailB64(null); setMaskB64(null); setTreesB64(null); setWaterB64(null); setColorB64(null); setBldB64(null); setBrushB64(null); setNearColorB64(null); setWideColorB64(null); setTreeTiles(null); setRangeBox(null); setHouseTiles(null);
       if (!dt0 && !nck && !wck && !tts.length && !rg && !hts.length) return;
-      const mk = dt0 && detailMask(dt0), tk = dt0 && detailTrees(dt0), wk = dt0 && detailWater(dt0), ck = dt0 && detailColor(dt0), bk = dt0 && detailBuildings(dt0);
+      const mk = dt0 && detailMask(dt0), tk = dt0 && detailTrees(dt0), wk = dt0 && detailWater(dt0), ck = dt0 && detailColor(dt0), bk = dt0 && detailBuildings(dt0), sk = dt0 && detailBrush(dt0);
       // (progress only: every file the foreground needs, for the bar while they come down)
-      setForeFiles([dt0, mk, tk, wk, ck, bk, nck, wck, ...tts.map(treeTileFile), rg ? rangeFile(rg) : null, ...hts.map(houseTileFile)].filter((f): f is TerrainFile => !!f));
-      const [dd, md, td, wd, cd, bd, ncd, wcd] = await Promise.all([dt0 ? terrainData(dt0) : null, mk ? terrainData(mk) : null, tk ? terrainData(tk) : null, wk ? terrainData(wk) : null,
-        ck ? terrainData(ck) : null, bk ? terrainData(bk) : null, nck ? terrainData(nck) : null, wck ? terrainData(wck) : null]);
+      setForeFiles([dt0, mk, tk, wk, ck, bk, sk, nck, wck, ...tts.map(treeTileFile), rg ? rangeFile(rg) : null, ...hts.map(houseTileFile)].filter((f): f is TerrainFile => !!f));
+      const [dd, md, td, wd, cd, bd, ncd, wcd, sd] = await Promise.all([dt0 ? terrainData(dt0) : null, mk ? terrainData(mk) : null, tk ? terrainData(tk) : null, wk ? terrainData(wk) : null,
+        ck ? terrainData(ck) : null, bk ? terrainData(bk) : null, nck ? terrainData(nck) : null, wck ? terrainData(wck) : null, sk ? terrainData(sk) : null]);
       // the tree tiles one at a time (a few hundred KB each): a tile that is not there (no signal) is simply left out
       const tds: { t: TerrainTreeTile; d: string }[] = [];
       for (const t of tts) { const d = await terrainData(treeTileFile(t)); if (!alive || loadedDetail.current !== key) return; if (d) tds.push({ t, d }); }
@@ -625,7 +629,7 @@ export default function Sun3DPanel({ pair, tripId, stopId, sun, day0, height = 2
       setHouseTiles(hds.length ? { tiles: hds.map(x => x.t), data: hds.map(x => x.d) } : null);
       setNearColorB64(ncd); setWideColorB64(wcd); colorLook.current = lk;
       setTreeTiles(tds.length ? { tiles: tds.map(x => x.t), data: tds.map(x => x.d) } : null);
-      if (dt0 && dd) { setMaskB64(md); setTreesB64(td); setWaterB64(wd); setColorB64(cd); setBldB64(bd); setDetailB64(dd); setDetail(dt0); }
+      if (dt0 && dd) { setMaskB64(md); setTreesB64(td); setWaterB64(wd); setColorB64(cd); setBldB64(bd); setBrushB64(sd); setDetailB64(dd); setDetail(dt0); }
     })();
     return () => { alive = false; setForeFiles(null); };   // (a run called off leaves no download bar behind)
   }, [vLat, vLng, sLat, sLng, preview, group]);
@@ -799,6 +803,7 @@ export default function Sun3DPanel({ pair, tripId, stopId, sun, day0, height = 2
         width: det.width_m ?? undefined, depth: det.depth_m ?? undefined, bare: det.bare ?? undefined,
         trees: treesB64 ? { bins: det.trees_bins ?? 64, bin: det.trees_bin_m ?? 0.6 } : undefined,
         leaf: detailLeaf(det) || undefined,
+        brush: brushB64 && maskB64 ? true : undefined,   // older pages ignore it
       } : undefined,
       water: det && waterB64 ? { n: det.water_n, north: det.water_north, south: det.water_south, west: det.water_west, east: det.water_east } : undefined,
       ice: iceOn,
@@ -809,7 +814,7 @@ export default function Sun3DPanel({ pair, tripId, stopId, sun, day0, height = 2
     run(`window.S3D.fore(${JSON.stringify(fore)})`);
     const feed = (data: string | null, kind: string) => { if (data) for (let i = 0; i < data.length; i += CHUNK) run(`window.S3D.chunk("${data.slice(i, i + CHUNK)}","${kind}")`); };
     if (rangeBox) feed(rangeBox.data, 'range');   // first: the page builds it first, right after the plain view
-    if (det) { feed(detailB64, 'detail'); feed(maskB64, 'mask'); feed(treesB64, 'trees'); feed(waterB64, 'water'); feed(colorB64, 'color'); feed(bldB64, 'bld'); }
+    if (det) { feed(detailB64, 'detail'); feed(maskB64, 'mask'); feed(treesB64, 'trees'); feed(waterB64, 'water'); feed(colorB64, 'color'); feed(bldB64, 'bld'); if (maskB64) feed(brushB64, 'brush'); }
     feed(nc, 'ncolor'); feed(wideColorB64, 'wcolor');
     foreKinds.current = { w: !!wideColorB64, n: !!nc, d: !!(det && colorB64) };
     if (houseTiles) houseTiles.data.forEach((d, i) => feed(d, `house:${i}`));
@@ -817,8 +822,10 @@ export default function Sun3DPanel({ pair, tripId, stopId, sun, day0, height = 2
     // soon after use (young objects), bigger ones only at a full clean-up, and a trip's tiles are a few MB of text
     if (treeTiles) treeTiles.data.forEach((d, i) => { for (let k = 0; k < d.length; k += TREE_CHUNK) run(`window.S3D.chunk("${d.slice(k, k + TREE_CHUNK)}","canopy:${i}")`); });
     run('window.S3D.foreDone()');
-  }, [useDetail, detail, detailB64, maskB64, treesB64, waterB64, colorB64, bldB64, nearColorB64, wideColorB64, treeTiles, rangeBox, houseTiles, near, nearB64, iceOn, run]);
+  }, [useDetail, detail, detailB64, maskB64, treesB64, waterB64, colorB64, bldB64, brushB64, nearColorB64, wideColorB64, treeTiles, rangeBox, houseTiles, near, nearB64, iceOn, run]);
   useEffect(() => { if (ready) sendFore(); }, [ready, sendFore]);
+  // The waterfall ribbons: to every page start (and when the file comes in after it), plain view or not; the HD page has none
+  useEffect(() => { if (ready && fallsB64 && !hd) run(`window.S3D.falls && window.S3D.falls("${fallsB64}")`); }, [ready, readyN, fallsB64, hd, run]);
   // The page answers every foreground request within its own minute (drawn, or dropped). If no answer comes at all
   // (the request never reached the page), stop saying "loading" and say the plain view is what is shown.
   const [foreLost, setForeLost] = useState(false);
