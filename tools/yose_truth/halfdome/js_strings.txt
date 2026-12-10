@@ -1,0 +1,395 @@
+"/about"
+"/archives"
+"/assets/HD_header-BUjyDtHp.png"
+"/assets/ahw_2016_09_12-CgtJyije.jpg"
+"/assets/ahw_2020_03_09-DAGUVhcn.jpg"
+"/assets/ahw_2021_01_29-DfJ-mOw9.jpg"
+"/assets/ahw_2023_09_03-C3y6OpRR.jpg"
+"/assets/backcountry_flooding-DUnG-Xw_.png"
+"/assets/bigfoot-D3oXueBR.png"
+"/assets/cbs_news-B6MZAPOF.png"
+"/assets/falls_2018_04_07-BSXwr722.jpg"
+"/assets/flashfloods-DEL6bK1u.png"
+"/assets/gp_2010_08_07-D2gh7reZ.jpg"
+"/assets/gp_2019_01_21-CGtJPuA-.jpg"
+"/assets/gp_2019_03_07-dewtyc5H.jpg"
+"/assets/gp_2022_09_08-C5bhbR8w.jpg"
+"/assets/gp_2025_06_05-B2q47bmQ.jpg"
+"/assets/gp_2025_09_12-DVo8u1Zg.jpg"
+"/assets/halfdome_2014_09_07-Ekbo2gh2.jpg"
+"/assets/halfdome_2020_06_20-CY91-6pC.jpg"
+"/assets/halfdome_rockfall-CGgawq3v.png"
+"/assets/jorma-bZvHIZml.png"
+"/assets/rainbow_thumb-cabo50um.jpg"
+"/assets/rockfall_072817-Dat_-ij_.jpg"
+"/assets/rockfall_sept28_05-DpqjMJ0v.jpg"
+"/assets/rss-qDO6HOU4.png"
+"/assets/sunrise_halfdome-DqB0DHHD.jpg"
+"/assets/sunrise_sunset1-Q_puldId.jpg"
+"/assets/sunrise_sunset10-3Zxvdv7N.jpg"
+"/assets/sunrise_sunset11-DhwFQsfF.jpg"
+"/assets/sunrise_sunset12-DbxizIF7.jpg"
+"/assets/sunrise_sunset2-_jQKjNd-.jpg"
+"/assets/sunrise_sunset3-BMEH2Gs6.jpg"
+"/assets/sunrise_sunset4-C_zkBaXq.jpg"
+"/assets/sunrise_sunset5-D6C6ieiB.jpg"
+"/assets/sunrise_sunset6-BQW7T0ko.jpg"
+"/assets/sunrise_sunset7-D_x7xWVM.jpg"
+"/assets/sunrise_sunset8-CAE2swRz.jpg"
+"/assets/sunrise_sunset9-BdSjvhrS.jpg"
+"/assets/tb_2026_04_22-E4c9wG2m.jpg"
+"/assets/wildfire-XG7-pi9l.png"
+"/assets/yos_winter-CtlLbV0H.jpg"
+"/highlights"
+"/highlights/bigfoot"
+"/highlights/cbs-news"
+"/highlights/el-cap-rockfall"
+"/highlights/el-cap-rockfall/inspiration-pt-2017-09-28"
+"/highlights/el-cap-rockfall/slow-rockfall-2017-09-28"
+"/highlights/flash-floods"
+"/highlights/flash-floods/ahwahnee-meadow-2018-04-07"
+"/highlights/flash-floods/backcountry-2016-04-07"
+"/highlights/flash-floods/yosemite-falls-2018-04-07"
+"/highlights/full-moon"
+"/highlights/full-moon/ahwahnee-meadow-2020-09-02"
+"/highlights/full-moon/ahwahnee-meadow-2020-10-01"
+"/highlights/full-moon/ahwahnee-meadow-2020-10-31"
+"/highlights/full-moon/ahwahnee-meadow-2020-11-30"
+"/highlights/full-moon/ahwahnee-meadow-2020-12-29"
+"/highlights/full-moon/ahwahnee-meadow-2021-02-27"
+"/highlights/full-moon/ahwahnee-meadow-2021-03-28"
+"/highlights/hd-rockfall"
+"/highlights/hd-rockfall/ahwahnee-meadow-2020-06-20"
+"/highlights/rainbows"
+"/highlights/sunrise-sunsets"
+"/highlights/wildfires"
+"/highlights/wildfires/ahwahnee-prescribed-burn-2016-09-12"
+"/highlights/wildfires/meadow-fire-2014-09-07"
+"/highlights/winter-storms"
+"/highlights/winter-storms/clearing-storm-2019-01-21"
+"/highlights/winter-storms/clearing-storm-2021-01-29"
+"/highlights/winter-storms/icicles-2019-03-07"
+"/links"
+"/yearly-movies"
+"http://www.hetchhetchy.org"
+"http://www.jorma.com/yosemite"
+"http://www.nps.gov/yose/"
+"http://www.nps.gov/yose/photosmultimedia/ynn.htm"
+"http://www.symg.com/"
+"http://www.w3.org/1998/Math/MathML"
+"http://www.w3.org/1999/xhtml"
+"http://www.w3.org/1999/xlink"
+"http://www.w3.org/2000/svg"
+"http://www.w3.org/XML/1998/namespace"
+"http://www.yosemiteconservancy.org/giving"
+"http://www.yosemiteconservancy.org/webcams"
+"http://yosemiteconservancy.org"
+"https://en.wikipedia.org/wiki/Meadow_Fire"
+"https://halfdome.net"
+"https://halfdome.net/images/rockfall/el-cap-rockfall.zip"
+"https://halfdome.net/images/thumbs/thumb_ahw.jpg"
+"https://halfdome.net/images/thumbs/thumb_bp.jpg"
+"https://halfdome.net/images/thumbs/thumb_falls.jpg"
+"https://halfdome.net/images/thumbs/thumb_gp.jpg"
+"https://halfdome.net/images/thumbs/thumb_tb.jpg"
+"https://halfdome.net/images/thumbs/thumb_tim3lapse.jpg"
+"https://halfdome.net/moviefiles/ahwahnee_meadow/2016/ahw_2016_09_12.mp4"
+"https://halfdome.net/moviefiles/ahwahnee_meadow/2018/ahw_2018_04_07.mp4"
+"https://halfdome.net/moviefiles/ahwahnee_meadow/2020/ahw_2020_06_20.mp4"
+"https://halfdome.net/moviefiles/ahwahnee_meadow/2020/ahw_2020_09_02.mp4"
+"https://halfdome.net/moviefiles/ahwahnee_meadow/2020/ahw_2020_10_01.mp4"
+"https://halfdome.net/moviefiles/ahwahnee_meadow/2020/ahw_2020_10_31.mp4"
+"https://halfdome.net/moviefiles/ahwahnee_meadow/2020/ahw_2020_11_30.mp4"
+"https://halfdome.net/moviefiles/ahwahnee_meadow/2020/ahw_2020_12_29.mp4"
+"https://halfdome.net/moviefiles/ahwahnee_meadow/2021/ahw_2021_01_29.mp4"
+"https://halfdome.net/moviefiles/ahwahnee_meadow/2021/ahw_2021_02_27.mp4"
+"https://halfdome.net/moviefiles/ahwahnee_meadow/2021/ahw_2021_03_28.mp4"
+"https://halfdome.net/moviefiles/ahwahnee_meadow/2023/ahw_2023_09_03.mp4"
+"https://halfdome.net/moviefiles/glacier_point/2010/gp_2010_08_07.mp4"
+"https://halfdome.net/moviefiles/glacier_point/2014/gp_2014_09_07.mp4"
+"https://halfdome.net/moviefiles/glacier_point/2016/gp_2016_04_07.mp4"
+"https://halfdome.net/moviefiles/glacier_point/2019/gp_2019_01_21.mp4"
+"https://halfdome.net/moviefiles/glacier_point/2019/gp_2019_03_07.mp4"
+"https://halfdome.net/moviefiles/glacier_point/2022/gp_2022_09_08.mp4"
+"https://halfdome.net/moviefiles/glacier_point/2025/gp_2025_06_05.mp4"
+"https://halfdome.net/moviefiles/glacier_point/2025/gp_2025_09_12.mp4"
+"https://halfdome.net/moviefiles/inspiration_pt/2017/tb_2017_09_28.mp4"
+"https://halfdome.net/moviefiles/inspiration_pt/2026/tb_2026_04_22.mp4"
+"https://halfdome.net/moviefiles/misc/bigfoot.mp4"
+"https://halfdome.net/moviefiles/misc/cbs_news.mp4"
+"https://halfdome.net/moviefiles/misc/el-cap-rockfall.mp4"
+"https://halfdome.net/moviefiles/yosfalls/2018/falls_2018_04_07.mp4"
+"https://halfdome.net/rss/index.xml"
+"https://highcamps.org/camps/merced-lake/?utm_source=halfdome.net&utm_medium=referral&utm_campaign=halfdome-link&utm_content=about"
+"https://parkterrain.com/parks/yosemite/?utm_source=halfdome.net&utm_medium=referral&utm_campaign=halfdome-link&utm_content=home"
+"https://reactjs.org/docs/error-decoder.html?invariant="
+"https://www.googletagmanager.com/gtag/js"
+"https://www.nps.gov/yose/learn/nature/rockfall.htm"
+"https://www.nytimes.com/2017/09/28/us/el-capitan-yosemite-rockfall.html"
+"https://yosemite.org/webcams/yosemite-falls/"
+` ${r}`
+` (${k})`
+`${((100-f)/100*y).toFixed(3)}px`
+`${Math.round(e)}ms`
+`${Math.round(ie)}px`
+`${Math.round(ye)}px`
+`${Qh(r)+s}px`
+`${Qh(u)+s}px`
+`${R}\`
+`${T}\`
+`${aC(p/m)}em`
+`${ad} 1.4s ease-in-out infinite`
+`${by(or(p))}px`
+`${c}/moviefiles/${f}/${R.year}/${e}_${R.year}_${R.month}_${R.day}.mp4`
+`${c}/moviefiles/yearly_movies/${d}_${R.year}.mp4`
+`${d}${s.breakpoints.unit}`
+`${e*100}%`
+`${e.breakpoints.values[t]}${e.breakpoints.unit}`
+`${e.replace("%s",n)} &`
+`${e==null?void 0:e.replace(")","")}, ${t})`
+`${e[0]}px ${e[1]}px ${e[2]}px ${e[3]}px rgba(0,0,0,${lC})`
+`${e[4]}px ${e[5]}px ${e[6]}px ${e[7]}px rgba(0,0,0,${uC})`
+`${e[8]}px ${e[9]}px ${e[10]}px ${e[11]}px rgba(0,0,0,${cC})`
+`${e}%`
+`${e}?id=${t}`
+`${e}px solid`
+`${e}px`
+`${f} ${typeof s=="string"?s:Dh(s)} ${a} ${typeof u=="string"?u:Dh(u)}`
+`${h}.replace('%s', colorScheme)`
+`${i.fontStyle?`
+`${i}${Q(t)}`
+`${i}Size${Q(o)}`
+`${k/u*h}rem`
+`${lr/2} ${lr/2} ${lr} ${lr}`
+`${n.variant}${Q(n.color)}`
+`${n.variant}Size${Q(n.size)}`
+`${n} ${r.join(" ")}`
+`${n}${b==="default"?"":Q(b)}`
+`${n}%`
+`${n}-${r}`
+`${n}px`
+`${p}\`
+`${r.join(", ")}`
+`${r[1]}%`
+`${r[2]}%`
+`${r[3]} - ${r[0]}`
+`${r}${e.theme.breakpoints.unit}`
+`${r}, ${i.replace("%s",String(t))}`
+`${r}, ${i.replace("%s",t)}`
+`${s.breakpoints.values[a.maxWidth]}${s.breakpoints.unit}`
+`${sd} 1.4s linear infinite`
+`${s}, ${a} ${u}`
+`${s}-${R}`
+`${s}-dark`
+`${s}-light`
+`${s}.setAttribute('${c}', colorScheme);`
+`${s}px`
+`${t}${d==="default"?"":Q(d)}`
+`${t}(${r})`
+`${t}:${n.toString().padStart(2,"0")}`
+`${t}Channel`
+`${t}Icon`
+`${t}Track`
+`${t}px`
+`${uy.generate(e)}-${t}`
+`${y}px`
+`& + .${Xh.inset}`
+`& + .${Xh.root}`
+`& .${Ni.asterisk}`
+`& .${Qu.img}`
+`& .${Zh.root} svg`
+`& .${Zh.root}`
+`& .${em.inset}`
+`& .${em.root}`
+`& .${un.thumb}, & .${un.track}`
+`&.${Ar.disabled}:before`
+`&.${Ar.disabled}`
+`&.${Ar.error}`
+`&.${Ar.focused}:after`
+`&.${Ar.focused}`
+`&.${Ni.disabled}`
+`&.${Ni.error}`
+`&.${Ni.focused}`
+`&.${Tn.disabled} .${Tn.notchedOutline}`
+`&.${Tn.error} .${Tn.notchedOutline}`
+`&.${Tn.focused} .${Tn.notchedOutline}`
+`&.${Uo.disabled}`
+`&.${Vf.disabled}`
+`&.${Vf.multiple}`
+`&.${Yu.paperScrollBody}`
+`&.${dk.disabled}`
+`&.${fi.disabled}:before`
+`&.${fi.error}`
+`&.${fi.focused}:after`
+`&.${hi.disabled}`
+`&.${hi.focusVisible}`
+`&.${hi.selected}:hover`
+`&.${hi.selected}`
+`&.${ik.disabled}`
+`&.${mi.error}`
+`&.${mi.multiple}`
+`&.${mi.select}`
+`&.${so.disabled}`
+`&.${so.focusVisible}`
+`&.${un.active}`
+`&.${un.disabled}`
+`&.${un.dragging}`
+`&.${un.valueLabelOpen}`
+`&.${xE.focusVisible}`
+`&:hover .${Tn.notchedOutline}`
+`&:hover, &.${un.focusVisible}`
+`&:hover:not(.${Ar.disabled}, .${Ar.error}):before`
+`&:hover:not(.${fi.disabled}, .${fi.error}):before`
+`&:not(:has(.${Sa}))`
+`*:where(${o.replace(/\s*&$/,"")}) &`
+`, ${o}`
+`, var(--${e?`
+`-${a}`
+`--${e?`
+`--${n?`
+`--Grid-${e}Spacing`
+`--Grid-parent-${e}Spacing`
+`.${Wj.root} + &`
+`.${n} &`
+`.{1,${e.length>=6?2:1}}`
+`/${t}`
+`/highlights/${e}`
+`/highlights/rainbows/${e.slug}`
+`0px 0px 0px 14px ${rt(e.palette[t].main,.16)}`
+`0px 0px 0px 14px rgba(${e.vars.palette[t].mainChannel} / 0.16)`
+`0px 0px 0px 8px ${rt(e.palette[t].main,.16)}`
+`0px 0px 0px 8px rgba(${e.vars.palette[t].mainChannel} / 0.16)`
+`1px solid ${(e.vars||e).palette.action.disabledBackground}`
+`1px solid ${(e.vars||e).palette.divider}`
+`1px solid ${(e.vars||e).palette.text.primary}`
+`1px solid ${e.vars?`
+`1px solid ${n}`
+`2px solid ${(a=(e.vars||e).palette[s])==null?void 0:a.main}`
+`2px solid ${(e.vars||e).palette.text.primary}`
+`2px solid ${(e.vars||e).palette[r].main}`
+`:""}${a.join("-")}`
+`:""}${i.fontFamily||""}`
+`:""}${i.fontSize||""}${i.lineHeight?`
+`:""}${i.fontStretch?`
+`:""}${i.fontVariant?`
+`:""}${i.fontWeight?`
+`:""}${o}${t(...r.slice(1))})`
+`:""}${r}${t(...o)})`
+`:""}overlays-${n}`
+`:root, ${C.replace("%s",String(p))}`
+`:root:has(${Sa})`
+`:root:not(:has(.${Sa}))`
+`@${n}`
+`@container ${e} (min-width:${n})`
+`@container ${s}`
+`@container (min-width:${n})`
+`@media (max-width:${(typeof t[h]=="number"?t[h]:h)-r/100}${n})`
+`@media (min-width:${Nl[e]}px)`
+`@media (min-width:${typeof t[h]=="number"?t[h]:h}${n}) and (max-width:${(b!==-1&&typeof t[s[b]]=="number"?t[s[b]]:x)-r/100}${n})`
+`@media (min-width:${typeof t[h]=="number"?t[h]:h}${n})`
+`@media (prefers-color-scheme: ${((T=(R=i[p])==null?void 0:R.palette)==null?void 0:T.mode)||p})`
+`@media (prefers-color-scheme: ${String(t)})`
+`@media (prefers-color-scheme: ${n})`
+`Back to ${r}`
+`Minified MUI error #${e}; visit ${n} for the full message.`
+`Yearly Movies – ${t} ${n.year}`
+`[${e}="${n}"] &`
+`[${o}="%s"]`
+`[${re}="%s"]`
+`[data-${n}] &`
+`[name="${e.name}"]:checked`
+`[name="${e.name}"]`
+`[type="range"][data-index="${t}"]`
+`align${Q(n.align)}`
+`align${Q(t)}`
+`calc(${i} * ${o})`
+`calc(100% * ${o} / var(${_o}) + var(${Vl("column")}) * ${o} / var(${_o}))`
+`calc(100% * ${o} / var(${_o}) - (var(${_o}) - ${o}) * (var(${Vl("column")}) / var(${_o})))`
+`calc(100% + ${R})`
+`circle${Q(n)}`
+`circle${Q(n.variant)}`
+`color${Q(a)}`
+`color${Q(n)}`
+`color${Q(n.color)}`
+`color${Q(r)}`
+`color${Q(t)}`
+`direction-${t}-${n}`
+`direction-xs-${String(e)}`
+`edge${Q(n.edge)}`
+`edge${Q(o)}`
+`elevation${n.elevation}`
+`elevation${n}`
+`fontSize${Q(n)}`
+`fontSize${Q(n.fontSize)}`
+`grid-${n}-${String(r)}`
+`https://mui.com/production-error/?code=${e}`
+`icon${Q(n)}`
+`icon${Q(n.variant)}`
+`iconSize${Q(n.size)}`
+`iconSize${Q(o)}`
+`input[type="radio"]${r}`
+`label[data-shrink=false] + .${Uo.formControl} &`
+`linear-gradient(${rt("#fff",nd(a))}, ${rt("#fff",nd(a))})`
+`linear-gradient(rgba(255 255 255 / ${n}), rgba(255 255 255 / ${n}))`
+`margin${Q(e.margin)}`
+`margin${Q(n)}`
+`max(${e.breakpoints.values.xs}${e.breakpoints.unit}, 444px)`
+`maxWidth${Q(String(n.maxWidth))}`
+`maxWidth${Q(String(s))}`
+`menu-${p||""}`
+`mui-${Eh}`
+`mui-component-select-${p}`
+`palette.${n}Channel`
+`palette.${n}`
+`palette.${t}Channel\`
+`palette.${t}\`
+`paperScroll${Q(n)}`
+`paperWidth${Q(String(n.maxWidth))}`
+`paperWidth${Q(String(r))}`
+`position${Q(n)}`
+`position${Q(n.position)}`
+`repeat(${s}, 1fr)`
+`rgb${n.length===4?"a":""}(${n.map((r,o)=>o<3?parseInt(r,16):Math.round(parseInt(r,16)/255*1e3)/1e3).join(", ")})`
+`rgba(${(e.vars||e).palette[t].mainChannel} / ${e.vars.palette.action.hoverOpacity})`
+`rgba(${I("palette-text-primaryChannel")} / 0.11)`
+`rgba(${I("palette-text-primaryChannel")} / 0.13)`
+`rgba(${e.vars.palette.action.activeChannel} / ${e.vars.palette.action.hoverOpacity})`
+`rgba(${e.vars.palette.common.onBackgroundChannel} / ${e.vars.opacity.inputUnderline})`
+`rgba(${e.vars.palette.common.onBackgroundChannel} / 0.23)`
+`rgba(${e.vars.palette.primary.mainChannel} / ${e.vars.palette.action.selectedOpacity})`
+`rgba(${e.vars.palette.primary.mainChannel} / calc(${e.vars.palette.action.selectedOpacity} + ${e.vars.palette.action.focusOpacity}))`
+`rgba(${e.vars.palette.primary.mainChannel} / calc(${e.vars.palette.action.selectedOpacity} + ${e.vars.palette.action.hoverOpacity}))`
+`rgba(${e.vars.palette.text.primaryChannel} / ${e.vars.palette.action.hoverOpacity})`
+`rgba(${e.vars.palette.text.primaryChannel} / 0.4)`
+`rgba(${e.vars.palette.text.secondaryChannel} / 0.4)`
+`rgba(${e.vars.palette[r].mainChannel} / ${e.vars.palette.action.hoverOpacity})`
+`rgba(${e.vars.palette[r].mainChannel} / 0.5)`
+`rgba(${e.vars.palette[t].mainChannel} / 0.4)`
+`rgba(${o} / 0.4)`
+`scale(${e}, ${e**2})`
+`scroll${Q(n)}`
+`scroll${Q(n.scroll)}`
+`scrollPaper${Q(n.scroll)}`
+`size${Q(h)}`
+`size${Q(i)}`
+`size${Q(n.size)}`
+`size${Q(o)}`
+`size${Q(r)}`
+`size${Q(u)}`
+`spacing-${o}-${String(i)}`
+`spacing-${t}-${String(e)}`
+`span ${s}`
+`span ${u}`
+`text${Q(n)}`
+`thumbColor${Q(a)}`
+`thumbColor${Q(n.color)}`
+`thumbSize${Q(n.size)}`
+`thumbSize${Q(u)}`
+`underline${Q(n.underline)}`
+`underline${Q(o)}`
+`var(${f})`
+`var(${f}, ${d})`
+`var(${qa("row")}) var(${qa("column")})`
+`var(--${e?`
+`vars.${t}`
+`wrap-xs-${String(x)}`
