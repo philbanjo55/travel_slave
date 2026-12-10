@@ -50,7 +50,7 @@ def readfile(path):
 def main():
     month, out, DL = sys.argv[1], sys.argv[2], sys.argv[3]
     maxh=int(sys.argv[4]) if len(sys.argv)>4 else 10**9
-    os.makedirs(DL,exist_ok=True)
+    os.makedirs(DL,exist_ok=True); os.makedirs(os.path.dirname(out) or '.',exist_ok=True)
     y,m=map(int,month.split('-')); d=dt.date(y,m,1)
     end=min((dt.date(y+(m==12),m%12+1,1)-dt.timedelta(days=1)), dt.datetime.now(dt.timezone.utc).date()-dt.timedelta(days=1))
     have=set()
