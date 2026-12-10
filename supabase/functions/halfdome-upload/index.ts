@@ -7,6 +7,8 @@
 //        webcams/history/<cam>/<file>.jpg (PUT the JPEG)
 //   POST {action: 'queue', cam, rows: [{local, utc, bytes, src}]} -> webcam_history_labels rows (status 'queued',
 //        image_path set) for webcam-history to label from Storage; an existing row is left alone.
+//   POST {action: 'metric', cam: 'tb'|'gp'|'falls'|'ahw', rows: [{utc, value, extra}]} -> upserts yose_truth_hist rows
+//        (source 'halfdome_<cam>', value = edge strength of the top half, extra = the other metric fields).
 // Writes only the 4 Yosemite cameras' history/ paths and their webcam_history_labels rows.
 import { createClient } from 'jsr:@supabase/supabase-js@2';
 import { createRemoteJWKSet, jwtVerify } from 'npm:jose@5';
@@ -37,6 +39,22 @@ Deno.serve(async (req) => {
   const bad = await auth(req);
   if (bad) return json({ error: bad }, 401);
   const body = await req.json().catch(() => ({}));
+  if (body.action === 'metric') {
+    const short = String(body.cam ?? '');
+    if (!['tb', 'gp', 'falls', 'ahw'].includes(short)) return json({ error: 'bad camera' }, 400);
+    const rows: any[] = Array.isArray(body.rows) ? body.rows : [];
+    if (!rows.length || rows.length > 40) return json({ error: 'bad rows' }, 400);
+    const out = [];
+    for (const r of rows) {
+      const at = new Date(String(r.utc ?? ''));
+      const v = Number(r.value);
+      if (isNaN(at.getTime()) || !isFinite(v) || typeof r.extra !== 'object') return json({ error: 'bad row' }, 400);
+      out.push({ source: `halfdome_${short}`, at: at.toISOString(), value: v, extra: r.extra });
+    }
+    const { error } = await db.from('yose_truth_hist').upsert(out, { onConflict: 'source,at' });
+    if (error) return json({ error: error.message }, 500);
+    return json({ saved: out.length });
+  }
   const cam = String(body.cam ?? '');
   if (!CAMS.includes(cam)) return json({ error: 'bad camera' }, 400);
   if (body.action === 'have') {

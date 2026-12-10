@@ -376,6 +376,13 @@ def main():
                 call({'action': 'queue', 'cam': code, 'rows': qrows})
                 stats['uploaded'] += len(qrows)
         stats['frames'] += len(rows)
+        if rows and os.environ.get('ACTIONS_ID_TOKEN_REQUEST_URL'):  # yose_truth_hist (source halfdome_<cam>)
+            mrows = [{'utc': r['utc'], 'value': r['edge_top'],
+                      'extra': {k: r[k] for k in r if k not in ('cam', 'utc')}} for r in rows]
+            try:
+                call({'action': 'metric', 'cam': cam, 'rows': mrows})
+            except Exception as e:  # noqa  (the CSV still has them)
+                print('  metric save failed', e, flush=True)
         path = os.path.join(outdir, cam, month + '.csv')
         os.makedirs(os.path.dirname(path), exist_ok=True)
         new = not os.path.exists(path)

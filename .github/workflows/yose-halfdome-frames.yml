@@ -3,7 +3,8 @@ name: yose-halfdome-frames
 # Yosemite past-winter truth from the halfdome.net Yosemite Conservancy timelapse archive (Phil has the archive
 # owner's permission; Phil approved the study 10 Dec 2026). One job per camera x winter (Dec-Mar), 4 at a time,
 # one video at a time per job. For every daylight hour the frame nearest the hour (printed time read by OCR):
-#  - a cheap rims-visible metric -> tools/yose_truth/frames/<cam>/<YYYY-MM>.csv (committed here);
+#  - a cheap rims-visible metric -> tools/yose_truth/frames/<cam>/<YYYY-MM>.csv (committed here) and table
+#    yose_truth_hist (source halfdome_<cam>, through halfdome-upload);
 #  - for the upload winters, the frame -> Storage webcams/history/<YO code>/<YYYY-MM-DD>/<HH-mm>.jpg and a queued
 #    webcam_history_labels row (Claude labels it, webcam-history), through edge function halfdome-upload.
 # The repo is public: no secrets here, the run proves who it is with its OIDC token (audience halfdome-upload).
@@ -40,6 +41,9 @@ jobs:
     outputs:
       pairs: ${{ steps.p.outputs.pairs }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/yose_truth/frames
       - id: p
         env:
           PAIRS: ${{ inputs.pairs }}
@@ -50,7 +54,10 @@ jobs:
           import json, os
           up = [int(x) for x in os.environ['UP'].split(',') if x.strip()]
           winters = up + [w for w in range(2026, 2006, -1) if w not in up]
-          out = [f'{c}:{w}' for w in winters for c in ('ahw', 'tb', 'gp', 'falls') if not (c == 'falls' and w < 2013)]
+          def done(c, w):  # the winter's March file reaches the 31st (a rerun skips finished pairs)
+              f = f'tools/yose_truth/frames/{c}/{w}-03.csv'
+              return os.path.exists(f) and f'{w}-03-31' in open(f).read()
+          out = [f'{c}:{w}' for w in winters for c in ('ahw', 'tb', 'gp', 'falls') if not (c == 'falls' and w < 2013) and not done(c, w)]
           print('pairs=' + json.dumps(out))
           PY
 
