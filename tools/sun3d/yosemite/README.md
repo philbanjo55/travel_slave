@@ -132,3 +132,21 @@ Phil: falls must be obvious when framing, at any distance. Every named waterfall
   max(1 m, 0.4 % of the distance), unlit pure white at its true width with a 1 px dark edge outside it, never under 1 px
   on screen (a far fall stays a hairline), drawn after the terrain. Never in `lit()` / first and last light. No file = nothing drawn (Grand Teton, Faroes unchanged).
 - `rv_yo.js` takes `FALLS=<json>`; renders in scratchpad `yose3d/ribbons/`.
+
+## Mirror Lake box (11 Dec 2026)
+
+Shot M2 'Mirror Lake, Mount Watkins reflection' (stand 37.745, -119.552) was the only Yosemite shot in no close-up box. New box
+`yod15_mirror_lake` (37.741850-37.755384 N, 119.555974-119.538890 W, stand spot 350 m in from the south and west edges so the view
+NE up the lake is inside), built like `yod15_yosemite_falls` without falls or laser (no 2019 laser tile here yet: 11SKB7480 / 7481 /
+7580 / 7581 / 7680 / 7681 would cover it):
+
+    python3 build_detail_yo.py build mirror/det --pins mirror/pins.json --near near_boxes.json --dem-work range --col-work col \
+        --buildings houses/overture_buildings.json --water water/overture_water.json --box yod15_mirror_lake:37.755384,37.741850,-119.555974,-119.538890
+    python3 brush_yo.py build mirror/det --col-work col --buildings houses/overture_buildings.json
+    python3 snow_colour_yo.py col --near range/near.json --near-files out --det mirror/det --only yod15_mirror_lake --skip-wide
+    python3 typ_yo.py colour col --near range/near.json --near-files out --det mirror/det --only yod15_mirror_lake
+
+(`pins.json` = the live pins plus M2; back up `col/snow.json` / `col/typ.json` first, both scripts overwrite them.) Mirror Lake
+(OpenStreetMap lake) is 1.83 ha of still water; the stand pin is on dry ground 221 m SSW (bearing 29 deg) of the lake's south tip
+(37.74674, -119.55077) and 42 m NW of Tenaya Creek; from it the lake is hidden behind a low rise. With the page's frozen-lake default
+(snow ground) the lake draws as snow-covered ice: the snowflake button shows it as open water.
