@@ -506,7 +506,7 @@ export default function Sun3DPanel({ pair, tripId, stopId, sun, day0, height = 2
   const [othersOn, setOthersOnState] = useState(lastOthersOn);
   const setOthersOn = useCallback((v: boolean) => { lastOthersOn = v; setOthersOnState(v); }, []);
   const otherList = useMemo(() => (overhead ? [] : (others ?? []).filter(p => p.vantage_id !== pair.vantage_id && (Math.abs(p.v.lat - pair.v.lat) > 1e-6 || Math.abs(p.v.lng - pair.v.lng) > 1e-6))
-    .map(p => ({ id: p.vantage_id, code: null, name: shotName(p), lat: p.v.lat, lng: p.v.lng }))), [overhead, others, pair.vantage_id, pair.v.lat, pair.v.lng]);
+    .map(p => ({ id: p.vantage_id, code: p.code ?? null, name: shotName(p), lat: p.v.lat, lng: p.v.lng }))), [overhead, others, pair.vantage_id, pair.v.lat, pair.v.lng]);
   const otherKey = JSON.stringify(otherList);
   // What the page's stand-spot markers say (their words, drawn on the canvas), for the screen-reader label below.
   const [othersSaid, setOthersSaid] = useState<string | null>(null);
@@ -1304,13 +1304,15 @@ export default function Sun3DPanel({ pair, tripId, stopId, sun, day0, height = 2
             {useDetail && ready && shapes && region?.ground === 'snow' ? (
               <TouchableOpacity
                 onPress={() => setIce(!iceOn)}
-                style={[styles.fullBtn, iceOn && styles.lensOn]}
+                style={[styles.hdBtn, styles.lookBtn, iceOn && styles.lensOn]}
                 accessibilityRole="switch"
                 accessibilityState={{ checked: iceOn }}
                 accessibilityLabel={`Frozen lakes: ${iceOn ? 'on' : 'off'}. Tap to change.`}
                 hitSlop={6}
               >
-                <Ionicons name="snow-outline" size={17} color={iceOn ? '#000000' : '#ffffff'} />
+                {/* a water drop + a word (Phil, 11 Dec 2026: the lone snowflake read like the snow look button "❄ Deep") */}
+                <Ionicons name="water-outline" size={13} color={iceOn ? '#000000' : '#ffffff'} />
+                <Text style={[styles.lensText, iceOn && { color: '#000000' }]}>{iceOn ? 'Ice' : 'No ice'}</Text>
               </TouchableOpacity>
             ) : null}
             {lookList.length >= 2 && lookNow && !hd && !preview ? (

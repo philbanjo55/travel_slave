@@ -24,7 +24,7 @@ import SunHorizonPanel from './SunHorizonPanel';
 import VantagePhoto from './VantagePhoto';
 import FullScreenPhotoViewer from '../FullScreenPhotoViewer';
 import type { Pair } from '../../utils/sunEngine';
-import { LABELS, PHASE_COLORS, SUN, capFirst, compassPoint, lightDetail, shotName, shotTitle, subjectName } from './sunStyle';
+import { LABELS, PHASE_COLORS, SUN, capFirst, compassPoint, lightDetail, shotTitle, subjectName } from './sunStyle';
 import Sun3DPanel from './Sun3DPanel';
 import WalkToShot from './WalkToShot';
 import { useNearView } from './nearView';
@@ -411,10 +411,10 @@ function Planner({ stop, tripId, stopId, timeLabel, onEdit, plan, stopName, stop
         <View style={[styles.onePair, shotChecks[pair.vantage_id] && styles.shotDone]}>
           <PairThumb pair={pair} size={46} onOpen={() => openPhoto(pair)} />
           <TouchableOpacity style={{ flex: 1 }} onLongPress={() => checkShot(pair.vantage_id)} delayLongPress={450}
-            accessibilityRole="button" accessibilityLabel={`${pair.code ? `${pair.code} ` : ''}${shotName(pair)}${shotChecks[pair.vantage_id] ? ', shot done' : ''}. Hold to mark ${shotChecks[pair.vantage_id] ? 'not done' : 'done'}`}>
+            accessibilityRole="button" accessibilityLabel={`${shotTitle(pair)}${shotChecks[pair.vantage_id] ? ', shot done' : ''}. Hold to mark ${shotChecks[pair.vantage_id] ? 'not done' : 'done'}`}>
             <Text style={styles.onePairText} numberOfLines={2}>
               {shotChecks[pair.vantage_id] ? <Text style={styles.doneTick}>✓ </Text> : null}
-              <Text style={styles.onePairStrong}>{shotName(pair)}</Text>
+              <Text style={styles.onePairStrong}>{shotTitle(pair)}</Text>
             </Text>
           </TouchableOpacity>
         </View>
@@ -432,12 +432,12 @@ function Planner({ stop, tripId, stopId, timeLabel, onEdit, plan, stopName, stop
                 delayLongPress={450}
                 style={[styles.pairChip, on && styles.pairChipOn, done && styles.shotDone]}
                 accessibilityState={{ selected: on, checked: done }}
-                accessibilityLabel={`${p.code ? `${p.code} ` : ''}${shotName(p)}${done ? ', shot done' : ''}. Hold to mark ${done ? 'not done' : 'done'}`}
+                accessibilityLabel={`${shotTitle(p)}${done ? ', shot done' : ''}. Hold to mark ${done ? 'not done' : 'done'}`}
               >
                 <PairThumb pair={p} size={34} />
-                {/* the shot's name only: codes like "T3" read as the planner T (walk-through S21) */}
+                {/* code + name (Phil, 11 Dec 2026: "wherever the name shows ... have the shot ID before it"; replaces walk-through S21's name only) */}
                 <View>
-                  <Text style={[styles.pairTo, on && styles.pairTextOn]} numberOfLines={1}>{done ? '✓ ' : ''}{shotName(p)}</Text>
+                  <Text style={[styles.pairTo, on && styles.pairTextOn]} numberOfLines={1}>{done ? '✓ ' : ''}{shotTitle(p)}</Text>
                 </View>
               </TouchableOpacity>
             );
@@ -472,8 +472,8 @@ function Planner({ stop, tripId, stopId, timeLabel, onEdit, plan, stopName, stop
                 <TouchableOpacity onPress={() => goTour(tourAt - 1)} disabled={tourAt <= 0} style={[styles.tourBtn, tourAt <= 0 && { opacity: 0.35 }]} accessibilityRole="button" accessibilityLabel="Previous shot" hitSlop={6}>
                   <Ionicons name="chevron-back" size={20} color="#ffffff" />
                 </TouchableOpacity>
-                <Text style={styles.tourText} numberOfLines={1} accessibilityLabel={`Shot ${tourAt + 1} of ${tour.length}, ${fStopName}, ${shotName(fPair)}`}>
-                  Shot {tourAt + 1} of {tour.length} · {shotName(fPair)}
+                <Text style={styles.tourText} numberOfLines={1} accessibilityLabel={`Shot ${tourAt + 1} of ${tour.length}, ${fStopName}, ${shotTitle(fPair)}`}>
+                  Shot {tourAt + 1} of {tour.length} · {shotTitle(fPair)}
                 </Text>
                 <TouchableOpacity onPress={() => goTour(tourAt + 1)} disabled={tourAt >= tour.length - 1} style={[styles.tourBtn, tourAt >= tour.length - 1 && { opacity: 0.35 }]} accessibilityRole="button" accessibilityLabel="Next shot" hitSlop={6}>
                   <Ionicons name="chevron-forward" size={20} color="#ffffff" />
@@ -483,7 +483,7 @@ function Planner({ stop, tripId, stopId, timeLabel, onEdit, plan, stopName, stop
             <View style={styles.timeRow}>
               <Text style={styles.timeText}>{fmtMinute(fMinute)}</Text>
               {fStopId ? <IdealLightButton tripId={tripId} stopId={fStopId} pair={fPair} day0={fDay0} minute={fMinute} onJump={setFMinute} /> : null}
-              <Text style={styles.fullShot} numberOfLines={1}>{away ? `${MONTHS[Number(fStop.date.slice(5, 7)) - 1]} ${Number(fStop.date.slice(8, 10))}` : shotName(pair)}</Text>
+              <Text style={styles.fullShot} numberOfLines={1}>{away ? `${MONTHS[Number(fStop.date.slice(5, 7)) - 1]} ${Number(fStop.date.slice(8, 10))}` : shotTitle(pair)}</Text>
               <TouchableOpacity onPress={() => setWalk('full')} style={styles.fullWalk} accessibilityRole="button" accessibilityLabel="Walk to this shot" hitSlop={4}>
                 <Ionicons name="walk-outline" size={20} color="#ffffff" />
               </TouchableOpacity>

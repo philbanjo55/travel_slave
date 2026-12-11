@@ -2625,8 +2625,8 @@
       }
       return { x, sx: ex, sy: ey, dir };
     }).sort((a, b) => b.x.d - a.x.d);   // far ones first (near on top)
-    // The label says the shot's short NAME, never its code (round 5, 1 Dec 2026: "T4 · 8 m", "T12 · 94 m", "T11 · 96 m"
-    // read like the planner T and were drawn on top of each other at the Moulton barns). Labels are laid out nearest
+    // The label says the shot's code, then its short name (Phil, 11 Dec 2026: "wherever the name shows ... have the shot ID
+    // before it"; round 5's name-only labels, 1 Dec, are replaced: "C7 Columbia Rock, Ha… · 568 m"). Labels are laid out nearest
     // first: one that would sit on a label already placed is lifted (up to three rows, with a line down to its spot),
     // else its words are left out and only its dot stays (the nearer one keeps its words). Drawn farthest first.
     const shortLbl = n => { let t = String(n || '').replace(/\s*\(.*?\)\s*/g, ' ').replace(/\s+/g, ' ').trim(); if (t.length > 18) t = t.slice(0, 17).trim() + '\u2026'; return t; };
@@ -2645,7 +2645,7 @@
       // The height line only when it says something (round 8, S15: Moulton's four stand spots each carried "1 m down" and
       // the labels stacked on one another): 3 m or more up / down, or steep ground on the way.
       const up = Math.round(x.up), more = Math.abs(up) >= 3 || x.steep >= 20;
-      const lines = [`${shortLbl(x.o.name) || x.o.code || 'Spot'} \u00b7 ${fmt(x.d)}`];
+      const lines = [`${[x.o.code, shortLbl(x.o.name)].filter(Boolean).join(' ') || 'Spot'} \u00b7 ${fmt(x.d)}`];
       if (more) lines.push(`${up === 0 ? 'level' : up > 0 ? `${up} m up` : `${-up} m down`}${x.steep >= 20 ? ` \u00b7 steep ${Math.round(x.steep)}\u00b0` : ''}`);
       g.font = '700 12px Roboto, system-ui, sans-serif';
       const tw = Math.max(...lines.map(l => g.measureText(l).width)) + 6;
@@ -2705,7 +2705,7 @@
   }
   const ohCap = (a, b, k) => { const dx = b.x - a.x, dy = b.y - a.y, l = Math.hypot(dx, dy); return l > k ? { x: a.x + dx / l * k, y: a.y + dy / l * k } : b; };
   const ohShort = n => { let t = String(n || '').replace(/\s*\(.*?\)\s*/g, ' ').trim(); if (t.length > 14) t = t.replace(/^(Mount|Mt\.?)\s+/i, ''); if (t.length > 14) t = t.split(/\s+/)[0]; return t; };
-  // a shot's short name for the labels from above (round 5: its name, not its code)
+  // a shot's short name for the labels from above; the code goes before it (Phil, 11 Dec 2026)
   const ohShort2 = n => { let t = String(n || '').replace(/\s*\(.*?\)\s*/g, ' ').replace(/\s+/g, ' ').trim(); if (t.length > 18) t = t.slice(0, 17).trim() + '\u2026'; return t; };
   const ohKm = m => m >= 1000 ? `${(m / 1000).toFixed(m >= 10000 ? 0 : 1)} km` : `${Math.round(m / 10) * 10} m`;
   function ohLabel(g, t, x, y, bold, align) {
@@ -2866,7 +2866,7 @@
     }
     const boxes = [];   // their codes, the selected one first; a code that would sit on another is left out (zoomed far out)
     for (const d of [ds, ...P.filter(d => d.s !== sel)]) {
-      const on = d.s === sel, r = on ? 8 : 6, t = `${d.s.star ? '★ ' : ''}${ohShort2(d.s.name) || d.s.code || ''}`.trim();
+      const on = d.s === sel, r = on ? 8 : 6, t = `${d.s.star ? '★ ' : ''}${[d.s.code, ohShort2(d.s.name)].filter(Boolean).join(' ')}`.trim();
       if (!t) continue;
       g.font = `${on ? 700 : 600} 12px Roboto, system-ui, sans-serif`;
       const tw = g.measureText(t).width, hit = bx => boxes.some(b => bx.x0 < b.x1 && bx.x1 > b.x0 && bx.y0 < b.y1 && bx.y1 > b.y0);
