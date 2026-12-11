@@ -8,7 +8,7 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 
 | # | Item | Status |
 |---|------|--------|
-| #18 | **Two planner fixes (Jenny Lake)** | Fix 1: a GOD place you're already doing today no longer beats the last chance at an S place you've never shot. Fix 2: on a once-only outing's last chance, T plans it first and fills the day around it. This week fix 1 puts Jenny Lake on Wed, fix 2 on Thu; today's T leaves it out. Tests so far: a tie on 76 past Teton weeks and on the Faroes, no rule broken. Left: rolled-back live tests on Teton Live and the robot trip (Fri 11 Dec ~9 AM ET), then your yes or no. Nothing into T without your OK. |
+| #18 | **Two planner fixes (Jenny Lake)** | Fix 1: a GOD place you're already doing today no longer beats the last chance at an S place you've never shot. Fix 2: on a once-only outing's last chance, T plans it first and fills the day around it. This week fix 1 puts Jenny Lake on Wed, fix 2 on Thu; today's T leaves it out. Tests so far: a tie on 76 past Teton weeks and on the Faroes, no rule broken. Live test 11 Dec (copies of the morning week plans on Teton Live and the robot trip): neither fix fired, plans identical to today's T (Jenny Lake already on Sun 13 Dec), no rule broken. Recommendation: put both in. Waiting on your yes or no. Nothing into T without your OK. |
 
 Yosemite tab, 11 Dec: Tunnel View (6 shots, Old Inspiration Point GPX) and Half Dome overlook signed off; Valley View in progress. 20-winter Half Dome camera measure done (4 cameras, ~80,000 pictures, 2006-2025); only 2023 on has real picture times, older winters need refitting before use.
 
