@@ -86,7 +86,7 @@ export default function SettingsEditor({ stopId, initial, onChange, markAt }: {
           {shots.map((s, i) => {
             const on = (setting?.star_vantage_id ?? shots[0].vantage_id) === s.vantage_id;
             // repeated names numbered (round 12, R4-3)
-            const nm = numberRepeats(shots.map(x => shotLabel(x.name)))[i];
+            const nm = numberRepeats(shots.map(x => `${x.code ? `${x.code} ` : ''}${shotLabel(x.name)}`))[i];  // code first (Phil, 11 Dec 2026)
             return <Chip key={s.vantage_id} text={`${on ? '★ ' : ''}${nm}`} on={on} disabled={saving}
               onPress={() => save({ star_vantage_id: s.vantage_id })} />;
           })}

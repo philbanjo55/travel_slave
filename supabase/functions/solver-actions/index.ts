@@ -242,14 +242,14 @@ Deno.serve(async (req) => {
         if (!body.stop_id) return json({ error: 'stop_id required' }, 400);
         const [{ data: setting, error: sErr }, { data: pairs, error: pErr }] = await Promise.all([
           db.from('solver_stop_settings').select(SETTING_COLS).eq('stop_id', body.stop_id).maybeSingle(),
-          db.from('stop_sun_pairs').select('vantage_id, position, scout_vantages(shot_name, name)')
+          db.from('stop_sun_pairs').select('vantage_id, position, scout_vantages(shot_name, name, code)')
             .eq('stop_id', body.stop_id).order('position'),
         ]);
         if (sErr) throw sErr;
         if (pErr) throw pErr;
         const shots = (pairs ?? []).map((p: any) => ({
           vantage_id: p.vantage_id, position: p.position,
-          name: p.scout_vantages?.shot_name ?? p.scout_vantages?.name ?? 'shot',
+          name: p.scout_vantages?.shot_name ?? p.scout_vantages?.name ?? 'shot', code: p.scout_vantages?.code ?? null,
         }));
         return json({ ok: true, setting, shots });
       }

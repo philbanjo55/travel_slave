@@ -368,7 +368,7 @@ export type StopSettings = {
   needs_peaks?: boolean | null;
   star_vantage_id: string | null; shot_status: ShotStatus; source: 'suggested' | 'phil';
 };
-export type StopShot = { vantage_id: string; position: number; name: string };
+export type StopShot = { vantage_id: string; position: number; name: string; code?: string | null };
 export const TIER_CHOICES = ['GOD', 'S', 'A', 'B', 'C', 'D', 'F'];
 export const LIGHT_CHOICES: { key: Light; text: string }[] = [
   { key: 'front', text: 'Front' }, { key: 'side', text: 'Side' }, { key: 'back', text: 'Back' }, { key: 'soft', text: 'Soft' },
