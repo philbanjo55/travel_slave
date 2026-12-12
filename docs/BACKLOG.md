@@ -29,6 +29,8 @@ Shipped 7 Dec evening: #41 Tell T resent-request guard (t-notes, live ~9:15 PM E
 
 ## Decision needed (you)
 
+- **Teton odds recheck (12 Dec):** evening plans said ~38% on grey days when the peaks were out ~16% (dawn and camera re-plans fix most of it; the morning-only lean is gone). Forecasts were right; the learned winter odds give 11-38% even under full overcast. My rec: leave T, keep watching to 28 Dec, bench-test a lower overcast floor if it persists. Three checkers agree.
+
 Nothing right now.
 
 ## Later (parked)
