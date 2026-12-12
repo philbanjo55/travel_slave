@@ -54,6 +54,7 @@ What the rows need:
 - **`days`**: one per date.
 - **`stops`**: `name` (the place only), `lat`, `lng`, `duration_minutes`, `time_label` as "h:mm AM/PM", `shot_type` (`logistics` for airports, hotels, food, fuel: no weather score, no ensemble pull, no planner settings), `time_locked = true` for bookings.
   - A day whose first stop is time-locked (landing) starts there; a day whose last stop is time-locked (flight home) ends there.
+  - **Airport stops (Yosemite, 12 Dec 2026): name them "<code> — Arrive ..." and "<code> — Depart ...", and also give both a `solver_stop_settings` row with `time_locked = true`** (`insert into solver_stop_settings (stop_id, time_locked, note, source) values ('<stop>', true, 'Flight / car return time: locked', 'phil')`), as the Faroes FAE stops have. T only starts the arrival day at the airport when the name holds "Arriv", and only ends the last day there, counting the drive to it, when the departure is such a booking AND its name holds "Depart". Without it T plans the last day as if you stay at the hotel: Yosemite's "FAT — Return car + fly home" had Tunnel View 1:15-5:45 PM, after the 12:15 PM car return 2.5 h away. A rename alone is not enough (the day then ends at the hotel by the flight time, without the drive). Check: the last day's T plan ends with the airport stop (`stats.days[0].end_hotel` = the airport stop) and `accept_check(trip, false)` lists no `out_of_order` / `clash` on the last day.
 - **`accommodations`**: `name`, `lat`, `lng`, `check_in`, `check_out`. The hotel's logistics stop name should start with the hotel's first word (T matches by first word within 500 m, else the nearest stop).
 
 Check: `trip_readiness` steps 1 and 2.
@@ -242,7 +243,9 @@ T's forecast plans read the bench's tables. A live run needs:
 2. Queue the past forecasts in `replay_fetch` for the trip's months in earlier years (Previous Runs go back to early 2024) and let cron `replay-fetch` download them. Never at :07.
 3. Insert the `replay_places` row.
 4. Refit as a one-off cron job with a long statement timeout (`replay_fit_hidden()`, `replay_fit_morning()`, and the vote fits if the config has `vfit`), at a time when no live step is due, then set `replay_places.fitted_at = now()`.
-5. Decide with Phil whether to run the bench weeks for the new place before trusting T there.
+5. **Satellite sun for the past windows** (Yosemite, 12 Dec 2026: forgotten at first, so the first bench start was void): `insert into replay_fetch (kind, point_key, model, start_date, end_date, bg) select 'sat', point_key, 'satellite', <window start>, <window end>, true from replay_points where point_key like 'sat:<lat prefix>%'` for every past window the forecasts cover, plus the practice copy's live days. The bench scores each visit with it and the camera vote; without it the scores are wrong. Make sure cron `replay-fetch` exists (`'0-6,8-59 * * * *'`, never :07). A finished past download must not restart the long refit every tick: pin its `updated_at` with a trigger like `replay_fetch_yose_pin` (migration `20261212050000`).
+6. **Bench weeks:** add a set to `bench_weeks` (trip-length periods every few days across the past windows, `trip_dates` = the real trip's dates), then `select bench_start('<name>', '<trip>', '{}', array['<set>'])`. Check `bench_audit` and read the first two pilot weeks before trusting it.
+7. Decide with Phil whether to trust T there from the bench result.
 
 Also true for a new place, and not solved:
 - T's chance figures come from `solver_t_calib`, which has rows for `teton` and `faroes` only; any trip north of 55 degrees gets the Faroes row, any other the Teton row.
@@ -271,6 +274,16 @@ It then waits. Each evening before a trip day, at 8:45 PM trip time, it plans th
 If the trip's days or the config change after the run was made, the run does not follow: its `trip_dates`, `nights` and `config` are fixed at insert. Update the run or make a new one.
 
 Check: `select id, status, night, start_date, nights, config->>'name' from replay_runs where trip_id = '<trip>' and config->>'publish' = 'true' and config->>'name' <> 'draft_T';` shows one `trip_T`, status `queued` or `running`. The practice copy (section 8) is the real test that the path works.
+
+### 7e. Checks and watchdogs for the new trip (Claude; Yosemite 12 Dec 2026)
+
+None of these pick up a new trip by themselves:
+- **Accept check:** add the trip and its practice copy to the trip list in `accept_check_log()`, then run `select accept_check('<trip>', false)` once by hand and read every problem (this is how the Yosemite airport bug was found within minutes).
+- **Nightly review** (scheduled task "Practice trips nightly review"): add the practice copy and the real trip to its trip list, with their truth rule.
+- **Evening plan check** (scheduled task "Plan check (Claude, evening)"): add both trips with their time zone and the park / road / weather-warning pages for the area.
+- **Trip-day watchdog:** a scheduled task firing at ~9:50 PM trip time on the evening before each trip day and the evening of the last day (pattern: "Yosemite trip watchdog (Mar)").
+- **Practice copy length:** `training_until` = the day before the real trip (section 8).
+- **Readiness:** `trip_readiness('<trip>')` step 8 should read ok for rules, live run, week draft and cameras.
 
 ## 8. Practice copy (automatic, then Claude)
 
