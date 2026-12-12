@@ -132,3 +132,13 @@ Phil: falls must be obvious when framing, at any distance. Every named waterfall
   max(1 m, 0.4 % of the distance), unlit pure white at its true width with a 1 px dark edge outside it, never under 1 px
   on screen (a far fall stays a hairline), drawn after the terrain. Never in `lit()` / first and last light. No file = nothing drawn (Grand Teton, Faroes unchanged).
 - `rv_yo.js` takes `FALLS=<json>`; renders in scratchpad `yose3d/ribbons/`.
+
+## Yosemite Valley Chapel (12 Dec 2026)
+
+Phil frames three chapel shots (S4 front lawn, S5 steeple with Upper Yosemite Fall, S6 long lens with Half Dome); the
+Overture footprint drew it as a plain gable box. `chapel_yo.py <yob_4_6.json> <yob2_4_6.json>` replaces building 3480
+with eight parts of the same id (nave, front vestibule, rear NE wing, tower, and a spire made of four gable triangles
+that meet at the apex: the page has no pyramid roof, so no page change). Heights from the laser survey's building
+returns (tile 11SKB7180, `lidar_yo.py grid`): nave ridge 11.1 m, tower top 14.4 m, spire 20.7 m (highest return 19.6 m),
+wing ridge 8.7 m, vestibule 6.3 m. Kept on the Overture outline's centre and axis (the laser roof sits ~0.9 m NE and
+~3 deg nearer north: inside the grid's error, not applied). Migration `20261212040000_yose_chapel_model.sql`.
