@@ -12,7 +12,7 @@ Faroes and Bethlehem builders are imported, never changed). Work dirs below are 
 | range (7 boxes, 10.24 km at 5 m; sun times) | `terrain_range_regions` `yor_*` | the same 1 m DEM (`build_range_yo.py build`) | Half Dome +0.3, El Capitan +0.6, Clouds Rest +1.4, Sentinel Dome +0.4 m: PASS |
 | close-up (14 boxes, 1.5 km at 1 m, bare) | `terrain_detail_regions_v4` `yod15_*` | 1 m DEM; water OpenStreetMap (Overture base/water); trees Meta / WRI canopy height; bare / evergreen Sentinel-2 NDVI 6 Mar 2026; NAIP colour (`build_detail_yo.py`) | ground vs the wide grid per box in `det/detail.json` |
 | low brush (0.5-2 m, close-up boxes) | `terrain_detail_regions_v4.brush_path` (new columns), `yod15_*_brush.png` | the same canopy model cell by cell, 2.5 m clear of crowns 3 m+, plant per local top (`brush_yo.py`) | drawn only, needs the brush page (branch commit b36c0ce); brush off = pixel-identical page |
-| houses (park) | `terrain_house_tiles` `yob_*` | Overture Maps footprints, heights mostly guessed (`houses_yo.py`) | |
+| houses (park) | `terrain_house_tiles` `yob3_*` (13 Dec 2026; was `yob_*`) | Overture Maps footprints (`houses_yo.py`); heights and roofs measured in the 2019 laser survey where it covers them (`houses_lidar_yo.py`), else from the map or guessed | chapel ridge 12.1 m measured vs 11.1 m model; Ahwahnee 11 / 22 / 27 m |
 | trees (park, 12.5 km round the stand spots) | `terrain_tree_tiles` `yoc_*` / `yocc_*`, leaf `yol_*` / `yoll_*` | Meta / WRI canopy height California v5 at 2.4 m (`trees_yo.py`) | |
 
 Not reachable here (proxy refused; not worked around): `rockyweb.usgs.gov` (the 2019 Yosemite lidar point cloud, LAZ),
@@ -132,3 +132,21 @@ Phil: falls must be obvious when framing, at any distance. Every named waterfall
   max(1 m, 0.4 % of the distance), unlit pure white at its true width with a 1 px dark edge outside it, never under 1 px
   on screen (a far fall stays a hairline), drawn after the terrain. Never in `lit()` / first and last light. No file = nothing drawn (Grand Teton, Faroes unchanged).
 - `rv_yo.js` takes `FALLS=<json>`; renders in scratchpad `yose3d/ribbons/`.
+
+## Measured building heights (13 Dec 2026, backlog Y11)
+
+`houses_lidar_yo.py build <work> --live <live yob*_*.json> --grids '<grids dir>/*.npz' --buildings houses/overture_buildings.json`
+reads the 29 laser grids (`lidar_yo.py grid`, stored in Storage `uploads/lidar_yose/<tile>_grid.npz`) and replaces the
+guessed eave / ridge / roof of every footprint they cover with the survey's own (class-6 'building' returns only: the
+class-1 returns inside footprints with no class 6 are trees, median 21 m). Roof = the Teton builder's gable-or-flat fit;
+a big building no single roof fits gets a flat base at its median height and up to three higher flat parts (Ahwahnee
+11.1 / 22.3 / 27.1 m, highest return 29.3 m). Footprints often sit 1-6 m off the laser's roofs (OpenStreetMap / Esri
+tracing): offsets up to 5 m are tried and the heights read at the best one; the outline stays where the map has it
+(`off` = [dx, dz] in the record). Each record has `src` laser / map / guess / model (the chapel, kept as built).
+
+Result: 753 measured, 406 from the map, 1,059 guessed, chapel model 1 (of 2,219). Within 2 km of a stand spot 753 of
+1,446 measured. Not measured where covered: no class-6 returns (tent cabins, Housekeeping Camp, small sheds under trees,
+523), too few (27). Not covered (915), the valley ones by tile: 11SKB7281 (Yosemite Village: visitor centre, Ansel Adams
+Gallery, post office, Degnan's, clinic), 7279 (Yosemite Valley Lodge units), 7480, 7378, 7278. Fetch those LAZ with
+`get_laz.sh`, grid them, rerun this, then `yob4_*`. Check: the chapel's Overture box measured on its own reads gable
+5.1 / 12.1 m (hand model 6.1 / 11.1 m, spire 20.7 m).
