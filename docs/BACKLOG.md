@@ -23,7 +23,7 @@ Shipped 7 Dec evening: #41 Tell T resent-request guard (t-notes, live ~9:15 PM E
 |---|------|--------|
 
 ## Next
-- **Tetons: one GPX per stop for AllTrails** (13 Dec, you): like Yosemite's Tunnel View, one continuous line per stop with hikes from the parking past every shot as a named waypoint (side trips out and back), one custom map per stop in AllTrails, same line on the app's map from above. Before 29 Dec.
+- **Tetons: Moulton barns GPX for AllTrails** (14 Dec, you): you decided the other Teton stops are fine as they are; the Moulton barns file is built (winter gate where the plowing ends, unplowed road to Mormon Row, every barn shot, T10 and T3, 1.4 mi one way), on the app's map, parking pin moved to that gate on all Teton trips. Waiting for your AllTrails link.
 
 | # | Item | Status |
 |---|------|--------|
