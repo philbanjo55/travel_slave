@@ -23,7 +23,6 @@ Shipped 7 Dec evening: #41 Tell T resent-request guard (t-notes, live ~9:15 PM E
 |---|------|--------|
 
 ## Next
-- **Tetons: Moulton barns GPX for AllTrails** (14 Dec, you): you decided the other Teton stops are fine as they are; the Moulton barns file is built (winter gate where the plowing ends, unplowed road to Mormon Row, every barn shot, T10 and T3, 1.4 mi one way), on the app's map, parking pin moved to that gate on all Teton trips. Waiting for your AllTrails link.
 
 | # | Item | Status |
 |---|------|--------|
