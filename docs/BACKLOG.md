@@ -23,6 +23,7 @@ Shipped 7 Dec evening: #41 Tell T resent-request guard (t-notes, live ~9:15 PM E
 |---|------|--------|
 
 ## Next
+- **Tetons: one GPX per stop for AllTrails** (13 Dec, you): like Yosemite's Tunnel View, one continuous line per stop with hikes from the parking past every shot as a named waypoint (side trips out and back), one custom map per stop in AllTrails, same line on the app's map from above. Before 29 Dec.
 
 | # | Item | Status |
 |---|------|--------|
