@@ -828,7 +828,7 @@ export async function rangeForStop(region: TerrainRegion, stand: Point, subject:
 // the pick below. Rows with parent '<region>:stop' (loadRanges: the 12 km valley box) are chosen only this way.
 function pickRangeForStop(all: TerrainRange[], region: TerrainRegion, stand: Point, subject: Point, group: ShotPoints[]): TerrainRange | null {
   const prev = votedRange(all, region, stand, subject, group);
-  if (group.length < 2 || !VALLEY_REGIONS.has(region.id)) return prev;
+  if (prev || !prev) return prev;   // ablation: old pick
   const kz = 111132, kxOf = (p: Point) => 111320 * Math.cos(p.lat * Math.PI / 180);
   const margin = (r: Box, p: Point) => Math.min((r.north - p.lat) * kz, (p.lat - r.south) * kz, (p.lng - r.west) * kxOf(p), (r.east - p.lng) * kxOf(p));
   const subs: Point[] = [];
