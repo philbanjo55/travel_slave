@@ -12,7 +12,7 @@ Faroes and Bethlehem builders are imported, never changed). Work dirs below are 
 | range (7 boxes, 10.24 km at 5 m; sun times) | `terrain_range_regions` `yor_*` | the same 1 m DEM (`build_range_yo.py build`) | Half Dome +0.3, El Capitan +0.6, Clouds Rest +1.4, Sentinel Dome +0.4 m: PASS |
 | close-up (14 boxes, 1.5 km at 1 m, bare) | `terrain_detail_regions_v4` `yod15_*` | 1 m DEM; water OpenStreetMap (Overture base/water); trees Meta / WRI canopy height; bare / evergreen Sentinel-2 NDVI 6 Mar 2026; NAIP colour (`build_detail_yo.py`) | ground vs the wide grid per box in `det/detail.json` |
 | low brush (0.5-2 m, close-up boxes) | `terrain_detail_regions_v4.brush_path` (new columns), `yod15_*_brush.png` | the same canopy model cell by cell, 2.5 m clear of crowns 3 m+, plant per local top (`brush_yo.py`) | drawn only, needs the brush page (branch commit b36c0ce); brush off = pixel-identical page |
-| houses (park) | `terrain_house_tiles` `yob3_*` (13 Dec 2026; was `yob_*`) | Overture Maps footprints (`houses_yo.py`); heights and roofs measured in the 2019 laser survey where it covers them (`houses_lidar_yo.py`), else from the map or guessed | chapel ridge 12.1 m measured vs 11.1 m model; Ahwahnee 11 / 22 / 27 m |
+| houses (park) | `terrain_house_tiles` `yob4_*` (14 Dec 2026; was `yob3_*`, `yob_*`) | Overture Maps footprints (`houses_yo.py`); heights and roofs measured in the 2019 laser survey where it covers them (`houses_lidar_yo.py`), else from the map or guessed | chapel ridge 12.1 m measured vs 11.1 m model; Ahwahnee 11 / 22 / 27 m |
 | trees (park, 12.5 km round the stand spots) | `terrain_tree_tiles` `yoc_*` / `yocc_*`, leaf `yol_*` / `yoll_*` | Meta / WRI canopy height California v5 at 2.4 m (`trees_yo.py`) | |
 
 Not reachable here (proxy refused; not worked around): `rockyweb.usgs.gov` (the 2019 Yosemite lidar point cloud, LAZ),
@@ -148,5 +148,5 @@ Result: 753 measured, 406 from the map, 1,059 guessed, chapel model 1 (of 2,219)
 1,446 measured. Not measured where covered: no class-6 returns (tent cabins, Housekeeping Camp, small sheds under trees,
 523), too few (27). Not covered (915), the valley ones by tile: 11SKB7281 (Yosemite Village: visitor centre, Ansel Adams
 Gallery, post office, Degnan's, clinic), 7279 (Yosemite Valley Lodge units), 7480, 7378, 7278. Fetch those LAZ with
-`get_laz.sh`, grid them, rerun this, then `yob4_*`. Check: the chapel's Overture box measured on its own reads gable
+`get_laz.sh`, grid them, rerun this, then `yob4_*`. Done 14 Dec 2026 (34 tiles, `yob4_*`, migration `20261214060000`): measured 861, map 378, guess 979, model 1; 108 newly measured (Village, Valley Lodge), not measured: no building returns 550, no cover 780, few returns 27. A rate-limited download can leave a complete file that the server answers 416 for: `get_laz.sh` takes 416 as done. Check: the chapel's Overture box measured on its own reads gable
 5.1 / 12.1 m (hand model 6.1 / 11.1 m, spire 20.7 m).
