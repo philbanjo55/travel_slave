@@ -429,8 +429,10 @@ function pickRange(all: TerrainRange[], region: TerrainRegion, stand: Point, sub
 // the photo from above down them), and short leafless calls near the stand spot drawn as green shrubs (the survey's
 // small bare calls there are manzanita / young conifers, not bare trees). Other regions draw exactly as before.
 const VALLEY_REGIONS = new Set(['yosemite']);
+const GRANITE = false;
 export function regionLook(id: string | null | undefined): { granite?: boolean; shrubNear?: number } {
-  return id && VALLEY_REGIONS.has(id) ? { granite: true, shrubNear: 100 } : {};
+  // granite off (Phil, 14 Dec 2026: didn't like it); the page keeps it behind cfg.granite: set GRANITE true to bring it back
+  return id && VALLEY_REGIONS.has(id) ? { granite: GRANITE, shrubNear: 100 } : {};
 }
 export function rangeFile(r: TerrainRange): TerrainFile {
   return { id: r.id, path: r.path, bytes: r.bytes };
