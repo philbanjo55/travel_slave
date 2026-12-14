@@ -132,6 +132,7 @@ const NEAR_FILE = `${DIR}terrain_near_regions.json`;
 const DETAIL_FILE = `${DIR}terrain_detail_regions.json`;
 const TREES_FILE = `${DIR}terrain_tree_tiles.json`;
 const RANGE_FILE = `${DIR}terrain_range_regions.json`;
+const RANGE_STOP_FILE = `${DIR}terrain_range_regions_stop.json`;
 const HOUSES_FILE = `${DIR}terrain_house_tiles.json`;
 // Park-wide buildings reach this far from the stand spot (the page's own HOUSE_RANGE): at 8 km a barn is a pixel or two at 135 mm
 export const HOUSE_RANGE_M = 8000;
@@ -297,7 +298,25 @@ async function loadTreeTiles(): Promise<TerrainTreeTile[]> {
 
 // The range boxes and the building tiles. Saved copy first, the server behind it, as the other lists.
 let rangeAsk: Promise<TerrainRange[] | null> | null = null;
+// Every range box: the shared ones, then the whole-stop boxes (public.terrain_range_regions_stop, Yosemite's 12 km valley
+// box, 14 Dec 2026) with parent '<region>:stop', so only pickRangeForStop takes them. They live in a table of their own
+// so every older app, which reads terrain_range_regions only, picks exactly as before.
 async function loadRanges(): Promise<TerrainRange[]> {
+  return [...await loadRangesMain(), ...(await loadStopRanges()).map(r => ({ ...r, parent: `${r.parent}:stop` }))];
+}
+let stopRangeList: TerrainRange[] | null = null, stopRangeAsk: Promise<TerrainRange[] | null> | null = null;
+async function loadStopRanges(): Promise<TerrainRange[]> {
+  if (stopRangeList) return stopRangeList;
+  const ask = () => {
+    if (!stopRangeAsk) stopRangeAsk = askList<TerrainRange>('terrain_range_regions_stop', '*', RANGE_STOP_FILE)
+      .then(rows => { if (rows) stopRangeList = rows; stopRangeAsk = null; return rows; });
+    return stopRangeAsk;
+  };
+  const saved = await readList<TerrainRange>(RANGE_STOP_FILE);
+  if (saved) { ask().catch(() => undefined); return saved; }
+  return (await ask()) ?? [];
+}
+async function loadRangesMain(): Promise<TerrainRange[]> {
   if (rangeList) return rangeList;
   const ask = () => {
     if (!rangeAsk) rangeAsk = askList<TerrainRange>('terrain_range_regions', '*', RANGE_FILE)
@@ -405,6 +424,15 @@ function pickRange(all: TerrainRange[], region: TerrainRegion, stand: Point, sub
     for (const r of mine) if (inRegion(r, q) && margin(r, q) >= 500) return r;
   }
   return null;
+}
+// Region-only looks of the 3D page (Yosemite, 14 Dec 2026): granite walls drawn in world space (cliff faces stretched
+// the photo from above down them), and short leafless calls near the stand spot drawn as green shrubs (the survey's
+// small bare calls there are manzanita / young conifers, not bare trees). Other regions draw exactly as before.
+const VALLEY_REGIONS = new Set(['yosemite']);
+const GRANITE = false;
+export function regionLook(id: string | null | undefined): { granite?: boolean; shrubNear?: number } {
+  // granite off (Phil, 14 Dec 2026: didn't like it); the page keeps it behind cfg.granite: set GRANITE true to bring it back
+  return id && VALLEY_REGIONS.has(id) ? { granite: GRANITE, shrubNear: 100 } : {};
 }
 export function rangeFile(r: TerrainRange): TerrainFile {
   return { id: r.id, path: r.path, bytes: r.bytes };
@@ -514,7 +542,13 @@ export function snowLooksOf(rows: (Colored | null | undefined)[]): ColorAlt[] {
 }
 // The look a region shows: the saved choice when one of the looks has it, else the first.
 export function snowLookOf(regionId: string, list: ColorAlt[]): ColorAlt | null {
-  return list.find(a => a.key === looks[regionId]) ?? list[0] ?? null;
+  return list.find(a => a.key === looks[regionId]) ?? defaultLook(list);
+}
+// The look shown before any choice: 'typ' (Typical early March, Yosemite) when a box has it, else the first (Phil,
+// 14 Dec 2026: Deep snow was the default and read too white; Deep stays a tap away). A choice saved on the phone wins.
+const DEFAULT_LOOK = 'typ';
+export function defaultLook(list: ColorAlt[]): ColorAlt | null {
+  return list.find(a => a.key === DEFAULT_LOOK) ?? list[0] ?? null;
 }
 const safeKey = (k: string) => k.replace(/[^A-Za-z0-9_-]/g, '_');
 // The colour file of a look (null look = the row's color_path). The default look keeps the old file name, so a phone
@@ -526,7 +560,7 @@ function colorFileOf(base: string, row: Colored, alt: ColorAlt | null): TerrainF
 }
 function chosenColor(base: string, regionId: string, row: Colored): TerrainFile | null {
   const alts = colorAlts(row);
-  return colorFileOf(base, row, alts.length ? alts.find(a => a.key === looks[regionId]) ?? alts[0] : null);
+  return colorFileOf(base, row, alts.length ? alts.find(a => a.key === looks[regionId]) ?? defaultLook(alts) : null);
 }
 // Every look's file of a row (the default first), for saving a trip ahead.
 function allColors(base: string, row: Colored): TerrainFile[] {
@@ -658,7 +692,7 @@ export type TripTerrain = { areas: number; saved: number; bytes: number; busy: b
 const tripState: Record<string, TripTerrain | undefined> = {};
 const tripRun: Record<string, { again: Shot[] | null } | undefined> = {};
 const tripListeners = new Set<(tripId: string) => void>();
-type Shot = { v: Point; s: Point };
+type Shot = { v: Point; s: Point; stop?: string };
 
 function setTrip(tripId: string, t: TripTerrain): void {
   tripState[tripId] = t;
@@ -683,6 +717,11 @@ async function tripAreas(shots: Shot[]): Promise<TerrainFile[][]> {
     for (const t of pickTreeTiles(allTrees, r, sh.v)) out.set(`t:${t.id}`, [treeTileFile(t)]);   // a tree tile is one area of its own
     const rg = pickRange(allRange, r, sh.v, sh.s);
     if (rg) out.set(`g:${rg.id}`, [rangeFile(rg)]);
+    if (sh.stop) {   // the box the whole stop may take (valley views)
+      const group = shots.filter(o => o.stop === sh.stop).map(o => ({ stand: o.v, subject: o.s }));
+      const rs = pickRangeForStop(allRange, r, sh.v, sh.s, group);
+      if (rs) out.set(`g:${rs.id}`, [rangeFile(rs)]);
+    }
     for (const t of pickHouseTiles(allHouses, r, sh.v)) out.set(`h:${t.id}`, [houseTileFile(t)]);
   }
   return [...out.values()];
@@ -783,7 +822,27 @@ export async function detailForStop(region: TerrainRegion, near: TerrainNear | n
 // the range box most of the stop's shots would pick, when it also holds this shot's subject (or the shot has none of
 // its own); else this shot's own
 export async function rangeForStop(region: TerrainRegion, stand: Point, subject: Point, group: ShotPoints[]): Promise<TerrainRange | null> {
-  const all = await loadRanges();
+  return pickRangeForStop(await loadRanges(), region, stand, subject, group);
+}
+// Valley views (Yosemite, 14 Dec 2026, Phil's Tunnel View screenshot: Half Dome blurry beside a sharp El Capitan). The
+// shots aim at one subject but the view holds the others, so in a VALLEY_REGIONS region the stop takes the box that holds
+// the most of its subjects (each 500 m inside), when that box holds this shot's subject 1 km inside and more of them than
+// the pick below. Rows with parent '<region>:stop' (loadRanges: the 12 km valley box) are chosen only this way.
+function pickRangeForStop(all: TerrainRange[], region: TerrainRegion, stand: Point, subject: Point, group: ShotPoints[]): TerrainRange | null {
+  const prev = votedRange(all, region, stand, subject, group);
+  if (group.length < 2 || !VALLEY_REGIONS.has(region.id)) return prev;
+  const kz = 111132, kxOf = (p: Point) => 111320 * Math.cos(p.lat * Math.PI / 180);
+  const margin = (r: Box, p: Point) => Math.min((r.north - p.lat) * kz, (p.lat - r.south) * kz, (p.lng - r.west) * kxOf(p), (r.east - p.lng) * kxOf(p));
+  const subs: Point[] = [];
+  for (const p of [subject, ...group.map(g => g.subject)]) if (!subs.some(q => Math.abs(q.lat - p.lat) < 1e-4 && Math.abs(q.lng - p.lng) < 1e-4)) subs.push(p);
+  const held = (r: Box) => subs.filter(p => inRegion(r, p) && margin(r, p) >= 500).length;
+  const mine = all.filter(r => (r.parent === region.id || r.parent === `${region.id}:stop`) && r.path && r.n > 0 && inRegion(r, subject) && margin(r, subject) >= 1000);
+  if (!mine.length) return prev;
+  const most = Math.max(...mine.map(held));
+  if (prev && held(prev) >= most) return prev;
+  return pickRange(mine.filter(r => held(r) === most).map(r => ({ ...r, parent: region.id })), region, stand, subject) ?? prev;
+}
+function votedRange(all: TerrainRange[], region: TerrainRegion, stand: Point, subject: Point, group: ShotPoints[]): TerrainRange | null {
   const own = pickRange(all, region, stand, subject);
   if (group.length < 2) return own;
   const votes = new Map<string, { r: TerrainRange; n: number }>();

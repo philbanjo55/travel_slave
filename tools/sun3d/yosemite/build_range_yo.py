@@ -6,6 +6,9 @@ other Yosemite builders share.
   build_range_yo.py plan  <work> --pins <pins.json> --wide <file>                which boxes the shots need
   build_range_yo.py build <work> --pins <pins.json> --wide <file> [--only id,id]
   build_range_yo.py near  <work> --wide <file> --near-boxes <boxes.json>   the fine (near) boxes from the 1 m DEM at their own cell size
+  build_range_yo.py custom <work> --wide <file> --id yor_valley --center 37.732,-119.586 --cell 6
+      one box of N x N at --cell m round a given centre (14 Dec 2026: the 12.3 km valley box that holds El Capitan and
+      Half Dome together; its row goes in terrain_range_regions_stop, picked only by terrain.ts pickRangeForStop)
 
 Source: USGS 3DEP 1 m DEM (bare earth, NAVD88), CA_YosemiteNP_2019_D19 (2019 lidar of the park), then
 CA_SierraNevada_B22, then the 1/3 arc-second DEM (n38w120), then the wide grid. Read as build_range.py does: only the
@@ -135,8 +138,9 @@ def look(path, h, cell):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['plan', 'build', 'check', 'near']); ap.add_argument('work')
+    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['plan', 'build', 'check', 'near', 'custom']); ap.add_argument('work')
     ap.add_argument('--pins'); ap.add_argument('--wide'); ap.add_argument('--only'); ap.add_argument('--prefix', default='yor'); ap.add_argument('--near-boxes', help='json list of the fine boxes {id, north, south, west, east, n, width_m, depth_m} (build_trip_terrain.py plan)')
+    ap.add_argument('--id'); ap.add_argument('--center'); ap.add_argument('--cell', type=float, default=CELL); ap.add_argument('--parent', default=Y.REGION)
     a = ap.parse_args(); os.makedirs(a.work, exist_ok=True)
     wide = read_png(a.wide, Y.WIDE['base'], Y.WIDE['step']) if a.wide else None
     keys = list_keys(a.work); pins = json.load(open(a.pins)) if a.pins else {}
@@ -154,6 +158,26 @@ def main():
             print(f"  heights {h.min():.0f}..{h.max():.0f}; {share}; wide grid minus this: middle {np.nanmedian(df):+.1f} m, 9 in 10 within {np.nanpercentile(np.abs(df), 90):.0f} m; {os.path.getsize(path) / 1e6:.2f} MB", flush=True)
             look(f"{a.work}/look/{bid}.png", h, cell); out.append(dict(r, path=os.path.basename(path), bytes=os.path.getsize(path), sources=share))
         json.dump(out, open(f"{a.work}/near.json", 'w'), indent=1); return
+    if a.cmd == 'custom':
+        clat, clng = map(float, a.center.split(',')); hz = N * a.cell / 2 / Y.KZ; hx = N * a.cell / 2 / Y.KX(clat)
+        box = (round(clat + hz, 6), round(clat - hz, 6), round(clng - hx, 6), round(clng + hx, 6))
+        h, src, LA, LO = heights(a.work, box, N, keys, wide, level=4.0 if a.cell >= 4 else 2.0)
+        if np.isnan(h).any(): h = np.where(np.isnan(h), np.nanmin(h), h)
+        base = math.floor(float(h.min())) - 5
+        path = f"{F}/{a.id}.png"; br.write_heights(path, h, base, STEP)
+        assert np.abs(read_png(path, base, STEP) - h).max() <= STEP / 2 + 1e-6
+        share = {SRC_NAMES[k]: float((src == k).mean()) for k in SRC_NAMES if (src == k).any()}
+        wv = at(wide, Y.WBOX, LA[::16, ::16], LO[::16, ::16]); df = h[::16, ::16] - wv
+        look(f"{a.work}/look/{a.id}.png", h, a.cell)
+        kx = Y.KX(clat)
+        r = dict(id=a.id, parent=a.parent, north=box[0], south=box[1], west=box[2], east=box[3], n=N, width_m=round((box[3] - box[2]) * kx, 1),
+                 depth_m=round((box[0] - box[1]) * Y.KZ, 1), base_m=base, step_m=STEP, cell_m=a.cell, path=os.path.basename(path), bytes=os.path.getsize(path), sources=share)
+        print(f"  heights {h.min():.0f}..{h.max():.0f} m; {share}; file {r['bytes'] / 1e6:.2f} MB; against the wide grid: middle {np.nanmedian(df):+.1f} m, 9 in 10 within {np.nanpercentile(np.abs(df), 90):.0f} m", flush=True)
+        for name, la, lo, want_m, _ in Y.SUMMITS:
+            if box[1] < la < box[0] and box[2] < lo < box[3]:
+                i0, j0 = int((box[0] - la) / (box[0] - box[1]) * N), int((lo - box[2]) / (box[3] - box[2]) * N); k = 40
+                print(f"  {name}: {h[max(0, i0 - k):i0 + k, max(0, j0 - k):j0 + k].max():.1f} m (published {want_m})")
+        json.dump([r], open(f"{a.work}/{a.id}.json", 'w'), indent=1); return
     want = {}
     for j in shots_of(pins):
         c = choose(j, wide)
