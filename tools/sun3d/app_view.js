@@ -318,7 +318,7 @@
         // a 10 m picture from above sees a cliff only as its ledges (snow): snow does not hold past ~55 deg, so the steepest
         // faces are the rock they are (the Grand's summit block, the canyon walls)
     #ifdef GRAN
-        alb = mix(alb, granAlb(), smoothstep(46., 60., slope));   // granite with the area's tint, no per-cell speckle (it streaked down the walls)
+        if (slope > 46.) alb = mix(alb, granAlb(), smoothstep(46., 60., slope));   // granite with the area's tint, no per-cell speckle (it streaked down the walls); only on walls (5 photo reads)
     #else
         alb = mix(alb, vec3(.27, .26, .26) + fine * .06, smoothstep(44., 60., slope + fine * 6.) * .85);
     #endif
@@ -350,7 +350,7 @@
     #ifdef APHOTO
           alb = pow(texture2D(aphoto, arect.xy + vUv * arect.zw).rgb, vec3(1.613));   // the winter colour file; water and boards below as before
     #ifdef GRAN
-          alb = mix(alb, granAlb(), smoothstep(46., 60., slope) * open);
+          if (slope > 46.) alb = mix(alb, granAlb(), smoothstep(46., 60., slope) * open);
     #endif
     #else
           alb = mix(vec3(.93, .95, .98), vec3(.38, .36, .37) + fine * .06, smoothstep(37., 53., slope + fine * 7.) * open);
@@ -577,7 +577,7 @@
       c = wideWater(c, vP);
     #endif
     #ifdef GRAN
-      c *= mix(1., granite(vG), gw);
+      if (gw > 0.) c *= mix(1., granite(vG), gw);   // (the noise only on walls: software graphics choked on it everywhere)
     #endif
       float f = 1. - exp(-pow(fogD * vDist, 2.)); gl_FragColor = vec4(mix(c, fogCol, f), 1.);
     }`;
@@ -788,7 +788,7 @@
     #endif
     #endif
     #ifdef GRAN
-      c *= mix(1., granite(vG), gw);
+      if (gw > 0.) c *= mix(1., granite(vG), gw);   // (the noise only on walls: software graphics choked on it everywhere)
     #endif
       float f = 1. - exp(-pow(fogD * vDist, 2.)); gl_FragColor = vec4(mix(c, fogCol, f), 1.);
     }`;
