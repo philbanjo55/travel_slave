@@ -246,21 +246,12 @@
     float gn3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
       return mix(mix(mix(gh3(i), gh3(i + vec3(1., 0., 0.)), f.x), mix(gh3(i + vec3(0., 1., 0.)), gh3(i + vec3(1., 1., 0.)), f.x), f.y),
                  mix(mix(gh3(i + vec3(0., 0., 1.)), gh3(i + vec3(1., 0., 1.)), f.x), mix(gh3(i + vec3(0., 1., 1.)), gh3(i + vec3(1., 1., 1.)), f.x), f.y), f.z); }
-    // how much of a pixel is wall (its own triangle's slope, 50-62 degrees) and the granite there: big exfoliation sheets
-    // (90 m), panels (24 m) and grain (5 m), each faded out once it is smaller than a few pixels (no shimmer far off)
+    // how much of a pixel is wall (its own triangle's slope, 50-62 degrees) and the granite there
     float granWall(vec3 P) { vec3 n = normalize(cross(dFdx(P), dFdy(P))); return smoothstep(50., 62., degrees(acos(clamp(abs(n.y), 0., 1.)))); }
-    float granite(vec3 P) {
+    float granite(vec3 P) {   // sheets (32 m) and grain (7 m), soft; the grain fades once smaller than a few pixels
       float px = length(fwidth(P)) + 1e-3;
-      float a1 = gn3(P / 90.), a2 = gn3(P / 24. + 7.3), a3 = gn3(P / 5. + 13.1);
-      float k2 = 1. - smoothstep(4., 12., px), k3 = 1. - smoothstep(.8, 2.5, px);
-      return clamp(1. + (a1 - .5) * .45 + (a2 - .5) * .3 * k2 + (a3 - .5) * .2 * k3, .68, 1.3);
-    }
-    // a wall's light from its light map, evened over two texels: a grid cell's light is drawn down the whole wall it
-    // carries, so a cell-to-cell flicker turned into stripes
-    vec3 granLight(sampler2D m, vec2 uv) {
-      vec2 t = 2. / vec2(textureSize(m, 0));
-      return (texture2D(m, uv).rgb * 2. + texture2D(m, uv + t).rgb + texture2D(m, uv - t).rgb + texture2D(m, uv + vec2(t.x, -t.y)).rgb + texture2D(m, uv + vec2(-t.x, t.y)).rgb
-        + texture2D(m, uv + vec2(t.x, 0.)).rgb + texture2D(m, uv - vec2(t.x, 0.)).rgb + texture2D(m, uv + vec2(0., t.y)).rgb + texture2D(m, uv - vec2(0., t.y)).rgb) / 10.;
+      float a1 = gn3(P / 32.), a2 = gn3(P / 7. + 13.1);
+      return 1. + (a1 - .5) * .22 + (a2 - .5) * .14 * (1. - smoothstep(1.5, 5., px));
     }`;
   const LIGHT_FS = `
     precision highp float;
@@ -376,6 +367,13 @@
     #else
         float lamE = lam;
     #ifdef GRAN
+        if (slope > 50.) {   // a wall's light from a normal 3 cells wide: a cell-to-cell flicker in the grid was drawn down the whole wall as a stripe (done here, once per sun move, not per frame)
+          float t3 = 3. * texel;
+          float hx3 = (H(vUv + vec2(t3, 0.)) - H(vUv - vec2(t3, 0.))) / (2. * t3 * size.x);
+          float hz3 = (H(vUv + vec2(0., t3)) - H(vUv - vec2(0., t3))) / (2. * t3 * size.y);
+          lam = mix(lam, dot(normalize(vec3(-hx3, 1., -hz3)), sunDir), smoothstep(50., 62., slope));
+          lamE = lam;
+        }
         if (lam > 0.) lamE = mix(lam, .5 * lam + .22, smoothstep(55., 75., slope));   // as the Faroes photo pass: a wall in a grid is a row of facets, its light evened out
     #endif
     #endif
@@ -564,7 +562,7 @@
     #endif
       vec3 c = texture2D(lmap, vUv).rgb;
     #ifdef GRAN
-      float gw = granWall(vG); if (gw > 0.) c = mix(c, granLight(lmap, vUv), gw);
+      float gw = granWall(vG);   // (no per-frame light blur: the bake evens wall light; software graphics froze on it)
     #endif
     #ifdef WDET
       { vec3 pf = texture2D(wphoto, vUv).rgb, pc = textureLod(wphoto, vUv, wlod).rgb; vec3 k = clamp((pf + .03) / (pc + .03), .55, 1.6);
@@ -711,17 +709,7 @@
     #endif
       vec3 c = mix(under, texture2D(lmap, vUv).rgb, vT);
     #ifdef GRAN
-      float gw = granWall(vG);
-      if (gw > 0.) {
-        vec3 us = granLight(flmap, vF);
-    #ifdef RNG
-        us = mix(us, granLight(rlmap, vR), vRT);
-    #endif
-    #ifdef MID
-        us = mix(us, granLight(mlmap, vM), vMT);
-    #endif
-        c = mix(c, mix(us, granLight(lmap, vUv), vT), gw);
-      }
+      float gw = granWall(vG);   // (no per-frame light blur: the bake evens wall light; software graphics froze on it)
     #endif
     #ifdef PH_ANY
       {
