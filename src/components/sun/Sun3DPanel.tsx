@@ -5,7 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { colors } from '../../theme';
 import { SUN3D_HTML } from './sun3dHtml';
 import { SUN3D_GOOGLE_HTML } from './sun3dGoogleHtml';
-import { detailForStop, houseTilesForStop, nearForStop, rangeForStop, detailBrush, detailBuildings, detailColor, detailFor, detailLeaf, detailMask, detailTrees, TREE_STYLE, treeTilesLeaf, detailWater, houseTileFile, houseTilesFor, nearColor, nearFor, rangeFile, rangeFor, regionColor, regionFalls, regionFor, onSnowLook, setSnowLook, snowLookChoice, snowLookOf, snowLooksOf, snowLooksReady, snowLookShort, terrainData, TerrainDetail, TerrainFile, useTerrainProgress, TerrainHouseTile, TerrainNear, TerrainRange, TerrainRegion, TerrainTreeTile, treeTileFile, treeTilesFor, tripTerrainLine, useTripTerrain } from '../../services/terrain';
+import { detailForStop, houseTilesForStop, nearForStop, rangeForStop, regionLook, defaultLook, detailBrush, detailBuildings, detailColor, detailFor, detailLeaf, detailMask, detailTrees, TREE_STYLE, treeTilesLeaf, detailWater, houseTileFile, houseTilesFor, nearColor, nearFor, rangeFile, rangeFor, regionColor, regionFalls, regionFor, onSnowLook, setSnowLook, snowLookChoice, snowLookOf, snowLooksOf, snowLooksReady, snowLookShort, terrainData, TerrainDetail, TerrainFile, useTerrainProgress, TerrainHouseTile, TerrainNear, TerrainRange, TerrainRegion, TerrainTreeTile, treeTileFile, treeTilesFor, tripTerrainLine, useTripTerrain } from '../../services/terrain';
 import { hdForget, hdLeftThisMonth, hdLeftToday, hdRoot, hdSetup, HdSetup } from '../../services/tiles3d';
 import { fmtMinute, sunPosition } from '../../utils/sunEngine';
 import { framingsOf, saveShot, takeRefusal, useShotSaves, waitingFor } from '../../services/shotSaves';
@@ -714,7 +714,7 @@ export default function Sun3DPanel({ pair, tripId, stopId, sun, day0, height = 2
     const off = onSnowLook((id, k) => { if (id === region.id) setLookKey(k); });   // the other panel (small view / full screen) too
     return () => { alive = false; off(); };
   }, [region]);
-  const lookNow = lookList.find(a => a.key === (lookKey ?? (region ? snowLookChoice(region.id) : null))) ?? lookList[0] ?? null;   // (the saved choice before its state has come)
+  const lookNow = lookList.find(a => a.key === (lookKey ?? (region ? snowLookChoice(region.id) : null))) ?? defaultLook(lookList);   // (the saved choice before its state has come; else the default look, 'typ')
   const lookSeq = useRef(0);
   const cycleLook = useCallback(() => {
     if (!region || lookList.length < 2) return;
@@ -773,6 +773,7 @@ export default function Sun3DPanel({ pair, tripId, stopId, sun, day0, height = 2
       start: keepRef.current?.id === pair.vantage_id && keepRef.current.eye ? keepRef.current.eye : undefined,   // a walked-to spot
       level: lastLevels ?? undefined,
       treeStyle: TREE_STYLE,   // how the laser trees are drawn (services/terrain.ts TREE_STYLE)
+      ...regionLook(region.id),   // Yosemite: granite walls, green shrubs near the stand spot (older pages ignore it)
       trees: overhead ? true : treesRef.current,   // the foreground's trees shown or hidden (older pages ignore it)
       ...(hd && hdCfg ? { tiles: { base: hdCfg.base, draco: hdCfg.draco, root: hd } } : null),
     };
