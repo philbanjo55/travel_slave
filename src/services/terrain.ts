@@ -430,7 +430,7 @@ function pickRange(all: TerrainRange[], region: TerrainRegion, stand: Point, sub
 // small bare calls there are manzanita / young conifers, not bare trees). Other regions draw exactly as before.
 const VALLEY_REGIONS = new Set(['yosemite']);
 export function regionLook(id: string | null | undefined): { granite?: boolean; shrubNear?: number } {
-  return id && VALLEY_REGIONS.has(id) ? { granite: true, shrubNear: 100 } : {};
+  return id && VALLEY_REGIONS.has(id) ? { granite: false, shrubNear: 100 } : {};
 }
 export function rangeFile(r: TerrainRange): TerrainFile {
   return { id: r.id, path: r.path, bytes: r.bytes };
