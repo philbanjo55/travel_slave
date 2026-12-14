@@ -24,6 +24,11 @@ import { whatIf, costLines } from './whatif.ts';
 //       re-planned (planner_t_note_replan).
 //   {action: 'clear', id} -> active / draft -> cleared, re-planned.
 // Spend: claude_usage (fn t-notes), stops at CLAUDE_NOTES_CAP_USD (default 30 a month) or CLAUDE_MONTHLY_CAP_USD.
+// Once per request (backlog #41, Dec 2026): when the phone's connection drops mid-request, Android resends the identical
+//   body on a new connection. A read / quick note claims sha256(trip id + raw body) in t_notes_reqs before Claude is asked;
+//   a second request with the same key within REPEAT_WINDOW_S does not call Claude or insert: it waits (up to
+//   REPEAT_WAIT_S) for the first request's note and answers {ok, note} for it (header x-t-notes-repeat: 1). Dry reads,
+//   save and clear are not guarded. After the window the same text is read again as a new note.
 
 const NOTES_CAP_USD = Number(Deno.env.get('CLAUDE_NOTES_CAP_USD') ?? 30);  // 30: the reading tests alone used ~$21 in November 2026 (2-4 cents a note in use)
 const MONTHLY_CAP_USD = Number(Deno.env.get('CLAUDE_MONTHLY_CAP_USD') ?? 40);
@@ -34,7 +39,8 @@ const PRICE_IN = 4, PRICE_OUT = 20;  // $ per million tokens (Opus)
 // the what-if at a planner running on this machine.
 const TEST = Deno.env.get('T_NOTES_TEST') === '1';
 const SOLVER_URL = Deno.env.get('SOLVER_URL') ?? `${Deno.env.get('SUPABASE_URL')}/functions/v1/solver-replay`;
-const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type' };
+const REPEAT_WINDOW_S = 180, REPEAT_WAIT_S = 60;
+const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type', 'Access-Control-Expose-Headers': 'x-t-notes-repeat' };
 const json = (b: unknown, status = 200) => new Response(JSON.stringify(b), { status, headers: { ...cors, 'Content-Type': 'application/json' } });
 
 async function tripCtx(db: any, tripId: string, asOf: Date): Promise<TripCtx | null> {
@@ -74,11 +80,46 @@ async function tripCtx(db: any, tripId: string, asOf: Date): Promise<TripCtx | n
            today: `${parts.year}-${parts.month}-${parts.day}`, nowClock: `${parts.hour}:${parts.minute}` };
 }
 
+const sha256 = async (s: string) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, '0')).join('');
+
+// The second copy of a request: wait for the first copy's note and give the same answer a read gives ({ok, note}).
+// deno-lint-ignore no-explicit-any
+async function repeatOf(db: any, key: string): Promise<Response> {
+  const end = Date.now() + REPEAT_WAIT_S * 1000;
+  const head = { ...cors, 'Content-Type': 'application/json', 'x-t-notes-repeat': '1' };
+  for (;;) {
+    const { data: r } = await db.from('t_notes_reqs').select('note_id, error').eq('req', key).maybeSingle();
+    if (r?.note_id != null) {
+      const { data: note } = await db.from('t_notes').select('*').eq('id', r.note_id).maybeSingle();
+      if (note) return new Response(JSON.stringify({ ok: true, note }), { status: 200, headers: head });
+    }
+    if (r?.error) return new Response(JSON.stringify({ ok: false, error: r.error }), { status: 409, headers: head });
+    if (!r || Date.now() > end) return new Response(JSON.stringify({ ok: false, error: 'The same note is still being read: look again in a moment.' }), { status: 409, headers: head });
+    await new Promise(res => setTimeout(res, 1000));
+  }
+}
+
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
   const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
+  const claim: { key: string | null; done: boolean } = { key: null, done: false };
+  const res = await handle(req, db, claim);
+  // A claimed request that ended without a note leaves its error, so a repeat already waiting answers at once; the key
+  // is dated back so that sending the note again (after a Claude timeout, say) reads it afresh.
+  if (claim.key && !claim.done) {
+    // deno-lint-ignore no-explicit-any
+    const err = await res.clone().json().then((b: any) => String(b?.error ?? 'failed')).catch(() => 'failed');
+    await db.from('t_notes_reqs').update({ error: err.slice(0, 300), created_at: '2000-01-01T00:00:00Z' }).eq('req', claim.key);
+  }
+  return res;
+});
+
+// deno-lint-ignore no-explicit-any
+async function handle(req: Request, db: any, claim: { key: string | null; done: boolean }): Promise<Response> {
   try {
-    const body = await req.json().catch(() => ({}));
+    const rawBody = await req.text().catch(() => '');
+    // deno-lint-ignore no-explicit-any
+    const body: any = (() => { try { const b = JSON.parse(rawBody); return b && typeof b === 'object' ? b : {}; } catch { return {}; } })();
     const replan = async (tripId: string, from: string | null, to: string | null) => {
       // A planning step in flight is never touched: try again a few seconds later (a step takes 1-5 s).
       for (let i = 0; ; i++) {
@@ -156,6 +197,13 @@ Deno.serve(async (req) => {
     if (!ctx.dates.includes(date)) return json({ ok: false, error: 'that date is not a day of this trip' }, 400);
     // A past day's card takes no notes (the app shows no box there; never left to Claude to pick another day).
     if (date < ctx.today) return json({ ok: false, error: 'That day is over, so T can\'t change it. Put the note on today or a later day.' }, 400);
+    if (!body.dry) {   // once per request: the same body resent inside the window waits for the first one's note
+      const key = await sha256(`${ctx.tripId}\n${rawBody}`);
+      const { data: won, error: ce } = await db.rpc('t_notes_req_claim', { p_req: key, p_trip: ctx.tripId, p_window_s: REPEAT_WINDOW_S });
+      if (ce) console.error('t_notes_req_claim', ce.message);   // the guard failing never blocks a note
+      else if (won === false) return await repeatOf(db, key);
+      else claim.key = key;
+    }
 
     let out: { rules: any[]; cant: string[]; ask: any; raw: any[]; now?: NowWord | null; recap?: Recap[]; question?: any; nowRaw?: any; recapRaw?: any }, cost: number | null = null, model: string | null = null;
     let text = String(body.text ?? '').trim().slice(0, 1000);
@@ -238,6 +286,7 @@ Deno.serve(async (req) => {
     if (body.dry) return json({ ok: true, note: row, raw: out.raw, raw_now: out.nowRaw ?? null, raw_recap: out.recapRaw ?? [] });
     const { data: ins, error } = await db.from('t_notes').insert(row).select('*').single();
     if (error) throw error;
+    if (claim.key) { await db.from('t_notes_reqs').update({ note_id: ins.id }).eq('req', claim.key); claim.done = true; }
     // What the note would cost, worked out after the answer has gone back (the app reads t_notes.cost when it lands).
     if (ins.status === 'draft' && out.rules.length && (to == null || to > ctx.today)) {
       const job = (async () => {
@@ -253,4 +302,4 @@ Deno.serve(async (req) => {
   } catch (e) {
     return json({ ok: false, error: String((e as Error)?.message ?? e).slice(0, 300) }, 500);
   }
-});
+}

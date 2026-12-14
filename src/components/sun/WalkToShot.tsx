@@ -5,7 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import * as Location from 'expo-location';
 import type { Pair } from '../../utils/sunEngine';
 import { bearingDeg, distanceM } from '../../utils/sunEngine';
-import { compassPoint, shotName, subjectName } from './sunStyle';
+import { compassPoint, shotTitle, subjectName } from './sunStyle';
 import { declinationDeg } from '../../utils/declination';
 
 // Walk to shot (Phil, 16 Nov 2026: "directions to the exact lat/long and then also the bearing of where to view").
@@ -92,7 +92,7 @@ export default function WalkToShot({ pair, visible, onClose, onOpen3d, placeName
   const there = dist != null && dist <= Math.max(ARRIVE_M, pos?.acc ?? 0);
   const target = there ? aim : to;
   const turn = target != null && heading != null ? norm(target - heading) : null;
-  const title = shotName(pair);   // the name only: a code like "T8" reads as the planner T (walk-through S21)
+  const title = shotTitle(pair);   // code + name (Phil, 11 Dec 2026; replaces walk-through S21's name only)
   // the aim said against the subject you can see (17 Nov 2026: far more exact than a phone compass): "3° left of Grand Teton"
   const toSubj = pair.bearing ?? bearingDeg(pair.v, pair.s);
   const off = aim != null ? ((aim - toSubj + 540) % 360) - 180 : null;

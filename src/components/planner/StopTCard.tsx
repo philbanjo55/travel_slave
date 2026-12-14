@@ -430,7 +430,7 @@ function SettingsFold({ stopId, tripId, setting, shots, onSetting: setSetting, m
   const lights = setting?.light_wanted ?? [];
   const star = shots.find(x => x.vantage_id === setting?.star_vantage_id) ?? null;
   // repeated names numbered so each shot can be told apart (round 12, R4-3)
-  const shotNames = numberRepeats(shots.map(x => shotLabel(x.name)));
+  const shotNames = numberRepeats(shots.map(x => `${x.code ? `${x.code} ` : ''}${shotLabel(x.name)}`))  // code first (Phil, 11 Dec 2026);
   const lightWords = LIGHT_CHOICES.filter(c => lights.includes(c.key)).map(c => c.text);
   const summary = [tier ?? 'Not rated', lightWords.length ? lightWords.join(', ') : null, star ? `★ ${shotNames[shots.indexOf(star)]}` : null].filter(Boolean).join(' · ');
   const statusText = markText ?? (status === 'nailed' ? 'Nailed it' : status === 'got' ? 'Go back for better' : 'Not shot yet');

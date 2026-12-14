@@ -75,7 +75,10 @@ Deno.serve(async (req) => {
       const { data: stops } = await db.from('stops').select('id, name, lat, lng, info').in('id', ids);
       const byId = new Map((stops ?? []).map((s: any) => [s.id, s]));
       const lat = (stops ?? []).reduce((t: number, s: any) => t + Number(s.lat ?? 0), 0) / Math.max(1, (stops ?? []).length);
-      const area = lat > 55 ? 'the Faroe Islands' : 'Grand Teton National Park and Jackson Hole, Wyoming, USA';
+      const lngM = (stops ?? []).reduce((t: number, s: any) => t + Number(s.lng ?? 0), 0) / Math.max(1, (stops ?? []).length);
+      // 8 Dec 2026: Yosemite trip (Phil: same checks as the Tetons). Area by where the plan's stops are.
+      const yose = lat > 36.5 && lat < 38.5 && lngM > -120.5 && lngM < -118.5;
+      const area = lat > 55 ? 'the Faroe Islands' : yose ? 'Yosemite National Park, California, USA' : 'Grand Teton National Park and Jackson Hole, Wyoming, USA';
       const hm = (iso: string) => new Date(iso).toLocaleTimeString('en-US', { timeZone: tz, hour: 'numeric', minute: '2-digit' });
       const lines = visits.map(v => {
         const s: any = byId.get(v.stop_id);
@@ -88,6 +91,8 @@ Deno.serve(async (req) => {
       const mLat = lat.toFixed(3), mLng = ((stops ?? []).reduce((t: number, s: any) => t + Number(s.lng ?? 0), 0) / Math.max(1, (stops ?? []).length)).toFixed(3);
       const start = lat > 55
         ? `Start with: Landsverk road information (landsverk.fo), the Faroese weather office warnings (Veðurstova Føroya, vedur.fo), and Atlantic Airways / Strandfaraskip Landsins for any flight, ferry or boat in the plan.`
+        : yose
+        ? `Start by reading these pages: https://www.nps.gov/yose/planyourvisit/conditions.htm (park alerts, road and trail closures, chain controls), https://www.nps.gov/yose/planyourvisit/hours.htm (visitor centers), and Caltrans (quickmap.dot.ca.gov) only for Highways 41, 120 and 140 outside the park. Weather warnings are given below; do not search for them. No avalanche center forecasts Yosemite Valley: for snowshoe outings check the park's conditions page for rockfall, ice and trail closures.`
         : `Start by reading these pages: https://www.nps.gov/grte/planyourvisit/conditions.htm (park alerts, road and trail closures), https://www.nps.gov/grte/planyourvisit/hours.htm (visitor centers), and WYDOT (wyoroad.info) only for roads outside the park. Weather warnings and avalanche danger are given below; do not search for them.`;
       // v3: warnings and avalanche danger are fetched here and handed over (Claude's fetcher was refused by
       // weather.gov, and searching for them used up the budget). Faroes: none of these, Claude searches.
@@ -100,7 +105,7 @@ Deno.serve(async (req) => {
           const al = (j.features ?? []).map((f: any) => f.properties).map((a: any) => `${a.event}: ${a.headline ?? ''} (${a.effective} to ${a.ends ?? a.expires})`);
           given += `\nNational Weather Service active alerts for this point, fetched now (${r.status}): ${al.length ? al.join(' | ') : 'none'}.`;
         } catch (e) { given += `\nNational Weather Service alerts: could not fetch (${String(e).slice(0, 80)}).`; }
-        try {
+        if (!yose) try {
           const r = await fetch('https://api.avalanche.org/v2/public/products/map-layer', { signal: AbortSignal.timeout(15000) });
           const j: any = await r.json();
           const zs = (j.features ?? []).map((f: any) => f.properties).filter((z: any) => z.center_id === 'BTAC')

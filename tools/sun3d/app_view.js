@@ -10,6 +10,10 @@
 //                   S3D.chunk(b64, 'detail') for the detail heights, S3D.chunk(b64, 'mask') for its class mask,
 //                   S3D.chunk(b64, 'trees') and S3D.chunk(b64, 'water') for the two files above; then S3D.done()
 //   S3D.ice(bool)   frozen lakes on / off
+//   S3D.recolor()   a snow look (9 Dec 2026): chunks 'recolor:w' / 'recolor:n' / 'recolor:d' (the wide / fine / detail
+//                   colour file of another look), then S3D.recolorDone(): the ground's colour textures are swapped in
+//                   place, the view is kept; answers `recolor` {ok, kinds}. See "Snow look" below.
+//   Low brush (Yosemite, Dec 2026): fore({ detail: { ..., brush: true } }) + chunks 'brush' (see addBrush); drawn with the trees.
 //   S3D.trees(bool) every tree layer shown / hidden (Phil, 16 Nov 2026: a "no trees" foreground): the close-up box's
 //                   trees and their soft canopy shadow on its ground, and the park-wide trees. A visibility switch, no
 //                   rebuild; cfg.trees === false starts a page with them hidden. Trees never reach lit() / the sun times.
@@ -97,7 +101,7 @@
   const free = a => { try { const b = a && (a.buffer || a); if (b && typeof b.transfer === 'function' && b.byteLength) b.transfer(0); } catch (e) { /* left to the collector */ } };
   window.onerror = msg => { post({ type: 'error', msg: String(msg) }); };
 
-  let cfg = null, parts = [], nparts = [], dparts = [], mparts = [], tparts = [], wparts = [], cparts = [], ncparts = [], bparts = [], wcparts = [], FAR = null, NR = null, DT = null, ice = true, maxH = 4250, minH = 0, baseH = 0;
+  let cfg = null, parts = [], nparts = [], dparts = [], mparts = [], tparts = [], wparts = [], cparts = [], ncparts = [], bparts = [], brparts = [], wcparts = [], FAR = null, NR = null, DT = null, ice = true, maxH = 4250, minH = 0, baseH = 0;
   let foreState = 0, frames = 0, lastPath = null, touched = false, treesOn = true;
   // 14 Nov 2026: the 1.5 km boxes hold bare ground, so a subject pin on a barn or cabin was aimed at the ground at its
   // foot. Buildings near the eye are kept here (outline + roof top) and a close subject inside one is aimed at its roof.
@@ -234,6 +238,30 @@
     return { sun: m(a[1], b[1]), sunI: a[2] + (b[2] - a[2]) * t, amb: m(a[3], b[3]), zen: m(a[4], b[4]), hor: m(a[5], b[5]) };
   }
 
+  // Granite (Yosemite, 14 Dec 2026; cfg.granite): the shaders below get GRAN, which draws faces steeper than ~55 degrees as
+  // granite in world space instead of the photo from above stretched down them. Without it the shader text is unchanged.
+  const GR = s => (cfg && cfg.granite ? '#define GRAN 1\n' : '') + s;
+  const GRAN_GLSL = `
+    float gh3(vec3 p) { return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
+    float gn3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+      return mix(mix(mix(gh3(i), gh3(i + vec3(1., 0., 0.)), f.x), mix(gh3(i + vec3(0., 1., 0.)), gh3(i + vec3(1., 1., 0.)), f.x), f.y),
+                 mix(mix(gh3(i + vec3(0., 0., 1.)), gh3(i + vec3(1., 0., 1.)), f.x), mix(gh3(i + vec3(0., 1., 1.)), gh3(i + vec3(1., 1., 1.)), f.x), f.y), f.z); }
+    // how much of a pixel is wall (its own triangle's slope, 50-62 degrees) and the granite there: big exfoliation sheets
+    // (90 m), panels (24 m) and grain (5 m), each faded out once it is smaller than a few pixels (no shimmer far off)
+    float granWall(vec3 P) { vec3 n = normalize(cross(dFdx(P), dFdy(P))); return smoothstep(50., 62., degrees(acos(clamp(abs(n.y), 0., 1.)))); }
+    float granite(vec3 P) {
+      float px = length(fwidth(P)) + 1e-3;
+      float a1 = gn3(P / 90.), a2 = gn3(P / 24. + 7.3), a3 = gn3(P / 5. + 13.1);
+      float k2 = 1. - smoothstep(4., 12., px), k3 = 1. - smoothstep(.8, 2.5, px);
+      return clamp(1. + (a1 - .5) * .45 + (a2 - .5) * .3 * k2 + (a3 - .5) * .2 * k3, .68, 1.3);
+    }
+    // a wall's light from its light map, evened over two texels: a grid cell's light is drawn down the whole wall it
+    // carries, so a cell-to-cell flicker turned into stripes
+    vec3 granLight(sampler2D m, vec2 uv) {
+      vec2 t = 2. / vec2(textureSize(m, 0));
+      return (texture2D(m, uv).rgb * 2. + texture2D(m, uv + t).rgb + texture2D(m, uv - t).rgb + texture2D(m, uv + vec2(t.x, -t.y)).rgb + texture2D(m, uv + vec2(-t.x, t.y)).rgb
+        + texture2D(m, uv + vec2(t.x, 0.)).rgb + texture2D(m, uv - vec2(t.x, 0.)).rgb + texture2D(m, uv + vec2(0., t.y)).rgb + texture2D(m, uv - vec2(0., t.y)).rgb) / 10.;
+    }`;
   const LIGHT_FS = `
     precision highp float;
     uniform sampler2D hmap; uniform vec3 sunDir; uniform vec3 sunCol; uniform vec3 amb; uniform vec2 size; uniform float texel; uniform float snowMode; uniform float maxH; uniform float baseH;
@@ -259,6 +287,17 @@
     float H(vec2 uv) { vec2 t = texture2D(hmap, uv).rg; return t.r + t.g; }
     float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
     float vnoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(hash(i), hash(i + vec2(1., 0.)), f.x), mix(hash(i + vec2(0., 1.)), hash(i + vec2(1., 1.)), f.x), f.y); }
+    #if defined(GRAN) && defined(APHOTO)
+    // Granite's colour (albedo) on a wall: a light grey, tinted a little toward the photo's colour around it (five
+    // samples 6 cells apart, so a cliff takes its area's warmth, not the snow of its ledges)
+    vec3 granAlb() {
+      vec2 a0 = arect.xy + vUv * arect.zw, o = 6. * texel * arect.zw; vec3 m = vec3(0.);
+      m += texture2D(aphoto, a0).rgb; m += texture2D(aphoto, a0 + o).rgb; m += texture2D(aphoto, a0 - o).rgb;
+      m += texture2D(aphoto, a0 + vec2(o.x, -o.y)).rgb; m += texture2D(aphoto, a0 + vec2(-o.x, o.y)).rgb;
+      m = pow(m / 5., vec3(1.613)); vec3 tint = clamp(m / max(dot(m, vec3(1. / 3.)), .02), vec3(.75), vec3(1.3));
+      return vec3(.44, .42, .40) * mix(vec3(1.), clamp(tint, vec3(.88), vec3(1.15)), .3);
+    }
+    #endif
     void main() {
       float h = H(vUv);
       float hx = (H(vUv + vec2(texel, 0.)) - H(vUv - vec2(texel, 0.))) / (2. * texel * size.x);
@@ -278,7 +317,11 @@
         alb = pow(texture2D(aphoto, arect.xy + vUv * arect.zw).rgb, vec3(1.613));   // what was there on a winter day, not a guess
         // a 10 m picture from above sees a cliff only as its ledges (snow): snow does not hold past ~55 deg, so the steepest
         // faces are the rock they are (the Grand's summit block, the canyon walls)
+    #ifdef GRAN
+        alb = mix(alb, granAlb(), smoothstep(46., 60., slope));   // granite with the area's tint, no per-cell speckle (it streaked down the walls)
+    #else
         alb = mix(alb, vec3(.27, .26, .26) + fine * .06, smoothstep(44., 60., slope + fine * 6.) * .85);
+    #endif
     #else
         float rock = smoothstep(37., 53., slope + fine * 7.);
         float forest = smoothstep(2040., 2110., h) * (1. - smoothstep(2600., 2950., h + pch * 260.)) * smoothstep(3., 8., slope + pch * 4.) * (1. - rock) * smoothstep(.25, .6, pch + fine * .25);
@@ -306,6 +349,9 @@
         if (snowMode > .5) {
     #ifdef APHOTO
           alb = pow(texture2D(aphoto, arect.xy + vUv * arect.zw).rgb, vec3(1.613));   // the winter colour file; water and boards below as before
+    #ifdef GRAN
+          alb = mix(alb, granAlb(), smoothstep(46., 60., slope) * open);
+    #endif
     #else
           alb = mix(vec3(.93, .95, .98), vec3(.38, .36, .37) + fine * .06, smoothstep(37., 53., slope + fine * 7.) * open);
     #endif
@@ -329,6 +375,9 @@
         float lamE = max(lam, 0.); lamE = mix(lamE, .5 * lamE + .22, smoothstep(55., 75., slope));
     #else
         float lamE = lam;
+    #ifdef GRAN
+        if (lam > 0.) lamE = mix(lam, .5 * lam + .22, smoothstep(55., 75., slope));   // as the Faroes photo pass: a wall in a grid is a row of facets, its light evened out
+    #endif
     #endif
     #ifdef DETAIL
         {   // worked out for every cell, facing the sun or not: the tree points above it read the result (alpha)
@@ -458,6 +507,9 @@
     #ifdef WATER
     varying vec3 vP;
     #endif
+    #ifdef GRAN
+    varying vec3 vG;
+    #endif
     void main() {
       vUv = position.xz; vec2 t = texture2D(hmap, vUv).rg; float y = t.r + t.g;
     #ifdef RHOLE
@@ -472,6 +524,9 @@
     #endif
     #ifdef WATER
       vP = vec3(vUv.x * size.x, y, vUv.y * size.y);
+    #endif
+    #ifdef GRAN
+      vG = vec3(vUv.x * size.x, y, vUv.y * size.y);
     #endif
       vec4 mv = viewMatrix * vec4(vUv.x * size.x, y, vUv.y * size.y, 1.); vDist = length(mv.xyz); gl_Position = projectionMatrix * mv;
     }`;
@@ -493,6 +548,10 @@
     #ifdef WDET
     uniform sampler2D wphoto; uniform float wlod;   // the winter colour file, finer than the light map: its detail back on top
     #endif
+    #ifdef GRAN
+    varying vec3 vG;
+    ` + GRAN_GLSL + `
+    #endif
     void main() {
     #ifdef HOLE
       vec2 w = vUv * size; if (min(min(w.x - hole.x, hole.z - w.x), min(w.y - hole.y, hole.w - w.y)) > band) discard;
@@ -504,11 +563,21 @@
       { vec2 w3 = vUv * rsize; if (min(min(w3.x - rhole.x, rhole.z - w3.x), min(w3.y - rhole.y, rhole.w - w3.y)) > rband) discard; }
     #endif
       vec3 c = texture2D(lmap, vUv).rgb;
+    #ifdef GRAN
+      float gw = granWall(vG); if (gw > 0.) c = mix(c, granLight(lmap, vUv), gw);
+    #endif
     #ifdef WDET
-      { vec3 pf = texture2D(wphoto, vUv).rgb, pc = textureLod(wphoto, vUv, wlod).rgb; c *= clamp((pf + .03) / (pc + .03), .55, 1.6); }
+      { vec3 pf = texture2D(wphoto, vUv).rgb, pc = textureLod(wphoto, vUv, wlod).rgb; vec3 k = clamp((pf + .03) / (pc + .03), .55, 1.6);
+    #ifdef GRAN
+        k = mix(k, vec3(1.), gw);   // not on a wall: there the photo's detail is a stretched streak
+    #endif
+        c *= k; }
     #endif
     #ifdef WATER
       c = wideWater(c, vP);
+    #endif
+    #ifdef GRAN
+      c *= mix(1., granite(vG), gw);
     #endif
       float f = 1. - exp(-pow(fogD * vDist, 2.)); gl_FragColor = vec4(mix(c, fogCol, f), 1.);
     }`;
@@ -530,6 +599,9 @@
     #endif
     #if defined(BLD) || defined(WATER) || defined(NPHOTO)
     varying vec3 vP;
+    #endif
+    #ifdef GRAN
+    varying vec3 vG;
     #endif
     #ifdef BLD
     // The detail mesh: a wall stays a wall. Heights are blended only between cells of the same kind (building or not),
@@ -575,6 +647,9 @@
     #if defined(BLD) || defined(WATER) || defined(NPHOTO)
       vP = vec3(w.x, y, w.y);
     #endif
+    #ifdef GRAN
+      vG = vec3(w.x, y, w.y);
+    #endif
       vec4 mv = viewMatrix * vec4(w.x, y, w.y, 1.); vDist = length(mv.xyz); gl_Position = projectionMatrix * mv;
     }`;
   const NEAR_FS = `
@@ -594,6 +669,10 @@
     #endif
     #ifdef BLD
     uniform sampler2D kmap;
+    #endif
+    #ifdef GRAN
+    varying vec3 vG;
+    ` + GRAN_GLSL + `
     #endif
     #if defined(NPHOTO) || defined(DPHOTO)
     #define PH_ANY 1
@@ -631,6 +710,19 @@
       under = mix(under, texture2D(mlmap, vM).rgb, vMT);
     #endif
       vec3 c = mix(under, texture2D(lmap, vUv).rgb, vT);
+    #ifdef GRAN
+      float gw = granWall(vG);
+      if (gw > 0.) {
+        vec3 us = granLight(flmap, vF);
+    #ifdef RNG
+        us = mix(us, granLight(rlmap, vR), vRT);
+    #endif
+    #ifdef MID
+        us = mix(us, granLight(mlmap, vM), vMT);
+    #endif
+        c = mix(c, mix(us, granLight(lmap, vUv), vT), gw);
+      }
+    #endif
     #ifdef PH_ANY
       {
         float tx = 1. / pcells, h = Hp(vUv);
@@ -695,6 +787,9 @@
       }
     #endif
     #endif
+    #ifdef GRAN
+      c *= mix(1., granite(vG), gw);
+    #endif
       float f = 1. - exp(-pow(fogD * vDist, 2.)); gl_FragColor = vec4(mix(c, fogCol, f), 1.);
     }`;
   // The trees: points between a canopy's top and a few metres under it (more of them near the top), seen between and
@@ -748,6 +843,10 @@
   // on the bank in Phil's Oxbow scan are weak calls too).
   let LEAF = 0;
   const NEAR_EVER = 200, NEAR_EVER_H5 = 30;
+  // Yosemite (14 Dec 2026, cfg.shrubNear m): within this of the eye a leafless call under 6 m (weak or strong) and the low
+  // brush's bare bit draw as green shrubs. Up close the bare-lace shape read as brown scribbles (Phil's Tunnel View), and
+  // the short leafless calls by the overlooks are manzanita and young conifers. 0 (every other region) = as before.
+  const shrubR2 = () => (cfg && cfg.shrubNear > 0 ? cfg.shrubNear * cfg.shrubNear : 0);
   const TSTYLES = ['dots', 'shapes', 'cloud'];
   const khv = v => v >= 8 ? (LEAF === 2 ? Math.floor((v - 8) / 3) * 3 : LEAF ? (v - 8) & ~1 : v - 8) : 0;   // a mask byte -> canopy height / 0.2 m
   const kcls = v => v >= 8 && LEAF ? (LEAF === 2 ? (v - 8) % 3 : (v - 8) & 1) : 0;   // 0 evergreen, 1 bare, 2 bare (weak call, v6)
@@ -759,9 +858,11 @@
     const rcn = Math.min(n, Math.ceil(reach / dz) + 4), ccn = Math.min(n, Math.ceil(reach / dx) + 4);
     const r0 = Math.max(0, Math.floor(e.r) - rcn), r1 = Math.min(n - 1, Math.floor(e.r) + rcn), c0 = Math.max(0, Math.floor(e.c) - ccn), c1 = Math.min(n - 1, Math.floor(e.c) + ccn);
     const h = r1 - r0 + 1, w = c1 - c0 + 1, N = w * h, V = new Uint8Array(N), Hs = new Float32Array(N), B = new Uint8Array(N);
-    const NE2 = NEAR_EVER * NEAR_EVER;
+    const NE2 = NEAR_EVER * NEAR_EVER, SR2 = shrubR2(), Sh = SR2 ? new Uint8Array(N) : null;
     for (let r = 0; r < h; r++) for (let c = 0; c < w; c++) { const v = k[(r0 + r) * n + c0 + c]; if (v >= 8) { V[r * w + c] = Math.max(1, khv(v)); const cl = kcls(v);
-      B[r * w + c] = cl === 2 && V[r * w + c] >= NEAR_EVER_H5 && Math.pow((c0 + c - e.c) * dx, 2) + Math.pow((r0 + r - e.r) * dz, 2) < NE2 ? 0 : cl ? 1 : 0; } }   // a weak bare call near the eye, 6 m up: evergreen
+      const d2 = Math.pow((c0 + c - e.c) * dx, 2) + Math.pow((r0 + r - e.r) * dz, 2), sh = SR2 > 0 && cl > 0 && V[r * w + c] < NEAR_EVER_H5 && d2 < SR2;
+      if (sh) Sh[r * w + c] = 1;
+      B[r * w + c] = (cl === 2 && V[r * w + c] >= NEAR_EVER_H5 && d2 < NE2) || sh ? 0 : cl ? 1 : 0; } }   // a weak bare call near the eye, 6 m up: evergreen; (Yosemite) a short bare call near it: a green shrub
     const g1 = 0.36 / 1.72, g0 = 1 / 1.72;   // a 0.7 m gaussian smoothing (3 x 3), trees only
     for (let r = 0; r < h; r++) for (let c = 0; c < w; c++) {
       const i = r * w + c; if (!V[i]) continue; let s = 0;
@@ -791,8 +892,8 @@
     }
     for (let i = 0; i < N; i++) { const t = lab[i]; if (!t) continue; const ti = tops[t - 1], tr = (ti / w) | 0, tc = ti - tr * w, r = (i / w) | 0, c = i - r * w; if ((r - tr) * (r - tr) + (c - tc) * (c - tc) > lim2[t]) lab[i] = 0; }   // then no farther from its top than 0.8 x its height
     await breathe();
-    const cnt = new Uint32Array(T + 1), hm = new Uint8Array(T + 1), bare = new Uint32Array(T + 1), vs = new Float32Array(T + 1);
-    for (let i = 0; i < N; i++) { const t = lab[i]; if (!t) continue; cnt[t]++; if (V[i] > hm[t]) hm[t] = V[i]; bare[t] += B[i]; vs[t] += V[i]; }
+    const cnt = new Uint32Array(T + 1), hm = new Uint8Array(T + 1), bare = new Uint32Array(T + 1), vs = new Float32Array(T + 1), shr = Sh ? new Uint32Array(T + 1) : null;
+    for (let i = 0; i < N; i++) { const t = lab[i]; if (!t) continue; cnt[t]++; if (V[i] > hm[t]) hm[t] = V[i]; bare[t] += B[i]; vs[t] += V[i]; if (shr) shr[t] += Sh[i]; }
     const X = new Float32Array(T), Z = new Float32Array(T), Y = new Float32Array(T), Hh = new Float32Array(T), Cw = new Float32Array(T), Bb = new Uint8Array(T), Ex = new Float32Array(T); let m = 0;
     for (let t = 1; t <= T; t++) {
       const i = tops[t - 1], r = (i / w) | 0, c = i - r * w, R_ = r0 + r, C_ = c0 + c;
@@ -801,11 +902,42 @@
       const hh = hm[t] * 0.2, cw = 2 * Math.sqrt(cnt[t] * dx * dz / Math.PI);
       X[m] = D.x0 + (C_ + 0.5) * dx; Z[m] = D.z0 + (R_ + 0.5) * dz; Y[m] = D.HF[R_ * n + C_]; Hh[m] = hh; Cw[m] = cw;
       Bb[m] = LEAF ? (bare[t] * 2 > cnt[t] ? 1 : 0) : (hh >= 6 && cw > 0.6 * hh ? 1 : 0);   // no leaf data: a crown wider than 0.6 x its height is taken as a broadleaf
-      Ex[m] = crownEx(vs[t] / (cnt[t] * hm[t]));
+      Ex[m] = shr && !Bb[m] && shr[t] * 2 > cnt[t] ? 0.65 : crownEx(vs[t] / (cnt[t] * hm[t]));   // a shrub: full and rounded
       m++;
     }
-    free(V); free(Hs); free(B); free(lab); free(next);
+    free(V); free(Hs); free(B); free(lab); free(next); if (Sh) free(Sh);
     return { count: m, X, Z, Y, H: Hh, CW: Cw, bare: Bb, EX: Ex };
+  }
+  // Low brush (Yosemite, Dec 2026, Phil: brush and shrubs between knee and head high, which the trees, 2 m and up, leave
+  // out): fore({ detail: { ..., brush: true } }) and its chunks 'brush' = an 8-bit PNG over the detail box (dc.n x dc.n,
+  // north up like the mask; tools/sun3d/yosemite/brush_yo.py): 0 none, else one plant centred on that cell, bits 0-4 its
+  // height in 0.1 m (0.5-2 m), bit 5 bare in winter, bits 6-7 its width step (1 / 1.4 / 1.8 / 2.2 x its height). Drawn as
+  // small trees of the same shapes (a full, rounded evergreen or a bare lace), in the same mesh, so the trees switch, the
+  // close-up's 8 m clear zone and the thinning while moving all apply. Never in lit() / the sun times. A page sent no
+  // 'brush' chunk (every older app, every Teton / Faroes box) builds exactly as before; a bad file is left out.
+  async function addBrush(D, S, dc, fine, breathe) {
+    let k = null; const list = brparts; brparts = []; const SR2 = shrubR2(), e = crg(D, eye);
+    try { k = await decodeMask(list, dc.n); } catch (e) { return S; }
+    const n = dc.n, cw = D.w / n, ch = D.d / n, band = D.band; let m = 0;
+    for (let i = 0; i < k.length; i++) if (k[i]) m++;
+    if (!m) { free(k); return S; }
+    const c0 = S.count, T = c0 + m, X = new Float32Array(T), Z = new Float32Array(T), Y = new Float32Array(T), H = new Float32Array(T), CW = new Float32Array(T), B = new Uint8Array(T), EX = new Float32Array(T);
+    X.set(S.X.subarray(0, c0)); Z.set(S.Z.subarray(0, c0)); Y.set(S.Y.subarray(0, c0)); H.set(S.H.subarray(0, c0)); CW.set(S.CW.subarray(0, c0)); B.set(S.bare.subarray(0, c0)); EX.set(S.EX.subarray(0, c0));
+    let j = c0;
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        const v = k[r * n + c]; if (!v) continue;
+        const h = (v & 31) / 10; if (h < 0.3) continue;
+        if (Math.min((c + 0.5) * cw, (n - c - 0.5) * cw, (r + 0.5) * ch, (n - r - 0.5) * ch) < band) continue;
+        const R_ = Math.min(D.n - 1, Math.floor(r / fine)), C_ = Math.min(D.n - 1, Math.floor(c / fine));
+        X[j] = D.x0 + (c + 0.5) * cw; Z[j] = D.z0 + (r + 0.5) * ch; Y[j] = D.HF[R_ * D.n + C_]; H[j] = h;
+        CW[j] = (1 + 0.4 * (v >> 6)) * h + 1.2;   // crownW() takes the cells' 1.2 m spread back off
+        B[j] = SR2 > 0 && Math.pow((c + 0.5) * cw - (e.c + 0.5) * D.dx, 2) + Math.pow((r + 0.5) * ch - (e.r + 0.5) * D.dz, 2) < SR2 ? 0 : (v >> 5) & 1; EX[j] = 0.65; j++;   // (Yosemite) none bare near the stand spot
+      }
+      if (!(r & 255)) await breathe();
+    }
+    free(k);
+    return { count: j, X, Z, Y, H, CW, bare: B, EX, brush: j - c0 };
   }
   // A2: an evergreen's outline from its own crown in the survey. Seen from above, a crown whose half-width at height y
   // (0 foot .. 1 top) is R (1 - y)^a has cells whose mean height is 1 / (2a + 1) of the top's: a cone (a = 1) a third,
@@ -922,9 +1054,9 @@
     #else
           float hw = .5 * W * pow(1. - yc, ex) * (.82 + .18 * pow(tier, 1.6)) * (.94 + .06 * wob);
           if (abs(x) > max(hw, .5 * px)) discard;
-          vec2 gq = max(vec2(.5, .3), vec2(px)); if (abs(x) > .8 * hw && h2(floor(vec2(x, y) / gq) + r * 3.) > .96 - .4 * (abs(x) / hw - .8)) discard;   // light through the outermost boughs
+          vec2 gq = max(vec2(px), min(vec2(.5, .3), vec2(4. * px))); if (abs(x) > .8 * hw && h2(floor(vec2(x, y) / gq) + r * 3.) > .96 - .4 * (abs(x) / hw - .8)) discard;   // light through the outermost boughs
           c = (snowMode > .5 ? vec3(.075, .12, .095) : vec3(.10, .19, .09)) * (.8 + .4 * h1(r * 7.)) * (.9 + .2 * tier);
-          vec2 sq = max(vec2(.6, .35), vec2(px)), sg2 = vec2(x, y) / sq, sf = fract(sg2) - .5;
+          vec2 sq = max(vec2(px), min(vec2(.6, .35), vec2(4. * px))), sg2 = vec2(x, y) / sq, sf = fract(sg2) - .5;
           if (snowMode > .5 && tier > .8 && abs(x) > .3 * hw && abs(x) < .92 * hw && h2(floor(sg2) + r) > .62 && (px > .2 || length(sf * vec2(1., 3.)) < .5)) c = mix(c, vec3(.80, .84, .88), .7);   // snow lying along a bough's upper side (a thin clump close by)
     #endif
           lit = .3 + .55 * yc;
@@ -945,7 +1077,7 @@
             vec2 t3 = m2 + vec2(sin(b2), cos(b2)) * .45 * length(t2 - o);
             if (sg(vec2(x, y), m2, t3) < max(.6 * wl, .4 * px)) { on = true; break; }
           }
-          if (!on && e2 < 1.) { float q = max(.07, px); if (h2(floor(vec2(x, y) / q) + r * 17.) < .08 + .3 * smoothstep(.2, 1., e2)) { on = true; twig = true; } }   // twigs: a fine haze, thicker outward
+          if (!on && e2 < 1.) { float q = max(px, min(.07, 4. * px)); if (h2(floor(vec2(x, y) / q) + r * 17.) < .08 + .3 * smoothstep(.2, 1., e2)) { on = true; twig = true; } }   // twigs: a fine haze, thicker outward
         }
         if (!on) discard;
     #ifdef STIPPLE
@@ -1149,7 +1281,7 @@
     const lo = rt(Math.min(1024, N)), hi = rt(N);
     const sunU = { sunDir: { value: new THREE.Vector3(0, 1, 0) }, sunCol: { value: new THREE.Vector3() }, amb: { value: new THREE.Vector3() }, snowMode: { value: cfg.ground === 'green' ? 0 : 1 }, maxH: { value: maxH }, baseH: { value: baseH } };
     const lightVS = 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }';
-    const lightMat = new THREE.ShaderMaterial({ uniforms: { hmap: { value: hmap }, sunDir: sunU.sunDir, sunCol: sunU.sunCol, amb: sunU.amb, size: { value: size }, texel: { value: 1 / N }, snowMode: sunU.snowMode, maxH: sunU.maxH, baseH: sunU.baseH }, vertexShader: lightVS, fragmentShader: LIGHT_FS, depthTest: false, depthWrite: false });
+    const lightMat = new THREE.ShaderMaterial({ uniforms: { hmap: { value: hmap }, sunDir: sunU.sunDir, sunCol: sunU.sunCol, amb: sunU.amb, size: { value: size }, texel: { value: 1 / N }, snowMode: sunU.snowMode, maxH: sunU.maxH, baseH: sunU.baseH }, vertexShader: lightVS, fragmentShader: GR(LIGHT_FS), depthTest: false, depthWrite: false });
     const lightScene = new THREE.Scene(), lightCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
     const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), lightMat); quad.frustumCulled = false; lightScene.add(quad);
 
@@ -1186,15 +1318,15 @@
     }
     if (NR) {
       nmap = heightTex(NR); const rect = nrect = new THREE.Vector4(NR.x0, NR.z0, NR.w, NR.d);
-      const nLight = new THREE.ShaderMaterial({ defines: { NEAR: 1 }, uniforms: { hmap: { value: nmap }, fmap: { value: hmap }, rect: { value: rect }, fsize: { value: size }, step0: { value: 1.2 * Math.max(NR.dx, NR.dz) }, fcells: { value: FAR.n }, sunDir: sunU.sunDir, sunCol: sunU.sunCol, amb: sunU.amb, size: { value: new THREE.Vector2(NR.w, NR.d) }, texel: { value: 1 / NR.n }, snowMode: sunU.snowMode, maxH: sunU.maxH, baseH: sunU.baseH }, vertexShader: lightVS, fragmentShader: LIGHT_FS, depthTest: false, depthWrite: false });
+      const nLight = new THREE.ShaderMaterial({ defines: { NEAR: 1 }, uniforms: { hmap: { value: nmap }, fmap: { value: hmap }, rect: { value: rect }, fsize: { value: size }, step0: { value: 1.2 * Math.max(NR.dx, NR.dz) }, fcells: { value: FAR.n }, sunDir: sunU.sunDir, sunCol: sunU.sunCol, amb: sunU.amb, size: { value: new THREE.Vector2(NR.w, NR.d) }, texel: { value: 1 / NR.n }, snowMode: sunU.snowMode, maxH: sunU.maxH, baseH: sunU.baseH }, vertexShader: lightVS, fragmentShader: GR(LIGHT_FS), depthTest: false, depthWrite: false });
       const nlo = rt(Math.min(1024, NR.n)), nhi = rt(NR.n);
-      const mat = new THREE.ShaderMaterial({ defines: DT ? { DHOLE: 1 } : {}, uniforms: Object.assign({ hmap: { value: nmap }, fmap: { value: hmap }, lmap: { value: nlo.texture }, flmap: { value: lo.texture }, rect: { value: rect }, fsize: { value: size }, focus: { value: new THREE.Vector2(0.5, 0.5) }, wk: { value: 0.35 }, keep: { value: NR.keep }, band: { value: NR.band }, fogCol: fog.fogCol, fogD: fog.fogD }, dholeU), vertexShader: NEAR_VS, fragmentShader: NEAR_FS });
+      const mat = new THREE.ShaderMaterial({ defines: DT ? { DHOLE: 1 } : {}, uniforms: Object.assign({ hmap: { value: nmap }, fmap: { value: hmap }, lmap: { value: nlo.texture }, flmap: { value: lo.texture }, rect: { value: rect }, fsize: { value: size }, focus: { value: new THREE.Vector2(0.5, 0.5) }, wk: { value: 0.35 }, keep: { value: NR.keep }, band: { value: NR.band }, fogCol: fog.fogCol, fogD: fog.fogD }, dholeU), vertexShader: GR(NEAR_VS), fragmentShader: GR(NEAR_FS) });
       const mesh = new THREE.Mesh(ngeo, [mat]); mesh.frustumCulled = false;   // a list of one material: the mesh is drawn by its geometry's groups (the blocks in view)
       near = { lightMat: nLight, lo: nlo, hi: nhi, lite: [], mat, mesh };
       terrU.hole = { value: new THREE.Vector4(NR.x0, NR.z0, NR.x0 + NR.w, NR.z0 + NR.d) }; terrU.keep = { value: NR.keep }; terrU.band = { value: NR.band };
     }
     const tdef = {}; if (near) tdef.HOLE = 1; if (det) tdef.DHOLE = 1;
-    const terrMat = new THREE.ShaderMaterial({ defines: tdef, uniforms: terrU, vertexShader: TERRAIN_VS, fragmentShader: TERRAIN_FS });
+    const terrMat = new THREE.ShaderMaterial({ defines: tdef, uniforms: terrU, vertexShader: GR(TERRAIN_VS), fragmentShader: GR(TERRAIN_FS) });
     {   // the grids are a lot for a phone: give back the copies the graphics card now holds, as soon as it has them
       const drop = function () { free(this.array); this.array = null; }; index.onUpload(drop); geo.attributes.position.onUpload(drop); if (ngeo) ngeo.attributes.position.onUpload(drop);
       for (const t of [hmap, nmap]) if (t) t.onUpdate = () => { free(t.image.data); t.image = { data: null, width: t.image.width, height: t.image.height }; t.onUpdate = null; };
@@ -1298,15 +1430,15 @@
       if (D.kind) {
         const tc = dc.trees || {}, cap = Math.max(1000, Math.min(520000, dc.maxTrees || (light ? TREE_LIGHT : TREE_MAX))); let blob = null;
         if (STYLE !== 'dots') {   // A / B: one drawn tree a surveyed tree (the returns file is not needed)
-          tparts = []; const S = await segTrees(D, breathe);
-          tp = S.count ? { inst: shapeGeo(S), count: S.count, real: true } : null;
+          tparts = []; const S0 = await segTrees(D, breathe), S = dc.brush && brparts.length ? await addBrush(D, S0, dc, fine, breathe) : S0;
+          tp = S.count ? { inst: shapeGeo(S), count: S.count, real: true, brush: S.brush || 0 } : null;
         } else {
         if (dc.trees && tparts.length) { list = tparts; tparts = []; blob = pack(list); list = null; }
         try { tp = await treePoints(D, blob, Math.min(64, tc.bins || 64), tc.bin || 0.6, cap, fine, breathe); }
         catch (e) { if (!blob) throw e; tp = await treePoints(D, null, 64, 0.6, cap, fine, breathe); }   // a bad tree file: made-up points under the canopy tops instead
         }
       }
-      tparts = [];
+      tparts = []; brparts = [];
       await step('trees');
       }
       // 4b. aerial photos (Faroes: the fine box's and the detail box's) and the houses. Colour and shapes only: the sun
@@ -1357,11 +1489,11 @@
       if (dph && !ALB) ldef.PHOTO = 1;
       { const a = albOf(D); if (a) { ldef.APHOTO = 1; lu.aphoto = { value: a.tex }; lu.arect = { value: a.rect }; } }
       if (hs) { ldef.BSHADOW = 1; lu.bmap = { value: hs.bmap }; }
-      const dLight = new THREE.ShaderMaterial({ defines: ldef, uniforms: lu, vertexShader: C.lightVS, fragmentShader: LIGHT_FS, depthTest: false, depthWrite: false });
+      const dLight = new THREE.ShaderMaterial({ defines: ldef, uniforms: lu, vertexShader: C.lightVS, fragmentShader: GR(LIGHT_FS), depthTest: false, depthWrite: false });
       const dlo = C.rt(Math.min(512, D.n)), dhi = C.rt(Math.min(1024, D.n));   // a 1.5 km box (1504 cells): its sharp light at 1.5 m, not every metre (a quarter less light-pass work and memory) mu.lmap.value = dlo.texture;
       const ddef = { BLD: 1 }; if (NR) ddef.MID = 1; if (wmap) ddef.WATER = 1;
       if (dph && !ALB) { ddef.DPHOTO = 1; Object.assign(mu, pu, { dphoto: { value: dph.tex }, pcells: { value: D.n } }); if (nph && NR) { ddef.NPH = 1; mu.nphoto = { value: nph.tex }; } }
-      const mat = new THREE.ShaderMaterial({ defines: ddef, uniforms: mu, vertexShader: NEAR_VS, fragmentShader: NEAR_FS });
+      const mat = new THREE.ShaderMaterial({ defines: ddef, uniforms: mu, vertexShader: GR(NEAR_VS), fragmentShader: GR(NEAR_FS) });
       // its own geometry over the same points and triangles: each mesh keeps its own list of blocks in view
       const dgeo = new THREE.BufferGeometry(); dgeo.setAttribute('position', ngeo.attributes.position); dgeo.setIndex(ngeo.index);
       const mesh = new THREE.Mesh(dgeo, [mat]); mesh.frustumCulled = false; made.push(dLight, dlo, dhi, mat);
@@ -1382,14 +1514,14 @@
       Object.assign(C.terrU, dholeU, { dsize: { value: size } }, waterU);
       const tdef = { DHOLE: 1 }; if (near) tdef.HOLE = 1; if (wmap) tdef.WATER = 1; if (R.range) tdef.RHOLE = 1;
       if (R.range && wmap) { Object.assign(R.range.mat.uniforms, waterU); R.range.mat.defines.WATER = 1; R.range.mat.needsUpdate = true; }   // the lakes of the 6 km around, on the range's mesh too
-      terrMat = new THREE.ShaderMaterial({ defines: tdef, uniforms: C.terrU, vertexShader: TERRAIN_VS, fragmentShader: TERRAIN_FS }); made.push(terrMat);
+      terrMat = new THREE.ShaderMaterial({ defines: tdef, uniforms: C.terrU, vertexShader: GR(TERRAIN_VS), fragmentShader: GR(TERRAIN_FS) }); made.push(terrMat);
       if (near) {
         Object.assign(near.mat.uniforms, dholeU, waterU);
         const nd = { DHOLE: 1 }; if (wmap) nd.WATER = 1; if (nph && !ALB) nd.NPHOTO = 1; if (near.mat.defines.RNG) nd.RNG = 1;
-        nearMat = new THREE.ShaderMaterial({ defines: nd, uniforms: near.mat.uniforms, vertexShader: NEAR_VS, fragmentShader: NEAR_FS }); made.push(nearMat);
+        nearMat = new THREE.ShaderMaterial({ defines: nd, uniforms: near.mat.uniforms, vertexShader: GR(NEAR_VS), fragmentShader: GR(NEAR_FS) }); made.push(nearMat);
       }
       } else if (nph && near && !ALB) {   // a fine box with a photo and no detail box: only the fine mesh changes
-        nearMat = new THREE.ShaderMaterial({ defines: Object.assign({}, near.mat.defines, { NPHOTO: 1 }), uniforms: near.mat.uniforms, vertexShader: NEAR_VS, fragmentShader: NEAR_FS }); made.push(nearMat);
+        nearMat = new THREE.ShaderMaterial({ defines: Object.assign({}, near.mat.defines, { NPHOTO: 1 }), uniforms: near.mat.uniforms, vertexShader: GR(NEAR_VS), fragmentShader: GR(NEAR_FS) }); made.push(nearMat);
       }
       await step('light');
       // 6. in, all at once
@@ -1418,18 +1550,62 @@
         R.det = det; R.scene.add(det.mesh); if (det.points) R.scene.add(det.points); if (det.houses) R.scene.add(det.houses);
         R.cam.near = 1; R.nearBase = 1;
       }
+      if (fallsDoc) fallsBuild();   // the falls laid again on the close-up's ground
       if (oldT) oldT.dispose(); if (oldN) oldN.dispose();
       if (touched) focus(); else { aim(); heading(); }
+      // the colour textures as they went in, for a later snow look (S3D.recolor): each with the size it was decoded at
+      R.alb = { w: wph ? { tex: wph.tex, px: light ? 2048 : 0 } : null, n: nph ? { tex: nph.tex, px: light ? 1024 : 0 } : null, d: dph ? { tex: dph.tex, px: light || dc.n > 1024 ? 1024 : 0 } : null };
       foreState = 2; relight = dirty = true;
       post({ type: 'detail', stage: 'done', ms: Math.round(performance.now() - t0) });
-      post({ type: 'foreground', ok: true, light, detail: D ? D.n : 0, trees: det ? det.count : 0, real: !!(tp && tp.real), water: wmap ? W.n : 0, ice, colour: !!(nph || dph || wph), photos: (nph ? 1 : 0) + (dph ? 1 : 0) + (wph ? 1 : 0), buildings: hs ? hs.count : 0, ms: Math.round(performance.now() - t0) });
+      post({ type: 'foreground', ok: true, light, detail: D ? D.n : 0, trees: det ? det.count : 0, real: !!(tp && tp.real), water: wmap ? W.n : 0, ice, colour: !!(nph || dph || wph), photos: (nph ? 1 : 0) + (dph ? 1 : 0) + (wph ? 1 : 0), buildings: hs ? hs.count : 0, brush: tp && tp.brush || 0, ms: Math.round(performance.now() - t0) });
       if (lastPath && hasDet) window.S3D.path(lastPath);   // the day's first / last light again, now from the survey's ground and buildings
+      if (rcWait) { const w = rcWait; rcWait = null; recolor(w); }   // a snow look chosen while the foreground was being built
     } catch (e) {
       for (const t of made) { try { t.dispose(); } catch (x) { /* nothing to let go */ } }
-      dparts = []; mparts = []; tparts = []; wparts = []; cparts = []; ncparts = []; bparts = []; wcparts = []; foreState = -1;
+      dparts = []; mparts = []; tparts = []; wparts = []; cparts = []; ncparts = []; bparts = []; brparts = []; wcparts = []; foreState = -1;
       post({ type: 'foreground', ok: false, msg: String(e && e.message || e), at: where });
+      if (rcWait) { rcWait = null; post({ type: 'recolor', ok: false, msg: 'the foreground was dropped' }); }
     }
     if (cfg === my) setTimeout(afterFore, WIDE_WAIT);   // the park-wide trees last, on their own: whatever happened above, they may still come. A short wait first: the foreground's leftovers are let go before more is unpacked (a lower top of the page's memory)
+  }
+  // ---- Snow look (9 Dec 2026): another colour file for the same boxes, swapped in place ----
+  // S3D.recolor() starts, its files come as S3D.chunk(b64, 'recolor:w' | 'recolor:n' | 'recolor:d') (the wide grid's,
+  // the fine box's, the detail box's colour, as 'wcolor' / 'ncolor' / 'color'), then S3D.recolorDone(). Only the
+  // ground's colour changes: each new texture takes the old one's place in every material that reads it, the light
+  // passes run again, and the view (where you stand, where you look, the lens) stays as it is. Colour never reaches
+  // lit() / the sun times. A kind the page has no colour of is left out; sent while the foreground is still being
+  // built, it waits for it. Answers `recolor` {ok, kinds, ms} or {ok: false, msg}.
+  let rcparts = {}, rcWait = null, rcRun = 0;
+  async function recolor(p) {
+    if (foreState === 1) { rcWait = p; return; }
+    if (foreState !== 2 || !R || !R.alb) { post({ type: 'recolor', ok: false, msg: 'no colour drawn' }); return; }
+    const t0 = performance.now(), my = cfg, run = ++rcRun, A = R.alb, swaps = [], kinds = [];
+    try {
+      for (const k of ['w', 'n', 'd']) {
+        if (!p[k] || !p[k].length || !A[k]) continue;
+        const ph = await photoOf(p[k], A[k].px, () => false); p[k] = null;
+        if (cfg !== my || !R || run !== rcRun) { ph.tex.dispose(); for (const s of swaps) s[1].dispose(); return; }   // the view changed, or a newer look came
+        swaps.push([A[k].tex, ph.tex, k]); kinds.push(k);
+      }
+      if (!swaps.length) { post({ type: 'recolor', ok: false, msg: 'nothing to change' }); return; }
+      // every material that may hold one of the old textures: the meshes in the scene and the light passes
+      const mats = new Set(), add = m => { if (Array.isArray(m)) m.forEach(add); else if (m && m.uniforms) mats.add(m); };
+      R.scene.traverse(o => add(o.material));
+      for (const o of [R, R.near, R.range, R.det]) if (o) { add(o.lightMat); add(o.mat); add(o.terrMat); }
+      if (R.lightScene) R.lightScene.traverse(o => add(o.material));
+      const us = [...mats].map(m => m.uniforms); if (R.ctx && R.ctx.terrU) us.push(R.ctx.terrU);
+      for (const [old, nu, k] of swaps) {
+        for (const u of us) for (const key in u) if (u[key] && u[key].value === old) u[key].value = nu;
+        A[k].tex = nu;
+        if (k === 'w' && R.ctx && R.ctx.terrU && R.ctx.terrU.wlod) R.ctx.terrU.wlod.value = Math.log2((nu.image.width || 0) / R.hi.width);
+        try { old.dispose(); } catch (e) { /* already let go */ }
+      }
+      relight = dirty = true;
+      post({ type: 'recolor', ok: true, kinds, ms: Math.round(performance.now() - t0) });
+    } catch (e) {
+      for (const s of swaps) { try { s[1].dispose(); } catch (x) { /* nothing */ } }
+      post({ type: 'recolor', ok: false, msg: String(e && e.message || e) });
+    }
   }
   // base64 pieces -> bytes (each piece let go as it is used)
   function bytesOf(list) {
@@ -1522,6 +1698,136 @@
     bmap.magFilter = bmap.minFilter = THREE.LinearFilter; bmap.wrapS = bmap.wrapT = THREE.ClampToEdgeWrapping; bmap.needsUpdate = true;
     R.renderer.initTexture(bmap); bmap.image = { data: null, width: n, height: n };
     return { geo, mat, bmap, count };
+  }
+
+  // ---- Waterfall ribbons (Yosemite, 10 Dec 2026; Phil: falls must be obvious for framing, "even more obvious") ----
+  // S3D.falls(doc) (doc = the region's falls file as base64, JSON text or an object; null = none) or cfg.falls at init:
+  // tools/sun3d/yosemite/falls_yo.py, {falls: [{name, w (m at the brink), wp ([[t, m], ...] width along the fall, t 0 = brink,
+  // 1 = base; true scale, early March), p: [lat, lng, h, ...] brink first, o: [outward azimuth deg]}]}.
+  // Each fall is drawn as a pure white ribbon (unlit: not shaded by the light pass, so it reads in shade too) with a thin
+  // dark outline that keeps it apart from snow, hugging the ground AS DRAWN: each point is moved along its outward
+  // direction to where the drawn surface (the finest mesh there: detail, fine box, range, or the wide grid) is at the
+  // fall's height, and pushed out a little from it (1 m, more with distance: no z-fighting), so it lies on the cliff you
+  // see whichever level is in; it is laid again when the range or the close-up comes in. Width: the fall's own (true
+  // scale; Phil, 10 Dec 2026: "accurate to real life"), with a FALL_MIN_PX floor so a far fall stays a hairline instead
+  // of vanishing; the dark outline is drawn outside it. Drawing only: lit(), the light passes and the sun times never see it.
+  const FALL_MIN_PX = 1, FALL_LINE_PX = 1;
+  function fallWidth(f, t) {   // metres across at t (0 brink, 1 base)
+    const wp = Array.isArray(f.wp) ? f.wp.filter(r => Array.isArray(r) && isFinite(r[0]) && isFinite(r[1])) : null;
+    if (wp && wp.length) {
+      if (t <= wp[0][0]) return +wp[0][1];
+      for (let i = 1; i < wp.length; i++) if (t <= wp[i][0]) { const a = wp[i - 1], b = wp[i], u = (t - a[0]) / Math.max(1e-6, b[0] - a[0]); return a[1] + (b[1] - a[1]) * u; }
+      return +wp[wp.length - 1][1];
+    }
+    return (+f.w || 8) * (0.85 + 0.35 * t);
+  }
+  let fallsDoc = null, fallsDbg = [];
+  const FALL_VS = `uniform float pixK; uniform float minPx; uniform float olPx; uniform float push0; uniform float pushK;
+    attribute vec3 nrm; attribute vec3 acr; attribute vec2 sw; attribute float tv; varying float vS; varying float vHalf; varying float vOl; varying float vT; varying float vDist;
+    void main() {
+      vec3 p = position; float dist = distance(cameraPosition, p), mpp = max(dist * pixK, 1e-5);
+      float hw = max(sw.y, mpp * minPx * .5) + mpp * olPx;   // the fall's half width (at least minPx across), plus the outline
+      p += nrm * max(push0, dist * pushK) + acr * (sw.x * hw);
+      vS = sw.x; vHalf = hw / mpp; vOl = olPx; vT = tv; vDist = distance(cameraPosition, p);
+      gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.);
+    }`;
+  const FALL_FS = `precision highp float; uniform vec3 fogCol; uniform float fogD;
+    varying float vS; varying float vHalf; varying float vOl; varying float vT; varying float vDist;
+    void main() {
+      float e = (1. - abs(vS)) * vHalf;   // pixels in from the ribbon's edge
+      if (e <= 0.) discard;
+      float core = smoothstep(vOl * .6, vOl + .6, e);   // the outer ~1 px is the dark outline, the rest pure white
+      float ends = smoothstep(0., .012, vT) * (1. - .45 * smoothstep(.9, 1., vT));   // a soft lip, the foot fading a little into its spray
+      vec3 c = mix(vec3(.13, .15, .19), vec3(1.), core);
+      float f = 1. - exp(-pow(fogD * vDist, 2.));
+      gl_FragColor = vec4(mix(c, fogCol, f * .3), clamp(e, 0., 1.) * mix(.7, 1., core) * ends);
+    }`;
+  function fallsParse(d) {
+    if (d == null || d === '') return null;
+    if (typeof d === 'object') return d;
+    const s = String(d).trim();
+    if (s[0] === '{') return JSON.parse(s);
+    const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+    return JSON.parse(new TextDecoder().decode(u));
+  }
+  function fallsDrop() { if (R && R.falls) { R.scene.remove(R.falls.mesh); R.falls.geo.dispose(); R.falls.mat.dispose(); R.falls = null; dirty = true; } }
+  function fallsBuild() {
+    fallsDrop();
+    const list = fallsDoc && Array.isArray(fallsDoc.falls) ? fallsDoc.falls : [];
+    if (!R || !FAR || !list.length) return;
+    fallsDbg = [];
+    try {
+      const kx = FAR.w / (FAR.east - FAR.west), kz = FAR.d / (FAR.north - FAR.south);
+      const P = [], NN = [], A = [], SW = [], TV = [], I = []; let nf = 0;
+      for (const f of list) {
+        const p = f.p || [], o = f.o || [], m = Math.floor(p.length / 3); if (m < 2) continue;
+        const pts = [];
+        for (let k = 0; k < m; k++) {
+          const lat = p[3 * k], lng = p[3 * k + 1], h = p[3 * k + 2];
+          if (!(lat < FAR.north && lat > FAR.south && lng > FAR.west && lng < FAR.east)) continue;
+          const az = (o[k] != null ? o[k] : o[o.length - 1] || 0) * Math.PI / 180;
+          pts.push({ x: (lng - FAR.west) * kx, z: (FAR.north - lat) * kz, h, ox: Math.sin(az), oz: -Math.cos(az) });
+        }
+        if (pts.length < 2) continue;
+        // onto the surface as drawn: along the outward direction to where it is at the fall's height, searched as far as
+        // the mesh there is coarse. From the brink down, the crossing nearest the last point's (one fall, not a zigzag over
+        // a coarse mesh's facets).
+        let prevS = 0;
+        for (const q of pts) {
+          const S = inG(DT, q.x, q.z) ? 12 : inG(NR, q.x, q.z) || inG(RG, q.x, q.z) ? 40 : 180, N = 80;
+          let best = null, prev = null;
+          for (let i = 0; i <= N; i++) {
+            const s = -S + 2 * S * i / N, v = groundAt(q.x + q.ox * s, q.z + q.oz * s) - q.h;
+            if (v === 0 || (prev && (prev.v > 0) !== (v > 0))) { const c = v === 0 ? s : prev.s + (s - prev.s) * prev.v / (prev.v - v); if (best === null || Math.abs(c - prevS) < Math.abs(best - prevS)) best = c; }
+            prev = { s, v };
+          }
+          // a crossing far from the last point's is a different facet of a coarse mesh: not taken; with none, the point
+          // eases back toward its own spot (and is lifted onto the surface below, if that stands above it)
+          const J = Math.max(20, S / 4);
+          q.s = best !== null && (q === pts[0] || Math.abs(best - prevS) <= J) ? best : Math.max(-S, Math.min(S, prevS * 0.7)); prevS = q.s;
+        }
+        for (let k = 0; k < pts.length; k++) {   // a little smoothing, so a coarse mesh's facets don't zigzag the ribbon
+          let a = 0, n = 0; for (let j = Math.max(0, k - 2); j <= Math.min(pts.length - 1, k + 2); j++) { a += pts[j].s; n++; }
+          pts[k].ss = a / n;
+        }
+        for (const q of pts) { q.X = q.x + q.ox * q.ss; q.Z = q.z + q.oz * q.ss; q.y = Math.max(q.h, groundAt(q.X, q.Z)); }   // (where a coarse mesh stands above the fall's height: on it, not buried)
+        fallsDbg.push({ name: f.name, s: pts.map(q => Math.round(q.ss)), h: pts.map(q => Math.round(q.h)), lift: pts.map(q => Math.round(q.y - q.h)) });
+        const base = P.length / 3;
+        for (let k = 0; k < pts.length; k++) {
+          const q = pts[k], e = DT && inG(DT, q.X, q.Z) ? 2 : 5;
+          const gx = (groundAt(q.X + e, q.Z) - groundAt(q.X - e, q.Z)) / (2 * e), gz = (groundAt(q.X, q.Z + e) - groundAt(q.X, q.Z - e)) / (2 * e);
+          let nx = -gx, ny = 1, nz = -gz; const nl = Math.hypot(nx, ny, nz); nx /= nl; ny /= nl; nz /= nl;
+          if (nx * q.ox + nz * q.oz < 0) { nx = q.ox * 0.7; nz = q.oz * 0.7; ny = 0.7; }   // facing into the wall: out and up instead
+          const a = pts[Math.max(0, k - 1)], b = pts[Math.min(pts.length - 1, k + 1)];
+          let tx = b.X - a.X, ty = b.y - a.y, tz = b.Z - a.Z;
+          // across = the flow direction x the surface normal: level along a wall, across the slope on a cascade
+          let cx = ty * nz - tz * ny, cy = tz * nx - tx * nz, cz = tx * ny - ty * nx, cl = Math.hypot(cx, cy, cz);
+          if (cl < 1e-6) { cx = -q.oz; cy = 0; cz = q.ox; cl = 1; }
+          cx /= cl; cy /= cl; cz /= cl;
+          const t = k / (pts.length - 1), w = Math.max(0.25, fallWidth(f, t) / 2);   // half width, true scale
+          for (const side of [-1, 1]) { P.push(q.X, q.y, q.Z); NN.push(nx, ny, nz); A.push(cx, cy, cz); SW.push(side, w); TV.push(t); }
+          if (k) { const i = base + 2 * k; I.push(i - 2, i - 1, i, i - 1, i + 1, i); }
+        }
+        nf++;
+      }
+      if (!nf) return;
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); geo.setAttribute('nrm', new THREE.Float32BufferAttribute(NN, 3));
+      geo.setAttribute('acr', new THREE.Float32BufferAttribute(A, 3)); geo.setAttribute('sw', new THREE.Float32BufferAttribute(SW, 2)); geo.setAttribute('tv', new THREE.Float32BufferAttribute(TV, 1));
+      geo.setIndex(I);
+      const fog = R.ctx.fog;
+      const mat = new THREE.ShaderMaterial({ uniforms: { pixK: { value: 0.001 }, minPx: { value: FALL_MIN_PX }, olPx: { value: FALL_LINE_PX }, push0: { value: 1 }, pushK: { value: 0.004 }, fogCol: fog.fogCol, fogD: fog.fogD },
+        vertexShader: FALL_VS, fragmentShader: FALL_FS, transparent: true, depthWrite: false, side: THREE.DoubleSide });
+      const mesh = new THREE.Mesh(geo, mat); mesh.frustumCulled = false; mesh.renderOrder = 10;
+      const vp = new THREE.Vector4();
+      // the pixel size for this camera and this picture (eye view, view from above, the split's two halves)
+      mesh.onBeforeRender = (r, s, cam) => {
+        r.getCurrentViewport(vp); const e5 = cam.projectionMatrix.elements[5], dpr = Math.max(0.5, (R.cw || 1) / (window.innerWidth || 1));
+        mat.uniforms.pixK.value = 2 / (Math.max(1e-6, e5) * Math.max(1, vp.w)); mat.uniforms.minPx.value = FALL_MIN_PX * dpr; mat.uniforms.olPx.value = FALL_LINE_PX * dpr;
+      };
+      R.scene.add(mesh); R.falls = { mesh, geo, mat, count: nf }; dirty = true;
+      post({ type: 'falls', ok: true, count: nf });
+    } catch (e) { fallsDrop(); post({ type: 'falls', ok: false, msg: String(e && e.message || e) }); }
   }
 
   // ---- Park-wide trees (Grand Teton, 13 Nov 2026) ----
@@ -1747,7 +2053,7 @@
       R.renderer.initTexture(rmap); free(rmap.image.data); rmap.image = { data: null, width: n, height: n };
       await check('texture');
       const rect = new THREE.Vector4(Rg.x0, Rg.z0, Rg.w, Rg.d);
-      const lightMat = new THREE.ShaderMaterial({ defines: { NEAR: 1 }, uniforms: { hmap: { value: rmap }, fmap: { value: C.hmap }, rect: { value: rect }, fsize: { value: C.size }, step0: { value: 1.2 * Math.max(Rg.dx, Rg.dz) }, fcells: { value: FAR.n }, sunDir: sunU.sunDir, sunCol: sunU.sunCol, amb: sunU.amb, size: { value: new THREE.Vector2(w, d) }, texel: { value: 1 / n }, snowMode: sunU.snowMode, maxH: sunU.maxH, baseH: sunU.baseH }, vertexShader: C.lightVS, fragmentShader: LIGHT_FS, depthTest: false, depthWrite: false });
+      const lightMat = new THREE.ShaderMaterial({ defines: { NEAR: 1 }, uniforms: { hmap: { value: rmap }, fmap: { value: C.hmap }, rect: { value: rect }, fsize: { value: C.size }, step0: { value: 1.2 * Math.max(Rg.dx, Rg.dz) }, fcells: { value: FAR.n }, sunDir: sunU.sunDir, sunCol: sunU.sunCol, amb: sunU.amb, size: { value: new THREE.Vector2(w, d) }, texel: { value: 1 / n }, snowMode: sunU.snowMode, maxH: sunU.maxH, baseH: sunU.baseH }, vertexShader: C.lightVS, fragmentShader: GR(LIGHT_FS), depthTest: false, depthWrite: false });
       const lo = C.rt(Math.min(1024, n)), hi = C.rt(n); made.push(lightMat, lo, hi);
       let ngeo = C.ngeo;
       if (!ngeo) {   // no fine mesh to share the points of: the same grid with a skirt ring, kept for the detail box too
@@ -1759,7 +2065,7 @@
       const u = { hmap: { value: rmap }, fmap: { value: C.hmap }, lmap: { value: lo.texture }, flmap: { value: R.lo.texture }, rect: { value: rect }, fsize: { value: C.size }, focus: { value: new THREE.Vector2(0.5, 0.5) }, wk: { value: RANGE_WK }, keep: { value: Rg.keep }, band: { value: Rg.band }, fogCol: C.fog.fogCol, fogD: C.fog.fogD };
       const defs = {}, hole = NR || DT;   // cut out under the fine box (or the detail box when there is no fine one)
       if (hole) { defs.DHOLE = 1; Object.assign(u, { dhole: { value: new THREE.Vector4(hole.x0, hole.z0, hole.x0 + hole.w, hole.z0 + hole.d) }, dkeep: { value: hole.keep }, dband: { value: hole.band } }); }
-      const mat = new THREE.ShaderMaterial({ defines: defs, uniforms: u, vertexShader: NEAR_VS, fragmentShader: NEAR_FS }); made.push(mat);
+      const mat = new THREE.ShaderMaterial({ defines: defs, uniforms: u, vertexShader: GR(NEAR_VS), fragmentShader: GR(NEAR_FS) }); made.push(mat);
       const geo = new THREE.BufferGeometry(); geo.setAttribute('position', ngeo.attributes.position); geo.setIndex(ngeo.index);
       const mesh = new THREE.Mesh(geo, [mat]); mesh.frustumCulled = false;
       await check('mesh');
@@ -1769,6 +2075,7 @@
       if (R.near) { Object.assign(R.near.mat.uniforms, { rmap: { value: rmap }, rrect: { value: rect }, rkeep: { value: Rg.keep }, rband: { value: Rg.band }, rlmap: { value: lo.texture } }); R.near.mat.defines.RNG = 1; R.near.mat.needsUpdate = true; }
       RG = Rg; maxH = Math.max(maxH, m.hi + 60); minH = Math.min(minH, m.lo); sunU.maxH.value = maxH;
       R.range = { lightMat, lo, hi, lite: [], mat, mesh }; R.scene.add(mesh);
+      if (fallsDoc) fallsBuild();   // the falls laid again on the sharp range
       if (touched) focus(); else { aim(); heading(); }
       rangeState = 2; relight = dirty = true;
       post({ type: 'range', ok: true, n, light, ms: Math.round(performance.now() - t0) });
@@ -2415,8 +2722,8 @@
       }
       return { x, sx: ex, sy: ey, dir };
     }).sort((a, b) => b.x.d - a.x.d);   // far ones first (near on top)
-    // The label says the shot's short NAME, never its code (round 5, 1 Dec 2026: "T4 · 8 m", "T12 · 94 m", "T11 · 96 m"
-    // read like the planner T and were drawn on top of each other at the Moulton barns). Labels are laid out nearest
+    // The label says the shot's code, then its short name (Phil, 11 Dec 2026: "wherever the name shows ... have the shot ID
+    // before it"; round 5's name-only labels, 1 Dec, are replaced: "C7 Columbia Rock, Ha… · 568 m"). Labels are laid out nearest
     // first: one that would sit on a label already placed is lifted (up to three rows, with a line down to its spot),
     // else its words are left out and only its dot stays (the nearer one keeps its words). Drawn farthest first.
     const shortLbl = n => { let t = String(n || '').replace(/\s*\(.*?\)\s*/g, ' ').replace(/\s+/g, ' ').trim(); if (t.length > 18) t = t.slice(0, 17).trim() + '\u2026'; return t; };
@@ -2435,7 +2742,7 @@
       // The height line only when it says something (round 8, S15: Moulton's four stand spots each carried "1 m down" and
       // the labels stacked on one another): 3 m or more up / down, or steep ground on the way.
       const up = Math.round(x.up), more = Math.abs(up) >= 3 || x.steep >= 20;
-      const lines = [`${shortLbl(x.o.name) || x.o.code || 'Spot'} \u00b7 ${fmt(x.d)}`];
+      const lines = [`${[x.o.code, shortLbl(x.o.name)].filter(Boolean).join(' ') || 'Spot'} \u00b7 ${fmt(x.d)}`];
       if (more) lines.push(`${up === 0 ? 'level' : up > 0 ? `${up} m up` : `${-up} m down`}${x.steep >= 20 ? ` \u00b7 steep ${Math.round(x.steep)}\u00b0` : ''}`);
       g.font = '700 12px Roboto, system-ui, sans-serif';
       const tw = Math.max(...lines.map(l => g.measureText(l).width)) + 6;
@@ -2495,7 +2802,7 @@
   }
   const ohCap = (a, b, k) => { const dx = b.x - a.x, dy = b.y - a.y, l = Math.hypot(dx, dy); return l > k ? { x: a.x + dx / l * k, y: a.y + dy / l * k } : b; };
   const ohShort = n => { let t = String(n || '').replace(/\s*\(.*?\)\s*/g, ' ').trim(); if (t.length > 14) t = t.replace(/^(Mount|Mt\.?)\s+/i, ''); if (t.length > 14) t = t.split(/\s+/)[0]; return t; };
-  // a shot's short name for the labels from above (round 5: its name, not its code)
+  // a shot's short name for the labels from above; the code goes before it (Phil, 11 Dec 2026)
   const ohShort2 = n => { let t = String(n || '').replace(/\s*\(.*?\)\s*/g, ' ').replace(/\s+/g, ' ').trim(); if (t.length > 18) t = t.slice(0, 17).trim() + '\u2026'; return t; };
   const ohKm = m => m >= 1000 ? `${(m / 1000).toFixed(m >= 10000 ? 0 : 1)} km` : `${Math.round(m / 10) * 10} m`;
   function ohLabel(g, t, x, y, bold, align) {
@@ -2656,7 +2963,7 @@
     }
     const boxes = [];   // their codes, the selected one first; a code that would sit on another is left out (zoomed far out)
     for (const d of [ds, ...P.filter(d => d.s !== sel)]) {
-      const on = d.s === sel, r = on ? 8 : 6, t = `${d.s.star ? '★ ' : ''}${ohShort2(d.s.name) || d.s.code || ''}`.trim();
+      const on = d.s === sel, r = on ? 8 : 6, t = `${d.s.star ? '★ ' : ''}${[d.s.code, ohShort2(d.s.name)].filter(Boolean).join(' ')}`.trim();
       if (!t) continue;
       g.font = `${on ? 700 : 600} 12px Roboto, system-ui, sans-serif`;
       const tw = g.measureText(t).width, hit = bx => boxes.some(b => bx.x0 < b.x1 && bx.x1 > b.x0 && bx.y0 < b.y1 && bx.y1 > b.y0);
@@ -2922,7 +3229,7 @@
   }
 
   window.S3D = {
-    init(c) { rparts = []; rangeState = 0; hsparts = {}; houseState = 0; cnparts = {}; cnbytes = {}; cnlast = -1; wideTiles = null; wideState = 0; wideRun++; cfg = c; bldNear = []; parts = []; nparts = []; dparts = []; mparts = []; tparts = []; wparts = []; cparts = []; ncparts = []; bparts = []; wcparts = []; foreState = 0; lastPath = null; touched = false; treesOn = c.trees !== false; ice = c.ice != null ? !!c.ice : c.ground !== 'green'; eye0 = c.eye; eye = c.start && Number.isFinite(+c.start.lat) && Number.isFinite(+c.start.lng) ? { lat: +c.start.lat, lng: +c.start.lng } : c.eye; target = c.target;   /* start: a walked-to spot kept through a restart (17 Nov 2026) */ framed = toFraming(c.view); act = null; if (c.level) for (const k of ['look', 'sun']) if (c.level[k] >= 0) lv[k] = Math.min(QL.length - 1, Math.floor(c.level[k])); focal = c.focal || 50; if (c.lens) lens = Object.assign({}, lens, c.lens); inline = !!c.inline; { const cv = document.getElementById('view'); if (cv) cv.style.touchAction = inline ? 'pan-y' : 'none'; } },
+    init(c) { try { fallsDoc = fallsParse(c && c.falls); } catch (e) { fallsDoc = null; } rcparts = {}; rcWait = null; rcRun++; rparts = []; rangeState = 0; hsparts = {}; houseState = 0; cnparts = {}; cnbytes = {}; cnlast = -1; wideTiles = null; wideState = 0; wideRun++; cfg = c; bldNear = []; parts = []; nparts = []; dparts = []; mparts = []; tparts = []; wparts = []; cparts = []; ncparts = []; bparts = []; brparts = []; wcparts = []; foreState = 0; lastPath = null; touched = false; treesOn = c.trees !== false; ice = c.ice != null ? !!c.ice : c.ground !== 'green'; eye0 = c.eye; eye = c.start && Number.isFinite(+c.start.lat) && Number.isFinite(+c.start.lng) ? { lat: +c.start.lat, lng: +c.start.lng } : c.eye; target = c.target;   /* start: a walked-to spot kept through a restart (17 Nov 2026) */ framed = toFraming(c.view); act = null; if (c.level) for (const k of ['look', 'sun']) if (c.level[k] >= 0) lv[k] = Math.min(QL.length - 1, Math.floor(c.level[k])); focal = c.focal || 50; if (c.lens) lens = Object.assign({}, lens, c.lens); inline = !!c.inline; { const cv = document.getElementById('view'); if (cv) cv.style.touchAction = inline ? 'pan-y' : 'none'; } },
     chunk(s, which) {
       if (typeof which === 'string' && which.startsWith('canopy:')) {   // a tree tile: packed as soon as the next one starts, so its text is let go at once
         const i = +which.slice(7);
@@ -2930,7 +3237,8 @@
         (cnparts[i] || (cnparts[i] = [])).push(s); return;
       }
       if (typeof which === 'string' && which.startsWith('house:')) { const i = +which.slice(6); (hsparts[i] || (hsparts[i] = [])).push(s); return; }
-      (which === 'range' ? rparts : which === 'near' ? nparts : which === 'detail' ? dparts : which === 'mask' ? mparts : which === 'trees' ? tparts : which === 'water' ? wparts : which === 'color' ? cparts : which === 'ncolor' ? ncparts : which === 'bld' ? bparts : which === 'wcolor' ? wcparts : parts).push(s); },
+      if (typeof which === 'string' && which.startsWith('recolor:')) { const k = which.slice(8); (rcparts[k] || (rcparts[k] = [])).push(s); return; }
+      (which === 'range' ? rparts : which === 'near' ? nparts : which === 'detail' ? dparts : which === 'mask' ? mparts : which === 'trees' ? tparts : which === 'water' ? wparts : which === 'color' ? cparts : which === 'ncolor' ? ncparts : which === 'bld' ? bparts : which === 'brush' ? brparts : which === 'wcolor' ? wcparts : parts).push(s); },
     async done() {
       try {
         if (typeof DecompressionStream === 'undefined') return fail("This phone's web view is too old for the 3D view.");
@@ -2939,6 +3247,7 @@
         post({ type: 'drawStage', stage: 'unpack' });
         await load(); post({ type: 'drawStage', stage: 'build' });
         build(); aim(); wire(); resize(); say(''); relight = dirty = true; requestAnimationFrame(tick);
+        if (fallsDoc) fallsBuild();
         if (OH.on) ohApplyR(); else if (SPL.on) splitApply();
         const fore = !!((cfg.detail && dparts.length) || ncparts.length || wcparts.length || (cfg.canopy && cnAny()) || (cfg.range && rparts.length) || (cfg.houses && hsAny()));
         post({ type: 'ready', n: FAR.n, gl: 'webgl2', near: NR ? NR.n : 0, detail: 0, fore }); heading();
@@ -2950,8 +3259,14 @@
     // fore({ detail, water, ice }): the foreground for the view that is up; its chunks follow, then foreDone()
     fore(c) { if (!cfg || foreState === 1) return; cfg.detail = c && c.detail; cfg.water = c && c.water;
       if (rangeState !== 1 && rangeState !== 2) { cfg.range = c && c.range; rparts = []; rangeState = 0; }
-      if (houseState !== 1 && houseState !== 2) { cfg.houses = c && c.houses; hsparts = {}; houseState = 0; } if (wideState !== 1 && wideState !== 2) { cfg.canopy = c && c.canopy; cnparts = {}; cnbytes = {}; cnlast = -1; wideTiles = null; wideState = 0; } if (c && c.ice != null) ice = !!c.ice; if (R) R.iceU.value = ice ? 1 : 0; dparts = []; mparts = []; tparts = []; wparts = []; cparts = []; ncparts = []; bparts = []; wcparts = []; if (foreState < 0) foreState = 0; },
+      if (houseState !== 1 && houseState !== 2) { cfg.houses = c && c.houses; hsparts = {}; houseState = 0; } if (wideState !== 1 && wideState !== 2) { cfg.canopy = c && c.canopy; cnparts = {}; cnbytes = {}; cnlast = -1; wideTiles = null; wideState = 0; } if (c && c.ice != null) ice = !!c.ice; if (R) R.iceU.value = ice ? 1 : 0; dparts = []; mparts = []; tparts = []; wparts = []; cparts = []; ncparts = []; bparts = []; brparts = []; wcparts = []; if (foreState < 0) foreState = 0; },
     foreDone() { if (R) queueFore(); },
+    // recolor(): a snow look's colour files follow ('recolor:w' / 'n' / 'd'), then recolorDone() swaps them in place
+    recolor() { rcparts = {}; },
+    recolorDone() { const p = rcparts; rcparts = {}; recolor(p); },
+    // falls(doc | null): the region's waterfall ribbons (see 'Waterfall ribbons'); null takes them away
+    _falls() { return fallsDbg; },   // for tests: how far each fall's points were moved onto the drawn surface (m) and their heights
+    falls(d) { try { fallsDoc = fallsParse(d); } catch (e) { fallsDoc = null; post({ type: 'falls', ok: false, msg: 'bad falls file' }); } if (R) { if (fallsDoc) fallsBuild(); else fallsDrop(); } },
     sun(az, alt) { sun = { az, alt }; relight = true; touch('sun'); },
     // ice(true): still water (lakes, ponds, backwaters) is drawn frozen under snow, only moving water stays open
     ice(v) { ice = !!v; if (R) { R.iceU.value = ice ? 1 : 0; relight = dirty = true; } },

@@ -2110,6 +2110,71 @@ def emily_3d():
     print('INFO em3d texts: ' + ' | '.join(x for x in c.all_texts if len(x.strip()) > 2)[:1200], flush=True)
 
 
+def yose_3d():
+    """Yosemite 3D look (14 Dec 2026, branch claude/yose3d-look): Yosemite Winter 2027 -> Tunnel View -> Sun & Moon -> 3D
+    draws with the new valley range box, the snow look starts on 'Typical early March' (unless a choice is saved on the
+    phone: a fresh emulator has none), the foreground comes in and the view stays alive."""
+    s = V.home()
+    if not V.has(s, 'Yosemite Winter 2027'):
+        V.find_scroll('Yosemite Winter 2027', 10)
+    s = C.capture(1)
+    ok = V.tap_text(s, 'Yosemite Winter 2027')
+    p = C.capture(6)
+    V.check('yo3d-trip', bool(ok) and V.has(p, 'DAY '), 'Yosemite Winter 2027 open')
+    if not ok:
+        return
+    stop = open_stop_card('Tunnel View', 'yo3d')
+    V.check('yo3d-stop', stop is not None, (stop or 'no Tunnel View card')[:80])
+    if stop is None:
+        return
+    time.sleep(4)
+    st = scroll_find('SUN & MOON', 14)
+    V.check('yo3d-section', st is not None, 'Sun & Moon section')
+    if st is None:
+        return
+    H = 2400
+    def text_y(sc, needle):
+        for nd in (sc.root.iter('node') if sc.root is not None else []):
+            t = (nd.get('text') or nd.get('content-desc') or '')
+            if nd.get('package') == V.PKG and needle.lower() in t.lower():
+                x1, y1, x2, y2 = C.bounds(nd); return (y1 + y2) // 2
+        return None
+    for _ in range(5):
+        y = text_y(st, 'SUN & MOON')
+        if y is None or 0.22 * H <= y <= 0.45 * H:
+            break
+        dd = max(-600, min(600, int(y - 0.33 * H)))
+        C.adb('shell', 'input', 'swipe', '540', str(int(0.6 * H)), '540', str(int(0.6 * H) - dd), '600')
+        st = C.capture(1.2)
+    V.tap_text(st, '3D', exact=True)
+    f0 = scroll_find('Open the 3D view full screen', 8)
+    if f0 is not None:
+        mid_screen(f0, 'Open the 3D view full screen')
+    t0 = time.time(); ok = False; c = C.capture(2)
+    for _ in range(40):
+        if V.has(c, 'Looking '):
+            ok = True; break
+        c = C.capture(3)
+    V.check('yo3d-ready', ok, f'drawn {time.time() - t0:.0f} s after the tab tap' if ok else 'no caption')
+    if not ok:
+        print('INFO yo3d on screen: ' + ' | '.join(x for x in c.all_texts if len(x.strip()) > 2)[:1500], flush=True); return
+    look = next((x['label'] for x in c.clickables if x['label'].startswith('Snow look:')), None)
+    V.check('yo3d-snow-typical', look is not None and 'Typical' in look, (look or 'no Snow look button')[:80])
+    fg_label = 'Foreground (trees and buildings near you)'
+    lab = None; t1 = time.time()
+    for _ in range(60):
+        c = C.capture(2)
+        lab = next((x['label'] for x in c.clickables if fg_label in x['label']), None)
+        if lab is None or ', showing' in lab or V.has(c, "foreground didn't load") or V.has(c, 'foreground was too heavy'):
+            break
+        time.sleep(2)
+    V.check('yo3d-fg-in', lab is not None and ', showing' in lab, f'{(lab or "no Foreground button")[:80]} after {time.time() - t1:.0f} s')
+    time.sleep(4)
+    c = C.capture(1)
+    V.check('yo3d-view-alive', V.has(c, 'Looking '), 'view still drawn 4 s after the foreground came in')
+    print('INFO yo3d texts: ' + ' | '.join(x for x in c.all_texts if len(x.strip()) > 2)[:1200], flush=True)
+
+
 def faroes_3d():
     """Faroes foreground in the app (13 Nov 2026): on Faroes Live, today's first shot stop -> Sun & Moon -> 3D draws, the
     foreground (aerial photo colour, houses, water) comes in, and the Faroese agency's credit line shows."""
@@ -8643,7 +8708,7 @@ def day_fold():
 
 
 def main():
-    sections = R.SECTIONS + (trip_order, find_spot, sun_3d, overhead_walk, stops_page, today_auto_open, side_by_side_card, plan_check_card, replan_now_card, ghost_accept, plans_tab, tell_t, tell_t_setup, faroes_3d, emily_3d, offline_3d, jenny_3d, offline_jenny, option3_shots, option3_checks, weather_grid, offline_o3, sense_tour, sense_tour_deep, sense_tour_deep2, sense_proof, day_review, bug_hunt2, day_ttag, day_fold)
+    sections = R.SECTIONS + (trip_order, find_spot, sun_3d, overhead_walk, stops_page, today_auto_open, side_by_side_card, plan_check_card, replan_now_card, ghost_accept, plans_tab, tell_t, tell_t_setup, faroes_3d, emily_3d, yose_3d, offline_3d, jenny_3d, offline_jenny, option3_shots, option3_checks, weather_grid, offline_o3, sense_tour, sense_tour_deep, sense_tour_deep2, sense_proof, day_review, bug_hunt2, day_ttag, day_fold)
     # E2E_ONLY = comma list of section names: the workflow runs the sections on several emulators at once (16 Nov 2026)
     only = [x.strip() for x in os.environ.get('E2E_ONLY', '').split(',') if x.strip()]
     if only:

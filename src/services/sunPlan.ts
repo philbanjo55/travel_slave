@@ -142,10 +142,10 @@ async function saveVantagePhotos(plan: SunPlan): Promise<void> {
 // in the background, one file at a time, nothing waits for it and it cannot throw.
 function saveTerrain(tripId: string, plan: SunPlan): void {
   try {
-    const shots: { v: { lat: number; lng: number }; s: { lat: number; lng: number } }[] = [];
-    for (const st of Object.values(plan.stops ?? {})) {
+    const shots: { v: { lat: number; lng: number }; s: { lat: number; lng: number }; stop: string }[] = [];
+    for (const [stop, st] of Object.entries(plan.stops ?? {})) {
       for (const p of st?.pairs ?? []) {
-        if (p?.v && p?.s && Number.isFinite(p.v.lat) && Number.isFinite(p.v.lng)) shots.push({ v: p.v, s: p.s });
+        if (p?.v && p?.s && Number.isFinite(p.v.lat) && Number.isFinite(p.v.lng)) shots.push({ v: p.v, s: p.s, stop });
       }
     }
     saveTripTerrain(tripId, shots);
