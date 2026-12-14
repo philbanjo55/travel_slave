@@ -29,7 +29,7 @@ Shipped 7 Dec evening: #41 Tell T resent-request guard (t-notes, live ~9:15 PM E
 
 ## Decision needed (you)
 
-- **Teton odds recheck (#30), result 13 Dec, your call:** capping the overcast chance at 10% or 5% ties on plans over 76 past weeks (no rule breaks). On past winters it makes overcast hours honest (said 31% vs out 15%; with the 5% cap 18%). Your 1-13 Dec grey spell: said 42%, out 12%, cap only to 34% (mostly mixed-forecast days, cause open). My rec: 5% cap in T for honest numbers, after the full test kit. Or leave T and keep watching to 28 Dec. Three checkers agree.
+- **Teton odds recheck (#30), 5% cap test (you, 13 Dec):** gauntlet passed (24 scenarios, no real rule break, GOD within ±0.08 a week, S costs inside rerun noise); robot-trip copy keeps T's GOD / S stops, grey days read lower (Mon 27% -> 16%). Faroes pair still running (about a day), then three checkers, then your OK. Fixed on the way: the stop chart could show a lab copy's curve instead of T's. Bench pause raised to 3,000 MB (you, 14 Dec).
 
 Nothing right now.
 
