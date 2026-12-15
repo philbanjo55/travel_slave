@@ -5,7 +5,7 @@ Updated: Mon 7 Dec 2026, evening ET. Every item has a fixed number (#1, #2 ...),
 Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `backlog`). Ask Claude "what's on the backlog?" for the latest.
 
 ## Now: being worked on
-- **No-signal check of the TEST app (15 Dec) — your call, one at a time:** sweep done and triple-checked. Real problems: (1) Stops page 0 places offline (since 2 Dec the app deletes its own saved copy of your ratings on each trip load); (2) 'Review this day' disappears offline (same cause); (3) Live feeds keeps no saved copy and says 'weak signal'; (4) Claude spend 'loading' forever offline; (5) a trip never opened with signal spins forever with no words. Not bugs: grid cell count, a day's row count (the test), 'from now on' Re-plan wording (on purpose).
+- **No-signal check of the TEST app (15 Dec):** you said yes to fixing #1 (being built, emulator, then before / after for you); #2-#5 next, one at a time. sweep done and triple-checked. Real problems: (1) Stops page 0 places offline (since 2 Dec the app deletes its own saved copy of your ratings on each trip load); (2) 'Review this day' disappears offline (same cause); (3) Live feeds keeps no saved copy and says 'weak signal'; (4) Claude spend 'loading' forever offline; (5) a trip never opened with signal spins forever with no words. Not bugs: grid cell count, a day's row count (the test), 'from now on' Re-plan wording (on purpose).
 
 | # | Item | Status |
 |---|------|--------|
