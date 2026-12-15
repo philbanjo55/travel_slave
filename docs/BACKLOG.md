@@ -5,6 +5,7 @@ Updated: Mon 7 Dec 2026, evening ET. Every item has a fixed number (#1, #2 ...),
 Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `backlog`). Ask Claude "what's on the backlog?" for the latest.
 
 ## Now: being worked on
+- **No-signal check of the TEST app (15 Dec):** you found the Stops page shows no stops with no signal (day tabs do). The November no-signal check of that page never moved to the current emulator tests. Running a wider no-signal sweep (Teton Live, Yosemite + practice copy, every screen), then three checks, then you decide what to fix.
 
 | # | Item | Status |
 |---|------|--------|
