@@ -8909,6 +8909,53 @@ def _sw_back_to_trip():
     return C.capture(1)
 
 
+def _sw_review_btn(trip, phase):
+    """offline fix (15 Dec 2026): yesterday's day bar must keep its Review button offline when it had one online.
+    CHECK offsw-<phase>-<trip>-review-btn (online: INFO only; no button online = SKIP: the trip has no past day)."""
+    _sw_back_to_trip()
+    d0 = datetime.datetime.now(ZoneInfo('America/Denver')) - datetime.timedelta(days=1)
+    tile = f"{d0.strftime('%a')} {d0.day}".upper()
+    s = C.capture(1); hit = False
+    for _ in range(5):
+        if V.tap_text(s, tile, exact=True):
+            hit = True; break
+        C.adb('shell', 'input', 'swipe', '300', '560', '900', '560', '300'); s = C.capture(0.8)
+    b = None
+    if hit:
+        time.sleep(2); scroll_top(5)
+        for _ in range(3):
+            s = C.capture(2)
+            b = next((c for c in s.clickables if c['label'].split(' | ')[0] in ('Review your day', 'Review this day') or c['label'].split(' | ')[0].endswith(' reviewed')), None)
+            if b is not None:
+                break
+        try:
+            tour_shot(f'offsw-{phase}-{trip}-pastday', s, run='offsw')
+        except Exception as e:
+            print(f'INFO offsw pastday shot: {e!r}', flush=True)
+    lab = b['label'].split(' | ')[0] if b is not None else None
+    key = (trip, 'review-btn')
+    if phase == 'on':
+        SW[key] = lab
+        print(f'INFO offsw-on-{trip}-review-btn: tile {tile} found {hit} button {lab!r}', flush=True)
+        return
+    on = SW.get(key)
+    if not on:
+        V.check(f'offsw-{phase}-{trip}-review-btn', None, f'no review button online on {tile} (tile found {hit}): the trip has no past day to review')
+        return
+    V.check(f'offsw-{phase}-{trip}-review-btn', lab is not None, f'{tile}: online {on!r}, offline {lab!r}')
+
+
+def _sw_stops_count(trip, phase, names):
+    """offline fix (15 Dec 2026): the Stops page lists as many places offline as online. CHECK offsw-<phase>-<trip>-stops-count."""
+    n = len(names) if names is not None else 0
+    if phase == 'on':
+        SW[(trip, 'stops-count')] = n; return
+    on = SW.get((trip, 'stops-count'))
+    if not on:
+        V.check(f'offsw-{phase}-{trip}-stops-count', None, f'no places online ({on})'); return
+    V.check(f'offsw-{phase}-{trip}-stops-count', n == on, f'{n} places offline vs {on} online')
+
+
 def _sw_trip(trip, phase, deep=True):
     p = _sw_open(trip)
     if p is None:
@@ -8951,6 +8998,7 @@ def _sw_trip(trip, phase, deep=True):
     try:
         _sw_back_to_trip(); scroll_top(3)
         names = _sw_stops_view(trip, phase)
+        _sw_stops_count(trip, phase, names)
         if names and deep:
             scroll_top(6); v = C.capture(1)
             card = next((c for c in v.clickables if c['label'].lower().startswith('stop card:') and 0.25 * R.screen_h() <= c['xy'][1] <= 0.8 * R.screen_h()), None)
@@ -8974,6 +9022,11 @@ def _sw_trip(trip, phase, deep=True):
                 break
         except Exception as e:
             print(f'INFO offsw {trip} day{n}: {e!r}', flush=True)
+    if trip in ('teton', 'yose') and phase in ('on', 'off', 'off2'):
+        try:
+            _sw_review_btn(trip, phase)
+        except Exception as e:
+            V.check(f'offsw-{phase}-{trip}-review-btn', False, f'error {e!r}'[:200]) if phase != 'on' else print(f'INFO offsw {trip} review-btn: {e!r}', flush=True)
     if not deep:
         return
     # a stop from today's day (or the first day) + Tell T + day review
