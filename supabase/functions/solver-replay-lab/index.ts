@@ -477,13 +477,18 @@ Deno.serve(async (req) => {
     // never with ideal). The dawn / camera look's odds are left alone. Mirrors replay_ofl_lead(config) in replay_run_tick.
     if (cfg.ofl_cap != null && cfg.ideal) throw new Error('ofl_cap and ideal cannot share a lead');
     const OFL = cfg.ofl_cap != null && !cfg.draft ? 20480 + Math.min(31, Math.max(0, Math.round(Number(cfg.ofl_cap) * 100))) * 2621440 : 0;
+    // ideal_full (run config, 15 Dec 2026, Yosemite test, lab only): on top of light_tb 'all', + 167772160 makes the ltb field 3 in
+    // replay_build: a shot with a saved ideal sun keeps its full light term on clear moments (value ~ the ideal light, floor 0.3
+    // with ideal_strong); other shots keep the tie-break. Needs ideal and light_tb 'all'. Mirrors replay_ofl_lead(config).
+    if (cfg.ideal_full && !cfg.draft && (!cfg.ideal || cfg.light_tb !== 'all')) throw new Error('ideal_full needs ideal and light_tb all');
+    const IFL = cfg.ideal_full && cfg.ideal && cfg.light_tb === 'all' && !cfg.draft ? 167772160 : 0;
     const FADE = cfg.fade && !cfg.draft ? 160 : 0, SUN = (cfg.sun && !cfg.draft ? 320 : 0) + (cfg.vfit && !cfg.draft ? 640 : 0) + (cfg.nopk && !cfg.draft ? 1280 : 0) + (cfg.cons && !cfg.draft ? 2560 : 0) + (cfg.sbfix && !cfg.draft ? 5120 : 0) + (cfg.blue && !cfg.draft ? 10240 : 0) + (cfg.layers && !cfg.draft ? 40960 : 0) + (cfg.runs && !cfg.draft ? 81920 : 0) + (cfg.slay && !cfg.draft ? 163840 : 0) + (cfg.svis && !cfg.draft ? 327680 : 0) + (cfg.ideal && !cfg.draft ? 655360 : 0) + (cfg.ideal_strong && !cfg.draft ? 1310720 : 0)
       // ideal_set (18 Nov 2026, test lane): a test set of ideal sun positions (ideal_test_sets) instead of the saved ones.
       + (cfg.ideal && !cfg.draft ? Math.max(0, Math.trunc(Number(cfg.ideal_set ?? 0))) * 2621440 : 0)
       // light_tb (run config, 30 Nov 2026, Phil: "I'd rather worse lighting and clear peaks on a god than better light on a B"):
       // builds at lead + 2^28 ('big': GOD / S stops) or + 2^29 ('all': every rated stop) count a clear-peaks moment as
       // nearly full whatever the light (0.9 + 0.1 x the light term), so light only breaks ties.
-      + LTB + CPF + LMG + OFL;
+      + LTB + CPF + LMG + OFL + IFL;
     // The same switches as a live (non-draft) build carries: what a draft reads on its forecast days (fc_live).
     const SUN_LIVE = (cfg.sun ? 320 : 0) + (cfg.vfit ? 640 : 0) + (cfg.nopk ? 1280 : 0) + (cfg.cons ? 2560 : 0) + (cfg.sbfix ? 5120 : 0) + (cfg.blue ? 10240 : 0) + (cfg.layers ? 40960 : 0) + (cfg.runs ? 81920 : 0) + (cfg.slay ? 163840 : 0) + (cfg.svis ? 327680 : 0) + LTB + CPF + LMG;
     const leadOf = (l: number) => (l === 1 && cfg.day1_lead != null ? Number(cfg.day1_lead) : l) + (cfg.calsun ? 10 : 0) + (cfg.learn ? 40 : 0) + WX + FOG + SUN;
