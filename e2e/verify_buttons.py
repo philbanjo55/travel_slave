@@ -8707,8 +8707,362 @@ def day_fold():
         V.check('fold-opens', fold2 is not None, 'Fold button back' if fold2 else 'did not open')
 
 
+
+# ---- offline sweep (15 Dec 2026, Phil: the Stops page shows no stops with no signal; find what else breaks) ----------
+# Find and report only. Every screen Phil uses is read online first (so the phone saves what it saves), then with wifi,
+# data and airplane mode off from a fresh start, and compared. CHECK offsw-<phase>-<trip>-<screen>; pictures in e2e_shots
+# under '<run id>-offsw'. A FAIL here is a label of what the screen shows offline, not a verdict on the app's design.
+SW = {}          # (trip, screen) -> online record
+SW_WORDS_LOAD = re.compile(r'loading|getting the|fetching|please wait|downloading', re.I)
+SW_WORDS_ERR = re.compile(r'error|failed|could not|couldn.t|can.t load|not loaded|try again|no signal|needs a signal|offline|no connection|network|not available', re.I)
+SW_ROW = re.compile(r'^\d{1,2}:\d\d [AP]M ')
+
+
+def _sw_meaning(texts):
+    return {t.strip() for t in texts if len(t.strip()) > 3 and not re.fullmatch(r'[\d:%°\s.,·APM-]+', t.strip())}
+
+
+def _sw_rec(trip, screen, phase, s, texts=None, items=None, extra=''):
+    """Record one screen; offline: compare with the online record and print a CHECK."""
+    texts = list(texts if texts is not None else (s.all_texts if s is not None else []))
+    labs = [c['label'] for c in (s.clickables if s is not None else [])]
+    blob = texts + labs
+    load = sorted({t[:50] for t in blob if SW_WORDS_LOAD.search(t)})[:4]
+    err = sorted({t[:70] for t in blob if SW_WORDS_ERR.search(t)})[:5]
+    bad = [w for w in ('[object Object]', 'undefined', 'NaN') if any(w in t for t in blob)]
+    rec = {'texts': _sw_meaning(texts), 'items': items, 'load': load, 'err': err, 'bad': bad, 'extra': extra}
+    tag = f'offsw-{phase}-{trip}-{screen}'
+    try:
+        if s is not None:
+            tour_shot(tag, s, run='offsw')
+    except Exception as e:
+        print(f'INFO {tag} shot: {e!r}', flush=True)
+    sample = ' ¦ '.join(t[:40] for t in texts if len(t.strip()) > 3)[:260]
+    if phase == 'on':
+        SW[(trip, screen)] = rec
+        print(f'INFO {tag}: items {items} load {load} err {err} bad {bad} {extra} :: {sample}', flush=True)
+        return rec
+    on = SW.get((trip, screen))
+    why = []
+    if on is not None and on['items'] is not None and items is not None and items < on['items']:
+        why.append(f'items {items} vs {on["items"]} online')
+    if on is None and items == 0:
+        why.append('nothing listed')
+    if load:
+        why.append(f'still loading {load}')
+    if bad:
+        why.append(f'bad text {bad}')
+    ratio = None
+    if on is not None and on['texts']:
+        ratio = len(on['texts'] & rec['texts']) / len(on['texts'])
+        if ratio < 0.5 and on['items'] is None:
+            why.append(f'only {ratio:.0%} of the online texts')
+    ok = not why
+    V.check(tag, ok, ('; '.join(why) + ' | ' if why else '') + f'items {items} (online {on["items"] if on else "-"}), texts kept {ratio if ratio is None else f"{ratio:.0%}"}, '
+            f'err {err} {extra} :: {sample}'[:600])
+    return rec
+
+
+def _sw_wait_trip(tries=6):
+    p = C.capture(4)
+    for _ in range(tries):
+        if any(re.match(r'Day \d+, ', c['label']) for c in p.clickables) or any(c['label'].startswith('Trip menu') for c in p.clickables):
+            return p
+        p = C.capture(3)
+    return None
+
+
+def _sw_open(trip):
+    """Fresh app, then the trip's page. Returns the trip page capture or None (and why in the log)."""
+    if trip == 'teton':
+        return open_live()
+    s = V.home()
+    if trip == 'yosep':
+        if not V.has(s, 'Training trips'):
+            V.find_scroll('Training trips', 8)
+        else:
+            V.tap_text(s, 'Training trips')
+        t = C.capture(3)
+        if not V.tap_text(t, 'Yosemite Winter 2027 · training') and not V.tap_text(t, 'Yosemite Winter 2027'):
+            print('INFO offsw: no Yosemite training row: ' + ' | '.join(t.all_texts)[:300], flush=True); return None
+    else:
+        name = {'yose': 'Yosemite Winter 2027', 'gt': 'Grand Teton Winter 2026'}[trip]
+        if not V.tap_text(s, name) and not V.find_scroll(name, 10):
+            print(f'INFO offsw: no {name} row: ' + ' | '.join(C.capture(0.5).all_texts)[:300], flush=True); return None
+    p = _sw_wait_trip()
+    if p is None:
+        print(f'INFO offsw: {trip} page not drawn: ' + ' | '.join(C.capture(0.5).all_texts)[:400], flush=True)
+    return p
+
+
+def _sw_tiles(s):
+    return [c for c in s.clickables if re.match(r'Day \d+, ', c['label'])]
+
+
+def _sw_day(n):
+    """Tap the week tile for day n (swiping the tile row). True when tapped."""
+    scroll_top(4)
+    s = C.capture(1)
+    for k in range(8):
+        hit = next((c for c in s.clickables if c['label'].startswith(f'Day {n}, ')), None)
+        if hit is not None:
+            C.tap(hit['xy']); return True
+        tl = _sw_tiles(s)
+        y = str(tl[0]['xy'][1]) if tl else '560'
+        lo = min((int(re.match(r'Day (\d+)', c['label']).group(1)) for c in tl), default=99)
+        if n < lo:
+            C.adb('shell', 'input', 'swipe', '200', y, '950', y, '300')
+        else:
+            C.adb('shell', 'input', 'swipe', '950', y, '200', y, '300')
+        s = C.capture(0.8)
+    return False
+
+
+def _sw_rows():
+    """Every timeline row label of the open day (scrolling down)."""
+    rows, last = [], None
+    s = C.capture(2)
+    for _ in range(7):
+        rows += [c['label'].split(' | ')[0][:60] for c in s.clickables if SW_ROW.match(c['label'])]
+        if tuple(s.all_texts) == last:
+            break
+        last = tuple(s.all_texts)
+        C.swipe_up(); s = C.capture(1.0)
+    seen = list(dict.fromkeys(rows))
+    return seen
+
+
+def _sw_stops_view(trip, phase):
+    s = C.capture(1.5)
+    tab = None
+    for k in range(4):
+        tab = next((c for c in s.clickables if c['label'].lower().startswith('stops: all')), None)
+        if tab is not None:
+            break
+        tl = _sw_tiles(s)
+        y = str(tl[0]['xy'][1]) if tl else '384'
+        C.adb('shell', 'input', 'swipe', '150', y, '1000', y, '300'); s = C.capture(1.0)
+    if tab is None:
+        _sw_rec(trip, 'stops', phase, s, items=0, extra='NO Stops tab'); return None
+    C.tap(tab['xy'])
+    v = C.capture(3)
+    cards = []
+    for k in range(4):   # offline the list may fill in late
+        cards = [c for c in v.clickables if c['label'].lower().startswith('stop card:')]
+        if cards:
+            break
+        v = C.capture(3)
+    first = v
+    names, last = [], None
+    for _ in range(10):
+        names += [c['label'].split(' | ')[0][11:50] for c in v.clickables if c['label'].lower().startswith('stop card:')]
+        if tuple(v.all_texts) == last:
+            break
+        last = tuple(v.all_texts)
+        C.swipe_up(); v = C.capture(1.0)
+    names = list(dict.fromkeys(names))
+    _sw_rec(trip, 'stops', phase, first, items=len(names), extra=f'tab "{tab["label"][:40]}" cards: ' + ', '.join(names[:8]))
+    return names
+
+
+def _sw_stop_page(trip, screen, phase, three_d=True):
+    """On an open stop page: photos + Find spot pill, the page's texts, Sun & Moon 3D. Leaves the stop page open."""
+    t = C.capture(4)
+    name = next((x for x in t.all_texts if len(x) > 3), '?')
+    pill = None
+    if V.tap_text(t, 'Open reference photos'):
+        v = C.capture(3)
+        pill = next((c['label'] for c in v.clickables if c['label'].split(' | ')[0].startswith(('Find spot', 'Your spot', 'Finding where', 'Needs a signal', 'Spot found'))), 'no pill')
+        _sw_rec(trip, screen + '-photo', phase, v, extra=f'pill {pill!r}')
+        V.back(); time.sleep(1.5)
+        t = C.capture(1.5)
+    else:
+        pill = 'no reference photo thumbnail'
+    seen, _ = V.texts_all(6)
+    keys = {k: any(k.lower() in x.lower() for x in seen) for k in ('°', 'SUN & MOON', 'T · ', 'camera', 'Sunrise', 'MAP')}
+    _sw_rec(trip, screen, phase, t, texts=seen, extra=f'{name[:40]} keys {[k for k, v in keys.items() if v]} pill {pill!r}')
+    if not three_d:
+        return
+    st = scroll_find('SUN & MOON', 10)
+    if st is None:
+        _sw_rec(trip, screen + '-3d', phase, C.capture(0.5), extra='no Sun & Moon section'); return
+    st = mid_screen(st, 'SUN & MOON')
+    V.tap_text(st, '3D', exact=True)
+    f0 = scroll_find('Open the 3D view full screen', 6)
+    if f0 is not None:
+        mid_screen(f0, 'Open the 3D view full screen')
+    c = C.capture(2); ok = False; t0 = time.time()
+    for _ in range(20):
+        if V.has(c, 'Looking '):
+            ok = True; break
+        c = C.capture(3)
+    _sw_rec(trip, screen + '-3d', phase, c, extra=f'3D drawn {ok} after {time.time() - t0:.0f} s; '
+            + ' ¦ '.join(x for x in c.all_texts if re.search(r'3D|terrain|saved|Looking|signal|sun', x, re.I))[:200])
+
+
+def _sw_back_to_trip():
+    for _ in range(3):
+        s = C.capture(1)
+        if any(c['label'].startswith('Trip menu') for c in s.clickables) or _sw_tiles(s):
+            return s
+        V.back(); time.sleep(1.5)
+    return C.capture(1)
+
+
+def _sw_trip(trip, phase, deep=True):
+    p = _sw_open(trip)
+    if p is None:
+        if phase == 'on':
+            print(f'INFO offsw: {trip} did not open online', flush=True)
+        else:
+            V.check(f'offsw-{phase}-{trip}-opens', False, 'trip page not drawn: ' + ' | '.join(C.capture(0.5).all_texts)[:300])
+        return
+    tiles = _sw_tiles(p)
+    _sw_rec(trip, 'trip', phase, p, items=len(tiles), extra='tiles: ' + ' ; '.join(c['label'][:34] for c in tiles[:4]))
+    # header buttons: weather grid, live feeds, trip menu
+    for lab, screen in (('Weather grid', 'wgrid'), ('Open the live feeds', 'feeds'), ('Trip menu', 'menu')):
+        if not deep:
+            break
+        try:
+            s = _sw_back_to_trip(); scroll_top(3); s = C.capture(1)
+            b = next((c for c in s.clickables if c['label'].startswith(lab)), None)
+            if b is None:
+                _sw_rec(trip, screen, phase, s, items=0, extra=f'no "{lab}" button'); continue
+            C.tap(b['xy']); g = C.capture(5)
+            if screen == 'wgrid':
+                for _ in range(3):
+                    if _wg_cells(g) or V.has(g, 'No forecast yet'):
+                        break
+                    g = C.capture(3)
+                _sw_rec(trip, screen, phase, g, items=len(_wg_cells(g)))
+            elif screen == 'feeds':
+                g = C.capture(4)
+                rows = [x for x in g.all_texts if re.search(r'\b(live|frozen|night|offline)\b', x, re.I)]
+                _sw_rec(trip, screen, phase, g, items=len(g.clickables), extra=' ¦ '.join(rows[:5])[:200])
+            else:
+                _sw_rec(trip, screen, phase, g)
+                if not V.tap_text(g, 'Close the menu') and not V.tap_text(g, 'Close', exact=True):
+                    V.back()
+                time.sleep(1); continue
+            V.back(); time.sleep(1.5)
+        except Exception as e:
+            print(f'INFO offsw {trip} {screen}: {e!r}', flush=True)
+    # Stops page and one stop from it
+    try:
+        _sw_back_to_trip(); scroll_top(3)
+        names = _sw_stops_view(trip, phase)
+        if names and deep:
+            scroll_top(6); v = C.capture(1)
+            card = next((c for c in v.clickables if c['label'].lower().startswith('stop card:') and 0.25 * R.screen_h() <= c['xy'][1] <= 0.8 * R.screen_h()), None)
+            if card is not None:
+                C.tap(card['xy']); _sw_stop_page(trip, 'stopA', phase)
+            V.back(); time.sleep(1.5)
+    except Exception as e:
+        print(f'INFO offsw {trip} stops: {e!r}', flush=True)
+    # every day tab
+    n_days = len(tiles) if tiles else 7
+    for n in range(1, min(n_days, 8) + 1):
+        try:
+            _sw_back_to_trip()
+            if not _sw_day(n):
+                _sw_rec(trip, f'day{n}', phase, C.capture(0.5), items=0, extra='tile not found'); continue
+            d = C.capture(3)
+            rows = _sw_rows()
+            scroll_top(5)
+            _sw_rec(trip, f'day{n}', phase, d, items=len(rows), extra='rows: ' + ' ; '.join(rows[:5]))
+            if not deep:
+                break
+        except Exception as e:
+            print(f'INFO offsw {trip} day{n}: {e!r}', flush=True)
+    if not deep:
+        return
+    # a stop from today's day (or the first day) + Tell T + day review
+    try:
+        _sw_back_to_trip()
+        today = _o3_today_tile() if trip in ('teton', 'yosep') else _sw_day(1)
+        time.sleep(2); scroll_top(5)
+        nm = _o3_open_shoot_stop()
+        if nm:
+            _sw_stop_page(trip, 'stopB', phase, three_d=False)
+        else:
+            _sw_rec(trip, 'stopB', phase, C.capture(0.5), items=0, extra='no photo stop row on the day')
+        _sw_back_to_trip()
+        if trip in ('teton', 'yosep'):
+            scroll_top(5)
+            sh = open_tell_sheet()
+            if sh is not None:
+                _sw_rec(trip, 'tellt', phase, sh)
+                close_tell_sheet()
+            else:
+                _sw_rec(trip, 'tellt', phase, C.capture(0.5), extra='no Tell T sheet (button missing or sheet did not open)')
+            # day review: today's bar, else yesterday's
+            _sw_back_to_trip(); got = None
+            for tile_shift in (0, -1):
+                if tile_shift:
+                    d0 = datetime.datetime.now(ZoneInfo('America/Denver')) - datetime.timedelta(days=1)
+                    s = C.capture(1)
+                    for _ in range(4):
+                        if V.tap_text(s, f"{d0.strftime('%a')} {d0.day}".upper(), exact=True): break
+                        C.adb('shell', 'input', 'swipe', '300', '560', '900', '560', '300'); s = C.capture(0.8)
+                scroll_top(5); s = C.capture(2)
+                b = next((c for c in s.clickables if c['label'].split(' | ')[0] in ('Review your day', 'Review this day') or c['label'].split(' | ')[0].endswith(' reviewed')), None)
+                if b is not None:
+                    C.tap(b['xy']); got = C.capture(4); break
+            if got is not None:
+                _sw_rec(trip, 'review', phase, got)
+                V.back(); time.sleep(1.5)
+            else:
+                _sw_rec(trip, 'review', phase, C.capture(0.5), extra='no review button today or yesterday')
+    except Exception as e:
+        print(f'INFO offsw {trip} stopB/tell/review: {e!r}', flush=True)
+
+
+def offline_sweep():
+    orig = V.check
+    # 1. online warm-up
+    s = V.home()
+    _sw_rec('all', 'trips', 'on', s)
+    for trip in ('teton', 'yose', 'yosep'):
+        try:
+            _sw_trip(trip, 'on')
+        except Exception as e:
+            print(f'INFO offsw online {trip}: {e!r}', flush=True)
+    # 2. no network, fresh start
+    V.net(False)
+    try:
+        ping = (C.adb('shell', 'ping', '-c', '1', '-W', '2', '8.8.8.8') or '').strip().splitlines()
+        orig('offsw-network-off', not any(' 0% packet loss' in l for l in ping), (ping[-1] if ping else 'no answer')[:100])
+        s = V.home()
+        _sw_rec('all', 'trips', 'off', s)
+        for trip in ('teton', 'yose', 'yosep'):
+            try:
+                _sw_trip(trip, 'off')
+            except Exception as e:
+                orig(f'offsw-off-{trip}', False, f'error {e!r}'[:200])
+        # 3. second fresh start after a force-stop
+        C.adb('shell', 'am', 'force-stop', V.PKG); time.sleep(3)
+        s = V.home()
+        _sw_rec('all', 'trips', 'off2', s)
+        for trip in ('teton', 'yose'):
+            try:
+                _sw_trip(trip, 'off2', deep=False)
+            except Exception as e:
+                orig(f'offsw-off2-{trip}', False, f'error {e!r}'[:200])
+        # 4. a trip never opened online
+        try:
+            _sw_trip('gt', 'cold', deep=False)
+        except Exception as e:
+            orig('offsw-cold-gt', False, f'error {e!r}'[:200])
+        orig('offsw-alive', C.app_alive())
+    finally:
+        V.net(True)
+        C.adb('shell', 'svc', 'wifi', 'enable'); C.adb('shell', 'svc', 'data', 'enable'); time.sleep(5)
+        ping = (C.adb('shell', 'ping', '-c', '1', '-W', '3', '8.8.8.8') or '').strip().splitlines()
+        print('INFO offsw network back: ' + (ping[-1] if ping else 'no answer')[:100], flush=True)
+
+
 def main():
-    sections = R.SECTIONS + (trip_order, find_spot, sun_3d, overhead_walk, stops_page, today_auto_open, side_by_side_card, plan_check_card, replan_now_card, ghost_accept, plans_tab, tell_t, tell_t_setup, faroes_3d, emily_3d, yose_3d, offline_3d, jenny_3d, offline_jenny, option3_shots, option3_checks, weather_grid, offline_o3, sense_tour, sense_tour_deep, sense_tour_deep2, sense_proof, day_review, bug_hunt2, day_ttag, day_fold)
+    sections = R.SECTIONS + (trip_order, find_spot, sun_3d, overhead_walk, stops_page, today_auto_open, side_by_side_card, plan_check_card, replan_now_card, ghost_accept, plans_tab, tell_t, tell_t_setup, faroes_3d, emily_3d, yose_3d, offline_3d, jenny_3d, offline_jenny, option3_shots, option3_checks, weather_grid, offline_o3, sense_tour, sense_tour_deep, sense_tour_deep2, sense_proof, day_review, bug_hunt2, day_ttag, day_fold, offline_sweep)
     # E2E_ONLY = comma list of section names: the workflow runs the sections on several emulators at once (16 Nov 2026)
     only = [x.strip() for x in os.environ.get('E2E_ONLY', '').split(',') if x.strip()]
     if only:
@@ -8717,7 +9071,7 @@ def main():
     for st in sections:
         # Every section starts on a fresh app (16 Nov 2026): one software-graphics freeze in 3D used to leave the app hung
         # and fail every later section with 'no Training trips row'. offline_3d makes its own fresh start.
-        if st not in (offline_3d, offline_jenny):
+        if st not in (offline_3d, offline_jenny, offline_sweep):
             try:
                 C.launch()
             except Exception as e:
