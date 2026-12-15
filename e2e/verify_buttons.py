@@ -8853,6 +8853,10 @@ def _sw_stops_view(trip, phase):
             break
         v = C.capture(3)
     first = v
+    try:   # the picture now, before the list is scrolled (else tour_shot finds the screen moved on and saves none)
+        tour_shot(f'offsw-{phase}-{trip}-stops-top', v, run='offsw')
+    except Exception as e:
+        print(f'INFO offsw stops-top shot: {e!r}', flush=True)
     names, last = [], None
     for _ in range(10):
         names += [c['label'].split(' | ')[0][11:50] for c in v.clickables if c['label'].lower().startswith('stop card:')]
