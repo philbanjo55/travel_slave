@@ -5,7 +5,6 @@ Updated: Mon 7 Dec 2026, evening ET. Every item has a fixed number (#1, #2 ...),
 Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `backlog`). Ask Claude "what's on the backlog?" for the latest.
 
 ## Now: being worked on
-- **#45 No-signal check of the TEST app:** you said yes to #3-#5 (16 Dec); one last emulator run on the final code, then it goes to your TEST app and closes.
 
 | # | Item | Status |
 |---|------|--------|
