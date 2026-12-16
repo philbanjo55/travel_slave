@@ -36,7 +36,7 @@ Shipped 7 Dec evening: #41 Tell T resent-request guard (t-notes, live ~9:15 PM E
 
 ## Decision needed (you)
 
-- **#30 Teton odds recheck, 5% cap — your call:** Faroes pair done, 3 independent checkers agree: tie (GOD 0.00 +/- 0.10, S 0.00, all good shots +0.39 +/- 0.57, no rule breaks). With the Teton results (76 weeks tie, gauntlet passes, grey-day chance honest: said 31% -> 18% vs 15% really out). My rec: yes, put it on every trip after a rolled-back live test on Teton Live + the real trip and an emulator run.
+- **#30 Teton odds recheck, 5% cap:** you said yes (16 Dec). Running: rolled-back test on Teton Live and the real trip, emulator run, then live on every trip.
 
 Nothing right now.
 
