@@ -29,10 +29,13 @@ export type Reason = 'stuck' | 'dark' | 'error';
 const isDark = (f: Frame) => f.label === 'dark' || (f.luma_mean != null && f.luma_mean < HEAL.DARK_LUMA);
 
 // Why a camera needs healing, from its newest frames (newest first), or null when it is fine.
+// Only frames taken after the last switch count: a camera just moved to a new address is judged on the new one.
 export function healReason(frames: Frame[], state?: HealState | null): Reason | null {
-  const day = frames.filter(f => (f.sun_altitude ?? -90) > HEAL.DAY_SUN).slice(0, HEAL.N);
+  const since = state?.last_switch ? Date.parse(state.last_switch) : NaN;
+  const fresh = Number.isFinite(since) ? frames.filter(f => Date.parse(f.captured_at) > since) : frames;
+  const day = fresh.filter(f => (f.sun_altitude ?? -90) > HEAL.DAY_SUN).slice(0, HEAL.N);
   if (day.length === HEAL.N && day.every(f => f.stale === true)) return 'stuck';
-  const bright = frames.filter(f => (f.sun_altitude ?? -90) > HEAL.DARK_SUN).slice(0, HEAL.N);
+  const bright = fresh.filter(f => (f.sun_altitude ?? -90) > HEAL.DARK_SUN).slice(0, HEAL.N);
   if (bright.length === HEAL.N && bright.every(isDark)) return 'dark';
   if ((state?.fails ?? 0) >= HEAL.FAILS) return 'error';
   return null;
@@ -48,23 +51,26 @@ export function shouldTry(state: HealState | null | undefined, now: Date): boole
 
 const ytThumb = (id: string) => `https://i.ytimg.com/vi/${id}/maxresdefault_live.jpg`;
 
-// The still address an owner page names now: its og:image (a YouTube live thumbnail or a SeeJH thumb, which
-// has a timed still of the same id), else the YouTube id the page repeats 3+ times.
-export function discoverFrom(html: string): string | null {
+// The still addresses an owner page names now, best first: its og:image (a YouTube live thumbnail, or a SeeJH
+// thumb, which has a timed still of the same name), then the YouTube id the page repeats 3+ times (SeeJH pages
+// repeat their own stream's id; ids named once or twice are other cameras in the page's side list).
+export function discoverFrom(html: string): string[] {
+  const out: string[] = [];
   const og = html.match(/property=["']og:image["']\s+content=["']([^"']+)/i)?.[1]
     ?? html.match(/content=["']([^"']+)["']\s+property=["']og:image["']/i)?.[1];
   if (og) {
     const yt = og.match(/ytimg\.com\/vi(?:_webp)?\/([A-Za-z0-9_-]{11})\//);
-    if (yt) return ytThumb(yt[1]);
     const sj = og.match(/cams\.seejh\.ai\/(?:thumb|still)\/([A-Za-z0-9_-]+)\.jpg/);
-    if (sj) return `https://cams.seejh.ai/still/${sj[1]}.jpg`;
+    if (yt) out.push(ytThumb(yt[1]));
+    else if (sj) out.push(`https://cams.seejh.ai/still/${sj[1]}.jpg`);
   }
   const counts = new Map<string, number>();
   for (const m of html.matchAll(/(?:youtube(?:-nocookie)?\.com\/(?:embed|live)\/|ytimg\.com\/vi\/|[?&]v=|youtu\.be\/)([A-Za-z0-9_-]{11})/g)) {
     counts.set(m[1], (counts.get(m[1]) ?? 0) + 1);
   }
   const best = [...counts.entries()].sort((a, b) => b[1] - a[1])[0];
-  return best && best[1] >= 3 ? ytThumb(best[0]) : null;
+  if (best && best[1] >= 3 && !out.includes(ytThumb(best[0]))) out.push(ytThumb(best[0]));
+  return out;
 }
 
 const bare = (u: string) => u.replace(/[?&]t=\d+$/, '');
@@ -75,7 +81,8 @@ export type Deps = {
   fetch: typeof fetch;
   now: () => Date;
   sha256: (b: Uint8Array) => Promise<string>;
-  seenBefore: (sha: string) => Promise<boolean>; // the camera saved this exact picture before (30 days)
+  seenBefore: (sha: string) => Promise<boolean>; // the camera saved this exact picture before (90 days: an old frozen
+                                                 // YouTube still sends no Last-Modified, so its picture is the only tell)
   luma?: (b: Uint8Array) => number | null;       // mean brightness, for the 'dark' case
   deadline?: number;                              // ms epoch: stop trying candidates after this
 };
@@ -123,9 +130,9 @@ export async function healCamera(cam: { code: string; image_url: string; alt_url
     try {
       const r = await d.fetch(cam.discover_url, { headers: UA, signal: AbortSignal.timeout(HEAL.FETCH_MS) });
       const html = r.ok ? (await r.text()).slice(0, 600_000) : '';
-      if (!r.ok) tried.push({ url: cam.discover_url, why: `page http ${r.status}` });
-      const found = html ? discoverFrom(html) : null;
-      if (found) cands.push(found); else if (r.ok) tried.push({ url: cam.discover_url, why: 'page names no stream' });
+      if (!r.ok) { await r.body?.cancel().catch(() => {}); tried.push({ url: cam.discover_url, why: `page http ${r.status}` }); }
+      const found = html ? discoverFrom(html) : [];
+      if (found.length) cands.push(...found); else if (r.ok) tried.push({ url: cam.discover_url, why: 'page names no stream' });
     } catch (e) { tried.push({ url: cam.discover_url, why: `page ${String((e as any)?.name ?? e).slice(0, 60)}` }); }
   }
   for (const a of cam.alt_urls ?? []) cands.push(a);

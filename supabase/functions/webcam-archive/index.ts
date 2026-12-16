@@ -58,7 +58,8 @@ import { HEAL, healCamera, healReason, shouldTry, type Frame, type Reason } from
 // this camera saved before, and not over 45 min old by its Last-Modified. A switch writes app_logs 'camera
 // healed'; when nothing works heal_state.status = 'down', one warning a day, a retry every 3 h. Healing never
 // stops the other cameras being saved (its own try/catch, 15 s per fetch, 90 s per shard run).
-// POST {heal: code, reason?, dry?} runs one camera's healing now (dry = report only, writes nothing);
+// POST {heal: code, reason?, dry?} runs one camera's healing now (dry = report only, writes nothing; a forced
+// reason skips the stuck test and is refused on a voting camera unless dry);
 // {only: code} captures just that camera (tests), with no backfill or prune.
 
 const BUCKET = 'webcams';
@@ -271,7 +272,7 @@ const labelColumns = (lab: any, model: string | null, err: string | null) => ({
   label_error: err,
 });
 
-const sha256Hex = async (b: Uint8Array) => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', b)))
+const sha256Hex = async (b: Uint8Array) => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', b as BufferSource)))
   .map(x => x.toString(16).padStart(2, '0')).join('');
 const lumaOf = (b: Uint8Array) => { try { return hazeMetrics(b).luma_mean; } catch { return null; } };
 
@@ -309,7 +310,7 @@ async function healStep(sb: any, cam: any, fetchFailed: boolean, alt: number | n
     return { reason, waiting: st.status ?? 'healing' };
   }
   const day = recent.filter(f => (f.sun_altitude ?? -90) > HEAL.DAY_SUN).slice(0, HEAL.N);
-  const since = new Date(now.getTime() - 30 * 86400_000).toISOString();
+  const since = new Date(now.getTime() - 90 * 86400_000).toISOString();
   const r = await healCamera({ ...cam, heal_state: st }, day.length ? day : recent.slice(0, HEAL.N), reason, {
     fetch, now: () => new Date(), sha256: sha256Hex, luma: lumaOf, deadline,
     seenBefore: async (sha: string) => {
@@ -328,6 +329,8 @@ async function healOne(code: string, reason: Reason | null, dry: boolean) {
   const sb = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
   const { data: cam } = await sb.from('webcam_cameras').select('*').eq('code', code).maybeSingle();
   if (!cam) return { ok: false, error: 'no such camera' };
+  // A forced reason skips the stuck test, so it may switch only a non-voting camera (tests); a voting one gets dry.
+  if (reason && !dry && cam.votes !== false) return { ok: false, error: 'forced healing only on non-voting cameras (or dry)' };
   const alt = cam.lat != null ? sunAltitude(cam.lat, cam.lng, new Date()) : null;
   const before = cam.image_url;
   const r = await healStep(sb, cam, false, alt, Date.now() + 90_000, reason, dry);

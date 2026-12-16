@@ -23,7 +23,8 @@ update webcam_cameras set discover_url = 'https://seejh.ai/live/jackson-hole-gol
   alt_urls = array['https://i.ytimg.com/vi/3mE_mpsx_nU/maxresdefault_live.jpg'] where code = 'GT-GOLF';
 update webcam_cameras set discover_url = 'https://seejh.ai/live/grand-targhee-summit-ptz/',
   alt_urls = array['https://i.ytimg.com/vi/a5jEZeNTAsE/maxresdefault_live.jpg'] where code = 'GT-TARGHEE-SUMMIT';
-update webcam_cameras set discover_url = 'https://seejh.ai/live/dornans/' where code = 'GT-DORNANS';
+update webcam_cameras set discover_url = 'https://seejh.ai/live/dornans/',
+  alt_urls = array['https://i.ytimg.com/vi/o4fKtgPVpoU/maxresdefault_live.jpg'] where code = 'GT-DORNANS';
 update webcam_cameras set discover_url = 'https://seejh.ai/live/driggs-habitat/' where code = 'GT-DRIGGS';
 update webcam_cameras set discover_url = 'https://seejh.ai/live/spring-creek-ranch/' where code = 'GT-SPRINGCREEK';
 update webcam_cameras set discover_url = 'https://seejh.ai/live/sunset-deck-cam-the-bird/' where code = 'GT-THEBIRD';
@@ -32,4 +33,7 @@ update webcam_cameras set discover_url = 'https://seejh.ai/live/grand-tetons-ida
 update webcam_cameras set discover_url = 'https://seejh.ai/live/buffalo-valley/' where code = 'GT-MORAN';
 update webcam_cameras set discover_url = 'https://seejh.ai/live/hatchet-resort/' where code = 'GT-HATCHET';
 update webcam_cameras set discover_url = 'https://seejh.ai/live/grand-teton-range/' where code = 'GT-MOOSE';
--- GT-HEARTSIX, YO-MAMMOTH: no owner page found that names the stream (left null).
+-- GT-DRIGGS / GT-SPRINGCREEK / GT-THEBIRD were added straight as SeeJH stills (no YouTube address known);
+-- GT-MORAN has no SeeJH still: its page is its only way to a new address.
+-- GT-HEARTSIX, YO-MAMMOTH: no owner page found that names the stream (heartsix.com/webcam/ names no video id,
+-- Mammoth's cam pages 404): left null, so they can only go 'down' with a daily warning.
