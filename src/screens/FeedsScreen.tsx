@@ -132,7 +132,8 @@ function CameraCard({ c, tz, paused, view, saved }: { c: FeedCamera; tz: string 
   const show = showFor({ camera: { code: c.code, name: c.name, island: '', lat: c.lat ?? 0, lng: c.lng ?? 0, image_url: c.image_url, distance_km: c.distance_km, tz: ctz },
     frame }, live, now, { sourceIso: c.live_source_time, stuck: c.status === 'frozen', night });
   const st = saved ? { text: 'Saved', color: colors.textSecondary } : paused ? { text: 'Paused', color: colors.textSecondary } : BADGE[show.badge];
-  const fresh = paused ? `Paused · ${show.line}` : show.line;
+  // the saved copy loads no camera (no signal): no 'loading the camera' on it
+  const fresh = saved ? show.line.replace(/ · loading the camera$/, '') : paused ? `Paused · ${show.line}` : show.line;
   // The reading belongs to the saved picture: no second age, but say which picture when the live one is on show.
   const read = pictureWords(c.frame?.label, c.frame?.hills_visible, c.frame?.cloud_on_hills);
   // with its day when it is not today there (sweep 2, C-10)
@@ -249,7 +250,7 @@ export default function FeedsScreen() {
             {err ? `No signal · showing cameras from ${savedWhen(data.now, tz)}` : `Showing cameras from ${savedWhen(data.now, tz)} · checking for newer…`}
           </Text>
         ) : err ? <Text style={styles.err}>{data ? `Could not refresh. Showing what was checked at ${clock(data.now, tz)}.` : err}</Text> : null}
-        {data && tzLabel ? <Text style={[styles.small, { paddingTop: spacing.md }]}>Times are trip time ({tzLabel}). Cameras reload every 30 seconds.</Text> : null}
+        {data && tzLabel ? <Text style={[styles.small, { paddingTop: spacing.md }]}>Times are trip time ({tzLabel}). {fromSaved ? '' : 'Cameras reload every 30 seconds.'}</Text> : null}
         {!data && !err ? <Text style={styles.small}>Loading…</Text> : null}
 
         {data ? <Text style={styles.section}>CAMERAS</Text> : null}
