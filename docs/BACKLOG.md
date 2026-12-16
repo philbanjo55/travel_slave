@@ -5,7 +5,7 @@ Updated: Mon 7 Dec 2026, evening ET. Every item has a fixed number (#1, #2 ...),
 Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `backlog`). Ask Claude "what's on the backlog?" for the latest.
 
 ## Now: being worked on
-- **No-signal check of the TEST app (15 Dec):** fix #1 sent to your TEST app 15 Dec: the Stops page and 'Review this day' work with no signal. #2-#5 next, one at a time.
+- **No-signal check of the TEST app (15 Dec):** fix #1 on your TEST app (Stops page + Review button). You, 16 Dec: do the rest. Building #3 Live feeds saved copy, #4 Claude spend never stuck loading, #5 never-opened trip says why; then emulator vs the current app, before / after for you.
 
 | # | Item | Status |
 |---|------|--------|
