@@ -37,7 +37,6 @@ Shipped 7 Dec evening: #41 Tell T resent-request guard (t-notes, live ~9:15 PM E
 ## Decision needed (you)
 
 - **#30 Teton odds recheck, 5% cap:** you said yes (16 Dec). Running: rolled-back test on Teton Live and the real trip, emulator run, then live on every trip.
-- **#48 How long a cloud band across the Tetons lasts (16 Dec):** measuring from two winters of camera readings how long a band below the summits lasts, how often it's gone by noon / 2 PM, and whether it clears, stays or thickens. Report only.
 
 Nothing right now.
 
