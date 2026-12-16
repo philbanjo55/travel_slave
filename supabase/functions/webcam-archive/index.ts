@@ -2,6 +2,7 @@ import { createClient } from 'jsr:@supabase/supabase-js@2';
 import { encodeBase64 } from 'jsr:@std/encoding@1/base64';
 import Anthropic from 'npm:@anthropic-ai/sdk';
 import jpeg from 'npm:jpeg-js@0.4.4';
+import { HEAL, healCamera, healReason, shouldTry, type Frame, type Reason } from './heal.ts';
 
 // WEBCAM FOG ARCHIVE
 // Every hour each active row of webcam_cameras (any trip: image_url, region,
@@ -49,6 +50,17 @@ import jpeg from 'npm:jpeg-js@0.4.4';
 // v16 (3 Nov 2026): source_time (Last-Modified, or the time in the image address after fetch's own
 // redirects, which Roundshot uses) and source_etag kept per frame; the stale trigger also flags a
 // source time over 45 min old (cameras that print no clock).
+//
+// v25 (Phil, 16 Dec 2026: "i want it to jus self heal", no alarm): after each save, a camera whose last 3
+// daylight pictures are all stale, or near-black with the sun above 5 deg, or that failed 3 daylight fetches
+// in a row, is switched by itself to a working address (heal.ts): the address its owner page names now
+// (webcam_cameras.discover_url), then each fallback (alt_urls). A candidate must be a real picture, not one
+// this camera saved before, and not over 45 min old by its Last-Modified. A switch writes app_logs 'camera
+// healed'; when nothing works heal_state.status = 'down', one warning a day, a retry every 3 h. Healing never
+// stops the other cameras being saved (its own try/catch, 15 s per fetch, 90 s per shard run).
+// POST {heal: code, reason?, dry?} runs one camera's healing now (dry = report only, writes nothing; a forced
+// reason skips the stuck test and is refused on a voting camera unless dry);
+// {only: code} captures just that camera (tests), with no backfill or prune.
 
 const BUCKET = 'webcams';
 const KEEP_DAYS = 7;
@@ -260,6 +272,71 @@ const labelColumns = (lab: any, model: string | null, err: string | null) => ({
   label_error: err,
 });
 
+const sha256Hex = async (b: Uint8Array) => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', b as BufferSource)))
+  .map(x => x.toString(16).padStart(2, '0')).join('');
+const lumaOf = (b: Uint8Array) => { try { return hazeMetrics(b).luma_mean; } catch { return null; } };
+
+// v25: one camera's healing step after its capture (or its failed fetch). Returns what happened, or null
+// when the camera is fine and nothing was written.
+async function healStep(sb: any, cam: any, fetchFailed: boolean, alt: number | null, deadline: number, force?: Reason | null, dry = false) {
+  const now = new Date();
+  let st = { ...(cam.heal_state ?? {}) };
+  const daylight = alt != null && alt > HEAL.DAY_SUN;
+  if (fetchFailed && !daylight && !force) return null;
+  if (fetchFailed) st.fails = (st.fails ?? 0) + 1;
+  const { data: frames } = await sb.from('webcam_frames')
+    .select('captured_at,sun_altitude,stale,label,luma_mean,image_sha256').eq('camera_code', cam.code)
+    .gte('captured_at', new Date(now.getTime() - 4 * 86400_000).toISOString())
+    .order('captured_at', { ascending: false }).limit(24);
+  const recent = (frames ?? []) as Frame[];
+  if (!fetchFailed && st.fails) st.fails = 0;
+  const reason = force ?? healReason(recent, st);
+  const save = async (patch: any) => {
+    if (dry) return;
+    const { error } = await sb.from('webcam_cameras').update(patch).eq('code', cam.code);
+    if (error) throw error;
+    cam.heal_state = patch.heal_state ?? cam.heal_state;
+    if (patch.image_url) cam.image_url = patch.image_url;
+    if (patch.alt_urls) cam.alt_urls = patch.alt_urls;
+  };
+  if (!reason) {
+    // fine: tidy a leftover 'down' / fail count, else write nothing
+    const changed = (cam.heal_state?.status && cam.heal_state.status !== 'ok') || (cam.heal_state?.fails ?? 0) !== (st.fails ?? 0);
+    if (changed) { await save({ heal_state: { ...st, status: 'ok', fails: st.fails ?? 0 } }); return { status: 'ok', recovered: true }; }
+    return null;
+  }
+  if (!force && !shouldTry(st, now)) {
+    if ((cam.heal_state?.fails ?? 0) !== (st.fails ?? 0)) await save({ heal_state: st });
+    return { reason, waiting: st.status ?? 'healing' };
+  }
+  const day = recent.filter(f => (f.sun_altitude ?? -90) > HEAL.DAY_SUN).slice(0, HEAL.N);
+  const since = new Date(now.getTime() - 90 * 86400_000).toISOString();
+  const r = await healCamera({ ...cam, heal_state: st }, day.length ? day : recent.slice(0, HEAL.N), reason, {
+    fetch, now: () => new Date(), sha256: sha256Hex, luma: lumaOf, deadline,
+    seenBefore: async (sha: string) => {
+      const { data } = await sb.from('webcam_frames').select('id').eq('camera_code', cam.code).eq('image_sha256', sha)
+        .gte('captured_at', since).limit(1);
+      return (data?.length ?? 0) > 0;
+    },
+  });
+  if (r.switched) await save({ image_url: r.image_url, alt_urls: r.alt_urls, heal_state: r.state });
+  else await save({ heal_state: r.state });
+  if (r.log && !dry) await sb.from('app_logs').insert({ level: r.log.level, message: r.log.message, data: r.log.data });
+  return { reason, switched: r.switched, to: r.switched ? r.image_url : null, status: r.state.status, tried: r.tried, dry };
+}
+
+async function healOne(code: string, reason: Reason | null, dry: boolean) {
+  const sb = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
+  const { data: cam } = await sb.from('webcam_cameras').select('*').eq('code', code).maybeSingle();
+  if (!cam) return { ok: false, error: 'no such camera' };
+  // A forced reason skips the stuck test, so it may switch only a non-voting camera (tests); a voting one gets dry.
+  if (reason && !dry && cam.votes !== false) return { ok: false, error: 'forced healing only on non-voting cameras (or dry)' };
+  const alt = cam.lat != null ? sunAltitude(cam.lat, cam.lng, new Date()) : null;
+  const before = cam.image_url;
+  const r = await healStep(sb, cam, false, alt, Date.now() + 90_000, reason, dry);
+  return { ok: true, code, before, after: cam.image_url, result: r ?? { status: 'fine, nothing to do' } };
+}
+
 Deno.serve(async (req) => {
   const json = (b: any, status = 200) =>
     new Response(JSON.stringify(b), { status, headers: { 'Content-Type': 'application/json' } });
@@ -307,7 +384,8 @@ Deno.serve(async (req) => {
       const agree = (k: string) => out.filter(r => Array.isArray(r[k]) && r[k][1] === r.stored[1]).length;
       return json({ ok: true, n: out.length, hills_agree_old: agree('old'), hills_agree_cached: agree('cached'), rows: out });
     }
-    if (body.shard == null && !body.backfill) {
+    if (body.heal) return json(await healOne(String(body.heal), body.reason ?? null, body.dry === true));
+    if (body.shard == null && !body.backfill && !body.only) {
       const url = `${Deno.env.get('SUPABASE_URL')}/functions/v1/webcam-archive`;
       // One after another (v22): run at once, the shards shared one worker's memory and the Teton
       // ones (the 4K Kelly picture, Claude labels) died with WORKER_RESOURCE_LIMIT on 7 Nov.
@@ -319,7 +397,7 @@ Deno.serve(async (req) => {
       }
       return json({ ok: parts.every((x: any) => x.ok), shards: parts });
     }
-    const shards = Number(body.shards ?? 1), shard = Number(body.shard ?? 0), lead = shard === 0;
+    const shards = Number(body.shards ?? 1), shard = Number(body.shard ?? 0), lead = shard === 0 && !body.only;
     const supabase = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
     const apiKey = Deno.env.get('CLAUDE_LABELS') === 'false' ? undefined : Deno.env.get('ANTHROPIC_API_KEY');
     const claude = apiKey ? new Anthropic({ apiKey }) : null;
@@ -369,7 +447,16 @@ Deno.serve(async (req) => {
 
     const results: any[] = [];
     const mine = [...(cams ?? [])].sort((a: any, b: any) => String(a.code).localeCompare(String(b.code)))
-      .filter((_: any, i: number) => i % shards === shard);
+      .filter((_: any, i: number) => i % shards === shard).filter((c: any) => !body.only || c.code === body.only);
+    let healMs = 0;
+    // v25: heal a stuck camera; never throws, never runs past the shard's 90 s healing budget.
+    const healCheck = async (cam: any, fetchFailed: boolean, alt: number | null) => {
+      if (healMs > 90_000) return null;
+      const t0 = Date.now();
+      try { return await healStep(supabase, cam, fetchFailed, alt, t0 + 60_000); }
+      catch (e) { return { heal_error: String((e as any)?.message ?? e).slice(0, 200) }; }
+      finally { healMs += Date.now() - t0; }
+    };
     for (const cam of body.backfill ? [] : mine) {
       const res: any = { camera: cam.code };
       try {
@@ -419,7 +506,13 @@ Deno.serve(async (req) => {
         if (insErr) throw insErr;
         Object.assign(res, { bytes: buf.length, label: row.label, cloud_on_hills: row.cloud_on_hills,
                              sun_on_land: row.sun_on_land, camera_time: row.camera_time_text, source_time: sourceTime, repeat, label_error: l.err });
-      } catch (e: any) { res.error = String(e?.message ?? e).slice(0, 300); }
+        const h = await healCheck(cam, false, alt);
+        if (h) res.heal = h;
+      } catch (e: any) {
+        res.error = String(e?.message ?? e).slice(0, 300);
+        const alt = cam.lat != null ? sunAltitude(cam.lat, cam.lng, now) : null;
+        if (!res.skipped) { const h = await healCheck(cam, true, alt); if (h) res.heal = h; }
+      }
       results.push(res);
     }
 
