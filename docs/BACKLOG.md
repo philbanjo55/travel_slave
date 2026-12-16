@@ -5,7 +5,7 @@ Updated: Mon 7 Dec 2026, evening ET. Every item has a fixed number (#1, #2 ...),
 Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `backlog`). Ask Claude "what's on the backlog?" for the latest.
 
 ## Now: being worked on
-- **#45 No-signal check of the TEST app (15 Dec):** fix #1 on your TEST app. #3-#5 built and passed on the emulator 16 Dec (Live feeds keeps the last pictures, Claude spend shows the last saved number, never-opened trip says why). Before / after sent; waiting on your OK.
+- **#45 No-signal check of the TEST app:** you said yes to #3-#5 (16 Dec); one last emulator run on the final code, then it goes to your TEST app and closes.
 
 | # | Item | Status |
 |---|------|--------|
@@ -16,7 +16,7 @@ Yosemite tab, 13 Dec: all 16 places signed off with you and every shot framed (E
 
 - **Sun times on clear days (Yosemite, exploration) — parked 15 Dec (you: "Park it sure"):** strong test: clear-day visits within an hour of your time 19% -> 43%, GOD a tie, S slight lean down, no rule breaks. Stays in the test lane; recheck in February.
 - **Clyde Butcher's Inspiration Point photos (Yosemite, 15 Dec):** both matched to the 3D terrain: taken at Tunnel View level, not from either Inspiration Point on the trail (Inspiration Point 26 at the lot's edge, Inspiration Point Fog at the lot's east end). Added as two new Tunnel View shots with his photos as references; star, tier and your other shots unchanged. Yours to frame in the app if you like.
-- **Which new cameras vote for T:** Tetons: Spring Creek Ranch and Beringia South look like voters; The Bird, Driggs, Heart Six need a clear day to see if the peaks are in frame. Yosemite's 3 new ones stay non-voting. After a few clear and cloudy days: each vs the current voters, then a recommendation per camera.
+- **#47 Which new cameras vote for T:** clear morning 16 Dec: Beringia South and Heart Six show the Tetons and agree with the voters so far; Spring Creek Ranch (Sleeping Indian), The Bird and Driggs show other mountains, so they can't vote. Need a few cloudy hours for Beringia and Heart Six.
 - **Yosemite stop lengths (you, 14 Dec: "If it's just a place I pull off and don't need to hike it shouldn't be more than 45 min"):** 45 min on the real trip and its practice copy for the stops with no walking route: Half Dome Overlook (was 150), Valley View (80), Stoneman Meadow (60), Swinging Bridge (50), plus Ahwahnee Meadow (60; 0.8 mi walk). Sentinel Bridge 90, El Capitan Meadow 90 and Cathedral Beach 60 put back (they have 2-4 mi walks; my mistake). Hikes kept. Tunnel View 270 and Lower Yosemite Fall 35 (1.8 mi loop): your review.
 - **Lower Yosemite Fall, new shot L2 (14 Dec):** 'Fall through the trees on the loop trail' from garretgetsaround's storm photo (stop's first photo and the shot's reference photo). Spot found by matching 3D renders to the photo, then you framed it (about 540 m out on the loop trail's west leg, 300 mm portrait). Lower Yosemite Fall now S (was B).
 
