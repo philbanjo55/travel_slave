@@ -37,6 +37,7 @@ Shipped 7 Dec evening: #41 Tell T resent-request guard (t-notes, live ~9:15 PM E
 ## Decision needed (you)
 
 - **#30 Teton odds recheck, 5% cap:** you said yes (16 Dec). Running: rolled-back test on Teton Live and the real trip, emulator run, then live on every trip.
+- **#48 How long a cloud band across the Tetons lasts:** first read used only ~2 months of live cameras (bands usually gone in 1-3 h on clear mornings). You, 16 Dec: read 5 more winters of the resort panorama archive (~2,800 pictures, ~$35) and redo it on 7 winters.
 
 Nothing right now.
 
