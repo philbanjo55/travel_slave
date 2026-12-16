@@ -36,11 +36,11 @@ Shipped 7 Dec evening: #41 Tell T resent-request guard (t-notes, live ~9:15 PM E
 
 ## Decision needed (you)
 
-- **#30 Teton odds recheck, 5% cap:** you said yes (16 Dec). Running: rolled-back test on Teton Live and the real trip, emulator run, then live on every trip.
 
 Nothing right now.
 
 ## Later (parked)
+- **F7 Faroes Live planner stuck:** its live T run has been in error since 15 Dec (statement timeout), weather refresh last ran 14 Dec. Parked until Teton work is done.
 
 - #11 App walk-through, next sweep: `docs/tests/app_sense_tour/PARKED.md`.
 - #17 Ideal light / sunrise-sunset per shot (parked 19 Nov).
