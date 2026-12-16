@@ -36,7 +36,7 @@ Shipped 7 Dec evening: #41 Tell T resent-request guard (t-notes, live ~9:15 PM E
 
 ## Decision needed (you)
 
-- **Teton odds recheck (#30), 5% cap test (you, 13 Dec):** gauntlet passed (24 scenarios, no real rule break, GOD within ±0.08 a week, S costs inside rerun noise); robot-trip copy keeps T's GOD / S stops, grey days read lower (Mon 27% -> 16%). Faroes pair still running on the server (about 1.5-2 days), then three checkers, then your OK. Fixed on the way: the stop chart could show a lab copy's curve instead of T's. Bench pause raised to 3,000 MB (you, 14 Dec).
+- **#30 Teton odds recheck, 5% cap — your call:** Faroes pair done, 3 independent checkers agree: tie (GOD 0.00 +/- 0.10, S 0.00, all good shots +0.39 +/- 0.57, no rule breaks). With the Teton results (76 weeks tie, gauntlet passes, grey-day chance honest: said 31% -> 18% vs 15% really out). My rec: yes, put it on every trip after a rolled-back live test on Teton Live + the real trip and an emulator run.
 
 Nothing right now.
 
