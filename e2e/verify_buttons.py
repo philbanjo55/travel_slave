@@ -8990,8 +8990,10 @@ def _sw_trip(trip, phase, deep=True):
                 g = C.capture(4)
                 rows = [x for x in g.all_texts if re.search(r'\b(live|frozen|night|offline)\b', x, re.I)]
                 _sw_rec(trip, screen, phase, g, items=len(g.clickables), extra=' ¦ '.join(rows[:5])[:200])
+                _sw_feeds_saved(trip, phase, g)
             else:
                 _sw_rec(trip, screen, phase, g)
+                _sw_spend(trip, phase, g)
                 if not V.tap_text(g, 'Close the menu') and not V.tap_text(g, 'Close', exact=True):
                     V.back()
                 time.sleep(1); continue
@@ -9074,6 +9076,88 @@ def _sw_trip(trip, phase, deep=True):
         print(f'INFO offsw {trip} stopB/tell/review: {e!r}', flush=True)
 
 
+# ---- offline fixes 3-5 (16 Dec 2026, Phil approved): Feeds keeps a saved copy, Claude spend never loads for ever, a trip
+# never opened with signal says why. CHECK offsw-feeds-saved, offsw-spend-not-loading, offsw-unopened-trip-words.
+SW_CAMS = {}     # trip -> camera names seen on Feeds online
+
+
+def _sw_feeds_saved(trip, phase, g):
+    # each camera card's name sits just above its 'N km from your nearest stop' line
+    tx = list(g.all_texts)
+    names = [tx[i - 1] for i, x in enumerate(tx) if i and 'km from your nearest stop' in x]
+    if phase == 'on':
+        SW_CAMS[trip] = names
+        print(f'INFO offsw-on-{trip}-feeds names {names[:6]}', flush=True); return
+    if phase != 'off' or trip != 'teton':
+        return
+    t0 = time.time(); line = None
+    for _ in range(10):   # the saved copy shows at once; 'No signal' once the call fails (solverAction gives up after 20 s)
+        line = next((x for x in g.all_texts if x.startswith('No signal · showing cameras from')), None)
+        if line:
+            break
+        g = C.capture(3)
+    kept = [n for n in SW_CAMS.get(trip, []) if n in g.all_texts]
+    try:
+        tour_shot('offsw-fix-feeds', g, run='offsw')
+    except Exception as e:
+        print(f'INFO offsw-fix-feeds shot: {e!r}', flush=True)
+    V.check('offsw-feeds-saved', bool(line) and (bool(kept) or not SW_CAMS.get(trip)),
+            f'line {line!r} after {time.time() - t0:.0f} s; cameras kept {kept[:4]} of online {SW_CAMS.get(trip, [])[:4]} :: '
+            + ' ¦ '.join(x[:40] for x in g.all_texts[:14])[:300])
+
+
+def _sw_spend(trip, phase, g):
+    if phase != 'off' or trip != 'teton':
+        if phase == 'on':
+            print(f'INFO offsw-on-{trip}-spend: ' + ' ¦ '.join(x for x in g.all_texts if 'Claude' in x)[:160], flush=True)
+        return
+    t0 = time.time(); line = None
+    for _ in range(9):    # a failed call gives up within 15 s
+        line = next((x for x in g.all_texts if x.startswith(('Claude this month', 'Claude spend'))), None)
+        if line and 'loading' not in line.lower():
+            break
+        g = C.capture(3)
+    try:
+        tour_shot('offsw-fix-spend', g, run='offsw')
+    except Exception as e:
+        print(f'INFO offsw-fix-spend shot: {e!r}', flush=True)
+    V.check('offsw-spend-not-loading', bool(line) and 'loading' not in line.lower(), f'{line!r} after {time.time() - t0:.0f} s')
+
+
+def _sw_unopened():
+    """A trip never opened with signal (Grand Teton Winter 2026: never opened in this fresh install; its saved copy is
+    also removed when the build lets run-as in). CHECK offsw-unopened-trip-words: the words and a Try again button,
+    and Try again brings the words back (still no signal)."""
+    gt = 'files/pf_cache/trip_5e247891-d800-4d07-b5e0-8ad748ae2754.json'
+    r = (C.adb('shell', 'run-as', V.PKG, 'rm', '-f', gt) or '').strip()
+    print(f'INFO offsw unopened: run-as rm -> {r[:120] or "ok"} (a release build refuses run-as; the trip is never opened in this run)', flush=True)
+    s = V.home()
+    if not V.tap_text(s, 'Grand Teton Winter 2026') and not V.find_scroll('Grand Teton Winter 2026', 10):
+        V.check('offsw-unopened-trip-words', False, 'no Grand Teton Winter 2026 row: ' + ' | '.join(C.capture(0.5).all_texts)[:300]); return
+    t0 = time.time(); g = C.capture(3); words = None
+    for _ in range(15):
+        words = next((x for x in g.all_texts if "hasn't been opened with signal" in x), None)
+        if words or any(re.match(r'Day \d+, ', c['label']) for c in g.clickables):
+            break
+        g = C.capture(3)
+    btn = next((c for c in g.clickables if c['label'].split(' | ')[0] == 'Try again'), None)
+    try:
+        tour_shot('offsw-fix-unopened', g, run='offsw')
+    except Exception as e:
+        print(f'INFO offsw-fix-unopened shot: {e!r}', flush=True)
+    again = None
+    if btn is not None:
+        C.tap(btn['xy']); h = C.capture(2)
+        for _ in range(10):
+            again = next((x for x in h.all_texts if "hasn't been opened with signal" in x), None)
+            if again:
+                break
+            h = C.capture(3)
+    V.check('offsw-unopened-trip-words', bool(words) and btn is not None and bool(again),
+            f'words {words!r} after {time.time() - t0:.0f} s, Try again {"found" if btn else "missing"}, after Try again {again is not None} :: '
+            + ' ¦ '.join(x[:50] for x in g.all_texts[:10])[:300])
+
+
 def offline_sweep():
     orig = V.check
     # 1. online warm-up
@@ -9106,6 +9190,10 @@ def offline_sweep():
             except Exception as e:
                 orig(f'offsw-off2-{trip}', False, f'error {e!r}'[:200])
         # 4. a trip never opened online
+        try:
+            _sw_unopened()
+        except Exception as e:
+            orig('offsw-unopened-trip-words', False, f'error {e!r}'[:200])
         try:
             _sw_trip('gt', 'cold', deep=False)
         except Exception as e:
