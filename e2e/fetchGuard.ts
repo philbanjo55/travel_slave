@@ -24,6 +24,8 @@ const READ_RPCS = new Set([
   't_day_seen',
   // score check (7 Dec 2026): T's shown chance per ended daylight hour vs the cameras, and T's record, a STABLE read
   't_score_check',
+  // streak on the range (17 Dec 2026, #49): today's warning line, a STABLE read
+  't_streak_now',
 ]);
 // (bug hunt 2, 7 Dec 2026: the app's new reads are all GETs, which pass on every trip: t_notes looked up before a waiting
 // Tell T note is sent again, solver_runs per plan_date (T's day plans of one date) and the 'week_apply' run an Accept that

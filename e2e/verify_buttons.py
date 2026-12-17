@@ -7,7 +7,7 @@ without changing anything: each check looks for the button, presses the safe one
 and then checks that the app is alive and the blocked request was the one expected
 (E2E_BLOCKED in the log). Prints CHECK / TEXT / INFO lines to the job log.
 """
-import os, re, sys, time, datetime
+import os, re, sys, time, datetime, json
 from zoneinfo import ZoneInfo
 sys.path.insert(0, os.path.dirname(__file__))
 import crawl as C
@@ -8708,6 +8708,152 @@ def day_fold():
 
 
 
+# ---- streak on the range (Phil, 17 Dec 2026, #49) ------------------------------------------------------------------
+# The TEST app warns on today's day card and today's stop cards when the cameras see the peaks out over a band of cloud
+# below the tops (RPC t_streak_now). Display only. The state is forced for the robot trip through RPC e2e_streak (table
+# e2e_streak_force, robot trip only), so no weather is needed. Checks streak-*; pictures '<run id>-sk' (sk-*).
+SK_LINE = "Streak on the range · T's number may be high"
+SK_SHEET = 'Most streaks clear within about an hour'
+SK_ROW = re.compile(r'^\d{1,2}:\d\d [AP]M ')
+
+
+def _sk_set(v, secs=900):
+    try:
+        j = R.rpc('e2e_streak', {'p_streak': v, 'p_secs': secs})
+        print(f'INFO streak forced {v}: {json.dumps(j)[:200]}', flush=True)
+    except Exception as e:
+        print(f'INFO e2e_streak {v} failed: {e!r}', flush=True)
+
+
+def _sk_lines(st):
+    """The streak lines on this screen: [(where, clickable)], where = 'bar' before the first stop row, else 'card'."""
+    out, row_seen = [], False
+    for c in st.clickables:
+        lab = c['label'].split(' | ')[0]
+        if SK_ROW.match(lab):
+            row_seen = True
+        if lab.startswith('Streak on the range'):
+            out.append(('card' if row_seen else 'bar', c))
+    return out
+
+
+def _sk_scan(max_steps=8):
+    """Scroll the day from the top; every streak line seen ({'bar': [labels], 'card': [labels]}) and the first capture
+    holding a card line (with that line)."""
+    R.scroll_top()
+    seen = {'bar': [], 'card': []}
+    first_card = None
+    sigs = set()
+    for k in range(max_steps):
+        st = C.capture(1)
+        if st.sig in sigs and k:
+            break
+        sigs.add(st.sig)
+        for where, c in _sk_lines(st):
+            seen[where].append(c['label'].split(' | ')[0])
+            if where == 'card' and first_card is None and 0.15 * R.screen_h() < c['xy'][1] < 0.8 * R.screen_h():
+                first_card = (st, c)
+        if first_card is not None and seen['bar']:
+            break
+        C.swipe_up()
+    return seen, first_card
+
+
+def _sk_open_sheet(st, c, tag, run):
+    C.tap(c['xy']); time.sleep(1.5)
+    sh = C.capture(1)
+    ok = V.has(sh, SK_SHEET) and V.has(sh, 'Streak on the range')
+    seen = next((t for t in sh.all_texts if 'cameras show a band below the tops' in t), '')
+    V.check(f'streak-{tag}-sheet', ok, (seen or ' ¦ '.join(sh.all_texts[:8]))[:200])
+    if ok:
+        tour_shot(f'sk-{tag}-sheet', sh, run=run)
+        close = next((x for x in sh.clickables if x['label'].split(' | ')[0] == 'Close'), None)
+        if close is not None:
+            C.tap(close['xy']); time.sleep(1.2)
+        else:
+            V.back(); time.sleep(1.2)
+        V.check(f'streak-{tag}-sheet-closes', not V.has(C.capture(1), SK_SHEET))
+
+
+def streak_warn():
+    """Phil, 17 Dec 2026 (#49): 'Streak on the range · T's number may be high' on today's day card and stop cards, a tap
+    opens one short sheet; absent when there is no streak; offline the saved answer shows with its time."""
+    run = 'sk'
+    j = R.prepare('streak')
+    today = (j or {}).get('today')
+    days = R.robot_days()
+    now = datetime.datetime.now(ZoneInfo((j or {}).get('tz') or 'America/Denver'))
+    over = R.robot_today_over(days, today, now.hour * 60 + now.minute) if today else True
+    if not today or today not in [d['date'] for d in days] or over:
+        V.check('streak-today', None, f'robot trip today {today}: not a trip day or its stops are over (the warning is today only)')
+    _sk_set(False)
+    try:
+        C.launch()
+        if R.open_robot() is None:
+            return
+        if today:
+            R.open_day(today, 'streak')
+        time.sleep(3)
+        seen, _ = _sk_scan()
+        V.check('streak-absent-when-false', not seen['bar'] and not seen['card'], json.dumps(seen)[:200])
+        R.scroll_top(); tour_shot('sk-today-off', run=run)
+        _sk_set(True)
+        # the app reads it with the planning poll (every minute); a fresh start reads it at once
+        C.launch(); R.open_robot()
+        if today:
+            R.open_day(today, 'streak-on')
+        seen, card = {'bar': [], 'card': []}, None
+        for _ in range(4):
+            time.sleep(4)
+            seen, card = _sk_scan()
+            if seen['bar']:
+                break
+        if over:
+            V.check('streak-absent-day-over', not seen['bar'] and not seen['card'], json.dumps(seen)[:200])
+            return
+        V.check('streak-daybar-line', any(l == SK_LINE for l in seen['bar']), json.dumps(seen['bar'])[:200])
+        V.check('streak-card-line', any(l == SK_LINE for l in seen['card']), f"{len(seen['card'])} card lines")
+        R.scroll_top()
+        st = C.capture(1)
+        tour_shot('sk-today-on', st, run=run)
+        bar = next((c for w, c in _sk_lines(st) if w == 'bar'), None)
+        if bar is not None:
+            _sk_open_sheet(st, bar, 'daybar', run)
+        seen2, card = _sk_scan()
+        if card is not None:
+            tour_shot('sk-card-on', card[0], run=run)
+            _sk_open_sheet(card[0], card[1], 'card', run)
+        else:
+            V.check('streak-card-sheet', False, 'no card line on screen to tap')
+        # other days carry no warning (today only)
+        days_sorted = sorted(d['date'] for d in days)
+        later = next((d for d in days_sorted if d > today), None)
+        if later and R.open_day(later, 'streak-later') is not None:
+            time.sleep(2)
+            s3, _ = _sk_scan(6)
+            V.check('streak-absent-other-day', not s3['bar'] and not s3['card'], f'{later}: {json.dumps(s3)[:160]}')
+        # offline: a fresh start with no signal shows the saved answer with its picture time
+        C.adb('shell', 'svc', 'wifi', 'disable'); C.adb('shell', 'svc', 'data', 'disable'); time.sleep(6)
+        try:
+            C.launch(); R.open_robot()
+            R.open_day(today, 'streak-off')
+            time.sleep(3)
+            s4, _ = _sk_scan(4)
+            saved = [l for l in s4['bar'] if l.startswith('Streak on the range (')]
+            V.check('streak-offline-saved', bool(saved), json.dumps(s4)[:200])
+            R.scroll_top(); tour_shot('sk-offline', run=run)
+        finally:
+            C.adb('shell', 'svc', 'wifi', 'enable'); C.adb('shell', 'svc', 'data', 'enable'); time.sleep(8)
+        # back to no streak: the line goes on the next read
+        _sk_set(False)
+        C.launch(); R.open_robot(); R.open_day(today, 'streak-gone')
+        time.sleep(4)
+        s5, _ = _sk_scan()
+        V.check('streak-gone-after', not s5['bar'] and not s5['card'], json.dumps(s5)[:200])
+    finally:
+        _sk_set(None)
+
+
 # ---- offline sweep (15 Dec 2026, Phil: the Stops page shows no stops with no signal; find what else breaks) ----------
 # Find and report only. Every screen Phil uses is read online first (so the phone saves what it saves), then with wifi,
 # data and airplane mode off from a fresh start, and compared. CHECK offsw-<phase>-<trip>-<screen>; pictures in e2e_shots
@@ -9207,7 +9353,7 @@ def offline_sweep():
 
 
 def main():
-    sections = R.SECTIONS + (trip_order, find_spot, sun_3d, overhead_walk, stops_page, today_auto_open, side_by_side_card, plan_check_card, replan_now_card, ghost_accept, plans_tab, tell_t, tell_t_setup, faroes_3d, emily_3d, yose_3d, offline_3d, jenny_3d, offline_jenny, option3_shots, option3_checks, weather_grid, offline_o3, sense_tour, sense_tour_deep, sense_tour_deep2, sense_proof, day_review, bug_hunt2, day_ttag, day_fold, offline_sweep)
+    sections = R.SECTIONS + (trip_order, find_spot, sun_3d, overhead_walk, stops_page, today_auto_open, side_by_side_card, plan_check_card, replan_now_card, ghost_accept, plans_tab, tell_t, tell_t_setup, faroes_3d, emily_3d, yose_3d, offline_3d, jenny_3d, offline_jenny, option3_shots, option3_checks, weather_grid, offline_o3, sense_tour, sense_tour_deep, sense_tour_deep2, sense_proof, day_review, bug_hunt2, day_ttag, day_fold, offline_sweep, streak_warn)
     # E2E_ONLY = comma list of section names: the workflow runs the sections on several emulators at once (16 Nov 2026)
     only = [x.strip() for x in os.environ.get('E2E_ONLY', '').split(',') if x.strip()]
     if only:

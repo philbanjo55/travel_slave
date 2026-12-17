@@ -29,6 +29,8 @@ import type { DayScore } from '../../services/plannerDay';
 import type { ReviewBar } from '../../services/dayReviewPure';
 import { MISSED_RED } from './MarkShot';
 import { useDayBarFolded } from '../../services/dayBarFold';
+import { StreakLine } from './StreakWarning';
+import type { StreakShown } from '../../services/streakPure';
 
 // Planner redesign, option 3 "Week strip on top" (Phil, 28 Nov 2026; mockup https://claude.ai/artifact/6bFbuwwtbZDFQLeDVYQ7Po).
 // The pieces the trip page uses when OPTION3_UI is on: the one Re-plan button with T's plan time under it, the week strip
@@ -256,7 +258,7 @@ const hm = (m: number) => `${Math.floor(m / 60)} h ${String(Math.round(m % 60)).
 // The day card, planner look round 2 (Phil, 28 Nov 2026): T's number big with two thin bars against yours, the driving
 // against yours, T's changes as short chips (a tap says why), the plan check as one amber row only when it found
 // something, and Tell T | Use T's plan. Details holds the rest (every reason, the week, an OK plan check, day weather).
-export function DayBar({ tripId, date, planner, score, past, places, onUse, details, weather, days, weekSame, earlier, newestAt, dayReview, reviewLine, onReview, onNotDone }: {
+export function DayBar({ tripId, date, planner, score, past, places, onUse, details, weather, days, weekSame, earlier, newestAt, dayReview, reviewLine, onReview, onNotDone, streak }: {
   tripId: string; date: string; planner: DayPlanner | null; score: DayScore | null; past: boolean; places: string[];
   onUse: () => void; details: string[]; weather?: React.ReactNode; days?: any[]; weekSame?: boolean;
   // End-of-day review (Phil, 6 Dec 2026; services/dayReviewPure reviewBar): what the bar of a day that is over says.
@@ -268,6 +270,8 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
   newestAt?: string | null;
   // today only: what T's plan and your list did differently in the part of the day that is over (NEWER-1)
   earlier?: EarlierDiff | null;
+  // today only (the trip page passes it for today): a streak on the range (services/streak), one line, folded or open
+  streak?: StreakShown | null;
 }) {
   const [open, setOpen] = useState(false);
   // folded to one line (Phil, 8 Dec 2026, #43): T's number, the change count and the buttons; warnings still show
@@ -381,6 +385,7 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
       <View style={styles.bar}>
         <Text style={styles.barSub}>{!planner ? "Loading T's plan…" : planner.run ? 'T has no plan for this day yet.'
           : planner.offline ? "No signal, and T's plan for this day is not saved on this phone." : 'Not planned yet: tap Re-plan from now on.'}</Text>
+        {streak ? <StreakLine streak={streak} tz={tz} /> : null}
         {weather}
       </View>
     );
@@ -426,6 +431,7 @@ export function DayBar({ tripId, date, planner, score, past, places, onUse, deta
   const reachDay = dayFc?.reach_from && dayFc.reach_from > format(new Date(clockNow), 'yyyy-MM-dd') ? format(parseISO(dayFc.reach_from), 'EEE d MMM') : null;
   return (
     <View key="plan" style={styles.bar}>
+      {!past && streak ? <StreakLine streak={streak} tz={tz} /> : null}
       {!past && typicalDay ? (
         <View style={styles.fcLine} accessibilityLabel="Too far out for a forecast. Planned on typical light.">
           <Ionicons name="cloud-offline-outline" size={14} color="#d9b45a" />
