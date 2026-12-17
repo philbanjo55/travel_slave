@@ -105,6 +105,7 @@ label:
 hills_visible: the hills in view can be seen to their tops.
 cloud_on_hills: where the lowest cloud sits relative to the hills.
 sun_on_land: direct sunlight is falling on the land or sea in view (shadows, sunlit patches), not just a bright overcast sky.
+band_below_tops: a band, streak or layer of cloud lies across the mountain slopes below the summits while the tops above it show. False when the tops are hidden, when no cloud touches the slopes, or when the mountains cannot be judged.
 camera_time: the date and time printed on the image (caption bar or overlay), written YYYY-MM-DD HH:MM in 24-hour time (do not convert time zones). A date printed like 12/04/2026 is month first (US style: 4 December). A time with AM or PM is a 12-hour clock: write 1:32 PM as 13:32. An empty string if none is printed.
 confidence: 0 to 1. note: one short sentence on what decided it.`;
 const PROMPT = (region: string, name: string, place: string, hint: string) => `You are labelling a ${region ? region + ' ' : ''}webcam frame for a landscape photographer's weather archive. The labels are scored against forecasts, so judge only what the image shows.
@@ -117,7 +118,7 @@ ${RULES}`;
 const SCHEMA = {
   type: 'object',
   additionalProperties: false,
-  required: ['label', 'hills_visible', 'cloud_on_hills', 'sea_visible', 'rain_or_wet_lens', 'sun_on_land', 'camera_time', 'confidence', 'note'],
+  required: ['label', 'hills_visible', 'cloud_on_hills', 'sea_visible', 'rain_or_wet_lens', 'sun_on_land', 'band_below_tops', 'camera_time', 'confidence', 'note'],
   properties: {
     label: { type: 'string', enum: LABELS },
     hills_visible: { type: 'boolean' },
@@ -125,6 +126,7 @@ const SCHEMA = {
     sea_visible: { type: 'boolean' },
     rain_or_wet_lens: { type: 'boolean' },
     sun_on_land: { type: 'boolean' },
+    band_below_tops: { type: 'boolean' },
     camera_time: { type: 'string' },
     confidence: { type: 'number' },
     note: { type: 'string' },
@@ -265,6 +267,7 @@ const labelColumns = (lab: any, model: string | null, err: string | null) => ({
   sea_visible: typeof lab?.sea_visible === 'boolean' ? lab.sea_visible : null,
   rain_or_wet_lens: typeof lab?.rain_or_wet_lens === 'boolean' ? lab.rain_or_wet_lens : null,
   sun_on_land: typeof lab?.sun_on_land === 'boolean' ? lab.sun_on_land : null,
+  band_below_tops: typeof lab?.band_below_tops === 'boolean' ? lab.band_below_tops : null,
   label_confidence: typeof lab?.confidence === 'number' ? lab.confidence : null,
   label_note: typeof lab?.note === 'string' ? lab.note.slice(0, 500) : null,
   camera_time_text: typeof lab?.camera_time === 'string' && lab.camera_time.trim() ? lab.camera_time.trim().slice(0, 40) : null,
