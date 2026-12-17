@@ -368,7 +368,7 @@ export type StopSettings = {
   needs_peaks?: boolean | null;
   star_vantage_id: string | null; shot_status: ShotStatus; source: 'suggested' | 'phil';
 };
-export type StopShot = { vantage_id: string; position: number; name: string; code?: string | null };
+export type StopShot = { vantage_id: string; position: number; name: string };
 export const TIER_CHOICES = ['GOD', 'S', 'A', 'B', 'C', 'D', 'F'];
 export const LIGHT_CHOICES: { key: Light; text: string }[] = [
   { key: 'front', text: 'Front' }, { key: 'side', text: 'Side' }, { key: 'back', text: 'Back' }, { key: 'soft', text: 'Soft' },
@@ -457,23 +457,9 @@ export async function fetchTripFrames(tripId: string): Promise<CameraFrame[]> {
 
 // Claude API spend this UTC month (webcam labels etc.), capped server-side.
 export type ClaudeSpend = { month_usd: number; cap_usd: number; calls: number; today_usd: number; last_at: string | null };
-// The last answer is kept on the phone (offline sweep 2, Dec 2026: with no signal the trip menu read 'Claude spend:
-// loading…' for ever), so the menu can show it with its time.
-const SPEND_KEY = 'pf_claude_spend';
-export type SavedSpend = { spend: ClaudeSpend; at: string };
 export async function fetchClaudeSpend(): Promise<ClaudeSpend | null> {
-  const ask = supabase.rpc('claude_spend_summary').then(({ data, error }) => (error || !data ? null : (data as ClaudeSpend)));
-  const late = new Promise<null>(res => setTimeout(() => res(null), 15_000));
-  const s = await Promise.race([ask, late]).catch(() => null);
-  if (s) AsyncStorage.setItem(SPEND_KEY, JSON.stringify({ spend: s, at: new Date().toISOString() })).catch(() => {});
-  return s;
-}
-export async function savedClaudeSpend(): Promise<SavedSpend | null> {
-  try {
-    const v = await AsyncStorage.getItem(SPEND_KEY);
-    const j = v ? JSON.parse(v) : null;
-    return j?.spend && typeof j.spend.month_usd === 'number' && j.at ? (j as SavedSpend) : null;
-  } catch { return null; }
+  const { data, error } = await supabase.rpc('claude_spend_summary');
+  return error ? null : (data as ClaudeSpend);
 }
 export const spendLine = (s: ClaudeSpend) =>
   `Claude this month: $${s.month_usd.toFixed(2)} of $${s.cap_usd} (today $${s.today_usd.toFixed(2)})`;

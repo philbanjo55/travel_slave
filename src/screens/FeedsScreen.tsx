@@ -9,8 +9,6 @@ import { useLive, useNow, showFor } from '../components/planner/CameraView';
 import { nightAt, pictureClock, pictureWords, readingLine, CamBadge } from '../services/cameraAge';
 import { colors, typography, spacing } from '../theme';
 import { useTripStore } from '../store/tripStore';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { savedPictures } from '../services/cameraCache';
 
 // Feeds (TEST app only, Phil 3 Nov 2026): every live feed for the trip on one page, an addition to
 // the stop pages. Cameras within 50 km with what the archive saw (live, frozen, night, offline) and
@@ -39,25 +37,6 @@ type Feeds = {
 };
 
 const REFRESH_MS = 60_000;
-// The last answer is kept on the phone per trip (offline sweep 2, Dec 2026: with no signal the page showed nothing and
-// said 'weak signal?'), shown with no signal under 'No signal · showing cameras from <time>'.
-const SAVED_KEY = (tripId: string) => `pf_feeds_${tripId}`;
-async function readSaved(tripId: string): Promise<Feeds | null> {
-  try {
-    const v = await AsyncStorage.getItem(SAVED_KEY(tripId));
-    const j = v ? JSON.parse(v) : null;
-    if (!j || !Array.isArray(j.cameras) || !j.now) return null;
-    // each camera's own picture saved on the phone (cameraCache), when it has one: the copy's links have expired
-    const pics = await savedPictures().catch(() => ({} as Record<string, { url: string; taken_at: string }>));
-    j.cameras = j.cameras.map((c: FeedCamera) => {
-      const p = pics[c.code];
-      if (!p) return c;
-      if (c.frame && p.taken_at < c.frame.taken_at) return c;
-      return { ...c, frame: { ...(c.frame ?? { label: null, hills_visible: null, cloud_on_hills: null, note: null }), url: p.url, taken_at: p.taken_at } };
-    });
-    return j as Feeds;
-  } catch { return null; }
-}
 const STATUS: Record<FeedCamera['status'], { text: string; color: string }> = {
   live: { text: 'Live', color: colors.signalOk },
   frozen: { text: 'Stuck', color: '#d9a441' },
@@ -102,10 +81,6 @@ function tzName(tz: string | null | undefined): string | null {
 const STATION_OLD_MIN = 180;
 const STATION_DEAD_MIN = 24 * 60;
 const ageMin = (iso: string) => (Date.now() - Date.parse(iso)) / 60000;
-// "3:20 PM", or "Dec 14, 3:20 PM" when it is not today there
-function savedWhen(iso: string, tz: string | null): string {
-  return dayIn(iso, tz) === dayIn(new Date().toISOString(), tz) ? clock(iso, tz) : `${dayIn(iso, tz)}, ${clock(iso, tz)}`;
-}
 
 type View_ = { y: number; h: number };
 
@@ -113,14 +88,14 @@ type View_ = { y: number; h: number };
 // 2026: "if I'm there I wanna see live at the moment it loads"). The archived picture shows
 // until the live one arrives, and stays if the camera stops answering. Cards far off screen
 // stop downloading and keep their last picture.
-function CameraCard({ c, tz, paused, view, saved }: { c: FeedCamera; tz: string | null; paused: boolean; view: View_ | null; saved?: boolean }) {
+function CameraCard({ c, tz, paused, view }: { c: FeedCamera; tz: string | null; paused: boolean; view: View_ | null }) {
   const [box, setBox] = useState<{ y: number; h: number } | null>(null);
   const near = !view || !box || (box.y + box.h > view.y - view.h * 0.5 && box.y < view.y + view.h * 1.5);
   // The archived picture's address is signed again on every refresh, so a new address does not
   // mean a new picture: keep the old one while the picture is the same.
   const shown = useRef<{ taken: string | null; url: string | null }>({ taken: null, url: null });
   if (c.frame?.taken_at !== shown.current.taken || !shown.current.url) shown.current = { taken: c.frame?.taken_at ?? null, url: c.frame?.url ?? null };
-  const live = useLive({ code: c.code, name: c.name, island: '', lat: 0, lng: 0, image_url: c.image_url, live_url: c.live_url, live_time: c.live_time, distance_km: c.distance_km, tz: c.tz }, true, undefined, paused || !near || !!saved);
+  const live = useLive({ code: c.code, name: c.name, island: '', lat: 0, lng: 0, image_url: c.image_url, live_url: c.live_url, live_time: c.live_time, distance_km: c.distance_km, tz: c.tz }, true, undefined, paused || !near);
   const now = useNow();
   const ctz = c.tz ?? tz;
   // Walk-through X6 (1 Dec 2026): ONE age per picture, its own; "Live" only when that is recent; a still with no
@@ -131,9 +106,8 @@ function CameraCard({ c, tz, paused, view, saved }: { c: FeedCamera; tz: string 
   const night = nightAt(c.lat, c.lng, now) ?? c.status === 'night';
   const show = showFor({ camera: { code: c.code, name: c.name, island: '', lat: c.lat ?? 0, lng: c.lng ?? 0, image_url: c.image_url, distance_km: c.distance_km, tz: ctz },
     frame }, live, now, { sourceIso: c.live_source_time, stuck: c.status === 'frozen', night });
-  const st = saved ? { text: 'Saved', color: colors.textSecondary } : paused ? { text: 'Paused', color: colors.textSecondary } : BADGE[show.badge];
-  // the saved copy loads no camera (no signal): no 'loading the camera' on it
-  const fresh = saved ? show.line.replace(/ · loading the camera$/, '') : paused ? `Paused · ${show.line}` : show.line;
+  const st = paused ? { text: 'Paused', color: colors.textSecondary } : BADGE[show.badge];
+  const fresh = paused ? `Paused · ${show.line}` : show.line;
   // The reading belongs to the saved picture: no second age, but say which picture when the live one is on show.
   const read = pictureWords(c.frame?.label, c.frame?.hills_visible, c.frame?.cloud_on_hills);
   // with its day when it is not today there (sweep 2, C-10)
@@ -168,8 +142,6 @@ export default function FeedsScreen() {
   const { tripId } = (useRoute().params ?? {}) as { tripId: string };
   const focused = useIsFocused();
   const [data, setData] = useState<Feeds | null>(null);
-  const [fromSaved, setFromSaved] = useState(false);
-  const gotFresh = useRef(false);
   const [err, setErr] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [active, setActive] = useState(AppState.currentState === 'active');
@@ -180,22 +152,12 @@ export default function FeedsScreen() {
 
   const load = useCallback(async () => {
     setLoading(true);
-    try {
-      const j = await solverAction<Feeds>({ action: 'feeds', trip_id: tripId });
-      gotFresh.current = true; setData(j); setFromSaved(false); setErr(null);
-      AsyncStorage.setItem(SAVED_KEY(tripId), JSON.stringify(j)).catch(() => {});
-    }
+    try { setData(await solverAction<Feeds>({ action: 'feeds', trip_id: tripId })); setErr(null); }
     catch (e: any) {
       const m = String(e?.message ?? e);
       setErr(/weak signal|network|fetch/i.test(m) ? 'Feeds did not load (weak signal?). Pull down to try again.' : `Feeds did not load: ${m}`);
     }
     finally { setLoading(false); }
-  }, [tripId]);
-  // the phone's copy first, shown until (or unless) the server answers
-  useEffect(() => {
-    let live = true;
-    readSaved(tripId).then(j => { if (live && j && !gotFresh.current) { setData(j); setFromSaved(true); } });
-    return () => { live = false; };
   }, [tripId]);
   useEffect(() => {
     if (!focused || !active) return;
@@ -233,7 +195,7 @@ export default function FeedsScreen() {
         </TouchableOpacity>
         <Text style={styles.headerTitle}>Feeds</Text>
         {loading ? <ActivityIndicator size="small" color={colors.textSecondary} /> : null}
-        {data?.cameras.length && !fromSaved ? (
+        {data?.cameras.length ? (
           <TouchableOpacity onPress={() => setPaused(p => !p)} style={styles.pauseBtn} accessibilityLabel={paused ? 'Resume live' : 'Pause live'}>
             <Ionicons name={paused ? 'play' : 'pause'} size={14} color={colors.textPrimary} />
             <Text style={styles.pauseText}>{paused ? 'Resume' : 'Pause'}</Text>
@@ -245,17 +207,13 @@ export default function FeedsScreen() {
         onScroll={e => { listY.current = e.nativeEvent.contentOffset.y; setView(v => v ? { ...v, y: listY.current } : v); }}
         scrollEventThrottle={400}
         refreshControl={<RefreshControl refreshing={false} onRefresh={load} tintColor={colors.textSecondary} />}>
-        {data && fromSaved ? (
-          <Text style={styles.err} accessibilityLabel={`${err ? 'No signal' : 'Saved copy'} · showing cameras from ${savedWhen(data.now, tz)}`}>
-            {err ? `No signal · showing cameras from ${savedWhen(data.now, tz)}` : `Showing cameras from ${savedWhen(data.now, tz)} · checking for newer…`}
-          </Text>
-        ) : err ? <Text style={styles.err}>{data ? `Could not refresh. Showing what was checked at ${clock(data.now, tz)}.` : err}</Text> : null}
-        {data && tzLabel ? <Text style={[styles.small, { paddingTop: spacing.md }]}>Times are trip time ({tzLabel}). {fromSaved ? '' : 'Cameras reload every 30 seconds.'}</Text> : null}
+        {err ? <Text style={styles.err}>{data ? `Could not refresh. Showing what was checked at ${clock(data.now, tz)}.` : err}</Text> : null}
+        {data && tzLabel ? <Text style={[styles.small, { paddingTop: spacing.md }]}>Times are trip time ({tzLabel}). Cameras reload every 30 seconds.</Text> : null}
         {!data && !err ? <Text style={styles.small}>Loading…</Text> : null}
 
         {data ? <Text style={styles.section}>CAMERAS</Text> : null}
         {data && !data.cameras.length ? <Text style={styles.small}>No cameras within 50 km of this trip.</Text> : null}
-        {data?.cameras.map(c => <CameraCard key={c.code} c={c} tz={tz} paused={paused} view={view} saved={fromSaved} />)}
+        {data?.cameras.map(c => <CameraCard key={c.code} c={c} tz={tz} paused={paused} view={view} />)}
 
         {stations.length ? <Text style={styles.section}>AIRPORT REPORT</Text> : null}
         {reporting.map(s => {

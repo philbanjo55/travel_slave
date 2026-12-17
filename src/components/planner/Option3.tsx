@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { format, parseISO } from 'date-fns';
 import { colors, spacing, radius } from '../../theme';
-import { ClaudeSpend, DayChange, EarlierDiff, PlanRun, clock12, clockAt, dateAt, dayChanges, dayClockAt, earlierDiff, earlierDiffers, earlierWords, fetchClaudeSpend, labelMinutes, SavedSpend, savedClaudeSpend, spendLine, tzMinutes } from '../../services/planner';
+import { ClaudeSpend, DayChange, EarlierDiff, PlanRun, clock12, clockAt, dateAt, dayChanges, dayClockAt, earlierDiff, earlierDiffers, earlierWords, fetchClaudeSpend, labelMinutes, spendLine, tzMinutes } from '../../services/planner';
 import { VERDICT_COLOR, VERDICT_TEXT, isLightOnly, planTen, planVisits, planKindPlain, tenPct, tenShown, tenText, tenVerdict, tileWords } from '../../services/plannerWords';
 import { TWeek, samePlace } from '../../services/plannerWeekPure';
 import { failReplanNow, useReplanNow } from '../../services/replanNowStore';
@@ -615,22 +615,7 @@ export function TripMenu({ visible, onClose, tripId, tripTitle, tripTz, onOpenPl
 }) {
   const insets = useSafeAreaInsets();
   const [spend, setSpend] = useState<ClaudeSpend | null>(null);
-  // no signal: the phone's last answer with its time, else 'not available offline' once the call fails (never an
-  // endless 'loading', offline sweep 2)
-  const [saved, setSaved] = useState<SavedSpend | null>(null);
-  const [spendFailed, setSpendFailed] = useState(false);
-  useEffect(() => {
-    if (!visible) return;
-    let live = true;
-    setSpendFailed(false);
-    savedClaudeSpend().then(x => { if (live) setSaved(x); });
-    fetchClaudeSpend().then(x => { if (!live) return; if (x) setSpend(x); else setSpendFailed(true); })
-      .catch(() => { if (live) setSpendFailed(true); });
-    return () => { live = false; };
-  }, [visible]);
-  const spendText = spend ? spendLine(spend)
-    : saved ? `${spendLine(saved.spend)} · saved ${dayClockAt(saved.at, tripTz ?? undefined)}${spendFailed ? ', no signal' : ''}`
-    : spendFailed ? 'Claude spend: not available offline' : 'Claude spend: loading…';
+  useEffect(() => { if (visible) fetchClaudeSpend().then(setSpend).catch(() => {}); }, [visible]);
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       <TouchableOpacity style={styles.dim} activeOpacity={1} onPress={onClose} accessibilityLabel="Close the menu" />
@@ -638,7 +623,7 @@ export function TripMenu({ visible, onClose, tripId, tripTitle, tripTz, onOpenPl
         <ScrollView contentContainerStyle={{ gap: spacing.sm }}>
           <Text style={styles.sheetTitle}>{tripTitle}</Text>
           <NightlyToggle tripId={tripId} tripTitle={tripTitle} tripTz={tripTz} />
-          <Text style={styles.menuLine}>{spendText}</Text>
+          <Text style={styles.menuLine}>{spend ? spendLine(spend) : 'Claude spend: loading…'}</Text>
           <TouchableOpacity style={styles.menuBtn} onPress={() => { onClose(); onOpenPlanner(); }} accessibilityRole="button"
             accessibilityLabel="Open the Planner">
             <Ionicons name="sparkles-outline" size={16} color={colors.textPrimary} />

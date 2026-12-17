@@ -115,9 +115,7 @@ export function useTripSettings(tripId: string | null | undefined): { settings: 
     if (!tripId || !focused) return;
     let alive = true;
     const put = (r: TripSetting[] | null) => { if (r && alive) { memory[tripId] = r; setRows(r); } };
-    // every reader that mounted before the first copy landed gets it too (not only the first one; the others used to wait
-    // for the server read to fail before showing the phone's copy)
-    if (!memory[tripId]) savedTripSettings(tripId).then(r => put(memory[tripId] ?? r)).catch(() => {});
+    if (!memory[tripId]) savedTripSettings(tripId).then(r => { if (!memory[tripId]) put(r); }).catch(() => {});
     tripSettingsRows(tripId, 20_000).then(put).catch(() => {});
     return () => { alive = false; };
   }, [tripId, focused, changes]);

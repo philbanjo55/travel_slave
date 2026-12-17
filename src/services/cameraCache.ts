@@ -63,16 +63,6 @@ export async function cachedTrip(tripId: string): Promise<CameraFrame[] | null> 
   }
 }
 
-// The saved picture file of each camera that has one on the phone, by code (the Feeds page's saved copy shows these
-// with no signal: its own links are signed for an hour).
-export async function savedPictures(): Promise<Record<string, { url: string; taken_at: string }>> {
-  const latest = await readLatest();
-  const out: Record<string, { url: string; taken_at: string }> = {};
-  const list = await present(Object.values(latest));
-  for (const c of list) if (c.frame?.url) out[c.camera.code] = { url: c.frame.url, taken_at: c.frame.taken_at ?? c.frame.captured_at };
-  return out;
-}
-
 // Saves each camera's picture (downloaded once per frame) into the shared
 // store, keeping whichever frame is newer, and returns the list showing the
 // newest picture of each camera. A picture that fails to download keeps

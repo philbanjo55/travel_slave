@@ -2,7 +2,6 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as FileSystem from 'expo-file-system/legacy';
 import { T_SOURCES_NORTH, T_SOURCES_SOUTH } from './stopPagePure';
 import { OPTION3_UI } from '../utils/variant';
-import { isLegacyCacheKey } from './legacyKeys';
 
 // WHERE THINGS LIVE
 //
@@ -24,9 +23,10 @@ const tripFile   = (tripId: string) => `${CACHE_DIR}trip_${tripId}.json`;
 const photosFile = (tripId: string) => `${CACHE_DIR}photos_${tripId}.json`;
 const weatherFile = (tripId: string, dayId: string) => `${CACHE_DIR}wx_${tripId}_${dayId}.json`;
 
-// The AsyncStorage keys the cache used to live under (services/legacyKeys: exact shapes, so a live key that shares a
-// prefix, such as pf_trip_tiers_<trip>, is never removed). Removed once the file copy has landed, so the database stops
-// carrying megabytes it no longer needs and the trips list has room to write.
+// The AsyncStorage keys the cache used to live under. Removed once the file
+// copy has landed, so the database stops carrying megabytes it no longer
+// needs and the trips list has room to write.
+const LEGACY_PREFIXES = ['pf_trip_', 'pf_tripwx_', 'pf_photos_', 'pf_weather_day_', 'pf_weather_stop_'];
 
 async function ensureDir(): Promise<void> {
   const info = await FileSystem.getInfoAsync(CACHE_DIR);
@@ -153,7 +153,7 @@ export async function storageReport(): Promise<{ totalKb: number; fileKb: number
 async function pruneLegacyEntries(): Promise<number> {
   try {
     const keys = await AsyncStorage.getAllKeys();
-    const stale = keys.filter(isLegacyCacheKey);
+    const stale = keys.filter(k => LEGACY_PREFIXES.some(p => k.startsWith(p)));
     if (stale.length) await AsyncStorage.multiRemove(stale as string[]);
     return stale.length;
   } catch {

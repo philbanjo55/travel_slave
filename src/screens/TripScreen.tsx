@@ -76,7 +76,6 @@ export default function TripScreen() {
   const tPlans = useTPlans(OPTION3_UI ? tripId : null);
   const jumpDate: string | undefined = route.params?.date;
   const { loadTrip, isSyncing, setCurrentDay } = useTripStore();
-  const loadFailedFor = useTripStore(s => s.loadFailedFor);
   // Only this trip's data: while another trip is in memory the page shows its spinner.
   const currentTripData = useTripData(tripId);
   // Every day's rows in clock order (App walk-through T1, 1 Dec 2026: Sat read 7:15, 8:15, 12:10, then 9:00 AM ...). The
@@ -662,27 +661,6 @@ export default function TripScreen() {
   }, [activeDay, currentTripData]);
 
   if (!currentTripData) {
-    // A trip never opened with signal has no saved copy: once its read fails, say so (offline sweep 2, Dec 2026: an
-    // endless spinner with no words).
-    if (loadFailedFor === tripId) {
-      return (
-        <SafeAreaView style={styles.loading} edges={['top', 'bottom']}>
-          <View style={styles.noCopy}>
-            <Ionicons name="cloud-offline-outline" size={32} color={colors.textSecondary} />
-            <Text style={styles.noCopyText} accessibilityLabel="Trip not saved on this phone">
-              No signal, and this trip hasn't been opened with signal yet. Open it once with signal to keep it on the phone.
-            </Text>
-            <TouchableOpacity style={styles.noCopyBtn} onPress={() => { loadedAt.current = Date.now(); loadTrip(tripId); }}
-              accessibilityRole="button" accessibilityLabel="Try again">
-              <Text style={styles.noCopyBtnText}>Try again</Text>
-            </TouchableOpacity>
-            <TouchableOpacity onPress={() => navigation.goBack()} accessibilityRole="button" accessibilityLabel="Back to trips">
-              <Text style={styles.noCopyBack}>Back</Text>
-            </TouchableOpacity>
-          </View>
-        </SafeAreaView>
-      );
-    }
     return (
       <View style={styles.loading}>
         <ActivityIndicator color={colors.accent} size="large" />
@@ -1257,11 +1235,6 @@ function AcceptBar({ a }: { a: AcceptStep }) {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.background, overflow: 'hidden' },
   loading: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: colors.background },
-  noCopy: { alignItems: 'center', paddingHorizontal: spacing.xl, gap: spacing.md },
-  noCopyText: { ...typography.bodyLarge, color: colors.textPrimary, textAlign: 'center' },
-  noCopyBtn: { borderWidth: 1, borderColor: colors.textPrimary, borderRadius: radius.md, paddingHorizontal: spacing.lg, paddingVertical: spacing.sm },
-  noCopyBtnText: { ...typography.bodyLarge, color: colors.textPrimary, fontWeight: '600' },
-  noCopyBack: { ...typography.bodyMedium, color: colors.textSecondary, padding: spacing.sm },
   header: {
     flexDirection: 'row', alignItems: 'center',
     paddingHorizontal: spacing.lg, paddingVertical: spacing.md,

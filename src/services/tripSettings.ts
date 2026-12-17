@@ -21,7 +21,7 @@ export function tripSettingsRows(tripId: string, maxAgeMs = 10 * 60_000): Promis
   if (hit && Date.now() - hit.at < maxAgeMs) return hit.rows;
   const rows: Promise<TripSetting[] | null> = fetchTripSettings(tripId).then(r => {
     const j = JSON.stringify(r);
-    AsyncStorage.setItem(KEY(tripId), j).catch(e => console.warn('[tripSettings] phone copy not saved', e));
+    AsyncStorage.setItem(KEY(tripId), j).catch(() => {});
     // a read that brings something new: every reader shows it (the Stops page asks on focus, the trip page each minute)
     const before = lastRead.get(tripId);
     lastRead.set(tripId, j);

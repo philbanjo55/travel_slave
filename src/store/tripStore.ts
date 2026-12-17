@@ -74,9 +74,6 @@ interface TripState {
   currentDayIndex: number;
   isOffline: boolean;
   isSyncing: boolean;
-  // The trip whose read failed with no saved copy on the phone (a trip never opened with signal): the trip page says
-  // so instead of an endless spinner (offline sweep 2, Dec 2026). Cleared when a read of it starts again.
-  loadFailedFor: string | null;
 
   // Actions
   loadTrips: () => Promise<void>;
@@ -95,7 +92,6 @@ export const useTripStore = create<TripState>((set, get) => ({
   currentDayIndex: 0,
   isOffline: false,
   isSyncing: false,
-  loadFailedFor: null,
 
   loadTrips: async () => {
     // Try cache first
@@ -120,7 +116,6 @@ export const useTripStore = create<TripState>((set, get) => ({
     // up while this one loads: the screens show their spinner instead.
     const seq = ++loadSeq;
     const mine = () => seq === loadSeq && get().currentTripId === tripId;
-    if (get().loadFailedFor) set({ loadFailedFor: null });
     if (get().currentTripData?.trip?.id !== tripId) {
       set({ currentTripId: tripId, currentTripData: null, currentTrip: null, currentDayIndex: 0 });
     } else {
@@ -151,7 +146,7 @@ export const useTripStore = create<TripState>((set, get) => ({
       if (mine()) set({ currentTripData: fresh, currentTrip: fresh.trip });
     } catch (e) {
       reportSilently('loadTrip', e);
-      if (mine()) set({ isOffline: true, isSyncing: false, ...(get().currentTripData ? {} : { loadFailedFor: tripId }) });
+      if (mine()) set({ isOffline: true, isSyncing: false });
       return;
     }
 
