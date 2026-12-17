@@ -5,6 +5,7 @@ Updated: Mon 7 Dec 2026, evening ET. Every item has a fixed number (#1, #2 ...),
 Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `backlog`). Ask Claude "what's on the backlog?" for the latest.
 
 ## Now: being worked on
+- **#49 Streak fix:** 16 Dec a cloud streak sat across the mid-slopes, the cameras said 'peaks visible', T read 96% for the afternoon and the cloud then hid the summits noon-3 PM. You said look into it: measuring whether streak mornings go hidden more often, then fix options. Nothing in T without your OK.
 
 | # | Item | Status |
 |---|------|--------|
