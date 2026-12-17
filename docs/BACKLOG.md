@@ -5,7 +5,6 @@ Updated: Mon 7 Dec 2026, evening ET. Every item has a fixed number (#1, #2 ...),
 Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `backlog`). Ask Claude "what's on the backlog?" for the latest.
 
 ## Now: being worked on
-- **#49 Streak fix:** checked 3 ways: a morning with a cloud streak below the summits goes cloudy later more often than a clean clear one (live 3-4 of 6-7 streak days; past winters ~12 days, 75% vs 20%), but few days. On 16 Dec the cameras read 'out' and T's odds for 'out' gave ~4% hidden, hence 96%. Building a 'streak' camera reading with its own odds on the test lane; then full tests and your OK. Side finding: T's own grading called most of that afternoon 'out' (airport and far cameras outvoted the valley).
 
 | # | Item | Status |
 |---|------|--------|
@@ -35,6 +34,7 @@ Shipped 7 Dec evening: #41 Tell T resent-request guard (t-notes, live ~9:15 PM E
 |---|------|--------|
 
 ## Decision needed (you)
+- **#49 Streak fix:** built on the test lane, T unchanged. Streak mornings go cloudy only ~1.2-1.3x as often as clean clear ones; on 16 Dec T would have read ~93-95% instead of 96%; bench gain is noise, no rule breaks. My rec: leave T as is, record a streak reading on every new camera picture, recheck in spring. Your call: turn on that recording.
 
 
 Nothing right now.
