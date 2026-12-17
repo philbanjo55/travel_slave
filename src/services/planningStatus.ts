@@ -5,6 +5,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { PlanningStatus, fetchPlanningStatus, replanT } from './planner';
 import { supabase } from './supabase';
 import { clearReplanErrorBefore, notifyPlanLanded } from './replanNowStore';
+import { refreshStreak } from './streak';
 
 // T planning in the background (TEST app, redesign B1, Phil 1 Nov 2026). One shared store
 // per trip, so the strip under the trip page header and above every Planner tab shows the
@@ -77,6 +78,8 @@ async function refresh(tripId: string) {
     // A Re-plan that 'failed' (no answer in 20 s) but reached T: its words go once T's plan is done.
     if (s && s.status === 'done') clearReplanErrorBefore(tripId, Date.parse(s.updated_at ?? s.made ?? ''));
   } catch { /* offline: keep the last state */ }
+  // the streak warning (services/streak) is read with the same poll
+  refreshStreak(tripId).catch(() => {});
   emit(tripId);
   schedule(tripId);
 }

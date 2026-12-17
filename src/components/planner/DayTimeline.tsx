@@ -16,6 +16,8 @@ import { driveWords, shortStop } from '../../services/dayOrder';
 import { Pos, noTempText, tripMs, weatherAt } from '../../services/cardWeather';
 import { tempCOf, windKmhOf } from '../../services/stopPagePure';
 import { CamNow, camNowText, camerasDisagree } from '../../services/cameraAge';
+import { StreakLine } from './StreakWarning';
+import type { StreakShown } from '../../services/streakPure';
 
 const AMBER = '#e0b34a';
 const markOnText = (mark: 'nailed' | 'got', on: string) => (mark === 'nailed' ? `Nailed ${wdOf(on)}` : `Go back for better (${wdOf(on)})`);
@@ -66,7 +68,7 @@ export type GhostTag = { kind: 'same' | 'moved' | 'added' | 'skipped'; change?: 
 // left column, each stop is a dot on the line with the drive between stops on
 // the line itself; shoot stops are cards with their weather at their time and
 // the planner's chance, logistics stops stay one thin row.
-export function TimelineRow({ item, index, isLast, weather, planner, onPress, ghost, change, onChip, popover, dayDate, onHold, drive: driveIn, overlap, past, over, underWay, dayRows, posOf, camNow, tz, missed }: {
+export function TimelineRow({ item, index, isLast, weather, planner, onPress, ghost, change, onChip, popover, dayDate, onHold, drive: driveIn, overlap, past, over, underWay, dayRows, posOf, camNow, tz, missed, streak }: {
   item: any; index: number; isLast: boolean; weather?: WeatherRow; planner: DayPlanner | null; onPress: () => void; dayDate?: string | null;
   // the trip's time zone (a finished day may have no plan to read it from)
   tz?: string | null;
@@ -88,6 +90,8 @@ export function TimelineRow({ item, index, isLast, weather, planner, onPress, gh
   underWay?: boolean;
   // The day's review marked this stop as missed (end-of-day review, 6 Dec 2026): a row that is over shows "MISSED".
   missed?: boolean;
+  // today, a stop still ahead or under way: a streak on the range (services/streak), said under the card's chance
+  streak?: StreakShown | null;
 }) {
   const shoot = !!item.shot_type && item.shot_type !== 'logistics';
   const g = ghost?.kind;
@@ -132,7 +136,7 @@ export function TimelineRow({ item, index, isLast, weather, planner, onPress, gh
           </View>
         )}
         <View style={styles.body}>
-          {shoot && OPTION3_UI ? <ShootCard3 item={item} weather={weather} planner={planner} ghost={ghost} dayDate={dayDate} overlap={ov} past={past} over={over} underWay={underWay} dayRows={dayRows} posOf={posOf} camNow={camNow} tz={tz} missed={missed} /> : shoot ? <ShootCard item={item} weather={weather} planner={planner} ghost={ghost} change={change} onChip={onChip} dayDate={dayDate} /> : (
+          {shoot && OPTION3_UI ? <ShootCard3 item={item} weather={weather} planner={planner} ghost={ghost} dayDate={dayDate} overlap={ov} past={past} over={over} underWay={underWay} dayRows={dayRows} posOf={posOf} camNow={camNow} tz={tz} missed={missed} streak={streak} /> : shoot ? <ShootCard item={item} weather={weather} planner={planner} ghost={ghost} change={change} onChip={onChip} dayDate={dayDate} /> : (
             <View style={[styles.logRow, fresh && styles.ghostLog]}>
               <Text style={styles.logEmoji}>{item.emoji || '📍'}</Text>
               <Text style={styles.logName} numberOfLines={1}>{item.name}</Text>
@@ -224,8 +228,9 @@ function ShootCard({ item, weather: w, planner, ghost, change, onChip, dayDate }
 // Planner look round 2 (Phil, 28 Nov 2026): no dots on a line; each shoot card shows its chance at its time as a number on
 // the right ("61%" over CHANCE, green for a good bet, amber for a long shot) and a thin bar along its bottom. T's added
 // stops are dashed green, your stops T leaves out are faded and struck with where they went.
-function ShootCard3({ item, weather: own, planner, ghost, dayDate, overlap, past, over, underWay, dayRows, posOf, camNow, tz, missed }: {
+function ShootCard3({ item, weather: own, planner, ghost, dayDate, overlap, past, over, underWay, dayRows, posOf, camNow, tz, missed, streak }: {
   item: any; weather?: WeatherRow; planner: DayPlanner | null; ghost?: GhostTag | null; dayDate?: string | null; tz?: string | null;
+  streak?: StreakShown | null;
   overlap?: string | null; past?: boolean; over?: boolean; underWay?: boolean; missed?: boolean;
   dayRows?: Record<string, WeatherRow>; posOf?: (stopId: string) => Pos; camNow?: CamNow | null;
 }) {
@@ -277,6 +282,7 @@ function ShootCard3({ item, weather: own, planner, ghost, dayDate, overlap, past
   // after T's words (the line itself stays as it is). Not on a typical-light day, a nailed place, a row in the dark or one
   // that is over.
   // A row with no chance of its own (no hint) still shows T's day: "Wed 61%".
+  const streakOn = !gone && pct != null && streak ? streak : null;
   const goneNums = gone && !hint?.done && !hint?.dark && !(!hint && afterSunset(item, dayDate, planner?.run?.params?.tz)) && !typical && mark !== 'nailed' && !past && !over && dayDate
     ? goneNumbers(planner, item.id, dayDate, dateAt(tz ?? planner?.run?.params?.tz), !hint || hint.offTime ? null : hint.p, item.name) : null;
   if (history) {
@@ -305,7 +311,7 @@ function ShootCard3({ item, weather: own, planner, ghost, dayDate, overlap, past
     );
   }
   return (
-    <View style={[styles.card3, g === 'added' && styles.card3New, gone && styles.card3Gone, mark === 'nailed' && !gone && styles.card3Nailed]}>
+    <View style={[styles.card3, g === 'added' && styles.card3New, gone && styles.card3Gone, mark === 'nailed' && !gone && styles.card3Nailed, streakOn && styles.card3Wrap]}>
       <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
         <View style={styles.cardHead}>
           <Text style={[styles.cardName, gone && styles.struck]} numberOfLines={2}>{item.name}</Text>
@@ -343,6 +349,9 @@ function ShootCard3({ item, weather: own, planner, ghost, dayDate, overlap, past
           <Text style={styles.pct3L}>CHANCE</Text>
         </View>
       ) : null}
+      {/* A streak on the range (Phil, 17 Dec 2026, #49): T's number above may read high. Today, on a card that shows a
+          chance; the card's full width, so the line is never cut. */}
+      {streakOn ? <View style={styles.streakRow}><StreakLine streak={streakOn} tz={tz ?? planner?.run?.params?.tz} small /></View> : null}
       {!gone && pct != null ? (
         <View style={styles.cbar3}><View style={[styles.cbar3Fill, { width: `${Math.max(2, pct)}%`, backgroundColor: col }]} /></View>
       ) : null}
@@ -445,6 +454,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 10, paddingTop: 9, paddingBottom: 13, borderRadius: 12,
     backgroundColor: colors.surface, borderWidth: 1, borderColor: '#262626', overflow: 'hidden',
   },
+  card3Wrap: { flexWrap: 'wrap', rowGap: 2 },
+  streakRow: { flexBasis: '100%' },
   card3New: { borderStyle: 'dashed', borderColor: colors.signalOk, backgroundColor: '#0d140f' },
   card3Gone: { opacity: 0.42 },
   struck: { textDecorationLine: 'line-through' },
