@@ -37,6 +37,7 @@ import { useWanted } from '../services/wanted';
 import { MarkShotLayer, MarkTarget } from '../components/planner/MarkShot';
 import { onPlanLanded, useReplanNow } from '../services/replanNowStore';
 import { lastPlanningStatus, usePlanningStatus } from '../services/planningStatus';
+import { useStreak } from '../services/streak';
 import PlanningStrip from '../components/planner/PlanningStrip';
 import { acceptedText } from '../components/planner/PlanView';
 import ProgressBar from '../components/ProgressBar';
@@ -449,6 +450,8 @@ export default function TripScreen() {
   // days' draft): the reviewed bar says "T is re-planning ..." until both are over, never "T re-planned" while the later
   // days are still being planned (batch 7 Dec 2026).
   const reviewPlanning = usePlanningStatus(OPTION3_UI ? tripId : null);
+  // a streak on the range (Phil, 17 Dec 2026, #49): today only, on the day card and the stops still ahead; display only
+  const streakAll = useStreak(OPTION3_UI ? tripId : null);
   const reviewNow = useReplanNow(OPTION3_UI ? tripId : null);
   // Under "<Weekday> reviewed": T's re-plan from the marks, then where a missed place went ("... is back on Tue").
   const reviewLine = useMemo(() => {
@@ -923,6 +926,7 @@ export default function TripScreen() {
               <DayBar tripId={tripId} date={day.date} planner={planner} score={scoreShown} past={pastDay} places={places3}
                 details={score?.reasons ?? []} days={days} weekSame={weekSame} earlier={earlier} newestAt={newestRun?.created_at ?? null} onUse={() => { setPop(null); setGhost(true); }}
                 dayReview={reviewBarNow} reviewLine={reviewLine} onReview={() => openReview(day.date)}
+                streak={streakAll && day.date === clock.date && !pastDay ? streakAll : null}
                 onNotDone={() => { saveDayReview(tripId, day.date, { done: false }).catch(() => {}); }}
                 weather={<TDayWeather stops={stops} weather={dayWeather} sky={planner?.sky ?? null} tz={planTz} cards={skyCards} camLine={camLine} />} />
             ) : null}
@@ -989,6 +993,7 @@ export default function TripScreen() {
             // a finished day, or a row whose time is over, is history: no overlap advice (rule 6; emulator run 7, 1 Dec 2026)
             drive={OPTION3_UI ? driveOf(index) : undefined} overlap={pastDay || nowAt?.passed[index] ? null : overlaps.get(index) ?? null}
             past={pastDay} over={!!nowAt?.passed[index]} missed={missedIds.has(item.id)}
+            streak={streakAll && day?.date === clock.date && !pastDay && !nowAt?.passed[index] ? streakAll : null}
             underWay={!!nowAt && !nowAt.passed[index] && (labelMinutes(item.time_label) ?? 1e9) <= clock.min}
             change={changes.find(c => c.stop_id === item.id && c.kind !== 'added') ?? null}
             onChip={pastDay ? undefined : () => setPop(p => (p === item.id ? null : item.id))}
