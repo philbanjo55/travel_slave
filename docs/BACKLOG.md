@@ -5,7 +5,7 @@ Updated: Mon 7 Dec 2026, evening ET. Every item has a fixed number (#1, #2 ...),
 Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `backlog`). Ask Claude "what's on the backlog?" for the latest.
 
 ## Now: being worked on
-- **#49 Streak fix:** 16 Dec a cloud streak sat across the mid-slopes, the cameras said 'peaks visible', T read 96% for the afternoon and the cloud then hid the summits noon-3 PM. You said look into it: measuring whether streak mornings go hidden more often, then fix options. Nothing in T without your OK.
+- **#49 Streak fix:** checked 3 ways: a morning with a cloud streak below the summits goes cloudy later more often than a clean clear one (live 3-4 of 6-7 streak days; past winters ~12 days, 75% vs 20%), but few days. On 16 Dec the cameras read 'out' and T's odds for 'out' gave ~4% hidden, hence 96%. Building a 'streak' camera reading with its own odds on the test lane; then full tests and your OK. Side finding: T's own grading called most of that afternoon 'out' (airport and far cameras outvoted the valley).
 
 | # | Item | Status |
 |---|------|--------|
