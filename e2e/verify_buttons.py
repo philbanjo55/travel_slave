@@ -2361,6 +2361,14 @@ def yo_stop(which, name, slug):
     """One stop's 3D pass. Returns True when the 3D view drew."""
     tag = f'yo3d-{which}-{slug}'
     stop = open_stop_card(name, tag)
+    if stop is None:   # the trip page was not ready (no Stops tab): fresh app, trip again, once
+        print(f'INFO {tag}: no card, reopening the trip once', flush=True)
+        try:
+            C.launch()
+        except Exception as e:
+            print(f'INFO {tag} relaunch failed: {e!r}', flush=True)
+        if yo_open_trip(which):
+            time.sleep(3); stop = open_stop_card(name, tag)
     V.check(f'{tag}-stop', stop is not None, (stop or f'no {name} card')[:80])
     if stop is None:
         return False
@@ -2419,21 +2427,41 @@ def yo_stop(which, name, slug):
     b0 = look_btn(c)
     V.check(f'{tag}-snow-button', b0 is not None, say(b0) or 'no Snow look button')
     if b0 is not None:
-        first = say(b0); looks = [first]; cur = c
+        first = say(b0); looks = [first]; cur = c; lost = []
+        def sun_y(st):
+            return next((((C.bounds(nd)[1] + C.bounds(nd)[3]) // 2) for nd in (st.root.iter('node') if st.root is not None else [])
+                         if nd.get('package') == V.PKG and (nd.get('text') or nd.get('content-desc') or '') == 'SUN & MOON'), None)
         for _ in range(4):
             b = look_btn(cur)
             if b is None:
                 break
+            y_before = sun_y(cur); b_y = b['xy'][1]
             C.tap(b['xy']); time.sleep(3); cur = C.capture(1)
             nb = look_btn(cur)
             if nb is not None and say(nb) == looks[-1]:
                 time.sleep(3); cur = C.capture(1); nb = look_btn(cur)
+            if nb is None:   # the button went: say how (a page restart, or the page moved) and wait for it in place
+                t_l = time.time(); loading = any(k in t for t in cur.all_texts for k in ('Loading the terrain', 'Drawing the terrain', 'Finding the terrain'))
+                print(f'INFO {tag} snow lost after {looks[-1]}: SUN & MOON y {y_before} -> {sun_y(cur)}, button was at y {b_y}, '
+                      f'loading text {loading}, alive {C.app_alive()}; texts: ' + ' | '.join(x for x in cur.all_texts if len(x.strip()) > 2)[:700], flush=True)
+                yo_shot(f'{which}-{slug}-snowlost', cur)
+                while time.time() - t_l < 40 and nb is None:
+                    time.sleep(3); cur = C.capture(1); nb = look_btn(cur)
+                how = f'came back in place after {time.time() - t_l:.0f} s' if nb is not None else 'not back in place after 40 s'
+                if nb is None:
+                    cur = section_to(C.capture(1), lo=0.15, hi=0.35); nb = look_btn(cur)
+                    if nb is None:
+                        f_ = scroll_find('Snow look:', 4); cur = f_ or C.capture(1); nb = look_btn(cur)
+                    how += '; ' + ('found again after scrolling' if nb is not None else 'not found by scrolling either')
+                lost.append(f'{looks[-1].replace("Snow look: ", "")} tap: {how}')
+                print(f'INFO {tag} snow lost: {how}; now {say(nb)}; Looking on screen {V.has(cur, "Looking ")}', flush=True)
             if nb is None or say(nb) == first:
                 break
             looks.append(say(nb))
             if len(looks) == 2:
                 yo_shot(f'{which}-{slug}-look2', cur)
-        V.check(f'{tag}-snow-cycle', len(looks) >= 2, ' -> '.join(x.replace('Snow look: ', '') for x in looks)[:160])
+        V.check(f'{tag}-snow-cycle', len(looks) >= 2, (' -> '.join(x.replace('Snow look: ', '') for x in looks) + (' | lost: ' + '; '.join(lost) if lost else ''))[:300])
+        V.check(f'{tag}-snow-in-place', not lost, 'button and view stayed on every tap' if not lost else '; '.join(lost)[:200])
         V.check(f'{tag}-snow-back', say(look_btn(cur)) == first, f'back on {say(look_btn(cur))}')
         V.check(f'{tag}-snow-alive', V.has(cur, 'Looking ') and C.app_alive(), 'view still drawn after the looks')
         c = cur
@@ -2456,11 +2484,11 @@ def yo_stop(which, name, slug):
     V.check(f'{tag}-full-open', opened, 'full screen with Close' if opened else 'full screen did not open')
     if opened:
         t2 = time.time(); drawn = False
-        for _ in range(15):
-            if V.has(g, 'Looking '):
+        for _ in range(25):
+            if V.has(g, 'Looking ') and not any(k in t for t in g.all_texts for k in ('Loading the terrain', 'Drawing the terrain', 'Finding the terrain')):
                 drawn = True; break
             g = C.capture(3)
-        V.check(f'{tag}-full-drawn', drawn, f'drawn within {time.time() - t2:.0f} s' if drawn else 'no caption in full screen')
+        V.check(f'{tag}-full-drawn', drawn, f'drawn (no loading line) within {time.time() - t2:.0f} s' if drawn else 'still loading / no caption after ~75 s')
         yo_shot(f'{which}-{slug}-full', g)
         cut_off(f'yo3d-{which}-{slug}-full', g)
         closed = V.tap_text(C.capture(1), 'Close the 3D view')
@@ -2471,8 +2499,13 @@ def yo_stop(which, name, slug):
             V.back(); time.sleep(2)
     # chips + saved line (the saved line sits behind About this view)
     after = list(C.capture(1).all_texts)
-    if V.find_scroll('About this view', 6):
+    sec = section_to(C.capture(1), lo=0.10, hi=0.30)
+    if not any('About this view: sources' in x['label'] for x in sec.clickables):
+        sec = scroll_find('About this view: sources', 6) or sec
+    if V.tap_text(sec, 'About this view: sources'):
         time.sleep(1.5)
+    else:
+        print(f'INFO {tag}: no About link found', flush=True)
     seen, _ = V.texts_all(2)
     seen = list(seen) + after
     chips = [t for t in seen if t.startswith(('First sun on', 'Sun reaches you', 'You lose the sun', 'Last sun on'))]
