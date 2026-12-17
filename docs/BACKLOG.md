@@ -5,6 +5,7 @@ Updated: Mon 7 Dec 2026, evening ET. Every item has a fixed number (#1, #2 ...),
 Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `backlog`). Ask Claude "what's on the backlog?" for the latest.
 
 ## Now: being worked on
+- **#49 Streak warning:** you said yes (17 Dec, trip in 2 weeks). T stays as is. Building: the camera reader records a streak reading on every new picture, and the TEST app shows 'Streak on the range · T's number may be high' when 2+ cameras see one. Emulator and before / after first.
 
 | # | Item | Status |
 |---|------|--------|
@@ -34,7 +35,6 @@ Shipped 7 Dec evening: #41 Tell T resent-request guard (t-notes, live ~9:15 PM E
 |---|------|--------|
 
 ## Decision needed (you)
-- **#49 Streak fix:** built on the test lane, T unchanged. Streak mornings go cloudy only ~1.2-1.3x as often as clean clear ones; on 16 Dec T would have read ~93-95% instead of 96%; bench gain is noise, no rule breaks. My rec: leave T as is, record a streak reading on every new camera picture, recheck in spring. Your call: turn on that recording.
 
 
 Nothing right now.
