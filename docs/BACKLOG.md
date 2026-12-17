@@ -34,7 +34,6 @@ Shipped 7 Dec evening: #41 Tell T resent-request guard (t-notes, live ~9:15 PM E
 |---|------|--------|
 
 ## Decision needed (you)
-- **#49 Streak warning:** built, passed the emulator (no new failures vs the old app). Amber line 'Streak on the range · T's number may be high' on today's day card and stop cards when 2+ cameras see a streak. T unchanged. Your OK to send it to the TEST app.
 
 
 Nothing right now.
