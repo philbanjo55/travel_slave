@@ -282,6 +282,7 @@ function ShootCard3({ item, weather: own, planner, ghost, dayDate, overlap, past
   // after T's words (the line itself stays as it is). Not on a typical-light day, a nailed place, a row in the dark or one
   // that is over.
   // A row with no chance of its own (no hint) still shows T's day: "Wed 61%".
+  const streakOn = !gone && pct != null && streak ? streak : null;
   const goneNums = gone && !hint?.done && !hint?.dark && !(!hint && afterSunset(item, dayDate, planner?.run?.params?.tz)) && !typical && mark !== 'nailed' && !past && !over && dayDate
     ? goneNumbers(planner, item.id, dayDate, dateAt(tz ?? planner?.run?.params?.tz), !hint || hint.offTime ? null : hint.p, item.name) : null;
   if (history) {
@@ -310,7 +311,7 @@ function ShootCard3({ item, weather: own, planner, ghost, dayDate, overlap, past
     );
   }
   return (
-    <View style={[styles.card3, g === 'added' && styles.card3New, gone && styles.card3Gone, mark === 'nailed' && !gone && styles.card3Nailed]}>
+    <View style={[styles.card3, g === 'added' && styles.card3New, gone && styles.card3Gone, mark === 'nailed' && !gone && styles.card3Nailed, streakOn && styles.card3Wrap]}>
       <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
         <View style={styles.cardHead}>
           <Text style={[styles.cardName, gone && styles.struck]} numberOfLines={2}>{item.name}</Text>
@@ -336,8 +337,6 @@ function ShootCard3({ item, weather: own, planner, ghost, dayDate, overlap, past
         </View>
         {/* The cameras now read against this card's chance (R3-2): said, the chance stays T's. */}
         {!gone && pct != null && camerasDisagree(camNow, pct) ? <Text style={[styles.meta3, { color: AMBER, fontWeight: '600' }]} accessibilityLabel={camNowText(camNow!)}>{camNowText(camNow!)}</Text> : null}
-        {/* A streak on the range (Phil, 17 Dec 2026): T's number above may read high. Today, on a card that shows a chance. */}
-        {!gone && pct != null && streak ? <StreakLine streak={streak} tz={tz ?? planner?.run?.params?.tz} small /> : null}
         {/* Phil's own row overlaps another, faded (T leaves it out) or not: it is still on his day, so it says so (T1). */}
         {overlap ? <Text style={[styles.meta3, { color: AMBER }]} numberOfLines={3}>{overlap}</Text> : null}
         {!gone && hint?.chip && mark !== 'nailed' && !past ? <Text style={styles.chip3} numberOfLines={1}>{hint.chip}</Text> : null}
@@ -350,6 +349,9 @@ function ShootCard3({ item, weather: own, planner, ghost, dayDate, overlap, past
           <Text style={styles.pct3L}>CHANCE</Text>
         </View>
       ) : null}
+      {/* A streak on the range (Phil, 17 Dec 2026, #49): T's number above may read high. Today, on a card that shows a
+          chance; the card's full width, so the line is never cut. */}
+      {streakOn ? <View style={styles.streakRow}><StreakLine streak={streakOn} tz={tz ?? planner?.run?.params?.tz} small /></View> : null}
       {!gone && pct != null ? (
         <View style={styles.cbar3}><View style={[styles.cbar3Fill, { width: `${Math.max(2, pct)}%`, backgroundColor: col }]} /></View>
       ) : null}
@@ -452,6 +454,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 10, paddingTop: 9, paddingBottom: 13, borderRadius: 12,
     backgroundColor: colors.surface, borderWidth: 1, borderColor: '#262626', overflow: 'hidden',
   },
+  card3Wrap: { flexWrap: 'wrap', rowGap: 2 },
+  streakRow: { flexBasis: '100%' },
   card3New: { borderStyle: 'dashed', borderColor: colors.signalOk, backgroundColor: '#0d140f' },
   card3Gone: { opacity: 0.42 },
   struck: { textDecorationLine: 'line-through' },
