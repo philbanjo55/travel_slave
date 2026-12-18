@@ -2303,6 +2303,8 @@ def yo_shot(tag, s=None):
 
 def yo_send(n, tag, name):
     import base64, io
+    if os.environ.get('YO_SEND', '1') == '0':   # freeze matrix: 6 machines would collide on (run, seq) and eat the daily cap
+        return
     try:
         from PIL import Image
         im = Image.open(os.path.join(os.environ.get('OUT', 'out'), 'shots', name + '.png')).convert('RGB')
@@ -2426,6 +2428,8 @@ def yo_stop(which, name, slug):
         return b['label'].split(' | ')[0] if b else None
     b0 = look_btn(c)
     V.check(f'{tag}-snow-button', b0 is not None, say(b0) or 'no Snow look button')
+    if b0 is not None and os.environ.get('YO_SNOW', '1') == '0':   # freeze matrix (Y14): same taps as the old app
+        print(f'INFO {tag}: snow taps skipped (YO_SNOW=0)', flush=True); b0 = None
     if b0 is not None:
         first = say(b0); looks = [first]; cur = c; lost = []
         def sun_y(st):
