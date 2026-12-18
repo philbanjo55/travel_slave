@@ -38,7 +38,6 @@ Shipped 7 Dec evening: #41 Tell T resent-request guard (t-notes, live ~9:15 PM E
 
 
 - **#50 Stop card says 'Not rated' with no signal:** fixed and tested 18 Dec, waiting for your OK on the before / after picture. With no signal the stop page now shows the rating, light, starred shot and mark from the phone's saved copy, with a 'No signal · saved settings' note; changes still need signal. Emulator: all 11 new checks pass on the fix, the old app fails 6 of them. Not on your phone yet (branch `claude/offline-stop-settings` 720d45e).
-Nothing right now.
 
 ## Later (parked)
 - **F7 Faroes Live planner stuck:** its live T run has been in error since 15 Dec (statement timeout), weather refresh last ran 14 Dec. Parked until Teton work is done.
