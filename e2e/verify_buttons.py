@@ -9759,9 +9759,161 @@ def offline_sweep():
         ping = (C.adb('shell', 'ping', '-c', '1', '-W', '3', '8.8.8.8') or '').strip().splitlines()
         print('INFO offsw network back: ' + (ping[-1] if ping else 'no answer')[:100], flush=True)
 
+# ---- offline stop settings (18 Dec 2026, confirmed by 3 checkers): with no signal the new-look stop page's T card read a
+# rated stop as "Not rated", no tier, "Not shot yet", no starred shot (it read only solver-actions stop_settings). Fix:
+# services/stopSettingsStore (the server's answer saved on the phone, else the trip's saved row). One online visit of a rated
+# Teton Live stop and a rated Yosemite stop, then the same pages from a cold start with no network.
+# CHECK offsw-stop-tier-on-<trip> (online = the server's tier), offsw-stop-tier-off-<trip>, offsw-stop-star-off-<trip>,
+# offsw-stop-mark-off-<trip> (offline = what online showed), offsw-stop-nosignal-<trip> (the open fold says why).
+OST = {}
+OST_TRIPS = {'teton': '7e57bed0-0000-4000-8000-000000000003', 'yose': '9aafecb8-0444-4b9e-89f6-13070c54f350'}
+OST_TIER = re.compile(r'^(GOD|S|A|B|C|D|F)\b')
+
+
+def _ost_server(trip, name):
+    import urllib.parse
+    try:
+        rows = R.rest(f"stops?select=id,solver_stop_settings(tier,star_vantage_id,shot_status)&trip_id=eq.{OST_TRIPS[trip]}&name=eq.{urllib.parse.quote(name)}") or []
+    except Exception as e:
+        print(f'INFO ost server read {trip} {name}: {e!r}', flush=True); return None
+    for r in rows:
+        ss = r.get('solver_stop_settings')
+        ss = ss[0] if isinstance(ss, list) and ss else ss
+        if isinstance(ss, dict) and ss.get('tier'):
+            return ss
+    return None
+
+
+def _ost_parts(label):
+    """'Stop settings: S · ★ main. Not shot yet. Open the settings' -> (summary, status, rest)."""
+    body = label.split(' | ')[0].split(': ', 1)[1] if ': ' in label else label
+    parts = body.split('. ')
+    return (parts[0] if parts else ''), (parts[1] if len(parts) > 2 else ''), parts[2:]
+
+
+def _ost_fold(want_known=True, tries=10):
+    """On an open stop page: scroll to the settings fold, wait for it to say something; returns (capture, label)."""
+    s = scroll_find('Stop settings', 16)
+    if s is None:
+        return C.capture(0.5), None
+    s = mid_screen(s, 'Stop settings')
+    lab = None
+    for _ in range(tries):
+        c = next((c for c in s.clickables if c['label'].startswith('Stop settings')), None)
+        lab = c['label'].split(' | ')[0] if c else None
+        if lab and (not want_known or OST_TIER.match(_ost_parts(lab)[0]) or 'No signal' in lab or 'Not rated' in lab):
+            break
+        s = C.capture(2)
+    return s, lab
+
+
+def _ost_open_stop(trip, name=None):
+    """Trip page -> Stops tab -> the card named name (else the first rated card mid-screen). Returns the card name or None."""
+    p = _sw_open(trip)
+    if p is None:
+        return None
+    scroll_top(3); s = C.capture(1.5)
+    tab = None
+    for _ in range(4):
+        tab = next((c for c in s.clickables if c['label'].lower().startswith('stops: all')), None)
+        if tab is not None:
+            break
+        tl = _sw_tiles(s); y = str(tl[0]['xy'][1]) if tl else '384'
+        C.adb('shell', 'input', 'swipe', '150', y, '1000', y, '300'); s = C.capture(1.0)
+    if tab is None:
+        print(f'INFO ost {trip}: no Stops tab', flush=True); return None
+    C.tap(tab['xy']); v = C.capture(3)
+    for _ in range(12):
+        cards = [c for c in v.clickables if c['label'].lower().startswith('stop card:')]
+        pick = None
+        for c in cards:
+            nm = c['label'].split(' | ')[0][len('Stop card: '):].split(',')[0].strip()
+            if (name is None and 0.25 * R.screen_h() <= c['xy'][1] <= 0.8 * R.screen_h()) or nm == name:
+                pick = (c, nm); break
+        if pick is not None:
+            C.tap(pick[0]['xy']); time.sleep(4)
+            return pick[1]
+        C.swipe_up(); v = C.capture(1.2)
+    print(f'INFO ost {trip}: card {name!r} not found', flush=True)
+    return None
+
+
+def _ost_visit(trip, phase):
+    name = _ost_open_stop(trip, OST.get(trip, {}).get('name'))
+    if name is None:
+        V.check(f'offsw-stop-tier-{phase}-{trip}', False, 'stop page not opened'); return
+    s, lab = _ost_fold(tries=12 if phase == 'off' else 8)
+    try:
+        tour_shot(f'offsw-stop-{phase}-{trip}-card', s, run='offtier')
+    except Exception as e:
+        print(f'INFO ost shot: {e!r}', flush=True)
+    summ, status, rest = _ost_parts(lab or '')
+    print(f'INFO ost {phase} {trip} {name!r}: {lab!r}', flush=True)
+    if phase == 'on':
+        sv = _ost_server(trip, name)
+        OST[trip] = {'name': name, 'label': lab, 'summ': summ, 'status': status}
+        tier = OST_TIER.match(summ).group(1) if OST_TIER.match(summ) else None
+        V.check(f'offsw-stop-tier-on-{trip}', bool(lab) and tier is not None and sv is not None and tier == sv.get('tier') and 'Not rated' not in lab,
+                f'{name}: app {lab!r}, server tier {sv.get("tier") if sv else None}')
+        return
+    on = OST.get(trip) or {}
+    ot = OST_TIER.match(on.get('summ', '')); ft = OST_TIER.match(summ)
+    V.check(f'offsw-stop-tier-off-{trip}', bool(lab) and ft is not None and ot is not None and ft.group(1) == ot.group(1) and 'Not rated' not in lab,
+            f'{name}: offline {lab!r} vs online {on.get("label")!r}')
+    star_on = next((x for x in on.get('summ', '').split(' · ') if x.startswith('★')), None)
+    star_off = next((x for x in summ.split(' · ') if x.startswith('★')), None)
+    if star_on is None:
+        V.check(f'offsw-stop-star-off-{trip}', None, f'no starred shot online ({on.get("summ")!r})')
+    else:
+        V.check(f'offsw-stop-star-off-{trip}', star_off == star_on, f'offline {star_off!r} vs online {star_on!r}')
+    V.check(f'offsw-stop-mark-off-{trip}', bool(status) and status == on.get('status'), f'offline {status!r} vs online {on.get("status")!r}')
+    # the open fold says changes need signal
+    c = next((c for c in s.clickables if c['label'].startswith('Stop settings')), None)
+    if c is not None:
+        C.tap(c['xy']); g = C.capture(2.5)
+        f = scroll_find('Close the stop settings', 6) or g
+        try:
+            tour_shot(f'offsw-stop-{phase}-{trip}-open', f, run='offtier')
+        except Exception as e:
+            print(f'INFO ost shot open: {e!r}', flush=True)
+        seen = ' | '.join(f.all_texts + [x['label'] for x in f.clickables])
+        V.check(f'offsw-stop-nosignal-{trip}', 'No signal' in seen and 'Changes need signal' in seen, seen[:300])
+    else:
+        V.check(f'offsw-stop-nosignal-{trip}', False, 'no settings fold')
+
+
+def offline_stop_tier():
+    for trip in ('teton', 'yose'):
+        try:
+            _ost_visit(trip, 'on')
+        except Exception as e:
+            V.check(f'offsw-stop-tier-on-{trip}', False, f'error {e!r}'[:200])
+    V.net(False)
+    try:
+        C.adb('shell', 'am', 'force-stop', V.PKG); time.sleep(3)
+        for trip in ('teton', 'yose'):
+            try:
+                _ost_visit(trip, 'off')
+            except Exception as e:
+                V.check(f'offsw-stop-tier-off-{trip}', False, f'error {e!r}'[:200])
+            C.adb('shell', 'am', 'force-stop', V.PKG); time.sleep(2)
+    finally:
+        V.net(True)
+        C.adb('shell', 'svc', 'wifi', 'enable'); C.adb('shell', 'svc', 'data', 'enable'); time.sleep(5)
+    # back online: the server's values again (a saved copy never stands over a good answer)
+    try:
+        trip = 'teton'
+        name = _ost_open_stop(trip, OST.get(trip, {}).get('name'))
+        s, lab = _ost_fold()
+        on = OST.get(trip) or {}
+        V.check('offsw-stop-tier-back-teton', bool(lab) and _ost_parts(lab)[0] == on.get('summ') and 'No signal' not in lab,
+                f'{name}: back online {lab!r} vs first online {on.get("label")!r}')
+    except Exception as e:
+        V.check('offsw-stop-tier-back-teton', False, f'error {e!r}'[:200])
+
 
 def main():
-    sections = R.SECTIONS + (trip_order, find_spot, sun_3d, overhead_walk, stops_page, today_auto_open, side_by_side_card, plan_check_card, replan_now_card, ghost_accept, plans_tab, tell_t, tell_t_setup, faroes_3d, emily_3d, yose_3d, offline_3d, jenny_3d, offline_jenny, option3_shots, option3_checks, weather_grid, offline_o3, sense_tour, sense_tour_deep, sense_tour_deep2, sense_proof, day_review, bug_hunt2, day_ttag, day_fold, offline_sweep, streak_warn, snow_look, offline_snow_look, yose3d_real, offline_yose3d_real, yose3d_copy, offline_yose3d_copy)
+    sections = R.SECTIONS + (trip_order, find_spot, sun_3d, overhead_walk, stops_page, today_auto_open, side_by_side_card, plan_check_card, replan_now_card, ghost_accept, plans_tab, tell_t, tell_t_setup, faroes_3d, emily_3d, yose_3d, offline_3d, jenny_3d, offline_jenny, option3_shots, option3_checks, weather_grid, offline_o3, sense_tour, sense_tour_deep, sense_tour_deep2, sense_proof, day_review, bug_hunt2, day_ttag, day_fold, offline_stop_tier, offline_sweep, streak_warn, snow_look, offline_snow_look, yose3d_real, offline_yose3d_real, yose3d_copy, offline_yose3d_copy)
     # E2E_ONLY = comma list of section names: the workflow runs the sections on several emulators at once (16 Nov 2026)
     only = [x.strip() for x in os.environ.get('E2E_ONLY', '').split(',') if x.strip()]
     if only:
@@ -9770,7 +9922,7 @@ def main():
     for st in sections:
         # Every section starts on a fresh app (16 Nov 2026): one software-graphics freeze in 3D used to leave the app hung
         # and fail every later section with 'no Training trips row'. offline_3d makes its own fresh start.
-        if st not in (offline_3d, offline_jenny, offline_sweep, offline_snow_look, offline_yose3d_real, offline_yose3d_copy):
+        if st not in (offline_3d, offline_jenny, offline_stop_tier, offline_sweep, offline_snow_look, offline_yose3d_real, offline_yose3d_copy):
             try:
                 C.launch()
             except Exception as e:
