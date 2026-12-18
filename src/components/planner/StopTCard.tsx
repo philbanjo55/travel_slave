@@ -4,7 +4,7 @@ import { format, parseISO } from 'date-fns';
 import { colors, spacing, radius } from '../../theme';
 import {
   LIGHT_CHOICES, Light, clockAt, ShotStatus, StopSettings, StopShot, TIER_CHOICES, clock12, dayChanges,
-  fetchStopSettings, labelMinutes, markShot, minutesLabel, saveStopSettings, tStaysTo, tzMinutes,
+  labelMinutes, markShot, minutesLabel, saveStopSettings, tStaysTo, tzMinutes,
 } from '../../services/planner';
 import { skipWhy } from '../../services/plannerDay';
 import { useTripClock } from '../../services/tripClock';
@@ -21,6 +21,7 @@ import { useTripStore } from '../../store/tripStore';
 import { DayPlanner, forgetTiers, stopHint, useDayPlanner } from './DayPlannerHints';
 import { MiniCurve, TDayChart } from './TChart';
 import { shotLabel } from '../sun/sunStyle';
+import { useStopSettings } from '../../services/stopSettingsStore';
 
 // The stop page's T card, planner look round 2 (Phil, 28 Nov 2026: OK'd https://claude.ai/artifact/5o13SQdCPoAyhJzDwwez9P
 // after calling the first option 3 build ugly, too big, settings never folded, a flat chart). Walk-through fixes,
@@ -91,9 +92,8 @@ export default function StopTCard({ stopId, planner: rowPlanner, tripId, tripDat
     return () => { alive = false; };
   }, [stopId, tripDate, curve === null]);
   // Phil's mark for this place (shown on a visit that is over); kept in step with the settings below.
-  const [setting, setSetting] = useState<StopSettings | null>(null);
-  const [shots, setShots] = useState<StopShot[]>([]);
-  useEffect(() => { fetchStopSettings(stopId).then(r => { setSetting(r.setting); setShots(r.shots); }).catch(() => {}); }, [stopId]);
+  // the server's answer, else the phone's copy with no signal (offline bug, Dec 2026: the card read "Not rated")
+  const { setting, shots, known: settingKnown, offline: settingOffline, setSetting } = useStopSettings(stopId, tripId);
 
   const slots = curve?.slots ?? null;
   const at = (t: string) => tzMinutes(t, tz);
@@ -378,7 +378,7 @@ export default function StopTCard({ stopId, planner: rowPlanner, tripId, tripDat
           </ScrollView>
         </>
       )}
-      <SettingsFold stopId={stopId} tripId={tripId} setting={setting} shots={shots} onSetting={setSetting}
+      <SettingsFold stopId={stopId} tripId={tripId} setting={setting} shots={shots} onSetting={setSetting} known={settingKnown} offline={settingOffline}
         markAt={pastVisitAt(rowDate, judgeMin, tz, today)}
         markText={mark ? mw.line.replace(/^You marked (it|this visit): /, '') : rowOver ? 'Not marked' : null} />
     </View>
@@ -395,8 +395,11 @@ function PlannerFor({ tripId, date, days, onPlanner }: { tripId: string; date: s
 
 // One summary line that opens into segmented rows. Every change is saved as Phil's own setting and T re-plans by itself
 // 4 s after the last tap (one request for several taps).
-function SettingsFold({ stopId, tripId, setting, shots, onSetting: setSetting, markText, markAt }: {
+function SettingsFold({ stopId, tripId, setting, shots, onSetting: setSetting, markText, markAt, known, offline }: {
   stopId: string; tripId: string | null; setting: StopSettings | null; shots: StopShot[]; onSetting: (s: StopSettings | null) => void;
+  // known: the server or the phone said something about this stop (else nothing is shown, never "Not rated");
+  // offline: what is shown is the phone's copy (no signal), so changes can't be saved now
+  known?: boolean; offline?: boolean;
   // when a mark tapped here was earned: the visit's start on a day already over (cardWeather pastVisitAt), else null = now
   markAt?: string | null;
   // the mark as the card above says it ("Nailed Sat 28 Nov", "Not marked" on a visit that is over); null = the plain words
@@ -432,8 +435,10 @@ function SettingsFold({ stopId, tripId, setting, shots, onSetting: setSetting, m
   // repeated names numbered so each shot can be told apart (round 12, R4-3)
   const shotNames = numberRepeats(shots.map(x => `${x.code ? `${x.code} ` : ''}${shotLabel(x.name)}`))  // code first (Phil, 11 Dec 2026);
   const lightWords = LIGHT_CHOICES.filter(c => lights.includes(c.key)).map(c => c.text);
-  const summary = [tier ?? 'Not rated', lightWords.length ? lightWords.join(', ') : null, star ? `★ ${shotNames[shots.indexOf(star)]}` : null].filter(Boolean).join(' · ');
-  const statusText = markText ?? (status === 'nailed' ? 'Nailed it' : status === 'got' ? 'Go back for better' : 'Not shot yet');
+  // nothing known yet (no signal and no saved copy): no tier word and no mark at all, never "Not rated" / "Not shot yet"
+  const summary = !setting && !known ? '' : [tier ?? 'Not rated', lightWords.length ? lightWords.join(', ') : null, star ? `★ ${shotNames[shots.indexOf(star)]}` : null].filter(Boolean).join(' · ');
+  const statusText = !setting && !known ? (markText ?? '') : markText ?? (status === 'nailed' ? 'Nailed it' : status === 'got' ? 'Go back for better' : 'Not shot yet');
+  const offText = offline ? (setting ? 'No signal · saved settings' : 'No signal · settings not saved on this phone yet') : null;
   const toggleLight = (l: Light) => {
     const next = lights.includes(l) ? lights.filter(x => x !== l) : [...lights, l];
     save({ light_wanted: LIGHT_CHOICES.map(c => c.key).filter(k => next.includes(k)) });
@@ -445,10 +450,10 @@ function SettingsFold({ stopId, tripId, setting, shots, onSetting: setSetting, m
   if (!open) {
     return (
       <TouchableOpacity style={st.set} onPress={() => setOpen(true)} activeOpacity={0.8} accessibilityRole="button"
-        accessibilityLabel={`Stop settings: ${summary}. ${statusText}. Open the settings`}>
+        accessibilityLabel={`Stop settings: ${[summary, statusText, offText].filter(Boolean).join('. ') || 'not loaded'}. Open the settings`}>
         <View style={{ flex: 1, minWidth: 0 }}>
           <Text style={st.sum} numberOfLines={1}>{setting ? summary : 'Settings'}</Text>
-          <Text style={st.sumSub}>{changed || waiting || nowRun.phase === 'running' ? 'Saved · T is re-planning' : statusText}</Text>
+          <Text style={st.sumSub}>{changed || waiting || nowRun.phase === 'running' ? 'Saved · T is re-planning' : [statusText, offText].filter(Boolean).join(' · ')}</Text>
         </View>
         <Text style={st.chev}>⌄</Text>
       </TouchableOpacity>
@@ -482,6 +487,7 @@ function SettingsFold({ stopId, tripId, setting, shots, onSetting: setSetting, m
           </View>
         </Row>
       ) : null}
+      {offline ? <Text style={st.sumSub} accessibilityLabel="No signal: these are the settings saved on this phone. Changes need signal.">No signal: these are the settings saved on this phone. Changes need signal.</Text> : null}
       {error ? <Text style={st.err}>{error}</Text> : null}
       <TouchableOpacity style={st.close} onPress={() => setOpen(false)} accessibilityRole="button" accessibilityLabel="Close the stop settings">
         <Text style={[st.sumSub, { flex: 1 }]}>{changed || nowRun.phase === 'running' ? 'Saved · T is re-planning with it.' : 'T re-plans on its own a few seconds after a change.'}</Text>

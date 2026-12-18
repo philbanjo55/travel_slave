@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native';
 import { format, parseISO } from 'date-fns';
 import { colors, spacing, radius, typography } from '../../theme';
 import {
-  CurveSlot, StopSettings, ago, clock12, dateAt, fetchStopCurve, fetchStopSettings, labelMinutes, minutesLabel, tzMinutes,
+  CurveSlot, StopSettings, ago, clock12, dateAt, fetchStopCurve, labelMinutes, minutesLabel, tzMinutes,
   LIGHT_WORDS,
 } from '../../services/planner';
 import { VERDICT_COLOR, VERDICT_TEXT, countText, planKindPlain, reasonText, verdictOf } from '../../services/plannerWords';
@@ -13,6 +13,7 @@ import { startReplan } from '../../services/planningStatus';
 import { ONE_PASS_UI } from '../../services/onePass';
 import { OnePassButton } from './OnePassButton';
 import SettingsEditor, { settingsSummary } from './SettingsEditor';
+import { useStopSettings } from '../../services/stopSettingsStore';
 import { DayPlanner } from './DayPlannerHints';
 import { OPTION3_UI } from '../../utils/variant';
 import { forgetReplanSoon, replanSoon } from '../../services/replanSoon';
@@ -33,7 +34,8 @@ export default function StopPlannerSection({ stopId, planner, tripId, tripDate, 
   timeLabel: string | null; duration: number | null; tz?: string;
 }) {
   const navigation = useNavigation<any>();
-  const [setting, setSetting] = useState<StopSettings | null>(null);
+  // the server's answer, else the phone's copy with no signal (offline bug, Dec 2026)
+  const { setting, setSetting } = useStopSettings(stopId, tripId);
   const [tab, setTab] = useState<Tab>('today');
   const [saved, setSaved] = useState(false);
   const [replanning, setReplanning] = useState(false);
@@ -47,7 +49,6 @@ export default function StopPlannerSection({ stopId, planner, tripId, tripDate, 
     return () => { alive = false; };
   }, [stopId, tripDate]);
 
-  useEffect(() => { fetchStopSettings(stopId).then(r => setSetting(r.setting)).catch(() => {}); }, [stopId]);
 
   const tz: string | undefined = planner?.run?.params?.tz ?? tripTz;
   const tier = setting?.tier ?? planner?.tiers.get(stopId) ?? null;
@@ -154,7 +155,7 @@ export default function StopPlannerSection({ stopId, planner, tripId, tripDate, 
               );
             })}
           </ScrollView>
-          <SettingsEditor stopId={stopId} initial={setting} markAt={markAt} onChange={s => { setSetting(s); setSaved(true); autoReplan(); }} />
+          <SettingsEditor stopId={stopId} tripId={tripId} initial={setting} markAt={markAt} onChange={s => { setSetting(s); setSaved(true); autoReplan(); }} />
           {nowRun.phase === 'running' ? <Text style={styles.replanText}>T is re-planning with this change…</Text>
             : saved ? <Text style={styles.replanText}>Saved. T re-plans with it in a moment.</Text>
             : nowRun.phase === 'error' ? <Text style={[styles.hint, { color: '#e74c3c' }]}>{nowRun.message}</Text> : null}
@@ -204,7 +205,7 @@ export default function StopPlannerSection({ stopId, planner, tripId, tripDate, 
         </View>
       ) : (
         <View style={{ gap: spacing.sm }}>
-          <SettingsEditor stopId={stopId} initial={setting} markAt={markAt} onChange={s => { setSetting(s); setSaved(true); }} />
+          <SettingsEditor stopId={stopId} tripId={tripId} initial={setting} markAt={markAt} onChange={s => { setSetting(s); setSaved(true); }} />
           {saved && tripId && ONE_PASS_UI ? (
             // One-pass Re-plan (flag off): today + the rest of the trip, or tomorrow on.
             <View style={styles.replan}>
