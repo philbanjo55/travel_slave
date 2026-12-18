@@ -5,7 +5,6 @@ Updated: Mon 7 Dec 2026, evening ET. Every item has a fixed number (#1, #2 ...),
 Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `backlog`). Ask Claude "what's on the backlog?" for the latest.
 
 ## Now: being worked on
-- **#50 Stop card says 'Not rated' with no signal:** found by Y14, confirmed 3 ways. Offline, the stop page's card can't load a stop's rating, star or mark (it only asks the server), so every stop looks unrated, Teton trip too. Old bug; your ratings are safe. Fixing (read the phone's saved copy), then emulator and before / after for your OK.
 - **Y14 Yosemite 3D emulator pass:** ran 18 Dec: 3D draws on 104 of 106 stop opens, online and offline (146 of 146 areas saved), snow looks, trees and falls work. Freezes settled 18 Dec with 6 emulators each: new app 13 freezes in 82 draws, old app 13 in 62, new app with snow taps 15 in 79, so the new 3D is no worse (the emulator's own graphics freeze). Left before closing: the offline 'Not rated' bug (#50).
 
 | # | Item | Status |
@@ -38,6 +37,7 @@ Shipped 7 Dec evening: #41 Tell T resent-request guard (t-notes, live ~9:15 PM E
 ## Decision needed (you)
 
 
+- **#50 Stop card says 'Not rated' with no signal:** fixed and tested 18 Dec, waiting for your OK on the before / after picture. With no signal the stop page now shows the rating, light, starred shot and mark from the phone's saved copy, with a 'No signal · saved settings' note; changes still need signal. Emulator: all 11 new checks pass on the fix, the old app fails 6 of them. Not on your phone yet (branch `claude/offline-stop-settings` 720d45e).
 Nothing right now.
 
 ## Later (parked)
