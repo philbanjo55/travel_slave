@@ -35,8 +35,7 @@ Shipped 7 Dec evening: #41 Tell T resent-request guard (t-notes, live ~9:15 PM E
 
 ## Decision needed (you)
 
-- **#51 Day check grades 'fine in cloud' stops on the wrong number:** tested 18 Dec, waiting for your OK. Three independent checkers agree the approach is right: grade Emily's Pond on T's cloud forecast (the number the app shows), not T's own value for the stop. Over all 124 checked days: 1,830 other stops unchanged, the 9 false Emily's Pond misses go, no new misses. Also found: for days before 16 Dec the cloud forecast is read from a forecast made after the plan (hindsight), on past-day screens too; fixed in the same change, no verdict moves. T itself unchanged.
-
+Nothing right now.
 
 ## Later (parked)
 - **F7 Faroes Live planner stuck:** its live T run has been in error since 15 Dec (statement timeout), weather refresh last ran 14 Dec. Parked until Teton work is done.
