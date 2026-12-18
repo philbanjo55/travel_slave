@@ -15,12 +15,20 @@ on:
         description: 'Run just these sections on one emulator (e.g. robot_walk). Empty = the full matrix.'
         required: false
         default: ''
+      matrix:
+        description: 'TEMP (Y14 freeze matrix): a whole matrix as JSON, overrides only. Empty = as before.'
+        required: false
+        default: ''
+      yo_snow:
+        description: 'TEMP (Y14): 0 = the yo3d tour skips the snow-look taps'
+        required: false
+        default: '1'
 
 concurrency:
   # robot_walk runs after the other robot sections on one emulator: they share the robot trip (29 Nov 2026: as two
   # shards at once, one reset the trip under the other).
   # a single-section dispatch (the daily walk) has its own group, so it never cancels a full run on this branch
-  group: ${{ github.ref }}-${{ github.event.inputs.only || 'all' }}
+  group: ${{ github.ref }}-${{ github.event.inputs.only || 'all' }}-${{ github.event.inputs.matrix && 'mx' || '' }}${{ github.event.inputs.yo_snow }}
   cancel-in-progress: true
 
 jobs:
@@ -90,7 +98,7 @@ jobs:
       # 28 Nov 2026: walk = 'walk like Phil' on the robot trip (Re-plan, nail, Re-plan, Use T's plan, checked against
       # the server). A dispatch with input 'only' runs just those sections on one emulator (the nightly walk).
       # 1 Dec 2026: proof = sense_proof, one check per walk-through fix (scratchpad/sense/PROOF.md) on Teton Live.
-      matrix: ${{ fromJSON(github.event.inputs.only && format('{{"include":[{{"shard":"pick","only":"{0}"}}]}}', github.event.inputs.only) || '{"include":[{"shard":"o3","only":"option3_checks,stops_page,weather_grid"},{"shard":"p1","only":"replan_now_card,ghost_accept,plan_check_card,tell_t,tell_t_setup,today_auto_open"},{"shard":"r1","only":"robot_chips,robot_accept,robot_replan,robot_replan_restart,robot_tell,robot_faults,robot_walk,day_review,bug_hunt2,streak_warn"},{"shard":"off","only":"offline_o3"},{"shard":"fo","only":"find_spot"},{"shard":"proof","only":"sense_proof"}]}') }}
+      matrix: ${{ fromJSON(github.event.inputs.matrix || github.event.inputs.only && format('{{"include":[{{"shard":"pick","only":"{0}"}}]}}', github.event.inputs.only) || '{"include":[{"shard":"o3","only":"option3_checks,stops_page,weather_grid"},{"shard":"p1","only":"replan_now_card,ghost_accept,plan_check_card,tell_t,tell_t_setup,today_auto_open"},{"shard":"r1","only":"robot_chips,robot_accept,robot_replan,robot_replan_restart,robot_tell,robot_faults,robot_walk,day_review,bug_hunt2,streak_warn"},{"shard":"off","only":"offline_o3"},{"shard":"fo","only":"find_spot"},{"shard":"proof","only":"sense_proof"}]}') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -108,6 +116,8 @@ jobs:
           OUT: out
           CRAWL_MINUTES: '0'
           E2E_ONLY: ${{ matrix.only }}
+          YO_SNOW: ${{ github.event.inputs.yo_snow || '1' }}
+          YO_SEND: ${{ github.event.inputs.matrix && '0' || '1' }}
         with:
           api-level: 34
           target: google_apis
