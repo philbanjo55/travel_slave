@@ -5,7 +5,7 @@ Updated: Mon 7 Dec 2026, evening ET. Every item has a fixed number (#1, #2 ...),
 Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `backlog`). Ask Claude "what's on the backlog?" for the latest.
 
 ## Now: being worked on
-- **Y14 Yosemite 3D emulator pass:** you asked 17 Dec. Running: 7 Yosemite stops online and offline (3D, snow looks, trees, falls); real app problems get reported to you, not fixed on the quiet.
+- **Y14 Yosemite 3D emulator pass:** ran 18 Dec: 3D draws on 104 of 106 stop opens, online and offline (146 of 146 areas saved), snow looks, trees and falls work. Open: an old offline bug (stop cards say 'Not rated' with no signal, Teton too; being checked 3 ways) and possible 3D freezes (6-machine side-by-side running).
 
 | # | Item | Status |
 |---|------|--------|
