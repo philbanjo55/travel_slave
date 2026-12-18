@@ -1,11 +1,13 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { shotLabel } from '../sun/sunStyle';
 import { View, Text, StyleSheet, TouchableOpacity, ActivityIndicator } from 'react-native';
 import { colors, spacing, radius } from '../../theme';
 import {
-  Light, LIGHT_CHOICES, ShotStatus, StopSettings, StopShot, TIER_CHOICES,
-  fetchStopSettings, markShot, saveStopSettings,
+  Light, LIGHT_CHOICES, ShotStatus, StopSettings, TIER_CHOICES,
+  markShot, saveStopSettings,
 } from '../../services/planner';
+import { useStopSettings } from '../../services/stopSettingsStore';
+import { useTripStore } from '../../store/tripStore';
 import { forgetTiers } from './DayPlannerHints';
 import { numberRepeats } from '../../services/stopPagePure';
 
@@ -29,21 +31,23 @@ export function settingsSummary(s: Pick<StopSettings, 'light_wanted' | 'fog_want
 // Tier, light, fog, starred shot and got/nailed for one stop. Every tap
 // saves straight away as Phil's own setting (source 'phil'); "Keep as is"
 // confirms Claude's guess unchanged. onChange reports each saved setting.
-export default function SettingsEditor({ stopId, initial, onChange, markAt }: {
+export default function SettingsEditor({ stopId, initial, onChange, markAt, tripId: tripIdProp }: {
   stopId: string; initial?: StopSettings | null; onChange?: (s: StopSettings) => void;
   // when a mark tapped here was earned: the visit's start on a day already over (cardWeather pastVisitAt), else now
   markAt?: string | null;
+  // the trip whose saved settings stand in with no signal (default: the trip on screen)
+  tripId?: string | null;
 }) {
-  const [setting, setSetting] = useState<StopSettings | null>(initial ?? null);
-  const [shots, setShots] = useState<StopShot[]>([]);
+  const openTrip = useTripStore(s => s.currentTripId);
+  // the server's answer, else the phone's copy with no signal (offline bug, Dec 2026); `initial` until either comes
+  const read = useStopSettings(stopId, tripIdProp ?? openTrip ?? null);
+  const setting: StopSettings | null = read.known ? read.setting : initial ?? null;
+  const shots = read.shots;
+  const offline = read.offline;
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    fetchStopSettings(stopId).then(r => { setSetting(r.setting); setShots(r.shots); }).catch(() => {});
-  }, [stopId]);
-
-  const apply = (s: StopSettings) => { setSetting(s); onChange?.(s); };
+  const apply = (s: StopSettings) => { read.setSetting(s); onChange?.(s); };
   const run = async (fn: () => Promise<StopSettings | null>) => {
     setSaving(true); setError(null);
     try { const s = await fn(); forgetTiers(); if (s) apply(s); }
@@ -94,7 +98,11 @@ export default function SettingsEditor({ stopId, initial, onChange, markAt }: {
       ) : null}
       <View style={styles.footer}>
         {saving ? <ActivityIndicator size="small" color={colors.textSecondary} /> : null}
-        {suggested ? (
+        {offline ? (
+          <Text style={[styles.hint, { flex: 1 }]} accessibilityLabel="No signal: these are the settings saved on this phone. Changes need signal.">
+            {setting || read.known ? 'No signal: these are the settings saved on this phone. Changes need signal.' : 'No signal: this stop\'s settings are not saved on this phone yet.'}
+          </Text>
+        ) : !setting && !read.known ? null : suggested ? (
           <>
             <Text style={[styles.hint, { flex: 1 }]}>Claude's guess. Change anything, or keep it as it is.</Text>
             <Chip text="Keep as is" on={false} disabled={saving} onPress={() => save({})} />
