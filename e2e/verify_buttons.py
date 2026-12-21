@@ -3264,6 +3264,14 @@ def cam_row_checks():
         V.check(f'cam{tag}-caption', f'on {fmt}' in cap, cap[:80] or 'no caption')
         V.check(f'cam{tag}-lenses', len(ls) == 4 and all(x.endswith(f' on {say.replace(" back", "").replace(" film", "")}') for x in ls), '; '.join(ls)[:160] or 'no lens tabs')
         V.show(f'cam{tag}', st)
+        # lens coverage (Phil's Fujinon image circles): 75 dark corners on both; 300 covers both
+        for n, want in (('75', "doesn't cover"), ('300', None)):
+            lb = next((c for c in st.clickables if lab0(c).startswith(f'{n} millimetre lens')), None)
+            if lb is None:
+                V.check(f'cam{tag}-cover-{n}', False, f'no {n} lens tab'); continue
+            C.tap(lb['xy']); time.sleep(2.0); st = C.capture(1); cap = caption(st)
+            ok = (want in cap) if want else ("doesn't cover" not in cap and 'edge of the lens' not in cap)
+            V.check(f'cam{tag}-cover-{n}', ok, cap[:100] or 'no caption')
     C.tap(cam(st, '4 by 5 film')['xy']); time.sleep(2.5); st = C.capture(1)
     cap, ls = caption(st), lenses(st)
     V.check('cam617-back-4x5', 'on 4×5' in cap and len(ls) == 4 and not any('6 by 17' in x for x in ls), f'{cap[:60]} / {"; ".join(ls)[:100]}')
