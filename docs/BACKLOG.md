@@ -38,6 +38,7 @@ Shipped 7 Dec evening: #41 Tell T resent-request guard (t-notes, live ~9:15 PM E
 Nothing right now.
 
 ## Later (parked)
+- **#52 Trip note: metering snow (TMax 100 / 400):** spot the sunlit snow, open up 2 stops (Zone VII), shoot; bracket the same shot at +3. Normal development for both, pick the better one at the scan. Phone: tap the snow, +1 to +1.5.
 - **F7 Faroes Live planner stuck:** its live T run has been in error since 15 Dec (statement timeout), weather refresh last ran 14 Dec. Parked until Teton work is done.
 
 - #11 App walk-through, next sweep: `docs/tests/app_sense_tour/PARKED.md`.
