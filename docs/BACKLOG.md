@@ -5,7 +5,7 @@ Updated: Mon 7 Dec 2026, evening ET. Every item has a fixed number (#1, #2 ...),
 Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `backlog`). Ask Claude "what's on the backlog?" for the latest.
 
 ## Now: being worked on
-- **#53 3D framer: 5x7 and 8x10 backs** (21 Dec): built on `claude/big-backs` (camera row 4x5 / 5x7 / 8x10 / 6x17 / 6x9, same four lenses; lenses that don't cover crossed out from your Fujinon image circles: 5x7 75 no, 90 just covers, 135 at the edge; 8x10 only the 300); emulator run 50872193864, before / after https://claude.ai/artifact/L91Rm44BxQ37uRxx98uz4b for your OK.
+- **#53 3D framer: 5x7 and 8x10 backs** (21 Dec): on your TEST app since ~1:55 PM ET (you: send now, revert if the run fails; work branch e6601f39 = merge of `claude/big-backs`). Camera row 4x5 / 5x7 / 8x10 / 6x17 / 6x9; lenses that don't cover crossed out (5x7: 75 no, 90 just covers, 135 at the edge; 8x10: only the 300). Emulator run 50872193864 due ~4 PM ET.
 
 | # | Item | Status |
 |---|------|--------|
