@@ -5,6 +5,7 @@ Updated: Mon 7 Dec 2026, evening ET. Every item has a fixed number (#1, #2 ...),
 Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `backlog`). Ask Claude "what's on the backlog?" for the latest.
 
 ## Now: being worked on
+- **#53 3D framer: 5x7 and 8x10 backs** (21 Dec): built on `claude/big-backs` (camera row 4x5 / 5x7 / 8x10 / 6x17 / 6x9, same four lenses); emulator run on `claude/planner-option3-emu2` 7a23b396, then before / after for your OK.
 
 | # | Item | Status |
 |---|------|--------|
