@@ -5,7 +5,7 @@ Updated: Mon 7 Dec 2026, evening ET. Every item has a fixed number (#1, #2 ...),
 Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `backlog`). Ask Claude "what's on the backlog?" for the latest.
 
 ## Now: being worked on
-- **#53 3D framer: 5x7 and 8x10 backs** (21 Dec): on your TEST app since ~1:55 PM ET (you: send now, revert if the run fails; work branch e6601f39 = merge of `claude/big-backs`). Camera row 4x5 / 5x7 / 8x10 / 6x17 / 6x9; lenses that don't cover crossed out (5x7: 75 no, 90 just covers, 135 at the edge; 8x10: only the 300). Emulator run 50872193864 due ~4 PM ET.
+- **#53 3D framer: 5x7 and 8x10 backs** (21 Dec): new tabs and lens-coverage captions pass every emulator check, but two 3D runs on the new build failed (home screen once, freeze once) while the old app passed, so it was taken back off the TEST app (work branch 3da3e8e0, ~6:50 PM ET). 4 vs 4 side-by-side emulator check running; re-ship once it's clear.
 
 | # | Item | Status |
 |---|------|--------|
