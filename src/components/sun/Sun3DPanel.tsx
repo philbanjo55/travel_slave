@@ -165,6 +165,17 @@ const CAM_SAY: Record<string, string> = { '57': ' on 5 by 7', '810': ' on 8 by 1
 // a lens id is the focal length alone for 4x5, else '<back>-<focal>' (617-, 57-, 810-), or 'gw690'
 const camOf = (id: string) => (id === 'gw690' ? '69' : id.includes('-') ? id.split('-')[0] : '45');
 const focalOf = (id: string): string | null => (id === 'gw690' ? null : id.includes('-') ? id.split('-')[1] : id);
+// Does the lens cover the sheet? Phil's lenses (table fujinon_lenses, in_kit: SWD 75, NSW 90, NW 135, C 300), image
+// circles at f/22 from Fuji, against each format's diagonal (21 Dec 2026). Under the diagonal = dark corners; within
+// 10 mm over it = covers with almost no room for movements.
+const CIRCLE_MM: Record<string, number> = { '75': 196, '90': 216, '135': 206, '300': 380 };
+const coverOf = (l: Lens | undefined): 'no' | 'edge' | 'tight' | 'ok' => {
+  const c = l ? CIRCLE_MM[String(l.f)] : undefined;
+  if (!l || c == null || l.id === 'gw690') return 'ok';
+  const need = Math.hypot(l.long, l.short);
+  return c < need - 5 ? 'no' : c < need ? 'edge' : c < need + 10 ? 'tight' : 'ok';
+};
+const COVER_SAY = { no: " · doesn't cover: dark corners", edge: ' · corners right at the edge of the lens', tight: ' · just covers, almost no movements', ok: '' };
 const lensFor = (cam: string, focal: string) => (cam === '69' ? 'gw690' : cam === '45' ? focal : `${cam}-${focal}`);
 let lastFocal = '135';   // the lens you had on before the Fuji, so 4x5 / 6x17 come back to it
 const lensShort = (l: Lens | undefined, id: string) => !l ? `${id} mm` : l.format === '6×9 (GW690)' ? '6×9' : l.format !== '4×5' ? `${l.format} ${l.f} mm` : `${l.f} mm`;
@@ -1217,7 +1228,7 @@ export default function Sun3DPanel({ pair, tripId, stopId, sun, day0, height = 2
                     accessibilityState={{ selected: focalOf(lensId) === n }}
                     accessibilityLabel={`${n} millimetre lens${CAM_SAY[camOf(lensId)] ?? ''}`}
                   >
-                    <Text style={[styles.lensText, focalOf(lensId) === n && styles.lensTextOn]}>{n}</Text>
+                    <Text style={[styles.lensText, focalOf(lensId) === n && styles.lensTextOn, coverOf(LENSES.find(l => l.id === lensFor(camOf(lensId), n))) === 'no' && styles.lensNoCover]}>{n}</Text>
                   </TouchableOpacity>
                 ))}
               </View>
@@ -1474,7 +1485,7 @@ export default function Sun3DPanel({ pair, tripId, stopId, sun, day0, height = 2
           <SeeThroughBar value={refOpacity} onChange={setRefOpacity} onClose={() => setRefMode('off')} bottom={(walking ? 200 : 34) + mapH} move={refMove} onMove={setRefMove} />
         ) : null}
         {ready && look != null && !overhead ? (
-          <Text style={[styles.caption, hd ? styles.captionHd : null, mapH ? { bottom: 8 + mapH + 10 } : null]} pointerEvents="none">Looking {compassPoint(look)} {look}° · {focal} mm on {pickLens.format}{preview ? '' : ` · ${hd && hdLoading ? 'loading the picture…' : full ? 'drag to look around' : 'drag sideways to look'}`}</Text>
+          <Text style={[styles.caption, hd ? styles.captionHd : null, mapH ? { bottom: 8 + mapH + 10 } : null]} pointerEvents="none">Looking {compassPoint(look)} {look}° · {focal} mm on {pickLens.format}{COVER_SAY[coverOf(pickLens)]}{preview ? '' : ` · ${hd && hdLoading ? 'loading the picture…' : full ? 'drag to look around' : 'drag sideways to look'}`}</Text>
         ) : null}
       </View>
 
@@ -1698,6 +1709,7 @@ const styles = StyleSheet.create({
   lensOn: { backgroundColor: '#ffffff' },
   lensText: { color: '#ffffff', fontSize: 12, fontWeight: '600' },
   lensTextOn: { color: '#000000' },
+  lensNoCover: { opacity: 0.4, textDecorationLine: 'line-through' },   // a lens that doesn't cover this back
   aboutRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 14, rowGap: 4, marginTop: 6 },
   splitOn: { backgroundColor: '#5aaa7a', borderColor: '#5aaa7a' },
   eyeBox: { position: 'absolute', top: 0, left: 0, right: 0 },
