@@ -3253,6 +3253,17 @@ def cam_row_checks():
     cap, ls = caption(st), lenses(st)
     V.check('cam617-fuji-no-lens', not ls, 'lens tabs hidden' if not ls else 'still shown: ' + '; '.join(ls)[:120])
     V.check('cam617-fuji-caption', '90 mm on 6×9' in cap, cap[:80] or 'no caption')
+    # 5x7 and 8x10 backs (21 Dec 2026): same four lenses, caption says the format
+    for say, fmt, tag in (('5 by 7 back', '5×7', '57'), ('8 by 10 film', '8×10', '810')):
+        b = cam(st, say)
+        V.check(f'cam{tag}-tab', b is not None, f'"{say}" tab' if b else 'no tab')
+        if b is None:
+            continue
+        C.tap(b['xy']); time.sleep(2.5); st = C.capture(1)
+        cap, ls = caption(st), lenses(st)
+        V.check(f'cam{tag}-caption', f'on {fmt}' in cap, cap[:80] or 'no caption')
+        V.check(f'cam{tag}-lenses', len(ls) == 4 and all(x.endswith(f' on {say.replace(" back", "").replace(" film", "")}') for x in ls), '; '.join(ls)[:160] or 'no lens tabs')
+        V.show(f'cam{tag}', st)
     C.tap(cam(st, '4 by 5 film')['xy']); time.sleep(2.5); st = C.capture(1)
     cap, ls = caption(st), lenses(st)
     V.check('cam617-back-4x5', 'on 4×5' in cap and len(ls) == 4 and not any('6 by 17' in x for x in ls), f'{cap[:60]} / {"; ".join(ls)[:100]}')
