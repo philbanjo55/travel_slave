@@ -5,6 +5,7 @@ Updated: Tue 22 Dec 2026, afternoon ET. Every item has a fixed number (#1, #2 ..
 Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `backlog`). Ask Claude "what's on the backlog?" for the latest.
 
 ## Now: being worked on
+- **#55 'Chance of an opening today' number** (22 Dec, you: "Sure let's test it"): TESTED, adds nothing over T's own number (124 past winter days, by TetonCam; worse 3 days ahead), so not built. Days T averaged under 40%: peaks still out an hour or more on 14 of 64; under 20%, 3 of 23. Script `tools/resort_votes/opening.py`.
 - **#54 Test T without the two resort cameras' votes** (22 Dec): DONE, a tie (good shots a week 9.96 now / 10.05 without; GOD 2.54 / 2.55; three checkers agree). My pick: leave T as is. T unchanged. `docs/tests/resort_votes_2026-12-22.md`.
 - **#53 3D framer: 5x7 and 8x10 backs**: SHIPPED to the TEST app 21 Dec evening (your OK; app code = `claude/big-backs`). Camera row 4x5 / 5x7 / 8x10 / 6x17 / 6x9; lenses that don't cover crossed out (5x7: 75 no, 90 just covers, 135 at the edge; 8x10: only the 300). 3D emulator freezes are not from this change (2 of 4 new vs 3 of 4 old).
 
