@@ -1,10 +1,11 @@
 # Backlog
 
 Phil's list of what's open. Current and upcoming only: an item leaves when it's done and Phil has been told.
-Updated: Mon 7 Dec 2026, evening ET. Every item has a fixed number (#1, #2 ...), the same as on the backlog page; numbers never change, new items get the next one (#41 on).
+Updated: Tue 22 Dec 2026, afternoon ET. Every item has a fixed number (#1, #2 ...), the same as on the backlog page; numbers never change, new items get the next one (#41 on).
 Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `backlog`). Ask Claude "what's on the backlog?" for the latest.
 
 ## Now: being worked on
+- **#54 Test T without the two resort cameras' votes** (you, 22 Dec: "Ya test it without those two cameras"): running on 56 past winter weeks. The two ski-resort cameras don't really show the Grand but outvote TetonCam in the past-winter record T learned from. `nr0_now` = T today, `nr1_off` = odds and morning look without them; both live in the record without them. Report only, T unchanged.
 - **#53 3D framer: 5x7 and 8x10 backs**: SHIPPED to the TEST app 21 Dec evening (your OK; app code = `claude/big-backs`). Camera row 4x5 / 5x7 / 8x10 / 6x17 / 6x9; lenses that don't cover crossed out (5x7: 75 no, 90 just covers, 135 at the edge; 8x10: only the 300). 3D emulator freezes are not from this change (2 of 4 new vs 3 of 4 old).
 
 | # | Item | Status |
