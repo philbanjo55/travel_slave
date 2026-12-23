@@ -70,9 +70,9 @@ function answer(table, url, data) {
   return out;
 }
 
-async function open(url, { width = 1440, height = 900, log = console.log } = {}) {
+async function open(url, { width = 1440, height = 900, scale = 1, log = console.log } = {}) {
   const browser = await chromium.launch({ proxy: process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY, bypass: 'localhost,127.0.0.1' } : undefined });
-  const ctx = await browser.newContext({ viewport: { width, height } });
+  const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: scale });
   const data = rows(); const seen = {};
   await ctx.route(u => u.hostname === HOST, async route => {
     const req = route.request(); const u = new URL(req.url()); const method = req.method();
