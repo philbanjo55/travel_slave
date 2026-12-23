@@ -4,7 +4,7 @@
   python3 ens_fetch.py gefs  <YYYY-MM> [max_days]     NOAA GEFS as run, 31 versions (AWS; from 2020-10)
 Writes tools/yose_storm/<source>/<YYYY-MM>.csv.gz: init,member,kind,hour,value
   kind p = precipitation in mm over the 6 hours ending at `hour`; kind t = 850 hPa temperature (K) at `hour`.
-ECMWF precipitation is stored as a running total, so 6-hour amounts are differences of the totals (hours 18..234);
+ECMWF precipitation is stored as a running total, so 6-hour amounts are differences of the totals (hours 18..240);
 its temperature is read every 12 hours (24..228). GEFS: 6-hour buckets and temperature every 6 hours (6..240).
 Only single fields are fetched (byte ranges from the index files). Needs: pip install eccodes."""
 import sys, os, gzip, json, time, calendar, datetime as dt, urllib.request, concurrent.futures as cf
@@ -122,7 +122,7 @@ def gefs11_day(d):
 def ecmwf_day(d):
     """one 00Z start day -> [(member, kind, hour, value)]"""
     init = d.strftime('%Y%m%d')
-    TP = list(range(18, 235, 6)); T = list(range(24, 229, 12))
+    TP = list(range(18, 241, 6)); T = list(range(24, 229, 12))     # to hour 240 since 23 Dec 2026 (the fly-tomorrow call looks 8 days ahead)
     tasks = [(init, s, ('tp', 't') if s in T and s in TP else ('tp',) if s in TP else ('t',)) for s in sorted(set(TP) | set(T))]
     tot = {}; rows = []
     with cf.ProcessPoolExecutor(os.cpu_count() or 4) as ex:

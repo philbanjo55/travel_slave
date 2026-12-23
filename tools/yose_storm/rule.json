@@ -1,12 +1,83 @@
-{"set": "2026-12-23, from the test and its audit: docs/tests/yose_storm_chase_2026-12-22.md, docs/tests/yose_storm_audit_2026-12-23.md",
- "scale": {"ecmwf": 0.907, "gefs": 0.725},
- "go": [{"lead_min": 2, "lead_max": 7, "share": 0.9, "need": 5, "sources": ["ecmwf", "gefs"],
-         "tested": "9 in 10 of the versions of EITHER forecast give 5 in+ and a dry day right after. Trips booked on this 3-6 days ahead: 20 of 23 got the prize with the big forecasts (31 and 21 versions, 10 winters, none got nothing), 33 of 41 with 5 versions (20 winters, 2 got nothing). Plan on 3 in 4."}],
- "likely": [{"lead_min": 2, "lead_max": 7, "share": 0.6, "need": 5, "sources": ["ecmwf", "gefs"],
-             "tested": "6 in 10 versions of either forecast give 5 in+. About 7 in 10 got the prize, about 1 in 8 nothing."},
-            {"lead_min": 2, "lead_max": 7, "share": 0.8, "need": 3, "sources": ["ecmwf"],
-             "tested": "Nearly all versions give 3 in+. About 6-8 in 10 got the prize, 1-2 in 10 nothing."}],
- "watching": [{"lead_min": 3, "lead_max": 8, "share": 0.3, "need": 3, "sources": ["ecmwf"], "tested": "A third of the versions. About 1 in 3 comes to something."},
-              {"lead_min": 3, "lead_max": 8, "share": 0.5, "need": 3, "sources": ["gefs"], "tested": "Half of the American versions. About half come to something."}],
- "look_two_days_before": {"share": 0.5, "need": 3,
-   "tested": "Information, not a rule. GO trips where half or more of the versions still called it two days before: 43 of 46 got the prize. Where fewer did: 10 of 18, and with the big forecasts 3 of 3. Snow that has already fallen is outside the forecast, so a low count after the storm has started means nothing."}}
+{
+ "set": "2026-12-23, from the tests: docs/tests/yose_storm_arrive_2026-12-23.md (the fly-tomorrow call), yose_storm_ab_2026-12-23.md, yose_storm_audit_2026-12-23.md",
+ "scale": {
+  "ecmwf": 0.907,
+  "gefs": 0.725
+ },
+ "go": [
+  {
+   "lead_min": 2,
+   "lead_max": 7,
+   "share": 0.9,
+   "need": 5,
+   "sources": [
+    "ecmwf",
+    "gefs"
+   ],
+   "tested": "The older signal, kept for the record: 9 in 10 versions of either forecast give 5 in+ and a dry day right after, 2-7 days ahead. Arriving on the storm's last day (which means driving in snow) 20 of 23 got the strict prize with the big forecasts, 16 of 23 with the park open; 33 of 47 with 5 versions."
+  }
+ ],
+ "likely": [
+  {
+   "lead_min": 2,
+   "lead_max": 7,
+   "share": 0.6,
+   "need": 5,
+   "sources": [
+    "ecmwf",
+    "gefs"
+   ],
+   "tested": "6 in 10 versions of either forecast give 5 in+. About 7 in 10 got the prize, about 1 in 8 nothing."
+  },
+  {
+   "lead_min": 2,
+   "lead_max": 7,
+   "share": 0.8,
+   "need": 3,
+   "sources": [
+    "ecmwf"
+   ],
+   "tested": "Nearly all versions give 3 in+. About 6-8 in 10 got the prize, 1-2 in 10 nothing."
+  }
+ ],
+ "watching": [
+  {
+   "lead_min": 3,
+   "lead_max": 8,
+   "share": 0.3,
+   "need": 3,
+   "sources": [
+    "ecmwf"
+   ],
+   "tested": "A third of the versions. About 1 in 3 comes to something."
+  },
+  {
+   "lead_min": 3,
+   "lead_max": 8,
+   "share": 0.5,
+   "need": 3,
+   "sources": [
+    "gefs"
+   ],
+   "tested": "Half of the American versions. About half come to something."
+  }
+ ],
+ "fly": {
+  "lead_min": 3,
+  "lead_max": 8,
+  "need": 5,
+  "strong": 0.9,
+  "possible": 0.6,
+  "heads_up": 0.5,
+  "snow_day_share": 0.5,
+  "tested": "Phil's rule since 23 Dec 2026: be in the valley before the snow. On the morning the forecast has tomorrow dry and the first snow day the day after, fly tomorrow, stay to the clear day and the day after. Big forecasts (31 and 21 versions, about 10 winters): at 9 in 10 versions 8 trips, 8 strict prizes on paper (7 of 7 with the clear day 2-7 days ahead); at 6 in 10, 15 trips, 12 on paper, 9 with the park open on the prize day (10 for a guest with a room inside, who was allowed to stay in Feb 2026); the 6 to 8 in 10 calls alone 5 of 8 on paper, 3 of 8 with closures. In before the snow 15 of 15. About 6 days on site. The clear day came a day after the forecast one on 7 of 12 prizes: stay through the day after. The park closed during 5 of the 15 stays (Jan 2021, Feb-Mar 2023, Mar 2024, Feb 2026).",
+  "odds": {
+   "FLY TOMORROW": "9 in 10 versions, tomorrow dry, snow the day after. In the test 8 of 8 such trips got fresh snow on a clear morning on paper (7 of 7 when the clear day was 2-7 days out); the park was closed on the prize day for 1 of them (Feb 2026, when guests with a room inside were allowed to stay).",
+   "POSSIBLE": "6 to 8 in 10 versions, same timing. In the test 5 of 8 such trips got the prize on paper and 3 of 8 with the park open: about a 4 in 10 bet.",
+   "HEADS-UP": "half the versions call it and the snow is 3 or more days off. About half of these went on to a fly-tomorrow call.",
+   "LATE": "the storm is called but starts today or tomorrow: no dry day left to get in first.",
+   "UNDER THE BAR": "the snow starts within 2 days and only 5 to 6 in 10 versions call it: no call.",
+   "WATCHING": "a weaker 3 in+ signal: logged only."
+  }
+ }
+}
