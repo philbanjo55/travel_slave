@@ -14,16 +14,7 @@ day = C.day; TRIP = C.TRIP
 MIN_EP = float(os.environ.get('MIN_EP', '0.8'))
 
 def frac(M, n, scale, need, trip=TRIP):
-    k = tot = 0
-    for mem in M.values():
-        hit = False; ok = True
-        for j in range(n, n + trip):
-            a, b, d = mem.snow.get(j), mem.snow.get(j - 1), mem.dry.get(j)
-            if a is None or d is None or (b is None and j > 1): ok = False; break
-            hit = hit or ((a + (b or 0.0)) * scale >= need and d)
-        if not ok: continue
-        tot += 1; k += hit
-    return (k / tot, tot) if tot else None
+    return C.frac(M, n, scale, 'payoff', trip, need)
 
 def fires(B, i, L, scale, nver, share, need, twice):
     r = frac(B[i], L, scale, need)
@@ -44,9 +35,9 @@ def grade(B, inits, L, scale, nver, share, need, twice, eps):
         if t is None: continue
         al += 1; right += t
         if not t:
-            s = [C.s48(X + k * day) for k in range(-1, TRIP + 1)]; s = [x for x in s if x is not None]
+            s = [C.fresh(X + k * day) for k in range(-1, TRIP + 1)]; s = [x for x in s if x is not None]
             near = any(C.payoff(X + k * day) for k in (-1, TRIP))
-            small += near or (max(s) if s else 0) >= 1
+            small += near or any(C.clear(X + k * day) and (C.fresh(X + k * day) or 0) >= 1 for k in range(TRIP))
         if prev is None or (i - prev).days > 2: ep += 1; epr += t
         prev = i
     caught = tot = 0

@@ -18,7 +18,7 @@ def outcome(X):
     if v is None: return None
     near = [C.payoff(X + k * day) for k in (-2, -1, TRIP, TRIP + 1)]
     if any(near): return 'mistimed'
-    s = [C.s48(X + k * day) for k in range(-1, TRIP + 1)]; s = [x for x in s if x is not None]
+    s = [C.fresh(X + k * day) for k in range(-1, TRIP + 1)]; s = [x for x in s if x is not None]
     m = max(s) if s else 0
     return 'storm, no clear day' if m >= C.MIN_IN else 'small snow' if m >= 1 else 'bust'
 

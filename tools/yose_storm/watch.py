@@ -36,12 +36,8 @@ def storm_shares(M):
     """versions with 3 in+ in two reports on either day of the trip, clear or not"""
     out = {}
     for L in range(1, 9):
-        k = n = 0
-        for m in M.values():
-            v = [(m.snow.get(j), m.snow.get(j - 1)) for j in (L, L + 1)]
-            if any(a is None for a, b in v): continue
-            n += 1; k += any(a + (b or 0) >= C.MIN_IN for a, b in v)
-        if n: out[L] = (k, n)
+        r = C.frac(M, L, 1.0, 'storm')
+        if r is not None: out[L] = (round(r[0] * r[1]), r[1])
     return out
 
 def nws():

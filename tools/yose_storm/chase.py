@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """When to chase a Yosemite snow storm: the storm watch tested on what the trip is for.
 
-The prize ("payoff day") = a clear day in the valley with fresh snow: 3 in or more of new snow in the two station
-reports ending that morning, and the day itself clear (ERA5 low cloud 9 AM-3 PM <= 50%, which agrees with the valley
-cameras on 97% of 236 camera days).
-A forecast version ("member") calls a payoff day when its own snow for those two report days is 3 in or more and its
+The prize ("payoff day") = a day the cliffs can be seen with fresh snow on the floor: 3 in or more of new snow in the
+three station reports ending that morning (some of it in the last two), and the day itself clear: reanalysis low cloud
+9 AM-3 PM <= 50%, no more than 1 mm of rain or snow 9 AM-4 PM, and the camera archive (2007 on) showing the cliffs
+where it has the day. In practice: the last morning of a storm, or the morning after.
+A forecast version ("member") calls a payoff day when its own snow for those report days is 3 in or more and its
 own late morning and afternoon are dry. The watch number for a day = the share of versions that call it.
 
 Three forecast sets, all as they were issued:
@@ -46,6 +47,8 @@ def snow1(S, d):
     if x is None: return None
     if 'SNOW' in x:
         s = x['SNOW'] / 25.4
+        # 3 in+ of snow on almost no water (more than 25 to 1) is a typing slip (15.0 for 1.5): treat as unknown
+        if s >= 2.99 and 'PRCP' in x and x['PRCP'] / 10 * 25 < x['SNOW']: return None
         if s == 0 and 'SNWD' in x and 'SNWD' in S.get(d - day, {}): s = max(0.0, (x['SNWD'] - S[d - day]['SNWD']) / 25.4)
         return s
     if 'SNWD' in x and 'SNWD' in S.get(d - day, {}): return max(0.0, (x['SNWD'] - S[d - day]['SNWD']) / 25.4)
@@ -59,10 +62,21 @@ def snow(d):
     return v if v is not None else snow1(HET, d)
 ERA = {}
 for r in csv.DictReader(gzip.open(os.path.join(here, 'truth', 'era5_daily.csv.gz'), 'rt')):
-    ERA[D.fromisoformat(r['date'])] = (float(r['sun_share']), float(r['low_cloud_9_15']), float(r['tmax_c'] or 'nan'))
+    ERA[D.fromisoformat(r['date'])] = (float(r['sun_share']), float(r['low_cloud_9_15']), float(r['tmax_c'] or 'nan'), float(r['precip_9_16_mm']))
+CAM = {}
+_cam = os.path.join(here, 'truth', 'camera_open_daily.csv.gz')
+if os.path.exists(_cam) and os.environ.get('NO_CAM') != '1':
+    for r in csv.DictReader(gzip.open(_cam, 'rt')):
+        CAM[D.fromisoformat(r['date'])] = r['open'] == '1'
+DRY_TRUTH = float(os.environ.get('DRY_TRUTH', '1.0'))
 def clear(d):
+    """the cliffs can be seen: low cloud 9 AM-3 PM <= 50%, no more than 1 mm of rain or snow 9 AM-4 PM (a lull in the
+    middle of a storm is not a clear day; checker, 22 Dec 2026), and, where the camera archive has the day, it shows them"""
     e = ERA.get(d)
-    return None if e is None else e[1] <= CLEAR_LOW
+    if e is None: return None
+    ok = e[1] <= CLEAR_LOW and e[3] <= DRY_TRUTH
+    if ok and d in CAM: ok = CAM[d]
+    return ok
 def s48(d):
     a, b = snow(d), snow(d - day)
     if a is None and b is None: return None
@@ -70,11 +84,21 @@ def s48(d):
         v = a if a is not None else b
         return v if v >= MIN_IN else None
     return a + b
+def fresh(d):
+    """inches of new snow in the three reports ending the morning of d, if any of it came in the last two; else 0"""
+    v = [snow(d - k * day) for k in range(3)]
+    if v[0] is None and v[1] is None: return None
+    if not ((v[0] or 0) > 0 or (v[1] or 0) > 0): return 0.0 if None not in v[:2] else None
+    t = sum(x or 0 for x in v)
+    return t if (None not in v or t >= MIN_IN) else None
 def payoff(d):
-    """clear day with 3 in+ of new snow in the two reports ending that morning; None = unknown"""
-    s, c = s48(d), clear(d)
-    if s is None or c is None: return None
-    return s >= MIN_IN and c
+    """the prize: a day the cliffs can be seen, with 3 in+ of new snow in the three reports ending that morning
+    (some of it in the last two): the last morning of a storm or the one after. None = unknown"""
+    c = clear(d)
+    if c is None: return None
+    if not c: return False
+    s = fresh(d)
+    return None if s is None else s >= MIN_IN
 def storm(d):
     s = s48(d)
     return None if s is None else s >= MIN_IN
@@ -91,6 +115,13 @@ def load_fc(src):
         for r in csv.DictReader(gzip.open(f, 'rt')):
             m = F.setdefault(pd(r['init']), {}).setdefault(r['member'], ({}, {}))
             m[0 if r['kind'] == 'p' else 1][int(r['hour'])] = float(r.get('value') or r.get('near'))
+    if src == 'ecmwf':
+        # to 28 Feb 2024 the open data is on a 0.4 degree grid; its nearest point gave 0.89 of the 0.25 degree
+        # point's water in 5 wet runs where both exist (checker, 22 Dec 2026), so those runs are brought to the same footing
+        for i, mem in F.items():
+            if i < D(2024, 2, 29):
+                for P, T in mem.values():
+                    for h in P: P[h] /= 0.89
     return F
 def t_at(T, h):
     if h in T: return T[h]
@@ -114,20 +145,27 @@ class Member:
 def build(F):
     return {init: {m: Member(P, T) for m, (P, T) in mem.items()} for init, mem in F.items()}
 
-def frac(M, n, scale, kind='payoff', trip=TRIP):
+def member_hit(mem, j, scale, need=MIN_IN, kind='payoff'):
+    """does this version call the event on report day j (days after the start)? None = not covered"""
+    a = mem.snow.get(j)
+    if a is None: return None
+    b = mem.snow.get(j - 1); c = mem.snow.get(j - 2)
+    if (b is None and j > 1) or (c is None and j > 2): return None
+    b = b or 0.0; c = c or 0.0
+    if kind == 'storm': return (a + b) * scale >= need
+    d = mem.dry.get(j)
+    if d is None: return None
+    return d and (a + b) * scale >= 0.1 and (a + b + c) * scale >= need
+
+def frac(M, n, scale, kind='payoff', trip=TRIP, need=MIN_IN):
     """share of versions that call the event on any of the `trip` days starting n days after the start; None if not covered"""
     k = tot = 0
     for mem in M.values():
         hit = False; ok = True
         for j in range(n, n + trip):
-            a, b = mem.snow.get(j), mem.snow.get(j - 1)
-            if a is None or (b is None and j > 1): ok = False; break
-            s = (a + (b or 0.0)) * scale
-            if kind == 'storm': hit = hit or s >= MIN_IN
-            else:
-                d = mem.dry.get(j)
-                if d is None: ok = False; break
-                hit = hit or (s >= MIN_IN and d)
+            h = member_hit(mem, j, scale, need, kind)
+            if h is None: ok = False; break
+            hit = hit or h
         if not ok: continue
         tot += 1; k += hit
     return (k / tot, tot) if tot else None

@@ -33,7 +33,7 @@ for s in storms:
         k = fc
         while C.clear(L + k * day): s['clear_run'] += 1; k += 1
     s['depth'] = [depth(L + k * day) for k in range(0, 5)]
-    s['tmax'] = [C.ERA.get(L + k * day, (None, None, None))[2] for k in range(0, 4)]
+    s['tmax'] = [C.ERA.get(L + k * day, (None, None, None, None))[2] for k in range(0, 4)]
     # new storm before the clear day?
     out.append(s)
 print('\nlength in snowy report days:', collections.Counter(min(s['n'], 5) for s in out).most_common())
@@ -65,7 +65,7 @@ wint = sorted({C.wyear(d) for d in days})
 print('\npayoff days (clear, 3 in+ new in the two reports):', len(pay), 'by month', sorted(collections.Counter(d.month for d in pay).items()))
 print('  per winter:', [pw.get(w, 0) for w in wint], 'winters with none:', sum(1 for w in wint if not pw.get(w)))
 # how big storms differ
-for lo, hi in ((3, 6), (6, 12), (12, 99)):
+for lo, hi in ((2.99, 6), (6, 12), (12, 99)):
     x = [s for s in out if lo <= s['in'] < hi]
     f = lambda k: 100 * sum(1 for s in x if s['first_clear'] is not None and s['first_clear'] <= k) / max(1, len(x))
     print(f'  storms {lo}-{hi} in: {len(x)}, clear same day {f(0):.0f}%, by next day {f(1):.0f}%; median snowy days {st.median(s["n"] for s in x)}')
