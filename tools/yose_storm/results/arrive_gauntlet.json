@@ -1,0 +1,331 @@
+{
+ "g|B as tested": {
+  "big": {
+   "trips": 15,
+   "per_w": 1.56,
+   "prize": 12,
+   "prize_w": 1.25,
+   "miss": 3,
+   "nothing": 0,
+   "in_floor": 15,
+   "in_strict": 15,
+   "prize_in": 12,
+   "nights": 5.9
+  },
+  "R5": {
+   "trips": 38,
+   "per_w": 1.9,
+   "prize": 30,
+   "prize_w": 1.5,
+   "miss": 8,
+   "nothing": 3,
+   "in_floor": 37,
+   "in_strict": 34,
+   "prize_in": 29,
+   "nights": 6.2
+  }
+ },
+ "g|need 4 in": {
+  "big": {
+   "trips": 18,
+   "per_w": 1.87,
+   "prize": 14,
+   "prize_w": 1.46,
+   "miss": 4,
+   "nothing": 0,
+   "in_floor": 18,
+   "in_strict": 17,
+   "prize_in": 14,
+   "nights": 6.0
+  },
+  "R5": {
+   "trips": 54,
+   "per_w": 2.7,
+   "prize": 41,
+   "prize_w": 2.05,
+   "miss": 13,
+   "nothing": 8,
+   "in_floor": 49,
+   "in_strict": 51,
+   "prize_in": 37,
+   "nights": 6.5
+  }
+ },
+ "g|need 6 in": {
+  "big": {
+   "trips": 9,
+   "per_w": 0.94,
+   "prize": 7,
+   "prize_w": 0.73,
+   "miss": 2,
+   "nothing": 0,
+   "in_floor": 9,
+   "in_strict": 9,
+   "prize_in": 7,
+   "nights": 6.0
+  },
+  "R5": {
+   "trips": 25,
+   "per_w": 1.25,
+   "prize": 21,
+   "prize_w": 1.05,
+   "miss": 4,
+   "nothing": 2,
+   "in_floor": 23,
+   "in_strict": 21,
+   "prize_in": 19,
+   "nights": 6.4
+  }
+ },
+ "g|snow day called by 3 in 10 versions": {
+  "big": {
+   "trips": 14,
+   "per_w": 1.46,
+   "prize": 12,
+   "prize_w": 1.25,
+   "miss": 2,
+   "nothing": 0,
+   "in_floor": 14,
+   "in_strict": 14,
+   "prize_in": 12,
+   "nights": 5.8
+  },
+  "R5": {
+   "trips": 39,
+   "per_w": 1.95,
+   "prize": 30,
+   "prize_w": 1.5,
+   "miss": 9,
+   "nothing": 3,
+   "in_floor": 36,
+   "in_strict": 37,
+   "prize_in": 28,
+   "nights": 6.4
+  }
+ },
+ "g|5 in 10": {
+  "big": {
+   "trips": 19,
+   "per_w": 1.98,
+   "prize": 15,
+   "prize_w": 1.56,
+   "miss": 4,
+   "nothing": 0,
+   "in_floor": 19,
+   "in_strict": 18,
+   "prize_in": 15,
+   "nights": 5.9
+  },
+  "R5": {
+   "trips": 38,
+   "per_w": 1.9,
+   "prize": 30,
+   "prize_w": 1.5,
+   "miss": 8,
+   "nothing": 3,
+   "in_floor": 37,
+   "in_strict": 34,
+   "prize_in": 29,
+   "nights": 6.2
+  }
+ },
+ "g|7 in 10": {
+  "big": {
+   "trips": 10,
+   "per_w": 1.04,
+   "prize": 8,
+   "prize_w": 0.83,
+   "miss": 2,
+   "nothing": 0,
+   "in_floor": 10,
+   "in_strict": 10,
+   "prize_in": 8,
+   "nights": 5.7
+  },
+  "R5": {
+   "trips": 18,
+   "per_w": 0.9,
+   "prize": 17,
+   "prize_w": 0.85,
+   "miss": 1,
+   "nothing": 0,
+   "in_floor": 17,
+   "in_strict": 15,
+   "prize_in": 16,
+   "nights": 5.7
+  }
+ },
+ "g|window 2-7": {
+  "big": {
+   "trips": 13,
+   "per_w": 1.35,
+   "prize": 10,
+   "prize_w": 1.04,
+   "miss": 3,
+   "nothing": 0,
+   "in_floor": 13,
+   "in_strict": 13,
+   "prize_in": 10,
+   "nights": 5.5
+  },
+  "R5": {
+   "trips": 35,
+   "per_w": 1.75,
+   "prize": 28,
+   "prize_w": 1.4,
+   "miss": 7,
+   "nothing": 3,
+   "in_floor": 34,
+   "in_strict": 31,
+   "prize_in": 27,
+   "nights": 5.6
+  }
+ },
+ "g|fly the day after the first call (now)": {
+  "big": {
+   "trips": 16,
+   "per_w": 1.67,
+   "prize": 13,
+   "prize_w": 1.35,
+   "miss": 3,
+   "nothing": 0,
+   "in_floor": 14,
+   "in_strict": 16,
+   "prize_in": 12,
+   "nights": 7.5
+  },
+  "R5": {
+   "trips": 51,
+   "per_w": 2.55,
+   "prize": 37,
+   "prize_w": 1.85,
+   "miss": 14,
+   "nothing": 6,
+   "in_floor": 49,
+   "in_strict": 49,
+   "prize_in": 35,
+   "nights": 8.5
+  }
+ },
+ "g|commit at first call, fly last dry day (hold)": {
+  "big": {
+   "trips": 16,
+   "per_w": 1.67,
+   "prize": 14,
+   "prize_w": 1.46,
+   "miss": 2,
+   "nothing": 0,
+   "in_floor": 16,
+   "in_strict": 16,
+   "prize_in": 14,
+   "nights": 6.4
+  },
+  "R5": {
+   "trips": 65,
+   "per_w": 3.24,
+   "prize": 47,
+   "prize_w": 2.35,
+   "miss": 18,
+   "nothing": 10,
+   "in_floor": 59,
+   "in_strict": 56,
+   "prize_in": 42,
+   "nights": 6.8
+  }
+ },
+ "g|headsup": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  1,
+  1,
+  2,
+  2,
+  2,
+  2,
+  3,
+  3,
+  3,
+  4
+ ],
+ "g|snow scale x 0.85": {
+  "big": {
+   "trips": 9,
+   "per_w": 0.94,
+   "prize": 7,
+   "prize_w": 0.73,
+   "miss": 2,
+   "nothing": 0,
+   "in_floor": 9,
+   "in_strict": 9,
+   "prize_in": 7,
+   "nights": 6.0
+  },
+  "R5": {
+   "trips": 25,
+   "per_w": 1.25,
+   "prize": 21,
+   "prize_w": 1.05,
+   "miss": 4,
+   "nothing": 2,
+   "in_floor": 23,
+   "in_strict": 21,
+   "prize_in": 19,
+   "nights": 6.4
+  }
+ },
+ "g|snow scale x 1.15": {
+  "big": {
+   "trips": 16,
+   "per_w": 1.67,
+   "prize": 13,
+   "prize_w": 1.35,
+   "miss": 3,
+   "nothing": 0,
+   "in_floor": 16,
+   "in_strict": 16,
+   "prize_in": 13,
+   "nights": 5.9
+  },
+  "R5": {
+   "trips": 52,
+   "per_w": 2.6,
+   "prize": 38,
+   "prize_w": 1.9,
+   "miss": 14,
+   "nothing": 8,
+   "in_floor": 48,
+   "in_strict": 48,
+   "prize_in": 35,
+   "nights": 6.3
+  }
+ },
+ "g|a day-old run": {
+  "big": {
+   "trips": 12,
+   "per_w": 1.25,
+   "prize": 10,
+   "prize_w": 1.04,
+   "miss": 2,
+   "nothing": 0,
+   "in_floor": 12,
+   "in_strict": 12,
+   "prize_in": 10,
+   "nights": 5.9
+  },
+  "R5": {
+   "trips": 27,
+   "per_w": 1.35,
+   "prize": 22,
+   "prize_w": 1.1,
+   "miss": 5,
+   "nothing": 2,
+   "in_floor": 23,
+   "in_strict": 24,
+   "prize_in": 18,
+   "nights": 6.1
+  }
+ }
+}
