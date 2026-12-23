@@ -5,7 +5,7 @@ Looks for a snow storm on the Yosemite Valley floor worth chasing, and prints on
   python3 check.py [--log]     (--log also writes the result to app_logs, source 'yose_storm_watch')
 
 Signs (first guesses from one storm, 20-21 Dec 2026; tune as storms come):
-  1 agree   40+ of 51 ECMWF versions give 7.5 mm (0.3 in) of water or more in a 2-day window, in the 2 newest pulls
+  1 agree   40+ of 51 ECMWF versions give 20 mm (0.8 in) of water or more (about 3 in of snow on the floor) in a 2-day window, in the 2 newest pulls
   2 cold    NWS: snow level at or under 1,350 m (4,430 ft; the floor is 1,220 m) while it falls
   3 enough  NWS: 3 in (76 mm) of snow or more in the window at its grid point (1,450 m, a little above the floor)
   4 clears  26+ of 51 versions free of low cloud around midday on one of the 2 days after
@@ -24,7 +24,7 @@ PROJ = 'https://api.supabase.com/v1/projects/ohshrzlvvxyovcjmdajc/database/query
 GRID = 'https://api.weather.gov/gridpoints/HNX/67,143'
 ALERTS = 'https://api.weather.gov/alerts/active?point=37.7456,-119.5936'
 UA = 'trip-planner (weather check)'
-WET_MM, AGREE, HINT, SNOW_MM, LEVEL_M, CLEAR = 7.5, 40, 25, 76.0, 1350.0, 26
+WET_MM, AGREE, HINT, SNOW_MM, LEVEL_M, CLEAR = 20.0, 40, 25, 76.0, 1350.0, 26
 
 
 def curl(args):
