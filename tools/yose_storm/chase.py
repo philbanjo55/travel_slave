@@ -39,6 +39,7 @@ def load_station(sid):
     out = {}
     for r in csv.reader(gzip.open(os.path.join(here, 'stations', sid + '.csv.gz'), 'rt')):
         if r[0] == 'ID' or r[4] == 'P' or r[5] or r[1] < '19991001': continue      # P = "missing, presumed zero"
+        if sid == 'USC00049855' and '20240102' <= r[1] <= '20240114': continue     # another site's reports filed under the valley (minimums to -25 C, 24 in on the ground while Hetch Hetchy had 0-7; three checkers, 23 Dec 2026); Hetch Hetchy stands in
         out.setdefault(pd(r[1]), {})[r[2]] = int(r[3])
     return out
 VAL, HET = load_station('USC00049855'), load_station('USC00043939')
