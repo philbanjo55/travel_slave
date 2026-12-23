@@ -28,4 +28,6 @@ printf '/*  /index.html  200\n' > laptop/dist/_redirects
 # keep it out of search engines, and always fetch the newest app code
 printf '/*\n  X-Robots-Tag: noindex, nofollow\n/index.html\n  Cache-Control: no-cache\n/pf-sw.js\n  Cache-Control: no-cache\n' > laptop/dist/_headers
 printf 'User-agent: *\nDisallow: /\n' > laptop/dist/robots.txt
+# which code this is: the commit it was built from and when (open /version.txt on the site)
+printf '%s\n%s\n' "$(git rev-parse --short HEAD 2>/dev/null || echo "${COMMIT_REF:-unknown}")" "$(date -u +%Y-%m-%dT%H:%MZ)" > laptop/dist/version.txt
 echo "Built laptop/dist"
