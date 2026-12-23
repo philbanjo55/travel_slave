@@ -11,7 +11,7 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 
 | # | Item | Status |
 |---|------|--------|
-| Y44 | Yosemite after the snow: how the valley looks (you, 19 Dec) | Snow Sun 20 - Mon 21 Dec, clearing Tue 22; cameras save every hour. I read them Tue 22 and Thu 24 evening: snow on trees and cliffs, how fast it melts off, valley fog, clearing time, and whether T read the clearing right. |
+| Y44 | Yosemite after the snow: how the valley looks (you, 19 Dec) | First read done 22 Dec: snow stayed on the trees all through the first clear day, clear from 8 AM, no valley fog, cloud on El Capitan's top from 2 PM. T had Tuesday right (98%), but was too hopeful for Monday afternoon (89% at Valley View, it snowed). Second read Thu 24 Dec evening: how long the snow lasts. |
 
 Shipped 11 Dec ~10:50 AM ET: #18 Jenny Lake fixes live in T on every trip (version BS, your yes; bench tie, live test identical, first robot re-plan clean).
 
