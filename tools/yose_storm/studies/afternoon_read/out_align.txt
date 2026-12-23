@@ -1,0 +1,11 @@
+49 fetched 12 UTC runs
+== 12 UTC run of D (hours relabelled +12) against the next day 00 UTC run (D+1); offset = extra hours added to the 12 UTC run
+  6-hour precipitation, mean of versions: -24h r=0.249 rms=7.51 | -12h r=0.489 rms=6.25 | -6h r=0.751 rms=4.32 | +0h r=0.945 rms=2.00 | +6h r=0.782 rms=3.99 | +12h r=0.525 rms=5.87 | +24h r=0.288 rms=6.99
+  850 hPa temperature, mean of versions: -24h r=0.699 rms=3.08 | -12h r=0.519 rms=3.83 | -6h r=0.761 rms=2.70 | +0h r=0.980 rms=0.80 | +6h r=0.754 rms=2.72 | +12h r=0.512 rms=3.81 | +24h r=0.727 rms=2.78
+== 12 UTC run of D (hours relabelled +12) against the same day 00 UTC run (D); offset = extra hours added to the 12 UTC run
+  6-hour precipitation, mean of versions: -24h r=0.262 rms=7.09 | -12h r=0.524 rms=5.66 | -6h r=0.783 rms=3.82 | +0h r=0.941 rms=2.02 | +6h r=0.767 rms=3.95 | +12h r=0.526 rms=5.61 | +24h r=0.287 rms=6.71
+  850 hPa temperature, mean of versions: -24h r=0.714 rms=2.99 | -12h r=0.520 rms=3.80 | -6h r=0.749 rms=2.71 | +0h r=0.975 rms=0.85 | +6h r=0.738 rms=2.73 | +12h r=0.484 rms=3.81 | +24h r=0.714 rms=2.79
+== per report day: 12 UTC run of D, day n  vs  00 UTC run of D+1, day n-1 (the same local day)
+  wet-day share, day shift -1: r=0.330  mean |diff| 0.321  (n=343)
+  wet-day share, day shift +0: r=0.957  mean |diff| 0.072  (n=392)
+  wet-day share, day shift +1: r=0.448  mean |diff| 0.270  (n=392)
