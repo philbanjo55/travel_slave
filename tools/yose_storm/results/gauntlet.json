@@ -124,23 +124,23 @@
     "nothing": 1
    }
   },
-  "R5 | snowy vs dry winter (prize days that winter, terciles)": {
+  "R5 | snowy vs dry winter (prize days that winter, thirds of winters)": {
    "low": {
-    "trips": 6,
-    "prize": 4,
-    "good": 5,
+    "trips": 4,
+    "prize": 3,
+    "good": 4,
     "nothing": 0
    },
    "mid": {
-    "trips": 21,
-    "prize": 13,
-    "good": 17,
+    "trips": 14,
+    "prize": 6,
+    "good": 9,
     "nothing": 2
    },
    "high": {
-    "trips": 14,
-    "prize": 8,
-    "good": 11,
+    "trips": 23,
+    "prize": 16,
+    "good": 20,
     "nothing": 0
    }
   },
@@ -298,17 +298,17 @@
     "nothing": 0
    }
   },
-  "Big | snowy vs dry winter (prize days that winter, terciles)": {
+  "Big | snowy vs dry winter (prize days that winter, thirds of winters)": {
    "low": {
-    "trips": 6,
-    "prize": 5,
-    "good": 5,
+    "trips": 2,
+    "prize": 2,
+    "good": 2,
     "nothing": 0
    },
    "mid": {
-    "trips": 7,
-    "prize": 5,
-    "good": 6,
+    "trips": 11,
+    "prize": 8,
+    "good": 9,
     "nothing": 0
    },
    "high": {
@@ -494,23 +494,23 @@
     "nothing": 1
    }
   },
-  "R5 | snowy vs dry winter (prize days that winter, terciles)": {
+  "R5 | snowy vs dry winter (prize days that winter, thirds of winters)": {
    "low": {
-    "trips": 6,
-    "prize": 5,
-    "good": 6,
+    "trips": 4,
+    "prize": 3,
+    "good": 4,
     "nothing": 0
    },
    "mid": {
-    "trips": 20,
-    "prize": 15,
-    "good": 16,
+    "trips": 13,
+    "prize": 8,
+    "good": 9,
     "nothing": 2
    },
    "high": {
-    "trips": 13,
-    "prize": 10,
-    "good": 10,
+    "trips": 22,
+    "prize": 19,
+    "good": 19,
     "nothing": 0
    }
   },
@@ -668,17 +668,17 @@
     "nothing": 0
    }
   },
-  "Big | snowy vs dry winter (prize days that winter, terciles)": {
+  "Big | snowy vs dry winter (prize days that winter, thirds of winters)": {
    "low": {
-    "trips": 6,
-    "prize": 5,
-    "good": 5,
+    "trips": 2,
+    "prize": 2,
+    "good": 2,
     "nothing": 0
    },
    "mid": {
-    "trips": 7,
-    "prize": 6,
-    "good": 6,
+    "trips": 11,
+    "prize": 9,
+    "good": 9,
     "nothing": 0
    },
    "high": {
@@ -760,6 +760,36 @@
      "trips": 39,
      "prize": 30,
      "good": 32,
+     "nothing": 2
+    },
+    "big": {
+     "trips": 23,
+     "prize": 20,
+     "good": 21,
+     "nothing": 0
+    }
+   }
+  },
+  "as the live watcher calls GO: 2-7 days ahead": {
+   "A": {
+    "r5": {
+     "trips": 47,
+     "prize": 33,
+     "good": 39,
+     "nothing": 2
+    },
+    "big": {
+     "trips": 23,
+     "prize": 20,
+     "good": 21,
+     "nothing": 0
+    }
+   },
+   "A3": {
+    "r5": {
+     "trips": 44,
+     "prize": 33,
+     "good": 36,
      "nothing": 2
     },
     "big": {
@@ -890,126 +920,6 @@
     }
    }
   },
-  "10% of versions lost, counted as a no (the watcher)": {
-   "A": {
-    "r5": {
-     "trips": 41,
-     "prize": 25,
-     "good": 33,
-     "nothing": 2
-    },
-    "big": {
-     "trips": 14,
-     "prize": 12,
-     "good": 13,
-     "nothing": 0
-    }
-   },
-   "A3": {
-    "r5": {
-     "trips": 39,
-     "prize": 30,
-     "good": 32,
-     "nothing": 2
-    },
-    "big": {
-     "trips": 14,
-     "prize": 13,
-     "good": 13,
-     "nothing": 0
-    }
-   }
-  },
-  "10% of versions lost, left out": {
-   "A": {
-    "r5": {
-     "trips": 41,
-     "prize": 25,
-     "good": 33,
-     "nothing": 2
-    },
-    "big": {
-     "trips": 23,
-     "prize": 19,
-     "good": 21,
-     "nothing": 0
-    }
-   },
-   "A3": {
-    "r5": {
-     "trips": 39,
-     "prize": 30,
-     "good": 32,
-     "nothing": 2
-    },
-    "big": {
-     "trips": 23,
-     "prize": 20,
-     "good": 21,
-     "nothing": 0
-    }
-   }
-  },
-  "20% of versions lost, counted as a no (the watcher)": {
-   "A": {
-    "r5": {
-     "trips": 0,
-     "prize": 0,
-     "good": 0,
-     "nothing": 0
-    },
-    "big": {
-     "trips": 0,
-     "prize": 0,
-     "good": 0,
-     "nothing": 0
-    }
-   },
-   "A3": {
-    "r5": {
-     "trips": 0,
-     "prize": 0,
-     "good": 0,
-     "nothing": 0
-    },
-    "big": {
-     "trips": 0,
-     "prize": 0,
-     "good": 0,
-     "nothing": 0
-    }
-   }
-  },
-  "20% of versions lost, left out": {
-   "A": {
-    "r5": {
-     "trips": 44,
-     "prize": 30,
-     "good": 37,
-     "nothing": 2
-    },
-    "big": {
-     "trips": 22,
-     "prize": 19,
-     "good": 20,
-     "nothing": 0
-    }
-   },
-   "A3": {
-    "r5": {
-     "trips": 43,
-     "prize": 35,
-     "good": 37,
-     "nothing": 2
-    },
-    "big": {
-     "trips": 22,
-     "prize": 20,
-     "good": 20,
-     "nothing": 0
-    }
-   }
-  },
   "a day-old run (today's run late)": {
    "A": {
     "r5": {
@@ -1136,17 +1046,16 @@
    "go_trips": 12,
    "with_get_ready_first": 11,
    "days_earlier": [
-    5,
+    2,
     3,
     2,
     3,
     1,
-    0,
-    2,
+    1,
     1,
     4,
+    2,
     3,
-    4,
     2
    ],
    "get_ready_spells": 14,
@@ -1155,19 +1064,14 @@
   },
   "gefs11": {
    "go_trips": 11,
-   "with_get_ready_first": 7,
+   "with_get_ready_first": 6,
    "days_earlier": [
-    0,
-    1,
-    0,
     1,
     4,
-    0,
     1,
     2,
     2,
-    1,
-    0
+    1
    ],
    "get_ready_spells": 17,
    "per_winter": 4.7,

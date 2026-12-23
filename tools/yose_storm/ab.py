@@ -10,7 +10,7 @@ argv = sys.argv[:]; sys.argv = ['x', 'x']
 import chase as C
 day = C.day
 SCALE = {'reforecast': 0.740, 'gefs': 0.725, 'gefs11': 1.348, 'ecmwf': 0.907}
-NVER = {'reforecast': 5, 'gefs': 31, 'gefs11': 21, 'ecmwf': 51}
+NVER = {'reforecast': 5, 'gefs': 31, 'gefs11': 21, 'ecmwf': 50}     # ECMWF: 51 to May 2026, 50 since (as watch.NOMINAL)
 BIG = ('gefs', 'gefs11')
 BASE = dict(need=5.0, share=0.9, twice=False, dry_pm=0.3, dry_am=2.0, tmax=None, two=False, win=(3, 6), trip=2, early=0)
 

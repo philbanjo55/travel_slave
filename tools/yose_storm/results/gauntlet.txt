@@ -23,10 +23,10 @@
       La Nina   9/19 good 14 nothing 0
       neutral   7/10 good  9 nothing 1
       El Nino   9/12 good 10 nothing 1
-  R5 | snowy vs dry winter (prize days that winter, terciles)
-      low       4/6  good  5 nothing 0
-      mid      13/21 good 17 nothing 2
-      high      8/14 good 11 nothing 0
+  R5 | snowy vs dry winter (prize days that winter, thirds of winters)
+      low       3/4  good  4 nothing 0
+      mid       6/14 good  9 nothing 2
+      high     16/23 good 20 nothing 0
   R5 | first GO of the winter
       first     9/18 good 13 nothing 1
       later    16/23 good 20 nothing 1
@@ -58,9 +58,9 @@
       La Nina   8/11 good 10 nothing 0
       neutral   5/5  good  5 nothing 0
       El Nino   6/7  good  6 nothing 0
-  Big | snowy vs dry winter (prize days that winter, terciles)
-      low       5/6  good  5 nothing 0
-      mid       5/7  good  6 nothing 0
+  Big | snowy vs dry winter (prize days that winter, thirds of winters)
+      low       2/2  good  2 nothing 0
+      mid       8/11 good  9 nothing 0
       high      9/10 good 10 nothing 0
   Big | first GO of the winter
       first     9/10 good  9 nothing 0
@@ -98,10 +98,10 @@
       La Nina  12/18 good 14 nothing 0
       neutral   9/10 good  9 nothing 1
       El Nino   9/11 good  9 nothing 1
-  R5 | snowy vs dry winter (prize days that winter, terciles)
-      low       5/6  good  6 nothing 0
-      mid      15/20 good 16 nothing 2
-      high     10/13 good 10 nothing 0
+  R5 | snowy vs dry winter (prize days that winter, thirds of winters)
+      low       3/4  good  4 nothing 0
+      mid       8/13 good  9 nothing 2
+      high     19/22 good 19 nothing 0
   R5 | first GO of the winter
       first    13/18 good 14 nothing 1
       later    17/21 good 18 nothing 1
@@ -133,9 +133,9 @@
       La Nina   9/11 good 10 nothing 0
       neutral   5/5  good  5 nothing 0
       El Nino   6/7  good  6 nothing 0
-  Big | snowy vs dry winter (prize days that winter, terciles)
-      low       5/6  good  5 nothing 0
-      mid       6/7  good  6 nothing 0
+  Big | snowy vs dry winter (prize days that winter, thirds of winters)
+      low       2/2  good  2 nothing 0
+      mid       9/11 good  9 nothing 0
       high      9/10 good 10 nothing 0
   Big | first GO of the winter
       first     9/10 good  9 nothing 0
@@ -150,21 +150,18 @@
       all      20/23 good 21 nothing 0
 ===== stress
   as tested (strict prize)                             A: R5 25/41 good 33 nothing 2 | Big 19/23 good 21 nothing 0   A+1 day: R5 30/39 good 32 nothing 2 | Big 20/23 good 21 nothing 0
+  as the live watcher calls GO: 2-7 days ahead         A: R5 33/47 good 39 nothing 2 | Big 20/23 good 21 nothing 0   A+1 day: R5 33/44 good 36 nothing 2 | Big 20/23 good 21 nothing 0
   looser prize (first report)                          A: R5 33/41 good 33 nothing 2 | Big 20/23 good 21 nothing 0   A+1 day: R5 32/39 good 32 nothing 2 | Big 20/23 good 21 nothing 0
   floor (Hetch Hetchy stands in only at 6 in+)         A: R5 22/41 good 33 nothing 2 | Big 17/23 good 21 nothing 0   A+1 day: R5 26/39 good 32 nothing 2 | Big 18/23 good 21 nothing 0
   snow scale x 0.85                                    A: R5 18/31 good 25 nothing 1 | Big 15/19 good 17 nothing 0   A+1 day: R5 23/30 good 24 nothing 1 | Big 16/19 good 17 nothing 0
   snow scale x 1.15                                    A: R5 27/49 good 39 nothing 3 | Big 20/24 good 22 nothing 0   A+1 day: R5 35/47 good 38 nothing 3 | Big 21/24 good 22 nothing 0
-  10% of versions lost, counted as a no (the watcher)  A: R5 25/41 good 33 nothing 2 | Big 12/14 good 13 nothing 0   A+1 day: R5 30/39 good 32 nothing 2 | Big 13/14 good 13 nothing 0
-  10% of versions lost, left out                       A: R5 25/41 good 33 nothing 2 | Big 19/23 good 21 nothing 0   A+1 day: R5 30/39 good 32 nothing 2 | Big 20/23 good 21 nothing 0
-  20% of versions lost, counted as a no (the watcher)  A: R5  0/0  good  0 nothing 0 | Big  0/0  good  0 nothing 0   A+1 day: R5  0/0  good  0 nothing 0 | Big  0/0  good  0 nothing 0
-  20% of versions lost, left out                       A: R5 30/44 good 37 nothing 2 | Big 19/22 good 20 nothing 0   A+1 day: R5 35/43 good 37 nothing 2 | Big 20/22 good 20 nothing 0
   a day-old run (today's run late)                     A: R5 21/32 good 26 nothing 1 | Big 16/18 good 18 nothing 0   A+1 day: R5 25/32 good 27 nothing 1 | Big 17/18 good 18 nothing 0
   valley station only                                  A: R5 20/28 good 22 nothing 3 | Big 14/18 good 16 nothing 0   A+1 day: R5 23/28 good 23 nothing 3 | Big 15/18 good 16 nothing 0
   Hetch Hetchy only                                    A: R5 23/40 good 32 nothing 3 | Big 20/23 good 21 nothing 0   A+1 day: R5 28/38 good 31 nothing 2 | Big 20/23 good 21 nothing 0
   no cameras                                           A: R5 26/41 good 34 nothing 2 | Big 19/23 good 21 nothing 0   A+1 day: R5 31/39 good 33 nothing 2 | Big 20/23 good 21 nothing 0
 ===== get ready before go (big forecasts)
-  gefs: 12 GO trips; a get-ready came first for 11, earlier by [0, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 5] days; get-ready spells 14 (2.3 a winter), 12 became a GO
-  gefs11: 11 GO trips; a get-ready came first for 7, earlier by [0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 4] days; get-ready spells 17 (4.7 a winter), 11 became a GO
+  gefs: 12 GO trips; a get-ready came first for 11, earlier by [1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 4] days (largest gap, broken runs included); get-ready spells 14 (2.3 a winter), 12 became a GO
+  gefs11: 11 GO trips; a get-ready came first for 6, earlier by [1, 1, 1, 2, 2, 4] days (largest gap, broken runs included); get-ready spells 17 (4.7 a winter), 11 became a GO
 ===== every strict miss of A
   reforecast 2000-02-25 booked 5d ahead: part         | prize the day before the trip: no, two days before: no, the day after it: no
   reforecast 2001-01-28 booked 3d ahead: day off      | prize the day before the trip: yes, two days before: no, the day after it: no
@@ -188,7 +185,3 @@
   gefs11     2019-11-28 booked 3d ahead: snow no view | prize the day before the trip: no, two days before: no, the day after it: no
   count (big?, outcome): {(False, 'part'): 8, (False, 'day off'): 3, (False, 'nothing'): 2, (False, 'snow no view'): 3, (True, 'day off'): 1, (True, 'part'): 2, (True, 'snow no view'): 1}
   a prize the day BEFORE the trip: 8 of 20 | the day AFTER: 3
-
-real	1m8.506s
-user	1m7.617s
-sys	0m0.766s

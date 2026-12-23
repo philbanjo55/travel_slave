@@ -36,7 +36,7 @@ for i in days:
         L = row['days_ahead']
         if not 2 <= L <= 7: continue
         w = row['verdict'] == 'GO'
-        e = ab.fires(E_run, i, L, A27, lost_as_no=True) is not None; g = ab.fires(G_run, i, L, A27, lost_as_no=True) is not None
+        e = ab.fires(E_run, i, L, A27) is not None; g = ab.fires(G_run, i, L, A27) is not None
         t_ = e or g
         cells += 1; same += w == t_; go_w += w; go_t += t_
         if w != t_: diffs.append((str(i), L, 'watcher GO' if w else 'watcher not GO', row['ecmwf']['payoff_5in'], row['gefs']['payoff_5in'], 'test: ecmwf %s gefs %s' % (e, g)))

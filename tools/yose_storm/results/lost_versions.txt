@@ -1,7 +1,14 @@
-full data: GO trips 23 prizes 19
- 4% lost, counted as a no (watcher now)     : GO trips 22.1 (of 23), prizes 19.0, GO trips that full data would not have called 0.0 (prizes among them 0.0)
- 4% lost, left out of the count (the test)  : GO trips 23.5 (of 23), prizes 19.1, GO trips that full data would not have called 0.5 (prizes among them 0.1)
-10% lost, counted as a no (watcher now)     : GO trips 14.1 (of 23), prizes 12.1, GO trips that full data would not have called 0.0 (prizes among them 0.0)
-10% lost, left out of the count (the test)  : GO trips 22.5 (of 23), prizes 19.1, GO trips that full data would not have called 0.1 (prizes among them 0.1)
-20% lost, counted as a no (watcher now)     : GO trips 0.0 (of 23), prizes 0.0, GO trips that full data would not have called 0.0 (prizes among them 0.0)
-20% lost, left out of the count (the test)  : GO trips 23.0 (of 23), prizes 19.2, GO trips that full data would not have called 0.3 (prizes among them 0.2)
+big forecasts, complete data: 23 GO trips
+lost | design | GO trips (mean of 40 random losses) | prizes | GO trips complete data would not have called
+  4% | no       |  22.2 |  19.0 | 0.00
+  4% | arrived  |  23.3 |  19.1 | 0.30
+  4% | guard    |  23.3 |  19.1 | 0.30
+ 10% | no       |  14.4 |  12.4 | 0.00
+ 10% | arrived  |  22.6 |  19.1 | 0.10
+ 10% | guard    |  22.6 |  19.1 | 0.10
+ 15% | no       |   0.0 |   0.0 | 0.00
+ 15% | arrived  |  22.9 |  19.0 | 0.17
+ 15% | guard    |  19.9 |  17.2 | 0.15
+ 20% | no       |   0.0 |   0.0 | 0.00
+ 20% | arrived  |  23.1 |  19.1 | 0.28
+ 20% | guard    |  14.9 |  12.9 | 0.00

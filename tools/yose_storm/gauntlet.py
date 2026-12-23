@@ -63,7 +63,8 @@ def sliced(name, R):
         cut('storm temperature (forecast, terciles: low = coldest)', terc('temp'), ['low', 'mid', 'high'])
         cut('storm size (forecast median snow, terciles)', terc('snow'), ['low', 'mid', 'high'])
         cut('winter', lambda f: f['enso'], ['La Nina', 'neutral', 'El Nino'])
-        cut('snowy vs dry winter (prize days that winter, terciles)', terc('wsnow'), ['low', 'mid', 'high'])
+        wv = sorted(wsnow[w] for w in range(2001, 2027)); wa, wb = wv[len(wv) // 3], wv[2 * len(wv) // 3]   # cut over winters, not trips
+        cut('snowy vs dry winter (prize days that winter, thirds of winters)', lambda f: 'low' if f['wsnow'] < wa else 'high' if f['wsnow'] >= wb else 'mid', ['low', 'mid', 'high'])
         cut('first GO of the winter', lambda f: 'first' if f['first'] else 'later', ['first', 'later'])
         cut('still GO the next morning', lambda f: None if f['still'] is None else ('yes' if f['still'] else 'no'), ['yes', 'no'])
         if grp == 'Big': cut('forecast set', lambda f: f['src'])
@@ -84,14 +85,13 @@ def stress():
         print(f"  {label:52} A: R5 {show(row['A']['r5'])} | Big {show(row['A']['big'])}   A+1 day: R5 {show(row['A3']['r5'])} | Big {show(row['A3']['big'])}")
     print('===== stress')
     both('as tested (strict prize)', lambda run, R: ab.sim(run, R))
+    both('as the live watcher calls GO: 2-7 days ahead', lambda run, R: ab.sim(run, dict(R, win=(2, 7))))
     both('looser prize (first report)', lambda run, R: ab.sim(run, R, reading='loose'))
     both('floor (Hetch Hetchy stands in only at 6 in+)', lambda run, R: ab.sim(run, R, reading='floor'))
     for f in (0.85, 1.15):
         alt = {s: ab.load(s, ab.SCALE[s] * f) for s in RR}
         both(f'snow scale x {f}', lambda run, R, alt=alt: ab.sim(alt[run.src], R))
-    for fr in (0.1, 0.2):
-        both(f'{int(fr * 100)}% of versions lost, counted as a no (the watcher)', lambda run, R, fr=fr: ab.sim(run, R, drop_frac=fr, lost_as_no=True))
-        both(f'{int(fr * 100)}% of versions lost, left out', lambda run, R, fr=fr: ab.sim(run, R, drop_frac=fr))
+    # lost versions: see lost_versions.py (many seeds, big forecasts only; 10% of 5 versions is none, so R5 says nothing here)
     both('a day-old run (today\'s run late)', lambda run, R: ab.sim(run, R, stale=1))
     OUT['stress'] = S
     # truth variants need a fresh process (station choice and cameras are read at import)
@@ -113,9 +113,10 @@ def ready():
             for back in range(1, 7):
                 j = i - back * day
                 if j not in run.M: continue
-                for n in range(2, 9):
+                for n in range(2, 8):                       # the live get-ready looks 2-7 days ahead (checker, 23 Dec)
                     if abs((j + n * day - X).days) <= 1 and ab.fires(run, j, n, L_R) is not None: first = back
-            gained.append(first or 0); none += first is None
+            if first is not None: gained.append(first)
+            none += first is None
         # get-ready episodes: days with any LIKELY (lead 2-7), grouped by target within 2 days
         tg = sorted({i + n * day for i in run.inits for n in range(2, 8) if ab.fires(run, i, n, L_R) is not None})
         eps = []
@@ -126,7 +127,7 @@ def ready():
         became = sum(1 for e in eps if any(abs((X - d).days) <= 1 for X in gos for d in e))
         w = ab.winters_of(run)
         out[s] = dict(go_trips=len(go), with_get_ready_first=len(go) - none, days_earlier=gained, get_ready_spells=len(eps), per_winter=round(len(eps) / w, 1), became_go=became)
-        print(f"  {s}: {len(go)} GO trips; a get-ready came first for {len(go) - none}, earlier by {sorted(gained)} days; get-ready spells {len(eps)} ({len(eps) / w:.1f} a winter), {became} became a GO")
+        print(f"  {s}: {len(go)} GO trips; a get-ready came first for {len(go) - none}, earlier by {sorted(gained)} days (largest gap, broken runs included); get-ready spells {len(eps)} ({len(eps) / w:.1f} a winter), {became} became a GO")
     OUT['get_ready'] = out
 
 def misses():
