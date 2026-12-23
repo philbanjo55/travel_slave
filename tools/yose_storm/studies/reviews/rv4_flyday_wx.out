@@ -1,0 +1,47 @@
+BASE RATES, every day Dec-Mar, Dec 2016 - Dec 2026 (1234 days)
+  Fresno fog, midday arrivals (10 AM-3 PM): 35 of 1234 days = 3%   by month: Dec 5%, Jan 6%, Feb 0%, Mar 0%
+  Fresno fog, evening arrivals (7 PM-midnight): 40 of 1233 days = 3%   by month: Dec 8%, Jan 4%, Feb 0%, Mar 0%
+  Fresno DENSE fog (<= 1/4 mi), evening arrivals: 31 of 1233 days = 3%   by month: Dec 6%, Jan 4%, Feb 0%, Mar 0%
+  Fresno fog, morning departures (5-10 AM): 159 of 1234 days = 13%   by month: Dec 23%, Jan 20%, Feb 6%, Mar 1%
+  Fresno DENSE fog (<= 1/4 mi), morning departures: 144 of 1234 days = 12%   by month: Dec 22%, Jan 18%, Feb 4%, Mar 1%
+  Fresno fog at any hour: 179 of 1234 days = 15%   by month: Dec 27%, Jan 22%, Feb 6%, Mar 1%
+  San Francisco slow arrivals (low cloud / poor visibility 3+ h, or 30 kt gusts): 320 of 1234 days = 26%   by month: Dec 30%, Jan 25%, Feb 25%, Mar 23%
+  Denver snow or freezing rain: 152 of 1234 days = 12%   by month: Dec 8%, Jan 15%, Feb 17%, Mar 11%
+  Dallas ice or snow: 38 of 1234 days = 3%   by month: Dec 1%, Jan 5%, Feb 6%, Mar 0%
+
+THE 15 TESTED TRIPS: weather at the airports on the fly day, and Fresno fog on the two likely go-home mornings
+  decided 2017-01-16 (90%) fly 2017-01-17 [Tue]: nothing flagged | Fresno morning fog on go-home days: 2017-01-25 | prize
+  decided 2017-03-02 (100%) fly 2017-03-03 [Fri]: nothing flagged | Fresno morning fog on go-home days: none | prize
+  decided 2018-02-26 (100%) fly 2018-02-27 [Tue]: nothing flagged | Fresno morning fog on go-home days: none | prize
+  decided 2018-03-11 (62%) fly 2018-03-12 [Mon]: nothing flagged | Fresno morning fog on go-home days: none | prize
+  decided 2019-11-24 (81%) fly 2019-11-25 [Mon]: Denver snow or freezing rain | Fresno morning fog on go-home days: none | snow no view
+  decided 2020-01-13 (90%) fly 2020-01-14 [Tue]: nothing flagged | Fresno morning fog on go-home days: 2020-01-18 | prize
+  decided 2021-01-22 (61%) fly 2021-01-23 [Sat]: nothing flagged | Fresno morning fog on go-home days: none | prize
+  decided 2021-12-10 (97%) fly 2021-12-11 [Sat]: nothing flagged | Fresno morning fog on go-home days: 2021-12-17 | prize
+  decided 2022-12-06 (68%) fly 2022-12-07 [Wed]: nothing flagged | Fresno morning fog on go-home days: none | prize
+  decided 2023-02-19 (74%) fly 2023-02-20 [Mon]: nothing flagged | Fresno morning fog on go-home days: none | snow no view
+  decided 2023-03-02 (61%) fly 2023-03-03 [Fri]: nothing flagged | Fresno morning fog on go-home days: none | prize
+  decided 2023-03-26 (65%) fly 2023-03-27 [Mon]: Denver snow or freezing rain | Fresno morning fog on go-home days: none | part
+  decided 2024-02-27 (90%) fly 2024-02-28 [Wed]: nothing flagged | Fresno morning fog on go-home days: none | prize
+  decided 2025-03-09 (84%) fly 2025-03-10 [Mon]: nothing flagged | Fresno morning fog on go-home days: none | prize
+  decided 2026-02-13 (94%) fly 2026-02-14 [Sat]: nothing flagged | Fresno morning fog on go-home days: none | prize
+  counts over the 15 fly days: {'home fog': 3, 'Denver snow or freezing rain': 2, 'Fresno fog at any hour': 2}
+  the 7 strong (9 in 10) trips: any Fresno fog on the fly day 1; SFO slow 0; Denver snow 0; Dallas ice 0
+
+EVERY REAL STORM OF 5 in+ since Dec 2016 (28 storms): the day before the snow began (the fly day), and the morning after the first clear day (the go-home day)
+  fly day: Fresno fog, midday arrivals (10 AM-3 PM): 0 of 28
+  fly day: Fresno fog, evening arrivals (7 PM-midnight): 0 of 28
+  fly day: Fresno DENSE fog (<= 1/4 mi), evening arrivals: 0 of 28
+  go-home morning: Fresno fog, morning departures (5-10 AM): 4 of 28
+  go-home morning: Fresno DENSE fog (<= 1/4 mi), morning departures: 4 of 28
+  fly day: Fresno fog at any hour: 1 of 28
+  fly day: San Francisco slow arrivals (low cloud / poor visibility 3+ h, or 30 kt gusts): 6 of 28
+  fly day: Denver snow or freezing rain: 1 of 28
+  fly day: Dallas ice or snow: 0 of 28
+  fly day: at least one of the three hubs flagged: 7 of 28
+  fly day: San Francisco AND Denver flagged together: 0 of 28
+  Fresno 2026-12-19: hours with visibility <= 1/2 mile: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 17, 18, 19, 20, 21, 22, 23]; lowest 0.06 mi
+  Fresno 2026-12-20: hours with visibility <= 1/2 mile: [0, 1, 2, 3, 4, 5, 6, 7, 8]; lowest 0.12 mi
+  Fresno 2026-12-21: hours with visibility <= 1/2 mile: []; lowest 4.0 mi
+  Fresno 2026-12-22: hours with visibility <= 1/2 mile: [7, 8, 9]; lowest 0.12 mi
+  Fresno 2026-12-23: hours with visibility <= 1/2 mile: []; lowest None mi

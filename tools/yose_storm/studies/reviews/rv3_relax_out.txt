@@ -1,0 +1,225 @@
+winters of stored mornings with truth: 9.6
+## base (live rule, FLY TOMORROW only): 8 trips
+     call 2017-01-16 G 19/21 clear day +8 | fly 2017-01-17 | there 2017-01-18..2017-01-25 (8 d) | PRIZE ['01-24'] | snow on the travel day 0.0 in, in the 3 days before 0 in
+     call 2017-03-02 G 21/21 clear day +4 | fly 2017-03-03 | there 2017-03-04..2017-03-07 (4 d) | PRIZE ['03-07'] | snow on the travel day 0.0 in, in the 3 days before 0 in
+     call 2018-02-26 G 21/21 clear day +5 | fly 2018-02-27 | there 2018-02-28..2018-03-04 (5 d) | PRIZE ['03-04'] | snow on the travel day 0.0 in, in the 3 days before 0.5 in
+     call 2020-01-13 G 19/21 clear day +3 | fly 2020-01-14 | there 2020-01-15..2020-01-17 (3 d) | PRIZE ['01-17'] | snow on the travel day 0.0 in, in the 3 days before 0 in
+     call 2021-12-10 G 30/31 clear day +5 | fly 2021-12-11 | there 2021-12-12..2021-12-16 (5 d) | PRIZE ['12-15'] | snow on the travel day 0.0 in, in the 3 days before 0.5 in
+     call 2024-02-27 G 28/31 clear day +5 | fly 2024-02-28 | there 2024-02-29..2024-03-04 (5 d) | PRIZE ['03-04'] | snow on the travel day 0.0 in, in the 3 days before 0 in
+     call 2025-03-10 G 29/31 clear day +4 | fly 2025-03-11 | there 2025-03-12..2025-03-15 (4 d) | PRIZE ['03-15'] | snow on the travel day 0.0 in, in the 3 days before 0 in
+     call 2026-02-13 G 29/31 clear day +6 | fly 2026-02-14 | there 2026-02-15..2026-02-20 (6 d) | PRIZE ['02-20'] | snow on the travel day 0.0 in, in the 3 days before 0 in
+
+## POSSIBLE too (6 in 10): 16 trips in all; ADDED 8 (0.83/winter): prize 4 (0.42/w), miss 3 (0.31/w), unknown 1; base trips lost 0 []; added trips that drive in after snow has fallen: 0
+   + call 2018-03-11 G 13/21 clear day +6 | fly 2018-03-12 | there 2018-03-13..2018-03-18 (6 d) | PRIZE ['03-17'] | snow on the travel day 0.0 in, in the 3 days before 0 in
+   + call 2019-11-24 G 17/21 clear day +4 | fly 2019-11-25 | there 2019-11-26..2019-11-29 (4 d) | snow no view [] | snow on the travel day 0.0 in, in the 3 days before 0 in
+   + call 2021-01-22 G 19/31 clear day +8 | fly 2021-01-23 | there 2021-01-24..2021-01-31 (8 d) | PRIZE ['01-30'] | snow on the travel day 0.0 in, in the 3 days before 0 in
+   + call 2022-12-06 G 21/31 clear day +6 | fly 2022-12-07 | there 2022-12-08..2022-12-13 (6 d) | PRIZE ['12-12'] | snow on the travel day 0.0 in, in the 3 days before 0 in
+   + call 2023-02-19 G 23/31 clear day +6 | fly 2023-02-20 | there 2023-02-21..2023-02-26 (6 d) | snow no view [] | snow on the travel day 0.0 in, in the 3 days before 0 in
+   + call 2023-03-02 G 19/31 clear day +4 | fly 2023-03-03 | there 2023-03-04..2023-03-07 (4 d) | PRIZE ['03-07'] | snow on the travel day 0.0 in, in the 3 days before 13.0 in
+   + call 2023-03-26 G 20/31 clear day +4 | fly 2023-03-27 | there 2023-03-28..2023-03-31 (4 d) | part [] | snow on the travel day 0.0 in, in the 3 days before 0 in
+   + call 2025-12-22 E 34/51 clear day +5 | fly 2025-12-23 | there 2025-12-24..2025-12-28 (5 d) | unknown [] | snow on the travel day 0.0 in, in the 3 days before 0 in
+
+## 8 in 10 instead of 9: 9 trips in all; ADDED 1 (0.1/winter): prize 0 (0.0/w), miss 1 (0.1/w), unknown 0; base trips lost 0 []; added trips that drive in after snow has fallen: 0
+   + call 2019-11-24 G 17/21 clear day +4 | fly 2019-11-25 | there 2019-11-26..2019-11-29 (4 d) | snow no view [] | snow on the travel day 0.0 in, in the 3 days before 0 in
+
+## 7 in 10: 10 trips in all; ADDED 2 (0.21/winter): prize 0 (0.0/w), miss 2 (0.21/w), unknown 0; base trips lost 0 []; added trips that drive in after snow has fallen: 0
+   + call 2019-11-24 G 17/21 clear day +4 | fly 2019-11-25 | there 2019-11-26..2019-11-29 (4 d) | snow no view [] | snow on the travel day 0.0 in, in the 3 days before 0 in
+   + call 2023-02-19 G 23/31 clear day +6 | fly 2023-02-20 | there 2023-02-21..2023-02-26 (6 d) | snow no view [] | snow on the travel day 0.0 in, in the 3 days before 0 in
+
+## 3 in bar at 9 in 10 (second tier): 12 trips in all; ADDED 4 (0.42/winter): prize 1 (0.1/w), miss 2 (0.21/w), unknown 1; base trips lost 0 []; added trips that drive in after snow has fallen: 0
+   + call 2019-11-24 G 20/21 clear day +5 | fly 2019-11-25 | there 2019-11-26..2019-11-30 (5 d) | snow no view [] | snow on the travel day 0.0 in, in the 3 days before 0 in
+   + call 2022-12-06 G 28/31 clear day +6 | fly 2022-12-07 | there 2022-12-08..2022-12-13 (6 d) | PRIZE ['12-12'] | snow on the travel day 0.0 in, in the 3 days before 0 in
+   + call 2023-02-19 G 28/31 clear day +6 | fly 2023-02-20 | there 2023-02-21..2023-02-26 (6 d) | snow no view [] | snow on the travel day 0.0 in, in the 3 days before 0 in
+   + call 2025-12-22 E 46/51 clear day +5 | fly 2025-12-23 | there 2025-12-24..2025-12-28 (5 d) | unknown [] | snow on the travel day 0.0 in, in the 3 days before 0 in
+
+## 3 in bar at 8 in 10: 16 trips in all; ADDED 8 (0.83/winter): prize 3 (0.31/w), miss 4 (0.42/w), unknown 1; base trips lost 0 []; added trips that drive in after snow has fallen: 0
+   + call 2018-03-11 G 18/21 clear day +6 | fly 2018-03-12 | there 2018-03-13..2018-03-18 (6 d) | PRIZE ['03-17'] | snow on the travel day 0.0 in, in the 3 days before 0 in
+   + call 2019-11-24 G 20/21 clear day +5 | fly 2019-11-25 | there 2019-11-26..2019-11-30 (5 d) | snow no view [] | snow on the travel day 0.0 in, in the 3 days before 0 in
+   + call 2022-11-04 G 26/31 clear day +5 | fly 2022-11-05 | there 2022-11-06..2022-11-10 (5 d) | PRIZE ['11-09'] | snow on the travel day 0.0 in, in the 3 days before 0 in
+   + call 2022-12-06 G 28/31 clear day +6 | fly 2022-12-07 | there 2022-12-08..2022-12-13 (6 d) | PRIZE ['12-12'] | snow on the travel day 0.0 in, in the 3 days before 0 in
+   + call 2023-02-19 G 28/31 clear day +6 | fly 2023-02-20 | there 2023-02-21..2023-02-26 (6 d) | snow no view [] | snow on the travel day 0.0 in, in the 3 days before 0 in
+   + call 2024-01-08 E 44/51 clear day +3 | fly 2024-01-09 | there 2024-01-10..2024-01-12 (3 d) | part [] | snow on the travel day 0.0 in, in the 3 days before 6.0 in
+   + call 2025-03-03 G 25/31 clear day +4 | fly 2025-03-04 | there 2025-03-05..2025-03-08 (4 d) | part [] | snow on the travel day 0.0 in, in the 3 days before 2.0 in
+   + call 2025-12-22 E 46/51 clear day +5 | fly 2025-12-23 | there 2025-12-24..2025-12-28 (5 d) | unknown [] | snow on the travel day 0.0 in, in the 3 days before 0 in
+
+## 3 in bar at 6 in 10: 34 trips in all; ADDED 26 (2.71/winter): prize 8 (0.83/w), miss 15 (1.56/w), unknown 3; base trips lost 0 []; added trips that drive in after snow has fallen: 1
+   + call 2018-01-22 G 13/21 clear day +4 | fly 2018-01-23 | there 2018-01-24..2018-01-27 (4 d) | nothing [] | snow on the travel day 0.0 in, in the 3 days before 0 in
+   + call 2018-03-11 G 18/21 clear day +6 | fly 2018-03-12 | there 2018-03-13..2018-03-18 (6 d) | PRIZE ['03-17'] | snow on the travel day 0.0 in, in the 3 days before 0 in
+   + call 2018-03-20 G 16/21 clear day +5 | fly 2018-03-21 | there 2018-03-22..2018-03-26 (5 d) | part [] | snow on the travel day 0.0 in, in the 3 days before 0 in
+   + call 2018-11-25 G 16/21 clear day +6 | fly 2018-11-26 | there 2018-11-27..2018-12-03 (7 d) | PRIZE ['12-02'] | snow on the travel day 0.0 in, in the 3 days before 0 in
+   + call 2019-01-03 G 13/21 clear day +4 | fly 2019-01-04 | there 2019-01-05..2019-01-08 (4 d) | nothing [] | snow on the travel day 0.0 in, in the 3 days before 0 in
+   + call 2019-01-30 G 16/21 clear day +4 | fly 2019-01-31 | there 2019-02-01..2019-02-04 (4 d) | snow no view [] | snow on the travel day 0.0 in, in the 3 days before 0 in
+   + call 2019-02-06 G 15/21 clear day +5 | fly 2019-02-07 | there 2019-02-08..2019-02-12 (5 d) | PRIZE ['02-11'] | snow on the travel day 0.0 in, in the 3 days before 23.0 in
+   + call 2019-03-03 G 14/21 clear day +5 | fly 2019-03-04 | there 2019-03-05..2019-03-09 (5 d) | nothing [] | snow on the travel day 0.0 in, in the 3 days before 0 in
+   + call 2019-03-24 G 14/21 clear day +5 | fly 2019-03-25 | there 2019-03-26..2019-03-30 (5 d) | nothing [] | snow on the travel day 0.0 in, in the 3 days before 0 in
+   + call 2019-11-24 G 20/21 clear day +5 | fly 2019-11-25 | there 2019-11-26..2019-11-30 (5 d) | snow no view [] | snow on the travel day 0.0 in, in the 3 days before 0 in
+   + call 2021-01-22 G 19/31 clear day +4 | fly 2021-01-23 | there 2021-01-24..2021-01-27 (4 d) | snow no view [] | snow on the travel day 0.0 in, in the 3 days before 0 in
+   + call 2021-03-07 G 21/31 clear day +5 | fly 2021-03-08 | there 2021-03-09..2021-03-13 (5 d) | part [] | snow on the travel day 0.0 in, in the 3 days before 0 in
+   + call 2021-12-20 G 20/31 clear day +8 | fly 2021-12-21 | there 2021-12-22..2021-12-29 (8 d) | PRIZE ['12-26'] | snow on the travel day 0.0 in, in the 3 days before 0 in
+   + call 2022-11-04 G 26/31 clear day +5 | fly 2022-11-05 | there 2022-11-06..2022-11-10 (5 d) | PRIZE ['11-09'] | snow on the travel day 0.0 in, in the 3 days before 0 in
+   + call 2022-11-28 G 20/31 clear day +4 | fly 2022-11-29 | there 2022-11-30..2022-12-03 (4 d) | part [] | snow on the travel day 0.0 in, in the 3 days before 0 in
+   + call 2022-12-06 G 28/31 clear day +6 | fly 2022-12-07 | there 2022-12-08..2022-12-13 (6 d) | PRIZE ['12-12'] | snow on the travel day 0.0 in, in the 3 days before 0 in
+   + call 2022-12-31 G 20/31 clear day +3 | fly 2023-01-01 | there 2023-01-02..2023-01-04 (3 d) | part [] | snow on the travel day 0.0 in, in the 3 days before 0 in
+   + call 2023-01-11 G 21/31 clear day +8 | fly 2023-01-12 | there 2023-01-13..2023-01-20 (8 d) | PRIZE ['01-17', '01-20'] | snow on the travel day 0.0 in, in the 3 days before 0.7 in
+   + call 2023-02-19 G 28/31 clear day +6 | fly 2023-02-20 | there 2023-02-21..2023-02-26 (6 d) | snow no view [] | snow on the travel day 0.0 in, in the 3 days before 0 in
+   + call 2023-03-02 G 23/31 clear day +4 | fly 2023-03-03 | there 2023-03-04..2023-03-07 (4 d) | PRIZE ['03-07'] | snow on the travel day 0.0 in, in the 3 days before 13.0 in
+   + call 2023-03-26 G 20/31 clear day +4 | fly 2023-03-27 | there 2023-03-28..2023-03-31 (4 d) | part [] | snow on the travel day 0.0 in, in the 3 days before 0 in
+   + call 2024-01-08 E 44/51 clear day +3 | fly 2024-01-09 | there 2024-01-10..2024-01-12 (3 d) | part [] | snow on the travel day 0.0 in, in the 3 days before 6.0 in
+   + call 2025-03-03 G 25/31 clear day +4 | fly 2025-03-04 | there 2025-03-05..2025-03-08 (4 d) | part [] | snow on the travel day 0.0 in, in the 3 days before 2.0 in
+   + call 2025-12-19 G 22/31 clear day +8 | fly 2025-12-20 | there 2025-12-21..2025-12-29 (9 d) | unknown [] | snow on the travel day 0.0 in, in the 3 days before 0 in
+   + call 2026-11-16 E 30/50 clear day +4 | fly 2026-11-17 | there 2026-11-18..2026-11-21 (4 d) | unknown [] | snow on the travel day ? in, in the 3 days before 0 in
+   + call 2026-12-22 G 19/31 clear day +4 | fly 2026-12-23 | there 2026-12-24..2026-12-27 (4 d) | unknown [] | snow on the travel day ? in, in the 3 days before 0 in
+
+## 4 in bar at 9 in 10: 9 trips in all; ADDED 1 (0.1/winter): prize 0 (0.0/w), miss 1 (0.1/w), unknown 0; base trips lost 0 []; added trips that drive in after snow has fallen: 0
+   + call 2019-11-24 G 19/21 clear day +5 | fly 2019-11-25 | there 2019-11-26..2019-11-30 (5 d) | snow no view [] | snow on the travel day 0.0 in, in the 3 days before 0 in
+
+## rain does not count as the storm start (be in before the SNOW), 9 in 10: 8 trips in all; ADDED 0 (0.0/winter): prize 0 (0.0/w), miss 0 (0.0/w), unknown 0; base trips lost 0 []; added trips that drive in after snow has fallen: 0
+
+## same at 6 in 10: 16 trips in all; ADDED 8 (0.83/winter): prize 4 (0.42/w), miss 3 (0.31/w), unknown 1; base trips lost 0 []; added trips that drive in after snow has fallen: 0
+   + call 2018-03-11 G 13/21 clear day +6 | fly 2018-03-12 | there 2018-03-13..2018-03-18 (6 d) | PRIZE ['03-17'] | snow on the travel day 0.0 in, in the 3 days before 0 in
+   + call 2019-11-24 G 17/21 clear day +4 | fly 2019-11-25 | there 2019-11-26..2019-11-29 (4 d) | snow no view [] | snow on the travel day 0.0 in, in the 3 days before 0 in
+   + call 2021-01-22 G 19/31 clear day +8 | fly 2021-01-23 | there 2021-01-24..2021-01-31 (8 d) | PRIZE ['01-30'] | snow on the travel day 0.0 in, in the 3 days before 0 in
+   + call 2022-12-06 G 21/31 clear day +6 | fly 2022-12-07 | there 2022-12-08..2022-12-13 (6 d) | PRIZE ['12-12'] | snow on the travel day 0.0 in, in the 3 days before 0 in
+   + call 2023-02-19 G 23/31 clear day +6 | fly 2023-02-20 | there 2023-02-21..2023-02-26 (6 d) | snow no view [] | snow on the travel day 0.0 in, in the 3 days before 0 in
+   + call 2023-03-02 G 19/31 clear day +4 | fly 2023-03-03 | there 2023-03-04..2023-03-07 (4 d) | PRIZE ['03-07'] | snow on the travel day 0.0 in, in the 3 days before 13.0 in
+   + call 2023-03-26 G 20/31 clear day +4 | fly 2023-03-27 | there 2023-03-28..2023-03-31 (4 d) | part [] | snow on the travel day 0.0 in, in the 3 days before 0 in
+   + call 2025-12-22 E 34/51 clear day +5 | fly 2025-12-23 | there 2025-12-24..2025-12-28 (5 d) | unknown [] | snow on the travel day 0.0 in, in the 3 days before 0 in
+
+## lull: fly tomorrow if tomorrow has under 1 in, storm may be under way, 9 in 10: 3 trips in all; ADDED 3 (0.31/winter): prize 2 (0.21/w), miss 1 (0.1/w), unknown 0; base trips lost 0 []; added trips that drive in after snow has fallen: 2
+   + call 2019-02-04 G 21/21 clear day +3 | fly 2019-02-05 | there 2019-02-06..2019-02-08 (3 d) | PRIZE ['02-06'] | snow on the travel day 2.9921259842519685 in, in the 3 days before 25.0 in
+   + call 2019-11-26 G 19/21 clear day +3 | fly 2019-11-27 | there 2019-11-28..2019-11-30 (3 d) | snow no view [] | snow on the travel day 2.0078740157480315 in, in the 3 days before 14.0 in
+   + call 2022-12-08 G 30/31 clear day +4 | fly 2022-12-09 | there 2022-12-10..2022-12-13 (4 d) | PRIZE ['12-12'] | snow on the travel day 0.0 in, in the 3 days before 0 in
+
+## lull at 6 in 10: 13 trips in all; ADDED 13 (1.35/winter): prize 8 (0.83/w), miss 4 (0.42/w), unknown 1; base trips lost 0 []; added trips that drive in after snow has fallen: 3
+   + call 2018-03-11 G 13/21 clear day +6 | fly 2018-03-12 | there 2018-03-13..2018-03-20 (8 d) | PRIZE ['03-17'] | snow on the travel day 0.0 in, in the 3 days before 0 in
+   + call 2018-11-27 G 13/21 clear day +5 | fly 2018-11-28 | there 2018-11-29..2018-12-03 (5 d) | PRIZE ['12-02'] | snow on the travel day 0.0 in, in the 3 days before 0 in
+   + call 2019-01-15 G 14/21 clear day +3 | fly 2019-01-16 | there 2019-01-17..2019-01-19 (3 d) | nothing [] | snow on the travel day 0.0 in, in the 3 days before 0 in
+   + call 2019-02-04 G 21/21 clear day +3 | fly 2019-02-05 | there 2019-02-06..2019-02-08 (3 d) | PRIZE ['02-06'] | snow on the travel day 2.9921259842519685 in, in the 3 days before 25.0 in
+   + call 2019-02-09 G 16/21 clear day +3 | fly 2019-02-10 | there 2019-02-11..2019-02-13 (3 d) | PRIZE ['02-11'] | snow on the travel day 1.4960629921259843 in, in the 3 days before 21.0 in
+   + call 2019-11-24 G 17/21 clear day +4 | fly 2019-11-25 | there 2019-11-26..2019-11-30 (5 d) | snow no view [] | snow on the travel day 0.0 in, in the 3 days before 0 in
+   + call 2021-01-22 G 19/31 clear day +8 | fly 2021-01-23 | there 2021-01-24..2021-01-31 (8 d) | PRIZE ['01-30'] | snow on the travel day 0.0 in, in the 3 days before 0 in
+   + call 2021-12-22 G 19/31 clear day +4 | fly 2021-12-23 | there 2021-12-24..2021-12-29 (6 d) | PRIZE ['12-26'] | snow on the travel day 0.0 in, in the 3 days before 0 in
+   + call 2022-12-06 G 21/31 clear day +6 | fly 2022-12-07 | there 2022-12-08..2022-12-13 (6 d) | PRIZE ['12-12'] | snow on the travel day 0.0 in, in the 3 days before 0 in
+   + call 2023-02-19 G 23/31 clear day +6 | fly 2023-02-20 | there 2023-02-21..2023-02-26 (6 d) | snow no view [] | snow on the travel day 0.0 in, in the 3 days before 0 in
+   + call 2023-02-28 G 27/31 clear day +3 | fly 2023-03-01 | there 2023-03-02..2023-03-07 (6 d) | PRIZE ['03-02', '03-07'] | snow on the travel day 0.0 in, in the 3 days before 31.0 in
+   + call 2023-03-25 G 27/31 clear day +5 | fly 2023-03-26 | there 2023-03-27..2023-03-31 (5 d) | part [] | snow on the travel day 0.0 in, in the 3 days before 0 in
+   + call 2025-12-22 E 34/51 clear day +5 | fly 2025-12-23 | there 2025-12-24..2025-12-28 (5 d) | unknown [] | snow on the travel day 0.0 in, in the 3 days before 0 in
+
+## late option beside the rule: 9 in 10, arrive the day before the clear day: 16 trips in all; ADDED 16 (1.67/winter): prize 12 (1.25/w), miss 3 (0.31/w), unknown 1; base trips lost 0 []; added trips that drive in after snow has fallen: 15
+   + call 2017-01-08 G 21/21 clear day +4 | fly 2017-01-11 | there 2017-01-12..2017-01-13 (2 d) | PRIZE ['01-13'] | snow on the travel day 5.984251968503937 in, in the 3 days before 3.0 in
+   + call 2018-03-15 G 21/21 clear day +2 | fly 2018-03-16 | there 2018-03-17..2018-03-18 (2 d) | PRIZE ['03-17'] | snow on the travel day 7.51968503937008 in, in the 3 days before 1.5 in
+   + call 2019-02-01 G 20/21 clear day +5 | fly 2019-02-05 | there 2019-02-06..2019-02-07 (2 d) | PRIZE ['02-06'] | snow on the travel day 2.9921259842519685 in, in the 3 days before 25.0 in
+   + call 2019-02-08 G 21/21 clear day +2 | fly 2019-02-09 | there 2019-02-10..2019-02-12 (3 d) | PRIZE ['02-11'] | snow on the travel day 14.015748031496063 in, in the 3 days before 7.0 in
+   + call 2019-02-15 G 20/21 clear day +2 | fly 2019-02-16 | there 2019-02-17..2019-02-18 (2 d) | PRIZE ['02-18'] | snow on the travel day 4.212598425196851 in, in the 3 days before 14.8 in
+   + call 2019-11-25 G 21/21 clear day +3 | fly 2019-11-27 | there 2019-11-28..2019-11-29 (2 d) | snow no view [] | snow on the travel day 2.0078740157480315 in, in the 3 days before 14.0 in
+   + call 2020-03-14 G 20/21 clear day +4 | fly 2020-03-17 | there 2020-03-18..2020-03-19 (2 d) | PRIZE ['03-18'] | snow on the travel day 0.0 in, in the 3 days before 3.4 in
+   + call 2021-01-26 G 28/31 clear day +4 | fly 2021-01-29 | there 2021-01-30..2021-01-31 (2 d) | PRIZE ['01-30'] | snow on the travel day 0.0 in, in the 3 days before 18.5 in
+   + call 2021-12-25 G 29/31 clear day +3 | fly 2021-12-27 | there 2021-12-28..2021-12-29 (2 d) | day off [] | snow on the travel day 7.51968503937008 in, in the 3 days before 17.0 in
+   + call 2022-11-06 G 29/31 clear day +3 | fly 2022-11-08 | there 2022-11-09..2022-11-10 (2 d) | PRIZE ['11-09'] | snow on the travel day 5.0 in, in the 3 days before 0 in
+   + call 2022-12-07 G 31/31 clear day +5 | fly 2022-12-11 | there 2022-12-12..2022-12-13 (2 d) | PRIZE ['12-12'] | snow on the travel day 9.015748031496063 in, in the 3 days before 6.0 in
+   + call 2023-01-14 G 29/31 clear day +3 | fly 2023-01-16 | there 2023-01-17..2023-01-18 (2 d) | PRIZE ['01-17'] | snow on the travel day 5.984251968503937 in, in the 3 days before 5.5 in
+   + call 2023-02-22 G 29/31 clear day +7 | fly 2023-02-28 | there 2023-03-01..2023-03-03 (3 d) | PRIZE ['03-02'] | snow on the travel day 12.992125984251969 in, in the 3 days before 32.5 in
+   + call 2023-03-03 G 30/31 clear day +4 | fly 2023-03-06 | there 2023-03-07..2023-03-08 (2 d) | PRIZE ['03-07'] | snow on the travel day 0.5118110236220472 in, in the 3 days before 16.0 in
+   + call 2023-03-27 G 28/31 clear day +3 | fly 2023-03-29 | there 2023-03-30..2023-03-31 (2 d) | part [] | snow on the travel day 0.984251968503937 in, in the 3 days before 1.5 in
+   + call 2026-12-20 E 47/50 clear day +2 | fly 2026-12-21 | there 2026-12-22..2026-12-23 (2 d) | unknown [] | snow on the travel day ? in, in the 3 days before 0 in
+
+## late option at 6 in 10: 27 trips in all; ADDED 27 (2.81/winter): prize 16 (1.67/w), miss 8 (0.83/w), unknown 3; base trips lost 0 []; added trips that drive in after snow has fallen: 21
+   + call 2017-01-03 G 18/21 clear day +2 | fly 2017-01-04 | there 2017-01-05..2017-01-06 (2 d) | snow no view [] | snow on the travel day 0.0 in, in the 3 days before 3.5 in
+   + call 2017-01-08 G 21/21 clear day +4 | fly 2017-01-11 | there 2017-01-12..2017-01-13 (2 d) | PRIZE ['01-13'] | snow on the travel day 5.984251968503937 in, in the 3 days before 3.0 in
+   + call 2017-02-21 G 18/21 clear day +7 | fly 2017-02-27 | there 2017-02-28..2017-03-01 (2 d) | PRIZE ['02-28'] | snow on the travel day 0.0 in, in the 3 days before 3.0 in
+   + call 2018-03-11 G 13/21 clear day +6 | fly 2018-03-16 | there 2018-03-17..2018-03-19 (3 d) | PRIZE ['03-17'] | snow on the travel day 7.51968503937008 in, in the 3 days before 1.5 in
+   + call 2018-11-27 G 13/21 clear day +5 | fly 2018-12-01 | there 2018-12-02..2018-12-03 (2 d) | PRIZE ['12-02'] | snow on the travel day 5.0 in, in the 3 days before 6.0 in
+   + call 2019-01-04 G 14/21 clear day +3 | fly 2019-01-06 | there 2019-01-07..2019-01-08 (2 d) | nothing [] | snow on the travel day 0.0 in, in the 3 days before 0.8 in
+   + call 2019-01-15 G 14/21 clear day +2 | fly 2019-01-16 | there 2019-01-17..2019-01-18 (2 d) | nothing [] | snow on the travel day 0.0 in, in the 3 days before 0 in
+   + call 2019-01-20 G 16/21 clear day +2 | fly 2019-01-21 | there 2019-01-22..2019-01-23 (2 d) | PRIZE ['01-22'] | snow on the travel day 0.0 in, in the 3 days before 3.8 in
+   + call 2019-02-01 G 20/21 clear day +5 | fly 2019-02-05 | there 2019-02-06..2019-02-07 (2 d) | PRIZE ['02-06'] | snow on the travel day 2.9921259842519685 in, in the 3 days before 25.0 in
+   + call 2019-02-07 G 18/21 clear day +4 | fly 2019-02-10 | there 2019-02-11..2019-02-12 (2 d) | PRIZE ['02-11'] | snow on the travel day 1.4960629921259843 in, in the 3 days before 21.0 in
+   + call 2019-02-13 G 18/21 clear day +4 | fly 2019-02-16 | there 2019-02-17..2019-02-18 (2 d) | PRIZE ['02-18'] | snow on the travel day 4.212598425196851 in, in the 3 days before 14.8 in
+   + call 2019-11-23 G 13/21 clear day +6 | fly 2019-11-28 | there 2019-11-29..2019-11-30 (2 d) | snow no view [] | snow on the travel day 12.007874015748031 in, in the 3 days before 16.0 in
+   + call 2020-03-14 G 20/21 clear day +4 | fly 2020-03-17 | there 2020-03-18..2020-03-19 (2 d) | PRIZE ['03-18'] | snow on the travel day 0.0 in, in the 3 days before 3.4 in
+   + call 2021-01-24 G 20/31 clear day +5 | fly 2021-01-28 | there 2021-01-29..2021-01-31 (3 d) | PRIZE ['01-30'] | snow on the travel day 8.503937007874017 in, in the 3 days before 10.0 in
+   + call 2021-12-22 G 19/31 clear day +4 | fly 2021-12-25 | there 2021-12-26..2021-12-30 (5 d) | PRIZE ['12-26', '12-30'] | snow on the travel day 8.503937007874017 in, in the 3 days before 1.0 in
+   + call 2022-11-03 G 22/31 clear day +6 | fly 2022-11-08 | there 2022-11-09..2022-11-11 (3 d) | PRIZE ['11-09'] | snow on the travel day 5.0 in, in the 3 days before 0 in
+   + call 2022-12-06 G 21/31 clear day +6 | fly 2022-12-11 | there 2022-12-12..2022-12-13 (2 d) | PRIZE ['12-12'] | snow on the travel day 9.015748031496063 in, in the 3 days before 6.0 in
+   + call 2023-01-09 G 26/31 clear day +2 | fly 2023-01-10 | there 2023-01-11..2023-01-12 (2 d) | nothing [] | snow on the travel day 0.7086614173228347 in, in the 3 days before 0 in
+   + call 2023-01-14 G 29/31 clear day +3 | fly 2023-01-16 | there 2023-01-17..2023-01-18 (2 d) | PRIZE ['01-17'] | snow on the travel day 5.984251968503937 in, in the 3 days before 5.5 in
+   + call 2023-02-19 G 23/31 clear day +6 | fly 2023-02-24 | there 2023-02-25..2023-02-26 (2 d) | snow no view [] | snow on the travel day 22.007874015748033 in, in the 3 days before 25.0 in
+   + call 2023-02-22 G 29/31 clear day +7 | fly 2023-02-28 | there 2023-03-01..2023-03-03 (3 d) | PRIZE ['03-02'] | snow on the travel day 12.992125984251969 in, in the 3 days before 32.5 in
+   + call 2023-03-02 G 19/31 clear day +4 | fly 2023-03-05 | there 2023-03-06..2023-03-08 (3 d) | PRIZE ['03-07'] | snow on the travel day 5.0 in, in the 3 days before 11.0 in
+   + call 2023-03-23 G 21/31 clear day +7 | fly 2023-03-29 | there 2023-03-30..2023-03-31 (2 d) | part [] | snow on the travel day 0.984251968503937 in, in the 3 days before 1.5 in
+   + call 2024-01-10 E 39/51 clear day +2 | fly 2024-01-11 | there 2024-01-12..2024-01-13 (2 d) | part [] | snow on the travel day 0.0 in, in the 3 days before 2.0 in
+   + call 2025-12-22 E 34/51 clear day +5 | fly 2025-12-26 | there 2025-12-27..2025-12-28 (2 d) | unknown [] | snow on the travel day ? in, in the 3 days before 0 in
+   + call 2026-11-18 G 20/31 clear day +2 | fly 2026-11-19 | there 2026-11-20..2026-11-21 (2 d) | unknown [] | snow on the travel day ? in, in the 3 days before 0 in
+   + call 2026-12-19 E 32/50 clear day +2 | fly 2026-12-20 | there 2026-12-21..2026-12-23 (3 d) | unknown [] | snow on the travel day ? in, in the 3 days before 0 in
+
+## late option, 9 in 10, counting snow already in the station reports: 20 trips in all; ADDED 20 (2.08/winter): prize 14 (1.46/w), miss 5 (0.52/w), unknown 1; base trips lost 0 []; added trips that drive in after snow has fallen: 19
+   + call 2017-01-08 G 21/21 clear day +4 | fly 2017-01-11 | there 2017-01-12..2017-01-15 (4 d) | PRIZE ['01-13'] | snow on the travel day 5.984251968503937 in, in the 3 days before 3.0 in
+   + call 2018-02-23 G 21/21 clear day +1 | fly 2018-02-23 | there 2018-02-24..2018-02-25 (2 d) | part [] | snow on the travel day 0.0 in, in the 3 days before 8.5 in
+   + call 2018-03-15 G 21/21 clear day +2 | fly 2018-03-16 | there 2018-03-17..2018-03-19 (3 d) | PRIZE ['03-17'] | snow on the travel day 7.51968503937008 in, in the 3 days before 1.5 in
+   + call 2018-12-01 G 21/21 clear day +1 | fly 2018-12-01 | there 2018-12-02..2018-12-04 (3 d) | PRIZE ['12-02'] | snow on the travel day 5.0 in, in the 3 days before 6.0 in
+   + call 2019-02-01 G 20/21 clear day +5 | fly 2019-02-05 | there 2019-02-06..2019-02-13 (8 d) | PRIZE ['02-06', '02-11'] | snow on the travel day 2.9921259842519685 in, in the 3 days before 25.0 in
+   + call 2019-02-15 G 20/21 clear day +2 | fly 2019-02-16 | there 2019-02-17..2019-02-20 (4 d) | PRIZE ['02-18'] | snow on the travel day 4.212598425196851 in, in the 3 days before 14.8 in
+   + call 2019-11-25 G 21/21 clear day +3 | fly 2019-11-27 | there 2019-11-28..2019-12-01 (4 d) | snow no view [] | snow on the travel day 2.0078740157480315 in, in the 3 days before 14.0 in
+   + call 2020-03-14 G 20/21 clear day +4 | fly 2020-03-17 | there 2020-03-18..2020-03-19 (2 d) | PRIZE ['03-18'] | snow on the travel day 0.0 in, in the 3 days before 3.4 in
+   + call 2021-01-26 G 28/31 clear day +4 | fly 2021-01-29 | there 2021-01-30..2021-01-31 (2 d) | PRIZE ['01-30'] | snow on the travel day 0.0 in, in the 3 days before 18.5 in
+   + call 2021-12-25 G 29/31 clear day +3 | fly 2021-12-27 | there 2021-12-28..2021-12-31 (4 d) | PRIZE ['12-30'] | snow on the travel day 7.51968503937008 in, in the 3 days before 17.0 in
+   + call 2022-11-06 G 29/31 clear day +3 | fly 2022-11-08 | there 2022-11-09..2022-11-11 (3 d) | PRIZE ['11-09'] | snow on the travel day 5.0 in, in the 3 days before 0 in
+   + call 2022-12-07 G 31/31 clear day +5 | fly 2022-12-11 | there 2022-12-12..2022-12-14 (3 d) | PRIZE ['12-12'] | snow on the travel day 9.015748031496063 in, in the 3 days before 6.0 in
+   + call 2023-01-14 G 29/31 clear day +3 | fly 2023-01-16 | there 2023-01-17..2023-01-19 (3 d) | PRIZE ['01-17'] | snow on the travel day 5.984251968503937 in, in the 3 days before 5.5 in
+   + call 2023-02-22 G 29/31 clear day +7 | fly 2023-02-28 | there 2023-03-01..2023-03-03 (3 d) | PRIZE ['03-02'] | snow on the travel day 12.992125984251969 in, in the 3 days before 32.5 in
+   + call 2023-03-03 G 30/31 clear day +4 | fly 2023-03-06 | there 2023-03-07..2023-03-08 (2 d) | PRIZE ['03-07'] | snow on the travel day 0.5118110236220472 in, in the 3 days before 16.0 in
+   + call 2023-03-27 G 28/31 clear day +3 | fly 2023-03-29 | there 2023-03-30..2023-03-31 (2 d) | part [] | snow on the travel day 0.984251968503937 in, in the 3 days before 1.5 in
+   + call 2024-01-03 G 31/31 clear day +1 | fly 2024-01-03 | there 2024-01-04..2024-01-05 (2 d) | PRIZE ['01-04'] | snow on the travel day 0.0 in, in the 3 days before 6.0 in
+   + call 2024-01-07 G 31/31 clear day +1 | fly 2024-01-07 | there 2024-01-08..2024-01-09 (2 d) | part [] | snow on the travel day 0.0 in, in the 3 days before 6.0 in
+   + call 2024-02-08 G 31/31 clear day +1 | fly 2024-02-08 | there 2024-02-09..2024-02-10 (2 d) | part [] | snow on the travel day 0.0 in, in the 3 days before 5.0 in
+   + call 2026-12-20 E 47/50 clear day +1 | fly 2026-12-20 | there 2026-12-21..2026-12-22 (2 d) | unknown [] | snow on the travel day ? in, in the 3 days before 0 in
+
+## late option, 9 in 10, clear day 1-7 days ahead (no fallen snow counted): 16 trips in all; ADDED 16 (1.67/winter): prize 12 (1.25/w), miss 3 (0.31/w), unknown 1; base trips lost 0 []; added trips that drive in after snow has fallen: 15
+   + call 2017-01-08 G 21/21 clear day +4 | fly 2017-01-11 | there 2017-01-12..2017-01-13 (2 d) | PRIZE ['01-13'] | snow on the travel day 5.984251968503937 in, in the 3 days before 3.0 in
+   + call 2018-03-15 G 21/21 clear day +2 | fly 2018-03-16 | there 2018-03-17..2018-03-18 (2 d) | PRIZE ['03-17'] | snow on the travel day 7.51968503937008 in, in the 3 days before 1.5 in
+   + call 2019-02-01 G 20/21 clear day +5 | fly 2019-02-05 | there 2019-02-06..2019-02-07 (2 d) | PRIZE ['02-06'] | snow on the travel day 2.9921259842519685 in, in the 3 days before 25.0 in
+   + call 2019-02-08 G 21/21 clear day +2 | fly 2019-02-09 | there 2019-02-10..2019-02-12 (3 d) | PRIZE ['02-11'] | snow on the travel day 14.015748031496063 in, in the 3 days before 7.0 in
+   + call 2019-02-15 G 20/21 clear day +2 | fly 2019-02-16 | there 2019-02-17..2019-02-18 (2 d) | PRIZE ['02-18'] | snow on the travel day 4.212598425196851 in, in the 3 days before 14.8 in
+   + call 2019-11-25 G 21/21 clear day +3 | fly 2019-11-27 | there 2019-11-28..2019-11-29 (2 d) | snow no view [] | snow on the travel day 2.0078740157480315 in, in the 3 days before 14.0 in
+   + call 2020-03-14 G 20/21 clear day +4 | fly 2020-03-17 | there 2020-03-18..2020-03-19 (2 d) | PRIZE ['03-18'] | snow on the travel day 0.0 in, in the 3 days before 3.4 in
+   + call 2021-01-26 G 28/31 clear day +4 | fly 2021-01-29 | there 2021-01-30..2021-01-31 (2 d) | PRIZE ['01-30'] | snow on the travel day 0.0 in, in the 3 days before 18.5 in
+   + call 2021-12-25 G 29/31 clear day +3 | fly 2021-12-27 | there 2021-12-28..2021-12-29 (2 d) | day off [] | snow on the travel day 7.51968503937008 in, in the 3 days before 17.0 in
+   + call 2022-11-06 G 29/31 clear day +3 | fly 2022-11-08 | there 2022-11-09..2022-11-10 (2 d) | PRIZE ['11-09'] | snow on the travel day 5.0 in, in the 3 days before 0 in
+   + call 2022-12-07 G 31/31 clear day +5 | fly 2022-12-11 | there 2022-12-12..2022-12-13 (2 d) | PRIZE ['12-12'] | snow on the travel day 9.015748031496063 in, in the 3 days before 6.0 in
+   + call 2023-01-14 G 29/31 clear day +3 | fly 2023-01-16 | there 2023-01-17..2023-01-18 (2 d) | PRIZE ['01-17'] | snow on the travel day 5.984251968503937 in, in the 3 days before 5.5 in
+   + call 2023-02-22 G 29/31 clear day +7 | fly 2023-02-28 | there 2023-03-01..2023-03-02 (2 d) | PRIZE ['03-02'] | snow on the travel day 12.992125984251969 in, in the 3 days before 32.5 in
+   + call 2023-03-03 G 30/31 clear day +4 | fly 2023-03-06 | there 2023-03-07..2023-03-08 (2 d) | PRIZE ['03-07'] | snow on the travel day 0.5118110236220472 in, in the 3 days before 16.0 in
+   + call 2023-03-27 G 28/31 clear day +3 | fly 2023-03-29 | there 2023-03-30..2023-03-31 (2 d) | part [] | snow on the travel day 0.984251968503937 in, in the 3 days before 1.5 in
+   + call 2026-12-20 E 47/50 clear day +1 | fly 2026-12-20 | there 2026-12-21..2026-12-22 (2 d) | unknown [] | snow on the travel day ? in, in the 3 days before 0 in
+
+## late option, 3 in bar, 9 in 10: 30 trips in all; ADDED 30 (3.12/winter): prize 16 (1.67/w), miss 11 (1.14/w), unknown 3; base trips lost 0 []; added trips that drive in after snow has fallen: 23
+   + call 2017-01-08 G 21/21 clear day +4 | fly 2017-01-11 | there 2017-01-12..2017-01-13 (2 d) | PRIZE ['01-13'] | snow on the travel day 5.984251968503937 in, in the 3 days before 3.0 in
+   + call 2018-03-15 G 21/21 clear day +2 | fly 2018-03-16 | there 2018-03-17..2018-03-19 (3 d) | PRIZE ['03-17'] | snow on the travel day 7.51968503937008 in, in the 3 days before 1.5 in
+   + call 2018-11-29 G 21/21 clear day +2 | fly 2018-11-30 | there 2018-12-01..2018-12-02 (2 d) | PRIZE ['12-02'] | snow on the travel day 5.984251968503937 in, in the 3 days before 0 in
+   + call 2019-01-04 G 19/21 clear day +3 | fly 2019-01-06 | there 2019-01-07..2019-01-08 (2 d) | nothing [] | snow on the travel day 0.0 in, in the 3 days before 0.8 in
+   + call 2019-01-15 G 20/21 clear day +2 | fly 2019-01-16 | there 2019-01-17..2019-01-18 (2 d) | nothing [] | snow on the travel day 0.0 in, in the 3 days before 0 in
+   + call 2019-01-19 G 19/21 clear day +2 | fly 2019-01-20 | there 2019-01-21..2019-01-23 (3 d) | PRIZE ['01-22'] | snow on the travel day 3.818897637795276 in, in the 3 days before 0 in
+   + call 2019-01-31 G 19/21 clear day +5 | fly 2019-02-04 | there 2019-02-05..2019-02-07 (3 d) | PRIZE ['02-06'] | snow on the travel day 20.0 in, in the 3 days before 5.0 in
+   + call 2019-02-07 G 19/21 clear day +4 | fly 2019-02-10 | there 2019-02-11..2019-02-12 (2 d) | PRIZE ['02-11'] | snow on the travel day 1.4960629921259843 in, in the 3 days before 21.0 in
+   + call 2019-02-13 G 19/21 clear day +4 | fly 2019-02-16 | there 2019-02-17..2019-02-19 (3 d) | PRIZE ['02-18'] | snow on the travel day 4.212598425196851 in, in the 3 days before 14.8 in
+   + call 2019-11-24 G 20/21 clear day +5 | fly 2019-11-28 | there 2019-11-29..2019-11-30 (2 d) | snow no view [] | snow on the travel day 12.007874015748031 in, in the 3 days before 16.0 in
+   + call 2020-03-14 G 21/21 clear day +4 | fly 2020-03-17 | there 2020-03-18..2020-03-19 (2 d) | PRIZE ['03-18'] | snow on the travel day 0.0 in, in the 3 days before 3.4 in
+   + call 2021-01-24 G 29/31 clear day +2 | fly 2021-01-25 | there 2021-01-26..2021-01-27 (2 d) | snow no view [] | snow on the travel day 0.0 in, in the 3 days before 1.0 in
+   + call 2021-01-26 G 29/31 clear day +4 | fly 2021-01-29 | there 2021-01-30..2021-01-31 (2 d) | PRIZE ['01-30'] | snow on the travel day 0.0 in, in the 3 days before 18.5 in
+   + call 2021-03-14 G 29/31 clear day +2 | fly 2021-03-15 | there 2021-03-16..2021-03-17 (2 d) | PRIZE ['03-16'] | snow on the travel day 0.0 in, in the 3 days before 4.0 in
+   + call 2021-12-25 G 30/31 clear day +3 | fly 2021-12-27 | there 2021-12-28..2021-12-29 (2 d) | day off [] | snow on the travel day 7.51968503937008 in, in the 3 days before 17.0 in
+   + call 2022-11-05 G 30/31 clear day +4 | fly 2022-11-08 | there 2022-11-09..2022-11-11 (3 d) | PRIZE ['11-09'] | snow on the travel day 5.0 in, in the 3 days before 0 in
+   + call 2022-11-30 G 31/31 clear day +2 | fly 2022-12-01 | there 2022-12-02..2022-12-03 (2 d) | part [] | snow on the travel day 1.4960629921259843 in, in the 3 days before 0 in
+   + call 2022-12-06 G 28/31 clear day +6 | fly 2022-12-11 | there 2022-12-12..2022-12-13 (2 d) | PRIZE ['12-12'] | snow on the travel day 9.015748031496063 in, in the 3 days before 6.0 in
+   + call 2023-01-08 G 28/31 clear day +3 | fly 2023-01-10 | there 2023-01-11..2023-01-12 (2 d) | nothing [] | snow on the travel day 0.7086614173228347 in, in the 3 days before 0 in
+   + call 2023-01-14 G 31/31 clear day +3 | fly 2023-01-16 | there 2023-01-17..2023-01-18 (2 d) | PRIZE ['01-17'] | snow on the travel day 5.984251968503937 in, in the 3 days before 5.5 in
+   + call 2023-02-19 G 28/31 clear day +6 | fly 2023-02-24 | there 2023-02-25..2023-02-26 (2 d) | snow no view [] | snow on the travel day 22.007874015748033 in, in the 3 days before 25.0 in
+   + call 2023-02-22 G 29/31 clear day +7 | fly 2023-02-28 | there 2023-03-01..2023-03-03 (3 d) | PRIZE ['03-02'] | snow on the travel day 12.992125984251969 in, in the 3 days before 32.5 in
+   + call 2023-03-03 G 31/31 clear day +4 | fly 2023-03-06 | there 2023-03-07..2023-03-08 (2 d) | PRIZE ['03-07'] | snow on the travel day 0.5118110236220472 in, in the 3 days before 16.0 in
+   + call 2023-03-25 G 28/31 clear day +5 | fly 2023-03-29 | there 2023-03-30..2023-03-31 (2 d) | part [] | snow on the travel day 0.984251968503937 in, in the 3 days before 1.5 in
+   + call 2024-01-02 G 29/31 clear day +2 | fly 2024-01-03 | there 2024-01-04..2024-01-05 (2 d) | PRIZE ['01-04'] | snow on the travel day 0.0 in, in the 3 days before 6.0 in
+   + call 2024-01-09 E 51/51 clear day +2 | fly 2024-01-10 | there 2024-01-11..2024-01-13 (3 d) | part [] | snow on the travel day 2.0078740157480315 in, in the 3 days before 0 in
+   + call 2024-02-07 E 50/51 clear day +2 | fly 2024-02-08 | there 2024-02-09..2024-02-10 (2 d) | part [] | snow on the travel day 0.0 in, in the 3 days before 5.0 in
+   + call 2025-12-22 E 46/51 clear day +5 | fly 2025-12-26 | there 2025-12-27..2025-12-28 (2 d) | unknown [] | snow on the travel day ? in, in the 3 days before 0 in
+   + call 2026-11-17 G 28/31 clear day +2 | fly 2026-11-18 | there 2026-11-19..2026-11-21 (3 d) | unknown [] | snow on the travel day ? in, in the 3 days before 0 in
+   + call 2026-12-19 E 49/50 clear day +2 | fly 2026-12-20 | there 2026-12-21..2026-12-23 (3 d) | unknown [] | snow on the travel day ? in, in the 3 days before 0 in

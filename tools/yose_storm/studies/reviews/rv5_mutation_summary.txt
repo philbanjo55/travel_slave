@@ -1,0 +1,76 @@
+watch.py: 110 mutants, 5 equivalent, 105 real | caught by the two pass/fail scripts 46 | + replay table (cells / trip mornings) 56 | + any replay count changed 64 | + my added tests 89
+chase.py: 14 mutants, 0 equivalent, 14 real | caught by the two pass/fail scripts 12 | + replay table (cells / trip mornings) 12 | + any replay count changed 13 | + my added tests 14
+ens_fetch.py: 8 mutants, 0 equivalent, 8 real | caught by the two pass/fail scripts 0 | + replay table (cells / trip mornings) 0 | + any replay count changed 0 | + my added tests 0
+passfail 58 of 127
+strict 68 of 127
+loose 77 of 127
+withmine 103 of 127
+caught by: {'faults+extras+replay': 12, 'replay': 10, 'extras+replay': 10, 'faults+replay': 3, 'faults': 15, 'extras': 14, 'faults+extras': 4}
+
+SURVIVORS (not caught by faults, extras or the replay table):
+W01   watch.py     days-ahead    EQUIVALENT | a day-old run is read one day past what the test covered | my tests: - 
+W02   watch.py     day-old       SURVIVES   | on a late-run morning every count is for the wrong day (one day early) | my tests: mine+oracle+dayold ['E11 falls back to yesterday (44 of 50), says both things, dates still ', 'E11d
+W04   watch.py     day-old       SURVIVES   | the "storm" column in the day table is a day off on late-run mornings | my tests: dayold 
+W05   watch.py     day-old       SURVIVES   | on a late-run morning the snow-start day is read a day early: wrong fly day | my tests: mine+dayold ['E11 falls back to yesterday (44 of 50), says both things, dates still ', 'E11 
+W07   watch.py     hours         count-only | the 10AM-4PM window of the snow-day test becomes 4AM-10AM | my tests: oracle 
+W09   watch.py     threshold     count-only | a rainy day (1-10 mm in the afternoon) no longer counts as a wet day | my tests: oracle 
+W13   watch.py     comparison    SURVIVES   | exactly half the versions no longer count as a snow day | my tests: mine ['E3 European 25 of 50 -> UNDER THE BAR']
+W15   watch.py     days-ahead    SURVIVES   | a storm already under way today is read as starting tomorrow | my tests: oracle 
+W16   watch.py     days-ahead    SURVIVES   | with no snow day found the start is put a day before the clear day | my tests: - 
+W18   watch.py     missing       EQUIVALENT | an unreadable tomorrow counts as dry | my tests: - 
+W20   watch.py     guard         EQUIVALENT | FLY TOMORROW although tomorrow (the travel day) is wet | my tests: - 
+W24   watch.py     level         EQUIVALENT | a storm starting in 2 days with a wet travel day is not called LATE | my tests: - 
+W26   watch.py     off-by-one    count-only | HEADS-UP (book a cancellable flight) on the last morning instead of UNDER THE BAR | my tests: mine+oracle ['E3 European 29 of 50 -> UNDER THE BAR', 'E3 European 25 of 50 -> UNDER THE BAR
+W27   watch.py     level         count-only | HEADS-UP and UNDER THE BAR swapped: no heads-up when the storm is days off | my tests: mine+oracle StopIteration
+W29   watch.py     guard         SURVIVES   | a short run (25 of 31) can call FLY on 23 versions | my tests: mine ['E11c 39 of 42 (93% of read, under 8 in 10 of the full set) -> POSSIBLE']
+W30   watch.py     comparison    SURVIVES   | exactly 9 in 10 / 6 in 10 no longer counts | my tests: mine+oracle ['E3 European 45 of 50 -> FLY TOMORROW', 'E3 European 30 of 50 -> POSSIBLE', 'E3
+W31   watch.py     guard         SURVIVES   | the short-run guard is too loose to matter | my tests: mine ['E11c 39 of 42 (93% of read, under 8 in 10 of the full set) -> POSSIBLE']
+W32   watch.py     missing       SURVIVES   | a far day is judged when only half the versions reach it | my tests: - 
+W43   watch.py     dates         SURVIVES   | the "most likely clear day" is the wrong one of the two | my tests: mine ['E7 the American HEADS-UP for storm B is in calls with its own dates', 'E8 live
+W45   watch.py     dates         SURVIVES   | a HEADS-UP names the first snow day as the day to fly | my tests: mine+oracle ['E7 HEADS-UP dates: fly on the last dry day (4 ahead), decide the morni']
+W49   watch.py     dates         SURVIVES   | the flight home is named for the day after the clear day (the day he should still be there) | my tests: mine+oracle ["E13 year end: dates ('2026-12-30', '2026-12-31', '2027-01-01', '2027-0", "E13 
+W51   watch.py     dates         SURVIVES   | the last dry day printed is the first snow day | my tests: mine ['E7 HEADS-UP dates: fly on the last dry day (4 ahead), decide the morni']
+W53   watch.py     level-order   count-only | LATE outranks HEADS-UP: a heads-up for the next storm is hidden behind a late one | my tests: mine ['E10b storm under way (LATE) + a second storm 4 days off: headline is t']
+W54   watch.py     level-order   count-only | UNDER THE BAR outranks LATE in the headline | my tests: oracle 
+W55   watch.py     comparison    SURVIVES   | on a tie the American forecast is named instead of the European | my tests: mine ['E6 both 10 in 10: European named, American carried as other_forecast 3']
+W61   watch.py     either-source SURVIVES   | "the other forecast says" shows the same forecast again: false agreement | my tests: mine ['E1 the American count is carried as other_forecast 0 of 31', 'E5 American FLY 
+W63   watch.py     days-ahead    SURVIVES   | the split "clear on first day / only the day after" is wrong | my tests: mine ['E8 live layout (to hour 240): FLY TOMORROW from the 8-days-ahead row']
+W64   watch.py     off-by-one    SURVIVES   | the storm total printed includes a day before the storm | my tests: - 
+W65   watch.py     day-old       SURVIVES   | median new snow column a day off on late-run mornings | my tests: dayold 
+W66   watch.py     two-storms    SURVIVES   | two storms at the same level are merged into one entry in "calls" | my tests: - 
+W67   watch.py     level-order   SURVIVES   | "calls" lists the weakest call first | my tests: - 
+W68   watch.py     off-by-one    SURVIVES   | today is missing from the wet-day table | my tests: mine KeyError: '2027-01-12'
+W69   watch.py     threshold     count-only | the old "strong" signal fires on 3 in | my tests: oracle 
+W70   watch.py     level         count-only | WATCHING never shown | my tests: mine+oracle ['E3 European 24 of 50 -> WATCHING']
+W74   watch.py     tracking      SURVIVES   | with two calls in 12 days the older one is tracked | my tests: - 
+W75   watch.py     tracking      SURVIVES   | "first dry day after snow" is just the first dry day (tomorrow, on a quiet week) | my tests: mine ['E15c storm gone from the forecast the morning he flies: verdict none, ']
+W76   watch.py     tracking      SURVIVES   | the clear morning to aim at is named a day early (a snow day) | my tests: mine ['E15 tracking names the clear morning to aim at (4 days after the call)']
+W77   watch.py     tracking      SURVIVES   | next_payoff_day needs 9 in 10: mostly empty | my tests: - 
+W79   watch.py     rain-risk     SURVIVES   | the warm bar is +4.5 C: a rain storm reads "some" | my tests: - 
+W82   watch.py     day-old       SURVIVES   | rain risk read a day off on late-run mornings | my tests: - 
+W83   watch.py     rain-risk     SURVIVES   | "some" rain risk never shown | my tests: - 
+W86   watch.py     closure       SURVIVES   | big snow + Winter Storm Warning reads WATCH, not HIGH | my tests: mine ['E17 16 in+ in 3 days on the European + a Winter Storm Warning: closure']
+W89   watch.py     closure       SURVIVES   | no Weather Service warning short of a blizzard ever raises the closure level | my tests: - 
+W95   watch.py     silent-error  SURVIVES   | a far day judged on fewer versions is not marked partial | my tests: - 
+W96   watch.py     silent-error  SURVIVES   | a day-old run reads status ok | my tests: - 
+W97   watch.py     silent-error  SURVIVES   | a garbage precipitation value (wrong units) is used | my tests: mine ['E16 one impossible amount in the European run: the run is refused loud']
+W98   watch.py     silent-error  SURVIVES   | a temperature in Celsius instead of Kelvin is used: everything reads as heavy snow | my tests: mine ['E16b temperatures in Celsius: refused loudly']
+W103  watch.py     afternoon     SURVIVES   | "wet tomorrow" in the afternoon read is today's number | my tests: mine ['E12b afternoon run a day early: level_on_this_run LATE, wet tomorrow 0']
+W105  watch.py     afternoon     EQUIVALENT | (equivalent when both are the same day) | my tests: - 
+W106  watch.py     afternoon     SURVIVES   | the afternoon read also loads earlier calls | my tests: - 
+W107  watch.py     live-date     SURVIVES   | (no effect at 12:07 UTC; a late re-run after 4 PM Pacific would read tomorrow's date) | my tests: mine ['E14 clock (2027, 1, 13) 00:30 UTC reads the runs of 2027-01-12', 'E14 clock (2
+W108  watch.py     live-date     SURVIVES   | a run over 30 hours old is not flagged | my tests: mine ['E14b day-old American run at 12:07 UTC: age 36 h noted']
+W109  watch.py     live-probe    SURVIVES   | a half-uploaded run is fetched (slow) instead of skipped | my tests: - 
+W110  watch.py     live-probe    SURVIVES   | the "is the run complete" check looks at hour 24: a half-uploaded American run is taken as complete | my tests: - 
+C07   chase.py     shared-t_at   count-only | European in-between temperatures take the earlier reading (European only: its temperatures are 12-hourly) | my tests: oracle 
+C08   chase.py     shared-t_at   SURVIVES   | a step with a temperature on one side only is dropped | my tests: mine ['E1 status ok with both runs complete (no test has ever produced status', 'E8 l
+E01   ens_fetch.py fetch         SURVIVES   | European precipitation 10 times too small: the European forecast never calls | my tests: not run 
+E02   ens_fetch.py fetch         SURVIVES   | European 6-hour amounts are the running total: huge snow on every day after the first wet one | my tests: not run 
+E03   ens_fetch.py fetch         SURVIVES   | European run read only to hour 234 (as the stored files): its 8-days-ahead cell is never judged | my tests: not run 
+E04   ens_fetch.py fetch         SURVIVES   | the American control version is never read (30 of 31, every day partial) | my tests: not run 
+E05   ens_fetch.py fetch         SURVIVES   | American temperature read at 500 hPa (-25 C): everything is snow at the top ratio | my tests: not run 
+E06   ens_fetch.py fetch         SURVIVES   | the forecast is read 90 km east of the valley (the dry side of the Sierra) | my tests: not run 
+E07   ens_fetch.py fetch         SURVIVES   | the European afternoon run lacks its first hours | my tests: not run 
+E08   ens_fetch.py fetch         SURVIVES   | all 50 European versions collapse into one | my tests: not run 
+
+by group (caught / real): {'afternoon': '6/8', 'best-pick': '2/2', 'closure': '4/6', 'comparison': '1/4', 'dates': '5/9', 'day-old': '2/7', 'days-ahead': '6/9', 'either-source': '1/2', 'fetch': '0/8', 'frac': '1/1', 'guard': '0/2', 'hours': '0/1', 'level': '0/2', 'level-order': '1/4', 'live-date': '0/2', 'live-probe': '0/2', 'member': '6/6', 'member_hit': '2/2', 'missing': '3/4', 'off-by-one': '1/4', 'rain-risk': '3/5', 'scale': '3/3', 'shared-ratio': '3/3', 'shared-t_at': '0/2', 'silent-error': '7/11', 'snow-day': '2/2', 'threshold': '6/8', 'tracking': '3/7', 'two-storms': '0/1'}
