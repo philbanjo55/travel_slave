@@ -24,6 +24,6 @@ Weather stations (NOAA GHCN daily, snow depth, median of 1-7 March):
 - Storm of 3 in or more during 1-7 March: about 1 year in 3 (valley, years with real readings: 9 of 26; Hetch Hetchy, same elevation, complete record: 12 of 40). Any time in March: 13 of 21 years (January 12 of 22, February 14 of 21).
 - Floor white on a given day (since 1995): January about 45-55 %, February 35-45 %, March 20-25 % (Hetch Hetchy: 33 / 28 / 17 %).
 - Corrected 22 Dec 2026: the first version of these lines (1 in 4; 40 / 30 / 15 %) counted the station's 'missing, presumed zero' days (NOAA flag P, most of 2001-2010) as real snow-free days, which read too low.
-- After a 3 in+ storm the floor is still white 3 days later in about 2 of 3 January / February storms, 1 of 4 March storms.
+- After a 3 in+ storm the floor is still white 3 days later in about 4 of 5 January / February storms (valley 42 of 52, Hetch Hetchy 84 of 105) and about 2 of 5 March storms (13 of 29, 18 of 49). Corrected 22 Dec, same reason (was 2 of 3 and 1 of 4).
 
 Limits: two sampled dates a year for the pictures; 'white / thin' is my reading; no station at rim height (7,000-7,500 ft).
