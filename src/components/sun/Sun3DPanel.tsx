@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, Linking, Alert, ActivityIndicator, ScrollView, useWindowDimensions } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, Linking, Alert, ActivityIndicator, ScrollView, Platform, useWindowDimensions } from 'react-native';
 import { WebView } from 'react-native-webview';
 import { Ionicons } from '@expo/vector-icons';
 import { colors } from '../../theme';
@@ -269,9 +269,15 @@ function framedDay(at: string): string {
 // Everything under the picture. In full screen it may take at most a third of the screen and scrolls inside that:
 // with the tree note, the HD line and the walk row all showing, these lines once grew past the bottom bar and pushed
 // Close and the time slider off the screen (emulator, 12 Nov 2026).
-function Below({ full, max, hide, children }: { full?: boolean; max: number; hide?: boolean; children: React.ReactNode }) {
+// Laptop version (web, a wide window; 23 Dec 2026): in full screen the controls stand in a column beside the picture
+// instead of under it, so the picture keeps the window's whole height. Never true on the phone.
+const SIDE_MIN_W = 1000;
+const SIDE_W = 380;
+
+function Below({ full, max, hide, side, children }: { full?: boolean; max: number; hide?: boolean; side?: boolean; children: React.ReactNode }) {
   if (hide) return null;
   if (!full) return <>{children}</>;
+  if (side) return <ScrollView style={styles.sideCol} contentContainerStyle={styles.sideColIn} showsVerticalScrollIndicator={false}>{children}</ScrollView>;
   return <ScrollView style={{ maxHeight: max, flexGrow: 0 }} showsVerticalScrollIndicator={false} nestedScrollEnabled>{children}</ScrollView>;
 }
 
@@ -412,7 +418,9 @@ export default function Sun3DPanel({ pair, tripId, stopId, sun, day0, height = 2
   const stepTimer = useRef<ReturnType<typeof setInterval> | null>(null);
   // Full screen runs edge to edge: the lines under the picture keep a margin from the sides of the phone.
   const pad = full ? styles.fullPad : null;
-  const belowMax = Math.round(useWindowDimensions().height * 0.33);
+  const win = useWindowDimensions();
+  const belowMax = Math.round(win.height * 0.33);
+  const side = !!full && Platform.OS === 'web' && win.width >= SIDE_MIN_W;
   // HD: undefined = still asking whether it is there, null = not available
   const [hdCfg, setHdCfg] = useState<HdSetup | null | undefined>(undefined);
   const [hd, setHd] = useState<string | null>(null);      // Google's root tile set while the HD page is showing
@@ -1405,7 +1413,7 @@ export default function Sun3DPanel({ pair, tripId, stopId, sun, day0, height = 2
     // collapsable={false}: a plain View that only carries a label is flattened away by React Native, and its label with it
     // (emulator runs 7-8, 1 Dec 2026: "3D view ready ... · other spots: ..." and "Overhead 3D ready" never reached the
     // screen reader or the uiautomator tree, so the marker words could not be read). Kept as a real view, it says them.
-    <View collapsable={false} style={full ? styles.fullWrap : undefined} accessibilityLabel={overhead ? `Overhead 3D ${ready ? 'ready' : phase}, ${overhead.pairs.length} shots` : `3D view ${ready ? 'ready' : phase}${full ? ` · photos ${refList.length} of ${photos?.length ?? 0}` : ''}${splitOn ? ` · split ${splitMode}` : ''}${othersSaid && othersOn && !hd ? ` · other spots: ${othersSaid}` : ''}`}>
+    <View collapsable={false} style={full ? [styles.fullWrap, side ? styles.fullWrapSide : null] : undefined} accessibilityLabel={overhead ? `Overhead 3D ${ready ? 'ready' : phase}, ${overhead.pairs.length} shots` : `3D view ${ready ? 'ready' : phase}${full ? ` · photos ${refList.length} of ${photos?.length ?? 0}` : ''}${splitOn ? ` · split ${splitMode}` : ''}${othersSaid && othersOn && !hd ? ` · other spots: ${othersSaid}` : ''}`}>
       {!full ? topRowEl : null}
       <View style={[styles.frame, full ? styles.frameFull : { height }]} pointerEvents={preview ? 'none' : 'auto'}
         onLayout={full ? (e => { const { width: w, height: h } = e.nativeEvent.layout; setBox(b => (b && Math.abs(b.w - w) < 0.5 && Math.abs(b.h - h) < 0.5 ? b : { w, h })); }) : undefined}>
@@ -1489,14 +1497,14 @@ export default function Sun3DPanel({ pair, tripId, stopId, sun, day0, height = 2
         ) : null}
       </View>
 
-      {splitOn && ready ? (
+      {splitOn && ready && !side ? (
         <TouchableOpacity onPress={() => setBelowShut(!belowShut)} style={styles.foldBar} accessibilityRole="button"
           accessibilityLabel={belowShut ? 'Show the controls under the map' : 'Hide the controls under the map'} hitSlop={{ top: 4, bottom: 4 }}>
           <Ionicons name={belowShut ? 'chevron-up' : 'chevron-down'} size={16} color={colors.textSecondary} />
           <Text style={styles.foldText}>{belowShut ? 'Show controls' : 'Hide controls'}</Text>
         </TouchableOpacity>
       ) : null}
-      <Below full={full} max={splitOn ? Math.round(belowMax * 0.6) : belowMax} hide={preview || !!overhead || (splitOn && belowShut)}>
+      <Below full={full} side={side} max={splitOn ? Math.round(belowMax * 0.6) : belowMax} hide={preview || !!overhead || (splitOn && belowShut && !side)}>
       {/* the shot's framings on the stop page (Phil, 25 Nov 2026): only with 2 or more; a tap shows that one. Adding,
           deleting and which one the shot opens with stay in full screen. */}
       {!full && ready && !hd && !addShot && framings.length > 1 ? (
@@ -1691,6 +1699,9 @@ export default function Sun3DPanel({ pair, tripId, stopId, sun, day0, height = 2
 
 const styles = StyleSheet.create({
   fullWrap: { flex: 1 },
+  fullWrapSide: { flexDirection: 'row' },
+  sideCol: { width: SIDE_W, flexGrow: 0, flexShrink: 0, borderLeftWidth: 1, borderLeftColor: colors.border, backgroundColor: '#000000' },
+  sideColIn: { paddingTop: 6, paddingBottom: 14 },
   frame: { borderRadius: 10, overflow: 'hidden', backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
   frameFull: { flex: 1, borderRadius: 0, borderWidth: 0 },
   web: { flex: 1, backgroundColor: colors.surface },
