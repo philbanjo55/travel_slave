@@ -6,11 +6,13 @@ against station snowfall: Yosemite Valley (GHCN USC00049855) where it has a real
 Forecast snow on the valley floor = forecast water x a snow ratio that depends on the 850 hPa temperature
 (fitted on the station: cal.py), x a scale for the model's wet bias at this grid point.
 A storm = <min> in or more of new snow in two report days. Days ahead = days from the morning the forecast is read
-to the morning the snow window opens. Timing may be a day off either way (you stay several days)."""
+to the morning the snow window opens. A warning is graded on the snow within a day either side of the two days it
+names (you stay several days), and also on the exact two days. A storm counts as caught only by forecasts read at
+least that many days ahead. Checked by three independent checkers (docs/tests/yose_storm_watch_2026-12-22.md)."""
 import sys, csv, gzip, glob, os, collections, datetime as dt, json
 D = dt.date; day = dt.timedelta(days=1)
 here = os.path.dirname(os.path.abspath(__file__))
-MIN_IN = float(sys.argv[1]) if len(sys.argv) > 1 else 3.0
+MIN_IN = (float(sys.argv[1]) if len(sys.argv) > 1 else 3.0) - 0.01     # NOAA stores 3 in as 76 mm = 2.992 in
 SCALE = float(sys.argv[2]) if len(sys.argv) > 2 else 0.67
 WHICH = sys.argv[3] if len(sys.argv) > 3 else 'all'
 RATIO = [(-2, 7.0), (-1, 5.5), (0, 5.3), (1, 3.7), (2, 1.5), (3, 1.0), (4, 0.67), (5, 0.0)]   # in of snow per in of water by T850 (C)
@@ -106,7 +108,7 @@ for lead in range(1, 8):
     c = {3: 0, 4: 0, 5: 0}; ns = 0
     for s in storms:
         best = None
-        for off in (-1, 0, 1):
+        for off in (-1, 0):          # only forecasts read at least `lead` days before the first snowy report day's window
             X = s['first'] + off * day; init = (X - (lead + 1) * day).strftime('%Y%m%d')
             if init in init_set:
                 k = agree(init, X)
@@ -115,23 +117,24 @@ for lead in range(1, 8):
         ns += 1
         for kk in c: c[kk] += best >= kk
     # warnings (episodes of consecutive windows) and what followed
-    w = {}
+    w = {}; exact = {3: [0, 0], 4: [0, 0], 5: [0, 0]}
     for kmin in (3, 4, 5):
         eps = []
         for init in inits:
             X = P(init) + (lead + 1) * day
             k = agree(init, X)
             if k is None or k < kmin: continue
-            t = truth_near(X)
+            t = truth_near(X); te = truth(X)
+            if te is not None: exact[kmin][0] += 1; exact[kmin][1] += te >= MIN_IN
             if eps and (X - eps[-1]['x1']).days <= 1:
                 eps[-1]['x1'] = X
                 if t is not None: eps[-1]['t'] = t if eps[-1]['t'] is None else max(eps[-1]['t'], t)
             else: eps.append(dict(x0=X, x1=X, t=t))
         known = [e for e in eps if e['t'] is not None]
         w[kmin] = (len(eps), len(known), sum(e['t'] >= MIN_IN for e in known), sum(1 <= e['t'] < MIN_IN for e in known), sum(e['t'] < 1 for e in known))
-    out[lead] = dict(storms=ns, caught=c, warn=w)
+    out[lead] = dict(storms=ns, caught=c, warn=w, exact=exact)
     def ws(k):
         n, kn, hit, small, bust = w[k]
         return f'{n} ({100 * hit / kn if kn else 0:.0f}% storm, {100 * bust / kn if kn else 0:.0f}% bust)'
-    print(f'{lead}d | {ns} | ' + ', '.join(f'{100 * c[k] / ns:.0f}%' for k in (3, 4, 5)) + ' | ' + ' / '.join(ws(k) for k in (3, 4, 5)))
+    print(f'{lead}d | {ns} | ' + ', '.join(f'{100 * c[k] / ns:.0f}%' for k in (3, 4, 5)) + ' | ' + ' / '.join(ws(k) for k in (3, 4, 5)) + ' | exact 2 days named: ' + ' / '.join(f'{100 * exact[k][1] / exact[k][0] if exact[k][0] else 0:.0f}%' for k in (3, 4, 5)))
 json.dump(out, open(os.path.join(here, 'reforecast', f'summary_{TRUTH}_{WHICH}_{MIN_IN}.json'), 'w'), indent=1)
