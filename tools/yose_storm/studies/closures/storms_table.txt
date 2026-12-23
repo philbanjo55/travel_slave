@@ -1,0 +1,83 @@
+== storms that overlap a closure
+2011-03-18..03-27 | 10 d | snow  39.6 (valley  39.6, hetch   0.0; valley silent 0 d) | max 1-day 15.0 2-day 18.0 3-day 26.5 | depth before   0 end  18 max  20 | precip  8.43 (max day 2.60; era5 10.24) | 2011-03 all roads shut + power out (20-24 Mar)
+2017-01-07..01-13 |  7 d | snow  11.0 (valley  11.0, hetch   4.0; valley silent 4 d) | max 1-day  6.0 2-day  9.0 3-day 11.0 | depth before   2 end   8 max   8 | precip 13.85 (max day 11.70; era5 12.10) | 2017-01 valley flood closure (6-10 Jan)
+2018-04-06..04-07 |  2 d | snow   0.0 (valley   0.0, hetch   0.0; valley silent 2 d) | max 1-day  0.0 2-day  0.0 3-day  0.0 | depth before    - end    - max    - | precip  2.54 (max day 2.40; era5  2.60) | 2018-04 valley flood closure (6-8 Apr)
+2019-02-02..02-06 |  5 d | snow  28.0 (valley  25.5, hetch  19.0; valley silent 2 d) | max 1-day 20.0 2-day 23.0 3-day 25.5 | depth before    - end  24 max  27 | precip  8.27 (max day 2.19; era5  8.70) | 2019-02 all roads shut ~1.5 d (5-6 Feb)
+2021-01-25..01-25 |  1 d | snow   1.0 (valley   1.0, hetch   8.0; valley silent 0 d) | max 1-day  1.0 2-day  1.0 3-day  1.0 | depth before    - end   1 max   1 | precip  0.79 (max day 0.79; era5  0.52) | 2021-01 Mono wind + snow (19 Jan-1 Feb)
+2021-01-27..01-29 |  3 d | snow  18.5 (valley   0.0, hetch  18.5; valley silent 3 d) | max 1-day  8.5 2-day 13.5 3-day 18.5 | depth before   1 end    - max    - | precip  5.17 (max day 2.68; era5  7.84) | 2021-01 Mono wind + snow (19 Jan-1 Feb)
+2023-02-22..03-01 |  8 d | snow  92.5 (valley  47.0, hetch  51.0; valley silent 4 d) | max 1-day 22.0 2-day 36.5 3-day 47.5 | depth before    - end    - max  35 | precip  7.33 (max day 2.60; era5  9.73) | 2023-02 record snow (25 Feb-17 Mar)
+2023-03-05..03-07 |  3 d | snow  16.5 (valley   0.0, hetch  16.5; valley silent 3 d) | max 1-day 11.0 2-day 16.0 3-day 16.5 | depth before    - end  40 max  40 | precip  1.50 (max day 0.97; era5  1.93) | 2023-02 record snow (25 Feb-17 Mar)
+2023-03-10..03-16 |  7 d | snow   0.0 (valley   0.0, hetch   0.0; valley silent 2 d) | max 1-day  0.0 2-day  0.0 3-day  0.0 | depth before  40 end  18 max  35 | precip 14.21 (max day 4.43; era5  7.17) | 2023-02 record snow (25 Feb-17 Mar)
+2024-03-01..03-01 |  1 d | snow   0.0 (valley   0.0, hetch   0.0; valley silent 1 d) | max 1-day  0.0 2-day  0.0 3-day  0.0 | depth before   0 end   7 max   7 | precip  0.20 (max day 0.20; era5  1.67) | 2024-03 blizzard warning (1-3 Mar)
+2024-03-03..03-03 |  1 d | snow   7.0 (valley   7.0, hetch   8.0; valley silent 0 d) | max 1-day  7.0 2-day  7.0 3-day  7.0 | depth before   0 end   7 max   7 | precip  0.45 (max day 0.45; era5  0.58) | 2024-03 blizzard warning (1-3 Mar)
+2026-02-16..02-20 |  5 d | snow  35.0 (valley  35.0, hetch  21.5; valley silent 0 d) | max 1-day 14.0 2-day 21.0 3-day 30.0 | depth before   0 end  22 max  22 | precip  4.63 (max day 1.50; era5  5.99) | 2026-02 snow load, trees (19-20 Feb)
+
+== 30 biggest by floor snow that did NOT close the park
+2017-01-19..01-24 |  6 d | snow  39.9 (valley  39.9, hetch  27.5; valley silent 0 d) | max 1-day 26.0 2-day 27.0 3-day 37.6 | depth before   8 end  21 max  28 | precip  6.79 (max day 1.97; era5  8.87) | 
+2010-11-20..11-24 |  5 d | snow  30.0 (valley   0.0, hetch  30.0; valley silent 5 d) | max 1-day  9.0 2-day 18.0 3-day 24.0 | depth before    - end    - max    - | precip  5.06 (max day 2.00; era5  3.91) | 
+2021-12-24..12-30 |  7 d | snow  29.1 (valley  29.1, hetch  21.5; valley silent 0 d) | max 1-day  8.5 2-day 16.0 3-day 23.5 | depth before   6 end  25 max  25 | precip  5.50 (max day 2.25; era5  5.35) | 
+2019-11-27..12-02 |  6 d | snow  28.5 (valley  26.0, hetch  16.5; valley silent 3 d) | max 1-day 14.0 2-day 16.0 3-day 28.0 | depth before    - end   6 max  22 | precip  3.84 (max day 1.09; era5  4.50) | 
+2019-02-09..02-11 |  3 d | snow  22.5 (valley  22.5, hetch  16.0; valley silent 0 d) | max 1-day 14.0 2-day 21.0 3-day 22.5 | depth before  20 end  26 max  30 | precip  1.92 (max day 1.38; era5  2.54) | 
+2012-03-15..03-19 |  5 d | snow  22.0 (valley  22.0, hetch  11.5; valley silent 0 d) | max 1-day 13.0 2-day 19.0 3-day 22.0 | depth before   0 end   3 max  13 | precip  4.05 (max day 2.36; era5  4.58) | 
+2011-02-16..02-20 |  5 d | snow  20.5 (valley  20.5, hetch  28.0; valley silent 0 d) | max 1-day  8.0 2-day 15.5 3-day 20.5 | depth before   4 end  16 max  22 | precip  6.11 (max day 2.20; era5  5.47) | 
+2018-03-01..03-04 |  4 d | snow  20.4 (valley  20.4, hetch  37.5; valley silent 0 d) | max 1-day 13.0 2-day 16.0 3-day 18.8 | depth before   1 end  13 max  15 | precip  5.45 (max day 2.94; era5  6.85) | 
+2019-02-13..02-18 |  6 d | snow  20.0 (valley  20.0, hetch  25.5; valley silent 0 d) | max 1-day  7.8 2-day 14.8 3-day 19.0 | depth before  24 end  28 max  30 | precip  5.43 (max day 2.12; era5  7.88) | 
+2013-12-07..12-08 |  2 d | snow  16.0 (valley  10.0, hetch   6.0; valley silent 1 d) | max 1-day 10.0 2-day 16.0 3-day 16.0 | depth before   1 end  11 max  11 | precip  1.07 (max day 0.60; era5  0.69) | 
+2022-12-11..12-12 |  2 d | snow  15.0 (valley   0.0, hetch  15.0; valley silent 2 d) | max 1-day  9.0 2-day 15.0 3-day 15.0 | depth before    - end    - max    - | precip  4.18 (max day 3.44; era5  1.96) | 
+2024-01-02..01-03 |  2 d | snow  15.0 (valley   9.0, hetch   6.0; valley silent 1 d) | max 1-day  9.0 2-day 15.0 3-day 15.0 | depth before    - end  13 max  13 | precip  0.66 (max day 0.56; era5  1.01) | 
+2021-12-13..12-16 |  4 d | snow  13.7 (valley  13.7, hetch  12.5; valley silent 1 d) | max 1-day 10.0 2-day 11.0 3-day 13.7 | depth before    - end  10 max  10 | precip  4.41 (max day 2.48; era5  4.75) | 
+2015-12-20..12-25 |  6 d | snow  12.1 (valley  12.1, hetch   1.0; valley silent 0 d) | max 1-day 11.0 2-day 11.1 3-day 11.1 | depth before   2 end  12 max  12 | precip  3.20 (max day 0.85; era5  4.57) | 
+2025-03-13..03-15 |  3 d | snow  11.9 (valley  11.9, hetch  13.5; valley silent 0 d) | max 1-day  7.0 2-day  9.5 3-day 11.9 | depth before    - end   2 max   7 | precip  6.95 (max day 2.50; era5  2.16) | 
+2023-01-14..01-17 |  4 d | snow  11.5 (valley  11.5, hetch  15.5; valley silent 0 d) | max 1-day  6.0 2-day  7.5 3-day 11.5 | depth before   0 end   9 max  10 | precip  4.01 (max day 2.23; era5  4.48) | 
+2018-11-28..12-02 |  5 d | snow  11.0 (valley   6.0, hetch   7.5; valley silent 4 d) | max 1-day  6.0 2-day 11.0 3-day 11.0 | depth before    - end   5 max   6 | precip  4.86 (max day 1.60; era5  3.60) | 
+2011-02-25..02-26 |  2 d | snow  10.0 (valley  10.0, hetch   7.5; valley silent 0 d) | max 1-day  8.0 2-day 10.0 3-day 10.0 | depth before  13 end  22 max  22 | precip  1.50 (max day 0.90; era5  1.88) | 
+2024-01-10..01-10 |  1 d | snow  10.0 (valley  10.0, hetch   0.0; valley silent 0 d) | max 1-day 10.0 2-day 10.0 3-day 10.0 | depth before  16 end  24 max  24 | precip  0.47 (max day 0.47; era5  0.94) | 
+2016-01-06..01-07 |  2 d | snow   9.1 (valley   9.1, hetch  10.0; valley silent 0 d) | max 1-day  6.4 2-day  9.1 3-day  9.1 | depth before   4 end  12 max  12 | precip  1.64 (max day 1.27; era5  1.20) | 
+2018-03-14..03-17 |  4 d | snow   9.0 (valley   9.0, hetch   4.5; valley silent 0 d) | max 1-day  7.5 2-day  7.7 3-day  9.0 | depth before   0 end   7 max   7 | precip  3.54 (max day 1.54; era5  3.30) | 
+2020-04-05..04-07 |  3 d | snow   9.0 (valley   0.0, hetch   9.0; valley silent 3 d) | max 1-day  9.0 2-day  9.0 3-day  9.0 | depth before    - end    - max    - | precip  2.47 (max day 1.94; era5  3.55) | 
+2024-01-12..01-13 |  2 d | snow   9.0 (valley   9.0, hetch   0.0; valley silent 0 d) | max 1-day  8.0 2-day  9.0 3-day  9.0 | depth before  21 end  23 max  23 | precip  0.51 (max day 0.41; era5  0.51) | 
+2017-03-05..03-06 |  2 d | snow   8.7 (valley   8.7, hetch   7.5; valley silent 0 d) | max 1-day  6.5 2-day  8.7 3-day  8.7 | depth before   0 end   6 max   6 | precip  0.96 (max day 0.55; era5  1.62) | 
+2018-02-23..02-23 |  1 d | snow   8.5 (valley   0.0, hetch   8.5; valley silent 1 d) | max 1-day  8.5 2-day  8.5 3-day  8.5 | depth before   1 end   0 max   0 | precip  0.72 (max day 0.72; era5  0.00) | 
+2012-12-22..12-24 |  3 d | snow   8.5 (valley   8.5, hetch   0.0; valley silent 0 d) | max 1-day  6.5 2-day  7.5 3-day  8.5 | depth before   0 end   7 max  10 | precip  3.91 (max day 2.30; era5  3.95) | 
+2021-03-10..03-11 |  2 d | snow   8.0 (valley   8.0, hetch   7.0; valley silent 0 d) | max 1-day  6.0 2-day  8.0 3-day  8.0 | depth before   0 end   4 max   6 | precip  0.72 (max day 0.53; era5  0.90) | 
+2024-01-06..01-06 |  1 d | snow   8.0 (valley   8.0, hetch   0.0; valley silent 0 d) | max 1-day  8.0 2-day  8.0 3-day  8.0 | depth before  12 end  17 max  17 | precip  0.40 (max day 0.40; era5  0.49) | 
+2014-04-01..04-02 |  2 d | snow   7.5 (valley   7.5, hetch   3.5; valley silent 0 d) | max 1-day  4.0 2-day  7.5 3-day  7.5 | depth before   0 end   6 max   6 | precip  1.14 (max day 0.80; era5  0.63) | 
+2024-04-06..04-06 |  1 d | snow   7.0 (valley   0.0, hetch   7.0; valley silent 1 d) | max 1-day  7.0 2-day  7.0 3-day  7.0 | depth before    - end    - max    - | precip  1.21 (max day 1.21; era5  0.00) | 
+
+== biggest by precipitation (3.5 in+) that did NOT close the park
+2017-02-06..02-11 |  6 d | snow   1.0 (valley   1.0, hetch   0.0; valley silent 2 d) | max 1-day  1.0 2-day  1.0 3-day  1.0 | depth before  14 end   7 max  14 | precip 11.06 (max day 5.50; era5  7.49) | 
+2010-12-17..12-23 |  7 d | snow   3.0 (valley   0.0, hetch   3.0; valley silent 5 d) | max 1-day  2.0 2-day  3.0 3-day  3.0 | depth before   0 end    - max   4 | precip  9.41 (max day 3.00; era5  9.18) | 
+2023-01-08..01-12 |  5 d | snow   0.7 (valley   0.7, hetch   1.5; valley silent 1 d) | max 1-day  0.7 2-day  0.7 3-day  0.7 | depth before   2 end   0 max   1 | precip  8.06 (max day 3.70; era5  6.13) | 
+2026-01-01..01-05 |  5 d | snow   2.8 (valley   2.8, hetch   0.0; valley silent 4 d) | max 1-day  2.8 2-day  2.8 3-day  2.8 | depth before    - end    - max   2 | precip  7.40 (max day 2.60; era5  4.00) | 
+2022-12-27..12-31 |  5 d | snow   0.0 (valley   0.0, hetch   0.0; valley silent 5 d) | max 1-day  0.0 2-day  0.0 3-day  0.0 | depth before    - end    - max    - | precip  7.04 (max day 3.40; era5  7.92) | 
+2025-03-13..03-15 |  3 d | snow  11.9 (valley  11.9, hetch  13.5; valley silent 0 d) | max 1-day  7.0 2-day  9.5 3-day 11.9 | depth before    - end   2 max   7 | precip  6.95 (max day 2.50; era5  2.16) | 
+2017-01-19..01-24 |  6 d | snow  39.9 (valley  39.9, hetch  27.5; valley silent 0 d) | max 1-day 26.0 2-day 27.0 3-day 37.6 | depth before   8 end  21 max  28 | precip  6.79 (max day 1.97; era5  8.87) | 
+2012-11-29..12-03 |  5 d | snow   0.0 (valley   0.0, hetch   0.0; valley silent 2 d) | max 1-day  0.0 2-day  0.0 3-day  0.0 | depth before   0 end   0 max   0 | precip  6.75 (max day 1.87; era5  6.89) | 
+2025-12-24..12-27 |  4 d | snow   0.0 (valley   0.0, hetch   0.0; valley silent 2 d) | max 1-day  0.0 2-day  0.0 3-day  0.0 | depth before   0 end    - max   0 | precip  6.59 (max day 2.98; era5  4.02) | 
+2011-02-16..02-20 |  5 d | snow  20.5 (valley  20.5, hetch  28.0; valley silent 0 d) | max 1-day  8.0 2-day 15.5 3-day 20.5 | depth before   4 end  16 max  22 | precip  6.11 (max day 2.20; era5  5.47) | 
+2018-03-21..03-23 |  3 d | snow   0.5 (valley   0.5, hetch   0.0; valley silent 1 d) | max 1-day  0.5 2-day  0.5 3-day  0.5 | depth before   0 end   0 max   0 | precip  5.75 (max day 2.80; era5  5.37) | 
+2021-12-24..12-30 |  7 d | snow  29.1 (valley  29.1, hetch  21.5; valley silent 0 d) | max 1-day  8.5 2-day 16.0 3-day 23.5 | depth before   6 end  25 max  25 | precip  5.50 (max day 2.25; era5  5.35) | 
+2018-03-01..03-04 |  4 d | snow  20.4 (valley  20.4, hetch  37.5; valley silent 0 d) | max 1-day 13.0 2-day 16.0 3-day 18.8 | depth before   1 end  13 max  15 | precip  5.45 (max day 2.94; era5  6.85) | 
+2019-02-13..02-18 |  6 d | snow  20.0 (valley  20.0, hetch  25.5; valley silent 0 d) | max 1-day  7.8 2-day 14.8 3-day 19.0 | depth before  24 end  28 max  30 | precip  5.43 (max day 2.12; era5  7.88) | 
+2010-11-20..11-24 |  5 d | snow  30.0 (valley   0.0, hetch  30.0; valley silent 5 d) | max 1-day  9.0 2-day 18.0 3-day 24.0 | depth before    - end    - max    - | precip  5.06 (max day 2.00; era5  3.91) | 
+2012-01-21..01-24 |  4 d | snow   1.1 (valley   1.1, hetch   0.0; valley silent 1 d) | max 1-day  0.6 2-day  1.1 3-day  1.1 | depth before   0 end   1 max   1 | precip  4.88 (max day 2.95; era5  4.55) | 
+2018-11-28..12-02 |  5 d | snow  11.0 (valley   6.0, hetch   7.5; valley silent 4 d) | max 1-day  6.0 2-day 11.0 3-day 11.0 | depth before    - end   5 max   6 | precip  4.86 (max day 1.60; era5  3.60) | 
+2017-01-03..01-05 |  3 d | snow   3.5 (valley   3.5, hetch   0.0; valley silent 0 d) | max 1-day  2.0 2-day  3.5 3-day  3.5 | depth before   2 end   2 max   5 | precip  4.85 (max day 3.00; era5  4.62) | 
+2025-02-13..02-15 |  3 d | snow   0.0 (valley   0.0, hetch   0.0; valley silent 0 d) | max 1-day  0.0 2-day  0.0 3-day  0.0 | depth before   0 end   0 max   0 | precip  4.71 (max day 2.67; era5  3.70) | 
+2024-02-01..02-06 |  6 d | snow   0.0 (valley   0.0, hetch   0.0; valley silent 0 d) | max 1-day  0.0 2-day  0.0 3-day  0.0 | depth before    - end   0 max   5 | precip  4.67 (max day 1.85; era5  4.60) | 
+2021-12-13..12-16 |  4 d | snow  13.7 (valley  13.7, hetch  12.5; valley silent 1 d) | max 1-day 10.0 2-day 11.0 3-day 13.7 | depth before    - end  10 max  10 | precip  4.41 (max day 2.48; era5  4.75) | 
+2017-02-20..02-23 |  4 d | snow   0.0 (valley   0.0, hetch   0.5; valley silent 2 d) | max 1-day  0.0 2-day  0.0 3-day  0.0 | depth before   0 end   0 max   0 | precip  4.22 (max day 3.08; era5  3.72) | 
+2022-12-11..12-12 |  2 d | snow  15.0 (valley   0.0, hetch  15.0; valley silent 2 d) | max 1-day  9.0 2-day 15.0 3-day 15.0 | depth before    - end    - max    - | precip  4.18 (max day 3.44; era5  1.96) | 
+2016-12-15..12-16 |  2 d | snow   0.0 (valley   0.0, hetch   0.0; valley silent 1 d) | max 1-day  0.0 2-day  0.0 3-day  0.0 | depth before   0 end   0 max   0 | precip  4.06 (max day 3.90; era5  3.83) | 
+2012-03-15..03-19 |  5 d | snow  22.0 (valley  22.0, hetch  11.5; valley silent 0 d) | max 1-day 13.0 2-day 19.0 3-day 22.0 | depth before   0 end   3 max  13 | precip  4.05 (max day 2.36; era5  4.58) | 
+2016-03-04..03-06 |  3 d | snow   0.0 (valley   0.0, hetch   0.0; valley silent 0 d) | max 1-day  0.0 2-day  0.0 3-day  0.0 | depth before   0 end   0 max   0 | precip  4.03 (max day 2.76; era5  4.49) | 
+2023-01-14..01-17 |  4 d | snow  11.5 (valley  11.5, hetch  15.5; valley silent 0 d) | max 1-day  6.0 2-day  7.5 3-day 11.5 | depth before   0 end   9 max  10 | precip  4.01 (max day 2.23; era5  4.48) | 
+2012-12-22..12-24 |  3 d | snow   8.5 (valley   8.5, hetch   0.0; valley silent 0 d) | max 1-day  6.5 2-day  7.5 3-day  8.5 | depth before   0 end   7 max  10 | precip  3.91 (max day 2.30; era5  3.95) | 
+2019-11-27..12-02 |  6 d | snow  28.5 (valley  26.0, hetch  16.5; valley silent 3 d) | max 1-day 14.0 2-day 16.0 3-day 28.0 | depth before    - end   6 max  22 | precip  3.84 (max day 1.09; era5  4.50) | 
+2025-11-14..11-18 |  5 d | snow   0.0 (valley   0.0, hetch   0.0; valley silent 0 d) | max 1-day  0.0 2-day  0.0 3-day  0.0 | depth before   0 end   0 max   0 | precip  3.70 (max day 1.56; era5  3.10) | 
+2022-11-06..11-09 |  4 d | snow   5.0 (valley   0.0, hetch   5.0; valley silent 4 d) | max 1-day  5.0 2-day  5.0 3-day  5.0 | depth before    - end    - max    - | precip  3.64 (max day 1.56; era5  4.07) | 
+2019-01-16..01-18 |  3 d | snow   0.0 (valley   0.0, hetch   0.0; valley silent 2 d) | max 1-day  0.0 2-day  0.0 3-day  0.0 | depth before    - end    - max   0 | precip  3.62 (max day 3.02; era5  3.43) | 
+2014-02-27..03-01 |  3 d | snow   0.0 (valley   0.0, hetch   0.0; valley silent 0 d) | max 1-day  0.0 2-day  0.0 3-day  0.0 | depth before   0 end   0 max   0 | precip  3.58 (max day 1.56; era5  3.40) | 
+2018-03-14..03-17 |  4 d | snow   9.0 (valley   9.0, hetch   4.5; valley silent 0 d) | max 1-day  7.5 2-day  7.7 3-day  9.0 | depth before   0 end   7 max   7 | precip  3.54 (max day 1.54; era5  3.30) | 
+
+storms in all: 310 record to 2026-10-31
