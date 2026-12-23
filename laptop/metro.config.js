@@ -17,6 +17,10 @@ const config = getDefaultConfig(root);
 const next = config.resolver.resolveRequest;
 config.resolver.resolveRequest = (context, moduleName, platform) => {
   if (platform === 'web' && SWAPS[moduleName]) return { type: 'sourceFile', filePath: SWAPS[moduleName] };
+  // react-native-web's Alert does nothing: see laptop/shims/alert.ts
+  if (platform === 'web' && (moduleName === 'react-native-web/dist/exports/Alert' || (/(^|\/)exports\/Alert(\/index(\.js)?)?$/.test(moduleName) && /react-native-web[\\/]/.test(context.originModulePath)))) {
+    return { type: 'sourceFile', filePath: shim('alert.ts') };
+  }
   // the stack navigator's screen holder: see laptop/shims/stackCardContent.tsx (nothing scrolled without it)
   if (platform === 'web' && /(^|\/)CardContent(\.js)?$/.test(moduleName) && /@react-navigation[\\/]stack[\\/]/.test(context.originModulePath)) {
     return { type: 'sourceFile', filePath: shim('stackCardContent.tsx') };
