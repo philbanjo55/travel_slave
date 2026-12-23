@@ -11,6 +11,9 @@ the next, and reads when the forecast has the snow starting. Levels (rule.json "
   LATE          the storm is called but it starts today or tomorrow: too late to be in first
   UNDER THE BAR the snow starts within 2 days and only 5 to 6 in 10 versions call it
   WATCHING      a weaker signal (the older 3 in+ rules)
+Every call carries a rain-risk reading (how warm the storm is) and the output a closure-risk level (Weather Service
+warnings and the forecast's own 3-day snow). --afternoon reads the 12 UTC runs instead (ready about 12:30 PM Eastern)
+on a day whose morning read was FLY TOMORROW, POSSIBLE or UNDER THE BAR: information only, never a cancel.
 With --log it also reads its own earlier calls, so the mornings after a FLY TOMORROW it reports how that storm is
 tracking (`earlier_call`, `tracking`) instead of calling it late.
 Versions that did not arrive are left out of the count (as in every test); a run is used when 8 in 10 arrived, and the
@@ -26,6 +29,8 @@ NOMINAL = {'ecmwf': 50, 'gefs': 31}          # versions in a full run (ECMWF dro
 NEED_N = {'ecmwf': 40, 'gefs': 25}           # 80% of them, as in the test
 NOTES = []
 RAWP = {}                                    # (source, run day, version) -> its 6-hour amounts, for the snow-day reading
+RAWT = {}                                    # (source, run day, version) -> its 850 hPa temperatures, for the rain-risk reading
+CYC = 0                                      # 0 = the morning read (00 UTC runs); 12 = the afternoon read (12 UTC runs)
 LEVELS = ['none', 'WATCHING', 'UNDER THE BAR', 'LATE', 'HEADS-UP', 'POSSIBLE', 'FLY TOMORROW']
 C = F = RULE = None
 PROBE = True                                 # tests on stored days switch the host check off
@@ -45,9 +50,9 @@ def note(text, first=False):
 
 def probe(src, d):
     """is the run of day d on the host? 'ok', 'not uploaded', or raises when the host itself cannot be reached"""
-    init = d.strftime('%Y%m%d')
-    urls = ([f'{F.EC}/{init}/00z/{p}/enfo/{init}000000-240h-enfo-ef.index' for p in ('ifs/0p25', '0p4-beta', 'ifs/0p4-beta')] if src == 'ecmwf'
-            else [f'{F.GE}/gefs.{init}/00/atmos/pgrb2ap5/gep30.t00z.pgrb2a.0p50.f240.idx'])
+    init = d.strftime('%Y%m%d'); c = '%02d' % CYC
+    urls = ([f'{F.EC}/{init}/{c}z/{p}/enfo/{init}{c}0000-240h-enfo-ef.index' for p in ('ifs/0p25', '0p4-beta', 'ifs/0p4-beta')] if src == 'ecmwf'
+            else [f'{F.GE}/gefs.{init}/{c}/atmos/pgrb2ap5/gep30.t{c}z.pgrb2a.0p50.f240.idx'])
     last = None
     for u in urls:
         for k in (1, 2):
@@ -70,8 +75,8 @@ def members(src, d):
     if PROBE and probe(src, d) == 'not uploaded': raise LookupError('the last file of this run is not on the host yet')
     raw = {}; M = {}
     for attempt in (1, 2):
-        for mem, kind, h, v in fetch(d):
-            v = round(float(v), 2)
+        for mem, kind, h, v in (fetch(d) if CYC == 0 else fetch(d, CYC)):
+            v = round(float(v), 2); h = int(h) + CYC          # a 12 UTC run is read on the same local days as the morning run: every hour + 12
             if kind == 'p' and not (0 <= v < 400): raise ValueError(f'{src} {d}: 6-hour precipitation {v} mm is not a sane value')
             if kind == 't' and not (220 < v < 320): raise ValueError(f'{src} {d}: 850 hPa temperature {v} K is not a sane value')
             m = raw.setdefault(str(mem), ({}, {})); m[0 if kind == 'p' else 1][int(h)] = v
@@ -83,7 +88,7 @@ def members(src, d):
     sc = RULE['scale'][src]
     for k, m in M.items():
         for n in m.snow: m.snow[n] *= sc
-        RAWP[(src, d, k)] = raw[k][0]
+        RAWP[(src, d, k)] = raw[k][0]; RAWT[(src, d, k)] = raw[k][1]
     return M, len(raw)
 
 def http_json(url, data=None, headers=None, timeout=40):
@@ -140,11 +145,25 @@ def main():
     arg = dict(zip(argv[1:], argv[2:] + ['']))
     now = dt.datetime.now(dt.timezone.utc)
     today = dt.date.fromisoformat(arg['--date']) if '--date' in arg else (now - dt.timedelta(hours=8)).date()
-    # each source: today's 00Z run if it is complete (80% of its versions, every step to hour 216), else yesterday's
+    global CYC
+    CYC = 12 if '--afternoon' in argv else 0
+    morning = None
+    if CYC == 12:
+        try:
+            r = sql(f"select data from app_logs where message like 'yose_storm_watch3:%' and data->>'read' = '{today}' order by created_at desc limit 1")
+            morning = (r[0]['data'] if isinstance(r[0]['data'], dict) else json.loads(r[0]['data'])) if r else None
+        except Exception as e:
+            note('could not read this morning\'s row: ' + str(e)[:80])
+        mv = (morning or {}).get('verdict')
+        if mv not in ('FLY TOMORROW', 'POSSIBLE', 'UNDER THE BAR'):
+            print(json.dumps(dict(read=str(today), afternoon='not needed', morning_verdict=mv, notes=NOTES), indent=1))
+            print('VERDICT: AFTERNOON not needed' + (' (no morning read found today)' if morning is None else ''))
+            return
+    # each source: today's run if it is complete (80% of its versions, every step to hour 216), else yesterday's (morning read only)
     run = {}; data = {}
     for src in ('ecmwf', 'gefs'):
         fails = []
-        for off in (0, 1):
+        for off in ((0, 1) if CYC == 0 else (0,)):
             try: M, n_raw = members(src, today - off * day)
             except Exception as e:
                 M, n_raw = {}, 0; fails.append(f'{today - off * day}: {str(e)[:90]}'); continue
@@ -156,7 +175,7 @@ def main():
             break
         if src not in data:
             data[src] = {}; run[src] = None; note(f'{src} could not be read ({"; ".join(fails)}; {NOMINAL[src]} versions expected)')
-    age = {s: None if run[s] is None else round((now - dt.datetime.combine(today - run[s] * day, dt.time(0), dt.timezone.utc)).total_seconds() / 3600) for s in run} if '--date' not in arg else None
+    age = {s: None if run[s] is None else round((now - dt.datetime.combine(today - run[s] * day, dt.time(CYC), dt.timezone.utc)).total_seconds() / 3600) for s in run} if '--date' not in arg else None
     if age:
         for s, a in age.items():
             if a is not None and a > 30: note(f'{s}: the run read is {a} hours old', first=True)
@@ -229,6 +248,32 @@ def main():
         if off is None: return None
         v = sorted(m.snow[L + off] for m in data[src].values() if (L + off) in m.snow)
         return round(v[len(v) // 2], 1) if v else None
+    def rain_risk(src, L):
+        """how warm the storm is: the water-weighted 850 hPa temperature over the three reports ending on the clear day
+        (middle version), and how many versions run warmer than +1.5 C (above that, storms gave real snow about 1 time in 3)"""
+        off = run[src]; n = L + off; tw = []
+        for key, m in data[src].items():
+            P = RAWP[(src, today - off * day, key)]; T = RAWT[(src, today - off * day, key)]; sp = st_ = 0.0
+            for j in (n - 2, n - 1, n):
+                for h in (j * 24, j * 24 + 6, j * 24 + 12, j * 24 + 18):
+                    p = P.get(h); t = C.t_at(T, h)
+                    if p and t is not None: sp += p; st_ += p * (t - 273.15)
+            if sp >= 1.0: tw.append(st_ / sp)
+        if not tw: return None
+        tw.sort(); warm = sum(1 for x in tw if x > RR['warm_c']); med = tw[len(tw) // 2]
+        level = 'high' if med > RR['warm_c'] or warm >= 0.5 * len(tw) else 'some' if warm >= 0.2 * len(tw) else 'low'
+        return dict(level=level, storm_temp_c=round(med, 1), versions_too_warm=warm, counted=len(tw))
+    def snow3(src):
+        """the middle version's largest 3-day snow on the valley floor in the days ahead (in)"""
+        off = run[src]
+        if off is None: return None
+        v = []
+        for m in data[src].values():
+            b = [sum(m.snow[k] for k in (n, n + 1, n + 2)) for n in range(1 + off, 8) if all(k in m.snow for k in (n, n + 1, n + 2))]
+            if b: v.append(max(b))
+        v.sort()
+        return round(v[len(v) // 2], 1) if v else None
+    RR = RULE['rain_risk']; CL = RULE['closure']
     best = ('none', None, (0, 0.0)); calls = {}
     for L in range(1, 9):
         X = today + L * day
@@ -270,8 +315,7 @@ def main():
                         fly_on=str(today + day) if l2 in ('FLY TOMORROW', 'POSSIBLE') else (str(today + (sf - 1) * day) if sf >= 3 else None),
                         clear_day=str(X), clear_day_most_likely=str(likely), versions_clear_on_first_day=on, versions_clear_only_the_day_after=later,
                         stay_through=str(X + day), fly_home_from=str(X + 2 * day), storm_snow_in=storm_total(src, sf, L))
-            big = cand['storm_snow_in'] is not None and cand['storm_snow_in'] >= 24
-            if big: cand['park_may_close'] = f"about {cand['storm_snow_in']} in on the valley floor in this forecast: the park has closed for storms this size"
+            cand['rain_risk'] = rain_risk(src, L)
             if l2 == 'POSSIBLE' and c[0] / c[1] + 1e-9 >= FLY['strong']:
                 cand['short_run'] = f"{c[1]} of {NOMINAL[src]} versions arrived and {c[0]} of them call the clear day of {X}: that clears the strong bar among those that arrived, but too few arrived to call FLY TOMORROW. Read the run again later."
                 note(f'{src}: ' + cand['short_run'], first=True)
@@ -309,7 +353,7 @@ def main():
             if v and w0 is not None and w0 + 1e-9 >= THR and sum(v) / len(v) + 1e-9 >= 0.5:
                 clr[src] = dict(day=str(today + n * day), versions_dry=sum(v), counted=len(v)); break
     out['tracking'] = dict(next_payoff_day=trk, first_dry_day_after_snow=clr or None)
-    if '--log' in argv or '--earlier' in argv:
+    if CYC == 0 and ('--log' in argv or '--earlier' in argv):
         ec = earlier_calls(today); out['earlier_calls'] = ec
         live = [c for c in ec if c.get('stay_through') and dt.date.fromisoformat(c['stay_through']) + 3 * day >= today]
         if live: out['earlier_call'] = live[-1]
@@ -323,16 +367,34 @@ def main():
     if 'error' in out['nws_snow_in_by_day']: note('the Weather Service snow numbers could not be read (second opinion only)')
     if out['nws_alerts'] and 'error' in out['nws_alerts'][0]:
         note('the Weather Service warnings could not be read: check them by hand'); out['nws_alerts_error'] = out['nws_alerts'][0]['error']; out['nws_alerts'] = []
-    warn = [a['event'] for a in out['nws_alerts'] if a.get('event') and any(w in a['event'] for w in ('Blizzard', 'Winter Storm Warning', 'Flood Warning', 'High Wind Warning'))]
-    if warn: out['park_may_close'] = 'Weather Service warning in force for the valley: ' + ', '.join(sorted(set(warn)))
+    ev = sorted({a['event'] for a in out['nws_alerts'] if a.get('event')})
+    s3 = {src: snow3(src) for src in ('ecmwf', 'gefs')}; big = [f'{k} {v} in' for k, v in s3.items() if v is not None and v >= CL['own_3day_snow_in']]
+    reasons = []
+    if any('Blizzard' in e for e in ev): level = 'HIGH'
+    elif big and any('Winter Storm Warning' in e for e in ev): level = 'HIGH'
+    elif big or any(any(w in e for w in CL['watch_events']) for e in ev): level = 'WATCH'
+    else: level = 'LOW'
+    if ev: reasons.append('Weather Service: ' + ', '.join(ev))
+    if big: reasons.append('forecast 3-day snow on the valley floor: ' + ', '.join(big) + f" (the bar is {CL['own_3day_snow_in']} in on this reading, which runs about half the real amount in cold storms)")
+    if 'nws_alerts_error' in out: reasons.append('the Weather Service warnings could not be read')
+    out['closure_risk'] = dict(level=level, reasons=reasons, forecast_3day_snow_in=s3, note=CL['note'])
+    if CYC == 12:
+        w = (morning.get('best') or {}).get('why') or {}; cd = w.get('clear_day') or (morning.get('best') or {}).get('first_day')
+        row = next((r for r in out['days'] if r['first_day'] == cd), None)
+        out['afternoon'] = dict(
+            morning=dict(level=morning.get('verdict'), clear_day=cd, source=w.get('source'), calling=w.get('calling'), counted=w.get('counted'), other_forecast=w.get('other_forecast')),
+            now=None if row is None else dict(ecmwf=row['ecmwf']['payoff_5in'], gefs=row['gefs']['payoff_5in'], level_on_this_run=row['level'],
+                                              storm_starts=(row.get('why') or {}).get('storm_starts'), tomorrow_dry=(row.get('why') or {}).get('tomorrow_dry')),
+            wet_tomorrow_share={src: out['wet_day_share_by_date'][src].get(str(today + day)) for src in ('ecmwf', 'gefs')},
+            note='Information only. The count for the same clear day moves by about 5 versions between the morning and afternoon runs from noise alone, and in the test the one afternoon run that said the storm would start a day early was wrong. Never a reason on its own to cancel.')
     print(json.dumps(out, indent=1))
     tail = ('' if status == 'ok' else ' (PARTIAL: ' if status == 'partial' else ' (') + ('; '.join(NOTES)[:400] + ')' if status != 'ok' else '')
     if status == 'ok' and NOTES: tail = ' (note: ' + '; '.join(NOTES)[:300] + ')'
-    print('VERDICT:', out['verdict'] + tail)
+    print('VERDICT:', ('AFTERNOON READ' if CYC == 12 and status != 'ERROR' else out['verdict']) + tail)
     if '--log' in argv:
         body = json.dumps(out).replace("'", "''")
         try:
-            print(str(sql(f"insert into app_logs (level, message, data) values ('{'info' if status == 'ok' else 'warn'}', 'yose_storm_watch3: {out['verdict']}', '{body}'::jsonb) returning id"))[:200])
+            print(str(sql(f"insert into app_logs (level, message, data) values ('{'info' if status == 'ok' else 'warn'}', '{'yose_storm_watch3_pm' if CYC == 12 else 'yose_storm_watch3'}: {out['verdict']}', '{body}'::jsonb) returning id"))[:200])
         except Exception as e:
             print('LOG FAILED (the verdict above stands):', str(e)[:160])
     if status == 'ERROR': sys.exit(2)

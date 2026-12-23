@@ -1,0 +1,53 @@
+
+Thu 04 Jan 2024: clear with fresh snow (6.0 in in the last reports; wet spell began 02 Jan)
+  NOT CATCHABLE under the be-in-first rule: never reached half the versions
+  mornings before: 29 Dec none | 30 Dec none | 31 Dec other storm | 01 Jan WATCHING | 02 Jan WATCHING | 03 Jan WATCHING
+
+Sun 07 Jan 2024: clear with fresh snow (6.0 in in the last reports; wet spell began 06 Jan)
+  NOT CATCHABLE under the be-in-first rule: heads-up only, never firmed up
+  mornings before: 01 Jan WATCHING | 02 Jan WATCHING | 03 Jan WATCHING | 04 Jan WATCHING | 05 Jan WATCHING | 06 Jan WATCHING
+
+Thu 08 Feb 2024: clear with fresh snow (5.0 in in the last reports; wet spell began 04 Feb)
+  NOT CATCHABLE under the be-in-first rule: never reached half the versions
+  mornings before: 02 Feb none | 03 Feb none | 04 Feb WATCHING | 05 Feb WATCHING | 06 Feb WATCHING | 07 Feb WATCHING
+
+Wed 21 Feb 2024: clear with fresh snow (3.0 in in the last reports; wet spell began 19 Feb)
+  NOT CATCHABLE under the be-in-first rule: never reached half the versions
+  mornings before: 15 Feb none | 16 Feb none | 17 Feb none | 18 Feb none | 19 Feb none | 20 Feb WATCHING
+
+Mon 04 Mar 2024: clear with fresh snow (7.0 in in the last reports; wet spell began 29 Feb)
+  CAUGHT: FLY TOMORROW on 2024-02-27 (fly 2024-02-28)
+  mornings before: 27 Feb FLY TOMORROW (G 28/31; other 37/51) | 28 Feb LATE (G 31/31; other 48/51) | 29 Feb LATE (E 50/51; other 25/31) | 01 Mar LATE (G 28/31; other 46/51) | 02 Mar LATE (E 48/51; other 26/31) | 03 Mar none
+
+Sat 06 Apr 2024: clear with fresh snow (7.0 in in the last reports; wet spell began 04 Apr)
+  NOT CATCHABLE under the be-in-first rule: heads-up only, never firmed up
+  mornings before: 31 Mar HEADS-UP (E 29/51; other 4/31) | 01 Apr - | 02 Apr - | 03 Apr - | 04 Apr - | 05 Apr -
+
+Sat 15 Mar 2025: clear with fresh snow (11.9 in in the last reports; wet spell began 12 Mar)
+  CAUGHT: FLY TOMORROW on 2025-03-10 (fly 2025-03-11)
+  mornings before: 09 Mar POSSIBLE (G 26/31; other 21/51) | 10 Mar FLY TOMORROW (G 29/31; other 11/51) | 11 Mar LATE (G 31/31; other 50/51) | 12 Mar LATE (G 31/31; other 46/51) | 13 Mar WATCHING | 14 Mar WATCHING
+
+Fri 20 Feb 2026: clear with fresh snow (30.0 in in the last reports; wet spell began 16 Feb)
+  CAUGHT: FLY TOMORROW on 2026-02-13 (fly 2026-02-14)
+  mornings before: 14 Feb LATE (G 25/31; other 35/51) | 15 Feb LATE (E 47/51; other 26/31) | 16 Feb LATE (G 28/31; other 27/51) | 17 Feb LATE (E 51/51; other 28/31) | 18 Feb LATE (E 51/51; other 18/31) | 19 Feb WATCHING
+
+Tue 22 Dec 2026: clear with fresh snow (cameras)
+  NOT CATCHABLE under the be-in-first rule: called only once the snow was a day away or already falling (no dry day left to get in)
+  mornings before: 16 Dec none | 17 Dec WATCHING | 18 Dec WATCHING | 19 Dec LATE (E 32/50; other 2/31) | 20 Dec LATE (E 47/50; other 3/31) | 21 Dec none
+
+FLY TOMORROW / POSSIBLE mornings in the period and what followed:
+  2024-02-27 FLY TOMORROW (gefs 28/31, other 37/51) clear day 2024-03-03: prize 2024-03-04
+  2025-03-09 POSSIBLE (gefs 26/31, other 21/51) clear day 2025-03-14: prize 2025-03-15
+  2025-03-10 FLY TOMORROW (gefs 29/31, other 11/51) clear day 2025-03-14: prize 2025-03-15
+  2025-12-22 POSSIBLE (ecmwf 34/51, other 15/31) clear day 2025-12-27: NO prize
+  2026-02-13 FLY TOMORROW (gefs 29/31, other 45/51) clear day 2026-02-19: prize 2026-02-20
+
+Every snow of 3 in+ on the valley floor in the period (station record), whether or not a clear day followed:
+  03 Jan 2024 to 04 Jan: up to 6 in | clear day with fresh snow: 04 Jan | watcher: 31 Dec HEADS-UP
+  07 Jan 2024 to 08 Jan: up to 6 in | clear day with fresh snow: 07 Jan | watcher: 31 Dec HEADS-UP
+  08 Feb 2024 to 09 Feb: up to 5 in | clear day with fresh snow: 08 Feb | watcher: nothing at heads-up or above
+  21 Feb 2024 to 22 Feb: up to 3 in | clear day with fresh snow: 21 Feb | watcher: nothing at heads-up or above
+  03 Mar 2024 to 04 Mar: up to 7 in | clear day with fresh snow: 04 Mar | watcher: 24 Feb HEADS-UP, 25 Feb HEADS-UP, 26 Feb HEADS-UP, 27 Feb FLY TOMORROW, 28 Feb LATE, 29 Feb LATE, 01 Mar LATE, 02 Mar LATE
+  06 Apr 2024 to 07 Apr: up to 7 in | clear day with fresh snow: 06 Apr | watcher: 31 Mar HEADS-UP
+  13 Mar 2025 to 17 Mar: up to 12 in | clear day with fresh snow: 15 Mar | watcher: 05 Mar HEADS-UP, 06 Mar HEADS-UP, 07 Mar HEADS-UP, 08 Mar HEADS-UP, 09 Mar POSSIBLE, 10 Mar FLY TOMORROW, 11 Mar LATE, 12 Mar LATE
+  17 Feb 2026 to 21 Feb: up to 30 in | clear day with fresh snow: 20 Feb | watcher: 11 Feb HEADS-UP, 12 Feb HEADS-UP, 13 Feb FLY TOMORROW, 14 Feb LATE, 15 Feb LATE, 16 Feb LATE, 17 Feb LATE
