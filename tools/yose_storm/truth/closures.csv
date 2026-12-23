@@ -1,6 +1,6 @@
-from,to,what,source
-2017-01-08,2017-01-09,Yosemite Valley closed for flood risk (from 5 PM 7 Jan; day use again 8 AM 10 Jan),nps.gov/yose/blogs/2017flood.htm
-2021-01-19,2021-01-31,Park closed after the Mono wind event (reopened 1 Feb by Highway 140 only),nationalparkstraveler.org/2021/01/update-yosemite-national-park-closed-damaging-high-winds ; abc30.com 1 Feb 2021
-2023-02-25,2023-03-17,Park closed by record snow (valley day use from 18 Mar; lodging limited from 20 Mar),cbsnews.com/sanfrancisco/news/yosemite-national-park-to-partially-reopen-saturday
-2024-03-01,2024-03-03,Park closed ahead of a blizzard (visitors told to leave by noon 1 Mar; reopened Sunday 3 Mar by Highways 41 and 140),abc30.com/post/vacation-trips-cut-short-yosemite-national-park/14481677/
-2026-02-19,2026-02-20,Whole park closed Thursday afternoon 19 Feb to midnight Friday 20 Feb (snow load; falling trees; avalanche risk),washingtontimes.com/news/2026/feb/20/yosemite-national-park-closed-due-heavy-snow-fallen-trees/
+from,to,what,source,lodge_guests
+2017-01-08,2017-01-09,Yosemite Valley closed for flood risk (from 5 PM 7 Jan; day use again 8 AM 10 Jan),nps.gov/yose/blogs/2017flood.htm,not checked
+2021-01-19,2021-01-31,Park closed after the Mono wind event (reopened 1 Feb by Highway 140 only),nationalparkstraveler.org/2021/01/update-yosemite-national-park-closed-damaging-high-winds ; abc30.com 1 Feb 2021,not checked (lodging was also shut under COVID rules)
+2023-02-25,2023-03-17,Park closed by record snow (valley day use from 18 Mar; lodging limited from 20 Mar),cbsnews.com/sanfrancisco/news/yosemite-national-park-to-partially-reopen-saturday,not confirmed; park and lodging shut for three weeks (limited lodging from 20 Mar)
+2024-03-01,2024-03-03,Park closed ahead of a blizzard (visitors told to leave by noon 1 Mar; reopened Sunday 3 Mar by Highways 41 and 140),abc30.com/post/vacation-trips-cut-short-yosemite-national-park/14481677/,sent out: visitors told to leave by noon 1 Mar; park hotels closed and refunded (abc30.com 14481677)
+2026-02-19,2026-02-20,Whole park closed Thursday afternoon 19 Feb to midnight Friday 20 Feb (snow load; falling trees; avalanche risk),washingtontimes.com/news/2026/feb/20/yosemite-national-park-closed-due-heavy-snow-fallen-trees/,allowed to stay: guests with lodging reservations could remain and enter by Highway 140; Yosemite Valley Lodge and the Ahwahnee open; Curry Village closed (yahoo.com/news/articles/yosemite-national-park-closed-visitors-163643960.html)

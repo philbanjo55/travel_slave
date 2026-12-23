@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Park closures against the tested trips (found by a checker, 23 Dec 2026; dates checked on the web, truth/closures.csv;
 the list holds the closures found, it is not a complete record).   python3 closures.py
-A prize counts as reachable only if the park was open on the prize day."""
+A prize counts as reachable only if the park was open on the prize day.
+LODGE_GUEST=1: closures in which guests with a room inside were allowed to stay do not count (Feb 2026)."""
 import sys, os, csv
 sys.argv = ['x', 'x']
 import ab, chase as C, arrive as AR
 day = C.day; here = os.path.dirname(os.path.abspath(__file__))
-CL = [(C.D.fromisoformat(r['from']), C.D.fromisoformat(r['to'])) for r in csv.DictReader(open(os.path.join(here, 'truth', 'closures.csv')))]
+ROWS = list(csv.DictReader(open(os.path.join(here, 'truth', 'closures.csv'))))
+CL = [(C.D.fromisoformat(r['from']), C.D.fromisoformat(r['to'])) for r in ROWS if not (os.environ.get('LODGE_GUEST') and r['lodge_guests'].startswith('allowed'))]
 def closed(d): return any(a <= d <= b for a, b in CL)
 P = ab.TR['strict']
 def prize_days(first, n): return [first + k * day for k in range(n) if P.get(first + k * day)]

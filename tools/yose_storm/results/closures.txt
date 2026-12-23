@@ -17,3 +17,7 @@
   B: 15 trips, strict prize on paper 12, with the park open on the prize day 9
 == A0 (9 in 10 under the travel rule): 7 trips, prize on paper 7, park open on the prize day 6
 == rule A, arrive on the storm's last day (the audit): 23 trips, prize on paper 20, park open on the prize day 16
+guest: == rule B (be in first), big forecasts
+guest:   B: 15 trips, strict prize on paper 12, with the park open on the prize day 10
+guest: == A0 (9 in 10 under the travel rule): 7 trips, prize on paper 7, park open on the prize day 7
+guest: == rule A, arrive on the storm's last day (the audit): 23 trips, prize on paper 20, park open on the prize day 17
