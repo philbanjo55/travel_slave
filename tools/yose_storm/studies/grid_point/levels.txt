@@ -1,0 +1,195 @@
+
+===== own scale = 0.725 x truth-free factor (calls 3 in+ as often as A at 0.725): A 0.725, B 1.063, C 1.153, D 0.572, M4 0.768, BL 0.806, AB 0.849, BD 0.723
+  the 13 call mornings (9 rule B + 4 strong; stored share in brackets). Each cell: level, versions calling 5 in+ then dry, clear day L days ahead, forecast snow start s
+  B  2021-01-22 (61%, L8) A: POSS  19/31 L8 s2 | B: POSS  19/31 L7 s2 | C: POSS  22/31 L3 s2 | D: UNDER 17/31 L7 s2 | M4: UNDER 18/31 L8 s2 | BL: POSS  19/31 L8 s2 | AB: POSS  19/31 L8 s2 | BD: UNDER 17/31 L7 s2
+  B  2021-12-10 (97%, L5) A: FLY   30/31 L5 s2 | B: FLY   29/31 L5 s2 | C: FLY   30/31 L5 s2 | D: FLY   29/31 L5 s2 | M4: FLY   29/31 L5 s2 | BL: FLY   29/31 L5 s2 | AB: FLY   29/31 L5 s2 | BD: FLY   29/31 L5 s2
+  B  2022-12-06 (68%, L6) A: POSS  21/31 L6 s2 | B: POSS  25/31 L6 s2 | C: UNDER 18/31 L6 s2 | D: POSS  27/31 L6 s2 | M4: POSS  22/31 L6 s2 | BL: POSS  21/31 L6 s2 | AB: POSS  23/31 L6 s2 | BD: POSS  24/31 L6 s2
+  B  2023-02-19 (74%, L6) A: POSS  23/31 L6 s2 | B: POSS  20/31 L6 s2 | C: POSS  25/31 L5 s2 | D: POSS  19/31 L6 s2 | M4: POSS  20/31 L6 s2 | BL: POSS  20/31 L6 s2 | AB: POSS  21/31 L6 s2 | BD: POSS  19/31 L6 s2
+  B  2023-03-02 (61%, L4) A: POSS  19/31 L4 s2 | B: POSS  26/31 L4 s2 | C: POSS  27/31 L4 s2 | D: LATE  20/31 L4 s1 | M4: POSS  20/31 L4 s2 | BL: POSS  21/31 L4 s2 | AB: POSS  21/31 L4 s2 | BD: LATE  21/31 L4 s1
+  B  2023-03-26 (64%, L4) A: POSS  20/31 L4 s2 | B: POSS  23/31 L4 s2 | C: POSS  25/31 L4 s2 | D: -     12/31 L4 s1 | M4: -     15/31 L4 s2 | BL: UNDER 17/31 L4 s2 | AB: UNDER 18/31 L4 s2 | BD: -     15/31 L4 s2
+  B  2024-02-27 (90%, L5) A: FLY   28/31 L5 s2 | B: FLY   30/31 L5 s2 | C: FLY   31/31 L6 s2 | D: FLY   28/31 L6 s2 | M4: FLY   29/31 L6 s2 | BL: FLY   29/31 L6 s2 | AB: FLY   29/31 L6 s2 | BD: FLY   29/31 L5 s2
+  B  2025-03-09 (84%, L5) A: POSS  26/31 L5 s2 | B: POSS  27/31 L5 s2 | C: HEADS 31/31 L5 s3 | D: POSS  23/31 L5 s2 | M4: POSS  26/31 L5 s2 | BL: POSS  26/31 L5 s2 | AB: POSS  26/31 L5 s2 | BD: POSS  25/31 L5 s2
+  B  2026-02-13 (94%, L6) A: FLY   29/31 L6 s2 | B: FLY   29/31 L6 s2 | C: FLY   30/31 L6 s2 | D: POSS  27/31 L6 s2 | M4: FLY   29/31 L6 s2 | BL: FLY   29/31 L6 s2 | AB: FLY   29/31 L6 s2 | BD: POSS  27/31 L6 s2
+  A0 2021-12-10 (97%, L5) A: FLY   30/31 L5 s2 | B: FLY   29/31 L5 s2 | C: FLY   30/31 L5 s2 | D: FLY   29/31 L5 s2 | M4: FLY   29/31 L5 s2 | BL: FLY   29/31 L5 s2 | AB: FLY   29/31 L5 s2 | BD: FLY   29/31 L5 s2
+  A0 2024-02-27 (90%, L5) A: FLY   28/31 L5 s2 | B: FLY   30/31 L5 s2 | C: FLY   31/31 L6 s2 | D: FLY   28/31 L6 s2 | M4: FLY   29/31 L6 s2 | BL: FLY   29/31 L6 s2 | AB: FLY   29/31 L6 s2 | BD: FLY   29/31 L5 s2
+  A0 2025-03-10 (94%, L4) A: FLY   29/31 L4 s2 | B: FLY   31/31 L4 s2 | C: FLY   31/31 L4 s2 | D: LATE  28/31 L4 s1 | M4: FLY   30/31 L4 s2 | BL: FLY   30/31 L4 s2 | AB: FLY   29/31 L4 s2 | BD: FLY   29/31 L4 s2
+  A0 2026-02-13 (94%, L6) A: FLY   29/31 L6 s2 | B: FLY   29/31 L6 s2 | C: FLY   30/31 L6 s2 | D: POSS  27/31 L6 s2 | M4: FLY   29/31 L6 s2 | BL: FLY   29/31 L6 s2 | AB: FLY   29/31 L6 s2 | BD: POSS  27/31 L6 s2
+  changes of level against A on those mornings:
+    B  2021-01-22 D: POSSIBLE -> UNDER THE BAR (19 -> 17 of 31; start s2 -> s2, tomorrow dry True -> True); day before: HEADS-UP 21/31 (A: HEADS-UP 23/31); day after: none 14/31 (A: UNDER THE BAR 16/31)
+    B  2021-01-22 M4: POSSIBLE -> UNDER THE BAR (19 -> 18 of 31; start s2 -> s2, tomorrow dry True -> True); day before: HEADS-UP 21/31 (A: HEADS-UP 23/31); day after: none 14/31 (A: UNDER THE BAR 16/31)
+    B  2021-01-22 BD: POSSIBLE -> UNDER THE BAR (19 -> 17 of 31; start s2 -> s2, tomorrow dry True -> True); day before: HEADS-UP 20/31 (A: HEADS-UP 23/31); day after: none 15/31 (A: UNDER THE BAR 16/31)
+    B  2022-12-06 C: POSSIBLE -> UNDER THE BAR (21 -> 18 of 31; start s2 -> s2, tomorrow dry True -> True); day before: none 5/31 (A: none 3/31); day after: LATE 27/31 (A: LATE 31/31)
+    B  2023-03-02 D: POSSIBLE -> LATE (19 -> 20 of 31; start s2 -> s1, tomorrow dry True -> False); day before: none 11/31 (A: none 8/31); day after: LATE 24/31 (A: LATE 30/31)
+    B  2023-03-02 BD: POSSIBLE -> LATE (19 -> 21 of 31; start s2 -> s1, tomorrow dry True -> False); day before: none 10/31 (A: none 8/31); day after: LATE 25/31 (A: LATE 30/31)
+    B  2023-03-26 D: POSSIBLE -> none (20 -> 12 of 31; start s2 -> s1, tomorrow dry True -> False); day before: POSSIBLE 21/31 (A: LATE 27/31); day after: LATE 25/31 (A: LATE 28/31)
+    B  2023-03-26 M4: POSSIBLE -> none (20 -> 15 of 31; start s2 -> s2, tomorrow dry True -> True); day before: POSSIBLE 27/31 (A: LATE 27/31); day after: LATE 26/31 (A: LATE 28/31)
+    B  2023-03-26 BL: POSSIBLE -> UNDER THE BAR (20 -> 17 of 31; start s2 -> s2, tomorrow dry True -> True); day before: LATE 26/31 (A: LATE 27/31); day after: LATE 28/31 (A: LATE 28/31)
+    B  2023-03-26 AB: POSSIBLE -> UNDER THE BAR (20 -> 18 of 31; start s2 -> s2, tomorrow dry True -> True); day before: LATE 26/31 (A: LATE 27/31); day after: LATE 29/31 (A: LATE 28/31)
+    B  2023-03-26 BD: POSSIBLE -> none (20 -> 15 of 31; start s2 -> s2, tomorrow dry True -> True); day before: LATE 22/31 (A: LATE 27/31); day after: LATE 27/31 (A: LATE 28/31)
+    B  2025-03-09 C: POSSIBLE -> HEADS-UP (26 -> 31 of 31; start s2 -> s3, tomorrow dry True -> True); day before: HEADS-UP 30/31 (A: HEADS-UP 27/31); day after: FLY TOMORROW 31/31 (A: FLY TOMORROW 29/31)
+    B  2026-02-13 D: FLY TOMORROW -> POSSIBLE (29 -> 27 of 31; start s2 -> s2, tomorrow dry True -> True); day before: HEADS-UP 18/31 (A: HEADS-UP 17/31); day after: LATE 23/31 (A: LATE 25/31)
+    B  2026-02-13 BD: FLY TOMORROW -> POSSIBLE (29 -> 27 of 31; start s2 -> s2, tomorrow dry True -> True); day before: HEADS-UP 17/31 (A: HEADS-UP 17/31); day after: LATE 23/31 (A: LATE 25/31)
+    A0 2025-03-10 D: FLY TOMORROW -> LATE (29 -> 28 of 31; start s2 -> s1, tomorrow dry True -> False); day before: POSSIBLE 23/31 (A: POSSIBLE 26/31); day after: LATE 30/31 (A: LATE 31/31)
+    A0 2026-02-13 D: FLY TOMORROW -> POSSIBLE (29 -> 27 of 31; start s2 -> s2, tomorrow dry True -> True); day before: HEADS-UP 18/31 (A: HEADS-UP 17/31); day after: LATE 23/31 (A: LATE 25/31)
+    A0 2026-02-13 BD: FLY TOMORROW -> POSSIBLE (29 -> 27 of 31; start s2 -> s2, tomorrow dry True -> True); day before: HEADS-UP 17/31 (A: HEADS-UP 17/31); day after: LATE 23/31 (A: LATE 25/31)
+  mornings changed of 13: B 0, C 2, D 6, M4 2, BL 1, AB 1, BD 5
+  all 79 fetched run-days: level per point (rows = A, columns = the other)
+    B  same level 76 of 79; UNDER->LATE 1, -->UNDER 2
+    C  same level 71 of 79; LATE->FLY 1, LATE->HEADS 1, POSS->HEADS 1, POSS->UNDER 1, UNDER->LATE 1, -->HEADS 1, -->LATE 1, -->UNDER 1
+    D  same level 69 of 79; FLY->LATE 1, FLY->POSS 1, HEADS->- 1, LATE->POSS 1, POSS->LATE 1, POSS->UNDER 1, POSS->- 1, UNDER->- 2, -->POSS 1
+    M4 same level 73 of 79; HEADS->- 1, LATE->POSS 1, POSS->UNDER 1, POSS->- 1, UNDER->LATE 1, UNDER->- 1
+    BL same level 76 of 79; POSS->UNDER 1, UNDER->LATE 1, UNDER->- 1
+    AB same level 76 of 79; LATE->UNDER 1, POSS->UNDER 1, UNDER->LATE 1
+    BD same level 72 of 79; FLY->POSS 1, HEADS->- 1, POSS->LATE 1, POSS->UNDER 1, POSS->- 1, UNDER->LATE 1, UNDER->- 1
+    FLY TOMORROW / POSSIBLE mornings among them: A 4 / 6 | B 4 / 6 | C 5 / 4 | D 2 / 6 | M4 4 / 5 | BL 4 / 5 | AB 4 / 5 | BD 3 / 4
+
+===== own scale = 0.725 x (lead-2 fit / A lead-2 fit): A 0.725, B 0.985, C 1.155, D 0.639, M4 0.814, BL 0.805, AB 0.832, BD 0.816
+  the 13 call mornings (9 rule B + 4 strong; stored share in brackets). Each cell: level, versions calling 5 in+ then dry, clear day L days ahead, forecast snow start s
+  B  2021-01-22 (61%, L8) A: POSS  19/31 L8 s2 | B: POSS  19/31 L7 s2 | C: POSS  22/31 L3 s2 | D: UNDER 18/31 L8 s2 | M4: POSS  19/31 L8 s2 | BL: POSS  19/31 L8 s2 | AB: POSS  19/31 L8 s2 | BD: POSS  19/31 L8 s2
+  B  2021-12-10 (97%, L5) A: FLY   30/31 L5 s2 | B: FLY   29/31 L5 s2 | C: FLY   30/31 L5 s2 | D: FLY   29/31 L5 s2 | M4: FLY   29/31 L5 s2 | BL: FLY   29/31 L5 s2 | AB: FLY   29/31 L5 s2 | BD: FLY   29/31 L5 s2
+  B  2022-12-06 (68%, L6) A: POSS  21/31 L6 s2 | B: POSS  22/31 L6 s2 | C: UNDER 18/31 L6 s2 | D: FLY   28/31 L6 s2 | M4: POSS  23/31 L6 s2 | BL: POSS  21/31 L6 s2 | AB: POSS  21/31 L6 s2 | BD: POSS  27/31 L6 s2
+  B  2023-02-19 (74%, L6) A: POSS  23/31 L6 s2 | B: POSS  19/31 L6 s2 | C: POSS  25/31 L5 s2 | D: POSS  19/31 L6 s2 | M4: POSS  20/31 L6 s2 | BL: POSS  20/31 L6 s2 | AB: POSS  20/31 L6 s2 | BD: POSS  20/31 L6 s2
+  B  2023-03-02 (61%, L4) A: POSS  19/31 L4 s2 | B: POSS  26/31 L4 s2 | C: POSS  27/31 L4 s2 | D: LATE  20/31 L4 s1 | M4: POSS  22/31 L4 s2 | BL: POSS  21/31 L4 s2 | AB: POSS  21/31 L4 s2 | BD: LATE  22/31 L4 s1
+  B  2023-03-26 (64%, L4) A: POSS  20/31 L4 s2 | B: POSS  22/31 L4 s2 | C: POSS  25/31 L4 s2 | D: -     12/31 L4 s1 | M4: -     15/31 L4 s2 | BL: UNDER 17/31 L4 s2 | AB: UNDER 18/31 L4 s2 | BD: UNDER 16/31 L4 s1
+  B  2024-02-27 (90%, L5) A: FLY   28/31 L5 s2 | B: FLY   30/31 L5 s2 | C: FLY   31/31 L6 s2 | D: FLY   28/31 L6 s2 | M4: FLY   29/31 L6 s2 | BL: FLY   29/31 L6 s2 | AB: FLY   29/31 L6 s2 | BD: FLY   29/31 L5 s2
+  B  2025-03-09 (84%, L5) A: POSS  26/31 L5 s2 | B: HEADS 27/31 L5 s3 | C: HEADS 31/31 L5 s3 | D: POSS  24/31 L5 s2 | M4: POSS  26/31 L5 s2 | BL: POSS  26/31 L5 s2 | AB: POSS  26/31 L5 s2 | BD: POSS  25/31 L5 s2
+  B  2026-02-13 (94%, L6) A: FLY   29/31 L6 s2 | B: FLY   29/31 L6 s2 | C: FLY   30/31 L6 s2 | D: POSS  27/31 L6 s2 | M4: FLY   29/31 L6 s2 | BL: FLY   29/31 L6 s2 | AB: FLY   29/31 L6 s2 | BD: POSS  27/31 L6 s2
+  A0 2021-12-10 (97%, L5) A: FLY   30/31 L5 s2 | B: FLY   29/31 L5 s2 | C: FLY   30/31 L5 s2 | D: FLY   29/31 L5 s2 | M4: FLY   29/31 L5 s2 | BL: FLY   29/31 L5 s2 | AB: FLY   29/31 L5 s2 | BD: FLY   29/31 L5 s2
+  A0 2024-02-27 (90%, L5) A: FLY   28/31 L5 s2 | B: FLY   30/31 L5 s2 | C: FLY   31/31 L6 s2 | D: FLY   28/31 L6 s2 | M4: FLY   29/31 L6 s2 | BL: FLY   29/31 L6 s2 | AB: FLY   29/31 L6 s2 | BD: FLY   29/31 L5 s2
+  A0 2025-03-10 (94%, L4) A: FLY   29/31 L4 s2 | B: FLY   30/31 L4 s2 | C: FLY   31/31 L4 s2 | D: LATE  28/31 L4 s1 | M4: FLY   30/31 L4 s2 | BL: FLY   30/31 L4 s2 | AB: FLY   29/31 L4 s2 | BD: FLY   29/31 L4 s2
+  A0 2026-02-13 (94%, L6) A: FLY   29/31 L6 s2 | B: FLY   29/31 L6 s2 | C: FLY   30/31 L6 s2 | D: POSS  27/31 L6 s2 | M4: FLY   29/31 L6 s2 | BL: FLY   29/31 L6 s2 | AB: FLY   29/31 L6 s2 | BD: POSS  27/31 L6 s2
+  changes of level against A on those mornings:
+    B  2021-01-22 D: POSSIBLE -> UNDER THE BAR (19 -> 18 of 31; start s2 -> s2, tomorrow dry True -> True); day before: HEADS-UP 21/31 (A: HEADS-UP 23/31); day after: none 14/31 (A: UNDER THE BAR 16/31)
+    B  2022-12-06 C: POSSIBLE -> UNDER THE BAR (21 -> 18 of 31; start s2 -> s2, tomorrow dry True -> True); day before: none 5/31 (A: none 3/31); day after: LATE 27/31 (A: LATE 31/31)
+    B  2022-12-06 D: POSSIBLE -> FLY TOMORROW (21 -> 28 of 31; start s2 -> s2, tomorrow dry True -> True); day before: none 7/31 (A: none 3/31); day after: LATE 31/31 (A: LATE 31/31)
+    B  2023-03-02 D: POSSIBLE -> LATE (19 -> 20 of 31; start s2 -> s1, tomorrow dry True -> False); day before: none 12/31 (A: none 8/31); day after: LATE 25/31 (A: LATE 30/31)
+    B  2023-03-02 BD: POSSIBLE -> LATE (19 -> 22 of 31; start s2 -> s1, tomorrow dry True -> False); day before: none 11/31 (A: none 8/31); day after: LATE 26/31 (A: LATE 30/31)
+    B  2023-03-26 D: POSSIBLE -> none (20 -> 12 of 31; start s2 -> s1, tomorrow dry True -> False); day before: POSSIBLE 27/31 (A: LATE 27/31); day after: LATE 26/31 (A: LATE 28/31)
+    B  2023-03-26 M4: POSSIBLE -> none (20 -> 15 of 31; start s2 -> s2, tomorrow dry True -> True); day before: FLY TOMORROW 29/31 (A: LATE 27/31); day after: LATE 27/31 (A: LATE 28/31)
+    B  2023-03-26 BL: POSSIBLE -> UNDER THE BAR (20 -> 17 of 31; start s2 -> s2, tomorrow dry True -> True); day before: LATE 26/31 (A: LATE 27/31); day after: LATE 28/31 (A: LATE 28/31)
+    B  2023-03-26 AB: POSSIBLE -> UNDER THE BAR (20 -> 18 of 31; start s2 -> s2, tomorrow dry True -> True); day before: LATE 26/31 (A: LATE 27/31); day after: LATE 29/31 (A: LATE 28/31)
+    B  2023-03-26 BD: POSSIBLE -> UNDER THE BAR (20 -> 16 of 31; start s2 -> s1, tomorrow dry True -> False); day before: LATE 27/31 (A: LATE 27/31); day after: LATE 27/31 (A: LATE 28/31)
+    B  2025-03-09 B: POSSIBLE -> HEADS-UP (26 -> 27 of 31; start s2 -> s3, tomorrow dry True -> True); day before: HEADS-UP 26/31 (A: HEADS-UP 27/31); day after: FLY TOMORROW 30/31 (A: FLY TOMORROW 29/31)
+    B  2025-03-09 C: POSSIBLE -> HEADS-UP (26 -> 31 of 31; start s2 -> s3, tomorrow dry True -> True); day before: HEADS-UP 30/31 (A: HEADS-UP 27/31); day after: FLY TOMORROW 31/31 (A: FLY TOMORROW 29/31)
+    B  2026-02-13 D: FLY TOMORROW -> POSSIBLE (29 -> 27 of 31; start s2 -> s2, tomorrow dry True -> True); day before: HEADS-UP 18/31 (A: HEADS-UP 17/31); day after: LATE 23/31 (A: LATE 25/31)
+    B  2026-02-13 BD: FLY TOMORROW -> POSSIBLE (29 -> 27 of 31; start s2 -> s2, tomorrow dry True -> True); day before: HEADS-UP 17/31 (A: HEADS-UP 17/31); day after: LATE 23/31 (A: LATE 25/31)
+    A0 2025-03-10 D: FLY TOMORROW -> LATE (29 -> 28 of 31; start s2 -> s1, tomorrow dry True -> False); day before: POSSIBLE 24/31 (A: POSSIBLE 26/31); day after: LATE 30/31 (A: LATE 31/31)
+    A0 2026-02-13 D: FLY TOMORROW -> POSSIBLE (29 -> 27 of 31; start s2 -> s2, tomorrow dry True -> True); day before: HEADS-UP 18/31 (A: HEADS-UP 17/31); day after: LATE 23/31 (A: LATE 25/31)
+    A0 2026-02-13 BD: FLY TOMORROW -> POSSIBLE (29 -> 27 of 31; start s2 -> s2, tomorrow dry True -> True); day before: HEADS-UP 17/31 (A: HEADS-UP 17/31); day after: LATE 23/31 (A: LATE 25/31)
+  mornings changed of 13: B 1, C 2, D 7, M4 1, BL 1, AB 1, BD 4
+  all 79 fetched run-days: level per point (rows = A, columns = the other)
+    B  same level 77 of 79; POSS->HEADS 1, UNDER->LATE 1
+    C  same level 71 of 79; LATE->FLY 1, LATE->HEADS 1, POSS->HEADS 1, POSS->UNDER 1, UNDER->LATE 1, -->HEADS 1, -->LATE 1, -->UNDER 1
+    D  same level 68 of 79; FLY->LATE 1, FLY->POSS 1, HEADS->- 1, LATE->POSS 1, POSS->FLY 1, POSS->LATE 1, POSS->UNDER 1, POSS->- 1, UNDER->- 1, -->POSS 1, -->UNDER 1
+    M4 same level 75 of 79; LATE->FLY 1, POSS->- 1, UNDER->LATE 1, UNDER->- 1
+    BL same level 76 of 79; POSS->UNDER 1, UNDER->LATE 1, UNDER->- 1
+    AB same level 76 of 79; LATE->UNDER 1, POSS->UNDER 1, UNDER->LATE 1
+    BD same level 75 of 79; FLY->POSS 1, POSS->LATE 1, POSS->UNDER 1, UNDER->LATE 1
+    FLY TOMORROW / POSSIBLE mornings among them: A 4 / 6 | B 4 / 5 | C 5 / 4 | D 3 / 5 | M4 5 / 5 | BL 4 / 5 | AB 4 / 5 | BD 3 / 5
+
+===== own scale = 0.725 x (days 2-5 fit / A days 2-5 fit): A 0.725, B 0.941, C 1.007, D 0.606, M4 0.778, BL 0.784, AB 0.794, BD 0.763
+  the 13 call mornings (9 rule B + 4 strong; stored share in brackets). Each cell: level, versions calling 5 in+ then dry, clear day L days ahead, forecast snow start s
+  B  2021-01-22 (61%, L8) A: POSS  19/31 L8 s2 | B: POSS  19/31 L7 s2 | C: POSS  19/31 L7 s2 | D: UNDER 18/31 L8 s2 | M4: UNDER 18/31 L8 s2 | BL: POSS  19/31 L8 s2 | AB: UNDER 18/31 L7 s2 | BD: UNDER 18/31 L7 s2
+  B  2021-12-10 (97%, L5) A: FLY   30/31 L5 s2 | B: FLY   29/31 L5 s2 | C: FLY   30/31 L5 s2 | D: FLY   29/31 L5 s2 | M4: FLY   29/31 L5 s2 | BL: FLY   29/31 L5 s2 | AB: FLY   29/31 L5 s2 | BD: FLY   29/31 L5 s2
+  B  2022-12-06 (68%, L6) A: POSS  21/31 L6 s2 | B: POSS  21/31 L6 s2 | C: -     15/31 L6 s2 | D: FLY   28/31 L6 s2 | M4: POSS  23/31 L6 s2 | BL: POSS  21/31 L6 s2 | AB: POSS  20/31 L6 s2 | BD: POSS  27/31 L6 s2
+  B  2023-02-19 (74%, L6) A: POSS  23/31 L6 s2 | B: POSS  19/31 L6 s2 | C: POSS  21/31 L5 s2 | D: POSS  19/31 L6 s2 | M4: POSS  20/31 L6 s2 | BL: POSS  20/31 L6 s2 | AB: POSS  20/31 L6 s2 | BD: POSS  19/31 L6 s2
+  B  2023-03-02 (61%, L4) A: POSS  19/31 L4 s2 | B: POSS  26/31 L4 s2 | C: POSS  27/31 L4 s2 | D: LATE  20/31 L4 s1 | M4: POSS  20/31 L4 s2 | BL: POSS  20/31 L4 s2 | AB: POSS  20/31 L4 s2 | BD: LATE  22/31 L4 s1
+  B  2023-03-26 (64%, L4) A: POSS  20/31 L4 s2 | B: POSS  21/31 L4 s2 | C: POSS  25/31 L4 s2 | D: -     12/31 L4 s1 | M4: -     15/31 L4 s2 | BL: UNDER 17/31 L4 s2 | AB: UNDER 18/31 L4 s2 | BD: UNDER 16/31 L4 s1
+  B  2024-02-27 (90%, L5) A: FLY   28/31 L5 s2 | B: FLY   30/31 L5 s2 | C: FLY   31/31 L6 s2 | D: FLY   28/31 L6 s2 | M4: FLY   29/31 L6 s2 | BL: FLY   29/31 L6 s2 | AB: FLY   29/31 L6 s2 | BD: FLY   29/31 L5 s2
+  B  2025-03-09 (84%, L5) A: POSS  26/31 L5 s2 | B: HEADS 27/31 L5 s3 | C: HEADS 31/31 L5 s3 | D: POSS  23/31 L5 s2 | M4: POSS  26/31 L5 s2 | BL: POSS  26/31 L5 s2 | AB: POSS  26/31 L5 s2 | BD: POSS  25/31 L5 s2
+  B  2026-02-13 (94%, L6) A: FLY   29/31 L6 s2 | B: FLY   29/31 L6 s2 | C: FLY   30/31 L6 s2 | D: POSS  27/31 L6 s2 | M4: FLY   29/31 L6 s2 | BL: FLY   29/31 L6 s2 | AB: FLY   29/31 L6 s2 | BD: POSS  27/31 L6 s2
+  A0 2021-12-10 (97%, L5) A: FLY   30/31 L5 s2 | B: FLY   29/31 L5 s2 | C: FLY   30/31 L5 s2 | D: FLY   29/31 L5 s2 | M4: FLY   29/31 L5 s2 | BL: FLY   29/31 L5 s2 | AB: FLY   29/31 L5 s2 | BD: FLY   29/31 L5 s2
+  A0 2024-02-27 (90%, L5) A: FLY   28/31 L5 s2 | B: FLY   30/31 L5 s2 | C: FLY   31/31 L6 s2 | D: FLY   28/31 L6 s2 | M4: FLY   29/31 L6 s2 | BL: FLY   29/31 L6 s2 | AB: FLY   29/31 L6 s2 | BD: FLY   29/31 L5 s2
+  A0 2025-03-10 (94%, L4) A: FLY   29/31 L4 s2 | B: FLY   30/31 L4 s2 | C: FLY   31/31 L4 s2 | D: LATE  28/31 L4 s1 | M4: FLY   30/31 L4 s2 | BL: FLY   30/31 L4 s2 | AB: FLY   29/31 L4 s2 | BD: FLY   29/31 L4 s2
+  A0 2026-02-13 (94%, L6) A: FLY   29/31 L6 s2 | B: FLY   29/31 L6 s2 | C: FLY   30/31 L6 s2 | D: POSS  27/31 L6 s2 | M4: FLY   29/31 L6 s2 | BL: FLY   29/31 L6 s2 | AB: FLY   29/31 L6 s2 | BD: POSS  27/31 L6 s2
+  changes of level against A on those mornings:
+    B  2021-01-22 D: POSSIBLE -> UNDER THE BAR (19 -> 18 of 31; start s2 -> s2, tomorrow dry True -> True); day before: HEADS-UP 21/31 (A: HEADS-UP 23/31); day after: none 14/31 (A: UNDER THE BAR 16/31)
+    B  2021-01-22 M4: POSSIBLE -> UNDER THE BAR (19 -> 18 of 31; start s2 -> s2, tomorrow dry True -> True); day before: HEADS-UP 21/31 (A: HEADS-UP 23/31); day after: none 14/31 (A: UNDER THE BAR 16/31)
+    B  2021-01-22 AB: POSSIBLE -> UNDER THE BAR (19 -> 18 of 31; start s2 -> s2, tomorrow dry True -> True); day before: HEADS-UP 21/31 (A: HEADS-UP 23/31); day after: UNDER THE BAR 16/31 (A: UNDER THE BAR 16/31)
+    B  2021-01-22 BD: POSSIBLE -> UNDER THE BAR (19 -> 18 of 31; start s2 -> s2, tomorrow dry True -> True); day before: HEADS-UP 20/31 (A: HEADS-UP 23/31); day after: UNDER THE BAR 16/31 (A: UNDER THE BAR 16/31)
+    B  2022-12-06 C: POSSIBLE -> none (21 -> 15 of 31; start s2 -> s2, tomorrow dry True -> True); day before: none 2/31 (A: none 3/31); day after: LATE 24/31 (A: LATE 31/31)
+    B  2022-12-06 D: POSSIBLE -> FLY TOMORROW (21 -> 28 of 31; start s2 -> s2, tomorrow dry True -> True); day before: none 6/31 (A: none 3/31); day after: LATE 31/31 (A: LATE 31/31)
+    B  2023-03-02 D: POSSIBLE -> LATE (19 -> 20 of 31; start s2 -> s1, tomorrow dry True -> False); day before: none 12/31 (A: none 8/31); day after: LATE 25/31 (A: LATE 30/31)
+    B  2023-03-02 BD: POSSIBLE -> LATE (19 -> 22 of 31; start s2 -> s1, tomorrow dry True -> False); day before: none 10/31 (A: none 8/31); day after: LATE 25/31 (A: LATE 30/31)
+    B  2023-03-26 D: POSSIBLE -> none (20 -> 12 of 31; start s2 -> s1, tomorrow dry True -> False); day before: POSSIBLE 24/31 (A: LATE 27/31); day after: LATE 26/31 (A: LATE 28/31)
+    B  2023-03-26 M4: POSSIBLE -> none (20 -> 15 of 31; start s2 -> s2, tomorrow dry True -> True); day before: POSSIBLE 27/31 (A: LATE 27/31); day after: LATE 26/31 (A: LATE 28/31)
+    B  2023-03-26 BL: POSSIBLE -> UNDER THE BAR (20 -> 17 of 31; start s2 -> s2, tomorrow dry True -> True); day before: LATE 26/31 (A: LATE 27/31); day after: LATE 28/31 (A: LATE 28/31)
+    B  2023-03-26 AB: POSSIBLE -> UNDER THE BAR (20 -> 18 of 31; start s2 -> s2, tomorrow dry True -> True); day before: LATE 26/31 (A: LATE 27/31); day after: LATE 29/31 (A: LATE 28/31)
+    B  2023-03-26 BD: POSSIBLE -> UNDER THE BAR (20 -> 16 of 31; start s2 -> s1, tomorrow dry True -> False); day before: LATE 23/31 (A: LATE 27/31); day after: LATE 27/31 (A: LATE 28/31)
+    B  2025-03-09 B: POSSIBLE -> HEADS-UP (26 -> 27 of 31; start s2 -> s3, tomorrow dry True -> True); day before: HEADS-UP 26/31 (A: HEADS-UP 27/31); day after: FLY TOMORROW 30/31 (A: FLY TOMORROW 29/31)
+    B  2025-03-09 C: POSSIBLE -> HEADS-UP (26 -> 31 of 31; start s2 -> s3, tomorrow dry True -> True); day before: HEADS-UP 29/31 (A: HEADS-UP 27/31); day after: FLY TOMORROW 31/31 (A: FLY TOMORROW 29/31)
+    B  2026-02-13 D: FLY TOMORROW -> POSSIBLE (29 -> 27 of 31; start s2 -> s2, tomorrow dry True -> True); day before: HEADS-UP 18/31 (A: HEADS-UP 17/31); day after: LATE 23/31 (A: LATE 25/31)
+    B  2026-02-13 BD: FLY TOMORROW -> POSSIBLE (29 -> 27 of 31; start s2 -> s2, tomorrow dry True -> True); day before: HEADS-UP 17/31 (A: HEADS-UP 17/31); day after: LATE 23/31 (A: LATE 25/31)
+    A0 2025-03-10 D: FLY TOMORROW -> LATE (29 -> 28 of 31; start s2 -> s1, tomorrow dry True -> False); day before: POSSIBLE 23/31 (A: POSSIBLE 26/31); day after: LATE 30/31 (A: LATE 31/31)
+    A0 2026-02-13 D: FLY TOMORROW -> POSSIBLE (29 -> 27 of 31; start s2 -> s2, tomorrow dry True -> True); day before: HEADS-UP 18/31 (A: HEADS-UP 17/31); day after: LATE 23/31 (A: LATE 25/31)
+    A0 2026-02-13 BD: FLY TOMORROW -> POSSIBLE (29 -> 27 of 31; start s2 -> s2, tomorrow dry True -> True); day before: HEADS-UP 17/31 (A: HEADS-UP 17/31); day after: LATE 23/31 (A: LATE 25/31)
+  mornings changed of 13: B 1, C 2, D 7, M4 2, BL 1, AB 2, BD 5
+  all 79 fetched run-days: level per point (rows = A, columns = the other)
+    B  same level 77 of 79; POSS->HEADS 1, UNDER->LATE 1
+    C  same level 72 of 79; LATE->FLY 1, LATE->HEADS 1, POSS->HEADS 1, POSS->- 1, UNDER->LATE 1, UNDER->- 1, -->UNDER 1
+    D  same level 69 of 79; FLY->LATE 1, FLY->POSS 1, HEADS->- 1, LATE->POSS 1, POSS->FLY 1, POSS->LATE 1, POSS->UNDER 1, POSS->- 1, UNDER->- 1, -->POSS 1
+    M4 same level 73 of 79; HEADS->- 1, LATE->POSS 1, POSS->UNDER 1, POSS->- 1, UNDER->LATE 1, UNDER->- 1
+    BL same level 75 of 79; HEADS->- 1, POSS->UNDER 1, UNDER->LATE 1, UNDER->- 1
+    AB same level 76 of 79; LATE->UNDER 1, POSS->UNDER 2
+    BD same level 73 of 79; FLY->POSS 1, HEADS->- 1, POSS->LATE 1, POSS->UNDER 2, UNDER->LATE 1
+    FLY TOMORROW / POSSIBLE mornings among them: A 4 / 6 | B 4 / 5 | C 5 / 4 | D 3 / 5 | M4 4 / 5 | BL 4 / 5 | AB 4 / 4 | BD 3 / 4
+
+===== no refit: 0.725 for every point: A 0.725, B 0.725, C 0.725, D 0.725, M4 0.725, BL 0.725, AB 0.725, BD 0.725
+  the 13 call mornings (9 rule B + 4 strong; stored share in brackets). Each cell: level, versions calling 5 in+ then dry, clear day L days ahead, forecast snow start s
+  B  2021-01-22 (61%, L8) A: POSS  19/31 L8 s2 | B: UNDER 16/31 L7 s2 | C: UNDER 17/31 L7 s2 | D: POSS  19/31 L7 s2 | M4: UNDER 17/31 L7 s2 | BL: UNDER 18/31 L8 s2 | AB: UNDER 18/31 L8 s2 | BD: UNDER 17/31 L7 s2
+  B  2021-12-10 (97%, L5) A: FLY   30/31 L5 s2 | B: FLY   28/31 L5 s2 | C: FLY   29/31 L5 s2 | D: FLY   29/31 L5 s2 | M4: FLY   29/31 L5 s2 | BL: FLY   29/31 L5 s2 | AB: FLY   29/31 L5 s2 | BD: FLY   29/31 L5 s2
+  B  2022-12-06 (68%, L6) A: POSS  21/31 L6 s2 | B: -     10/31 L6 s2 | C: -      6/31 L6 s2 | D: FLY   29/31 L6 s2 | M4: POSS  20/31 L6 s2 | BL: POSS  19/31 L6 s2 | AB: UNDER 17/31 L6 s2 | BD: POSS  24/31 L6 s2
+  B  2023-02-19 (74%, L6) A: POSS  23/31 L6 s2 | B: -     11/31 L6 s2 | C: UNDER 17/31 L6 s2 | D: POSS  22/31 L6 s2 | M4: POSS  20/31 L6 s2 | BL: POSS  20/31 L6 s2 | AB: POSS  20/31 L6 s2 | BD: POSS  19/31 L6 s2
+  B  2023-03-02 (61%, L4) A: POSS  19/31 L4 s2 | B: UNDER 16/31 L4 s2 | C: POSS  19/31 L4 s2 | D: LATE  20/31 L4 s1 | M4: POSS  19/31 L4 s2 | BL: POSS  20/31 L4 s2 | AB: UNDER 18/31 L4 s2 | BD: LATE  21/31 L4 s1
+  B  2023-03-26 (64%, L4) A: POSS  20/31 L4 s2 | B: -      5/31 L4 s2 | C: POSS  19/31 L4 s2 | D: -     14/31 L4 s1 | M4: -     14/31 L4 s2 | BL: UNDER 17/31 L4 s2 | AB: UNDER 17/31 L4 s2 | BD: -     15/31 L4 s2
+  B  2024-02-27 (90%, L5) A: FLY   28/31 L5 s2 | B: FLY   30/31 L5 s2 | C: POSS  27/31 L5 s2 | D: FLY   28/31 L6 s2 | M4: FLY   29/31 L6 s2 | BL: FLY   29/31 L6 s2 | AB: FLY   29/31 L6 s2 | BD: FLY   29/31 L5 s2
+  B  2025-03-09 (84%, L5) A: POSS  26/31 L5 s2 | B: HEADS 25/31 L5 s3 | C: HEADS 25/31 L5 s3 | D: POSS  24/31 L5 s2 | M4: POSS  26/31 L5 s2 | BL: HEADS 26/31 L5 s3 | AB: HEADS 26/31 L5 s3 | BD: POSS  25/31 L5 s2
+  B  2026-02-13 (94%, L6) A: FLY   29/31 L6 s2 | B: FLY   29/31 L6 s2 | C: FLY   28/31 L6 s2 | D: POSS  27/31 L6 s2 | M4: FLY   29/31 L6 s2 | BL: FLY   29/31 L6 s2 | AB: FLY   29/31 L6 s2 | BD: POSS  27/31 L6 s2
+  A0 2021-12-10 (97%, L5) A: FLY   30/31 L5 s2 | B: FLY   28/31 L5 s2 | C: FLY   29/31 L5 s2 | D: FLY   29/31 L5 s2 | M4: FLY   29/31 L5 s2 | BL: FLY   29/31 L5 s2 | AB: FLY   29/31 L5 s2 | BD: FLY   29/31 L5 s2
+  A0 2024-02-27 (90%, L5) A: FLY   28/31 L5 s2 | B: FLY   30/31 L5 s2 | C: POSS  27/31 L5 s2 | D: FLY   28/31 L6 s2 | M4: FLY   29/31 L6 s2 | BL: FLY   29/31 L6 s2 | AB: FLY   29/31 L6 s2 | BD: FLY   29/31 L5 s2
+  A0 2025-03-10 (94%, L4) A: FLY   29/31 L4 s2 | B: FLY   30/31 L4 s2 | C: FLY   28/31 L4 s2 | D: LATE  28/31 L4 s1 | M4: FLY   30/31 L4 s2 | BL: FLY   30/31 L4 s2 | AB: FLY   29/31 L4 s2 | BD: FLY   29/31 L4 s2
+  A0 2026-02-13 (94%, L6) A: FLY   29/31 L6 s2 | B: FLY   29/31 L6 s2 | C: FLY   28/31 L6 s2 | D: POSS  27/31 L6 s2 | M4: FLY   29/31 L6 s2 | BL: FLY   29/31 L6 s2 | AB: FLY   29/31 L6 s2 | BD: POSS  27/31 L6 s2
+  changes of level against A on those mornings:
+    B  2021-01-22 B: POSSIBLE -> UNDER THE BAR (19 -> 16 of 31; start s2 -> s2, tomorrow dry True -> True); day before: HEADS-UP 20/31 (A: HEADS-UP 23/31); day after: none 13/31 (A: UNDER THE BAR 16/31)
+    B  2021-01-22 C: POSSIBLE -> UNDER THE BAR (19 -> 17 of 31; start s2 -> s2, tomorrow dry True -> True); day before: HEADS-UP 21/31 (A: HEADS-UP 23/31); day after: none 14/31 (A: UNDER THE BAR 16/31)
+    B  2021-01-22 M4: POSSIBLE -> UNDER THE BAR (19 -> 17 of 31; start s2 -> s2, tomorrow dry True -> True); day before: HEADS-UP 21/31 (A: HEADS-UP 23/31); day after: none 14/31 (A: UNDER THE BAR 16/31)
+    B  2021-01-22 BL: POSSIBLE -> UNDER THE BAR (19 -> 18 of 31; start s2 -> s2, tomorrow dry True -> True); day before: HEADS-UP 21/31 (A: HEADS-UP 23/31); day after: none 14/31 (A: UNDER THE BAR 16/31)
+    B  2021-01-22 AB: POSSIBLE -> UNDER THE BAR (19 -> 18 of 31; start s2 -> s2, tomorrow dry True -> True); day before: HEADS-UP 21/31 (A: HEADS-UP 23/31); day after: none 15/31 (A: UNDER THE BAR 16/31)
+    B  2021-01-22 BD: POSSIBLE -> UNDER THE BAR (19 -> 17 of 31; start s2 -> s2, tomorrow dry True -> True); day before: HEADS-UP 20/31 (A: HEADS-UP 23/31); day after: none 15/31 (A: UNDER THE BAR 16/31)
+    B  2022-12-06 B: POSSIBLE -> none (21 -> 10 of 31; start s2 -> s2, tomorrow dry True -> True); day before: none 1/31 (A: none 3/31); day after: LATE 28/31 (A: LATE 31/31)
+    B  2022-12-06 C: POSSIBLE -> none (21 -> 6 of 31; start s2 -> s2, tomorrow dry True -> True); day before: none 1/31 (A: none 3/31); day after: UNDER THE BAR 18/31 (A: LATE 31/31)
+    B  2022-12-06 D: POSSIBLE -> FLY TOMORROW (21 -> 29 of 31; start s2 -> s2, tomorrow dry True -> True); day before: none 8/31 (A: none 3/31); day after: LATE 31/31 (A: LATE 31/31)
+    B  2022-12-06 AB: POSSIBLE -> UNDER THE BAR (21 -> 17 of 31; start s2 -> s2, tomorrow dry True -> True); day before: none 2/31 (A: none 3/31); day after: LATE 29/31 (A: LATE 31/31)
+    B  2023-02-19 B: POSSIBLE -> none (23 -> 11 of 31; start s2 -> s2, tomorrow dry True -> True); day before: none 5/31 (A: none 12/31); day after: LATE 24/31 (A: LATE 23/31)
+    B  2023-02-19 C: POSSIBLE -> UNDER THE BAR (23 -> 17 of 31; start s2 -> s2, tomorrow dry True -> True); day before: none 8/31 (A: none 12/31); day after: LATE 26/31 (A: LATE 23/31)
+    B  2023-03-02 B: POSSIBLE -> UNDER THE BAR (19 -> 16 of 31; start s2 -> s2, tomorrow dry True -> True); day before: none 3/31 (A: none 8/31); day after: LATE 21/31 (A: LATE 30/31)
+    B  2023-03-02 D: POSSIBLE -> LATE (19 -> 20 of 31; start s2 -> s1, tomorrow dry True -> False); day before: none 14/31 (A: none 8/31); day after: LATE 25/31 (A: LATE 30/31)
+    B  2023-03-02 AB: POSSIBLE -> UNDER THE BAR (19 -> 18 of 31; start s2 -> s2, tomorrow dry True -> True); day before: none 7/31 (A: none 8/31); day after: LATE 27/31 (A: LATE 30/31)
+    B  2023-03-02 BD: POSSIBLE -> LATE (19 -> 21 of 31; start s2 -> s1, tomorrow dry True -> False); day before: none 10/31 (A: none 8/31); day after: LATE 25/31 (A: LATE 30/31)
+    B  2023-03-26 B: POSSIBLE -> none (20 -> 5 of 31; start s2 -> s2, tomorrow dry True -> True); day before: LATE 20/31 (A: LATE 27/31); day after: none 12/31 (A: LATE 28/31)
+    B  2023-03-26 D: POSSIBLE -> none (20 -> 14 of 31; start s2 -> s1, tomorrow dry True -> False); day before: FLY TOMORROW 28/31 (A: LATE 27/31); day after: LATE 27/31 (A: LATE 28/31)
+    B  2023-03-26 M4: POSSIBLE -> none (20 -> 14 of 31; start s2 -> s2, tomorrow dry True -> True); day before: POSSIBLE 25/31 (A: LATE 27/31); day after: LATE 26/31 (A: LATE 28/31)
+    B  2023-03-26 BL: POSSIBLE -> UNDER THE BAR (20 -> 17 of 31; start s2 -> s2, tomorrow dry True -> True); day before: LATE 23/31 (A: LATE 27/31); day after: LATE 27/31 (A: LATE 28/31)
+    B  2023-03-26 AB: POSSIBLE -> UNDER THE BAR (20 -> 17 of 31; start s2 -> s2, tomorrow dry True -> True); day before: LATE 23/31 (A: LATE 27/31); day after: LATE 27/31 (A: LATE 28/31)
+    B  2023-03-26 BD: POSSIBLE -> none (20 -> 15 of 31; start s2 -> s2, tomorrow dry True -> True); day before: LATE 22/31 (A: LATE 27/31); day after: LATE 27/31 (A: LATE 28/31)
+    B  2024-02-27 C: FLY TOMORROW -> POSSIBLE (28 -> 27 of 31; start s2 -> s2, tomorrow dry True -> True); day before: HEADS-UP 26/31 (A: HEADS-UP 28/31); day after: LATE 27/31 (A: LATE 31/31)
+    B  2025-03-09 B: POSSIBLE -> HEADS-UP (26 -> 25 of 31; start s2 -> s3, tomorrow dry True -> True); day before: HEADS-UP 24/31 (A: HEADS-UP 27/31); day after: FLY TOMORROW 30/31 (A: FLY TOMORROW 29/31)
+    B  2025-03-09 C: POSSIBLE -> HEADS-UP (26 -> 25 of 31; start s2 -> s3, tomorrow dry True -> True); day before: HEADS-UP 26/31 (A: HEADS-UP 27/31); day after: FLY TOMORROW 28/31 (A: FLY TOMORROW 29/31)
+    B  2025-03-09 BL: POSSIBLE -> HEADS-UP (26 -> 26 of 31; start s2 -> s3, tomorrow dry True -> True); day before: HEADS-UP 26/31 (A: HEADS-UP 27/31); day after: FLY TOMORROW 30/31 (A: FLY TOMORROW 29/31)
+    B  2025-03-09 AB: POSSIBLE -> HEADS-UP (26 -> 26 of 31; start s2 -> s3, tomorrow dry True -> True); day before: HEADS-UP 26/31 (A: HEADS-UP 27/31); day after: FLY TOMORROW 29/31 (A: FLY TOMORROW 29/31)
+    B  2026-02-13 D: FLY TOMORROW -> POSSIBLE (29 -> 27 of 31; start s2 -> s2, tomorrow dry True -> True); day before: HEADS-UP 19/31 (A: HEADS-UP 17/31); day after: LATE 23/31 (A: LATE 25/31)
+    B  2026-02-13 BD: FLY TOMORROW -> POSSIBLE (29 -> 27 of 31; start s2 -> s2, tomorrow dry True -> True); day before: HEADS-UP 17/31 (A: HEADS-UP 17/31); day after: LATE 23/31 (A: LATE 25/31)
+    A0 2024-02-27 C: FLY TOMORROW -> POSSIBLE (28 -> 27 of 31; start s2 -> s2, tomorrow dry True -> True); day before: HEADS-UP 26/31 (A: HEADS-UP 28/31); day after: LATE 27/31 (A: LATE 31/31)
+    A0 2025-03-10 D: FLY TOMORROW -> LATE (29 -> 28 of 31; start s2 -> s1, tomorrow dry True -> False); day before: POSSIBLE 24/31 (A: POSSIBLE 26/31); day after: LATE 30/31 (A: LATE 31/31)
+    A0 2026-02-13 D: FLY TOMORROW -> POSSIBLE (29 -> 27 of 31; start s2 -> s2, tomorrow dry True -> True); day before: HEADS-UP 19/31 (A: HEADS-UP 17/31); day after: LATE 23/31 (A: LATE 25/31)
+    A0 2026-02-13 BD: FLY TOMORROW -> POSSIBLE (29 -> 27 of 31; start s2 -> s2, tomorrow dry True -> True); day before: HEADS-UP 17/31 (A: HEADS-UP 17/31); day after: LATE 23/31 (A: LATE 25/31)
+  mornings changed of 13: B 6, C 6, D 6, M4 2, BL 3, AB 5, BD 5
+  all 79 fetched run-days: level per point (rows = A, columns = the other)
+    B  same level 66 of 79; HEADS->- 1, LATE->UNDER 1, LATE->- 3, POSS->HEADS 1, POSS->UNDER 2, POSS->- 3, UNDER->- 2
+    C  same level 64 of 79; FLY->POSS 1, HEADS->- 1, LATE->UNDER 5, LATE->- 2, POSS->HEADS 1, POSS->UNDER 2, POSS->- 1, UNDER->- 2
+    D  same level 69 of 79; FLY->LATE 1, FLY->POSS 1, LATE->FLY 1, POSS->FLY 1, POSS->LATE 1, POSS->- 1, UNDER->LATE 1, UNDER->- 1, -->LATE 1, -->POSS 1
+    M4 same level 71 of 79; HEADS->- 2, LATE->POSS 1, LATE->UNDER 1, POSS->UNDER 1, POSS->- 1, UNDER->LATE 1, UNDER->- 1
+    BL same level 74 of 79; HEADS->- 1, POSS->HEADS 1, POSS->UNDER 2, UNDER->- 1
+    AB same level 71 of 79; HEADS->- 1, LATE->UNDER 1, POSS->HEADS 1, POSS->UNDER 4, UNDER->- 1
+    BD same level 72 of 79; FLY->POSS 1, HEADS->- 1, POSS->LATE 1, POSS->UNDER 1, POSS->- 1, UNDER->LATE 1, UNDER->- 1
+    FLY TOMORROW / POSSIBLE mornings among them: A 4 / 6 | B 4 / 0 | C 3 / 3 | D 4 / 5 | M4 4 / 5 | BL 4 / 3 | AB 4 / 1 | BD 3 / 4
