@@ -64,7 +64,7 @@ def episodes(inits):
 def main():
     src = argv[1]; arg = dict(zip(argv[2::2], argv[3::2]))
     B = C.build(C.load_fc(src))
-    allin = sorted(i for i in B if i.month in (11, 12, 1, 2, 3))
+    allin = sorted(i for i in B if C.usable(i))
     tr = [i for i in allin if C.wyear(i) % 2 == 1]; te = [i for i in allin if C.wyear(i) % 2 == 0]
     scale = C.fit_scale(B, tr)[0]
     nver = collections.Counter(len(B[i]) for i in allin).most_common(1)[0][0]

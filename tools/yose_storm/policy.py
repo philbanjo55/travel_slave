@@ -54,8 +54,7 @@ def main():
         B = {i: {**{'e' + k: v for k, v in Be[i].items()}, **{'g' + k: v for k, v in Bg[i].items()}} for i in Be if i in Bg}
     else:
         B, s = E.scaled(src, fit_on)
-    inits = sorted(i for i in B if i.month in (11, 12, 1, 2, 3) and (which == 'all' or (C.wyear(i) % 2 == 1) == (which == 'train'))
-                   and C.snow(i + 3 * day) is not None and C.snow(i + 8 * day) is not None)
+    inits = sorted(i for i in B if C.usable(i) and (which == 'all' or (C.wyear(i) % 2 == 1) == (which == 'train')))
     nver = collections.Counter(len(B[i]) for i in inits).most_common(1)[0][0]
     wint = sorted({C.wyear(i) for i in inits}); W = len(wint)
     eps = T.episodes(inits)

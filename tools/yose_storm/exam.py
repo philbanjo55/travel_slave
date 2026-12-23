@@ -14,6 +14,7 @@ def scaled(src, fit_on):
     B = C.build(C.load_fc(src))
     inits = sorted(i for i in B if i.month in (11, 12, 1, 2, 3))
     scale = C.fit_scale(B, [i for i in inits if fit_on(i)])[0]
+    if os.environ.get('SCALE_' + src): scale = float(os.environ['SCALE_' + src])
     for M in B.values():
         for m in M.values():
             for k in m.snow: m.snow[k] *= scale
@@ -30,10 +31,9 @@ def main():
         note = f'scales ecmwf {se}, gefs {sg}'
     else:
         B, s = scaled(src, fit_on); note = f'scale {s}'
-    allin = sorted(i for i in B if i.month in (11, 12, 1, 2, 3))
+    allin = sorted(i for i in B if C.usable(i))
     inits = [i for i in allin if which == 'all' or (C.wyear(i) % 2 == 1) == (which == 'train')]
     # winters with snow truth only
-    inits = [i for i in inits if C.snow(i + 3 * day) is not None and C.snow(i + 8 * day) is not None]
     nver = collections.Counter(len(B[i]) for i in inits).most_common(1)[0][0]
     wint = sorted({C.wyear(i) for i in inits}); W = len(wint)
     eps = T.episodes(inits)

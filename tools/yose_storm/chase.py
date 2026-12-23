@@ -42,6 +42,10 @@ def load_station(sid):
         out.setdefault(pd(r[1]), {})[r[2]] = int(r[3])
     return out
 VAL, HET = load_station('USC00049855'), load_station('USC00043939')
+TRUTH_END = max(d for S in (VAL, HET) for d, x in S.items() if 'SNOW' in x)
+def usable(i):
+    """a start day counts only if the station record reaches past everything it forecasts (the record runs months behind)"""
+    return i.month in (11, 12, 1, 2, 3) and i + 9 * day <= TRUTH_END
 def snow1(S, d):
     x = S.get(d)
     if x is None: return None
@@ -193,7 +197,7 @@ def main():
     arg = dict(zip(sys.argv[3::2], sys.argv[4::2]))
     B = build(load_fc(src))
     months = (11, 12, 1, 2, 3)
-    allin = sorted(i for i in B if i.month in months)
+    allin = sorted(i for i in B if usable(i))
     def split(i, w): return w == 'all' or (wyear(i) % 2 == 1) == (w == 'train')
     train = [i for i in allin if split(i, 'train' if which != 'all' else 'all')]
     score = [i for i in allin if split(i, which)]
