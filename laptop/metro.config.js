@@ -17,6 +17,10 @@ const config = getDefaultConfig(root);
 const next = config.resolver.resolveRequest;
 config.resolver.resolveRequest = (context, moduleName, platform) => {
   if (platform === 'web' && SWAPS[moduleName]) return { type: 'sourceFile', filePath: SWAPS[moduleName] };
+  // the stack navigator's screen holder: see laptop/shims/stackCardContent.tsx (nothing scrolled without it)
+  if (platform === 'web' && /(^|\/)CardContent(\.js)?$/.test(moduleName) && /@react-navigation[\\/]stack[\\/]/.test(context.originModulePath)) {
+    return { type: 'sourceFile', filePath: shim('stackCardContent.tsx') };
+  }
   return (next ?? context.resolveRequest)(context, moduleName, platform);
 };
 module.exports = config;
