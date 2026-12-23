@@ -9,6 +9,8 @@ Signs (first guesses from one storm, 20-21 Dec 2026; tune as storms come):
   2 cold    NWS: snow level at or under 1,350 m (4,430 ft; the floor is 1,220 m) while it falls
   3 enough  NWS: 3 in (76 mm) of snow or more in the window at its grid point (1,450 m, a little above the floor)
   4 clears  26+ of 51 versions free of low cloud around midday on one of the 2 days after
+Water: weather_ensemble.precip_mm10 holds ONE HOUR's precipitation at each stored step (every 3 h, every 6 h beyond
+144 h), not the step total, so each value is multiplied by its step length (found by a checker, 22 Dec 2026).
 GO = all four, window starting 2-5 days ahead. HEADS-UP (within 6 days) = cold + enough by NWS with 25+ versions wet,
 or a GO missing one sign, or an NWS winter storm watch / warning. WATCHING (log only) = 25+ versions wet 4-10 days
 ahead. none otherwise. Reads only; SQL goes through the Supabase Management API
@@ -41,10 +43,12 @@ ENS = """
 with p as (select id, pulled_at, row_number() over (order by pulled_at desc) rk from weather_ensemble_pulls
            where exists (select 1 from weather_ensemble e where e.pull_id = weather_ensemble_pulls.id and e.cell_key = '37.75,-119.5')
            order by pulled_at desc limit 2),
-m as (select p.rk, (e.valid_at at time zone 'America/Los_Angeles' - interval '1 hour')::date d, u.i, sum(u.x) mm10
-      from p join weather_ensemble e on e.pull_id = p.id and e.cell_key = '37.75,-119.5' and e.model = 'ecmwf_ifs025',
-           unnest(e.precip_mm10) with ordinality u(x, i)
-      where e.valid_at > now() group by 1, 2, 3),
+s as (select p.rk, e.valid_at, e.precip_mm10,
+             coalesce(extract(epoch from e.valid_at - lag(e.valid_at) over (partition by p.rk order by e.valid_at)) / 3600, 3) h
+      from p join weather_ensemble e on e.pull_id = p.id and e.cell_key = '37.75,-119.5' and e.model = 'ecmwf_ifs025'),
+m as (select s.rk, (s.valid_at at time zone 'America/Los_Angeles' - interval '1 hour')::date d, u.i, sum(u.x * s.h) mm10
+      from s, unnest(s.precip_mm10) with ordinality u(x, i)
+      where s.valid_at > now() group by 1, 2, 3),
 w as (select a.rk, a.d, a.i, a.mm10 + coalesce(b.mm10, 0) mm10 from m a left join m b on b.rk = a.rk and b.i = a.i and b.d = a.d + 1),
 wet as (select rk, d, count(*) filter (where mm10 >= %d) n_wet, count(*) n,
                round((percentile_cont(0.5) within group (order by mm10))::numeric / 10, 1) med_mm from w group by 1, 2),
