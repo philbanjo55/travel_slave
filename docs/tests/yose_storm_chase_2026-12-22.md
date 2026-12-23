@@ -47,7 +47,7 @@ about 4 in 10 of the dropped ones would have been prizes.
 
 ## The best time
 - **Book** when GO shows. In the simulator that was 4.0-4.7 days before the first day on average. Accuracy does not rise by
-  waiting: GO alert days were right 70-93% at every lead from 2 to 7 days (R5 + G31 pooled), with no trend. What changes is
+  waiting: GO alert days were right 76-92% at every lead from 2 to 7 days (R5 + G31 pooled: 92, 84, 81, 76, 85, 81%), with no steady trend. What changes is
   coverage: of real prize spells, GO had flagged 24 / 43 / 33 / 33 / 9 / 14% at 2 / 3 / 4 / 5 / 6 / 7 days ahead (G31).
 - **Be there** the night the snow stops. Of 120 storms of 3 in+ (26 winters), the first clear day was the same day as the
   last snowy report in 56%, the next day in 33% (89% by the next day). Two full days cover it.
