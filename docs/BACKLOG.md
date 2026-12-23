@@ -12,6 +12,7 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 | # | Item | Status |
 |---|------|--------|
 | Y44 | Yosemite after the snow: how the valley looks (you, 19 Dec) | First read done 22 Dec: snow stayed on the trees all through the first clear day, clear from 8 AM, no valley fog, cloud on El Capitan's top from 2 PM. T had Tuesday right (98%), but was too hopeful for Monday afternoon (89% at Valley View, it snowed). Second read Thu 24 Dec evening: how long the snow lasts. |
+| Y45 | Storm watch: tells you when a snow storm is worth chasing (you, 22 Dec) | On since 22 Dec. Checks the forecast once a day (about 2:50 PM ET) and sends a phone alert only when a storm lines up: most forecasts agree, cold enough to snow on the valley floor, 3 in or more, and a clear day right after. Test on past winters is running. |
 
 Yosemite, good to know (a note, not a task; you, 22 Dec): if a storm comes through, wait it out near Half Dome (Ahwahnee or Stoneman Meadow). On 21 Dec it came out around noon and was gone by 1 PM, El Capitan hidden all day. First clear morning after a storm: El Capitan before lunch.
 
