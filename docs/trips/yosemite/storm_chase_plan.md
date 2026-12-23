@@ -1,4 +1,4 @@
-# Yosemite storm chase plan: flight, room, car (Y47) — DRAFT, 23 Dec 2026
+# Yosemite storm chase plan: flight, room, car (Y47), settled 23 Dec 2026
 
 Phil, 22 Dec 2026: "We'd need 3 things, hotel car and flight"; 23 Dec: "Go only, likely is get ready is cool".
 Rule: fly on GO only (about 4 days ahead, sometimes 2-3; 1-2 times a winter; fresh snow on the first clear day about
@@ -50,15 +50,20 @@ Curry Village is shut from 4 Jan through at least 26 Jan 2027 (park's Yosemite G
 - No gas in the valley; El Portal has 24-hour pumps. Entrance $35 a car. No entry reservation announced for 2027;
   February Firefall weekends had one in 2024 and 2025, nothing announced for 2027. [page]
 
-## The plan (to settle with Phil)
-1. **Now:** nothing to buy. Know which miles he has.
-2. **GET READY:** hold a refundable Turo AWD at Fresno with chains; hold a free-to-cancel room outside the park.
-3. **GO:** buy the flight (miles if he has them, else a non-basic fare); decide the room: valley (one night at risk)
-   or stay outside.
-4. **Two days before:** read the watcher's count; cancel the Turo (24 h) and the outside room (Tenaya: 4 PM, 2 days
-   before) in time if he drops it.
-Open: valley room on GO or stay outside (Phil's call); whether his 3-7 Mar lodge booking can be moved onto storm dates
-that are under 7 days away (the policy does not say); confirm every 2nd-hand line at the provider's page.
+## The plan (Phil, 23 Dec 2026: "Gotta stay in the park I'll risk one night, but why wouldn't we just wait and book w the flight")
+1. **Now:** nothing to buy.
+2. **GET READY:** hold a refundable Turo AWD at Fresno with chains (free to cancel until 24 h before pickup). Look at
+   valley room availability for the dates, do not book: a valley room is never free to cancel inside 7 days, so holding
+   it early only adds risk. Only if the lodge is nearly sold out for those dates (a weekend, February Firefall) is an
+   early booking worth considering, as a bet of one night's rate on a 6-in-10 signal.
+3. **GO:** buy the flight and book the valley room together (Valley Lodge first, then Ahwahnee; Curry Village is shut
+   most of January). One night's rate is at risk from that moment. Flight: miles if he has them (free to undo), else a
+   non-basic fare (comes back as airline credit).
+4. **Two days before:** read the watcher's count. Dropping the trip then costs the first night of the room; cancel the
+   Turo more than 24 h before pickup.
+Fallback if the valley is full: Yosemite View Lodge in El Portal (about 25 min, low road; penalty 2nd hand).
+Open: whether his 3-7 Mar lodge booking can be moved onto storm dates under 7 days away (the policy does not say);
+which miles he has.
 Not readable from the session (23 Dec): aa.com and transportation.gov refuse automated readers (not worked around),
 united.com timed out, yarts.com redirects to a host that is not allowed. The airline lines stay 2nd hand: read the fare
 rules on the booking screen before paying.
