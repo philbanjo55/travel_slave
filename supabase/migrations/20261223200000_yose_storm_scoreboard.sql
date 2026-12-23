@@ -31,7 +31,7 @@ returns jsonb language sql stable as $$
            coalesce(data->'best'->'why'->>'clear_day', data->'best'->>'first_day')::date as clear_day,
            data->'best'->'why'->>'fly_on' as fly_on, split_part(message, ':', 1) as watcher, created_at,
            row_number() over (partition by (data->>'read')::date order by created_at desc) rn
-    from app_logs where message like 'yose_storm_watch%' and data ? 'read' and (data->>'read')::date >= p_from),
+    from app_logs where message like 'yose_storm_watch%' and message not like 'yose_storm_watch3_pm:%' and data ? 'read' and (data->>'read')::date >= p_from),
   daily as (select * from logs where rn = 1),
   calls as (
     select d.read_day, d.verdict, d.clear_day, d.fly_on, d.watcher,
