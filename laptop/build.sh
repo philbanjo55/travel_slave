@@ -25,4 +25,7 @@ rm -rf laptop/dist
 APP_VARIANT=test EXPO_NO_TELEMETRY=1 npx expo export -p web --output-dir laptop/dist "$@"
 # one page app: every address opens the app
 printf '/*  /index.html  200\n' > laptop/dist/_redirects
+# keep it out of search engines, and always fetch the newest app code
+printf '/*\n  X-Robots-Tag: noindex, nofollow\n/index.html\n  Cache-Control: no-cache\n/pf-sw.js\n  Cache-Control: no-cache\n' > laptop/dist/_headers
+printf 'User-agent: *\nDisallow: /\n' > laptop/dist/robots.txt
 echo "Built laptop/dist"
