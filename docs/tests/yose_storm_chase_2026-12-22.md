@@ -1,5 +1,9 @@
 # When to chase a Yosemite snow storm: the storm watch, tested (22 Dec 2026)
 
+> **Audited 23 Dec 2026: read `yose_storm_audit_2026-12-23.md` first.** The numbers below reproduce exactly, but the
+> prize as defined here is generous and "about 8 in 10" is flattering. Plan on about 7 in 10. The check two days before
+> is withdrawn as a rule. The 51-version trips are the same storms as three of the 31-version ones.
+
 Phil, 22 Dec 2026: "Kick off as massively train/test/tune the watcher ... I want it to be as sure as shit"; "Remember what
 the goal is, to determine the best time to chase the storm."
 Report page for Phil: https://claude.ai/artifact/JESXUWGb9KoF6doXZSjRhT (source `tools/yose_storm/report_page.py`).

@@ -1,0 +1,283 @@
+{
+ "reforecast": {
+  "scale": 0.74,
+  "versions": 5,
+  "winters": 21,
+  "go": {
+   "trips": 41,
+   "prize": 33,
+   "day off": 3,
+   "nothing": 2,
+   "snow no view": 3
+  },
+  "go_strict": {
+   "trips": 41,
+   "part": 8,
+   "day off": 3,
+   "prize": 25,
+   "nothing": 2,
+   "snow no view": 3
+  },
+  "go_cons": {
+   "trips": 41,
+   "part": 11,
+   "day off": 3,
+   "prize": 22,
+   "nothing": 2,
+   "snow no view": 3
+  },
+  "likely": {
+   "trips": 72,
+   "prize": 51,
+   "nothing": 7,
+   "part": 6,
+   "snow no view": 5,
+   "day off": 3
+  },
+  "likely_strict": {
+   "trips": 72,
+   "part": 14,
+   "nothing": 7,
+   "prize": 43,
+   "snow no view": 5,
+   "day off": 3
+  },
+  "likely_cons": {
+   "trips": 72,
+   "part": 21,
+   "nothing": 7,
+   "prize": 36,
+   "snow no view": 5,
+   "day off": 3
+  },
+  "check": {
+   "confirmed": [
+    26,
+    26
+   ],
+   "not_confirmed": [
+    15,
+    7
+   ],
+   "confirmed_strict": [
+    26,
+    22
+   ],
+   "not_confirmed_strict": [
+    15,
+    3
+   ]
+  },
+  "go_auto_cancel": {
+   "trips": 28,
+   "prize": 27,
+   "snow no view": 1,
+   "cancelled": 15,
+   "cancelled_prizes": 7
+  },
+  "first_go_of_winter": [
+   18,
+   13
+  ]
+ },
+ "gefs": {
+  "scale": 0.725,
+  "versions": 31,
+  "winters": 6,
+  "go": {
+   "trips": 12,
+   "prize": 10,
+   "day off": 1,
+   "part": 1
+  },
+  "go_strict": {
+   "trips": 12,
+   "prize": 10,
+   "day off": 1,
+   "part": 1
+  },
+  "go_cons": {
+   "trips": 12,
+   "prize": 8,
+   "day off": 1,
+   "part": 3
+  },
+  "likely": {
+   "trips": 15,
+   "prize": 12,
+   "nothing": 1,
+   "snow no view": 1,
+   "part": 1
+  },
+  "likely_strict": {
+   "trips": 15,
+   "prize": 12,
+   "nothing": 1,
+   "snow no view": 1,
+   "part": 1
+  },
+  "likely_cons": {
+   "trips": 15,
+   "prize": 10,
+   "part": 3,
+   "nothing": 1,
+   "snow no view": 1
+  },
+  "check": {
+   "confirmed": [
+    10,
+    8
+   ],
+   "not_confirmed": [
+    2,
+    2
+   ],
+   "confirmed_strict": [
+    10,
+    8
+   ],
+   "not_confirmed_strict": [
+    2,
+    2
+   ]
+  },
+  "go_auto_cancel": {
+   "trips": 10,
+   "prize": 8,
+   "day off": 1,
+   "part": 1,
+   "cancelled": 2,
+   "cancelled_prizes": 2
+  },
+  "first_go_of_winter": [
+   6,
+   6
+  ]
+ },
+ "gefs11": {
+  "scale": 1.348,
+  "versions": 21,
+  "winters": 4,
+  "go": {
+   "trips": 11,
+   "prize": 10,
+   "snow no view": 1
+  },
+  "go_strict": {
+   "trips": 11,
+   "prize": 9,
+   "part": 1,
+   "snow no view": 1
+  },
+  "go_cons": {
+   "trips": 11,
+   "prize": 9,
+   "part": 1,
+   "snow no view": 1
+  },
+  "likely": {
+   "trips": 17,
+   "nothing": 3,
+   "prize": 12,
+   "snow no view": 2
+  },
+  "likely_strict": {
+   "trips": 17,
+   "nothing": 3,
+   "prize": 12,
+   "snow no view": 2
+  },
+  "likely_cons": {
+   "trips": 17,
+   "nothing": 3,
+   "prize": 12,
+   "snow no view": 2
+  },
+  "check": {
+   "confirmed": [
+    10,
+    9
+   ],
+   "not_confirmed": [
+    1,
+    1
+   ],
+   "confirmed_strict": [
+    10,
+    8
+   ],
+   "not_confirmed_strict": [
+    1,
+    1
+   ]
+  },
+  "go_auto_cancel": {
+   "trips": 10,
+   "prize": 9,
+   "snow no view": 1,
+   "cancelled": 1,
+   "cancelled_prizes": 1
+  },
+  "first_go_of_winter": [
+   4,
+   3
+  ]
+ },
+ "ecmwf": {
+  "scale": 0.907,
+  "versions": 51,
+  "winters": 3,
+  "go": {
+   "trips": 3,
+   "prize": 3
+  },
+  "go_strict": {
+   "trips": 3,
+   "prize": 3
+  },
+  "go_cons": {
+   "trips": 3,
+   "prize": 3
+  },
+  "likely": {
+   "trips": 3,
+   "prize": 3
+  },
+  "likely_strict": {
+   "trips": 3,
+   "prize": 3
+  },
+  "likely_cons": {
+   "trips": 3,
+   "prize": 3
+  },
+  "check": {
+   "confirmed": [
+    3,
+    3
+   ],
+   "not_confirmed": [
+    0,
+    0
+   ],
+   "confirmed_strict": [
+    3,
+    3
+   ],
+   "not_confirmed_strict": [
+    0,
+    0
+   ]
+  },
+  "go_auto_cancel": {
+   "trips": 3,
+   "prize": 3,
+   "cancelled": 0,
+   "cancelled_prizes": 0
+  },
+  "first_go_of_winter": [
+   3,
+   3
+  ]
+ }
+}

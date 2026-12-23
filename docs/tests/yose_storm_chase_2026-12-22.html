@@ -48,82 +48,123 @@ ul.yes li::before{content:"\2713";color:var(--g)} ul.no li::before{content:"\25C
 .pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;letter-spacing:.06em}
 .pill.go{background:var(--g);color:#061008} .pill.lk{background:var(--a);color:#1a1202} .pill.wt{background:#2a2a2a;color:#ccc} .pill.bl{background:var(--r);color:#1a0605}
 @media (max-width:640px){.mini{display:block;width:100%;margin:0 0 4px} .tiles{grid-template-columns:1fr 1fr} .steps,.two{grid-template-columns:1fr} .brow{grid-template-columns:1fr;gap:3px;margin:14px 0} .bn{text-align:left}}
+.hist{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;align-items:end;height:150px;margin:14px 0 4px}
+.hc{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0}
+.hc i{display:block;width:100%;background:#3a3a3a;border-radius:4px 4px 0 0;min-height:2px} .hc i.mid{background:var(--g)}
+.hn{font-size:12px;color:var(--mut);margin-bottom:3px;font-variant-numeric:tabular-nums} .hl{font-size:12.5px;margin-top:5px;color:#ccc}
+.src{font-size:13.5px;color:#cfcfcf} .src li{margin:6px 0} .src small{display:block}
+a{color:#8fc7a6}
+@media (max-width:640px){tbody th{white-space:normal} th,td{padding:8px 5px} thead th{font-size:11.5px}}
+.chkt td:first-child,.chkt th:first-child{white-space:nowrap} .ok{color:var(--g);font-weight:700} .mid{color:var(--a);font-weight:700} .bad{color:var(--r);font-weight:700}
 </style></head><body><main>
-<div class="eyebrow">Yosemite storm chase &middot; test report &middot; 22 Dec 2026</div>
+<div class="eyebrow">Yosemite storm chase &middot; test + independent audit &middot; 23 Dec 2026</div>
 <h1>When to chase a Yosemite snow storm</h1>
-<p class="lede">Book when nearly every forecast version calls a storm of 5 in or more with a dry day right behind it. That signal shows up about 4 days ahead, once or twice a winter. Be in the valley the night the snow stops.</p>
+<p class="lede">Book when 9 in 10 forecast versions call 5 in or more of snow with a dry day right behind it. Five independent checks later, the rule stands, but the first report's "8 in 10" was flattering. Plan on 7 in 10.</p>
 <div class="tiles">
-<div class="tile"><b>81%</b><span>of 53 test trips booked on that signal got the prize</span></div>
-<div class="tile"><b>2 of 53</b><span>came back with nothing</span></div>
-<div class="tile"><b>~4 days</b><span>typical notice before the first day there</span></div>
-<div class="tile"><b>1-2</b><span>such signals in a typical winter</span></div>
+<div class="tile"><b>7 in 10</b><span>GO trips got fresh snow on the first clear day (44 of 64 test trips)</span></div>
+<div class="tile"><b>84%</b><span>got a clear day with snow on the ground</span></div>
+<div class="tile"><b>1 in 12</b><span>came back with nothing, after the audit</span></div>
+<div class="tile"><b>1-2</b><span>GO signals in a typical winter, about 4 days ahead</span></div>
 </div>
-<p class="fine">The prize = a day you can see the cliffs with 3 in or more of fresh snow on the valley floor: the morning the snow stops, or the one after. A random 2-day trip in winter gets it about 1 time in 12.</p>
+<p class="fine">A random 2-day winter trip gets the prize about 1 time in 12. So GO is worth about 8 times a blind trip on every reading anyone tried.</p>
+
+<h2>The audit you asked for</h2>
+<p class="sub">Five checks. No checker saw another's work or the earlier checks. Each got a different part to attack.</p>
+<div class="card tw"><table class="chkt"><thead><tr><th scope="col">Check</th><th scope="col">What it did</th><th scope="col">What it found</th></tr></thead><tbody>
+<tr><th scope="row">1 Rebuild</th><td>Rebuilt every number from raw data with its own code</td><td><span class="ok">Holds.</span> Every number reproduces exactly. No future information used. But my write-up left out settings that carry the result, and my "prize" was generous.</td></tr>
+<tr><th scope="row">2 Truth</th><td>Checked each prize against six other stations and the raw camera rows</td><td><span class="mid">Partly.</span> Stands behind 36 of 43 prizes. 5 doubtful, 2 false. Real rate about 70%, not 81%.</td></tr>
+<tr><th scope="row">3 Watcher</th><td>Ran the live watcher against the test on 506 days</td><td><span class="ok">Decisions match, 0 differences.</span> <span class="bad">But a failed download read as "no storm".</span> Fixed.</td></tr>
+<tr><th scope="row">4 Statistics</th><td>Selection bias, error bars, double counting</td><td><span class="ok">Not a lucky pick.</span> Honest range 65-90%. The "90% with a check two days before" was inflated.</td></tr>
+<tr><th scope="row">5 Exam</th><td>The frozen rule on a forecast archive never used, pass mark written first</td><td><span class="ok">Passed.</span> 10 of 11 trips got the prize, none got nothing.</td></tr>
+</tbody></table></div>
+
+<h3 style="margin-top:22px">The number depends on how strict "prize" is</h3>
+<div class="card tw"><table><thead><tr><th scope="col">GO trips</th><th scope="col">As first defined</th><th scope="col">Strict: first clear day</th><th scope="col">Floor: doubtful ones out</th><th scope="col">Nothing</th></tr></thead><tbody><tr><th scope="row">5 versions<small><br>20 winters</small></th><td><b>33</b> of 41</td><td><b>25</b> of 41</td><td><b>22</b> of 41</td><td>2</td></tr><tr><th scope="row">31 versions<small><br>6 winters</small></th><td><b>10</b> of 12</td><td><b>10</b> of 12</td><td><b>8</b> of 12</td><td>0</td></tr><tr><th scope="row">21 versions, the exam<small><br>4 winters, held out</small></th><td><b>10</b> of 11</td><td><b>9</b> of 11</td><td><b>9</b> of 11</td><td>0</td></tr><tr><th scope="row">All 64 trips</th><td><b>83%</b></td><td><b>69%</b></td><td><b>61%</b></td><td>2</td></tr></tbody></table></div>
+<p class="fine">The two big forecasts, the kind the watcher reads, did better than the 5-version one: 19 of 23 strict, 17 of 23 on the floor reading. The 51-version European set is 3 of 3, but those are three storms already counted.</p>
+
+<div class="two">
+<div><h3>What I had wrong</h3><ul class="chk no">
+<li>Snow up to three reports old counted as a prize, even after a clear day had passed.</li>
+<li>Hetch Hetchy stood in for the valley too easily. At 3-6 in there, the valley had 3 in only 58% of the time.</li>
+<li>"Check two days before and drop" only worked with the 5-version forecast. With the big ones every dropped trip was a prize. Withdrawn as a rule.</li>
+<li>"2 of 53 came back with nothing" was a narrow count. 8 more had no prize.</li>
+</ul></div>
+<div><h3>Fixed today</h3><ul class="chk fix">
+<li>The watcher says ERROR when it cannot read the forecast. It used to say "none".</li>
+<li>A half-uploaded forecast is no longer taken as complete.</li>
+<li>GO now fires on either forecast, European or American. The American one has 23 tested trips, the European 3.</li>
+<li>The test now grades the strict prize too, and the trip simulator's hindsight slip is gone.</li>
+</ul></div>
+</div>
+
+<h2>How GO trips turned out, strict prize</h2>
+<p class="sub">Every trip the rule would have booked, 3 to 6 days ahead on the forecast as issued then, two full days in the valley.</p>
+<div class="card">
+<div class="brow"><div class="bl"><b>20 winters</b><small>5 versions</small></div><div class="bar" role="img" aria-label="41 trips: 25 fresh snow, first clear day, 8 clear day, snow a day old or under 3 in, 3 prize came a day outside the trip, 3 snow, cliffs hidden, 2 nothing"><span class="s g" style="width:60.98%">61%</span><span class="s g2" style="width:19.51%">20</span><span class="s a" style="width:7.32%"></span><span class="s a2" style="width:7.32%"></span><span class="s r" style="width:4.88%"></span></div><span class="bn">41 trips</span></div><div class="brow"><div class="bl"><b>6 winters</b><small>31 versions</small></div><div class="bar" role="img" aria-label="12 trips: 10 fresh snow, first clear day, 1 clear day, snow a day old or under 3 in, 1 prize came a day outside the trip"><span class="s g" style="width:83.33%">83%</span><span class="s g2" style="width:8.33%"></span><span class="s a" style="width:8.33%"></span></div><span class="bn">12 trips</span></div><div class="brow"><div class="bl"><b>4 winters, held out</b><small>21 versions, the exam</small></div><div class="bar" role="img" aria-label="11 trips: 9 fresh snow, first clear day, 1 clear day, snow a day old or under 3 in, 1 snow, cliffs hidden"><span class="s g" style="width:81.82%">82%</span><span class="s g2" style="width:9.09%">9</span><span class="s a2" style="width:9.09%">9</span></div><span class="bn">11 trips</span></div>
+<div class="legend"><span><i class="k g"></i>fresh snow, first clear day</span><span><i class="k g2"></i>clear day, snow a day old or under 3 in</span><span><i class="k a"></i>prize came a day outside the trip</span><span><i class="k a2"></i>snow, cliffs hidden</span><span><i class="k r"></i>nothing</span></div>
+</div>
+<p class="fine">LIKELY (6 in 10 versions) is a step down: about 6 to 7 in 10 strict, and 11 of 104 trips got nothing.</p>
 
 <h2>The rule</h2>
 <div class="steps">
-<div class="card"><b class="n">1 &middot; Book</b><h3>9 in 10 versions call it</h3><p>Of the 51 versions of the European forecast, at least 9 in 10 give 5 in or more of snow on the floor and a dry day after, for a first day 2 to 7 days out.</p></div>
-<div class="card"><b class="n">2 &middot; Check</b><h3>Two days before</h3><p>If fewer than half of the versions still call it, drop the trip. In the 20-winter test this took the hit rate from 80% to 90%, at the cost of 1 trip in 4.</p></div>
-<div class="card"><b class="n">3 &middot; Be there</b><h3>The night it ends</h3><p>Arrive the evening before the first day the watcher names and stay two full days. Dec and Jan are best: the snow stays.</p></div>
+<div class="card"><b class="n">1 &middot; Book</b><h3>9 in 10 versions call it</h3><p>Of the 50 European or 31 American versions, 9 in 10 give 5 in or more on the floor and a dry day after, first day 2 to 7 days out.</p></div>
+<div class="card"><b class="n">2 &middot; Look again</b><h3>Two days before</h3><p>Half the versions still call it: 43 of 46 got the prize. Fewer: 10 of 18. Information, not an automatic cancel.</p></div>
+<div class="card"><b class="n">3 &middot; Be there</b><h3>The night it ends</h3><p>Arrive the evening before the first day named and stay two full days. Dec and Jan are best: the snow stays.</p></div>
 </div>
-
-<h2>How trips booked on the signal turned out</h2>
-<p class="sub">Each bar is every trip the rule would have booked in those winters, booking 3 to 6 days ahead on the forecast as it was issued then, two full days in the valley.</p>
-<div class="card">
-<h3>GO: nearly every version calls 5 in or more</h3>
-<div class="brow"><div class="bl"><b>20 winters</b><small>American forecast, 5 versions</small></div><div class="bar" role="img" aria-label="41 trips: 33 the prize, 3 prize came a day outside the trip, 3 snow, cliffs hidden, 2 nothing"><span class="s g" style="width:80.49%">80%</span><span class="s a" style="width:7.32%"></span><span class="s a2" style="width:7.32%"></span><span class="s r" style="width:4.88%"></span></div><span class="bn">41 trips</span></div><div class="brow"><div class="bl"><b>6 winters</b><small>American forecast, 31 versions</small></div><div class="bar" role="img" aria-label="12 trips: 10 the prize, 1 clear day, 1-3 in of new snow, 1 prize came a day outside the trip"><span class="s g" style="width:83.33%">83%</span><span class="s g2" style="width:8.33%"></span><span class="s a" style="width:8.33%"></span></div><span class="bn">12 trips</span></div><div class="brow"><div class="bl"><b>3 winters</b><small>European forecast, 51 versions (what the watcher reads)</small></div><div class="bar" role="img" aria-label="3 trips: 3 the prize"><span class="s g" style="width:100.00%">100%</span></div><span class="bn">3 trips</span></div>
-<h3 style="margin-top:18px">LIKELY: most versions call 5 in or more</h3>
-<div class="brow"><div class="bl"><b>20 winters</b><small>5 versions</small></div><div class="bar" role="img" aria-label="72 trips: 51 the prize, 6 clear day, 1-3 in of new snow, 3 prize came a day outside the trip, 5 snow, cliffs hidden, 7 nothing"><span class="s g" style="width:70.83%">71%</span><span class="s g2" style="width:8.33%"></span><span class="s a" style="width:4.17%"></span><span class="s a2" style="width:6.94%"></span><span class="s r" style="width:9.72%">10</span></div><span class="bn">72 trips</span></div><div class="brow"><div class="bl"><b>6 winters</b><small>31 versions</small></div><div class="bar" role="img" aria-label="15 trips: 12 the prize, 1 clear day, 1-3 in of new snow, 1 snow, cliffs hidden, 1 nothing"><span class="s g" style="width:80.00%">80%</span><span class="s g2" style="width:6.67%"></span><span class="s a2" style="width:6.67%"></span><span class="s r" style="width:6.67%"></span></div><span class="bn">15 trips</span></div><div class="brow"><div class="bl"><b>3 winters</b><small>51 versions</small></div><div class="bar" role="img" aria-label="3 trips: 3 the prize"><span class="s g" style="width:100.00%">100%</span></div><span class="bn">3 trips</span></div>
-<div class="legend"><span><i class="k g"></i>the prize</span><span><i class="k g2"></i>clear day, 1-3 in of new snow</span><span><i class="k a"></i>prize came a day outside the trip</span><span><i class="k a2"></i>snow, cliffs hidden</span><span><i class="k r"></i>nothing</span></div>
-</div>
-<p class="fine">The 3-winter set is the same forecast the watcher reads, but it is only 3 trips. The 20-winter set is the weight of the evidence. Split in halves, the 20 winters gave 70% and 94%, so read GO as about 8 in 10, give or take 1.</p>
 
 <h2>When to be there</h2>
 <div class="two">
 <div class="card"><h3>The first clear day after a storm</h3><p class="sub">120 storms of 3 in or more, 26 winters.</p>
 <div class="clear" role="img" aria-label="56 percent the same morning the snow stops, 33 percent the next morning, 11 percent later"><span style="width:56%;background:var(--g)">56% same morning</span><span style="width:33%;background:var(--g2);color:#e8f5ee">33% next</span><span style="width:11%;background:var(--a)"></span></div>
-<p class="fine">9 storms in 10 clear by the morning after the last snow. So two full days, starting the day the snow is due to end, cover it.</p></div>
+<p class="fine">9 storms in 10 clear by the morning after the last snow.</p></div>
 <div class="card"><h3>How long the snow stays on the floor</h3><p class="sub">Share of storms with bare ground by the next morning.</p>
 <div class="months"><div><b>7-10%</b><small>December, January</small></div><div><b>44%</b><small>February, March</small></div></div>
-<p class="fine">Late-season snow on bare ground is often gone in a day. In February and March you have to be there the same morning.</p></div>
+<p class="fine">In February and March you have to be there the same morning.</p></div>
 </div>
 
 <h2>How early can you know?</h2>
-<p class="sub">Waiting does not make the signal more accurate. It only changes how many storms have shown themselves yet.</p>
 <div class="card tw"><table><thead><tr><th scope="col">Days before the first day</th><th scope="col">When GO was showing, how often it was right</th><th scope="col">Share of real prize days already flagged GO</th></tr></thead><tbody><tr><th scope="row">2 days</th><td><div class="mini"><i style="width:92%"></i></div><b>92%</b> <small>of 52</small></td><td><div class="mini b"><i style="width:24%"></i></div><b>24%</b></td></tr><tr><th scope="row">3 days</th><td><div class="mini"><i style="width:84%"></i></div><b>84%</b> <small>of 70</small></td><td><div class="mini b"><i style="width:43%"></i></div><b>43%</b></td></tr><tr><th scope="row">4 days</th><td><div class="mini"><i style="width:81%"></i></div><b>81%</b> <small>of 54</small></td><td><div class="mini b"><i style="width:33%"></i></div><b>33%</b></td></tr><tr><th scope="row">5 days</th><td><div class="mini"><i style="width:76%"></i></div><b>76%</b> <small>of 29</small></td><td><div class="mini b"><i style="width:33%"></i></div><b>33%</b></td></tr><tr><th scope="row">6 days</th><td><div class="mini"><i style="width:85%"></i></div><b>85%</b> <small>of 20</small></td><td><div class="mini b"><i style="width:9%"></i></div><b>9%</b></td></tr><tr><th scope="row">7 days</th><td><div class="mini"><i style="width:81%"></i></div><b>81%</b> <small>of 16</small></td><td><div class="mini b"><i style="width:14%"></i></div><b>14%</b></td></tr></tbody></table></div>
-<p class="fine">Right-hand column from the 31-version set (6 winters). GO is strict on purpose: it catches about 4 prize spells in 10. LIKELY catches about 6 in 10 at about 7 in 10 right. There are about 4 prize spells a winter; one winter of 27 (2014-15) had none.</p>
+<p class="fine">Graded on the first, looser prize. No steady trend with lead, though the audit could not rule out a drop of 10 to 20 points at 5-7 days. GO flickers: flagged one morning, it was still flagged the next in about 6 cases in 10. Only about 1 GO a winter shows 5 or more days out.</p>
 
-<h2>Can you trust it?</h2>
-<div class="card verdict"><b>The test: yes.</b> Three forecast sets, 20 winters, and three independent checkers. The last one rebuilt the whole scoring from the written rules with its own code and got every number exactly.</div>
-<div class="card verdict warn" style="margin-top:10px"><b>How sure: about 8 in 10, not 10 in 10.</b> When GO misses, it is nearly always a storm that came with the view or the timing off, not an empty trip. No rule tested did better without becoming so rare it almost never fires.</div>
+<h2>This winter: how many storms?</h2>
+<div class="card verdict warn"><b>Nobody forecasts a number.</b> NOAA, the ski forecasters and the press give tilts ("wetter than normal", "a parade of storms"), never a count. The best substitute is the valley's own record.</div>
 <div class="two">
-<div><h3>What the checkers caught, now fixed</h3><ul class="chk fix">
-<li>The first watcher read the forecast's water amounts 3 times too low. Fixed the same night.</li>
-<li>My first "clear day" counted lulls in the middle of a storm. About 1 in 5 had the cliffs hidden on the cameras. Now a prize day must be dry in daylight and show the cliffs on the 20-winter camera record.</li>
-<li>One typing slip in the station record (15.0 in for 1.5) counted as a storm. Such reports are now left out.</li>
-<li>Different scripts graded slightly different sets of days. Now one rule for all.</li>
-</ul></div>
-<div><h3>Still limits</h3><ul class="chk no">
-<li>The exact forecast the watcher reads has only 3 winters on record. Two side tests say it should do no worse: 31 versions beat 5 on the same days (skill 0.25 against 0.16), and the European forecast beat the American one (skill 0.32 against 0.22).</li>
-<li>Snow truth comes from Hetch Hetchy on days the valley station has gaps.</li>
-<li>The view truth is cameras from 2007; before that, weather records only.</li>
-<li>Warm storms, with the snow line at the valley floor, are still the ones it misses.</li>
-</ul></div>
+<div class="card"><h3>Storms of 3 in or more on the valley floor, January to March</h3><p class="sub">64 winters since 1950. Number of winters by storm count.</p>
+<div class="hist" role="img" aria-label="Winters by number of January to March storms: 4 winters had 0, 7 winters had 1, 12 winters had 2, 10 winters had 3, 11 winters had 4, 7 winters had 5, 6 winters had 6, 3 winters had 7, 3 winters had 8, 1 winters had 9"><div class="hc"><span class="hn">4</span><i style="height:33%"></i><span class="hl">0</span></div><div class="hc"><span class="hn">7</span><i style="height:58%"></i><span class="hl">1</span></div><div class="hc"><span class="hn">12</span><i style="height:100%" class=mid></i><span class="hl">2</span></div><div class="hc"><span class="hn">10</span><i style="height:83%" class=mid></i><span class="hl">3</span></div><div class="hc"><span class="hn">11</span><i style="height:92%" class=mid></i><span class="hl">4</span></div><div class="hc"><span class="hn">7</span><i style="height:58%" class=mid></i><span class="hl">5</span></div><div class="hc"><span class="hn">6</span><i style="height:50%"></i><span class="hl">6</span></div><div class="hc"><span class="hn">3</span><i style="height:25%"></i><span class="hl">7</span></div><div class="hc"><span class="hn">3</span><i style="height:25%"></i><span class="hl">8</span></div><div class="hc"><span class="hn">1</span><i style="height:8%"></i><span class="hl">9</span></div></div>
+<p class="fine">Typical: 3. 40 of 64 winters had 2 to 5 (green). 4 had none. The last 14 winters ran lower: 2.8 on average, 3 with none. A single winter's count is good to plus or minus 1 or 2.</p></div>
+<div class="card"><h3>Does the very strong El Ni&ntilde;o help?</h3>
+<p class="src">Not on the valley floor. El Ni&ntilde;o, neutral and La Ni&ntilde;a winters all had about 3. The 7 very strong El Ni&ntilde;o winters had 2 to 7.</p>
+<p class="src">It tilts the Sierra wet, not cold. Snow on the floor needs the snow line under 4,000 ft, and no outlook forecasts that.</p>
+<p class="fine">40 of 64 winters had a 3 in storm in March.</p></div>
 </div>
+<div class="card"><h3>What the sources say</h3><ul class="src">
+<li><b>NOAA, 10 Dec:</b> a strong to very strong El Ni&ntilde;o through March, over 81% likely. <small><a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml">ENSO discussion</a></small></li>
+<li><b>NOAA Jan-Mar outlook, 17 Dec:</b> about 60-70% chance of a wetter than normal season at Yosemite (read off their map). Temperature: no tilt. <small><a href="https://www.cpc.ncep.noaa.gov/products/predictions/long_range/fxus05.html">Seasonal discussion</a></small></li>
+<li><b>Season so far, 22 Dec:</b> central Sierra snowpack 90% of normal. December was nearly dry from the 4th to the 19th. <small><a href="https://cdec.water.ca.gov/reportapp/javareports?name=DLYSWEQ">State snow report</a></small></li>
+<li><b>Next two weeks:</b> a storm train. 24-25 Dec, 26-27 Dec, then an atmospheric river 28-31 Dec, maybe into January. NOAA gives 80-90% odds of a wet 28 Dec - 1 Jan. <small><a href="https://www.cpc.ncep.noaa.gov/products/predictions/610day/fxus06.html">6-10 day discussion</a></small></li>
+<li><b>But warm.</b> The Weather Service has the snow line at 3,700-4,150 ft on Christmas Eve night (1-2 in on the floor), then 5,000-6,400 ft through 30 Dec. That is rain on the valley floor. <small><a href="https://forecast.weather.gov/product.php?site=HNX&amp;issuedby=HNX&amp;product=AFD&amp;format=txt&amp;version=1&amp;glossary=0">Hanford forecast discussion</a></small></li>
+<li><b>Ski forecasters:</b> "an onslaught of storms is possible through the New Year's holiday" (OpenSnow Tahoe, 22 Dec). Their season preview warned of "warm atmospheric rivers that bring rain and high snow levels". <small><a href="https://opensnow.com/news/post/2026-2027-winter-forecast-preview">OpenSnow preview</a></small></li>
+</ul>
+<p class="fine">My read: expect the usual 2 to 5 floor storms from January to March, a wetter winter than normal overall, and no promise the wet storms are cold enough. That is 1 or 2 GO signals between now and April, and about 1 winter in 12 gives none. Newspaper and CW3E pages could not be opened from here; those lines are left out.</p></div>
 
 <h2>What the watcher does now</h2>
 <div class="card">
-<p class="sub" style="margin-top:0">Every day about 2:50 PM Eastern it reads the same forecast files the test used and counts the versions.</p>
-<div class="lv"><span class="pill go">GO</span><span>9 in 10 versions call 5 in or more with a dry day after. You get a message with the days.</span>
-<span class="pill lk">LIKELY</span><span>Most versions call it. A heads-up, about 7 in 10.</span>
+<p class="sub" style="margin-top:0">Every day about 2:50 PM Eastern it reads both forecasts and counts the versions.</p>
+<div class="lv"><span class="pill go">GO</span><span>9 in 10 versions of either forecast call 5 in or more with a dry day after. You get a message with the days and both counts.</span>
+<span class="pill lk">LIKELY</span><span>6 in 10 call it. A heads-up.</span>
 <span class="pill wt">WATCHING</span><span>A third call it. Logged, no message.</span>
-<span class="pill bl">DROP</span><span>Two days out, fewer than half still call a storm you were told about.</span></div>
-<p class="fine">Tonight's reading: watching Sat 26 Dec. 7 of 50 European versions and 18 of 31 American ones call a prize day. The old watcher had Fri 25 Dec as a heads-up; the tested rule reads that system as mostly rain on the valley floor. The cameras will settle it this weekend.</p>
+<span class="pill bl">ERROR</span><span>It could not read the forecast. You are told, so silence always means "no storm".</span></div>
+<p class="fine"><b>First live case:</b> on Sun 20 Dec the rule read GO for Tue 22 Dec (47 of 50 versions), and LIKELY the day before. Tuesday was cloudless with full snow on the trees. The station's snow total is not in yet. <b>Today:</b> watching Sat-Sun 26-27 Dec only (13 of 50 and 16 of 31), mostly rain on the floor.</p>
 </div>
 
-<h2>A correction to the first report</h2>
-<p class="fine">The first report said "9 in 10". That was for a looser question: did 3 in or more fall within a day either side of the days named. This report scores what you would actually fly for, a clear day with fresh snow during a 2-day stay. On that, the honest number is about 8 in 10.</p>
+<h2>Still weak</h2>
+<ul class="chk no">
+<li>The valley station is blank on most winter days from 2001 to 2010, so a third of the prizes lean on Hetch Hetchy.</li>
+<li>Before 2007 there are no cameras, and before 2017 only one weather reanalysis for cloud.</li>
+<li>Getting there is not in the test: chain controls, closed roads, late flights. Half the GO trips were booked 3 days ahead.</li>
+<li>The European forecast has 3 winters on record. Its three GO storms were the same ones the American forecast called.</li>
+</ul>
 
 <h2>What is next</h2>
-<div class="card verdict blue"><b>Your call (Y46):</b> act on GO only, about 1-2 chances a winter at about 8 in 10, or also on LIKELY, about 3 chances at about 7 in 10. Then I build the flight, room and car plan around it (Y47).</div>
+<div class="card verdict blue"><b>Your call (Y46):</b> act on GO only, 1-2 chances a winter at about 7 in 10, or also on LIKELY, about 3 chances at about 6 in 10 with 1 trip in 9 empty. Then I build the flight, room and car plan around it (Y47).</div>
 </main></body></html>

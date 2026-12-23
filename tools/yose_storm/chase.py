@@ -95,9 +95,27 @@ def fresh(d):
     if not ((v[0] or 0) > 0 or (v[1] or 0) > 0): return 0.0 if None not in v[:2] else None
     t = sum(x or 0 for x in v)
     return t if (None not in v or t >= MIN_IN) else None
+STRICT = os.environ.get('STRICT') == '1'
+CONS = os.environ.get('CONS') == '1'    # with STRICT: Hetch Hetchy stands in only at 6 in+
+def payoff_strict(d):
+    """the strict prize (audit, 23 Dec 2026): the FIRST clear day after the snow: 3 in+ in the two reports ending that
+    morning, and either some of it in this morning's report or the day before was not clear"""
+    c = clear(d)
+    if c is None: return None
+    if not c: return False
+    a, b = snow(d), snow(d - day)
+    if a is None and b is None: return None
+    t = (a or 0) + (b or 0)
+    if CONS and t < 6 and any(snow1(VAL, x) is None and (snow1(HET, x) or 0) > 0 for x in (d, d - day)):
+        return False     # Hetch Hetchy standing in with under 6 in: the valley had 3 in+ only 58% of such days (audit 2)
+    if t < MIN_IN: return False if None not in (a, b) else None
+    if (a or 0) > 0: return True
+    p = clear(d - day)
+    return None if p is None else not p
 def payoff(d):
     """the prize: a day the cliffs can be seen, with 3 in+ of new snow in the three reports ending that morning
     (some of it in the last two): the last morning of a storm or the one after. None = unknown"""
+    if STRICT: return payoff_strict(d)
     c = clear(d)
     if c is None: return None
     if not c: return False

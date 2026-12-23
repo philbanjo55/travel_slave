@@ -31,6 +31,7 @@ def point(blob):
     g = ec.codes_new_from_message(blob)
     try:
         n = ec.codes_grib_find_nearest(g, LAT, LON % 360 if ec.codes_get(g, 'longitudeOfLastGridPointInDegrees') > 180 else LON)
+        if n[0]['distance'] > 60: raise ValueError('grid point %.0f km away: the grid changed' % n[0]['distance'])
         return n[0]['value']
     finally:
         ec.codes_release(g)
@@ -84,6 +85,40 @@ def gefs_file(args):
     return init, mem, h, out
 
 
+def gefs11_file(args):
+    """GEFS v11 (operational to 22 Sep 2020, 21 versions, 1 degree): one member, one forecast hour -> [(kind, value)]"""
+    d, mem, h = args
+    init = d.strftime('%Y%m%d'); m = 'gec00' if mem == 0 else 'gep%02d' % mem
+    if d < dt.date(2018, 7, 27): urls = [f'{GE}/gefs.{init}/00/{m}.t00z.pgrb2af{h:03d}', f'{GE}/gefs.{init}/00/pgrb2a/{m}.t00z.pgrb2af{h:02d}']
+    else: urls = [f'{GE}/gefs.{init}/00/pgrb2a/{m}.t00z.pgrb2af{h:02d}', f'{GE}/gefs.{init}/00/{m}.t00z.pgrb2af{h:03d}']
+    for url in urls:
+        t = get(url + '.idx')
+        if t: break
+    else: return d, mem, h, []
+    rows = [l.split(':') for l in t.decode().strip().split('\n')]
+    offs = [int(r[1]) for r in rows]; out = []
+    for i, r in enumerate(rows):
+        end = offs[i + 1] - 1 if i + 1 < len(rows) else ''
+        kind = None
+        if r[3] == 'APCP' and r[5].startswith(f'{h - 6}-{h} hour acc'): kind = 'p'
+        elif r[3] == 'TMP' and r[4] == '850 mb': kind = 't'
+        if not kind: continue
+        b = get(url, (offs[i], end))
+        if not b: continue
+        try: out.append((kind, point(b)))
+        except Exception: pass
+    return d, mem, h, out
+
+
+def gefs11_day(d):
+    rows = []
+    tasks = [(d, mem, h) for mem in range(21) for h in range(6, 241, 6)]
+    with cf.ThreadPoolExecutor(48) as ex:
+        for _, mem, h, res in ex.map(gefs11_file, tasks):
+            for kind, v in res: rows.append((mem, kind, h, v))
+    return rows
+
+
 def ecmwf_day(d):
     """one 00Z start day -> [(member, kind, hour, value)]"""
     init = d.strftime('%Y%m%d')
@@ -113,8 +148,9 @@ def main():
     src, ym = sys.argv[1], sys.argv[2]; max_days = int(sys.argv[3]) if len(sys.argv) > 3 else 0
     y, m = int(ym[:4]), int(ym[5:7])
     days = [dt.date(y, m, d) for d in range(1, calendar.monthrange(y, m)[1] + 1)]
-    lo = dt.date(2023, 7, 12) if src == 'ecmwf' else dt.date(2020, 10, 1)
-    days = [d for d in days if lo <= d <= dt.date.today() - dt.timedelta(days=1)]
+    lo = dt.date(2023, 7, 12) if src == 'ecmwf' else dt.date(2017, 1, 1) if src == 'gefs11' else dt.date(2020, 10, 1)
+    hi = dt.date(2020, 9, 22) if src == 'gefs11' else dt.date.today() - dt.timedelta(days=1)
+    days = [d for d in days if lo <= d <= hi]
     if max_days: days = days[:max_days]
     os.makedirs(os.path.join(here, src), exist_ok=True)
     out = os.path.join(here, src, f'{ym}.csv.gz')
@@ -122,7 +158,7 @@ def main():
     with gzip.open(out, 'wt') as f:
         f.write('init,member,kind,hour,value\n')
         for d in days:
-            rows = ecmwf_day(d) if src == 'ecmwf' else gefs_day(d)
+            rows = ecmwf_day(d) if src == 'ecmwf' else gefs11_day(d) if src == 'gefs11' else gefs_day(d)
             for mem, kind, h, v in rows: f.write(f"{d.strftime('%Y%m%d')},{mem},{kind},{h},{v:.2f}\n")
             n += 1
             print(f'{d}: rows {len(rows)}, {time.time() - t0:.0f}s', flush=True)

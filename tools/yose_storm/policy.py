@@ -24,8 +24,17 @@ def outcome(X):
     return 'snow no view' if s and max(s) >= C.MIN_IN else 'nothing'
 
 def run(B, inits, nver, share, need, earliest, latest, bail):
-    trips = []; cancelled = []; busy = None
+    """bail: the trip stays booked (and blocks other bookings) until the morning two days before its first day; only
+    then is it kept or dropped (audit 1, 23 Dec 2026: the first version freed the calendar on the booking day)"""
+    trips = []; cancelled = []; busy = None; held = None   # held = (check day, X, L, busy before)
     for i in inits:
+        if held and i >= held[0]:
+            i2, X, L, before = held; held = None
+            r2 = T.frac(B[i2], 2, 1.0, C.MIN_IN) if i2 in B else None
+            o = outcome(X)
+            if r2 is not None and r2[0] + 1e-9 < bail:
+                cancelled.append((X, L, o)); busy = before
+            elif o is not None: trips.append((X, L, o))
         best = None
         for L in range(latest, earliest + 1):
             X = i + L * day
@@ -36,13 +45,16 @@ def run(B, inits, nver, share, need, earliest, latest, bail):
         if not best: continue
         _, L, X = best
         if bail is not None and L > 2:
-            i2 = X - 2 * day
-            r2 = T.frac(B[i2], 2, 1.0, C.MIN_IN) if i2 in B else None
-            if r2 is not None and r2[0] + 1e-9 < bail:
-                cancelled.append((X, L, outcome(X))); busy = X - day; continue
+            held = (X - 2 * day, X, L, busy); busy = X + (TRIP - 1) * day; continue
         o = outcome(X)
         if o is None: continue
         trips.append((X, L, o)); busy = X + (TRIP - 1) * day
+    if held:
+        i2, X, L, before = held
+        r2 = T.frac(B[i2], 2, 1.0, C.MIN_IN) if i2 in B else None
+        o = outcome(X)
+        if r2 is not None and r2[0] + 1e-9 < bail: cancelled.append((X, L, o))
+        elif o is not None: trips.append((X, L, o))
     return trips, cancelled
 
 def main():

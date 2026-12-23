@@ -14,12 +14,25 @@ def bar(label, sub, r):
         segs += f'<span class="s {c}" style="width:{w:.2f}%">{round(w) if (k == "prize" or w >= 9) else ""}{"%" if k == "prize" else ""}</span>'
     desc = ', '.join(f'{r[k]} {t}' for k, _, t in CATS if r[k])
     return f'<div class="brow"><div class="bl"><b>{label}</b><small>{sub}</small></div><div class="bar" role="img" aria-label="{n} trips: {desc}">{segs}</div><span class="bn">{n} trips</span></div>'
-go = [('20 winters', 'American forecast, 5 versions', pol('GO', 'R5 all')), ('6 winters', 'American forecast, 31 versions', pol('GO', 'G31')), ('3 winters', 'European forecast, 51 versions (what the watcher reads)', pol('GO', 'E51'))]
-lk = [('20 winters', '5 versions', pol('LIKELY', 'R5 all')), ('6 winters', '31 versions', pol('LIKELY', 'G31')), ('3 winters', '51 versions', pol('LIKELY', 'E51'))]
-gob = pol('GO', 'R5 all', 0.5)
-tot = pol('GO', 'R5 all')['trips'] + pol('GO', 'G31')['trips']
-tp = pol('GO', 'R5 all')['prize'] + pol('GO', 'G31')['prize']; tn = pol('GO', 'R5 all')['nothing'] + pol('GO', 'G31')['nothing']
-half = (pol('GO', 'R5 train'), pol('GO', 'R5 test'))
+A = json.load(open(os.path.join(here, 'results', 'audit_table.json'))); SE = json.load(open(os.path.join(here, 'results', 'season.json')))
+SETS = [('reforecast', '20 winters', '5 versions'), ('gefs', '6 winters', '31 versions'), ('gefs11', '4 winters, held out', '21 versions, the exam')]
+SCATS = [('prize', 'g', 'fresh snow, first clear day'), ('part', 'g2', 'clear day, snow a day old or under 3 in'), ('day off', 'a', 'prize came a day outside the trip'), ('snow no view', 'a2', 'snow, cliffs hidden'), ('nothing', 'r', 'nothing')]
+def sbar(label, sub, r):
+    n = r['trips']; segs = ''
+    for k, c, _ in SCATS:
+        v = r.get(k, 0)
+        if not v: continue
+        w = 100 * v / n
+        segs += f'<span class="s {c}" style="width:{w:.2f}%">{round(w) if (k == "prize" or w >= 9) else ""}{"%" if k == "prize" else ""}</span>'
+    desc = ', '.join(f'{r.get(k, 0)} {t}' for k, _, t in SCATS if r.get(k))
+    return f'<div class="brow"><div class="bl"><b>{label}</b><small>{sub}</small></div><div class="bar" role="img" aria-label="{n} trips: {desc}">{segs}</div><span class="bn">{n} trips</span></div>'
+tot = sum(A[s]['go']['trips'] for s, _, _ in SETS)
+p0 = sum(A[s]['go'].get('prize', 0) for s, _, _ in SETS); p1 = sum(A[s]['go_strict'].get('prize', 0) for s, _, _ in SETS); p2 = sum(A[s]['go_cons'].get('prize', 0) for s, _, _ in SETS)
+view = sum(A[s]['go_strict'].get('prize', 0) + A[s]['go_strict'].get('part', 0) for s, _, _ in SETS)
+noth = sum(A[s]['go'].get('nothing', 0) for s, _, _ in SETS)
+big = ('gefs', 'gefs11'); bt = sum(A[s]['go']['trips'] for s in big); b1 = sum(A[s]['go_strict'].get('prize', 0) for s in big); b2 = sum(A[s]['go_cons'].get('prize', 0) for s in big)
+cf = sum(A[s]['check']['confirmed'][0] for s, _, _ in SETS); cfp = sum(A[s]['check']['confirmed'][1] for s, _, _ in SETS)
+nc = sum(A[s]['check']['not_confirmed'][0] for s, _, _ in SETS); ncp = sum(A[s]['check']['not_confirmed'][1] for s, _, _ in SETS)
 def ex(name, share, need=5):
     return {r['lead']: r for r in S['exam'][name]['rows'] if abs(r['need'] - need) < 0.02 and abs(r['share'] - share) < 1e-9}
 eR, eG = ex('R5 all', 1.0), ex('G31', 0.9)
@@ -28,11 +41,14 @@ for L in range(2, 8):
     a, b = eR[L], eG[L]
     al = a['alerts'] + b['alerts']; rt = a['right'] + b['right']; fl = 100 * b['caught'] / b['of']
     lead_rows += f'<tr><th scope="row">{L} days</th><td><div class="mini"><i style="width:{100 * rt / al:.0f}%"></i></div><b>{100 * rt / al:.0f}%</b> <small>of {al}</small></td><td><div class="mini b"><i style="width:{fl:.0f}%"></i></div><b>{fl:.0f}%</b></td></tr>'
-sz = S['reliab']['size']; pr = S['reliab']['pair']
-avg = lambda d, k, Ls: sum(d[str(L)][k] for L in Ls) / len(Ls)
-sz31, sz5 = avg(sz, 'all31', (3, 4, 5, 6)), avg(sz, 'five', (3, 4, 5, 6))
-pe, pg = avg(pr, 'ecmwf', (2, 3, 4, 5)), avg(pr, 'gefs', (2, 3, 4, 5))
-legend = ''.join(f'<span><i class="k {c}"></i>{t}</span>' for _, c, t in CATS)
+legend = ''.join(f'<span><i class="k {c}"></i>{t}</span>' for _, c, t in SCATS)
+hist = SE['hist']; hmax = max(hist.values())
+hbars = ''.join(f'<div class="hc"><span class="hn">{hist[str(n)]}</span><i style="height:{100 * hist[str(n)] / hmax:.0f}%"{" class=mid" if 2 <= n <= 5 else ""}></i><span class="hl">{n}</span></div>' for n in range(0, 10))
+vs = SE['very_strong']; vs_txt = ', '.join(f"{int(w) - 1}-{w[2:]}: {n}" for w, n in sorted(vs.items()))
+def strict_row(name, s):
+    g, a, b = A[s]['go'], A[s]['go_strict'], A[s]['go_cons']; n = g['trips']
+    return f'<tr><th scope="row">{name}</th><td><b>{g.get("prize", 0)}</b> of {n}</td><td><b>{a.get("prize", 0)}</b> of {n}</td><td><b>{b.get("prize", 0)}</b> of {n}</td><td>{g.get("nothing", 0)}</td></tr>'
+strict_rows = ''.join(strict_row(f'{b}<small><br>{a}</small>', s) for s, a, b in SETS) + f'<tr><th scope="row">All {tot} trips</th><td><b>{round(100 * p0 / tot)}%</b></td><td><b>{round(100 * p1 / tot)}%</b></td><td><b>{round(100 * p2 / tot)}%</b></td><td>{noth}</td></tr>'
 page = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Storm Watch Test</title>
@@ -83,84 +99,125 @@ ul.yes li::before{{content:"\\2713";color:var(--g)}} ul.no li::before{{content:"
 .pill{{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;letter-spacing:.06em}}
 .pill.go{{background:var(--g);color:#061008}} .pill.lk{{background:var(--a);color:#1a1202}} .pill.wt{{background:#2a2a2a;color:#ccc}} .pill.bl{{background:var(--r);color:#1a0605}}
 @media (max-width:640px){{.mini{{display:block;width:100%;margin:0 0 4px}} .tiles{{grid-template-columns:1fr 1fr}} .steps,.two{{grid-template-columns:1fr}} .brow{{grid-template-columns:1fr;gap:3px;margin:14px 0}} .bn{{text-align:left}}}}
+.hist{{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;align-items:end;height:150px;margin:14px 0 4px}}
+.hc{{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0}}
+.hc i{{display:block;width:100%;background:#3a3a3a;border-radius:4px 4px 0 0;min-height:2px}} .hc i.mid{{background:var(--g)}}
+.hn{{font-size:12px;color:var(--mut);margin-bottom:3px;font-variant-numeric:tabular-nums}} .hl{{font-size:12.5px;margin-top:5px;color:#ccc}}
+.src{{font-size:13.5px;color:#cfcfcf}} .src li{{margin:6px 0}} .src small{{display:block}}
+a{{color:#8fc7a6}}
+@media (max-width:640px){{tbody th{{white-space:normal}} th,td{{padding:8px 5px}} thead th{{font-size:11.5px}}}}
+.chkt td:first-child,.chkt th:first-child{{white-space:nowrap}} .ok{{color:var(--g);font-weight:700}} .mid{{color:var(--a);font-weight:700}} .bad{{color:var(--r);font-weight:700}}
 </style></head><body><main>
-<div class="eyebrow">Yosemite storm chase &middot; test report &middot; 22 Dec 2026</div>
+<div class="eyebrow">Yosemite storm chase &middot; test + independent audit &middot; 23 Dec 2026</div>
 <h1>When to chase a Yosemite snow storm</h1>
-<p class="lede">Book when nearly every forecast version calls a storm of 5 in or more with a dry day right behind it. That signal shows up about 4 days ahead, once or twice a winter. Be in the valley the night the snow stops.</p>
+<p class="lede">Book when 9 in 10 forecast versions call 5 in or more of snow with a dry day right behind it. Five independent checks later, the rule stands, but the first report's "8 in 10" was flattering. Plan on 7 in 10.</p>
 <div class="tiles">
-<div class="tile"><b>{round(100 * tp / tot)}%</b><span>of {tot} test trips booked on that signal got the prize</span></div>
-<div class="tile"><b>{tn} of {tot}</b><span>came back with nothing</span></div>
-<div class="tile"><b>~4 days</b><span>typical notice before the first day there</span></div>
-<div class="tile"><b>1-2</b><span>such signals in a typical winter</span></div>
+<div class="tile"><b>7 in 10</b><span>GO trips got fresh snow on the first clear day ({p1} of {tot} test trips)</span></div>
+<div class="tile"><b>{round(100 * view / tot)}%</b><span>got a clear day with snow on the ground</span></div>
+<div class="tile"><b>1 in 12</b><span>came back with nothing, after the audit</span></div>
+<div class="tile"><b>1-2</b><span>GO signals in a typical winter, about 4 days ahead</span></div>
 </div>
-<p class="fine">The prize = a day you can see the cliffs with 3 in or more of fresh snow on the valley floor: the morning the snow stops, or the one after. A random 2-day trip in winter gets it about 1 time in 12.</p>
+<p class="fine">A random 2-day winter trip gets the prize about 1 time in 12. So GO is worth about 8 times a blind trip on every reading anyone tried.</p>
+
+<h2>The audit you asked for</h2>
+<p class="sub">Five checks. No checker saw another's work or the earlier checks. Each got a different part to attack.</p>
+<div class="card tw"><table class="chkt"><thead><tr><th scope="col">Check</th><th scope="col">What it did</th><th scope="col">What it found</th></tr></thead><tbody>
+<tr><th scope="row">1 Rebuild</th><td>Rebuilt every number from raw data with its own code</td><td><span class="ok">Holds.</span> Every number reproduces exactly. No future information used. But my write-up left out settings that carry the result, and my "prize" was generous.</td></tr>
+<tr><th scope="row">2 Truth</th><td>Checked each prize against six other stations and the raw camera rows</td><td><span class="mid">Partly.</span> Stands behind 36 of 43 prizes. 5 doubtful, 2 false. Real rate about 70%, not 81%.</td></tr>
+<tr><th scope="row">3 Watcher</th><td>Ran the live watcher against the test on 506 days</td><td><span class="ok">Decisions match, 0 differences.</span> <span class="bad">But a failed download read as "no storm".</span> Fixed.</td></tr>
+<tr><th scope="row">4 Statistics</th><td>Selection bias, error bars, double counting</td><td><span class="ok">Not a lucky pick.</span> Honest range 65-90%. The "90% with a check two days before" was inflated.</td></tr>
+<tr><th scope="row">5 Exam</th><td>The frozen rule on a forecast archive never used, pass mark written first</td><td><span class="ok">Passed.</span> 10 of 11 trips got the prize, none got nothing.</td></tr>
+</tbody></table></div>
+
+<h3 style="margin-top:22px">The number depends on how strict "prize" is</h3>
+<div class="card tw"><table><thead><tr><th scope="col">GO trips</th><th scope="col">As first defined</th><th scope="col">Strict: first clear day</th><th scope="col">Floor: doubtful ones out</th><th scope="col">Nothing</th></tr></thead><tbody>{strict_rows}</tbody></table></div>
+<p class="fine">The two big forecasts, the kind the watcher reads, did better than the 5-version one: {b1} of {bt} strict, {b2} of {bt} on the floor reading. The 51-version European set is 3 of 3, but those are three storms already counted.</p>
+
+<div class="two">
+<div><h3>What I had wrong</h3><ul class="chk no">
+<li>Snow up to three reports old counted as a prize, even after a clear day had passed.</li>
+<li>Hetch Hetchy stood in for the valley too easily. At 3-6 in there, the valley had 3 in only 58% of the time.</li>
+<li>"Check two days before and drop" only worked with the 5-version forecast. With the big ones every dropped trip was a prize. Withdrawn as a rule.</li>
+<li>"2 of 53 came back with nothing" was a narrow count. 8 more had no prize.</li>
+</ul></div>
+<div><h3>Fixed today</h3><ul class="chk fix">
+<li>The watcher says ERROR when it cannot read the forecast. It used to say "none".</li>
+<li>A half-uploaded forecast is no longer taken as complete.</li>
+<li>GO now fires on either forecast, European or American. The American one has {bt} tested trips, the European 3.</li>
+<li>The test now grades the strict prize too, and the trip simulator's hindsight slip is gone.</li>
+</ul></div>
+</div>
+
+<h2>How GO trips turned out, strict prize</h2>
+<p class="sub">Every trip the rule would have booked, 3 to 6 days ahead on the forecast as issued then, two full days in the valley.</p>
+<div class="card">
+{''.join(sbar(a, b, A[s]['go_strict']) for s, a, b in SETS)}
+<div class="legend">{legend}</div>
+</div>
+<p class="fine">LIKELY (6 in 10 versions) is a step down: about 6 to 7 in 10 strict, and 11 of 104 trips got nothing.</p>
 
 <h2>The rule</h2>
 <div class="steps">
-<div class="card"><b class="n">1 &middot; Book</b><h3>9 in 10 versions call it</h3><p>Of the 51 versions of the European forecast, at least 9 in 10 give 5 in or more of snow on the floor and a dry day after, for a first day 2 to 7 days out.</p></div>
-<div class="card"><b class="n">2 &middot; Check</b><h3>Two days before</h3><p>If fewer than half of the versions still call it, drop the trip. In the 20-winter test this took the hit rate from {round(100 * pol('GO', 'R5 all')['prize'] / pol('GO', 'R5 all')['trips'])}% to {round(100 * gob['prize'] / gob['trips'])}%, at the cost of 1 trip in 4.</p></div>
-<div class="card"><b class="n">3 &middot; Be there</b><h3>The night it ends</h3><p>Arrive the evening before the first day the watcher names and stay two full days. Dec and Jan are best: the snow stays.</p></div>
+<div class="card"><b class="n">1 &middot; Book</b><h3>9 in 10 versions call it</h3><p>Of the 50 European or 31 American versions, 9 in 10 give 5 in or more on the floor and a dry day after, first day 2 to 7 days out.</p></div>
+<div class="card"><b class="n">2 &middot; Look again</b><h3>Two days before</h3><p>Half the versions still call it: {cfp} of {cf} got the prize. Fewer: {ncp} of {nc}. Information, not an automatic cancel.</p></div>
+<div class="card"><b class="n">3 &middot; Be there</b><h3>The night it ends</h3><p>Arrive the evening before the first day named and stay two full days. Dec and Jan are best: the snow stays.</p></div>
 </div>
-
-<h2>How trips booked on the signal turned out</h2>
-<p class="sub">Each bar is every trip the rule would have booked in those winters, booking 3 to 6 days ahead on the forecast as it was issued then, two full days in the valley.</p>
-<div class="card">
-<h3>GO: nearly every version calls 5 in or more</h3>
-{''.join(bar(a, b, r) for a, b, r in go)}
-<h3 style="margin-top:18px">LIKELY: most versions call 5 in or more</h3>
-{''.join(bar(a, b, r) for a, b, r in lk)}
-<div class="legend">{legend}</div>
-</div>
-<p class="fine">The 3-winter set is the same forecast the watcher reads, but it is only 3 trips. The 20-winter set is the weight of the evidence. Split in halves, the 20 winters gave {round(100 * half[0]['prize'] / half[0]['trips'])}% and {round(100 * half[1]['prize'] / half[1]['trips'])}%, so read GO as about 8 in 10, give or take 1.</p>
 
 <h2>When to be there</h2>
 <div class="two">
 <div class="card"><h3>The first clear day after a storm</h3><p class="sub">120 storms of 3 in or more, 26 winters.</p>
 <div class="clear" role="img" aria-label="56 percent the same morning the snow stops, 33 percent the next morning, 11 percent later"><span style="width:56%;background:var(--g)">56% same morning</span><span style="width:33%;background:var(--g2);color:#e8f5ee">33% next</span><span style="width:11%;background:var(--a)"></span></div>
-<p class="fine">9 storms in 10 clear by the morning after the last snow. So two full days, starting the day the snow is due to end, cover it.</p></div>
+<p class="fine">9 storms in 10 clear by the morning after the last snow.</p></div>
 <div class="card"><h3>How long the snow stays on the floor</h3><p class="sub">Share of storms with bare ground by the next morning.</p>
 <div class="months"><div><b>7-10%</b><small>December, January</small></div><div><b>44%</b><small>February, March</small></div></div>
-<p class="fine">Late-season snow on bare ground is often gone in a day. In February and March you have to be there the same morning.</p></div>
+<p class="fine">In February and March you have to be there the same morning.</p></div>
 </div>
 
 <h2>How early can you know?</h2>
-<p class="sub">Waiting does not make the signal more accurate. It only changes how many storms have shown themselves yet.</p>
 <div class="card tw"><table><thead><tr><th scope="col">Days before the first day</th><th scope="col">When GO was showing, how often it was right</th><th scope="col">Share of real prize days already flagged GO</th></tr></thead><tbody>{lead_rows}</tbody></table></div>
-<p class="fine">Right-hand column from the 31-version set (6 winters). GO is strict on purpose: it catches about 4 prize spells in 10. LIKELY catches about 6 in 10 at about 7 in 10 right. There are about 4 prize spells a winter; one winter of 27 (2014-15) had none.</p>
+<p class="fine">Graded on the first, looser prize. No steady trend with lead, though the audit could not rule out a drop of 10 to 20 points at 5-7 days. GO flickers: flagged one morning, it was still flagged the next in about 6 cases in 10. Only about 1 GO a winter shows 5 or more days out.</p>
 
-<h2>Can you trust it?</h2>
-<div class="card verdict"><b>The test: yes.</b> Three forecast sets, 20 winters, and three independent checkers. The last one rebuilt the whole scoring from the written rules with its own code and got every number exactly.</div>
-<div class="card verdict warn" style="margin-top:10px"><b>How sure: about 8 in 10, not 10 in 10.</b> When GO misses, it is nearly always a storm that came with the view or the timing off, not an empty trip. No rule tested did better without becoming so rare it almost never fires.</div>
+<h2>This winter: how many storms?</h2>
+<div class="card verdict warn"><b>Nobody forecasts a number.</b> NOAA, the ski forecasters and the press give tilts ("wetter than normal", "a parade of storms"), never a count. The best substitute is the valley's own record.</div>
 <div class="two">
-<div><h3>What the checkers caught, now fixed</h3><ul class="chk fix">
-<li>The first watcher read the forecast's water amounts 3 times too low. Fixed the same night.</li>
-<li>My first "clear day" counted lulls in the middle of a storm. About 1 in 5 had the cliffs hidden on the cameras. Now a prize day must be dry in daylight and show the cliffs on the 20-winter camera record.</li>
-<li>One typing slip in the station record (15.0 in for 1.5) counted as a storm. Such reports are now left out.</li>
-<li>Different scripts graded slightly different sets of days. Now one rule for all.</li>
-</ul></div>
-<div><h3>Still limits</h3><ul class="chk no">
-<li>The exact forecast the watcher reads has only 3 winters on record. Two side tests say it should do no worse: 31 versions beat 5 on the same days (skill {sz31:.2f} against {sz5:.2f}), and the European forecast beat the American one (skill {pe:.2f} against {pg:.2f}).</li>
-<li>Snow truth comes from Hetch Hetchy on days the valley station has gaps.</li>
-<li>The view truth is cameras from 2007; before that, weather records only.</li>
-<li>Warm storms, with the snow line at the valley floor, are still the ones it misses.</li>
-</ul></div>
+<div class="card"><h3>Storms of 3 in or more on the valley floor, January to March</h3><p class="sub">{SE['jan_mar']['winters']} winters since 1950. Number of winters by storm count.</p>
+<div class="hist" role="img" aria-label="Winters by number of January to March storms: {', '.join(f'{hist[str(n)]} winters had {n}' for n in range(0, 10))}">{hbars}</div>
+<p class="fine">Typical: 3. {sum(hist[str(n)] for n in range(2, 6))} of {SE['jan_mar']['winters']} winters had 2 to 5 (green). {SE['jan_mar']['none']} had none. The last 14 winters ran lower: 2.8 on average, 3 with none. A single winter's count is good to plus or minus 1 or 2.</p></div>
+<div class="card"><h3>Does the very strong El Ni&ntilde;o help?</h3>
+<p class="src">Not on the valley floor. El Ni&ntilde;o, neutral and La Ni&ntilde;a winters all had about 3. The {len(vs)} very strong El Ni&ntilde;o winters had {min(vs.values())} to {max(vs.values())}.</p>
+<p class="src">It tilts the Sierra wet, not cold. Snow on the floor needs the snow line under 4,000 ft, and no outlook forecasts that.</p>
+<p class="fine">{SE['march_any']} of {SE['jan_mar']['winters']} winters had a 3 in storm in March.</p></div>
 </div>
+<div class="card"><h3>What the sources say</h3><ul class="src">
+<li><b>NOAA, 10 Dec:</b> a strong to very strong El Ni&ntilde;o through March, over 81% likely. <small><a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml">ENSO discussion</a></small></li>
+<li><b>NOAA Jan-Mar outlook, 17 Dec:</b> about 60-70% chance of a wetter than normal season at Yosemite (read off their map). Temperature: no tilt. <small><a href="https://www.cpc.ncep.noaa.gov/products/predictions/long_range/fxus05.html">Seasonal discussion</a></small></li>
+<li><b>Season so far, 22 Dec:</b> central Sierra snowpack 90% of normal. December was nearly dry from the 4th to the 19th. <small><a href="https://cdec.water.ca.gov/reportapp/javareports?name=DLYSWEQ">State snow report</a></small></li>
+<li><b>Next two weeks:</b> a storm train. 24-25 Dec, 26-27 Dec, then an atmospheric river 28-31 Dec, maybe into January. NOAA gives 80-90% odds of a wet 28 Dec - 1 Jan. <small><a href="https://www.cpc.ncep.noaa.gov/products/predictions/610day/fxus06.html">6-10 day discussion</a></small></li>
+<li><b>But warm.</b> The Weather Service has the snow line at 3,700-4,150 ft on Christmas Eve night (1-2 in on the floor), then 5,000-6,400 ft through 30 Dec. That is rain on the valley floor. <small><a href="https://forecast.weather.gov/product.php?site=HNX&amp;issuedby=HNX&amp;product=AFD&amp;format=txt&amp;version=1&amp;glossary=0">Hanford forecast discussion</a></small></li>
+<li><b>Ski forecasters:</b> "an onslaught of storms is possible through the New Year's holiday" (OpenSnow Tahoe, 22 Dec). Their season preview warned of "warm atmospheric rivers that bring rain and high snow levels". <small><a href="https://opensnow.com/news/post/2026-2027-winter-forecast-preview">OpenSnow preview</a></small></li>
+</ul>
+<p class="fine">My read: expect the usual 2 to 5 floor storms from January to March, a wetter winter than normal overall, and no promise the wet storms are cold enough. That is 1 or 2 GO signals between now and April, and about 1 winter in 12 gives none. Newspaper and CW3E pages could not be opened from here; those lines are left out.</p></div>
 
 <h2>What the watcher does now</h2>
 <div class="card">
-<p class="sub" style="margin-top:0">Every day about 2:50 PM Eastern it reads the same forecast files the test used and counts the versions.</p>
-<div class="lv"><span class="pill go">GO</span><span>9 in 10 versions call 5 in or more with a dry day after. You get a message with the days.</span>
-<span class="pill lk">LIKELY</span><span>Most versions call it. A heads-up, about 7 in 10.</span>
+<p class="sub" style="margin-top:0">Every day about 2:50 PM Eastern it reads both forecasts and counts the versions.</p>
+<div class="lv"><span class="pill go">GO</span><span>9 in 10 versions of either forecast call 5 in or more with a dry day after. You get a message with the days and both counts.</span>
+<span class="pill lk">LIKELY</span><span>6 in 10 call it. A heads-up.</span>
 <span class="pill wt">WATCHING</span><span>A third call it. Logged, no message.</span>
-<span class="pill bl">DROP</span><span>Two days out, fewer than half still call a storm you were told about.</span></div>
-<p class="fine">Tonight's reading: watching Sat 26 Dec. 7 of 50 European versions and 18 of 31 American ones call a prize day. The old watcher had Fri 25 Dec as a heads-up; the tested rule reads that system as mostly rain on the valley floor. The cameras will settle it this weekend.</p>
+<span class="pill bl">ERROR</span><span>It could not read the forecast. You are told, so silence always means "no storm".</span></div>
+<p class="fine"><b>First live case:</b> on Sun 20 Dec the rule read GO for Tue 22 Dec (47 of 50 versions), and LIKELY the day before. Tuesday was cloudless with full snow on the trees. The station's snow total is not in yet. <b>Today:</b> watching Sat-Sun 26-27 Dec only (13 of 50 and 16 of 31), mostly rain on the floor.</p>
 </div>
 
-<h2>A correction to the first report</h2>
-<p class="fine">The first report said "9 in 10". That was for a looser question: did 3 in or more fall within a day either side of the days named. This report scores what you would actually fly for, a clear day with fresh snow during a 2-day stay. On that, the honest number is about 8 in 10.</p>
+<h2>Still weak</h2>
+<ul class="chk no">
+<li>The valley station is blank on most winter days from 2001 to 2010, so a third of the prizes lean on Hetch Hetchy.</li>
+<li>Before 2007 there are no cameras, and before 2017 only one weather reanalysis for cloud.</li>
+<li>Getting there is not in the test: chain controls, closed roads, late flights. Half the GO trips were booked 3 days ahead.</li>
+<li>The European forecast has 3 winters on record. Its three GO storms were the same ones the American forecast called.</li>
+</ul>
 
 <h2>What is next</h2>
-<div class="card verdict blue"><b>Your call (Y46):</b> act on GO only, about 1-2 chances a winter at about 8 in 10, or also on LIKELY, about 3 chances at about 7 in 10. Then I build the flight, room and car plan around it (Y47).</div>
+<div class="card verdict blue"><b>Your call (Y46):</b> act on GO only, 1-2 chances a winter at about 7 in 10, or also on LIKELY, about 3 chances at about 6 in 10 with 1 trip in 9 empty. Then I build the flight, room and car plan around it (Y47).</div>
 </main></body></html>'''
 open(sys.argv[1], 'w').write(page)
-print(len(page), 'GO total', tot, tp, tn)
+print(len(page), 'GO trips', tot, 'as defined', p0, 'strict', p1, 'floor', p2, 'view', view, 'nothing', noth)
