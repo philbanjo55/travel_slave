@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+"""Fault tests for watch.py version 3 on stored days (no download): lost versions, a late run, no forecast at all.
+  python3 test_watch_faults.py     (exit 1 on any failure)"""
+import sys, os, io, json, csv, gzip, glob, collections, contextlib, random
+sys.argv = ['x', 'x']
+import chase as C, ab, watch
+here = os.path.dirname(os.path.abspath(__file__)); day = C.day
+R = collections.defaultdict(list)
+for f in sorted(glob.glob(os.path.join(here, 'gefs', '*.csv.gz'))):
+    for r in csv.DictReader(gzip.open(f, 'rt')): R[r['init']].append((r['member'], r['kind'], int(r['hour']), float(r['value'])))
+watch.nws = lambda: {}; watch.alerts = lambda: []
+def run(date, gefs, ecmwf=lambda d: []):
+    watch.F.gefs_day = gefs; watch.F.ecmwf_day = ecmwf; watch.argv = ['watch.py', '--date', date]; watch.NOTES.clear(); watch.RAWP.clear()
+    buf = io.StringIO(); code = 0
+    try:
+        with contextlib.redirect_stdout(buf): watch.main()
+    except SystemExit as e: code = e.code
+    t = buf.getvalue(); return json.loads(t[:t.rindex('VERDICT')]), t[t.rindex('VERDICT'):].strip(), code
+full = lambda d: R.get(d.strftime('%Y%m%d'), [])
+def lose(k, seed=1):
+    def f(d):
+        rows = full(d); mem = sorted({r[0] for r in rows}); drop = set(random.Random(seed).sample(mem, k))
+        return [r for r in rows if r[0] not in drop]
+    return f
+bad = []
+def check(name, cond, info=''):
+    print(('PASS ' if cond else 'FAIL ') + name, info); bad.append(name) if not cond else None
+FLY = ['2021-12-10', '2024-02-27', '2026-02-13']          # mornings the test flew on with 9 in 10 (stored GEFS)
+for d in FLY:
+    o, v, c = run(d, full); check(f'{d} complete run says FLY TOMORROW', o['verdict'] == 'FLY TOMORROW' and o['status'] == 'partial', v[:60])   # partial: no European run in this test
+    for k in (1, 3, 6):
+        res = [run(d, lose(k, s))[0] for s in range(1, 11)]
+        fly = sum(o['verdict'] == 'FLY TOMORROW' for o in res); shown = sum(o['verdict'] in ('FLY TOMORROW', 'POSSIBLE') for o in res)
+        said = all(any('arrived' in n for n in o['notes']) and o['status'] == 'partial' for o in res)
+        short = all(o['verdict'] == 'FLY TOMORROW' or any('too few arrived' in n for n in o['notes']) or o['best']['why']['share'] < 0.9 for o in res)
+        check(f'{d} with {k} of 31 versions lost: never silent (FLY {fly}, FLY or POSSIBLE {shown} of 10), says how many arrived, flags a short run', shown == 10 and said and short)
+    o, v, c = run(d, lose(8)); check(f'{d} with 8 of 31 lost: run not used, falls back or errors loudly', o['verdict'] != 'none' or c == 2, v[:110])
+o, v, c = run('2026-02-13', lambda d: [], lambda d: []); check('no forecast at all: ERROR and exit code 2', o['verdict'] == 'ERROR' and c == 2, v[:80])
+late = lambda d: [] if str(d) == '2026-02-14' else full(d)
+o, v, c = run('2026-02-14', late); check('today\'s run missing: reads yesterday\'s and says so', o['run_days_old']['gefs'] == 1 and any('not complete' in n for n in o['notes']), v[:120] + ' level ' + o['verdict'])
+half = lambda d: [r for r in full(d) if r[2] <= 120]
+o, v, c = run('2026-02-13', half); check('half-uploaded run (hours to 120 only): not used', o['run_days_old']['gefs'] in (1, None), v[:120])
+o, v, c = run('2026-01-20', full); check('a quiet day stays quiet', o['verdict'] in ('none', 'WATCHING'), v)
+sys.exit(1 if bad else 0)

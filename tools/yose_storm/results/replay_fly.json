@@ -1,0 +1,76 @@
+{
+ "gefs": {
+  "days": 907,
+  "day_old_fallback": 0,
+  "cells": 5442,
+  "same": 5442,
+  "verdicts": {
+   "none": 761,
+   "WATCHING": 61,
+   "HEADS-UP": 28,
+   "POSSIBLE": 6,
+   "LATE": 47,
+   "FLY TOMORROW": 4
+  },
+  "differences": [],
+  "test_strong_trips": 4,
+  "strong_trip_mornings_called_FLY": 4,
+  "test_B_trips": 9,
+  "B_trip_mornings_called_FLY_or_POSSIBLE": 9,
+  "watcher_FLY_days": 4,
+  "watcher_FLY_or_POSSIBLE_days": 10
+ },
+ "gefs11": {
+  "days": 544,
+  "day_old_fallback": 0,
+  "cells": 3264,
+  "same": 3264,
+  "verdicts": {
+   "none": 415,
+   "WATCHING": 54,
+   "LATE": 43,
+   "HEADS-UP": 25,
+   "FLY TOMORROW": 4,
+   "POSSIBLE": 3
+  },
+  "differences": [],
+  "test_strong_trips": 4,
+  "strong_trip_mornings_called_FLY": 4,
+  "test_B_trips": 6,
+  "B_trip_mornings_called_FLY_or_POSSIBLE": 6,
+  "watcher_FLY_days": 4,
+  "watcher_FLY_or_POSSIBLE_days": 7
+ },
+ "ecmwf": {
+  "days": 454,
+  "day_old_fallback": 1,
+  "cells": 2718,
+  "same": 2717,
+  "verdicts": {
+   "none": 379,
+   "WATCHING": 55,
+   "LATE": 12,
+   "HEADS-UP": 4,
+   "POSSIBLE": 3
+  },
+  "differences": [
+   [
+    "2024-01-09",
+    3,
+    "watcher low",
+    "test HEADS-UP",
+    [
+     23,
+     51
+    ],
+    null
+   ]
+  ],
+  "test_strong_trips": 0,
+  "strong_trip_mornings_called_FLY": 0,
+  "test_B_trips": 2,
+  "B_trip_mornings_called_FLY_or_POSSIBLE": 2,
+  "watcher_FLY_days": 0,
+  "watcher_FLY_or_POSSIBLE_days": 3
+ }
+}

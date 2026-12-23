@@ -122,7 +122,7 @@ def gefs11_day(d):
 def ecmwf_day(d):
     """one 00Z start day -> [(member, kind, hour, value)]"""
     init = d.strftime('%Y%m%d')
-    TP = list(range(18, 235, 6)); T = list(range(24, 229, 12))
+    TP = list(range(18, 241, 6)); T = list(range(24, 229, 12))     # to hour 240 since 23 Dec 2026 (the fly-tomorrow call looks 8 days ahead)
     tasks = [(init, s, ('tp', 't') if s in T and s in TP else ('tp',) if s in TP else ('t',)) for s in sorted(set(TP) | set(T))]
     tot = {}; rows = []
     with cf.ProcessPoolExecutor(os.cpu_count() or 4) as ex:
