@@ -4,7 +4,7 @@
   python3 ens_fetch.py gefs  <YYYY-MM> [max_days]     NOAA GEFS as run, 31 versions (AWS; from 2020-10)
 Writes tools/yose_storm/<source>/<YYYY-MM>.csv.gz: init,member,kind,hour,value
   kind p = precipitation in mm over the 6 hours ending at `hour`; kind t = 850 hPa temperature (K) at `hour`.
-ECMWF precipitation is stored as a running total, so 6-hour amounts are differences of the totals (hours 18..234);
+ECMWF precipitation is stored as a running total, so 6-hour amounts are differences of the totals (hours 18..240);
 its temperature is read every 12 hours (24..228). GEFS: 6-hour buckets and temperature every 6 hours (6..240).
 Only single fields are fetched (byte ranges from the index files). Needs: pip install eccodes."""
 import sys, os, gzip, json, time, calendar, datetime as dt, urllib.request, concurrent.futures as cf

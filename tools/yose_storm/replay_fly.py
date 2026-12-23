@@ -13,7 +13,7 @@ def rows(src):
         for r in csv.DictReader(gzip.open(f, 'rt')):
             d[r['init']].append((r['member'], r['kind'], int(r['hour']), float(r['value'])))
     return d
-watch.nws = lambda: {}; watch.alerts = lambda: []
+watch.setup(); watch.nws = lambda: {}; watch.alerts = lambda: []
 AR.runs(); AR.RUNS['ecmwf'], AR.PM0['ecmwf'] = AR.load('ecmwf')
 OUT = {}
 for src, slot, nver in (('gefs', 'gefs', 31), ('gefs11', 'gefs', 21), ('ecmwf', 'ecmwf', 50)):
@@ -40,7 +40,7 @@ for src, slot, nver in (('gefs', 'gefs', 31), ('gefs11', 'gefs', 21), ('ecmwf', 
             s = {x: AR.fires(run, i, L, AR.rule(x, (3, 8))) is not None for x in (0.9, 0.6, 0.5)}
             sf = AR.fstart(run, i, L); sf = L if sf is None else sf
             exp = 'FLY TOMORROW' if s[0.9] and sf == 2 and dry else 'POSSIBLE' if s[0.6] and sf == 2 and dry else 'LATE' if s[0.6] and (sf < 2 or (sf == 2 and not dry)) else 'HEADS-UP' if s[0.5] else 'low'
-            got = row['level'] if row['level'] not in ('none', 'WATCHING') else 'low'
+            got = {'none': 'low', 'WATCHING': 'low', 'UNDER THE BAR': 'HEADS-UP'}.get(row['level'], row['level'])
             cells += 1; same += got == exp
             if got != exp: diffs.append((str(i), L, 'watcher ' + got, 'test ' + exp, row[slot]['payoff_5in'], row.get('why')))
     strong = {t.i for t in AR.simulate(run, AR.rule(0.9, (3, 8)), 'last')}; b = {t.i for t in AR.simulate(run, AR.rule(0.6, (3, 8)), 'last')}

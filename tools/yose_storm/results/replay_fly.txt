@@ -1,4 +1,4 @@
-gefs {"days": 907, "day_old_fallback": 0, "cells": 5442, "same": 5442, "verdicts": {"none": 761, "WATCHING": 61, "HEADS-
-gefs11 {"days": 544, "day_old_fallback": 0, "cells": 3264, "same": 3264, "verdicts": {"none": 415, "WATCHING": 54, "LATE
-ecmwf {"days": 454, "day_old_fallback": 1, "cells": 2718, "same": 2717, "verdicts": {"none": 379, "WATCHING": 55, "LATE"
+gefs {"days": 907, "day_old_fallback": 0, "cells": 5442, "same": 5442, "verdicts": {"none": 761, "WATCHING": 61, "HEADS-UP": 19, "POSSIBLE": 6, "UNDER THE BAR": 10, "LATE": 46, "FLY TOMORROW": 4}, "test_strong_trips": 4, "strong_trip_mornings_called_FLY": 4, "test_B_trips": 9, "B_trip_mornings_called_FLY_or_POSSIBLE": 9, "watche
+gefs11 {"days": 544, "day_old_fallback": 0, "cells": 3264, "same": 3264, "verdicts": {"none": 415, "WATCHING": 54, "LATE": 43, "UNDER THE BAR": 11, "HEADS-UP": 14, "FLY TOMORROW": 4, "POSSIBLE": 3}, "test_strong_trips": 4, "strong_trip_mornings_called_FLY": 4, "test_B_trips": 6, "B_trip_mornings_called_FLY_or_POSSIBLE": 6, "watc
+ecmwf {"days": 454, "day_old_fallback": 1, "cells": 2718, "same": 2717, "verdicts": {"none": 379, "WATCHING": 55, "LATE": 12, "HEADS-UP": 4, "POSSIBLE": 3}, "test_strong_trips": 0, "strong_trip_mornings_called_FLY": 0, "test_B_trips": 2, "B_trip_mornings_called_FLY_or_POSSIBLE": 2, "watcher_FLY_days": 0, "watcher_FLY_or_POSSIBLE
    DIFF ('2024-01-09', 3, 'watcher low', 'test HEADS-UP', [23, 51], None)

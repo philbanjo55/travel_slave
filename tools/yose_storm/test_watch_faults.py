@@ -8,7 +8,7 @@ here = os.path.dirname(os.path.abspath(__file__)); day = C.day
 R = collections.defaultdict(list)
 for f in sorted(glob.glob(os.path.join(here, 'gefs', '*.csv.gz'))):
     for r in csv.DictReader(gzip.open(f, 'rt')): R[r['init']].append((r['member'], r['kind'], int(r['hour']), float(r['value'])))
-watch.nws = lambda: {}; watch.alerts = lambda: []
+watch.setup(); watch.nws = lambda: {}; watch.alerts = lambda: []
 def run(date, gefs, ecmwf=lambda d: []):
     watch.F.gefs_day = gefs; watch.F.ecmwf_day = ecmwf; watch.argv = ['watch.py', '--date', date]; watch.NOTES.clear(); watch.RAWP.clear()
     buf = io.StringIO(); code = 0
@@ -40,5 +40,30 @@ late = lambda d: [] if str(d) == '2026-02-14' else full(d)
 o, v, c = run('2026-02-14', late); check('today\'s run missing: reads yesterday\'s and says so', o['run_days_old']['gefs'] == 1 and any('not complete' in n for n in o['notes']), v[:120] + ' level ' + o['verdict'])
 half = lambda d: [r for r in full(d) if r[2] <= 120]
 o, v, c = run('2026-02-13', half); check('half-uploaded run (hours to 120 only): not used', o['run_days_old']['gefs'] in (1, None), v[:120])
+# ---- added after the code review (23 Dec 2026)
+def tcut(keep):                     # temperatures only at the hours `keep` allows
+    return lambda d: [r for r in full(d) if r[1] != 't' or keep(r[2])]
+o, v, c = run('2026-02-13', tcut(lambda h: h % 24 == 0)); check('temperatures only every 24 h: never a quiet day', o['verdict'] == 'ERROR' and c == 2, v[:90])
+o, v, c = run('2021-12-10', tcut(lambda h: h not in (54, 60, 66))); check('no temperature within 6 h of one step, every version: run not used, said so', o['verdict'] == 'ERROR' or o['run_days_old']['gefs'] == 1, v[:90])
+def tcut_some(d):
+    rows = full(d); mem = sorted({r[0] for r in rows})[:5]
+    return [r for r in rows if not (r[1] == 't' and r[2] in (78, 84, 90) and r[0] in mem)]
+o, v, c = run('2021-12-10', tcut_some); check('a temperature hole in 5 of 31 versions: those count as not arrived, and the message says so', o['versions']['gefs'] == 26 and any('26 of 31 versions arrived' in n for n in o['notes']) and o['status'] == 'partial', v[:120] + ' | level ' + o['verdict'])
+def pcut(k):
+    def f(d):
+        rows = full(d); mem = sorted({r[0] for r in rows})[:k]
+        return [r for r in rows if not (r[0] in mem and r[2] > 216)]
+    return f
+o, v, c = run('2021-01-22', pcut(3)); check('3 of 31 versions stop at hour 216: the far days say how many versions reach them', any('reach' in n for n in o['notes']) and o['status'] == 'partial', v[:140])
+o, v, c = run('2021-01-22', pcut(31)); check('every version stops at hour 216: the 8-days-ahead call is not made quietly', any('reach' in n for n in o['notes']) or o['status'] != 'ok', v[:140] + ' | level ' + o['verdict'])
+o, v, c = run('2021-12-10', full); w = o['best']['why']
+check('FLY TOMORROW dates: fly tomorrow, storm the day after, clear day and stay as in the test', w['fly_on'] == '2021-12-11' and w['storm_starts'] == '2021-12-12' and w['clear_day'] == '2021-12-15' and w['stay_through'] == '2021-12-16' and w['decision_morning'] == '2021-12-10', str({k: w[k] for k in ('fly_on', 'storm_starts', 'clear_day', 'clear_day_most_likely', 'stay_through', 'fly_home_from')}))
+o, v, c = run('2021-12-11', full); check('the morning after: LATE row carries the storm start, no fly_on', o['verdict'] == 'LATE' and o['best']['why']['fly_on'] is None, v[:60])
+import subprocess, tempfile, shutil
+tmp = tempfile.mkdtemp(); shutil.copy(os.path.join(here, 'watch.py'), tmp); shutil.copy(os.path.join(here, 'rule.json'), tmp)
+r = subprocess.run([sys.executable, os.path.join(tmp, 'watch.py')], capture_output=True, text=True)
+check('a broken install (modules missing): VERDICT: ERROR and exit code 2', r.returncode == 2 and 'VERDICT: ERROR' in r.stdout, r.stdout.strip().split('\n')[-1][:100])
+def boom(d): raise RuntimeError('host unreachable')
+o, v, c = run('2026-02-13', full, boom); check('one forecast host down: the other is read, status partial, said so', o['verdict'] == 'FLY TOMORROW' and o['status'] == 'partial' and any('ecmwf could not be read' in n for n in o['notes']), v[:120])
 o, v, c = run('2026-01-20', full); check('a quiet day stays quiet', o['verdict'] in ('none', 'WATCHING'), v)
 sys.exit(1 if bad else 0)

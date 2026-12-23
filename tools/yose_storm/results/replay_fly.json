@@ -7,9 +7,10 @@
   "verdicts": {
    "none": 761,
    "WATCHING": 61,
-   "HEADS-UP": 28,
+   "HEADS-UP": 19,
    "POSSIBLE": 6,
-   "LATE": 47,
+   "UNDER THE BAR": 10,
+   "LATE": 46,
    "FLY TOMORROW": 4
   },
   "differences": [],
@@ -29,7 +30,8 @@
    "none": 415,
    "WATCHING": 54,
    "LATE": 43,
-   "HEADS-UP": 25,
+   "UNDER THE BAR": 11,
+   "HEADS-UP": 14,
    "FLY TOMORROW": 4,
    "POSSIBLE": 3
   },
