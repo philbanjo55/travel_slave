@@ -1,87 +1,84 @@
 #!/usr/bin/env python3
 """Trip simulator for the storm watch: book and bail on the forecast as issued, winter by winter, and count what
 each trip got. Same definitions as chase.py.
-  [TRIP=2] python3 policy.py <source> [train|test|all] [--json out.json]
-A policy: on the morning that is `commit` days before a trip's first full day, book if the share of versions calling a
-payoff day on the trip's days is >= `share`. Optional bail: `bail` days before, cancel if the share has dropped below
-`keep`; with +move the trip is first re-timed to the best start from a day earlier to two days later. One trip at a time. A trip = `TRIP` full days on site (arrive the evening before).
-Outcome of a trip: payoff (a clear day with 3 in+ of new snow while there), late/early (a payoff day within 2 days
-outside the trip), storm but no clear day, small snow (1-3 in), bust (under 1 in)."""
+  [TRIP=2] python3 policy.py <ecmwf|gefs|reforecast|both> [all|train|test] [--json out.json]
+A policy = (share, need, earliest, latest, bail). Each morning, look at the 2-day trips whose first full day is
+`latest`..`earliest` days ahead; if the share of versions calling a payoff day (with `need` inches) is >= `share` for
+one of them and no trip is already booked, book the one with the highest share (the nearer one on a tie).
+bail: two days before the trip's first day, cancel if the share (at 3 in) has fallen below `bail`; None = never.
+A trip = arrive the evening before, 2 full days on site. Outcomes: prize (a payoff day while there), part (a clear day
+with 1-3 in of new snow while there), day off (a payoff day the day before or after the trip), snow no view (3 in+ but
+never clear while there), nothing."""
 import sys, os, json, collections
 argv = sys.argv[:]
-import chase as C
+import chase as C, tune as T, exam as E
 day = C.day; TRIP = C.TRIP
 
 def outcome(X):
     v = C.any_in(C.payoff, X, TRIP)
-    if v: return 'payoff'
+    if v: return 'prize'
     if v is None: return None
-    near = [C.payoff(X + k * day) for k in (-2, -1, TRIP, TRIP + 1)]
-    if any(near): return 'mistimed'
-    s = [C.fresh(X + k * day) for k in range(-1, TRIP + 1)]; s = [x for x in s if x is not None]
-    m = max(s) if s else 0
-    return 'storm, no clear day' if m >= C.MIN_IN else 'small snow' if m >= 1 else 'bust'
+    if any(C.clear(X + k * day) and (C.fresh(X + k * day) or 0) >= 1 for k in range(TRIP)): return 'part'
+    if any(C.payoff(X + k * day) for k in (-1, TRIP)): return 'day off'
+    s = [C.fresh(X + k * day) for k in range(0, TRIP)]; s = [x for x in s if x is not None]
+    return 'snow no view' if s and max(s) >= C.MIN_IN else 'nothing'
 
-def run(B, score, scale, nver, commit, share, bail=None, keep=None, kind='payoff', shift=False):
-    trips = []; busy_until = None; cancelled = []
-    for i in score:
-        X = i + commit * day
-        if busy_until and X <= busy_until: continue
-        r = C.frac(B[i], commit, scale, kind)
-        if r is None or r[1] < nver * 0.8 or r[0] + 1e-9 < share: continue
-        if bail:
-            i2 = X - bail * day
-            r2 = C.frac(B[i2], bail, scale, kind) if i2 in B else None
-            if shift and i2 in B:                    # re-time: the best start within a day earlier .. two days later
-                best = (r2[0] if r2 else -1, 0)
-                for sh in (-1, 1, 2):
-                    r3 = C.frac(B[i2], bail + sh, scale, kind)
-                    if r3 is not None and r3[0] > best[0] + 1e-9: best = (r3[0], sh)
-                if best[0] >= 0: r2 = (best[0], 0); X0 = X; X = X + best[1] * day
-            if r2 is not None and r2[0] + 1e-9 < keep:
-                cancelled.append((X, outcome(X))); busy_until = X - day; continue
+def run(B, inits, nver, share, need, earliest, latest, bail):
+    trips = []; cancelled = []; busy = None
+    for i in inits:
+        best = None
+        for L in range(latest, earliest + 1):
+            X = i + L * day
+            if busy and X <= busy + day: continue
+            r = T.frac(B[i], L, 1.0, need)
+            if r is None or r[1] < nver * 0.8 or r[0] + 1e-9 < share: continue
+            if best is None or r[0] > best[0] + 1e-9: best = (r[0], L, X)
+        if not best: continue
+        _, L, X = best
+        if bail is not None and L > 2:
+            i2 = X - 2 * day
+            r2 = T.frac(B[i2], 2, 1.0, C.MIN_IN) if i2 in B else None
+            if r2 is not None and r2[0] + 1e-9 < bail:
+                cancelled.append((X, L, outcome(X))); busy = X - day; continue
         o = outcome(X)
         if o is None: continue
-        trips.append((X, o)); busy_until = X + (TRIP - 1) * day
+        trips.append((X, L, o)); busy = X + (TRIP - 1) * day
     return trips, cancelled
 
 def main():
     src = argv[1]; which = argv[2] if len(argv) > 2 else 'all'
     arg = dict(zip(argv[3::2], argv[4::2]))
-    B = C.build(C.load_fc(src))
-    allin = sorted(i for i in B if i.month in (11, 12, 1, 2, 3))
-    def split(i, w): return w == 'all' or (C.wyear(i) % 2 == 1) == (w == 'train')
-    train = [i for i in allin if split(i, 'train' if which != 'all' else 'all')]
-    score = [i for i in allin if split(i, which)]
-    scale = float(arg['--scale']) if '--scale' in arg else C.fit_scale(B, train)[0]
-    nver = collections.Counter(len(B[i]) for i in score).most_common(1)[0][0]
-    winters = sorted({C.wyear(i) for i in score}); W = len(winters)
-    days = sorted({i + k * day for i in score for k in range(1, 9)})
-    eps = []
-    for d in (d for d in days if C.payoff(d)):
-        if eps and (d - eps[-1][-1]).days <= 2: eps[-1].append(d)
-        else: eps.append([d])
-    print(f'{src} {which}: winters {winters[0]}-{winters[-1]} ({W}), versions {nver}, scale {scale}, trip {TRIP} days, payoff episodes {len(eps)} ({len(eps) / W:.1f} a winter)')
-    grid = [0.6, 0.8, 1.0] if nver <= 6 else [0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+    fit_on = (lambda i: C.wyear(i) % 2 == 1) if which != 'all' else (lambda i: True)
+    if src == 'both':
+        Be, se = E.scaled('ecmwf', fit_on); Bg, sg = E.scaled('gefs', fit_on)
+        B = {i: {**{'e' + k: v for k, v in Be[i].items()}, **{'g' + k: v for k, v in Bg[i].items()}} for i in Be if i in Bg}
+    else:
+        B, s = E.scaled(src, fit_on)
+    inits = sorted(i for i in B if i.month in (11, 12, 1, 2, 3) and (which == 'all' or (C.wyear(i) % 2 == 1) == (which == 'train'))
+                   and C.snow(i + 3 * day) is not None and C.snow(i + 8 * day) is not None)
+    nver = collections.Counter(len(B[i]) for i in inits).most_common(1)[0][0]
+    wint = sorted({C.wyear(i) for i in inits}); W = len(wint)
+    eps = T.episodes(inits)
+    print(f'{src} {which}: winters {wint[0]}-{wint[-1]} ({W}), versions {nver}, trip {TRIP} days, payoff episodes {len(eps)} ({len(eps) / W:.1f} a winter)')
+    shares = [0.6, 0.8, 1.0] if nver <= 6 else [0.5, 0.6, 0.7, 0.8, 0.9]
     rows = []
-    print('commit days ahead | share needed | bail | trips a winter | payoff % | mistimed % | storm no clear % | small % | bust % | cancelled a winter (of them would have paid %) | episodes got %')
-    for commit in (2, 3, 4, 5, 6, 7):
-        for share in grid:
-            for bail, keep, shift in ((None, None, False), (2, 0.6, False), (2, 0.6, True), (2, 0.8, True)):
-                if bail and commit <= bail: continue
-                trips, canc = run(B, score, scale, nver, commit, share, bail, keep, shift=shift)
-                n = len(trips)
-                c = collections.Counter(o for _, o in trips)
-                got = sum(1 for e in eps if any(X <= d <= X + (TRIP - 1) * day for X, o in trips for d in e))
-                cp = sum(1 for _, o in canc if o == 'payoff')
-                row = dict(commit=commit, share=share, bail=bail, keep=keep, shift=shift, trips=n, per_winter=n / W, **{k: c.get(k, 0) for k in ('payoff', 'mistimed', 'storm, no clear day', 'small snow', 'bust')},
-                           cancelled=len(canc), cancelled_paid=cp, episodes=len(eps), got=got)
-                rows.append(row)
-                if n:
-                    pc = lambda k: f'{100 * c.get(k, 0) / n:.0f}'
-                    print(f' {commit}d | {share:.1f} | {"-" if not bail else f"{bail}d<{keep:.1f}" + ("+move" if shift else "")} | {n / W:.1f} | {pc("payoff")} | {pc("mistimed")} | {pc("storm, no clear day")} | {pc("small snow")} | {pc("bust")} | '
-                          f'{len(canc) / W:.1f} ({100 * cp / len(canc) if canc else 0:.0f}) | {100 * got / len(eps):.0f}')
-    if '--json' in arg: json.dump(dict(source=src, which=which, scale=scale, versions=nver, winters=winters, trip=TRIP, rows=rows), open(arg['--json'], 'w'))
+    print('share | need | book window (days ahead) | bail | trips a winter | prize % | part % | day off % | snow no view % | nothing % | cancelled a winter (would have been a prize %) | episodes got %')
+    for need in (C.MIN_IN, 5.0):
+        for share in shares:
+            for earliest, latest in ((3, 2), (4, 3), (5, 3), (6, 3), (6, 4), (7, 5)):
+                for bail in (None, 0.5):
+                    trips, canc = run(B, inits, nver, share, need, earliest, latest, bail)
+                    n = len(trips); c = collections.Counter(o for _, _, o in trips)
+                    got = sum(1 for e in eps if any(X <= d <= X + (TRIP - 1) * day for X, _, o in trips for d in e))
+                    cp = sum(1 for _, _, o in canc if o == 'prize')
+                    lead = sum(L for _, L, _ in trips) / n if n else 0
+                    rows.append(dict(share=share, need=need, earliest=earliest, latest=latest, bail=bail, trips=n, winters=W, mean_lead=lead,
+                                     **{k: c.get(k, 0) for k in ('prize', 'part', 'day off', 'snow no view', 'nothing')}, cancelled=len(canc), cancelled_prize=cp, episodes=len(eps), got=got))
+                    if n:
+                        pc = lambda k: f'{100 * c.get(k, 0) / n:.0f}'
+                        print(f' {share:.1f} | {need:.0f} | {latest}-{earliest} | {"-" if bail is None else bail} | {n / W:.1f} | {pc("prize")} | {pc("part")} | {pc("day off")} | {pc("snow no view")} | {pc("nothing")} | '
+                              f'{len(canc) / W:.1f} ({100 * cp / len(canc) if canc else 0:.0f}) | {100 * got / len(eps):.0f}')
+    if '--json' in arg: json.dump(dict(source=src, which=which, versions=nver, winters=wint, trip=TRIP, rows=rows), open(arg['--json'], 'w'))
 
 if __name__ == '__main__':
     main()
