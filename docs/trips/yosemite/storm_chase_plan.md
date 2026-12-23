@@ -20,7 +20,7 @@ A GO comes about 4 days ahead, so a valley room booked on a ping puts one night'
 |---|---|---|---|
 | Valley Lodge / Ahwahnee / Curry Village | 7 days before arrival; after that the first night is lost | 0 | page |
 | Yosemite View Lodge, El Portal (Hwy 140, low road) | inside 7 days: 25% of the first night + $15; day of arrival: first night | about 25 min | 2nd hand |
-| Tenaya, Fish Camp (Hwy 41, high road) | 4 PM Pacific, 2 days before arrival (not on advance-purchase rates) | about 1 h 5 | 2nd hand |
+| Tenaya, Fish Camp (Hwy 41, high road) | 48 hours before the 4 PM check-in; later costs one night + tax; a change inside 48 h makes it non-refundable (not on non-refundable rates) | about 1 h 5 | page (visittenaya.com policies, 23 Dec) |
 | Mariposa chain hotels (Hwy 140) | depends on the rate; flexible rates usually 24-48 h | about 1 h 5 | not verified |
 | Rush Creek / Evergreen (Hwy 120) | 7 days; no date changes | 40 min / 1 h+ | 2nd hand |
 Curry Village is shut from 4 Jan through at least 26 Jan 2027 (park's Yosemite Guide). [page]
@@ -42,8 +42,9 @@ Curry Village is shut from 4 Jan through at least 26 Jan 2027 (park's Yosemite G
   cars are not exempt. Highway 140 (Mariposa, El Portal) is the low road and needs chains least often. Park road line
   209/372-0200, then 1, 1. [page: nps.gov/yose chains, read 23 Dec 2026]
 - The big rental companies do not supply chains and mostly forbid fitting them; no guaranteed AWD. [2nd hand]
-- Turo: a refundable trip cancels free until 24 h before it starts; Fresno hosts list AWD Jeeps with chains as an
-  extra. [2nd hand; Phil's own Turo booking shows the same 24 h rule]
+- Turo: "Guests may cancel free of charge up to 24 hours before their scheduled trip start time"; booked inside 24 h,
+  one hour to cancel; if the host cancels, a full refund. [page: turo.com/us/en/policies/cancellation, 23 Dec]
+  Fresno hosts list AWD Jeeps with chains as an extra. [2nd hand]
 - Fallback: park at a YARTS stop on Highway 140 (Mariposa or El Portal) and ride the bus in; the park itself suggests
   it. Four runs in, three out a day in winter. [page for the suggestion; times 2nd hand]
 - No gas in the valley; El Portal has 24-hour pumps. Entrance $35 a car. No entry reservation announced for 2027;
@@ -58,3 +59,6 @@ Curry Village is shut from 4 Jan through at least 26 Jan 2027 (park's Yosemite G
    before) in time if he drops it.
 Open: valley room on GO or stay outside (Phil's call); whether his 3-7 Mar lodge booking can be moved onto storm dates
 that are under 7 days away (the policy does not say); confirm every 2nd-hand line at the provider's page.
+Not readable from the session (23 Dec): aa.com and transportation.gov refuse automated readers (not worked around),
+united.com timed out, yarts.com redirects to a host that is not allowed. The airline lines stay 2nd hand: read the fare
+rules on the booking screen before paying.
