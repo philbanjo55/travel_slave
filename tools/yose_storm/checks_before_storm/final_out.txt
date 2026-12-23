@@ -1,0 +1,150 @@
+
+================ big: 9.6 winters. Rule A with no travel limit (arrive the day before the clear day): 23 trips, strict prize 20, nothing 0, 2 nights
+--- TRAVEL THE DAY AFTER GO (GO only counts if the forecast has tomorrow dry and the storm starting later)
+  GO at     window | trips  /winter | in before snow | strict prize among those (+stay up to 3 more days) | nothing | part / snow-no-view / day-off | not in: wet travel day | nights (with extension) | prizes-in /winter | GOs that lengthened a stay | prize/in when the day before travel was dry too | nights per prize
+  9 in 10          2-7 |   7  0.73 |   7 |   7 (  7) |  0 | 0 / 0 / 0 | 0 | 5.3 (5.3) | 0.73 | 0 | 6/6 | 5.3
+  9 in 10          3-8 |   8  0.83 |   8 |   8 (  8) |  0 | 0 / 0 / 0 | 0 | 5.6 (5.6) | 0.83 | 0 | 7/7 | 5.6
+  9 in 10          4-9 |   8  0.83 |   8 |   8 (  8) |  0 | 0 / 0 / 0 | 0 | 5.6 (5.6) | 0.83 | 0 | 7/7 | 5.6
+  8 in 10          2-7 |   8  0.83 |   8 |   7 (  7) |  0 | 0 / 1 / 0 | 0 | 5.4 (5.9) | 0.73 | 0 | 6/7 | 6.1
+  8 in 10          3-8 |   9  0.94 |   9 |   8 (  8) |  0 | 0 / 1 / 0 | 0 | 5.8 (6.2) | 0.83 | 0 | 7/8 | 6.5
+  8 in 10          4-9 |   9  0.94 |   9 |   8 (  8) |  0 | 0 / 1 / 0 | 0 | 5.8 (6.2) | 0.83 | 0 | 7/8 | 6.5
+  7 in 10          2-7 |  11  1.14 |  11 |   8 (  9) |  0 | 0 / 3 / 0 | 0 | 6.3 (7.2) | 0.83 | 1 | 6/9 | 8.6
+  7 in 10          3-8 |  11  1.14 |  11 |   9 (  9) |  0 | 0 / 2 / 0 | 0 | 7.0 (7.6) | 0.94 | 2 | 6/8 | 8.6
+  7 in 10          4-9 |  11  1.14 |  11 |   9 (  9) |  0 | 0 / 2 / 0 | 0 | 7.0 (7.6) | 0.94 | 2 | 6/8 | 8.6
+  6 in 10          2-7 |  15  1.56 |  15 |  10 ( 12) |  0 | 1 / 3 / 1 | 0 | 6.5 (7.2) | 1.04 | 1 | 8/11 | 9.7
+  6 in 10          3-8 |  16  1.67 |  16 |  13 ( 13) |  0 | 1 / 2 / 0 | 0 | 6.9 (7.3) | 1.35 | 2 | 8/10 | 8.5
+  6 in 10          4-9 |  16  1.67 |  16 |  13 ( 13) |  0 | 1 / 2 / 0 | 0 | 6.9 (7.3) | 1.35 | 2 | 8/10 | 8.5
+  5 in 10          2-7 |  20  2.08 |  19 |  13 ( 15) |  1 | 2 / 3 / 1 | 1 | 6.7 (7.2) | 1.35 | 2 | 9/13 | 10.3
+  5 in 10          3-8 |  21  2.19 |  19 |  15 ( 15) |  1 | 2 / 2 / 0 | 2 | 7.2 (7.5) | 1.56 | 3 | 9/12 | 10.1
+  5 in 10          4-9 |  21  2.19 |  19 |  15 ( 15) |  1 | 2 / 2 / 0 | 2 | 7.2 (7.5) | 1.56 | 3 | 9/12 | 10.1
+--- WAIT FOR THE LAST MORNING: GO counts only when the forecast storm starts the day after tomorrow
+  GO at     window | trips  /winter | in before snow | strict prize among those (+stay up to 3 more days) | nothing | part / snow-no-view / day-off | not in: wet travel day | nights (with extension) | prizes-in /winter | GOs that lengthened a stay | prize/in when the day before travel was dry too | nights per prize
+  9 in 10          2-7 |   7  0.73 |   7 |   7 (  7) |  0 | 0 / 0 / 0 | 0 | 4.6 (4.6) | 0.73 | 0 | 6/6 | 4.6
+  9 in 10          3-8 |   8  0.83 |   8 |   8 (  8) |  0 | 0 / 0 / 0 | 0 | 5.0 (5.0) | 0.83 | 0 | 7/7 | 5.0
+  9 in 10          4-9 |   8  0.83 |   8 |   8 (  8) |  0 | 0 / 0 / 0 | 0 | 5.1 (5.1) | 0.83 | 0 | 7/7 | 5.1
+  8 in 10          2-7 |   8  0.83 |   8 |   7 (  7) |  0 | 0 / 1 / 0 | 0 | 4.6 (5.1) | 0.73 | 0 | 6/7 | 5.3
+  8 in 10          3-8 |   9  0.94 |   9 |   8 (  8) |  0 | 0 / 1 / 0 | 0 | 5.0 (5.4) | 0.83 | 0 | 7/8 | 5.6
+  8 in 10          4-9 |   9  0.94 |   9 |   8 (  8) |  0 | 0 / 1 / 0 | 0 | 5.1 (5.6) | 0.83 | 0 | 7/8 | 5.8
+  7 in 10          2-7 |   9  0.94 |   9 |   7 (  7) |  0 | 0 / 2 / 0 | 0 | 4.8 (5.6) | 0.73 | 0 | 6/8 | 6.1
+  7 in 10          3-8 |  10  1.04 |  10 |   8 (  8) |  0 | 0 / 2 / 0 | 0 | 5.1 (5.8) | 0.83 | 0 | 7/9 | 6.4
+  7 in 10          4-9 |  10  1.04 |  10 |   8 (  8) |  0 | 0 / 2 / 0 | 0 | 5.2 (5.9) | 0.83 | 0 | 7/9 | 6.5
+  6 in 10          2-7 |  13  1.35 |  13 |  10 ( 10) |  0 | 1 / 2 / 0 | 0 | 4.8 (5.4) | 1.04 | 0 | 9/12 | 6.3
+  6 in 10          3-8 |  15  1.56 |  15 |  12 ( 12) |  0 | 1 / 2 / 0 | 0 | 5.3 (5.7) | 1.25 | 0 | 10/13 | 6.6
+  6 in 10          4-9 |  15  1.56 |  15 |  12 ( 12) |  0 | 1 / 2 / 0 | 0 | 5.3 (5.8) | 1.25 | 0 | 10/13 | 6.7
+  5 in 10          2-7 |  19  1.98 |  18 |  15 ( 15) |  0 | 2 / 2 / 0 | 1 | 5.2 (5.6) | 1.56 | 0 | 13/16 | 6.6
+  5 in 10          3-8 |  19  1.98 |  18 |  15 ( 15) |  0 | 2 / 2 / 0 | 1 | 5.3 (5.7) | 1.56 | 0 | 13/16 | 6.7
+  5 in 10          4-9 |  19  1.98 |  18 |  15 ( 15) |  0 | 2 / 2 / 0 | 1 | 5.4 (5.7) | 1.56 | 0 | 13/16 | 6.8
+--- COMMIT AT FIRST GO, travel on the last forecast-dry day before the storm as forecast that morning
+  GO at     window | trips  /winter | in before snow | strict prize among those (+stay up to 3 more days) | nothing | part / snow-no-view / day-off | not in: wet travel day | nights (with extension) | prizes-in /winter | GOs that lengthened a stay | prize/in when the day before travel was dry too | nights per prize
+  9 in 10          2-7 |   7  0.73 |   7 |   7 (  7) |  0 | 0 / 0 / 0 | 0 | 4.9 (4.9) | 0.73 | 0 | 6/6 | 4.9
+  9 in 10          3-8 |   8  0.83 |   8 |   8 (  8) |  0 | 0 / 0 / 0 | 0 | 5.2 (5.2) | 0.83 | 0 | 7/7 | 5.2
+  9 in 10          4-9 |   8  0.83 |   8 |   8 (  8) |  0 | 0 / 0 / 0 | 0 | 5.2 (5.2) | 0.83 | 0 | 7/7 | 5.2
+  8 in 10          2-7 |  10  1.04 |  10 |   8 (  8) |  0 | 1 / 1 / 0 | 0 | 4.9 (5.3) | 0.83 | 0 | 7/9 | 6.1
+  8 in 10          3-8 |  11  1.14 |  11 |   9 (  9) |  0 | 1 / 1 / 0 | 0 | 5.1 (5.5) | 0.94 | 0 | 8/10 | 6.2
+  8 in 10          4-9 |  11  1.14 |  11 |   9 (  9) |  0 | 1 / 1 / 0 | 0 | 5.1 (5.5) | 0.94 | 0 | 8/10 | 6.2
+  7 in 10          2-7 |  13  1.35 |  13 |   9 ( 10) |  0 | 1 / 3 / 0 | 0 | 4.9 (5.7) | 0.94 | 0 | 8/12 | 7.1
+  7 in 10          3-8 |  14  1.46 |  14 |  12 ( 12) |  0 | 1 / 1 / 0 | 0 | 5.6 (5.9) | 1.25 | 2 | 10/12 | 6.6
+  7 in 10          4-9 |  14  1.46 |  14 |  12 ( 12) |  0 | 1 / 1 / 0 | 0 | 5.6 (5.9) | 1.25 | 2 | 10/12 | 6.6
+  6 in 10          2-7 |  16  1.67 |  16 |  11 ( 13) |  0 | 1 / 3 / 1 | 0 | 4.9 (5.6) | 1.14 | 0 | 10/15 | 7.2
+  6 in 10          3-8 |  16  1.67 |  16 |  14 ( 14) |  0 | 1 / 1 / 0 | 0 | 6.0 (6.2) | 1.46 | 3 | 12/14 | 6.9
+  6 in 10          4-9 |  16  1.67 |  16 |  14 ( 14) |  0 | 1 / 1 / 0 | 0 | 6.0 (6.2) | 1.46 | 3 | 12/14 | 6.9
+  5 in 10          2-7 |  21  2.19 |  19 |  13 ( 15) |  1 | 2 / 3 / 1 | 2 | 5.2 (5.7) | 1.35 | 1 | 11/17 | 8.4
+  5 in 10          3-8 |  21  2.19 |  18 |  14 ( 15) |  1 | 2 / 1 / 1 | 3 | 5.9 (6.1) | 1.46 | 4 | 12/16 | 8.8
+  5 in 10          4-9 |  21  2.19 |  18 |  14 ( 15) |  1 | 2 / 1 / 1 | 3 | 5.9 (6.1) | 1.46 | 4 | 12/16 | 8.8
+
+================ 5-version: 20.0 winters. Rule A with no travel limit (arrive the day before the clear day): 47 trips, strict prize 33, nothing 2, 2 nights
+--- TRAVEL THE DAY AFTER GO (GO only counts if the forecast has tomorrow dry and the storm starting later)
+  GO at     window | trips  /winter | in before snow | strict prize among those (+stay up to 3 more days) | nothing | part / snow-no-view / day-off | not in: wet travel day | nights (with extension) | prizes-in /winter | GOs that lengthened a stay | prize/in when the day before travel was dry too | nights per prize
+  9 in 10 (5 of 5) 2-7 |  10  0.50 |   7 |   6 (  7) |  0 | 0 / 1 / 0 | 3 | 5.7 (6.0) | 0.30 | 0 | 3/4 | 9.5
+  9 in 10 (5 of 5) 3-8 |  11  0.55 |   9 |   8 (  9) |  0 | 0 / 1 / 0 | 2 | 7.3 (7.5) | 0.40 | 2 | 5/6 | 10.0
+  9 in 10 (5 of 5) 4-9 |  11  0.55 |   9 |   8 (  9) |  0 | 0 / 1 / 0 | 2 | 7.3 (7.5) | 0.40 | 2 | 5/6 | 10.0
+  8 in 10 (4 of 5) 2-7 |  24  1.20 |  22 |  15 ( 18) |  1 | 3 / 2 / 1 | 2 | 6.5 (6.8) | 0.75 | 5 | 12/19 | 10.4
+  8 in 10 (4 of 5) 3-8 |  28  1.40 |  27 |  18 ( 21) |  3 | 3 / 1 / 2 | 1 | 7.1 (7.4) | 0.90 | 7 | 14/23 | 11.1
+  8 in 10 (4 of 5) 4-9 |  28  1.40 |  27 |  19 ( 21) |  3 | 3 / 1 / 1 | 1 | 7.3 (7.5) | 0.95 | 8 | 15/23 | 10.8
+  7 in 10 (4 of 5) 2-7 |  24  1.20 |  22 |  15 ( 18) |  1 | 3 / 2 / 1 | 2 | 6.5 (6.8) | 0.75 | 5 | 12/19 | 10.4
+  7 in 10 (4 of 5) 3-8 |  28  1.40 |  27 |  18 ( 21) |  3 | 3 / 1 / 2 | 1 | 7.1 (7.4) | 0.90 | 7 | 14/23 | 11.1
+  7 in 10 (4 of 5) 4-9 |  28  1.40 |  27 |  19 ( 21) |  3 | 3 / 1 / 1 | 1 | 7.3 (7.5) | 0.95 | 8 | 15/23 | 10.8
+  6 in 10 (3 of 5) 2-7 |  49  2.45 |  47 |  30 ( 33) |  7 | 3 / 7 / 0 | 2 | 6.5 (7.0) | 1.50 | 10 | 21/36 | 10.7
+  6 in 10 (3 of 5) 3-8 |  51  2.55 |  49 |  32 ( 34) |  6 | 5 / 5 / 1 | 2 | 7.6 (7.9) | 1.60 | 16 | 24/40 | 12.1
+  6 in 10 (3 of 5) 4-9 |  51  2.55 |  49 |  33 ( 34) |  6 | 5 / 5 / 0 | 2 | 7.7 (8.0) | 1.65 | 17 | 25/40 | 11.9
+  5 in 10 (3 of 5) 2-7 |  49  2.45 |  47 |  30 ( 33) |  7 | 3 / 7 / 0 | 2 | 6.5 (7.0) | 1.50 | 10 | 21/36 | 10.7
+  5 in 10 (3 of 5) 3-8 |  51  2.55 |  49 |  32 ( 34) |  6 | 5 / 5 / 1 | 2 | 7.6 (7.9) | 1.60 | 16 | 24/40 | 12.1
+  5 in 10 (3 of 5) 4-9 |  51  2.55 |  49 |  33 ( 34) |  6 | 5 / 5 / 0 | 2 | 7.7 (8.0) | 1.65 | 17 | 25/40 | 11.9
+--- WAIT FOR THE LAST MORNING: GO counts only when the forecast storm starts the day after tomorrow
+  GO at     window | trips  /winter | in before snow | strict prize among those (+stay up to 3 more days) | nothing | part / snow-no-view / day-off | not in: wet travel day | nights (with extension) | prizes-in /winter | GOs that lengthened a stay | prize/in when the day before travel was dry too | nights per prize
+  9 in 10 (5 of 5) 2-7 |   5  0.25 |   3 |   3 (  3) |  0 | 0 / 0 / 0 | 2 | 5.2 (5.2) | 0.15 | 0 | 1/1 | 8.7
+  9 in 10 (5 of 5) 3-8 |   5  0.25 |   3 |   3 (  3) |  0 | 0 / 0 / 0 | 2 | 5.2 (5.2) | 0.15 | 0 | 1/1 | 8.7
+  9 in 10 (5 of 5) 4-9 |   5  0.25 |   3 |   3 (  3) |  0 | 0 / 0 / 0 | 2 | 5.2 (5.2) | 0.15 | 0 | 1/1 | 8.7
+  8 in 10 (4 of 5) 2-7 |  17  0.85 |  14 |  10 ( 12) |  0 | 2 / 0 / 2 | 3 | 5.1 (5.3) | 0.50 | 1 | 8/12 | 8.6
+  8 in 10 (4 of 5) 3-8 |  18  0.90 |  15 |  11 ( 13) |  0 | 2 / 0 / 2 | 3 | 5.3 (5.5) | 0.55 | 1 | 9/13 | 8.6
+  8 in 10 (4 of 5) 4-9 |  18  0.90 |  15 |  11 ( 13) |  0 | 2 / 0 / 2 | 3 | 5.4 (5.7) | 0.55 | 1 | 9/13 | 8.9
+  7 in 10 (4 of 5) 2-7 |  17  0.85 |  14 |  10 ( 12) |  0 | 2 / 0 / 2 | 3 | 5.1 (5.3) | 0.50 | 1 | 8/12 | 8.6
+  7 in 10 (4 of 5) 3-8 |  18  0.90 |  15 |  11 ( 13) |  0 | 2 / 0 / 2 | 3 | 5.3 (5.5) | 0.55 | 1 | 9/13 | 8.6
+  7 in 10 (4 of 5) 4-9 |  18  0.90 |  15 |  11 ( 13) |  0 | 2 / 0 / 2 | 3 | 5.4 (5.7) | 0.55 | 1 | 9/13 | 8.9
+  6 in 10 (3 of 5) 2-7 |  35  1.75 |  31 |  22 ( 24) |  3 | 2 / 2 / 2 | 4 | 5.0 (5.2) | 1.10 | 2 | 16/24 | 7.9
+  6 in 10 (3 of 5) 3-8 |  38  1.90 |  34 |  23 ( 25) |  3 | 4 / 2 / 2 | 4 | 5.5 (5.7) | 1.15 | 3 | 17/27 | 9.0
+  6 in 10 (3 of 5) 4-9 |  38  1.90 |  34 |  23 ( 25) |  3 | 4 / 2 / 2 | 4 | 5.7 (5.9) | 1.15 | 3 | 17/27 | 9.3
+  5 in 10 (3 of 5) 2-7 |  35  1.75 |  31 |  22 ( 24) |  3 | 2 / 2 / 2 | 4 | 5.0 (5.2) | 1.10 | 2 | 16/24 | 7.9
+  5 in 10 (3 of 5) 3-8 |  38  1.90 |  34 |  23 ( 25) |  3 | 4 / 2 / 2 | 4 | 5.5 (5.7) | 1.15 | 3 | 17/27 | 9.0
+  5 in 10 (3 of 5) 4-9 |  38  1.90 |  34 |  23 ( 25) |  3 | 4 / 2 / 2 | 4 | 5.7 (5.9) | 1.15 | 3 | 17/27 | 9.3
+--- COMMIT AT FIRST GO, travel on the last forecast-dry day before the storm as forecast that morning
+  GO at     window | trips  /winter | in before snow | strict prize among those (+stay up to 3 more days) | nothing | part / snow-no-view / day-off | not in: wet travel day | nights (with extension) | prizes-in /winter | GOs that lengthened a stay | prize/in when the day before travel was dry too | nights per prize
+  9 in 10 (5 of 5) 2-7 |  14  0.70 |  11 |  10 ( 11) |  0 | 1 / 1 / 0 | 3 | 4.9 (5.1) | 0.50 | 0 | 5/6 | 6.9
+  9 in 10 (5 of 5) 3-8 |  16  0.80 |  12 |  11 ( 12) |  0 | 1 / 2 / 0 | 4 | 5.7 (6.1) | 0.55 | 2 | 6/7 | 8.3
+  9 in 10 (5 of 5) 4-9 |  16  0.80 |  12 |  11 ( 12) |  0 | 1 / 2 / 0 | 4 | 5.7 (6.1) | 0.55 | 2 | 6/7 | 8.3
+  8 in 10 (4 of 5) 2-7 |  34  1.70 |  29 |  21 ( 24) |  1 | 5 / 3 / 2 | 5 | 5.4 (5.8) | 1.05 | 5 | 16/24 | 8.7
+  8 in 10 (4 of 5) 3-8 |  38  1.90 |  34 |  24 ( 27) |  3 | 5 / 2 / 3 | 4 | 5.4 (5.7) | 1.20 | 6 | 17/27 | 8.6
+  8 in 10 (4 of 5) 4-9 |  38  1.90 |  34 |  25 ( 27) |  3 | 5 / 2 / 2 | 4 | 5.6 (5.8) | 1.25 | 7 | 18/27 | 8.5
+  7 in 10 (4 of 5) 2-7 |  34  1.70 |  29 |  21 ( 24) |  1 | 5 / 3 / 2 | 5 | 5.4 (5.8) | 1.05 | 5 | 16/24 | 8.7
+  7 in 10 (4 of 5) 3-8 |  38  1.90 |  34 |  24 ( 27) |  3 | 5 / 2 / 3 | 4 | 5.4 (5.7) | 1.20 | 6 | 17/27 | 8.6
+  7 in 10 (4 of 5) 4-9 |  38  1.90 |  34 |  25 ( 27) |  3 | 5 / 2 / 2 | 4 | 5.6 (5.8) | 1.25 | 7 | 18/27 | 8.5
+  6 in 10 (3 of 5) 2-7 |  61  3.04 |  52 |  34 ( 39) |  9 | 5 / 8 / 2 | 9 | 5.2 (5.8) | 1.70 | 12 | 25/40 | 9.3
+  6 in 10 (3 of 5) 3-8 |  65  3.24 |  56 |  35 ( 41) | 10 | 6 / 6 / 4 | 9 | 5.8 (6.3) | 1.75 | 18 | 26/43 | 10.7
+  6 in 10 (3 of 5) 4-9 |  65  3.24 |  56 |  36 ( 41) | 10 | 6 / 6 / 2 | 9 | 6.0 (6.4) | 1.80 | 21 | 27/43 | 10.8
+  5 in 10 (3 of 5) 2-7 |  61  3.04 |  52 |  34 ( 39) |  9 | 5 / 8 / 2 | 9 | 5.2 (5.8) | 1.70 | 12 | 25/40 | 9.3
+  5 in 10 (3 of 5) 3-8 |  65  3.24 |  56 |  35 ( 41) | 10 | 6 / 6 / 4 | 9 | 5.8 (6.3) | 1.75 | 18 | 26/43 | 10.7
+  5 in 10 (3 of 5) 4-9 |  65  3.24 |  56 |  36 ( 41) | 10 | 6 / 6 / 2 | 9 | 6.0 (6.4) | 1.80 | 21 | 27/43 | 10.8
+
+================ winter-block bootstrap vs rule A under the same travel limit (9 in 10, 2-7, travel the day after GO); 5000 resamples of whole winters
+  big: 10 winter labels 2017-2026
+    now  9 in 10 3-8: prizes-in a winter 0.80 vs A 0.70; extra +0.10 (90% +0.00 to +0.30), P(more) 0.65 | extra non-prize trips a winter +0.00 (90% +0.00 to +0.00) | prize share of trips 8/8, 90% 1.00-1.00
+    now  8 in 10 3-8: prizes-in a winter 0.80 vs A 0.70; extra +0.10 (90% +0.00 to +0.30), P(more) 0.65 | extra non-prize trips a winter +0.10 (90% +0.00 to +0.30) | prize share of trips 8/9, 90% 0.73-1.00
+    now  7 in 10 3-8: prizes-in a winter 0.90 vs A 0.70; extra +0.20 (90% +0.00 to +0.40), P(more) 0.89 | extra non-prize trips a winter +0.20 (90% +0.00 to +0.40) | prize share of trips 9/11, 90% 0.67-1.00
+    now  6 in 10 3-8: prizes-in a winter 1.30 vs A 0.70; extra +0.60 (90% +0.20 to +1.10), P(more) 0.99 | extra non-prize trips a winter +0.30 (90% +0.00 to +0.70) | prize share of trips 13/16, 90% 0.70-1.00
+    now  6 in 10 2-7: prizes-in a winter 1.00 vs A 0.70; extra +0.30 (90% -0.20 to +0.90), P(more) 0.76 | extra non-prize trips a winter +0.50 (90% +0.20 to +0.90) | prize share of trips 10/15, 90% 0.53-0.83
+    now  5 in 10 3-8: prizes-in a winter 1.50 vs A 0.70; extra +0.80 (90% +0.40 to +1.30), P(more) 1.00 | extra non-prize trips a winter +0.60 (90% +0.20 to +1.00) | prize share of trips 15/21, 90% 0.61-0.88
+    last 6 in 10 3-8: prizes-in a winter 1.20 vs A 0.70; extra +0.50 (90% +0.20 to +0.90), P(more) 0.99 | extra non-prize trips a winter +0.30 (90% +0.00 to +0.70) | prize share of trips 12/15, 90% 0.67-1.00
+    hold 6 in 10 3-8: prizes-in a winter 1.40 vs A 0.70; extra +0.70 (90% +0.20 to +1.20), P(more) 0.99 | extra non-prize trips a winter +0.20 (90% +0.00 to +0.40) | prize share of trips 14/16, 90% 0.77-1.00
+    hold 8 in 10 3-8: prizes-in a winter 0.90 vs A 0.70; extra +0.20 (90% +0.00 to +0.60), P(more) 0.65 | extra non-prize trips a winter +0.20 (90% +0.00 to +0.40) | prize share of trips 9/11, 90% 0.60-1.00
+  5-version: 21 winter labels 2000-2020
+    now  9 in 10 3-8: prizes-in a winter 0.38 vs A 0.29; extra +0.10 (90% +0.00 to +0.19), P(more) 0.88 | extra non-prize trips a winter -0.05 (90% -0.14 to +0.00) | prize share of trips 8/11, 90% 0.50-0.92
+    now  8 in 10 3-8: prizes-in a winter 0.86 vs A 0.29; extra +0.57 (90% +0.33 to +0.81), P(more) 1.00 | extra non-prize trips a winter +0.29 (90% +0.05 to +0.52) | prize share of trips 18/28, 90% 0.55-0.75
+    now  7 in 10 3-8: prizes-in a winter 0.86 vs A 0.29; extra +0.57 (90% +0.33 to +0.81), P(more) 1.00 | extra non-prize trips a winter +0.29 (90% +0.05 to +0.52) | prize share of trips 18/28, 90% 0.55-0.75
+    now  6 in 10 3-8: prizes-in a winter 1.52 vs A 0.29; extra +1.24 (90% +0.90 to +1.67), P(more) 1.00 | extra non-prize trips a winter +0.71 (90% +0.43 to +1.10) | prize share of trips 32/51, 90% 0.52-0.73
+    now  6 in 10 2-7: prizes-in a winter 1.43 vs A 0.29; extra +1.15 (90% +0.81 to +1.48), P(more) 1.00 | extra non-prize trips a winter +0.72 (90% +0.38 to +1.10) | prize share of trips 30/49, 90% 0.50-0.73
+    now  5 in 10 3-8: prizes-in a winter 1.52 vs A 0.29; extra +1.24 (90% +0.90 to +1.67), P(more) 1.00 | extra non-prize trips a winter +0.71 (90% +0.43 to +1.10) | prize share of trips 32/51, 90% 0.52-0.73
+    last 6 in 10 3-8: prizes-in a winter 1.10 vs A 0.29; extra +0.81 (90% +0.48 to +1.14), P(more) 1.00 | extra non-prize trips a winter +0.52 (90% +0.29 to +0.76) | prize share of trips 23/38, 90% 0.50-0.71
+    hold 6 in 10 3-8: prizes-in a winter 1.67 vs A 0.29; extra +1.39 (90% +0.90 to +1.86), P(more) 1.00 | extra non-prize trips a winter +1.24 (90% +0.76 to +1.76) | prize share of trips 35/65, 90% 0.43-0.65
+    hold 8 in 10 3-8: prizes-in a winter 1.14 vs A 0.29; extra +0.86 (90% +0.52 to +1.24), P(more) 1.00 | extra non-prize trips a winter +0.48 (90% +0.19 to +0.81) | prize share of trips 24/38, 90% 0.53-0.74
+
+================ leave one winter out: pick the rule (15 rules, travel the day after GO) on the other winters, grade on the winter left out
+  big, a failed trip costs 0.5 prize: held-out 19 trips, 13 prizes-in, 1 nothing, 7.4 nights | rule A: 7 trips, 7 prizes-in | picked: 5 in 10 3-8 x8, 6 in 10 3-8 x2
+  big, a failed trip costs 1.0 prize: held-out 18 trips, 13 prizes-in, 1 nothing, 7.1 nights | rule A: 7 trips, 7 prizes-in | picked: 6 in 10 3-8 x9, 5 in 10 3-8 x1
+  big, a failed trip costs 2.0 prize: held-out 8 trips, 7 prizes-in, 0 nothing, 5.4 nights | rule A: 7 trips, 7 prizes-in | picked: 9 in 10 3-8 x8, 9 in 10 2-7 x1, 6 in 10 3-8 x1
+  5-version, a failed trip costs 0.5 prize: held-out 51 trips, 32 prizes-in, 6 nothing, 7.6 nights | rule A: 10 trips, 6 prizes-in | picked: 6 in 10 4-9 x20, 6 in 10 3-8 x1
+  5-version, a failed trip costs 1.0 prize: held-out 51 trips, 32 prizes-in, 6 nothing, 7.6 nights | rule A: 10 trips, 6 prizes-in | picked: 6 in 10 4-9 x20, 6 in 10 3-8 x1
+  5-version, a failed trip costs 2.0 prize: held-out 13 trips, 8 prizes-in, 1 nothing, 7.1 nights | rule A: 10 trips, 6 prizes-in | picked: 9 in 10 3-8 x20, 8 in 10 4-9 x1
+
+================ sensitivity: a forecast snow day = 3 in 10 versions (not 5 in 10); travel the day after GO
+  big 9 in 10 2-7: trips 7 (was 7), in before 7 (7), prize among those 7 (7), nothing 0 (0), nights 5.3
+  big 8 in 10 3-8: trips 9 (was 9), in before 9 (9), prize among those 8 (8), nothing 0 (0), nights 5.8
+  big 6 in 10 3-8: trips 15 (was 16), in before 15 (16), prize among those 13 (13), nothing 0 (0), nights 6.9
+  big 5 in 10 3-8: trips 20 (was 21), in before 18 (19), prize among those 15 (15), nothing 1 (1), nights 7.2
+  5-version 9 in 10 2-7: trips 8 (was 10), in before 7 (7), prize among those 6 (6), nothing 0 (0), nights 5.9
+  5-version 8 in 10 3-8: trips 28 (was 28), in before 27 (27), prize among those 16 (18), nothing 4 (3), nights 6.4
+  5-version 6 in 10 3-8: trips 52 (was 51), in before 50 (49), prize among those 28 (32), nothing 8 (6), nights 7.0
+  5-version 5 in 10 3-8: trips 52 (was 51), in before 50 (49), prize among those 28 (32), nothing 8 (6), nights 7.0
+
+================ forecast storm start vs truth (trips of 6 in 10, 3-8, travel the day after GO): truth start minus forecast start, days
+  big: [(0, 9), (1, 5), (2, 2)] | lead days when booked: [(4, 1), (5, 2), (6, 6), (7, 1), (8, 4), (10, 1), (12, 1)] | spare dry days after arrival (truth start - 2): [(0, 5), (1, 2), (2, 5), (3, 3), (4, 1)]
+  5-version: [(-3, 2), (-1, 2), (0, 30), (1, 7), (2, 5), (3, 5)] | lead days when booked: [(3, 4), (4, 6), (5, 7), (6, 5), (7, 5), (8, 11), (9, 3), (10, 2), (11, 1), (12, 2), (13, 1), (14, 1), (15, 1), (17, 1), (21, 1)] | spare dry days after arrival (truth start - 2): [(-1, 1), (0, 12), (1, 8), (2, 13), (3, 6), (4, 10), (6, 1)]
