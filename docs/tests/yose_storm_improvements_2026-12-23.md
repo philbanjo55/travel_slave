@@ -73,3 +73,28 @@ Closures and near-closures, November-April, since 2010 (`studies/closures/closur
 3. **Afternoon line (optional):** on a call morning, a second read after 12:30 PM Eastern showing the afternoon count, labelled "moves about 5 versions either way"; never a cancel.
 4. **No change** to the scales, the snow curve or the grid point.
 5. For the SOP (Y57): what to do with a storm that comes up too fast for the be-in-first plan, like 20-22 Dec 2026.
+
+## Went live 23 Dec 2026, evening (Phil: "do all 3")
+
+- **Closure-risk line** (`closure_risk`: LOW / WATCH / HIGH from Weather Service warnings and a 16 in bar on the watcher's own 3-day snow; the morning task also reads the park's page and says first if the park is closed). Replayed on the forecast alone since Nov 2020: WATCH on 13 of 959 mornings, in 4 spells: Jan 2021 (park already closed), Dec 2021 (stayed open: the one false alarm), Feb 2023 (closure), Feb 2026 (closure). Mar 2024 read 15.8 in, just under; a Blizzard Warning makes it HIGH.
+- **Rain-risk line** (`why.rain_risk`): the storm's temperature at snow level and how many versions run warmer than +1.5 C. On 26 Mar 2023 it reads -0.8 C with no warm version, as the study found.
+- **Afternoon read** (`watch.py --afternoon`, the 12 UTC runs of both forecasts; scheduled task "Yosemite storm watch (afternoon read)", trig_01Pc2huAxDpzibwPkGEq3qBh, 17:47 UTC = 12:47 PM ET): only on a day whose morning read was FLY TOMORROW, POSSIBLE or UNDER THE BAR; information only. Its counts equal the study's on all ten past call mornings; the live read of both forecasts' 12 UTC runs works (50 + 31 versions, about a minute).
+- Tests: `test_watch_extras.py` (12), `test_watch_faults.py` (33), `replay_fly.py` unchanged (8,706 of 8,706; 2,717 of 2,718).
+
+## Would it have caught the last storms? (Phil, 23 Dec; `recent_storms.py`, `results/recent_storms.txt`)
+
+The live watcher's own code, fed both forecasts as it is live, on every morning since Nov 2023, against every clear day with fresh snow in the record (the station to Oct 2026, then the cameras):
+
+| Clear day with fresh snow | Snow | Watcher | Why |
+|---|---|---|---|
+| Thu 4 Jan 2024 | 6 in | not caught | small storm: never half the versions at 5 in |
+| Sun 7 Jan 2024 | 6 in | not caught | small storm: a heads-up a week ahead, never firmed up |
+| Thu 8 Feb 2024 | 5 in | not caught | small storm |
+| Wed 21 Feb 2024 | 3 in | not caught | small storm |
+| **Mon 4 Mar 2024** | 7 in | **FLY TOMORROW on 27 Feb** (3 days of heads-up first) | caught |
+| Sat 6 Apr 2024 | 7 in | not caught | April: outside the watch season stored |
+| **Sat 15 Mar 2025** | 12 in | **POSSIBLE 9 Mar, FLY TOMORROW 10 Mar** (4 days of heads-up) | caught |
+| **Fri 20 Feb 2026** | 30 in | **FLY TOMORROW on 13 Feb** (2 days of heads-up) | caught |
+| Tue 22 Dec 2026 (cameras) | not in the record yet | not catchable | went from 2 versions in 50 to 32 in 50 in one morning, snow the next day |
+
+3 of 9 caught: the three biggest storms, each with a strong call and days of warning. The six it did not catch: four small storms (3-6 in) under the 5 in bar, one in April, and one that came up too fast for the be-in-first rule. Calls with no prize in the period: one POSSIBLE (22 Dec 2025), no FLY TOMORROW.
