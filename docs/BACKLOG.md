@@ -13,7 +13,8 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 | # | Item | Status |
 |---|------|--------|
 | Y44 | Yosemite after the snow: how the valley looks (you, 19 Dec) | First read done 22 Dec: snow stayed on the trees all through the first clear day, clear from 8 AM, no valley fog, cloud on El Capitan's top from 2 PM. T had Tuesday right (98%), but was too hopeful for Monday afternoon (89% at Valley View, it snowed). Second read Thu 24 Dec evening: how long the snow lasts. |
-| Y45 | Storm watch: test it and make sure the warning is good (you, 22 Dec) | The watch is on since 22 Dec (checks the forecast once a day, phone alert only when a storm lines up). Now: test it on past winters, review the test with you, and tune when it pings. |
+| Y45 | Storm watch: review the tests (you, 22 Dec) | The watch is on since 22 Dec. Testing it on past winters: about three winters of forecasts as they were issued are downloading, and a 20-winter test (2000-2019) is being set up. Then we go through the results together. |
+| Y48 | Storm watch: make sure the warning is good (you, 22 Dec) | Tune when it pings from the test results: how many forecasts must agree, how cold, how much snow, the clear day after. Today's settings are first guesses from one storm. After Y45. |
 | Y46 | How far ahead a storm is sure enough to book (you, 22 Dec) | From past winters: how many days before a storm the forecasts were firm enough to commit a flight, room and car. Comes out of the Y45 test. |
 | Y47 | Storm chase plan: flight, room, car (you, 22 Dec) | A step-by-step plan for going on short notice: what to hold now, what to book when the watch pings, what each piece costs to move or cancel. After Y45 and Y46. |
 
