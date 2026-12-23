@@ -77,7 +77,25 @@
    "HEADS-UP": "half the versions call it and the snow is 3 or more days off. About half of these went on to a fly-tomorrow call.",
    "LATE": "the storm is called but starts today or tomorrow: no dry day left to get in first.",
    "UNDER THE BAR": "the snow starts within 2 days and only 5 to 6 in 10 versions call it: no call.",
-   "WATCHING": "a weaker 3 in+ signal: logged only."
+   "WATCHING": "a weaker 3 in+ signal: logged only.",
+   "AFTERNOON READ": "A second read of the 12 UTC runs on a call day. In the test an afternoon veto could only lose prizes; counts move about 5 versions between the two runs. Information only."
   }
+ },
+ "rain_risk": {
+  "warm_c": 1.5,
+  "tested": "Storms first called with the storm's 850 hPa temperature over +1.5 C gave 3 in+ on the floor in 12 of 34 (5-version record; 3 of 8 and 1 of 4 with the big forecasts), against 20 of 31 under 0 C. Information, not a veto: none of the 15 tested trips was that warm and it would not have caught the 26 Mar 2023 miss (docs/tests/yose_storm_improvements_2026-12-23.md)."
+ },
+ "closure": {
+  "own_3day_snow_in": 16,
+  "watch_events": [
+   "Winter Storm Warning",
+   "Winter Storm Watch",
+   "Blizzard",
+   "Flood Watch",
+   "Flood Warning",
+   "High Wind Warning",
+   "Avalanche"
+  ],
+  "note": "The park closed or every road shut in 8 winter storms since 2010; snow closures came with no notice 5 times of 6; all four formal whole-park weather closures are 2021 or later. Guests with a room inside were sent out with a refund in Mar 2024 and allowed to stay in Feb 2026. The forecast's own snow reading never reached 24 in in 10 winters (8-9 in before the 47 in storm of Feb 2023), so the bar on it is 16 in."
  }
 }

@@ -39,10 +39,10 @@ def point(blob):
 
 def ecmwf_step(args):
     """one step file of one start day: [(member, param, value)]"""
-    init, step, want = args
+    init, step, want = args[:3]; cyc = args[3] if len(args) > 3 else 0
     out = []
     for path in ('ifs/0p25', '0p4-beta', 'ifs/0p4-beta'):
-        base = f'{EC}/{init}/00z/{path}/enfo/{init}000000-{step}h-enfo-ef'
+        base = f'{EC}/{init}/{cyc:02d}z/{path}/enfo/{init}{cyc:02d}0000-{step}h-enfo-ef'
         idx = get(base + '.index')
         if idx: break
     else:
@@ -64,9 +64,9 @@ def ecmwf_step(args):
 
 def gefs_file(args):
     """one member, one forecast hour: [(kind, value)]"""
-    init, mem, h = args
-    name = f"{'gec00' if mem == 0 else 'gep%02d' % mem}.t00z.pgrb2a.0p50.f{h:03d}"
-    url = f'{GE}/gefs.{init}/00/atmos/pgrb2ap5/{name}'
+    init, mem, h = args[:3]; cyc = args[3] if len(args) > 3 else 0
+    name = f"{'gec00' if mem == 0 else 'gep%02d' % mem}.t{cyc:02d}z.pgrb2a.0p50.f{h:03d}"
+    url = f'{GE}/gefs.{init}/{cyc:02d}/atmos/pgrb2ap5/{name}'
     t = get(url + '.idx')
     if not t: return init, mem, h, []
     rows = [l.split(':') for l in t.decode().strip().split('\n')]
@@ -119,11 +119,12 @@ def gefs11_day(d):
     return rows
 
 
-def ecmwf_day(d):
-    """one 00Z start day -> [(member, kind, hour, value)]"""
+def ecmwf_day(d, cyc=0):
+    """one start day (00 UTC run, or the 12 UTC one with cyc=12) -> [(member, kind, hour, value)], hours counted from the run's start"""
     init = d.strftime('%Y%m%d')
     TP = list(range(18, 241, 6)); T = list(range(24, 229, 12))     # to hour 240 since 23 Dec 2026 (the fly-tomorrow call looks 8 days ahead)
-    tasks = [(init, s, ('tp', 't') if s in T and s in TP else ('tp',) if s in TP else ('t',)) for s in sorted(set(TP) | set(T))]
+    if cyc == 12: TP = list(range(6, 241, 6)); T = list(range(12, 229, 12))     # the afternoon read needs amounts from hour 12 of this run
+    tasks = [(init, s, ('tp', 't') if s in T and s in TP else ('tp',) if s in TP else ('t',), cyc) for s in sorted(set(TP) | set(T))]
     tot = {}; rows = []
     with cf.ProcessPoolExecutor(os.cpu_count() or 4) as ex:
         for _, step, res in ex.map(ecmwf_step, tasks, chunksize=1):
@@ -135,9 +136,9 @@ def ecmwf_day(d):
     return rows
 
 
-def gefs_day(d):
+def gefs_day(d, cyc=0):
     init = d.strftime('%Y%m%d'); rows = []
-    tasks = [(init, mem, h) for mem in range(31) for h in range(6, 241, 6)]
+    tasks = [(init, mem, h, cyc) for mem in range(31) for h in range(6, 241, 6)]
     with cf.ThreadPoolExecutor(48) as ex:
         for _, mem, h, res in ex.map(gefs_file, tasks):
             for kind, v in res: rows.append((mem, kind, h, v))
