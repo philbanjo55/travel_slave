@@ -46,7 +46,7 @@ def strip(tb): return {L: {k: v for k, v in r.items() if k != 'rows'} for L, r i
 def main():
     arg = dict(zip(argv[1::2], argv[2::2])); out = {}
     allw = lambda i: True
-    known = lambda B: sorted(i for i in B if i.month in (11, 12, 1, 2, 3) and C.payoff(i + 3 * day) is not None)
+    known = lambda B: sorted(i for i in B if i.month in (11, 12, 1, 2, 3) and C.snow(i + 3 * day) is not None and C.snow(i + 8 * day) is not None)
     Br, sr = E.scaled('reforecast', allw); Bg, sg = E.scaled('gefs', allw); Be, se = E.scaled('ecmwf', allw)
     print(f'scales: reforecast {sr}, gefs {sg}, ecmwf {se}')
     for name, B in (('reforecast (5 versions, 21 winters)', Br), ('gefs (31 versions)', Bg), ('ecmwf (51 versions)', Be)):

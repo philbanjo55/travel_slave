@@ -33,7 +33,7 @@ def main():
     allin = sorted(i for i in B if i.month in (11, 12, 1, 2, 3))
     inits = [i for i in allin if which == 'all' or (C.wyear(i) % 2 == 1) == (which == 'train')]
     # winters with snow truth only
-    inits = [i for i in inits if C.payoff(i + 3 * day) is not None]
+    inits = [i for i in inits if C.snow(i + 3 * day) is not None and C.snow(i + 8 * day) is not None]
     nver = collections.Counter(len(B[i]) for i in inits).most_common(1)[0][0]
     wint = sorted({C.wyear(i) for i in inits}); W = len(wint)
     eps = T.episodes(inits)
