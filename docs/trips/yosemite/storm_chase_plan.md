@@ -8,6 +8,17 @@ days, leave day 3.
 Marks: **[page]** = read on the provider's own page (date given). **[2nd hand]** = seen only as a search excerpt or a
 third-party summary, the provider's page could not be opened from the session: confirm on the page when booking.
 
+> **Changed 23 Dec 2026 (evening): the plan is now "be in before the storm".** Phil: "we have to def arrive a day before the storm"; nights: "As many night as I want"; remote work on the storm days; fly on strong calls only. What follows below this box is the earlier plan (arrive on the storm's last day), kept for the booking rules it found, which still hold.
+>
+> **The plan now**
+> - **HEADS-UP** (half the forecast versions call it, snow 3+ days off): hold a refundable Turo AWD with chains from the fly day; look at Yosemite Valley Lodge rooms, do not book; tell the boss one may be building.
+> - **FLY TOMORROW** (9 in 10 versions, tomorrow dry, snow the day after): book tomorrow's flight to Fresno, book the valley room from tomorrow night through the day after the clear day, pick up the car. About 6 days on site (3 to 9). Work remotely on the storm days; the two days off are the clear morning and the day after.
+> - **POSSIBLE** (6 to 8 in 10 versions, same timing): below Phil's bar; about a 4 in 10 bet with park closures counted; his call on the day.
+> - **Once there:** the watcher re-aims every morning (the clear morning came a day after the forecast one on 7 of 12 past prizes). Stay through the day after the clear morning.
+> - **Park closures:** the park closed during 5 of the 15 tested stays (Jan 2021, Feb-Mar 2023, Mar 2024, Feb 2026). With a room inside: allowed to stay in Feb 2026, sent out with a refund in Mar 2024. Read the park's alerts before flying and each morning.
+> - **Room risk:** a valley room booked a day ahead is never free to cancel (7 days' notice needed), so the whole stay's rate is at risk from the booking, about 6 nights, except when the park itself closes and refunds.
+> - **Test and numbers:** `docs/tests/yose_storm_arrive_2026-12-23.md`. Watcher: `tools/yose_storm/watch.py` version 3, daily at 7:07 AM Eastern.
+
 ## The one hard fact
 **No room in the valley can be held free inside 7 days.** Valley Lodge, Ahwahnee and Curry Village take the first night
 at booking; "Cancellations or changes in reservations must be received 7 days prior to reservation arrival date to be

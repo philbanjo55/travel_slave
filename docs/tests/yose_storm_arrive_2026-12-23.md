@@ -52,3 +52,16 @@ About 1 to 2 trips a winter, about 6 days on site, a prize about 3 in 4 before c
 6. On site: re-aim every morning; stay to the first clear morning the current forecast shows and the day after.
 7. Read the forecast to hour 240 (the 3-8 day window needs it; the watcher reads to 216 today), and replay the new reading on the stored European and American days before it goes live.
 8. No change to the snow amount or dryness tests. The first live storms are the real proof.
+
+## Went live 23 Dec 2026 (Phil: "Ok do it")
+
+Phil chose: apply the missing-versions fix, and FLY TOMORROW on strong calls only (9 in 10) with the weaker ones shown as a heads-up with the odds. `tools/yose_storm/watch.py` version 3 is live on the work branch since about 2:50 PM ET; the scheduled task reads it daily at 12:07 UTC (7:07 AM ET; the forecast runs are complete by about 08:30 UTC) and logs `yose_storm_watch3: <level>`.
+
+Levels: FLY TOMORROW, POSSIBLE, HEADS-UP, LATE, UNDER THE BAR, WATCHING, none, ERROR (rule.json `fly`). Checks before it went live:
+
+- `replay_fly.py`: the watcher's own code against the test on every stored day: 8,706 of 8,706 cells of the American forecasts, 2,717 of 2,718 European (the one cell is a January 2024 run on the older European grid, which the test rescales and the live watcher never reads). FLY TOMORROW on exactly the eight strong-call mornings of the test.
+- An independent rebuild from the raw files (checker): 0 differences in verdict, counts and dates on 959 American, 506 European and 544 older-American run days.
+- `test_watch_faults.py`: 33 fault tests (lost versions, half-uploaded and late runs, temperature holes, runs cut short, one or both hosts down, a broken install, the mornings after a call).
+- A code review and a live-run test (checkers) found the rule right and these faults, all fixed before go-live: a version with a temperature hole counted as complete; runs cut short of hour 240 judged quietly; a crash ending without a VERDICT line; a dead host taking about 19 minutes to report (now about 25 seconds, with a 25-minute overall limit); the morning after a FLY TOMORROW reading "LATE" (the watcher now reads its own earlier calls and sends a tracking update); the printed clear day often a day early (now `clear_day_most_likely`, and stay through the day after); silence the morning before the clear day (now `tracking.first_dry_day_after_snow`); HEADS-UP meaning two things (split into HEADS-UP and UNDER THE BAR); the other forecast's count missing from a call.
+
+Known and left: the American grid point is 28 km south of the valley (as in every test); the European and American temperatures at the snow level differ by a few degrees (each has its own fitted snow scale); the Weather Service numbers are for a cell 800 ft above the floor; the 20-22 Dec 2026 storm went from nothing to LATE in one morning (no call was possible); calls rest on one morning's reading and three of the eight strong calls cleared the bar by one version.
