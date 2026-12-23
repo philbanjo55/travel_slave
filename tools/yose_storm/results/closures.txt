@@ -1,0 +1,19 @@
+== rule B (be in first), big forecasts
+  fly 2017-01-17 to 2017-01-25 | prize        | prize days ['2017-01-24'] | park closed on 0 of his days | reachable prize: yes
+  fly 2017-03-03 to 2017-03-07 | prize        | prize days ['2017-03-07'] | park closed on 0 of his days | reachable prize: yes
+  fly 2018-02-27 to 2018-03-04 | prize        | prize days ['2018-03-04'] | park closed on 0 of his days | reachable prize: yes
+  fly 2018-03-12 to 2018-03-18 | prize        | prize days ['2018-03-17'] | park closed on 0 of his days | reachable prize: yes
+  fly 2019-11-25 to 2019-12-02 | snow no view | prize days [] | park closed on 0 of his days | reachable prize: no
+  fly 2020-01-14 to 2020-01-17 | prize        | prize days ['2020-01-17'] | park closed on 0 of his days | reachable prize: yes
+  fly 2021-01-23 to 2021-01-31 | prize        | prize days ['2021-01-30'] | park closed on 9 of his days (incl. arrival day) | reachable prize: no
+  fly 2021-12-11 to 2021-12-16 | prize        | prize days ['2021-12-15'] | park closed on 0 of his days | reachable prize: yes
+  fly 2022-12-07 to 2022-12-13 | prize        | prize days ['2022-12-12'] | park closed on 0 of his days | reachable prize: yes
+  fly 2023-02-20 to 2023-03-01 | snow no view | prize days [] | park closed on 5 of his days | reachable prize: no
+  fly 2023-03-03 to 2023-03-07 | prize        | prize days ['2023-03-07'] | park closed on 5 of his days (incl. arrival day) | reachable prize: no
+  fly 2023-03-27 to 2023-04-03 | part         | prize days [] | park closed on 0 of his days | reachable prize: no
+  fly 2024-02-28 to 2024-03-04 | prize        | prize days ['2024-03-04'] | park closed on 3 of his days | reachable prize: yes
+  fly 2025-03-10 to 2025-03-15 | prize        | prize days ['2025-03-15'] | park closed on 0 of his days | reachable prize: yes
+  fly 2026-02-14 to 2026-02-20 | prize        | prize days ['2026-02-20'] | park closed on 2 of his days | reachable prize: no
+  B: 15 trips, strict prize on paper 12, with the park open on the prize day 9
+== A0 (9 in 10 under the travel rule): 7 trips, prize on paper 7, park open on the prize day 6
+== rule A, arrive on the storm's last day (the audit): 23 trips, prize on paper 20, park open on the prize day 16
