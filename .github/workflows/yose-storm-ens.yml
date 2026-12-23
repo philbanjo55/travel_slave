@@ -1,0 +1,79 @@
+name: yose-storm-ens
+
+# Test data for the Yosemite storm watch (Phil, 22 Dec 2026: "massively train/test/tune the watcher"):
+# the many-version forecasts as they were issued, read at the grid point by Yosemite Valley
+# (tools/yose_storm/ens_fetch.py): ECMWF's 51 versions (2023-11 on) and NOAA GEFS's 31 versions (2020-11 on).
+# One job per source and month; each commits tools/yose_storm/<source>/<YYYY-MM>.csv.gz to this branch.
+# Public data, no secrets. Runs on a push of tools/yose_storm/ens_run.txt to this branch, or by hand.
+
+on:
+  workflow_dispatch:
+    inputs:
+      items:
+        description: 'JSON list of "source:YYYY-MM", empty = every month not yet saved'
+        default: ''
+  push:
+    branches: [claude/yose-storm]
+    paths: ['tools/yose_storm/ens_run.txt']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: yose-storm-ens
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      items: ${{ steps.p.outputs.items }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        env:
+          W: ${{ inputs.items }}
+        run: |
+          if [ -n "$W" ]; then echo "items=$(echo "$W" | jq -c .)" >> "$GITHUB_OUTPUT"; exit 0; fi
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          out = []
+          for src, y0 in (('ecmwf', 2023), ('gefs', 2020)):
+              for y in range(y0, 2027):
+                  for ym in [f'{y}-11', f'{y}-12', f'{y + 1}-01', f'{y + 1}-02', f'{y + 1}-03']:
+                      if ym > '2026-12': continue
+                      if not os.path.exists(f'tools/yose_storm/{src}/{ym}.csv.gz'): out.append(f'{src}:{ym}')
+          print('items=' + json.dumps(out))
+          PY
+
+  month:
+    needs: plan
+    if: needs.plan.outputs.items != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        item: ${{ fromJson(needs.plan.outputs.items) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the month
+        run: |
+          pip install -q eccodes
+          it='${{ matrix.item }}'
+          python3 tools/yose_storm/ens_fetch.py "${it%%:*}" "${it#*:}"
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          it='${{ matrix.item }}'; f="tools/yose_storm/${it%%:*}/${it#*:}.csv.gz"
+          cp "$f" /tmp/out.csv.gz
+          for i in $(seq 1 12); do
+            git fetch -q origin "${GITHUB_REF_NAME}" && git reset -q --hard "origin/${GITHUB_REF_NAME}"
+            mkdir -p "$(dirname "$f")" && cp /tmp/out.csv.gz "$f" && git add "$f"
+            git commit -qm "Storm watch test data: ${it}" || exit 0
+            git push -q origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep $((RANDOM % 25 + 5))
+          done
+          exit 1

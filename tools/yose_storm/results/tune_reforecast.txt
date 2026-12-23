@@ -1,0 +1,9 @@
+reforecast: versions 5, scale 0.741 (train), train winters 10, test winters 11, trip 2 days; payoff episodes train 40, test 46
+days ahead | rule picked on train (share, need in, twice) | train: alerts a winter, right % | TEST: separate alerts, a winter, right %, right or part %, episodes flagged % | all winters right %
+ 1d | 0.6, 5 in, twice | 1.4/w, 93% | 12, 1.1/w, 69%, 100%, 5% | 81% (27)
+ 2d | 1.0, 3 in, twice | 1.5/w, 100% | 17, 1.5/w, 78%, 91%, 35% | 89% (45)
+ 3d | 1.0, 5 in, twice | 0.9/w, 92% | 8, 0.7/w, 91%, 91%, 9% | 92% (24)
+ 4d | 1.0, 3 in, twice | 1.1/w, 80% | 7, 0.6/w, 80%, 80%, 16% | 80% (25)
+ 5d | 0.8, 3 in, twice | 1.6/w, 88% | 19, 1.7/w, 59%, 74%, 28% | 73% (52)
+ 6d | 0.8, 5 in, once | 1.6/w, 77% | 15, 1.4/w, 82%, 86%, 20% | 80% (44)
+ 7d | 0.8, 3 in, twice | 1.0/w, 75% | 11, 1.0/w, 64%, 79%, 22% | 69% (26)
