@@ -1,5 +1,6 @@
-# Laptop (web) version of the TEST app. Used when the Netlify project
-# philmframe-laptop-k7x4q9 is linked to this repo with base directory `laptop`.
+# Laptop (web) version of the TEST app. Used when its Netlify project is linked
+# to this repo with base directory `laptop`. The site's address is not written
+# in this repo on purpose (the repo is public and the site has no password).
 [build]
   command = "bash build.sh"
   publish = "dist"
