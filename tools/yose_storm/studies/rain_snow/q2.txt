@@ -1,0 +1,96 @@
+== T850 at the grid point, the same start day and hour, one day ahead (hours 24-42), mean of the versions: differences (C)
+  ecmwf - gefs: 506 days; all hours +1.60 (sd 2.35); wet 6-hour periods (>= 1 mm) +0.36 (sd 1.05, n 357); wet and T850 under 3 C +0.15 (n 134)
+  gefs11 - reforecast: 453 days; all hours +0.75 (sd 1.95); wet 6-hour periods (>= 1 mm) -0.65 (sd 1.08, n 388); wet and T850 under 3 C -0.78 (n 209)
+  gefs - reforecast: no common days
+
+== station ratio against forecast T850 one day ahead (water-weighted mean over the day and the versions), wet days >= 0.1 in
+   T850 C | per set: days, station ratio (pooled in snow per in water), share of days >= 0.25 in water that had 1 in+ of snow; the current curve at the bin middle
+   -99..-4  | reforecast:  15 d, 11.57,  91% of 11 | gefs11:   6 d,  9.14, 100% of 6 | gefs:   1 d, 12.83, 100% of 1 | ecmwf: - | current 7.0
+    -4..-3  | reforecast:  17 d,  7.96,  86% of 14 | gefs11:   3 d, 15.48, 100% of 2 | gefs:   2 d, 11.68, 100% of 2 | ecmwf:   2 d, 14.85, 100% of 2 | current 7.0
+    -3..-2  | reforecast:  24 d,  9.46,  92% of 13 | gefs11:   8 d, 10.46, 100% of 7 | gefs:  12 d, 10.74,  90% of 10 | ecmwf:   2 d, 10.79, 100% of 2 | current 7.0
+    -2..-1  | reforecast:  30 d,  7.95,  88% of 24 | gefs11:   7 d,  3.41,  40% of 5 | gefs:   9 d,  7.33, 100% of 9 | ecmwf:   3 d,  2.90, 100% of 3 | current 6.2
+    -1..0   | reforecast:  51 d,  5.08,  82% of 33 | gefs11:  12 d,  8.01,  78% of 9 | gefs:  21 d,  5.00,  76% of 17 | ecmwf:   4 d,  2.48,  67% of 3 | current 5.4
+     0..1   | reforecast:  71 d,  4.08,  64% of 61 | gefs11:  12 d,  1.92,  64% of 11 | gefs:  15 d,  2.55,  55% of 11 | ecmwf:   8 d,  3.25,  50% of 6 | current 4.5
+     1..2   | reforecast:  74 d,  1.62,  34% of 64 | gefs11:   9 d,  0.16,   0% of 8 | gefs:  22 d,  1.10,  44% of 16 | ecmwf:   7 d,  0.52,  25% of 4 | current 2.6
+     2..3   | reforecast:  76 d,  1.03,  22% of 55 | gefs11:  13 d,  0.47,  20% of 10 | gefs:  19 d,  0.86,  27% of 15 | ecmwf:  11 d,  0.89,  30% of 10 | current 1.2
+     3..4   | reforecast:  85 d,  0.55,  11% of 71 | gefs11:  17 d,  0.08,   0% of 12 | gefs:  23 d,  0.34,   6% of 16 | ecmwf:  12 d,  0.00,   0% of 7 | current 0.8
+     4..99  | reforecast: 234 d,  0.04,   1% of 168 | gefs11:  46 d,  0.01,   0% of 33 | gefs:  71 d,  0.05,   2% of 59 | ecmwf:  48 d,  0.09,   2% of 40 | current 0.0
+
+== per set: fit on the other winters, graded on the winter left out (one day ahead; station water given)
+-- reforecast: 677 wet days in 21 winters; station snow total 976 in on 503 in water; days 3 in+: 122
+   as the watcher reads it (k 1.02)   rmse 1.99 mae 1.08 bias +0.09 | 3 in+: hit 87 false 35 miss 35 (CSI 0.55) | rain days read 3 in+: 8/301  3 in+ days read <1 in: 2 | rank skill (AUC) 0.937
+   current x k                        rmse 2.00 mae 1.11 bias +0.18 | 3 in+: hit 92 false 38 miss 30 (CSI 0.57) | rain days read 3 in+: 11/301  3 in+ days read <1 in: 2 | rank skill (AUC) 0.938 | fit on all: 1.07
+   current shifted x k                rmse 1.92 mae 0.97 bias +0.07 | 3 in+: hit 91 false 23 miss 31 (CSI 0.63) | rain days read 3 in+: 5/301  3 in+ days read <1 in: 5 | rank skill (AUC) 0.937 | fit on all: 1.50 1.28
+   logistic                           rmse 1.94 mae 0.98 bias +0.05 | 3 in+: hit 91 false 23 miss 31 (CSI 0.63) | rain days read 3 in+: 5/301  3 in+ days read <1 in: 5 | rank skill (AUC) 0.938 | fit on all: 9.98 -0.08 0.92
+   free (step means)                  rmse 1.92 mae 1.01 bias +0.15 | 3 in+: hit 93 false 29 miss 29 (CSI 0.62) | rain days read 3 in+: 6/301  3 in+ days read <1 in: 4 | rank skill (AUC) 0.937 | T -6.0:16.7 -4.5:11.0 -3.5:8.8 -2.4:8.8 -1.5:8.0 -0.6:5.1 +0.5:4.1 +1.5:1.6 +2.5:1.0 +3.5:0.6 +4.5:0.1 +6.3:0.0
+-- gefs11: 133 wet days in 4 winters; station snow total 229 in on 110 in water; days 3 in+: 25
+   as the watcher reads it (k 1.10)   rmse 2.60 mae 1.41 bias +0.37 | 3 in+: hit 22 false 13 miss 3 (CSI 0.58) | rain days read 3 in+: 4/62  3 in+ days read <1 in: 0 | rank skill (AUC) 0.972
+   current x k                        rmse 2.71 mae 1.40 bias +0.30 | 3 in+: hit 19 false 13 miss 6 (CSI 0.50) | rain days read 3 in+: 4/62  3 in+ days read <1 in: 0 | rank skill (AUC) 0.973 | fit on all: 1.07
+   current shifted x k                rmse 2.27 mae 1.03 bias +0.25 | 3 in+: hit 22 false 8 miss 3 (CSI 0.67) | rain days read 3 in+: 1/62  3 in+ days read <1 in: 0 | rank skill (AUC) 0.968 | fit on all: 1.80 1.92
+   logistic                           rmse 2.13 mae 0.96 bias +0.17 | 3 in+: hit 23 false 6 miss 2 (CSI 0.74) | rain days read 3 in+: 0/62  3 in+ days read <1 in: 0 | rank skill (AUC) 0.968 | fit on all: 11.01 -0.33 0.24
+   free (step means)                  rmse 2.18 mae 0.96 bias +0.05 | 3 in+: hit 21 false 7 miss 4 (CSI 0.66) | rain days read 3 in+: 0/62  3 in+ days read <1 in: 0 | rank skill (AUC) 0.968 | T -4.6:10.7 -3.5:10.7 -2.4:10.5 -1.5:6.6 -0.6:6.6 +0.4:1.9 +1.5:0.3 +2.6:0.3 +3.6:0.1 +4.5:0.0 +6.1:0.0
+-- gefs: 195 wet days in 6 winters; station snow total 318 in on 164 in water; days 3 in+: 36
+   as the watcher reads it (k 0.86)   rmse 2.28 mae 1.24 bias -0.07 | 3 in+: hit 23 false 8 miss 13 (CSI 0.52) | rain days read 3 in+: 3/96  3 in+ days read <1 in: 0 | rank skill (AUC) 0.957
+   current x k                        rmse 2.63 mae 1.35 bias -0.09 | 3 in+: hit 23 false 11 miss 13 (CSI 0.49) | rain days read 3 in+: 5/96  3 in+ days read <1 in: 0 | rank skill (AUC) 0.945 | fit on all: 0.90
+   current shifted x k                rmse 2.65 mae 1.24 bias -0.26 | 3 in+: hit 26 false 6 miss 10 (CSI 0.62) | rain days read 3 in+: 2/96  3 in+ days read <1 in: 1 | rank skill (AUC) 0.947 | fit on all: 1.60 2.14
+   logistic                           rmse 2.81 mae 1.21 bias -0.26 | 3 in+: hit 24 false 6 miss 12 (CSI 0.57) | rain days read 3 in+: 2/96  3 in+ days read <1 in: 4 | rank skill (AUC) 0.92 | fit on all: 9.90 -0.75 0.95
+   free (step means)                  rmse 2.43 mae 1.13 bias +0.12 | 3 in+: hit 29 false 8 miss 7 (CSI 0.66) | rain days read 3 in+: 3/96  3 in+ days read <1 in: 1 | rank skill (AUC) 0.95 | T -5.9:12.8 -3.4:11.7 -2.7:10.7 -1.6:7.3 -0.6:5.0 +0.5:2.6 +1.5:1.1 +2.4:0.9 +3.4:0.3 +4.4:0.1 +6.4:0.0
+-- ecmwf: 97 wet days in 3 winters; station snow total 89 in on 76 in water; days 3 in+: 10
+   as the watcher reads it (k 0.95)   rmse 2.18 mae 0.98 bias +0.31 | 3 in+: hit 6 false 6 miss 4 (CSI 0.38) | rain days read 3 in+: 2/57  3 in+ days read <1 in: 0 | rank skill (AUC) 0.946
+   current x k                        rmse 3.30 mae 1.34 bias +0.24 | 3 in+: hit 2 false 7 miss 8 (CSI 0.12) | rain days read 3 in+: 4/57  3 in+ days read <1 in: 1 | rank skill (AUC) 0.901 | fit on all: 0.56
+   current shifted x k                rmse 3.31 mae 1.13 bias -0.06 | 3 in+: hit 3 false 4 miss 7 (CSI 0.21) | rain days read 3 in+: 2/57  3 in+ days read <1 in: 2 | rank skill (AUC) 0.898 | fit on all: 3.30 4.54
+   logistic                           rmse 3.36 mae 1.15 bias -0.14 | 3 in+: hit 3 false 3 miss 7 (CSI 0.23) | rain days read 3 in+: 1/57  3 in+ days read <1 in: 5 | rank skill (AUC) 0.791 | fit on all: 8142.68 -13.78 1.52
+   free (step means)                  rmse 2.69 mae 0.88 bias +0.30 | 3 in+: hit 6 false 3 miss 4 (CSI 0.46) | rain days read 3 in+: 1/57  3 in+ days read <1 in: 1 | rank skill (AUC) 0.928 | T -3.6:14.9 -2.2:10.8 -1.7:3.0 -0.6:3.0 +0.4:3.0 +1.5:0.7 +2.5:0.7 +3.5:0.1 +4.6:0.1 +6.9:0.0
+
+== all sets pooled (one curve): is a per-set temperature offset enough?
+-- pooled logistic, no offset: fit on all: top 12.22 in per in, half at T850 -1.23 C, width 1.30 C
+   reforecast                         rmse 1.95 mae 0.96 bias -0.09 | 3 in+: hit 81 false 17 miss 41 (CSI 0.58) | rain days read 3 in+: 4/301  3 in+ days read <1 in: 8 | rank skill (AUC) 0.936
+   gefs11                             rmse 2.20 mae 1.02 bias +0.08 | 3 in+: hit 20 false 6 miss 5 (CSI 0.65) | rain days read 3 in+: 1/62  3 in+ days read <1 in: 0 | rank skill (AUC) 0.971
+   gefs                               rmse 2.49 mae 1.13 bias +0.04 | 3 in+: hit 29 false 7 miss 7 (CSI 0.67) | rain days read 3 in+: 2/96  3 in+ days read <1 in: 1 | rank skill (AUC) 0.947
+   ecmwf                              rmse 2.90 mae 0.92 bias +0.29 | 3 in+: hit 8 false 4 miss 2 (CSI 0.57) | rain days read 3 in+: 1/57  3 in+ days read <1 in: 1 | rank skill (AUC) 0.923
+-- pooled logistic + per-set offset: fit on all: top 10.34 in per in, half at T850 -0.11 C, width 0.76 C | T850 offsets added (reforecast 0): gefs11 +0.35, gefs +0.70, ecmwf +2.17
+   reforecast                         rmse 1.96 mae 0.96 bias +0.04 | 3 in+: hit 91 false 22 miss 31 (CSI 0.63) | rain days read 3 in+: 4/301  3 in+ days read <1 in: 7 | rank skill (AUC) 0.939
+   gefs11                             rmse 2.20 mae 0.98 bias +0.04 | 3 in+: hit 21 false 7 miss 4 (CSI 0.66) | rain days read 3 in+: 0/62  3 in+ days read <1 in: 0 | rank skill (AUC) 0.971
+   gefs                               rmse 2.66 mae 1.13 bias -0.31 | 3 in+: hit 26 false 5 miss 10 (CSI 0.63) | rain days read 3 in+: 2/96  3 in+ days read <1 in: 3 | rank skill (AUC) 0.943
+   ecmwf                              rmse 3.15 mae 1.06 bias -0.07 | 3 in+: hit 3 false 3 miss 7 (CSI 0.23) | rain days read 3 in+: 1/57  3 in+ days read <1 in: 4 | rank skill (AUC) 0.928
+
+== the curves fitted one day ahead, applied 3 and 5 days ahead (station water given; fit on all winters of the set, so in-sample for the curve)
+-- reforecast, 3 days ahead (677 wet days)
+   as the watcher reads it            rmse 2.05 mae 1.15 bias +0.17 | 3 in+: hit 85 false 44 miss 38 (CSI 0.51) | rain days read 3 in+: 18/300  3 in+ days read <1 in: 3 | rank skill (AUC) 0.933
+   current shifted x k                rmse 1.95 mae 1.04 bias +0.13 | 3 in+: hit 86 false 29 miss 37 (CSI 0.57) | rain days read 3 in+: 9/300  3 in+ days read <1 in: 4 | rank skill (AUC) 0.932
+   logistic                           rmse 1.95 mae 1.03 bias +0.11 | 3 in+: hit 86 false 30 miss 37 (CSI 0.56) | rain days read 3 in+: 10/300  3 in+ days read <1 in: 5 | rank skill (AUC) 0.932
+-- reforecast, 5 days ahead (681 wet days)
+   as the watcher reads it            rmse 2.47 mae 1.36 bias +0.24 | 3 in+: hit 76 false 43 miss 51 (CSI 0.45) | rain days read 3 in+: 19/300  3 in+ days read <1 in: 8 | rank skill (AUC) 0.887
+   current shifted x k                rmse 2.58 mae 1.31 bias +0.28 | 3 in+: hit 76 false 39 miss 51 (CSI 0.46) | rain days read 3 in+: 16/300  3 in+ days read <1 in: 10 | rank skill (AUC) 0.887
+   logistic                           rmse 2.58 mae 1.31 bias +0.26 | 3 in+: hit 75 false 41 miss 52 (CSI 0.45) | rain days read 3 in+: 18/300  3 in+ days read <1 in: 10 | rank skill (AUC) 0.886
+-- gefs11, 3 days ahead (135 wet days)
+   as the watcher reads it            rmse 2.92 mae 1.60 bias +0.58 | 3 in+: hit 23 false 16 miss 2 (CSI 0.56) | rain days read 3 in+: 6/64  3 in+ days read <1 in: 0 | rank skill (AUC) 0.972
+   current shifted x k                rmse 2.63 mae 1.22 bias +0.51 | 3 in+: hit 23 false 11 miss 2 (CSI 0.64) | rain days read 3 in+: 2/64  3 in+ days read <1 in: 0 | rank skill (AUC) 0.972
+   logistic                           rmse 2.55 mae 1.16 bias +0.49 | 3 in+: hit 24 false 10 miss 1 (CSI 0.69) | rain days read 3 in+: 2/64  3 in+ days read <1 in: 0 | rank skill (AUC) 0.969
+-- gefs11, 5 days ahead (134 wet days)
+   as the watcher reads it            rmse 3.58 mae 1.88 bias +0.52 | 3 in+: hit 18 false 14 miss 7 (CSI 0.46) | rain days read 3 in+: 6/64  3 in+ days read <1 in: 0 | rank skill (AUC) 0.931
+   current shifted x k                rmse 3.75 mae 1.68 bias +0.48 | 3 in+: hit 18 false 12 miss 7 (CSI 0.49) | rain days read 3 in+: 6/64  3 in+ days read <1 in: 1 | rank skill (AUC) 0.93
+   logistic                           rmse 3.90 mae 1.65 bias +0.45 | 3 in+: hit 16 false 12 miss 9 (CSI 0.43) | rain days read 3 in+: 5/64  3 in+ days read <1 in: 1 | rank skill (AUC) 0.927
+-- gefs, 3 days ahead (195 wet days)
+   as the watcher reads it            rmse 2.23 mae 1.30 bias -0.01 | 3 in+: hit 21 false 11 miss 15 (CSI 0.45) | rain days read 3 in+: 3/94  3 in+ days read <1 in: 0 | rank skill (AUC) 0.953
+   current shifted x k                rmse 1.93 mae 1.00 bias -0.06 | 3 in+: hit 25 false 7 miss 11 (CSI 0.58) | rain days read 3 in+: 0/94  3 in+ days read <1 in: 2 | rank skill (AUC) 0.947
+   logistic                           rmse 1.96 mae 1.03 bias -0.08 | 3 in+: hit 25 false 8 miss 11 (CSI 0.57) | rain days read 3 in+: 1/94  3 in+ days read <1 in: 2 | rank skill (AUC) 0.947
+-- gefs, 5 days ahead (196 wet days)
+   as the watcher reads it            rmse 2.54 mae 1.51 bias +0.14 | 3 in+: hit 21 false 12 miss 15 (CSI 0.44) | rain days read 3 in+: 6/95  3 in+ days read <1 in: 0 | rank skill (AUC) 0.93
+   current shifted x k                rmse 2.46 mae 1.27 bias +0.19 | 3 in+: hit 25 false 10 miss 11 (CSI 0.54) | rain days read 3 in+: 4/95  3 in+ days read <1 in: 2 | rank skill (AUC) 0.921
+   logistic                           rmse 2.45 mae 1.29 bias +0.15 | 3 in+: hit 26 false 10 miss 10 (CSI 0.57) | rain days read 3 in+: 4/95  3 in+ days read <1 in: 2 | rank skill (AUC) 0.921
+-- ecmwf, 3 days ahead (99 wet days)
+   as the watcher reads it            rmse 2.18 mae 1.05 bias +0.30 | 3 in+: hit 4 false 7 miss 6 (CSI 0.24) | rain days read 3 in+: 3/57  3 in+ days read <1 in: 0 | rank skill (AUC) 0.926
+   current shifted x k                rmse 1.66 mae 0.66 bias -0.35 | 3 in+: hit 4 false 2 miss 6 (CSI 0.33) | rain days read 3 in+: 0/57  3 in+ days read <1 in: 3 | rank skill (AUC) 0.882
+   logistic                           rmse 1.51 mae 0.67 bias -0.32 | 3 in+: hit 4 false 2 miss 6 (CSI 0.33) | rain days read 3 in+: 0/57  3 in+ days read <1 in: 3 | rank skill (AUC) 0.923
+-- ecmwf, 5 days ahead (100 wet days)
+   as the watcher reads it            rmse 2.05 mae 1.05 bias +0.26 | 3 in+: hit 3 false 6 miss 7 (CSI 0.19) | rain days read 3 in+: 2/58  3 in+ days read <1 in: 1 | rank skill (AUC) 0.911
+   current shifted x k                rmse 1.82 mae 0.79 bias -0.36 | 3 in+: hit 3 false 2 miss 7 (CSI 0.25) | rain days read 3 in+: 0/58  3 in+ days read <1 in: 4 | rank skill (AUC) 0.871
+   logistic                           rmse 1.71 mae 0.77 bias -0.32 | 3 in+: hit 3 false 2 miss 7 (CSI 0.25) | rain days read 3 in+: 0/58  3 in+ days read <1 in: 4 | rank skill (AUC) 0.898
+
+== other temperatures on the same wet days (gefs + gefs11 + reforecast days, each day once): rank skill for snow (1 in+) against rain (< 0.1 in), days >= 0.25 in water
+   forecast T850 one day ahead (water-weighted)  AUC 0.939  (n 620, snow 220, rain 400)
+   ERA5 2 m daily max, day before the report     AUC 0.859  (n 620, snow 220, rain 400)
+   ERA5 2 m daily max, report day                AUC 0.925  (n 620, snow 220, rain 400)
+   station TMIN (report morning)                 AUC 0.879  (n 615, snow 219, rain 396)
+   station TMAX (report)                         AUC 0.802  (n 616, snow 219, rain 397)

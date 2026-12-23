@@ -1,0 +1,479 @@
+
+================ reforecast: scale 0.74, 3025 start days, versions 5
+water, days 1-2 ahead (5694 report days): station total / forecast-median total = 0.73; on wet days (1286) corr 0.75
+  => the snow scale 0.74 = water 0.73 x ratio part 1.02 (under 1 = the curve gives too much snow per inch of water)
+-- days 1-3: 8849 report days, 1003 storm days (forecast median or station >= 1 in); station >= 1 in: 604, >= 3: 392, >= 5: 225
+   daily snow on storm days: forecast median mean 2.66 in, station mean 3.06 in, mean abs error 2.34 in, corr 0.52
+   daily >= 1 in: base 6.8% (604 days) skill 0.22 | 0-5%: 1% (7516) | 5-30%: 11% (281) | 30-50%: 17% (167) | 50-70%: 31% (149) | 70-90%: 39% (178) | 90-100%: 65% (558)
+   daily >= 3 in: base 4.4% (392 days) skill 0.32 | 0-5%: 1% (8260) | 5-30%: 24% (162) | 30-50%: 36% (89) | 50-70%: 44% (81) | 70-90%: 55% (93) | 90-100%: 74% (164)
+   daily >= 5 in: base 2.5% (225 days) skill 0.21 | 0-5%: 1% (8566) | 5-30%: 29% (104) | 30-50%: 40% (52) | 50-70%: 50% (40) | 70-90%: 61% (36) | 90-100%: 63% (51)
+   by forecast T850 (water-weighted, median of versions) on days the forecast median has >= 0.25 in of water:
+     T850 C | days | station: all rain / snow>=1in / >=3in | forecast median snow (mean) vs station (mean) | forecast ratio vs station ratio (pooled, in per in) | station water / forecast water
+         <-2 |  107 |   2 /  94 /  75 |  3.48 vs  5.79 | 4.86 vs 10.31 | 0.76 (100)
+       -2..0 |  215 |  37 / 148 / 117 |  3.49 vs  4.28 | 4.03 vs 6.42 | 0.78 (207)
+      0..1.5 |  300 | 101 / 140 /  94 |  2.96 vs  2.49 | 2.66 vs 3.33 | 0.68 (288)
+      1.5..3 |  339 | 213 /  81 /  40 |  1.58 vs  0.89 | 1.45 vs 1.16 | 0.69 (324)
+          >3 |  823 | 765 /  31 /  17 |  0.39 vs  0.16 | 0.31 vs 0.17 | 0.69 (796)
+   by station TMIN of the report morning (same days): TMIN C | days | snow>=1in | forecast median (mean) vs station (mean)
+     -30..-2  |  379 | 221 |  2.61 vs  3.23
+      -2..0   |  435 | 175 |  2.14 vs  2.57
+       0..1   |  379 |  92 |  1.84 vs  0.91
+       1..2   |  180 |   3 |  0.67 vs  0.07
+       2..30  |  394 |   0 |  0.24 vs  0.00
+-- days 4-6: 8844 report days, 1008 storm days (forecast median or station >= 1 in); station >= 1 in: 614, >= 3: 403, >= 5: 227
+   daily snow on storm days: forecast median mean 2.13 in, station mean 3.06 in, mean abs error 2.90 in, corr 0.21
+   daily >= 1 in: base 6.9% (614 days) skill 0.12 | 0-5%: 1% (7017) | 5-30%: 12% (709) | 30-50%: 21% (379) | 50-70%: 28% (265) | 70-90%: 45% (251) | 90-100%: 70% (223)
+   daily >= 3 in: base 4.6% (403 days) skill 0.17 | 0-5%: 2% (8022) | 5-30%: 19% (399) | 30-50%: 28% (174) | 50-70%: 48% (111) | 70-90%: 57% (80) | 90-100%: 60% (58)
+   daily >= 5 in: base 2.6% (227 days) skill 0.11 | 0-5%: 1% (8470) | 5-30%: 19% (197) | 30-50%: 33% (78) | 50-70%: 44% (55) | 70-90%: 52% (31) | 90-100%: 46% (13)
+   by forecast T850 (water-weighted, median of versions) on days the forecast median has >= 0.25 in of water:
+     T850 C | days | station: all rain / snow>=1in / >=3in | forecast median snow (mean) vs station (mean) | forecast ratio vs station ratio (pooled, in per in) | station water / forecast water
+         <-2 |  116 |  20 /  83 /  60 |  3.20 vs  4.55 | 4.76 vs 9.18 | 0.74 (109)
+       -2..0 |  194 |  59 / 101 /  80 |  3.32 vs  3.34 | 3.84 vs 4.71 | 0.83 (181)
+      0..1.5 |  256 | 111 / 107 /  70 |  2.40 vs  2.20 | 2.53 vs 3.06 | 0.76 (250)
+      1.5..3 |  284 | 198 /  59 /  35 |  1.45 vs  0.94 | 1.36 vs 1.40 | 0.64 (272)
+          >3 |  716 | 634 /  49 /  24 |  0.37 vs  0.27 | 0.33 vs 0.33 | 0.71 (688)
+   by station TMIN of the report morning (same days): TMIN C | days | snow>=1in | forecast median (mean) vs station (mean)
+     -30..-2  |  358 | 174 |  2.46 vs  2.68
+      -2..0   |  396 | 145 |  1.80 vs  2.38
+       0..1   |  317 |  76 |  1.50 vs  0.87
+       1..2   |  160 |   3 |  0.70 vs  0.08
+       2..30  |  323 |   0 |  0.33 vs  0.00
+-- three-report total, days 1-3 (three reports ending day 3): 2857 cases; station >= 1 in 444, >= 3 324, >= 5 219
+   >= 1 in: base 15.5% skill 0.26 | 0-5%: 1% (1946) | 5-30%: 8% (142) | 30-50%: 13% (87) | 50-70%: 20% (71) | 70-90%: 34% (90) | 90-100%: 68% (521)
+   >= 3 in: base 11.3% skill 0.51 | 0-5%: 2% (2354) | 5-30%: 18% (91) | 30-50%: 26% (58) | 50-70%: 54% (56) | 70-90%: 57% (65) | 90-100%: 81% (233)
+   >= 5 in: base 7.7% skill 0.42 | 0-5%: 2% (2547) | 5-30%: 31% (75) | 30-50%: 32% (40) | 50-70%: 62% (39) | 70-90%: 56% (41) | 90-100%: 79% (115)
+   share of versions with 5 in+ against what came, by forecast T850 (cases where 3 in 10 or more of the versions give 5 in+):
+     T850 C | cases | mean share | station >= 5 in | >= 3 in | under 1 in | station water >= 1 in (25 mm)
+         <-2 |   22 |  73% |  91% |  95% |   5% | 9/18
+       -2..0 |   74 |  88% |  85% |  92% |   4% | 46/65
+      0..1.5 |   69 |  81% |  57% |  78% |  10% | 52/61
+      1.5..3 |   55 |  74% |  47% |  65% |  16% | 44/46
+          >3 |   15 |  65% |  20% |  47% |  47% | 13/13
+-- three-report total, days 4-6 (three reports ending day 6): 2857 cases; station >= 1 in 446, >= 3 328, >= 5 220
+   >= 1 in: base 15.6% skill 0.16 | 0-5%: 2% (1726) | 5-30%: 11% (297) | 30-50%: 21% (181) | 50-70%: 28% (169) | 70-90%: 44% (178) | 90-100%: 69% (306)
+   >= 3 in: base 11.5% skill 0.31 | 0-5%: 3% (2210) | 5-30%: 18% (237) | 30-50%: 28% (105) | 50-70%: 45% (99) | 70-90%: 55% (86) | 90-100%: 82% (120)
+   >= 5 in: base 7.7% skill 0.3 | 0-5%: 2% (2461) | 5-30%: 17% (149) | 30-50%: 37% (90) | 50-70%: 42% (52) | 70-90%: 70% (44) | 90-100%: 77% (61)
+   share of versions with 5 in+ against what came, by forecast T850 (cases where 3 in 10 or more of the versions give 5 in+):
+     T850 C | cases | mean share | station >= 5 in | >= 3 in | under 1 in | station water >= 1 in (25 mm)
+         <-2 |   40 |  64% |  62% |  75% |  10% | 10/33
+       -2..0 |   71 |  74% |  62% |  76% |  15% | 41/61
+      0..1.5 |   74 |  68% |  55% |  72% |  20% | 55/68
+      1.5..3 |   44 |  60% |  41% |  55% |  34% | 34/38
+          >3 |   18 |  49% |  28% |  33% |  67% | 14/16
+-- three-report total, three reports ending day 3..8, pooled: 17145 cases; station >= 1 in 2675, >= 3 1963, >= 5 1319
+   >= 1 in: base 15.6% skill 0.16 | 0-5%: 2% (10432) | 5-30%: 11% (1691) | 30-50%: 19% (1058) | 50-70%: 27% (898) | 70-90%: 40% (965) | 90-100%: 69% (2101)
+   >= 3 in: base 11.4% skill 0.35 | 0-5%: 3% (13352) | 5-30%: 16% (1237) | 30-50%: 31% (698) | 50-70%: 43% (498) | 70-90%: 56% (485) | 90-100%: 81% (875)
+   >= 5 in: base 7.7% skill 0.31 | 0-5%: 2% (14775) | 5-30%: 22% (918) | 30-50%: 33% (452) | 50-70%: 47% (295) | 70-90%: 60% (272) | 90-100%: 78% (433)
+   share of versions with 5 in+ against what came, by forecast T850 (cases where 3 in 10 or more of the versions give 5 in+):
+     T850 C | cases | mean share | station >= 5 in | >= 3 in | under 1 in | station water >= 1 in (25 mm)
+         <-2 |  197 |  68% |  69% |  78% |  12% | 70/161
+       -2..0 |  424 |  75% |  64% |  75% |  15% | 225/362
+      0..1.5 |  419 |  73% |  53% |  72% |  18% | 300/378
+      1.5..3 |  303 |  64% |  43% |  57% |  31% | 219/257
+          >3 |  109 |  54% |  25% |  38% |  54% | 88/96
+
+================ gefs11: scale 1.348, 544 start days, versions 21
+water, days 1-2 ahead (1072 report days): station total / forecast-median total = 1.23; on wet days (230) corr 0.66
+  => the snow scale 1.348 = water 1.23 x ratio part 1.10 (under 1 = the curve gives too much snow per inch of water)
+-- days 1-3: 1629 report days, 204 storm days (forecast median or station >= 1 in); station >= 1 in: 113, >= 3: 78, >= 5: 48
+   daily snow on storm days: forecast median mean 3.08 in, station mean 3.45 in, mean abs error 3.05 in, corr 0.52
+   daily >= 1 in: base 6.9% (113 days) skill 0.07 | 0-5%: 1% (1333) | 5-30%: 9% (93) | 30-50%: 18% (28) | 50-70%: 22% (36) | 70-90%: 28% (29) | 90-100%: 60% (110)
+   daily >= 3 in: base 4.8% (78 days) skill 0.21 | 0-5%: 2% (1477) | 5-30%: 9% (56) | 30-50%: 36% (22) | 50-70%: 36% (11) | 70-90%: 35% (17) | 90-100%: 67% (46)
+   daily >= 5 in: base 2.9% (48 days) skill 0.16 | 0-5%: 1% (1537) | 5-30%: 24% (41) | 30-50%: 0% (6) | 50-70%: 17% (12) | 70-90%: 45% (11) | 90-100%: 68% (22)
+   by forecast T850 (water-weighted, median of versions) on days the forecast median has >= 0.25 in of water:
+     T850 C | days | station: all rain / snow>=1in / >=3in | forecast median snow (mean) vs station (mean) | forecast ratio vs station ratio (pooled, in per in) | station water / forecast water
+         <-2 |   27 |   0 /  26 /  26 |  5.54 vs  9.24 | 9.04 vs 11.23 | 1.34 (27)
+       -2..0 |   34 |   2 /  25 /  15 |  4.86 vs  5.71 | 7.51 vs 6.04 | 1.46 (34)
+      0..1.5 |   37 |  15 /  13 /   5 |  3.89 vs  1.37 | 5.02 vs 1.21 | 1.46 (37)
+      1.5..3 |   41 |  30 /   8 /   4 |  2.38 vs  0.69 | 2.29 vs 0.58 | 0.94 (38)
+          >3 |  124 | 120 /   0 /   0 |  0.45 vs  0.02 | 0.40 vs 0.02 | 1.04 (118)
+   by station TMIN of the report morning (same days): TMIN C | days | snow>=1in | forecast median (mean) vs station (mean)
+     -30..-2  |   40 |  28 |  3.88 vs  5.34
+      -2..0   |   74 |  29 |  3.04 vs  3.68
+       0..1   |   47 |  15 |  3.78 vs  0.83
+       1..2   |   28 |   0 |  0.92 vs  0.00
+       2..30  |   74 |   0 |  0.38 vs  0.00
+-- days 4-6: 1629 report days, 204 storm days (forecast median or station >= 1 in); station >= 1 in: 109, >= 3: 79, >= 5: 49
+   daily snow on storm days: forecast median mean 1.99 in, station mean 3.42 in, mean abs error 3.51 in, corr 0.17
+   daily >= 1 in: base 6.7% (109 days) skill 0.03 | 0-5%: 1% (1148) | 5-30%: 8% (225) | 30-50%: 21% (99) | 50-70%: 29% (79) | 70-90%: 33% (48) | 90-100%: 73% (30)
+   daily >= 3 in: base 4.8% (79 days) skill 0.12 | 0-5%: 2% (1373) | 5-30%: 17% (160) | 30-50%: 16% (55) | 50-70%: 32% (25) | 70-90%: 62% (8) | 90-100%: 75% (8)
+   daily >= 5 in: base 3.0% (49 days) skill 0.1 | 0-5%: 1% (1483) | 5-30%: 16% (116) | 30-50%: 22% (18) | 50-70%: 57% (7) | 70-90%: 33% (3) | 90-100%: 50% (2)
+   by forecast T850 (water-weighted, median of versions) on days the forecast median has >= 0.25 in of water:
+     T850 C | days | station: all rain / snow>=1in / >=3in | forecast median snow (mean) vs station (mean) | forecast ratio vs station ratio (pooled, in per in) | station water / forecast water
+         <-2 |   13 |   0 /  10 /   9 |  3.58 vs  5.67 | 8.90 vs 7.14 | 1.98 (13)
+       -2..0 |   27 |   6 /  16 /  10 |  4.01 vs  3.95 | 7.34 vs 4.28 | 1.69 (27)
+      0..1.5 |   38 |  19 /  11 /   7 |  2.58 vs  2.39 | 4.83 vs 2.73 | 1.64 (38)
+      1.5..3 |   46 |  34 /   9 /   6 |  1.56 vs  1.13 | 2.41 vs 1.58 | 1.09 (44)
+          >3 |   95 |  88 /   4 /   3 |  0.50 vs  0.22 | 0.58 vs 0.20 | 1.18 (90)
+   by station TMIN of the report morning (same days): TMIN C | days | snow>=1in | forecast median (mean) vs station (mean)
+     -30..-2  |   29 |  17 |  2.77 vs  3.43
+      -2..0   |   67 |  23 |  2.21 vs  3.25
+       0..1   |   36 |  10 |  2.35 vs  0.74
+       1..2   |   29 |   0 |  0.92 vs  0.00
+       2..30  |   58 |   0 |  0.55 vs  0.00
+-- three-report total, days 1-3 (three reports ending day 3): 541 cases; station >= 1 in 78, >= 3 66, >= 5 42
+   >= 1 in: base 14.4% skill 0.06 | 0-5%: 0% (333) | 5-30%: 9% (45) | 30-50%: 18% (22) | 50-70%: 18% (22) | 70-90%: 29% (24) | 90-100%: 61% (95)
+   >= 3 in: base 12.2% skill 0.38 | 0-5%: 3% (422) | 5-30%: 12% (40) | 30-50%: 14% (7) | 50-70%: 14% (14) | 70-90%: 42% (12) | 90-100%: 85% (46)
+   >= 5 in: base 7.8% skill 0.36 | 0-5%: 2% (462) | 5-30%: 5% (22) | 30-50%: 36% (11) | 50-70%: 43% (7) | 70-90%: 33% (6) | 90-100%: 73% (33)
+   share of versions with 5 in+ against what came, by forecast T850 (cases where 3 in 10 or more of the versions give 5 in+):
+     T850 C | cases | mean share | station >= 5 in | >= 3 in | under 1 in | station water >= 1 in (25 mm)
+         <-2 |   15 |  87% |  80% | 100% |   0% | 8/15
+       -2..0 |   12 |  88% |  67% |  92% |   0% | 10/12
+      0..1.5 |   14 |  83% |  50% |  71% |  21% | 13/14
+      1.5..3 |   10 |  69% |  40% |  40% |  30% | 6/8
+          >3 |    6 |  71% |  33% |  50% |  33% | 4/4
+-- three-report total, days 4-6 (three reports ending day 6): 541 cases; station >= 1 in 76, >= 3 65, >= 5 43
+   >= 1 in: base 14.0% skill -0.1 | 0-5%: 1% (257) | 5-30%: 7% (92) | 30-50%: 21% (42) | 50-70%: 11% (46) | 70-90%: 31% (39) | 90-100%: 63% (65)
+   >= 3 in: base 12.0% skill 0.27 | 0-5%: 2% (351) | 5-30%: 14% (77) | 30-50%: 15% (40) | 50-70%: 35% (31) | 70-90%: 52% (23) | 90-100%: 95% (19)
+   >= 5 in: base 7.9% skill 0.26 | 0-5%: 2% (412) | 5-30%: 12% (68) | 30-50%: 34% (29) | 50-70%: 25% (12) | 70-90%: 56% (9) | 90-100%: 82% (11)
+   share of versions with 5 in+ against what came, by forecast T850 (cases where 3 in 10 or more of the versions give 5 in+):
+     T850 C | cases | mean share | station >= 5 in | >= 3 in | under 1 in | station water >= 1 in (25 mm)
+         <-2 |   11 |  56% |  55% |  73% |  18% | 5/11
+       -2..0 |   19 |  68% |  58% |  84% |  16% | 14/19
+      0..1.5 |   16 |  55% |  31% |  44% |  44% | 8/14
+      1.5..3 |   10 |  56% |  40% |  40% |  50% | 6/7
+          >3 |    5 |  41% |  20% |  20% |  80% | 2/3
+-- three-report total, three reports ending day 3..8, pooled: 3246 cases; station >= 1 in 462, >= 3 393, >= 5 258
+   >= 1 in: base 14.2% skill -0.06 | 0-5%: 1% (1627) | 5-30%: 10% (515) | 30-50%: 16% (253) | 50-70%: 17% (216) | 70-90%: 30% (232) | 90-100%: 63% (403)
+   >= 3 in: base 12.1% skill 0.28 | 0-5%: 3% (2203) | 5-30%: 14% (443) | 30-50%: 20% (194) | 50-70%: 29% (146) | 70-90%: 48% (106) | 90-100%: 89% (154)
+   >= 5 in: base 7.9% skill 0.28 | 0-5%: 2% (2533) | 5-30%: 15% (377) | 30-50%: 27% (134) | 50-70%: 36% (64) | 70-90%: 56% (45) | 90-100%: 77% (93)
+   share of versions with 5 in+ against what came, by forecast T850 (cases where 3 in 10 or more of the versions give 5 in+):
+     T850 C | cases | mean share | station >= 5 in | >= 3 in | under 1 in | station water >= 1 in (25 mm)
+         <-2 |   71 |  69% |  58% |  80% |  13% | 32/71
+       -2..0 |   88 |  71% |  55% |  81% |  16% | 60/86
+      0..1.5 |   81 |  64% |  47% |  62% |  33% | 54/77
+      1.5..3 |   66 |  56% |  33% |  35% |  47% | 41/52
+          >3 |   30 |  51% |  23% |  33% |  60% | 16/18
+
+================ gefs: scale 0.725, 907 start days, versions 31
+water, days 1-2 ahead (1802 report days): station total / forecast-median total = 0.84; on wet days (398) corr 0.64
+  => the snow scale 0.725 = water 0.84 x ratio part 0.86 (under 1 = the curve gives too much snow per inch of water)
+-- days 1-3: 2709 report days, 255 storm days (forecast median or station >= 1 in); station >= 1 in: 176, >= 3: 111, >= 5: 90
+   daily snow on storm days: forecast median mean 3.07 in, station mean 3.88 in, mean abs error 2.25 in, corr 0.65
+   daily >= 1 in: base 6.5% (176 days) skill 0.54 | 0-5%: 0% (2269) | 5-30%: 3% (148) | 30-50%: 19% (58) | 50-70%: 29% (42) | 70-90%: 46% (52) | 90-100%: 84% (140)
+   daily >= 3 in: base 4.1% (111 days) skill 0.57 | 0-5%: 1% (2513) | 5-30%: 19% (81) | 30-50%: 23% (22) | 50-70%: 56% (18) | 70-90%: 78% (23) | 90-100%: 90% (52)
+   daily >= 5 in: base 3.3% (90 days) skill 0.55 | 0-5%: 1% (2608) | 5-30%: 40% (42) | 30-50%: 70% (10) | 50-70%: 100% (11) | 70-90%: 92% (13) | 90-100%: 92% (25)
+   by forecast T850 (water-weighted, median of versions) on days the forecast median has >= 0.25 in of water:
+     T850 C | days | station: all rain / snow>=1in / >=3in | forecast median snow (mean) vs station (mean) | forecast ratio vs station ratio (pooled, in per in) | station water / forecast water
+         <-2 |   48 |   0 /  41 /  38 |  3.91 vs  7.47 | 4.82 vs 11.07 | 0.83 (48)
+       -2..0 |   75 |  11 /  57 /  37 |  3.56 vs  4.31 | 4.04 vs 5.73 | 0.85 (75)
+      0..1.5 |   72 |  24 /  40 /  19 |  2.97 vs  2.17 | 2.55 vs 2.59 | 0.72 (72)
+      1.5..3 |   88 |  62 /  22 /  10 |  1.31 vs  0.95 | 1.38 vs 0.86 | 0.86 (85)
+          >3 |  235 | 227 /   5 /   1 |  0.33 vs  0.08 | 0.28 vs 0.08 | 0.78 (235)
+   by station TMIN of the report morning (same days): TMIN C | days | snow>=1in | forecast median (mean) vs station (mean)
+     -30..-2  |  121 |  97 |  3.30 vs  5.16
+      -2..0   |  114 |  42 |  1.99 vs  1.74
+       0..1   |   97 |  26 |  1.80 vs  1.21
+       1..2   |   42 |   0 |  0.50 vs  0.00
+       2..30  |  141 |   0 |  0.27 vs  0.00
+-- days 4-6: 2707 report days, 264 storm days (forecast median or station >= 1 in); station >= 1 in: 178, >= 3: 112, >= 5: 91
+   daily snow on storm days: forecast median mean 2.02 in, station mean 3.74 in, mean abs error 3.04 in, corr 0.35
+   daily >= 1 in: base 6.6% (178 days) skill 0.32 | 0-5%: 0% (1985) | 5-30%: 11% (426) | 30-50%: 17% (104) | 50-70%: 34% (86) | 70-90%: 61% (66) | 90-100%: 92% (40)
+   daily >= 3 in: base 4.1% (112 days) skill 0.41 | 0-5%: 1% (2387) | 5-30%: 15% (218) | 30-50%: 47% (49) | 50-70%: 68% (25) | 70-90%: 87% (15) | 90-100%: 85% (13)
+   daily >= 5 in: base 3.4% (91 days) skill 0.34 | 0-5%: 1% (2560) | 5-30%: 36% (107) | 30-50%: 47% (17) | 50-70%: 100% (11) | 70-90%: 100% (8) | 90-100%: 75% (4)
+   by forecast T850 (water-weighted, median of versions) on days the forecast median has >= 0.25 in of water:
+     T850 C | days | station: all rain / snow>=1in / >=3in | forecast median snow (mean) vs station (mean) | forecast ratio vs station ratio (pooled, in per in) | station water / forecast water
+         <-2 |   37 |   1 /  31 /  29 |  3.69 vs  7.89 | 4.66 vs 10.83 | 0.92 (37)
+       -2..0 |   53 |  14 /  38 /  29 |  3.20 vs  3.77 | 3.56 vs 4.47 | 0.94 (53)
+      0..1.5 |   55 |  32 /  19 /  10 |  1.99 vs  1.48 | 2.32 vs 2.02 | 0.85 (55)
+      1.5..3 |  100 |  69 /  26 /  11 |  1.12 vs  1.00 | 1.27 vs 0.95 | 0.94 (97)
+          >3 |  163 | 161 /   1 /   0 |  0.30 vs  0.02 | 0.29 vs 0.02 | 0.77 (163)
+   by station TMIN of the report morning (same days): TMIN C | days | snow>=1in | forecast median (mean) vs station (mean)
+     -30..-2  |   88 |  60 |  2.63 vs  4.91
+      -2..0   |   97 |  31 |  1.63 vs  1.45
+       0..1   |   76 |  24 |  1.56 vs  1.38
+       1..2   |   41 |   0 |  0.69 vs  0.00
+       2..30  |  105 |   0 |  0.38 vs  0.00
+-- three-report total, days 1-3 (three reports ending day 3): 897 cases; station >= 1 in 125, >= 3 79, >= 5 59
+   >= 1 in: base 13.9% skill 0.46 | 0-5%: 0% (604) | 5-30%: 2% (80) | 30-50%: 6% (31) | 50-70%: 27% (22) | 70-90%: 31% (26) | 90-100%: 78% (134)
+   >= 3 in: base 8.8% skill 0.41 | 0-5%: 1% (728) | 5-30%: 18% (55) | 30-50%: 12% (16) | 50-70%: 22% (18) | 70-90%: 41% (22) | 90-100%: 81% (58)
+   >= 5 in: base 6.6% skill 0.66 | 0-5%: 1% (795) | 5-30%: 17% (41) | 30-50%: 33% (9) | 50-70%: 50% (8) | 70-90%: 86% (7) | 90-100%: 92% (37)
+   share of versions with 5 in+ against what came, by forecast T850 (cases where 3 in 10 or more of the versions give 5 in+):
+     T850 C | cases | mean share | station >= 5 in | >= 3 in | under 1 in | station water >= 1 in (25 mm)
+         <-2 |   12 |  92% | 100% | 100% |   0% | 11/12
+       -2..0 |   19 |  79% |  84% |  84% |   0% | 11/19
+      0..1.5 |   17 |  83% |  65% |  65% |   0% | 13/16
+      1.5..3 |   11 |  76% |  73% |  82% |   9% | 9/9
+          >3 |    2 |  73% |   0% |   0% | 100% | 2/2
+-- three-report total, days 4-6 (three reports ending day 6): 895 cases; station >= 1 in 126, >= 3 79, >= 5 59
+   >= 1 in: base 14.1% skill 0.28 | 0-5%: 0% (470) | 5-30%: 5% (173) | 30-50%: 28% (65) | 50-70%: 26% (43) | 70-90%: 43% (65) | 90-100%: 76% (79)
+   >= 3 in: base 8.8% skill 0.38 | 0-5%: 1% (645) | 5-30%: 16% (132) | 30-50%: 14% (43) | 50-70%: 38% (29) | 70-90%: 73% (22) | 90-100%: 88% (24)
+   >= 5 in: base 6.6% skill 0.51 | 0-5%: 1% (736) | 5-30%: 13% (103) | 30-50%: 44% (18) | 50-70%: 83% (12) | 70-90%: 92% (12) | 90-100%: 86% (14)
+   share of versions with 5 in+ against what came, by forecast T850 (cases where 3 in 10 or more of the versions give 5 in+):
+     T850 C | cases | mean share | station >= 5 in | >= 3 in | under 1 in | station water >= 1 in (25 mm)
+         <-2 |   12 |  69% | 100% | 100% |   0% | 10/12
+       -2..0 |   17 |  72% |  71% |  71% |   6% | 12/17
+      0..1.5 |   17 |  67% |  71% |  71% |  24% | 12/16
+      1.5..3 |    8 |  55% |  62% |  75% |   0% | 5/6
+          >3 |    2 |  44% |   0% |   0% | 100% | 2/2
+-- three-report total, three reports ending day 3..8, pooled: 5373 cases; station >= 1 in 755, >= 3 474, >= 5 355
+   >= 1 in: base 14.1% skill 0.32 | 0-5%: 0% (2979) | 5-30%: 6% (943) | 30-50%: 20% (376) | 50-70%: 29% (235) | 70-90%: 45% (288) | 90-100%: 76% (552)
+   >= 3 in: base 8.8% skill 0.37 | 0-5%: 1% (3923) | 5-30%: 15% (738) | 30-50%: 20% (216) | 50-70%: 35% (172) | 70-90%: 58% (130) | 90-100%: 84% (194)
+   >= 5 in: base 6.6% skill 0.54 | 0-5%: 1% (4493) | 5-30%: 14% (522) | 30-50%: 37% (99) | 50-70%: 65% (79) | 70-90%: 87% (54) | 90-100%: 91% (126)
+   share of versions with 5 in+ against what came, by forecast T850 (cases where 3 in 10 or more of the versions give 5 in+):
+     T850 C | cases | mean share | station >= 5 in | >= 3 in | under 1 in | station water >= 1 in (25 mm)
+         <-2 |   76 |  73% |  95% |  95% |   1% | 58/76
+       -2..0 |  116 |  73% |  72% |  73% |   9% | 78/116
+      0..1.5 |  107 |  71% |  64% |  64% |  17% | 72/98
+      1.5..3 |   50 |  61% |  54% |  58% |  18% | 31/42
+          >3 |    9 |  50% |   0% |   0% | 100% | 9/9
+
+================ ecmwf: scale 0.907, 454 start days, versions 51
+water, days 1-2 ahead (898 report days): station total / forecast-median total = 0.96; on wet days (196) corr 0.65
+  => the snow scale 0.907 = water 0.96 x ratio part 0.95 (under 1 = the curve gives too much snow per inch of water)
+-- days 1-3: 1350 report days, 85 storm days (forecast median or station >= 1 in); station >= 1 in: 59, >= 3: 30, >= 5: 27
+   daily snow on storm days: forecast median mean 3.14 in, station mean 3.23 in, mean abs error 1.92 in, corr 0.72
+   daily >= 1 in: base 4.4% (59 days) skill 0.42 | 0-5%: 0% (1192) | 5-30%: 8% (66) | 30-50%: 23% (22) | 50-70%: 33% (9) | 70-90%: 29% (14) | 90-100%: 79% (47)
+   daily >= 3 in: base 2.2% (30 days) skill 0.57 | 0-5%: 0% (1288) | 5-30%: 14% (28) | 30-50%: 17% (6) | 50-70%: 80% (5) | 70-90%: 57% (7) | 90-100%: 88% (16)
+   daily >= 5 in: base 2.0% (27 days) skill 0.45 | 0-5%: 1% (1325) | 5-30%: 50% (10) | 30-50%: - | 50-70%: 50% (2) | 70-90%: 100% (1) | 90-100%: 92% (12)
+   by forecast T850 (water-weighted, median of versions) on days the forecast median has >= 0.25 in of water:
+     T850 C | days | station: all rain / snow>=1in / >=3in | forecast median snow (mean) vs station (mean) | forecast ratio vs station ratio (pooled, in per in) | station water / forecast water
+         <-2 |   12 |   0 /  12 /  12 |  7.01 vs  9.26 | 5.98 vs 12.24 | 0.65 (12)
+       -2..0 |   25 |   5 /  20 /   8 |  3.53 vs  2.89 | 4.74 vs 2.95 | 1.31 (25)
+      0..1.5 |   17 |   7 /   7 /   5 |  3.57 vs  2.29 | 3.33 vs 2.63 | 0.81 (17)
+      1.5..3 |   35 |  24 /  11 /   3 |  0.89 vs  0.84 | 1.24 vs 1.07 | 1.11 (35)
+          >3 |  163 | 156 /   4 /   1 |  0.22 vs  0.08 | 0.25 vs 0.10 | 0.88 (163)
+   by station TMIN of the report morning (same days): TMIN C | days | snow>=1in | forecast median (mean) vs station (mean)
+     -30..-2  |   39 |  31 |  3.94 vs  4.51
+      -2..0   |   60 |  20 |  1.55 vs  1.18
+       0..1   |   24 |   3 |  1.14 vs  0.75
+       1..2   |   28 |   0 |  0.33 vs  0.00
+       2..30  |  101 |   0 |  0.16 vs  0.00
+-- days 4-6: 1348 report days, 92 storm days (forecast median or station >= 1 in); station >= 1 in: 61, >= 3: 31, >= 5: 28
+   daily snow on storm days: forecast median mean 1.96 in, station mean 3.09 in, mean abs error 2.25 in, corr 0.54
+   daily >= 1 in: base 4.5% (61 days) skill 0.3 | 0-5%: 0% (1064) | 5-30%: 8% (174) | 30-50%: 26% (46) | 50-70%: 25% (28) | 70-90%: 64% (22) | 90-100%: 86% (14)
+   daily >= 3 in: base 2.3% (31 days) skill 0.46 | 0-5%: 0% (1238) | 5-30%: 8% (83) | 30-50%: 25% (12) | 50-70%: 100% (5) | 70-90%: 100% (3) | 90-100%: 100% (7)
+   daily >= 5 in: base 2.1% (28 days) skill 0.45 | 0-5%: 1% (1298) | 5-30%: 19% (36) | 30-50%: 100% (5) | 50-70%: 100% (2) | 70-90%: 100% (6) | 90-100%: 100% (1)
+   by forecast T850 (water-weighted, median of versions) on days the forecast median has >= 0.25 in of water:
+     T850 C | days | station: all rain / snow>=1in / >=3in | forecast median snow (mean) vs station (mean) | forecast ratio vs station ratio (pooled, in per in) | station water / forecast water
+         <-2 |    8 |   0 /   8 /   6 |  3.77 vs  7.76 | 5.77 vs 9.83 | 1.21 (8)
+       -2..0 |   11 |   0 /  11 /   7 |  3.69 vs  5.92 | 5.01 vs 7.10 | 1.13 (11)
+      0..1.5 |   21 |   9 /   9 /   5 |  2.72 vs  2.04 | 3.13 vs 2.33 | 1.01 (21)
+      1.5..3 |   29 |  24 /   5 /   2 |  1.25 vs  0.62 | 1.64 vs 0.73 | 1.12 (29)
+          >3 |  137 | 124 /  10 /   4 |  0.24 vs  0.23 | 0.29 vs 0.30 | 0.91 (137)
+   by station TMIN of the report morning (same days): TMIN C | days | snow>=1in | forecast median (mean) vs station (mean)
+     -30..-2  |   34 |  24 |  2.55 vs  4.19
+      -2..0   |   47 |  17 |  1.31 vs  1.38
+       0..1   |   23 |   2 |  0.60 vs  0.52
+       1..2   |   23 |   0 |  0.65 vs  0.00
+       2..30  |   79 |   0 |  0.25 vs  0.00
+-- three-report total, days 1-3 (three reports ending day 3): 444 cases; station >= 1 in 46, >= 3 24, >= 5 19
+   >= 1 in: base 10.4% skill 0.36 | 0-5%: 0% (329) | 5-30%: 11% (38) | 30-50%: 20% (15) | 50-70%: 29% (7) | 70-90%: 33% (6) | 90-100%: 69% (49)
+   >= 3 in: base 5.4% skill 0.33 | 0-5%: 1% (390) | 5-30%: 7% (14) | 30-50%: 29% (7) | 50-70%: 0% (7) | 70-90%: 73% (11) | 90-100%: 67% (15)
+   >= 5 in: base 4.3% skill 0.37 | 0-5%: 1% (412) | 5-30%: 25% (16) | 30-50%: 0% (2) | 50-70%: 33% (3) | 70-90%: 100% (1) | 90-100%: 80% (10)
+   share of versions with 5 in+ against what came, by forecast T850 (cases where 3 in 10 or more of the versions give 5 in+):
+     T850 C | cases | mean share | station >= 5 in | >= 3 in | under 1 in | station water >= 1 in (25 mm)
+         <-2 |    3 | 100% | 100% | 100% |   0% | 2/3
+       -2..0 |    7 |  71% |  43% |  57% |   0% | 3/7
+      0..1.5 |    6 |  91% |  67% |  67% |   0% | 6/6
+-- three-report total, days 4-6 (three reports ending day 6): 442 cases; station >= 1 in 47, >= 3 24, >= 5 19
+   >= 1 in: base 10.6% skill 0.26 | 0-5%: 0% (267) | 5-30%: 5% (79) | 30-50%: 24% (29) | 50-70%: 29% (24) | 70-90%: 70% (20) | 90-100%: 61% (23)
+   >= 3 in: base 5.4% skill 0.34 | 0-5%: 1% (350) | 5-30%: 11% (55) | 30-50%: 12% (17) | 50-70%: 22% (9) | 70-90%: 100% (4) | 90-100%: 100% (7)
+   >= 5 in: base 4.3% skill 0.49 | 0-5%: 1% (388) | 5-30%: 14% (36) | 30-50%: 12% (8) | 50-70%: 100% (2) | 70-90%: 100% (5) | 90-100%: 100% (3)
+   share of versions with 5 in+ against what came, by forecast T850 (cases where 3 in 10 or more of the versions give 5 in+):
+     T850 C | cases | mean share | station >= 5 in | >= 3 in | under 1 in | station water >= 1 in (25 mm)
+         <-2 |    2 |  89% | 100% | 100% |   0% | 2/2
+       -2..0 |    3 |  51% |  67% |  67% |   0% | 0/3
+      0..1.5 |    8 |  72% |  88% |  88% |   0% | 7/8
+      1.5..3 |    5 |  33% |   0% |   0% |  80% | 3/5
+-- three-report total, three reports ending day 3..8, pooled: 2655 cases; station >= 1 in 282, >= 3 145, >= 5 115
+   >= 1 in: base 10.6% skill 0.27 | 0-5%: 0% (1675) | 5-30%: 6% (424) | 30-50%: 25% (162) | 50-70%: 32% (112) | 70-90%: 51% (99) | 90-100%: 68% (183)
+   >= 3 in: base 5.5% skill 0.3 | 0-5%: 1% (2119) | 5-30%: 11% (295) | 30-50%: 19% (95) | 50-70%: 18% (55) | 70-90%: 69% (36) | 90-100%: 84% (55)
+   >= 5 in: base 4.3% skill 0.41 | 0-5%: 1% (2342) | 5-30%: 15% (211) | 30-50%: 19% (36) | 50-70%: 27% (15) | 70-90%: 100% (21) | 90-100%: 93% (30)
+   share of versions with 5 in+ against what came, by forecast T850 (cases where 3 in 10 or more of the versions give 5 in+):
+     T850 C | cases | mean share | station >= 5 in | >= 3 in | under 1 in | station water >= 1 in (25 mm)
+         <-2 |   13 |  82% |  85% |  85% |   0% | 7/13
+       -2..0 |   29 |  62% |  62% |  69% |   3% | 12/29
+      0..1.5 |   44 |  74% |  66% |  66% |  11% | 39/44
+      1.5..3 |   12 |  41% |  17% |  25% |  58% | 8/12
+          >3 |    4 |  40% |   0% |  25% |  75% | 1/4
+
+================ what makes the 5 in+ reading wrong: the rain/snow split or the amount of water?
+Method: for each case with the station water and snow known, the version shares are recomputed with one part swapped for the truth:
+  A truth ratio  = each version keeps its own water (x the set water scale) and gets the station snow-to-water ratio of those three reports
+  B truth water  = each version keeps its own ratio (snow / water, x scale / water scale) and gets the station water
+Skill = Brier skill score of the share of versions with 5 in+ for "station had 5 in+ in three reports". A call = 6 in 10 versions; bust = station under 3 in; miss = station 5 in+ with under 3 in 10.
+
+reforecast: 15918 cases (days 3-8), station 5 in+ in 1121
+  all leads      : skill as is 0.32 | with the truth ratio 0.61 | with the truth water 0.45   (Brier 0.0448 / 0.0257 / 0.0360; 1121 events in 15918)
+  ending day 3-5 : skill as is 0.40 | with the truth ratio 0.71 | with the truth water 0.51   (Brier 0.0391 / 0.0189 / 0.0322; 558 events in 7956)
+  ending day 6-8 : skill as is 0.23 | with the truth ratio 0.51 | with the truth water 0.39   (Brier 0.0504 / 0.0325 / 0.0399; 563 events in 7962)
+  calls (6 in 10 say 5 in+): 858 case-days in 92 storms; busts (station < 3 in): 191 case-days in 58 storms: {'rain/snow': 59, 'either': 112, 'amount': 20}
+  misses (station 5 in+, under 3 in 10 versions): 447 case-days in 53 storms: {'amount': 135, 'both needed': 162, 'rain/snow': 104, 'either': 46}
+    bust storm ending 2000-02-13..2000-02-13: {'rain/snow': 1} | e.g. 3 days ahead: share 80% (truth ratio 0%, truth water 80%); station 0.0 in snow on 2.30 in water; forecast water 2.20 in at T850 +1.5 C
+    bust storm ending 2000-02-23..2000-02-26: {'either': 10, 'rain/snow': 1} | e.g. 4 days ahead: share 100% (truth ratio 0%, truth water 40%); station 2.0 in snow on 1.49 in water; forecast water 1.53 in at T850 +0.9 C
+    bust storm ending 2000-03-09..2000-03-11: {'either': 6} | e.g. 5 days ahead: share 80% (truth ratio 0%, truth water 0%); station 0.0 in snow on 0.77 in water; forecast water 1.28 in at T850 -1.0 C
+    bust storm ending 2000-12-11..2000-12-11: {'either': 1} | e.g. 4 days ahead: share 60% (truth ratio 0%, truth water 0%); station 0.0 in snow on 0.01 in water; forecast water 1.92 in at T850 +2.0 C
+    bust storm ending 2001-02-21..2001-02-21: {'either': 1} | e.g. 4 days ahead: share 60% (truth ratio 0%, truth water 0%); station 1.0 in snow on 1.07 in water; forecast water 1.59 in at T850 +0.6 C
+    bust storm ending 2001-12-16..2001-12-16: {'either': 1} | e.g. 3 days ahead: share 80% (truth ratio 0%, truth water 0%); station 2.0 in snow on 0.81 in water; forecast water 0.98 in at T850 +0.1 C
+    bust storm ending 2002-01-23..2002-01-24: {'amount': 2} | e.g. 6 days ahead: share 60% (truth ratio 100%, truth water 0%); station 1.0 in snow on 0.14 in water; forecast water 1.20 in at T850 -0.6 C
+    bust storm ending 2002-01-27..2002-01-27: {'either': 1} | e.g. 5 days ahead: share 80% (truth ratio 0%, truth water 0%); station 1.0 in snow on 0.60 in water; forecast water 1.04 in at T850 -1.5 C
+    bust storm ending 2002-03-08..2002-03-09: {'either': 3} | e.g. 8 days ahead: share 80% (truth ratio 0%, truth water 20%); station 0.0 in snow on 1.18 in water; forecast water 1.79 in at T850 +0.8 C
+    bust storm ending 2002-03-28..2002-03-28: {'either': 1} | e.g. 7 days ahead: share 60% (truth ratio 0%, truth water 0%); station 0.0 in snow on 0.00 in water; forecast water 2.02 in at T850 +1.5 C
+    bust storm ending 2002-12-16..2002-12-16: {'rain/snow': 1} | e.g. 3 days ahead: share 80% (truth ratio 0%, truth water 80%); station 0.0 in snow on 3.80 in water; forecast water 3.26 in at T850 +2.7 C
+    bust storm ending 2003-02-25..2003-02-26: {'either': 2} | e.g. 7 days ahead: share 60% (truth ratio 0%, truth water 0%); station 0.0 in snow on 0.35 in water; forecast water 1.23 in at T850 +0.1 C
+    bust storm ending 2004-02-26..2004-02-26: {'rain/snow': 5} | e.g. 7 days ahead: share 100% (truth ratio 0%, truth water 100%); station 2.0 in snow on 3.01 in water; forecast water 3.75 in at T850 +1.2 C
+    bust storm ending 2004-12-28..2004-12-30: {'either': 4, 'rain/snow': 3} | e.g. 7 days ahead: share 100% (truth ratio 0%, truth water 20%); station 0.0 in snow on 1.07 in water; forecast water 1.75 in at T850 +0.8 C
+    bust storm ending 2005-01-10..2005-01-10: {'rain/snow': 5} | e.g. 4 days ahead: share 100% (truth ratio 0%, truth water 80%); station 0.0 in snow on 4.99 in water; forecast water 5.02 in at T850 +2.3 C
+    bust storm ending 2005-02-21..2005-02-23: {'either': 3} | e.g. 5 days ahead: share 100% (truth ratio 0%, truth water 20%); station 0.0 in snow on 1.55 in water; forecast water 2.53 in at T850 +1.5 C
+    bust storm ending 2005-03-21..2005-03-22: {'rain/snow': 2} | e.g. 3 days ahead: share 60% (truth ratio 0%, truth water 60%); station 0.5 in snow on 3.06 in water; forecast water 3.31 in at T850 +3.0 C
+    bust storm ending 2006-01-03..2006-01-04: {'rain/snow': 2, 'either': 2} | e.g. 4 days ahead: share 80% (truth ratio 0%, truth water 40%); station 0.0 in snow on 4.39 in water; forecast water 5.15 in at T850 +4.3 C
+    bust storm ending 2006-03-01..2006-03-02: {'either': 4, 'rain/snow': 1} | e.g. 7 days ahead: share 80% (truth ratio 0%, truth water 40%); station 0.0 in snow on 2.79 in water; forecast water 3.37 in at T850 +3.9 C
+    bust storm ending 2006-03-08..2006-03-09: {'either': 7} | e.g. 7 days ahead: share 100% (truth ratio 0%, truth water 0%); station 0.0 in snow on 1.17 in water; forecast water 1.81 in at T850 +1.4 C
+    bust storm ending 2006-12-10..2006-12-12: {'either': 2, 'rain/snow': 3} | e.g. 8 days ahead: share 80% (truth ratio 0%, truth water 60%); station 1.0 in snow on 1.13 in water; forecast water 1.44 in at T850 -0.4 C
+    bust storm ending 2007-02-22..2007-02-22: {'either': 1} | e.g. 8 days ahead: share 60% (truth ratio 0%, truth water 0%); station 0.0 in snow on 0.00 in water; forecast water 1.38 in at T850 +0.2 C
+    bust storm ending 2007-02-26..2007-02-26: {'either': 1} | e.g. 7 days ahead: share 100% (truth ratio 0%, truth water 0%); station 0.0 in snow on 0.71 in water; forecast water 2.35 in at T850 -0.3 C
+    bust storm ending 2007-12-21..2007-12-21: {'rain/snow': 1, 'either': 2} | e.g. 8 days ahead: share 60% (truth ratio 0%, truth water 80%); station 0.5 in snow on 1.91 in water; forecast water 1.94 in at T850 +1.6 C
+    bust storm ending 2007-12-31..2007-12-31: {'either': 1} | e.g. 8 days ahead: share 60% (truth ratio 0%, truth water 0%); station 0.0 in snow on 0.11 in water; forecast water 1.21 in at T850 -1.9 C
+    bust storm ending 2008-01-04..2008-01-05: {'either': 2, 'rain/snow': 3} | e.g. 6 days ahead: share 100% (truth ratio 0%, truth water 60%); station 0.5 in snow on 3.85 in water; forecast water 4.16 in at T850 +3.0 C
+    bust storm ending 2008-01-27..2008-01-27: {'either': 3} | e.g. 4 days ahead: share 100% (truth ratio 0%, truth water 20%); station 0.5 in snow on 0.91 in water; forecast water 2.79 in at T850 +0.7 C
+    bust storm ending 2008-02-26..2008-02-26: {'rain/snow': 4, 'either': 1} | e.g. 7 days ahead: share 100% (truth ratio 0%, truth water 100%); station 2.0 in snow on 2.53 in water; forecast water 2.52 in at T850 +0.4 C
+    bust storm ending 2008-12-20..2008-12-20: {'amount': 1} | e.g. 8 days ahead: share 60% (truth ratio 80%, truth water 0%); station 2.0 in snow on 0.18 in water; forecast water 0.82 in at T850 -1.4 C
+    bust storm ending 2009-01-28..2009-01-28: {'amount': 3} | e.g. 8 days ahead: share 80% (truth ratio 80%, truth water 0%); station 2.0 in snow on 0.16 in water; forecast water 1.73 in at T850 -0.1 C
+    bust storm ending 2009-02-15..2009-02-16: {'either': 7, 'amount': 2} | e.g. 5 days ahead: share 100% (truth ratio 60%, truth water 0%); station 1.5 in snow on 0.56 in water; forecast water 2.71 in at T850 -0.9 C
+    bust storm ending 2009-03-08..2009-03-08: {'either': 2} | e.g. 8 days ahead: share 100% (truth ratio 40%, truth water 0%); station 1.0 in snow on 0.23 in water; forecast water 1.09 in at T850 -2.4 C
+    bust storm ending 2009-12-14..2009-12-15: {'rain/snow': 3, 'either': 1} | e.g. 4 days ahead: share 60% (truth ratio 0%, truth water 80%); station 2.0 in snow on 3.12 in water; forecast water 3.26 in at T850 +2.6 C
+    bust storm ending 2010-03-08..2010-03-08: {'either': 1} | e.g. 7 days ahead: share 60% (truth ratio 0%, truth water 0%); station 0.0 in snow on 0.00 in water; forecast water 1.01 in at T850 -1.6 C
+    bust storm ending 2011-02-16..2011-02-16: {'rain/snow': 1} | e.g. 6 days ahead: share 60% (truth ratio 0%, truth water 60%); station 0.0 in snow on 2.20 in water; forecast water 1.84 in at T850 +2.2 C
+    bust storm ending 2011-02-22..2011-02-24: {'either': 6} | e.g. 8 days ahead: share 80% (truth ratio 0%, truth water 0%); station 0.0 in snow on 0.25 in water; forecast water 0.98 in at T850 -2.2 C
+    bust storm ending 2011-02-28..2011-02-28: {'amount': 1, 'rain/snow': 1, 'either': 2} | e.g. 8 days ahead: share 100% (truth ratio 60%, truth water 0%); station 2.0 in snow on 0.90 in water; forecast water 2.49 in at T850 -0.4 C
+    bust storm ending 2011-03-23..2011-03-23: {'amount': 2} | e.g. 3 days ahead: share 100% (truth ratio 100%, truth water 0%); station 2.2 in snow on 0.31 in water; forecast water 2.16 in at T850 +0.4 C
+    bust storm ending 2011-11-13..2011-11-13: {'either': 1} | e.g. 8 days ahead: share 60% (truth ratio 0%, truth water 0%); station 0.0 in snow on 0.15 in water; forecast water 2.63 in at T850 +2.4 C
+    bust storm ending 2011-11-19..2011-11-20: {'either': 3} | e.g. 8 days ahead: share 60% (truth ratio 0%, truth water 0%); station 0.0 in snow on 0.00 in water; forecast water 1.40 in at T850 +1.9 C
+    bust storm ending 2012-01-23..2012-01-24: {'rain/snow': 3, 'either': 1} | e.g. 7 days ahead: share 80% (truth ratio 0%, truth water 60%); station 0.6 in snow on 4.59 in water; forecast water 3.34 in at T850 +3.8 C
+    bust storm ending 2012-04-01..2012-04-04: {'rain/snow': 7, 'either': 1} | e.g. 3 days ahead: share 80% (truth ratio 0%, truth water 80%); station 2.5 in snow on 1.13 in water; forecast water 1.08 in at T850 -0.3 C
+    bust storm ending 2012-12-21..2012-12-23: {'amount': 1, 'either': 2, 'rain/snow': 1} | e.g. 7 days ahead: share 100% (truth ratio 20%, truth water 40%); station 2.0 in snow on 1.61 in water; forecast water 3.39 in at T850 +1.3 C
+    bust storm ending 2013-02-21..2013-02-22: {'amount': 3, 'either': 3} | e.g. 5 days ahead: share 80% (truth ratio 20%, truth water 0%); station 1.1 in snow on 0.23 in water; forecast water 0.90 in at T850 -3.1 C
+    bust storm ending 2015-11-25..2015-11-25: {'either': 1} | e.g. 8 days ahead: share 60% (truth ratio 0%, truth water 0%); station 1.0 in snow on 0.60 in water; forecast water 0.91 in at T850 +0.4 C
+    bust storm ending 2015-12-12..2015-12-13: {'amount': 1, 'either': 2} | e.g. 8 days ahead: share 80% (truth ratio 40%, truth water 0%); station 2.2 in snow on 0.76 in water; forecast water 1.42 in at T850 +0.5 C
+    bust storm ending 2015-12-21..2015-12-22: {'either': 1, 'rain/snow': 1} | e.g. 7 days ahead: share 100% (truth ratio 0%, truth water 80%); station 1.0 in snow on 1.77 in water; forecast water 1.94 in at T850 +0.7 C
+    bust storm ending 2016-03-07..2016-03-09: {'rain/snow': 4, 'either': 3} | e.g. 7 days ahead: share 80% (truth ratio 0%, truth water 60%); station 0.0 in snow on 2.94 in water; forecast water 3.61 in at T850 +3.0 C
+    bust storm ending 2016-03-13..2016-03-16: {'either': 6} | e.g. 8 days ahead: share 60% (truth ratio 0%, truth water 0%); station 0.0 in snow on 1.61 in water; forecast water 2.60 in at T850 +2.0 C
+    bust storm ending 2016-11-28..2016-11-29: {'rain/snow': 3} | e.g. 3 days ahead: share 100% (truth ratio 0%, truth water 80%); station 0.5 in snow on 1.52 in water; forecast water 1.82 in at T850 +1.2 C
+    bust storm ending 2016-12-24..2016-12-26: {'amount': 2, 'either': 5} | e.g. 4 days ahead: share 80% (truth ratio 60%, truth water 0%); station 2.2 in snow on 0.69 in water; forecast water 1.80 in at T850 -0.1 C
+    bust storm ending 2017-01-03..2017-01-03: {'amount': 1} | e.g. 7 days ahead: share 60% (truth ratio 100%, truth water 0%); station 1.5 in snow on 0.05 in water; forecast water 1.89 in at T850 +1.9 C
+    bust storm ending 2017-02-22..2017-02-22: {'rain/snow': 1} | e.g. 7 days ahead: share 60% (truth ratio 0%, truth water 80%); station 0.0 in snow on 3.82 in water; forecast water 3.46 in at T850 +2.0 C
+    bust storm ending 2018-01-22..2018-01-22: {'either': 1} | e.g. 8 days ahead: share 80% (truth ratio 0%, truth water 0%); station 0.0 in snow on 0.00 in water; forecast water 1.67 in at T850 -1.4 C
+    bust storm ending 2018-02-27..2018-03-01: {'either': 1, 'amount': 1} | e.g. 7 days ahead: share 60% (truth ratio 20%, truth water 0%); station 0.5 in snow on 0.11 in water; forecast water 0.96 in at T850 -1.3 C
+    bust storm ending 2018-03-16..2018-03-16: {'rain/snow': 1} | e.g. 8 days ahead: share 80% (truth ratio 0%, truth water 60%); station 1.5 in snow on 2.37 in water; forecast water 2.58 in at T850 +1.7 C
+    bust storm ending 2019-01-07..2019-01-08: {'either': 3} | e.g. 5 days ahead: share 60% (truth ratio 0%, truth water 20%); station 0.8 in snow on 1.01 in water; forecast water 1.45 in at T850 +2.2 C
+    bust storm ending 2019-02-03..2019-02-03: {'rain/snow': 1} | e.g. 3 days ahead: share 80% (truth ratio 0%, truth water 60%); station 2.5 in snow on 3.04 in water; forecast water 3.08 in at T850 +3.3 C
+    miss storm ending 2000-02-27..2000-03-01: {'amount': 10, 'both needed': 5, 'rain/snow': 3, 'either': 1} | e.g. 7 days ahead: share 0% (truth ratio 0%, truth water 80%); station 5.0 in snow on 1.72 in water; forecast water 0.18 in at T850 +1.1 C
+    miss storm ending 2001-01-24..2001-01-27: {'both needed': 4, 'either': 5, 'rain/snow': 1, 'amount': 2} | e.g. 8 days ahead: share 0% (truth ratio 0%, truth water 0%); station 12.0 in snow on 1.38 in water; forecast water 0.00 in at T850 +3.3 C
+    miss storm ending 2001-12-03..2001-12-03: {'both needed': 2, 'amount': 2} | e.g. 5 days ahead: share 0% (truth ratio 0%, truth water 40%); station 7.0 in snow on 3.95 in water; forecast water 0.78 in at T850 +2.8 C
+    miss storm ending 2001-12-21..2001-12-23: {'amount': 11, 'both needed': 2, 'either': 2} | e.g. 8 days ahead: share 0% (truth ratio 20%, truth water 100%); station 9.0 in snow on 1.31 in water; forecast water 0.17 in at T850 -0.7 C
+    miss storm ending 2003-04-03..2003-04-03: {'amount': 2} | e.g. 8 days ahead: share 20% (truth ratio 20%, truth water 80%); station 8.0 in snow on 2.19 in water; forecast water 0.21 in at T850 +1.3 C
+    miss storm ending 2003-11-04..2003-11-05: {'both needed': 2, 'amount': 1} | e.g. 3 days ahead: share 0% (truth ratio 0%, truth water 0%); station 6.5 in snow on 0.90 in water; forecast water 0.27 in at T850 +1.5 C
+    miss storm ending 2003-12-11..2003-12-12: {'amount': 2, 'both needed': 2, 'rain/snow': 1} | e.g. 8 days ahead: share 0% (truth ratio 0%, truth water 80%); station 5.0 in snow on 1.35 in water; forecast water 0.01 in at T850 +0.2 C
+    miss storm ending 2003-12-26..2003-12-26: {'both needed': 1, 'amount': 1} | e.g. 8 days ahead: share 0% (truth ratio 20%, truth water 40%); station 7.0 in snow on 4.10 in water; forecast water 2.33 in at T850 +4.8 C
+    miss storm ending 2003-12-31..2004-01-01: {'both needed': 3, 'rain/snow': 3} | e.g. 4 days ahead: share 0% (truth ratio 20%, truth water 0%); station 5.0 in snow on 1.38 in water; forecast water 1.02 in at T850 +2.0 C
+    miss storm ending 2004-02-03..2004-02-05: {'amount': 7, 'either': 2} | e.g. 3 days ahead: share 0% (truth ratio 80%, truth water 60%); station 8.0 in snow on 1.77 in water; forecast water 1.30 in at T850 +1.2 C
+    miss storm ending 2005-01-03..2005-01-03: {'rain/snow': 2} | e.g. 4 days ahead: share 0% (truth ratio 80%, truth water 0%); station 5.0 in snow on 0.36 in water; forecast water 0.45 in at T850 -0.9 C
+    miss storm ending 2005-01-07..2005-01-07: {'both needed': 6} | e.g. 8 days ahead: share 0% (truth ratio 40%, truth water 0%); station 5.0 in snow on 0.39 in water; forecast water 0.03 in at T850 +0.6 C
+    miss storm ending 2005-01-12..2005-01-13: {'amount': 7} | e.g. 6 days ahead: share 0% (truth ratio 0%, truth water 100%); station 6.0 in snow on 1.52 in water; forecast water 0.66 in at T850 -1.9 C
+    miss storm ending 2005-03-23..2005-03-25: {'both needed': 7, 'rain/snow': 10, 'either': 1} | e.g. 7 days ahead: share 0% (truth ratio 60%, truth water 40%); station 8.5 in snow on 4.16 in water; forecast water 2.48 in at T850 +3.4 C
+    miss storm ending 2006-01-15..2006-01-16: {'both needed': 1, 'rain/snow': 2} | e.g. 8 days ahead: share 0% (truth ratio 40%, truth water 0%); station 7.0 in snow on 1.52 in water; forecast water 0.10 in at T850 +5.0 C
+    miss storm ending 2006-02-18..2006-02-20: {'both needed': 13, 'amount': 2} | e.g. 8 days ahead: share 0% (truth ratio 40%, truth water 0%); station 6.0 in snow on 0.52 in water; forecast water 0.04 in at T850 -0.1 C
+    miss storm ending 2006-03-13..2006-03-17: {'rain/snow': 8, 'both needed': 5, 'amount': 2} | e.g. 5 days ahead: share 0% (truth ratio 80%, truth water 0%); station 6.0 in snow on 0.58 in water; forecast water 0.56 in at T850 -5.2 C
+    miss storm ending 2006-03-21..2006-03-21: {'both needed': 2, 'amount': 1, 'either': 2} | e.g. 8 days ahead: share 0% (truth ratio 0%, truth water 20%); station 12.0 in snow on 1.22 in water; forecast water 0.06 in at T850 +1.2 C
+    miss storm ending 2007-02-23..2007-03-01: {'either': 2, 'amount': 4, 'both needed': 1} | e.g. 8 days ahead: share 0% (truth ratio 20%, truth water 80%); station 11.0 in snow on 1.45 in water; forecast water 0.47 in at T850 -1.8 C
+    miss storm ending 2007-03-27..2007-03-29: {'amount': 6, 'both needed': 3} | e.g. 7 days ahead: share 0% (truth ratio 0%, truth water 40%); station 5.0 in snow on 1.14 in water; forecast water 0.69 in at T850 +1.1 C
+    miss storm ending 2008-02-01..2008-02-05: {'amount': 11, 'either': 2} | e.g. 8 days ahead: share 0% (truth ratio 0%, truth water 100%); station 6.0 in snow on 1.06 in water; forecast water 0.05 in at T850 -2.5 C
+    miss storm ending 2008-12-28..2008-12-28: {'rain/snow': 3, 'both needed': 1} | e.g. 6 days ahead: share 0% (truth ratio 60%, truth water 0%); station 8.0 in snow on 0.52 in water; forecast water 0.56 in at T850 -3.1 C
+    miss storm ending 2009-02-09..2009-02-14: {'both needed': 6, 'amount': 4, 'either': 1, 'rain/snow': 4} | e.g. 8 days ahead: share 0% (truth ratio 0%, truth water 0%); station 10.0 in snow on 1.30 in water; forecast water 0.17 in at T850 +2.1 C
+    miss storm ending 2009-02-17..2009-02-18: {'amount': 1, 'rain/snow': 1} | e.g. 7 days ahead: share 20% (truth ratio 20%, truth water 80%); station 10.0 in snow on 1.42 in water; forecast water 0.29 in at T850 -0.5 C
+    miss storm ending 2009-12-07..2009-12-10: {'both needed': 8, 'rain/snow': 11} | e.g. 8 days ahead: share 0% (truth ratio 0%, truth water 0%); station 6.0 in snow on 0.25 in water; forecast water 0.00 in at T850 +1.7 C
+    miss storm ending 2010-01-24..2010-01-24: {'either': 1} | e.g. 5 days ahead: share 20% (truth ratio 100%, truth water 100%); station 18.5 in snow on 1.89 in water; forecast water 0.67 in at T850 -0.1 C
+    miss storm ending 2010-03-04..2010-03-06: {'both needed': 5, 'amount': 7, 'rain/snow': 1} | e.g. 6 days ahead: share 0% (truth ratio 20%, truth water 0%); station 6.0 in snow on 1.40 in water; forecast water 1.07 in at T850 +2.1 C
+    miss storm ending 2010-11-20..2010-11-21: {'both needed': 4, 'amount': 1} | e.g. 7 days ahead: share 0% (truth ratio 0%, truth water 20%); station 6.0 in snow on 1.47 in water; forecast water 0.63 in at T850 +2.6 C
+    miss storm ending 2010-11-24..2010-11-25: {'either': 1, 'amount': 3, 'both needed': 5, 'rain/snow': 1} | e.g. 6 days ahead: share 0% (truth ratio 0%, truth water 100%); station 15.0 in snow on 1.59 in water; forecast water 0.15 in at T850 -3.6 C
+    miss storm ending 2010-11-28..2010-11-28: {'both needed': 4, 'amount': 2} | e.g. 8 days ahead: share 0% (truth ratio 0%, truth water 0%); station 6.0 in snow on 1.08 in water; forecast water 0.00 in at T850 +9.6 C
+    miss storm ending 2011-02-20..2011-02-21: {'amount': 4} | e.g. 6 days ahead: share 0% (truth ratio 0%, truth water 100%); station 12.5 in snow on 2.91 in water; forecast water 0.39 in at T850 -1.1 C
+    miss storm ending 2011-02-25..2011-02-25: {'both needed': 2, 'rain/snow': 1} | e.g. 5 days ahead: share 0% (truth ratio 0%, truth water 0%); station 8.0 in snow on 0.60 in water; forecast water 0.05 in at T850 -1.1 C
+    miss storm ending 2011-03-18..2011-03-18: {'both needed': 2, 'rain/snow': 2} | e.g. 8 days ahead: share 0% (truth ratio 0%, truth water 0%); station 8.5 in snow on 2.05 in water; forecast water 0.01 in at T850 +7.9 C
+    miss storm ending 2011-03-22..2011-03-24: {'either': 1, 'amount': 2, 'both needed': 1} | e.g. 5 days ahead: share 0% (truth ratio 40%, truth water 100%); station 17.1 in snow on 2.81 in water; forecast water 0.72 in at T850 +1.2 C
+    miss storm ending 2012-02-15..2012-02-17: {'both needed': 14, 'rain/snow': 4} | e.g. 8 days ahead: share 0% (truth ratio 20%, truth water 0%); station 10.0 in snow on 0.80 in water; forecast water 0.04 in at T850 +3.5 C
+    miss storm ending 2012-03-17..2012-03-17: {'rain/snow': 1} | e.g. 6 days ahead: share 20% (truth ratio 100%, truth water 20%); station 6.0 in snow on 2.70 in water; forecast water 2.61 in at T850 +3.5 C
+    miss storm ending 2012-03-20..2012-03-20: {'either': 2} | e.g. 3 days ahead: share 0% (truth ratio 100%, truth water 100%); station 16.0 in snow on 1.35 in water; forecast water 0.82 in at T850 -1.1 C
+    miss storm ending 2012-11-10..2012-11-11: {'rain/snow': 10, 'both needed': 2} | e.g. 8 days ahead: share 0% (truth ratio 60%, truth water 0%); station 6.5 in snow on 0.46 in water; forecast water 0.38 in at T850 +0.2 C
+    miss storm ending 2012-12-26..2012-12-26: {'amount': 2} | e.g. 6 days ahead: share 0% (truth ratio 40%, truth water 80%); station 10.5 in snow on 3.53 in water; forecast water 1.67 in at T850 +2.3 C
+    miss storm ending 2013-12-07..2013-12-10: {'amount': 7, 'both needed': 8, 'either': 4} | e.g. 8 days ahead: share 0% (truth ratio 0%, truth water 80%); station 6.5 in snow on 1.40 in water; forecast water 0.09 in at T850 -3.3 C
+    miss storm ending 2014-04-02..2014-04-03: {'rain/snow': 1, 'amount': 4} | e.g. 7 days ahead: share 0% (truth ratio 40%, truth water 60%); station 7.5 in snow on 1.16 in water; forecast water 0.74 in at T850 -1.2 C
+    miss storm ending 2015-12-25..2015-12-27: {'rain/snow': 2, 'either': 5, 'amount': 1} | e.g. 7 days ahead: share 0% (truth ratio 60%, truth water 80%); station 11.1 in snow on 1.43 in water; forecast water 0.68 in at T850 +0.1 C
+    miss storm ending 2016-01-07..2016-01-08: {'rain/snow': 2, 'both needed': 1} | e.g. 8 days ahead: share 0% (truth ratio 80%, truth water 20%); station 9.1 in snow on 1.70 in water; forecast water 1.18 in at T850 +3.3 C
+    miss storm ending 2016-02-01..2016-02-02: {'both needed': 2, 'rain/snow': 4, 'amount': 1} | e.g. 7 days ahead: share 0% (truth ratio 20%, truth water 40%); station 5.8 in snow on 2.74 in water; forecast water 1.76 in at T850 +4.0 C
+    miss storm ending 2017-01-14..2017-01-14: {'both needed': 1, 'amount': 3, 'either': 1} | e.g. 5 days ahead: share 0% (truth ratio 0%, truth water 80%); station 8.0 in snow on 1.94 in water; forecast water 0.25 in at T850 -1.3 C
+    miss storm ending 2017-03-06..2017-03-08: {'both needed': 4, 'rain/snow': 5} | e.g. 8 days ahead: share 0% (truth ratio 0%, truth water 20%); station 8.7 in snow on 0.96 in water; forecast water 0.02 in at T850 +2.3 C
+    miss storm ending 2018-02-23..2018-02-25: {'both needed': 10, 'amount': 8} | e.g. 8 days ahead: share 0% (truth ratio 0%, truth water 0%); station 8.5 in snow on 0.72 in water; forecast water 0.04 in at T850 +0.0 C
+    miss storm ending 2018-03-05..2018-03-05: {'amount': 1} | e.g. 7 days ahead: share 20% (truth ratio 20%, truth water 100%); station 16.0 in snow on 2.37 in water; forecast water 0.29 in at T850 -3.9 C
+    miss storm ending 2018-03-18..2018-03-19: {'either': 1, 'both needed': 1, 'rain/snow': 2} | e.g. 7 days ahead: share 0% (truth ratio 60%, truth water 60%); station 7.7 in snow on 1.37 in water; forecast water 1.11 in at T850 +0.3 C
+    miss storm ending 2018-12-01..2018-12-04: {'both needed': 10, 'amount': 3, 'either': 4, 'rain/snow': 1} | e.g. 5 days ahead: share 0% (truth ratio 0%, truth water 60%); station 6.0 in snow on 3.38 in water; forecast water 2.02 in at T850 +2.7 C
+    miss storm ending 2019-02-04..2019-02-10: {'both needed': 6, 'amount': 4, 'either': 1} | e.g. 8 days ahead: share 0% (truth ratio 0%, truth water 40%); station 5.0 in snow on 4.98 in water; forecast water 1.15 in at T850 +4.7 C
+    miss storm ending 2019-02-15..2019-02-19: {'rain/snow': 14, 'either': 2, 'both needed': 3} | e.g. 5 days ahead: share 0% (truth ratio 100%, truth water 20%); station 7.8 in snow on 4.52 in water; forecast water 3.48 in at T850 +6.7 C
+    miss storm ending 2019-11-27..2019-12-01: {'both needed': 3, 'rain/snow': 4, 'amount': 6, 'either': 5} | e.g. 8 days ahead: share 0% (truth ratio 0%, truth water 0%); station 14.0 in snow on 1.09 in water; forecast water 0.00 in at T850 +6.9 C
+
+gefs11: 3126 cases (days 3-8), station 5 in+ in 246
+  all leads      : skill as is 0.29 | with the truth ratio 0.60 | with the truth water 0.47   (Brier 0.0518 / 0.0291 / 0.0388; 246 events in 3126)
+  ending day 3-5 : skill as is 0.38 | with the truth ratio 0.72 | with the truth water 0.46   (Brier 0.0439 / 0.0199 / 0.0386; 120 events in 1563)
+  ending day 6-8 : skill as is 0.19 | with the truth ratio 0.48 | with the truth water 0.47   (Brier 0.0597 / 0.0383 / 0.0390; 126 events in 1563)
+  calls (6 in 10 say 5 in+): 152 case-days in 21 storms; busts (station < 3 in): 21 case-days in 11 storms: {'rain/snow': 17, 'either': 3, 'amount': 1}
+  misses (station 5 in+, under 3 in 10 versions): 101 case-days in 10 storms: {'rain/snow': 14, 'amount': 57, 'both needed': 28, 'either': 2}
+    bust storm ending 2017-01-06..2017-01-06: {'rain/snow': 1} | e.g. 3 days ahead: share 90% (truth ratio 0%, truth water 71%); station 2.0 in snow on 4.82 in water; forecast water 6.11 in at T850 +3.0 C
+    bust storm ending 2017-01-10..2017-01-10: {'either': 1} | e.g. 3 days ahead: share 67% (truth ratio 0%, truth water 10%); station 0.0 in snow on 6.46 in water; forecast water 10.32 in at T850 +6.2 C
+    bust storm ending 2017-01-20..2017-01-20: {'rain/snow': 3} | e.g. 3 days ahead: share 95% (truth ratio 0%, truth water 100%); station 2.1 in snow on 2.69 in water; forecast water 2.22 in at T850 +1.2 C
+    bust storm ending 2017-02-22..2017-02-22: {'rain/snow': 1} | e.g. 8 days ahead: share 71% (truth ratio 0%, truth water 86%); station 0.0 in snow on 3.82 in water; forecast water 2.63 in at T850 +1.7 C
+    bust storm ending 2018-03-01..2018-03-01: {'amount': 1} | e.g. 8 days ahead: share 76% (truth ratio 81%, truth water 0%); station 2.1 in snow on 0.23 in water; forecast water 0.82 in at T850 -3.6 C
+    bust storm ending 2018-03-15..2018-03-16: {'rain/snow': 5} | e.g. 4 days ahead: share 100% (truth ratio 0%, truth water 100%); station 1.5 in snow on 2.37 in water; forecast water 3.57 in at T850 +1.7 C
+    bust storm ending 2018-03-24..2018-03-25: {'rain/snow': 3} | e.g. 6 days ahead: share 62% (truth ratio 0%, truth water 95%); station 0.5 in snow on 5.07 in water; forecast water 2.01 in at T850 +1.9 C
+    bust storm ending 2019-01-07..2019-01-08: {'rain/snow': 2, 'either': 1} | e.g. 3 days ahead: share 95% (truth ratio 0%, truth water 24%); station 0.8 in snow on 1.02 in water; forecast water 2.09 in at T850 +0.8 C
+    bust storm ending 2019-02-03..2019-02-03: {'rain/snow': 1} | e.g. 6 days ahead: share 62% (truth ratio 0%, truth water 90%); station 2.5 in snow on 3.04 in water; forecast water 1.68 in at T850 +1.2 C
+    bust storm ending 2019-02-28..2019-02-28: {'either': 1} | e.g. 4 days ahead: share 62% (truth ratio 0%, truth water 0%); station 0.0 in snow on 0.53 in water; forecast water 3.77 in at T850 +2.6 C
+    bust storm ending 2020-03-16..2020-03-16: {'rain/snow': 1} | e.g. 5 days ahead: share 81% (truth ratio 0%, truth water 100%); station 0.4 in snow on 2.09 in water; forecast water 1.20 in at T850 -1.5 C
+    miss storm ending 2017-01-14..2017-01-14: {'rain/snow': 1, 'amount': 2} | e.g. 3 days ahead: share 0% (truth ratio 0%, truth water 100%); station 8.0 in snow on 1.94 in water; forecast water 0.47 in at T850 +0.3 C
+    miss storm ending 2017-03-06..2017-03-08: {'both needed': 4, 'rain/snow': 3} | e.g. 4 days ahead: share 0% (truth ratio 52%, truth water 0%); station 6.5 in snow on 0.41 in water; forecast water 0.33 in at T850 -4.5 C
+    miss storm ending 2018-02-23..2018-02-25: {'amount': 17, 'both needed': 1} | e.g. 7 days ahead: share 0% (truth ratio 0%, truth water 81%); station 8.5 in snow on 0.72 in water; forecast water 0.00 in at T850 -2.5 C
+    miss storm ending 2018-03-03..2018-03-05: {'amount': 4} | e.g. 8 days ahead: share 24% (truth ratio 24%, truth water 100%); station 17.4 in snow on 4.40 in water; forecast water 0.40 in at T850 -2.9 C
+    miss storm ending 2018-03-19..2018-03-19: {'both needed': 1, 'amount': 3} | e.g. 6 days ahead: share 5% (truth ratio 5%, truth water 95%); station 7.5 in snow on 1.17 in water; forecast water 0.28 in at T850 -1.1 C
+    miss storm ending 2018-12-01..2018-12-04: {'both needed': 8, 'amount': 3, 'either': 1} | e.g. 3 days ahead: share 0% (truth ratio 10%, truth water 100%); station 11.0 in snow on 1.07 in water; forecast water 0.30 in at T850 -0.9 C
+    miss storm ending 2019-02-04..2019-02-12: {'both needed': 6, 'amount': 14, 'rain/snow': 1} | e.g. 8 days ahead: share 0% (truth ratio 0%, truth water 0%); station 7.0 in snow on 0.45 in water; forecast water 0.03 in at T850 -3.4 C
+    miss storm ending 2019-02-15..2019-02-19: {'rain/snow': 6, 'either': 1, 'both needed': 4} | e.g. 7 days ahead: share 0% (truth ratio 24%, truth water 0%); station 5.2 in snow on 0.37 in water; forecast water 0.22 in at T850 -3.6 C
+    miss storm ending 2019-11-27..2019-12-01: {'both needed': 4, 'amount': 9, 'rain/snow': 3} | e.g. 7 days ahead: share 0% (truth ratio 0%, truth water 10%); station 14.0 in snow on 1.09 in water; forecast water 0.00 in at T850 +1.3 C
+    miss storm ending 2020-04-06..2020-04-07: {'amount': 5} | e.g. 8 days ahead: share 0% (truth ratio 0%, truth water 76%); station 9.0 in snow on 2.31 in water; forecast water 0.11 in at T850 +1.4 C
+
+gefs: 5337 cases (days 3-8), station 5 in+ in 337
+  all leads      : skill as is 0.52 | with the truth ratio 0.61 | with the truth water 0.38   (Brier 0.0286 / 0.0233 / 0.0367; 337 events in 5337)
+  ending day 3-5 : skill as is 0.60 | with the truth ratio 0.66 | with the truth water 0.42   (Brier 0.0235 / 0.0201 / 0.0340; 168 events in 2672)
+  ending day 6-8 : skill as is 0.43 | with the truth ratio 0.55 | with the truth water 0.34   (Brier 0.0337 / 0.0265 / 0.0395; 169 events in 2665)
+  calls (6 in 10 say 5 in+): 198 case-days in 16 storms; busts (station < 3 in): 28 case-days in 5 storms: {'either': 10, 'rain/snow': 16, 'amount': 2}
+  misses (station 5 in+, under 3 in 10 versions): 104 case-days in 12 storms: {'rain/snow': 34, 'both needed': 45, 'amount': 22, 'either': 3}
+    bust storm ending 2021-12-23..2021-12-24: {'either': 1, 'rain/snow': 1} | e.g. 8 days ahead: share 65% (truth ratio 0%, truth water 65%); station 0.0 in snow on 2.33 in water; forecast water 2.26 in at T850 +1.1 C
+    bust storm ending 2022-12-04..2022-12-04: {'either': 1, 'rain/snow': 1} | e.g. 4 days ahead: share 84% (truth ratio 0%, truth water 71%); station 1.5 in snow on 2.00 in water; forecast water 2.14 in at T850 +0.7 C
+    bust storm ending 2023-01-11..2023-01-12: {'rain/snow': 2} | e.g. 3 days ahead: share 84% (truth ratio 0%, truth water 90%); station 0.7 in snow on 5.69 in water; forecast water 5.08 in at T850 +3.3 C
+    bust storm ending 2023-03-22..2023-03-24: {'either': 4, 'amount': 2} | e.g. 5 days ahead: share 77% (truth ratio 0%, truth water 26%); station 2.0 in snow on 1.41 in water; forecast water 2.34 in at T850 +1.1 C
+    bust storm ending 2023-03-29..2023-03-31: {'rain/snow': 12, 'either': 4} | e.g. 4 days ahead: share 100% (truth ratio 0%, truth water 94%); station 2.5 in snow on 1.42 in water; forecast water 1.47 in at T850 -0.8 C
+    miss storm ending 2021-03-10..2021-03-12: {'rain/snow': 4} | e.g. 6 days ahead: share 16% (truth ratio 87%, truth water 0%); station 8.0 in snow on 0.78 in water; forecast water 0.81 in at T850 -0.7 C
+    miss storm ending 2021-12-30..2021-12-30: {'both needed': 1} | e.g. 8 days ahead: share 29% (truth ratio 58%, truth water 55%); station 12.0 in snow on 0.95 in water; forecast water 0.64 in at T850 -1.9 C
+    miss storm ending 2022-11-09..2022-11-11: {'both needed': 1, 'amount': 1} | e.g. 8 days ahead: share 6% (truth ratio 13%, truth water 19%); station 5.0 in snow on 3.26 in water; forecast water 0.15 in at T850 +5.5 C
+    miss storm ending 2022-12-11..2022-12-14: {'amount': 6, 'both needed': 4, 'rain/snow': 1} | e.g. 5 days ahead: share 0% (truth ratio 42%, truth water 0%); station 9.0 in snow on 0.74 in water; forecast water 0.37 in at T850 -1.8 C
+    miss storm ending 2023-01-16..2023-01-19: {'both needed': 3, 'rain/snow': 2} | e.g. 8 days ahead: share 3% (truth ratio 3%, truth water 26%); station 5.5 in snow on 3.61 in water; forecast water 1.19 in at T850 +2.5 C
+    miss storm ending 2023-02-23..2023-02-23: {'amount': 2} | e.g. 8 days ahead: share 19% (truth ratio 55%, truth water 74%); station 14.0 in snow on 1.11 in water; forecast water 0.45 in at T850 -2.2 C
+    miss storm ending 2023-02-26..2023-02-27: {'amount': 3} | e.g. 8 days ahead: share 10% (truth ratio 23%, truth water 100%); station 42.0 in snow on 5.55 in water; forecast water 0.18 in at T850 -1.5 C
+    miss storm ending 2023-03-05..2023-03-08: {'amount': 6, 'both needed': 6, 'rain/snow': 1} | e.g. 5 days ahead: share 3% (truth ratio 29%, truth water 0%); station 5.5 in snow on 0.53 in water; forecast water 0.34 in at T850 -3.2 C
+    miss storm ending 2024-01-03..2024-01-09: {'both needed': 16, 'amount': 2, 'rain/snow': 15} | e.g. 8 days ahead: share 0% (truth ratio 0%, truth water 6%); station 6.0 in snow on 1.24 in water; forecast water 0.06 in at T850 +1.9 C
+    miss storm ending 2024-02-08..2024-02-10: {'rain/snow': 8, 'both needed': 10} | e.g. 3 days ahead: share 0% (truth ratio 48%, truth water 0%); station 5.0 in snow on 0.61 in water; forecast water 0.58 in at T850 +0.8 C
+    miss storm ending 2024-04-08..2024-04-08: {'both needed': 1} | e.g. 8 days ahead: share 0% (truth ratio 3%, truth water 35%); station 7.0 in snow on 1.21 in water; forecast water 0.17 in at T850 +0.1 C
+    miss storm ending 2026-02-21..2026-02-22: {'either': 3, 'amount': 2, 'both needed': 3, 'rain/snow': 3} | e.g. 6 days ahead: share 0% (truth ratio 35%, truth water 0%); station 9.0 in snow on 0.65 in water; forecast water 0.21 in at T850 -1.7 C
+
+ecmwf: 2637 cases (days 3-8), station 5 in+ in 115
+  all leads      : skill as is 0.41 | with the truth ratio 0.63 | with the truth water 0.12   (Brier 0.0245 / 0.0155 / 0.0367; 115 events in 2637)
+  ending day 3-5 : skill as is 0.43 | with the truth ratio 0.66 | with the truth water 0.15   (Brier 0.0237 / 0.0140 / 0.0351; 57 events in 1322)
+  ending day 6-8 : skill as is 0.40 | with the truth ratio 0.60 | with the truth water 0.09   (Brier 0.0254 / 0.0170 / 0.0384; 58 events in 1315)
+  calls (6 in 10 say 5 in+): 57 case-days in 6 storms; busts (station < 3 in): 6 case-days in 3 storms: {'either': 4, 'rain/snow': 2}
+  misses (station 5 in+, under 3 in 10 versions): 55 case-days in 4 storms: {'both needed': 28, 'amount': 5, 'rain/snow': 22}
+    bust storm ending 2024-01-12..2024-01-13: {'either': 3} | e.g. 3 days ahead: share 96% (truth ratio 6%, truth water 0%); station 2.0 in snow on 0.68 in water; forecast water 1.27 in at T850 -0.7 C
+    bust storm ending 2025-04-02..2025-04-03: {'rain/snow': 2} | e.g. 3 days ahead: share 94% (truth ratio 0%, truth water 100%); station 2.8 in snow on 1.80 in water; forecast water 1.66 in at T850 +0.2 C
+    bust storm ending 2026-02-16..2026-02-16: {'either': 1} | e.g. 8 days ahead: share 63% (truth ratio 0%, truth water 45%); station 0.0 in snow on 1.12 in water; forecast water 1.75 in at T850 +0.5 C
+    miss storm ending 2024-01-03..2024-01-09: {'both needed': 15, 'amount': 3, 'rain/snow': 13} | e.g. 7 days ahead: share 0% (truth ratio 4%, truth water 6%); station 6.0 in snow on 1.24 in water; forecast water 0.08 in at T850 +3.1 C
+    miss storm ending 2024-02-08..2024-02-10: {'rain/snow': 5, 'both needed': 12} | e.g. 6 days ahead: share 0% (truth ratio 51%, truth water 0%); station 5.0 in snow on 0.74 in water; forecast water 0.75 in at T850 +1.6 C
+    miss storm ending 2024-04-08..2024-04-08: {'amount': 1} | e.g. 8 days ahead: share 0% (truth ratio 2%, truth water 84%); station 7.0 in snow on 1.21 in water; forecast water 0.29 in at T850 -1.6 C
+    miss storm ending 2026-02-21..2026-02-22: {'amount': 1, 'both needed': 1, 'rain/snow': 4} | e.g. 3 days ahead: share 0% (truth ratio 100%, truth water 0%); station 9.0 in snow on 0.65 in water; forecast water 0.54 in at T850 -3.9 C

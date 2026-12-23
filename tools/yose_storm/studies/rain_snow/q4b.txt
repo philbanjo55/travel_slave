@@ -1,0 +1,21 @@
+set | reading | three reports >= 5 in: skill days 3-5, days 6-8 | >= 3 in: skill 3-5, 6-8 | calls (6 in 10 say 5 in+): case-days, of which station had 3 in+ / 5 in+ / under 1 in | station 5 in+ case-days caught (of all)
+reforecast | curold  (scale 0.740) | 0.39 0.23 | 0.46 0.25 | 1000:  79% /  64% /  12% | 637 of 1319
+reforecast | cur     (scale 0.740) | 0.39 0.23 | 0.46 0.25 | 1000:  79% /  64% /  12% | 637 of 1319
+reforecast | pooled  (scale 0.896) | 0.46 0.22 | 0.50 0.29 | 1089:  79% /  64% /  13% | 698 of 1319
+reforecast | refo    (scale 0.766) | 0.46 0.23 | 0.51 0.29 | 1050:  79% /  64% /  13% | 673 of 1319
+reforecast | shift   (scale 0.781) | 0.46 0.22 | 0.51 0.29 | 1072:  79% /  65% /  13% | 693 of 1319
+gefs11     | curold  (scale 1.348) | 0.37 0.19 | 0.35 0.22 |  165:  87% /  64% /   5% | 106 of 258
+gefs11     | cur     (scale 1.348) | 0.37 0.19 | 0.35 0.22 |  165:  87% /  64% /   5% | 106 of 258
+gefs11     | pooled  (scale 1.644) | 0.43 0.18 | 0.43 0.27 |  188:  87% /  68% /   6% | 127 of 258
+gefs11     | refo    (scale 1.480) | 0.38 0.16 | 0.41 0.26 |  196:  86% /  65% /   8% | 127 of 258
+gefs11     | shift   (scale 1.460) | 0.40 0.17 | 0.41 0.26 |  187:  88% /  67% /   5% | 126 of 258
+gefs       | curold  (scale 0.725) | 0.62 0.46 | 0.41 0.33 |  214:  87% /  87% /   2% | 186 of 355
+gefs       | cur     (scale 0.663) | 0.61 0.45 | 0.44 0.36 |  195:  89% /  89% /   1% | 173 of 355
+gefs       | pooled  (scale 0.811) | 0.65 0.50 | 0.53 0.39 |  222:  86% /  86% /   2% | 190 of 355
+gefs       | refo    (scale 0.719) | 0.66 0.49 | 0.53 0.39 |  219:  87% /  86% /   1% | 189 of 355
+gefs       | shift   (scale 0.681) | 0.66 0.49 | 0.53 0.39 |  210:  90% /  90% /   1% | 188 of 355
+ecmwf      | curold  (scale 0.907) | 0.43 0.40 | 0.35 0.26 |   57:  89% /  89% /   2% | 51 of 115
+ecmwf      | cur     (scale 0.791) | 0.44 0.40 | 0.40 0.31 |   52:  94% /  94% /   2% | 49 of 115
+ecmwf      | pooled  (scale 1.024) | 0.51 0.45 | 0.45 0.36 |   58:  91% /  90% /   0% | 52 of 115
+ecmwf      | refo    (scale 0.748) | 0.45 0.44 | 0.47 0.37 |   49:  96% /  96% /   0% | 47 of 115
+ecmwf      | shift   (scale 0.770) | 0.46 0.44 | 0.46 0.37 |   49:  96% /  96% /   0% | 47 of 115
