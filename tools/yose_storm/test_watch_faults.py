@@ -8,7 +8,7 @@ here = os.path.dirname(os.path.abspath(__file__)); day = C.day
 R = collections.defaultdict(list)
 for f in sorted(glob.glob(os.path.join(here, 'gefs', '*.csv.gz'))):
     for r in csv.DictReader(gzip.open(f, 'rt')): R[r['init']].append((r['member'], r['kind'], int(r['hour']), float(r['value'])))
-watch.setup(); watch.nws = lambda: {}; watch.alerts = lambda: []
+watch.setup(); watch.PROBE = False; watch.nws = lambda: {}; watch.alerts = lambda: []
 def run(date, gefs, ecmwf=lambda d: []):
     watch.F.gefs_day = gefs; watch.F.ecmwf_day = ecmwf; watch.argv = ['watch.py', '--date', date]; watch.NOTES.clear(); watch.RAWP.clear()
     buf = io.StringIO(); code = 0
@@ -65,5 +65,19 @@ r = subprocess.run([sys.executable, os.path.join(tmp, 'watch.py')], capture_outp
 check('a broken install (modules missing): VERDICT: ERROR and exit code 2', r.returncode == 2 and 'VERDICT: ERROR' in r.stdout, r.stdout.strip().split('\n')[-1][:100])
 def boom(d): raise RuntimeError('host unreachable')
 o, v, c = run('2026-02-13', full, boom); check('one forecast host down: the other is read, status partial, said so', o['verdict'] == 'FLY TOMORROW' and o['status'] == 'partial' and any('ecmwf could not be read' in n for n in o['notes']), v[:120])
+# ---- the mornings after a call: the watcher remembers it (reads its own log) and tracks the storm
+watch.sql = lambda q: [dict(read='2021-12-10', level='FLY TOMORROW', why=dict(fly_on='2021-12-11', clear_day='2021-12-15', stay_through='2021-12-16'))]
+watch.argv = ['watch.py', '--earlier']
+def run_e(date):
+    watch.F.gefs_day = full; watch.F.ecmwf_day = lambda d: []; watch.argv = ['watch.py', '--date', date, '--earlier']; watch.NOTES.clear(); watch.RAWP.clear()
+    buf = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(buf): watch.main()
+    except SystemExit: pass
+    s = buf.getvalue(); return json.loads(s[:s.rindex('VERDICT')])
+for d, want in (('2021-12-11', True), ('2021-12-14', True), ('2021-12-19', True), ('2021-12-21', False)):
+    o = run_e(d); got = 'earlier_call' in o
+    check(f'{d}: earlier call {"carried" if want else "dropped (over)"}; first dry day after snow: {o["tracking"]["first_dry_day_after_snow"]}', got == want)
+o = run_e('2021-12-14'); check('the morning before the clear day: tracking names it (not silence)', ((o['tracking']['first_dry_day_after_snow'] or {}).get('gefs') or {}).get('day') in ('2021-12-15', '2021-12-16'), str(o['tracking']))
 o, v, c = run('2026-01-20', full); check('a quiet day stays quiet', o['verdict'] in ('none', 'WATCHING'), v)
 sys.exit(1 if bad else 0)

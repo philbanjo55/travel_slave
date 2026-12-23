@@ -1,28 +1,33 @@
-PASS 2021-12-10 complete run says FLY TOMORROW VERDICT: FLY TOMORROW (ecmwf could not be read (2021-12-10: 
+PASS 2021-12-10 complete run says FLY TOMORROW VERDICT: FLY TOMORROW (PARTIAL: ecmwf could not be read (202
 PASS 2021-12-10 with 1 of 31 versions lost: never silent (FLY 10, FLY or POSSIBLE 10 of 10), says how many arrived, flags a short run 
 PASS 2021-12-10 with 3 of 31 versions lost: never silent (FLY 10, FLY or POSSIBLE 10 of 10), says how many arrived, flags a short run 
 PASS 2021-12-10 with 6 of 31 versions lost: never silent (FLY 1, FLY or POSSIBLE 10 of 10), says how many arrived, flags a short run 
 PASS 2021-12-10 with 8 of 31 lost: run not used, falls back or errors loudly VERDICT: ERROR (ecmwf could not be read (2021-12-10: 0 complete versions of 0 read; 2021-12-09: 0 complete ver
-PASS 2024-02-27 complete run says FLY TOMORROW VERDICT: FLY TOMORROW (ecmwf could not be read (2024-02-27: 
+PASS 2024-02-27 complete run says FLY TOMORROW VERDICT: FLY TOMORROW (PARTIAL: ecmwf could not be read (202
 PASS 2024-02-27 with 1 of 31 versions lost: never silent (FLY 10, FLY or POSSIBLE 10 of 10), says how many arrived, flags a short run 
 PASS 2024-02-27 with 3 of 31 versions lost: never silent (FLY 4, FLY or POSSIBLE 10 of 10), says how many arrived, flags a short run 
 PASS 2024-02-27 with 6 of 31 versions lost: never silent (FLY 0, FLY or POSSIBLE 10 of 10), says how many arrived, flags a short run 
 PASS 2024-02-27 with 8 of 31 lost: run not used, falls back or errors loudly VERDICT: ERROR (ecmwf could not be read (2024-02-27: 0 complete versions of 0 read; 2024-02-26: 0 complete ver
-PASS 2026-02-13 complete run says FLY TOMORROW VERDICT: FLY TOMORROW (ecmwf could not be read (2026-02-13: 
+PASS 2026-02-13 complete run says FLY TOMORROW VERDICT: FLY TOMORROW (PARTIAL: ecmwf could not be read (202
 PASS 2026-02-13 with 1 of 31 versions lost: never silent (FLY 10, FLY or POSSIBLE 10 of 10), says how many arrived, flags a short run 
 PASS 2026-02-13 with 3 of 31 versions lost: never silent (FLY 10, FLY or POSSIBLE 10 of 10), says how many arrived, flags a short run 
 PASS 2026-02-13 with 6 of 31 versions lost: never silent (FLY 0, FLY or POSSIBLE 10 of 10), says how many arrived, flags a short run 
 PASS 2026-02-13 with 8 of 31 lost: run not used, falls back or errors loudly VERDICT: ERROR (ecmwf could not be read (2026-02-13: 0 complete versions of 0 read; 2026-02-12: 0 complete ver
 PASS no forecast at all: ERROR and exit code 2 VERDICT: ERROR (ecmwf could not be read (2026-02-13: 0 complete versions of 0 re
-PASS today's run missing: reads yesterday's and says so VERDICT: LATE (gefs: the run of 2026-02-14 is not complete yet (0 complete versions of 0 read), so the run of 2026-02-13 level LATE
+PASS today's run missing: reads yesterday's and says so VERDICT: LATE (PARTIAL: gefs: the run of 2026-02-14 is not complete yet (0 complete versions of 0 read), so the run of 2 level LATE
 PASS half-uploaded run (hours to 120 only): not used VERDICT: ERROR (ecmwf could not be read (2026-02-13: 0 complete versions of 0 read; 2026-02-12: 0 complete versions of 0
 PASS temperatures only every 24 h: never a quiet day VERDICT: ERROR (ecmwf could not be read (2026-02-13: 0 complete versions of 0 read; 2026-0
 PASS no temperature within 6 h of one step, every version: run not used, said so VERDICT: ERROR (ecmwf could not be read (2021-12-10: 0 complete versions of 0 read; 2021-1
-PASS a temperature hole in 5 of 31 versions: those count as not arrived, and the message says so VERDICT: FLY TOMORROW (gefs: 26 of 31 versions arrived; the missing ones are left out of the count; ecmwf could not be r | level FLY TOMORROW
-PASS 3 of 31 versions stop at hour 216: the far days say how many versions reach them VERDICT: POSSIBLE (ecmwf could not be read (2021-01-22: 0 complete versions of 0 read; 2021-01-21: 0 complete versions of 0 read; 50 version
-PASS every version stops at hour 216: the 8-days-ahead call is not made quietly VERDICT: UNDER THE BAR (ecmwf could not be read (2021-01-22: 0 complete versions of 0 read; 2021-01-21: 0 complete versions of 0 read; 50 ve | level UNDER THE BAR
+PASS a temperature hole in 5 of 31 versions: those count as not arrived, and the message says so VERDICT: FLY TOMORROW (PARTIAL: gefs: 26 of 31 versions arrived; the missing ones are left out of the count; ecmwf could | level FLY TOMORROW
+PASS 3 of 31 versions stop at hour 216: the far days say how many versions reach them VERDICT: POSSIBLE (PARTIAL: ecmwf could not be read (2021-01-22: 0 complete versions of 0 read; 2021-01-21: 0 complete versions of 0 read; 5
+PASS every version stops at hour 216: the 8-days-ahead call is not made quietly VERDICT: UNDER THE BAR (PARTIAL: ecmwf could not be read (2021-01-22: 0 complete versions of 0 read; 2021-01-21: 0 complete versions of 0 re | level UNDER THE BAR
 PASS FLY TOMORROW dates: fly tomorrow, storm the day after, clear day and stay as in the test {'fly_on': '2021-12-11', 'storm_starts': '2021-12-12', 'clear_day': '2021-12-15', 'clear_day_most_likely': '2021-12-15', 'stay_through': '2021-12-16', 'fly_home_from': '2021-12-17'}
-PASS the morning after: LATE row carries the storm start, no fly_on VERDICT: LATE (ecmwf could not be read (2021-12-11: 0 comple
+PASS the morning after: LATE row carries the storm start, no fly_on VERDICT: LATE (PARTIAL: ecmwf could not be read (2021-12-11:
 PASS a broken install (modules missing): VERDICT: ERROR and exit code 2 VERDICT: ERROR (ModuleNotFoundError: No module named 'chase')
-PASS one forecast host down: the other is read, status partial, said so VERDICT: FLY TOMORROW (ecmwf could not be read (2026-02-13: host unreachable; 2026-02-12: host unreachable; 50 versions 
-PASS a quiet day stays quiet VERDICT: none (ecmwf could not be read (2026-01-20: 0 complete versions of 0 read; 2026-01-19: 0 complete versions of 0 read; 50 versions expected))
+PASS one forecast host down: the other is read, status partial, said so VERDICT: FLY TOMORROW (PARTIAL: ecmwf could not be read (2026-02-13: host unreachable; 2026-02-12: host unreachable; 50 
+PASS 2021-12-11: earlier call carried; first dry day after snow: {'gefs': {'day': '2021-12-15', 'versions_dry': 29, 'counted': 31}} 
+PASS 2021-12-14: earlier call carried; first dry day after snow: {'gefs': {'day': '2021-12-15', 'versions_dry': 28, 'counted': 31}} 
+PASS 2021-12-19: earlier call carried; first dry day after snow: {'gefs': {'day': '2021-12-24', 'versions_dry': 17, 'counted': 31}} 
+PASS 2021-12-21: earlier call dropped (over); first dry day after snow: {'gefs': {'day': '2021-12-29', 'versions_dry': 17, 'counted': 31}} 
+PASS the morning before the clear day: tracking names it (not silence) {'next_payoff_day': None, 'first_dry_day_after_snow': {'gefs': {'day': '2021-12-15', 'versions_dry': 28, 'counted': 31}}}
+PASS a quiet day stays quiet VERDICT: none (PARTIAL: ecmwf could not be read (2026-01-20: 0 complete versions of 0 read; 2026-01-19: 0 complete versions of 0 read; 50 versions expected))

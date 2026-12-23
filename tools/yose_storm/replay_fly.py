@@ -13,7 +13,7 @@ def rows(src):
         for r in csv.DictReader(gzip.open(f, 'rt')):
             d[r['init']].append((r['member'], r['kind'], int(r['hour']), float(r['value'])))
     return d
-watch.setup(); watch.nws = lambda: {}; watch.alerts = lambda: []
+watch.setup(); watch.PROBE = False; watch.nws = lambda: {}; watch.alerts = lambda: []
 AR.runs(); AR.RUNS['ecmwf'], AR.PM0['ecmwf'] = AR.load('ecmwf')
 OUT = {}
 for src, slot, nver in (('gefs', 'gefs', 31), ('gefs11', 'gefs', 21), ('ecmwf', 'ecmwf', 50)):
