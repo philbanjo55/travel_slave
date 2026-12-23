@@ -1,0 +1,10 @@
+big forecasts 23 GO trips, strict prize 20
+  days spare when GO first shows       : storm already on 10 | same day 5 | 1 day 1 | 2 days 6 | 3+ days 1
+  days spare when get-ready first shows: storm already on 7 | same day 3 | 1 day 2 | 2 days 3 | 3+ days 8
+    could arrive before the storm leaving the day after GO: 8 of 23 trips, strict prize 8
+    could arrive before the storm leaving the day after get-ready: 13 of 23 trips, strict prize 11
+5-version 47 GO trips, strict prize 33
+  days spare when GO first shows       : storm already on 17 | same day 7 | 1 day 5 | 2 days 8 | 3+ days 10
+  days spare when get-ready first shows: storm already on 5 | same day 5 | 1 day 4 | 2 days 7 | 3+ days 26
+    could arrive before the storm leaving the day after GO: 23 of 47 trips, strict prize 14
+    could arrive before the storm leaving the day after get-ready: 37 of 47 trips, strict prize 25
