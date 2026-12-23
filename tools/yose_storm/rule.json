@@ -1,0 +1,4 @@
+{"note": "placeholder until the test sets it", "scale": {"ecmwf": 0.9, "gefs": 0.8},
+ "go": [{"lead_min": 2, "lead_max": 3, "share": 0.8, "need": 5, "twice": false, "sources": ["ecmwf"]}],
+ "likely": [{"lead_min": 2, "lead_max": 5, "share": 0.6, "need": 3, "twice": false, "sources": ["ecmwf"]}],
+ "watching": [{"lead_min": 3, "lead_max": 8, "share": 0.4, "need": 3, "twice": false, "sources": ["ecmwf"]}]}
