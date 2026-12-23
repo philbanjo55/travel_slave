@@ -1,0 +1,7 @@
+full data: GO trips 23 prizes 19
+ 4% lost, counted as a no (watcher now)     : GO trips 22.1 (of 23), prizes 19.0, GO trips that full data would not have called 0.0 (prizes among them 0.0)
+ 4% lost, left out of the count (the test)  : GO trips 23.5 (of 23), prizes 19.1, GO trips that full data would not have called 0.5 (prizes among them 0.1)
+10% lost, counted as a no (watcher now)     : GO trips 14.1 (of 23), prizes 12.1, GO trips that full data would not have called 0.0 (prizes among them 0.0)
+10% lost, left out of the count (the test)  : GO trips 22.5 (of 23), prizes 19.1, GO trips that full data would not have called 0.1 (prizes among them 0.1)
+20% lost, counted as a no (watcher now)     : GO trips 0.0 (of 23), prizes 0.0, GO trips that full data would not have called 0.0 (prizes among them 0.0)
+20% lost, left out of the count (the test)  : GO trips 23.0 (of 23), prizes 19.2, GO trips that full data would not have called 0.3 (prizes among them 0.2)

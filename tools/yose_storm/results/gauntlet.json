@@ -1,0 +1,1999 @@
+{
+ "A: the live rule, 2 days on site": {
+  "R5 | month": {
+   "Nov": {
+    "trips": 3,
+    "prize": 0,
+    "good": 1,
+    "nothing": 1
+   },
+   "Dec": {
+    "trips": 7,
+    "prize": 5,
+    "good": 7,
+    "nothing": 0
+   },
+   "Jan": {
+    "trips": 8,
+    "prize": 4,
+    "good": 5,
+    "nothing": 0
+   },
+   "Feb": {
+    "trips": 13,
+    "prize": 7,
+    "good": 11,
+    "nothing": 1
+   },
+   "Mar": {
+    "trips": 9,
+    "prize": 8,
+    "good": 8,
+    "nothing": 0
+   },
+   "Apr": {
+    "trips": 1,
+    "prize": 1,
+    "good": 1,
+    "nothing": 0
+   }
+  },
+  "R5 | days ahead when booked": {
+   "3": {
+    "trips": 20,
+    "prize": 11,
+    "good": 17,
+    "nothing": 1
+   },
+   "4": {
+    "trips": 7,
+    "prize": 5,
+    "good": 5,
+    "nothing": 1
+   },
+   "5": {
+    "trips": 5,
+    "prize": 2,
+    "good": 3,
+    "nothing": 0
+   },
+   "6": {
+    "trips": 9,
+    "prize": 7,
+    "good": 8,
+    "nothing": 0
+   }
+  },
+  "R5 | storm temperature (forecast, terciles: low = coldest)": {
+   "low": {
+    "trips": 13,
+    "prize": 10,
+    "good": 13,
+    "nothing": 0
+   },
+   "mid": {
+    "trips": 14,
+    "prize": 6,
+    "good": 9,
+    "nothing": 0
+   },
+   "high": {
+    "trips": 14,
+    "prize": 9,
+    "good": 11,
+    "nothing": 2
+   }
+  },
+  "R5 | storm size (forecast median snow, terciles)": {
+   "low": {
+    "trips": 13,
+    "prize": 7,
+    "good": 10,
+    "nothing": 2
+   },
+   "mid": {
+    "trips": 14,
+    "prize": 7,
+    "good": 12,
+    "nothing": 0
+   },
+   "high": {
+    "trips": 14,
+    "prize": 11,
+    "good": 11,
+    "nothing": 0
+   }
+  },
+  "R5 | winter": {
+   "La Nina": {
+    "trips": 19,
+    "prize": 9,
+    "good": 14,
+    "nothing": 0
+   },
+   "neutral": {
+    "trips": 10,
+    "prize": 7,
+    "good": 9,
+    "nothing": 1
+   },
+   "El Nino": {
+    "trips": 12,
+    "prize": 9,
+    "good": 10,
+    "nothing": 1
+   }
+  },
+  "R5 | snowy vs dry winter (prize days that winter, terciles)": {
+   "low": {
+    "trips": 6,
+    "prize": 4,
+    "good": 5,
+    "nothing": 0
+   },
+   "mid": {
+    "trips": 21,
+    "prize": 13,
+    "good": 17,
+    "nothing": 2
+   },
+   "high": {
+    "trips": 14,
+    "prize": 8,
+    "good": 11,
+    "nothing": 0
+   }
+  },
+  "R5 | first GO of the winter": {
+   "first": {
+    "trips": 18,
+    "prize": 9,
+    "good": 13,
+    "nothing": 1
+   },
+   "later": {
+    "trips": 23,
+    "prize": 16,
+    "good": 20,
+    "nothing": 1
+   }
+  },
+  "R5 | still GO the next morning": {
+   "yes": {
+    "trips": 11,
+    "prize": 9,
+    "good": 10,
+    "nothing": 0
+   },
+   "no": {
+    "trips": 30,
+    "prize": 16,
+    "good": 23,
+    "nothing": 2
+   }
+  },
+  "R5 | all": {
+   "all": {
+    "trips": 41,
+    "prize": 25,
+    "good": 33,
+    "nothing": 2
+   }
+  },
+  "Big | month": {
+   "Nov": {
+    "trips": 2,
+    "prize": 1,
+    "good": 1,
+    "nothing": 0
+   },
+   "Dec": {
+    "trips": 3,
+    "prize": 2,
+    "good": 2,
+    "nothing": 0
+   },
+   "Jan": {
+    "trips": 5,
+    "prize": 5,
+    "good": 5,
+    "nothing": 0
+   },
+   "Feb": {
+    "trips": 4,
+    "prize": 4,
+    "good": 4,
+    "nothing": 0
+   },
+   "Mar": {
+    "trips": 9,
+    "prize": 7,
+    "good": 9,
+    "nothing": 0
+   }
+  },
+  "Big | days ahead when booked": {
+   "3": {
+    "trips": 8,
+    "prize": 4,
+    "good": 6,
+    "nothing": 0
+   },
+   "4": {
+    "trips": 5,
+    "prize": 5,
+    "good": 5,
+    "nothing": 0
+   },
+   "5": {
+    "trips": 6,
+    "prize": 6,
+    "good": 6,
+    "nothing": 0
+   },
+   "6": {
+    "trips": 4,
+    "prize": 4,
+    "good": 4,
+    "nothing": 0
+   }
+  },
+  "Big | storm temperature (forecast, terciles: low = coldest)": {
+   "low": {
+    "trips": 7,
+    "prize": 5,
+    "good": 5,
+    "nothing": 0
+   },
+   "mid": {
+    "trips": 8,
+    "prize": 7,
+    "good": 8,
+    "nothing": 0
+   },
+   "high": {
+    "trips": 8,
+    "prize": 7,
+    "good": 8,
+    "nothing": 0
+   }
+  },
+  "Big | storm size (forecast median snow, terciles)": {
+   "low": {
+    "trips": 7,
+    "prize": 5,
+    "good": 7,
+    "nothing": 0
+   },
+   "mid": {
+    "trips": 8,
+    "prize": 7,
+    "good": 7,
+    "nothing": 0
+   },
+   "high": {
+    "trips": 8,
+    "prize": 7,
+    "good": 7,
+    "nothing": 0
+   }
+  },
+  "Big | winter": {
+   "La Nina": {
+    "trips": 11,
+    "prize": 8,
+    "good": 10,
+    "nothing": 0
+   },
+   "neutral": {
+    "trips": 5,
+    "prize": 5,
+    "good": 5,
+    "nothing": 0
+   },
+   "El Nino": {
+    "trips": 7,
+    "prize": 6,
+    "good": 6,
+    "nothing": 0
+   }
+  },
+  "Big | snowy vs dry winter (prize days that winter, terciles)": {
+   "low": {
+    "trips": 6,
+    "prize": 5,
+    "good": 5,
+    "nothing": 0
+   },
+   "mid": {
+    "trips": 7,
+    "prize": 5,
+    "good": 6,
+    "nothing": 0
+   },
+   "high": {
+    "trips": 10,
+    "prize": 9,
+    "good": 10,
+    "nothing": 0
+   }
+  },
+  "Big | first GO of the winter": {
+   "first": {
+    "trips": 10,
+    "prize": 9,
+    "good": 9,
+    "nothing": 0
+   },
+   "later": {
+    "trips": 13,
+    "prize": 10,
+    "good": 12,
+    "nothing": 0
+   }
+  },
+  "Big | still GO the next morning": {
+   "yes": {
+    "trips": 15,
+    "prize": 13,
+    "good": 14,
+    "nothing": 0
+   },
+   "no": {
+    "trips": 8,
+    "prize": 6,
+    "good": 7,
+    "nothing": 0
+   }
+  },
+  "Big | forecast set": {
+   "gefs": {
+    "trips": 12,
+    "prize": 10,
+    "good": 11,
+    "nothing": 0
+   },
+   "gefs11": {
+    "trips": 11,
+    "prize": 9,
+    "good": 10,
+    "nothing": 0
+   }
+  },
+  "Big | all": {
+   "all": {
+    "trips": 23,
+    "prize": 19,
+    "good": 21,
+    "nothing": 0
+   }
+  }
+ },
+ "A + arrive a day earlier, 3 days on site": {
+  "R5 | month": {
+   "Nov": {
+    "trips": 3,
+    "prize": 1,
+    "good": 1,
+    "nothing": 1
+   },
+   "Dec": {
+    "trips": 7,
+    "prize": 7,
+    "good": 7,
+    "nothing": 0
+   },
+   "Jan": {
+    "trips": 7,
+    "prize": 5,
+    "good": 5,
+    "nothing": 0
+   },
+   "Feb": {
+    "trips": 12,
+    "prize": 8,
+    "good": 10,
+    "nothing": 1
+   },
+   "Mar": {
+    "trips": 9,
+    "prize": 8,
+    "good": 8,
+    "nothing": 0
+   },
+   "Apr": {
+    "trips": 1,
+    "prize": 1,
+    "good": 1,
+    "nothing": 0
+   }
+  },
+  "R5 | days ahead when booked": {
+   "3": {
+    "trips": 18,
+    "prize": 16,
+    "good": 16,
+    "nothing": 1
+   },
+   "4": {
+    "trips": 7,
+    "prize": 5,
+    "good": 5,
+    "nothing": 1
+   },
+   "5": {
+    "trips": 5,
+    "prize": 2,
+    "good": 3,
+    "nothing": 0
+   },
+   "6": {
+    "trips": 9,
+    "prize": 7,
+    "good": 8,
+    "nothing": 0
+   }
+  },
+  "R5 | storm temperature (forecast, terciles: low = coldest)": {
+   "low": {
+    "trips": 13,
+    "prize": 12,
+    "good": 12,
+    "nothing": 0
+   },
+   "mid": {
+    "trips": 13,
+    "prize": 9,
+    "good": 10,
+    "nothing": 0
+   },
+   "high": {
+    "trips": 13,
+    "prize": 9,
+    "good": 10,
+    "nothing": 2
+   }
+  },
+  "R5 | storm size (forecast median snow, terciles)": {
+   "low": {
+    "trips": 13,
+    "prize": 10,
+    "good": 11,
+    "nothing": 2
+   },
+   "mid": {
+    "trips": 13,
+    "prize": 10,
+    "good": 11,
+    "nothing": 0
+   },
+   "high": {
+    "trips": 13,
+    "prize": 10,
+    "good": 10,
+    "nothing": 0
+   }
+  },
+  "R5 | winter": {
+   "La Nina": {
+    "trips": 18,
+    "prize": 12,
+    "good": 14,
+    "nothing": 0
+   },
+   "neutral": {
+    "trips": 10,
+    "prize": 9,
+    "good": 9,
+    "nothing": 1
+   },
+   "El Nino": {
+    "trips": 11,
+    "prize": 9,
+    "good": 9,
+    "nothing": 1
+   }
+  },
+  "R5 | snowy vs dry winter (prize days that winter, terciles)": {
+   "low": {
+    "trips": 6,
+    "prize": 5,
+    "good": 6,
+    "nothing": 0
+   },
+   "mid": {
+    "trips": 20,
+    "prize": 15,
+    "good": 16,
+    "nothing": 2
+   },
+   "high": {
+    "trips": 13,
+    "prize": 10,
+    "good": 10,
+    "nothing": 0
+   }
+  },
+  "R5 | first GO of the winter": {
+   "first": {
+    "trips": 18,
+    "prize": 13,
+    "good": 14,
+    "nothing": 1
+   },
+   "later": {
+    "trips": 21,
+    "prize": 17,
+    "good": 18,
+    "nothing": 1
+   }
+  },
+  "R5 | still GO the next morning": {
+   "yes": {
+    "trips": 11,
+    "prize": 9,
+    "good": 10,
+    "nothing": 0
+   },
+   "no": {
+    "trips": 28,
+    "prize": 21,
+    "good": 22,
+    "nothing": 2
+   }
+  },
+  "R5 | all": {
+   "all": {
+    "trips": 39,
+    "prize": 30,
+    "good": 32,
+    "nothing": 2
+   }
+  },
+  "Big | month": {
+   "Nov": {
+    "trips": 2,
+    "prize": 1,
+    "good": 1,
+    "nothing": 0
+   },
+   "Dec": {
+    "trips": 3,
+    "prize": 2,
+    "good": 2,
+    "nothing": 0
+   },
+   "Jan": {
+    "trips": 5,
+    "prize": 5,
+    "good": 5,
+    "nothing": 0
+   },
+   "Feb": {
+    "trips": 4,
+    "prize": 4,
+    "good": 4,
+    "nothing": 0
+   },
+   "Mar": {
+    "trips": 9,
+    "prize": 8,
+    "good": 9,
+    "nothing": 0
+   }
+  },
+  "Big | days ahead when booked": {
+   "3": {
+    "trips": 8,
+    "prize": 5,
+    "good": 6,
+    "nothing": 0
+   },
+   "4": {
+    "trips": 5,
+    "prize": 5,
+    "good": 5,
+    "nothing": 0
+   },
+   "5": {
+    "trips": 6,
+    "prize": 6,
+    "good": 6,
+    "nothing": 0
+   },
+   "6": {
+    "trips": 4,
+    "prize": 4,
+    "good": 4,
+    "nothing": 0
+   }
+  },
+  "Big | storm temperature (forecast, terciles: low = coldest)": {
+   "low": {
+    "trips": 7,
+    "prize": 5,
+    "good": 5,
+    "nothing": 0
+   },
+   "mid": {
+    "trips": 8,
+    "prize": 8,
+    "good": 8,
+    "nothing": 0
+   },
+   "high": {
+    "trips": 8,
+    "prize": 7,
+    "good": 8,
+    "nothing": 0
+   }
+  },
+  "Big | storm size (forecast median snow, terciles)": {
+   "low": {
+    "trips": 7,
+    "prize": 6,
+    "good": 7,
+    "nothing": 0
+   },
+   "mid": {
+    "trips": 8,
+    "prize": 7,
+    "good": 7,
+    "nothing": 0
+   },
+   "high": {
+    "trips": 8,
+    "prize": 7,
+    "good": 7,
+    "nothing": 0
+   }
+  },
+  "Big | winter": {
+   "La Nina": {
+    "trips": 11,
+    "prize": 9,
+    "good": 10,
+    "nothing": 0
+   },
+   "neutral": {
+    "trips": 5,
+    "prize": 5,
+    "good": 5,
+    "nothing": 0
+   },
+   "El Nino": {
+    "trips": 7,
+    "prize": 6,
+    "good": 6,
+    "nothing": 0
+   }
+  },
+  "Big | snowy vs dry winter (prize days that winter, terciles)": {
+   "low": {
+    "trips": 6,
+    "prize": 5,
+    "good": 5,
+    "nothing": 0
+   },
+   "mid": {
+    "trips": 7,
+    "prize": 6,
+    "good": 6,
+    "nothing": 0
+   },
+   "high": {
+    "trips": 10,
+    "prize": 9,
+    "good": 10,
+    "nothing": 0
+   }
+  },
+  "Big | first GO of the winter": {
+   "first": {
+    "trips": 10,
+    "prize": 9,
+    "good": 9,
+    "nothing": 0
+   },
+   "later": {
+    "trips": 13,
+    "prize": 11,
+    "good": 12,
+    "nothing": 0
+   }
+  },
+  "Big | still GO the next morning": {
+   "yes": {
+    "trips": 15,
+    "prize": 13,
+    "good": 14,
+    "nothing": 0
+   },
+   "no": {
+    "trips": 8,
+    "prize": 7,
+    "good": 7,
+    "nothing": 0
+   }
+  },
+  "Big | forecast set": {
+   "gefs": {
+    "trips": 12,
+    "prize": 10,
+    "good": 11,
+    "nothing": 0
+   },
+   "gefs11": {
+    "trips": 11,
+    "prize": 10,
+    "good": 10,
+    "nothing": 0
+   }
+  },
+  "Big | all": {
+   "all": {
+    "trips": 23,
+    "prize": 20,
+    "good": 21,
+    "nothing": 0
+   }
+  }
+ },
+ "stress": {
+  "as tested (strict prize)": {
+   "A": {
+    "r5": {
+     "trips": 41,
+     "prize": 25,
+     "good": 33,
+     "nothing": 2
+    },
+    "big": {
+     "trips": 23,
+     "prize": 19,
+     "good": 21,
+     "nothing": 0
+    }
+   },
+   "A3": {
+    "r5": {
+     "trips": 39,
+     "prize": 30,
+     "good": 32,
+     "nothing": 2
+    },
+    "big": {
+     "trips": 23,
+     "prize": 20,
+     "good": 21,
+     "nothing": 0
+    }
+   }
+  },
+  "looser prize (first report)": {
+   "A": {
+    "r5": {
+     "trips": 41,
+     "prize": 33,
+     "good": 33,
+     "nothing": 2
+    },
+    "big": {
+     "trips": 23,
+     "prize": 20,
+     "good": 21,
+     "nothing": 0
+    }
+   },
+   "A3": {
+    "r5": {
+     "trips": 39,
+     "prize": 32,
+     "good": 32,
+     "nothing": 2
+    },
+    "big": {
+     "trips": 23,
+     "prize": 20,
+     "good": 21,
+     "nothing": 0
+    }
+   }
+  },
+  "floor (Hetch Hetchy stands in only at 6 in+)": {
+   "A": {
+    "r5": {
+     "trips": 41,
+     "prize": 22,
+     "good": 33,
+     "nothing": 2
+    },
+    "big": {
+     "trips": 23,
+     "prize": 17,
+     "good": 21,
+     "nothing": 0
+    }
+   },
+   "A3": {
+    "r5": {
+     "trips": 39,
+     "prize": 26,
+     "good": 32,
+     "nothing": 2
+    },
+    "big": {
+     "trips": 23,
+     "prize": 18,
+     "good": 21,
+     "nothing": 0
+    }
+   }
+  },
+  "snow scale x 0.85": {
+   "A": {
+    "r5": {
+     "trips": 31,
+     "prize": 18,
+     "good": 25,
+     "nothing": 1
+    },
+    "big": {
+     "trips": 19,
+     "prize": 15,
+     "good": 17,
+     "nothing": 0
+    }
+   },
+   "A3": {
+    "r5": {
+     "trips": 30,
+     "prize": 23,
+     "good": 24,
+     "nothing": 1
+    },
+    "big": {
+     "trips": 19,
+     "prize": 16,
+     "good": 17,
+     "nothing": 0
+    }
+   }
+  },
+  "snow scale x 1.15": {
+   "A": {
+    "r5": {
+     "trips": 49,
+     "prize": 27,
+     "good": 39,
+     "nothing": 3
+    },
+    "big": {
+     "trips": 24,
+     "prize": 20,
+     "good": 22,
+     "nothing": 0
+    }
+   },
+   "A3": {
+    "r5": {
+     "trips": 47,
+     "prize": 35,
+     "good": 38,
+     "nothing": 3
+    },
+    "big": {
+     "trips": 24,
+     "prize": 21,
+     "good": 22,
+     "nothing": 0
+    }
+   }
+  },
+  "10% of versions lost, counted as a no (the watcher)": {
+   "A": {
+    "r5": {
+     "trips": 41,
+     "prize": 25,
+     "good": 33,
+     "nothing": 2
+    },
+    "big": {
+     "trips": 14,
+     "prize": 12,
+     "good": 13,
+     "nothing": 0
+    }
+   },
+   "A3": {
+    "r5": {
+     "trips": 39,
+     "prize": 30,
+     "good": 32,
+     "nothing": 2
+    },
+    "big": {
+     "trips": 14,
+     "prize": 13,
+     "good": 13,
+     "nothing": 0
+    }
+   }
+  },
+  "10% of versions lost, left out": {
+   "A": {
+    "r5": {
+     "trips": 41,
+     "prize": 25,
+     "good": 33,
+     "nothing": 2
+    },
+    "big": {
+     "trips": 23,
+     "prize": 19,
+     "good": 21,
+     "nothing": 0
+    }
+   },
+   "A3": {
+    "r5": {
+     "trips": 39,
+     "prize": 30,
+     "good": 32,
+     "nothing": 2
+    },
+    "big": {
+     "trips": 23,
+     "prize": 20,
+     "good": 21,
+     "nothing": 0
+    }
+   }
+  },
+  "20% of versions lost, counted as a no (the watcher)": {
+   "A": {
+    "r5": {
+     "trips": 0,
+     "prize": 0,
+     "good": 0,
+     "nothing": 0
+    },
+    "big": {
+     "trips": 0,
+     "prize": 0,
+     "good": 0,
+     "nothing": 0
+    }
+   },
+   "A3": {
+    "r5": {
+     "trips": 0,
+     "prize": 0,
+     "good": 0,
+     "nothing": 0
+    },
+    "big": {
+     "trips": 0,
+     "prize": 0,
+     "good": 0,
+     "nothing": 0
+    }
+   }
+  },
+  "20% of versions lost, left out": {
+   "A": {
+    "r5": {
+     "trips": 44,
+     "prize": 30,
+     "good": 37,
+     "nothing": 2
+    },
+    "big": {
+     "trips": 22,
+     "prize": 19,
+     "good": 20,
+     "nothing": 0
+    }
+   },
+   "A3": {
+    "r5": {
+     "trips": 43,
+     "prize": 35,
+     "good": 37,
+     "nothing": 2
+    },
+    "big": {
+     "trips": 22,
+     "prize": 20,
+     "good": 20,
+     "nothing": 0
+    }
+   }
+  },
+  "a day-old run (today's run late)": {
+   "A": {
+    "r5": {
+     "trips": 32,
+     "prize": 21,
+     "good": 26,
+     "nothing": 1
+    },
+    "big": {
+     "trips": 18,
+     "prize": 16,
+     "good": 18,
+     "nothing": 0
+    }
+   },
+   "A3": {
+    "r5": {
+     "trips": 32,
+     "prize": 25,
+     "good": 27,
+     "nothing": 1
+    },
+    "big": {
+     "trips": 18,
+     "prize": 17,
+     "good": 18,
+     "nothing": 0
+    }
+   }
+  },
+  "valley station only": {
+   "A": {
+    "r5": {
+     "trips": 28,
+     "prize": 20,
+     "good": 22,
+     "nothing": 3
+    },
+    "big": {
+     "trips": 18,
+     "prize": 14,
+     "good": 16,
+     "nothing": 0
+    }
+   },
+   "A3": {
+    "r5": {
+     "trips": 28,
+     "prize": 23,
+     "good": 23,
+     "nothing": 3
+    },
+    "big": {
+     "trips": 18,
+     "prize": 15,
+     "good": 16,
+     "nothing": 0
+    }
+   }
+  },
+  "Hetch Hetchy only": {
+   "A": {
+    "r5": {
+     "trips": 40,
+     "prize": 23,
+     "good": 32,
+     "nothing": 3
+    },
+    "big": {
+     "trips": 23,
+     "prize": 20,
+     "good": 21,
+     "nothing": 0
+    }
+   },
+   "A3": {
+    "r5": {
+     "trips": 38,
+     "prize": 28,
+     "good": 31,
+     "nothing": 2
+    },
+    "big": {
+     "trips": 23,
+     "prize": 20,
+     "good": 21,
+     "nothing": 0
+    }
+   }
+  },
+  "no cameras": {
+   "A": {
+    "r5": {
+     "trips": 41,
+     "prize": 26,
+     "good": 34,
+     "nothing": 2
+    },
+    "big": {
+     "trips": 23,
+     "prize": 19,
+     "good": 21,
+     "nothing": 0
+    }
+   },
+   "A3": {
+    "r5": {
+     "trips": 39,
+     "prize": 31,
+     "good": 33,
+     "nothing": 2
+    },
+    "big": {
+     "trips": 23,
+     "prize": 20,
+     "good": 21,
+     "nothing": 0
+    }
+   }
+  }
+ },
+ "get_ready": {
+  "gefs": {
+   "go_trips": 12,
+   "with_get_ready_first": 11,
+   "days_earlier": [
+    5,
+    3,
+    2,
+    3,
+    1,
+    0,
+    2,
+    1,
+    4,
+    3,
+    4,
+    2
+   ],
+   "get_ready_spells": 14,
+   "per_winter": 2.3,
+   "became_go": 12
+  },
+  "gefs11": {
+   "go_trips": 11,
+   "with_get_ready_first": 7,
+   "days_earlier": [
+    0,
+    1,
+    0,
+    1,
+    4,
+    0,
+    1,
+    2,
+    2,
+    1,
+    0
+   ],
+   "get_ready_spells": 17,
+   "per_winter": 4.7,
+   "became_go": 11
+  }
+ },
+ "misses": [
+  {
+   "set": "reforecast",
+   "first_day": "2000-02-25",
+   "booked_days_ahead": 5,
+   "outcome": "part",
+   "why": "clear day, but the snow was a day old or under 3 in",
+   "prize_day_before": false,
+   "prize_day_after": false,
+   "days": [
+    [
+     "2000-02-23",
+     false,
+     2.0,
+     false
+    ],
+    [
+     "2000-02-24",
+     true,
+     2.0,
+     false
+    ],
+    [
+     "2000-02-25",
+     true,
+     3.0,
+     false
+    ],
+    [
+     "2000-02-26",
+     true,
+     1.0,
+     false
+    ],
+    [
+     "2000-02-27",
+     false,
+     5.0,
+     false
+    ]
+   ]
+  },
+  {
+   "set": "reforecast",
+   "first_day": "2001-01-28",
+   "booked_days_ahead": 3,
+   "outcome": "day off",
+   "why": "the first clear day fell just outside the two days",
+   "prize_day_before": true,
+   "prize_day_after": false,
+   "days": [
+    [
+     "2001-01-26",
+     false,
+     29.0,
+     false
+    ],
+    [
+     "2001-01-27",
+     true,
+     17.0,
+     true
+    ],
+    [
+     "2001-01-28",
+     true,
+     0.0,
+     false
+    ],
+    [
+     "2001-01-29",
+     true,
+     0.0,
+     false
+    ],
+    [
+     "2001-01-30",
+     true,
+     0.0,
+     false
+    ]
+   ]
+  },
+  {
+   "set": "reforecast",
+   "first_day": "2001-11-26",
+   "booked_days_ahead": 3,
+   "outcome": "part",
+   "why": "clear day, but the snow was a day old or under 3 in",
+   "prize_day_before": true,
+   "prize_day_after": false,
+   "days": [
+    [
+     "2001-11-24",
+     false,
+     0.0,
+     false
+    ],
+    [
+     "2001-11-25",
+     true,
+     4.0,
+     true
+    ],
+    [
+     "2001-11-26",
+     true,
+     4.0,
+     false
+    ],
+    [
+     "2001-11-27",
+     true,
+     0.0,
+     false
+    ],
+    [
+     "2001-11-28",
+     true,
+     0.0,
+     false
+    ]
+   ]
+  },
+  {
+   "set": "reforecast",
+   "first_day": "2003-12-12",
+   "booked_days_ahead": 3,
+   "outcome": "part",
+   "why": "clear day, but the snow was a day old or under 3 in",
+   "prize_day_before": true,
+   "prize_day_after": false,
+   "days": [
+    [
+     "2003-12-10",
+     false,
+     3.0,
+     false
+    ],
+    [
+     "2003-12-11",
+     true,
+     5.0,
+     true
+    ],
+    [
+     "2003-12-12",
+     true,
+     5.0,
+     false
+    ],
+    [
+     "2003-12-13",
+     false,
+     0.0,
+     false
+    ],
+    [
+     "2003-12-14",
+     false,
+     3.0,
+     false
+    ]
+   ]
+  },
+  {
+   "set": "reforecast",
+   "first_day": "2005-01-10",
+   "booked_days_ahead": 3,
+   "outcome": "day off",
+   "why": "the first clear day fell just outside the two days",
+   "prize_day_before": false,
+   "prize_day_after": true,
+   "days": [
+    [
+     "2005-01-08",
+     false,
+     4.0,
+     false
+    ],
+    [
+     "2005-01-09",
+     false,
+     0.0,
+     false
+    ],
+    [
+     "2005-01-10",
+     false,
+     0.0,
+     false
+    ],
+    [
+     "2005-01-11",
+     false,
+     4.0,
+     false
+    ],
+    [
+     "2005-01-12",
+     true,
+     6.0,
+     true
+    ]
+   ]
+  },
+  {
+   "set": "reforecast",
+   "first_day": "2005-01-13",
+   "booked_days_ahead": 3,
+   "outcome": "part",
+   "why": "clear day, but the snow was a day old or under 3 in",
+   "prize_day_before": true,
+   "prize_day_after": false,
+   "days": [
+    [
+     "2005-01-11",
+     false,
+     4.0,
+     false
+    ],
+    [
+     "2005-01-12",
+     true,
+     6.0,
+     true
+    ],
+    [
+     "2005-01-13",
+     true,
+     6.0,
+     false
+    ],
+    [
+     "2005-01-14",
+     true,
+     0.0,
+     false
+    ],
+    [
+     "2005-01-15",
+     true,
+     0.0,
+     false
+    ]
+   ]
+  },
+  {
+   "set": "reforecast",
+   "first_day": "2005-02-21",
+   "booked_days_ahead": 4,
+   "outcome": "nothing",
+   "why": "no snow to speak of",
+   "prize_day_before": false,
+   "prize_day_after": false,
+   "days": [
+    [
+     "2005-02-19",
+     false,
+     0.0,
+     false
+    ],
+    [
+     "2005-02-20",
+     true,
+     0.0,
+     false
+    ],
+    [
+     "2005-02-21",
+     false,
+     0.0,
+     false
+    ],
+    [
+     "2005-02-22",
+     true,
+     0.0,
+     false
+    ],
+    [
+     "2005-02-23",
+     true,
+     0.0,
+     false
+    ]
+   ]
+  },
+  {
+   "set": "reforecast",
+   "first_day": "2008-01-28",
+   "booked_days_ahead": 5,
+   "outcome": "snow no view",
+   "why": "it snowed, the cliffs stayed hidden",
+   "prize_day_before": false,
+   "prize_day_after": false,
+   "days": [
+    [
+     "2008-01-26",
+     true,
+     4.5,
+     false
+    ],
+    [
+     "2008-01-27",
+     false,
+     0.0,
+     false
+    ],
+    [
+     "2008-01-28",
+     false,
+     4.0,
+     false
+    ],
+    [
+     "2008-01-29",
+     false,
+     5.0,
+     false
+    ],
+    [
+     "2008-01-30",
+     false,
+     7.0,
+     false
+    ]
+   ]
+  },
+  {
+   "set": "reforecast",
+   "first_day": "2008-02-05",
+   "booked_days_ahead": 3,
+   "outcome": "part",
+   "why": "clear day, but the snow was a day old or under 3 in",
+   "prize_day_before": true,
+   "prize_day_after": false,
+   "days": [
+    [
+     "2008-02-03",
+     false,
+     13.0,
+     false
+    ],
+    [
+     "2008-02-04",
+     true,
+     10.0,
+     true
+    ],
+    [
+     "2008-02-05",
+     true,
+     10.0,
+     false
+    ],
+    [
+     "2008-02-06",
+     true,
+     0.0,
+     false
+    ],
+    [
+     "2008-02-07",
+     true,
+     0.0,
+     false
+    ]
+   ]
+  },
+  {
+   "set": "reforecast",
+   "first_day": "2008-02-24",
+   "booked_days_ahead": 6,
+   "outcome": "part",
+   "why": "clear day, but the snow was a day old or under 3 in",
+   "prize_day_before": false,
+   "prize_day_after": false,
+   "days": [
+    [
+     "2008-02-22",
+     false,
+     2.5,
+     false
+    ],
+    [
+     "2008-02-23",
+     false,
+     4.0,
+     false
+    ],
+    [
+     "2008-02-24",
+     false,
+     6.0,
+     false
+    ],
+    [
+     "2008-02-25",
+     true,
+     4.0,
+     false
+    ],
+    [
+     "2008-02-26",
+     true,
+     0.0,
+     false
+    ]
+   ]
+  },
+  {
+   "set": "reforecast",
+   "first_day": "2008-12-17",
+   "booked_days_ahead": 3,
+   "outcome": "part",
+   "why": "clear day, but the snow was a day old or under 3 in",
+   "prize_day_before": true,
+   "prize_day_after": false,
+   "days": [
+    [
+     "2008-12-15",
+     false,
+     10.6,
+     false
+    ],
+    [
+     "2008-12-16",
+     true,
+     19.1,
+     true
+    ],
+    [
+     "2008-12-17",
+     true,
+     13.5,
+     false
+    ],
+    [
+     "2008-12-18",
+     true,
+     0.0,
+     false
+    ],
+    [
+     "2008-12-19",
+     false,
+     2.0,
+     false
+    ]
+   ]
+  },
+  {
+   "set": "reforecast",
+   "first_day": "2009-02-16",
+   "booked_days_ahead": 5,
+   "outcome": "day off",
+   "why": "the first clear day fell just outside the two days",
+   "prize_day_before": false,
+   "prize_day_after": true,
+   "days": [
+    [
+     "2009-02-14",
+     true,
+     6.0,
+     false
+    ],
+    [
+     "2009-02-15",
+     false,
+     1.0,
+     false
+    ],
+    [
+     "2009-02-16",
+     false,
+     1.5,
+     false
+    ],
+    [
+     "2009-02-17",
+     false,
+     10.0,
+     false
+    ],
+    [
+     "2009-02-18",
+     true,
+     12.5,
+     true
+    ]
+   ]
+  },
+  {
+   "set": "reforecast",
+   "first_day": "2009-02-19",
+   "booked_days_ahead": 3,
+   "outcome": "part",
+   "why": "clear day, but the snow was a day old or under 3 in",
+   "prize_day_before": true,
+   "prize_day_after": false,
+   "days": [
+    [
+     "2009-02-17",
+     false,
+     10.0,
+     false
+    ],
+    [
+     "2009-02-18",
+     true,
+     12.5,
+     true
+    ],
+    [
+     "2009-02-19",
+     true,
+     12.0,
+     false
+    ],
+    [
+     "2009-02-20",
+     true,
+     0.0,
+     false
+    ],
+    [
+     "2009-02-21",
+     true,
+     0.0,
+     false
+    ]
+   ]
+  },
+  {
+   "set": "reforecast",
+   "first_day": "2010-11-21",
+   "booked_days_ahead": 6,
+   "outcome": "snow no view",
+   "why": "it snowed, the cliffs stayed hidden",
+   "prize_day_before": false,
+   "prize_day_after": false,
+   "days": [
+    [
+     "2010-11-19",
+     true,
+     0.0,
+     false
+    ],
+    [
+     "2010-11-20",
+     false,
+     6.0,
+     false
+    ],
+    [
+     "2010-11-21",
+     false,
+     15.0,
+     false
+    ],
+    [
+     "2010-11-22",
+     false,
+     24.0,
+     false
+    ],
+    [
+     "2010-11-23",
+     false,
+     21.0,
+     false
+    ]
+   ]
+  },
+  {
+   "set": "reforecast",
+   "first_day": "2011-03-25",
+   "booked_days_ahead": 4,
+   "outcome": "snow no view",
+   "why": "it snowed, the cliffs stayed hidden",
+   "prize_day_before": false,
+   "prize_day_after": false,
+   "days": [
+    [
+     "2011-03-23",
+     false,
+     2.2,
+     false
+    ],
+    [
+     "2011-03-24",
+     false,
+     6.2,
+     false
+    ],
+    [
+     "2011-03-25",
+     false,
+     10.1,
+     false
+    ],
+    [
+     "2011-03-26",
+     false,
+     10.8,
+     false
+    ],
+    [
+     "2011-03-27",
+     false,
+     4.9,
+     false
+    ]
+   ]
+  },
+  {
+   "set": "reforecast",
+   "first_day": "2016-11-29",
+   "booked_days_ahead": 3,
+   "outcome": "nothing",
+   "why": "no snow to speak of",
+   "prize_day_before": false,
+   "prize_day_after": false,
+   "days": [
+    [
+     "2016-11-27",
+     true,
+     0.5,
+     false
+    ],
+    [
+     "2016-11-28",
+     false,
+     0.5,
+     false
+    ],
+    [
+     "2016-11-29",
+     true,
+     0.0,
+     false
+    ],
+    [
+     "2016-11-30",
+     true,
+     0.0,
+     false
+    ],
+    [
+     "2016-12-01",
+     true,
+     0.0,
+     false
+    ]
+   ]
+  },
+  {
+   "set": "gefs",
+   "first_day": "2021-12-28",
+   "booked_days_ahead": 3,
+   "outcome": "day off",
+   "why": "the first clear day fell just outside the two days",
+   "prize_day_before": true,
+   "prize_day_after": true,
+   "days": [
+    [
+     "2021-12-26",
+     true,
+     9.5,
+     true
+    ],
+    [
+     "2021-12-27",
+     false,
+     17.0,
+     false
+    ],
+    [
+     "2021-12-28",
+     false,
+     23.5,
+     false
+    ],
+    [
+     "2021-12-29",
+     false,
+     17.6,
+     false
+    ],
+    [
+     "2021-12-30",
+     true,
+     12.0,
+     true
+    ]
+   ]
+  },
+  {
+   "set": "gefs",
+   "first_day": "2023-03-30",
+   "booked_days_ahead": 3,
+   "outcome": "part",
+   "why": "clear day, but the snow was a day old or under 3 in",
+   "prize_day_before": false,
+   "prize_day_after": false,
+   "days": [
+    [
+     "2023-03-28",
+     false,
+     0.0,
+     false
+    ],
+    [
+     "2023-03-29",
+     true,
+     1.5,
+     false
+    ],
+    [
+     "2023-03-30",
+     false,
+     2.5,
+     false
+    ],
+    [
+     "2023-03-31",
+     true,
+     2.5,
+     false
+    ],
+    [
+     "2023-04-01",
+     true,
+     0.0,
+     false
+    ]
+   ]
+  },
+  {
+   "set": "gefs11",
+   "first_day": "2018-03-18",
+   "booked_days_ahead": 3,
+   "outcome": "part",
+   "why": "clear day, but the snow was a day old or under 3 in",
+   "prize_day_before": true,
+   "prize_day_after": false,
+   "days": [
+    [
+     "2018-03-16",
+     false,
+     1.5,
+     false
+    ],
+    [
+     "2018-03-17",
+     true,
+     9.0,
+     true
+    ],
+    [
+     "2018-03-18",
+     true,
+     7.7,
+     false
+    ],
+    [
+     "2018-03-19",
+     true,
+     0.0,
+     false
+    ],
+    [
+     "2018-03-20",
+     false,
+     0.0,
+     false
+    ]
+   ]
+  },
+  {
+   "set": "gefs11",
+   "first_day": "2019-11-28",
+   "booked_days_ahead": 3,
+   "outcome": "snow no view",
+   "why": "it snowed, the cliffs stayed hidden",
+   "prize_day_before": false,
+   "prize_day_after": false,
+   "days": [
+    [
+     "2019-11-26",
+     false,
+     0.0,
+     false
+    ],
+    [
+     "2019-11-27",
+     false,
+     14.0,
+     false
+    ],
+    [
+     "2019-11-28",
+     false,
+     16.0,
+     false
+    ],
+    [
+     "2019-11-29",
+     false,
+     28.0,
+     false
+    ],
+    [
+     "2019-11-30",
+     false,
+     14.5,
+     false
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,194 @@
+===== A: the live rule, 2 days on site
+  R5 | month
+      Nov       0/3  good  1 nothing 1
+      Dec       5/7  good  7 nothing 0
+      Jan       4/8  good  5 nothing 0
+      Feb       7/13 good 11 nothing 1
+      Mar       8/9  good  8 nothing 0
+      Apr       1/1  good  1 nothing 0
+  R5 | days ahead when booked
+      3        11/20 good 17 nothing 1
+      4         5/7  good  5 nothing 1
+      5         2/5  good  3 nothing 0
+      6         7/9  good  8 nothing 0
+  R5 | storm temperature (forecast, terciles: low = coldest)
+      low      10/13 good 13 nothing 0
+      mid       6/14 good  9 nothing 0
+      high      9/14 good 11 nothing 2
+  R5 | storm size (forecast median snow, terciles)
+      low       7/13 good 10 nothing 2
+      mid       7/14 good 12 nothing 0
+      high     11/14 good 11 nothing 0
+  R5 | winter
+      La Nina   9/19 good 14 nothing 0
+      neutral   7/10 good  9 nothing 1
+      El Nino   9/12 good 10 nothing 1
+  R5 | snowy vs dry winter (prize days that winter, terciles)
+      low       4/6  good  5 nothing 0
+      mid      13/21 good 17 nothing 2
+      high      8/14 good 11 nothing 0
+  R5 | first GO of the winter
+      first     9/18 good 13 nothing 1
+      later    16/23 good 20 nothing 1
+  R5 | still GO the next morning
+      yes       9/11 good 10 nothing 0
+      no       16/30 good 23 nothing 2
+  R5 | all
+      all      25/41 good 33 nothing 2
+  Big | month
+      Nov       1/2  good  1 nothing 0
+      Dec       2/3  good  2 nothing 0
+      Jan       5/5  good  5 nothing 0
+      Feb       4/4  good  4 nothing 0
+      Mar       7/9  good  9 nothing 0
+  Big | days ahead when booked
+      3         4/8  good  6 nothing 0
+      4         5/5  good  5 nothing 0
+      5         6/6  good  6 nothing 0
+      6         4/4  good  4 nothing 0
+  Big | storm temperature (forecast, terciles: low = coldest)
+      low       5/7  good  5 nothing 0
+      mid       7/8  good  8 nothing 0
+      high      7/8  good  8 nothing 0
+  Big | storm size (forecast median snow, terciles)
+      low       5/7  good  7 nothing 0
+      mid       7/8  good  7 nothing 0
+      high      7/8  good  7 nothing 0
+  Big | winter
+      La Nina   8/11 good 10 nothing 0
+      neutral   5/5  good  5 nothing 0
+      El Nino   6/7  good  6 nothing 0
+  Big | snowy vs dry winter (prize days that winter, terciles)
+      low       5/6  good  5 nothing 0
+      mid       5/7  good  6 nothing 0
+      high      9/10 good 10 nothing 0
+  Big | first GO of the winter
+      first     9/10 good  9 nothing 0
+      later    10/13 good 12 nothing 0
+  Big | still GO the next morning
+      yes      13/15 good 14 nothing 0
+      no        6/8  good  7 nothing 0
+  Big | forecast set
+      gefs     10/12 good 11 nothing 0
+      gefs11    9/11 good 10 nothing 0
+  Big | all
+      all      19/23 good 21 nothing 0
+===== A + arrive a day earlier, 3 days on site
+  R5 | month
+      Nov       1/3  good  1 nothing 1
+      Dec       7/7  good  7 nothing 0
+      Jan       5/7  good  5 nothing 0
+      Feb       8/12 good 10 nothing 1
+      Mar       8/9  good  8 nothing 0
+      Apr       1/1  good  1 nothing 0
+  R5 | days ahead when booked
+      3        16/18 good 16 nothing 1
+      4         5/7  good  5 nothing 1
+      5         2/5  good  3 nothing 0
+      6         7/9  good  8 nothing 0
+  R5 | storm temperature (forecast, terciles: low = coldest)
+      low      12/13 good 12 nothing 0
+      mid       9/13 good 10 nothing 0
+      high      9/13 good 10 nothing 2
+  R5 | storm size (forecast median snow, terciles)
+      low      10/13 good 11 nothing 2
+      mid      10/13 good 11 nothing 0
+      high     10/13 good 10 nothing 0
+  R5 | winter
+      La Nina  12/18 good 14 nothing 0
+      neutral   9/10 good  9 nothing 1
+      El Nino   9/11 good  9 nothing 1
+  R5 | snowy vs dry winter (prize days that winter, terciles)
+      low       5/6  good  6 nothing 0
+      mid      15/20 good 16 nothing 2
+      high     10/13 good 10 nothing 0
+  R5 | first GO of the winter
+      first    13/18 good 14 nothing 1
+      later    17/21 good 18 nothing 1
+  R5 | still GO the next morning
+      yes       9/11 good 10 nothing 0
+      no       21/28 good 22 nothing 2
+  R5 | all
+      all      30/39 good 32 nothing 2
+  Big | month
+      Nov       1/2  good  1 nothing 0
+      Dec       2/3  good  2 nothing 0
+      Jan       5/5  good  5 nothing 0
+      Feb       4/4  good  4 nothing 0
+      Mar       8/9  good  9 nothing 0
+  Big | days ahead when booked
+      3         5/8  good  6 nothing 0
+      4         5/5  good  5 nothing 0
+      5         6/6  good  6 nothing 0
+      6         4/4  good  4 nothing 0
+  Big | storm temperature (forecast, terciles: low = coldest)
+      low       5/7  good  5 nothing 0
+      mid       8/8  good  8 nothing 0
+      high      7/8  good  8 nothing 0
+  Big | storm size (forecast median snow, terciles)
+      low       6/7  good  7 nothing 0
+      mid       7/8  good  7 nothing 0
+      high      7/8  good  7 nothing 0
+  Big | winter
+      La Nina   9/11 good 10 nothing 0
+      neutral   5/5  good  5 nothing 0
+      El Nino   6/7  good  6 nothing 0
+  Big | snowy vs dry winter (prize days that winter, terciles)
+      low       5/6  good  5 nothing 0
+      mid       6/7  good  6 nothing 0
+      high      9/10 good 10 nothing 0
+  Big | first GO of the winter
+      first     9/10 good  9 nothing 0
+      later    11/13 good 12 nothing 0
+  Big | still GO the next morning
+      yes      13/15 good 14 nothing 0
+      no        7/8  good  7 nothing 0
+  Big | forecast set
+      gefs     10/12 good 11 nothing 0
+      gefs11   10/11 good 10 nothing 0
+  Big | all
+      all      20/23 good 21 nothing 0
+===== stress
+  as tested (strict prize)                             A: R5 25/41 good 33 nothing 2 | Big 19/23 good 21 nothing 0   A+1 day: R5 30/39 good 32 nothing 2 | Big 20/23 good 21 nothing 0
+  looser prize (first report)                          A: R5 33/41 good 33 nothing 2 | Big 20/23 good 21 nothing 0   A+1 day: R5 32/39 good 32 nothing 2 | Big 20/23 good 21 nothing 0
+  floor (Hetch Hetchy stands in only at 6 in+)         A: R5 22/41 good 33 nothing 2 | Big 17/23 good 21 nothing 0   A+1 day: R5 26/39 good 32 nothing 2 | Big 18/23 good 21 nothing 0
+  snow scale x 0.85                                    A: R5 18/31 good 25 nothing 1 | Big 15/19 good 17 nothing 0   A+1 day: R5 23/30 good 24 nothing 1 | Big 16/19 good 17 nothing 0
+  snow scale x 1.15                                    A: R5 27/49 good 39 nothing 3 | Big 20/24 good 22 nothing 0   A+1 day: R5 35/47 good 38 nothing 3 | Big 21/24 good 22 nothing 0
+  10% of versions lost, counted as a no (the watcher)  A: R5 25/41 good 33 nothing 2 | Big 12/14 good 13 nothing 0   A+1 day: R5 30/39 good 32 nothing 2 | Big 13/14 good 13 nothing 0
+  10% of versions lost, left out                       A: R5 25/41 good 33 nothing 2 | Big 19/23 good 21 nothing 0   A+1 day: R5 30/39 good 32 nothing 2 | Big 20/23 good 21 nothing 0
+  20% of versions lost, counted as a no (the watcher)  A: R5  0/0  good  0 nothing 0 | Big  0/0  good  0 nothing 0   A+1 day: R5  0/0  good  0 nothing 0 | Big  0/0  good  0 nothing 0
+  20% of versions lost, left out                       A: R5 30/44 good 37 nothing 2 | Big 19/22 good 20 nothing 0   A+1 day: R5 35/43 good 37 nothing 2 | Big 20/22 good 20 nothing 0
+  a day-old run (today's run late)                     A: R5 21/32 good 26 nothing 1 | Big 16/18 good 18 nothing 0   A+1 day: R5 25/32 good 27 nothing 1 | Big 17/18 good 18 nothing 0
+  valley station only                                  A: R5 20/28 good 22 nothing 3 | Big 14/18 good 16 nothing 0   A+1 day: R5 23/28 good 23 nothing 3 | Big 15/18 good 16 nothing 0
+  Hetch Hetchy only                                    A: R5 23/40 good 32 nothing 3 | Big 20/23 good 21 nothing 0   A+1 day: R5 28/38 good 31 nothing 2 | Big 20/23 good 21 nothing 0
+  no cameras                                           A: R5 26/41 good 34 nothing 2 | Big 19/23 good 21 nothing 0   A+1 day: R5 31/39 good 33 nothing 2 | Big 20/23 good 21 nothing 0
+===== get ready before go (big forecasts)
+  gefs: 12 GO trips; a get-ready came first for 11, earlier by [0, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 5] days; get-ready spells 14 (2.3 a winter), 12 became a GO
+  gefs11: 11 GO trips; a get-ready came first for 7, earlier by [0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 4] days; get-ready spells 17 (4.7 a winter), 11 became a GO
+===== every strict miss of A
+  reforecast 2000-02-25 booked 5d ahead: part         | prize the day before the trip: no, two days before: no, the day after it: no
+  reforecast 2001-01-28 booked 3d ahead: day off      | prize the day before the trip: yes, two days before: no, the day after it: no
+  reforecast 2001-11-26 booked 3d ahead: part         | prize the day before the trip: yes, two days before: no, the day after it: no
+  reforecast 2003-12-12 booked 3d ahead: part         | prize the day before the trip: yes, two days before: no, the day after it: no
+  reforecast 2005-01-10 booked 3d ahead: day off      | prize the day before the trip: no, two days before: no, the day after it: yes
+  reforecast 2005-01-13 booked 3d ahead: part         | prize the day before the trip: yes, two days before: no, the day after it: no
+  reforecast 2005-02-21 booked 4d ahead: nothing      | prize the day before the trip: no, two days before: no, the day after it: no
+  reforecast 2008-01-28 booked 5d ahead: snow no view | prize the day before the trip: no, two days before: no, the day after it: no
+  reforecast 2008-02-05 booked 3d ahead: part         | prize the day before the trip: yes, two days before: no, the day after it: no
+  reforecast 2008-02-24 booked 6d ahead: part         | prize the day before the trip: no, two days before: no, the day after it: no
+  reforecast 2008-12-17 booked 3d ahead: part         | prize the day before the trip: yes, two days before: no, the day after it: no
+  reforecast 2009-02-16 booked 5d ahead: day off      | prize the day before the trip: no, two days before: no, the day after it: yes
+  reforecast 2009-02-19 booked 3d ahead: part         | prize the day before the trip: yes, two days before: no, the day after it: no
+  reforecast 2010-11-21 booked 6d ahead: snow no view | prize the day before the trip: no, two days before: no, the day after it: no
+  reforecast 2011-03-25 booked 4d ahead: snow no view | prize the day before the trip: no, two days before: no, the day after it: no
+  reforecast 2016-11-29 booked 3d ahead: nothing      | prize the day before the trip: no, two days before: no, the day after it: no
+  gefs       2021-12-28 booked 3d ahead: day off      | prize the day before the trip: no, two days before: yes, the day after it: yes
+  gefs       2023-03-30 booked 3d ahead: part         | prize the day before the trip: no, two days before: no, the day after it: no
+  gefs11     2018-03-18 booked 3d ahead: part         | prize the day before the trip: yes, two days before: no, the day after it: no
+  gefs11     2019-11-28 booked 3d ahead: snow no view | prize the day before the trip: no, two days before: no, the day after it: no
+  count (big?, outcome): {(False, 'part'): 8, (False, 'day off'): 3, (False, 'nothing'): 2, (False, 'snow no view'): 3, (True, 'day off'): 1, (True, 'part'): 2, (True, 'snow no view'): 1}
+  a prize the day BEFORE the trip: 8 of 20 | the day AFTER: 3
+
+real	1m8.506s
+user	1m7.617s
+sys	0m0.766s

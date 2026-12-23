@@ -1,0 +1,1160 @@
+{
+ "2-day stay": {
+  "best_in_sample": [
+   {
+    "rule": [
+     "5.0",
+     "True",
+     "(2, 7)",
+     "2",
+     "False",
+     "0.8",
+     "None"
+    ],
+    "score": 86.5,
+    "trips": 60,
+    "r5": {
+     "trips": 48,
+     "prize": 35,
+     "good": 44,
+     "nothing": 0
+    },
+    "big": {
+     "trips": 12,
+     "prize": 12,
+     "good": 12,
+     "nothing": 0
+    }
+   },
+   {
+    "rule": [
+     "5.0",
+     "False",
+     "(2, 4)",
+     "2",
+     "False",
+     "0.9",
+     "1.0"
+    ],
+    "score": 86.4,
+    "trips": 53,
+    "r5": {
+     "trips": 33,
+     "prize": 29,
+     "good": 30,
+     "nothing": 0
+    },
+    "big": {
+     "trips": 20,
+     "prize": 17,
+     "good": 18,
+     "nothing": 0
+    }
+   },
+   {
+    "rule": [
+     "6.0",
+     "False",
+     "(2, 4)",
+     "2",
+     "False",
+     "1.0",
+     "None"
+    ],
+    "score": 86.1,
+    "trips": 38,
+    "r5": {
+     "trips": 28,
+     "prize": 23,
+     "good": 24,
+     "nothing": 0
+    },
+    "big": {
+     "trips": 10,
+     "prize": 9,
+     "good": 9,
+     "nothing": 0
+    }
+   },
+   {
+    "rule": [
+     "5.0",
+     "True",
+     "(2, 4)",
+     "2",
+     "False",
+     "0.8",
+     "None"
+    ],
+    "score": 85.7,
+    "trips": 53,
+    "r5": {
+     "trips": 42,
+     "prize": 30,
+     "good": 38,
+     "nothing": 0
+    },
+    "big": {
+     "trips": 11,
+     "prize": 11,
+     "good": 11,
+     "nothing": 0
+    }
+   },
+   {
+    "rule": [
+     "5.0",
+     "True",
+     "(3, 6)",
+     "2",
+     "False",
+     "0.8",
+     "None"
+    ],
+    "score": 85.1,
+    "trips": 48,
+    "r5": {
+     "trips": 37,
+     "prize": 26,
+     "good": 34,
+     "nothing": 0
+    },
+    "big": {
+     "trips": 11,
+     "prize": 11,
+     "good": 11,
+     "nothing": 0
+    }
+   },
+   {
+    "rule": [
+     "5.0",
+     "False",
+     "(2, 4)",
+     "2",
+     "False",
+     "1.0",
+     "1.0"
+    ],
+    "score": 84.8,
+    "trips": 44,
+    "r5": {
+     "trips": 33,
+     "prize": 29,
+     "good": 30,
+     "nothing": 0
+    },
+    "big": {
+     "trips": 11,
+     "prize": 9,
+     "good": 10,
+     "nothing": 0
+    }
+   },
+   {
+    "rule": [
+     "6.0",
+     "False",
+     "(2, 7)",
+     "2",
+     "False",
+     "1.0",
+     "None"
+    ],
+    "score": 84.4,
+    "trips": 43,
+    "r5": {
+     "trips": 33,
+     "prize": 26,
+     "good": 28,
+     "nothing": 0
+    },
+    "big": {
+     "trips": 10,
+     "prize": 9,
+     "good": 9,
+     "nothing": 0
+    }
+   },
+   {
+    "rule": [
+     "7.0",
+     "False",
+     "(2, 7)",
+     "2",
+     "False",
+     "0.9",
+     "None"
+    ],
+    "score": 84.1,
+    "trips": 42,
+    "r5": {
+     "trips": 26,
+     "prize": 21,
+     "good": 22,
+     "nothing": 0
+    },
+    "big": {
+     "trips": 16,
+     "prize": 14,
+     "good": 14,
+     "nothing": 0
+    }
+   },
+   {
+    "rule": [
+     "6.0",
+     "False",
+     "(2, 7)",
+     "2",
+     "True",
+     "0.8",
+     "None"
+    ],
+    "score": 83.3,
+    "trips": 48,
+    "r5": {
+     "trips": 30,
+     "prize": 25,
+     "good": 27,
+     "nothing": 0
+    },
+    "big": {
+     "trips": 18,
+     "prize": 15,
+     "good": 15,
+     "nothing": 0
+    }
+   },
+   {
+    "rule": [
+     "6.0",
+     "False",
+     "(2, 7)",
+     "2",
+     "True",
+     "0.8",
+     "1.0"
+    ],
+    "score": 83.2,
+    "trips": 43,
+    "r5": {
+     "trips": 27,
+     "prize": 23,
+     "good": 24,
+     "nothing": 0
+    },
+    "big": {
+     "trips": 16,
+     "prize": 13,
+     "good": 13,
+     "nothing": 0
+    }
+   },
+   {
+    "rule": [
+     "5.0",
+     "False",
+     "(2, 4)",
+     "2",
+     "True",
+     "0.8",
+     "1.0"
+    ],
+    "score": 82.9,
+    "trips": 48,
+    "r5": {
+     "trips": 28,
+     "prize": 24,
+     "good": 26,
+     "nothing": 0
+    },
+    "big": {
+     "trips": 20,
+     "prize": 16,
+     "good": 17,
+     "nothing": 0
+    }
+   },
+   {
+    "rule": [
+     "6.0",
+     "False",
+     "(2, 4)",
+     "2",
+     "False",
+     "0.9",
+     "None"
+    ],
+    "score": 82.2,
+    "trips": 45,
+    "r5": {
+     "trips": 28,
+     "prize": 23,
+     "good": 24,
+     "nothing": 0
+    },
+    "big": {
+     "trips": 17,
+     "prize": 14,
+     "good": 15,
+     "nothing": 0
+    }
+   }
+  ],
+  "cv": {
+   "r5": {
+    "trips": 36,
+    "prize": 21,
+    "good": 28,
+    "nothing": 0
+   },
+   "big": {
+    "trips": 14,
+    "prize": 10,
+    "good": 12,
+    "nothing": 0
+   },
+   "picks": [
+    [
+     [
+      "5.0",
+      "False",
+      "(2, 4)",
+      "2",
+      "False",
+      "0.9",
+      "1.0"
+     ],
+     10
+    ],
+    [
+     [
+      "5.0",
+      "True",
+      "(2, 7)",
+      "2",
+      "False",
+      "0.8",
+      "None"
+     ],
+     9
+    ],
+    [
+     [
+      "5.0",
+      "True",
+      "(2, 7)",
+      "2",
+      "False",
+      "0.9",
+      "None"
+     ],
+     3
+    ],
+    [
+     [
+      "6.0",
+      "False",
+      "(2, 4)",
+      "2",
+      "False",
+      "1.0",
+      "None"
+     ],
+     2
+    ],
+    [
+     [
+      "6.0",
+      "False",
+      "(2, 7)",
+      "2",
+      "False",
+      "1.0",
+      "None"
+     ],
+     1
+    ],
+    [
+     [
+      "5.0",
+      "True",
+      "(2, 4)",
+      "2",
+      "False",
+      "0.8",
+      "None"
+     ],
+     1
+    ]
+   ]
+  },
+  "rules": 288,
+  "eligible": 60
+ },
+ "3-day stay": {
+  "best_in_sample": [
+   {
+    "rule": [
+     "5.0",
+     "True",
+     "(3, 6)",
+     "3early",
+     "False",
+     "0.8",
+     "None"
+    ],
+    "score": 90.5,
+    "trips": 48,
+    "r5": {
+     "trips": 37,
+     "prize": 30,
+     "good": 34,
+     "nothing": 0
+    },
+    "big": {
+     "trips": 11,
+     "prize": 11,
+     "good": 11,
+     "nothing": 0
+    }
+   },
+   {
+    "rule": [
+     "5.0",
+     "False",
+     "(2, 4)",
+     "3early",
+     "False",
+     "1.0",
+     "1.0"
+    ],
+    "score": 89.4,
+    "trips": 44,
+    "r5": {
+     "trips": 33,
+     "prize": 29,
+     "good": 30,
+     "nothing": 0
+    },
+    "big": {
+     "trips": 11,
+     "prize": 10,
+     "good": 10,
+     "nothing": 0
+    }
+   },
+   {
+    "rule": [
+     "5.0",
+     "True",
+     "(2, 4)",
+     "3",
+     "False",
+     "0.8",
+     "1.0"
+    ],
+    "score": 88.9,
+    "trips": 46,
+    "r5": {
+     "trips": 36,
+     "prize": 28,
+     "good": 35,
+     "nothing": 0
+    },
+    "big": {
+     "trips": 10,
+     "prize": 10,
+     "good": 10,
+     "nothing": 0
+    }
+   },
+   {
+    "rule": [
+     "5.0",
+     "True",
+     "(2, 7)",
+     "3early",
+     "False",
+     "0.8",
+     "None"
+    ],
+    "score": 88.3,
+    "trips": 59,
+    "r5": {
+     "trips": 47,
+     "prize": 36,
+     "good": 43,
+     "nothing": 0
+    },
+    "big": {
+     "trips": 12,
+     "prize": 12,
+     "good": 12,
+     "nothing": 0
+    }
+   },
+   {
+    "rule": [
+     "5.0",
+     "True",
+     "(2, 4)",
+     "3early",
+     "False",
+     "0.8",
+     "None"
+    ],
+    "score": 87.8,
+    "trips": 52,
+    "r5": {
+     "trips": 41,
+     "prize": 31,
+     "good": 38,
+     "nothing": 0
+    },
+    "big": {
+     "trips": 11,
+     "prize": 11,
+     "good": 11,
+     "nothing": 0
+    }
+   },
+   {
+    "rule": [
+     "5.0",
+     "True",
+     "(2, 4)",
+     "3",
+     "False",
+     "0.8",
+     "None"
+    ],
+    "score": 87.2,
+    "trips": 56,
+    "r5": {
+     "trips": 43,
+     "prize": 32,
+     "good": 40,
+     "nothing": 0
+    },
+    "big": {
+     "trips": 13,
+     "prize": 13,
+     "good": 13,
+     "nothing": 0
+    }
+   },
+   {
+    "rule": [
+     "5.0",
+     "False",
+     "(3, 6)",
+     "3early",
+     "False",
+     "1.0",
+     "1.0"
+    ],
+    "score": 86.9,
+    "trips": 41,
+    "r5": {
+     "trips": 31,
+     "prize": 26,
+     "good": 27,
+     "nothing": 0
+    },
+    "big": {
+     "trips": 10,
+     "prize": 9,
+     "good": 9,
+     "nothing": 0
+    }
+   },
+   {
+    "rule": [
+     "5.0",
+     "False",
+     "(2, 4)",
+     "3early",
+     "False",
+     "0.9",
+     "1.0"
+    ],
+    "score": 86.4,
+    "trips": 53,
+    "r5": {
+     "trips": 33,
+     "prize": 29,
+     "good": 30,
+     "nothing": 0
+    },
+    "big": {
+     "trips": 20,
+     "prize": 17,
+     "good": 18,
+     "nothing": 0
+    }
+   },
+   {
+    "rule": [
+     "5.0",
+     "False",
+     "(4, 7)",
+     "3early",
+     "False",
+     "0.9",
+     "None"
+    ],
+    "score": 86.3,
+    "trips": 50,
+    "r5": {
+     "trips": 32,
+     "prize": 25,
+     "good": 27,
+     "nothing": 1
+    },
+    "big": {
+     "trips": 18,
+     "prize": 17,
+     "good": 18,
+     "nothing": 0
+    }
+   },
+   {
+    "rule": [
+     "6.0",
+     "False",
+     "(2, 4)",
+     "3early",
+     "False",
+     "1.0",
+     "None"
+    ],
+    "score": 86.1,
+    "trips": 38,
+    "r5": {
+     "trips": 28,
+     "prize": 23,
+     "good": 24,
+     "nothing": 0
+    },
+    "big": {
+     "trips": 10,
+     "prize": 9,
+     "good": 9,
+     "nothing": 0
+    }
+   },
+   {
+    "rule": [
+     "5.0",
+     "False",
+     "(2, 7)",
+     "3early",
+     "False",
+     "1.0",
+     "1.0"
+    ],
+    "score": 85.7,
+    "trips": 47,
+    "r5": {
+     "trips": 36,
+     "prize": 29,
+     "good": 31,
+     "nothing": 0
+    },
+    "big": {
+     "trips": 11,
+     "prize": 10,
+     "good": 10,
+     "nothing": 0
+    }
+   },
+   {
+    "rule": [
+     "5.0",
+     "True",
+     "(2, 7)",
+     "3",
+     "False",
+     "0.8",
+     "1.0"
+    ],
+    "score": 85.7,
+    "trips": 52,
+    "r5": {
+     "trips": 42,
+     "prize": 30,
+     "good": 37,
+     "nothing": 1
+    },
+    "big": {
+     "trips": 10,
+     "prize": 10,
+     "good": 10,
+     "nothing": 0
+    }
+   }
+  ],
+  "cv": {
+   "r5": {
+    "trips": 34,
+    "prize": 26,
+    "good": 31,
+    "nothing": 0
+   },
+   "big": {
+    "trips": 11,
+    "prize": 10,
+    "good": 10,
+    "nothing": 0
+   },
+   "picks": [
+    [
+     [
+      "5.0",
+      "True",
+      "(3, 6)",
+      "3early",
+      "False",
+      "0.8",
+      "None"
+     ],
+     21
+    ],
+    [
+     [
+      "5.0",
+      "True",
+      "(2, 7)",
+      "3early",
+      "False",
+      "0.9",
+      "None"
+     ],
+     3
+    ],
+    [
+     [
+      "5.0",
+      "True",
+      "(2, 4)",
+      "3",
+      "False",
+      "0.8",
+      "1.0"
+     ],
+     1
+    ],
+    [
+     [
+      "5.0",
+      "True",
+      "(2, 4)",
+      "3",
+      "False",
+      "0.8",
+      "None"
+     ],
+     1
+    ],
+    [
+     [
+      "5.0",
+      "False",
+      "(2, 4)",
+      "3early",
+      "False",
+      "1.0",
+      "1.0"
+     ],
+     1
+    ]
+   ]
+  },
+  "rules": 576,
+  "eligible": 134
+ },
+ "any": {
+  "best_in_sample": [
+   {
+    "rule": [
+     "5.0",
+     "True",
+     "(3, 6)",
+     "3early",
+     "False",
+     "0.8",
+     "None"
+    ],
+    "score": 90.5,
+    "trips": 48,
+    "r5": {
+     "trips": 37,
+     "prize": 30,
+     "good": 34,
+     "nothing": 0
+    },
+    "big": {
+     "trips": 11,
+     "prize": 11,
+     "good": 11,
+     "nothing": 0
+    }
+   },
+   {
+    "rule": [
+     "5.0",
+     "False",
+     "(2, 4)",
+     "3early",
+     "False",
+     "1.0",
+     "1.0"
+    ],
+    "score": 89.4,
+    "trips": 44,
+    "r5": {
+     "trips": 33,
+     "prize": 29,
+     "good": 30,
+     "nothing": 0
+    },
+    "big": {
+     "trips": 11,
+     "prize": 10,
+     "good": 10,
+     "nothing": 0
+    }
+   },
+   {
+    "rule": [
+     "5.0",
+     "True",
+     "(2, 4)",
+     "3",
+     "False",
+     "0.8",
+     "1.0"
+    ],
+    "score": 88.9,
+    "trips": 46,
+    "r5": {
+     "trips": 36,
+     "prize": 28,
+     "good": 35,
+     "nothing": 0
+    },
+    "big": {
+     "trips": 10,
+     "prize": 10,
+     "good": 10,
+     "nothing": 0
+    }
+   },
+   {
+    "rule": [
+     "5.0",
+     "True",
+     "(2, 7)",
+     "3early",
+     "False",
+     "0.8",
+     "None"
+    ],
+    "score": 88.3,
+    "trips": 59,
+    "r5": {
+     "trips": 47,
+     "prize": 36,
+     "good": 43,
+     "nothing": 0
+    },
+    "big": {
+     "trips": 12,
+     "prize": 12,
+     "good": 12,
+     "nothing": 0
+    }
+   },
+   {
+    "rule": [
+     "5.0",
+     "True",
+     "(2, 4)",
+     "3early",
+     "False",
+     "0.8",
+     "None"
+    ],
+    "score": 87.8,
+    "trips": 52,
+    "r5": {
+     "trips": 41,
+     "prize": 31,
+     "good": 38,
+     "nothing": 0
+    },
+    "big": {
+     "trips": 11,
+     "prize": 11,
+     "good": 11,
+     "nothing": 0
+    }
+   },
+   {
+    "rule": [
+     "5.0",
+     "True",
+     "(2, 4)",
+     "3",
+     "False",
+     "0.8",
+     "None"
+    ],
+    "score": 87.2,
+    "trips": 56,
+    "r5": {
+     "trips": 43,
+     "prize": 32,
+     "good": 40,
+     "nothing": 0
+    },
+    "big": {
+     "trips": 13,
+     "prize": 13,
+     "good": 13,
+     "nothing": 0
+    }
+   },
+   {
+    "rule": [
+     "5.0",
+     "False",
+     "(3, 6)",
+     "3early",
+     "False",
+     "1.0",
+     "1.0"
+    ],
+    "score": 86.9,
+    "trips": 41,
+    "r5": {
+     "trips": 31,
+     "prize": 26,
+     "good": 27,
+     "nothing": 0
+    },
+    "big": {
+     "trips": 10,
+     "prize": 9,
+     "good": 9,
+     "nothing": 0
+    }
+   },
+   {
+    "rule": [
+     "5.0",
+     "True",
+     "(2, 7)",
+     "2",
+     "False",
+     "0.8",
+     "None"
+    ],
+    "score": 86.5,
+    "trips": 60,
+    "r5": {
+     "trips": 48,
+     "prize": 35,
+     "good": 44,
+     "nothing": 0
+    },
+    "big": {
+     "trips": 12,
+     "prize": 12,
+     "good": 12,
+     "nothing": 0
+    }
+   },
+   {
+    "rule": [
+     "5.0",
+     "False",
+     "(2, 4)",
+     "3early",
+     "False",
+     "0.9",
+     "1.0"
+    ],
+    "score": 86.4,
+    "trips": 53,
+    "r5": {
+     "trips": 33,
+     "prize": 29,
+     "good": 30,
+     "nothing": 0
+    },
+    "big": {
+     "trips": 20,
+     "prize": 17,
+     "good": 18,
+     "nothing": 0
+    }
+   },
+   {
+    "rule": [
+     "5.0",
+     "False",
+     "(2, 4)",
+     "2",
+     "False",
+     "0.9",
+     "1.0"
+    ],
+    "score": 86.4,
+    "trips": 53,
+    "r5": {
+     "trips": 33,
+     "prize": 29,
+     "good": 30,
+     "nothing": 0
+    },
+    "big": {
+     "trips": 20,
+     "prize": 17,
+     "good": 18,
+     "nothing": 0
+    }
+   },
+   {
+    "rule": [
+     "5.0",
+     "False",
+     "(4, 7)",
+     "3early",
+     "False",
+     "0.9",
+     "None"
+    ],
+    "score": 86.3,
+    "trips": 50,
+    "r5": {
+     "trips": 32,
+     "prize": 25,
+     "good": 27,
+     "nothing": 1
+    },
+    "big": {
+     "trips": 18,
+     "prize": 17,
+     "good": 18,
+     "nothing": 0
+    }
+   },
+   {
+    "rule": [
+     "6.0",
+     "False",
+     "(2, 4)",
+     "3early",
+     "False",
+     "1.0",
+     "None"
+    ],
+    "score": 86.1,
+    "trips": 38,
+    "r5": {
+     "trips": 28,
+     "prize": 23,
+     "good": 24,
+     "nothing": 0
+    },
+    "big": {
+     "trips": 10,
+     "prize": 9,
+     "good": 9,
+     "nothing": 0
+    }
+   }
+  ],
+  "cv": {
+   "r5": {
+    "trips": 34,
+    "prize": 26,
+    "good": 31,
+    "nothing": 0
+   },
+   "big": {
+    "trips": 11,
+    "prize": 10,
+    "good": 10,
+    "nothing": 0
+   },
+   "picks": [
+    [
+     [
+      "5.0",
+      "True",
+      "(3, 6)",
+      "3early",
+      "False",
+      "0.8",
+      "None"
+     ],
+     21
+    ],
+    [
+     [
+      "5.0",
+      "True",
+      "(2, 7)",
+      "3early",
+      "False",
+      "0.9",
+      "None"
+     ],
+     3
+    ],
+    [
+     [
+      "5.0",
+      "True",
+      "(2, 4)",
+      "3",
+      "False",
+      "0.8",
+      "1.0"
+     ],
+     1
+    ],
+    [
+     [
+      "5.0",
+      "True",
+      "(2, 4)",
+      "3",
+      "False",
+      "0.8",
+      "None"
+     ],
+     1
+    ],
+    [
+     [
+      "5.0",
+      "False",
+      "(2, 4)",
+      "3early",
+      "False",
+      "1.0",
+      "1.0"
+     ],
+     1
+    ]
+   ]
+  },
+  "rules": 864,
+  "eligible": 194
+ }
+}
