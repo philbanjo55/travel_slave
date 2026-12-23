@@ -208,6 +208,28 @@ a{{color:#8fc7a6}}
 <p class="fine"><b>First live case:</b> on Sun 20 Dec the rule read GO for Tue 22 Dec (47 of 50 versions), and LIKELY the day before. Tuesday was cloudless with full snow on the trees. The station's snow total is not in yet. <b>Today:</b> watching Sat-Sun 26-27 Dec only (13 of 50 and 16 of 31), mostly rain on the floor.</p>
 </div>
 
+<h2>Tuning and stress tests, 23 Dec</h2>
+<p class="sub">Plan and pass marks written first. 21 single changes and a grid of 864 rules against today's rule, then a stress run. Three checkers rebuilt the numbers on their own. Nothing on the live watcher was changed.</p>
+<div class="two">
+<div><h3>What held</h3><ul class="chk fix">
+<li>The alert rule stays. No tuned rule did reliably better on winters it had not seen.</li>
+<li>The watcher's own code matched the test on 385 stored days, 0 differences.</li>
+<li>Snow scale 15% off, a day-old forecast, other truth readings: the hit rate holds within a few points.</li>
+<li>Get ready came first for 17 of 23 GO trips, 1 to 4 days earlier.</li>
+</ul></div>
+<div><h3>What it found</h3><ul class="chk no">
+<li>My audit fix made the watcher count a forecast version that did not arrive as a "no". With 1 in 10 missing it would lose about 9 of 23 GOs, silently. Fix proposed, waiting for your OK.</li>
+<li>Short-notice GOs are the weak spot: all 4 misses with the big forecasts were GOs first seen 3 days ahead (4 of 8). Seen 4 to 6 days ahead: 15 of 15. Too few for a rule.</li>
+<li>An extra day on site wins nothing once a late GO is acted on. What matters is being there by the morning two days after the alert.</li>
+</ul></div>
+</div>
+<div class="card tw"><table><thead><tr><th scope="col">Rule A, 2 days on site, strict prize</th><th scope="col">5-version forecast</th><th scope="col">Big forecasts</th></tr></thead><tbody>
+<tr><th scope="row">Booked 3-6 days ahead (the audit)</th><td>25 of 41</td><td>19 of 23</td></tr>
+<tr><th scope="row">Booked 2-7 days ahead (how the watcher calls GO)</th><td>33 of 47</td><td>20 of 23</td></tr>
+<tr><th scope="row">Best tuned rule, on winters it had not seen</th><td>21 of 36</td><td>10 of 14</td></tr>
+<tr><th scope="row">Stricter amount: higher rate, half the GOs</th><td>14 of 17</td><td>7 of 7</td></tr>
+</tbody></table></div>
+
 <h2>Still weak</h2>
 <ul class="chk no">
 <li>The valley station is blank on most winter days from 2001 to 2010, so a third of the prizes lean on Hetch Hetchy.</li>
@@ -217,7 +239,7 @@ a{{color:#8fc7a6}}
 </ul>
 
 <h2>What is next</h2>
-<div class="card verdict blue"><b>Your call (Y46):</b> act on GO only, 1-2 chances a winter at about 7 in 10, or also on LIKELY, about 3 chances at about 6 in 10 with 1 trip in 9 empty. Then I build the flight, room and car plan around it (Y47).</div>
+<div class="card verdict blue"><b>Your call (Y49):</b> approve the one watcher fix, counting the forecast versions that arrived, with a note whenever any is missing. Nothing changes until you say yes. Then the first live cases get graded: the GO read for Tue 22 Dec and the 24-27 Dec system.</div>
 </main></body></html>'''
 open(sys.argv[1], 'w').write(page)
 print(len(page), 'GO trips', tot, 'as defined', p0, 'strict', p1, 'floor', p2, 'view', view, 'nothing', noth)

@@ -1,0 +1,1142 @@
+[
+ {
+  "name": "A: the live rule",
+  "r5": {
+   "trips": 41,
+   "per_winter": 2.05,
+   "prize": 25,
+   "good": 33,
+   "nothing": 2,
+   "day_off": 3,
+   "no_view": 3,
+   "prize_pct": 61,
+   "prizes_per_winter": 1.25
+  },
+  "big": {
+   "trips": 23,
+   "per_winter": 2.39,
+   "prize": 19,
+   "good": 21,
+   "nothing": 0,
+   "day_off": 1,
+   "no_view": 1,
+   "prize_pct": 83,
+   "prizes_per_winter": 1.98
+  },
+  "gefs": {
+   "trips": 12,
+   "per_winter": 2.0,
+   "prize": 10,
+   "good": 11,
+   "nothing": 0,
+   "day_off": 1,
+   "no_view": 0,
+   "prize_pct": 83,
+   "prizes_per_winter": 1.66
+  },
+  "gefs11": {
+   "trips": 11,
+   "per_winter": 3.05,
+   "prize": 9,
+   "good": 10,
+   "nothing": 0,
+   "day_off": 0,
+   "no_view": 1,
+   "prize_pct": 82,
+   "prizes_per_winter": 2.5
+  },
+  "boot": null
+ },
+ {
+  "name": "need 4 in",
+  "r5": {
+   "trips": 60,
+   "per_winter": 3.0,
+   "prize": 36,
+   "good": 45,
+   "nothing": 8,
+   "day_off": 3,
+   "no_view": 4,
+   "prize_pct": 60,
+   "prizes_per_winter": 1.8
+  },
+  "big": {
+   "trips": 25,
+   "per_winter": 2.6,
+   "prize": 20,
+   "good": 22,
+   "nothing": 1,
+   "day_off": 1,
+   "no_view": 1,
+   "prize_pct": 80,
+   "prizes_per_winter": 2.08
+  },
+  "gefs": {
+   "trips": 13,
+   "per_winter": 2.16,
+   "prize": 10,
+   "good": 11,
+   "nothing": 1,
+   "day_off": 1,
+   "no_view": 0,
+   "prize_pct": 77,
+   "prizes_per_winter": 1.66
+  },
+  "gefs11": {
+   "trips": 12,
+   "per_winter": 3.33,
+   "prize": 10,
+   "good": 11,
+   "nothing": 0,
+   "day_off": 0,
+   "no_view": 1,
+   "prize_pct": 83,
+   "prizes_per_winter": 2.78
+  },
+  "boot": [
+   -3.1,
+   0.25,
+   0.26
+  ]
+ },
+ {
+  "name": "need 6 in",
+  "r5": {
+   "trips": 28,
+   "per_winter": 1.4,
+   "prize": 18,
+   "good": 24,
+   "nothing": 0,
+   "day_off": 2,
+   "no_view": 2,
+   "prize_pct": 64,
+   "prizes_per_winter": 0.9
+  },
+  "big": {
+   "trips": 18,
+   "per_winter": 1.87,
+   "prize": 14,
+   "good": 16,
+   "nothing": 0,
+   "day_off": 1,
+   "no_view": 1,
+   "prize_pct": 78,
+   "prizes_per_winter": 1.46
+  },
+  "gefs": {
+   "trips": 9,
+   "per_winter": 1.5,
+   "prize": 7,
+   "good": 8,
+   "nothing": 0,
+   "day_off": 1,
+   "no_view": 0,
+   "prize_pct": 78,
+   "prizes_per_winter": 1.17
+  },
+  "gefs11": {
+   "trips": 9,
+   "per_winter": 2.5,
+   "prize": 7,
+   "good": 8,
+   "nothing": 0,
+   "day_off": 0,
+   "no_view": 1,
+   "prize_pct": 78,
+   "prizes_per_winter": 1.94
+  },
+  "boot": [
+   0.7,
+   0.55,
+   0.55
+  ]
+ },
+ {
+  "name": "need 7 in",
+  "r5": {
+   "trips": 23,
+   "per_winter": 1.15,
+   "prize": 14,
+   "good": 20,
+   "nothing": 0,
+   "day_off": 1,
+   "no_view": 2,
+   "prize_pct": 61,
+   "prizes_per_winter": 0.7
+  },
+  "big": {
+   "trips": 16,
+   "per_winter": 1.67,
+   "prize": 14,
+   "good": 14,
+   "nothing": 0,
+   "day_off": 1,
+   "no_view": 1,
+   "prize_pct": 88,
+   "prizes_per_winter": 1.46
+  },
+  "gefs": {
+   "trips": 8,
+   "per_winter": 1.33,
+   "prize": 7,
+   "good": 7,
+   "nothing": 0,
+   "day_off": 1,
+   "no_view": 0,
+   "prize_pct": 88,
+   "prizes_per_winter": 1.17
+  },
+  "gefs11": {
+   "trips": 8,
+   "per_winter": 2.22,
+   "prize": 7,
+   "good": 7,
+   "nothing": 0,
+   "day_off": 0,
+   "no_view": 1,
+   "prize_pct": 88,
+   "prizes_per_winter": 1.94
+  },
+  "boot": [
+   2.8,
+   0.69,
+   0.7
+  ]
+ },
+ {
+  "name": "need 8 in",
+  "r5": {
+   "trips": 16,
+   "per_winter": 0.8,
+   "prize": 9,
+   "good": 13,
+   "nothing": 0,
+   "day_off": 1,
+   "no_view": 2,
+   "prize_pct": 56,
+   "prizes_per_winter": 0.45
+  },
+  "big": {
+   "trips": 12,
+   "per_winter": 1.25,
+   "prize": 11,
+   "good": 11,
+   "nothing": 0,
+   "day_off": 1,
+   "no_view": 0,
+   "prize_pct": 92,
+   "prizes_per_winter": 1.14
+  },
+  "gefs": {
+   "trips": 5,
+   "per_winter": 0.83,
+   "prize": 4,
+   "good": 4,
+   "nothing": 0,
+   "day_off": 1,
+   "no_view": 0,
+   "prize_pct": 80,
+   "prizes_per_winter": 0.67
+  },
+  "gefs11": {
+   "trips": 7,
+   "per_winter": 1.94,
+   "prize": 7,
+   "good": 7,
+   "nothing": 0,
+   "day_off": 0,
+   "no_view": 0,
+   "prize_pct": 100,
+   "prizes_per_winter": 1.94
+  },
+  "boot": [
+   1.9,
+   0.63,
+   0.63
+  ]
+ },
+ {
+  "name": "share 8 in 10 (4 of 5)",
+  "r5": {
+   "trips": 72,
+   "per_winter": 3.59,
+   "prize": 43,
+   "good": 57,
+   "nothing": 7,
+   "day_off": 3,
+   "no_view": 5,
+   "prize_pct": 60,
+   "prizes_per_winter": 2.15
+  },
+  "big": {
+   "trips": 27,
+   "per_winter": 2.81,
+   "prize": 20,
+   "good": 22,
+   "nothing": 2,
+   "day_off": 1,
+   "no_view": 2,
+   "prize_pct": 74,
+   "prizes_per_winter": 2.08
+  },
+  "gefs": {
+   "trips": 14,
+   "per_winter": 2.33,
+   "prize": 10,
+   "good": 11,
+   "nothing": 1,
+   "day_off": 1,
+   "no_view": 1,
+   "prize_pct": 71,
+   "prizes_per_winter": 1.66
+  },
+  "gefs11": {
+   "trips": 13,
+   "per_winter": 3.61,
+   "prize": 10,
+   "good": 11,
+   "nothing": 1,
+   "day_off": 0,
+   "no_view": 1,
+   "prize_pct": 77,
+   "prizes_per_winter": 2.78
+  },
+  "boot": [
+   -5.1,
+   0.16,
+   0.16
+  ]
+ },
+ {
+  "name": "share 10 in 10",
+  "r5": {
+   "trips": 41,
+   "per_winter": 2.05,
+   "prize": 25,
+   "good": 33,
+   "nothing": 2,
+   "day_off": 3,
+   "no_view": 3,
+   "prize_pct": 61,
+   "prizes_per_winter": 1.25
+  },
+  "big": {
+   "trips": 14,
+   "per_winter": 1.46,
+   "prize": 12,
+   "good": 13,
+   "nothing": 0,
+   "day_off": 0,
+   "no_view": 1,
+   "prize_pct": 86,
+   "prizes_per_winter": 1.25
+  },
+  "gefs": {
+   "trips": 6,
+   "per_winter": 1.0,
+   "prize": 6,
+   "good": 6,
+   "nothing": 0,
+   "day_off": 0,
+   "no_view": 0,
+   "prize_pct": 100,
+   "prizes_per_winter": 1.0
+  },
+  "gefs11": {
+   "trips": 8,
+   "per_winter": 2.22,
+   "prize": 6,
+   "good": 7,
+   "nothing": 0,
+   "day_off": 0,
+   "no_view": 1,
+   "prize_pct": 75,
+   "prizes_per_winter": 1.67
+  },
+  "boot": [
+   -1.3,
+   0.24,
+   0.25
+  ]
+ },
+ {
+  "name": "said twice",
+  "r5": {
+   "trips": 17,
+   "per_winter": 0.85,
+   "prize": 11,
+   "good": 15,
+   "nothing": 0,
+   "day_off": 0,
+   "no_view": 2,
+   "prize_pct": 65,
+   "prizes_per_winter": 0.55
+  },
+  "big": {
+   "trips": 18,
+   "per_winter": 1.87,
+   "prize": 14,
+   "good": 16,
+   "nothing": 0,
+   "day_off": 1,
+   "no_view": 1,
+   "prize_pct": 78,
+   "prizes_per_winter": 1.46
+  },
+  "gefs": {
+   "trips": 10,
+   "per_winter": 1.66,
+   "prize": 7,
+   "good": 9,
+   "nothing": 0,
+   "day_off": 1,
+   "no_view": 0,
+   "prize_pct": 70,
+   "prizes_per_winter": 1.17
+  },
+  "gefs11": {
+   "trips": 8,
+   "per_winter": 2.22,
+   "prize": 7,
+   "good": 7,
+   "nothing": 0,
+   "day_off": 0,
+   "no_view": 1,
+   "prize_pct": 88,
+   "prizes_per_winter": 1.94
+  },
+  "boot": [
+   2.3,
+   0.61,
+   0.62
+  ]
+ },
+ {
+  "name": "dry afternoon 0.1 mm",
+  "r5": {
+   "trips": 34,
+   "per_winter": 1.7,
+   "prize": 17,
+   "good": 29,
+   "nothing": 1,
+   "day_off": 1,
+   "no_view": 3,
+   "prize_pct": 50,
+   "prizes_per_winter": 0.85
+  },
+  "big": {
+   "trips": 16,
+   "per_winter": 1.67,
+   "prize": 15,
+   "good": 16,
+   "nothing": 0,
+   "day_off": 0,
+   "no_view": 0,
+   "prize_pct": 94,
+   "prizes_per_winter": 1.56
+  },
+  "gefs": {
+   "trips": 8,
+   "per_winter": 1.33,
+   "prize": 8,
+   "good": 8,
+   "nothing": 0,
+   "day_off": 0,
+   "no_view": 0,
+   "prize_pct": 100,
+   "prizes_per_winter": 1.33
+  },
+  "gefs11": {
+   "trips": 8,
+   "per_winter": 2.22,
+   "prize": 7,
+   "good": 8,
+   "nothing": 0,
+   "day_off": 0,
+   "no_view": 0,
+   "prize_pct": 88,
+   "prizes_per_winter": 1.94
+  },
+  "boot": [
+   -4.5,
+   0.17,
+   0.17
+  ]
+ },
+ {
+  "name": "dry afternoon 1.0 mm",
+  "r5": {
+   "trips": 48,
+   "per_winter": 2.4,
+   "prize": 28,
+   "good": 39,
+   "nothing": 3,
+   "day_off": 2,
+   "no_view": 4,
+   "prize_pct": 58,
+   "prizes_per_winter": 1.4
+  },
+  "big": {
+   "trips": 24,
+   "per_winter": 2.5,
+   "prize": 20,
+   "good": 21,
+   "nothing": 0,
+   "day_off": 1,
+   "no_view": 2,
+   "prize_pct": 83,
+   "prizes_per_winter": 2.08
+  },
+  "gefs": {
+   "trips": 13,
+   "per_winter": 2.16,
+   "prize": 10,
+   "good": 11,
+   "nothing": 0,
+   "day_off": 1,
+   "no_view": 1,
+   "prize_pct": 77,
+   "prizes_per_winter": 1.66
+  },
+  "gefs11": {
+   "trips": 11,
+   "per_winter": 3.05,
+   "prize": 10,
+   "good": 10,
+   "nothing": 0,
+   "day_off": 0,
+   "no_view": 1,
+   "prize_pct": 91,
+   "prizes_per_winter": 2.78
+  },
+  "boot": [
+   -2.0,
+   0.27,
+   0.27
+  ]
+ },
+ {
+  "name": "dry morning 0.5 mm",
+  "r5": {
+   "trips": 41,
+   "per_winter": 2.05,
+   "prize": 24,
+   "good": 33,
+   "nothing": 2,
+   "day_off": 3,
+   "no_view": 3,
+   "prize_pct": 59,
+   "prizes_per_winter": 1.2
+  },
+  "big": {
+   "trips": 22,
+   "per_winter": 2.29,
+   "prize": 18,
+   "good": 20,
+   "nothing": 0,
+   "day_off": 1,
+   "no_view": 1,
+   "prize_pct": 82,
+   "prizes_per_winter": 1.87
+  },
+  "gefs": {
+   "trips": 11,
+   "per_winter": 1.83,
+   "prize": 9,
+   "good": 10,
+   "nothing": 0,
+   "day_off": 1,
+   "no_view": 0,
+   "prize_pct": 82,
+   "prizes_per_winter": 1.5
+  },
+  "gefs11": {
+   "trips": 11,
+   "per_winter": 3.05,
+   "prize": 9,
+   "good": 10,
+   "nothing": 0,
+   "day_off": 0,
+   "no_view": 1,
+   "prize_pct": 82,
+   "prizes_per_winter": 2.5
+  },
+  "boot": [
+   -2.1,
+   0.0,
+   0.12
+  ]
+ },
+ {
+  "name": "cold guard +1 C",
+  "r5": {
+   "trips": 32,
+   "per_winter": 1.6,
+   "prize": 20,
+   "good": 26,
+   "nothing": 0,
+   "day_off": 3,
+   "no_view": 3,
+   "prize_pct": 62,
+   "prizes_per_winter": 1.0
+  },
+  "big": {
+   "trips": 20,
+   "per_winter": 2.08,
+   "prize": 16,
+   "good": 18,
+   "nothing": 0,
+   "day_off": 1,
+   "no_view": 1,
+   "prize_pct": 80,
+   "prizes_per_winter": 1.67
+  },
+  "gefs": {
+   "trips": 9,
+   "per_winter": 1.5,
+   "prize": 7,
+   "good": 8,
+   "nothing": 0,
+   "day_off": 1,
+   "no_view": 0,
+   "prize_pct": 78,
+   "prizes_per_winter": 1.17
+  },
+  "gefs11": {
+   "trips": 11,
+   "per_winter": 3.05,
+   "prize": 9,
+   "good": 10,
+   "nothing": 0,
+   "day_off": 0,
+   "no_view": 1,
+   "prize_pct": 82,
+   "prizes_per_winter": 2.5
+  },
+  "boot": [
+   0.5,
+   0.54,
+   0.55
+  ]
+ },
+ {
+  "name": "cold guard 0 C",
+  "r5": {
+   "trips": 27,
+   "per_winter": 1.35,
+   "prize": 15,
+   "good": 21,
+   "nothing": 1,
+   "day_off": 2,
+   "no_view": 3,
+   "prize_pct": 56,
+   "prizes_per_winter": 0.75
+  },
+  "big": {
+   "trips": 17,
+   "per_winter": 1.77,
+   "prize": 14,
+   "good": 15,
+   "nothing": 0,
+   "day_off": 1,
+   "no_view": 1,
+   "prize_pct": 82,
+   "prizes_per_winter": 1.46
+  },
+  "gefs": {
+   "trips": 7,
+   "per_winter": 1.17,
+   "prize": 6,
+   "good": 6,
+   "nothing": 0,
+   "day_off": 1,
+   "no_view": 0,
+   "prize_pct": 86,
+   "prizes_per_winter": 1.0
+  },
+  "gefs11": {
+   "trips": 10,
+   "per_winter": 2.78,
+   "prize": 8,
+   "good": 9,
+   "nothing": 0,
+   "day_off": 0,
+   "no_view": 1,
+   "prize_pct": 80,
+   "prizes_per_winter": 2.22
+  },
+  "boot": [
+   -3.0,
+   0.32,
+   0.32
+  ]
+ },
+ {
+  "name": "cold guard -1 C",
+  "r5": {
+   "trips": 22,
+   "per_winter": 1.1,
+   "prize": 13,
+   "good": 18,
+   "nothing": 1,
+   "day_off": 1,
+   "no_view": 2,
+   "prize_pct": 59,
+   "prizes_per_winter": 0.65
+  },
+  "big": {
+   "trips": 13,
+   "per_winter": 1.35,
+   "prize": 10,
+   "good": 12,
+   "nothing": 0,
+   "day_off": 0,
+   "no_view": 1,
+   "prize_pct": 77,
+   "prizes_per_winter": 1.04
+  },
+  "gefs": {
+   "trips": 4,
+   "per_winter": 0.67,
+   "prize": 3,
+   "good": 4,
+   "nothing": 0,
+   "day_off": 0,
+   "no_view": 0,
+   "prize_pct": 75,
+   "prizes_per_winter": 0.5
+  },
+  "gefs11": {
+   "trips": 9,
+   "per_winter": 2.5,
+   "prize": 7,
+   "good": 8,
+   "nothing": 0,
+   "day_off": 0,
+   "no_view": 1,
+   "prize_pct": 78,
+   "prizes_per_winter": 1.94
+  },
+  "boot": [
+   -3.4,
+   0.31,
+   0.32
+  ]
+ },
+ {
+  "name": "two-report amount",
+  "r5": {
+   "trips": 17,
+   "per_winter": 0.85,
+   "prize": 14,
+   "good": 15,
+   "nothing": 0,
+   "day_off": 0,
+   "no_view": 2,
+   "prize_pct": 82,
+   "prizes_per_winter": 0.7
+  },
+  "big": {
+   "trips": 7,
+   "per_winter": 0.73,
+   "prize": 7,
+   "good": 7,
+   "nothing": 0,
+   "day_off": 0,
+   "no_view": 0,
+   "prize_pct": 100,
+   "prizes_per_winter": 0.73
+  },
+  "gefs": {
+   "trips": 2,
+   "per_winter": 0.33,
+   "prize": 2,
+   "good": 2,
+   "nothing": 0,
+   "day_off": 0,
+   "no_view": 0,
+   "prize_pct": 100,
+   "prizes_per_winter": 0.33
+  },
+  "gefs11": {
+   "trips": 5,
+   "per_winter": 1.39,
+   "prize": 5,
+   "good": 5,
+   "nothing": 0,
+   "day_off": 0,
+   "no_view": 0,
+   "prize_pct": 100,
+   "prizes_per_winter": 1.39
+  },
+  "boot": [
+   18.4,
+   0.99,
+   0.99
+  ]
+ },
+ {
+  "name": "window 2-4",
+  "r5": {
+   "trips": 42,
+   "per_winter": 2.1,
+   "prize": 31,
+   "good": 35,
+   "nothing": 2,
+   "day_off": 3,
+   "no_view": 2,
+   "prize_pct": 74,
+   "prizes_per_winter": 1.55
+  },
+  "big": {
+   "trips": 23,
+   "per_winter": 2.39,
+   "prize": 20,
+   "good": 21,
+   "nothing": 0,
+   "day_off": 1,
+   "no_view": 1,
+   "prize_pct": 87,
+   "prizes_per_winter": 2.08
+  },
+  "gefs": {
+   "trips": 12,
+   "per_winter": 2.0,
+   "prize": 10,
+   "good": 11,
+   "nothing": 0,
+   "day_off": 1,
+   "no_view": 0,
+   "prize_pct": 83,
+   "prizes_per_winter": 1.66
+  },
+  "gefs11": {
+   "trips": 11,
+   "per_winter": 3.05,
+   "prize": 10,
+   "good": 10,
+   "nothing": 0,
+   "day_off": 0,
+   "no_view": 1,
+   "prize_pct": 91,
+   "prizes_per_winter": 2.78
+  },
+  "boot": [
+   9.8,
+   0.97,
+   0.97
+  ]
+ },
+ {
+  "name": "window 3-5",
+  "r5": {
+   "trips": 40,
+   "per_winter": 2.0,
+   "prize": 24,
+   "good": 32,
+   "nothing": 2,
+   "day_off": 4,
+   "no_view": 2,
+   "prize_pct": 60,
+   "prizes_per_winter": 1.2
+  },
+  "big": {
+   "trips": 23,
+   "per_winter": 2.39,
+   "prize": 19,
+   "good": 21,
+   "nothing": 0,
+   "day_off": 1,
+   "no_view": 1,
+   "prize_pct": 83,
+   "prizes_per_winter": 1.98
+  },
+  "gefs": {
+   "trips": 12,
+   "per_winter": 2.0,
+   "prize": 10,
+   "good": 11,
+   "nothing": 0,
+   "day_off": 1,
+   "no_view": 0,
+   "prize_pct": 83,
+   "prizes_per_winter": 1.66
+  },
+  "gefs11": {
+   "trips": 11,
+   "per_winter": 3.05,
+   "prize": 9,
+   "good": 10,
+   "nothing": 0,
+   "day_off": 0,
+   "no_view": 1,
+   "prize_pct": 82,
+   "prizes_per_winter": 2.5
+  },
+  "boot": [
+   -0.5,
+   0.0,
+   0.35
+  ]
+ },
+ {
+  "name": "window 4-7",
+  "r5": {
+   "trips": 32,
+   "per_winter": 1.6,
+   "prize": 21,
+   "good": 26,
+   "nothing": 1,
+   "day_off": 2,
+   "no_view": 3,
+   "prize_pct": 66,
+   "prizes_per_winter": 1.05
+  },
+  "big": {
+   "trips": 18,
+   "per_winter": 1.87,
+   "prize": 16,
+   "good": 18,
+   "nothing": 0,
+   "day_off": 0,
+   "no_view": 0,
+   "prize_pct": 89,
+   "prizes_per_winter": 1.67
+  },
+  "gefs": {
+   "trips": 11,
+   "per_winter": 1.83,
+   "prize": 9,
+   "good": 11,
+   "nothing": 0,
+   "day_off": 0,
+   "no_view": 0,
+   "prize_pct": 82,
+   "prizes_per_winter": 1.5
+  },
+  "gefs11": {
+   "trips": 7,
+   "per_winter": 1.94,
+   "prize": 7,
+   "good": 7,
+   "nothing": 0,
+   "day_off": 0,
+   "no_view": 0,
+   "prize_pct": 100,
+   "prizes_per_winter": 1.94
+  },
+  "boot": [
+   5.3,
+   0.81,
+   0.81
+  ]
+ },
+ {
+  "name": "window 2-7",
+  "r5": {
+   "trips": 47,
+   "per_winter": 2.35,
+   "prize": 33,
+   "good": 39,
+   "nothing": 2,
+   "day_off": 3,
+   "no_view": 3,
+   "prize_pct": 70,
+   "prizes_per_winter": 1.65
+  },
+  "big": {
+   "trips": 23,
+   "per_winter": 2.39,
+   "prize": 20,
+   "good": 21,
+   "nothing": 0,
+   "day_off": 1,
+   "no_view": 1,
+   "prize_pct": 87,
+   "prizes_per_winter": 2.08
+  },
+  "gefs": {
+   "trips": 12,
+   "per_winter": 2.0,
+   "prize": 10,
+   "good": 11,
+   "nothing": 0,
+   "day_off": 1,
+   "no_view": 0,
+   "prize_pct": 83,
+   "prizes_per_winter": 1.66
+  },
+  "gefs11": {
+   "trips": 11,
+   "per_winter": 3.05,
+   "prize": 10,
+   "good": 10,
+   "nothing": 0,
+   "day_off": 0,
+   "no_view": 1,
+   "prize_pct": 91,
+   "prizes_per_winter": 2.78
+  },
+  "boot": [
+   7.1,
+   0.97,
+   0.97
+  ]
+ },
+ {
+  "name": "trip 3 days",
+  "r5": {
+   "trips": 46,
+   "per_winter": 2.3,
+   "prize": 29,
+   "good": 37,
+   "nothing": 2,
+   "day_off": 3,
+   "no_view": 4,
+   "prize_pct": 63,
+   "prizes_per_winter": 1.45
+  },
+  "big": {
+   "trips": 23,
+   "per_winter": 2.39,
+   "prize": 20,
+   "good": 22,
+   "nothing": 0,
+   "day_off": 0,
+   "no_view": 1,
+   "prize_pct": 87,
+   "prizes_per_winter": 2.08
+  },
+  "gefs": {
+   "trips": 12,
+   "per_winter": 2.0,
+   "prize": 11,
+   "good": 12,
+   "nothing": 0,
+   "day_off": 0,
+   "no_view": 0,
+   "prize_pct": 92,
+   "prizes_per_winter": 1.83
+  },
+  "gefs11": {
+   "trips": 11,
+   "per_winter": 3.05,
+   "prize": 9,
+   "good": 10,
+   "nothing": 0,
+   "day_off": 0,
+   "no_view": 1,
+   "prize_pct": 82,
+   "prizes_per_winter": 2.5
+  },
+  "boot": [
+   2.4,
+   0.72,
+   0.72
+  ]
+ },
+ {
+  "name": "arrive a day earlier, 2 days",
+  "r5": {
+   "trips": 41,
+   "per_winter": 2.05,
+   "prize": 23,
+   "good": 24,
+   "nothing": 4,
+   "day_off": 9,
+   "no_view": 4,
+   "prize_pct": 56,
+   "prizes_per_winter": 1.15
+  },
+  "big": {
+   "trips": 23,
+   "per_winter": 2.39,
+   "prize": 12,
+   "good": 13,
+   "nothing": 0,
+   "day_off": 9,
+   "no_view": 1,
+   "prize_pct": 52,
+   "prizes_per_winter": 1.25
+  },
+  "gefs": {
+   "trips": 12,
+   "per_winter": 2.0,
+   "prize": 6,
+   "good": 7,
+   "nothing": 0,
+   "day_off": 5,
+   "no_view": 0,
+   "prize_pct": 50,
+   "prizes_per_winter": 1.0
+  },
+  "gefs11": {
+   "trips": 11,
+   "per_winter": 3.05,
+   "prize": 6,
+   "good": 6,
+   "nothing": 0,
+   "day_off": 4,
+   "no_view": 1,
+   "prize_pct": 55,
+   "prizes_per_winter": 1.67
+  },
+  "boot": [
+   -13.9,
+   0.06,
+   0.09
+  ]
+ },
+ {
+  "name": "arrive a day earlier, 3 days",
+  "r5": {
+   "trips": 39,
+   "per_winter": 1.95,
+   "prize": 30,
+   "good": 32,
+   "nothing": 2,
+   "day_off": 2,
+   "no_view": 3,
+   "prize_pct": 77,
+   "prizes_per_winter": 1.5
+  },
+  "big": {
+   "trips": 23,
+   "per_winter": 2.39,
+   "prize": 20,
+   "good": 21,
+   "nothing": 0,
+   "day_off": 1,
+   "no_view": 1,
+   "prize_pct": 87,
+   "prizes_per_winter": 2.08
+  },
+  "gefs": {
+   "trips": 12,
+   "per_winter": 2.0,
+   "prize": 10,
+   "good": 11,
+   "nothing": 0,
+   "day_off": 1,
+   "no_view": 0,
+   "prize_pct": 83,
+   "prizes_per_winter": 1.66
+  },
+  "gefs11": {
+   "trips": 11,
+   "per_winter": 3.05,
+   "prize": 10,
+   "good": 10,
+   "nothing": 0,
+   "day_off": 0,
+   "no_view": 1,
+   "prize_pct": 91,
+   "prizes_per_winter": 2.78
+  },
+  "boot": [
+   11.9,
+   1.0,
+   1.0
+  ]
+ }
+]

@@ -1,0 +1,14 @@
+{
+ "days": 385,
+ "cells": 2310,
+ "same": 2310,
+ "watcher_go_cells": 19,
+ "test_go_cells": 19,
+ "verdicts": {
+  "GO": 11,
+  "none": 318,
+  "WATCHING": 43,
+  "LIKELY": 13
+ },
+ "differences": []
+}

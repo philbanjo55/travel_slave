@@ -1,0 +1,33 @@
+== 2-day stay 288 rules, 60 meet the trips-a-winter floor
+  best on all winters (need, two-report, window, stay, twice, share, cold guard): score, R5 prize/trips, Big prize/trips
+    (5.0, True, (2, 7), '2', False, 0.8, None) 86.5 R5 35/48 nothing 0 Big 12/12 nothing 0
+    (5.0, False, (2, 4), '2', False, 0.9, 1.0) 86.4 R5 29/33 nothing 0 Big 17/20 nothing 0
+    (6.0, False, (2, 4), '2', False, 1.0, None) 86.1 R5 23/28 nothing 0 Big 9/10 nothing 0
+    (5.0, True, (2, 4), '2', False, 0.8, None) 85.7 R5 30/42 nothing 0 Big 11/11 nothing 0
+    (5.0, True, (3, 6), '2', False, 0.8, None) 85.1 R5 26/37 nothing 0 Big 11/11 nothing 0
+    (5.0, False, (2, 4), '2', False, 1.0, 1.0) 84.8 R5 29/33 nothing 0 Big 9/11 nothing 0
+    (6.0, False, (2, 7), '2', False, 1.0, None) 84.4 R5 26/33 nothing 0 Big 9/10 nothing 0
+    (7.0, False, (2, 7), '2', False, 0.9, None) 84.1 R5 21/26 nothing 0 Big 14/16 nothing 0
+  leave one winter out: R5 21/36 (58%) nothing 0 | Big 10/14 (71%) nothing 0 | picked: [(['5.0', 'False', '(2, 4)', '2', 'False', '0.9', '1.0'], 10), (['5.0', 'True', '(2, 7)', '2', 'False', '0.8', 'None'], 9), (['5.0', 'True', '(2, 7)', '2', 'False', '0.9', 'None'], 3)]
+== 3-day stay 576 rules, 134 meet the trips-a-winter floor
+  best on all winters (need, two-report, window, stay, twice, share, cold guard): score, R5 prize/trips, Big prize/trips
+    (5.0, True, (3, 6), '3early', False, 0.8, None) 90.5 R5 30/37 nothing 0 Big 11/11 nothing 0
+    (5.0, False, (2, 4), '3early', False, 1.0, 1.0) 89.4 R5 29/33 nothing 0 Big 10/11 nothing 0
+    (5.0, True, (2, 4), '3', False, 0.8, 1.0) 88.9 R5 28/36 nothing 0 Big 10/10 nothing 0
+    (5.0, True, (2, 7), '3early', False, 0.8, None) 88.3 R5 36/47 nothing 0 Big 12/12 nothing 0
+    (5.0, True, (2, 4), '3early', False, 0.8, None) 87.8 R5 31/41 nothing 0 Big 11/11 nothing 0
+    (5.0, True, (2, 4), '3', False, 0.8, None) 87.2 R5 32/43 nothing 0 Big 13/13 nothing 0
+    (5.0, False, (3, 6), '3early', False, 1.0, 1.0) 86.9 R5 26/31 nothing 0 Big 9/10 nothing 0
+    (5.0, False, (2, 4), '3early', False, 0.9, 1.0) 86.4 R5 29/33 nothing 0 Big 17/20 nothing 0
+  leave one winter out: R5 26/34 (76%) nothing 0 | Big 10/11 (91%) nothing 0 | picked: [(['5.0', 'True', '(3, 6)', '3early', 'False', '0.8', 'None'], 21), (['5.0', 'True', '(2, 7)', '3early', 'False', '0.9', 'None'], 3), (['5.0', 'True', '(2, 4)', '3', 'False', '0.8', '1.0'], 1)]
+== any 864 rules, 194 meet the trips-a-winter floor
+  best on all winters (need, two-report, window, stay, twice, share, cold guard): score, R5 prize/trips, Big prize/trips
+    (5.0, True, (3, 6), '3early', False, 0.8, None) 90.5 R5 30/37 nothing 0 Big 11/11 nothing 0
+    (5.0, False, (2, 4), '3early', False, 1.0, 1.0) 89.4 R5 29/33 nothing 0 Big 10/11 nothing 0
+    (5.0, True, (2, 4), '3', False, 0.8, 1.0) 88.9 R5 28/36 nothing 0 Big 10/10 nothing 0
+    (5.0, True, (2, 7), '3early', False, 0.8, None) 88.3 R5 36/47 nothing 0 Big 12/12 nothing 0
+    (5.0, True, (2, 4), '3early', False, 0.8, None) 87.8 R5 31/41 nothing 0 Big 11/11 nothing 0
+    (5.0, True, (2, 4), '3', False, 0.8, None) 87.2 R5 32/43 nothing 0 Big 13/13 nothing 0
+    (5.0, False, (3, 6), '3early', False, 1.0, 1.0) 86.9 R5 26/31 nothing 0 Big 9/10 nothing 0
+    (5.0, True, (2, 7), '2', False, 0.8, None) 86.5 R5 35/48 nothing 0 Big 12/12 nothing 0
+  leave one winter out: R5 26/34 (76%) nothing 0 | Big 10/11 (91%) nothing 0 | picked: [(['5.0', 'True', '(3, 6)', '3early', 'False', '0.8', 'None'], 21), (['5.0', 'True', '(2, 7)', '3early', 'False', '0.9', 'None'], 3), (['5.0', 'True', '(2, 4)', '3', 'False', '0.8', '1.0'], 1)]
