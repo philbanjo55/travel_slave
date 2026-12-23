@@ -31,6 +31,7 @@ def point(blob):
     g = ec.codes_new_from_message(blob)
     try:
         n = ec.codes_grib_find_nearest(g, LAT, LON % 360 if ec.codes_get(g, 'longitudeOfLastGridPointInDegrees') > 180 else LON)
+        if n[0]['distance'] > 60: raise ValueError('grid point %.0f km away: the grid changed' % n[0]['distance'])
         return n[0]['value']
     finally:
         ec.codes_release(g)
