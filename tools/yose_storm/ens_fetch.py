@@ -84,6 +84,31 @@ def gefs_file(args):
     return init, mem, h, out
 
 
+def ecmwf_day(d):
+    """one 00Z start day -> [(member, kind, hour, value)]"""
+    init = d.strftime('%Y%m%d')
+    TP = list(range(18, 235, 6)); T = list(range(24, 229, 12))
+    tasks = [(init, s, ('tp', 't') if s in T and s in TP else ('tp',) if s in TP else ('t',)) for s in sorted(set(TP) | set(T))]
+    tot = {}; rows = []
+    with cf.ProcessPoolExecutor(os.cpu_count() or 4) as ex:
+        for _, step, res in ex.map(ecmwf_step, tasks, chunksize=1):
+            for mem, par, v in res:
+                if par == 'tp': tot[(mem, step)] = v * 1000.0
+                else: rows.append((mem, 't', step, v))
+    for (mem, step), v in sorted(tot.items()):
+        if (mem, step - 6) in tot: rows.append((mem, 'p', step, max(0.0, v - tot[(mem, step - 6)])))
+    return rows
+
+
+def gefs_day(d):
+    init = d.strftime('%Y%m%d'); rows = []
+    tasks = [(init, mem, h) for mem in range(31) for h in range(6, 241, 6)]
+    with cf.ThreadPoolExecutor(48) as ex:
+        for _, mem, h, res in ex.map(gefs_file, tasks):
+            for kind, v in res: rows.append((mem, kind, h, v))
+    return rows
+
+
 def main():
     src, ym = sys.argv[1], sys.argv[2]; max_days = int(sys.argv[3]) if len(sys.argv) > 3 else 0
     y, m = int(ym[:4]), int(ym[5:7])
@@ -96,32 +121,11 @@ def main():
     t0 = time.time(); n = 0
     with gzip.open(out, 'wt') as f:
         f.write('init,member,kind,hour,value\n')
-        if src == 'ecmwf':
-            TP = list(range(18, 235, 6)); T = list(range(24, 229, 12))
-            for d in days:
-                init = d.strftime('%Y%m%d')
-                tasks = [(init, s, ('tp', 't') if s in T and s in TP else ('tp',) if s in TP else ('t',)) for s in sorted(set(TP) | set(T))]
-                tot = {}; rows = 0
-                with cf.ProcessPoolExecutor(os.cpu_count() or 4) as ex:
-                    for _, step, res in ex.map(ecmwf_step, tasks, chunksize=1):
-                        for mem, par, v in res:
-                            if par == 'tp': tot[(mem, step)] = v * 1000.0
-                            else: f.write(f'{init},{mem},t,{step},{v:.2f}\n'); rows += 1
-                for (mem, step), v in sorted(tot.items()):
-                    if (mem, step - 6) in tot: f.write(f'{init},{mem},p,{step},{max(0.0, v - tot[(mem, step - 6)]):.2f}\n'); rows += 1
-                n += 1
-                print(f'{init}: rows {rows}, {time.time() - t0:.0f}s', flush=True)
-        else:
-            H = list(range(6, 241, 6))
-            for d in days:
-                init = d.strftime('%Y%m%d'); rows = 0
-                tasks = [(init, mem, h) for mem in range(31) for h in H]
-                with cf.ThreadPoolExecutor(48) as ex:
-                    for _, mem, h, res in ex.map(gefs_file, tasks):
-                        for kind, v in res:
-                            f.write(f'{init},{mem},{kind},{h},{v:.2f}\n'); rows += 1
-                n += 1
-                print(f'{init}: rows {rows}, {time.time() - t0:.0f}s', flush=True)
+        for d in days:
+            rows = ecmwf_day(d) if src == 'ecmwf' else gefs_day(d)
+            for mem, kind, h, v in rows: f.write(f"{d.strftime('%Y%m%d')},{mem},{kind},{h},{v:.2f}\n")
+            n += 1
+            print(f'{d}: rows {len(rows)}, {time.time() - t0:.0f}s', flush=True)
     print(f'done {src} {ym}: {n} days, {time.time() - t0:.0f}s -> {out}')
 
 
