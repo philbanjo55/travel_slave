@@ -25,6 +25,7 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 | Y54 | Storm watch: rain or snow on the valley floor | STARTED 23 Dec. The biggest physical doubt at 4,000 ft. Test a proper snow-level reading against past storms. Goes in only if it beats today's reading. |
 | Y55 | Storm watch: the American forecast's grid point | STARTED 23 Dec. It reads a point 28 km south of the valley; test the nearer one. Goes in only if it does better on past storms. |
 | Y56 | Storm watch: when does the park close | STARTED 23 Dec. Collect past closures and what storm size and wind set them off, for a better warning than a rule of thumb. |
+| Y57 | Storm chase SOP: what to do at each alert (you, 23 Dec) | NEXT, after the improvements (Y52-Y56) finish. One checklist per message type: heads-up, heads-up faded, fly tomorrow, possible, late, the daily tracking update once you have flown, park may close, forecast could not be read. Each with what to book, cancel or check, in order, with links. |
 
 Yosemite, good to know (a note, not a task; you, 22 Dec): if a storm comes through, wait it out near Half Dome (Ahwahnee or Stoneman Meadow). On 21 Dec it came out around noon and was gone by 1 PM, El Capitan hidden all day. First clear morning after a storm: El Capitan before lunch.
 
