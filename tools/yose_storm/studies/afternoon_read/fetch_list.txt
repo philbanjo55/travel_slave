@@ -1,0 +1,13 @@
+# A: call mornings (FLY TOMORROW / POSSIBLE on the stored 00 UTC run)
+2021-01-22 2021-12-10 2022-12-06 2023-02-19 2023-03-02 2023-03-26 2024-02-27 2025-03-09 2025-03-10 2026-02-13
+# B: the day before each call morning
+2021-01-21 2021-12-09 2022-12-05 2023-02-18 2023-03-01 2023-03-25 2024-02-26 2025-03-08 2026-02-12
+# C: other HEADS-UP mornings with the forecast storm start 3 days off (tomorrow = the decision morning)
+2022-11-03 2023-03-24 2025-03-07
+# D: near-miss mornings (timing held, 5 in share 0.4-0.6, no call) + the morning between them
+2021-12-19 2021-12-20 2022-11-04 2025-12-19 2025-12-20 2025-12-21 2025-12-22
+# E: timing held, 5 in share 0.3-0.4
+2021-03-07 2023-01-11 2024-02-15 2025-03-03
+# F: the remaining HEADS-UP and UNDER THE BAR mornings
+2021-12-07 2021-12-08 2022-11-02 2023-02-21 2023-03-23 2023-12-31 2024-02-24 2024-02-25 2025-03-05 2025-03-06 2026-02-11
+2021-01-23 2021-03-08 2023-01-08 2025-12-23 2026-02-18

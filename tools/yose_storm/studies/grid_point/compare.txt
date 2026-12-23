@@ -1,0 +1,148 @@
+sample: 69 run-days in 38 storm groups (10 call mornings, 42 storm, 20 dry); missing files: none
+rows: 342 run-day x forecast-day pairs (days 1-5) with station snow and water; 271 two-report pairs (days 2-5); 111 with 3 in+ and 87 with 5 in+ at the station; lead-2 fit rows 69, 23 storms
+station totals over the daily rows: water 2889 mm, new snow 574 in
+
+== scale (the wet-bias factor on snow), refitted on this sample; 90% range by resampling storm groups
+   the stored 0.725 was fitted to point A on the whole record (about 1,450 run-days); the sample is storm-heavy, so its own fit for A differs: compare the points with each other
+  A  37.5N 119.5W (stored)        lead-2 fit 1.735 (1.48-5.77) | days 2-5 fit 1.817 (1.14-3.81) | ratio to A: 1.00 (1.00-1.00), days 2-5 1.00 (1.00-1.00)
+  B  38.0N 119.5W                 lead-2 fit 2.359 (1.37-11.33) | days 2-5 fit 2.359 (1.43-5.13) | ratio to A: 1.36 (0.94-1.96), days 2-5 1.30 (1.13-1.52)
+  C  37.5N 120.0W                 lead-2 fit 2.765 (1.36-7.66) | days 2-5 fit 2.525 (1.55-4.81) | ratio to A: 1.59 (0.85-2.02), days 2-5 1.39 (1.12-1.68)
+  D  38.0N 120.0W                 lead-2 fit 1.529 (0.72-3.37) | days 2-5 fit 1.520 (0.75-2.33) | ratio to A: 0.88 (0.44-1.14), days 2-5 0.84 (0.62-0.95)
+  M4 mean of the 4 corners        lead-2 fit 1.949 (1.24-5.02) | days 2-5 fit 1.949 (1.12-4.55) | ratio to A: 1.12 (0.77-1.31), days 2-5 1.07 (0.88-1.18)
+  BL bilinear to the valley       lead-2 fit 1.927 (1.46-6.42) | days 2-5 fit 1.964 (1.22-4.37) | ratio to A: 1.11 (0.92-1.24), days 2-5 1.08 (0.96-1.18)
+  AB mean of the 2 east corners   lead-2 fit 1.991 (1.55-7.92) | days 2-5 fit 1.991 (1.26-4.52) | ratio to A: 1.15 (0.95-1.37), days 2-5 1.10 (0.99-1.25)
+  BD mean of the 2 north corners  lead-2 fit 1.952 (0.94-5.40) | days 2-5 fit 1.913 (0.98-3.71) | ratio to A: 1.12 (0.62-1.48), days 2-5 1.05 (0.82-1.15)
+   truth-free refit (the scale at which the point calls 3 in+ as often as A does at 0.725, days 2-5):
+  A  37.5N 119.5W (stored)        factor on A 1.00 (1.00-1.00) -> scale 0.725
+  B  38.0N 119.5W                 factor on A 1.47 (1.24-1.63) -> scale 1.063
+  C  37.5N 120.0W                 factor on A 1.59 (1.55-1.64) -> scale 1.153
+  D  38.0N 120.0W                 factor on A 0.79 (0.66-0.83) -> scale 0.572
+  M4 mean of the 4 corners        factor on A 1.06 (1.01-1.09) -> scale 0.768
+  BL bilinear to the valley       factor on A 1.11 (1.03-1.15) -> scale 0.806
+  AB mean of the 2 east corners   factor on A 1.17 (1.08-1.19) -> scale 0.849
+  BD mean of the 2 north corners  factor on A 1.00 (0.96-1.12) -> scale 0.723
+
+== water, forecast days 1-5: version-median 24 h amount against the station report (r = correlation, rank r, total forecast / total station)
+  A  37.5N 119.5W (stored)        r 0.74 (0.64-0.84) | rank r 0.75 (0.60-0.86) | median total x 1.06 (0.88-1.29) | mean-of-versions total x 1.15 (0.94-1.39)
+  B  38.0N 119.5W                 r 0.73 (0.62-0.83) | rank r 0.75 (0.60-0.86) | median total x 0.97 (0.78-1.20) | mean-of-versions total x 1.04 (0.83-1.28)
+  C  37.5N 120.0W                 r 0.73 (0.63-0.83) | rank r 0.77 (0.61-0.88) | median total x 0.64 (0.52-0.78) | mean-of-versions total x 0.70 (0.57-0.86)
+  D  38.0N 120.0W                 r 0.73 (0.63-0.84) | rank r 0.75 (0.59-0.86) | median total x 1.07 (0.87-1.32) | mean-of-versions total x 1.15 (0.93-1.42)
+  M4 mean of the 4 corners        r 0.74 (0.64-0.85) | rank r 0.75 (0.60-0.86) | median total x 0.95 (0.77-1.15) | mean-of-versions total x 1.01 (0.82-1.23)
+  BL bilinear to the valley       r 0.74 (0.64-0.84) | rank r 0.75 (0.59-0.86) | median total x 1.00 (0.81-1.21) | mean-of-versions total x 1.06 (0.86-1.29)
+  AB mean of the 2 east corners   r 0.74 (0.63-0.84) | rank r 0.75 (0.60-0.86) | median total x 1.03 (0.83-1.25) | mean-of-versions total x 1.09 (0.89-1.33)
+  BD mean of the 2 north corners  r 0.73 (0.63-0.84) | rank r 0.75 (0.60-0.86) | median total x 1.03 (0.83-1.26) | mean-of-versions total x 1.10 (0.88-1.34)
+  difference from A (mean, 90% range, share of resamples in which the other is better):
+  B  r -0.013 (-0.034 to +0.005) better 13% | rank r -0.002 (-0.011 to +0.008) better 37%
+  C  r -0.007 (-0.023 to +0.008) better 24% | rank r +0.012 (-0.000 to +0.024) better 95%
+  D  r -0.005 (-0.025 to +0.011) better 33% | rank r -0.004 (-0.014 to +0.006) better 27%
+  M4 r +0.002 (-0.008 to +0.011) better 64% | rank r -0.004 (-0.012 to +0.002) better 18%
+  BL r +0.000 (-0.011 to +0.009) better 54% | rank r -0.007 (-0.014 to -0.001) better 3%
+  AB r -0.002 (-0.014 to +0.009) better 40% | rank r -0.006 (-0.012 to +0.000) better 6%
+  BD r -0.003 (-0.021 to +0.012) better 39% | rank r -0.004 (-0.013 to +0.003) better 19%
+
+== new snow, forecast days 1-5: version-median snow (same snow ratio) against the station
+  A  37.5N 119.5W (stored)        r 0.65 (0.47-0.82) | rank r 0.64 (0.45-0.80) | r two-report 0.71 (0.57-0.86) | total x before scale 0.79 (0.60-1.07) | after own scale 1.37 (1.15-3.66) | mean abs error in 1.73 (1.09-6.36)
+  B  38.0N 119.5W                 r 0.63 (0.45-0.83) | rank r 0.64 (0.46-0.80) | r two-report 0.70 (0.56-0.87) | total x before scale 0.59 (0.45-0.78) | after own scale 1.38 (0.99-5.44) | mean abs error in 1.81 (0.98-9.54)
+  C  37.5N 120.0W                 r 0.64 (0.47-0.80) | rank r 0.64 (0.46-0.80) | r two-report 0.70 (0.56-0.85) | total x before scale 0.53 (0.40-0.71) | after own scale 1.46 (0.96-3.36) | mean abs error in 1.79 (0.93-5.25)
+  D  38.0N 120.0W                 r 0.63 (0.45-0.83) | rank r 0.63 (0.46-0.79) | r two-report 0.70 (0.55-0.87) | total x before scale 0.94 (0.71-1.28) | after own scale 1.44 (0.86-2.96) | mean abs error in 1.82 (0.86-4.89)
+  M4 mean of the 4 corners        r 0.65 (0.47-0.84) | rank r 0.64 (0.46-0.79) | r two-report 0.71 (0.56-0.87) | total x before scale 0.72 (0.55-0.98) | after own scale 1.41 (1.05-3.34) | mean abs error in 1.76 (0.91-5.74)
+  BL bilinear to the valley       r 0.64 (0.47-0.83) | rank r 0.63 (0.45-0.79) | r two-report 0.71 (0.56-0.87) | total x before scale 0.70 (0.54-0.95) | after own scale 1.36 (1.05-3.66) | mean abs error in 1.72 (0.97-6.37)
+  AB mean of the 2 east corners   r 0.64 (0.46-0.83) | rank r 0.63 (0.45-0.79) | r two-report 0.71 (0.56-0.87) | total x before scale 0.69 (0.53-0.93) | after own scale 1.38 (1.07-4.43) | mean abs error in 1.76 (1.04-7.84)
+  BD mean of the 2 north corners  r 0.64 (0.46-0.84) | rank r 0.64 (0.46-0.79) | r two-report 0.71 (0.56-0.87) | total x before scale 0.76 (0.58-1.02) | after own scale 1.48 (0.91-3.77) | mean abs error in 1.86 (0.85-6.57)
+  difference from A (mean, 90% range, share of resamples in which the other is better):
+  B  r -0.015 (-0.040 to +0.008) better 16% | rank r -0.001 (-0.014 to +0.011) better 49% | r two-report -0.009 (-0.035 to +0.012) better 34% | mean abs error in -0.175 (-0.449 to +2.786) better 52%
+  C  r -0.006 (-0.030 to +0.017) better 35% | rank r +0.006 (-0.003 to +0.015) better 87% | r two-report -0.014 (-0.028 to +0.003) better 8% | mean abs error in -0.021 (-1.310 to +0.809) better 66%
+  D  r -0.018 (-0.059 to +0.023) better 23% | rank r -0.007 (-0.022 to +0.006) better 21% | r two-report -0.013 (-0.054 to +0.027) better 31% | mean abs error in -0.611 (-1.916 to +0.621) better 52%
+  M4 r +0.000 (-0.019 to +0.019) better 51% | rank r -0.003 (-0.010 to +0.003) better 23% | r two-report -0.003 (-0.022 to +0.013) better 40% | mean abs error in -0.412 (-0.986 to +0.916) better 72%
+  BL r -0.002 (-0.017 to +0.013) better 46% | rank r -0.005 (-0.011 to +0.001) better 8% | r two-report +0.001 (-0.011 to +0.011) better 56% | mean abs error in -0.309 (-0.389 to +0.565) better 82%
+  AB r -0.006 (-0.020 to +0.007) better 26% | rank r -0.006 (-0.012 to -0.000) better 4% | r two-report -0.002 (-0.012 to +0.007) better 39% | mean abs error in -0.070 (-0.318 to +1.229) better 52%
+  BD r -0.007 (-0.042 to +0.024) better 38% | rank r -0.003 (-0.015 to +0.010) better 37% | r two-report -0.005 (-0.038 to +0.023) better 42% | mean abs error in -0.411 (-0.655 to +1.635) better 70%
+
+== 3 in+ in two reports, forecast days 2-5, own refitted scale (lead-2 fit): hit rate, false alarms among the calls, false-alarm rate on no-event days, ranking skill (AUC, no scale needed), Brier of the version share
+  A  37.5N 119.5W (stored)        hit 0.78 (0.70-0.93) | false among calls 0.21 (0.13-0.32) | false-alarm rate 0.14 (0.08-0.28) | CSI 0.65 (0.54-0.80) | AUC 0.899 (0.808-0.975) | Brier 0.129 (0.062-0.216)
+  B  38.0N 119.5W                 hit 0.80 (0.70-0.91) | false among calls 0.21 (0.12-0.33) | false-alarm rate 0.14 (0.07-0.31) | CSI 0.66 (0.54-0.79) | AUC 0.901 (0.814-0.973) | Brier 0.137 (0.065-0.224)
+  C  37.5N 120.0W                 hit 0.79 (0.70-0.92) | false among calls 0.22 (0.14-0.32) | false-alarm rate 0.16 (0.09-0.26) | CSI 0.65 (0.54-0.78) | AUC 0.894 (0.809-0.969) | Brier 0.140 (0.071-0.216)
+  D  38.0N 120.0W                 hit 0.78 (0.70-0.90) | false among calls 0.23 (0.15-0.33) | false-alarm rate 0.16 (0.09-0.29) | CSI 0.64 (0.53-0.76) | AUC 0.896 (0.813-0.968) | Brier 0.140 (0.074-0.214)
+  M4 mean of the 4 corners        hit 0.80 (0.71-0.92) | false among calls 0.21 (0.13-0.33) | false-alarm rate 0.14 (0.08-0.30) | CSI 0.66 (0.54-0.80) | AUC 0.901 (0.812-0.973) | Brier 0.135 (0.067-0.220)
+  BL bilinear to the valley       hit 0.80 (0.71-0.92) | false among calls 0.20 (0.12-0.33) | false-alarm rate 0.14 (0.07-0.30) | CSI 0.67 (0.54-0.80) | AUC 0.901 (0.813-0.974) | Brier 0.133 (0.064-0.220)
+  AB mean of the 2 east corners   hit 0.80 (0.71-0.92) | false among calls 0.21 (0.12-0.33) | false-alarm rate 0.14 (0.08-0.29) | CSI 0.66 (0.54-0.80) | AUC 0.902 (0.812-0.974) | Brier 0.133 (0.063-0.219)
+  BD mean of the 2 north corners  hit 0.81 (0.71-0.90) | false among calls 0.20 (0.13-0.34) | false-alarm rate 0.14 (0.08-0.31) | CSI 0.67 (0.54-0.78) | AUC 0.900 (0.812-0.972) | Brier 0.135 (0.071-0.220)
+  difference from A (mean, 90% range, share of resamples in which the other is better):
+  B  hit -0.011 (-0.088 to +0.042) better 36% | false among calls +0.001 (-0.025 to +0.040) better 54% | false-alarm rate +0.001 (-0.025 to +0.042) better 42% | CSI -0.009 (-0.063 to +0.032) better 39% | AUC +0.002 (-0.005 to +0.008) better 67% | Brier +0.005 (-0.005 to +0.015) better 16%
+  C  hit -0.007 (-0.113 to +0.049) better 44% | false among calls +0.013 (-0.034 to +0.051) better 23% | false-alarm rate +0.010 (-0.041 to +0.043) better 18% | CSI -0.015 (-0.089 to +0.035) better 38% | AUC -0.006 (-0.018 to +0.006) better 20% | Brier +0.008 (-0.006 to +0.024) better 15%
+  D  hit -0.014 (-0.132 to +0.056) better 42% | false among calls +0.018 (-0.020 to +0.053) better 18% | false-alarm rate +0.013 (-0.020 to +0.051) better 16% | CSI -0.023 (-0.111 to +0.034) better 32% | AUC -0.003 (-0.015 to +0.009) better 33% | Brier +0.009 (-0.009 to +0.028) better 17%
+  M4 hit -0.004 (-0.078 to +0.046) better 43% | false among calls +0.004 (-0.022 to +0.040) better 48% | false-alarm rate +0.004 (-0.020 to +0.043) better 34% | CSI -0.006 (-0.067 to +0.035) better 46% | AUC +0.001 (-0.005 to +0.006) better 59% | Brier +0.005 (-0.004 to +0.016) better 18%
+  BL hit -0.002 (-0.040 to +0.033) better 35% | false among calls -0.000 (-0.024 to +0.030) better 51% | false-alarm rate +0.000 (-0.021 to +0.028) better 38% | CSI -0.002 (-0.033 to +0.031) better 40% | AUC +0.002 (-0.002 to +0.006) better 77% | Brier +0.003 (-0.002 to +0.009) better 16%
+  AB hit +0.001 (-0.034 to +0.038) better 35% | false among calls -0.001 (-0.019 to +0.018) better 52% | false-alarm rate -0.001 (-0.019 to +0.018) better 33% | CSI +0.001 (-0.029 to +0.033) better 48% | AUC +0.002 (-0.002 to +0.006) better 77% | Brier +0.002 (-0.004 to +0.007) better 25%
+  BD hit -0.010 (-0.094 to +0.047) better 38% | false among calls +0.007 (-0.023 to +0.046) better 36% | false-alarm rate +0.006 (-0.021 to +0.047) better 31% | CSI -0.012 (-0.078 to +0.036) better 36% | AUC -0.000 (-0.008 to +0.007) better 48% | Brier +0.007 (-0.005 to +0.021) better 20%
+  counts (hit, miss, false alarm, right no): A (87, 24, 23, 137) | B (89, 22, 23, 137) | C (88, 23, 25, 135) | D (87, 24, 26, 134) | M4 (89, 22, 23, 137) | BL (89, 22, 22, 138) | AB (89, 22, 23, 137) | BD (90, 21, 23, 137)
+
+== 5 in+ in two reports, forecast days 2-5, own refitted scale (lead-2 fit): hit rate, false alarms among the calls, false-alarm rate on no-event days, ranking skill (AUC, no scale needed), Brier of the version share
+  A  37.5N 119.5W (stored)        hit 0.74 (0.62-0.94) | false among calls 0.24 (0.13-0.45) | false-alarm rate 0.11 (0.05-0.31) | CSI 0.60 (0.43-0.77) | AUC 0.881 (0.772-0.983) | Brier 0.134 (0.058-0.250)
+  B  38.0N 119.5W                 hit 0.75 (0.63-0.90) | false among calls 0.27 (0.08-0.47) | false-alarm rate 0.13 (0.03-0.35) | CSI 0.59 (0.43-0.77) | AUC 0.883 (0.780-0.981) | Brier 0.137 (0.053-0.270)
+  C  37.5N 120.0W                 hit 0.75 (0.58-0.96) | false among calls 0.29 (0.15-0.44) | false-alarm rate 0.14 (0.06-0.28) | CSI 0.58 (0.42-0.76) | AUC 0.879 (0.776-0.979) | Brier 0.134 (0.061-0.236)
+  D  38.0N 120.0W                 hit 0.76 (0.61-0.94) | false among calls 0.29 (0.08-0.47) | false-alarm rate 0.15 (0.03-0.31) | CSI 0.58 (0.42-0.74) | AUC 0.882 (0.780-0.979) | Brier 0.142 (0.063-0.247)
+  M4 mean of the 4 corners        hit 0.77 (0.62-0.95) | false among calls 0.26 (0.12-0.46) | false-alarm rate 0.13 (0.05-0.31) | CSI 0.60 (0.43-0.77) | AUC 0.885 (0.779-0.984) | Brier 0.135 (0.057-0.257)
+  BL bilinear to the valley       hit 0.74 (0.62-0.93) | false among calls 0.24 (0.12-0.45) | false-alarm rate 0.11 (0.05-0.31) | CSI 0.60 (0.43-0.77) | AUC 0.885 (0.778-0.983) | Brier 0.133 (0.055-0.260)
+  AB mean of the 2 east corners   hit 0.74 (0.62-0.93) | false among calls 0.25 (0.12-0.46) | false-alarm rate 0.11 (0.05-0.33) | CSI 0.59 (0.43-0.78) | AUC 0.884 (0.778-0.983) | Brier 0.136 (0.055-0.261)
+  BD mean of the 2 north corners  hit 0.77 (0.63-0.93) | false among calls 0.29 (0.08-0.46) | false-alarm rate 0.15 (0.03-0.33) | CSI 0.59 (0.44-0.77) | AUC 0.885 (0.780-0.983) | Brier 0.142 (0.056-0.263)
+  difference from A (mean, 90% range, share of resamples in which the other is better):
+  B  hit -0.015 (-0.099 to +0.036) better 24% | false among calls -0.002 (-0.105 to +0.072) better 45% | false-alarm rate +0.002 (-0.061 to +0.056) better 45% | CSI -0.008 (-0.049 to +0.032) better 33% | AUC +0.002 (-0.006 to +0.009) better 62% | Brier +0.003 (-0.018 to +0.025) better 40%
+  C  hit -0.011 (-0.107 to +0.071) better 37% | false among calls +0.017 (-0.061 to +0.100) better 34% | false-alarm rate +0.007 (-0.065 to +0.069) better 36% | CSI -0.019 (-0.070 to +0.035) better 26% | AUC -0.002 (-0.015 to +0.007) better 39% | Brier -0.001 (-0.022 to +0.015) better 56%
+  D  hit -0.009 (-0.112 to +0.078) better 42% | false among calls +0.031 (-0.103 to +0.116) better 21% | false-alarm rate +0.021 (-0.060 to +0.084) better 22% | CSI -0.027 (-0.083 to +0.026) better 21% | AUC -0.000 (-0.011 to +0.011) better 48% | Brier +0.005 (-0.016 to +0.024) better 30%
+  M4 hit +0.000 (-0.057 to +0.060) better 40% | false among calls -0.000 (-0.064 to +0.056) better 44% | false-alarm rate +0.001 (-0.041 to +0.047) better 42% | CSI +0.000 (-0.038 to +0.045) better 50% | AUC +0.004 (-0.002 to +0.008) better 84% | Brier -0.000 (-0.011 to +0.018) better 61%
+  BL hit -0.007 (-0.041 to +0.027) better 14% | false among calls -0.012 (-0.079 to +0.029) better 53% | false-alarm rate -0.007 (-0.051 to +0.027) better 51% | CSI +0.004 (-0.027 to +0.047) better 46% | AUC +0.003 (-0.001 to +0.007) better 84% | Brier -0.001 (-0.011 to +0.013) better 64%
+  AB hit -0.004 (-0.049 to +0.025) better 23% | false among calls -0.007 (-0.069 to +0.037) better 42% | false-alarm rate -0.003 (-0.045 to +0.031) better 41% | CSI +0.003 (-0.028 to +0.044) better 43% | AUC +0.002 (-0.002 to +0.007) better 74% | Brier +0.001 (-0.011 to +0.014) better 42%
+  BD hit -0.002 (-0.104 to +0.071) better 42% | false among calls -0.000 (-0.098 to +0.072) better 45% | false-alarm rate +0.003 (-0.056 to +0.056) better 42% | CSI -0.002 (-0.043 to +0.042) better 45% | AUC +0.003 (-0.004 to +0.011) better 76% | Brier +0.003 (-0.014 to +0.023) better 40%
+  counts (hit, miss, false alarm, right no): A (64, 23, 20, 164) | B (65, 22, 24, 160) | C (65, 22, 26, 158) | D (66, 21, 27, 157) | M4 (67, 20, 24, 160) | BL (64, 23, 20, 164) | AB (64, 23, 21, 163) | BD (67, 20, 27, 157)
+
+== 3 in+ in two reports, forecast days 2-5, at the working scale (0.725 for A, 0.725 x the truth-free factor for the others)
+  A  37.5N 119.5W (stored)        hit 0.56 (0.41-0.73) | false among calls 0.13 (0.04-0.23) | false-alarm rate 0.06 (0.02-0.10) | CSI 0.52 (0.37-0.68) | Brier 0.175 (0.097-0.251)
+  B  38.0N 119.5W                 hit 0.56 (0.41-0.73) | false among calls 0.13 (0.04-0.21) | false-alarm rate 0.06 (0.02-0.09) | CSI 0.52 (0.37-0.68) | Brier 0.170 (0.089-0.251)
+  C  37.5N 120.0W                 hit 0.56 (0.41-0.71) | false among calls 0.13 (0.03-0.23) | false-alarm rate 0.06 (0.01-0.11) | CSI 0.52 (0.38-0.67) | Brier 0.169 (0.094-0.240)
+  D  38.0N 120.0W                 hit 0.54 (0.40-0.70) | false among calls 0.15 (0.06-0.24) | false-alarm rate 0.07 (0.03-0.11) | CSI 0.49 (0.36-0.65) | Brier 0.179 (0.106-0.255)
+  M4 mean of the 4 corners        hit 0.55 (0.41-0.72) | false among calls 0.14 (0.04-0.23) | false-alarm rate 0.06 (0.01-0.11) | CSI 0.50 (0.37-0.68) | Brier 0.179 (0.102-0.256)
+  BL bilinear to the valley       hit 0.56 (0.41-0.72) | false among calls 0.13 (0.04-0.22) | false-alarm rate 0.06 (0.01-0.10) | CSI 0.52 (0.37-0.68) | Brier 0.177 (0.100-0.255)
+  AB mean of the 2 east corners   hit 0.56 (0.40-0.72) | false among calls 0.13 (0.04-0.22) | false-alarm rate 0.06 (0.02-0.09) | CSI 0.52 (0.36-0.67) | Brier 0.174 (0.098-0.253)
+  BD mean of the 2 north corners  hit 0.56 (0.40-0.71) | false among calls 0.13 (0.04-0.22) | false-alarm rate 0.06 (0.02-0.10) | CSI 0.52 (0.37-0.66) | Brier 0.178 (0.100-0.255)
+  difference from A (mean, 90% range, share of resamples in which the other is better):
+  B  hit -0.002 (-0.025 to +0.014) better 28% | false among calls -0.002 (-0.025 to +0.022) better 35% | false-alarm rate -0.001 (-0.013 to +0.007) better 35% | CSI -0.002 (-0.030 to +0.021) better 33% | Brier -0.004 (-0.022 to +0.011) better 62%
+  C  hit -0.004 (-0.024 to +0.008) better 12% | false among calls -0.000 (-0.032 to +0.032) better 36% | false-alarm rate +0.000 (-0.012 to +0.014) better 36% | CSI -0.005 (-0.034 to +0.011) better 36% | Brier -0.006 (-0.019 to +0.009) better 77%
+  D  hit -0.018 (-0.043 to +0.007) better 6% | false among calls +0.020 (-0.015 to +0.055) better 11% | false-alarm rate +0.008 (-0.007 to +0.024) better 11% | CSI -0.023 (-0.058 to +0.010) better 8% | Brier +0.006 (-0.007 to +0.020) better 25%
+  M4 hit -0.006 (-0.023 to +0.000) better 0% | false among calls +0.004 (-0.013 to +0.022) better 6% | false-alarm rate +0.002 (-0.006 to +0.008) better 6% | CSI -0.007 (-0.027 to +0.004) better 6% | Brier +0.005 (-0.000 to +0.011) better 5%
+  BL hit -0.002 (-0.015 to +0.000) better 0% | false among calls +0.000 (-0.012 to +0.015) better 12% | false-alarm rate -0.000 (-0.006 to +0.006) better 12% | CSI -0.002 (-0.019 to +0.005) better 11% | Brier +0.004 (-0.001 to +0.011) better 13%
+  AB hit -0.009 (-0.034 to +0.011) better 12% | false among calls -0.000 (-0.025 to +0.026) better 35% | false-alarm rate -0.001 (-0.013 to +0.012) better 35% | CSI -0.008 (-0.037 to +0.016) better 26% | Brier +0.002 (-0.005 to +0.010) better 44%
+  BD hit -0.010 (-0.029 to +0.000) better 5% | false among calls +0.002 (-0.014 to +0.020) better 18% | false-alarm rate +0.000 (-0.007 to +0.007) better 18% | CSI -0.010 (-0.030 to +0.007) better 11% | Brier +0.003 (-0.007 to +0.014) better 31%
+  counts (hit, miss, false alarm, right no): A (62, 49, 9, 151) | B (62, 49, 9, 151) | C (62, 49, 9, 151) | D (60, 51, 11, 149) | M4 (61, 50, 10, 150) | BL (62, 49, 9, 151) | AB (62, 49, 9, 151) | BD (62, 49, 9, 151)
+
+== 5 in+ in two reports, forecast days 2-5, at the working scale (0.725 for A, 0.725 x the truth-free factor for the others)
+  A  37.5N 119.5W (stored)        hit 0.54 (0.33-0.78) | false among calls 0.04 (0.00-0.13) | false-alarm rate 0.01 (0.00-0.03) | CSI 0.53 (0.33-0.76) | Brier 0.138 (0.058-0.230)
+  B  38.0N 119.5W                 hit 0.55 (0.32-0.77) | false among calls 0.08 (0.00-0.17) | false-alarm rate 0.02 (0.00-0.05) | CSI 0.53 (0.31-0.75) | Brier 0.134 (0.055-0.225)
+  C  37.5N 120.0W                 hit 0.55 (0.36-0.78) | false among calls 0.14 (0.05-0.25) | false-alarm rate 0.04 (0.01-0.08) | CSI 0.51 (0.33-0.70) | Brier 0.136 (0.057-0.228)
+  D  38.0N 120.0W                 hit 0.47 (0.28-0.67) | false among calls 0.05 (0.00-0.15) | false-alarm rate 0.01 (0.00-0.03) | CSI 0.46 (0.27-0.66) | Brier 0.145 (0.067-0.238)
+  M4 mean of the 4 corners        hit 0.49 (0.29-0.73) | false among calls 0.04 (0.00-0.15) | false-alarm rate 0.01 (0.00-0.03) | CSI 0.48 (0.29-0.70) | Brier 0.143 (0.062-0.236)
+  BL bilinear to the valley       hit 0.53 (0.30-0.75) | false among calls 0.06 (0.00-0.16) | false-alarm rate 0.02 (0.00-0.04) | CSI 0.51 (0.30-0.72) | Brier 0.140 (0.061-0.231)
+  AB mean of the 2 east corners   hit 0.52 (0.32-0.75) | false among calls 0.06 (0.00-0.15) | false-alarm rate 0.02 (0.00-0.04) | CSI 0.50 (0.31-0.72) | Brier 0.138 (0.059-0.229)
+  BD mean of the 2 north corners  hit 0.47 (0.28-0.72) | false among calls 0.07 (0.00-0.16) | false-alarm rate 0.02 (0.00-0.04) | CSI 0.46 (0.28-0.69) | Brier 0.145 (0.060-0.233)
+  difference from A (mean, 90% range, share of resamples in which the other is better):
+  B  hit -0.002 (-0.093 to +0.067) better 46% | false among calls +0.029 (-0.023 to +0.101) better 13% | false-alarm rate +0.009 (-0.006 to +0.033) better 10% | CSI -0.011 (-0.090 to +0.041) better 41% | Brier -0.003 (-0.010 to +0.008) better 74%
+  C  hit +0.007 (-0.049 to +0.061) better 52% | false among calls +0.100 (+0.026 to +0.182) better 0% | false-alarm rate +0.033 (+0.006 to +0.065) better 0% | CSI -0.029 (-0.092 to +0.029) better 21% | Brier -0.002 (-0.010 to +0.009) better 65%
+  D  hit -0.086 (-0.231 to +0.000) better 3% | false among calls +0.002 (-0.044 to +0.032) better 10% | false-alarm rate -0.001 (-0.012 to +0.005) better 9% | CSI -0.083 (-0.215 to +0.000) better 3% | Brier +0.011 (-0.003 to +0.030) better 11%
+  M4 hit -0.052 (-0.134 to +0.015) better 8% | false among calls +0.007 (+0.000 to +0.030) better 3% | false-alarm rate +0.001 (+0.000 to +0.006) better 0% | CSI -0.052 (-0.132 to +0.010) better 8% | Brier +0.006 (+0.000 to +0.013) better 5%
+  BL hit -0.034 (-0.111 to +0.000) better 0% | false among calls +0.016 (+0.000 to +0.057) better 0% | false-alarm rate +0.004 (+0.000 to +0.015) better 0% | CSI -0.037 (-0.108 to +0.000) better 0% | Brier +0.003 (-0.002 to +0.012) better 23%
+  AB hit -0.028 (-0.083 to +0.000) better 2% | false among calls +0.015 (+0.000 to +0.055) better 1% | false-alarm rate +0.004 (+0.000 to +0.015) better 1% | CSI -0.032 (-0.081 to +0.000) better 2% | Brier +0.001 (-0.004 to +0.006) better 49%
+  BD hit -0.058 (-0.138 to +0.000) better 3% | false among calls +0.016 (+0.000 to +0.054) better 0% | false-alarm rate +0.003 (+0.000 to +0.012) better 0% | CSI -0.060 (-0.136 to -0.006) better 2% | Brier +0.004 (-0.004 to +0.016) better 29%
+  counts (hit, miss, false alarm, right no): A (47, 40, 2, 182) | B (48, 39, 4, 180) | C (48, 39, 8, 176) | D (41, 46, 2, 182) | M4 (43, 44, 2, 182) | BL (46, 41, 3, 181) | AB (45, 42, 3, 181) | BD (41, 46, 3, 181)
+
+== by forecast day: correlation with the station (water / snow)
+  A  d1 0.63 / 0.29 | d2 0.89 / 0.66 | d3 0.79 / 0.75 | d4 0.71 / 0.63 | d5 0.62 / 0.65
+  B  d1 0.69 / 0.28 | d2 0.88 / 0.66 | d3 0.74 / 0.75 | d4 0.72 / 0.61 | d5 0.61 / 0.63
+  C  d1 0.56 / 0.31 | d2 0.89 / 0.65 | d3 0.79 / 0.73 | d4 0.71 / 0.66 | d5 0.64 / 0.69
+  D  d1 0.64 / 0.29 | d2 0.88 / 0.66 | d3 0.75 / 0.72 | d4 0.73 / 0.67 | d5 0.61 / 0.58
+  M4 d1 0.64 / 0.30 | d2 0.89 / 0.67 | d3 0.78 / 0.75 | d4 0.72 / 0.65 | d5 0.63 / 0.64
+  BL d1 0.66 / 0.29 | d2 0.89 / 0.67 | d3 0.78 / 0.76 | d4 0.72 / 0.64 | d5 0.63 / 0.63
+  AB d1 0.67 / 0.29 | d2 0.89 / 0.67 | d3 0.77 / 0.75 | d4 0.71 / 0.63 | d5 0.63 / 0.63
+  BD d1 0.68 / 0.29 | d2 0.88 / 0.66 | d3 0.75 / 0.75 | d4 0.73 / 0.65 | d5 0.62 / 0.62
+
+== mean forecast water, days 1-5 a run-day (mean of versions), mm: A 51.2 (1.00x A) | B 47.0 (0.92x A) | C 30.9 (0.60x A) | D 51.4 (1.00x A) | M4 45.1 (0.88x A) | BL 47.6 (0.93x A) | AB 49.1 (0.96x A) | BD 49.2 (0.96x A)
+== water-weighted 850 hPa temperature on wet forecast days, C: A +0.8 | B +1.0 | C +0.3 | D +0.3 | M4 +0.7 | BL +0.8 | AB +0.9 | BD +0.7

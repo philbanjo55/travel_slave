@@ -1,0 +1,21 @@
+907 mornings Counter({'none': 761, 'WATCHING': 61, 'LATE': 46, 'HEADS-UP': 19, 'UNDER THE BAR': 10, 'POSSIBLE': 6, 'FLY TOMORROW': 4})
+2021-01-22 POSSIBLE 19/31 clear 2021-01-30 starts 2021-01-24
+2021-12-10 FLY TOMORROW 30/31 clear 2021-12-15 starts 2021-12-12
+2022-12-06 POSSIBLE 21/31 clear 2022-12-12 starts 2022-12-08
+2023-02-19 POSSIBLE 23/31 clear 2023-02-25 starts 2023-02-21
+2023-03-02 POSSIBLE 19/31 clear 2023-03-06 starts 2023-03-04
+2023-03-26 POSSIBLE 20/31 clear 2023-03-30 starts 2023-03-28
+2024-02-27 FLY TOMORROW 28/31 clear 2024-03-03 starts 2024-02-29
+2025-03-09 POSSIBLE 26/31 clear 2025-03-14 starts 2025-03-11
+2025-03-10 FLY TOMORROW 29/31 clear 2025-03-14 starts 2025-03-12
+2026-02-13 FLY TOMORROW 29/31 clear 2026-02-19 starts 2026-02-15
+B trips on gefs:
+   2021-01-22 X 2021-01-30 L 8 share 0.613 prize out2 prize nights 8
+   2021-12-10 X 2021-12-15 L 5 share 0.968 prize out2 prize nights 5
+   2022-12-06 X 2022-12-12 L 6 share 0.677 prize out2 prize nights 6
+   2023-02-19 X 2023-02-25 L 6 share 0.742 snow no view out2 snow no view nights 9
+   2023-03-02 X 2023-03-06 L 4 share 0.613 prize out2 prize nights 4
+   2023-03-26 X 2023-03-30 L 4 share 0.645 part out2 part nights 7
+   2024-02-27 X 2024-03-03 L 5 share 0.903 prize out2 prize nights 5
+   2025-03-09 X 2025-03-14 L 5 share 0.839 prize out2 prize nights 5
+   2026-02-13 X 2026-02-19 L 6 share 0.935 prize out2 prize nights 6

@@ -1,0 +1,54 @@
+== calls (6 in 10 versions say 5 in+ in three reports ending 3-8 days ahead), one row per storm (calls whose end days are within 2 days are one storm, read at its first call)
+   set | storm T850 class: storms, station gave 3 in+ / under 1 in | does T rank the busts? (AUC of T for "station under 3 in"; 0.5 = no)
+   reforecast | under 0 C: 31 storms, 20 / 7 | 0 to 1.5: 30 storms, 19 / 7 | over 1.5: 34 storms, 12 / 16 | AUC of T 0.63, of the warm-version share 0.64 (44 busts in 95 storms)
+              | every call morning: under 0 C: 469, 83% / 8% | 0 to 1.5: 300, 83% / 9% | over 1.5: 231, 65% / 25%
+   gefs11     | under 0 C: 6 storms, 5 / 0 | 0 to 1.5: 7 storms, 4 / 1 | over 1.5: 8 storms, 3 / 4 | AUC of T 0.68, of the warm-version share 0.73 (9 busts in 21 storms)
+              | every call morning: under 0 C: 96, 97% / 1% | 0 to 1.5: 40, 82% / 8% | over 1.5: 29, 59% / 17%
+   gefs       | under 0 C: 10 storms, 9 / 0 | 0 to 1.5: 3 storms, 2 / 0 | over 1.5: 4 storms, 1 / 2 | AUC of T 0.88, of the warm-version share 0.89 (5 busts in 17 storms)
+              | every call morning: under 0 C: 125, 89% / 0% | 0 to 1.5: 65, 85% / 2% | over 1.5: 24, 83% / 12%
+   ecmwf      | under 0 C: 3 storms, 2 / 0 | 0 to 1.5: 3 storms, 1 / 1 | over 1.5: 0 storms, 0 / 0 | AUC of T 0.78, of the warm-version share 0.67 (3 busts in 6 storms)
+              | every call morning: under 0 C: 26, 88% / 0% | 0 to 1.5: 30, 90% / 3% | over 1.5: 1, 100% / 0%
+
+== the fly-tomorrow trips (rule B, as today): the rain-risk numbers on the decision morning
+-- big: decided | share | outcome | storm T850 (median of versions; of the versions calling 5 in+) | share of versions over +1.5 C | versions wet enough for 5 in+ at a cold ratio but under 5 in as read | station snow / water in the three reports to the clear day + 1
+   2017-01-16 |  90% | prize        |  -0.1 ( -0.2) |  10% |  10% | 27.2 / 2.79
+   2017-03-02 | 100% | prize        |  -1.7 ( -1.7) |   0% |   0% | 8.7 / 0.96
+   2018-02-26 | 100% | prize        |  -1.5 ( -1.5) |   0% |   0% | 18.8 / 4.4
+   2018-03-11 |  62% | prize        |  +0.7 ( +0.6) |  48% |  19% | 9.0 / 2.0
+   2019-11-24 |  81% | snow no view |  -2.5 ( -2.5) |   0% |   0% | 28.0 / 1.33
+   2020-01-13 |  90% | prize        |  -2.9 ( -2.9) |   0% |   0% | 4.5 / 0.71
+   2021-01-22 |  61% | prize        |  +1.1 ( +1.0) |  29% |  10% | 13.5 / 4.27
+   2021-12-10 |  97% | prize        |  +1.3 ( +1.3) |  42% |   0% | 13.7 / 
+   2022-12-06 |  68% | prize        |  +0.5 ( +0.3) |  19% |  19% | 15.0 / 4.26
+   2023-02-19 |  74% | snow no view |  -4.6 ( -4.4) |   0% |   0% | 47.5 / 4.21
+   2023-03-02 |  61% | prize        |  -2.1 ( -2.1) |   0% |   0% | 16.5 / 1.41
+   2023-03-26 |  65% | part         |  -0.8 ( -0.8) |   0% |   0% | 2.5 / 1.42
+   2024-02-27 |  90% | prize        |  +0.5 ( +0.5) |   0% |   0% | 0.0 / 
+   2025-03-09 |  84% | prize        |  -0.1 ( -0.1) |   6% |   0% | 11.9 / 4.55
+   2026-02-13 |  94% | prize        |  -1.3 ( -1.3) |   0% |   0% | 30.0 / 2.86
+   prizes (12): storm T850 median -0.1 (range -2.9 to +1.3), warm-version share mean 13%
+   misses (3): storm T850 median -2.5 (range -4.6 to -0.8), warm-version share mean 0%: 2019-11-24 snow no view -2.5, 2023-02-19 snow no view -4.6, 2023-03-26 part -0.8
+   a warning at storm T850 over +0.0 C would mark 5 trips: 5 prizes, 0 misses  (unmarked: 7 prizes, 3 misses)
+   a warning at storm T850 over +0.5 C would mark 3 trips: 3 prizes, 0 misses  (unmarked: 9 prizes, 3 misses)
+   a warning at storm T850 over +1.0 C would mark 2 trips: 2 prizes, 0 misses  (unmarked: 10 prizes, 3 misses)
+   a warning at storm T850 over +1.5 C would mark 0 trips: 0 prizes, 0 misses  (unmarked: 12 prizes, 3 misses)
+-- R5: decided | share | outcome | storm T850 (median of versions; of the versions calling 5 in+) | share of versions over +1.5 C | versions wet enough for 5 in+ at a cold ratio but under 5 in as read | station snow / water in the three reports to the clear day + 1
+   prizes (30): storm T850 median +0.0 (range -3.5 to +3.1), warm-version share mean 23%
+   misses (8): storm T850 median +0.7 (range -1.5 to +4.2), warm-version share mean 45%: 2002-12-24 snow no view +0.7, 2005-12-28 nothing +4.2, 2008-02-17 part -1.4, 2012-01-17 part +3.1, 2012-03-29 part -0.3, 2016-03-03 nothing +2.5, 2016-11-24 nothing +0.6, 2019-11-24 snow no view -1.5
+   a warning at storm T850 over +0.0 C would mark 20 trips: 15 prizes, 5 misses  (unmarked: 15 prizes, 3 misses)
+   a warning at storm T850 over +0.5 C would mark 15 trips: 10 prizes, 5 misses  (unmarked: 20 prizes, 3 misses)
+   a warning at storm T850 over +1.0 C would mark 11 trips: 8 prizes, 3 misses  (unmarked: 22 prizes, 5 misses)
+   a warning at storm T850 over +1.5 C would mark 9 trips: 6 prizes, 3 misses  (unmarked: 24 prizes, 5 misses)
+
+== what the temperature misses: station snow against the refitted reading (pooled curve, station water given), one day ahead, by month and by the share of the water falling 10 AM-4 PM
+   677 wet days (>= 0.25 in), 328 with forecast T850 between -2.5 and +3 C (where rain or snow is open)
+   Nov         32 days: station snow total / reading total = 0.77; days read 3 in+ that gave under 1 in: 3 of 10
+   Dec         68 days: station snow total / reading total = 1.07; days read 3 in+ that gave under 1 in: 2 of 16
+   Jan         77 days: station snow total / reading total = 1.15; days read 3 in+ that gave under 1 in: 3 of 25
+   Feb         67 days: station snow total / reading total = 1.21; days read 3 in+ that gave under 1 in: 3 of 23
+   1-15 Mar    39 days: station snow total / reading total = 0.67; days read 3 in+ that gave under 1 in: 1 of 11
+   16 Mar-Apr  45 days: station snow total / reading total = 0.96; days read 3 in+ that gave under 1 in: 2 of 15
+   water 10 AM-4 PM  0- 15% 125 days: station / reading = 1.04; read 3 in+ but under 1 in: 8 of 34
+   water 10 AM-4 PM 15- 35%  63 days: station / reading = 1.28; read 3 in+ but under 1 in: 1 of 25
+   water 10 AM-4 PM 35- 60%  72 days: station / reading = 0.90; read 3 in+ but under 1 in: 2 of 23
+   water 10 AM-4 PM 60-100%  68 days: station / reading = 0.82; read 3 in+ but under 1 in: 3 of 18
