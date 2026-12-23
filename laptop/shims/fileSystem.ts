@@ -5,12 +5,16 @@
 const CACHE = 'pf-fs-v1';
 const ORIGIN = typeof location !== 'undefined' ? location.origin : '';
 
-export const documentDirectory = `${ORIGIN}/__fs/doc/`;
-export const cacheDirectory = `${ORIGIN}/__fs/cache/`;
+// Paths start at the site's root ("/__fs/doc/..."), never with the site's address: the app
+// writes its photo folder into the log table (app_logs), which the public key can read, and
+// the laptop site's address must not end up there.
+export const documentDirectory = '/__fs/doc/';
+export const cacheDirectory = '/__fs/cache/';
 export const EncodingType = { UTF8: 'utf8', Base64: 'base64' } as const;
 
-const isOurs = (uri: string) => uri.startsWith(`${ORIGIN}/__fs/`);
-const key = (uri: string) => uri.split('?')[0];
+const full = (uri: string) => { try { return new URL(uri, ORIGIN || undefined).href; } catch { return uri; } };
+const isOurs = (uri: string) => full(uri).startsWith(`${ORIGIN}/__fs/`);
+const key = (uri: string) => full(uri).split('?')[0];
 const store = () => caches.open(CACHE);
 
 let sw: Promise<void> | null = null;
@@ -81,7 +85,7 @@ export async function writeAsStringAsync(uri: string, text: string, opts?: { enc
 export async function deleteAsync(uri: string, _opts?: { idempotent?: boolean }): Promise<void> {
   if (!isOurs(uri)) return;
   const c = await store();
-  if (uri.endsWith('/')) { for (const r of await c.keys()) if (r.url.startsWith(uri)) await c.delete(r.url); return; }
+  if (uri.endsWith('/')) { const dir = full(uri); for (const r of await c.keys()) if (r.url.startsWith(dir)) await c.delete(r.url); return; }
   await c.delete(key(uri));
 }
 
@@ -98,7 +102,7 @@ export async function copyAsync({ from, to }: { from: string; to: string }): Pro
 }
 
 export async function readDirectoryAsync(uri: string): Promise<string[]> {
-  const dir = uri.endsWith('/') ? uri : `${uri}/`;
+  const dir = full(uri.endsWith('/') ? uri : `${uri}/`);
   const names = new Set<string>();
   for (const r of await (await store()).keys()) if (r.url.startsWith(dir)) names.add(decodeURIComponent(r.url.slice(dir.length).split('/')[0]));
   return [...names];
