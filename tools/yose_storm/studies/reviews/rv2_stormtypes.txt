@@ -1,0 +1,140 @@
+prize day | storm days (first wet day) | dry days before | station water / snow in storm, fresh at prize | T850 storm (max, last day) | type | watcher best | share of versions 7..1 mornings before
+2001-01-12 refore |  2d (10 Jan) | dry 1 |  3.08 /   4.0,   4.0 |  +0.2 ( +1.1,  -0.7) | mild      single small(<5)  | POSSIBLE | 40 60 80 60 20 100  0
+2001-01-25 refore |  2d (23 Jan) | dry 7 |  1.70 /  16.0,  16.0 |  -0.2 ( +1.7,  -0.4) | cool      single big(12+)   | LATE     |  0 40 20 20 40 20  0
+2001-01-27 refore |  4d (23 Jan) | dry 7 |  2.68 /  29.0,  17.0 |  -0.9 ( +1.7,  -2.9) | warm>cold multi  big(12+)   | LATE     | 80 20 80 60 60 100  0
+2001-02-13 refore |  4d (09 Feb) | dry 2 |  2.95 /  40.0,  24.0 |  -2.3 ( -1.6,  -3.6) | cold      multi  big(12+)   | LATE     | 80 80 20 40 40 20  0
+2001-02-25 refore |  7d (18 Feb) | dry 3 |  2.50 /   5.0,   4.0 |  +1.4 ( +3.2,  +2.3) | mild      train  small(<5)  | never    |  0  0 20  0  0  0  0
+2001-11-25 refore |  4d (21 Nov) | dry 7 |  5.43 /   4.0,   4.0 |  +5.0 ( +7.2,  +4.1) | warm>cold multi  small(<5)  | LATE     |  0  0  0 40 60 80 40
+2001-12-03 refore |  5d (28 Nov) | dry 3 |  5.36 /   9.0,   7.0 |  +2.7 ( +3.5,  +3.5) | mild      train  mid(5-12)  | LATE     |  0 40  0  0 100 80 80
+2001-12-21 refore |  4d (17 Dec) | dry 2 |  1.54 /  10.9,  10.0 |  +0.7 ( +4.1,  +0.2) | warm>cold multi  mid(5-12)  | LATE     | 20 20 20 20 20 60  0
+2002-01-29 refore |  3d (26 Jan) | dry 4 |  0.94 /   4.5,   4.5 |  -0.6 ( +1.4,  -6.0) | cool      multi  small(<5)  | LATE     | 80 100 80 60 100  0  0
+2002-03-18 refore |  3d (15 Mar) | dry 1 |  0.55 /   4.0,   4.0 |  -3.1 ( -2.8,  -3.1) | cold      multi  small(<5)  | never    | 20 40 20  0  0  0  0
+2002-12-18 refore |  6d (12 Dec) | dry 7 |  7.58 /   9.0,   9.0 |  +2.6 ( +5.7,  -0.7) | warm>cold train  mid(5-12)  | POSSIBLE | 80 60 60 60 80 100  0
+2002-12-21 refore |  2d (19 Dec) | dry 1 |  1.19 /   9.0,   9.0 |  -1.4 ( -1.0,  -2.3) | cool      single mid(5-12)  | FLY      | 40 80 80 100 100 80  0
+2003-04-03 refore |  3d (31 Mar) | dry 7 |  2.19 /   8.0,   8.0 |  +2.2 (+10.8,  +2.2) | warm>cold multi  mid(5-12)  | weak     | 40 60 20  0 20 -- --
+2003-11-04 refore |  2d (02 Nov) | dry 1 |  0.90 /   6.5,   6.5 |  +0.3 ( +0.9,  +0.3) | mild      single mid(5-12)  | never    | -- -- -- --  0  0  0
+2003-12-11 refore |  2d (09 Dec) | dry 1 |  1.25 /   5.0,   5.0 |  +1.3 ( +1.4,  +1.4) | mild      single mid(5-12)  | POSSIBLE | 20 20 20 60 80 100  0
+2003-12-15 refore |  6d (09 Dec) | dry 1 |  2.37 /   9.0,   4.0 |  +1.2 ( +5.1,  +0.1) | warm>cold train  small(<5)  | never    | 20 20 20 20 20  0  0
+2003-12-26 refore |  3d (23 Dec) | dry 2 |  3.52 /   7.0,   7.0 |  +3.7 ( +4.8,  +1.0) | warm>cold multi  mid(5-12)  | LATE     | 20 60 40 60  0 20  0
+2004-01-03 refore |  3d (31 Dec) | dry 1 |  2.34 /  11.5,  11.5 |  +0.1 ( +2.0,  -3.1) | warm>cold multi  mid(5-12)  | POSSIBLE | 80 80 100 100 100 100  0
+2004-02-04 refore |  2d (02 Feb) | dry 5 |  1.85 /   8.0,   8.0 |  +1.1 ( +1.4,  -1.0) | mild      single mid(5-12)  | POSSIBLE | 80 40 80  0 20 60  0
+2004-02-27 refore |  2d (25 Feb) | dry 1 |  3.86 /   5.0,   5.0 |  +2.9 ( +4.4,  -0.1) | warm>cold single mid(5-12)  | FLY      | 20  0 100 80 80 60  0
+2005-01-05 refore |  9d (27 Dec) | dry 7 |  5.41 /  13.0,   4.0 |  +1.3 ( +3.4,  -0.7) | warm>cold train  small(<5)  | LATE     | 40  0  0 20  0  0  0
+2005-01-12 refore |  6d (06 Jan) | dry 1 |  6.80 /  10.0,   6.0 |  +2.5 ( +4.8,  -2.6) | warm>cold train  mid(5-12)  | LATE     | 80 80 100 20 20 100  0
+2005-02-28 refore |  1d (27 Feb) | dry 1 |  0.95 /   3.0,   3.0 |  +2.6 ( +2.6,  +2.6) | mild      single small(<5)  | never    |  0  0  0  0  0  0  0
+2006-01-15 refore |  2d (13 Jan) | dry 1 |  1.52 /   7.0,   7.0 |  +0.1 ( +7.0,  +0.1) | warm>cold single mid(5-12)  | POSSIBLE | 40 20 40 60 40 80  0
+2006-01-19 refore |  2d (17 Jan) | dry 2 |  1.22 /   3.0,   3.0 |  +1.3 ( +5.3,  +1.2) | warm>cold single small(<5)  | never    |  0  0  0  0 20 20  0
+2006-03-04 refore |  2d (02 Mar) | dry 1 |  1.85 /  19.0,  19.0 |  -0.7 ( +1.2,  -0.9) | cool      single big(12+)   | FLY      | 100 100 40 100 100 100  0
+2006-03-15 refore | 10d (05 Mar) | dry 1 |  2.88 /  20.0,  11.0 |  -0.7 ( +2.3,  -0.4) | cool      train  mid(5-12)  | LATE     |  0 40 80 100 80 100  0
+2006-03-21 refore |  4d (17 Mar) | dry 2 |  1.79 /  13.0,  12.0 |  -0.1 ( +1.1,  -1.3) | cool      multi  big(12+)   | POSSIBLE |  0 20 20 20 60 20 20
+2006-03-29 refore |  2d (27 Mar) | dry 1 |  1.32 /   4.0,   4.0 |  +3.2 ( +4.1,  +3.1) | mild      single small(<5)  | LATE     | 40  0  0 20 80 60  0
+2006-04-01 refore |  2d (30 Mar) | dry 1 |  1.30 /   3.0,   3.0 |  +2.1 ( +2.8,  +2.1) | mild      single small(<5)  | never    | 40 80  0  0  0  0  0
+2007-02-24 refore |  1d (22 Feb) | dry 3 |  1.12 /  11.0,  11.0 |  -0.3 ( -0.3,  -0.3) | cool      single mid(5-12)  | FLY      | 60 100 100 100 100 100  0
+2007-03-01 refore |  5d (24 Feb) | dry 1 |  2.62 /  11.0,  11.0 |  -0.4 ( +1.2,  -4.9) | cool      train  mid(5-12)  | LATE     | 80 80 80 60 40  0  0
+2007-03-28 refore |  2d (26 Mar) | dry 5 |  1.21 /   5.0,   5.0 |  -1.2 ( -0.8,  -2.6) | cool      single mid(5-12)  | POSSIBLE | 40  0 40 80 100 60  0
+2007-12-19 refore |  2d (17 Dec) | dry 7 |  1.50 /   3.0,   3.0 |  +3.3 ( +3.5,  +3.5) | mild      single small(<5)  | POSSIBLE | 20 60  0  0  0  0  0
+2008-01-07 refore |  4d (03 Jan) | dry 5 |  6.12 /  16.0,  16.0 |  +2.9 ( +4.7,  -2.4) | warm>cold multi  big(12+)   | POSSIBLE | 100 80 80 60 40 100  0
+2008-02-04 refore |  2d (02 Feb) | dry 1 |  1.65 /  10.0,  10.0 |  +0.9 ( +1.0,  +1.0) | mild      single mid(5-12)  | LATE     | 20  0 40 20 80 100  0
+2008-12-16 refore |  4d (12 Dec) | dry 7 |  1.49 /  19.6,  19.1 |  -3.0 ( +9.0,  -3.0) | warm>cold multi  big(12+)   | LATE     | 40 40 60 40 40 100 60
+2008-12-26 refore |  2d (24 Dec) | dry 1 |  1.72 /  10.0,  10.0 |  +1.1 ( +3.0,  +0.8) | mild      single mid(5-12)  | FLY      | 100 80 80 80 100 100  0
+2009-02-10 refore |  2d (08 Feb) | dry 1 |  0.91 /  10.0,  10.0 |  -2.6 ( +1.6,  -4.7) | warm>cold single mid(5-12)  | POSSIBLE | 20 20 80 60 40 40  0
+2009-02-12 refore |  4d (08 Feb) | dry 1 |  1.54 /  18.5,   8.5 |  -2.3 ( +1.6,  -1.6) | warm>cold multi  mid(5-12)  | never    | 60 20 20 20  0  0  0
+2009-02-18 refore |  3d (15 Feb) | dry 1 |  1.77 /  12.5,  12.5 |  -0.2 ( +0.8,  -0.7) | cool      multi  big(12+)   | LATE     | 60 80 80 80 80 100  0
+2009-03-05 refore |  4d (01 Mar) | dry 4 |  2.93 /   3.5,   3.5 |  +2.9 ( +6.2,  +0.5) | warm>cold multi  small(<5)  | LATE     |  0  0 60 20  0 80  0
+2009-03-23 refore |  2d (21 Mar) | dry 7 |  1.82 /   4.0,   4.0 |  +0.9 ( +3.9,  -1.1) | warm>cold single small(<5)  | LATE     | 60 60  0 20 100 100  0
+2009-12-08 refore |  2d (06 Dec) | dry 7 |  0.64 /  12.0,  12.0 |  -1.9 ( -1.9,  -1.9) | cool      single mid(5-12)  | LATE     |  0 40  0  0 60 20  0
+2010-01-23 refore |  6d (17 Jan) | dry 4 |  8.05 /  28.9,  25.9 |  +1.6 ( +3.7,  -1.2) | warm>cold train  big(12+)   | LATE     | 80 60 80 80 100 60  0
+2010-02-22 refore |  3d (19 Feb) | dry 7 |  1.26 /   3.0,   3.0 |  +2.1 ( +4.8,  +0.5) | warm>cold multi  small(<5)  | never    |  0  0  0  0 40 20  0
+2010-03-05 refore |  2d (02 Mar) | dry 2 |  0.94 /   6.0,   6.0 |  +0.1 ( +2.6,  -1.0) | warm>cold single mid(5-12)  | LATE     |  0  0 20 20 80 60  0
+2010-04-01 refore |  2d (30 Mar) | dry 4 |  1.05 /   3.0,   3.0 |  +1.2 ( +3.1,  -1.7) | warm>cold single small(<5)  | weak     | 60 100  0 40 20  0  0
+2010-11-24 refore |  5d (19 Nov) | dry 7 |  5.06 /  30.0,  15.0 |  -0.6 ( +4.2,  -1.0) | warm>cold train  big(12+)   | POSSIBLE | 60 60 60 80 60  0  0
+2010-11-28 refore |  1d (27 Nov) | dry 3 |  1.08 /   6.0,   6.0 |  -1.2 ( -1.2,  -1.2) | cool      single mid(5-12)  | never    |  0  0  0 20  0  0  0
+2010-12-30 refore |  2d (28 Dec) | dry 2 |  3.12 /   4.0,   4.0 |  +2.8 ( +4.4,  +1.9) | mild      single small(<5)  | never    |  0 20 40 20  0  0  0
+2011-01-03 refore |  3d (31 Dec) | dry 1 |  2.16 /   6.1,   6.1 |  +2.1 ( +2.1,  +2.1) | mild      multi  mid(5-12)  | never    |  0  0 20 20  0  0  0
+2011-01-31 refore |  2d (29 Jan) | dry 7 |  0.80 /   3.5,   3.5 |  +1.3 ( +5.6,  +1.3) | warm>cold single small(<5)  | never    |  0  0  0  0  0  0  0
+2011-02-20 refore |  5d (15 Feb) | dry 7 |  6.11 /  20.5,  12.5 |  +0.1 ( +2.4,  -0.3) | mild      train  big(12+)   | POSSIBLE | 40  0 80 100 60 100  0
+2011-02-26 refore |  2d (24 Feb) | dry 4 |  1.50 /  10.0,  10.0 |  -0.5 ( -0.5,  -0.5) | cool      single mid(5-12)  | POSSIBLE | 40 20 20 80 100 100 100
+2012-02-15 refore |  4d (11 Feb) | dry 3 |  0.80 /  10.0,  10.0 |  -0.1 ( +4.6,  +1.5) | warm>cold multi  mid(5-12)  | never    | 20  0  0  0  0  0  0
+2012-03-19 refore |  5d (14 Mar) | dry 7 |  4.05 /  22.0,  22.0 |  +1.8 ( +6.8,  -3.1) | warm>cold train  big(12+)   | POSSIBLE | 60 100 80 100 100  0  0
+2012-11-11 refore |  2d (08 Nov) | dry 7 |  0.46 /   6.5,   6.5 |  -1.4 ( +1.6,  -2.7) | warm>cold single mid(5-12)  | never    |  0  0 20  0  0  0  0
+2012-12-24 refore |  3d (21 Dec) | dry 2 |  3.91 /   8.5,   8.5 |  +1.4 ( +1.5,  +1.5) | mild      multi  mid(5-12)  | LATE     | 60 20 20 80 100 60  0
+2012-12-27 refore |  2d (25 Dec) | dry 1 |  1.33 /   4.0,   4.0 |  +0.6 ( +2.3,  -0.3) | mild      single small(<5)  | LATE     | 20 40 20 40 60 100  0
+2013-12-08 refore |  2d (06 Dec) | dry 1 |  1.07 /  16.0,  16.0 |  -4.0 ( -3.5,  -4.0) | cold      single big(12+)   | never    |  0  0 40 40  0  0  0
+2014-04-03 refore |  3d (31 Mar) | dry 1 |  1.14 /   7.5,   7.5 |  +0.0 ( +0.5,  -2.0) | mild      multi  mid(5-12)  | POSSIBLE |  0 40 60 40 20 -- --
+2015-11-26 refore |  2d (24 Nov) | dry 7 |  0.73 /   3.0,   3.0 |  -1.0 ( -0.7,  -2.4) | cool      single small(<5)  | weak     | 20  0  0  0 40  0  0
+2015-12-14 refore |  1d (13 Dec) | dry 1 |  0.94 /   4.0,   4.0 |  -0.2 ( -0.2,  -0.2) | cool      single small(<5)  | weak     |  0 20 60 100 20  0 20
+2015-12-25 refore |  6d (19 Dec) | dry 5 |  3.20 /  12.1,  11.1 |  +3.7 ( +6.4,  -2.7) | warm>cold train  mid(5-12)  | POSSIBLE |  0 80  0 80 80 20 40
+2016-01-08 refore |  3d (04 Jan) | dry 7 |  1.70 /   9.1,   9.1 |  +2.2 ( +3.9,  +0.9) | mild      multi  mid(5-12)  | POSSIBLE | 40 60 60 40 80 40  0
+2016-02-01 refore |  3d (29 Jan) | dry 5 |  2.74 /   5.8,   5.8 |  +4.2 ( +8.4,  +0.7) | warm>cold multi  mid(5-12)  | POSSIBLE |  0 60 40 20  0  0  0
+2017-01-13 gefs11 | 11d (02 Jan) | dry 1 | 14.80 /  14.5,  11.0 |  +4.1 ( +7.2,  +0.4) | warm>cold train  mid(5-12)  | LATE     | 57 43 100 95 100  0  0
+2017-01-24 gefs11 |  6d (18 Jan) | dry 5 |  6.79 /  39.9,  27.2 |  +0.2 ( +2.2,  -1.9) | warm>cold train  big(12+)   | FLY      | 100 86 95 100 100 100  0
+2017-02-28 gefs11 |  2d (26 Feb) | dry 4 |  0.29 /   3.0,   3.0 |  -2.3 ( -0.4,  -2.5) | cold      single small(<5)  | weak     | 86 71  0  5  0  0  0
+2017-03-07 gefs11 |  2d (04 Mar) | dry 1 |  0.96 /   8.7,   8.7 |  -2.2 ( +4.3,  -2.2) | warm>cold single mid(5-12)  | FLY      | 33 95 100 100 100  0  0
+2018-02-23 gefs11 |  1d (22 Feb) | dry 2 |  0.72 /   8.5,   8.5 |  -5.1 ( -5.1,  -5.1) | cold      single mid(5-12)  | never    |  0  0 10  5  0  0  0
+2018-03-04 gefs11 |  4d (28 Feb) | dry 1 |  5.45 /  20.4,  18.8 |  -0.2 ( +0.9,  -2.4) | cool      multi  big(12+)   | FLY      | 95 100 100 100 100 90  0
+2018-03-17 gefs11 |  4d (13 Mar) | dry 2 |  3.54 /   9.0,   9.0 |  +1.7 ( +4.4,  -1.2) | warm>cold multi  mid(5-12)  | POSSIBLE | 24 62 62 52 57 100 67
+2018-12-02 gefs11 |  5d (27 Nov) | dry 3 |  4.86 /  11.0,  11.0 |  +2.7 ( +7.3,  -1.1) | warm>cold train  mid(5-12)  | LATE     | 48 48 62 71 86  0  0
+2019-01-22 gefs11 |  1d (20 Jan) | dry 2 |  1.17 /   3.8,   3.8 |  +1.5 ( +1.5,  +1.5) | mild      single small(<5)  | LATE     |  0  5 14 24 52 76  0
+2019-02-06 gefs11 |  5d (01 Feb) | dry 7 |  8.27 /  28.0,  25.5 |  +0.9 ( +6.2,  -5.5) | warm>cold train  big(12+)   | LATE     | 19 57 95 100 100 100  0
+2019-02-11 gefs11 |  3d (08 Feb) | dry 2 |  1.92 /  22.5,  22.5 |  -3.5 ( -2.4,  -3.9) | cold      multi  big(12+)   | LATE     |  5 43 57 86 100 100  0
+2019-02-18 gefs11 |  6d (12 Feb) | dry 1 |  5.43 /  20.0,  12.2 |  +2.4 ( +4.4,  -4.7) | warm>cold train  big(12+)   | LATE     | 24 48 86 86 95 38  0
+2019-03-11 gefs11 |  6d (05 Mar) | dry 2 |  2.36 /   3.0,   3.0 |  +2.2 ( +4.4,  +1.2) | warm>cold train  small(<5)  | never    | 10 19  0  0  0  0  0
+2020-01-17 gefs11 |  1d (16 Jan) | dry 7 |  0.71 /   4.5,   4.5 |  -2.0 ( -2.0,  -2.0) | cool      single small(<5)  | FLY      | 19 76 95 90 71 76 100
+2020-03-18 gefs11 |  5d (13 Mar) | dry 1 |  2.91 /   3.4,   3.4 |  +0.5 ( +6.0,  -2.5) | warm>cold train  small(<5)  | LATE     | 48 33 43 95 86 29  0
+2020-03-27 gefs11 |  4d (23 Mar) | dry 1 |  1.06 /   4.1,   4.1 |  +0.7 ( +3.4,  +0.3) | warm>cold multi  small(<5)  | never    | 10  0  5  0  0  0  0
+2020-11-09 gefs+e |  3d (06 Nov) | dry 7 |  0.62 /   3.0,   3.0 |  -0.3 ( +1.6,  -0.9) | cool      multi  small(<5)  | never    |  3 10 13  0  0  0  0
+2021-01-30 gefs+e |  6d (24 Jan) | dry 1 |  6.00 /  19.5,  13.5 |  +0.6 ( +1.4,  +0.2) | mild      train  big(12+)   | POSSIBLE | 52 65 84 90 100 94  0
+2021-03-16 gefs+e |  2d (14 Mar) | dry 2 |  0.53 /   4.0,   4.0 |  -1.2 ( +3.7,  -1.2) | warm>cold single small(<5)  | never    |  3 16  3 13 13  3  0
+2021-12-15 gefs+e |  3d (12 Dec) | dry 2 |  3.36 /  11.0,  11.0 |  +1.9 ( +2.8,  +1.5) | mild      multi  mid(5-12)  | FLY      | 77 77 97 94 100 100  0
+2021-12-26 gefs+e |  4d (22 Dec) | dry 5 |  4.20 /   9.5,   9.5 |  +3.3 ( +5.1,  +0.2) | warm>cold multi  mid(5-12)  | LATE     | 39 35 26 61 65 52 42
+2021-12-30 gefs+e |  8d (22 Dec) | dry 5 |  5.56 /  29.1,  12.0 |  +1.4 ( +5.1,  +0.1) | warm>cold train  big(12+)   | LATE     | 42 65 90 81 42 23  0
+2022-11-09 gefs+e |  4d (05 Nov) | dry 2 |  3.64 /   5.0,   5.0 |  +2.3 ( +9.9,  +1.3) | warm>cold multi  mid(5-12)  | LATE     | 55 71 55 68 94 90 77
+2022-12-12 gefs+e |  2d (10 Dec) | dry 5 |  4.18 /  15.0,  15.0 |  +2.8 ( +4.3,  +0.7) | warm>cold single big(12+)   | POSSIBLE | 10 68 100 97 94 94  0
+2023-01-17 gefs+e |  4d (13 Jan) | dry 1 |  4.01 /  11.5,  11.5 |  +2.0 ( +3.4,  +1.1) | mild      multi  mid(5-12)  | LATE     | 16 32 42 45 94  3  0
+2023-01-20 gefs+e |  1d (18 Jan) | dry 1 |  0.30 /   3.0,   3.0 |  +0.2 ( +0.2,  +0.2) | mild      single small(<5)  | never    | 39  6 13 16  0  0  0
+2023-01-30 gefs+e |  1d (29 Jan) | dry 7 |  1.70 /   3.0,   3.0 |  -0.7 ( -0.7,  -0.7) | cool      single small(<5)  | never    |  3  6  0  0  3  0  0
+2023-03-02 gefs+e |  8d (21 Feb) | dry 6 |  7.33 /  92.5,  25.5 |  -1.9 ( -0.6,  -1.9) | cool      train  big(12+)   | LATE     | 100 100 100 100 100 100  0
+2023-03-07 gefs+e |  3d (04 Mar) | dry 3 |  1.50 /  16.5,  16.5 |  -2.3 ( -1.4,  -4.5) | cold      multi  big(12+)   | POSSIBLE | 23 26 61 97 61 10  0
+2024-01-04 gefs+e |  2d (02 Jan) | dry 2 |  1.24 /   6.0,   6.0 |  +0.2 ( +0.9,  +0.2) | mild      single mid(5-12)  | never    |  3  4  0  2 10 35  0
+2024-01-07 gefs+e |  1d (06 Jan) | dry 2 |  0.45 /   6.0,   6.0 |  -2.1 ( -2.1,  -2.1) | cold      single mid(5-12)  | weak     | 45 20 31 13 26  3 10
+2024-02-08 gefs+e |  8d (31 Jan) | dry 6 |  5.28 /   5.0,   5.0 |  +2.6 ( +4.2,  -1.5) | warm>cold train  mid(5-12)  | LATE     |  8 10 16 12  8 14 49
+2024-02-21 gefs+e |  4d (17 Feb) | dry 2 |  2.45 /   3.0,   3.0 |  +4.5 ( +5.0,  +2.5) | mild      multi  small(<5)  | never    | 26 32  0  0  0  0  0
+2024-03-04 gefs+e |  4d (29 Feb) | dry 2 |  0.65 /   7.0,   7.0 |  +1.2 ( +3.5,  -1.3) | warm>cold multi  mid(5-12)  | FLY      | 100 90 100 98 90 94  0
+2025-03-15 gefs+e |  3d (12 Mar) | dry 5 |  6.95 /  11.9,  11.9 |  -0.2 ( +1.1,  -0.7) | cool      multi  mid(5-12)  | FLY      | 87 84 94 100 100 49  0
+2026-02-20 gefs+e |  5d (15 Feb) | dry 3 |  4.63 /  35.0,  30.0 |  -0.6 ( +4.0,  -2.0) | warm>cold train  big(12+)   | FLY      | 94 81 92 90 100 100  0
+
+== big forecasts (21/31/50 versions), Jan 2017 - Mar 2026: 36 prizes
+  by temperature:
+    cold         5 prizes: FLY 0, POSSIBLE 1, LATE 1, weak 2, never 1
+    cool         6 prizes: FLY 3, POSSIBLE 0, LATE 1, weak 0, never 2
+    mild         7 prizes: FLY 1, POSSIBLE 1, LATE 2, weak 0, never 3
+    warm>cold   18 prizes: FLY 4, POSSIBLE 2, LATE 9, weak 0, never 3
+  by length:
+    multi       13 prizes: FLY 4, POSSIBLE 2, LATE 4, weak 0, never 3
+    single      11 prizes: FLY 2, POSSIBLE 1, LATE 1, weak 2, never 5
+    train       12 prizes: FLY 2, POSSIBLE 1, LATE 8, weak 0, never 1
+  by amount:
+    big(12+)    11 prizes: FLY 3, POSSIBLE 3, LATE 5, weak 0, never 0
+    mid(5-12)   14 prizes: FLY 4, POSSIBLE 1, LATE 6, weak 1, never 2
+    small(<5)   11 prizes: FLY 1, POSSIBLE 0, LATE 2, weak 1, never 7
+  by dry days before:
+    1            9 prizes: FLY 2, POSSIBLE 1, LATE 4, weak 0, never 2
+    2+          27 prizes: FLY 6, POSSIBLE 3, LATE 9, weak 2, never 7
+
+== 5-version reforecast, Nov 2000 - Dec 2016 (FLY needs 5 of 5): 67 prizes
+  by temperature:
+    cold         3 prizes: FLY 0, POSSIBLE 0, LATE 1, weak 0, never 2
+    cool        15 prizes: FLY 3, POSSIBLE 3, LATE 6, weak 2, never 1
+    mild        19 prizes: FLY 1, POSSIBLE 7, LATE 5, weak 0, never 6
+    warm>cold   30 prizes: FLY 1, POSSIBLE 9, LATE 11, weak 2, never 7
+  by length:
+    multi       22 prizes: FLY 0, POSSIBLE 6, LATE 10, weak 1, never 5
+    single      32 prizes: FLY 5, POSSIBLE 8, LATE 7, weak 3, never 9
+    train       13 prizes: FLY 0, POSSIBLE 5, LATE 6, weak 0, never 2
+  by amount:
+    big(12+)    13 prizes: FLY 1, POSSIBLE 5, LATE 6, weak 0, never 1
+    mid(5-12)   33 prizes: FLY 4, POSSIBLE 12, LATE 10, weak 1, never 6
+    small(<5)   21 prizes: FLY 0, POSSIBLE 2, LATE 7, weak 3, never 9
+  by dry days before:
+    1           26 prizes: FLY 4, POSSIBLE 6, LATE 7, weak 1, never 8
+    2+          41 prizes: FLY 1, POSSIBLE 13, LATE 16, weak 3, never 8

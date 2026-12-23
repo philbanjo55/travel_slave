@@ -1,0 +1,47 @@
+prize | storm first wet day, wet days | station water/fresh | watcher | best forecast on S-2 (decision morning): days to clear day, storm seen %, water mm, T850, snow as read p10/50/90, >=5 in %, dry day %, payoff5 % -> what blocks | same on S-3
+2017-01-13 | 02 Jan 11d | 14.80/11.0 | LATE     | no run || no run
+2017-01-24 | 18 Jan 6d | 6.79/27.2 | FLY      | gefs1 L8 storm 100% 106mm T+0.1 snow 16.7/24.6/34.8 >=5in 100% dry 100% pay5 90% -> clears 9 in 10 || gefs1 L9 storm 100% 72mm T-0.2 snow 9.8/16.3/24.5 >=5in 95% dry 29% pay5 n/a% -> horizon
+2017-02-28 | 26 Feb 2d | 0.29/3.0 | weak     | gefs1 L4 storm 5% 1mm T-2.6 snow 0.2/0.4/1.4 >=5in 5% dry 100% pay5 5% -> storm not seen || gefs1 L5 storm 0% 3mm T-3.4 snow 0.3/1.0/2.6 >=5in 0% dry 100% pay5 0% -> storm not seen
+2017-03-07 | 04 Mar 2d | 0.96/8.7 | FLY      | gefs1 L5 storm 100% 26mm T-1.7 snow 6.8/8.7/10.6 >=5in 100% dry 100% pay5 95% -> clears 9 in 10 || gefs1 L6 storm 95% 30mm T-1.8 snow 5.4/8.7/11.8 >=5in 95% dry 100% pay5 95% -> clears 9 in 10
+2018-02-23 | 22 Feb 1d | 0.72/8.5 | never    | gefs1 L3 storm 0% 4mm T-4.6 snow 0.7/1.5/2.4 >=5in 0% dry 90% pay5 0% -> storm not seen || gefs1 L4 storm 5% 0mm T-4.8 snow 0.0/0.1/2.6 >=5in 5% dry 86% pay5 5% -> storm not seen
+2018-03-04 | 28 Feb 4d | 5.45/18.8 | FLY      | gefs1 L6 storm 100% 46mm T-1.5 snow 7.5/13.8/19.4 >=5in 100% dry 100% pay5 100% -> clears 9 in 10 || gefs1 L7 storm 100% 49mm T-2.2 snow 9.8/16.5/20.6 >=5in 100% dry 95% pay5 90% -> clears 9 in 10
+2018-03-17 | 13 Mar 4d | 3.54/9.0 | POSSIBLE | gefs1 L6 storm 100% 67mm T+2.3 snow 5.9/8.8/13.3 >=5in 95% dry 86% pay5 62% -> 6-9 in 10 || gefs1 L7 storm 100% 53mm T+1.4 snow 4.3/9.9/13.9 >=5in 81% dry 43% pay5 19% -> dry day / last-3-reports not agreed
+2018-12-02 | 27 Nov 5d | 4.86/11.0 | LATE     | gefs1 L7 storm 95% 40mm T+2.2 snow 1.7/5.6/8.7 >=5in 52% dry 100% pay5 48% -> snow reading under bar || gefs1 L8 storm 100% 62mm T+3.4 snow 1.4/3.9/8.6 >=5in 43% dry 86% pay5 19% -> snow reading under bar
+2019-01-22 | 20 Jan 1d | 1.17/3.8 | LATE     | gefs1 L4 storm 52% 13mm T+1.0 snow 0.3/2.8/7.4 >=5in 24% dry 100% pay5 24% -> storm not seen || gefs1 L5 storm 38% 12mm T+1.7 snow 0.1/2.0/6.6 >=5in 14% dry 100% pay5 14% -> storm not seen
+2019-02-06 | 01 Feb 5d | 8.27/25.5 | LATE     | gefs1 L7 storm 100% 42mm T+1.7 snow 4.0/6.1/10.8 >=5in 62% dry 95% pay5 10% -> dry day / last-3-reports not agreed || gefs1 L8 storm 95% 51mm T+3.2 snow 1.6/3.4/6.9 >=5in 24% dry 86% pay5 0% -> snow reading under bar
+2019-02-11 | 08 Feb 3d | 1.92/22.5 | LATE     | gefs1 L5 storm 62% 22mm T-3.7 snow 1.9/8.0/15.2 >=5in 62% dry 90% pay5 57% -> dry day / last-3-reports not agreed || gefs1 L6 storm 43% 12mm T-3.6 snow 1.4/4.3/8.5 >=5in 43% dry 90% pay5 43% -> storm not seen
+2019-02-18 | 12 Feb 6d | 5.43/12.2 | LATE     | gefs1 L8 storm 100% 91mm T+3.6 snow 2.1/8.1/13.0 >=5in 76% dry 81% pay5 29% -> dry day / last-3-reports not agreed || gefs1 L9 storm 100% 85mm T+2.4 snow 4.8/10.8/19.8 >=5in 86% dry 57% pay5 n/a% -> horizon
+2019-03-11 | 05 Mar 6d | 2.36/3.0 | never    | gefs1 L8 storm 100% 47mm T+2.1 snow 2.4/4.3/9.5 >=5in 48% dry 48% pay5 0% -> snow reading under bar || gefs1 L9 storm 100% 56mm T+2.4 snow 3.1/5.7/10.0 >=5in 52% dry 62% pay5 n/a% -> horizon
+2020-01-17 | 16 Jan 1d | 0.71/4.5 | FLY      | gefs1 L3 storm 90% 15mm T-3.0 snow 4.7/5.5/6.8 >=5in 71% dry 100% pay5 71% -> 6-9 in 10 || gefs1 L4 storm 100% 17mm T-2.9 snow 5.0/6.4/8.0 >=5in 90% dry 100% pay5 90% -> clears 9 in 10
+2020-03-18 | 13 Mar 5d | 2.91/3.4 | LATE     | gefs1 L7 storm 100% 31mm T-1.4 snow 6.9/9.8/11.7 >=5in 95% dry 67% pay5 33% -> dry day / last-3-reports not agreed || gefs1 L8 storm 86% 27mm T-2.1 snow 3.8/9.8/13.2 >=5in 71% dry 29% pay5 0% -> dry day / last-3-reports not agreed
+2020-03-27 | 23 Mar 4d | 1.06/4.1 | never    | gefs1 L6 storm 57% 14mm T-0.3 snow 2.4/3.5/4.5 >=5in 10% dry 95% pay5 0% -> storm not seen || gefs1 L7 storm 86% 20mm T+0.5 snow 2.2/3.6/6.7 >=5in 24% dry 100% pay5 5% -> snow reading under bar
+2020-11-09 | 06 Nov 3d | 0.62/3.0 | never    | gefs L5 storm 81% 28mm T+0.4 snow 1.1/3.2/5.1 >=5in 13% dry 100% pay5 13% -> snow reading under bar || gefs L6 storm 55% 14mm T+0.3 snow 0.1/1.8/5.0 >=5in 10% dry 100% pay5 6% -> storm not seen
+2021-01-30 | 24 Jan 6d | 6.00/13.5 | POSSIBLE | gefs L8 storm 100% 126mm T+0.4 snow 8.4/15.2/23.3 >=5in 97% dry 77% pay5 61% -> 6-9 in 10 || gefs L9 storm 100% 143mm T-0.0 snow 10.2/16.6/24.1 >=5in 97% dry 71% pay5 n/a% -> horizon
+2021-03-16 | 14 Mar 2d | 0.53/4.0 | never    | gefs L4 storm 65% 18mm T-1.7 snow 0.0/3.0/5.3 >=5in 13% dry 100% pay5 13% -> snow reading under bar || gefs L5 storm 42% 11mm T-1.7 snow 0.3/1.9/3.6 >=5in 3% dry 94% pay5 3% -> storm not seen
+2021-12-15 | 12 Dec 3d | 3.36/11.0 | FLY      | gefs L5 storm 100% 123mm T+1.3 snow 8.2/11.2/12.8 >=5in 100% dry 97% pay5 97% -> clears 9 in 10 || gefs L6 storm 100% 123mm T+2.0 snow 5.2/8.9/12.6 >=5in 90% dry 87% pay5 77% -> 6-9 in 10
+2021-12-26 | 22 Dec 4d | 4.20/9.5 | LATE     | gefs L6 storm 100% 133mm T+3.2 snow 0.3/6.4/21.3 >=5in 58% dry 48% pay5 35% -> snow reading under bar || gefs L7 storm 87% 113mm T+3.3 snow 0.1/6.3/19.6 >=5in 52% dry 74% pay5 39% -> snow reading under bar
+2021-12-30 | 22 Dec 8d | 5.56/12.0 | LATE     | no run || no run
+2022-11-09 | 05 Nov 4d | 3.64/5.0 | LATE     | gefs L6 storm 94% 65mm T-0.0 snow 2.6/7.2/12.3 >=5in 71% dry 97% pay5 71% -> 6-9 in 10 || gefs L7 storm 100% 56mm T+0.3 snow 1.9/5.9/12.0 >=5in 58% dry 84% pay5 55% -> snow reading under bar
+2022-12-12 | 10 Dec 2d | 4.18/15.0 | POSSIBLE | gefs L4 storm 100% 99mm T+1.2 snow 7.2/8.1/11.7 >=5in 100% dry 97% pay5 97% -> clears 9 in 10 || gefs L5 storm 100% 93mm T+0.4 snow 5.7/9.3/12.7 >=5in 97% dry 100% pay5 100% -> clears 9 in 10
+2023-01-17 | 13 Jan 4d | 4.01/11.5 | LATE     | gefs L6 storm 100% 111mm T+2.1 snow 3.6/6.1/11.0 >=5in 58% dry 58% pay5 29% -> snow reading under bar || gefs L7 storm 100% 96mm T+1.9 snow 2.2/5.9/11.9 >=5in 61% dry 35% pay5 16% -> dry day / last-3-reports not agreed
+2023-01-20 | 18 Jan 1d | 0.30/3.0 | never    | gefs L4 storm 65% 14mm T-2.2 snow 1.4/2.7/4.4 >=5in 3% dry 100% pay5 3% -> snow reading under bar || gefs L5 storm 61% 15mm T-2.2 snow 0.3/3.0/4.1 >=5in 0% dry 100% pay5 0% -> snow reading under bar
+2023-01-30 | 29 Jan 1d | 1.70/3.0 | never    | gefs L3 storm 10% 8mm T-0.6 snow 0.6/1.4/1.9 >=5in 0% dry 100% pay5 3% -> storm not seen || gefs L4 storm 35% 10mm T-1.2 snow 0.2/1.7/2.8 >=5in 0% dry 97% pay5 0% -> storm not seen
+2023-03-02 | 21 Feb 8d | 7.33/25.5 | LATE     | no run || no run
+2023-03-07 | 04 Mar 3d | 1.50/16.5 | POSSIBLE | gefs L5 storm 100% 36mm T-2.1 snow 4.4/6.9/11.8 >=5in 84% dry 81% pay5 55% -> dry day / last-3-reports not agreed || gefs L6 storm 58% 17mm T-2.6 snow 0.1/3.1/8.3 >=5in 39% dry 84% pay5 26% -> storm not seen
+2024-01-04 | 02 Jan 2d | 1.24/6.0 | never    | ecmwf L4 storm 53% 14mm T+1.5 snow 0.3/1.2/3.7 >=5in 2% dry 100% pay5 2% -> storm not seen || gefs L5 storm 32% 5mm T+1.3 snow 0.0/0.4/2.6 >=5in 0% dry 100% pay5 0% -> storm not seen
+2024-01-07 | 06 Jan 1d | 0.45/6.0 | weak     | gefs L3 storm 77% 17mm T-2.4 snow 1.7/3.3/6.1 >=5in 26% dry 100% pay5 26% -> snow reading under bar || gefs L4 storm 65% 16mm T-3.0 snow 1.8/3.1/4.7 >=5in 6% dry 100% pay5 13% -> snow reading under bar
+2024-02-08 | 31 Jan 8d | 5.28/5.0 | LATE     | no run || no run
+2024-02-21 | 17 Feb 4d | 2.45/3.0 | never    | gefs L6 storm 100% 106mm T+2.9 snow 1.9/3.4/7.7 >=5in 32% dry 81% pay5 32% -> snow reading under bar || gefs L7 storm 100% 135mm T+3.1 snow 2.0/3.9/7.6 >=5in 45% dry 84% pay5 26% -> snow reading under bar
+2024-03-04 | 29 Feb 4d | 0.65/7.0 | FLY      | gefs L6 storm 100% 126mm T+0.5 snow 8.3/12.8/16.2 >=5in 100% dry 90% pay5 90% -> clears 9 in 10 || ecmwf L7 storm 100% 124mm T+0.3 snow 13.3/16.5/21.5 >=5in 100% dry 100% pay5 100% -> clears 9 in 10
+2025-03-15 | 12 Mar 3d | 6.95/11.9 | FLY      | gefs L5 storm 100% 90mm T+0.1 snow 7.6/9.8/14.3 >=5in 97% dry 94% pay5 90% -> clears 9 in 10 || gefs L6 storm 100% 75mm T-0.3 snow 7.6/8.8/11.6 >=5in 100% dry 81% pay5 81% -> 6-9 in 10
+2026-02-20 | 15 Feb 5d | 4.63/30.0 | FLY      | gefs L7 storm 100% 159mm T-0.9 snow 14.7/20.6/27.8 >=5in 100% dry 94% pay5 84% -> 6-9 in 10 || gefs L8 storm 100% 138mm T-0.4 snow 8.3/19.2/27.6 >=5in 94% dry 68% pay5 55% -> dry day / last-3-reports not agreed
+
+what blocked on the decision morning S-2, by the watcher grade:
+  FLY {'6-9 in 10': 2, 'clears 9 in 10': 6}
+  POSSIBLE {'6-9 in 10': 2, 'clears 9 in 10': 1, 'dry day / last-3-reports not agreed': 1}
+  LATE {'6-9 in 10': 1, 'dry day / last-3-reports not agreed': 4, 'no run': 4, 'snow reading under bar': 3, 'storm not seen': 1}
+  weak {'snow reading under bar': 1, 'storm not seen': 1}
+  never {'snow reading under bar': 5, 'storm not seen': 4}
+  all 36: {'no run': 4, 'clears 9 in 10': 7, 'storm not seen': 6, '6-9 in 10': 5, 'snow reading under bar': 9, 'dry day / last-3-reports not agreed': 5}
+on S-3:
+  all 36: {'no run': 4, 'horizon': 4, 'storm not seen': 9, 'clears 9 in 10': 5, 'dry day / last-3-reports not agreed': 4, 'snow reading under bar': 8, '6-9 in 10': 2}

@@ -1,0 +1,152 @@
+2017-01-13 Fri | 2 rep 8.0 in, 3 rep 11.0 | wet spell from 01-07, snow run from 01-10 | snow 1in+ in the 6 d before: [] | wet 1,2 d before snow: [True, True]
+   -> not called | stored mornings 9 | first level seen (days back): {'UNDER THE BAR': 7, 'LATE': 5} | workable mornings (back, src, L, share5): [(8, 'gefs', 6, 0.14), (8, 'gefs', 7, 0.24), (8, 'gefs', 8, 0.29)]
+      max 5in share 1.0 at -5 | before late 0.29 at -8 | max 3in share 1.0 | max 5in storm share (no dry test) 1.0
+      -9:none(G3/21,sf3) -8:none(G6/21,sf2) -7:UNDER THE BAR(G12/21,sf0) -6:none(G9/21,sf0) -5:LATE(G21/21,sf0) -4:LATE(G20/21,sf0) -3:LATE(G21/21,sf0) -2:none(G0/21,sf0) -1:none(G0/21,sf0)
+2017-01-24 Tue | 2 rep 26.2 in, 3 rep 27.2 | wet spell from 01-18, snow run from 01-18 | snow 1in+ in the 6 d before: [('01-12', 2.0078740157480315)] | wet 1,2 d before snow: [False, False]
+   -> STRONG 2017-01-16 (8 d before the prize) | stored mornings 9 | first level seen (days back): {'HEADS-UP': 9, 'FLY TOMORROW': 8, 'LATE': 7} | workable mornings (back, src, L, share5): [(8, 'gefs', 6, 0.38), (8, 'gefs', 7, 0.57), (8, 'gefs', 8, 0.9)]
+      max 5in share 1.0 at -7 | before late 0.9 at -8 | max 3in share 1.0 | max 5in storm share (no dry test) 1.0
+      -9:HEADS-UP(G12/21,sf3) -8:FLY TOMORROW(G19/21,sf2) -7:LATE(G21/21,sf1) -6:LATE(G18/21,sf0) -5:LATE(G20/21,sf0) -4:LATE(G21/21,sf0) -3:LATE(G21/21,sf0) -2:LATE(G21/21,sf0) -1:none(G0/21,sf0)
+2017-02-28 Tue | 2 rep 3.0 in, 3 rep 3.0 | wet spell from 02-26, snow run from 02-26 | snow 1in+ in the 6 d before: [] | wet 1,2 d before snow: [False, False]
+   -> not called | stored mornings 9 | first level seen (days back): {'HEADS-UP': 7} | workable mornings (back, src, L, share5): [(4, 'gefs', 3, 0.05), (4, 'gefs', 4, 0.05), (4, 'gefs', 5, 0.0)]
+      max 5in share 0.86 at -7 | before late 0.86 at -7 | max 3in share 0.86 | max 5in storm share (no dry test) 0.9
+      -9:none(G2/21,sf6) -8:none(G3/21,sf5) -7:HEADS-UP(G18/21,sf4) -6:HEADS-UP(G15/21,sf3) -5:none(G0/21,sf3) -4:none(G1/21,sf2) -3:none(G0/21,sf1) -2:none(G0/21,sf0) -1:none(G0/21,sf2)
+2017-03-07 Tue | 2 rep 6.5 in, 3 rep 8.7 | wet spell from 03-07, snow run from 03-04 | snow 1in+ in the 6 d before: [('02-26', 2.9921259842519685)] | wet 1,2 d before snow: [False, False]
+   -> STRONG 2017-03-02 (5 d before the prize) | stored mornings 9 | first level seen (days back): {'HEADS-UP': 6, 'FLY TOMORROW': 5, 'LATE': 4} | workable mornings (back, src, L, share5): [(5, 'gefs', 3, 0.9), (5, 'gefs', 4, 1.0), (5, 'gefs', 5, 0.95)]
+      max 5in share 1.0 at -5 | before late 1.0 at -5 | max 3in share 1.0 | max 5in storm share (no dry test) 1.0
+      -9:none(G1/21,sf8) -8:none(G3/21,sf7) -7:none(G7/21,sf5) -6:HEADS-UP(G20/21,sf3) -5:FLY TOMORROW(G21/21,sf2) -4:LATE(G21/21,sf1) -3:LATE(G21/21,sf0) -2:none(G0/21,sf0) -1:none(G0/21,sf2)
+2018-02-23 Fri | 2 rep 8.5 in, 3 rep 8.5 | wet spell from 02-22, snow run from 02-22 | snow 1in+ in the 6 d before: [] | wet 1,2 d before snow: [False, False]
+   -> not called | stored mornings 9 | first level seen (days back): {} | workable mornings (back, src, L, share5): []
+      max 5in share 0.1 at -9 | before late 0.1 at -9 | max 3in share 0.19 | max 5in storm share (no dry test) 0.14
+      -9:none(G2/21,sf8) -8:none(G2/21,sf7) -7:none(G2/21,sf8) -6:none(G2/21,sf7) -5:none(G2/21,sf4) -4:none(G1/21,sf3) -3:none(G1/21,sf1) -2:none(G0/21,sf0) -1:none(G1/21,sf0)
+2018-03-04 Sun | 2 rep 16.0 in, 3 rep 18.8 | wet spell from 02-28, snow run from 02-28 | snow 1in+ in the 6 d before: [('02-22', 8.503937007874017)] | wet 1,2 d before snow: [False, True]
+   -> STRONG 2018-02-26 (6 d before the prize) | stored mornings 9 | first level seen (days back): {'HEADS-UP': 8, 'FLY TOMORROW': 6, 'LATE': 5} | workable mornings (back, src, L, share5): [(6, 'gefs', 4, 0.57), (6, 'gefs', 5, 1.0), (6, 'gefs', 6, 1.0)]
+      max 5in share 1.0 at -6 | before late 1.0 at -6 | max 3in share 1.0 | max 5in storm share (no dry test) 1.0
+      -9:none(G3/21,sf5) -8:HEADS-UP(G17/21,sf4) -7:HEADS-UP(G20/21,sf3) -6:FLY TOMORROW(G21/21,sf2) -5:LATE(G21/21,sf1) -4:LATE(G21/21,sf0) -3:LATE(G21/21,sf0) -2:LATE(G19/21,sf0) -1:none(G0/21,sf0)
+2018-03-17 Sat | 2 rep 7.7 in, 3 rep 9.0 | wet spell from 03-13, snow run from 03-14 | snow 1in+ in the 6 d before: [] | wet 1,2 d before snow: [True, False]
+   -> POSSIBLE 2018-03-11 (6 d) | stored mornings 9 | first level seen (days back): {'POSSIBLE': 6, 'LATE': 5, 'UNDER THE BAR': 3} | workable mornings (back, src, L, share5): [(6, 'gefs', 4, 0.29), (6, 'gefs', 5, 0.48), (6, 'gefs', 6, 0.62), (6, 'gefs', 7, 0.57)]
+      max 5in share 1.0 at -2 | before late 0.62 at -6 | max 3in share 1.0 | max 5in storm share (no dry test) 1.0
+      -9:none(G2/21,sf5) -8:none(G4/21,sf4) -7:none(G5/21,sf3) -6:POSSIBLE(G13/21,sf2) -5:LATE(G13/21,sf1) -4:LATE(G13/21,sf0) -3:UNDER THE BAR(G12/21,sf0) -2:LATE(G21/21,sf0) -1:LATE(G14/21,sf0)
+2018-12-02 Sun | 2 rep 11.0 in, 3 rep 11.0 | wet spell from 11-28, snow run from 11-30 | snow 1in+ in the 6 d before: [] | wet 1,2 d before snow: [True, True]
+   -> not called | stored mornings 9 | first level seen (days back): {'LATE': 5} | workable mornings (back, src, L, share5): [(7, 'gefs', 5, 0.24), (7, 'gefs', 6, 0.48), (7, 'gefs', 7, 0.48), (6, 'gefs', 4, 0.14), (6, 'gefs', 5, 0.29), (6, 'gefs', 6, 0.48), (6, 'gefs', 7, 0.38)]
+      max 5in share 0.86 at -3 | before late 0.48 at -7 | max 3in share 1.0 | max 5in storm share (no dry test) 0.62
+      -9:none(G1/21,sf5) -8:none(G6/21,sf3) -7:none(G10/21,sf2) -6:none(G10/21,sf2) -5:LATE(G13/21,sf1) -4:LATE(G15/21,sf0) -3:LATE(G18/21,sf0) -2:none(G0/21,sf0) -1:none(G0/21,sf0)
+2019-01-22 Tue | 2 rep 3.8 in, 3 rep 3.8 | wet spell from 01-22, snow run from 01-20 | snow 1in+ in the 6 d before: [] | wet 1,2 d before snow: [False, False]
+   -> not called | stored mornings 9 | first level seen (days back): {'UNDER THE BAR': 3, 'LATE': 2} | workable mornings (back, src, L, share5): [(4, 'gefs', 3, 0.24), (4, 'gefs', 4, 0.24)]
+      max 5in share 0.76 at -2 | before late 0.24 at -4 | max 3in share 1.0 | max 5in storm share (no dry test) 0.76
+      -9:none(G1/21,sf7) -8:none(G0/21,sf6) -7:none(G0/21,sf5) -6:none(G1/21,sf4) -5:none(G3/21,sf3) -4:none(G5/21,sf2) -3:UNDER THE BAR(G11/21,sf1) -2:LATE(G16/21,sf0) -1:none(G0/21,sf2)
+2019-02-06 Wed | 2 rep 23.0 in, 3 rep 25.5 | wet spell from 02-02, snow run from 02-02 | snow 1in+ in the 6 d before: [] | wet 1,2 d before snow: [False, False]
+   -> not called | stored mornings 9 | first level seen (days back): {'UNDER THE BAR': 6, 'LATE': 5} | workable mornings (back, src, L, share5): [(7, 'gefs', 5, 0.48), (7, 'gefs', 6, 0.19)]
+      max 5in share 1.0 at -4 | before late 0.48 at -7 | max 3in share 1.0 | max 5in storm share (no dry test) 1.0
+      -9:none(G8/21,sf4) -8:none(G5/21,sf3) -7:none(G10/21,sf2) -6:UNDER THE BAR(G12/21,sf1) -5:LATE(G20/21,sf1) -4:LATE(G21/21,sf0) -3:LATE(G21/21,sf0) -2:LATE(G21/21,sf0) -1:none(G0/21,sf0)
+2019-02-11 Mon | 2 rep 15.5 in, 3 rep 22.5 | wet spell from 02-08, snow run from 02-08 | snow 1in+ in the 6 d before: [('02-05', 2.9921259842519685), ('02-04', 20.0), ('02-03', 2.5196850393700787), ('02-02', 2.5196850393700787)] | wet 1,2 d before snow: [False, False]
+   -> not called | stored mornings 9 | first level seen (days back): {'UNDER THE BAR': 5, 'LATE': 4} | workable mornings (back, src, L, share5): [(5, 'gefs', 3, 0.0), (5, 'gefs', 4, 0.48), (5, 'gefs', 5, 0.57), (5, 'gefs', 6, 0.43)]
+      max 5in share 1.0 at -3 | before late 0.57 at -5 | max 3in share 1.0 | max 5in storm share (no dry test) 1.0
+      -9:none(G2/21,sf8) -8:none(G3/21,sf5) -7:none(G1/21,sf5) -6:none(G9/21,sf3) -5:UNDER THE BAR(G12/21,sf2) -4:LATE(G18/21,sf1) -3:LATE(G21/21,sf0) -2:LATE(G21/21,sf0) -1:none(G0/21,sf0)
+2019-02-18 Mon | 2 rep 5.2 in, 3 rep 12.2 | wet spell from 02-13, snow run from 02-14 | snow 1in+ in the 6 d before: [('02-10', 1.4960629921259843), ('02-09', 14.015748031496063), ('02-08', 7.0078740157480315)] | wet 1,2 d before snow: [True, False]
+   -> not called | stored mornings 9 | first level seen (days back): {'UNDER THE BAR': 6, 'LATE': 5} | workable mornings (back, src, L, share5): []
+      max 5in share 0.95 at -3 | before late 0.43 at -9 | max 3in share 1.0 | max 5in storm share (no dry test) 1.0
+      -9:none(G9/21,sf6) -8:none(G7/21,sf5) -7:none(G6/21,sf1) -6:UNDER THE BAR(G11/21,sf0) -5:LATE(G18/21,sf0) -4:LATE(G18/21,sf0) -3:LATE(G20/21,sf0) -2:none(G8/21,sf0) -1:none(G0/21,sf0)
+2019-03-11 Mon | 2 rep 3.0 in, 3 rep 3.0 | wet spell from 03-05, snow run from 03-09 | snow 1in+ in the 6 d before: [] | wet 1,2 d before snow: [True, True]
+   -> not called | stored mornings 9 | first level seen (days back): {} | workable mornings (back, src, L, share5): [(8, 'gefs', 6, 0.38), (8, 'gefs', 7, 0.19)]
+      max 5in share 0.38 at -9 | before late 0.38 at -9 | max 3in share 0.33 | max 5in storm share (no dry test) 0.1
+      -9:none(G8/21,sf3) -8:none(G8/21,sf2) -7:none(G6/21,sf1) -6:none(G5/21,sf0) -5:none(G1/21,sf0) -4:none(G2/21,sf0) -3:none(G0/21,sf0) -2:none(G0/21,sf0) -1:none(G0/21,sf0)
+2020-01-17 Fri | 2 rep 4.5 in, 3 rep 4.5 | wet spell from 01-16, snow run from 01-16 | snow 1in+ in the 6 d before: [] | wet 1,2 d before snow: [False, False]
+   -> STRONG 2020-01-13 (4 d before the prize) | stored mornings 9 | first level seen (days back): {'HEADS-UP': 7, 'FLY TOMORROW': 4, 'POSSIBLE': 3, 'LATE': 2} | workable mornings (back, src, L, share5): [(7, 'gefs', 5, 0.1), (7, 'gefs', 6, 0.0), (4, 'gefs', 3, 0.9), (4, 'gefs', 4, 0.9), (4, 'gefs', 5, 0.86), (3, 'gefs', 3, 0.71), (3, 'gefs', 4, 0.71)]
+      max 5in share 1.0 at -1 | before late 0.95 at -5 | max 3in share 1.0 | max 5in storm share (no dry test) 1.0
+      -9:none(G6/21,sf3) -8:none(G2/21,sf7) -7:HEADS-UP(G11/21,sf6) -6:HEADS-UP(G16/21,sf5) -5:HEADS-UP(G20/21,sf3) -4:FLY TOMORROW(G19/21,sf2) -3:POSSIBLE(G15/21,sf2) -2:LATE(G16/21,sf1) -1:LATE(G21/21,sf0)
+2020-03-18 Wed | 2 rep 3.0 in, 3 rep 3.4 | wet spell from 03-13, snow run from 03-15 | snow 1in+ in the 6 d before: [] | wet 1,2 d before snow: [True, True]
+   -> not called | stored mornings 9 | first level seen (days back): {'LATE': 4} | workable mornings (back, src, L, share5): [(2, 'gefs', 3, 0.1)]
+      max 5in share 0.95 at -4 | before late 0.48 at -7 | max 3in share 1.0 | max 5in storm share (no dry test) 1.0
+      -9:none(G2/21,sf5) -8:none(G2/21,sf4) -7:none(G10/21,sf3) -6:none(G7/21,sf1) -5:none(G9/21,sf1) -4:LATE(G20/21,sf0) -3:LATE(G18/21,sf0) -2:none(G3/21,sf0) -1:none(G0/21,sf1)
+2020-03-27 Fri | 2 rep 4.0 in, 3 rep 4.1 | wet spell from 03-24, snow run from 03-24 | snow 1in+ in the 6 d before: [] | wet 1,2 d before snow: [False, False]
+   -> not called | stored mornings 9 | first level seen (days back): {} | workable mornings (back, src, L, share5): [(7, 'gefs', 5, 0.19), (7, 'gefs', 6, 0.1), (7, 'gefs', 7, 0.05), (7, 'gefs', 8, 0.0)]
+      max 5in share 0.43 at -9 | before late 0.43 at -9 | max 3in share 0.52 | max 5in storm share (no dry test) 0.67
+      -9:none(G9/21,sf5) -8:none(G9/21,sf4) -7:none(G4/21,sf2) -6:none(G1/21,sf0) -5:none(G1/21,sf1) -4:none(G0/21,sf0) -3:none(G0/21,sf0) -2:none(G0/21,sf0) -1:none(G0/21,sf0)
+2020-04-07 Tue | 2 rep 9.0 in, 3 rep 9.0 | wet spell from 04-05, snow run from 04-05 | snow 1in+ in the 6 d before: [] | wet 1,2 d before snow: [False, False]
+   -> not called | stored mornings 3 | first level seen (days back): {} | workable mornings (back, src, L, share5): []
+      max 5in share 0.19 at -7 | before late 0.19 at -7 | max 3in share 0.43 | max 5in storm share (no dry test) 0.29
+      -9:none(G0/21,sf7) -8:none(G2/21,sf5) -7:none(G4/21,sf4)
+2020-11-09 Mon | 2 rep 3.0 in, 3 rep 3.0 | wet spell from 11-06, snow run from 11-07 | snow 1in+ in the 6 d before: [] | wet 1,2 d before snow: [True, False]
+   -> not called | stored mornings 8 | first level seen (days back): {} | workable mornings (back, src, L, share5): [(5, 'gefs', 3, 0.0), (5, 'gefs', 4, 0.13), (5, 'gefs', 5, 0.13), (5, 'gefs', 6, 0.03)]
+      max 5in share 0.13 at -5 | before late 0.13 at -5 | max 3in share 0.58 | max 5in storm share (no dry test) 0.1
+      -8:none(G1/31,sf5) -7:none(G1/31,sf4) -6:none(G3/31,sf3) -5:none(G4/31,sf2) -4:none(G0/31,sf1) -3:none(G0/31,sf0) -2:none(G0/31,sf0) -1:none(G0/31,sf0)
+2021-01-30 Sat | 2 rep 8.5 in, 3 rep 13.5 | wet spell from 01-24, snow run from 01-26 | snow 1in+ in the 6 d before: [] | wet 1,2 d before snow: [True, True]
+   -> POSSIBLE 2021-01-22 (8 d) | stored mornings 9 | first level seen (days back): {'HEADS-UP': 9, 'POSSIBLE': 8, 'UNDER THE BAR': 7, 'LATE': 6} | workable mornings (back, src, L, share5): [(8, 'gefs', 6, 0.19), (8, 'gefs', 7, 0.58), (8, 'gefs', 8, 0.61)]
+      max 5in share 1.0 at -3 | before late 0.74 at -9 | max 3in share 1.0 | max 5in storm share (no dry test) 1.0
+      -9:HEADS-UP(G23/31,sf3) -8:POSSIBLE(G19/31,sf2) -7:UNDER THE BAR(G16/31,sf1) -6:LATE(G20/31,sf0) -5:LATE(G26/31,sf0) -4:LATE(G28/31,sf0) -3:LATE(G31/31,sf0) -2:LATE(G29/31,sf0) -1:none(G0/31,sf0)
+2021-03-16 Tue | 2 rep 4.0 in, 3 rep 4.0 | wet spell from 03-14, snow run from 03-14 | snow 1in+ in the 6 d before: [('03-10', 2.0078740157480315), ('03-09', 5.984251968503937)] | wet 1,2 d before snow: [False, False]
+   -> not called | stored mornings 9 | first level seen (days back): {} | workable mornings (back, src, L, share5): [(4, 'gefs', 3, 0.06), (4, 'gefs', 4, 0.13), (4, 'gefs', 5, 0.13)]
+      max 5in share 0.16 at -6 | before late 0.16 at -6 | max 3in share 0.94 | max 5in storm share (no dry test) 0.19
+      -9:none(G2/31,sf8) -8:none(G0/31,sf6) -7:none(G1/31,sf6) -6:none(G5/31,sf4) -5:none(G1/31,sf3) -4:none(G4/31,sf2) -3:none(G4/31,sf1) -2:none(G1/31,sf0) -1:none(G0/31,sf0)
+2021-12-15 Wed | 2 rep 11.0 in, 3 rep 11.0 | wet spell from 12-13, snow run from 12-13 | snow 1in+ in the 6 d before: [] | wet 1,2 d before snow: [False, False]
+   -> STRONG 2021-12-10 (5 d before the prize) | stored mornings 9 | first level seen (days back): {'HEADS-UP': 8, 'FLY TOMORROW': 5, 'LATE': 4} | workable mornings (back, src, L, share5): [(5, 'gefs', 3, 0.03), (5, 'gefs', 4, 0.9), (5, 'gefs', 5, 0.97), (5, 'gefs', 6, 0.55)]
+      max 5in share 1.0 at -3 | before late 0.97 at -5 | max 3in share 1.0 | max 5in storm share (no dry test) 1.0
+      -9:none(G8/31,sf7) -8:HEADS-UP(G24/31,sf5) -7:HEADS-UP(G24/31,sf4) -6:HEADS-UP(G24/31,sf3) -5:FLY TOMORROW(G30/31,sf2) -4:LATE(G29/31,sf1) -3:LATE(G31/31,sf0) -2:LATE(G31/31,sf0) -1:none(G3/31,sf0)
+2021-12-26 Sun | 2 rep 9.5 in, 3 rep 9.5 | wet spell from 12-22, snow run from 12-24 | snow 1in+ in the 6 d before: [] | wet 1,2 d before snow: [True, True]
+   -> not called | stored mornings 9 | first level seen (days back): {'UNDER THE BAR': 6, 'LATE': 4} | workable mornings (back, src, L, share5): [(7, 'gefs', 5, 0.03), (7, 'gefs', 6, 0.1), (7, 'gefs', 7, 0.39), (7, 'gefs', 8, 0.48), (6, 'gefs', 4, 0.13), (6, 'gefs', 5, 0.13), (6, 'gefs', 6, 0.35), (6, 'gefs', 7, 0.52)]
+      max 5in share 0.71 at -3 | before late 0.52 at -6 | max 3in share 0.71 | max 5in storm share (no dry test) 1.0
+      -9:none(G11/31,sf4) -8:none(G8/31,sf3) -7:none(G15/31,sf2) -6:UNDER THE BAR(G16/31,sf2) -5:none(G12/31,sf1) -4:LATE(G19/31,sf0) -3:LATE(G22/31,sf0) -2:LATE(G20/31,sf0) -1:none(G18/31,sf0)
+2021-12-30 Thu | 2 rep 4.5 in, 3 rep 12.0 | wet spell from 12-22, snow run from 12-24 | snow 1in+ in the 6 d before: [] | wet 1,2 d before snow: [True, True]
+   -> not called | stored mornings 9 | first level seen (days back): {'UNDER THE BAR': 8, 'LATE': 7} | workable mornings (back, src, L, share5): []
+      max 5in share 0.94 at -5 | before late 0.23 at -7 | max 3in share 0.97 | max 5in storm share (no dry test) 0.65
+      -9:none(G13/31,sf1) -8:UNDER THE BAR(G16/31,sf0) -7:LATE(G24/31,sf0) -6:LATE(G27/31,sf0) -5:LATE(G29/31,sf0) -4:LATE(G25/31,sf0) -3:none(G13/31,sf0) -2:none(G9/31,sf0) -1:none(G0/31,sf0)
+2022-11-09 Wed | 2 rep 5.0 in, 3 rep 5.0 | wet spell from 11-06, snow run from 11-08 | snow 1in+ in the 6 d before: [] | wet 1,2 d before snow: [True, True]
+   -> not called | stored mornings 8 | first level seen (days back): {'HEADS-UP': 7, 'UNDER THE BAR': 5, 'LATE': 4} | workable mornings (back, src, L, share5): [(5, 'gefs', 3, 0.0), (5, 'gefs', 4, 0.26), (5, 'gefs', 5, 0.55), (5, 'gefs', 6, 0.39)]
+      max 5in share 0.94 at -3 | before late 0.71 at -6 | max 3in share 1.0 | max 5in storm share (no dry test) 0.9
+      -8:none(G2/31,sf7) -7:HEADS-UP(G17/31,sf4) -6:HEADS-UP(G22/31,sf3) -5:UNDER THE BAR(G17/31,sf2) -4:LATE(G21/31,sf1) -3:LATE(G29/31,sf0) -2:LATE(G28/31,sf0) -1:LATE(G24/31,sf0)
+2022-12-12 Mon | 2 rep 15.0 in, 3 rep 15.0 | wet spell from 12-10, snow run from 12-10 | snow 1in+ in the 6 d before: [] | wet 1,2 d before snow: [False, False]
+   -> POSSIBLE 2022-12-06 (6 d) | stored mornings 9 | first level seen (days back): {'POSSIBLE': 6, 'LATE': 5} | workable mornings (back, src, L, share5): [(6, 'gefs', 4, 0.0), (6, 'gefs', 5, 0.61), (6, 'gefs', 6, 0.68), (6, 'gefs', 7, 0.29)]
+      max 5in share 1.0 at -5 | before late 0.68 at -6 | max 3in share 1.0 | max 5in storm share (no dry test) 1.0
+      -9:none(G3/31,sf7) -8:none(G7/31,sf4) -7:none(G3/31,sf5) -6:POSSIBLE(G21/31,sf2) -5:LATE(G31/31,sf1) -4:LATE(G30/31,sf0) -3:LATE(G29/31,sf0) -2:LATE(G29/31,sf0) -1:none(G0/31,sf0)
+2023-01-17 Tue | 2 rep 7.5 in, 3 rep 11.5 | wet spell from 01-13, snow run from 01-14 | snow 1in+ in the 6 d before: [] | wet 1,2 d before snow: [True, False]
+   -> not called | stored mornings 9 | first level seen (days back): {'LATE': 3} | workable mornings (back, src, L, share5): [(6, 'gefs', 4, 0.1), (6, 'gefs', 5, 0.32), (6, 'gefs', 6, 0.29), (6, 'gefs', 7, 0.32)]
+      max 5in share 0.94 at -3 | before late 0.48 at -7 | max 3in share 1.0 | max 5in storm share (no dry test) 0.81
+      -9:none(G1/31,sf6) -8:none(G3/31,sf4) -7:none(G15/31,sf3) -6:none(G10/31,sf2) -5:none(G13/31,sf1) -4:none(G14/31,sf0) -3:LATE(G29/31,sf0) -2:none(G5/31,sf0) -1:none(G4/31,sf0)
+2023-01-20 Fri | 2 rep 3.0 in, 3 rep 3.0 | wet spell from 01-20, snow run from 01-18 | snow 1in+ in the 6 d before: [('01-16', 5.984251968503937), ('01-15', 1.4960629921259843), ('01-14', 4.015748031496063)] | wet 1,2 d before snow: [False, True]
+   -> not called | stored mornings 9 | first level seen (days back): {} | workable mornings (back, src, L, share5): [(9, 'gefs', 7, 0.32), (9, 'gefs', 8, 0.39), (4, 'gefs', 3, 0.16), (4, 'gefs', 4, 0.03), (4, 'gefs', 5, 0.03)]
+      max 5in share 0.42 at -7 | before late 0.39 at -9 | max 3in share 0.68 | max 5in storm share (no dry test) 0.26
+      -9:none(G12/31,sf2) -8:none(G12/31,sf1) -7:none(G13/31,sf0) -6:none(G11/31,sf0) -5:none(G5/31,sf0) -4:none(G5/31,sf2) -3:none(G0/31,sf1) -2:none(G0/31,sf0) -1:none(G0/31,sf0)
+2023-01-30 Mon | 2 rep 3.0 in, 3 rep 3.0 | wet spell from 01-29, snow run from 01-29 | snow 1in+ in the 6 d before: [] | wet 1,2 d before snow: [False, False]
+   -> not called | stored mornings 9 | first level seen (days back): {} | workable mornings (back, src, L, share5): [(4, 'gefs', 3, 0.0), (4, 'gefs', 4, 0.0), (4, 'gefs', 5, 0.0), (3, 'gefs', 3, 0.03), (3, 'gefs', 4, 0.03)]
+      max 5in share 0.1 at -6 | before late 0.1 at -6 | max 3in share 0.26 | max 5in storm share (no dry test) 0.13
+      -9:none(G0/31,sf7) -8:none(G0/31,sf6) -7:none(G1/31,sf6) -6:none(G3/31,sf5) -5:none(G1/31,sf4) -4:none(G0/31,sf2) -3:none(G1/31,sf2) -2:none(G0/31,sf1) -1:none(G0/31,sf0)
+2023-03-02 Thu | 2 rep 13.0 in, 3 rep 25.5 | wet spell from 03-02, snow run from 02-21 | snow 1in+ in the 6 d before: [] | wet 1,2 d before snow: [False, False]
+   -> not called | stored mornings 9 | first level seen (days back): {'HEADS-UP': 9, 'LATE': 8} | workable mornings (back, src, L, share5): []
+      max 5in share 1.0 at -7 | before late 0.74 at -9 | max 3in share 1.0 | max 5in storm share (no dry test) 1.0
+      -9:HEADS-UP(G23/31,sf6) -8:LATE(G29/31,sf0) -7:LATE(G31/31,sf0) -6:LATE(G31/31,sf0) -5:LATE(G31/31,sf0) -4:LATE(G31/31,sf0) -3:LATE(G31/31,sf0) -2:LATE(G31/31,sf0) -1:none(G0/31,sf2)
+2023-03-07 Tue | 2 rep 5.5 in, 3 rep 16.5 | wet spell from 03-04, snow run from 03-04 | snow 1in+ in the 6 d before: [('02-28', 12.992125984251969), ('02-27', 12.51968503937008), ('02-26', 5.511811023622047)] | wet 1,2 d before snow: [False, False]
+   -> POSSIBLE 2023-03-02 (5 d) | stored mornings 9 | first level seen (days back): {'POSSIBLE': 5, 'LATE': 4} | workable mornings (back, src, L, share5): [(5, 'gefs', 3, 0.26), (5, 'gefs', 4, 0.61), (5, 'gefs', 5, 0.55), (5, 'gefs', 6, 0.03)]
+      max 5in share 0.97 at -4 | before late 0.61 at -5 | max 3in share 1.0 | max 5in storm share (no dry test) 1.0
+      -9:none(G2/31,sf6) -8:none(G3/31,sf5) -7:none(G7/31,sf5) -6:none(G8/31,sf3) -5:POSSIBLE(G19/31,sf2) -4:LATE(G30/31,sf1) -3:LATE(G19/31,sf0) -2:none(G2/31,sf0) -1:none(G0/31,sf0)
+2024-01-04 Thu | 2 rep 6.0 in, 3 rep 6.0 | wet spell from 01-02, snow run from 01-02 | snow 1in+ in the 6 d before: [] | wet 1,2 d before snow: [False, False]
+   -> not called | stored mornings 9 | first level seen (days back): {} | workable mornings (back, src, L, share5): [(4, 'ecmwf', 3, 0.0), (4, 'gefs', 3, 0.0), (4, 'ecmwf', 4, 0.0), (4, 'gefs', 4, 0.0), (4, 'ecmwf', 5, 0.0), (4, 'gefs', 5, 0.0)]
+      max 5in share 0.35 at -2 | before late 0.04 at -6 | max 3in share 0.94 | max 5in storm share (no dry test) 0.35
+      -9:none(E0/51,sf7) -8:none(E1/51,sf7) -7:none(G1/31,sf6) -6:none(E2/51,sf4) -5:none(E0/51,sf3) -4:none(E0/51,sf2) -3:none(G3/31,sf1) -2:none(G11/31,sf0) -1:none(E0/51,sf0)
+2024-01-07 Sun | 2 rep 6.0 in, 3 rep 6.0 | wet spell from 01-06, snow run from 01-06 | snow 1in+ in the 6 d before: [('01-02', 5.984251968503937)] | wet 1,2 d before snow: [False, False]
+   -> not called | stored mornings 9 | first level seen (days back): {'HEADS-UP': 7} | workable mornings (back, src, L, share5): [(7, 'ecmwf', 5, 0.0), (7, 'gefs', 5, 0.0), (3, 'ecmwf', 3, 0.06), (3, 'gefs', 3, 0.26), (3, 'ecmwf', 4, 0.06), (3, 'gefs', 4, 0.26)]
+      max 5in share 0.55 at -7 | before late 0.55 at -7 | max 3in share 0.81 | max 5in storm share (no dry test) 0.61
+      -9:none(G1/31,sf8) -8:none(G8/31,sf7) -7:HEADS-UP(G17/31,sf6) -6:none(E9/51,sf4) -5:none(E11/51,sf4) -4:none(G4/31,sf3) -3:none(G8/31,sf2) -2:none(G1/31,sf1) -1:none(G3/31,sf0)
+2024-02-08 Thu | 2 rep 5.0 in, 3 rep 5.0 | wet spell from 02-04, snow run from 02-07 | snow 1in+ in the 6 d before: [] | wet 1,2 d before snow: [True, True]
+   -> not called | stored mornings 9 | first level seen (days back): {} | workable mornings (back, src, L, share5): []
+      max 5in share 0.39 at -1 | before late 0 at -None | max 3in share 0.86 | max 5in storm share (no dry test) 0.33
+      -9:none(G5/31,sf1) -8:none(G2/31,sf0) -7:none(E4/51,sf0) -6:none(G3/31,sf0) -5:none(G5/31,sf0) -4:none(E7/51,sf0) -3:none(E4/51,sf0) -2:none(E7/51,sf0) -1:none(E20/51,sf0)
+2024-02-21 Wed | 2 rep 3.0 in, 3 rep 3.0 | wet spell from 02-19, snow run from 02-20 | snow 1in+ in the 6 d before: [] | wet 1,2 d before snow: [True, False]
+   -> not called | stored mornings 9 | first level seen (days back): {} | workable mornings (back, src, L, share5): [(6, 'ecmwf', 4, 0.0), (6, 'gefs', 4, 0.0), (6, 'gefs', 5, 0.19), (6, 'gefs', 6, 0.32), (6, 'gefs', 7, 0.23), (4, 'gefs', 3, 0.0), (4, 'gefs', 4, 0.0), (4, 'gefs', 5, 0.0)]
+      max 5in share 0.32 at -6 | before late 0.32 at -6 | max 3in share 0.55 | max 5in storm share (no dry test) 0.35
+      -9:none(G6/31,sf5) -8:none(G9/31,sf4) -7:none(G8/31,sf3) -6:none(G10/31,sf2) -5:none(E0/51,sf1) -4:none(E0/51,sf0) -3:none(E0/51,sf0) -2:none(E0/51,sf0) -1:none(E0/51,sf0)
+2024-03-04 Mon | 2 rep 7.0 in, 3 rep 7.0 | wet spell from 02-29, snow run from 03-02 | snow 1in+ in the 6 d before: [] | wet 1,2 d before snow: [True, True]
+   -> STRONG 2024-02-27 (6 d before the prize) | stored mornings 9 | first level seen (days back): {'HEADS-UP': 9, 'FLY TOMORROW': 6, 'LATE': 5} | workable mornings (back, src, L, share5): [(6, 'ecmwf', 4, 0.2), (6, 'gefs', 4, 0.19), (6, 'ecmwf', 5, 0.73), (6, 'gefs', 5, 0.9), (6, 'ecmwf', 6, 0.88), (6, 'gefs', 6, 0.9), (6, 'ecmwf', 7, 0.67), (6, 'gefs', 7, 0.45)]
+      max 5in share 1.0 at -7 | before late 1.0 at -7 | max 3in share 1.0 | max 5in storm share (no dry test) 1.0
+      -9:HEADS-UP(G26/31,sf5) -8:HEADS-UP(E49/51,sf4) -7:HEADS-UP(E51/51,sf3) -6:FLY TOMORROW(G28/31,sf2) -5:LATE(G31/31,sf1) -4:LATE(E50/51,sf0) -3:LATE(G28/31,sf0) -2:LATE(E48/51,sf0) -1:none(E0/51,sf0)
+2024-04-06 Sat | 2 rep 7.0 in, 3 rep 7.0 | wet spell from 04-04, snow run from 04-05 | snow 1in+ in the 6 d before: [] | wet 1,2 d before snow: [True, False]
+   -> not called | stored mornings 4 | first level seen (days back): {'HEADS-UP': 6} | workable mornings (back, src, L, share5): []
+      max 5in share 0.57 at -6 | before late 0.57 at -6 | max 3in share 0.8 | max 5in storm share (no dry test) 0.65
+      -9:none(E0/51,sf7) -8:none(G1/31,sf5) -7:none(E12/51,sf5) -6:HEADS-UP(E29/51,sf3)
+2025-03-15 Sat | 2 rep 4.9 in, 3 rep 11.9 | wet spell from 03-12, snow run from 03-12 | snow 1in+ in the 6 d before: [] | wet 1,2 d before snow: [False, False]
+   -> STRONG 2025-03-10 (5 d before the prize) | stored mornings 9 | first level seen (days back): {'HEADS-UP': 9, 'POSSIBLE': 6, 'FLY TOMORROW': 5, 'LATE': 4} | workable mornings (back, src, L, share5): [(6, 'ecmwf', 4, 0.1), (6, 'gefs', 4, 0.39), (6, 'ecmwf', 5, 0.41), (6, 'gefs', 5, 0.84), (6, 'ecmwf', 6, 0.37), (6, 'gefs', 6, 0.81), (6, 'ecmwf', 7, 0.0), (5, 'ecmwf', 3, 0.04)]
+      max 5in share 1.0 at -4 | before late 0.94 at -5 | max 3in share 1.0 | max 5in storm share (no dry test) 1.0
+      -9:HEADS-UP(G20/31,sf4) -8:HEADS-UP(E38/51,sf5) -7:HEADS-UP(G27/31,sf3) -6:POSSIBLE(G26/31,sf2) -5:FLY TOMORROW(G29/31,sf2) -4:LATE(G31/31,sf0) -3:LATE(G31/31,sf0) -2:none(E25/51,sf0) -1:none(E0/51,sf0)
+2026-02-20 Fri | 2 rep 16.0 in, 3 rep 30.0 | wet spell from 02-16, snow run from 02-16 | snow 1in+ in the 6 d before: [] | wet 1,2 d before snow: [False, False]
+   -> STRONG 2026-02-13 (7 d before the prize) | stored mornings 9 | first level seen (days back): {'HEADS-UP': 9, 'FLY TOMORROW': 7, 'LATE': 6} | workable mornings (back, src, L, share5): [(7, 'ecmwf', 5, 0.73), (7, 'gefs', 5, 0.32), (7, 'ecmwf', 6, 0.88), (7, 'gefs', 6, 0.94), (7, 'ecmwf', 7, 0.61), (7, 'gefs', 7, 0.84), (7, 'gefs', 8, 0.19)]
+      max 5in share 1.0 at -3 | before late 0.94 at -7 | max 3in share 1.0 | max 5in storm share (no dry test) 1.0
+      -9:HEADS-UP(G23/31,sf4) -8:HEADS-UP(G17/31,sf3) -7:FLY TOMORROW(G29/31,sf2) -6:LATE(G25/31,sf1) -5:LATE(E47/51,sf0) -4:LATE(G28/31,sf0) -3:LATE(E51/51,sf0) -2:LATE(E51/51,sf0) -1:none(E0/51,sf0)

@@ -1,0 +1,18 @@
+share of forecast versions with 1 mm+ (0.04 in) of precipitation fallen since 4 AM of the fly day, by ...
+decided      set     n |  fly day by 10 AM |   fly day by 4 PM |  fly day by 10 PM |  snow day by 4 AM | snow day by 10 AM |  snow day by 4 PM | snow day by 10 PM | rain began at Merced / Fresno (local)
+2017-01-16 gefs11  21 |                0% |                0% |                0% |                0% |                0% |               33% |              100% | snow day 07:00 / snow day 14:00   <- strong call
+2017-03-02 gefs11  21 |                0% |                0% |                0% |                0% |                0% |                0% |               24% | day after 01:00 / day after 04:00   <- strong call
+2018-02-26 gefs11  21 |                0% |                0% |                0% |                0% |                0% |                0% |                5% | day after 02:00 / fly day 06:00   <- strong call
+2018-03-11 gefs11  21 |                0% |                0% |               14% |               57% |               71% |              100% |              100% | fly day 20:00 / fly day 22:00
+2019-11-24 gefs11  21 |                0% |                0% |                0% |                0% |                0% |               10% |               95% | none in 72 h / snow day 23:00
+2020-01-13 gefs11  21 |                5% |               10% |               10% |               10% |               10% |               10% |               10% | fly day 09:00 / day after 14:00   <- strong call
+2021-01-22 gefs    31 |               13% |               45% |               45% |               45% |               45% |               58% |               94% | snow day 19:00 / fly day 06:00
+2021-12-10 gefs    31 |                0% |                0% |                0% |                0% |               10% |               58% |               74% | day after 04:00 / day after 09:00   <- strong call
+2022-12-06 gefs    31 |                0% |                0% |                0% |                0% |                0% |                0% |               16% | +2 d 05:00 / none in 72 h
+2023-02-19 gefs    31 |                0% |                0% |                0% |                0% |                0% |               35% |              100% | none in 72 h / day after 17:00
+2023-03-02 gefs    31 |                0% |                0% |                0% |                0% |                6% |               71% |               97% | day after 05:00 / day after 06:00
+2023-03-26 gefs    31 |                0% |                0% |                0% |                0% |               45% |               97% |              100% | snow day 12:00 / snow day 13:00
+2024-02-27 gefs    31 |                0% |                0% |                0% |                0% |                3% |               90% |              100% | day after 01:00 / day after 05:00   <- strong call
+2025-03-09 gefs    31 |                0% |                0% |                0% |                0% |                0% |               10% |               39% | day after 16:00 / day after 18:00
+2026-02-13 gefs    31 |                0% |                0% |                0% |                0% |                0% |                3% |                6% | day after 00:00 / day after 07:00   <- strong call
+{'snow day before 10 AM': 1, 'snow day after 4 PM or later': 9, 'rain at Merced on the fly day': 2, 'snow day 10 AM-4 PM': 1}

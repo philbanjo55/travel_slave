@@ -1,0 +1,45 @@
+storm ends (last snow report of a 3 in+ spell), Dec 2006 - Mar 2026: 87
+
+== (1) reanalysis "clear" (low cloud <= 50%, <= 1 mm 9 AM-4 PM) against the cameras (cliffs in 60%+ of pictures)
+all camera days (Dec-Mar 2007-2026): 2169 days with both | reanalysis clear & cameras show cliffs 1576 | reanalysis clear, cameras NOT 75 | reanalysis not clear, cameras show cliffs 103 | both not 415
+    when the reanalysis says clear the cameras agree 95%; of the camera-clear days the reanalysis calls 94% clear
+day 0 after the last snow report: 70 days with both | reanalysis clear & cameras show cliffs 39 | reanalysis clear, cameras NOT 2 | reanalysis not clear, cameras show cliffs 6 | both not 23
+    when the reanalysis says clear the cameras agree 95%; of the camera-clear days the reanalysis calls 87% clear
+day 1 after the last snow report: 70 days with both | reanalysis clear & cameras show cliffs 60 | reanalysis clear, cameras NOT 1 | reanalysis not clear, cameras show cliffs 1 | both not 8
+    when the reanalysis says clear the cameras agree 98%; of the camera-clear days the reanalysis calls 98% clear
+day 2 after the last snow report: 65 days with both | reanalysis clear & cameras show cliffs 46 | reanalysis clear, cameras NOT 1 | reanalysis not clear, cameras show cliffs 3 | both not 15
+    when the reanalysis says clear the cameras agree 98%; of the camera-clear days the reanalysis calls 94% clear
+day 3 after the last snow report: 65 days with both | reanalysis clear & cameras show cliffs 44 | reanalysis clear, cameras NOT 1 | reanalysis not clear, cameras show cliffs 6 | both not 14
+    when the reanalysis says clear the cameras agree 98%; of the camera-clear days the reanalysis calls 88% clear
+  day 0: cameras, 70 days: cliffs in 60%+ of pictures on 64%, in 90%+ on 34%, under 40% on 21%
+  day 1: cameras, 70 days: cliffs in 60%+ of pictures on 87%, in 90%+ on 67%, under 40% on 10%
+  day 2: cameras, 65 days: cliffs in 60%+ of pictures on 75%, in 90%+ on 55%, under 40% on 17%
+  day 3: cameras, 65 days: cliffs in 60%+ of pictures on 77%, in 90%+ on 57%, under 40% on 20%
+
+== dry in the reanalysis (<= 1 mm 9 AM-4 PM) but the cameras do not show the cliffs: how often, right after snow
+  day 0: 50 dry days, cliffs hidden on 9 (18%); wet days 20, cliffs shown anyway on 4
+  day 1: 63 dry days, cliffs hidden on 3 (5%); wet days 7, cliffs shown anyway on 1
+  day 2: 50 dry days, cliffs hidden on 3 (6%); wet days 15, cliffs shown anyway on 2
+  every camera day: 1716 dry days, cliffs hidden on 112 (7%)
+
+== (2) forecast "dry" (the watcher's test: <= 2 mm 4-10 AM and <= 0.3 mm 10 AM-4 PM) against the cameras, days 0-2 after the last snow report
+  big forecasts (21 / 31 versions, 2017-2026), 1 d ahead | most dry (80%+): 69 days, cliffs shown 67 (97%) | split (20-80%): 7 days, cliffs shown 6 (86%) | most wet: 25 days, cliffs shown 8 (32%)
+  big forecasts (21 / 31 versions, 2017-2026), 2 d ahead | most dry (80%+): 67 days, cliffs shown 66 (99%) | split (20-80%): 10 days, cliffs shown 5 (50%) | most wet: 24 days, cliffs shown 10 (42%)
+  big forecasts (21 / 31 versions, 2017-2026), 3 d ahead | most dry (80%+): 60 days, cliffs shown 59 (98%) | split (20-80%): 24 days, cliffs shown 17 (71%) | most wet: 17 days, cliffs shown 5 (29%)
+  big forecasts (21 / 31 versions, 2017-2026), 5 d ahead | most dry (80%+): 55 days, cliffs shown 51 (93%) | split (20-80%): 34 days, cliffs shown 27 (79%) | most wet: 10 days, cliffs shown 3 (30%)
+  European 50 (Nov 2023 on), 1 d ahead | most dry (80%+): 14 days, cliffs shown 14 (100%) | split (20-80%): 4 days, cliffs shown 3 (75%) | most wet: 3 days, cliffs shown 1 (33%)
+  European 50 (Nov 2023 on), 2 d ahead | most dry (80%+): 13 days, cliffs shown 13 (100%) | split (20-80%): 4 days, cliffs shown 4 (100%) | most wet: 4 days, cliffs shown 1 (25%)
+  European 50 (Nov 2023 on), 3 d ahead | most dry (80%+): 13 days, cliffs shown 13 (100%) | split (20-80%): 5 days, cliffs shown 4 (80%) | most wet: 3 days, cliffs shown 1 (33%)
+  European 50 (Nov 2023 on), 5 d ahead | most dry (80%+): 8 days, cliffs shown 8 (100%) | split (20-80%): 7 days, cliffs shown 7 (100%) | most wet: 6 days, cliffs shown 3 (50%)
+  5 versions (2007-2019), 1 d ahead | most dry (80%+): 92 days, cliffs shown 88 (96%) | split (20-80%): 9 days, cliffs shown 6 (67%) | most wet: 43 days, cliffs shown 12 (28%)
+  5 versions (2007-2019), 2 d ahead | most dry (80%+): 85 days, cliffs shown 82 (96%) | split (20-80%): 14 days, cliffs shown 6 (43%) | most wet: 45 days, cliffs shown 18 (40%)
+  5 versions (2007-2019), 3 d ahead | most dry (80%+): 89 days, cliffs shown 84 (94%) | split (20-80%): 18 days, cliffs shown 8 (44%) | most wet: 37 days, cliffs shown 14 (38%)
+  5 versions (2007-2019), 5 d ahead | most dry (80%+): 80 days, cliffs shown 73 (91%) | split (20-80%): 29 days, cliffs shown 19 (66%) | most wet: 35 days, cliffs shown 14 (40%)
+
+== (3) when does it clear, against the forecast? run issued 2 and 4 mornings before the last snow report; forecast clear day = first day from the last snow report on with half the versions dry; real = first day the cameras show the cliffs (60%+)
+  big forecasts, issued 2 mornings before: 33 storms | real clearing minus forecast clearing (days): -2: 1, -1: 7, +0: 22, +1: 3 | on time 67%, later 9%, earlier 24%
+  big forecasts, issued 4 mornings before: 33 storms | real clearing minus forecast clearing (days): -1: 7, +0: 24, +1: 2 | on time 73%, later 6%, earlier 21%
+  European 50, issued 2 mornings before: 7 storms | real clearing minus forecast clearing (days): -1: 1, +0: 6 | on time 86%, later 0%, earlier 14%
+  European 50, issued 4 mornings before: 7 storms | real clearing minus forecast clearing (days): -1: 1, +0: 5, +1: 1 | on time 71%, later 14%, earlier 14%
+  5 versions, issued 2 mornings before: 48 storms | real clearing minus forecast clearing (days): -4: 1, -1: 9, +0: 32, +1: 4, +3: 2 | on time 67%, later 12%, earlier 21%
+  5 versions, issued 4 mornings before: 48 storms | real clearing minus forecast clearing (days): -3: 1, -1: 8, +0: 32, +1: 5, +3: 1, +4: 1 | on time 67%, later 15%, earlier 19%

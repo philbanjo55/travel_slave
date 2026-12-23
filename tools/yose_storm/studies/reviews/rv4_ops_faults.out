@@ -1,0 +1,56 @@
+shared winter days with both forecasts stored: 506 20231101 .. 20261222
+verdicts with both forecasts read together: {'none': 409, 'HEADS-UP': 11, 'WATCHING': 62, 'LATE': 15, 'FLY TOMORROW': 3, 'POSSIBLE': 2, 'UNDER THE BAR': 4} | not-ok status days: {'partial': 506}
+mornings at HEADS-UP or stronger: 31; level drops if the European host is down: 6; if the American host is down: 12
+   ('2023-12-31', 'HEADS-UP', 'gefs', 17, 31, None, 'ecmwf down -> HEADS-UP (exit 0, partial)', 'gefs down -> WATCHING (exit 0, partial)')
+   ('2024-01-10', 'LATE', 'ecmwf', 39, 51, 0, 'ecmwf down -> none (exit 0, partial)', 'gefs down -> LATE (exit 0, partial)')
+   ('2024-02-24', 'HEADS-UP', 'gefs', 26, 31, None, 'ecmwf down -> HEADS-UP (exit 0, partial)', 'gefs down -> none (exit 0, partial)')
+   ('2024-02-25', 'HEADS-UP', 'ecmwf', 49, 51, 21, 'ecmwf down -> HEADS-UP (exit 0, partial)', 'gefs down -> HEADS-UP (exit 0, partial)')
+   ('2024-02-26', 'HEADS-UP', 'ecmwf', 51, 51, 28, 'ecmwf down -> HEADS-UP (exit 0, partial)', 'gefs down -> HEADS-UP (exit 0, partial)')
+   ('2024-02-27', 'FLY TOMORROW', 'gefs', 28, 31, 37, 'ecmwf down -> FLY TOMORROW (exit 0, partial)', 'gefs down -> POSSIBLE (exit 0, partial)')
+   ('2024-02-28', 'LATE', 'gefs', 31, 31, 48, 'ecmwf down -> LATE (exit 0, partial)', 'gefs down -> LATE (exit 0, partial)')
+   ('2024-02-29', 'LATE', 'ecmwf', 50, 51, 25, 'ecmwf down -> LATE (exit 0, partial)', 'gefs down -> LATE (exit 0, partial)')
+   ('2024-03-01', 'LATE', 'gefs', 28, 31, 46, 'ecmwf down -> LATE (exit 0, partial)', 'gefs down -> LATE (exit 0, partial)')
+   ('2024-03-02', 'LATE', 'ecmwf', 48, 51, 26, 'ecmwf down -> LATE (exit 0, partial)', 'gefs down -> LATE (exit 0, partial)')
+   ('2024-03-31', 'HEADS-UP', 'ecmwf', 29, 51, 4, 'ecmwf down -> none (exit 0, partial)', 'gefs down -> HEADS-UP (exit 0, partial)')
+   ('2025-03-05', 'HEADS-UP', 'gefs', 16, 31, None, 'ecmwf down -> HEADS-UP (exit 0, partial)', 'gefs down -> WATCHING (exit 0, partial)')
+   ('2025-03-06', 'HEADS-UP', 'gefs', 20, 31, None, 'ecmwf down -> HEADS-UP (exit 0, partial)', 'gefs down -> WATCHING (exit 0, partial)')
+   ('2025-03-07', 'HEADS-UP', 'ecmwf', 38, 51, 21, 'ecmwf down -> HEADS-UP (exit 0, partial)', 'gefs down -> HEADS-UP (exit 0, partial)')
+   ('2025-03-08', 'HEADS-UP', 'gefs', 27, 31, 17, 'ecmwf down -> HEADS-UP (exit 0, partial)', 'gefs down -> WATCHING (exit 0, partial)')
+   ('2025-03-09', 'POSSIBLE', 'gefs', 26, 31, 21, 'ecmwf down -> POSSIBLE (exit 0, partial)', 'gefs down -> WATCHING (exit 0, partial)')
+   ('2025-03-10', 'FLY TOMORROW', 'gefs', 29, 31, 11, 'ecmwf down -> FLY TOMORROW (exit 0, partial)', 'gefs down -> none (exit 0, partial)')
+   ('2025-03-11', 'LATE', 'gefs', 31, 31, 50, 'ecmwf down -> LATE (exit 0, partial)', 'gefs down -> LATE (exit 0, partial)')
+   ('2025-03-12', 'LATE', 'gefs', 31, 31, 46, 'ecmwf down -> LATE (exit 0, partial)', 'gefs down -> LATE (exit 0, partial)')
+   ('2025-12-19', 'UNDER THE BAR', 'gefs', 17, 31, None, 'ecmwf down -> UNDER THE BAR (exit 0, partial)', 'gefs down -> none (exit 0, partial)')
+   ('2025-12-20', 'UNDER THE BAR', 'gefs', 18, 31, 9, 'ecmwf down -> UNDER THE BAR (exit 0, partial)', 'gefs down -> none (exit 0, partial)')
+   ('2025-12-21', 'UNDER THE BAR', 'gefs', 16, 31, 18, 'ecmwf down -> UNDER THE BAR (exit 0, partial)', 'gefs down -> WATCHING (exit 0, partial)')
+   ('2025-12-22', 'POSSIBLE', 'ecmwf', 34, 51, 15, 'ecmwf down -> WATCHING (exit 0, partial)', 'gefs down -> POSSIBLE (exit 0, partial)')
+   ('2025-12-23', 'UNDER THE BAR', 'gefs', 16, 31, 4, 'ecmwf down -> UNDER THE BAR (exit 0, partial)', 'gefs down -> WATCHING (exit 0, partial)')
+   ('2026-02-11', 'HEADS-UP', 'gefs', 23, 31, None, 'ecmwf down -> HEADS-UP (exit 0, partial)', 'gefs down -> WATCHING (exit 0, partial)')
+   ('2026-02-12', 'HEADS-UP', 'gefs', 17, 31, None, 'ecmwf down -> HEADS-UP (exit 0, partial)', 'gefs down -> WATCHING (exit 0, partial)')
+   ('2026-02-13', 'FLY TOMORROW', 'gefs', 29, 31, 45, 'ecmwf down -> FLY TOMORROW (exit 0, partial)', 'gefs down -> POSSIBLE (exit 0, partial)')
+   ('2026-02-14', 'LATE', 'gefs', 25, 31, 35, 'ecmwf down -> LATE (exit 0, partial)', 'gefs down -> LATE (exit 0, partial)')
+   ('2026-02-15', 'LATE', 'ecmwf', 47, 51, 26, 'ecmwf down -> LATE (exit 0, partial)', 'gefs down -> LATE (exit 0, partial)')
+   ('2026-02-16', 'LATE', 'gefs', 28, 31, 27, 'ecmwf down -> LATE (exit 0, partial)', 'gefs down -> LATE (exit 0, partial)')
+   ('2026-02-17', 'LATE', 'ecmwf', 51, 51, 28, 'ecmwf down -> LATE (exit 0, partial)', 'gefs down -> LATE (exit 0, partial)')
+   ('2026-02-18', 'LATE', 'ecmwf', 51, 51, 18, 'ecmwf down -> UNDER THE BAR (exit 0, partial)', 'gefs down -> LATE (exit 0, partial)')
+   ('2026-11-18', 'LATE', 'gefs', 20, 31, 21, 'ecmwf down -> LATE (exit 0, partial)', 'gefs down -> WATCHING (exit 0, partial)')
+   ('2026-12-19', 'LATE', 'ecmwf', 32, 50, 2, 'ecmwf down -> WATCHING (exit 0, partial)', 'gefs down -> LATE (exit 0, partial)')
+   ('2026-12-20', 'LATE', 'ecmwf', 47, 50, 3, 'ecmwf down -> WATCHING (exit 0, partial)', 'gefs down -> LATE (exit 0, partial)')
+
+plausible-but-wrong values on the three stored FLY TOMORROW mornings (GEFS only, as in the stored fault test):
+  precipitation all zero: [('none', 0, []), ('none', 0, []), ('none', 0, [])]
+  precipitation halved: [('POSSIBLE', 0, []), ('POSSIBLE', 0, []), ('POSSIBLE', 0, [])]
+  precipitation x 0.1 (unit slip): [('none', 0, []), ('none', 0, []), ('none', 0, [])]
+  temperature 3 K too warm: [('WATCHING', 0, []), ('UNDER THE BAR', 0, []), ('HEADS-UP', 0, [])]
+  temperature 3 K too cold: [('FLY TOMORROW', 0, []), ('FLY TOMORROW', 0, []), ('FLY TOMORROW', 0, [])]
+  both hosts return zero precipitation on 13 Feb 2026: VERDICT: none (PARTIAL: ecmwf: only 0 of the 51 versions read reach 2026-02-22, so that day is not judged) | status partial | exit 0 | notes ['ecmwf: only 0 of the 51 versions read reach 2026-02-22, so that day is not judged']
+
+yesterday's run served under today's date (no check of the date inside the file):
+  read on 2021-12-11: stale -> FLY TOMORROW fly_on 2021-12-12 storm_starts 2021-12-13 (status partial, age note: []) | true run that morning -> LATE
+  read on 2024-02-28: stale -> FLY TOMORROW fly_on 2024-02-29 storm_starts 2024-03-01 (status partial, age note: []) | true run that morning -> LATE
+  read on 2026-02-14: stale -> FLY TOMORROW fly_on 2026-02-15 storm_starts 2026-02-16 (status partial, age note: []) | true run that morning -> LATE
+
+if the FLY TOMORROW morning is missed (task did not fire), what the next morning says:
+  2021-12-11: LATE; storm_starts 2021-12-12; fly_on None
+  2024-02-28: LATE; storm_starts 2024-02-29; fly_on None
+  2026-02-14: LATE; storm_starts 2026-02-15; fly_on None

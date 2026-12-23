@@ -15,7 +15,7 @@ How to read it: `STORM_Q=<sql helper> python3 tools/yose_storm/score.py [from-da
 | Mon 21 Dec | none | **stormy** (cliffs in 7% of pictures, snow noted in 96%) |
 | Tue 22 Dec | WATCHING (next system) | **clear with snow** (cliffs in 93%, snow noted in 89%): a prize-like day |
 
-Grade: **a prize-like day the be-in-first rule could not have caught.** The storm went from 2 versions in 50 to 32 in 50 in one morning, with the snow starting the next day: no dry day to get in after any call. The older plan (arrive on the storm's last day) would have had a GO on Sun 20 Dec for Tue 22 Dec and, on the cameras, a hit. The American forecast never saw it (3 of 31 at most): the two forecasts can disagree completely. Inches on the floor: not in the record yet.
+Grade: **a prize-like day the be-in-first rule did not catch.** The count went from 2 versions in 50 to 32 in 50 in one morning, with the snow starting the next day: no dry day to get in after any call. Corrected by a reviewer (23 Dec): the storm itself was not a surprise. Both forecasts had it three days out (45 of 50 and 22 of 31 versions with half an inch of water or more on 17 Dec); what moved was about 1 C, which took the middle snow reading from 2.7 to 5.4 in, across the 5 in bar. The Weather Service's blended forecast held it at 5-7 in for five mornings. The older plan (arrive on the storm's last day) would have had a GO on Sun 20 Dec for Tue 22 Dec and, on the cameras, a hit. The American forecast never saw it (3 of 31 at most): the two forecasts can disagree completely. Inches on the floor: not in the record yet.
 
 ## Running table
 
