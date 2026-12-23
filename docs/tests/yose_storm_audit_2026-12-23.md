@@ -79,7 +79,7 @@ GO trips, booked 3-6 days ahead, 2 days on site. Prizes of trips.
 
 ## Still weak (not fixed)
 
-- Valley station: most winter days blank in 2001-2010; depth entries unreliable; January 2024 dated one day early.
+- Valley station: most winter days blank in 2001-2010; depth entries unreliable; 2-14 January 2024 rows look like another site's (lows of -18 to -25 C; dated a day off the neighbours), so that month's truth is suspect (no GO trip falls in it); January 1993 and early 1996 have snow depth keyed in as snowfall (before the test's years).
 - No second opinion on cloud before 2017 (one reanalysis); cameras only from 2007.
 - The European forecast's own wet-bias scale rests on 3 winters (leave one winter out: 0.70 to 1.72). Cross-checked
   against the American one on 506 shared days: 0.84 to 0.91, so 0.907 is fair; results are flat from 0.55 to 1.1.
@@ -95,6 +95,22 @@ GO trips, booked 3-6 days ahead, 2 days on site. Prizes of trips.
   22 Dec, two days ahead (47 of 50). Tue 22 Dec was cloudless with full snow on the trees (cameras, `post_snow_2026-12.md`).
   Station snowfall is not in yet; grade it when it is.
 - The 24-27 Dec system: watching only. NWS has the snow level at 3,700-5,900 ft.
+
+## This winter (Phil, 23 Dec: "How many storms are they gonna be calling for")
+
+`season.py` + two independent recounts from the raw station files + a read of the outlooks:
+- Nobody forecasts a number of storms. NOAA, OpenSnow and the press give tilts.
+- Valley-floor storms of 3 in+, January to March, since 1950: typically 3 to 4, usually 2 to 5, none in about 4 winters
+  of 64. The last 14 winters averaged 2.8. A single winter's count is good to +/- 1 or 2 (two stations, damaged valley
+  record after 1982).
+- El Nino state makes no difference to the count (correlation of the index with the count about 0). Very strong El Nino
+  winters: 2 to 6 or 7, never fewer than 2; wetter at the valley by about 8 in of water (p about 0.05-0.07); no evidence
+  they run warmer at 4,000 ft. 7 winters cannot show a difference smaller than about 1.5 storms.
+- About 6 winters in 10 had a 3 in+ storm in March.
+- NOAA (10 and 17 Dec 2026): strong to very strong El Nino through March (over 81%); Jan-Mar about 60-70% chance of
+  above-normal precipitation at Yosemite, temperature equal chances. Central Sierra snowpack 90% of normal on 22 Dec.
+  Storm train 24 Dec into early January, but NWS snow levels 3,700-4,150 ft on Christmas Eve night, then 5,000-6,400 ft:
+  mostly rain on the floor.
 
 ## Rerun
 

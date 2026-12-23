@@ -182,11 +182,11 @@ a{{color:#8fc7a6}}
 <div class="two">
 <div class="card"><h3>Storms of 3 in or more on the valley floor, January to March</h3><p class="sub">{SE['jan_mar']['winters']} winters since 1950. Number of winters by storm count.</p>
 <div class="hist" role="img" aria-label="Winters by number of January to March storms: {', '.join(f'{hist[str(n)]} winters had {n}' for n in range(0, 10))}">{hbars}</div>
-<p class="fine">Typical: 3. {sum(hist[str(n)] for n in range(2, 6))} of {SE['jan_mar']['winters']} winters had 2 to 5 (green). {SE['jan_mar']['none']} had none. The last 14 winters ran lower: 2.8 on average, 3 with none. A single winter's count is good to plus or minus 1 or 2.</p></div>
+<p class="fine">Typical: 3 to 4. {sum(hist[str(n)] for n in range(2, 6))} of {SE['jan_mar']['winters']} winters had 2 to 5 (green). {SE['jan_mar']['none']} had none. The last 14 winters ran lower: 2.8 on average, 3 with none. A single winter's count is good to plus or minus 1 or 2.</p></div>
 <div class="card"><h3>Does the very strong El Ni&ntilde;o help?</h3>
-<p class="src">Not on the valley floor. El Ni&ntilde;o, neutral and La Ni&ntilde;a winters all had about 3. The {len(vs)} very strong El Ni&ntilde;o winters had {min(vs.values())} to {max(vs.values())}.</p>
-<p class="src">It tilts the Sierra wet, not cold. Snow on the floor needs the snow line under 4,000 ft, and no outlook forecasts that.</p>
-<p class="fine">{SE['march_any']} of {SE['jan_mar']['winters']} winters had a 3 in storm in March.</p></div>
+<p class="src">Not on the valley floor. El Ni&ntilde;o, neutral and La Ni&ntilde;a winters all had about 3. The {len(vs)} very strong El Ni&ntilde;o winters had {min(vs.values())} to {max(vs.values())}, and none had fewer than 2.</p>
+<p class="src">Those winters were wetter at the valley, by about 8 in of water from January to March. It tilts the Sierra wet, not cold. Snow on the floor needs the snow line under 4,000 ft, and no outlook forecasts that.</p>
+<p class="fine">About 6 winters in 10 had a 3 in storm in March. Three independent counts of the record agree on all of this.</p></div>
 </div>
 <div class="card"><h3>What the sources say</h3><ul class="src">
 <li><b>NOAA, 10 Dec:</b> a strong to very strong El Ni&ntilde;o through March, over 81% likely. <small><a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml">ENSO discussion</a></small></li>
