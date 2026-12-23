@@ -1,0 +1,29 @@
+storms of 3 in+: 120 in 26 winters
+
+length in snowy report days: [(2, 41), (1, 41), (3, 25), (4, 7), (5, 6)]
+first clear day, counted from the morning the last snow was reported (0 = that same day):
+   0: 67 (56%)
+   1: 40 (33%)
+   2: 8 (7%)
+   3: 1 (1%)
+   4: 4 (3%)
+   none in a week: 0 (0%)
+  by month (share clear the same day / by next day / by day 2):
+   month 11: 9 storms, 56% / 89% / 100%, median total 6.0 in
+   month 12: 25 storms, 72% / 84% / 92%, median total 9.0 in
+   month 1: 30 storms, 53% / 90% / 93%, median total 6.6 in
+   month 2: 30 storms, 57% / 90% / 97%, median total 8.5 in
+   month 3: 26 storms, 42% / 92% / 100%, median total 7.5 in
+  how long the clear spell lasts once it comes (days): [(5, 51), (2, 27), (1, 20), (3, 12), (4, 10)]
+
+snow depth on the valley floor (in), storms with depth readings:
+   months (11, 12): 21 storms | day 0: median 10, bare 0% | day 1: median 10, bare 7% | day 2: median 9, bare 13% | day 3: median 7, bare 18% | afternoon high next day median 5 C
+   months (1,): 25 storms | day 0: median 10, bare 0% | day 1: median 10, bare 10% | day 2: median 10, bare 7% | day 3: median 9, bare 6% | afternoon high next day median 5 C
+   months (2,): 19 storms | day 0: median 6, bare 11% | day 1: median 4, bare 44% | day 2: median 9, bare 38% | day 3: median 14, bare 38% | afternoon high next day median 6 C
+   months (3,): 11 storms | day 0: median 6, bare 0% | day 1: median 2, bare 44% | day 2: median 1, bare 50% | day 3: median 0, bare 67% | afternoon high next day median 6 C
+
+payoff days (clear, 3 in+ new in the two reports): 176 by month [(1, 43), (2, 41), (3, 39), (11, 13), (12, 40)]
+  per winter: [2, 5, 10, 4, 12, 6, 13, 3, 7, 12, 8, 14, 6, 3, 2, 0, 8, 6, 6, 10, 4, 4, 5, 11, 11, 2, 2, 0] winters with none: 2
+  storms 2.99-6 in: 50, clear same day 50%, by next day 86%; median snowy days 1.0
+  storms 6-12 in: 43, clear same day 56%, by next day 88%; median snowy days 2
+  storms 12-99 in: 27, clear same day 67%, by next day 96%; median snowy days 3

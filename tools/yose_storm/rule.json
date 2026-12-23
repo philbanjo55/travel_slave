@@ -1,4 +1,11 @@
-{"note": "placeholder until the test sets it", "scale": {"ecmwf": 0.9, "gefs": 0.8},
- "go": [{"lead_min": 2, "lead_max": 3, "share": 0.8, "need": 5, "twice": false, "sources": ["ecmwf"]}],
- "likely": [{"lead_min": 2, "lead_max": 5, "share": 0.6, "need": 3, "twice": false, "sources": ["ecmwf"]}],
- "watching": [{"lead_min": 3, "lead_max": 8, "share": 0.4, "need": 3, "twice": false, "sources": ["ecmwf"]}]}
+{"set": "2026-12-22, from the test in docs/tests/yose_storm_chase_2026-12-22.md",
+ "scale": {"ecmwf": 0.907, "gefs": 0.725},
+ "go": [{"lead_min": 2, "lead_max": 7, "share": 0.9, "need": 5, "twice": false, "sources": ["ecmwf"],
+         "tested": "9 in 10 of the versions give 5 in+ and a dry day right after. Trips booked on this: 80-90% got the prize, 0-5% got nothing (20 winters with 5 versions, 6 winters with 31, 3 winters with 51)."}],
+ "likely": [{"lead_min": 2, "lead_max": 7, "share": 0.6, "need": 5, "twice": false, "sources": ["ecmwf"],
+             "tested": "Most versions give 5 in+. About 7 in 10 got the prize, about 8 in 10 at least some fresh snow with a view, about 1 in 10 nothing."},
+            {"lead_min": 2, "lead_max": 7, "share": 0.8, "need": 3, "twice": false, "sources": ["ecmwf"],
+             "tested": "Nearly all versions give 3 in+. About 6-8 in 10 got the prize, 1-2 in 10 nothing."}],
+ "watching": [{"lead_min": 3, "lead_max": 8, "share": 0.3, "need": 3, "twice": false, "sources": ["ecmwf"], "tested": "A third of the versions. About 1 in 3 comes to something."},
+              {"lead_min": 3, "lead_max": 8, "share": 0.5, "need": 3, "twice": false, "sources": ["gefs"], "tested": "Half of the American versions. About half come to something."}],
+ "bail": {"days_before": 2, "share": 0.5, "need": 3, "tested": "Two days before the first day: under half of the versions still call it (3 in). Of trips dropped this way about 6 in 10 would have come to nothing or little."}}

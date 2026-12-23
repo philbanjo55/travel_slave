@@ -54,24 +54,39 @@ def nws():
 
 def main():
     arg = dict(zip(argv[1:], argv[2:] + ['']))
-    today = dt.date.fromisoformat(arg['--date']) if '--date' in arg else (dt.datetime.utcnow() - dt.timedelta(hours=8)).date()
-    data = {}
+    today = dt.date.fromisoformat(arg['--date']) if '--date' in arg else (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=8)).date()
+    # each source: today's 00Z run if it is out (40+ versions read), else yesterday's; plus the run before it for "said twice"
+    run = {}; data = {}
     for src in ('ecmwf', 'gefs'):
-        for off in (0, 1):
-            try: data[(src, off)] = members(src, today - off * day)
-            except Exception as e: data[(src, off)] = {}
-    out = dict(read=str(today), versions={s: len(data[(s, 0)]) for s in ('ecmwf', 'gefs')}, days=[])
-    need3 = {k: shares(M, C.MIN_IN) for k, M in data.items()}; need5 = {k: shares(M, 5.0) for k, M in data.items()}
-    st = {k: storm_shares(M) for k, M in data.items()}
+        need_n = 40 if src == 'ecmwf' else 25
+        for off in (0, 1, 2):
+            if (src, 'now') in data and (src, 'prev') in data: break
+            try: M = members(src, today - off * day)
+            except Exception: M = {}
+            if len(M) < need_n: continue
+            if (src, 'now') not in data: data[(src, 'now')] = M; run[src] = off
+            else: data[(src, 'prev')] = M
+        data.setdefault((src, 'now'), {}); data.setdefault((src, 'prev'), {}); run.setdefault(src, None)
+    out = dict(read=str(today), run_days_old=run, versions={s: len(data[(s, 'now')]) for s in ('ecmwf', 'gefs')}, days=[])
+    def sh(src, which, L, need):
+        off = run[src]
+        if off is None: return None
+        n = L + off + (1 if which == 'prev' else 0)
+        r = T.frac(data[(src, which)], n, 1.0, need) if data[(src, which)] else None
+        return (round(r[0] * r[1]), r[1]) if r is not None and r[1] >= len(data[(src, which)]) * 0.8 else None
+    def st(src, L):
+        off = run[src]
+        r = C.frac(data[(src, 'now')], L + off, 1.0, 'storm') if off is not None and data[(src, 'now')] else None
+        return (round(r[0] * r[1]), r[1]) if r is not None else None
     best = ('none', None)
     order = ['none', 'WATCHING', 'LIKELY', 'GO']
     for L in range(1, 9):
         X = today + L * day
-        row = dict(first_day=str(X), weekday=X.strftime('%a'), days_ahead=L)
+        row = dict(first_day=str(X), weekday=X.strftime('%a'), days_ahead=L, arrive=str(X - day), leave=str(X + 2 * day))
         fr = {}
         for src in ('ecmwf', 'gefs'):
-            a = need3[(src, 0)].get(L); b = need3[(src, 1)].get(L + 1); c = need5[(src, 0)].get(L); d = need5[(src, 1)].get(L + 1); s = st[(src, 0)].get(L)
-            row[src] = dict(payoff=a, yesterday=b, payoff_5in=c, yesterday_5in=d, storm=s)
+            a, b, c, d = sh(src, 'now', L, C.MIN_IN), sh(src, 'prev', L, C.MIN_IN), sh(src, 'now', L, 5.0), sh(src, 'prev', L, 5.0)
+            row[src] = dict(payoff=a, yesterday=b, payoff_5in=c, yesterday_5in=d, storm=st(src, L))
             fr[src] = dict(a=a[0] / a[1] if a else None, b=b[0] / b[1] if b else None, c=c[0] / c[1] if c else None, d=d[0] / d[1] if d else None)
         verdict = 'none'
         for level in ('GO', 'LIKELY', 'WATCHING'):
@@ -85,6 +100,8 @@ def main():
                 if ok: verdict = level; row['rule'] = r; break
             if verdict != 'none': break
         row['verdict'] = verdict
+        bl = RULE['bail']
+        row['bail_now'] = bool(L <= bl['days_before'] and fr['ecmwf']['a'] is not None and fr['ecmwf']['a'] < bl['share'])
         out['days'].append(row)
         if order.index(verdict) > order.index(best[0]): best = (verdict, row)
     out['verdict'] = best[0]; out['best'] = best[1]
