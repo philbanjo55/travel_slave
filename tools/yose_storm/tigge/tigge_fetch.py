@@ -1,3 +1,4 @@
+import os
 #!/usr/bin/env python3
 """Past ECMWF ensemble forecasts (TIGGE archive, ECMWF Data Store dataset `tigge-forecasts`) at the grid point by
 Yosemite Valley, winters 2015-16 .. 2021-22, written in the same CSV shape as tools/yose_storm/ens_fetch.py:
@@ -53,8 +54,10 @@ def http(method, url, body=None, tries=4):
     """-> (status, parsed json or text). Never sends a key: the proxy adds it."""
     last = None
     for k in range(tries):
-        req = urllib.request.Request(url, method=method, data=json.dumps(body).encode() if body is not None else None,
-                                     headers={'Content-Type': 'application/json'} if body is not None else {})
+        hd = {'Content-Type': 'application/json'} if body is not None else {}
+        # in this project's cloud sessions the network proxy adds the key; on GitHub Actions it comes from the secret ECDS_KEY
+        if os.environ.get('ECDS_KEY') and urllib.parse.urlparse(url).hostname == 'ecds.ecmwf.int': hd['PRIVATE-TOKEN'] = os.environ['ECDS_KEY']
+        req = urllib.request.Request(url, method=method, data=json.dumps(body).encode() if body is not None else None, headers=hd)
         try:
             with urllib.request.urlopen(req, timeout=120) as r:
                 t = r.read().decode()
