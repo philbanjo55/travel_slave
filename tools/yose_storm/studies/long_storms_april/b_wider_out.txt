@@ -1,0 +1,61 @@
+mornings with both forecasts fresh and truth known: 453
+  same next snow day: 352 (of them no snow day in 8 days in both: 129); different: 101
+  all mornings where they differ: 101 mornings
+     first wet day: between 7, both early 20, both late 7, earlier right 27, later right 40 | right by forecast: {'European': 43, 'American': 24}
+     first 1 in+ day: both early 46, both late 1, earlier right 3, later right 51 | right by forecast: {'American': 28, 'European': 26}
+     who was the earlier one: {'European': 49, 'American': 52}
+  differ, and 3 in+ fell within 8 days: 8 mornings
+     first wet day: both early 1, later right 7 | right by forecast: {'European': 6, 'American': 1}
+     first 1 in+ day: both early 2, later right 6 | right by forecast: {'American': 1, 'European': 5}
+     who was the earlier one: {'American': 7, 'European': 1}
+  differ, earlier start within 3 days: 60 mornings
+     first wet day: between 2, both early 15, earlier right 15, later right 28 | right by forecast: {'European': 29, 'American': 14}
+     first 1 in+ day: both early 35, later right 25 | right by forecast: {'American': 15, 'European': 10}
+     who was the earlier one: {'European': 27, 'American': 33}
+  TRAVEL-DAY conflict: one says snow today or tomorrow, the other d+2 or later: 23 mornings
+     first wet day: between 1, both early 6, earlier right 6, later right 10 | right by forecast: {'European': 8, 'American': 8}
+     first 1 in+ day: both early 13, later right 10 | right by forecast: {'American': 7, 'European': 3}
+     who was the earlier one: {'European': 12, 'American': 11}
+  travel-day conflicts listed (truth for tomorrow = the travel day):
+    2023-11-06: European says d+0, the other d+9+ | wet shares today..d+3 European 0.69/0.47/0.00/0.00 American 0.16/0.13/0.00/0.00 | truth today wet 0.0 in, tomorrow dry 0.0 in | first wet d+0, first 1 in+ d+- | watcher none
+    2023-11-14: European says d+1, the other d+4 | wet shares today..d+3 European 0.00/0.84/0.18/0.41 American 0.00/0.29/0.03/0.19 | truth today dry 0.0 in, tomorrow dry 0.0 in | first wet d+4, first 1 in+ d+- | watcher none
+    2024-02-21: American says d+0, the other d+5 | wet shares today..d+3 European 0.47/0.00/0.00/0.00 American 0.58/0.00/0.00/0.00 | truth today dry 0.0 in, tomorrow dry 0.0 in | first wet d+8, first 1 in+ d+- | watcher WATCHING
+    2024-03-05: American says d+1, the other d+9+ | wet shares today..d+3 European 0.00/0.06/0.18/0.00 American 0.00/0.68/0.52/0.00 | truth today dry 0.0 in, tomorrow wet 0.0 in | first wet d+1, first 1 in+ d+- | watcher none
+    2024-03-06: American says d+0, the other d+9+ | wet shares today..d+3 European 0.02/0.04/0.00/0.16 American 0.52/0.84/0.00/0.00 | truth today wet 0.0 in, tomorrow dry 0.0 in | first wet d+0, first 1 in+ d+- | watcher none
+    2024-03-07: American says d+0, the other d+5 | wet shares today..d+3 European 0.00/0.00/0.00/0.47 American 1.00/0.00/0.00/0.55 | truth today dry 0.0 in, tomorrow dry 0.0 in | first wet d+-, first 1 in+ d+- | watcher none
+    2024-03-09: American says d+1, the other d+2 | wet shares today..d+3 European 0.00/0.24/0.67/0.84 American 0.00/0.58/0.29/0.35 | truth today dry 0.0 in, tomorrow dry 0.0 in | first wet d+-, first 1 in+ d+- | watcher none
+    2024-03-10: European says d+1, the other d+9+ | wet shares today..d+3 European 0.06/0.78/0.80/0.06 American 0.23/0.13/0.16/0.00 | truth today dry 0.0 in, tomorrow dry 0.0 in | first wet d+-, first 1 in+ d+- | watcher none
+    2024-03-11: European says d+0, the other d+9+ | wet shares today..d+3 European 0.73/0.49/0.02/0.00 American 0.03/0.23/0.00/0.00 | truth today dry 0.0 in, tomorrow dry 0.0 in | first wet d+-, first 1 in+ d+- | watcher none
+    2024-03-12: American says d+0, the other d+9+ | wet shares today..d+3 European 0.20/0.00/0.02/0.02 American 0.52/0.00/0.00/0.00 | truth today dry 0.0 in, tomorrow dry 0.0 in | first wet d+-, first 1 in+ d+- | watcher none
+    2024-03-19: American says d+0, the other d+3 | wet shares today..d+3 European 0.00/0.25/0.00/0.98 American 0.58/0.16/0.00/0.71 | truth today dry 0.0 in, tomorrow dry 0.0 in | first wet d+4, first 1 in+ d+- | watcher WATCHING
+    2024-11-21: American says d+1, the other d+2 | wet shares today..d+3 European 0.00/0.37/0.96/0.43 American 0.00/0.68/1.00/0.74 | truth today dry 0.0 in, tomorrow dry 0.0 in | first wet d+2, first 1 in+ d+- | watcher none
+    2024-12-15: European says d+1, the other d+9+ | wet shares today..d+3 European 0.00/0.55/0.00/0.00 American 0.00/0.13/0.00/0.00 | truth today dry 0.0 in, tomorrow wet 0.0 in | first wet d+1, first 1 in+ d+- | watcher none
+    2024-12-16: European says d+0, the other d+8 | wet shares today..d+3 European 0.57/0.00/0.00/0.00 American 0.10/0.00/0.00/0.00 | truth today wet 0.0 in, tomorrow dry 0.0 in | first wet d+0, first 1 in+ d+- | watcher none
+    2024-12-22: American says d+1, the other d+2 | wet shares today..d+3 European 0.00/0.02/0.98/0.10 American 0.10/0.65/1.00/0.29 | truth today dry 0.0 in, tomorrow dry 0.0 in | first wet d+2, first 1 in+ d+- | watcher none
+    2025-01-30: European says d+1, the other d+2 | wet shares today..d+3 European 0.00/0.57/1.00/0.31 American 0.00/0.39/0.97/0.52 | truth today dry 0.0 in, tomorrow dry 0.0 in | first wet d+2, first 1 in+ d+- | watcher WATCHING
+    2025-02-02: American says d+1, the other d+2 | wet shares today..d+3 European 0.00/0.04/1.00/0.27 American 0.00/0.90/1.00/0.68 | truth today dry 0.0 in, tomorrow dry 0.0 in | first wet d+2, first 1 in+ d+- | watcher none
+    2025-03-03: European says d+1, the other d+2 | wet shares today..d+3 European 0.00/0.90/1.00/0.88 American 0.00/0.42/1.00/0.97 | truth today dry 0.0 in, tomorrow dry 0.0 in | first wet d+2, first 1 in+ d+2 | watcher WATCHING
+    2025-12-19: European says d+1, the other d+2 | wet shares today..d+3 European 0.04/0.57/0.76/0.25 American 0.00/0.26/1.00/0.81 | truth today dry 0.0 in, tomorrow dry 0.0 in | first wet d+4, first 1 in+ d+- | watcher UNDER THE BAR
+    2025-12-20: American says d+1, the other d+4 | wet shares today..d+3 European 0.31/0.14/0.33/0.14 American 0.00/0.65/0.87/0.90 | truth today dry 0.0 in, tomorrow dry 0.0 in | first wet d+3, first 1 in+ d+- | watcher UNDER THE BAR
+    2026-01-06: European says d+1, the other d+9+ | wet shares today..d+3 European 0.00/0.80/0.00/0.00 American 0.00/0.23/0.00/0.00 | truth today dry 0.0 in, tomorrow wet 1.0 in | first wet d+1, first 1 in+ d+- | watcher none
+    2026-02-23: European says d+1, the other d+6 | wet shares today..d+3 European 0.00/0.88/0.14/0.00 American 0.00/0.48/0.19/0.00 | truth today dry 0.0 in, tomorrow dry 0.0 in | first wet d+-, first 1 in+ d+- | watcher none
+    2026-03-01: European says d+0, the other d+9+ | wet shares today..d+3 European 0.65/0.00/0.00/0.22 American 0.23/0.03/0.00/0.03 | truth today dry 0.0 in, tomorrow dry 0.0 in | first wet d+-, first 1 in+ d+- | watcher none
+  on the day the earlier forecast named: wet 6 of 23, 1 in+ of floor snow 0 of 23
+
+Each forecast alone: when half its versions put the first snow day on d+n (today dry in the forecast), what the truth did
+  European says first snow day d+1: 54 mornings | truth first wet day: that day 30, earlier 1, later or none 23 | 1 in+ of snow fell BEFORE the day it named: 0
+  European says first snow day d+2: 43 mornings | truth first wet day: that day 22, earlier 1, later or none 20 | 1 in+ of snow fell BEFORE the day it named: 0
+  European says first snow day d+3: 21 mornings | truth first wet day: that day 12, earlier 2, later or none 7 | 1 in+ of snow fell BEFORE the day it named: 0
+  American says first snow day d+1: 47 mornings | truth first wet day: that day 25, earlier 1, later or none 21 | 1 in+ of snow fell BEFORE the day it named: 0
+  American says first snow day d+2: 38 mornings | truth first wet day: that day 20, earlier 1, later or none 17 | 1 in+ of snow fell BEFORE the day it named: 0
+  American says first snow day d+3: 28 mornings | truth first wet day: that day 8, earlier 2, later or none 18 | 1 in+ of snow fell BEFORE the day it named: 0
+
+Dec 2026 storm, morning by morning (5 in+ counts for the clear days 22-23 Dec, wet shares):
+  2026-12-15: European 5/50 (clear day d+7, start d+5, none) wet today..d+3 0.00/0.00/0.00/0.00 | American 7/31 (clear day d+7, start d+6, none) wet today..d+3 0.00/0.00/0.00/0.00 | watcher none
+  2026-12-16: European 3/50 (clear day d+7, start d+4, none) wet today..d+3 0.00/0.00/0.00/0.00 | American 2/31 (clear day d+7, start d+4, none) wet today..d+3 0.00/0.00/0.00/0.00 | watcher none
+  2026-12-17: European 6/50 (clear day d+6, start d+3, none) wet today..d+3 0.00/0.00/0.00/1.00 | American 1/31 (clear day d+6, start d+3, none) wet today..d+3 0.00/0.00/0.00/1.00 | watcher WATCHING
+  2026-12-18: European 2/50 (clear day d+5, start d+2, none) wet today..d+3 0.00/0.00/1.00/0.76 | American 2/31 (clear day d+5, start d+2, none) wet today..d+3 0.00/0.00/1.00/0.90 | watcher WATCHING
+  2026-12-19: European 32/50 (clear day d+4, start d+1, LATE) wet today..d+3 0.00/1.00/0.98/0.00 | American 2/31 (clear day d+4, start d+1, none) wet today..d+3 0.00/1.00/0.81/0.00 | watcher LATE
+  2026-12-20: European 47/50 (clear day d+3, start d+0, LATE) wet today..d+3 1.00/1.00/0.00/0.00 | American 3/31 (clear day d+3, start d+0, none) wet today..d+3 1.00/0.87/0.00/0.00 | watcher LATE
+  2026-12-21: European 0/50 (clear day d+3, start d+3, none) wet today..d+3 1.00/0.00/0.00/0.44 | American 0/31 (clear day d+3, start d+3, none) wet today..d+3 1.00/0.00/0.00/0.65 | watcher none
+  2026-12-22: European 0/50 (clear day d+2, start d+2, none) wet today..d+3 0.00/0.00/0.90/0.42 | American 0/31 (clear day d+2, start d+2, none) wet today..d+3 0.00/0.00/0.71/0.90 | watcher WATCHING

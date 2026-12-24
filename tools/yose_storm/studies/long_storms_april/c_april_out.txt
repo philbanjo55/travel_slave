@@ -1,0 +1,44 @@
+31-version, 2021-2026: mornings read 222; run-days missing in the files 0 []; read on a day-old run 0
+  15-31 Mar: 102 mornings, verdicts {'none': 90, 'WATCHING': 6, 'HEADS-UP': 2, 'LATE': 3, 'POSSIBLE': 1}
+  1-20 Apr: 120 mornings, verdicts {'none': 111, 'WATCHING': 5, 'LATE': 3, 'UNDER THE BAR': 1}
+
+== strict prize days 16 Mar - 25 Apr and what the watcher said on the mornings before
+
+  Tue 16 Mar 2021: 4.0 in in the last reports (valley 0.0 / Hetch Hetchy 0.0; day before valley 4.0 / Hetch Hetchy 6.0); wet spell began 14 Mar
+    best level: nothing at heads-up or above
+      07 Mar -
+      08 Mar -
+      09 Mar -
+      10 Mar -
+      11 Mar -
+      12 Mar -
+      13 Mar -
+      14 Mar -
+      15 Mar . 5in 0/31 3in 0/31
+
+  Sat 06 Apr 2024: 7.0 in in the last reports (valley - / Hetch Hetchy 7.0; day before valley - / Hetch Hetchy -); wet spell began 04 Apr
+    best level: LATE on 2024-04-03 (29/31)
+      28 Mar . 5in 0/31 3in 1/31
+      29 Mar . 5in 1/31 3in 3/31
+      30 Mar . 5in 1/31 3in 10/31
+      31 Mar . 5in 4/31 3in 14/31
+      01 Apr . 5in 5/31 3in 23/31
+      02 Apr . 5in 11/31 3in 22/31
+      03 Apr LATE 5in 29/31 3in 31/31 start d+0
+      04 Apr LATE 5in 29/31 3in 31/31 start d+0
+      05 Apr . 5in 0/31 3in 0/31
+
+== every FLY TOMORROW / POSSIBLE / LATE / HEADS-UP / UNDER THE BAR morning, 15 Mar - 20 Apr, and what followed
+  2023-03-23 HEADS-UP      21/31 clear day 2023-03-30 storm start d+4 | floor snow to the clear day 2.5 in | no prize | rain risk low (-0.3 C)
+  2023-03-24 HEADS-UP      25/31 clear day 2023-03-30 storm start d+3 | floor snow to the clear day 2.5 in | no prize | rain risk low (-0.8 C)
+  2023-03-25 LATE          27/31 clear day 2023-03-30 storm start d+0 | floor snow to the clear day 2.5 in | no prize | rain risk low (-1.0 C)
+  2023-03-26 POSSIBLE      20/31 clear day 2023-03-30 storm start d+2 | floor snow to the clear day 2.5 in | no prize | rain risk low (-0.8 C)
+  2023-03-27 LATE          28/31 clear day 2023-03-30 storm start d+1 | floor snow to the clear day 2.5 in | no prize | rain risk low (0.3 C)
+  2023-03-28 LATE          28/31 clear day 2023-03-30 storm start d+0 | floor snow to the clear day 2.5 in | no prize | rain risk low (0.8 C)
+  2024-04-03 LATE          29/31 clear day 2024-04-05 storm start d+0 | floor snow to the clear day 7.0 in | prize 2024-04-06 | rain risk low (-0.6 C)
+  2024-04-04 LATE          29/31 clear day 2024-04-06 storm start d+0 | floor snow to the clear day 7.0 in | prize 2024-04-06 | rain risk low (-0.5 C)
+  2026-04-10 UNDER THE BAR 16/31 clear day 2026-04-13 storm start d+0 | floor snow to the clear day 2.0 in | no prize | rain risk high (2.3 C)
+  2026-04-11 LATE          20/31 clear day 2026-04-13 storm start d+0 | floor snow to the clear day 2.0 in | no prize | rain risk high (1.8 C)
+
+== every snow of 3 in+ in two reports, 16 Mar - 25 Apr (either station), whether or not it cleared
+  2024-04-06: 7.0 in (valley - / Hetch Hetchy 7.0) | clear day with fresh snow: 2024-04-06 | watcher: 03 Apr LATE, 04 Apr LATE

@@ -1,0 +1,53 @@
+== chance baseline: fly on a random morning, stay to the first prize + 1, up to M days
+  big M 7: prize on 17% of 1428 random stays, 6.6 days on site, one prize per 39 days on site
+  big M 10: prize on 23% of 1419 random stays, 9.1 days on site, one prize per 40 days on site
+  big M 14: prize on 29% of 1413 random stays, 12.2 days on site, one prize per 41 days on site
+  R5 M 7: prize on 19% of 2771 random stays, 6.6 days on site, one prize per 35 days on site
+  R5 M 10: prize on 26% of 2750 random stays, 9.0 days on site, one prize per 35 days on site
+  R5 M 14: prize on 34% of 2742 random stays, 11.9 days on site, one prize per 35 days on site
+  big strong call: 8 trips, 8 with a prize, 40 days on site, one prize per 5.0 days
+  R5 strong call: 5 trips, 5 with a prize, 26 days on site, one prize per 5.2 days
+
+== settings side by side (S1 = leave the day after the first prize; S2 = stay the full M days)
+-- big
+  N 8 in, K 7 d, M 10 d, E1              trips  7 (0.73/w) prize  7 (100%; winters resampled 100%-100%) empty 0 nothing 0 | park open 5 guest 6 closed stays 3 | days on site 49 (5/w), per prize 7.0 | first prize day median 6 max 8 | new 1 (prize 1) | Feb19 0 FebMar23 0 | S2: 7 trips, 7 with a prize, 7 prize days | union vs strong +1 (more in 64%)
+  N 8 in, K 7 d, M 10 d, E2              trips  7 (0.73/w) prize  7 (100%; winters resampled 100%-100%) empty 0 nothing 0 | park open 5 guest 6 closed stays 3 | days on site 52 (5/w), per prize 7.4 | first prize day median 7 max 8 | new 1 (prize 1) | Feb19 0 FebMar23 0 | S2: 7 trips, 7 with a prize, 7 prize days | union vs strong +1 (more in 64%)
+  N 8 in, K 7 d, M 14 d, E1, share 0.7   trips 10 (1.04/w) prize 10 (100%; winters resampled 100%-100%) empty 0 nothing 0 | park open 8 guest 9 closed stays 3 | days on site 74 (8/w), per prize 7.4 | first prize day median 6 max 13 | new 4 (prize 4) | Feb19 1 FebMar23 0 | S2: 9 trips, 9 with a prize, 10 prize days | union vs strong +4 (more in 99%)
+  N 8 in, K 7 d, M 14 d, E2, share 0.7   trips 12 (1.25/w) prize 12 (100%; winters resampled 100%-100%) empty 0 nothing 0 | park open 9 guest 10 closed stays 4 | days on site 102 (11/w), per prize 8.5 | first prize day median 8 max 13 | new 6 (prize 6) | Feb19 1 FebMar23 1 | S2: 11 trips, 11 with a prize, 12 prize days | union vs strong +6 (more in 100%)
+  N 8 in, K 7 d, M 14 d, E1, share 0.6   trips 16 (1.67/w) prize 15 (94%; winters resampled 85%-100%) empty 1 nothing 1 | park open 12 guest 13 closed stays 4 | days on site 129 (13/w), per prize 8.6 | first prize day median 6 max 13 | new 8 (prize 7) | Feb19 1 FebMar23 1 | S2: 14 trips, 13 with a prize, 15 prize days | union vs strong +7 (more in 100%)
+  N 8 in, K 7 d, M 14 d, E2, share 0.6   trips 17 (1.77/w) prize 16 (94%; winters resampled 86%-100%) empty 1 nothing 1 | park open 13 guest 14 closed stays 4 | days on site 146 (15/w), per prize 9.1 | first prize day median 7 max 13 | new 9 (prize 8) | Feb19 1 FebMar23 1 | S2: 15 trips, 14 with a prize, 16 prize days | union vs strong +8 (more in 100%)
+  N 5 in, K 7 d, M 14 d, E1, share 0.9   trips 15 (1.56/w) prize 13 (87%; winters resampled 75%-100%) empty 2 nothing 0 | park open 10 guest 11 closed stays 4 | days on site 129 (13/w), per prize 9.9 | first prize day median 6 max 13 | new 7 (prize 5) | Feb19 0 FebMar23 1 | S2: 14 trips, 12 with a prize, 13 prize days | union vs strong +5 (more in 99%)
+  N 5 in, K 7 d, M 14 d, E2, share 0.6   trips 29 (3.02/w) prize 23 (79%; winters resampled 69%-92%) empty 6 nothing 2 | park open 20 guest 21 closed stays 7 | days on site 298 (31/w), per prize 13.0 | first prize day median 8 max 13 | new 21 (prize 15) | Feb19 2 FebMar23 1 | S2: 25 trips, 20 with a prize, 22 prize days | union vs strong +15 (more in 100%)
+-- R5
+  N 8 in, K 7 d, M 10 d, E1              trips 11 (0.55/w) prize 11 (100%; winters resampled 100%-100%) empty 0 nothing 0 | park open 11 guest 11 closed stays 0 | days on site 72 (4/w), per prize 6.5 | first prize day median 6 max 8 | new 8 (prize 8) | Feb19 0 FebMar23 0 | S2: 11 trips, 11 with a prize, 14 prize days | union vs strong +8 (more in 100%)
+  N 8 in, K 7 d, M 10 d, E2              trips 13 (0.65/w) prize 13 (100%; winters resampled 100%-100%) empty 0 nothing 0 | park open 13 guest 13 closed stays 0 | days on site 93 (5/w), per prize 7.2 | first prize day median 6 max 9 | new 10 (prize 10) | Feb19 0 FebMar23 0 | S2: 13 trips, 13 with a prize, 16 prize days | union vs strong +10 (more in 100%)
+  N 8 in, K 7 d, M 14 d, E1, share 0.7   trips 23 (1.15/w) prize 20 (87%; winters resampled 78%-96%) empty 3 nothing 1 | park open 20 guest 20 closed stays 1 | days on site 173 (9/w), per prize 8.7 | first prize day median 5 max 11 | new 18 (prize 15) | Feb19 1 FebMar23 0 | S2: 23 trips, 20 with a prize, 28 prize days | union vs strong +15 (more in 100%)
+  N 8 in, K 7 d, M 14 d, E2, share 0.7   trips 27 (1.35/w) prize 24 (89%; winters resampled 80%-97%) empty 3 nothing 1 | park open 24 guest 24 closed stays 1 | days on site 217 (11/w), per prize 9.0 | first prize day median 6 max 13 | new 22 (prize 19) | Feb19 1 FebMar23 0 | S2: 27 trips, 24 with a prize, 32 prize days | union vs strong +19 (more in 100%)
+  N 8 in, K 7 d, M 14 d, E1, share 0.6   trips 31 (1.55/w) prize 28 (90%; winters resampled 83%-97%) empty 3 nothing 1 | park open 28 guest 28 closed stays 2 | days on site 230 (11/w), per prize 8.2 | first prize day median 6 max 11 | new 26 (prize 23) | Feb19 1 FebMar23 0 | S2: 30 trips, 27 with a prize, 36 prize days | union vs strong +23 (more in 100%)
+  N 8 in, K 7 d, M 14 d, E2, share 0.6   trips 37 (1.85/w) prize 30 (81%; winters resampled 72%-90%) empty 7 nothing 3 | park open 30 guest 30 closed stays 2 | days on site 327 (16/w), per prize 10.9 | first prize day median 6 max 14 | new 32 (prize 25) | Feb19 1 FebMar23 0 | S2: 36 trips, 29 with a prize, 38 prize days | union vs strong +25 (more in 100%)
+  N 5 in, K 7 d, M 14 d, E1, share 0.9   trips 29 (1.45/w) prize 25 (86%; winters resampled 77%-96%) empty 4 nothing 1 | park open 25 guest 25 closed stays 1 | days on site 228 (11/w), per prize 9.1 | first prize day median 6 max 11 | new 24 (prize 20) | Feb19 1 FebMar23 0 | S2: 27 trips, 24 with a prize, 35 prize days | union vs strong +20 (more in 100%)
+  N 5 in, K 7 d, M 14 d, E2, share 0.6   trips 71 (3.54/w) prize 50 (70%; winters resampled 62%-77%) empty 21 nothing 10 | park open 50 guest 50 closed stays 2 | days on site 692 (35/w), per prize 13.8 | first prize day median 7 max 13 | new 66 (prize 45) | Feb19 1 FebMar23 0 | S2: 62 trips, 43 with a prize, 56 prize days | union vs strong +45 (more in 100%)
+
+== wider leave-one-winter-out, a miss costs 2 prizes (c=2), big: the held-out trips
+    long   decided 2017-01-14 (gefs11, 71%, middle 13 in) fly 15 Jan (travel-day snow 0.0 in) on site 16 Jan-25 Jan (10 d) | prize: 24 Jan (day 9)
+    long   decided 2017-02-14 (gefs11, 71%, middle 10 in) fly 15 Feb (travel-day snow 0.0 in) on site 16 Feb-01 Mar (14 d) | prize: 28 Feb (day 13)
+    long   decided 2017-03-02 (gefs11, 67%, middle 9 in) fly 03 Mar (travel-day snow 0.0 in) on site 04 Mar-08 Mar (5 d) | prize: 07 Mar (day 4)
+    long   decided 2018-01-16 (gefs11, 62%, middle 10 in) fly 17 Jan (travel-day snow 0.0 in) on site 18 Jan-31 Jan (14 d) | nothing: -
+    long   decided 2018-02-26 (gefs11, 90%, middle 14 in) fly 27 Feb (travel-day snow 0.0 in) on site 28 Feb-05 Mar (6 d) | prize: 04 Mar (day 5)
+    long   decided 2018-03-10 (gefs11, 62%, middle 10 in) fly 11 Mar (travel-day snow 0.0 in) on site 12 Mar-18 Mar (7 d) | prize: 17 Mar (day 6)
+    long   decided 2019-02-06 (gefs11, 71%, middle 10 in) fly 07 Feb (travel-day snow 0.0 in) on site 08 Feb-12 Feb (5 d) | prize: 11 Feb (day 4) | more if he stays: 18 Feb
+    long   decided 2020-01-10 (gefs11, 67%, middle 13 in) fly 11 Jan (travel-day snow 0.0 in) on site 12 Jan-18 Jan (7 d) | prize: 17 Jan (day 6)
+    long   decided 2021-01-22 (gefs, 90%, middle 15 in) fly 23 Jan (travel-day snow 0.0 in) on site 24 Jan-31 Jan (8 d) | prize: 30 Jan (day 7) | PARK CLOSED 9 of his days incl. arrival; prize with park open: no
+    long   decided 2021-12-09 (gefs, 71%, middle 10 in) fly 10 Dec (travel-day snow 0.0 in) on site 11 Dec-16 Dec (6 d) | prize: 15 Dec (day 5)
+    long   decided 2021-12-18 (gefs, 65%, middle 11 in) fly 19 Dec (travel-day snow 0.0 in) on site 20 Dec-27 Dec (8 d) | prize: 26 Dec (day 7) | more if he stays: 30 Dec
+    long   decided 2022-12-31 (gefs, 81%, middle 8 in) fly 01 Jan (travel-day snow 0.0 in) on site 02 Jan-15 Jan (14 d) | part: -
+    long   decided 2023-02-17 (gefs, 87%, middle 11 in) fly 18 Feb (travel-day snow 0.0 in) on site 19 Feb-03 Mar (13 d) | prize: 02 Mar (day 12) | PARK CLOSED 7 of his days; prize with park open: no
+    long   decided 2023-03-23 (gefs, 87%, middle 8 in) fly 24 Mar (travel-day snow 0.0 in, LULL: snow before it) on site 25 Mar-07 Apr (14 d) | part: -
+    long   decided 2024-02-24 (gefs, 90%, middle 12 in) fly 25 Feb (travel-day snow 0.0 in) on site 26 Feb-05 Mar (9 d) | prize: 04 Mar (day 8) | PARK CLOSED 3 of his days; prize with park open: yes
+    long   decided 2025-03-03 (gefs, 61%, middle 9 in) fly 04 Mar (travel-day snow 0.0 in) on site 05 Mar-16 Mar (12 d) | prize: 15 Mar (day 11)
+    long   decided 2026-02-11 (gefs, 100%, middle 18 in) fly 12 Feb (travel-day snow 0.0 in) on site 13 Feb-21 Feb (9 d) | prize: 20 Feb (day 8) | PARK CLOSED 2 of his days; prize with park open: no
+   per winter (trips, with a prize): {2017: (3, 3), 2018: (3, 2), 2019: (1, 1), 2020: (1, 1), 2021: (1, 1), 2022: (2, 2), 2023: (3, 1), 2024: (1, 1), 2025: (1, 1), 2026: (1, 1)}
+   c=1 per winter (trips, with a prize): {2017: (4, 4), 2018: (4, 2), 2019: (4, 3), 2020: (2, 1), 2021: (2, 2), 2022: (2, 2), 2023: (5, 3), 2024: (3, 3), 2025: (1, 1), 2026: (1, 1)}
+   registered grid, c=1, per winter: {2017: (1, 1), 2018: (1, 1), 2019: (0, 0), 2020: (0, 0), 2021: (1, 1), 2022: (1, 1), 2023: (0, 0), 2024: (1, 0), 2025: (1, 1), 2026: (1, 1)}
+
+== months of the trips (wider c=2 held-out, big): {11: '0/0', 12: '2/2', 1: '3/5', 2: '6/6', 3: '3/4'}

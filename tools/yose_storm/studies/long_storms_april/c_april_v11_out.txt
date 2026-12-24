@@ -1,0 +1,66 @@
+21-version, 2017-2020: mornings read 148; run-days missing in the files 0 []; read on a day-old run 0
+  15-31 Mar: 68 mornings, verdicts {'none': 56, 'LATE': 3, 'WATCHING': 8, 'UNDER THE BAR': 1}
+  1-20 Apr: 80 mornings, verdicts {'none': 70, 'WATCHING': 9, 'HEADS-UP': 1}
+
+== strict prize days 16 Mar - 25 Apr and what the watcher said on the mornings before
+
+  Sat 17 Mar 2018: 9.0 in in the last reports (valley 7.5 / Hetch Hetchy 4.0; day before valley 0.2 / Hetch Hetchy 0.5); wet spell began 13 Mar
+    best level: LATE on 2018-03-15 (21/21)
+      08 Mar -
+      09 Mar -
+      10 Mar -
+      11 Mar -
+      12 Mar -
+      13 Mar -
+      14 Mar -
+      15 Mar LATE 5in 21/21 3in 21/21 start d+0
+      16 Mar LATE 5in 14/21 3in 21/21 start d+0
+
+  Wed 18 Mar 2020: 3.4 in in the last reports (valley 0.0 / Hetch Hetchy 0.0; day before valley 3.0 / Hetch Hetchy 3.0); wet spell began 13 Mar
+    best level: LATE on 2020-03-15 (18/21)
+      09 Mar -
+      10 Mar -
+      11 Mar -
+      12 Mar -
+      13 Mar -
+      14 Mar -
+      15 Mar LATE 5in 18/21 3in 18/21 start d+0
+      16 Mar . 5in 6/21 3in 12/21
+      17 Mar . 5in 0/21 3in 0/21
+
+  Fri 27 Mar 2020: 4.1 in in the last reports (valley - / Hetch Hetchy 0.0; day before valley - / Hetch Hetchy 4.0); wet spell began 24 Mar
+    best level: nothing at heads-up or above
+      18 Mar . 5in 9/21 3in 11/21
+      19 Mar . 5in 9/21 3in 10/21
+      20 Mar . 5in 2/21 3in 8/21
+      21 Mar . 5in 0/21 3in 11/21
+      22 Mar . 5in 1/21 3in 3/21
+      23 Mar . 5in 0/21 3in 0/21
+      24 Mar . 5in 0/21 3in 0/21
+      25 Mar . 5in 0/21 3in 0/21
+      26 Mar . 5in 0/21 3in 0/21
+
+  Tue 07 Apr 2020: 9.0 in in the last reports (valley - / Hetch Hetchy 0.0; day before valley - / Hetch Hetchy 9.0); wet spell began 05 Apr
+    best level: nothing at heads-up or above
+      29 Mar . 5in 0/21 3in 0/21
+      30 Mar . 5in 2/21 3in 3/21
+      31 Mar . 5in 4/21 3in 9/21
+      01 Apr . 5in 1/21 3in 2/21
+      02 Apr . 5in 1/21 3in 5/21
+      03 Apr . 5in 1/21 3in 6/21
+      04 Apr . 5in 9/21 3in 9/21
+      05 Apr . 5in 5/21 3in 5/21
+      06 Apr . 5in 0/21 3in 0/21
+
+== every FLY TOMORROW / POSSIBLE / LATE / HEADS-UP / UNDER THE BAR morning, 15 Mar - 20 Apr, and what followed
+  2018-03-15 LATE          21/21 clear day 2018-03-17 storm start d+0 | floor snow to the clear day 7.7 in | prize 2018-03-17 | rain risk low (-1.6 C)
+  2018-03-16 LATE          14/21 clear day 2018-03-18 storm start d+0 | floor snow to the clear day 7.5 in | prize 2018-03-17 | rain risk low (-1.2 C)
+  2018-03-20 UNDER THE BAR 12/21 clear day 2018-03-25 storm start d+2 | floor snow to the clear day 1.0 in | no prize | rain risk high (2.6 C)
+  2018-04-12 HEADS-UP      11/21 clear day 2018-04-17 storm start d+3 | floor snow to the clear day 1.8 in | no prize | rain risk low (-0.8 C)
+  2020-03-15 LATE          18/21 clear day 2020-03-17 storm start d+0 | floor snow to the clear day 3.4 in | prize 2020-03-18 | rain risk low (0.3 C)
+
+== every snow of 3 in+ in two reports, 16 Mar - 25 Apr (either station), whether or not it cleared
+  2018-03-17: 7.7 in (valley 7.5 / Hetch Hetchy 4.0) | clear day with fresh snow: 2018-03-17 | watcher: 15 Mar LATE, 16 Mar LATE
+  2020-03-17: 3.4 in (valley 3.0 / Hetch Hetchy 3.0) | clear day with fresh snow: 2020-03-18 | watcher: 15 Mar LATE
+  2020-03-26: 4.1 in (valley - / Hetch Hetchy 4.0) | clear day with fresh snow: 2020-03-27 | watcher: nothing at heads-up or above
+  2020-04-06: 9.0 in (valley - / Hetch Hetchy 9.0) | clear day with fresh snow: 2020-04-07 | watcher: nothing at heads-up or above

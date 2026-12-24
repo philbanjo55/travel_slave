@@ -1,0 +1,52 @@
+== 1. road reading over the trips (big forecasts)
+  S fly the day of the call: 13 trips, strict prize 11 (85%); drive-in morning: drivable AWD + chains carried 7, chain control from Mariposa likely 1, shut 4, unknown 1
+      reachable prize: 8 to 9 of 13 (62%-69%); a winter 0.83-0.94; winters resampled (5-95%): low reading (0.42, 1.25), high reading (0.42, 1.46)
+      shut on the drive-in morning: 4 of 13 (31%)
+  N fly the day after: 15 trips, strict prize 13 (87%); drive-in morning: drivable AWD + chains carried 5, chain control from Mariposa likely 4, shut 5, unknown 1
+      reachable prize: 9 to 10 of 15 (60%-67%); a winter 0.94-1.04; winters resampled (5-95%): low reading (0.42, 1.46), high reading (0.52, 1.67)
+      shut on the drive-in morning: 5 of 15 (33%)
+
+== 2. S split by the forecast storm start on the call morning (post-hoc, not in the plan)
+  storm forecast to start TOMORROW (fly today = still in first): 4 trips, prize 2, no floor snow before or on the fly day 4, under 1 in on the drive-in day too 1, park open on a prize day 2
+      call 2019-02-01 sf 1 | prize | snow fly day 0.0, drive-in day 2.5, 3 d before 0.0 | road A
+      call 2019-11-25 sf 1 | snow no view | snow fly day 0.0, drive-in day 14.0, 3 d before 0.0 | road A
+      call 2022-12-07 sf 1 | prize | snow fly day 0.0, drive-in day 0.0, 3 d before 0.0 | road A
+      call 2023-03-27 sf 1 | part | snow fly day 0.0, drive-in day 1.5, 3 d before 0.0 | road U
+  storm forecast to start TODAY: 9 trips, prize 9, no floor snow before or on the fly day 3, under 1 in on the drive-in day too 3, park open on a prize day 7
+      call 2017-01-08 sf 0 | prize | snow fly day 0.0, drive-in day 0.0, 3 d before 0.0 | road X
+      call 2018-03-15 sf 0 | prize | snow fly day 0.2, drive-in day 7.5, 3 d before 1.3 | road A
+      call 2019-02-15 sf 0 | prize | snow fly day 7.0, drive-in day 4.2, 3 d before 7.8 | road B
+      call 2020-03-14 sf 0 | prize | snow fly day 0.0, drive-in day 0.4, 3 d before 0.0 | road A
+      call 2021-01-26 sf 0 | prize | snow fly day 5.0, drive-in day 5.0, 3 d before 1.0 | road X
+      call 2021-12-25 sf 0 | prize | snow fly day 8.5, drive-in day 7.5, 3 d before 1.0 | road A
+      call 2022-11-06 sf 0 | prize | snow fly day 0.0, drive-in day 0.0, 3 d before 0.0 | road A
+      call 2023-01-14 sf 0 | prize | snow fly day 4.0, drive-in day 1.5, 3 d before 0.0 | road X
+      call 2023-02-24 sf 0 | prize | snow fly day 22.0, drive-in day 14.5, 3 d before 25.0 | road X
+  R5: storm starts TOMORROW: 9 trips, prize 8, nothing 1, no floor snow before or on the fly day 9, and under 1 in on the drive-in day 2
+  R5: storm starts TODAY: 24 trips, prize 20, nothing 1, no floor snow before or on the fly day 5, and under 1 in on the drive-in day 4
+
+== 3. European 50 versions (Nov 2023 - Mar 2026, truth to Oct 2026)
+  base alone: 3.0 winters
+  S: 3.0 winters
+  LD   call 2024-01-10 ecmwf 90% clear day +2 (2024-01-12) sf 0 | fly 2024-01-10 | in 2024-01-11..2024-01-16 (6 d) | part         [] | snow fly day 2.0 in, drive-in day 0.0, 3 d before 0.0 | shut: drive-in no, days 0 | prize reachable no
+  LD   call 2024-02-28 ecmwf 94% clear day +4 (2024-03-03) sf 1 | fly 2024-02-28 | in 2024-02-29..2024-03-04 (5 d) | prize        ['03-04'] | snow fly day 0.0 in, drive-in day 0.0, 3 d before 0.0 | shut: drive-in no, days 3 | prize reachable yes
+  LD   call 2025-03-11 ecmwf 98% clear day +3 (2025-03-14) sf 1 | fly 2025-03-11 | in 2025-03-12..2025-03-15 (4 d) | prize        ['03-15'] | snow fly day 0.0 in, drive-in day 7.0, 3 d before 0.0 | shut: drive-in no, days 0 | prize reachable yes
+  LD   call 2026-02-15 ecmwf 92% clear day +5 (2026-02-20) sf 0 | fly 2026-02-15 | in 2026-02-16..2026-02-21 (6 d) | prize        ['02-20'] | snow fly day 0.0 in, drive-in day 5.0, 3 d before 0.0 | shut: drive-in no, days 2 | prize reachable no
+  N: 3.0 winters
+  LD   call 2024-01-10 ecmwf 90% clear day +2 (2024-01-12) sf 0 | fly 2024-01-11 | in 2024-01-12..2024-01-16 (5 d) | part         [] | snow fly day 0.0 in, drive-in day 0.0, 3 d before 2.0 | shut: drive-in no, days 0 | prize reachable no
+  LD   call 2024-02-28 ecmwf 94% clear day +4 (2024-03-03) sf 1 | fly 2024-02-29 | in 2024-03-01..2024-03-04 (4 d) | prize        ['03-04'] | snow fly day 0.0 in, drive-in day 0.0, 3 d before 0.0 | shut: drive-in YES, days 3 | prize reachable yes
+  LD   call 2025-03-11 ecmwf 98% clear day +3 (2025-03-14) sf 1 | fly 2025-03-12 | in 2025-03-13..2025-03-15 (3 d) | prize        ['03-15'] | snow fly day 7.0 in, drive-in day 2.5, 3 d before 0.0 | shut: drive-in no, days 0 | prize reachable yes
+  LD   call 2026-02-15 ecmwf 92% clear day +5 (2026-02-20) sf 0 | fly 2026-02-16 | in 2026-02-17..2026-02-21 (5 d) | prize        ['02-20'] | snow fly day 5.0 in, drive-in day 14.0, 3 d before 0.0 | shut: drive-in no, days 2 | prize reachable no
+
+== 4. 5-version set: base trips alone and beside LD
+  alone   base call 2002-12-17 reforecast 100% clear day +4 (2002-12-21) sf 2 | fly 2002-12-18 | in 2002-12-19..2002-12-22 (4 d) | prize        ['12-21'] | snow fly day 0.0 in, drive-in day 7.0, 3 d before 9.
+  alone   base call 2004-02-22 reforecast 100% clear day +5 (2004-02-27) sf 2 | fly 2004-02-23 | in 2004-02-24..2004-02-28 (5 d) | prize        ['02-27'] | snow fly day 0.0 in, drive-in day 0.0, 3 d before 0.
+  alone   base call 2006-02-25 reforecast 100% clear day +6 (2006-03-03) sf 2 | fly 2006-02-26 | in 2006-02-27..2006-03-04 (6 d) | prize        ['03-04'] | snow fly day 0.0 in, drive-in day 0.0, 3 d before 0.
+  alone   base call 2007-02-19 reforecast 100% clear day +4 (2007-02-23) sf 2 | fly 2007-02-20 | in 2007-02-21..2007-02-24 (4 d) | prize        ['02-24'] | snow fly day 0.0 in, drive-in day 0.0, 3 d before 0.
+  alone   base call 2008-12-19 reforecast 100% clear day +7 (2008-12-26) sf 2 | fly 2008-12-20 | in 2008-12-21..2008-12-27 (7 d) | prize        ['12-26'] | snow fly day 0.0 in, drive-in day 0.0, 3 d before 2.
+  +LD     LD   call 2002-12-16 reforecast 100% clear day +5 (2002-12-21) sf 0 | fly 2002-12-16 | in 2002-12-17..2002-12-22 (6 d) | prize        ['12-18', '12-21'] | snow fly day 5.0 in, drive-in day 4.0, 3 d before 0.0 | shut: drive-in no
+  +LD     base call 2004-02-22 reforecast 100% clear day +5 (2004-02-27) sf 2 | fly 2004-02-23 | in 2004-02-24..2004-02-28 (5 d) | prize        ['02-27'] | snow fly day 0.0 in, drive-in day 0.0, 3 d before 0.0 | shut: drive-in no, days 0 
+  +LD     base call 2006-02-25 reforecast 100% clear day +6 (2006-03-03) sf 2 | fly 2006-02-26 | in 2006-02-27..2006-03-04 (6 d) | prize        ['03-04'] | snow fly day 0.0 in, drive-in day 0.0, 3 d before 0.0 | shut: drive-in no, days 0 
+  +LD     base call 2007-02-19 reforecast 100% clear day +4 (2007-02-23) sf 2 | fly 2007-02-20 | in 2007-02-21..2007-02-24 (4 d) | prize        ['02-24'] | snow fly day 0.0 in, drive-in day 0.0, 3 d before 0.0 | shut: drive-in no, days 0 
+  +LD     LD   call 2008-12-14 reforecast 100% clear day +2 (2008-12-16) sf 0 | fly 2008-12-14 | in 2008-12-15..2008-12-17 (3 d) | prize        ['12-16'] | snow fly day 4.5 in, drive-in day 9.0, 3 d before 6.1 | shut: drive-in no, days 0 
+  +LD     base call 2008-12-19 reforecast 100% clear day +7 (2008-12-26) sf 2 | fly 2008-12-20 | in 2008-12-21..2008-12-27 (7 d) | prize        ['12-26'] | snow fly day 0.0 in, drive-in day 0.0, 3 d before 2.0 | shut: drive-in no, days 0 

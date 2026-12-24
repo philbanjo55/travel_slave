@@ -1,0 +1,148 @@
+--- gefs11 2019-01-10 .. 2019-03-12: morning | share of versions with N in+ over K days (5/5 5/7 8/5 8/7 12/7) middle K7 | wet share today,+1,+2,+3 | truth: floor snow that day, wet, strict prize, park closed
+  2019-01-10 Thu |  10  48   5  19   5 | mid   4.5 in | wet   0  38  10  57 | snow  0.0 dry   
+  2019-01-11 Fri |  33  48  10  29  10 | mid   4.5 in | wet  10   0  62  90 | snow  0.0 dry   
+  2019-01-12 Sat |  52  57  10  19   0 | mid   5.3 in | wet   0  14  81  95 | snow  0.0 dry   
+  2019-01-13 Sun |  57  62  33  38  10 | mid   5.7 in | wet   5  95  90 100 | snow  0.0 dry   
+  2019-01-14 Mon |  14  19   0   0   0 | mid   3.3 in | wet  81  95  81 100 | snow  0.0 dry   
+  2019-01-15 Tue |  29  29   0   0   0 | mid   4.3 in | wet 100  81 100   0 | snow  0.0 wet   
+  2019-01-16 Wed |  24  24   5   5   0 | mid   3.9 in | wet 100 100   0   0 | snow  0.0 wet   
+  2019-01-17 Thu |  14  14   0   0   0 | mid   2.0 in | wet 100   0   0  90 | snow  0.0 wet   
+  2019-01-18 Fri |  24  24   5   5   0 | mid   2.8 in | wet   0   0  90  10 | snow  0.0 dry   
+  2019-01-19 Sat |  52  52  10  10   0 | mid   5.1 in | wet   0 100  19   0 | snow  0.0 dry   
+  2019-01-20 Sun |   0   0   0   0   0 | mid   0.0 in | wet 100   5   0   0 | snow  3.8 wet   
+  2019-01-21 Mon |   0   0   0   0   0 | mid   0.0 in | wet  14   0   0   0 | snow  0.0 dry   
+  2019-01-22 Tue |   0   0   0   0   0 | mid   0.0 in | wet   0   0   0   0 | snow  0.0 dry PRIZE  
+  2019-01-23 Wed |   0   0   0   0   0 | mid   0.0 in | wet   0   0   0   0 | snow  0.0 dry   
+  2019-01-24 Thu |   0   0   0   0   0 | mid   0.0 in | wet   0   0   0   0 | snow  0.0 dry   
+  2019-01-25 Fri |   0   5   0   0   0 | mid   0.0 in | wet   0   0   0   0 | snow  0.0 dry   
+  2019-01-26 Sat |   0  14   0   0   0 | mid   1.1 in | wet   0   0   0   0 | snow  0.0 dry   
+  2019-01-27 Sun |   0   5   0   0   0 | mid   0.4 in | wet   0   0   0   5 | snow  0.0 dry   
+  2019-01-28 Mon |  62  62  29  33  14 | mid   6.5 in | wet   0  38  43  29 | snow  0.0 dry   
+  2019-01-29 Tue |  29  29   5   5   0 | mid   3.4 in | wet   0  33  14  81 | snow  0.0 dry   
+  2019-01-30 Wed |  62  62  38  43  10 | mid   6.2 in | wet   0  10  95  95 | snow  0.0 dry   
+  2019-01-31 Thu |  86  86  57  62  29 | mid   8.5 in | wet   0  90  90  95 | snow  0.0 dry   
+  2019-02-01 Fri | 100 100  95  95  90 | mid  16.9 in | wet  43 100 100 100 | snow  0.0 dry   
+  2019-02-02 Sat | 100 100 100 100 100 | mid  20.4 in | wet 100 100 100 100 | snow  2.5 wet   
+  2019-02-03 Sun | 100 100  95 100  71 | mid  12.5 in | wet 100 100  71  29 | snow  2.5 wet   
+  2019-02-04 Mon |   5  19   0   0   0 | mid   1.2 in | wet 100 100  10   0 | snow 20.0 wet   
+  2019-02-05 Tue |  48  67  29  43  19 | mid   7.0 in | wet 100  14   0  57 | snow  3.0 wet  closed 
+  2019-02-06 Wed |  62  81  52  71  38 | mid  10.4 in | wet   5   0  95  86 | snow  0.0 dry PRIZE  
+  2019-02-07 Thu |  90  90  71  81  57 | mid  13.4 in | wet   0 100  90 100 | snow  0.0 dry   
+  2019-02-08 Fri |  95  95  90  95  71 | mid  15.9 in | wet 100 100  90  24 | snow  7.0 wet   
+  2019-02-09 Sat |  43  76  33  57  38 | mid  11.0 in | wet 100  86  10  90 | snow 14.0 wet   
+  2019-02-10 Sun |  48  76  33  52  24 | mid   8.1 in | wet  90   0 100  86 | snow  1.5 wet   
+  2019-02-11 Mon |  43  48  19  19   5 | mid   4.5 in | wet   0  95 100 100 | snow  0.0 dry PRIZE  
+  2019-02-12 Tue |  86  90  57  62  29 | mid   9.8 in | wet 100 100  90 100 | snow  0.0 dry   
+  2019-02-13 Wed | 100 100 100 100  95 | mid  16.0 in | wet 100 100 100 100 | snow  0.0 wet   
+  2019-02-14 Thu | 100 100 100 100  81 | mid  14.4 in | wet 100 100 100  95 | snow  7.8 wet   
+  2019-02-15 Fri |  57  76  19  24   5 | mid   6.1 in | wet 100 100 100  14 | snow  7.0 wet   
+  2019-02-16 Sat |  24  38   0  14  10 | mid   4.2 in | wet 100 100  19  19 | snow  4.2 wet   
+  2019-02-17 Sun |  14  24   0   0   0 | mid   2.6 in | wet 100  10  10  95 | snow  1.0 wet   
+  2019-02-18 Mon |  33  43  14  29  10 | mid   4.0 in | wet   0   5 100  71 | snow  0.0 dry PRIZE  
+  2019-02-19 Tue |  33  52  19  29   5 | mid   5.0 in | wet   0 100  76   5 | snow  0.0 dry   
+  2019-02-20 Wed |  10  24   5  10   5 | mid   0.8 in | wet 100  38   0   5 | snow  0.8 wet   
+  2019-02-21 Thu |  14  14   0   5   0 | mid   1.6 in | wet   0   0   5  52 | snow  0.0 dry   
+  2019-02-22 Fri |  33  43  14  14   5 | mid   2.6 in | wet   0  10  43  67 | snow  0.0 dry   
+  2019-02-23 Sat |  10  19  10  10   5 | mid   2.0 in | wet   0   0  52  81 | snow  0.0 dry   
+  2019-02-24 Sun |  71  90  43  48  29 | mid   7.8 in | wet   0  90 100 100 | snow  0.0 dry   
+  2019-02-25 Mon |  62  71  19  48   0 | mid   7.2 in | wet  90 100  95  71 | snow  0.0 dry   
+  2019-02-26 Tue |   0   0   0   0   0 | mid   2.4 in | wet 100 100  86  14 | snow  0.0 dry   
+  2019-02-27 Wed |   0   0   0   0   0 | mid   1.3 in | wet   5  38  76 100 | snow  0.0 wet   
+  2019-02-28 Thu |   0  24   0   0   0 | mid   3.3 in | wet   0  67 100  29 | snow  0.0 wet   
+  2019-03-01 Fri |  19  43   5   5   0 | mid   4.7 in | wet  48 100   5   0 | snow  0.0 wet   
+  2019-03-02 Sat |  38  52   5  19   0 | mid   5.8 in | wet 100   0   0  71 | snow  0.0 wet   
+  2019-03-03 Sun |  43  48  14  14   0 | mid   4.3 in | wet  10   0  90 100 | snow  0.0 dry   
+  2019-03-04 Mon |  38  52  14  33   5 | mid   5.7 in | wet  14 100 100 100 | snow  0.0 dry   
+  2019-03-05 Tue |  52  62  14  24   0 | mid   5.4 in | wet 100 100 100 100 | snow  0.0 wet   
+  2019-03-06 Wed |  19  43   0  14   0 | mid   4.5 in | wet 100 100  95  19 | snow  0.0 wet   
+  2019-03-07 Thu |  29  33   0   0   0 | mid   4.2 in | wet 100 100  81  95 | snow  0.0 wet   
+  2019-03-08 Fri |  10  10   0   0   0 | mid   3.6 in | wet 100  81  81  24 | snow  0.0 wet   
+  2019-03-09 Sat |   0   0   0   0   0 | mid   0.7 in | wet 100  95  10  48 | snow  3.0 wet   
+  2019-03-10 Sun |   0   0   0   0   0 | mid   0.0 in | wet 100   5  14   0 | snow  0.0 wet   
+  2019-03-11 Mon |   0   0   0   0   0 | mid   0.0 in | wet   0   0   0   0 | snow  0.0 dry PRIZE  
+  2019-03-12 Tue |   0   0   0   0   0 | mid   0.0 in | wet  67   0   0   0 | snow  0.0 dry   
+--- gefs 2023-01-01 .. 2023-03-25: morning | share of versions with N in+ over K days (5/5 5/7 8/5 8/7 12/7) middle K7 | wet share today,+1,+2,+3 | truth: floor snow that day, wet, strict prize, park closed
+  2023-01-01 Sun |  74  94  19  45   3 | mid   7.8 in | wet   0 100  16  97 | snow  0.0 wet   
+  2023-01-02 Mon |  32  61   3  19   3 | mid   5.8 in | wet 100  45 100 100 | snow  1.5 wet   
+  2023-01-03 Tue |  48  77  13  55  13 | mid   8.4 in | wet  77 100 100  29 | snow  0.0 dry   
+  2023-01-04 Wed |  61  84  16  48  16 | mid   7.9 in | wet 100 100  26  87 | snow  0.0 dry   
+  2023-01-05 Thu |  42  48  10  16   0 | mid   4.8 in | wet 100   0  90  97 | snow  2.5 wet   
+  2023-01-06 Fri |  81  90  35  61  10 | mid   8.9 in | wet  10 100  97  97 | snow  0.0 dry   
+  2023-01-07 Sat |  48  77  19  42  19 | mid   6.4 in | wet 100  94 100  94 | snow  0.0 dry   
+  2023-01-08 Sun |  58  84  23  29  13 | mid   6.5 in | wet  90 100 100  13 | snow  0.0 dry   
+  2023-01-09 Mon |  71  87  23  58  16 | mid   8.7 in | wet 100 100  48   0 | snow  0.0 wet   
+  2023-01-10 Tue |  39  94   6  65  35 | mid  10.8 in | wet 100  52   0  71 | snow  0.7 wet   
+  2023-01-11 Wed |  61  90  32  65  26 | mid  10.4 in | wet  90   3  97 100 | snow  0.0 wet   
+  2023-01-12 Thu |  94 100  68  74  42 | mid  10.4 in | wet   0 100 100  97 | snow  0.0 dry   
+  2023-01-13 Fri |  97  97  74  74  48 | mid  11.0 in | wet 100 100  94 100 | snow  0.0 wet   
+  2023-01-14 Sat |  45  45  10  10   3 | mid   4.7 in | wet 100 100 100   3 | snow  4.0 wet   
+  2023-01-15 Sun |  35  39   3   3   0 | mid   4.5 in | wet 100 100  16  94 | snow  1.5 wet   
+  2023-01-16 Mon |   3   3   0   0   0 | mid   2.8 in | wet 100  10 100  55 | snow  6.0 wet   
+  2023-01-17 Tue |   0   0   0   0   0 | mid   2.0 in | wet   0 100  71   0 | snow  0.0 dry PRIZE  
+  2023-01-18 Wed |   0   0   0   0   0 | mid   0.1 in | wet 100  81   0   0 | snow  3.0 wet   
+  2023-01-19 Thu |   0   0   0   0   0 | mid   0.0 in | wet  84   0   0   0 | snow  0.0 dry   
+  2023-01-20 Fri |   0   0   0   0   0 | mid   0.0 in | wet   0   0   0   0 | snow  0.0 dry PRIZE  
+  2023-01-21 Sat |   0   0   0   0   0 | mid   0.0 in | wet   0   0   0   0 | snow  0.0 dry   
+  2023-01-22 Sun |   0   0   0   0   0 | mid   0.0 in | wet   0   0   0   0 | snow  0.0 dry   
+  2023-01-23 Mon |   0   3   0   0   0 | mid   0.0 in | wet   0   0   0   0 | snow  0.0 dry   
+  2023-01-24 Tue |   3  19   0   0   0 | mid   1.0 in | wet   0   0   0   0 | snow  0.0 dry   
+  2023-01-25 Wed |   6   6   6   6   3 | mid   2.0 in | wet   0   0   0  16 | snow  0.0 dry   
+  2023-01-26 Thu |   3   6   0   0   0 | mid   2.2 in | wet   0   0  58  94 | snow  0.0 dry   
+  2023-01-27 Fri |   3   3   0   0   0 | mid   1.4 in | wet   0  39 100   3 | snow  0.0 dry   
+  2023-01-28 Sat |   3   6   0   0   0 | mid   1.1 in | wet  16 100   0   0 | snow  0.0 dry   
+  2023-01-29 Sun |   0   0   0   0   0 | mid   0.7 in | wet 100   0   0   0 | snow  3.0 wet   
+  2023-01-30 Mon |   0   3   0   0   0 | mid   1.0 in | wet   0   0   0  65 | snow  0.0 dry PRIZE  
+  2023-01-31 Tue |   6   6   0   0   0 | mid   0.8 in | wet   0   0  13   3 | snow  0.0 dry   
+  2023-02-01 Wed |   0   0   0   0   0 | mid   1.2 in | wet   0   0  10  77 | snow  0.0 dry   
+  2023-02-02 Thu |   3   3   0   0   0 | mid   2.0 in | wet   3   0 100  94 | snow  0.0 dry   
+  2023-02-03 Fri |  19  19   0   0   0 | mid   3.5 in | wet   3 100 100   0 | snow  0.0 dry   
+  2023-02-04 Sat |   0  23   0   0   0 | mid   2.5 in | wet 100 100   0   0 | snow  1.5 wet   
+  2023-02-05 Sun |   0   0   0   0   0 | mid   0.4 in | wet 100   0   0   0 | snow  1.0 wet   
+  2023-02-06 Mon |   0   0   0   0   0 | mid   0.8 in | wet   0   0   0   0 | snow  0.0 dry   
+  2023-02-07 Tue |   0   3   0   0   0 | mid   0.7 in | wet   0   0   0  55 | snow  0.0 dry   
+  2023-02-08 Wed |   0   0   0   0   0 | mid   0.6 in | wet   0   0  61  42 | snow  0.0 dry   
+  2023-02-09 Thu |   0   0   0   0   0 | mid   1.0 in | wet   0  19  26   0 | snow  0.0 dry   
+  2023-02-10 Fri |   0  13   0   6   3 | mid   1.5 in | wet  71 100   0  81 | snow  0.0 dry   
+  2023-02-11 Sat |   0  16   0   0   0 | mid   2.3 in | wet  87   0  68  55 | snow  0.0 wet   
+  2023-02-12 Sun |   3   3   0   0   0 | mid   2.0 in | wet   0  94  90   0 | snow  0.0 dry   
+  2023-02-13 Mon |   0   0   0   0   0 | mid   0.5 in | wet  39  90   0   3 | snow  0.0 dry   
+  2023-02-14 Tue |   0   0   0   0   0 | mid   0.0 in | wet  97   0   0   6 | snow  0.0 wet   
+  2023-02-15 Wed |   0  19   0   6   0 | mid   2.4 in | wet   0   0   0   0 | snow  0.0 dry   
+  2023-02-16 Thu |   3  42   0  29  16 | mid   3.4 in | wet   0   0   0   0 | snow  0.0 dry   
+  2023-02-17 Fri |  45  87  10  71  42 | mid  11.4 in | wet   0   0   0   3 | snow  0.0 dry   
+  2023-02-18 Sat |  65  65  32  35  13 | mid   6.3 in | wet   0   0   0 100 | snow  0.0 dry   
+  2023-02-19 Sun |  94  94  58  68  26 | mid   9.5 in | wet   0   0 100 100 | snow  0.0 dry   
+  2023-02-20 Mon |  97 100  90  97  90 | mid  17.3 in | wet   0 100 100 100 | snow  0.0 dry   
+  2023-02-21 Tue | 100 100  94  97  94 | mid  23.1 in | wet 100 100 100 100 | snow  4.0 wet   
+  2023-02-22 Wed | 100 100 100 100 100 | mid  21.9 in | wet 100 100 100  71 | snow 10.0 wet   
+  2023-02-23 Thu | 100 100 100 100  90 | mid  20.5 in | wet 100 100 100  87 | snow 11.0 wet   
+  2023-02-24 Fri | 100 100 100 100  94 | mid  22.0 in | wet 100 100 100 100 | snow 22.0 wet   
+  2023-02-25 Sat | 100 100 100 100 100 | mid  25.6 in | wet 100 100 100 100 | snow 14.5 wet  closed 
+  2023-02-26 Sun | 100 100 100 100 100 | mid  22.1 in | wet 100 100 100 100 | snow  5.5 wet  closed 
+  2023-02-27 Mon | 100 100  81  94  71 | mid  14.4 in | wet 100 100  97   0 | snow 12.5 wet  closed 
+  2023-02-28 Tue |  23  29   6  13   3 | mid   1.4 in | wet 100  87   0   3 | snow 13.0 wet  closed 
+  2023-03-01 Wed |  39  45  13  19   6 | mid   4.0 in | wet  16   0  10  71 | snow  0.0 dry  closed 
+  2023-03-02 Thu |  84  94  39  58  29 | mid   8.7 in | wet   0   6 100 100 | snow  0.0 dry PRIZE closed 
+  2023-03-03 Fri |  97  97  68  74  26 | mid   9.5 in | wet  26 100 100  65 | snow  0.0 dry  closed 
+  2023-03-04 Sat |  32  42   3   6   3 | mid   4.3 in | wet 100 100 100  32 | snow 11.0 wet  closed 
+  2023-03-05 Sun |   6   6   3   3   0 | mid   1.0 in | wet 100  94  55  61 | snow  5.0 wet  closed 
+  2023-03-06 Mon |   3   3   0   0   0 | mid   1.1 in | wet  94  26  35  77 | snow  0.5 wet  closed 
+  2023-03-07 Tue |   0   3   0   0   0 | mid   0.8 in | wet  48  65  77 100 | snow  0.0 dry PRIZE closed 
+  2023-03-08 Wed |   0   3   0   0   0 | mid   2.2 in | wet 100  90 100 100 | snow  0.0 wet  closed 
+  2023-03-09 Thu |   0   0   0   0   0 | mid   1.2 in | wet 100 100 100  90 | snow  0.0 wet  closed 
+  2023-03-10 Fri |   0   0   0   0   0 | mid   1.1 in | wet 100 100  94  87 | snow  0.0 wet  closed 
+  2023-03-11 Sat |   0   0   0   0   0 | mid   1.1 in | wet 100 100  97  97 | snow  0.0 wet  closed 
+  2023-03-12 Sun |   0   3   0   0   0 | mid   1.3 in | wet 100 100 100  71 | snow  0.0 wet  closed 
+  2023-03-13 Mon |   0   3   0   3   0 | mid   2.2 in | wet  87 100  48  10 | snow  0.0 dry  closed 
+  2023-03-14 Tue |   0  19   0   0   0 | mid   1.8 in | wet 100  26  13  10 | snow  0.0 wet  closed 
+  2023-03-15 Wed |   0  55   0  19   6 | mid   5.2 in | wet  55   0  35  35 | snow  0.0 wet  closed 
+  2023-03-16 Thu |  65  77  29  52  29 | mid   8.2 in | wet  10   0  19 100 | snow  0.0 wet  closed 
+  2023-03-17 Fri |  87  97  45  84  42 | mid  11.0 in | wet   0  55  87 100 | snow  0.0 dry  closed 
+  2023-03-18 Sat |  68  81  29  45   3 | mid   7.0 in | wet  81 100  74 100 | snow  0.0 dry   
+  2023-03-19 Sun |  68  84  45  58  10 | mid   9.3 in | wet 100  74 100 100 | snow  0.0 wet   
+  2023-03-20 Mon |  42  77  10  65  32 | mid  10.1 in | wet  65 100 100  32 | snow  0.0 wet   
+  2023-03-21 Tue |   0  35   0  16   3 | mid   4.2 in | wet 100 100  84  68 | snow  2.0 wet   
+  2023-03-22 Wed |  13  81   6  48  16 | mid   7.8 in | wet 100 100  61 100 | snow  0.0 wet   
+  2023-03-23 Thu |  68  87  45  48  32 | mid   7.8 in | wet 100  32  77  45 | snow  0.0 wet   
+  2023-03-24 Fri |  94  94  68  71  13 | mid   8.5 in | wet   3  97  45  81 | snow  0.0 dry   
+  2023-03-25 Sat |  97  97  52  52  10 | mid   8.1 in | wet  94  61  65 100 | snow  0.0 dry   
