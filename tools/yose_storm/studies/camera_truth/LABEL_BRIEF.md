@@ -48,3 +48,11 @@ Read the sheets in batches of about 10 (Read tool, one call per image; several c
 append to your CSV after every batch (create it with the header first), so that nothing is lost if you stop. Do not write scripts that
 guess labels from pixel statistics: look at every sheet yourself. At the end, check your file has one row per code in your list and
 report: how many rows, how many `usable` yes / late / no, how many `prize` yes / near / no, and any sheet you could not judge and why.
+
+## Round 2 notes (apply to lists named R2_*)
+- A caption time with `~` in front may be off by up to 30 minutes; a time such as 09:26 in the 09:00 place is the picture's real time.
+- Some 2011 valley tiles are tiny originals blown up (blurry blocks): use them for the sky and whether the ground is white; answer
+  `na` for trees if you cannot tell.
+- Many sheets have no valley-floor tile at all (only the two turtleback tiles): `usable` = no, fill the sky fields from turtleback,
+  `na` elsewhere.
+- Expect many ordinary grey, snowing or socked-in mornings. Label what you see; most days are not the scene.

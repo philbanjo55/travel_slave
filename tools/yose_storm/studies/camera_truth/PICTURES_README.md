@@ -168,3 +168,177 @@ Everything here is PST (UTC-8). What I found, and how:
   and again in 2024 (16:9). A blank grey Turtleback picture means the camera is inside cloud, which is common on storm days.
 - **Blind sheets** cover the printed date strip, but the picture style still gives away the era.
 - The 12:00 and 15:00 tiles are there as a reference for how the day went on; the question is about 08-10.
+
+# Round 2 (added 24 Dec 2026, later the same day)
+
+Round 1 above is unchanged: its 299 days, pictures, sheets, codes and labels were not touched. Round 2 adds **431 new days**
+with the same layout and rules. New rows are appended to `days.csv` (its header gains columns at the end: `round`, `storm_all`,
+`storm_role`, `day_valley_in`, `day_hetch_in`, `storm_station`, `storm_valley_in`, `storm_hetch_in`; round-1 rows are byte for byte
+as they were), `trips.csv`, `index.csv` and `blind_key.csv`. New files: `storms.csv` (every storm), `storm_days.csv` (every storm day,
+round 1 or 2), `new_codes_round2.txt`, `lists/R2_L1_c*.txt`, `R2_L2_c*.txt`, `R2_L3_c*.txt` (the 431 new codes in three random orders,
+seeds 201 / 202 / 203, chunks of at most 100).
+
+## New days (431)
+
+| Why | New days |
+|---|---|
+| (e) a day of a trip the rules would have flown on the 5-version reforecast, stays from Jan 2007 (`trip_R5`) | 155 |
+| (f) a day of a storm, 1 in+ reported at either station, Nov-Apr, since Nov 2008 (`storm_all`) | 318 |
+| both | 42 |
+| **Total new** | **431** |
+
+- **Trips added to `trips.csv` (35):** {'A0_R5': 2, 'B_R5': 25, 'A0_live': 8}. `A0_R5` / `B_R5` = rules A0 / B on the reforecast
+  (src `reforecast`), stays starting 1 Jan 2007 or later. `A0_live` = the strong rule with the live window (first clear day 3-8 days
+  ahead) on gefs / gefs11: 8 trips; seven are the A0 trips (2025 decided a day later, 10 Mar) and the eighth is the one decided
+  2017-01-16. All their days were already in the set, so `A0_live` adds no new day.
+- **Storms (`storms.csv`): 128** since Nov 2008, from 238 report days with 1 in+ (25 mm) at the valley station or Hetch Hetchy
+  (`chase.snow1` on each station; consecutive days, one dry day allowed inside). By station: {'both': 63, 'hetch_hetchy': 41, 'valley': 24}.
+  By winter: {'2009': 9, '2010': 12, '2011': 11, '2012': 6, '2013': 6, '2014': 3, '2015': 2, '2016': 11, '2017': 8, '2018': 6, '2019': 7, '2020': 5, '2021': 5, '2022': 5, '2023': 14, '2024': 9, '2025': 5, '2026': 4}. With the gap days and the two days after each storm that is 509 days;
+  191 were already in round 1, 318 are new.
+  A report day is the morning the observer read the gauge: the snow fell in the 24 hours before it.
+
+## Pictures for the new days
+
+| Source | Pictures | Missing |
+|---|---|---|
+| PhenoCam stills | 1278 | 0 |
+| halfdome.net movie frames | 497 | 0 |
+| valley floor, no picture | 0 | 380 |
+| NPS Turtleback | 735 | 127 |
+| **All** | **2510** (335 MB) | **507** of 3017 wanted |
+
+Valley-floor source by day: {'halfdome': 97, 'none': 68, 'phenocam': 259, 'halfdome+phenocam': 7}. Downloaded: PhenoCam 135 MB, NPS 53 MB, halfdome.net 1403 MB.
+Notes on pictures that exist: {'halfdome: clock fitted': 10, 'halfdome: clock read': 464, 'halfdome: may be off': 8, 'halfdome: min from the hour': 6, 'halfdome: time from the frame number': 15, 'phenocam: FROZEN': 2, 'phenocam: dark picture': 2, 'phenocam: min from the hour': 14, 'phenocam: thumbnail': 45, 'turtleback: min from the hour': 8, 'turtleback: near-uniform': 30}.
+
+## halfdome.net in round 2
+
+- Cap: 120 new movies. Wanted: 192 days (outside PhenoCam's range, PhenoCam with no 8-10 AM still, or one of 23 days in
+  Feb-Apr 2011 where PhenoCam kept only 160x120 thumbnails).
+- Fetched: **120 movies, 1403 MB**, 125 requests (5 answered "no movie"), one at a time, 10 s apart, no error. Movies deleted after cutting.
+- Order: trip days first, then storm days with 3 in+ reported and the day after (newest winters first), then other storm days (newest first).
+- Kinds of movie: {'D': 24, 'A': 79, 'B': 4, 'down': 9, 'C': 4} (A = 2007-2012 with a printed clock, B = 2016-2018, C = 2022-Nov 2023 no clock, D = Dec 2023 on, down = black or frozen).
+- No Falls movies this round (in round 1 every one was frozen on the days the Ahwahnee camera was down).
+
+### Not fetched (cap): 67 days
+
+{'other storm day': 67}. Their valley-floor tiles are grey "no picture"; Turtleback tiles are there where NPS has them.
+
+2025-04-04, 2024-01-05, 2024-01-09, 2024-01-11, 2024-01-12, 2024-01-13, 2024-02-10, 2024-02-23, 2024-03-24, 2024-03-25, 2024-03-26, 2024-03-30, 2024-03-31, 2024-04-01, 2024-04-08, 2022-11-11, 2022-12-02, 2022-12-03, 2022-12-04, 2023-01-03, 2023-01-04, 2023-01-05, 2023-01-06, 2023-01-07, 2023-01-08, 2023-01-11, 2023-01-12, 2023-01-13, 2023-01-21, 2023-02-01, 2023-02-05, 2023-02-06, 2023-02-07, 2023-02-08, 2023-03-22, 2023-03-23, 2023-03-24, 2023-04-05, 2022-01-01, 2022-03-07, 2020-04-08, 2015-11-28, 2011-11-06, 2011-11-07, 2011-11-08, 2012-02-17, 2012-02-29, 2012-03-01, 2012-03-03, 2012-03-22, 2012-03-23, 2010-12-26, 2011-03-23, 2011-03-27, 2011-04-07, 2011-04-08, 2011-04-09, 2011-04-10, 2011-04-11, 2009-12-13, 2010-03-12, 2010-04-02, 2009-03-06, 2009-03-25, 2009-04-08, 2009-04-09, 2009-04-10
+
+### New days with no usable valley-floor picture at 8, 9 or 10 AM (71)
+
+| Day | Why in the list | What is wrong | Later valley pictures |
+|---|---|---|---|
+| 2008-02-24 | trip_R5 | camera down: the movie is one frozen picture | none |
+| 2009-02-09 | trip_R5|storm_all | frozen feed: the printed clock does not move around this frame | 1200, 1500 |
+| 2009-03-04 | storm_all | no PhenoCam picture near this hour and halfdome.net has no Ahwahnee movie that day | none |
+| 2009-03-06 | storm_all | movie not fetched (cap) | 1500 |
+| 2009-03-25 | storm_all | movie not fetched (cap) | none |
+| 2009-04-08 | storm_all | movie not fetched (cap) | none |
+| 2009-04-09 | storm_all | movie not fetched (cap) | none |
+| 2009-04-10 | storm_all | movie not fetched (cap) | none |
+| 2011-03-20 | storm_all | printed clock could not be followed (reads agree 14%, 60 s a frame) | none |
+| 2011-03-21 | storm_all | camera down: the movie is one frozen picture | none |
+| 2011-03-27 | storm_all | movie not fetched (cap) | none |
+| 2011-11-04 | storm_all | no PhenoCam picture near this hour and halfdome.net has no Ahwahnee movie that day | none |
+| 2011-11-05 | storm_all | camera down: the movie is black | none |
+| 2011-11-06 | storm_all | movie not fetched (cap) | none |
+| 2011-11-07 | storm_all | movie not fetched (cap) | none |
+| 2011-11-08 | storm_all | movie not fetched (cap) | none |
+| 2012-02-17 | storm_all | movie not fetched (cap) | none |
+| 2012-02-29 | storm_all | movie not fetched (cap) | none |
+| 2012-03-01 | storm_all | movie not fetched (cap) | none |
+| 2012-03-03 | storm_all | movie not fetched (cap) | none |
+| 2012-03-22 | storm_all | movie not fetched (cap) | none |
+| 2012-03-23 | storm_all | movie not fetched (cap) | none |
+| 2016-01-09 | trip_R5|storm_all | camera down: the movie is one frozen picture | none |
+| 2016-01-10 | trip_R5 | camera down: the movie is one frozen picture | none |
+| 2016-03-21 | trip_R5 | the movie is a smear of blended, repeated frames that day and its printed clock cannot be followed (the frame first take | 1500 |
+| 2016-11-28 | trip_R5|storm_all | printed clock could not be followed (reads agree 16%, 38 s a frame) | none |
+| 2021-12-27 | storm_all | camera down: the movie is black | none |
+| 2021-12-28 | storm_all | camera down: the movie is black | none |
+| 2021-12-29 | storm_all | camera down: the movie is black | none |
+| 2022-01-01 | storm_all | movie not fetched (cap) | none |
+| 2022-03-05 | storm_all | no clock and no clear first/last light (3 of 42 frames lit): frames not placed | none |
+| 2022-03-06 | storm_all | camera down: the movie is black | none |
+| 2022-03-07 | storm_all | movie not fetched (cap) | none |
+| 2022-11-11 | storm_all | movie not fetched (cap) | none |
+| 2022-12-02 | storm_all | movie not fetched (cap) | none |
+| 2022-12-03 | storm_all | movie not fetched (cap) | none |
+| 2022-12-04 | storm_all | movie not fetched (cap) | none |
+| 2023-01-03 | storm_all | movie not fetched (cap) | none |
+| 2023-01-04 | storm_all | movie not fetched (cap) | none |
+| 2023-01-05 | storm_all | movie not fetched (cap) | none |
+| 2023-01-06 | storm_all | movie not fetched (cap) | none |
+| 2023-01-07 | storm_all | movie not fetched (cap) | none |
+| 2023-01-08 | storm_all | movie not fetched (cap) | none |
+| 2023-01-11 | storm_all | movie not fetched (cap) | none |
+| 2023-01-12 | storm_all | movie not fetched (cap) | none |
+| 2023-01-13 | storm_all | movie not fetched (cap) | none |
+| 2023-01-21 | storm_all | movie not fetched (cap) | none |
+| 2023-02-01 | storm_all | movie not fetched (cap) | none |
+| 2023-02-05 | storm_all | movie not fetched (cap) | none |
+| 2023-02-06 | storm_all | movie not fetched (cap) | none |
+| 2023-02-07 | storm_all | movie not fetched (cap) | none |
+| 2023-02-08 | storm_all | movie not fetched (cap) | none |
+| 2023-03-22 | storm_all | movie not fetched (cap) | none |
+| 2023-03-23 | storm_all | movie not fetched (cap) | none |
+| 2023-03-24 | storm_all | movie not fetched (cap) | none |
+| 2023-04-05 | storm_all | movie not fetched (cap) | none |
+| 2024-01-05 | storm_all | movie not fetched (cap) | none |
+| 2024-01-09 | storm_all | movie not fetched (cap) | none |
+| 2024-01-11 | storm_all | movie not fetched (cap) | none |
+| 2024-01-12 | storm_all | movie not fetched (cap) | none |
+| 2024-01-13 | storm_all | movie not fetched (cap) | none |
+| 2024-02-10 | storm_all | movie not fetched (cap) | none |
+| 2024-02-23 | storm_all | movie not fetched (cap) | none |
+| 2024-03-24 | storm_all | movie not fetched (cap) | none |
+| 2024-03-25 | storm_all | movie not fetched (cap) | none |
+| 2024-03-26 | storm_all | movie not fetched (cap) | none |
+| 2024-03-30 | storm_all | movie not fetched (cap) | none |
+| 2024-03-31 | storm_all | movie not fetched (cap) | none |
+| 2024-04-01 | storm_all | movie not fetched (cap) | none |
+| 2024-04-08 | storm_all | movie not fetched (cap) | none |
+| 2025-04-04 | storm_all | movie not fetched (cap) | none |
+
+## Round 2 problems
+
+1. **Frozen and stale feeds inside clocked movies (2009-2012).** Several movies carry long stretches where the camera
+   repeats one old picture with its old clock: 2009-02-09 (stuck at 04:26 until after 10:00), 2011-03-19 (frames of the day
+   before until about 08:08 PST), 2011-03-24 (stuck at 10:37 PST from late morning), 2011-03-26 (the day before's picture until
+   09:09 PST), 2011-03-20 and 2016-11-28 (stuck almost all day; no frame placed). My first pass followed the clock through
+   the movie and gave such frames a plausible time. Fixed by making every 2007-2014 frame carry a time read from its own
+   printed clock (two machine readings that agree, or my eye on a zoomed strip); frames without one were re-picked, and stale
+   ones dropped. Round 1 was not affected (every 2007-2012 frame there was checked against its printed clock by eye).
+2. **Breaks in the feed** (2012-01-19, 2012-02-13, 2012-03-16, 2014-04-02 and others): no frame exists near some hours, so a
+   few pictures are 10-35 minutes off the hour (`N min from the hour` in the note; the caption shows the true time).
+3. **Garbled overlay 14-16 Feb 2011:** the camera printed an unreadable clock from the afternoon of the 14th to the morning
+   of the 16th. 8 frames there have a time that may be off by 15-30 minutes (caption `~`).
+4. **2016-03-21:** the movie is a smear of blended repeated frames with an unreadable clock; its four frames were dropped.
+5. **Dead movies:** 9 of the 120 are black or one frozen picture (2008-02-24, 2011-03-21, 2011-11-05, 2016-01-09 and
+   2016-01-10 (the same file as 2016-01-08), 2021-12-27/28/29, 2022-03-06), and 2022-03-05 is 42 frames with no daylight.
+6. **PhenoCam:** 23 days in Feb-Apr 2011 are 160x120 thumbnails (movie frames used where the cap allowed; 45 thumbnails
+   remain and are tiny on the sheet). The stills of 2019-01-23 at 08:00 and 09:00 are a frozen night picture printing 03:29
+   (marked `FROZEN FEED`). 2008-12 and 2009-01 stills fall on the half hour, so "09:00" can be 09:28; one still that would have
+   served two hours is used once. Printed dates were machine-checked on 1,237 stills: 1,027 readable, 11 flagged, 2 real
+   (the 2019-01-23 pair), 9 reading errors.
+7. **Machine reading of the printed day** still confuses 5/6 and 3/8: it called 13 good frames "another day". All 13 were
+   looked at and print the right day. No frame was dropped on the machine's word alone.
+8. **Two cutters overlapped** on 14 movies for a few minutes (my scheduling slip); those 14 and one half-written day were
+   redone from the movie.
+9. `days.csv` now has a longer header than its first 299 rows have fields (they end at `control`); readers that need the
+   new columns must allow short rows. `merge.py` reads only the old columns and still works.
+
+## Round 2: what a labeller must know (on top of the round-1 notes)
+
+- 68 of the 431 new sheets have no valley-floor picture at all: 54 because of the movie cap and 14 because the camera was
+  down or no movie exists. (The cap left out 67 days in all, every one an "other storm day", mostly winters 2023 and 2024;
+  13 of them still have a PhenoCam still or thumbnail.) Their Turtleback tiles are still worth a sky label. Six new days
+  have no picture of any kind: 2011-03-21, 2011-03-27, 2021-12-27, 2021-12-28, 2021-12-29, 2022-01-01.
+- `~` before a time (8 tiles, 14-16 Feb 2011): the time may be off by up to 30 minutes.
+- Tiles captioned `FROZEN FEED` (2019-01-23 08:00 and 09:00) are a night picture: not usable.
+- Thumbnail tiles (Feb-Apr 2011, 45 pictures) are 160x120 originals blown up: judge sky and whether the ground is white,
+  not snow on trees. The full-size copy under `imgb/` is the same small picture.
+- A caption time such as 09:26 or 08:35 under a tile in the 09:00 place is the picture's real time: use it.
+- The full-size copies in `imgb/<CODE>/` are plain copies, as in round 1: the camera's printed date is visible in them
+  (only the contact sheets cover it).
