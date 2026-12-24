@@ -24,7 +24,8 @@ jobs:
         id: key
         env:
           ECDS_KEY: ${{ secrets.ECDS_KEY }}
-        run: if [ -n "$ECDS_KEY" ]; then echo "ok=yes" >> "$GITHUB_OUTPUT"; else echo "No ECDS_KEY secret yet: nothing to do."; fi
+        run: |
+          if [ -n "$ECDS_KEY" ]; then echo "ok=yes" >> "$GITHUB_OUTPUT"; else echo "No ECDS_KEY secret yet, nothing to do."; fi
       - name: Downloaded files from earlier runs
         if: steps.key.outputs.ok == 'yes'
         uses: actions/cache@v4
