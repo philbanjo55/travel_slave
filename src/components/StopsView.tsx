@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { TrailInfo, trailFor, trailIcon, trailSpan, trailWord, useTrailInfo } from '../services/trailInfo';
-import { View, Text, StyleSheet, TouchableOpacity, ScrollView, Image, useWindowDimensions } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, ScrollView, Image } from 'react-native';
+import { usePageW } from '../utils/wide';
 import { colors, spacing, radius } from '../theme';
 import { getPhotoUri } from '../services/photoCache';
 import { Alert } from 'react-native';
@@ -114,7 +115,7 @@ export default function StopsView({ tripId, tripData, onOpen, bottomPad = 0, bes
 }) {
   const { groups } = useTripPlaces(tripId, tripData);
   const trails = useTrailInfo();
-  const { width } = useWindowDimensions();
+  const width = usePageW();   // the window's width; the centred column's on a laptop
   const cardW = Math.floor((width - PAD * 2 - GAP) / 2);
   return (
     <ScrollView contentContainerStyle={[styles.list, { paddingBottom: spacing.xxl + bottomPad }]} showsVerticalScrollIndicator={false}

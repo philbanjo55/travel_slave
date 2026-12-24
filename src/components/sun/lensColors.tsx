@@ -27,6 +27,11 @@ export const LENS_COLORS: { id: string; label: string; color: string }[] = [
   { id: '810-90', label: '8×10 · 90', color: '#B53D00' },
   { id: '810-135', label: '8×10 · 135', color: '#C49000' },
   { id: '810-300', label: '8×10 · 300', color: '#003300' },
+  // 4x10 (24 Dec 2026): half an 8x10 sheet, its own colours
+  { id: '410-75', label: '4×10 · 75', color: '#C2185B' },
+  { id: '410-90', label: '4×10 · 90', color: '#F4511E' },
+  { id: '410-135', label: '4×10 · 135', color: '#9E9D24' },
+  { id: '410-300', label: '4×10 · 300', color: '#00695C' },
   { id: 'gw690', label: '6×9', color: '#111111' },
 ];
 export const NO_LENS_COLOR = '#9E9E9E';   // not framed yet: grey (white would vanish on snow, black is the Fuji)

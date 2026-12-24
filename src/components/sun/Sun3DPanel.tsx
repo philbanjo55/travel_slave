@@ -151,6 +151,12 @@ const LENSES: Lens[] = [
   { id: '810-90', f: 90, long: 245, short: 194, label: '90', format: '8×10' },
   { id: '810-135', f: 135, long: 245, short: 194, label: '135', format: '8×10' },
   { id: '810-300', f: 300, long: 245, short: 194, label: '300', format: '8×10' },
+  // Phil (24 Dec 2026): 4x10, a setting of the 8x10 (half the sheet through a half dark slide: 245 x 97 mm), drawn as its
+  // own frame in the middle of the lens, the same four lenses
+  { id: '410-75', f: 75, long: 245, short: 97, label: '75', format: '4×10' },
+  { id: '410-90', f: 90, long: 245, short: 97, label: '90', format: '4×10' },
+  { id: '410-135', f: 135, long: 245, short: 97, label: '135', format: '4×10' },
+  { id: '410-300', f: 300, long: 245, short: 97, label: '300', format: '4×10' },
 ];
 const FOCALS = ['75', '90', '135', '300'];
 const CAMERAS = [
@@ -160,9 +166,11 @@ const CAMERAS = [
   { id: '617', label: '6×17', say: '6 by 17 back on the 4 by 5' },
   { id: '69', label: '6×9', say: 'Fuji 6 by 9, fixed 90 millimetre lens' },
 ] as const;
-const CAM_NAME: Record<string, string> = { '45': '4×5', '57': '5×7', '810': '8×10', '617': '6×17', '69': '6×9' };
-const CAM_SAY: Record<string, string> = { '57': ' on 5 by 7', '810': ' on 8 by 10', '617': ' on 6 by 17' };
-// a lens id is the focal length alone for 4x5, else '<back>-<focal>' (617-, 57-, 810-), or 'gw690'
+const CAM_NAME: Record<string, string> = { '45': '4×5', '57': '5×7', '810': '8×10', '410': '4×10', '617': '6×17', '69': '6×9' };
+const CAM_SAY: Record<string, string> = { '57': ' on 5 by 7', '810': ' on 8 by 10', '410': ' on 4 by 10', '617': ' on 6 by 17' };
+// 4x10 is not a camera of its own: it is the 8x10 with half the sheet covered, so the 8x10 button stays lit for it
+const camChip = (id: string) => (camOf(id) === '410' ? '810' : camOf(id));
+// a lens id is the focal length alone for 4x5, else '<back>-<focal>' (617-, 57-, 810-, 410-), or 'gw690'
 const camOf = (id: string) => (id === 'gw690' ? '69' : id.includes('-') ? id.split('-')[0] : '45');
 const focalOf = (id: string): string | null => (id === 'gw690' ? null : id.includes('-') ? id.split('-')[1] : id);
 // Does the lens cover the sheet? Phil's lenses (table fujinon_lenses, in_kit: SWD 75, NSW 90, NW 135, C 300), image
@@ -1216,12 +1224,12 @@ export default function Sun3DPanel({ pair, tripId, stopId, sun, day0, height = 2
                 <TouchableOpacity
                   key={c.id}
                   onPress={() => setLens(lensFor(c.id, focalOf(lensId) ?? lastFocal))}
-                  style={[styles.lensBtn, camOf(lensId) === c.id && styles.lensOn]}
+                  style={[styles.lensBtn, camChip(lensId) === c.id && styles.lensOn]}
                   accessibilityRole="tab"
-                  accessibilityState={{ selected: camOf(lensId) === c.id }}
+                  accessibilityState={{ selected: camChip(lensId) === c.id }}
                   accessibilityLabel={c.say}
                 >
-                  <Text style={[styles.lensText, camOf(lensId) === c.id && styles.lensTextOn]}>{c.label}</Text>
+                  <Text style={[styles.lensText, camChip(lensId) === c.id && styles.lensTextOn]}>{c.label}</Text>
                 </TouchableOpacity>
               ))}
             </View>
@@ -1239,6 +1247,20 @@ export default function Sun3DPanel({ pair, tripId, stopId, sun, day0, height = 2
                     <Text style={[styles.lensText, focalOf(lensId) === n && styles.lensTextOn, coverOf(LENSES.find(l => l.id === lensFor(camOf(lensId), n))) === 'no' && styles.lensNoCover]}>{n}</Text>
                   </TouchableOpacity>
                 ))}
+              </View>
+            ) : null}
+            {/* 4x10 (Phil, 24 Dec 2026): a setting of the 8x10, shown only while the 8x10 is chosen */}
+            {camChip(lensId) === '810' ? (
+              <View style={styles.lens}>
+                <TouchableOpacity
+                  onPress={() => setLens(lensFor(camOf(lensId) === '410' ? '810' : '410', focalOf(lensId) ?? lastFocal))}
+                  style={[styles.lensBtn, camOf(lensId) === '410' && styles.lensOn]}
+                  accessibilityRole="switch"
+                  accessibilityState={{ checked: camOf(lensId) === '410' }}
+                  accessibilityLabel="4 by 10: half of the 8 by 10 sheet"
+                >
+                  <Text style={[styles.lensText, camOf(lensId) === '410' && styles.lensTextOn]}>4×10</Text>
+                </TouchableOpacity>
               </View>
             ) : null}
           </View>
@@ -1575,7 +1597,7 @@ export default function Sun3DPanel({ pair, tripId, stopId, sun, day0, height = 2
       ) : null}
       {full && cropOpen && frame !== 'off' ? (
         <View style={pad}>
-          <CropPanel crop={crop} film={film} filmName={pickLens.format === '6×9 (GW690)' ? '6×9' : pickLens.format === '6×17' ? '6×17' : '4×5'} longIn={longIn} onPick={pickCrop} onLong={onLong} />
+          <CropPanel crop={crop} film={film} filmName={pickLens.format === '6×9 (GW690)' ? '6×9' : pickLens.format === '6×17' || pickLens.format === '4×10' ? pickLens.format : '4×5'} longIn={longIn} onPick={pickCrop} onLong={onLong} />
         </View>
       ) : null}
       {full && !hd && ready ? (
@@ -1714,7 +1736,7 @@ const styles = StyleSheet.create({
   // the right edge of a 1080-px-wide phone and the full-screen button was off screen (emulator, 13 Nov 2026).
   cleanBtn: { position: 'absolute', top: 8, right: 8 },
   topRow: { position: 'absolute', top: 8, left: 8, right: 8, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', rowGap: 6, columnGap: 6 },
-  camRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
+  camRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, maxWidth: '100%' },   // maxWidth: in a narrow browser window the groups wrap, as they do on the phone
   lens: { flexDirection: 'row', borderRadius: 8, overflow: 'hidden', borderWidth: 1, borderColor: '#444444', backgroundColor: 'rgba(0,0,0,0.55)' },
   lensBtn: { minWidth: 36, minHeight: 32, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 6 },
   lensOn: { backgroundColor: '#ffffff' },
