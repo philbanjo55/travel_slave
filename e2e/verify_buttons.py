@@ -3984,6 +3984,11 @@ def option3_checks():
         if tcards:
             C.screenshot('ba-ttag')
         C.screenshot('o3-stop-closed')
+        # mid_screen only moves a row that is already on screen: scroll down to it first (24 Dec 2026: a long card for a
+        # stop T moves put the settings row below the screen)
+        for _ in range(6):
+            if any('Stop settings:' in c['label'] for c in st.clickables): break
+            C.adb('shell', 'input', 'swipe', '540', '1500', '540', '1000', '500'); st = C.capture(1.2)
         if V.tap_text(mid_screen(st, 'Stop settings:'), 'Stop settings:'):
             g = C.capture(2)
             seen_g, _ = V.texts_all(2)
@@ -4191,12 +4196,15 @@ def offline_o3():
             orig('offo3-tcard', any(t.startswith('T · ') for t in seen_s), ' | '.join(t for t in seen_s if t.startswith('T · '))[:80])
             # look-around #8 (5 Dec 2026): the weather card's hour strip above T's card shows a small % per hour, so a bare
             # "NN%" anywhere on the page proves nothing: read T's card from its 'T · ' header on (pf_tcard's rule)
-            ti = next((k for k, t in enumerate(seen_s) if t.startswith('T · ')), None)
+            # The page is read in two screens, so the header can be the first screen's last line and stand again on the
+            # second with its card under it (24 Dec 2026): read under every header, not only the first.
             tcs = []
-            for t in (seen_s[ti:] if ti is not None else []):
-                if t.endswith('Show that day') or t.startswith('Stop settings:') or t.startswith('GOOD BET'):
-                    break
-                tcs.append(t)
+            for ti in [k for k, t in enumerate(seen_s) if t.startswith('T · ')]:
+                for t in seen_s[ti + 1:]:
+                    if t.startswith('T · ') or t.endswith('Show that day') or t.startswith('Stop settings:') or t.startswith('GOOD BET'):
+                        break
+                    tcs.append(t)
+            print('INFO offline T card: ' + ' | '.join(t[:60] for t in tcs)[:700] + ' || page: ' + ' | '.join(t[:40] for t in seen_s)[:1500], flush=True)
             line = [t for t in tcs if re.match(r'^\d{1,2}:\d\d [AP]M – ', t) or re.match(r'^\d+%$', t) or 'No forecast yet' in t or 'This visit is over' in t
                     or 'No chance for this stop' in t or 'Not a photo stop' in t or 'No signal' in t or 'Loading' in t]
             orig('offo3-tcard-says-something', bool(line) and not any('Loading' in t for t in line), ' | '.join(line)[:140] or 'nothing under the T header')
@@ -4283,6 +4291,21 @@ def _wg_server():
         return R._req(f'{R.HOST}/rest/v1/rpc/t_weather_grid', {'p_trip': TETON_LIVE})
     except Exception as e:
         print(f'INFO wg server: {e!r}', flush=True)
+        return None
+
+
+def _wg_short_days(trip):
+    """The grid's days on the server where a source seen on another day gives no number: ['2026-12-26'], [] or None."""
+    try:
+        g = R._req(f'{R.HOST}/rest/v1/rpc/t_weather_grid', {'p_trip': trip}) or {}
+        have = {}
+        for d in g.get('days') or []:
+            sl = d.get('slots') or []
+            if sl: have[d['date']] = {m for j, m in enumerate(d.get('models') or []) if any(j < len(x['m']) and x['m'][j] is not None for x in sl)}
+        every = set().union(*have.values()) if have else set()
+        return sorted(k for k, v in have.items() if v != every)
+    except Exception as e:
+        print(f'INFO wg short days: {e!r}', flush=True)
         return None
 
 
@@ -4558,7 +4581,10 @@ def weather_grid():
                 tour_shot('wg-faroes', f)
                 fewer = [x for x in f.all_texts if re.search(r'\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun): \d+ of \d+', x)]
                 fdays = len({m.group(2) for _l, c in _wg_cells(f) for m in [WG_CELL.match(c['label'].split(' | ')[0])] if m})
-                V.check('wg-fo-fewer', bool(fewer) or fdays < 2, ' | '.join(fewer)[:160] or f'{fdays} forecast days')
+                # a day is only named when a source is missing on it: ask the server (24 Dec 2026: 8 of 8 on all three days)
+                short = _wg_short_days('7e57bed0-0000-4000-8000-000000000002')
+                V.check('wg-fo-fewer', None if short is None else bool(fewer) == bool(short) or fdays < 2,
+                        f"screen: {' | '.join(fewer)[:160] or 'no day named'}; server days short of a source: {short}; {fdays} forecast days")
                 # review 2, N2-2: the line says what the numbers are ("Fri: 4 of 8 sources")
                 V.check('wg-fo-fewer-words', all(re.search(r': \d+ of \d+ sources', x) for x in fewer) if fewer else None, ' | '.join(fewer)[:160])
                 st = [c for c in f.clickables if c['label'].startswith('Story: ')]
@@ -5619,7 +5645,9 @@ def pf_plan_stamp():
     """When Teton Live's newest T plan was made (any day). Run 2 of 1 Dec 2026: a week draft came at 11:34 UTC, between the
     Stops page / Subjects reading (11:30) and the stop page (11:42), so X2 compared two different plans."""
     try:
-        r = R.rest(f'solver_runs?trip_id=eq.{TETON_LIVE}&select=created_at&order=created_at.desc&limit=1') or []
+        # T's own day plans only: the nightly practice runs (kind calib_day, or no planner) land in the same table and are no
+        # plan of T's (24 Dec 2026: "newest" was a 4:04 AM practice run, and NEW5b failed a right line)
+        r = R.rest(f'solver_runs?trip_id=eq.{TETON_LIVE}&stats->>planner=eq.T&stats->>kind=eq.day&select=created_at&order=created_at.desc&limit=1') or []
         return r[0]['created_at'] if r else None
     except Exception:
         return None

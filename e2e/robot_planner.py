@@ -554,6 +554,8 @@ def robot_replan():
     print(f'INFO replan mode: {mode}', flush=True)
     seen_runs = {r['id'] for r in state().get('runs', [])}
     sent0 = len(robot_logs('planner_t_replan_one'))
+    last = trip_last_day(); before = (newest_t_run() or {}).get('id')
+    if last: print("INFO replan: the trip's last day, so today's new plan is the whole re-plan", flush=True)
     t0 = time.time()
     b = safe_tap('Re-plan: ', 'replan')
     if b is None:
@@ -572,6 +574,12 @@ def robot_replan():
     done = None
     for _ in range(36):   # up to 6 min
         time.sleep(10)
+        if last:
+            got = today_replanned(before)
+            rb = replan_button(C.capture(1)) if got else None
+            if rb is not None and 'Re-planning' not in rb['label']:   # saved on the server, and the card is ready again
+                done = got; break
+            continue
         runs = [r for r in state().get('runs', []) if r['id'] not in seen_runs and r.get('name') != 'app_T']
         # a draft replaced by a newer one is 'stopped' (one-pass restarts the rest-of-trip draft from today's new plan)
         if runs and all(r['status'] in ('done', 'error', 'stopped') for r in runs):
@@ -799,6 +807,22 @@ def newest_t_run():
     return rows[0] if rows else None
 
 
+def trip_last_day():
+    """True on the robot trip's last day (24 Dec 2026): a re-plan then makes today's plan only. There are no later days,
+    so no rest-of-trip draft ('draft_T') ever comes and the week has no tile ahead."""
+    try:
+        rows = rest(f"days?trip_id=eq.{ROBOT}&select=date&date=gt.{PREP.get('today')}") if PREP.get('today') else None
+        return rows is not None and len(rows) == 0
+    except Exception as e:
+        print(f'INFO last day read failed {e!r}', flush=True); return False
+
+
+def today_replanned(before):
+    """Last day only: today's new T plan (another id than `before`), as a one-row runs list, else None."""
+    r = newest_t_run()
+    return [{'id': r['id'], 'name': 'today_T', 'status': 'done', 'created_at': r['created_at']}] if r and r['id'] != before else None
+
+
 def day_plans():
     """The newest T plan per trip date (forecast before typical light, as the app picks), with light_only."""
     rows = rest(f"solver_runs?trip_id=eq.{ROBOT}&select=id,created_at,stats&order=created_at.desc&limit=200") or []
@@ -821,15 +845,19 @@ def clock(iso):
     return t.strftime('%-I:%M %p')
 
 
-def wait_replan(tag, seen, limit=360):
+def wait_replan(tag, seen, limit=360, before=None):
     """After a Re-plan tap: the bar's words over time (no empty bar), then the server's new draft done."""
-    t0 = time.time(); words = []; done = None
+    t0 = time.time(); words = []; done = None; last = trip_last_day()
     while time.time() - t0 < limit:
         st = C.capture(1)
         hit = [x for x in st.all_texts if re.search(r'Getting the newest forecast|Planning the later days|Re-planning|T is re-planning|Progress:', x)]
         if hit:
             w = hit[0][:60]
             if not words or words[-1] != w: words.append(w)
+        if last:
+            done = today_replanned(before)
+            if done: break
+            time.sleep(4); continue
         runs = [r for r in state().get('runs', []) if r['id'] not in seen and r.get('name') == 'draft_T']
         if runs and all(r['status'] in ('done', 'error', 'stopped') for r in runs):
             done = runs; break
@@ -874,6 +902,8 @@ def tiles_vs_server(tag):
         says_num = re.search(r', \d+ out of 10', c['label']) is not None
         if light and not says_none: bad.append(f'{date} has no forecast but the tile says {c["label"][:70]!r}')
         if not light and not says_num: bad.append(f'{date} has a forecast but the tile says {c["label"][:70]!r}')
+    if n == 0 and trip_last_day():
+        V.check(f'walk-{tag}-tiles', None, "the trip's last day: no tile ahead to compare"); return
     V.check(f'walk-{tag}-tiles', n > 0 and not bad, ' | '.join(bad)[:600] or f'{n} tiles match the server')
 
 
@@ -924,13 +954,14 @@ def _robot_walk():
     C.screenshot('walk-start')
     # 1. Re-plan from now on
     seen = {r['id'] for r in state().get('runs', [])}
+    before = (newest_t_run() or {}).get('id')
     b = safe_tap('Re-plan: ', 'walk-1')
     if b is None:
         if find('The trip is over', 2) is not None:
             V.check('walk-1-tap', None, 'the trip is over: nothing left to re-plan'); return
         V.check('walk-1-tap', False, 'no Re-plan button'); return
     time.sleep(2); C.screenshot('walk-1-bar')
-    wait_replan('1', seen)
+    wait_replan('1', seen, before=before)
     time.sleep(8)   # the app re-reads the plans when the bar ends
     C.screenshot('walk-1-after')
     planned_label('1'); tiles_vs_server('1'); walk_checks('1')
@@ -952,9 +983,10 @@ def _robot_walk():
     except Exception as e:
         V.check('walk-2-nail', False, f'mark_shot failed {e!r}'); return
     seen = {r['id'] for r in state().get('runs', [])}
+    before = (newest_t_run() or {}).get('id')
     if safe_tap('Re-plan: ', 'walk-2') is None:
         V.check('walk-2-tap', False, 'no Re-plan button'); return
-    wait_replan('2', seen)
+    wait_replan('2', seen, before=before)
     time.sleep(8); C.screenshot('walk-2-after')
     c = walk_checks('2')
     nailed_again = [p for p in c.get('problems', []) if p.get('check') == 'nailed_again']
