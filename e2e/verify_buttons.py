@@ -7118,7 +7118,9 @@ def pf_hold_row(s):
     if not pf_to_day(s['day']):
         return None
     h = R.screen_h()
-    pred = lambda l: l.startswith(f"{s.get('time_label')} {s['name']}"[:60])
+    # a row T moves shows T's time, "12:30 PM Shane Cabins ..., new time in T's plan", not the stored 9:45 AM (24 Dec 2026)
+    pred = lambda l: l.startswith(f"{s.get('time_label')} {s['name']}"[:60]) or (
+        "new time in T's plan" in l and re.sub(r'^\d{1,2}:\d\d [AP]M ', '', l).startswith(s['name'][:50]))
     st = C.capture(1)
     for _ in range(12):
         b = next((c for c in st.clickables if pred(c['label'])), None)
@@ -8351,8 +8353,10 @@ def pf_stop_pages():
             wind = next((wind_of(c.all_texts) for c in caps0 if wind_of(c.all_texts)), None)
             vis = next((pf_after(c.all_texts, r'^visibility$') for c in caps0 if pf_after(c.all_texts, r'^visibility$')), None)
             pf_check('S18', bool(wind) and (wind == '—' or re.match(r'^\d+(/\d+)? mph', wind) is not None) and vis != '—', f'wind {wind!r}; visibility {vis!r}', caps0[0])
-            cards = [c['label'] for c in caps0[-1].clickables if c['label'].split(' | ')[0].endswith('Show that day')]
-            cards = cards or [c['label'] for cc in caps0 for c in cc.clickables if c['label'].split(' | ')[0].endswith('Show that day')]
+            # the whole label: 'label' is cut at 90 characters and lost "Show that day" on a day T goes (24 Dec 2026)
+            whole = lambda c: (c.get('full') or c['label']).split(' | ')[0]
+            cards = [whole(c) for c in caps0[-1].clickables if whole(c).endswith('Show that day')]
+            cards = cards or [whole(c) for cc in caps0 for c in cc.clickables if whole(c).endswith('Show that day')]
             past_tiles = []
             for lab in cards:
                 m = re.match(r'^\w+ (\d{1,2}) (Nov|Dec|Jan)', lab)
@@ -8522,7 +8526,9 @@ def pf_stop_pages():
         # look-around #6: the Stops page shows the number, "Best: Wed · 61%": the same as the day's highest shown chance
         a_pct = next((int(m.group(1)) for t in (card or []) for m in [re.match(r'^Best: \w{3} · (\d{1,3})%$', t)] if m), None)
         hp = hi[1].get(wd_date.get(a)) if hi and a else None
-        pct_ok = a_pct is None or hp is None or abs(a_pct - hp) <= 1
+        # T's visit under way counts for "Best" but is no card ahead: its page says it, "T goes 7:15 AM · 52%" (24 Dec 2026)
+        tg = [int(m.group(1)) for cp in (pg['caps'] if pg else []) for t in cp.all_texts for m in [re.match(r'^T goes (?:\w{3} )?\d{1,2}:\d\d [AP]M · (\d{1,3})%', t)] if m]
+        pct_ok = a_pct is None or hp is None or abs(a_pct - hp) <= 1 or (a_pct > hp and a_pct in tg)
         pf_check('X2', a == b and not past and hi_ok and pct_ok, f'Stops page {a!r} {a_pct!r}%, Subjects {b!r} ({subj!r}); past {past}; '
                  f'highest shown chance by day {hi[1] if hi else "not read"} -> {hi[0] if hi else None!r}', pg['caps'][-1] if pg else None)
     if pg is not None:
