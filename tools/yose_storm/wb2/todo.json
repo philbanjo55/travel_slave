@@ -1,0 +1,157 @@
+{
+ "about": "Months for wb2_fetch.py (ECMWF 50-member ensemble from WeatherBench 2, 00 UTC runs, grid point 37.75 N 119.50 W). store 2018-2022 = complete; 2016-2024 = about 1 chunk in 5 missing (gaps rebuilt where possible, see each report). A month whose CSV is already in out/ is skipped. Pushing a change to this file on branch claude/wb2-data starts the workflow.",
+ "months": [
+  {
+   "month": "2016-01",
+   "store": "2016-2024"
+  },
+  {
+   "month": "2016-02",
+   "store": "2016-2024"
+  },
+  {
+   "month": "2016-03",
+   "store": "2016-2024"
+  },
+  {
+   "month": "2016-11",
+   "store": "2016-2024"
+  },
+  {
+   "month": "2016-12",
+   "store": "2016-2024"
+  },
+  {
+   "month": "2017-01",
+   "store": "2016-2024"
+  },
+  {
+   "month": "2017-02",
+   "store": "2016-2024"
+  },
+  {
+   "month": "2017-03",
+   "store": "2016-2024"
+  },
+  {
+   "month": "2017-11",
+   "store": "2016-2024"
+  },
+  {
+   "month": "2017-12",
+   "store": "2016-2024"
+  },
+  {
+   "month": "2018-01",
+   "store": "2018-2022"
+  },
+  {
+   "month": "2018-02",
+   "store": "2018-2022"
+  },
+  {
+   "month": "2018-03",
+   "store": "2018-2022"
+  },
+  {
+   "month": "2018-11",
+   "store": "2018-2022"
+  },
+  {
+   "month": "2018-12",
+   "store": "2018-2022"
+  },
+  {
+   "month": "2019-01",
+   "store": "2018-2022"
+  },
+  {
+   "month": "2019-02",
+   "store": "2018-2022"
+  },
+  {
+   "month": "2019-03",
+   "store": "2018-2022"
+  },
+  {
+   "month": "2019-11",
+   "store": "2018-2022"
+  },
+  {
+   "month": "2019-12",
+   "store": "2018-2022"
+  },
+  {
+   "month": "2020-01",
+   "store": "2018-2022"
+  },
+  {
+   "month": "2020-02",
+   "store": "2018-2022"
+  },
+  {
+   "month": "2020-03",
+   "store": "2018-2022"
+  },
+  {
+   "month": "2020-11",
+   "store": "2018-2022"
+  },
+  {
+   "month": "2020-12",
+   "store": "2018-2022"
+  },
+  {
+   "month": "2021-01",
+   "store": "2018-2022"
+  },
+  {
+   "month": "2021-02",
+   "store": "2018-2022"
+  },
+  {
+   "month": "2021-03",
+   "store": "2018-2022"
+  },
+  {
+   "month": "2021-11",
+   "store": "2018-2022"
+  },
+  {
+   "month": "2021-12",
+   "store": "2018-2022"
+  },
+  {
+   "month": "2022-01",
+   "store": "2018-2022"
+  },
+  {
+   "month": "2022-02",
+   "store": "2018-2022"
+  },
+  {
+   "month": "2022-03",
+   "store": "2018-2022"
+  },
+  {
+   "month": "2022-11",
+   "store": "2018-2022"
+  },
+  {
+   "month": "2022-12",
+   "store": "2018-2022"
+  },
+  {
+   "month": "2023-01",
+   "store": "2016-2024"
+  },
+  {
+   "month": "2023-02",
+   "store": "2016-2024"
+  },
+  {
+   "month": "2023-03",
+   "store": "2016-2024"
+  }
+ ]
+}

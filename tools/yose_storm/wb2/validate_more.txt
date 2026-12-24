@@ -1,0 +1,50 @@
+members (of 50) over the threshold, WB2 / stored; in brackets how many of the 50 members get a different answer
+20240229:
+   days 2-5 (stored mean 143 mm, WB2 137 mm): >=10: 50/50 [0]  >=20: 50/50 [0]  >=40: 50/50 [0]  >=60: 50/50 [0]  >=80: 50/50 [0]  >=100: 48/48 [0]  >=127: 32/41 [9]
+   24-234 h (stored mean 167 mm, WB2 160 mm): >=10: 50/50 [0]  >=20: 50/50 [0]  >=40: 50/50 [0]  >=60: 50/50 [0]  >=80: 50/50 [0]  >=100: 49/50 [1]  >=127: 44/45 [1]
+20240301:
+   days 2-5 (stored mean 103 mm, WB2 99 mm): >=10: 50/50 [0]  >=20: 50/50 [0]  >=40: 50/50 [0]  >=60: 50/50 [0]  >=80: 50/50 [0]  >=100: 23/30 [7]  >=127: 0/0 [0]
+   24-234 h (stored mean 133 mm, WB2 129 mm): >=10: 50/50 [0]  >=20: 50/50 [0]  >=40: 50/50 [0]  >=60: 50/50 [0]  >=80: 50/50 [0]  >=100: 50/50 [0]  >=127: 27/34 [7]
+20240322:
+   days 2-5 (stored mean 40 mm, WB2 41 mm): >=10: 50/50 [0]  >=20: 50/50 [0]  >=40: 28/24 [6]  >=60: 0/0 [0]  >=80: 0/0 [0]  >=100: 0/0 [0]  >=127: 0/0 [0]
+   24-234 h (stored mean 90 mm, WB2 90 mm): >=10: 50/50 [0]  >=20: 50/50 [0]  >=40: 50/50 [0]  >=60: 48/48 [0]  >=80: 29/30 [1]  >=100: 16/16 [0]  >=127: 5/5 [0]
+20241120:
+   days 2-5 (stored mean 60 mm, WB2 62 mm): >=10: 50/50 [0]  >=20: 50/50 [0]  >=40: 43/43 [0]  >=60: 21/21 [0]  >=80: 12/9 [3]  >=100: 1/1 [0]  >=127: 0/0 [0]
+   24-234 h (stored mean 132 mm, WB2 136 mm): >=10: 50/50 [0]  >=20: 50/50 [0]  >=40: 50/50 [0]  >=60: 48/48 [0]  >=80: 42/41 [1]  >=100: 34/34 [0]  >=127: 20/21 [1]
+20241122:
+   days 2-5 (stored mean 95 mm, WB2 95 mm): >=10: 50/50 [0]  >=20: 50/50 [0]  >=40: 50/50 [0]  >=60: 45/44 [1]  >=80: 31/31 [0]  >=100: 20/21 [1]  >=127: 7/7 [0]
+   24-234 h (stored mean 119 mm, WB2 119 mm): >=10: 50/50 [0]  >=20: 50/50 [0]  >=40: 50/50 [0]  >=60: 46/45 [1]  >=80: 36/36 [2]  >=100: 27/29 [2]  >=127: 21/21 [0]
+20241128:
+   days 2-5 (stored mean 0 mm, WB2 0 mm): >=10: 0/1 [1]  >=20: 0/0 [0]  >=40: 0/0 [0]  >=60: 0/0 [0]  >=80: 0/0 [0]  >=100: 0/0 [0]  >=127: 0/0 [0]
+   24-234 h (stored mean 0 mm, WB2 0 mm): >=10: 0/1 [1]  >=20: 0/0 [0]  >=40: 0/0 [0]  >=60: 0/0 [0]  >=80: 0/0 [0]  >=100: 0/0 [0]  >=127: 0/0 [0]
+20241212:
+   days 2-5 (stored mean 37 mm, WB2 38 mm): >=10: 50/50 [0]  >=20: 48/48 [0]  >=40: 19/22 [3]  >=60: 0/1 [1]  >=80: 0/0 [0]  >=100: 0/0 [0]  >=127: 0/0 [0]
+   24-234 h (stored mean 47 mm, WB2 47 mm): >=10: 50/50 [0]  >=20: 50/50 [0]  >=40: 34/34 [0]  >=60: 9/9 [0]  >=80: 2/2 [0]  >=100: 1/1 [0]  >=127: 0/0 [0]
+20241223:
+   days 2-5 (stored mean 39 mm, WB2 39 mm): >=10: 50/50 [0]  >=20: 49/49 [0]  >=40: 22/23 [1]  >=60: 0/0 [0]  >=80: 0/0 [0]  >=100: 0/0 [0]  >=127: 0/0 [0]
+   24-234 h (stored mean 54 mm, WB2 54 mm): >=10: 50/50 [0]  >=20: 49/49 [0]  >=40: 41/41 [0]  >=60: 15/15 [0]  >=80: 5/3 [2]  >=100: 1/1 [0]  >=127: 1/1 [0]
+
+pooled over 8 runs: p 14400 values, mean |diff| 0.164 mm, bias -0.027 mm, exactly equal 50%, within 0.5 mm 89%, within 2 mm 99.3%
+   t 5800 values, mean |diff| 0.182 K, bias +0.143 K, exactly equal 2%, within 0.5 K 96%, max 0.78 K
+   member 10-day totals: 400 member-runs, WB2 mean 91.8 mm vs stored 92.8 mm (-1.1%), correlation 0.9979, mean |diff| 2.82 mm
+   threshold answers that differ: days 2-5 33 of 2800 member-threshold pairs, whole run 20 of 2800
+
+20240301 p +30h (stored mean 19.94): mean |WB2 - stored| over the 50 members at each point (rows north to south 38.00, 37.75, 37.50; columns west to east 119.75, 119.50, 119.25 W)
+     1.801   1.902   3.834
+     3.697   0.353   3.034   <- the point used is the middle one
+     9.877   1.295   3.761
+
+20240301 t +36h (stored mean 274.81): mean |WB2 - stored| over the 50 members at each point (rows north to south 38.00, 37.75, 37.50; columns west to east 119.75, 119.50, 119.25 W)
+     0.889   0.273   1.512
+     0.545   0.054   0.815   <- the point used is the middle one
+     0.594   0.330   0.815
+
+20241122 p +36h (stored mean 21.07): mean |WB2 - stored| over the 50 members at each point (rows north to south 38.00, 37.75, 37.50; columns west to east 119.75, 119.50, 119.25 W)
+     2.064   1.731   1.938
+     2.695   0.509   1.295   <- the point used is the middle one
+     4.622   4.023   6.751
+
+20241122 t +48h (stored mean 278.10): mean |WB2 - stored| over the 50 members at each point (rows north to south 38.00, 37.75, 37.50; columns west to east 119.75, 119.50, 119.25 W)
+     0.842   0.200   1.952
+     0.392   0.067   0.845   <- the point used is the middle one
+     0.366   0.337   0.434

@@ -1,0 +1,20 @@
+2019-02-01 threads  4:   71.8 s,  779.0 MB, 2805 requests, 0 retries,  10.8 MB/s, complete True
+2019-02-01 threads  8:   33.9 s,  779.0 MB, 2805 requests, 0 retries,  23.0 MB/s, complete True
+2019-02-01 threads 16:   15.9 s,  779.0 MB, 2805 requests, 0 retries,  49.1 MB/s, complete True
+2019-02-01 threads 32:    8.2 s,  779.0 MB, 2805 requests, 0 retries,  94.8 MB/s, complete True
+2019-02-01 threads 16:   15.8 s,  779.0 MB, 2805 requests, 0 retries,  49.3 MB/s, complete True
+2019-02-01 threads  8:   26.5 s,  779.0 MB, 2805 requests, 0 retries,  29.4 MB/s, complete True
+2019-02-01 threads  4:   51.6 s,  779.0 MB, 2805 requests, 0 retries,  15.1 MB/s, complete True
+2017-01-08 threads 16:   40.5 s,  881.2 MB, 2915 requests, 0 retries,  21.8 MB/s, complete False
+2020-01-10 threads  4:  122.9 s,  783.8 MB, 2805 requests, 0 retries,   6.4 MB/s, p 37/37 (rebuilt 0), t 18/18
+2020-01-11 threads  8:   71.4 s,  775.1 MB, 2805 requests, 0 retries,  10.9 MB/s, p 37/37 (rebuilt 0), t 18/18
+2020-01-12 threads 16:   38.8 s,  777.9 MB, 2805 requests, 0 retries,  20.1 MB/s, p 37/37 (rebuilt 0), t 18/18
+2020-01-13 threads 32:   21.1 s,  779.3 MB, 2805 requests, 0 retries,  37.0 MB/s, p 37/37 (rebuilt 0), t 18/18
+2020-01-14 threads 16:   38.5 s,  780.0 MB, 2805 requests, 0 retries,  20.3 MB/s, p 37/37 (rebuilt 0), t 18/18
+2020-01-15 threads  8:   68.3 s,  783.9 MB, 2805 requests, 0 retries,  11.5 MB/s, p 37/37 (rebuilt 0), t 18/18
+2020-01-16 threads  4:  131.0 s,  793.1 MB, 2805 requests, 0 retries,   6.1 MB/s, p 37/37 (rebuilt 0), t 18/18
+2020-01-17 threads 32:   20.5 s,  799.7 MB, 2805 requests, 0 retries,  38.9 MB/s, p 37/37 (rebuilt 0), t 18/18
+2020-01-18 threads 16:   39.4 s,  792.7 MB, 2805 requests, 0 retries,  20.1 MB/s, p 37/37 (rebuilt 0), t 18/18
+2017-02-07 threads 16:   39.3 s,  814.2 MB, 2819 requests, 0 retries,  20.7 MB/s, p 37/37 (rebuilt 5), t 14/18
+2017-02-08 threads 16:   40.0 s,  850.9 MB, 2872 requests, 0 retries,  21.3 MB/s, p 37/37 (rebuilt 6), t 13/18
+2023-01-09 threads 16:   41.2 s,  871.7 MB, 2965 requests, 0 retries,  21.2 MB/s, p 37/37 (rebuilt 8), t 15/18

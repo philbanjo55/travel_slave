@@ -1,0 +1,70 @@
+20240229: WB2 p direct 27, rebuilt 10, missing 0; t missing 3
+  p: 36 leads x 50 = 1800 values; mean |diff| 0.300 mm (median 0.050, 95% 1.36, max 4.14); same to 0.01: 41%; bias -0.207; shuffled members 2.582; sorted 0.259
+     member k vs stored member k: correlation median 0.9980, lowest 0.9930; best-fitting stored member is the same number for 50/50 (by correlation), 50/50 (by distance)
+  t: 15 leads x 50 = 750 values; mean |diff| 0.154 K (median 0.140, 95% 0.34, max 0.52); same to 0.01: 7%; bias +0.103; shuffled members 2.637; sorted 0.141
+     member k vs stored member k: correlation median 0.9992, lowest 0.9971; best-fitting stored member is the same number for 50/50 (by correlation), 50/50 (by distance)
+     p where stored >= 1 mm: mean |diff| 0.621897810218978, relative 0.1010606401917538; member totals: corr 0.9959467907746973, mean |diff| 7.45 mm of 167.2; >=20 mm days 2-5: WB2 50, stored 50 (of members 1-50), same answer for 50/50
+     rebuilt leads [24, 54, 60, 66, 96, 144, 150, 156, 162, 216]: mean |diff| 0.380 mm; direct leads 0.269 mm
+20240301: WB2 p direct 27, rebuilt 10, missing 0; t missing 3
+  p: 36 leads x 50 = 1800 values; mean |diff| 0.204 mm (median 0.020, 95% 1.03, max 3.39); same to 0.01: 50%; bias -0.121; shuffled members 1.891; sorted 0.173
+     member k vs stored member k: correlation median 0.9986, lowest 0.9960; best-fitting stored member is the same number for 50/50 (by correlation), 50/50 (by distance)
+  t: 15 leads x 50 = 750 values; mean |diff| 0.154 K (median 0.130, 95% 0.37, max 0.56); same to 0.01: 6%; bias +0.101; shuffled members 2.571; sorted 0.144
+     member k vs stored member k: correlation median 0.9991, lowest 0.9980; best-fitting stored member is the same number for 50/50 (by correlation), 50/50 (by distance)
+     p where stored >= 1 mm: mean |diff| 0.5235147744945567, relative 0.08381896629686156; member totals: corr 0.9929341293227845, mean |diff| 4.36 mm of 133.0; >=20 mm days 2-5: WB2 50, stored 50 (of members 1-50), same answer for 50/50
+     rebuilt leads [42, 48, 66, 84, 108, 150, 156, 174, 198, 222]: mean |diff| 0.218 mm; direct leads 0.199 mm
+20240322: WB2 p direct 30, rebuilt 7, missing 0; t missing 2
+  p: 36 leads x 50 = 1800 values; mean |diff| 0.243 mm (median 0.040, 95% 1.23, max 4.58); same to 0.01: 40%; bias -0.004; shuffled members 2.332; sorted 0.200
+     member k vs stored member k: correlation median 0.9943, lowest 0.9291; best-fitting stored member is the same number for 50/50 (by correlation), 50/50 (by distance)
+  t: 16 leads x 50 = 800 values; mean |diff| 0.105 K (median 0.080, 95% 0.26, max 0.44); same to 0.01: 10%; bias +0.057; shuffled members 1.836; sorted 0.094
+     member k vs stored member k: correlation median 0.9991, lowest 0.9984; best-fitting stored member is the same number for 50/50 (by correlation), 50/50 (by distance)
+     p where stored >= 1 mm: mean |diff| 0.5583903133903133, relative 0.13501544443092597; member totals: corr 0.9948641759597802, mean |diff| 1.93 mm of 89.8; >=20 mm days 2-5: WB2 50, stored 50 (of members 1-50), same answer for 50/50
+     rebuilt leads [114, 162, 180, 186, 204, 228, 240]: mean |diff| 0.118 mm; direct leads 0.268 mm
+20241120: WB2 p direct 27, rebuilt 10, missing 0; t missing 4
+  p: 36 leads x 50 = 1800 values; mean |diff| 0.222 mm (median 0.020, 95% 1.08, max 3.96); same to 0.01: 49%; bias +0.095; shuffled members 4.231; sorted 0.186
+     member k vs stored member k: correlation median 0.9979, lowest 0.9921; best-fitting stored member is the same number for 50/50 (by correlation), 50/50 (by distance)
+  t: 14 leads x 50 = 700 values; mean |diff| 0.153 K (median 0.140, 95% 0.34, max 0.58); same to 0.01: 5%; bias +0.122; shuffled members 2.367; sorted 0.140
+     member k vs stored member k: correlation median 0.9991, lowest 0.9969; best-fitting stored member is the same number for 50/50 (by correlation), 50/50 (by distance)
+     p where stored >= 1 mm: mean |diff| 0.5389244186046512, relative 0.08572777470600244; member totals: corr 0.9983200603487106, mean |diff| 4.05 mm of 132.2; >=20 mm days 2-5: WB2 50, stored 50 (of members 1-50), same answer for 50/50
+     rebuilt leads [24, 30, 78, 84, 138, 156, 180, 198, 210, 222]: mean |diff| 0.253 mm; direct leads 0.210 mm
+20241122: WB2 p direct 30, rebuilt 7, missing 0; t missing 4
+  p: 36 leads x 50 = 1800 values; mean |diff| 0.196 mm (median 0.020, 95% 1.03, max 4.97); same to 0.01: 49%; bias +0.014; shuffled members 3.115; sorted 0.152
+     member k vs stored member k: correlation median 0.9980, lowest 0.9919; best-fitting stored member is the same number for 50/50 (by correlation), 50/50 (by distance)
+  t: 14 leads x 50 = 700 values; mean |diff| 0.149 K (median 0.130, 95% 0.35, max 0.50); same to 0.01: 5%; bias +0.095; shuffled members 2.113; sorted 0.128
+     member k vs stored member k: correlation median 0.9989, lowest 0.9970; best-fitting stored member is the same number for 50/50 (by correlation), 50/50 (by distance)
+     p where stored >= 1 mm: mean |diff| 0.47609329446064136, relative 0.08095820036463426; member totals: corr 0.9981704567551123, mean |diff| 2.56 mm of 118.5; >=20 mm days 2-5: WB2 50, stored 50 (of members 1-50), same answer for 50/50
+     rebuilt leads [30, 96, 126, 132, 162, 216, 228]: mean |diff| 0.143 mm; direct leads 0.208 mm
+20241128: WB2 p direct 34, rebuilt 3, missing 0; t missing 3
+  p: 36 leads x 50 = 1800 values; mean |diff| 0.003 mm (median 0.000, 95% 0.00, max 2.26); same to 0.01: 97%; bias -0.001; shuffled members 0.023; sorted 0.003
+     member k vs stored member k: correlation median 0.9483, lowest 0.7783; best-fitting stored member is the same number for 15/50 (by correlation), 19/50 (by distance)
+  t: 15 leads x 50 = 750 values; mean |diff| 0.318 K (median 0.320, 95% 0.60, max 0.73); same to 0.01: 4%; bias +0.308; shuffled members 1.348; sorted 0.313
+     member k vs stored member k: correlation median 0.9940, lowest 0.9763; best-fitting stored member is the same number for 50/50 (by correlation), 49/50 (by distance)
+     p where stored >= 1 mm: mean |diff| 0.6525000000000001, relative 0.12564320600034887; member totals: corr 0.9921583076095213, mean |diff| 0.09 mm of 0.4; >=20 mm days 2-5: WB2 0, stored 0 (of members 1-50), same answer for 50/50
+     rebuilt leads [42, 90, 240]: mean |diff| 0.002 mm; direct leads 0.003 mm
+20241212: WB2 p direct 30, rebuilt 7, missing 0; t missing 2
+  p: 36 leads x 50 = 1800 values; mean |diff| 0.073 mm (median 0.000, 95% 0.40, max 2.75); same to 0.01: 67%; bias +0.006; shuffled members 1.172; sorted 0.059
+     member k vs stored member k: correlation median 0.9983, lowest 0.9875; best-fitting stored member is the same number for 50/50 (by correlation), 50/50 (by distance)
+  t: 16 leads x 50 = 800 values; mean |diff| 0.240 K (median 0.215, 95% 0.51, max 0.78); same to 0.01: 2%; bias +0.205; shuffled members 1.872; sorted 0.229
+     member k vs stored member k: correlation median 0.9993, lowest 0.9983; best-fitting stored member is the same number for 50/50 (by correlation), 50/50 (by distance)
+     p where stored >= 1 mm: mean |diff| 0.2501528384279476, relative 0.06343847417989551; member totals: corr 0.9963146901562699, mean |diff| 1.07 mm of 47.1; >=20 mm days 2-5: WB2 48, stored 48 (of members 1-50), same answer for 50/50
+     rebuilt leads [42, 72, 96, 108, 162, 180, 216]: mean |diff| 0.084 mm; direct leads 0.071 mm
+20241223: WB2 p direct 33, rebuilt 4, missing 0; t missing 7
+  p: 36 leads x 50 = 1800 values; mean |diff| 0.068 mm (median 0.000, 95% 0.36, max 2.62); same to 0.01: 65%; bias -0.002; shuffled members 1.557; sorted 0.055
+     member k vs stored member k: correlation median 0.9995, lowest 0.9958; best-fitting stored member is the same number for 50/50 (by correlation), 50/50 (by distance)
+  t: 11 leads x 50 = 550 values; mean |diff| 0.183 K (median 0.170, 95% 0.42, max 0.64); same to 0.01: 3%; bias +0.151; shuffled members 2.394; sorted 0.170
+     member k vs stored member k: correlation median 0.9985, lowest 0.9938; best-fitting stored member is the same number for 50/50 (by correlation), 50/50 (by distance)
+     p where stored >= 1 mm: mean |diff| 0.2540346534653466, relative 0.06176759707724855; member totals: corr 0.9975315355760437, mean |diff| 1.05 mm of 54.2; >=20 mm days 2-5: WB2 49, stored 49 (of members 1-50), same answer for 50/50
+     rebuilt leads [54, 132, 144, 216]: mean |diff| 0.069 mm; direct leads 0.068 mm
+20240203: WB2 p direct 31, rebuilt 6, missing 0; t missing 4
+  p: 36 leads x 50 = 1800 values; mean |diff| 0.613 mm (median 0.050, 95% 3.39, max 6.81); same to 0.01: 42%; bias +0.358; shuffled members 1.800; sorted 0.496
+     member k vs stored member k: correlation median 0.9863, lowest 0.9561; best-fitting stored member is the same number for 48/50 (by correlation), 49/50 (by distance)
+  t: 14 leads x 50 = 700 values; mean |diff| 0.722 K (median 0.480, 95% 2.29, max 4.12); same to 0.01: 2%; bias +0.531; shuffled members 1.976; sorted 0.661
+     member k vs stored member k: correlation median 0.9805, lowest 0.8698; best-fitting stored member is the same number for 47/50 (by correlation), 35/50 (by distance)
+     p where stored >= 1 mm: mean |diff| 1.6631466227347609, relative 0.2876766456421093; member totals: corr 0.9547213235549915, mean |diff| 12.90 mm of 94.9; >=20 mm days 2-5: WB2 50, stored 50 (of members 1-50), same answer for 50/50
+     rebuilt leads [48, 60, 78, 90, 168, 228]: mean |diff| 1.311 mm; direct leads 0.473 mm
+20240228: WB2 p direct 26, rebuilt 11, missing 0; t missing 2
+  p: 36 leads x 50 = 1800 values; mean |diff| 0.683 mm (median 0.140, 95% 2.98, max 6.28); same to 0.01: 34%; bias +0.249; shuffled members 3.034; sorted 0.493
+     member k vs stored member k: correlation median 0.9879, lowest 0.9768; best-fitting stored member is the same number for 50/50 (by correlation), 50/50 (by distance)
+  t: 16 leads x 50 = 800 values; mean |diff| 0.468 K (median 0.300, 95% 1.41, max 2.73); same to 0.01: 3%; bias +0.031; shuffled members 1.692; sorted 0.399
+     member k vs stored member k: correlation median 0.9818, lowest 0.9601; best-fitting stored member is the same number for 49/50 (by correlation), 50/50 (by distance)
+     p where stored >= 1 mm: mean |diff| 1.4336576354679804, relative 0.19482338634197358; member totals: corr 0.9588102033427621, mean |diff| 9.71 mm of 157.0; >=20 mm days 2-5: WB2 50, stored 50 (of members 1-50), same answer for 50/50
+     rebuilt leads [30, 84, 96, 114, 126, 162, 168, 174, 198, 216, 222]: mean |diff| 0.721 mm; direct leads 0.666 mm

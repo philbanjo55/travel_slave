@@ -1,0 +1,10 @@
+2019-02-01 00 UTC (2018-2022): 50 members, p leads 37/37 (rebuilt 0), t leads 18/18; 19.0 s, 779 MB
+   days 2-5 (hours 24-120) precipitation: members with >= 20 mm: 50 of 50; >= 50 mm: 50; >= 127 mm (5 in): 50; min 150, median 180, max 221 mm
+   hours 24-240 total: min 150, median 189, max 250 mm
+   850 hPa temperature, hours 24-228: 264.0 to 282.1 K (-9.2 to +9.0 C); days 2-5: -8.9 to +7.9 C, ensemble-mean coldest -4.9 C at +120 h
+   +84 h: 6-hour precipitation mean 10.55 mm, T850 mean +0.26 C
+2021-01-24 00 UTC (2018-2022): 50 members, p leads 37/37 (rebuilt 0), t leads 18/18; 35.3 s, 756 MB
+   days 2-5 (hours 24-120) precipitation: members with >= 20 mm: 50 of 50; >= 50 mm: 50; >= 127 mm (5 in): 44; min 99, median 152, max 230 mm
+   hours 24-240 total: min 139, median 259, max 506 mm
+   850 hPa temperature, hours 24-228: 265.7 to 281.3 K (-7.4 to +8.2 C); days 2-5: -7.4 to +6.3 C, ensemble-mean coldest -5.9 C at +60 h
+   +84 h: 6-hour precipitation mean 16.07 mm, T850 mean -0.38 C
