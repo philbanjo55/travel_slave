@@ -8,7 +8,7 @@ import { minutesToHoursMin, addMinutesToTimeLabel } from '../../utils/helpers';
 import { ChanceLine, DayPlanner, stopHint } from './DayPlannerHints';
 import { DayChange, dateAt, skyAt, skyWords } from '../../services/planner';
 import { goneNumbers } from '../../services/plannerDay';
-import { VERDICT_TEXT, verdictOf, isLightOnly } from '../../services/plannerWords';
+import { VERDICT_TEXT, darkRowText, verdictOf, isLightOnly } from '../../services/plannerWords';
 import { sunPosition, parseTimeLabel, SUN_UP_GEO } from '../../utils/sunEngine';
 import { OPTION3_UI } from '../../utils/variant';
 import { MarkPill } from './MarkShot';
@@ -27,9 +27,8 @@ const wdOf = (iso: string) => { const [y, m, d] = iso.split('-').map(Number); re
 // (the rule lives in services/dayOrder so pure modules and the hold bubble use the same one)
 export { shortStop };
 
-// A rated stop whose time on the day is after that day's sunset at the stop (sun below the horizon at its start time,
-// worked out from the stop's own position and date, never a fixed hour): T gives it no chance, so the card says why
-// instead of a blank line (Phil, 28 Nov 2026).
+// A rated stop whose stay is all in the dark (sun below the horizon at the stop, worked out from the stop's own position
+// and date, never a fixed hour): T gives it no chance, so the card says why instead of a blank line (Phil, 28 Nov 2026).
 function localMs(date: string, minutes: number, tz: string): number | null {
   try {
     const [y, m, d] = date.split('-').map(Number);
@@ -51,11 +50,11 @@ export function endsAfterSunset(item: any, date: string | null | undefined, tz: 
   const lat = Number(item.lat), lng = Number(item.lng);
   return sunPosition(a, lat, lng).geo >= SUN_UP_GEO && sunPosition(b, lat, lng).geo < SUN_UP_GEO && sunPosition(b, lat, lng).az > 180;
 }
-export function afterSunset(item: any, date: string | null | undefined, tz: string | null | undefined): boolean {
+// "Before sunrise" / "After sunset" when the row's whole stay is in the dark (plannerWords darkRowText), else null.
+export function darkRow(item: any, date: string | null | undefined, tz: string | null | undefined): 'Before sunrise' | 'After sunset' | null {
   const min = parseTimeLabel(item?.time_label);
-  if (min == null || !date || !tz || item?.lat == null || item?.lng == null) return false;
-  const ms = localMs(date, min, tz);
-  return ms != null && sunPosition(ms, Number(item.lat), Number(item.lng)).geo < SUN_UP_GEO;
+  if (min == null || !date || !tz || item?.lat == null || item?.lng == null) return null;
+  return darkRowText(localMs(date, min, tz), item);
 }
 
 // Ghost mode (redesign C4): the day in T's best plan's order and times. moved / added stops
@@ -185,6 +184,7 @@ function ShootCard({ item, weather: w, planner, ghost, change, onChip, dayDate }
     w.visibility_m != null ? visibilityText(w.visibility_m) : null,
   ].filter(Boolean).join(' · ') : null;
   const contested = w?.display?.agreement?.level === 'CONTESTED';
+  const darkLine = !hint && !ghost && tier ? darkRow(item, dayDate, planner?.run?.params?.tz) : null;
   return (
     <View style={[styles.card, (g === 'moved' || g === 'added') && styles.cardGhost]}>
       <View style={styles.cardHead}>
@@ -213,9 +213,7 @@ function ShootCard({ item, weather: w, planner, ghost, change, onChip, dayDate }
       ) : null}
       {line ? <Text style={[styles.ghostText, g === 'skipped' && styles.ghostSkip]}>{line}</Text> : null}
       {hint ? <ChanceLine hint={hint} onChip={!ghost && chip && change && change.kind !== 'added' ? onChip : undefined} /> : null}
-      {!hint && !ghost && tier && afterSunset(item, dayDate, planner?.run?.params?.tz) ? (
-        <Text style={styles.darkLine} accessibilityLabel="After sunset">After sunset</Text>
-      ) : null}
+      {darkLine ? <Text style={styles.darkLine} accessibilityLabel={darkLine}>{darkLine}</Text> : null}
       {!hint && !ghost && chip && change ? (
         <TouchableOpacity onPress={onChip} style={styles.loneChip} accessibilityRole="button" accessibilityLabel={`${chip}. Part of T's best plan`}>
           <Text style={styles.loneChipText}>{chip}</Text>
@@ -275,7 +273,7 @@ function ShootCard3({ item, weather: own, planner, ghost, dayDate, overlap, past
   const vd = !history && hint && !typical && !hint.dark && mark !== 'nailed' ? verdictOf(main) : null;
   const col = vd === 'good' ? colors.signalOk : vd === 'even' ? colors.textPrimary : vd === 'long' ? AMBER : '#8a8a8a';
   const pct = !history && hint && !typical && mark !== 'nailed' ? Math.round(main * 100) : null;
-  const dark = !history && !hint && !ghost && tier && afterSunset(item, dayDate, planner?.run?.params?.tz);
+  const dark = !history && !hint && !ghost && tier ? darkRow(item, dayDate, planner?.run?.params?.tz) : null;
   // Phil's own row that starts in daylight and runs past sunset (T17): said, display only (T never plans past dark).
   const lateEnd = !history && !dark && !hint?.dark && endsAfterSunset(item, dayDate, planner?.run?.params?.tz);
   // A row T leaves out shows the numbers next to where it went (look-around #1): "23% here · Wed 61%", in its own Text
@@ -283,14 +281,15 @@ function ShootCard3({ item, weather: own, planner, ghost, dayDate, overlap, past
   // that is over.
   // A row with no chance of its own (no hint) still shows T's day: "Wed 61%".
   const streakOn = !gone && pct != null && streak ? streak : null;
-  const goneNums = gone && !hint?.done && !hint?.dark && !(!hint && afterSunset(item, dayDate, planner?.run?.params?.tz)) && !typical && mark !== 'nailed' && !past && !over && dayDate
+  const goneNums = gone && !hint?.done && !hint?.dark && !(!hint && darkRow(item, dayDate, planner?.run?.params?.tz)) && !typical && mark !== 'nailed' && !past && !over && dayDate
     ? goneNumbers(planner, item.id, dayDate, dateAt(tz ?? planner?.run?.params?.tz), !hint || hint.offTime ? null : hint.p, item.name) : null;
   if (history) {
     // a stay of Phil's that ran on after sunset, said on the history card too (sweep 2, A-9: Jenny Lake 10:45 AM-5:15 PM and
     // Emily's Pond to 5:50 PM, sunset ~4:47 PM, said nothing once over)
     const ranLate = endsAfterSunset(item, dayDate, tz ?? planner?.run?.params?.tz);
     // one that started after sunset says so too (sweep 2 review, N3: Fri Oxbow Bend 5:27-6:37 PM, sunset 4:46 PM, said nothing)
-    const afterDark = !ranLate && !!tier && afterSunset(item, dayDate, tz ?? planner?.run?.params?.tz);
+    // (and one that was over before sunrise says that, never "After sunset": 24 Dec 2026)
+    const inDark = !ranLate && tier ? darkRow(item, dayDate, tz ?? planner?.run?.params?.tz) : null;
     return (
       <View style={[styles.card3, styles.card3Past]}>
         <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
@@ -304,7 +303,7 @@ function ShootCard3({ item, weather: own, planner, ghost, dayDate, overlap, past
             ? <Text style={styles.meta3} accessibilityLabel={markOnText(mark, markOn)}>{markOnText(mark, markOn)}</Text>
             : mark ? <MarkPill status={mark} /> : missed ? <MarkPill status="missed" /> : <Text style={styles.meta3} accessibilityLabel="Not marked">Not marked</Text>}
           {ranLate ? <Text style={styles.meta3} accessibilityLabel="Ran past sunset">Ran past sunset</Text> : null}
-          {afterDark ? <Text style={styles.meta3} accessibilityLabel="After sunset">After sunset</Text> : null}
+          {inDark ? <Text style={styles.meta3} accessibilityLabel={inDark}>{inDark}</Text> : null}
           {/* no overlap line: a stop that is over has nothing to act on (emulator run 7, 1 Dec 2026) */}
         </View>
       </View>
@@ -327,7 +326,7 @@ function ShootCard3({ item, weather: own, planner, ghost, dayDate, overlap, past
           {goneNums ? <Text style={styles.meta3} accessibilityLabel={goneNums}>{goneNums}</Text> : null}
           {cloudOk && !gone ? <Text style={styles.badge3} accessibilityLabel="Fine in cloud">Fine in cloud</Text> : null}
           {typical && hint && !gone ? <Text style={styles.meta3} accessibilityLabel="No forecast yet">No forecast yet · typical light</Text> : null}
-          {dark ? <Text style={styles.meta3} accessibilityLabel="After sunset">After sunset</Text> : null}
+          {dark ? <Text style={styles.meta3} accessibilityLabel={dark}>{dark}</Text> : null}
           {hint?.dark && !typical ? <Text style={styles.meta3} accessibilityLabel={hint.dark === 'before sunrise' ? 'Before sunrise' : 'After sunset'}>{hint.dark === 'before sunrise' ? 'Before sunrise' : 'After sunset'}</Text> : null}
           {/* on both lists alike (round 12, T17: your faded Cunningham 4:30-5:10 PM said nothing while T's Snake River 4:30-5:15 PM said it) */}
           {lateEnd ? <Text style={[styles.meta3, { color: AMBER }]} accessibilityLabel="Ends after sunset">Ends after sunset</Text> : null}

@@ -180,6 +180,15 @@ export function darkOf(v: { start?: string | null; end?: string | null }, place?
   return sunPosition(a, lat, lng).az < 180 ? 'before sunrise' : 'after sunset';
 }
 
+// The same rule for a row of the day by its own time label (no plan behind it): the card's words. A row that starts before
+// sunrise and stays into daylight is no dark stay and says nothing (24 Dec 2026: Taggart Lake 6:30 AM - 1:10 PM on a
+// finished day read "After sunset", because any row starting with the sun down did).
+export function darkRowText(startMs: number | null | undefined, place?: ChancePlace): 'Before sunrise' | 'After sunset' | null {
+  if (startMs == null || !Number.isFinite(startMs)) return null;
+  const d = darkOf({ start: new Date(startMs).toISOString() }, place);
+  return d === 'before sunrise' ? 'Before sunrise' : d === 'after sunset' ? 'After sunset' : null;
+}
+
 export function oneChance<P extends { visits?: any[] }>(plans: (P | null | undefined)[], ctx: ChanceCtx = {}): P[] {
   for (const p of plans) for (const v of p?.visits ?? []) {
     if (!v || v.booked) continue;
