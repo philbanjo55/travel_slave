@@ -1,0 +1,111 @@
+name: yose-storm-backup
+
+# Independent backup for the Yosemite storm watch (Phil, 23 Dec 2026: "Do these too").
+# The main watch is a scheduled Claude task at 12:07 UTC. If that scheduler ever stops, nothing else would say so.
+# This job runs on GitHub's machines every morning, 90 minutes later, with the same watcher code at its approved
+# commit, reads the same public forecast files, asks the database (publishable key, one read-only function) whether
+# the main watch logged today, and opens an issue that notifies Phil when:
+#   - the main watch did not run today, or ended in an error, or
+#   - this backup read says FLY TOMORROW or POSSIBLE (a second channel for the calls).
+# Public data and the publishable key only: no secrets. To change the watcher version, change WATCHER_COMMIT here
+# and in the two scheduled tasks together.
+
+on:
+  schedule:
+    - cron: '37 13 * * *'
+  workflow_dispatch:
+    inputs:
+      drill:
+        description: 'yes = also open a test alert, to prove the alert reaches Phil'
+        default: 'no'
+
+permissions:
+  contents: read
+  issues: write
+
+env:
+  WATCHER_COMMIT: 8fd43ec680805650c0522684be3ef1978018970e
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: In season?
+        id: season
+        run: |
+          m=$(date -u +%m); d=$(date -u +%d)
+          if [ "$m" = "11" ] || [ "$m" = "12" ] || [ "$m" = "01" ] || [ "$m" = "02" ] || { [ "$m" = "03" ] && [ "$d" -le 20 ]; } || [ "${{ inputs.drill }}" = "yes" ]; then echo "on=yes" >> "$GITHUB_OUTPUT"; else echo "on=no" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v4
+        if: steps.season.outputs.on == 'yes'
+        with:
+          ref: ${{ env.WATCHER_COMMIT }}
+          sparse-checkout: tools/yose_storm
+      - name: Read the forecast (no log row, nothing written anywhere)
+        if: steps.season.outputs.on == 'yes'
+        run: |
+          pip install -q eccodes
+          cd tools/yose_storm
+          for try in 1 2; do
+            python3 watch.py > /tmp/out.json 2> /tmp/err.txt; echo "$?" > /tmp/code.txt
+            tail -1 /tmp/out.json
+            [ "$(cat /tmp/code.txt)" = "0" ] && break
+            sleep 600
+          done
+          tail -5 /tmp/err.txt || true
+      - name: Did the main watch run today?
+        if: steps.season.outputs.on == 'yes'
+        run: |
+          curl -s -m 60 -X POST "https://ohshrzlvvxyovcjmdajc.supabase.co/rest/v1/rpc/yose_storm_heartbeat" \
+            -H "apikey: sb_publishable_T0_nU1MSX1HaW3EOVZ4y_Q_07yC-Jb2" -H "Content-Type: application/json" -d '{}' > /tmp/heart.json || echo '{}' > /tmp/heart.json
+          cat /tmp/heart.json
+      - name: Decide and alert
+        if: steps.season.outputs.on == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRILL: ${{ inputs.drill }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess, sys, datetime
+          def load(p):
+              try: return json.load(open(p))
+              except Exception: return None
+          t = open('/tmp/out.json').read() if os.path.exists('/tmp/out.json') else ''
+          verdict = 'ERROR'; out = {}
+          if 'VERDICT:' in t:
+              i = t.rindex('VERDICT:'); line = t[i:].strip()
+              try: out = json.loads(t[:i])
+              except Exception: out = {}
+              verdict = out.get('verdict') or line[8:].split('(')[0].strip() or 'ERROR'
+          heart = load('/tmp/heart.json') or {}
+          ran = heart.get('ran') is True and heart.get('verdict') not in (None, 'ERROR')
+          known = isinstance(heart, dict) and 'ran' in heart
+          today = datetime.datetime.utcnow().strftime('%a %d %b %Y')
+          w = ((out.get('best') or {}).get('why')) or {}
+          def summary():
+              L = [f"Backup read: **{verdict}** (status {out.get('status')}; versions read {out.get('versions')})."]
+              if w:
+                  L.append(f"- led by {w.get('led_by')}: {w.get('calling')} of {w.get('counted')} versions (other forecast: {(w.get('other_forecast') or {}).get('calling')} of {(w.get('other_forecast') or {}).get('counted')})")
+                  L.append(f"- fly on {w.get('fly_on')}; snow starts {w.get('storm_starts')}; clear morning most likely {w.get('clear_day_most_likely')} (window {w.get('clear_day_window')}); stay through {w.get('stay_through')}")
+                  for k in ('timing_conflict', 'temperature_edge', 'short_run', 'track_record'):
+                      if w.get(k): L.append(f"- {k.replace('_', ' ')}: {w[k]}")
+                  L.append(f"- closure risk {(out.get('closure_risk') or {}).get('level')}; rain risk {(w.get('rain_risk') or {}).get('level')}")
+              if out.get('degraded'): L.append('- degraded: ' + '; '.join(out['degraded']))
+              return '\n'.join(L)
+          alerts = []
+          if known and not ran:
+              alerts.append((f"Storm watch: the morning watch did NOT run today ({today})",
+                             f"@philbanjo55 the main Yosemite storm watch left no good row today (heartbeat: `{json.dumps(heart)}`). Today has not been checked by it.\n\n{summary()}\n\nAsk Claude to run the storm watch and to see why the scheduled task did not fire."))
+          if verdict in ('FLY TOMORROW', 'POSSIBLE'):
+              alerts.append((f"Storm watch backup: {verdict} ({today})",
+                             f"@philbanjo55 the backup runner reads **{verdict}** this morning. The main watch said: {heart.get('verdict')}. This is the second channel for calls; the main message has the full plan.\n\n{summary()}"))
+          if os.environ.get('DRILL') == 'yes':
+              alerts.append((f"Storm watch backup: test alert ({today})",
+                             f"@philbanjo55 this is a drill: the backup runner works and can reach you. Nothing to do.\n\n{summary()}\n\nMain watch today: `{json.dumps(heart)}`"))
+          for title, body in alerts:
+              r = subprocess.run(['gh', 'issue', 'create', '--repo', os.environ['GITHUB_REPOSITORY'], '--title', title, '--body', body], capture_output=True, text=True)
+              print('ALERT', title, '->', (r.stdout or r.stderr).strip()[:200])
+          print('backup verdict', verdict, '| main ran', ran, heart)
+          # red when the main watch did not run, or when this backup itself could not read the forecast
+          sys.exit(1 if (known and not ran) or verdict == 'ERROR' else 0)
+          PY
