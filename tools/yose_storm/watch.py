@@ -401,6 +401,9 @@ def main():
                     cand['timing_conflict'] = f"the {'European' if other == 'ecmwf' else 'American'} forecast has snow or rain tomorrow, the travel day ({round((o['w1'] or 0) * 100)}% of its versions)"
                 if wc is not None and not ok(src, wc, FLY['strong' if l2 == 'FLY TOMORROW' else 'possible']):
                     cand['temperature_edge'] = f"1 C warmer and the count is {wc[0]} of {wc[1]}, under this level's bar: the storm sits near the rain / snow line"
+            if l2 == 'FLY TOMORROW' and c[1] < NOMINAL[src]:
+                # some versions did not arrive: would the call stand if every missing one said no?
+                cand['if_missing_all_no'] = dict(missing=NOMINAL[src] - c[1], calling=c[0], of=NOMINAL[src], still_a_fly_call=bool(c[0] / NOMINAL[src] + 1e-9 >= FLY['strong']))
             if l2 == 'LATE':
                 # which kind of late (Phil, 24 Dec 2026: "ya add the fly today option"): when the forecast has the storm
                 # starting TOMORROW, a flight today was at the gate before any snow on the floor every time in the record
@@ -477,6 +480,9 @@ def main():
     out['status'] = status; out['notes'] = NOTES
     out['degraded'] = ([suspect] if suspect else []) + ([f"{'European' if s_ == 'ecmwf' else 'American'} forecast " + ('could not be read' if run[s_] is None else 'is a day old' if run[s_] else f'is short ({len(data[s_])} of {NOMINAL[s_]} versions)')
                        for s_ in ('ecmwf', 'gefs') if run[s_] is None or run[s_] or len(data[s_]) < NOMINAL[s_]])
+    out['degraded_items'] = ([dict(forecast='both', problem='suspect')] if suspect else []) + [
+        dict(forecast='European' if s_ == 'ecmwf' else 'American', problem='missing' if run[s_] is None else 'a day old' if run[s_] else 'short', versions=len(data[s_]), expected=NOMINAL[s_])
+        for s_ in ('ecmwf', 'gefs') if run[s_] is None or run[s_] or len(data[s_]) < NOMINAL[s_]]
     out['reread_advised'] = bool(out['degraded']) and status != 'ERROR'
     if run['gefs'] is None or run['gefs'] or (run['gefs'] is not None and len(data['gefs']) < NOMINAL['gefs']):
         out['american_forecast_degraded'] = FLY['american_degraded']
