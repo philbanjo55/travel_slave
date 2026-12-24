@@ -41,3 +41,25 @@ So the message's window and stay already cover the shot. The "a day earlier" shi
 often X+1, the first fully clear day), not against what the message tells him. No date in the message needs to move. Possible
 wording only: the scene often comes as the storm breaks, so shoot the last snow morning too (4 of 15 trips had a shot morning
 before X). Checked by eye (main session): 3 Mar 2018, 4 Mar 2018, 6-7 Mar 2017, 3 Mar 2024, 15 Mar 2025 agree with the labels.
+
+# Round 2 (24 Dec 2026): every storm since Nov 2008, checked three ways
+
+730 mornings, three labellers each. 128 storms (station reports of 1 in+ at the valley station or Hetch Hetchy, Nov-Apr), 115 seen by
+the valley camera. `merged_all.csv`, `storm_analysis.py`, `storm_analysis_out.txt`, `storms.csv`, `storm_days.csv`, `trips.csv`.
+
+- Storms with at least one camera-yes morning: 71 of 115 (33 more have a "near" morning). About 4 a winter (1 to 6).
+- By size (larger station total): 1-3 in 11 of 30, 3-6 in 16 of 29, 6-12 in 22 of 31, 12 in+ 22 of 25.
+- Winters 2017-2026: 40 such storms; a strong-rule stay covers 7, a 6-in-10 stay 13. Counting only storms of 5 in+ (what the rule
+  is built for): 26 (24 with a forecast in the test), strong 7, 6-in-10 13.
+- Trips with a camera-yes morning: strong (live, leads 3-8) 7 of 8; 6-in-10 13 of 15; reforecast 5-of-5 2 of 2; reforecast lower 21 of 25.
+
+Checks (all three independent):
+1. Own recount, blind to this analysis: every number reproduced. Unanimous-yes only: 58 of 115 storms; strong 5, 6-in-10 11.
+2. Eye audit, 100 days at full size, calls frozen before the join (`checks/eye_audit_NOTES.md`): majority "yes" right 33 of 40
+   (the 7 others "near", none "no"); 40 of 40 at least marginal for a photographer, 30 fully; "near" that is really yes 4 of 25;
+   hard negatives called yes 0 of 25; trees agree 85%. The 71 of 115 is about right (best guess 70-74, plausible 65-80).
+   Soft spots: yes given under a sky that never opens by noon (16 of 129 yes days have that pattern), yes on a thin skiff,
+   frost taken for snow; 38 of 129 yes days are cloudless "clear after the storm" mornings, not a clearing storm.
+3. Why the uncovered storms were not flown (`checks/misses_classified.json`): of 52 uncovered storms in 2017-2026, 33 are under
+   5 in, 3 outside the test, 9 had a dry day before but the forecast was too late or too weak, 7 began as rain running into the
+   snow so the rule's "tomorrow dry" failed. 6 Apr 2020 should not count (park shut for COVID). Storm sizes mix the two stations.
