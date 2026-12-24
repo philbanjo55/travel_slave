@@ -1,0 +1,1340 @@
+{
+ "fetch_reports": {
+  "2016-01": {
+   "days_in_month": 31,
+   "runs_in_store": 31,
+   "runs_with_data": 31,
+   "runs_complete": 0,
+   "runs_absent": [],
+   "runs_failed": [],
+   "p_leads_rebuilt": 239,
+   "p_leads_missing": 2,
+   "t_leads_missing": 134,
+   "leads_with_fewer_than_50_members": 74,
+   "status": "ok",
+   "rows": 74750
+  },
+  "2016-02": {
+   "days_in_month": 29,
+   "runs_in_store": 29,
+   "runs_with_data": 29,
+   "runs_complete": 1,
+   "runs_absent": [],
+   "runs_failed": [],
+   "p_leads_rebuilt": 211,
+   "p_leads_missing": 0,
+   "t_leads_missing": 95,
+   "leads_with_fewer_than_50_members": 0,
+   "status": "ok",
+   "rows": 75000
+  },
+  "2016-03": {
+   "days_in_month": 31,
+   "runs_in_store": 31,
+   "runs_with_data": 31,
+   "runs_complete": 0,
+   "runs_absent": [],
+   "runs_failed": [],
+   "p_leads_rebuilt": 226,
+   "p_leads_missing": 0,
+   "t_leads_missing": 110,
+   "leads_with_fewer_than_50_members": 0,
+   "status": "ok",
+   "rows": 79750
+  },
+  "2016-11": {
+   "days_in_month": 30,
+   "runs_in_store": 30,
+   "runs_with_data": 30,
+   "runs_complete": 0,
+   "runs_absent": [],
+   "runs_failed": [],
+   "p_leads_rebuilt": 203,
+   "p_leads_missing": 0,
+   "t_leads_missing": 99,
+   "leads_with_fewer_than_50_members": 0,
+   "status": "ok",
+   "rows": 77550
+  },
+  "2016-12": {
+   "days_in_month": 31,
+   "runs_in_store": 31,
+   "runs_with_data": 31,
+   "runs_complete": 2,
+   "runs_absent": [],
+   "runs_failed": [],
+   "p_leads_rebuilt": 250,
+   "p_leads_missing": 0,
+   "t_leads_missing": 106,
+   "leads_with_fewer_than_50_members": 0,
+   "status": "ok",
+   "rows": 79950
+  },
+  "2017-01": {
+   "days_in_month": 31,
+   "runs_in_store": 31,
+   "runs_with_data": 31,
+   "runs_complete": 0,
+   "runs_absent": [],
+   "runs_failed": [],
+   "p_leads_rebuilt": 218,
+   "p_leads_missing": 0,
+   "t_leads_missing": 125,
+   "leads_with_fewer_than_50_members": 0,
+   "status": "ok",
+   "rows": 79000
+  },
+  "2017-02": {
+   "days_in_month": 28,
+   "runs_in_store": 28,
+   "runs_with_data": 28,
+   "runs_complete": 1,
+   "runs_absent": [],
+   "runs_failed": [],
+   "p_leads_rebuilt": 187,
+   "p_leads_missing": 0,
+   "t_leads_missing": 88,
+   "leads_with_fewer_than_50_members": 0,
+   "status": "ok",
+   "rows": 72600
+  },
+  "2017-03": {
+   "days_in_month": 31,
+   "runs_in_store": 31,
+   "runs_with_data": 31,
+   "runs_complete": 1,
+   "runs_absent": [],
+   "runs_failed": [],
+   "p_leads_rebuilt": 231,
+   "p_leads_missing": 4,
+   "t_leads_missing": 109,
+   "leads_with_fewer_than_50_members": 0,
+   "status": "ok",
+   "rows": 79600
+  },
+  "2017-11": {
+   "days_in_month": 30,
+   "runs_in_store": 30,
+   "runs_with_data": 30,
+   "runs_complete": 2,
+   "runs_absent": [],
+   "runs_failed": [],
+   "p_leads_rebuilt": 215,
+   "p_leads_missing": 0,
+   "t_leads_missing": 99,
+   "leads_with_fewer_than_50_members": 0,
+   "status": "ok",
+   "rows": 77550
+  },
+  "2017-12": {
+   "days_in_month": 31,
+   "runs_in_store": 31,
+   "runs_with_data": 31,
+   "runs_complete": 0,
+   "runs_absent": [],
+   "runs_failed": [],
+   "p_leads_rebuilt": 240,
+   "p_leads_missing": 0,
+   "t_leads_missing": 117,
+   "leads_with_fewer_than_50_members": 0,
+   "status": "ok",
+   "rows": 79400
+  },
+  "2018-01": {
+   "days_in_month": 31,
+   "runs_in_store": 31,
+   "runs_with_data": 31,
+   "runs_complete": 31,
+   "runs_absent": [],
+   "runs_failed": [],
+   "p_leads_rebuilt": 0,
+   "p_leads_missing": 0,
+   "t_leads_missing": 0,
+   "leads_with_fewer_than_50_members": 0,
+   "status": "ok",
+   "rows": 85250
+  },
+  "2018-02": {
+   "days_in_month": 28,
+   "runs_in_store": 28,
+   "runs_with_data": 28,
+   "runs_complete": 28,
+   "runs_absent": [],
+   "runs_failed": [],
+   "p_leads_rebuilt": 0,
+   "p_leads_missing": 0,
+   "t_leads_missing": 0,
+   "leads_with_fewer_than_50_members": 0,
+   "status": "ok",
+   "rows": 77000
+  },
+  "2018-03": {
+   "days_in_month": 31,
+   "runs_in_store": 31,
+   "runs_with_data": 31,
+   "runs_complete": 31,
+   "runs_absent": [],
+   "runs_failed": [],
+   "p_leads_rebuilt": 0,
+   "p_leads_missing": 0,
+   "t_leads_missing": 0,
+   "leads_with_fewer_than_50_members": 0,
+   "status": "ok",
+   "rows": 85250
+  },
+  "2018-11": {
+   "days_in_month": 30,
+   "runs_in_store": 30,
+   "runs_with_data": 30,
+   "runs_complete": 30,
+   "runs_absent": [],
+   "runs_failed": [],
+   "p_leads_rebuilt": 0,
+   "p_leads_missing": 0,
+   "t_leads_missing": 0,
+   "leads_with_fewer_than_50_members": 0,
+   "status": "ok",
+   "rows": 82500
+  },
+  "2018-12": {
+   "days_in_month": 31,
+   "runs_in_store": 31,
+   "runs_with_data": 31,
+   "runs_complete": 31,
+   "runs_absent": [],
+   "runs_failed": [],
+   "p_leads_rebuilt": 0,
+   "p_leads_missing": 0,
+   "t_leads_missing": 0,
+   "leads_with_fewer_than_50_members": 0,
+   "status": "ok",
+   "rows": 85250
+  },
+  "2019-01": {
+   "days_in_month": 31,
+   "runs_in_store": 31,
+   "runs_with_data": 31,
+   "runs_complete": 31,
+   "runs_absent": [],
+   "runs_failed": [],
+   "p_leads_rebuilt": 0,
+   "p_leads_missing": 0,
+   "t_leads_missing": 0,
+   "leads_with_fewer_than_50_members": 0,
+   "status": "ok",
+   "rows": 85250
+  },
+  "2019-02": {
+   "days_in_month": 28,
+   "runs_in_store": 28,
+   "runs_with_data": 28,
+   "runs_complete": 28,
+   "runs_absent": [],
+   "runs_failed": [],
+   "p_leads_rebuilt": 0,
+   "p_leads_missing": 0,
+   "t_leads_missing": 0,
+   "leads_with_fewer_than_50_members": 0,
+   "status": "ok",
+   "rows": 77000
+  },
+  "2019-03": {
+   "days_in_month": 31,
+   "runs_in_store": 31,
+   "runs_with_data": 31,
+   "runs_complete": 31,
+   "runs_absent": [],
+   "runs_failed": [],
+   "p_leads_rebuilt": 0,
+   "p_leads_missing": 0,
+   "t_leads_missing": 0,
+   "leads_with_fewer_than_50_members": 0,
+   "status": "ok",
+   "rows": 85250
+  },
+  "2019-11": {
+   "days_in_month": 30,
+   "runs_in_store": 30,
+   "runs_with_data": 30,
+   "runs_complete": 30,
+   "runs_absent": [],
+   "runs_failed": [],
+   "p_leads_rebuilt": 0,
+   "p_leads_missing": 0,
+   "t_leads_missing": 0,
+   "leads_with_fewer_than_50_members": 0,
+   "status": "ok",
+   "rows": 82500
+  },
+  "2019-12": {
+   "days_in_month": 31,
+   "runs_in_store": 31,
+   "runs_with_data": 31,
+   "runs_complete": 31,
+   "runs_absent": [],
+   "runs_failed": [],
+   "p_leads_rebuilt": 0,
+   "p_leads_missing": 0,
+   "t_leads_missing": 0,
+   "leads_with_fewer_than_50_members": 0,
+   "status": "ok",
+   "rows": 85250
+  },
+  "2020-01": {
+   "days_in_month": 31,
+   "runs_in_store": 31,
+   "runs_with_data": 31,
+   "runs_complete": 31,
+   "runs_absent": [],
+   "runs_failed": [],
+   "p_leads_rebuilt": 0,
+   "p_leads_missing": 0,
+   "t_leads_missing": 0,
+   "leads_with_fewer_than_50_members": 0,
+   "status": "ok",
+   "rows": 85250
+  },
+  "2020-02": {
+   "days_in_month": 29,
+   "runs_in_store": 29,
+   "runs_with_data": 29,
+   "runs_complete": 29,
+   "runs_absent": [],
+   "runs_failed": [],
+   "p_leads_rebuilt": 0,
+   "p_leads_missing": 0,
+   "t_leads_missing": 0,
+   "leads_with_fewer_than_50_members": 0,
+   "status": "ok",
+   "rows": 79750
+  },
+  "2020-03": {
+   "days_in_month": 31,
+   "runs_in_store": 31,
+   "runs_with_data": 31,
+   "runs_complete": 31,
+   "runs_absent": [],
+   "runs_failed": [],
+   "p_leads_rebuilt": 0,
+   "p_leads_missing": 0,
+   "t_leads_missing": 0,
+   "leads_with_fewer_than_50_members": 0,
+   "status": "ok",
+   "rows": 85250
+  },
+  "2020-11": {
+   "days_in_month": 30,
+   "runs_in_store": 30,
+   "runs_with_data": 30,
+   "runs_complete": 30,
+   "runs_absent": [],
+   "runs_failed": [],
+   "p_leads_rebuilt": 0,
+   "p_leads_missing": 0,
+   "t_leads_missing": 0,
+   "leads_with_fewer_than_50_members": 0,
+   "status": "ok",
+   "rows": 82500
+  },
+  "2020-12": {
+   "days_in_month": 31,
+   "runs_in_store": 31,
+   "runs_with_data": 31,
+   "runs_complete": 31,
+   "runs_absent": [],
+   "runs_failed": [],
+   "p_leads_rebuilt": 0,
+   "p_leads_missing": 0,
+   "t_leads_missing": 0,
+   "leads_with_fewer_than_50_members": 0,
+   "status": "ok",
+   "rows": 85250
+  },
+  "2021-01": {
+   "days_in_month": 31,
+   "runs_in_store": 31,
+   "runs_with_data": 31,
+   "runs_complete": 31,
+   "runs_absent": [],
+   "runs_failed": [],
+   "p_leads_rebuilt": 0,
+   "p_leads_missing": 0,
+   "t_leads_missing": 0,
+   "leads_with_fewer_than_50_members": 0,
+   "status": "ok",
+   "rows": 85250
+  },
+  "2021-02": {
+   "days_in_month": 28,
+   "runs_in_store": 28,
+   "runs_with_data": 28,
+   "runs_complete": 28,
+   "runs_absent": [],
+   "runs_failed": [],
+   "p_leads_rebuilt": 0,
+   "p_leads_missing": 0,
+   "t_leads_missing": 0,
+   "leads_with_fewer_than_50_members": 0,
+   "status": "ok",
+   "rows": 77000
+  },
+  "2021-03": {
+   "days_in_month": 31,
+   "runs_in_store": 31,
+   "runs_with_data": 31,
+   "runs_complete": 31,
+   "runs_absent": [],
+   "runs_failed": [],
+   "p_leads_rebuilt": 0,
+   "p_leads_missing": 0,
+   "t_leads_missing": 0,
+   "leads_with_fewer_than_50_members": 0,
+   "status": "ok",
+   "rows": 85250
+  },
+  "2021-11": {
+   "days_in_month": 30,
+   "runs_in_store": 30,
+   "runs_with_data": 30,
+   "runs_complete": 30,
+   "runs_absent": [],
+   "runs_failed": [],
+   "p_leads_rebuilt": 0,
+   "p_leads_missing": 0,
+   "t_leads_missing": 0,
+   "leads_with_fewer_than_50_members": 0,
+   "status": "ok",
+   "rows": 82500
+  },
+  "2021-12": {
+   "days_in_month": 31,
+   "runs_in_store": 31,
+   "runs_with_data": 31,
+   "runs_complete": 31,
+   "runs_absent": [],
+   "runs_failed": [],
+   "p_leads_rebuilt": 0,
+   "p_leads_missing": 0,
+   "t_leads_missing": 0,
+   "leads_with_fewer_than_50_members": 0,
+   "status": "ok",
+   "rows": 85250
+  },
+  "2022-01": {
+   "days_in_month": 31,
+   "runs_in_store": 31,
+   "runs_with_data": 31,
+   "runs_complete": 31,
+   "runs_absent": [],
+   "runs_failed": [],
+   "p_leads_rebuilt": 0,
+   "p_leads_missing": 0,
+   "t_leads_missing": 0,
+   "leads_with_fewer_than_50_members": 0,
+   "status": "ok",
+   "rows": 85250
+  },
+  "2022-02": {
+   "days_in_month": 28,
+   "runs_in_store": 28,
+   "runs_with_data": 28,
+   "runs_complete": 28,
+   "runs_absent": [],
+   "runs_failed": [],
+   "p_leads_rebuilt": 0,
+   "p_leads_missing": 0,
+   "t_leads_missing": 0,
+   "leads_with_fewer_than_50_members": 0,
+   "status": "ok",
+   "rows": 77000
+  },
+  "2022-03": {
+   "days_in_month": 31,
+   "runs_in_store": 31,
+   "runs_with_data": 31,
+   "runs_complete": 31,
+   "runs_absent": [],
+   "runs_failed": [],
+   "p_leads_rebuilt": 0,
+   "p_leads_missing": 0,
+   "t_leads_missing": 0,
+   "leads_with_fewer_than_50_members": 0,
+   "status": "ok",
+   "rows": 85250
+  },
+  "2022-11": {
+   "days_in_month": 30,
+   "runs_in_store": 30,
+   "runs_with_data": 30,
+   "runs_complete": 30,
+   "runs_absent": [],
+   "runs_failed": [],
+   "p_leads_rebuilt": 0,
+   "p_leads_missing": 0,
+   "t_leads_missing": 0,
+   "leads_with_fewer_than_50_members": 0,
+   "status": "ok",
+   "rows": 82500
+  },
+  "2022-12": {
+   "days_in_month": 31,
+   "runs_in_store": 31,
+   "runs_with_data": 31,
+   "runs_complete": 31,
+   "runs_absent": [],
+   "runs_failed": [],
+   "p_leads_rebuilt": 0,
+   "p_leads_missing": 0,
+   "t_leads_missing": 0,
+   "leads_with_fewer_than_50_members": 0,
+   "status": "ok",
+   "rows": 85250
+  },
+  "2023-01": {
+   "days_in_month": 31,
+   "runs_in_store": 31,
+   "runs_with_data": 31,
+   "runs_complete": 0,
+   "runs_absent": [],
+   "runs_failed": [],
+   "p_leads_rebuilt": 232,
+   "p_leads_missing": 0,
+   "t_leads_missing": 112,
+   "leads_with_fewer_than_50_members": 0,
+   "status": "ok",
+   "rows": 79650
+  },
+  "2023-02": {
+   "days_in_month": 28,
+   "runs_in_store": 28,
+   "runs_with_data": 28,
+   "runs_complete": 0,
+   "runs_absent": [],
+   "runs_failed": [],
+   "p_leads_rebuilt": 211,
+   "p_leads_missing": 0,
+   "t_leads_missing": 109,
+   "leads_with_fewer_than_50_members": 0,
+   "status": "ok",
+   "rows": 71550
+  },
+  "2023-03": {
+   "days_in_month": 31,
+   "runs_in_store": 31,
+   "runs_with_data": 31,
+   "runs_complete": 1,
+   "runs_absent": [],
+   "runs_failed": [],
+   "p_leads_rebuilt": 220,
+   "p_leads_missing": 0,
+   "t_leads_missing": 114,
+   "leads_with_fewer_than_50_members": 0,
+   "status": "ok",
+   "rows": 79550
+  }
+ },
+ "months_wanted": 38,
+ "months_landed": [
+  "2016-01",
+  "2016-02",
+  "2016-03",
+  "2016-11",
+  "2016-12",
+  "2017-01",
+  "2017-02",
+  "2017-03",
+  "2017-11",
+  "2017-12",
+  "2018-01",
+  "2018-02",
+  "2018-03",
+  "2018-11",
+  "2018-12",
+  "2019-01",
+  "2019-02",
+  "2019-03",
+  "2019-11",
+  "2019-12",
+  "2020-01",
+  "2020-02",
+  "2020-03",
+  "2020-11",
+  "2020-12",
+  "2021-01",
+  "2021-02",
+  "2021-03",
+  "2021-11",
+  "2021-12",
+  "2022-01",
+  "2022-02",
+  "2022-03",
+  "2022-11",
+  "2022-12",
+  "2023-01",
+  "2023-02",
+  "2023-03"
+ ],
+ "months_missing": [],
+ "tfill": {
+  "2016-01": {
+   "runs": 31,
+   "leads_missing": 134,
+   "neighbours_fetched": 184,
+   "neighbours_absent": 57,
+   "failed": [],
+   "seconds": 65
+  },
+  "2016-02": {
+   "runs": 28,
+   "leads_missing": 95,
+   "neighbours_fetched": 137,
+   "neighbours_absent": 39,
+   "failed": [],
+   "seconds": 49
+  },
+  "2016-03": {
+   "runs": 31,
+   "leads_missing": 110,
+   "neighbours_fetched": 164,
+   "neighbours_absent": 37,
+   "failed": [],
+   "seconds": 57
+  },
+  "2016-11": {
+   "runs": 30,
+   "leads_missing": 99,
+   "neighbours_fetched": 144,
+   "neighbours_absent": 40,
+   "failed": [],
+   "seconds": 54
+  },
+  "2016-12": {
+   "runs": 29,
+   "leads_missing": 106,
+   "neighbours_fetched": 153,
+   "neighbours_absent": 41,
+   "failed": [],
+   "seconds": 53
+  },
+  "2017-01": {
+   "runs": 31,
+   "leads_missing": 125,
+   "neighbours_fetched": 178,
+   "neighbours_absent": 43,
+   "failed": [],
+   "seconds": 59
+  },
+  "2017-02": {
+   "runs": 27,
+   "leads_missing": 88,
+   "neighbours_fetched": 132,
+   "neighbours_absent": 29,
+   "failed": [],
+   "seconds": 46
+  },
+  "2017-03": {
+   "runs": 30,
+   "leads_missing": 109,
+   "neighbours_fetched": 159,
+   "neighbours_absent": 44,
+   "failed": [],
+   "seconds": 56
+  },
+  "2017-11": {
+   "runs": 28,
+   "leads_missing": 99,
+   "neighbours_fetched": 149,
+   "neighbours_absent": 32,
+   "failed": [],
+   "seconds": 69
+  },
+  "2017-12": {
+   "runs": 31,
+   "leads_missing": 117,
+   "neighbours_fetched": 175,
+   "neighbours_absent": 35,
+   "failed": [],
+   "seconds": 61
+  },
+  "2023-01": {
+   "runs": 31,
+   "leads_missing": 112,
+   "neighbours_fetched": 154,
+   "neighbours_absent": 51,
+   "failed": [],
+   "seconds": 53
+  },
+  "2023-02": {
+   "runs": 28,
+   "leads_missing": 109,
+   "neighbours_fetched": 170,
+   "neighbours_absent": 34,
+   "failed": [],
+   "seconds": 58
+  },
+  "2023-03": {
+   "runs": 30,
+   "leads_missing": 114,
+   "neighbours_fetched": 167,
+   "neighbours_absent": 37,
+   "failed": [],
+   "seconds": 59
+  }
+ },
+ "coverage": {
+  "as fetched (project reader only)": {
+   "2016": {
+    "runs": 91,
+    "usable_by_truth": 91,
+    "all_leads_3_8": 1,
+    "some_lead": 37,
+    "no_lead": 53,
+    "leads_judged": 86,
+    "members_50": 91,
+    "winter_days": 152
+   },
+   "2017": {
+    "runs": 151,
+    "usable_by_truth": 151,
+    "all_leads_3_8": 4,
+    "some_lead": 66,
+    "no_lead": 81,
+    "leads_judged": 153,
+    "members_50": 151,
+    "winter_days": 151
+   },
+   "2018": {
+    "runs": 151,
+    "usable_by_truth": 151,
+    "all_leads_3_8": 92,
+    "some_lead": 29,
+    "no_lead": 30,
+    "leads_judged": 603,
+    "members_50": 151,
+    "winter_days": 151
+   },
+   "2019": {
+    "runs": 151,
+    "usable_by_truth": 151,
+    "all_leads_3_8": 151,
+    "some_lead": 0,
+    "no_lead": 0,
+    "leads_judged": 906,
+    "members_50": 151,
+    "winter_days": 151
+   },
+   "2020": {
+    "runs": 152,
+    "usable_by_truth": 152,
+    "all_leads_3_8": 152,
+    "some_lead": 0,
+    "no_lead": 0,
+    "leads_judged": 912,
+    "members_50": 152,
+    "winter_days": 152
+   },
+   "2021": {
+    "runs": 151,
+    "usable_by_truth": 151,
+    "all_leads_3_8": 151,
+    "some_lead": 0,
+    "no_lead": 0,
+    "leads_judged": 906,
+    "members_50": 151,
+    "winter_days": 151
+   },
+   "2022": {
+    "runs": 151,
+    "usable_by_truth": 151,
+    "all_leads_3_8": 151,
+    "some_lead": 0,
+    "no_lead": 0,
+    "leads_judged": 906,
+    "members_50": 151,
+    "winter_days": 151
+   },
+   "2023": {
+    "runs": 151,
+    "usable_by_truth": 151,
+    "all_leads_3_8": 62,
+    "some_lead": 37,
+    "no_lead": 52,
+    "leads_judged": 445,
+    "members_50": 151,
+    "winter_days": 151
+   },
+   "2024": {
+    "runs": 152,
+    "usable_by_truth": 152,
+    "all_leads_3_8": 0,
+    "some_lead": 152,
+    "no_lead": 0,
+    "leads_judged": 760,
+    "members_51": 152,
+    "winter_days": 152
+   },
+   "2025": {
+    "runs": 151,
+    "usable_by_truth": 151,
+    "all_leads_3_8": 0,
+    "some_lead": 151,
+    "no_lead": 0,
+    "leads_judged": 754,
+    "members_51": 151,
+    "winter_days": 151
+   },
+   "2026": {
+    "runs": 151,
+    "usable_by_truth": 151,
+    "all_leads_3_8": 0,
+    "some_lead": 151,
+    "no_lead": 0,
+    "leads_judged": 755,
+    "members_51": 151,
+    "winter_days": 151
+   },
+   "2027": {
+    "runs": 52,
+    "usable_by_truth": 0,
+    "all_leads_3_8": 0,
+    "some_lead": 52,
+    "no_lead": 0,
+    "leads_judged": 260,
+    "members_50": 52,
+    "winter_days": 151
+   },
+   "total": {
+    "runs": 1655,
+    "usable_by_truth": 1603,
+    "all_leads_3_8": 764,
+    "some_lead": 675,
+    "no_lead": 216,
+    "leads_judged": 7446
+   }
+  },
+  "with the 6-hour neighbours fetched here (tfill)": {
+   "2016": {
+    "runs": 91,
+    "usable_by_truth": 91,
+    "all_leads_3_8": 68,
+    "some_lead": 20,
+    "no_lead": 3,
+    "leads_judged": 479,
+    "members_50": 91,
+    "winter_days": 152
+   },
+   "2017": {
+    "runs": 151,
+    "usable_by_truth": 151,
+    "all_leads_3_8": 111,
+    "some_lead": 40,
+    "no_lead": 0,
+    "leads_judged": 788,
+    "members_50": 151,
+    "winter_days": 151
+   },
+   "2018": {
+    "runs": 151,
+    "usable_by_truth": 151,
+    "all_leads_3_8": 139,
+    "some_lead": 12,
+    "no_lead": 0,
+    "leads_judged": 875,
+    "members_50": 151,
+    "winter_days": 151
+   },
+   "2019": {
+    "runs": 151,
+    "usable_by_truth": 151,
+    "all_leads_3_8": 151,
+    "some_lead": 0,
+    "no_lead": 0,
+    "leads_judged": 906,
+    "members_50": 151,
+    "winter_days": 151
+   },
+   "2020": {
+    "runs": 152,
+    "usable_by_truth": 152,
+    "all_leads_3_8": 152,
+    "some_lead": 0,
+    "no_lead": 0,
+    "leads_judged": 912,
+    "members_50": 152,
+    "winter_days": 152
+   },
+   "2021": {
+    "runs": 151,
+    "usable_by_truth": 151,
+    "all_leads_3_8": 151,
+    "some_lead": 0,
+    "no_lead": 0,
+    "leads_judged": 906,
+    "members_50": 151,
+    "winter_days": 151
+   },
+   "2022": {
+    "runs": 151,
+    "usable_by_truth": 151,
+    "all_leads_3_8": 151,
+    "some_lead": 0,
+    "no_lead": 0,
+    "leads_judged": 906,
+    "members_50": 151,
+    "winter_days": 151
+   },
+   "2023": {
+    "runs": 151,
+    "usable_by_truth": 151,
+    "all_leads_3_8": 131,
+    "some_lead": 20,
+    "no_lead": 0,
+    "leads_judged": 860,
+    "members_50": 151,
+    "winter_days": 151
+   },
+   "2024": {
+    "runs": 152,
+    "usable_by_truth": 152,
+    "all_leads_3_8": 0,
+    "some_lead": 152,
+    "no_lead": 0,
+    "leads_judged": 760,
+    "members_51": 152,
+    "winter_days": 152
+   },
+   "2025": {
+    "runs": 151,
+    "usable_by_truth": 151,
+    "all_leads_3_8": 0,
+    "some_lead": 151,
+    "no_lead": 0,
+    "leads_judged": 754,
+    "members_51": 151,
+    "winter_days": 151
+   },
+   "2026": {
+    "runs": 151,
+    "usable_by_truth": 151,
+    "all_leads_3_8": 0,
+    "some_lead": 151,
+    "no_lead": 0,
+    "leads_judged": 755,
+    "members_51": 151,
+    "winter_days": 151
+   },
+   "2027": {
+    "runs": 52,
+    "usable_by_truth": 0,
+    "all_leads_3_8": 0,
+    "some_lead": 52,
+    "no_lead": 0,
+    "leads_judged": 260,
+    "members_50": 52,
+    "winter_days": 151
+   },
+   "total": {
+    "runs": 1655,
+    "usable_by_truth": 1603,
+    "all_leads_3_8": 1054,
+    "some_lead": 598,
+    "no_lead": 3,
+    "leads_judged": 9161
+   }
+  },
+  "6-hour neighbours, then what is still missing from 12 h away (sensitivity)": {
+   "2016": {
+    "runs": 91,
+    "usable_by_truth": 91,
+    "all_leads_3_8": 78,
+    "some_lead": 11,
+    "no_lead": 2,
+    "leads_judged": 510,
+    "members_50": 91,
+    "winter_days": 152
+   },
+   "2017": {
+    "runs": 151,
+    "usable_by_truth": 151,
+    "all_leads_3_8": 127,
+    "some_lead": 24,
+    "no_lead": 0,
+    "leads_judged": 842,
+    "members_50": 151,
+    "winter_days": 151
+   },
+   "2018": {
+    "runs": 151,
+    "usable_by_truth": 151,
+    "all_leads_3_8": 145,
+    "some_lead": 6,
+    "no_lead": 0,
+    "leads_judged": 890,
+    "members_50": 151,
+    "winter_days": 151
+   },
+   "2019": {
+    "runs": 151,
+    "usable_by_truth": 151,
+    "all_leads_3_8": 151,
+    "some_lead": 0,
+    "no_lead": 0,
+    "leads_judged": 906,
+    "members_50": 151,
+    "winter_days": 151
+   },
+   "2020": {
+    "runs": 152,
+    "usable_by_truth": 152,
+    "all_leads_3_8": 152,
+    "some_lead": 0,
+    "no_lead": 0,
+    "leads_judged": 912,
+    "members_50": 152,
+    "winter_days": 152
+   },
+   "2021": {
+    "runs": 151,
+    "usable_by_truth": 151,
+    "all_leads_3_8": 151,
+    "some_lead": 0,
+    "no_lead": 0,
+    "leads_judged": 906,
+    "members_50": 151,
+    "winter_days": 151
+   },
+   "2022": {
+    "runs": 151,
+    "usable_by_truth": 151,
+    "all_leads_3_8": 151,
+    "some_lead": 0,
+    "no_lead": 0,
+    "leads_judged": 906,
+    "members_50": 151,
+    "winter_days": 151
+   },
+   "2023": {
+    "runs": 151,
+    "usable_by_truth": 151,
+    "all_leads_3_8": 142,
+    "some_lead": 9,
+    "no_lead": 0,
+    "leads_judged": 881,
+    "members_50": 151,
+    "winter_days": 151
+   },
+   "2024": {
+    "runs": 152,
+    "usable_by_truth": 152,
+    "all_leads_3_8": 0,
+    "some_lead": 152,
+    "no_lead": 0,
+    "leads_judged": 760,
+    "members_51": 152,
+    "winter_days": 152
+   },
+   "2025": {
+    "runs": 151,
+    "usable_by_truth": 151,
+    "all_leads_3_8": 0,
+    "some_lead": 151,
+    "no_lead": 0,
+    "leads_judged": 754,
+    "members_51": 151,
+    "winter_days": 151
+   },
+   "2026": {
+    "runs": 151,
+    "usable_by_truth": 151,
+    "all_leads_3_8": 0,
+    "some_lead": 151,
+    "no_lead": 0,
+    "leads_judged": 755,
+    "members_51": 151,
+    "winter_days": 151
+   },
+   "2027": {
+    "runs": 52,
+    "usable_by_truth": 0,
+    "all_leads_3_8": 0,
+    "some_lead": 52,
+    "no_lead": 0,
+    "leads_judged": 260,
+    "members_50": 52,
+    "winter_days": 151
+   },
+   "total": {
+    "runs": 1655,
+    "usable_by_truth": 1603,
+    "all_leads_3_8": 1097,
+    "some_lead": 556,
+    "no_lead": 2,
+    "leads_judged": 9282
+   }
+  }
+ },
+ "sanity": [
+  {
+   "morning": "2019-01-28",
+   "best": "12 of 50 for 2019-02-04",
+   "median_8day_snow_in": 3.2,
+   "station_new_snow_in": 0.0
+  },
+  {
+   "morning": "2019-01-29",
+   "best": "23 of 50 for 2019-02-04",
+   "median_8day_snow_in": 6.8,
+   "station_new_snow_in": 0.0
+  },
+  {
+   "morning": "2019-01-30",
+   "best": "39 of 50 for 2019-02-05",
+   "median_8day_snow_in": 12.2,
+   "station_new_snow_in": 0.0
+  },
+  {
+   "morning": "2019-01-31",
+   "best": "50 of 50 for 2019-02-05",
+   "median_8day_snow_in": 15.8,
+   "station_new_snow_in": 0.0
+  },
+  {
+   "morning": "2019-02-01",
+   "best": "50 of 50 for 2019-02-06",
+   "median_8day_snow_in": 19.9,
+   "station_new_snow_in": 0.0
+  },
+  {
+   "morning": "2019-02-02",
+   "best": "50 of 50 for 2019-02-06",
+   "median_8day_snow_in": 24.0,
+   "station_new_snow_in": 0.0
+  },
+  {
+   "morning": "2019-02-03",
+   "best": "50 of 50 for 2019-02-06",
+   "median_8day_snow_in": 22.7,
+   "station_new_snow_in": 2.5196850393700787
+  },
+  {
+   "morning": "2019-02-04",
+   "best": "50 of 50 for 2019-02-05",
+   "median_8day_snow_in": 15.6,
+   "station_new_snow_in": 2.5196850393700787
+  },
+  {
+   "morning": "2019-02-05",
+   "best": "25 of 50 for 2019-02-11",
+   "median_8day_snow_in": 6.5,
+   "station_new_snow_in": 20.0
+  },
+  {
+   "morning": "2019-02-06",
+   "best": "42 of 50 for 2019-02-11",
+   "median_8day_snow_in": 11.7,
+   "station_new_snow_in": 2.9921259842519685
+  },
+  {
+   "morning": "2019-02-07",
+   "best": "45 of 50 for 2019-02-11",
+   "median_8day_snow_in": 17.5,
+   "station_new_snow_in": 0.0
+  },
+  {
+   "morning": "2019-02-08",
+   "best": "48 of 50 for 2019-02-11",
+   "median_8day_snow_in": 27.3,
+   "station_new_snow_in": 0.0
+  },
+  {
+   "morning": "2019-02-09",
+   "best": "50 of 50 for 2019-02-10",
+   "median_8day_snow_in": 17.7,
+   "station_new_snow_in": 7.0078740157480315
+  },
+  {
+   "morning": "2019-02-10",
+   "best": "20 of 50 for 2019-02-17",
+   "median_8day_snow_in": 9.4,
+   "station_new_snow_in": 14.015748031496063
+  },
+  {
+   "morning": "2019-02-11",
+   "best": "10 of 50 for 2019-02-17",
+   "median_8day_snow_in": 4.9,
+   "station_new_snow_in": 1.4960629921259843
+  },
+  {
+   "morning": "2019-02-12",
+   "best": "35 of 50 for 2019-02-17",
+   "median_8day_snow_in": 11.6,
+   "station_new_snow_in": 0.0
+  },
+  {
+   "morning": "2021-01-18",
+   "best": "15 of 50 for 2021-01-26",
+   "median_8day_snow_in": 6.2,
+   "station_new_snow_in": 0.0
+  },
+  {
+   "morning": "2021-01-19",
+   "best": "12 of 50 for 2021-01-27",
+   "median_8day_snow_in": 6.2,
+   "station_new_snow_in": 0.0
+  },
+  {
+   "morning": "2021-01-20",
+   "best": "17 of 50 for 2021-01-28",
+   "median_8day_snow_in": 9.3,
+   "station_new_snow_in": 0.0
+  },
+  {
+   "morning": "2021-01-21",
+   "best": "21 of 50 for 2021-01-29",
+   "median_8day_snow_in": 10.4,
+   "station_new_snow_in": 0.0
+  },
+  {
+   "morning": "2021-01-22",
+   "best": "34 of 50 for 2021-01-29",
+   "median_8day_snow_in": 18.5,
+   "station_new_snow_in": 0.0
+  },
+  {
+   "morning": "2021-01-23",
+   "best": "33 of 50 for 2021-01-29",
+   "median_8day_snow_in": 22.4,
+   "station_new_snow_in": 0.0
+  },
+  {
+   "morning": "2021-01-24",
+   "best": "23 of 50 for 2021-01-30",
+   "median_8day_snow_in": 31.5,
+   "station_new_snow_in": 0.0
+  },
+  {
+   "morning": "2021-01-25",
+   "best": "40 of 50 for 2021-02-02",
+   "median_8day_snow_in": 33.0,
+   "station_new_snow_in": 0.984251968503937
+  },
+  {
+   "morning": "2021-01-26",
+   "best": "45 of 50 for 2021-01-30",
+   "median_8day_snow_in": 27.8,
+   "station_new_snow_in": 0.0
+  },
+  {
+   "morning": "2021-01-27",
+   "best": "50 of 50 for 2021-01-29",
+   "median_8day_snow_in": 19.1,
+   "station_new_snow_in": 5.0
+  },
+  {
+   "morning": "2021-01-28",
+   "best": "46 of 50 for 2021-01-29",
+   "median_8day_snow_in": 12.5,
+   "station_new_snow_in": 5.0
+  },
+  {
+   "morning": "2021-01-29",
+   "best": "18 of 50 for 2021-02-03",
+   "median_8day_snow_in": 5.0,
+   "station_new_snow_in": 8.503937007874017
+  },
+  {
+   "morning": "2021-01-30",
+   "best": "2 of 50 for 2021-02-03",
+   "median_8day_snow_in": 1.7,
+   "station_new_snow_in": 0.0
+  },
+  {
+   "morning": "2021-01-31",
+   "best": "0 of 50 for 2021-02-01",
+   "median_8day_snow_in": 0.8,
+   "station_new_snow_in": 0.0
+  }
+ ],
+ "scale_fits": {
+  "WB2 months only (2016 - Mar 2023)": [
+   0.898,
+   95,
+   1147
+  ],
+  "stored open data only (Nov 2023 on)": [
+   0.791,
+   18,
+   448
+  ],
+  "all": [
+   0.837,
+   113,
+   1595
+  ],
+  "WB2 complete store only (2018-2022)": [
+   1.012,
+   59,
+   754
+  ],
+  "all but winter 2016": [
+   0.857,
+   109,
+   1504
+  ],
+  "all but winter 2017": [
+   0.881,
+   101,
+   1444
+  ],
+  "all but winter 2018": [
+   0.837,
+   105,
+   1444
+  ],
+  "all but winter 2019": [
+   0.789,
+   95,
+   1446
+  ],
+  "all but winter 2020": [
+   0.81,
+   103,
+   1443
+  ],
+  "all but winter 2021": [
+   0.81,
+   103,
+   1444
+  ],
+  "all but winter 2022": [
+   0.857,
+   105,
+   1444
+  ],
+  "all but winter 2023": [
+   0.878,
+   88,
+   1444
+  ],
+  "all but winter 2024": [
+   0.837,
+   103,
+   1446
+  ],
+  "all but winter 2025": [
+   0.898,
+   110,
+   1444
+  ],
+  "all but winter 2026": [
+   0.837,
+   108,
+   1447
+  ],
+  "all but winter 2027": [
+   0.837,
+   113,
+   1595
+  ]
+ }
+}

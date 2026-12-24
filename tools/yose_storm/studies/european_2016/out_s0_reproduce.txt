@@ -1,0 +1,17 @@
+INFO exam_ecmwf_all with the truth as chase.py reads it today: 0 of 168 rows; scale 0.791 (stored note: scale 0.907); start days 454; versions 51; episodes 8 (stored 9)
+INFO exam_ecmwf_all_lowscale with the truth as chase.py reads it today: 0 of 168 rows; scale 0.857 (stored note: scale 0.857); start days 454; versions 51; episodes 8 (stored 9)
+PASS exam_ecmwf_all: rows identical, truth as it was when the file was written | 168 of 168 rows; scale 0.907 (stored note: scale 0.907); start days 454; versions 51; episodes 9 (stored 9)
+PASS exam_ecmwf_all_lowscale: rows identical, truth as it was when the file was written | 168 of 168 rows; scale 0.857 (stored note: scale 0.857); start days 454; versions 51; episodes 9 (stored 9)
+fit_scale on every Nov-Mar stored start day (exam.py): (0.791, 18, 448) | on start days the truth reaches (chase.usable): (0.791, 18, 448)
+same fit WITHOUT the /0.89 grid correction on runs before 29 Feb 2024: all winter days (0.844, 18, 448) | usable (0.844, 18, 448)
+arrive, stored European set, B: 2 trips, 2 prizes [('2024-02-27', 0.882, '2024-03-04', 'prize'), ('2026-02-13', 0.882, '2026-02-19', 'prize')]
+arrive, stored European set, strong: 0 trips, 0 prizes []
+arrive, stored European set, A0 2-7: 0 trips, 0 prizes []
+PASS arrive B on the stored European set = 2 trips / 2 prizes (docs/tests/yose_storm_arrive_2026-12-23.md) | [('2024-02-27', 0.882, '2024-03-04', 'prize'), ('2026-02-13', 0.882, '2026-02-19', 'prize')]
+old GO rule (9 in 10, 2-7 days, arrive the last day) on the stored European set: 4 trips, 3 prizes [('2024-01-10', '2024-01-12', 'part'), ('2024-02-25', '2024-03-03', 'prize'), ('2025-03-11', '2025-03-14', 'prize'), ('2026-02-15', '2026-02-20', 'prize')]
+PASS this loader (stored part) == arrive.load("ecmwf"): start days, every version, every value | 454 usable start days, 506 runs
+PASS harness trips (B) == arrive.trips on the stored European set | [('2024-02-27', 0.882, '2024-03-04', 'prize'), ('2026-02-13', 0.882, '2026-02-19', 'prize')]
+PASS harness trips (strong) == arrive.trips on the stored European set | []
+PASS American big sets A0 3-8 = 8 trips / 8 prizes | {'trips': 8, 'prize': 8, 'open': 7, 'wasted': 0, 'nothing': 0, 'in_first': 8, 'days': 40, 'under10': True}
+PASS American big sets B = 15 trips / 12 prizes | {'trips': 15, 'prize': 12, 'open': 9, 'wasted': 3, 'nothing': 0, 'in_first': 15, 'days': 88, 'under10': False}
+ALL REPRODUCED

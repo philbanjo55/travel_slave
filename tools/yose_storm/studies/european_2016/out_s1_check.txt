@@ -1,0 +1,22 @@
+PASS A0 {'trips': 8, 'prize': 8, 'open': 7, 'wasted': 0, 'nothing': 0, 'in_first': 8, 'days': 40, 'under10': True} ungraded []
+PASS B {'trips': 15, 'prize': 12, 'open': 9, 'wasted': 3, 'nothing': 0, 'in_first': 15, 'days': 88, 'under10': False} ungraded []
+PASS E stored B {'trips': 2, 'prize': 2, 'open': 1, 'wasted': 0, 'nothing': 0, 'in_first': 2, 'days': 12, 'under10': True} ungraded [('2025-12-22', 5, 1)]
+PASS E stored strong {'trips': 0, 'prize': 0, 'open': 0, 'wasted': 0, 'nothing': 0, 'in_first': 0, 'days': 0, 'under10': True} ungraded []
+OK
+PASS European, all winters, 9 in 10 {'trips': 1, 'prize': 1, 'open': 1, 'wasted': 0, 'nothing': 0, 'in_first': 1, 'days': 6, 'under10': True} ungraded []
+      ('2018-02-26', '2018-03-04', 'prize', 6, 0)
+PASS European, all winters, 6 in 10 {'trips': 14, 'prize': 9, 'open': 7, 'wasted': 5, 'nothing': 0, 'in_first': 14, 'days': 96, 'under10': False} ungraded [('2025-12-22', 5, 1)]
+      ('2018-02-26', '2018-03-04', 'prize', 6, 0)
+      ('2018-03-11', '2018-03-17', 'prize', 6, 0)
+      ('2019-01-30', '2019-02-11', 'prize', 12, 1)
+      ('2019-11-24', '2019-11-29', 'snow no view', 8, 0)
+      ('2020-01-10', '2020-01-17', 'prize', 7, 0)
+      ('2021-01-22', '2021-01-29', 'prize', 7, 0)
+      ('2021-12-10', '2021-12-15', 'prize', 5, 0)
+      ('2022-11-04', '2022-11-09', 'prize', 5, 0)
+      ('2022-11-29', '2022-12-02', 'part', 6, 0)
+      ('2023-02-02', '2023-02-05', 'part', 6, 0)
+      ('2023-02-19', '2023-02-25', 'snow no view', 9, 0)
+      ('2023-03-26', '2023-03-30', 'part', 7, 0)
+      ('2024-02-27', '2024-03-04', 'prize', 6, 0)
+      ('2026-02-13', '2026-02-19', 'prize', 6, 0)

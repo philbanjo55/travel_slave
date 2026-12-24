@@ -1,0 +1,3710 @@
+{
+ "why_on_american_calls": {
+  "rows": [
+   {
+    "decided": "2017-01-16",
+    "american": {
+     "calls": 19,
+     "short of snow": 2
+    },
+    "european": {
+     "not covered": 50
+    },
+    "out": "prize",
+    "american_grade": "strong",
+    "median_3day_snow_in": {
+     "american": 10.5,
+     "european": 6.4
+    }
+   },
+   {
+    "decided": "2017-03-02",
+    "american": {
+     "calls": 21
+    },
+    "european": {
+     "short of snow": 20,
+     "calls": 28,
+     "snow but not dry": 2
+    },
+    "out": "prize",
+    "american_grade": "strong",
+    "median_3day_snow_in": {
+     "american": 8.7,
+     "european": 5.3
+    }
+   },
+   {
+    "decided": "2018-02-26",
+    "american": {
+     "calls": 21
+    },
+    "european": {
+     "calls": 36,
+     "snow but not dry": 14
+    },
+    "out": "prize",
+    "american_grade": "strong",
+    "median_3day_snow_in": {
+     "american": 11.5,
+     "european": 14.9
+    }
+   },
+   {
+    "decided": "2018-03-11",
+    "american": {
+     "calls": 13,
+     "snow but not dry": 4,
+     "short of snow": 4
+    },
+    "european": {
+     "calls": 30,
+     "short of snow": 7,
+     "snow but not dry": 13
+    },
+    "out": "prize",
+    "american_grade": "possible",
+    "median_3day_snow_in": {
+     "american": 6.1,
+     "european": 5.9
+    }
+   },
+   {
+    "decided": "2019-11-24",
+    "american": {
+     "calls": 17,
+     "short of snow": 2,
+     "snow but not dry": 2
+    },
+    "european": {
+     "calls": 38,
+     "snow but not dry": 12
+    },
+    "out": "snow no view",
+    "american_grade": "possible",
+    "median_3day_snow_in": {
+     "american": 8.6,
+     "european": 9.8
+    }
+   },
+   {
+    "decided": "2020-01-13",
+    "american": {
+     "calls": 19,
+     "short of snow": 2
+    },
+    "european": {
+     "calls": 37,
+     "short of snow": 13
+    },
+    "out": "prize",
+    "american_grade": "strong",
+    "median_3day_snow_in": {
+     "american": 6.4,
+     "european": 6.0
+    }
+   },
+   {
+    "decided": "2021-01-22",
+    "american": {
+     "snow but not dry": 7,
+     "calls": 19,
+     "short of snow": 5
+    },
+    "european": {
+     "calls": 22,
+     "short of snow": 10,
+     "snow but not dry": 18
+    },
+    "out": "prize",
+    "american_grade": "possible",
+    "median_3day_snow_in": {
+     "american": 5.0,
+     "european": 2.3
+    }
+   },
+   {
+    "decided": "2021-12-10",
+    "american": {
+     "calls": 30,
+     "snow but not dry": 1
+    },
+    "european": {
+     "calls": 39,
+     "short of snow": 1,
+     "snow but not dry": 10
+    },
+    "out": "prize",
+    "american_grade": "strong",
+    "median_3day_snow_in": {
+     "american": 8.4,
+     "european": 11.4
+    }
+   },
+   {
+    "decided": "2022-12-06",
+    "american": {
+     "short of snow": 9,
+     "calls": 21,
+     "snow but not dry": 1
+    },
+    "european": {
+     "calls": 40,
+     "short of snow": 9,
+     "snow but not dry": 1
+    },
+    "out": "prize",
+    "american_grade": "possible",
+    "median_3day_snow_in": {
+     "american": 4.7,
+     "european": 7.3
+    }
+   },
+   {
+    "decided": "2023-02-19",
+    "american": {
+     "calls": 23,
+     "short of snow": 7,
+     "snow but not dry": 1
+    },
+    "european": {
+     "short of snow": 13,
+     "calls": 31,
+     "snow but not dry": 6
+    },
+    "out": "snow no view",
+    "american_grade": "possible",
+    "median_3day_snow_in": {
+     "american": 3.8,
+     "european": 6.2
+    }
+   },
+   {
+    "decided": "2023-03-02",
+    "american": {
+     "calls": 19,
+     "short of snow": 7,
+     "snow but not dry": 5
+    },
+    "european": {
+     "calls": 30,
+     "snow but not dry": 20
+    },
+    "out": "prize",
+    "american_grade": "possible",
+    "median_3day_snow_in": {
+     "american": 6.9,
+     "european": 11.9
+    }
+   },
+   {
+    "decided": "2023-03-26",
+    "american": {
+     "snow but not dry": 11,
+     "calls": 20
+    },
+    "european": {
+     "snow but not dry": 17,
+     "calls": 32,
+     "short of snow": 1
+    },
+    "out": "part",
+    "american_grade": "possible",
+    "median_3day_snow_in": {
+     "american": 7.0,
+     "european": 9.3
+    }
+   },
+   {
+    "decided": "2024-02-27",
+    "american": {
+     "calls": 28,
+     "snow but not dry": 3
+    },
+    "european": {
+     "calls": 37,
+     "snow but not dry": 14
+    },
+    "out": "prize",
+    "american_grade": "strong",
+    "median_3day_snow_in": {
+     "american": 12.1,
+     "european": 18.7
+    }
+   },
+   {
+    "decided": "2025-03-09",
+    "american": {
+     "calls": 26,
+     "snow but not dry": 5
+    },
+    "european": {
+     "calls": 21,
+     "snow but not dry": 30
+    },
+    "out": "prize",
+    "american_grade": "possible",
+    "median_3day_snow_in": {
+     "american": 8.7,
+     "european": 10.1
+    }
+   },
+   {
+    "decided": "2026-02-13",
+    "american": {
+     "calls": 29,
+     "snow but not dry": 2
+    },
+    "european": {
+     "snow but not dry": 6,
+     "calls": 45
+    },
+    "out": "prize",
+    "american_grade": "strong",
+    "median_3day_snow_in": {
+     "american": 11.2,
+     "european": 7.9
+    }
+   }
+  ],
+  "american_total": {
+   "calls": 325,
+   "short of snow": 38,
+   "snow but not dry": 42
+  },
+  "european_total": {
+   "not covered": 50,
+   "short of snow": 74,
+   "calls": 466,
+   "snow but not dry": 163
+  }
+ },
+ "nine_in_ten_any_timing": [
+  {
+   "morning": "2017-01-08",
+   "american": {
+    "count": "21 of 21",
+    "share": 1.0,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "43 of 50",
+    "share": 0.86,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": {
+    "count": "43 of 50",
+    "share": 0.86,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "american_same_day_as_european": {
+    "count": "21 of 21",
+    "share": 1.0,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "who": "A",
+   "target": "2017-01-12",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2017-01-09",
+   "american": {
+    "count": "20 of 21",
+    "share": 0.952,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "47 of 50",
+    "share": 0.94,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": {
+    "count": "47 of 50",
+    "share": 0.94,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "american_same_day_as_european": {
+    "count": "20 of 21",
+    "share": 0.952,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "who": "both",
+   "target": "2017-01-12",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2017-01-10",
+   "american": {
+    "count": "21 of 21",
+    "share": 1.0,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "47 of 50",
+    "share": 0.94,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": {
+    "count": "47 of 50",
+    "share": 0.94,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "american_same_day_as_european": {
+    "count": "21 of 21",
+    "share": 1.0,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "who": "both",
+   "target": "2017-01-13",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2017-01-16",
+   "american": {
+    "count": "19 of 21",
+    "share": 0.905,
+    "L": 8,
+    "timing_ok": true,
+    "storm_start": 2,
+    "tomorrow_dry": true,
+    "level": "FLY TOMORROW"
+   },
+   "european": {
+    "count": "12 of 50",
+    "share": 0.24,
+    "L": 4,
+    "timing_ok": true,
+    "storm_start": 2,
+    "tomorrow_dry": true,
+    "level": "none"
+   },
+   "european_same_day_as_american": null,
+   "american_same_day_as_european": {
+    "count": "3 of 21",
+    "share": 0.143,
+    "L": 4,
+    "timing_ok": true,
+    "storm_start": 2,
+    "tomorrow_dry": true,
+    "level": "none"
+   },
+   "who": "A",
+   "target": "2017-01-24",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2017-01-17",
+   "american": {
+    "count": "21 of 21",
+    "share": 1.0,
+    "L": 7,
+    "timing_ok": false,
+    "storm_start": 1,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "46 of 50",
+    "share": 0.92,
+    "L": 8,
+    "timing_ok": false,
+    "storm_start": 1,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": {
+    "count": "42 of 50",
+    "share": 0.84,
+    "L": 7,
+    "timing_ok": false,
+    "storm_start": 1,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "american_same_day_as_european": {
+    "count": "13 of 21",
+    "share": 0.619,
+    "L": 8,
+    "timing_ok": false,
+    "storm_start": 1,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "who": "both",
+   "target": "2017-01-25",
+   "prize_on_target_or_next": "part"
+  },
+  {
+   "morning": "2017-01-19",
+   "american": {
+    "count": "20 of 21",
+    "share": 0.952,
+    "L": 5,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "50 of 50",
+    "share": 1.0,
+    "L": 5,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": {
+    "count": "50 of 50",
+    "share": 1.0,
+    "L": 5,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "american_same_day_as_european": {
+    "count": "20 of 21",
+    "share": 0.952,
+    "L": 5,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "who": "both",
+   "target": "2017-01-24",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2017-01-20",
+   "american": {
+    "count": "21 of 21",
+    "share": 1.0,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "45 of 50",
+    "share": 0.9,
+    "L": 5,
+    "timing_ok": false,
+    "storm_start": 2,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": null,
+   "american_same_day_as_european": {
+    "count": "19 of 21",
+    "share": 0.905,
+    "L": 5,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "who": "both",
+   "target": "2017-01-25",
+   "prize_on_target_or_next": "part"
+  },
+  {
+   "morning": "2017-01-21",
+   "american": {
+    "count": "21 of 21",
+    "share": 1.0,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "50 of 50",
+    "share": 1.0,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": {
+    "count": "50 of 50",
+    "share": 1.0,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "american_same_day_as_european": {
+    "count": "21 of 21",
+    "share": 1.0,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "who": "both",
+   "target": "2017-01-24",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2017-01-22",
+   "american": {
+    "count": "19 of 21",
+    "share": 0.905,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "50 of 50",
+    "share": 1.0,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": {
+    "count": "50 of 50",
+    "share": 1.0,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "american_same_day_as_european": {
+    "count": "19 of 21",
+    "share": 0.905,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "who": "both",
+   "target": "2017-01-25",
+   "prize_on_target_or_next": "part"
+  },
+  {
+   "morning": "2017-03-01",
+   "american": {
+    "count": "20 of 21",
+    "share": 0.952,
+    "L": 5,
+    "timing_ok": false,
+    "storm_start": 3,
+    "tomorrow_dry": true,
+    "level": "HEADS-UP"
+   },
+   "european": {
+    "count": "17 of 50",
+    "share": 0.34,
+    "L": 5,
+    "timing_ok": false,
+    "storm_start": 3,
+    "tomorrow_dry": true,
+    "level": "none"
+   },
+   "european_same_day_as_american": {
+    "count": "17 of 50",
+    "share": 0.34,
+    "L": 5,
+    "timing_ok": false,
+    "storm_start": 3,
+    "tomorrow_dry": true,
+    "level": "none"
+   },
+   "american_same_day_as_european": {
+    "count": "20 of 21",
+    "share": 0.952,
+    "L": 5,
+    "timing_ok": false,
+    "storm_start": 3,
+    "tomorrow_dry": true,
+    "level": "HEADS-UP"
+   },
+   "who": "A",
+   "target": "2017-03-06",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2017-03-02",
+   "american": {
+    "count": "21 of 21",
+    "share": 1.0,
+    "L": 4,
+    "timing_ok": true,
+    "storm_start": 2,
+    "tomorrow_dry": true,
+    "level": "FLY TOMORROW"
+   },
+   "european": {
+    "count": "28 of 50",
+    "share": 0.56,
+    "L": 4,
+    "timing_ok": true,
+    "storm_start": 2,
+    "tomorrow_dry": true,
+    "level": "UNDER THE BAR"
+   },
+   "european_same_day_as_american": {
+    "count": "28 of 50",
+    "share": 0.56,
+    "L": 4,
+    "timing_ok": true,
+    "storm_start": 2,
+    "tomorrow_dry": true,
+    "level": "UNDER THE BAR"
+   },
+   "american_same_day_as_european": {
+    "count": "21 of 21",
+    "share": 1.0,
+    "L": 4,
+    "timing_ok": true,
+    "storm_start": 2,
+    "tomorrow_dry": true,
+    "level": "FLY TOMORROW"
+   },
+   "who": "A",
+   "target": "2017-03-06",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2017-03-03",
+   "american": {
+    "count": "21 of 21",
+    "share": 1.0,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 1,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "48 of 50",
+    "share": 0.96,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 1,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": {
+    "count": "48 of 50",
+    "share": 0.96,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 1,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "american_same_day_as_european": {
+    "count": "21 of 21",
+    "share": 1.0,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 1,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "who": "both",
+   "target": "2017-03-06",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2017-03-04",
+   "american": {
+    "count": "20 of 21",
+    "share": 0.952,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "0 of 50",
+    "share": 0.0,
+    "L": 6,
+    "timing_ok": false,
+    "storm_start": 6,
+    "tomorrow_dry": false,
+    "level": "none"
+   },
+   "european_same_day_as_american": null,
+   "american_same_day_as_european": {
+    "count": "0 of 21",
+    "share": 0.0,
+    "L": 6,
+    "timing_ok": false,
+    "storm_start": 6,
+    "tomorrow_dry": false,
+    "level": "none"
+   },
+   "who": "A",
+   "target": "2017-03-07",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2018-02-25",
+   "american": {
+    "count": "20 of 21",
+    "share": 0.952,
+    "L": 6,
+    "timing_ok": false,
+    "storm_start": 3,
+    "tomorrow_dry": false,
+    "level": "HEADS-UP"
+   },
+   "european": {
+    "count": "46 of 50",
+    "share": 0.92,
+    "L": 7,
+    "timing_ok": false,
+    "storm_start": 3,
+    "tomorrow_dry": false,
+    "level": "HEADS-UP"
+   },
+   "european_same_day_as_american": {
+    "count": "44 of 50",
+    "share": 0.88,
+    "L": 6,
+    "timing_ok": false,
+    "storm_start": 3,
+    "tomorrow_dry": false,
+    "level": "HEADS-UP"
+   },
+   "american_same_day_as_european": {
+    "count": "19 of 21",
+    "share": 0.905,
+    "L": 7,
+    "timing_ok": false,
+    "storm_start": 3,
+    "tomorrow_dry": false,
+    "level": "HEADS-UP"
+   },
+   "who": "both",
+   "target": "2018-03-04",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2018-02-26",
+   "american": {
+    "count": "21 of 21",
+    "share": 1.0,
+    "L": 5,
+    "timing_ok": true,
+    "storm_start": 2,
+    "tomorrow_dry": true,
+    "level": "FLY TOMORROW"
+   },
+   "european": {
+    "count": "48 of 50",
+    "share": 0.96,
+    "L": 6,
+    "timing_ok": true,
+    "storm_start": 2,
+    "tomorrow_dry": true,
+    "level": "FLY TOMORROW"
+   },
+   "european_same_day_as_american": {
+    "count": "36 of 50",
+    "share": 0.72,
+    "L": 5,
+    "timing_ok": true,
+    "storm_start": 2,
+    "tomorrow_dry": true,
+    "level": "POSSIBLE"
+   },
+   "american_same_day_as_european": {
+    "count": "21 of 21",
+    "share": 1.0,
+    "L": 6,
+    "timing_ok": true,
+    "storm_start": 2,
+    "tomorrow_dry": true,
+    "level": "FLY TOMORROW"
+   },
+   "who": "both",
+   "target": "2018-03-04",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2018-02-27",
+   "american": {
+    "count": "21 of 21",
+    "share": 1.0,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 1,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "49 of 50",
+    "share": 0.98,
+    "L": 5,
+    "timing_ok": false,
+    "storm_start": 1,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": {
+    "count": "38 of 50",
+    "share": 0.76,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 1,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "american_same_day_as_european": {
+    "count": "20 of 21",
+    "share": 0.952,
+    "L": 5,
+    "timing_ok": false,
+    "storm_start": 1,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "who": "both",
+   "target": "2018-03-04",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2018-02-28",
+   "american": {
+    "count": "21 of 21",
+    "share": 1.0,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "49 of 50",
+    "share": 0.98,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": {
+    "count": "46 of 50",
+    "share": 0.92,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "american_same_day_as_european": {
+    "count": "21 of 21",
+    "share": 1.0,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "who": "both",
+   "target": "2018-03-04",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2018-03-01",
+   "american": {
+    "count": "21 of 21",
+    "share": 1.0,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "50 of 50",
+    "share": 1.0,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": {
+    "count": "50 of 50",
+    "share": 1.0,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "american_same_day_as_european": {
+    "count": "21 of 21",
+    "share": 1.0,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "who": "both",
+   "target": "2018-03-04",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2018-03-02",
+   "american": {
+    "count": "19 of 21",
+    "share": 0.905,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "49 of 50",
+    "share": 0.98,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": {
+    "count": "49 of 50",
+    "share": 0.98,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "american_same_day_as_european": {
+    "count": "19 of 21",
+    "share": 0.905,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "who": "both",
+   "target": "2018-03-05",
+   "prize_on_target_or_next": "part"
+  },
+  {
+   "morning": "2018-03-15",
+   "american": {
+    "count": "21 of 21",
+    "share": 1.0,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "48 of 50",
+    "share": 0.96,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": {
+    "count": "48 of 50",
+    "share": 0.96,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "american_same_day_as_european": {
+    "count": "21 of 21",
+    "share": 1.0,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "who": "both",
+   "target": "2018-03-18",
+   "prize_on_target_or_next": "part"
+  },
+  {
+   "morning": "2019-01-31",
+   "american": {
+    "count": "12 of 21",
+    "share": 0.571,
+    "L": 5,
+    "timing_ok": false,
+    "storm_start": 1,
+    "tomorrow_dry": false,
+    "level": "UNDER THE BAR"
+   },
+   "european": {
+    "count": "50 of 50",
+    "share": 1.0,
+    "L": 5,
+    "timing_ok": false,
+    "storm_start": 1,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": {
+    "count": "50 of 50",
+    "share": 1.0,
+    "L": 5,
+    "timing_ok": false,
+    "storm_start": 1,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "american_same_day_as_european": {
+    "count": "12 of 21",
+    "share": 0.571,
+    "L": 5,
+    "timing_ok": false,
+    "storm_start": 1,
+    "tomorrow_dry": false,
+    "level": "UNDER THE BAR"
+   },
+   "who": "E",
+   "target": "2019-02-05",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2019-02-01",
+   "american": {
+    "count": "20 of 21",
+    "share": 0.952,
+    "L": 5,
+    "timing_ok": false,
+    "storm_start": 1,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "50 of 50",
+    "share": 1.0,
+    "L": 5,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": {
+    "count": "50 of 50",
+    "share": 1.0,
+    "L": 5,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "american_same_day_as_european": {
+    "count": "20 of 21",
+    "share": 0.952,
+    "L": 5,
+    "timing_ok": false,
+    "storm_start": 1,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "who": "both",
+   "target": "2019-02-06",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2019-02-02",
+   "american": {
+    "count": "21 of 21",
+    "share": 1.0,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "50 of 50",
+    "share": 1.0,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": {
+    "count": "50 of 50",
+    "share": 1.0,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "american_same_day_as_european": {
+    "count": "21 of 21",
+    "share": 1.0,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "who": "both",
+   "target": "2019-02-06",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2019-02-03",
+   "american": {
+    "count": "21 of 21",
+    "share": 1.0,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "50 of 50",
+    "share": 1.0,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": {
+    "count": "50 of 50",
+    "share": 1.0,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "american_same_day_as_european": {
+    "count": "21 of 21",
+    "share": 1.0,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "who": "both",
+   "target": "2019-02-06",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2019-02-04",
+   "american": {
+    "count": "21 of 21",
+    "share": 1.0,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "50 of 50",
+    "share": 1.0,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": {
+    "count": "50 of 50",
+    "share": 1.0,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "american_same_day_as_european": {
+    "count": "21 of 21",
+    "share": 1.0,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "who": "both",
+   "target": "2019-02-07",
+   "prize_on_target_or_next": "part"
+  },
+  {
+   "morning": "2019-02-07",
+   "american": {
+    "count": "18 of 21",
+    "share": 0.857,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 1,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "45 of 50",
+    "share": 0.9,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 1,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": {
+    "count": "45 of 50",
+    "share": 0.9,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 1,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "american_same_day_as_european": {
+    "count": "18 of 21",
+    "share": 0.857,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 1,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "who": "E",
+   "target": "2019-02-11",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2019-02-08",
+   "american": {
+    "count": "21 of 21",
+    "share": 1.0,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "48 of 50",
+    "share": 0.96,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": {
+    "count": "48 of 50",
+    "share": 0.96,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "american_same_day_as_european": {
+    "count": "21 of 21",
+    "share": 1.0,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "who": "both",
+   "target": "2019-02-11",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2019-02-13",
+   "american": {
+    "count": "18 of 21",
+    "share": 0.857,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "45 of 50",
+    "share": 0.9,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": {
+    "count": "45 of 50",
+    "share": 0.9,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "american_same_day_as_european": {
+    "count": "18 of 21",
+    "share": 0.857,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "who": "E",
+   "target": "2019-02-17",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2019-02-14",
+   "american": {
+    "count": "18 of 21",
+    "share": 0.857,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "50 of 50",
+    "share": 1.0,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": {
+    "count": "49 of 50",
+    "share": 0.98,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "american_same_day_as_european": {
+    "count": "16 of 21",
+    "share": 0.762,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "who": "E",
+   "target": "2019-02-18",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2019-02-15",
+   "american": {
+    "count": "20 of 21",
+    "share": 0.952,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "47 of 50",
+    "share": 0.94,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": {
+    "count": "47 of 50",
+    "share": 0.94,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "american_same_day_as_european": {
+    "count": "20 of 21",
+    "share": 0.952,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "who": "both",
+   "target": "2019-02-18",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2019-11-25",
+   "american": {
+    "count": "21 of 21",
+    "share": 1.0,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 1,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "43 of 50",
+    "share": 0.86,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 1,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": {
+    "count": "35 of 50",
+    "share": 0.7,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 1,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "american_same_day_as_european": {
+    "count": "15 of 21",
+    "share": 0.714,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 1,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "who": "A",
+   "target": "2019-11-28",
+   "prize_on_target_or_next": "snow no view"
+  },
+  {
+   "morning": "2019-11-26",
+   "american": {
+    "count": "19 of 21",
+    "share": 0.905,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "22 of 50",
+    "share": 0.44,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "none"
+   },
+   "european_same_day_as_american": {
+    "count": "22 of 50",
+    "share": 0.44,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "none"
+   },
+   "american_same_day_as_european": {
+    "count": "19 of 21",
+    "share": 0.905,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "who": "A",
+   "target": "2019-11-29",
+   "prize_on_target_or_next": "snow no view"
+  },
+  {
+   "morning": "2020-01-12",
+   "american": {
+    "count": "20 of 21",
+    "share": 0.952,
+    "L": 5,
+    "timing_ok": false,
+    "storm_start": 3,
+    "tomorrow_dry": true,
+    "level": "HEADS-UP"
+   },
+   "european": {
+    "count": "43 of 50",
+    "share": 0.86,
+    "L": 5,
+    "timing_ok": false,
+    "storm_start": 3,
+    "tomorrow_dry": false,
+    "level": "HEADS-UP"
+   },
+   "european_same_day_as_american": {
+    "count": "43 of 50",
+    "share": 0.86,
+    "L": 5,
+    "timing_ok": false,
+    "storm_start": 3,
+    "tomorrow_dry": false,
+    "level": "HEADS-UP"
+   },
+   "american_same_day_as_european": {
+    "count": "20 of 21",
+    "share": 0.952,
+    "L": 5,
+    "timing_ok": false,
+    "storm_start": 3,
+    "tomorrow_dry": true,
+    "level": "HEADS-UP"
+   },
+   "who": "A",
+   "target": "2020-01-17",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2020-01-13",
+   "american": {
+    "count": "19 of 21",
+    "share": 0.905,
+    "L": 3,
+    "timing_ok": true,
+    "storm_start": 2,
+    "tomorrow_dry": true,
+    "level": "FLY TOMORROW"
+   },
+   "european": {
+    "count": "37 of 50",
+    "share": 0.74,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 3,
+    "tomorrow_dry": true,
+    "level": "HEADS-UP"
+   },
+   "european_same_day_as_american": {
+    "count": "37 of 50",
+    "share": 0.74,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 3,
+    "tomorrow_dry": true,
+    "level": "HEADS-UP"
+   },
+   "american_same_day_as_european": {
+    "count": "19 of 21",
+    "share": 0.905,
+    "L": 3,
+    "timing_ok": true,
+    "storm_start": 2,
+    "tomorrow_dry": true,
+    "level": "FLY TOMORROW"
+   },
+   "who": "A",
+   "target": "2020-01-16",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2020-03-14",
+   "american": {
+    "count": "20 of 21",
+    "share": 0.952,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "29 of 50",
+    "share": 0.58,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "UNDER THE BAR"
+   },
+   "european_same_day_as_american": {
+    "count": "29 of 50",
+    "share": 0.58,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "UNDER THE BAR"
+   },
+   "american_same_day_as_european": {
+    "count": "20 of 21",
+    "share": 0.952,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "who": "A",
+   "target": "2020-03-18",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2021-01-26",
+   "american": {
+    "count": "28 of 31",
+    "share": 0.903,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "45 of 50",
+    "share": 0.9,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": {
+    "count": "45 of 50",
+    "share": 0.9,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "american_same_day_as_european": {
+    "count": "28 of 31",
+    "share": 0.903,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "who": "both",
+   "target": "2021-01-30",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2021-01-27",
+   "american": {
+    "count": "31 of 31",
+    "share": 1.0,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "50 of 50",
+    "share": 1.0,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": {
+    "count": "50 of 50",
+    "share": 1.0,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "american_same_day_as_european": {
+    "count": "31 of 31",
+    "share": 1.0,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "who": "both",
+   "target": "2021-01-30",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2021-12-10",
+   "american": {
+    "count": "30 of 31",
+    "share": 0.968,
+    "L": 5,
+    "timing_ok": true,
+    "storm_start": 2,
+    "tomorrow_dry": true,
+    "level": "FLY TOMORROW"
+   },
+   "european": {
+    "count": "39 of 50",
+    "share": 0.78,
+    "L": 5,
+    "timing_ok": true,
+    "storm_start": 2,
+    "tomorrow_dry": true,
+    "level": "POSSIBLE"
+   },
+   "european_same_day_as_american": {
+    "count": "39 of 50",
+    "share": 0.78,
+    "L": 5,
+    "timing_ok": true,
+    "storm_start": 2,
+    "tomorrow_dry": true,
+    "level": "POSSIBLE"
+   },
+   "american_same_day_as_european": {
+    "count": "30 of 31",
+    "share": 0.968,
+    "L": 5,
+    "timing_ok": true,
+    "storm_start": 2,
+    "tomorrow_dry": true,
+    "level": "FLY TOMORROW"
+   },
+   "who": "A",
+   "target": "2021-12-15",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2021-12-11",
+   "american": {
+    "count": "29 of 31",
+    "share": 0.935,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 1,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "41 of 50",
+    "share": 0.82,
+    "L": 5,
+    "timing_ok": false,
+    "storm_start": 1,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": {
+    "count": "33 of 50",
+    "share": 0.66,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 1,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "american_same_day_as_european": {
+    "count": "14 of 31",
+    "share": 0.452,
+    "L": 5,
+    "timing_ok": false,
+    "storm_start": 1,
+    "tomorrow_dry": false,
+    "level": "none"
+   },
+   "who": "A",
+   "target": "2021-12-15",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2021-12-12",
+   "american": {
+    "count": "31 of 31",
+    "share": 1.0,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "48 of 50",
+    "share": 0.96,
+    "L": 5,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": {
+    "count": "27 of 50",
+    "share": 0.54,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "UNDER THE BAR"
+   },
+   "american_same_day_as_european": {
+    "count": "7 of 31",
+    "share": 0.226,
+    "L": 5,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "none"
+   },
+   "who": "both",
+   "target": "2021-12-17",
+   "prize_on_target_or_next": "part"
+  },
+  {
+   "morning": "2021-12-25",
+   "american": {
+    "count": "29 of 31",
+    "share": 0.935,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "47 of 50",
+    "share": 0.94,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": {
+    "count": "47 of 50",
+    "share": 0.94,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "american_same_day_as_european": {
+    "count": "29 of 31",
+    "share": 0.935,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "who": "both",
+   "target": "2021-12-28",
+   "prize_on_target_or_next": "day off"
+  },
+  {
+   "morning": "2022-11-05",
+   "american": {
+    "count": "21 of 31",
+    "share": 0.677,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 1,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "47 of 50",
+    "share": 0.94,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 1,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": {
+    "count": "47 of 50",
+    "share": 0.94,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 1,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "american_same_day_as_european": {
+    "count": "21 of 31",
+    "share": 0.677,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 1,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "who": "E",
+   "target": "2022-11-09",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2022-11-06",
+   "american": {
+    "count": "29 of 31",
+    "share": 0.935,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "49 of 50",
+    "share": 0.98,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": {
+    "count": "49 of 50",
+    "share": 0.98,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "american_same_day_as_european": {
+    "count": "29 of 31",
+    "share": 0.935,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "who": "both",
+   "target": "2022-11-09",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2022-11-07",
+   "american": {
+    "count": "28 of 31",
+    "share": 0.903,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "48 of 50",
+    "share": 0.96,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": {
+    "count": "48 of 50",
+    "share": 0.96,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "american_same_day_as_european": {
+    "count": "28 of 31",
+    "share": 0.903,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "who": "both",
+   "target": "2022-11-10",
+   "prize_on_target_or_next": "part"
+  },
+  {
+   "morning": "2022-12-07",
+   "american": {
+    "count": "31 of 31",
+    "share": 1.0,
+    "L": 5,
+    "timing_ok": false,
+    "storm_start": 1,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "47 of 50",
+    "share": 0.94,
+    "L": 5,
+    "timing_ok": false,
+    "storm_start": 1,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": {
+    "count": "47 of 50",
+    "share": 0.94,
+    "L": 5,
+    "timing_ok": false,
+    "storm_start": 1,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "american_same_day_as_european": {
+    "count": "31 of 31",
+    "share": 1.0,
+    "L": 5,
+    "timing_ok": false,
+    "storm_start": 1,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "who": "both",
+   "target": "2022-12-12",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2022-12-08",
+   "american": {
+    "count": "30 of 31",
+    "share": 0.968,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "45 of 50",
+    "share": 0.9,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": {
+    "count": "45 of 50",
+    "share": 0.9,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "american_same_day_as_european": {
+    "count": "30 of 31",
+    "share": 0.968,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "who": "both",
+   "target": "2022-12-12",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2022-12-09",
+   "american": {
+    "count": "29 of 31",
+    "share": 0.935,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "46 of 50",
+    "share": 0.92,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": {
+    "count": "46 of 50",
+    "share": 0.92,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "american_same_day_as_european": {
+    "count": "29 of 31",
+    "share": 0.935,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "who": "both",
+   "target": "2022-12-12",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2022-12-10",
+   "american": {
+    "count": "29 of 31",
+    "share": 0.935,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "36 of 50",
+    "share": 0.72,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": {
+    "count": "36 of 50",
+    "share": 0.72,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "american_same_day_as_european": {
+    "count": "29 of 31",
+    "share": 0.935,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "who": "A",
+   "target": "2022-12-13",
+   "prize_on_target_or_next": "part"
+  },
+  {
+   "morning": "2023-01-14",
+   "american": {
+    "count": "29 of 31",
+    "share": 0.935,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "44 of 50",
+    "share": 0.88,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": {
+    "count": "44 of 50",
+    "share": 0.88,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "american_same_day_as_european": {
+    "count": "29 of 31",
+    "share": 0.935,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "who": "A",
+   "target": "2023-01-17",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2023-02-22",
+   "american": {
+    "count": "29 of 31",
+    "share": 0.935,
+    "L": 7,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "39 of 50",
+    "share": 0.78,
+    "L": 8,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": {
+    "count": "38 of 50",
+    "share": 0.76,
+    "L": 7,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "american_same_day_as_european": {
+    "count": "26 of 31",
+    "share": 0.839,
+    "L": 8,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "who": "A",
+   "target": "2023-03-01",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2023-02-23",
+   "american": {
+    "count": "31 of 31",
+    "share": 1.0,
+    "L": 6,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "47 of 50",
+    "share": 0.94,
+    "L": 7,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": {
+    "count": "38 of 50",
+    "share": 0.76,
+    "L": 6,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "american_same_day_as_european": {
+    "count": "29 of 31",
+    "share": 0.935,
+    "L": 7,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "who": "both",
+   "target": "2023-03-02",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2023-02-24",
+   "american": {
+    "count": "31 of 31",
+    "share": 1.0,
+    "L": 5,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "3 of 50",
+    "share": 0.06,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "none"
+   },
+   "european_same_day_as_american": null,
+   "american_same_day_as_european": {
+    "count": "0 of 31",
+    "share": 0.0,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "none"
+   },
+   "who": "A",
+   "target": "2023-03-01",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2023-02-25",
+   "american": {
+    "count": "31 of 31",
+    "share": 1.0,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "50 of 50",
+    "share": 1.0,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": {
+    "count": "50 of 50",
+    "share": 1.0,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "american_same_day_as_european": {
+    "count": "31 of 31",
+    "share": 1.0,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "who": "both",
+   "target": "2023-03-01",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2023-02-26",
+   "american": {
+    "count": "31 of 31",
+    "share": 1.0,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "50 of 50",
+    "share": 1.0,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": {
+    "count": "50 of 50",
+    "share": 1.0,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "american_same_day_as_european": {
+    "count": "31 of 31",
+    "share": 1.0,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "who": "both",
+   "target": "2023-03-01",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2023-02-27",
+   "american": {
+    "count": "31 of 31",
+    "share": 1.0,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "50 of 50",
+    "share": 1.0,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": {
+    "count": "50 of 50",
+    "share": 1.0,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "american_same_day_as_european": {
+    "count": "31 of 31",
+    "share": 1.0,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "who": "both",
+   "target": "2023-03-02",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2023-03-03",
+   "american": {
+    "count": "30 of 31",
+    "share": 0.968,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 1,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "44 of 50",
+    "share": 0.88,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": {
+    "count": "44 of 50",
+    "share": 0.88,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "american_same_day_as_european": {
+    "count": "30 of 31",
+    "share": 0.968,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 1,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "who": "A",
+   "target": "2023-03-07",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2023-03-27",
+   "american": {
+    "count": "28 of 31",
+    "share": 0.903,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 1,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "44 of 50",
+    "share": 0.88,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 1,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": {
+    "count": "44 of 50",
+    "share": 0.88,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 1,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "american_same_day_as_european": {
+    "count": "28 of 31",
+    "share": 0.903,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 1,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "who": "A",
+   "target": "2023-03-30",
+   "prize_on_target_or_next": "part"
+  },
+  {
+   "morning": "2023-03-28",
+   "american": {
+    "count": "28 of 31",
+    "share": 0.903,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "50 of 50",
+    "share": 1.0,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": {
+    "count": "50 of 50",
+    "share": 1.0,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "american_same_day_as_european": {
+    "count": "28 of 31",
+    "share": 0.903,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "who": "both",
+   "target": "2023-03-31",
+   "prize_on_target_or_next": "part"
+  },
+  {
+   "morning": "2024-02-25",
+   "american": {
+    "count": "25 of 31",
+    "share": 0.806,
+    "L": 8,
+    "timing_ok": false,
+    "storm_start": 4,
+    "tomorrow_dry": false,
+    "level": "HEADS-UP"
+   },
+   "european": {
+    "count": "49 of 51",
+    "share": 0.961,
+    "L": 7,
+    "timing_ok": false,
+    "storm_start": 4,
+    "tomorrow_dry": false,
+    "level": "HEADS-UP"
+   },
+   "european_same_day_as_american": null,
+   "american_same_day_as_european": {
+    "count": "21 of 31",
+    "share": 0.677,
+    "L": 7,
+    "timing_ok": false,
+    "storm_start": 4,
+    "tomorrow_dry": false,
+    "level": "HEADS-UP"
+   },
+   "who": "E",
+   "target": "2024-03-03",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2024-02-26",
+   "american": {
+    "count": "28 of 31",
+    "share": 0.903,
+    "L": 7,
+    "timing_ok": false,
+    "storm_start": 3,
+    "tomorrow_dry": true,
+    "level": "HEADS-UP"
+   },
+   "european": {
+    "count": "51 of 51",
+    "share": 1.0,
+    "L": 7,
+    "timing_ok": false,
+    "storm_start": 3,
+    "tomorrow_dry": true,
+    "level": "HEADS-UP"
+   },
+   "european_same_day_as_american": {
+    "count": "51 of 51",
+    "share": 1.0,
+    "L": 7,
+    "timing_ok": false,
+    "storm_start": 3,
+    "tomorrow_dry": true,
+    "level": "HEADS-UP"
+   },
+   "american_same_day_as_european": {
+    "count": "28 of 31",
+    "share": 0.903,
+    "L": 7,
+    "timing_ok": false,
+    "storm_start": 3,
+    "tomorrow_dry": true,
+    "level": "HEADS-UP"
+   },
+   "who": "both",
+   "target": "2024-03-04",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2024-02-27",
+   "american": {
+    "count": "28 of 31",
+    "share": 0.903,
+    "L": 5,
+    "timing_ok": true,
+    "storm_start": 2,
+    "tomorrow_dry": true,
+    "level": "FLY TOMORROW"
+   },
+   "european": {
+    "count": "45 of 51",
+    "share": 0.882,
+    "L": 6,
+    "timing_ok": true,
+    "storm_start": 2,
+    "tomorrow_dry": true,
+    "level": "POSSIBLE"
+   },
+   "european_same_day_as_american": {
+    "count": "37 of 51",
+    "share": 0.725,
+    "L": 5,
+    "timing_ok": true,
+    "storm_start": 2,
+    "tomorrow_dry": true,
+    "level": "POSSIBLE"
+   },
+   "american_same_day_as_european": {
+    "count": "28 of 31",
+    "share": 0.903,
+    "L": 6,
+    "timing_ok": true,
+    "storm_start": 2,
+    "tomorrow_dry": true,
+    "level": "FLY TOMORROW"
+   },
+   "who": "A",
+   "target": "2024-03-03",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2024-02-28",
+   "american": {
+    "count": "31 of 31",
+    "share": 1.0,
+    "L": 5,
+    "timing_ok": false,
+    "storm_start": 1,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "48 of 51",
+    "share": 0.941,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 1,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": {
+    "count": "48 of 51",
+    "share": 0.941,
+    "L": 5,
+    "timing_ok": false,
+    "storm_start": 1,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "american_same_day_as_european": {
+    "count": "29 of 31",
+    "share": 0.935,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 1,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "who": "both",
+   "target": "2024-03-03",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2024-02-29",
+   "american": {
+    "count": "25 of 31",
+    "share": 0.806,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "50 of 51",
+    "share": 0.98,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": {
+    "count": "50 of 51",
+    "share": 0.98,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "american_same_day_as_european": {
+    "count": "25 of 31",
+    "share": 0.806,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "who": "E",
+   "target": "2024-03-04",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2024-03-01",
+   "american": {
+    "count": "28 of 31",
+    "share": 0.903,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "46 of 51",
+    "share": 0.902,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": {
+    "count": "46 of 51",
+    "share": 0.902,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "american_same_day_as_european": {
+    "count": "28 of 31",
+    "share": 0.903,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "who": "both",
+   "target": "2024-03-04",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2025-03-10",
+   "american": {
+    "count": "29 of 31",
+    "share": 0.935,
+    "L": 4,
+    "timing_ok": true,
+    "storm_start": 2,
+    "tomorrow_dry": true,
+    "level": "FLY TOMORROW"
+   },
+   "european": {
+    "count": "11 of 51",
+    "share": 0.216,
+    "L": 4,
+    "timing_ok": true,
+    "storm_start": 2,
+    "tomorrow_dry": true,
+    "level": "none"
+   },
+   "european_same_day_as_american": {
+    "count": "11 of 51",
+    "share": 0.216,
+    "L": 4,
+    "timing_ok": true,
+    "storm_start": 2,
+    "tomorrow_dry": true,
+    "level": "none"
+   },
+   "american_same_day_as_european": {
+    "count": "29 of 31",
+    "share": 0.935,
+    "L": 4,
+    "timing_ok": true,
+    "storm_start": 2,
+    "tomorrow_dry": true,
+    "level": "FLY TOMORROW"
+   },
+   "who": "A",
+   "target": "2025-03-14",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2025-03-11",
+   "american": {
+    "count": "31 of 31",
+    "share": 1.0,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "50 of 51",
+    "share": 0.98,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 1,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": {
+    "count": "50 of 51",
+    "share": 0.98,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 1,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "american_same_day_as_european": {
+    "count": "31 of 31",
+    "share": 1.0,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "who": "both",
+   "target": "2025-03-14",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2025-03-12",
+   "american": {
+    "count": "31 of 31",
+    "share": 1.0,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "49 of 51",
+    "share": 0.961,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": {
+    "count": "49 of 51",
+    "share": 0.961,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "american_same_day_as_european": {
+    "count": "31 of 31",
+    "share": 1.0,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "who": "both",
+   "target": "2025-03-15",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2026-02-13",
+   "american": {
+    "count": "29 of 31",
+    "share": 0.935,
+    "L": 6,
+    "timing_ok": true,
+    "storm_start": 2,
+    "tomorrow_dry": true,
+    "level": "FLY TOMORROW"
+   },
+   "european": {
+    "count": "45 of 51",
+    "share": 0.882,
+    "L": 6,
+    "timing_ok": true,
+    "storm_start": 2,
+    "tomorrow_dry": true,
+    "level": "POSSIBLE"
+   },
+   "european_same_day_as_american": {
+    "count": "45 of 51",
+    "share": 0.882,
+    "L": 6,
+    "timing_ok": true,
+    "storm_start": 2,
+    "tomorrow_dry": true,
+    "level": "POSSIBLE"
+   },
+   "american_same_day_as_european": {
+    "count": "29 of 31",
+    "share": 0.935,
+    "L": 6,
+    "timing_ok": true,
+    "storm_start": 2,
+    "tomorrow_dry": true,
+    "level": "FLY TOMORROW"
+   },
+   "who": "A",
+   "target": "2026-02-19",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2026-02-15",
+   "american": {
+    "count": "28 of 31",
+    "share": 0.903,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "47 of 51",
+    "share": 0.922,
+    "L": 5,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": {
+    "count": "32 of 51",
+    "share": 0.627,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "american_same_day_as_european": {
+    "count": "26 of 31",
+    "share": 0.839,
+    "L": 5,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "who": "both",
+   "target": "2026-02-20",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2026-02-16",
+   "american": {
+    "count": "28 of 31",
+    "share": 0.903,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "35 of 51",
+    "share": 0.686,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": {
+    "count": "27 of 51",
+    "share": 0.529,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "UNDER THE BAR"
+   },
+   "american_same_day_as_european": {
+    "count": "28 of 31",
+    "share": 0.903,
+    "L": 4,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "who": "A",
+   "target": "2026-02-19",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2026-02-17",
+   "american": {
+    "count": "29 of 31",
+    "share": 0.935,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "51 of 51",
+    "share": 1.0,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": {
+    "count": "51 of 51",
+    "share": 1.0,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "american_same_day_as_european": {
+    "count": "29 of 31",
+    "share": 0.935,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "who": "both",
+   "target": "2026-02-20",
+   "prize_on_target_or_next": "prize"
+  },
+  {
+   "morning": "2026-02-18",
+   "american": {
+    "count": "18 of 31",
+    "share": 0.581,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "UNDER THE BAR"
+   },
+   "european": {
+    "count": "49 of 51",
+    "share": 0.961,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european_same_day_as_american": {
+    "count": "49 of 51",
+    "share": 0.961,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "american_same_day_as_european": {
+    "count": "18 of 31",
+    "share": 0.581,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "UNDER THE BAR"
+   },
+   "who": "E",
+   "target": "2026-02-21",
+   "prize_on_target_or_next": "part"
+  }
+ ],
+ "european_only_9_any_timing_by_target": {
+  "2019-02-05": {
+   "mornings": 1,
+   "prize": 1
+  },
+  "2019-02-11": {
+   "mornings": 1,
+   "prize": 1
+  },
+  "2019-02-17": {
+   "mornings": 1,
+   "prize": 1
+  },
+  "2019-02-18": {
+   "mornings": 1,
+   "prize": 1
+  },
+  "2022-11-09": {
+   "mornings": 1,
+   "prize": 1
+  },
+  "2024-03-03": {
+   "mornings": 1,
+   "prize": 1
+  },
+  "2024-03-04": {
+   "mornings": 1,
+   "prize": 1
+  },
+  "2026-02-21": {
+   "mornings": 1,
+   "part": 1
+  }
+ },
+ "nov_dec_2026": [
+  {
+   "morning": "2026-11-18",
+   "american": {
+    "count": "20 of 31",
+    "share": 0.645,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "european": {
+    "count": "20 of 50",
+    "share": 0.4,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "none"
+   },
+   "american_same_day": {
+    "count": "20 of 31",
+    "share": 0.645,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   }
+  },
+  {
+   "morning": "2026-12-19",
+   "american": {
+    "count": "2 of 31",
+    "share": 0.065,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 1,
+    "tomorrow_dry": false,
+    "level": "none"
+   },
+   "european": {
+    "count": "32 of 50",
+    "share": 0.64,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 1,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "american_same_day": {
+    "count": "2 of 31",
+    "share": 0.065,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 1,
+    "tomorrow_dry": false,
+    "level": "none"
+   }
+  },
+  {
+   "morning": "2026-12-20",
+   "american": {
+    "count": "12 of 31",
+    "share": 0.387,
+    "L": 7,
+    "timing_ok": false,
+    "storm_start": 4,
+    "tomorrow_dry": false,
+    "level": "none"
+   },
+   "european": {
+    "count": "47 of 50",
+    "share": 0.94,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "LATE"
+   },
+   "american_same_day": {
+    "count": "3 of 31",
+    "share": 0.097,
+    "L": 3,
+    "timing_ok": false,
+    "storm_start": 0,
+    "tomorrow_dry": false,
+    "level": "none"
+   }
+  }
+ ],
+ "joint_same_target": {
+  "American 9 in 10+ | European 9 in 10+": {
+   "american": "9 in 10+",
+   "european": "9 in 10+",
+   "morning_targets": 47,
+   "prize": 37,
+   "rate": 0.787,
+   "mornings": 39,
+   "storms": 17
+  },
+  "American 9 in 10+ | European 6 to 9 in 10": {
+   "american": "9 in 10+",
+   "european": "6 to 9 in 10",
+   "morning_targets": 32,
+   "prize": 25,
+   "rate": 0.781,
+   "mornings": 25,
+   "storms": 14
+  },
+  "American 9 in 10+ | European 3 to 6 in 10": {
+   "american": "9 in 10+",
+   "european": "3 to 6 in 10",
+   "morning_targets": 12,
+   "prize": 9,
+   "rate": 0.75,
+   "mornings": 10,
+   "storms": 6
+  },
+  "American 9 in 10+ | European under 3 in 10": {
+   "american": "9 in 10+",
+   "european": "under 3 in 10",
+   "morning_targets": 4,
+   "prize": 3,
+   "rate": 0.75,
+   "mornings": 3,
+   "storms": 2
+  },
+  "American 6 to 9 in 10 | European 9 in 10+": {
+   "american": "6 to 9 in 10",
+   "european": "9 in 10+",
+   "morning_targets": 17,
+   "prize": 11,
+   "rate": 0.647,
+   "mornings": 13,
+   "storms": 7
+  },
+  "American 6 to 9 in 10 | European 6 to 9 in 10": {
+   "american": "6 to 9 in 10",
+   "european": "6 to 9 in 10",
+   "morning_targets": 53,
+   "prize": 28,
+   "rate": 0.528,
+   "mornings": 42,
+   "storms": 20
+  },
+  "American 6 to 9 in 10 | European 3 to 6 in 10": {
+   "american": "6 to 9 in 10",
+   "european": "3 to 6 in 10",
+   "morning_targets": 37,
+   "prize": 16,
+   "rate": 0.432,
+   "mornings": 28,
+   "storms": 15
+  },
+  "American 6 to 9 in 10 | European under 3 in 10": {
+   "american": "6 to 9 in 10",
+   "european": "under 3 in 10",
+   "morning_targets": 9,
+   "prize": 6,
+   "rate": 0.667,
+   "mornings": 8,
+   "storms": 6
+  },
+  "American 3 to 6 in 10 | European 9 in 10+": {
+   "american": "3 to 6 in 10",
+   "european": "9 in 10+",
+   "morning_targets": 4,
+   "prize": 2,
+   "rate": 0.5,
+   "mornings": 3,
+   "storms": 3
+  },
+  "American 3 to 6 in 10 | European 6 to 9 in 10": {
+   "american": "3 to 6 in 10",
+   "european": "6 to 9 in 10",
+   "morning_targets": 47,
+   "prize": 21,
+   "rate": 0.447,
+   "mornings": 37,
+   "storms": 19
+  },
+  "American 3 to 6 in 10 | European 3 to 6 in 10": {
+   "american": "3 to 6 in 10",
+   "european": "3 to 6 in 10",
+   "morning_targets": 82,
+   "prize": 23,
+   "rate": 0.28,
+   "mornings": 56,
+   "storms": 29
+  },
+  "American 3 to 6 in 10 | European under 3 in 10": {
+   "american": "3 to 6 in 10",
+   "european": "under 3 in 10",
+   "morning_targets": 103,
+   "prize": 16,
+   "rate": 0.155,
+   "mornings": 71,
+   "storms": 39
+  },
+  "American under 3 in 10 | European 9 in 10+": {
+   "american": "under 3 in 10",
+   "european": "9 in 10+",
+   "morning_targets": 2,
+   "prize": 0,
+   "rate": 0.0,
+   "mornings": 1,
+   "storms": 1
+  },
+  "American under 3 in 10 | European 6 to 9 in 10": {
+   "american": "under 3 in 10",
+   "european": "6 to 9 in 10",
+   "morning_targets": 20,
+   "prize": 6,
+   "rate": 0.3,
+   "mornings": 15,
+   "storms": 12
+  },
+  "American under 3 in 10 | European 3 to 6 in 10": {
+   "american": "under 3 in 10",
+   "european": "3 to 6 in 10",
+   "morning_targets": 159,
+   "prize": 46,
+   "rate": 0.289,
+   "mornings": 109,
+   "storms": 46
+  },
+  "American under 3 in 10 | European under 3 in 10": {
+   "american": "under 3 in 10",
+   "european": "under 3 in 10",
+   "morning_targets": 7430,
+   "prize": 159,
+   "rate": 0.021,
+   "mornings": 1447,
+   "storms": 29
+  }
+ },
+ "when_european_at_9_american_same_day": {
+  "n": 70,
+  "lowest": 0.23,
+  "tenth": 0.65,
+  "middle": 0.94
+ },
+ "when_american_at_9_european_same_day": {
+  "n": 95,
+  "lowest": 0.18,
+  "tenth": 0.54,
+  "middle": 0.88
+ },
+ "european_9_american_under_6_same_day": [
+  {
+   "morning": "2021-12-12",
+   "target": "2021-12-16",
+   "american": 0.23,
+   "european": 0.94,
+   "out": "part"
+  },
+  {
+   "morning": "2021-12-12",
+   "target": "2021-12-17",
+   "american": 0.23,
+   "european": 0.96,
+   "out": "part"
+  },
+  {
+   "morning": "2019-01-31",
+   "target": "2019-02-06",
+   "american": 0.38,
+   "european": 0.94,
+   "out": "prize"
+  },
+  {
+   "morning": "2018-03-01",
+   "target": "2018-03-05",
+   "american": 0.57,
+   "european": 0.9,
+   "out": "part"
+  },
+  {
+   "morning": "2019-01-31",
+   "target": "2019-02-05",
+   "american": 0.57,
+   "european": 1.0,
+   "out": "prize"
+  },
+  {
+   "morning": "2026-02-18",
+   "target": "2026-02-21",
+   "american": 0.58,
+   "european": 0.96,
+   "out": "part"
+  }
+ ],
+ "american_9_european_under_6_same_day": [
+  {
+   "morning": "2025-03-10",
+   "target": "2025-03-15",
+   "american": 0.9,
+   "european": 0.18,
+   "out": "prize"
+  },
+  {
+   "morning": "2025-03-10",
+   "target": "2025-03-14",
+   "american": 0.94,
+   "european": 0.22,
+   "out": "prize"
+  },
+  {
+   "morning": "2017-03-02",
+   "target": "2017-03-05",
+   "american": 0.9,
+   "european": 0.26,
+   "out": "day off"
+  },
+  {
+   "morning": "2017-03-01",
+   "target": "2017-03-07",
+   "american": 0.95,
+   "european": 0.28,
+   "out": "prize"
+  },
+  {
+   "morning": "2017-03-01",
+   "target": "2017-03-06",
+   "american": 0.95,
+   "european": 0.34,
+   "out": "prize"
+  },
+  {
+   "morning": "2023-02-27",
+   "target": "2023-03-03",
+   "american": 0.94,
+   "european": 0.4,
+   "out": "day off"
+  },
+  {
+   "morning": "2019-11-26",
+   "target": "2019-11-29",
+   "american": 0.9,
+   "european": 0.44,
+   "out": "snow no view"
+  },
+  {
+   "morning": "2023-02-26",
+   "target": "2023-03-03",
+   "american": 0.94,
+   "european": 0.52,
+   "out": "day off"
+  },
+  {
+   "morning": "2026-02-16",
+   "target": "2026-02-19",
+   "american": 0.9,
+   "european": 0.53,
+   "out": "prize"
+  },
+  {
+   "morning": "2017-03-02",
+   "target": "2017-03-07",
+   "american": 0.95,
+   "european": 0.54,
+   "out": "prize"
+  },
+  {
+   "morning": "2020-03-14",
+   "target": "2020-03-17",
+   "american": 0.9,
+   "european": 0.54,
+   "out": "prize"
+  },
+  {
+   "morning": "2021-12-12",
+   "target": "2021-12-15",
+   "american": 1.0,
+   "european": 0.54,
+   "out": "prize"
+  },
+  {
+   "morning": "2017-03-02",
+   "target": "2017-03-06",
+   "american": 1.0,
+   "european": 0.56,
+   "out": "prize"
+  },
+  {
+   "morning": "2020-03-14",
+   "target": "2020-03-18",
+   "american": 0.95,
+   "european": 0.58,
+   "out": "prize"
+  },
+  {
+   "morning": "2021-12-10",
+   "target": "2021-12-14",
+   "american": 0.9,
+   "european": 0.58,
+   "out": "prize"
+  },
+  {
+   "morning": "2021-12-11",
+   "target": "2021-12-14",
+   "american": 0.9,
+   "european": 0.58,
+   "out": "prize"
+  }
+ ]
+}

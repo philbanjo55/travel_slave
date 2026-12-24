@@ -1,0 +1,280 @@
+config {'tag': 'sens_as_fetched_no_temperature_fill', 'scale': 0.907, 'tfill': False, 'drop_control': False, 'cut234': False, 'fill12': False} | mornings E 1603 A 1451 common 1451
+Q3 European 9 in 10 | 2016-2026 (all European mornings)                                         trips   1 prize   1 open   1 wasted  0 (nothing 0) days   6 new 0 lost 7 halves 1/1 | 0/0
+Q3 European 9 in 10 | Jan 2017 - Mar 2026 (mornings both forecasts exist)                       trips   1 prize   1 open   1 wasted  0 (nothing 0) days   6 new 0 lost 7 halves 1/1 | 0/0
+Q3 European 6 in 10 | 2016-2026 (all European mornings)                                         trips  11 prize   9 open   7 wasted  2 (nothing 0) days  74 new 6 lost 3 halves 5/6 | 4/5
+Q3 European 6 in 10 | Jan 2017 - Mar 2026 (mornings both forecasts exist)                       trips  11 prize   9 open   7 wasted  2 (nothing 0) days  74 new 6 lost 3 halves 5/6 | 4/5
+Q4 eligible 205 ungraded ['2025-12-19', '2025-12-21', '2025-12-22'] {'european not judged': 127}
+   both           {'mornings': 1, 'morning_prizes': 1, 'storms': 1, 'storm_prizes': 1, 'park_open': 1, 'nothing': 0, 'days': 5, 'halves': {'first': '1/1', 'second': '0/0'}}
+   american only  {'mornings': 7, 'morning_prizes': 7, 'storms': 7, 'storm_prizes': 7, 'park_open': 6, 'nothing': 0, 'days': 35, 'halves': {'first': '3/3', 'second': '4/4'}}
+   european only  {'mornings': 0, 'morning_prizes': 0, 'storms': 0, 'storm_prizes': 0, 'park_open': 0, 'nothing': 0, 'days': 0, 'halves': {'first': '0/0', 'second': '0/0'}}
+   neither        {'mornings': 194, 'morning_prizes': 36, 'storms': 105, 'storm_prizes': 18, 'park_open': 17, 'nothing': 76, 'days': 670, 'halves': {'first': '8/52', 'second': '10/53'}}
+   neither / both under 3 in 10     {'mornings': 161, 'morning_prizes': 16, 'storms': 96, 'storm_prizes': 10, 'park_open': 10, 'nothing': 75, 'days': 598, 'halves': {'first': '5/48', 'second': '5/48'}}
+   neither / best 3 to 6 in 10      {'mornings': 19, 'morning_prizes': 10, 'storms': 16, 'storm_prizes': 8, 'park_open': 8, 'nothing': 4, 'days': 115, 'halves': {'first': '5/11', 'second': '3/5'}}
+   neither / one at 6 to 9 in 10    {'mornings': 14, 'morning_prizes': 10, 'storms': 13, 'storm_prizes': 9, 'park_open': 7, 'nothing': 0, 'days': 81, 'halves': {'first': '5/6', 'second': '4/7'}}
+   american strong by european count {'not judged': '2/2', '6 to 9 in 10': '5/5', 'under 3 in 10': '1/1'} | within a day {'not judged': '2/2', '9 in 10+': '1/1', '6 to 9 in 10': '4/4', 'under 3 in 10': '1/1'}
+   american possible by european count {'6 to 9 in 10': '3/4', '3 to 6 in 10': '2/2', 'not judged': '1/3'} | within a day {'6 to 9 in 10': '4/5', 'not judged': '1/2', 'under 3 in 10': '0/1', '3 to 6 in 10': '1/1'}
+   european strong by american count {'9 in 10+': '1/1'} | within a day {'9 in 10+': '1/1'}
+   european possible by american count {'6 to 9 in 10': '2/3', 'under 3 in 10': '2/3', '3 to 6 in 10': '3/3', '9 in 10+': '3/3'} | within a day {'6 to 9 in 10': '3/4', '3 to 6 in 10': '4/4', '9 in 10+': '3/3', 'under 3 in 10': '0/1'}
+Q5 live: American at 9 in 10 (the tested strong call)                                           trips   8 prize   8 open   7 wasted  0 (nothing 0) days  40 new 0 lost 0 halves 4/4 | 4/4
+Q5 American at 6 in 10 (strong + possible)                                                      trips  15 prize  12 open   9 wasted  3 (nothing 0) days  88 new 7 lost 0 halves 6/7 | 6/8
+Q5 European at 9 in 10 alone                                                                    trips   1 prize   1 open   1 wasted  0 (nothing 0) days   6 new 0 lost 7 halves 1/1 | 0/0
+Q5 European at 6 in 10 alone                                                                    trips  11 prize   9 open   7 wasted  2 (nothing 0) days  74 new 6 lost 3 halves 5/6 | 4/5
+Q5 (a) EITHER at 9 in 10                                                                        trips   8 prize   8 open   7 wasted  0 (nothing 0) days  40 new 0 lost 0 halves 4/4 | 4/4
+Q5 (a2) EITHER at 6 in 10                                                                       trips  18 prize  14 open  11 wasted  4 (nothing 0) days 115 new 10 lost 0 halves 7/8 | 7/10
+Q5 (b) BOTH at 9 in 10, each on its own timing, targets within a day                            trips   1 prize   1 open   1 wasted  0 (nothing 0) days   5 new 0 lost 7 halves 1/1 | 0/0
+Q5 (b2) American fires at 9 in 10 and the European count for that day is 9 in 10 too            trips   1 prize   1 open   1 wasted  0 (nothing 0) days   6 new 0 lost 7 halves 1/1 | 0/0
+Q5 (b3) BOTH at 6 in 10, each on its own timing, targets within a day                           trips   8 prize   7 open   5 wasted  1 (nothing 0) days  44 new 3 lost 3 halves 4/5 | 3/3
+Q5 (c) pooled count of all versions at 9 in 10, pooled timing                                   trips   2 prize   2 open   1 wasted  0 (nothing 0) days  12 new 0 lost 6 halves 1/1 | 1/1
+Q5 (c) pooled count of all versions at 8 in 10, pooled timing                                   trips   6 prize   5 open   4 wasted  1 (nothing 0) days  34 new 1 lost 3 halves 2/3 | 3/3
+Q5 (c2) pooled count at 9 in 10, either forecast's timing                                       trips   2 prize   2 open   1 wasted  0 (nothing 0) days  12 new 0 lost 6 halves 1/1 | 1/1
+Q5 (c2) pooled count at 8 in 10, either forecast's timing                                       trips   6 prize   5 open   4 wasted  1 (nothing 0) days  34 new 1 lost 3 halves 2/3 | 3/3
+Q5 (c3) pooled count at 6 in 10, pooled timing                                                  trips  12 prize  11 open   9 wasted  1 (nothing 0) days  69 new 7 lost 3 halves 6/7 | 5/5
+Q5 (d) American strong, or American possible confirmed by European 9 in 10                      trips   8 prize   8 open   7 wasted  0 (nothing 0) days  40 new 0 lost 0 halves 4/4 | 4/4
+Q5 (d2) American strong, or American possible confirmed by European 6 in 10                     trips  11 prize  10 open   9 wasted  1 (nothing 0) days  59 new 3 lost 0 halves 5/6 | 5/5
+Q5 (d3) American strong, or American 5 to 9 in 10 confirmed by European 9 in 10                 trips   8 prize   8 open   7 wasted  0 (nothing 0) days  40 new 0 lost 0 halves 4/4 | 4/4
+Q5 (e) American strong, or European strong backed by American at 6 in 10 (the live "close to tested" case) trips   8 prize   8 open   7 wasted  0 (nothing 0) days  40 new 0 lost 0 halves 4/4 | 4/4
+config {'tag': 'sens_remaining_temperature_gaps_filled_from_12h_away', 'scale': 0.907, 'tfill': True, 'drop_control': False, 'cut234': False, 'fill12': True} | mornings E 1603 A 1451 common 1451
+Q3 European 9 in 10 | 2016-2026 (all European mornings)                                         trips   1 prize   1 open   1 wasted  0 (nothing 0) days   6 new 0 lost 7 halves 1/1 | 0/0
+Q3 European 9 in 10 | Jan 2017 - Mar 2026 (mornings both forecasts exist)                       trips   1 prize   1 open   1 wasted  0 (nothing 0) days   6 new 0 lost 7 halves 1/1 | 0/0
+Q3 European 6 in 10 | 2016-2026 (all European mornings)                                         trips  15 prize  10 open   8 wasted  5 (nothing 0) days 104 new 9 lost 2 halves 6/7 | 4/8
+Q3 European 6 in 10 | Jan 2017 - Mar 2026 (mornings both forecasts exist)                       trips  15 prize  10 open   8 wasted  5 (nothing 0) days 104 new 9 lost 2 halves 6/7 | 4/8
+Q4 eligible 209 ungraded ['2025-12-19', '2025-12-21', '2025-12-22'] {}
+   both           {'mornings': 1, 'morning_prizes': 1, 'storms': 1, 'storm_prizes': 1, 'park_open': 1, 'nothing': 0, 'days': 5, 'halves': {'first': '1/1', 'second': '0/0'}}
+   american only  {'mornings': 7, 'morning_prizes': 7, 'storms': 7, 'storm_prizes': 7, 'park_open': 6, 'nothing': 0, 'days': 35, 'halves': {'first': '3/3', 'second': '4/4'}}
+   european only  {'mornings': 0, 'morning_prizes': 0, 'storms': 0, 'storm_prizes': 0, 'park_open': 0, 'nothing': 0, 'days': 0, 'halves': {'first': '0/0', 'second': '0/0'}}
+   neither        {'mornings': 198, 'morning_prizes': 36, 'storms': 106, 'storm_prizes': 18, 'park_open': 17, 'nothing': 77, 'days': 681, 'halves': {'first': '8/53', 'second': '10/53'}}
+   neither / both under 3 in 10     {'mornings': 161, 'morning_prizes': 15, 'storms': 95, 'storm_prizes': 9, 'park_open': 9, 'nothing': 76, 'days': 597, 'halves': {'first': '5/49', 'second': '4/46'}}
+   neither / best 3 to 6 in 10      {'mornings': 22, 'morning_prizes': 11, 'storms': 17, 'storm_prizes': 8, 'park_open': 8, 'nothing': 5, 'days': 124, 'halves': {'first': '5/11', 'second': '3/6'}}
+   neither / one at 6 to 9 in 10    {'mornings': 15, 'morning_prizes': 10, 'storms': 14, 'storm_prizes': 9, 'park_open': 7, 'nothing': 0, 'days': 87, 'halves': {'first': '5/6', 'second': '4/8'}}
+   american strong by european count {'6 to 9 in 10': '6/6', '3 to 6 in 10': '1/1', 'under 3 in 10': '1/1'} | within a day {'6 to 9 in 10': '5/5', '3 to 6 in 10': '1/1', '9 in 10+': '1/1', 'under 3 in 10': '1/1'}
+   american possible by european count {'6 to 9 in 10': '4/7', '3 to 6 in 10': '2/2'} | within a day {'6 to 9 in 10': '5/8', '3 to 6 in 10': '1/1'}
+   european strong by american count {'9 in 10+': '1/1'} | within a day {'9 in 10+': '1/1'}
+   european possible by american count {'9 in 10+': '4/4', '6 to 9 in 10': '2/5', 'under 3 in 10': '2/4', '3 to 6 in 10': '3/3'} | within a day {'9 in 10+': '4/4', '6 to 9 in 10': '3/6', '3 to 6 in 10': '4/4', 'under 3 in 10': '0/2'}
+Q5 live: American at 9 in 10 (the tested strong call)                                           trips   8 prize   8 open   7 wasted  0 (nothing 0) days  40 new 0 lost 0 halves 4/4 | 4/4
+Q5 American at 6 in 10 (strong + possible)                                                      trips  15 prize  12 open   9 wasted  3 (nothing 0) days  88 new 7 lost 0 halves 6/7 | 6/8
+Q5 European at 9 in 10 alone                                                                    trips   1 prize   1 open   1 wasted  0 (nothing 0) days   6 new 0 lost 7 halves 1/1 | 0/0
+Q5 European at 6 in 10 alone                                                                    trips  15 prize  10 open   8 wasted  5 (nothing 0) days 104 new 9 lost 2 halves 6/7 | 4/8
+Q5 (a) EITHER at 9 in 10                                                                        trips   8 prize   8 open   7 wasted  0 (nothing 0) days  40 new 0 lost 0 halves 4/4 | 4/4
+Q5 (a2) EITHER at 6 in 10                                                                       trips  19 prize  14 open  11 wasted  5 (nothing 0) days 121 new 11 lost 0 halves 7/8 | 7/11
+Q5 (b) BOTH at 9 in 10, each on its own timing, targets within a day                            trips   1 prize   1 open   1 wasted  0 (nothing 0) days   5 new 0 lost 7 halves 1/1 | 0/0
+Q5 (b2) American fires at 9 in 10 and the European count for that day is 9 in 10 too            trips   1 prize   1 open   1 wasted  0 (nothing 0) days   6 new 0 lost 7 halves 1/1 | 0/0
+Q5 (b3) BOTH at 6 in 10, each on its own timing, targets within a day                           trips  11 prize   8 open   6 wasted  3 (nothing 0) days  68 new 5 lost 2 halves 5/6 | 3/5
+Q5 (c) pooled count of all versions at 9 in 10, pooled timing                                   trips   2 prize   2 open   1 wasted  0 (nothing 0) days  12 new 0 lost 6 halves 1/1 | 1/1
+Q5 (c) pooled count of all versions at 8 in 10, pooled timing                                   trips   7 prize   6 open   5 wasted  1 (nothing 0) days  42 new 1 lost 2 halves 3/4 | 3/3
+Q5 (c2) pooled count at 9 in 10, either forecast's timing                                       trips   2 prize   2 open   1 wasted  0 (nothing 0) days  12 new 0 lost 6 halves 1/1 | 1/1
+Q5 (c2) pooled count at 8 in 10, either forecast's timing                                       trips   7 prize   6 open   5 wasted  1 (nothing 0) days  42 new 1 lost 2 halves 3/4 | 3/3
+Q5 (c3) pooled count at 6 in 10, pooled timing                                                  trips  16 prize  13 open  11 wasted  3 (nothing 0) days  97 new 9 lost 1 halves 8/9 | 5/7
+Q5 (d) American strong, or American possible confirmed by European 9 in 10                      trips   8 prize   8 open   7 wasted  0 (nothing 0) days  40 new 0 lost 0 halves 4/4 | 4/4
+Q5 (d2) American strong, or American possible confirmed by European 6 in 10                     trips  14 prize  11 open   9 wasted  3 (nothing 0) days  79 new 6 lost 0 halves 5/6 | 6/8
+Q5 (d3) American strong, or American 5 to 9 in 10 confirmed by European 9 in 10                 trips   8 prize   8 open   7 wasted  0 (nothing 0) days  40 new 0 lost 0 halves 4/4 | 4/4
+Q5 (e) American strong, or European strong backed by American at 6 in 10 (the live "close to tested" case) trips   8 prize   8 open   7 wasted  0 (nothing 0) days  40 new 0 lost 0 halves 4/4 | 4/4
+config {'tag': 'sens_stored_runs_without_the_control_member', 'scale': 0.907, 'tfill': True, 'drop_control': True, 'cut234': False, 'fill12': False} | mornings E 1603 A 1451 common 1451
+Q3 European 9 in 10 | 2016-2026 (all European mornings)                                         trips   1 prize   1 open   1 wasted  0 (nothing 0) days   6 new 0 lost 7 halves 1/1 | 0/0
+Q3 European 9 in 10 | Jan 2017 - Mar 2026 (mornings both forecasts exist)                       trips   1 prize   1 open   1 wasted  0 (nothing 0) days   6 new 0 lost 7 halves 1/1 | 0/0
+Q3 European 6 in 10 | 2016-2026 (all European mornings)                                         trips  14 prize   9 open   7 wasted  5 (nothing 0) days  96 new 9 lost 3 halves 5/6 | 4/8
+Q3 European 6 in 10 | Jan 2017 - Mar 2026 (mornings both forecasts exist)                       trips  14 prize   9 open   7 wasted  5 (nothing 0) days  96 new 9 lost 3 halves 5/6 | 4/8
+Q4 eligible 208 ungraded ['2025-12-19', '2025-12-21', '2025-12-22'] {}
+   both           {'mornings': 1, 'morning_prizes': 1, 'storms': 1, 'storm_prizes': 1, 'park_open': 1, 'nothing': 0, 'days': 5, 'halves': {'first': '1/1', 'second': '0/0'}}
+   american only  {'mornings': 7, 'morning_prizes': 7, 'storms': 7, 'storm_prizes': 7, 'park_open': 6, 'nothing': 0, 'days': 35, 'halves': {'first': '3/3', 'second': '4/4'}}
+   european only  {'mornings': 0, 'morning_prizes': 0, 'storms': 0, 'storm_prizes': 0, 'park_open': 0, 'nothing': 0, 'days': 0, 'halves': {'first': '0/0', 'second': '0/0'}}
+   neither        {'mornings': 197, 'morning_prizes': 36, 'storms': 105, 'storm_prizes': 18, 'park_open': 17, 'nothing': 76, 'days': 675, 'halves': {'first': '8/52', 'second': '10/53'}}
+   neither / both under 3 in 10     {'mornings': 161, 'morning_prizes': 15, 'storms': 94, 'storm_prizes': 9, 'park_open': 9, 'nothing': 75, 'days': 592, 'halves': {'first': '5/48', 'second': '4/46'}}
+   neither / best 3 to 6 in 10      {'mornings': 21, 'morning_prizes': 11, 'storms': 17, 'storm_prizes': 8, 'park_open': 8, 'nothing': 5, 'days': 124, 'halves': {'first': '5/11', 'second': '3/6'}}
+   neither / one at 6 to 9 in 10    {'mornings': 15, 'morning_prizes': 10, 'storms': 14, 'storm_prizes': 9, 'park_open': 7, 'nothing': 0, 'days': 87, 'halves': {'first': '5/6', 'second': '4/8'}}
+   american strong by european count {'not judged': '1/1', '3 to 6 in 10': '1/1', '6 to 9 in 10': '5/5', 'under 3 in 10': '1/1'} | within a day {'not judged': '1/1', '3 to 6 in 10': '1/1', '9 in 10+': '1/1', '6 to 9 in 10': '4/4', 'under 3 in 10': '1/1'}
+   american possible by european count {'6 to 9 in 10': '4/7', '3 to 6 in 10': '2/2'} | within a day {'6 to 9 in 10': '5/8', '3 to 6 in 10': '1/1'}
+   european strong by american count {'9 in 10+': '1/1'} | within a day {'9 in 10+': '1/1'}
+   european possible by american count {'6 to 9 in 10': '2/5', 'under 3 in 10': '2/4', '3 to 6 in 10': '3/3', '9 in 10+': '3/3'} | within a day {'6 to 9 in 10': '3/6', '3 to 6 in 10': '4/4', '9 in 10+': '3/3', 'under 3 in 10': '0/2'}
+Q5 live: American at 9 in 10 (the tested strong call)                                           trips   8 prize   8 open   7 wasted  0 (nothing 0) days  40 new 0 lost 0 halves 4/4 | 4/4
+Q5 American at 6 in 10 (strong + possible)                                                      trips  15 prize  12 open   9 wasted  3 (nothing 0) days  88 new 7 lost 0 halves 6/7 | 6/8
+Q5 European at 9 in 10 alone                                                                    trips   1 prize   1 open   1 wasted  0 (nothing 0) days   6 new 0 lost 7 halves 1/1 | 0/0
+Q5 European at 6 in 10 alone                                                                    trips  14 prize   9 open   7 wasted  5 (nothing 0) days  96 new 9 lost 3 halves 5/6 | 4/8
+Q5 (a) EITHER at 9 in 10                                                                        trips   8 prize   8 open   7 wasted  0 (nothing 0) days  40 new 0 lost 0 halves 4/4 | 4/4
+Q5 (a2) EITHER at 6 in 10                                                                       trips  19 prize  14 open  11 wasted  5 (nothing 0) days 121 new 11 lost 0 halves 7/8 | 7/11
+Q5 (b) BOTH at 9 in 10, each on its own timing, targets within a day                            trips   1 prize   1 open   1 wasted  0 (nothing 0) days   5 new 0 lost 7 halves 1/1 | 0/0
+Q5 (b2) American fires at 9 in 10 and the European count for that day is 9 in 10 too            trips   1 prize   1 open   1 wasted  0 (nothing 0) days   6 new 0 lost 7 halves 1/1 | 0/0
+Q5 (b3) BOTH at 6 in 10, each on its own timing, targets within a day                           trips  10 prize   7 open   5 wasted  3 (nothing 0) days  60 new 5 lost 3 halves 4/5 | 3/5
+Q5 (c) pooled count of all versions at 9 in 10, pooled timing                                   trips   2 prize   2 open   1 wasted  0 (nothing 0) days  12 new 0 lost 6 halves 1/1 | 1/1
+Q5 (c) pooled count of all versions at 8 in 10, pooled timing                                   trips   6 prize   5 open   4 wasted  1 (nothing 0) days  34 new 1 lost 3 halves 2/3 | 3/3
+Q5 (c2) pooled count at 9 in 10, either forecast's timing                                       trips   2 prize   2 open   1 wasted  0 (nothing 0) days  12 new 0 lost 6 halves 1/1 | 1/1
+Q5 (c2) pooled count at 8 in 10, either forecast's timing                                       trips   6 prize   5 open   4 wasted  1 (nothing 0) days  34 new 1 lost 3 halves 2/3 | 3/3
+Q5 (c3) pooled count at 6 in 10, pooled timing                                                  trips  15 prize  12 open  10 wasted  3 (nothing 0) days  89 new 9 lost 2 halves 7/8 | 5/7
+Q5 (d) American strong, or American possible confirmed by European 9 in 10                      trips   8 prize   8 open   7 wasted  0 (nothing 0) days  40 new 0 lost 0 halves 4/4 | 4/4
+Q5 (d2) American strong, or American possible confirmed by European 6 in 10                     trips  14 prize  11 open   9 wasted  3 (nothing 0) days  79 new 6 lost 0 halves 5/6 | 6/8
+Q5 (d3) American strong, or American 5 to 9 in 10 confirmed by European 9 in 10                 trips   8 prize   8 open   7 wasted  0 (nothing 0) days  40 new 0 lost 0 halves 4/4 | 4/4
+Q5 (e) American strong, or European strong backed by American at 6 in 10 (the live "close to tested" case) trips   8 prize   8 open   7 wasted  0 (nothing 0) days  40 new 0 lost 0 halves 4/4 | 4/4
+config {'tag': 'sens_wb2_cut_at_hour_234_like_the_stored_files', 'scale': 0.907, 'tfill': True, 'drop_control': False, 'cut234': True, 'fill12': False} | mornings E 1603 A 1451 common 1451
+Q3 European 9 in 10 | 2016-2026 (all European mornings)                                         trips   1 prize   1 open   1 wasted  0 (nothing 0) days   6 new 0 lost 7 halves 1/1 | 0/0
+Q3 European 9 in 10 | Jan 2017 - Mar 2026 (mornings both forecasts exist)                       trips   1 prize   1 open   1 wasted  0 (nothing 0) days   6 new 0 lost 7 halves 1/1 | 0/0
+Q3 European 6 in 10 | 2016-2026 (all European mornings)                                         trips  14 prize   9 open   7 wasted  5 (nothing 0) days  96 new 9 lost 3 halves 5/6 | 4/8
+Q3 European 6 in 10 | Jan 2017 - Mar 2026 (mornings both forecasts exist)                       trips  14 prize   9 open   7 wasted  5 (nothing 0) days  96 new 9 lost 3 halves 5/6 | 4/8
+Q4 eligible 208 ungraded ['2025-12-19', '2025-12-21', '2025-12-22'] {'european not judged': 1}
+   both           {'mornings': 1, 'morning_prizes': 1, 'storms': 1, 'storm_prizes': 1, 'park_open': 1, 'nothing': 0, 'days': 5, 'halves': {'first': '1/1', 'second': '0/0'}}
+   american only  {'mornings': 7, 'morning_prizes': 7, 'storms': 7, 'storm_prizes': 7, 'park_open': 6, 'nothing': 0, 'days': 35, 'halves': {'first': '3/3', 'second': '4/4'}}
+   european only  {'mornings': 0, 'morning_prizes': 0, 'storms': 0, 'storm_prizes': 0, 'park_open': 0, 'nothing': 0, 'days': 0, 'halves': {'first': '0/0', 'second': '0/0'}}
+   neither        {'mornings': 197, 'morning_prizes': 36, 'storms': 105, 'storm_prizes': 18, 'park_open': 17, 'nothing': 75, 'days': 675, 'halves': {'first': '8/52', 'second': '10/53'}}
+   neither / both under 3 in 10     {'mornings': 161, 'morning_prizes': 15, 'storms': 94, 'storm_prizes': 9, 'park_open': 9, 'nothing': 75, 'days': 592, 'halves': {'first': '5/48', 'second': '4/46'}}
+   neither / best 3 to 6 in 10      {'mornings': 21, 'morning_prizes': 11, 'storms': 17, 'storm_prizes': 8, 'park_open': 8, 'nothing': 5, 'days': 123, 'halves': {'first': '5/11', 'second': '3/6'}}
+   neither / one at 6 to 9 in 10    {'mornings': 15, 'morning_prizes': 10, 'storms': 14, 'storm_prizes': 9, 'park_open': 7, 'nothing': 0, 'days': 87, 'halves': {'first': '5/6', 'second': '4/8'}}
+   american strong by european count {'not judged': '1/1', '3 to 6 in 10': '1/1', '6 to 9 in 10': '5/5', 'under 3 in 10': '1/1'} | within a day {'not judged': '1/1', '3 to 6 in 10': '1/1', '9 in 10+': '1/1', '6 to 9 in 10': '4/4', 'under 3 in 10': '1/1'}
+   american possible by european count {'6 to 9 in 10': '4/7', 'not judged': '1/1', '3 to 6 in 10': '1/1'} | within a day {'6 to 9 in 10': '5/8', '3 to 6 in 10': '1/1'}
+   european strong by american count {'9 in 10+': '1/1'} | within a day {'9 in 10+': '1/1'}
+   european possible by american count {'6 to 9 in 10': '2/5', 'under 3 in 10': '2/4', '3 to 6 in 10': '3/3', '9 in 10+': '3/3'} | within a day {'6 to 9 in 10': '3/6', '3 to 6 in 10': '4/4', '9 in 10+': '3/3', 'under 3 in 10': '0/2'}
+Q5 live: American at 9 in 10 (the tested strong call)                                           trips   8 prize   8 open   7 wasted  0 (nothing 0) days  40 new 0 lost 0 halves 4/4 | 4/4
+Q5 American at 6 in 10 (strong + possible)                                                      trips  15 prize  12 open   9 wasted  3 (nothing 0) days  88 new 7 lost 0 halves 6/7 | 6/8
+Q5 European at 9 in 10 alone                                                                    trips   1 prize   1 open   1 wasted  0 (nothing 0) days   6 new 0 lost 7 halves 1/1 | 0/0
+Q5 European at 6 in 10 alone                                                                    trips  14 prize   9 open   7 wasted  5 (nothing 0) days  96 new 9 lost 3 halves 5/6 | 4/8
+Q5 (a) EITHER at 9 in 10                                                                        trips   8 prize   8 open   7 wasted  0 (nothing 0) days  40 new 0 lost 0 halves 4/4 | 4/4
+Q5 (a2) EITHER at 6 in 10                                                                       trips  19 prize  14 open  11 wasted  5 (nothing 0) days 121 new 11 lost 0 halves 7/8 | 7/11
+Q5 (b) BOTH at 9 in 10, each on its own timing, targets within a day                            trips   1 prize   1 open   1 wasted  0 (nothing 0) days   5 new 0 lost 7 halves 1/1 | 0/0
+Q5 (b2) American fires at 9 in 10 and the European count for that day is 9 in 10 too            trips   1 prize   1 open   1 wasted  0 (nothing 0) days   6 new 0 lost 7 halves 1/1 | 0/0
+Q5 (b3) BOTH at 6 in 10, each on its own timing, targets within a day                           trips  10 prize   7 open   5 wasted  3 (nothing 0) days  60 new 5 lost 3 halves 4/5 | 3/5
+Q5 (c) pooled count of all versions at 9 in 10, pooled timing                                   trips   2 prize   2 open   1 wasted  0 (nothing 0) days  12 new 0 lost 6 halves 1/1 | 1/1
+Q5 (c) pooled count of all versions at 8 in 10, pooled timing                                   trips   6 prize   5 open   4 wasted  1 (nothing 0) days  34 new 1 lost 3 halves 2/3 | 3/3
+Q5 (c2) pooled count at 9 in 10, either forecast's timing                                       trips   2 prize   2 open   1 wasted  0 (nothing 0) days  12 new 0 lost 6 halves 1/1 | 1/1
+Q5 (c2) pooled count at 8 in 10, either forecast's timing                                       trips   6 prize   5 open   4 wasted  1 (nothing 0) days  34 new 1 lost 3 halves 2/3 | 3/3
+Q5 (c3) pooled count at 6 in 10, pooled timing                                                  trips  15 prize  12 open  10 wasted  3 (nothing 0) days  89 new 9 lost 2 halves 7/8 | 5/7
+Q5 (d) American strong, or American possible confirmed by European 9 in 10                      trips   8 prize   8 open   7 wasted  0 (nothing 0) days  40 new 0 lost 0 halves 4/4 | 4/4
+Q5 (d2) American strong, or American possible confirmed by European 6 in 10                     trips  14 prize  11 open   9 wasted  3 (nothing 0) days  79 new 6 lost 0 halves 5/6 | 6/8
+Q5 (d3) American strong, or American 5 to 9 in 10 confirmed by European 9 in 10                 trips   8 prize   8 open   7 wasted  0 (nothing 0) days  40 new 0 lost 0 halves 4/4 | 4/4
+Q5 (e) American strong, or European strong backed by American at 6 in 10 (the live "close to tested" case) trips   8 prize   8 open   7 wasted  0 (nothing 0) days  40 new 0 lost 0 halves 4/4 | 4/4
+config {'tag': 'sens_scale_0.725', 'scale': 0.725, 'tfill': True, 'drop_control': False, 'cut234': False, 'fill12': False} | mornings E 1603 A 1451 common 1451
+Q3 European 9 in 10 | 2016-2026 (all European mornings)                                         trips   1 prize   1 open   1 wasted  0 (nothing 0) days   6 new 0 lost 7 halves 1/1 | 0/0
+Q3 European 9 in 10 | Jan 2017 - Mar 2026 (mornings both forecasts exist)                       trips   1 prize   1 open   1 wasted  0 (nothing 0) days   6 new 0 lost 7 halves 1/1 | 0/0
+Q3 European 6 in 10 | 2016-2026 (all European mornings)                                         trips  10 prize   8 open   6 wasted  2 (nothing 0) days  69 new 5 lost 3 halves 4/5 | 4/5
+Q3 European 6 in 10 | Jan 2017 - Mar 2026 (mornings both forecasts exist)                       trips  10 prize   8 open   6 wasted  2 (nothing 0) days  69 new 5 lost 3 halves 4/5 | 4/5
+Q4 eligible 206 ungraded ['2025-12-19', '2025-12-21', '2025-12-22'] {}
+   both           {'mornings': 1, 'morning_prizes': 1, 'storms': 1, 'storm_prizes': 1, 'park_open': 1, 'nothing': 0, 'days': 5, 'halves': {'first': '1/1', 'second': '0/0'}}
+   american only  {'mornings': 7, 'morning_prizes': 7, 'storms': 7, 'storm_prizes': 7, 'park_open': 6, 'nothing': 0, 'days': 35, 'halves': {'first': '3/3', 'second': '4/4'}}
+   european only  {'mornings': 0, 'morning_prizes': 0, 'storms': 0, 'storm_prizes': 0, 'park_open': 0, 'nothing': 0, 'days': 0, 'halves': {'first': '0/0', 'second': '0/0'}}
+   neither        {'mornings': 195, 'morning_prizes': 34, 'storms': 106, 'storm_prizes': 18, 'park_open': 17, 'nothing': 77, 'days': 667, 'halves': {'first': '8/52', 'second': '10/54'}}
+   neither / both under 3 in 10     {'mornings': 165, 'morning_prizes': 17, 'storms': 96, 'storm_prizes': 11, 'park_open': 11, 'nothing': 76, 'days': 589, 'halves': {'first': '6/48', 'second': '5/48'}}
+   neither / best 3 to 6 in 10      {'mornings': 17, 'morning_prizes': 7, 'storms': 15, 'storm_prizes': 5, 'park_open': 5, 'nothing': 4, 'days': 104, 'halves': {'first': '2/9', 'second': '3/6'}}
+   neither / one at 6 to 9 in 10    {'mornings': 13, 'morning_prizes': 10, 'storms': 12, 'storm_prizes': 9, 'park_open': 7, 'nothing': 0, 'days': 74, 'halves': {'first': '5/6', 'second': '4/6'}}
+   american strong by european count {'not judged': '1/1', 'under 3 in 10': '2/2', '6 to 9 in 10': '4/4', '3 to 6 in 10': '1/1'} | within a day {'not judged': '1/1', 'under 3 in 10': '2/2', '9 in 10+': '1/1', '3 to 6 in 10': '1/1', '6 to 9 in 10': '3/3'}
+   american possible by european count {'3 to 6 in 10': '4/5', '6 to 9 in 10': '2/4'} | within a day {'3 to 6 in 10': '3/4', '6 to 9 in 10': '3/5'}
+   european strong by american count {'9 in 10+': '1/1'} | within a day {'9 in 10+': '1/1'}
+   european possible by american count {'under 3 in 10': '2/2', '3 to 6 in 10': '3/3', '6 to 9 in 10': '0/2', '9 in 10+': '3/3'} | within a day {'3 to 6 in 10': '4/4', '6 to 9 in 10': '1/3', '9 in 10+': '3/3'}
+Q5 live: American at 9 in 10 (the tested strong call)                                           trips   8 prize   8 open   7 wasted  0 (nothing 0) days  40 new 0 lost 0 halves 4/4 | 4/4
+Q5 American at 6 in 10 (strong + possible)                                                      trips  15 prize  12 open   9 wasted  3 (nothing 0) days  88 new 7 lost 0 halves 6/7 | 6/8
+Q5 European at 9 in 10 alone                                                                    trips   1 prize   1 open   1 wasted  0 (nothing 0) days   6 new 0 lost 7 halves 1/1 | 0/0
+Q5 European at 6 in 10 alone                                                                    trips  10 prize   8 open   6 wasted  2 (nothing 0) days  69 new 5 lost 3 halves 4/5 | 4/5
+Q5 (a) EITHER at 9 in 10                                                                        trips   8 prize   8 open   7 wasted  0 (nothing 0) days  40 new 0 lost 0 halves 4/4 | 4/4
+Q5 (a2) EITHER at 6 in 10                                                                       trips  17 prize  14 open  11 wasted  3 (nothing 0) days 108 new 9 lost 0 halves 7/8 | 7/9
+Q5 (b) BOTH at 9 in 10, each on its own timing, targets within a day                            trips   1 prize   1 open   1 wasted  0 (nothing 0) days   5 new 0 lost 7 halves 1/1 | 0/0
+Q5 (b2) American fires at 9 in 10 and the European count for that day is 9 in 10 too            trips   1 prize   1 open   1 wasted  0 (nothing 0) days   6 new 0 lost 7 halves 1/1 | 0/0
+Q5 (b3) BOTH at 6 in 10, each on its own timing, targets within a day                           trips   7 prize   5 open   3 wasted  2 (nothing 0) days  42 new 3 lost 4 halves 2/3 | 3/4
+Q5 (c) pooled count of all versions at 9 in 10, pooled timing                                   trips   2 prize   2 open   1 wasted  0 (nothing 0) days  12 new 0 lost 6 halves 1/1 | 1/1
+Q5 (c) pooled count of all versions at 8 in 10, pooled timing                                   trips   4 prize   4 open   3 wasted  0 (nothing 0) days  23 new 0 lost 4 halves 1/1 | 3/3
+Q5 (c2) pooled count at 9 in 10, either forecast's timing                                       trips   2 prize   2 open   1 wasted  0 (nothing 0) days  12 new 0 lost 6 halves 1/1 | 1/1
+Q5 (c2) pooled count at 8 in 10, either forecast's timing                                       trips   4 prize   4 open   3 wasted  0 (nothing 0) days  23 new 0 lost 4 halves 1/1 | 3/3
+Q5 (c3) pooled count at 6 in 10, pooled timing                                                  trips  11 prize   9 open   7 wasted  2 (nothing 0) days  64 new 6 lost 3 halves 4/5 | 5/6
+Q5 (d) American strong, or American possible confirmed by European 9 in 10                      trips   8 prize   8 open   7 wasted  0 (nothing 0) days  40 new 0 lost 0 halves 4/4 | 4/4
+Q5 (d2) American strong, or American possible confirmed by European 6 in 10                     trips  12 prize  10 open   8 wasted  2 (nothing 0) days  64 new 4 lost 0 halves 4/5 | 6/7
+Q5 (d3) American strong, or American 5 to 9 in 10 confirmed by European 9 in 10                 trips   8 prize   8 open   7 wasted  0 (nothing 0) days  40 new 0 lost 0 halves 4/4 | 4/4
+Q5 (e) American strong, or European strong backed by American at 6 in 10 (the live "close to tested" case) trips   8 prize   8 open   7 wasted  0 (nothing 0) days  40 new 0 lost 0 halves 4/4 | 4/4
+config {'tag': 'sens_scale_0.791', 'scale': 0.791, 'tfill': True, 'drop_control': False, 'cut234': False, 'fill12': False} | mornings E 1603 A 1451 common 1451
+Q3 European 9 in 10 | 2016-2026 (all European mornings)                                         trips   1 prize   1 open   1 wasted  0 (nothing 0) days   6 new 0 lost 7 halves 1/1 | 0/0
+Q3 European 9 in 10 | Jan 2017 - Mar 2026 (mornings both forecasts exist)                       trips   1 prize   1 open   1 wasted  0 (nothing 0) days   6 new 0 lost 7 halves 1/1 | 0/0
+Q3 European 6 in 10 | 2016-2026 (all European mornings)                                         trips  11 prize   8 open   6 wasted  3 (nothing 0) days  75 new 6 lost 3 halves 4/5 | 4/6
+Q3 European 6 in 10 | Jan 2017 - Mar 2026 (mornings both forecasts exist)                       trips  11 prize   8 open   6 wasted  3 (nothing 0) days  75 new 6 lost 3 halves 4/5 | 4/6
+Q4 eligible 208 ungraded ['2025-12-19', '2025-12-21', '2025-12-22'] {}
+   both           {'mornings': 1, 'morning_prizes': 1, 'storms': 1, 'storm_prizes': 1, 'park_open': 1, 'nothing': 0, 'days': 5, 'halves': {'first': '1/1', 'second': '0/0'}}
+   american only  {'mornings': 7, 'morning_prizes': 7, 'storms': 7, 'storm_prizes': 7, 'park_open': 6, 'nothing': 0, 'days': 35, 'halves': {'first': '3/3', 'second': '4/4'}}
+   european only  {'mornings': 0, 'morning_prizes': 0, 'storms': 0, 'storm_prizes': 0, 'park_open': 0, 'nothing': 0, 'days': 0, 'halves': {'first': '0/0', 'second': '0/0'}}
+   neither        {'mornings': 197, 'morning_prizes': 35, 'storms': 105, 'storm_prizes': 18, 'park_open': 17, 'nothing': 76, 'days': 667, 'halves': {'first': '8/52', 'second': '10/53'}}
+   neither / both under 3 in 10     {'mornings': 165, 'morning_prizes': 17, 'storms': 96, 'storm_prizes': 11, 'park_open': 11, 'nothing': 76, 'days': 591, 'halves': {'first': '6/48', 'second': '5/48'}}
+   neither / best 3 to 6 in 10      {'mornings': 18, 'morning_prizes': 8, 'storms': 16, 'storm_prizes': 6, 'park_open': 6, 'nothing': 5, 'days': 117, 'halves': {'first': '3/10', 'second': '3/6'}}
+   neither / one at 6 to 9 in 10    {'mornings': 14, 'morning_prizes': 10, 'storms': 13, 'storm_prizes': 9, 'park_open': 7, 'nothing': 0, 'days': 80, 'halves': {'first': '5/6', 'second': '4/7'}}
+   american strong by european count {'not judged': '1/1', '3 to 6 in 10': '2/2', '6 to 9 in 10': '4/4', 'under 3 in 10': '1/1'} | within a day {'not judged': '1/1', '3 to 6 in 10': '2/2', '9 in 10+': '1/1', '6 to 9 in 10': '3/3', 'under 3 in 10': '1/1'}
+   american possible by european count {'3 to 6 in 10': '3/4', '6 to 9 in 10': '3/5'} | within a day {'3 to 6 in 10': '2/3', '6 to 9 in 10': '4/6'}
+   european strong by american count {'9 in 10+': '1/1'} | within a day {'9 in 10+': '1/1'}
+   european possible by american count {'under 3 in 10': '2/3', '3 to 6 in 10': '3/3', '6 to 9 in 10': '1/3', '9 in 10+': '3/3'} | within a day {'3 to 6 in 10': '4/4', '6 to 9 in 10': '2/4', '9 in 10+': '3/3', 'under 3 in 10': '0/1'}
+Q5 live: American at 9 in 10 (the tested strong call)                                           trips   8 prize   8 open   7 wasted  0 (nothing 0) days  40 new 0 lost 0 halves 4/4 | 4/4
+Q5 American at 6 in 10 (strong + possible)                                                      trips  15 prize  12 open   9 wasted  3 (nothing 0) days  88 new 7 lost 0 halves 6/7 | 6/8
+Q5 European at 9 in 10 alone                                                                    trips   1 prize   1 open   1 wasted  0 (nothing 0) days   6 new 0 lost 7 halves 1/1 | 0/0
+Q5 European at 6 in 10 alone                                                                    trips  11 prize   8 open   6 wasted  3 (nothing 0) days  75 new 6 lost 3 halves 4/5 | 4/6
+Q5 (a) EITHER at 9 in 10                                                                        trips   8 prize   8 open   7 wasted  0 (nothing 0) days  40 new 0 lost 0 halves 4/4 | 4/4
+Q5 (a2) EITHER at 6 in 10                                                                       trips  18 prize  14 open  11 wasted  4 (nothing 0) days 114 new 10 lost 0 halves 7/8 | 7/10
+Q5 (b) BOTH at 9 in 10, each on its own timing, targets within a day                            trips   1 prize   1 open   1 wasted  0 (nothing 0) days   5 new 0 lost 7 halves 1/1 | 0/0
+Q5 (b2) American fires at 9 in 10 and the European count for that day is 9 in 10 too            trips   1 prize   1 open   1 wasted  0 (nothing 0) days   6 new 0 lost 7 halves 1/1 | 0/0
+Q5 (b3) BOTH at 6 in 10, each on its own timing, targets within a day                           trips   8 prize   6 open   4 wasted  2 (nothing 0) days  45 new 3 lost 3 halves 3/4 | 3/4
+Q5 (c) pooled count of all versions at 9 in 10, pooled timing                                   trips   2 prize   2 open   1 wasted  0 (nothing 0) days  12 new 0 lost 6 halves 1/1 | 1/1
+Q5 (c) pooled count of all versions at 8 in 10, pooled timing                                   trips   5 prize   4 open   3 wasted  1 (nothing 0) days  31 new 1 lost 4 halves 1/2 | 3/3
+Q5 (c2) pooled count at 9 in 10, either forecast's timing                                       trips   2 prize   2 open   1 wasted  0 (nothing 0) days  12 new 0 lost 6 halves 1/1 | 1/1
+Q5 (c2) pooled count at 8 in 10, either forecast's timing                                       trips   5 prize   4 open   3 wasted  1 (nothing 0) days  31 new 1 lost 4 halves 1/2 | 3/3
+Q5 (c3) pooled count at 6 in 10, pooled timing                                                  trips  13 prize  10 open   8 wasted  3 (nothing 0) days  79 new 8 lost 3 halves 5/6 | 5/7
+Q5 (d) American strong, or American possible confirmed by European 9 in 10                      trips   8 prize   8 open   7 wasted  0 (nothing 0) days  40 new 0 lost 0 halves 4/4 | 4/4
+Q5 (d2) American strong, or American possible confirmed by European 6 in 10                     trips  12 prize  10 open   8 wasted  2 (nothing 0) days  64 new 4 lost 0 halves 4/5 | 6/7
+Q5 (d3) American strong, or American 5 to 9 in 10 confirmed by European 9 in 10                 trips   8 prize   8 open   7 wasted  0 (nothing 0) days  40 new 0 lost 0 halves 4/4 | 4/4
+Q5 (e) American strong, or European strong backed by American at 6 in 10 (the live "close to tested" case) trips   8 prize   8 open   7 wasted  0 (nothing 0) days  40 new 0 lost 0 halves 4/4 | 4/4
+config {'tag': 'sens_scale_0.857', 'scale': 0.857, 'tfill': True, 'drop_control': False, 'cut234': False, 'fill12': False} | mornings E 1603 A 1451 common 1451
+Q3 European 9 in 10 | 2016-2026 (all European mornings)                                         trips   1 prize   1 open   1 wasted  0 (nothing 0) days   6 new 0 lost 7 halves 1/1 | 0/0
+Q3 European 9 in 10 | Jan 2017 - Mar 2026 (mornings both forecasts exist)                       trips   1 prize   1 open   1 wasted  0 (nothing 0) days   6 new 0 lost 7 halves 1/1 | 0/0
+Q3 European 6 in 10 | 2016-2026 (all European mornings)                                         trips  14 prize   9 open   7 wasted  5 (nothing 0) days  95 new 9 lost 3 halves 5/6 | 4/8
+Q3 European 6 in 10 | Jan 2017 - Mar 2026 (mornings both forecasts exist)                       trips  14 prize   9 open   7 wasted  5 (nothing 0) days  95 new 9 lost 3 halves 5/6 | 4/8
+Q4 eligible 207 ungraded ['2025-12-19', '2025-12-21', '2025-12-22'] {}
+   both           {'mornings': 1, 'morning_prizes': 1, 'storms': 1, 'storm_prizes': 1, 'park_open': 1, 'nothing': 0, 'days': 5, 'halves': {'first': '1/1', 'second': '0/0'}}
+   american only  {'mornings': 7, 'morning_prizes': 7, 'storms': 7, 'storm_prizes': 7, 'park_open': 6, 'nothing': 0, 'days': 35, 'halves': {'first': '3/3', 'second': '4/4'}}
+   european only  {'mornings': 0, 'morning_prizes': 0, 'storms': 0, 'storm_prizes': 0, 'park_open': 0, 'nothing': 0, 'days': 0, 'halves': {'first': '0/0', 'second': '0/0'}}
+   neither        {'mornings': 196, 'morning_prizes': 35, 'storms': 105, 'storm_prizes': 18, 'park_open': 17, 'nothing': 76, 'days': 671, 'halves': {'first': '8/52', 'second': '10/53'}}
+   neither / both under 3 in 10     {'mornings': 163, 'morning_prizes': 16, 'storms': 96, 'storm_prizes': 10, 'park_open': 10, 'nothing': 76, 'days': 598, 'halves': {'first': '5/48', 'second': '5/48'}}
+   neither / best 3 to 6 in 10      {'mornings': 18, 'morning_prizes': 9, 'storms': 16, 'storm_prizes': 7, 'park_open': 7, 'nothing': 5, 'days': 117, 'halves': {'first': '4/11', 'second': '3/5'}}
+   neither / one at 6 to 9 in 10    {'mornings': 15, 'morning_prizes': 10, 'storms': 14, 'storm_prizes': 9, 'park_open': 7, 'nothing': 0, 'days': 85, 'halves': {'first': '5/6', 'second': '4/8'}}
+   american strong by european count {'not judged': '1/1', '3 to 6 in 10': '1/1', '6 to 9 in 10': '5/5', 'under 3 in 10': '1/1'} | within a day {'not judged': '1/1', '3 to 6 in 10': '1/1', '9 in 10+': '1/1', '6 to 9 in 10': '4/4', 'under 3 in 10': '1/1'}
+   american possible by european count {'6 to 9 in 10': '4/7', '3 to 6 in 10': '2/2'} | within a day {'6 to 9 in 10': '5/8', '3 to 6 in 10': '1/1'}
+   european strong by american count {'9 in 10+': '1/1'} | within a day {'9 in 10+': '1/1'}
+   european possible by american count {'6 to 9 in 10': '2/5', 'under 3 in 10': '2/4', '3 to 6 in 10': '3/3', '9 in 10+': '3/3'} | within a day {'6 to 9 in 10': '3/6', '3 to 6 in 10': '4/4', '9 in 10+': '3/3', 'under 3 in 10': '0/2'}
+Q5 live: American at 9 in 10 (the tested strong call)                                           trips   8 prize   8 open   7 wasted  0 (nothing 0) days  40 new 0 lost 0 halves 4/4 | 4/4
+Q5 American at 6 in 10 (strong + possible)                                                      trips  15 prize  12 open   9 wasted  3 (nothing 0) days  88 new 7 lost 0 halves 6/7 | 6/8
+Q5 European at 9 in 10 alone                                                                    trips   1 prize   1 open   1 wasted  0 (nothing 0) days   6 new 0 lost 7 halves 1/1 | 0/0
+Q5 European at 6 in 10 alone                                                                    trips  14 prize   9 open   7 wasted  5 (nothing 0) days  95 new 9 lost 3 halves 5/6 | 4/8
+Q5 (a) EITHER at 9 in 10                                                                        trips   8 prize   8 open   7 wasted  0 (nothing 0) days  40 new 0 lost 0 halves 4/4 | 4/4
+Q5 (a2) EITHER at 6 in 10                                                                       trips  19 prize  14 open  11 wasted  5 (nothing 0) days 119 new 11 lost 0 halves 7/8 | 7/11
+Q5 (b) BOTH at 9 in 10, each on its own timing, targets within a day                            trips   1 prize   1 open   1 wasted  0 (nothing 0) days   5 new 0 lost 7 halves 1/1 | 0/0
+Q5 (b2) American fires at 9 in 10 and the European count for that day is 9 in 10 too            trips   1 prize   1 open   1 wasted  0 (nothing 0) days   6 new 0 lost 7 halves 1/1 | 0/0
+Q5 (b3) BOTH at 6 in 10, each on its own timing, targets within a day                           trips  10 prize   7 open   5 wasted  3 (nothing 0) days  59 new 5 lost 3 halves 4/5 | 3/5
+Q5 (c) pooled count of all versions at 9 in 10, pooled timing                                   trips   2 prize   2 open   1 wasted  0 (nothing 0) days  12 new 0 lost 6 halves 1/1 | 1/1
+Q5 (c) pooled count of all versions at 8 in 10, pooled timing                                   trips   5 prize   4 open   3 wasted  1 (nothing 0) days  31 new 1 lost 4 halves 1/2 | 3/3
+Q5 (c2) pooled count at 9 in 10, either forecast's timing                                       trips   2 prize   2 open   1 wasted  0 (nothing 0) days  12 new 0 lost 6 halves 1/1 | 1/1
+Q5 (c2) pooled count at 8 in 10, either forecast's timing                                       trips   5 prize   4 open   3 wasted  1 (nothing 0) days  31 new 1 lost 4 halves 1/2 | 3/3
+Q5 (c3) pooled count at 6 in 10, pooled timing                                                  trips  15 prize  12 open  10 wasted  3 (nothing 0) days  89 new 9 lost 2 halves 7/8 | 5/7
+Q5 (d) American strong, or American possible confirmed by European 9 in 10                      trips   8 prize   8 open   7 wasted  0 (nothing 0) days  40 new 0 lost 0 halves 4/4 | 4/4
+Q5 (d2) American strong, or American possible confirmed by European 6 in 10                     trips  14 prize  11 open   9 wasted  3 (nothing 0) days  79 new 6 lost 0 halves 5/6 | 6/8
+Q5 (d3) American strong, or American 5 to 9 in 10 confirmed by European 9 in 10                 trips   8 prize   8 open   7 wasted  0 (nothing 0) days  40 new 0 lost 0 halves 4/4 | 4/4
+Q5 (e) American strong, or European strong backed by American at 6 in 10 (the live "close to tested" case) trips   8 prize   8 open   7 wasted  0 (nothing 0) days  40 new 0 lost 0 halves 4/4 | 4/4
+config {'tag': 'sens_scale_1.0', 'scale': 1.0, 'tfill': True, 'drop_control': False, 'cut234': False, 'fill12': False} | mornings E 1603 A 1451 common 1451
+Q3 European 9 in 10 | 2016-2026 (all European mornings)                                         trips   2 prize   2 open   2 wasted  0 (nothing 0) days   9 new 0 lost 6 halves 2/2 | 0/0
+Q3 European 9 in 10 | Jan 2017 - Mar 2026 (mornings both forecasts exist)                       trips   2 prize   2 open   2 wasted  0 (nothing 0) days   9 new 0 lost 6 halves 2/2 | 0/0
+Q3 European 6 in 10 | 2016-2026 (all European mornings)                                         trips  16 prize  11 open   9 wasted  5 (nothing 0) days 105 new 10 lost 2 halves 6/7 | 5/9
+Q3 European 6 in 10 | Jan 2017 - Mar 2026 (mornings both forecasts exist)                       trips  16 prize  11 open   9 wasted  5 (nothing 0) days 105 new 10 lost 2 halves 6/7 | 5/9
+Q4 eligible 208 ungraded ['2025-12-19', '2025-12-21', '2025-12-22'] {}
+   both           {'mornings': 1, 'morning_prizes': 1, 'storms': 1, 'storm_prizes': 1, 'park_open': 1, 'nothing': 0, 'days': 5, 'halves': {'first': '1/1', 'second': '0/0'}}
+   american only  {'mornings': 7, 'morning_prizes': 7, 'storms': 7, 'storm_prizes': 7, 'park_open': 6, 'nothing': 0, 'days': 35, 'halves': {'first': '3/3', 'second': '4/4'}}
+   european only  {'mornings': 1, 'morning_prizes': 1, 'storms': 1, 'storm_prizes': 1, 'park_open': 1, 'nothing': 0, 'days': 3, 'halves': {'first': '1/1', 'second': '0/0'}}
+   neither        {'mornings': 196, 'morning_prizes': 36, 'storms': 105, 'storm_prizes': 18, 'park_open': 17, 'nothing': 76, 'days': 677, 'halves': {'first': '8/52', 'second': '10/53'}}
+   neither / both under 3 in 10     {'mornings': 161, 'morning_prizes': 16, 'storms': 94, 'storm_prizes': 9, 'park_open': 9, 'nothing': 75, 'days': 595, 'halves': {'first': '5/48', 'second': '4/46'}}
+   neither / best 3 to 6 in 10      {'mornings': 20, 'morning_prizes': 10, 'storms': 17, 'storm_prizes': 8, 'park_open': 8, 'nothing': 5, 'days': 121, 'halves': {'first': '5/11', 'second': '3/6'}}
+   neither / one at 6 to 9 in 10    {'mornings': 15, 'morning_prizes': 10, 'storms': 15, 'storm_prizes': 10, 'park_open': 8, 'nothing': 0, 'days': 92, 'halves': {'first': '5/6', 'second': '5/9'}}
+   american strong by european count {'not judged': '1/1', '6 to 9 in 10': '6/6', 'under 3 in 10': '1/1'} | within a day {'not judged': '1/1', '6 to 9 in 10': '5/5', '9 in 10+': '1/1', 'under 3 in 10': '1/1'}
+   american possible by european count {'6 to 9 in 10': '3/6', '9 in 10+': '1/1', '3 to 6 in 10': '2/2'} | within a day {'6 to 9 in 10': '4/7', '9 in 10+': '1/1', '3 to 6 in 10': '1/1'}
+   european strong by american count {'9 in 10+': '1/1', '6 to 9 in 10': '1/1'} | within a day {'9 in 10+': '1/1', '6 to 9 in 10': '1/1'}
+   european possible by american count {'9 in 10+': '4/4', '6 to 9 in 10': '1/4', 'under 3 in 10': '3/5', '3 to 6 in 10': '3/3'} | within a day {'9 in 10+': '4/4', '6 to 9 in 10': '2/5', '3 to 6 in 10': '5/5', 'under 3 in 10': '0/2'}
+Q5 live: American at 9 in 10 (the tested strong call)                                           trips   8 prize   8 open   7 wasted  0 (nothing 0) days  40 new 0 lost 0 halves 4/4 | 4/4
+Q5 American at 6 in 10 (strong + possible)                                                      trips  15 prize  12 open   9 wasted  3 (nothing 0) days  88 new 7 lost 0 halves 6/7 | 6/8
+Q5 European at 9 in 10 alone                                                                    trips   2 prize   2 open   2 wasted  0 (nothing 0) days   9 new 0 lost 6 halves 2/2 | 0/0
+Q5 European at 6 in 10 alone                                                                    trips  16 prize  11 open   9 wasted  5 (nothing 0) days 105 new 10 lost 2 halves 6/7 | 5/9
+Q5 (a) EITHER at 9 in 10                                                                        trips   8 prize   8 open   7 wasted  0 (nothing 0) days  40 new 0 lost 0 halves 4/4 | 4/4
+Q5 (a2) EITHER at 6 in 10                                                                       trips  20 prize  15 open  12 wasted  5 (nothing 0) days 126 new 12 lost 0 halves 7/8 | 8/12
+Q5 (b) BOTH at 9 in 10, each on its own timing, targets within a day                            trips   1 prize   1 open   1 wasted  0 (nothing 0) days   5 new 0 lost 7 halves 1/1 | 0/0
+Q5 (b2) American fires at 9 in 10 and the European count for that day is 9 in 10 too            trips   1 prize   1 open   1 wasted  0 (nothing 0) days   6 new 0 lost 7 halves 1/1 | 0/0
+Q5 (b3) BOTH at 6 in 10, each on its own timing, targets within a day                           trips  11 prize   8 open   6 wasted  3 (nothing 0) days  64 new 5 lost 2 halves 5/6 | 3/5
+Q5 (c) pooled count of all versions at 9 in 10, pooled timing                                   trips   2 prize   2 open   1 wasted  0 (nothing 0) days  12 new 0 lost 6 halves 1/1 | 1/1
+Q5 (c) pooled count of all versions at 8 in 10, pooled timing                                   trips   6 prize   5 open   4 wasted  1 (nothing 0) days  34 new 1 lost 3 halves 2/3 | 3/3
+Q5 (c2) pooled count at 9 in 10, either forecast's timing                                       trips   2 prize   2 open   1 wasted  0 (nothing 0) days  12 new 0 lost 6 halves 1/1 | 1/1
+Q5 (c2) pooled count at 8 in 10, either forecast's timing                                       trips   6 prize   5 open   4 wasted  1 (nothing 0) days  34 new 1 lost 3 halves 2/3 | 3/3
+Q5 (c3) pooled count at 6 in 10, pooled timing                                                  trips  15 prize  12 open  10 wasted  3 (nothing 0) days  93 new 9 lost 2 halves 7/8 | 5/7
+Q5 (d) American strong, or American possible confirmed by European 9 in 10                      trips   8 prize   8 open   7 wasted  0 (nothing 0) days  40 new 0 lost 0 halves 4/4 | 4/4
+Q5 (d2) American strong, or American possible confirmed by European 6 in 10                     trips  14 prize  11 open   9 wasted  3 (nothing 0) days  79 new 6 lost 0 halves 5/6 | 6/8
+Q5 (d3) American strong, or American 5 to 9 in 10 confirmed by European 9 in 10                 trips   8 prize   8 open   7 wasted  0 (nothing 0) days  40 new 0 lost 0 halves 4/4 | 4/4
+Q5 (e) American strong, or European strong backed by American at 6 in 10 (the live "close to tested" case) trips   8 prize   8 open   7 wasted  0 (nothing 0) days  40 new 0 lost 0 halves 4/4 | 4/4

@@ -1,0 +1,57 @@
+== American call mornings (6 in 10+): the versions of each forecast, for the American target day or the day after
+   {'decided': '2017-01-16', 'american': {'calls': 19, 'short of snow': 2}, 'european': {'not covered': 50}, 'out': 'prize', 'american_grade': 'strong', 'median_3day_snow_in': {'american': 10.5, 'european': 6.4}}
+   {'decided': '2017-03-02', 'american': {'calls': 21}, 'european': {'short of snow': 20, 'calls': 28, 'snow but not dry': 2}, 'out': 'prize', 'american_grade': 'strong', 'median_3day_snow_in': {'american': 8.7, 'european': 5.3}}
+   {'decided': '2018-02-26', 'american': {'calls': 21}, 'european': {'calls': 36, 'snow but not dry': 14}, 'out': 'prize', 'american_grade': 'strong', 'median_3day_snow_in': {'american': 11.5, 'european': 14.9}}
+   {'decided': '2018-03-11', 'american': {'calls': 13, 'snow but not dry': 4, 'short of snow': 4}, 'european': {'calls': 30, 'short of snow': 7, 'snow but not dry': 13}, 'out': 'prize', 'american_grade': 'possible', 'median_3day_snow_in': {'american': 6.1, 'european': 5.9}}
+   {'decided': '2019-11-24', 'american': {'calls': 17, 'short of snow': 2, 'snow but not dry': 2}, 'european': {'calls': 38, 'snow but not dry': 12}, 'out': 'snow no view', 'american_grade': 'possible', 'median_3day_snow_in': {'american': 8.6, 'european': 9.8}}
+   {'decided': '2020-01-13', 'american': {'calls': 19, 'short of snow': 2}, 'european': {'calls': 37, 'short of snow': 13}, 'out': 'prize', 'american_grade': 'strong', 'median_3day_snow_in': {'american': 6.4, 'european': 6.0}}
+   {'decided': '2021-01-22', 'american': {'snow but not dry': 7, 'calls': 19, 'short of snow': 5}, 'european': {'calls': 22, 'short of snow': 10, 'snow but not dry': 18}, 'out': 'prize', 'american_grade': 'possible', 'median_3day_snow_in': {'american': 5.0, 'european': 2.3}}
+   {'decided': '2021-12-10', 'american': {'calls': 30, 'snow but not dry': 1}, 'european': {'calls': 39, 'short of snow': 1, 'snow but not dry': 10}, 'out': 'prize', 'american_grade': 'strong', 'median_3day_snow_in': {'american': 8.4, 'european': 11.4}}
+   {'decided': '2022-12-06', 'american': {'short of snow': 9, 'calls': 21, 'snow but not dry': 1}, 'european': {'calls': 40, 'short of snow': 9, 'snow but not dry': 1}, 'out': 'prize', 'american_grade': 'possible', 'median_3day_snow_in': {'american': 4.7, 'european': 7.3}}
+   {'decided': '2023-02-19', 'american': {'calls': 23, 'short of snow': 7, 'snow but not dry': 1}, 'european': {'short of snow': 13, 'calls': 31, 'snow but not dry': 6}, 'out': 'snow no view', 'american_grade': 'possible', 'median_3day_snow_in': {'american': 3.8, 'european': 6.2}}
+   {'decided': '2023-03-02', 'american': {'calls': 19, 'short of snow': 7, 'snow but not dry': 5}, 'european': {'calls': 30, 'snow but not dry': 20}, 'out': 'prize', 'american_grade': 'possible', 'median_3day_snow_in': {'american': 6.9, 'european': 11.9}}
+   {'decided': '2023-03-26', 'american': {'snow but not dry': 11, 'calls': 20}, 'european': {'snow but not dry': 17, 'calls': 32, 'short of snow': 1}, 'out': 'part', 'american_grade': 'possible', 'median_3day_snow_in': {'american': 7.0, 'european': 9.3}}
+   {'decided': '2024-02-27', 'american': {'calls': 28, 'snow but not dry': 3}, 'european': {'calls': 37, 'snow but not dry': 14}, 'out': 'prize', 'american_grade': 'strong', 'median_3day_snow_in': {'american': 12.1, 'european': 18.7}}
+   {'decided': '2025-03-09', 'american': {'calls': 26, 'snow but not dry': 5}, 'european': {'calls': 21, 'snow but not dry': 30}, 'out': 'prize', 'american_grade': 'possible', 'median_3day_snow_in': {'american': 8.7, 'european': 10.1}}
+   {'decided': '2026-02-13', 'american': {'calls': 29, 'snow but not dry': 2}, 'european': {'snow but not dry': 6, 'calls': 45}, 'out': 'prize', 'american_grade': 'strong', 'median_3day_snow_in': {'american': 11.2, 'european': 7.9}}
+   all: American {'calls': 325, 'short of snow': 38, 'snow but not dry': 42} | European {'not covered': 50, 'short of snow': 74, 'calls': 466, 'snow but not dry': 163}
+
+== mornings with a forecast at 9 in 10 for some target 3-8 days ahead (timing ignored): 72 {'A': 22, 'both': 42, 'E': 8}
+   by who and the level that forecast would print: {'A / FLY TOMORROW': 7, 'A / HEADS-UP': 2, 'A / LATE': 13, 'E / HEADS-UP': 1, 'E / LATE': 7, 'both / FLY TOMORROW': 1, 'both / HEADS-UP': 2, 'both / LATE': 39}
+   European at 9 in 10 with the American under 9 in 10 on its best day (any timing): 8
+      2019-01-31 E 50 of 50 LATE storm start in 1 days | American same day: 12 of 21 UNDER THE BAR | American best 12 of 21 | prize on target or next: prize
+      2019-02-07 E 45 of 50 LATE storm start in 1 days | American same day: 18 of 21 LATE | American best 18 of 21 | prize on target or next: prize
+      2019-02-13 E 45 of 50 LATE storm start in 0 days | American same day: 18 of 21 LATE | American best 18 of 21 | prize on target or next: prize
+      2019-02-14 E 50 of 50 LATE storm start in 0 days | American same day: 16 of 21 LATE | American best 18 of 21 | prize on target or next: prize
+      2022-11-05 E 47 of 50 LATE storm start in 1 days | American same day: 21 of 31 LATE | American best 21 of 31 | prize on target or next: prize
+      2024-02-25 E 49 of 51 HEADS-UP storm start in 4 days | American same day: 21 of 31 HEADS-UP | American best 25 of 31 | prize on target or next: prize
+      2024-02-29 E 50 of 51 LATE storm start in 0 days | American same day: 25 of 31 LATE | American best 25 of 31 | prize on target or next: prize
+      2026-02-18 E 49 of 51 LATE storm start in 0 days | American same day: 18 of 31 UNDER THE BAR | American best 18 of 31 | prize on target or next: part
+
+== Nov-Dec 2026 mornings with either forecast at 6 in 10+ (3-8 days ahead); the truth does not reach them yet
+   2026-11-18 E 20 of 50 L 3 none sf 0 | A best 20 of 31 LATE | A same day 20 of 31
+   2026-12-19 E 32 of 50 L 3 LATE sf 1 | A best 2 of 31 none | A same day 2 of 31
+   2026-12-20 E 47 of 50 L 3 LATE sf 0 | A best 12 of 31 none | A same day 3 of 31
+
+== the two counts for the same target day (3-8 days ahead, timing ignored): morning-targets, prize on the target day or the next, separate storms (target days more than 2 days apart)
+   American 9 in 10+       European 9 in 10+          47 morning-targets, prize   37 (79%), 17 separate storms
+   American 9 in 10+       European 6 to 9 in 10      32 morning-targets, prize   25 (78%), 14 separate storms
+   American 9 in 10+       European 3 to 6 in 10      12 morning-targets, prize    9 (75%), 6 separate storms
+   American 9 in 10+       European under 3 in 10      4 morning-targets, prize    3 (75%), 2 separate storms
+   American 6 to 9 in 10   European 9 in 10+          17 morning-targets, prize   11 (65%), 7 separate storms
+   American 6 to 9 in 10   European 6 to 9 in 10      53 morning-targets, prize   28 (53%), 20 separate storms
+   American 6 to 9 in 10   European 3 to 6 in 10      37 morning-targets, prize   16 (43%), 15 separate storms
+   American 6 to 9 in 10   European under 3 in 10      9 morning-targets, prize    6 (67%), 6 separate storms
+   American 3 to 6 in 10   European 9 in 10+           4 morning-targets, prize    2 (50%), 3 separate storms
+   American 3 to 6 in 10   European 6 to 9 in 10      47 morning-targets, prize   21 (45%), 19 separate storms
+   American 3 to 6 in 10   European 3 to 6 in 10      82 morning-targets, prize   23 (28%), 29 separate storms
+   American 3 to 6 in 10   European under 3 in 10    103 morning-targets, prize   16 (16%), 39 separate storms
+   American under 3 in 10  European 9 in 10+           2 morning-targets, prize    0 (0%), 1 separate storms
+   American under 3 in 10  European 6 to 9 in 10      20 morning-targets, prize    6 (30%), 12 separate storms
+   American under 3 in 10  European 3 to 6 in 10     159 morning-targets, prize   46 (29%), 46 separate storms
+   American under 3 in 10  European under 3 in 10   7430 morning-targets, prize  159 (2%), 29 separate storms
+
+== when the European count is at 9 in 10 for a target day, the American share for that same day: {'n': 70, 'lowest': 0.23, 'tenth': 0.65, 'middle': 0.94}
+== when the American count is at 9 in 10 for a target day, the European share for that same day: {'n': 95, 'lowest': 0.18, 'tenth': 0.54, 'middle': 0.88}
+   European at 9 in 10 with the American under 6 in 10 for the same day: [('2021-12-12', '2021-12-16', 0.23, 0.94, 'part'), ('2021-12-12', '2021-12-17', 0.23, 0.96, 'part'), ('2019-01-31', '2019-02-06', 0.38, 0.94, 'prize'), ('2018-03-01', '2018-03-05', 0.57, 0.9, 'part'), ('2019-01-31', '2019-02-05', 0.57, 1.0, 'prize'), ('2026-02-18', '2026-02-21', 0.58, 0.96, 'part')]
+   American at 9 in 10 with the European under 6 in 10 for the same day: 16 morning-targets, prize 12 | [('2025-03-10', '2025-03-15', 0.9, 0.18, 'prize'), ('2025-03-10', '2025-03-14', 0.94, 0.22, 'prize'), ('2017-03-02', '2017-03-05', 0.9, 0.26, 'day off'), ('2017-03-01', '2017-03-07', 0.95, 0.28, 'prize'), ('2017-03-01', '2017-03-06', 0.95, 0.34, 'prize'), ('2023-02-27', '2023-03-03', 0.94, 0.4, 'day off'), ('2019-11-26', '2019-11-29', 0.9, 0.44, 'snow no view'), ('2023-02-26', '2023-03-03', 0.94, 0.52, 'day off'), ('2026-02-16', '2026-02-19', 0.9, 0.53, 'prize'), ('2017-03-02', '2017-03-07', 0.95, 0.54, 'prize'), ('2020-03-14', '2020-03-17', 0.9, 0.54, 'prize'), ('2021-12-12', '2021-12-15', 1.0, 0.54, 'prize'), ('2017-03-02', '2017-03-06', 1.0, 0.56, 'prize'), ('2020-03-14', '2020-03-18', 0.95, 0.58, 'prize'), ('2021-12-10', '2021-12-14', 0.9, 0.58, 'prize'), ('2021-12-11', '2021-12-14', 0.9, 0.58, 'prize')]

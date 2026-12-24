@@ -1,0 +1,592 @@
+{
+ "exam_ecmwf_all | truth today": "0 of 168 rows; scale 0.791 (stored note: scale 0.907); start days 454; versions 51; episodes 8 (stored 9)",
+ "exam_ecmwf_all_lowscale | truth today": "0 of 168 rows; scale 0.857 (stored note: scale 0.857); start days 454; versions 51; episodes 8 (stored 9)",
+ "exam_ecmwf_all: rows identical, truth as it was when the file was written": {
+  "ok": true,
+  "detail": "168 of 168 rows; scale 0.907 (stored note: scale 0.907); start days 454; versions 51; episodes 9 (stored 9)"
+ },
+ "exam_ecmwf_all_lowscale: rows identical, truth as it was when the file was written": {
+  "ok": true,
+  "detail": "168 of 168 rows; scale 0.857 (stored note: scale 0.857); start days 454; versions 51; episodes 9 (stored 9)"
+ },
+ "scale_fits": {
+  "all_winter_days": [
+   0.791,
+   18,
+   448
+  ],
+  "usable_days": [
+   0.791,
+   18,
+   448
+  ],
+  "no_grid_correction_all": [
+   0.844,
+   18,
+   448
+  ],
+  "no_grid_correction_usable": [
+   0.844,
+   18,
+   448
+  ]
+ },
+ "arrive B on the stored European set = 2 trips / 2 prizes (docs/tests/yose_storm_arrive_2026-12-23.md)": {
+  "ok": true,
+  "detail": "[('2024-02-27', 0.882, '2024-03-04', 'prize'), ('2026-02-13', 0.882, '2026-02-19', 'prize')]"
+ },
+ "arrive_stored": {
+  "B": [
+   [
+    "2024-02-27",
+    0.882,
+    "2024-03-04",
+    "prize"
+   ],
+   [
+    "2026-02-13",
+    0.882,
+    "2026-02-19",
+    "prize"
+   ]
+  ],
+  "strong": [],
+  "A0 2-7": []
+ },
+ "old_go_stored": [
+  [
+   "2024-01-10",
+   "2024-01-12",
+   "part"
+  ],
+  [
+   "2024-02-25",
+   "2024-03-03",
+   "prize"
+  ],
+  [
+   "2025-03-11",
+   "2025-03-14",
+   "prize"
+  ],
+  [
+   "2026-02-15",
+   "2026-02-20",
+   "prize"
+  ]
+ ],
+ "this loader (stored part) == arrive.load(\"ecmwf\"): start days, every version, every value": {
+  "ok": true,
+  "detail": "454 usable start days, 506 runs"
+ },
+ "harness trips (B) == arrive.trips on the stored European set": {
+  "ok": true,
+  "detail": "[('2024-02-27', 0.882, '2024-03-04', 'prize'), ('2026-02-13', 0.882, '2026-02-19', 'prize')]"
+ },
+ "harness trips (strong) == arrive.trips on the stored European set": {
+  "ok": true,
+  "detail": "[]"
+ },
+ "American big sets A0 3-8 = 8 trips / 8 prizes": {
+  "ok": true,
+  "detail": "{'trips': 8, 'prize': 8, 'open': 7, 'wasted': 0, 'nothing': 0, 'in_first': 8, 'days': 40, 'under10': True}"
+ },
+ "american_A0 3-8": [
+  {
+   "decided": "2017-01-16",
+   "fly": "2017-01-17",
+   "aimed_clear_day": "2017-01-24",
+   "lead": 8,
+   "stay_from": "2017-01-18",
+   "stay_to": "2017-01-25",
+   "days_on_site": 8,
+   "out": "prize",
+   "prize_days": [
+    "2017-01-24"
+   ],
+   "park_open_prize": true,
+   "park_closed_days": [],
+   "in_first": true,
+   "share": 0.905,
+   "merged": 0,
+   "winter": 2017,
+   "src": "gefs11"
+  },
+  {
+   "decided": "2017-03-02",
+   "fly": "2017-03-03",
+   "aimed_clear_day": "2017-03-06",
+   "lead": 4,
+   "stay_from": "2017-03-04",
+   "stay_to": "2017-03-07",
+   "days_on_site": 4,
+   "out": "prize",
+   "prize_days": [
+    "2017-03-07"
+   ],
+   "park_open_prize": true,
+   "park_closed_days": [],
+   "in_first": true,
+   "share": 1.0,
+   "merged": 0,
+   "winter": 2017,
+   "src": "gefs11"
+  },
+  {
+   "decided": "2018-02-26",
+   "fly": "2018-02-27",
+   "aimed_clear_day": "2018-03-03",
+   "lead": 5,
+   "stay_from": "2018-02-28",
+   "stay_to": "2018-03-04",
+   "days_on_site": 5,
+   "out": "prize",
+   "prize_days": [
+    "2018-03-04"
+   ],
+   "park_open_prize": true,
+   "park_closed_days": [],
+   "in_first": true,
+   "share": 1.0,
+   "merged": 0,
+   "winter": 2018,
+   "src": "gefs11"
+  },
+  {
+   "decided": "2020-01-13",
+   "fly": "2020-01-14",
+   "aimed_clear_day": "2020-01-16",
+   "lead": 3,
+   "stay_from": "2020-01-15",
+   "stay_to": "2020-01-17",
+   "days_on_site": 3,
+   "out": "prize",
+   "prize_days": [
+    "2020-01-17"
+   ],
+   "park_open_prize": true,
+   "park_closed_days": [],
+   "in_first": true,
+   "share": 0.905,
+   "merged": 0,
+   "winter": 2020,
+   "src": "gefs11"
+  },
+  {
+   "decided": "2021-12-10",
+   "fly": "2021-12-11",
+   "aimed_clear_day": "2021-12-15",
+   "lead": 5,
+   "stay_from": "2021-12-12",
+   "stay_to": "2021-12-16",
+   "days_on_site": 5,
+   "out": "prize",
+   "prize_days": [
+    "2021-12-15"
+   ],
+   "park_open_prize": true,
+   "park_closed_days": [],
+   "in_first": true,
+   "share": 0.968,
+   "merged": 0,
+   "winter": 2022,
+   "src": "gefs"
+  },
+  {
+   "decided": "2024-02-27",
+   "fly": "2024-02-28",
+   "aimed_clear_day": "2024-03-03",
+   "lead": 5,
+   "stay_from": "2024-02-29",
+   "stay_to": "2024-03-04",
+   "days_on_site": 5,
+   "out": "prize",
+   "prize_days": [
+    "2024-03-04"
+   ],
+   "park_open_prize": true,
+   "park_closed_days": [
+    "2024-03-01",
+    "2024-03-02",
+    "2024-03-03"
+   ],
+   "in_first": true,
+   "share": 0.903,
+   "merged": 0,
+   "winter": 2024,
+   "src": "gefs"
+  },
+  {
+   "decided": "2025-03-10",
+   "fly": "2025-03-11",
+   "aimed_clear_day": "2025-03-14",
+   "lead": 4,
+   "stay_from": "2025-03-12",
+   "stay_to": "2025-03-15",
+   "days_on_site": 4,
+   "out": "prize",
+   "prize_days": [
+    "2025-03-15"
+   ],
+   "park_open_prize": true,
+   "park_closed_days": [],
+   "in_first": true,
+   "share": 0.935,
+   "merged": 0,
+   "winter": 2025,
+   "src": "gefs"
+  },
+  {
+   "decided": "2026-02-13",
+   "fly": "2026-02-14",
+   "aimed_clear_day": "2026-02-19",
+   "lead": 6,
+   "stay_from": "2026-02-15",
+   "stay_to": "2026-02-20",
+   "days_on_site": 6,
+   "out": "prize",
+   "prize_days": [
+    "2026-02-20"
+   ],
+   "park_open_prize": false,
+   "park_closed_days": [
+    "2026-02-19",
+    "2026-02-20"
+   ],
+   "in_first": true,
+   "share": 0.935,
+   "merged": 0,
+   "winter": 2026,
+   "src": "gefs"
+  }
+ ],
+ "American big sets B = 15 trips / 12 prizes": {
+  "ok": true,
+  "detail": "{'trips': 15, 'prize': 12, 'open': 9, 'wasted': 3, 'nothing': 0, 'in_first': 15, 'days': 88, 'under10': False}"
+ },
+ "american_B": [
+  {
+   "decided": "2017-01-16",
+   "fly": "2017-01-17",
+   "aimed_clear_day": "2017-01-24",
+   "lead": 8,
+   "stay_from": "2017-01-18",
+   "stay_to": "2017-01-25",
+   "days_on_site": 8,
+   "out": "prize",
+   "prize_days": [
+    "2017-01-24"
+   ],
+   "park_open_prize": true,
+   "park_closed_days": [],
+   "in_first": true,
+   "share": 0.905,
+   "merged": 0,
+   "winter": 2017,
+   "src": "gefs11"
+  },
+  {
+   "decided": "2017-03-02",
+   "fly": "2017-03-03",
+   "aimed_clear_day": "2017-03-06",
+   "lead": 4,
+   "stay_from": "2017-03-04",
+   "stay_to": "2017-03-07",
+   "days_on_site": 4,
+   "out": "prize",
+   "prize_days": [
+    "2017-03-07"
+   ],
+   "park_open_prize": true,
+   "park_closed_days": [],
+   "in_first": true,
+   "share": 1.0,
+   "merged": 0,
+   "winter": 2017,
+   "src": "gefs11"
+  },
+  {
+   "decided": "2018-02-26",
+   "fly": "2018-02-27",
+   "aimed_clear_day": "2018-03-03",
+   "lead": 5,
+   "stay_from": "2018-02-28",
+   "stay_to": "2018-03-04",
+   "days_on_site": 5,
+   "out": "prize",
+   "prize_days": [
+    "2018-03-04"
+   ],
+   "park_open_prize": true,
+   "park_closed_days": [],
+   "in_first": true,
+   "share": 1.0,
+   "merged": 0,
+   "winter": 2018,
+   "src": "gefs11"
+  },
+  {
+   "decided": "2018-03-11",
+   "fly": "2018-03-12",
+   "aimed_clear_day": "2018-03-17",
+   "lead": 6,
+   "stay_from": "2018-03-13",
+   "stay_to": "2018-03-18",
+   "days_on_site": 6,
+   "out": "prize",
+   "prize_days": [
+    "2018-03-17"
+   ],
+   "park_open_prize": true,
+   "park_closed_days": [],
+   "in_first": true,
+   "share": 0.619,
+   "merged": 0,
+   "winter": 2018,
+   "src": "gefs11"
+  },
+  {
+   "decided": "2019-11-24",
+   "fly": "2019-11-25",
+   "aimed_clear_day": "2019-11-28",
+   "lead": 4,
+   "stay_from": "2019-11-26",
+   "stay_to": "2019-12-02",
+   "days_on_site": 7,
+   "out": "snow no view",
+   "prize_days": [],
+   "park_open_prize": false,
+   "park_closed_days": [],
+   "in_first": true,
+   "share": 0.81,
+   "merged": 0,
+   "winter": 2020,
+   "src": "gefs11"
+  },
+  {
+   "decided": "2020-01-13",
+   "fly": "2020-01-14",
+   "aimed_clear_day": "2020-01-16",
+   "lead": 3,
+   "stay_from": "2020-01-15",
+   "stay_to": "2020-01-17",
+   "days_on_site": 3,
+   "out": "prize",
+   "prize_days": [
+    "2020-01-17"
+   ],
+   "park_open_prize": true,
+   "park_closed_days": [],
+   "in_first": true,
+   "share": 0.905,
+   "merged": 0,
+   "winter": 2020,
+   "src": "gefs11"
+  },
+  {
+   "decided": "2021-01-22",
+   "fly": "2021-01-23",
+   "aimed_clear_day": "2021-01-30",
+   "lead": 8,
+   "stay_from": "2021-01-24",
+   "stay_to": "2021-01-31",
+   "days_on_site": 8,
+   "out": "prize",
+   "prize_days": [
+    "2021-01-30"
+   ],
+   "park_open_prize": false,
+   "park_closed_days": [
+    "2021-01-23",
+    "2021-01-24",
+    "2021-01-25",
+    "2021-01-26",
+    "2021-01-27",
+    "2021-01-28",
+    "2021-01-29",
+    "2021-01-30",
+    "2021-01-31"
+   ],
+   "in_first": true,
+   "share": 0.613,
+   "merged": 0,
+   "winter": 2021,
+   "src": "gefs"
+  },
+  {
+   "decided": "2021-12-10",
+   "fly": "2021-12-11",
+   "aimed_clear_day": "2021-12-15",
+   "lead": 5,
+   "stay_from": "2021-12-12",
+   "stay_to": "2021-12-16",
+   "days_on_site": 5,
+   "out": "prize",
+   "prize_days": [
+    "2021-12-15"
+   ],
+   "park_open_prize": true,
+   "park_closed_days": [],
+   "in_first": true,
+   "share": 0.968,
+   "merged": 0,
+   "winter": 2022,
+   "src": "gefs"
+  },
+  {
+   "decided": "2022-12-06",
+   "fly": "2022-12-07",
+   "aimed_clear_day": "2022-12-12",
+   "lead": 6,
+   "stay_from": "2022-12-08",
+   "stay_to": "2022-12-13",
+   "days_on_site": 6,
+   "out": "prize",
+   "prize_days": [
+    "2022-12-12"
+   ],
+   "park_open_prize": true,
+   "park_closed_days": [],
+   "in_first": true,
+   "share": 0.677,
+   "merged": 0,
+   "winter": 2023,
+   "src": "gefs"
+  },
+  {
+   "decided": "2023-02-19",
+   "fly": "2023-02-20",
+   "aimed_clear_day": "2023-02-25",
+   "lead": 6,
+   "stay_from": "2023-02-21",
+   "stay_to": "2023-03-01",
+   "days_on_site": 9,
+   "out": "snow no view",
+   "prize_days": [],
+   "park_open_prize": false,
+   "park_closed_days": [
+    "2023-02-25",
+    "2023-02-26",
+    "2023-02-27",
+    "2023-02-28",
+    "2023-03-01"
+   ],
+   "in_first": true,
+   "share": 0.742,
+   "merged": 0,
+   "winter": 2023,
+   "src": "gefs"
+  },
+  {
+   "decided": "2023-03-02",
+   "fly": "2023-03-03",
+   "aimed_clear_day": "2023-03-06",
+   "lead": 4,
+   "stay_from": "2023-03-04",
+   "stay_to": "2023-03-07",
+   "days_on_site": 4,
+   "out": "prize",
+   "prize_days": [
+    "2023-03-07"
+   ],
+   "park_open_prize": false,
+   "park_closed_days": [
+    "2023-03-03",
+    "2023-03-04",
+    "2023-03-05",
+    "2023-03-06",
+    "2023-03-07"
+   ],
+   "in_first": true,
+   "share": 0.613,
+   "merged": 0,
+   "winter": 2023,
+   "src": "gefs"
+  },
+  {
+   "decided": "2023-03-26",
+   "fly": "2023-03-27",
+   "aimed_clear_day": "2023-03-30",
+   "lead": 4,
+   "stay_from": "2023-03-28",
+   "stay_to": "2023-04-03",
+   "days_on_site": 7,
+   "out": "part",
+   "prize_days": [],
+   "park_open_prize": false,
+   "park_closed_days": [],
+   "in_first": true,
+   "share": 0.645,
+   "merged": 0,
+   "winter": 2023,
+   "src": "gefs"
+  },
+  {
+   "decided": "2024-02-27",
+   "fly": "2024-02-28",
+   "aimed_clear_day": "2024-03-03",
+   "lead": 5,
+   "stay_from": "2024-02-29",
+   "stay_to": "2024-03-04",
+   "days_on_site": 5,
+   "out": "prize",
+   "prize_days": [
+    "2024-03-04"
+   ],
+   "park_open_prize": true,
+   "park_closed_days": [
+    "2024-03-01",
+    "2024-03-02",
+    "2024-03-03"
+   ],
+   "in_first": true,
+   "share": 0.903,
+   "merged": 0,
+   "winter": 2024,
+   "src": "gefs"
+  },
+  {
+   "decided": "2025-03-09",
+   "fly": "2025-03-10",
+   "aimed_clear_day": "2025-03-14",
+   "lead": 5,
+   "stay_from": "2025-03-11",
+   "stay_to": "2025-03-15",
+   "days_on_site": 5,
+   "out": "prize",
+   "prize_days": [
+    "2025-03-15"
+   ],
+   "park_open_prize": true,
+   "park_closed_days": [],
+   "in_first": true,
+   "share": 0.839,
+   "merged": 0,
+   "winter": 2025,
+   "src": "gefs"
+  },
+  {
+   "decided": "2026-02-13",
+   "fly": "2026-02-14",
+   "aimed_clear_day": "2026-02-19",
+   "lead": 6,
+   "stay_from": "2026-02-15",
+   "stay_to": "2026-02-20",
+   "days_on_site": 6,
+   "out": "prize",
+   "prize_days": [
+    "2026-02-20"
+   ],
+   "park_open_prize": false,
+   "park_closed_days": [
+    "2026-02-19",
+    "2026-02-20"
+   ],
+   "in_first": true,
+   "share": 0.935,
+   "merged": 0,
+   "winter": 2026,
+   "src": "gefs"
+  }
+ ]
+}
