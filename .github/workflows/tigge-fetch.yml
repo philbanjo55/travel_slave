@@ -1,0 +1,52 @@
+# Trickles the archived ECMWF ensemble forecasts (TIGGE, winters 2016-2022) for the Yosemite storm-watch tests.
+# The ECMWF Data Store serves 2 requests per user from a long queue, so this just calls in every two hours:
+# collect what finished, submit the next pair, save the state and the files on the data branch. Stops doing
+# anything once every month is written. Needs the repository secret ECDS_KEY (the owner's Data Store key).
+name: tigge-fetch
+on:
+  schedule:
+    - cron: '23 */2 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: tigge-fetch
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/tigge-data
+      - name: Key present?
+        id: key
+        env:
+          ECDS_KEY: ${{ secrets.ECDS_KEY }}
+        run: if [ -n "$ECDS_KEY" ]; then echo "ok=yes" >> "$GITHUB_OUTPUT"; else echo "No ECDS_KEY secret yet: nothing to do."; fi
+      - name: Downloaded files from earlier runs
+        if: steps.key.outputs.ok == 'yes'
+        uses: actions/cache@v4
+        with:
+          path: tools/yose_storm/tigge/raw
+          key: tigge-raw-${{ github.run_id }}
+          restore-keys: tigge-raw-
+      - name: Collect and submit
+        if: steps.key.outputs.ok == 'yes'
+        env:
+          ECDS_KEY: ${{ secrets.ECDS_KEY }}
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          pip install -q eccodes numpy
+          cd tools/yose_storm/tigge
+          python3 tigge_fetch.py collect | tail -3
+          python3 tigge_fetch.py submit | tail -3
+          python3 tigge_fetch.py status | tail -4
+      - name: Save state and files
+        if: steps.key.outputs.ok == 'yes'
+        run: |
+          cd tools/yose_storm/tigge
+          git config user.name "tigge-fetch"; git config user.email "actions@users.noreply.github.com"
+          git add state.json out/*.csv.gz 2>/dev/null || git add state.json
+          git diff --cached --quiet || { git commit -q -m "TIGGE fetch: state and files [skip ci]"; git push -q origin HEAD:claude/tigge-data; }
