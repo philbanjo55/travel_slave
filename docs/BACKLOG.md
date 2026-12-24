@@ -4,6 +4,27 @@ Phil's list of what's open. Current and upcoming only: an item leaves when it's 
 Updated: Tue 22 Dec 2026, afternoon ET. Every item has a fixed number (#1, #2 ...), the same as on the backlog page; numbers never change, new items get the next one (#41 on).
 Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `backlog`). Ask Claude "what's on the backlog?" for the latest.
 
+<!-- OPEN-LIST -->
+## Open list (24 Dec, 6:30 PM ET): everything not finished, in order
+
+**Before the trip (Mon 28 Dec)**
+1. #62 Peaks reading less strict: built, tested on 214 pictures; waits for your OK to switch on. After that: the app's words ("tips in cloud"), with a before / after picture.
+2. #64 Dawn camera pictures: fix ready; waits for your go-ahead. Go live together with #62 (same camera reader).
+3. #56 Map of the shots for Mon 28 Dec: to do.
+4. #61 Moulton barn shots, 10 down to 8: your call.
+5. #35 Which app you carry on the trip: your call (was due 21 Dec).
+6. #34 Readiness check: run 24 Dec, all OK except the small notes on that item.
+
+**Watching**
+- #60 Last-day fix: first real closing is tonight; checked 25 Dec 9:20 AM ET.
+- Camera saving after the database slowdown on 24 Dec afternoon.
+- #63 Claude budget: $211 of $250 on 24 Dec, about $5 a day; back to $200 for January (31 Dec evening).
+- #36 The real trip: the nightly watchdog checks that each evening's plan was made.
+
+**After the trip / Yosemite (your calls):** Y64 fly-call email lookups, Y57 storm chase SOP, Y65 one trip a winter.
+**Open work, not urgent:** Y44 second snow read (24 Dec evening), #57 next release to your Mac (label fix + Re-plan bar fix), F7 Faroes Live stuck, #11, #17, #37 to #40.
+<!-- /OPEN-LIST -->
+
 ## Now: being worked on
 - **#57 The TEST app on your Mac** (you, 23 Dec): LIVE, works with your trips, and it now updates itself (you linked Netlify 23 Dec; a push rebuilt it in about a minute). A private web page that runs the TEST app's own code on the same database. 23 Dec: trips load, and a framing you saved on the Mac showed on your phone. Fixed on the way: nothing scrolled, and Save did nothing (confirm pop-ups were silent on the web). 23 Dec: the full-screen 3D framer now fits a laptop (controls in a column beside the picture, picture about twice as big; phone unchanged, emulator pass first). 24 Dec (you: "fit the other screens to the laptop too"): shipped 24 Dec (you: "Ship it all now"): the stop page in two columns (details left, Sun & Moon with a much bigger 3D view right), every other screen in a tidy centred column. Emulator pass done 23 Dec ~8:55 PM ET: the six 4×10 checks pass; 10 other checks failed, 9 of them also failed the day before on the old app and the tenth is a 1°F weather comparison, none about these changes. Code in `laptop/`; the site's address is never written in the repo. Netlify credits (your email, 23 Dec): half of the month's 300 used in one day, 15 per rebuild; the laptop site now rebuilds only when I release to it, not on every change (about 10 rebuilds left until 2 Jan).
 - **#58 4×10 in the 3D view** (you, 24 Dec: "add a 4x10 option as a setting for the 8x10 viewer ... for both versions"): shipped 24 Dec to the phone and the laptop (you: "Ship it all now"). With 8×10 chosen a 4×10 switch shows the half sheet as its own frame, same four lenses, saved with the framing. Emulator pass done 23 Dec ~8:55 PM ET: the six 4×10 checks pass; 10 other checks failed, 9 of them also failed the day before on the old app and the tenth is a 1°F weather comparison, none about these changes.
@@ -48,7 +69,7 @@ Shipped 7 Dec evening: #41 Tell T resent-request guard (t-notes, live ~9:15 PM E
 
 ## Next
 
-- **#62 The cameras' "peaks hidden" reading is too strict** (found 24 Dec while checking the Teton forecast; report only, nothing changed): a by-eye look at this December's pictures shows about 1 in 4 "hidden" readings were not really hidden (the range was visible with the tips in cloud, or the summits stood above a low band); black or broken frames count as hidden votes; near sunrise often only one camera has a picture. It makes T's score card look worse than the days were, and feeds its odds. You, 24 Dec: "we need to change that before the trip": NOW, before Mon 28 Dec. Two kinds found in the pictures: summits standing out of the cloud, and range showing with the highest tips in cloud (your call whether that counts as out). BUILT AND TESTED, waits for your OK to switch on: out / tips in cloud (counts half) / hidden, right on "out or not" 143 of 154 pictures against 133 before; docs/tests/peaks_three_way_2026-12-24. The plan was: a three-way reading (out / tips clipped / hidden), drop broken frames, and get more cameras read at sunrise. Your OK needed before anything in T changes.
+- **#62 The cameras' "peaks hidden" reading is too strict** (found 24 Dec while checking the Teton forecast; report only, nothing changed): a by-eye look at this December's pictures shows about 1 in 4 "hidden" readings were not really hidden (the range was visible with the tips in cloud, or the summits stood above a low band); black or broken frames count as hidden votes; near sunrise often only one camera has a picture. It makes T's score card look worse than the days were, and feeds its odds. You, 24 Dec: "we need to change that before the trip": NOW, before Mon 28 Dec. Two kinds found in the pictures: summits standing out of the cloud, and range showing with the highest tips in cloud (your call whether that counts as out). BUILT AND TESTED, waits for your OK to switch on: out / tips in cloud (counts half) / hidden, right on "out or not" 135 of 146 pictures (old reading: 133 of 154), and 59 of 60 on pictures it had never seen (old: 57); docs/tests/peaks_three_way_2026-12-24. The plan was: a three-way reading (out / tips clipped / hidden), drop broken frames, and get more cameras read at sunrise. Your OK needed before anything in T changes.
 
 | # | Item | Status |
 |---|------|--------|
