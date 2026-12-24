@@ -52,3 +52,20 @@ Phil, 23 Dec: "do 5 indemendent searches on how good the tests are/how good the 
 - Say which forecast leads each call, label a European-only strong call "no track record", show the other forecast's storm start, and how far the count is above the bar.
 - Quote the odds honestly: FLY TOMORROW "8 of 8 in the record; expect about 8 in 10 on paper, 7 in 10 with park closures"; POSSIBLE "about 1 in 4 with the park open".
 - No change to the bar, the amounts or the scales: no reviewer found a better setting.
+
+## Applied 23 Dec 2026, evening (Phil: "Do everything")
+
+Live watcher: commit `8fd43ec6` of the work branch, pinned in both scheduled tasks (they fetch that commit, not the branch head). `tools/yose_storm/test_all.sh` passes: replay (now pass / fail), 36 fault tests, 13 feature tests, 21 two-forecast tests, and `oracle.py`, the reviewer's independent rebuild, agreeing on every stored day (506 days with both forecasts, 959 American, 506 European).
+
+- Time limit: a `Deadline` that no retry loop can swallow; a hung host now ends the run as ERROR (tested: 2.0 s on a 2 s limit).
+- The mornings after a call: verdict TRACKING, with the forecast's own level kept beside it.
+- `clear_day_window` (two days) and `clear_day_most_likely` replace `clear_day`; `spare_day` added; the storm total covers the last snow day.
+- Every call: `led_by`, `track_record` (American-led = the tested case; European alone = no track record), `strong_bar` / `above_strong_bar`, `if_1c_warmer` / `if_1c_colder`, the other forecast's own level, storm start and wet-tomorrow share; warnings `timing_conflict` and `temperature_edge`.
+- One entry per storm in `calls`.
+- A forecast missing, a day old, short, or with a tenth of the other's water: `degraded` + `reread_advised`; the task re-reads twice 20 minutes apart and then leads the message with it.
+- The download refuses a field that belongs to another run (a stale file under today's name).
+- Afternoon: verdict word is AFTERNOON READ only; a missing or failed morning read is said loudly (the afternoon task is the daily check that the morning watch ran); moved to 20:37 UTC, after the European midday run lands.
+- Odds wording: FLY TOMORROW "8 of 8 in the record; expect about 8 in 10, 7 in 10 with park closures"; POSSIBLE "about 1 in 4 with the park open".
+- Morning task recreated with email as a second channel (it needs "Scheduled task emails" switched on in Settings).
+
+Not done: a second, independent runner (the two tasks share one scheduler); no model set on the tasks.
