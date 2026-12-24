@@ -1,0 +1,112 @@
+name: refc11-fetch
+
+# Test data for the Yosemite storm watch. NOAA's GEFS v12 reforecast (public, on AWS) has eleven members on Wednesdays
+# and five on other days. The five are already stored (tools/yose_storm/reforecast/). This job reads the other six
+# (p05 to p10) for every winter Wednesday of 2000 to 2019 with tools/yose_storm/refc11/refc11_fetch.py and commits
+# tools/yose_storm/refc11/out/YYYY-MM.csv.gz to this branch. No secrets. One job per winter, five at a time.
+# It runs when tools/yose_storm/refc11/todo.json is pushed to claude/refc11-data, or by hand.
+# A rerun only fetches what is still missing (the script skips members it already has).
+
+on:
+  workflow_dispatch:
+    inputs:
+      winters:
+        description: 'JSON list of winters (the year a winter ends), empty = the ones in todo.json that still lack rows'
+        default: ''
+  push:
+    branches: [claude/refc11-data]
+    paths: ['tools/yose_storm/refc11/todo.json']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refc11-fetch
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      winters: ${{ steps.p.outputs.winters }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/refc11-data
+      - id: p
+        env:
+          W: ${{ inputs.winters }}
+        run: |
+          if [ -n "$W" ]; then echo "winters=$(echo "$W" | jq -c .)" >> "$GITHUB_OUTPUT"; exit 0; fi
+          echo "winters=$(python3 tools/yose_storm/refc11/refc11_fetch.py left tools/yose_storm/refc11/todo.json)" >> "$GITHUB_OUTPUT"
+          cat "$GITHUB_OUTPUT"
+
+  winter:
+    needs: plan
+    if: needs.plan.outputs.winters != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        winter: ${{ fromJson(needs.plan.outputs.winters) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/refc11-data
+      - name: Read the six extra members of the winter
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          pip install -q eccodes
+          python3 tools/yose_storm/refc11/refc11_fetch.py ${{ matrix.winter }}
+      - name: Set aside the files of this winter
+        if: always()
+        run: |
+          w=${{ matrix.winter }}; mkdir -p upload
+          for ym in $((w-1))-11 $((w-1))-12 $w-01 $w-02 $w-03; do
+            f=tools/yose_storm/refc11/out/$ym.csv.gz
+            if [ -f "$f" ]; then cp "$f" upload/; fi
+          done
+          ls -l upload
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: refc11-${{ matrix.winter }}
+          path: upload/*.csv.gz
+          if-no-files-found: ignore
+          retention-days: 7
+
+  gather:
+    needs: [plan, winter]
+    if: always() && needs.plan.result == 'success' && needs.plan.outputs.winters != '[]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/refc11-data
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: refc11-*
+          path: tools/yose_storm/refc11/out
+          merge-multiple: true
+      - name: Commit the files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/yose_storm/refc11/out
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          n=$(git diff --cached --name-only | wc -l)
+          git commit -q -m "Storm watch test data, GEFS reforecast members p05 to p10, $n month files [skip ci]"
+          for i in 1 2 3 4 5; do
+            git push -q origin HEAD:claude/refc11-data && exit 0
+            git pull -q --rebase origin claude/refc11-data
+            sleep $((RANDOM % 10 + 5))
+          done
+          exit 1
+      - name: What is still missing
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          echo "winters still lacking rows $(python3 tools/yose_storm/refc11/refc11_fetch.py left tools/yose_storm/refc11/todo.json)"
