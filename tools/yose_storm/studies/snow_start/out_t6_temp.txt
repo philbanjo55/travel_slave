@@ -1,0 +1,78 @@
+===== big: every call (present rule, 6 in 10 and up), the count as issued / 1 C warmer / 1 C colder
+  2017-01-16 FLY TOMORROW 19/21 | warmer 17/21 | colder 21/21 | FALLS UNDER ITS BAR at +1 C | prize
+  2017-03-02 FLY TOMORROW 21/21 | warmer 21/21 | colder 21/21 | holds at +1 C | prize
+  2018-02-26 FLY TOMORROW 21/21 | warmer 20/21 | colder 21/21 | holds at +1 C | prize
+  2018-03-11 POSSIBLE     13/21 | warmer  6/21 | colder 16/21 | FALLS UNDER ITS BAR at +1 C | prize
+  2019-11-24 POSSIBLE     17/21 | warmer 17/21 | colder 17/21 | holds at +1 C | snow no view
+  2020-01-13 FLY TOMORROW 19/21 | warmer 18/21 | colder 20/21 | FALLS UNDER ITS BAR at +1 C | prize
+  2021-01-22 POSSIBLE     19/31 | warmer 14/31 | colder 19/31 | FALLS UNDER ITS BAR at +1 C | prize (park closed)
+  2021-12-10 FLY TOMORROW 30/31 | warmer 28/31 | colder 30/31 | holds at +1 C | prize
+  2022-12-06 POSSIBLE     21/31 | warmer 13/31 | colder 28/31 | FALLS UNDER ITS BAR at +1 C | prize
+  2023-02-19 POSSIBLE     23/31 | warmer 23/31 | colder 23/31 | holds at +1 C | snow no view
+  2023-03-02 POSSIBLE     19/31 | warmer 18/31 | colder 19/31 | FALLS UNDER ITS BAR at +1 C | prize (park closed)
+  2023-03-26 POSSIBLE     20/31 | warmer 14/31 | colder 20/31 | FALLS UNDER ITS BAR at +1 C | part
+  2024-02-27 FLY TOMORROW 28/31 | warmer 27/31 | colder 28/31 | FALLS UNDER ITS BAR at +1 C | prize
+  2025-03-09 POSSIBLE     26/31 | warmer 26/31 | colder 26/31 | holds at +1 C | prize
+  2026-02-13 FLY TOMORROW 29/31 | warmer 29/31 | colder 29/31 | holds at +1 C | prize (park closed)
+===== R5: every call (present rule, 6 in 10 and up), the count as issued / 1 C warmer / 1 C colder
+  2000-02-18 POSSIBLE      3/ 5 | warmer  2/ 5 | colder  3/ 5 | FALLS UNDER ITS BAR at +1 C | prize
+  2001-01-06 POSSIBLE      3/ 5 | warmer  2/ 5 | colder  3/ 5 | FALLS UNDER ITS BAR at +1 C | prize
+  2001-11-26 POSSIBLE      4/ 5 | warmer  0/ 5 | colder  4/ 5 | FALLS UNDER ITS BAR at +1 C | prize
+  2002-12-11 POSSIBLE      4/ 5 | warmer  1/ 5 | colder  5/ 5 | FALLS UNDER ITS BAR at +1 C | prize
+  2002-12-24 POSSIBLE      3/ 5 | warmer  2/ 5 | colder  5/ 5 | FALLS UNDER ITS BAR at +1 C | snow no view
+  2003-12-07 POSSIBLE      3/ 5 | warmer  2/ 5 | colder  5/ 5 | FALLS UNDER ITS BAR at +1 C | prize
+  2003-12-26 POSSIBLE      3/ 5 | warmer  3/ 5 | colder  3/ 5 | holds at +1 C | prize
+  2004-01-28 POSSIBLE      4/ 5 | warmer  2/ 5 | colder  4/ 5 | FALLS UNDER ITS BAR at +1 C | prize
+  2004-02-22 FLY TOMORROW  5/ 5 | warmer  4/ 5 | colder  5/ 5 | FALLS UNDER ITS BAR at +1 C | prize
+  2005-12-28 POSSIBLE      3/ 5 | warmer  1/ 5 | colder  4/ 5 | FALLS UNDER ITS BAR at +1 C | nothing
+  2006-01-11 POSSIBLE      3/ 5 | warmer  2/ 5 | colder  3/ 5 | FALLS UNDER ITS BAR at +1 C | prize
+  2006-02-25 FLY TOMORROW  5/ 5 | warmer  5/ 5 | colder  5/ 5 | holds at +1 C | prize
+  2006-03-18 POSSIBLE      3/ 5 | warmer  3/ 5 | colder  4/ 5 | holds at +1 C | prize
+  2007-02-19 FLY TOMORROW  5/ 5 | warmer  3/ 5 | colder  5/ 5 | FALLS UNDER ITS BAR at +1 C | prize
+  2007-03-24 POSSIBLE      4/ 5 | warmer  1/ 5 | colder  4/ 5 | FALLS UNDER ITS BAR at +1 C | prize
+  2007-12-15 POSSIBLE      3/ 5 | warmer  1/ 5 | colder  4/ 5 | FALLS UNDER ITS BAR at +1 C | prize
+  2008-01-01 POSSIBLE      4/ 5 | warmer  4/ 5 | colder  4/ 5 | holds at +1 C | prize
+  2008-02-17 POSSIBLE      3/ 5 | warmer  3/ 5 | colder  4/ 5 | holds at +1 C | part
+  2008-12-19 FLY TOMORROW  5/ 5 | warmer  5/ 5 | colder  5/ 5 | holds at +1 C | prize
+  2009-02-06 POSSIBLE      3/ 5 | warmer  3/ 5 | colder  4/ 5 | holds at +1 C | prize
+  2010-11-17 POSSIBLE      4/ 5 | warmer  4/ 5 | colder  4/ 5 | holds at +1 C | prize
+  2011-02-12 POSSIBLE      4/ 5 | warmer  4/ 5 | colder  4/ 5 | holds at +1 C | prize
+  2011-02-22 POSSIBLE      4/ 5 | warmer  4/ 5 | colder  4/ 5 | holds at +1 C | prize
+  2012-01-17 POSSIBLE      3/ 5 | warmer  2/ 5 | colder  3/ 5 | FALLS UNDER ITS BAR at +1 C | part
+  2012-03-14 POSSIBLE      4/ 5 | warmer  4/ 5 | colder  4/ 5 | holds at +1 C | prize
+  2012-03-29 POSSIBLE      4/ 5 | warmer  0/ 5 | colder  4/ 5 | FALLS UNDER ITS BAR at +1 C | part
+  2014-03-29 POSSIBLE      3/ 5 | warmer  1/ 5 | colder  3/ 5 | FALLS UNDER ITS BAR at +1 C | prize
+  2015-12-22 POSSIBLE      4/ 5 | warmer  4/ 5 | colder  4/ 5 | holds at +1 C | prize
+  2016-01-02 POSSIBLE      3/ 5 | warmer  2/ 5 | colder  3/ 5 | FALLS UNDER ITS BAR at +1 C | prize
+  2016-01-27 POSSIBLE      3/ 5 | warmer  2/ 5 | colder  5/ 5 | FALLS UNDER ITS BAR at +1 C | prize
+  2016-03-03 POSSIBLE      3/ 5 | warmer  0/ 5 | colder  4/ 5 | FALLS UNDER ITS BAR at +1 C | nothing
+  2016-11-24 POSSIBLE      3/ 5 | warmer  2/ 5 | colder  4/ 5 | FALLS UNDER ITS BAR at +1 C | nothing
+  2017-01-16 POSSIBLE      4/ 5 | warmer  4/ 5 | colder  4/ 5 | holds at +1 C | prize
+  2017-03-02 POSSIBLE      3/ 5 | warmer  3/ 5 | colder  5/ 5 | holds at +1 C | prize
+  2018-02-26 POSSIBLE      3/ 5 | warmer  3/ 5 | colder  3/ 5 | holds at +1 C | prize
+  2019-01-30 POSSIBLE      4/ 5 | warmer  3/ 5 | colder  4/ 5 | holds at +1 C | prize
+  2019-02-06 POSSIBLE      4/ 5 | warmer  4/ 5 | colder  5/ 5 | holds at +1 C | prize
+  2019-11-24 POSSIBLE      3/ 5 | warmer  3/ 5 | colder  3/ 5 | holds at +1 C | snow no view
+===== ecmwf: every call (present rule, 6 in 10 and up), the count as issued / 1 C warmer / 1 C colder
+  2024-02-27 POSSIBLE     45/51 | warmer 44/51 | colder 45/51 | holds at +1 C | prize
+  2026-02-13 POSSIBLE     45/51 | warmer 44/51 | colder 45/51 | holds at +1 C | prize (park closed)
+
+===== does "holds at +1 C" predict the prize?
+  big all calls: holds at +1 C: 5 prizes of 7 (71%) | falls under its bar: 7 of 8 (88%) | difference -16 points, winters resampled 90% -46 to +0, above 0 in 5%
+  big FLY TOMORROW: holds at +1 C: 4 prizes of 4 (100%) | falls under its bar: 3 of 3 (100%) | difference +0 points, winters resampled 90% +0 to +0, above 0 in 0%
+  big POSSIBLE: holds at +1 C: 1 prizes of 3 (33%) | falls under its bar: 4 of 5 (80%) | difference -47 points, winters resampled 90% -100 to +0, above 0 in 0%
+  big by the share at +1 C: A: 9 in 10+: 4 of 4 | B: 6 to 9 in 10: 4 of 6 | C: under 6 in 10: 4 of 5
+  big by how far the count drops at +1 C: drop 1 to 3 in 10: 2 of 3 | drop 3 in 10+: 1 of 1 | drop under 1 in 10: 9 of 11
+  R5 all calls: holds at +1 C: 16 prizes of 18 (89%) | falls under its bar: 14 of 20 (70%) | difference +19 points, winters resampled 90% -6 to +42, above 0 in 90%
+  R5 FLY TOMORROW: holds at +1 C: 2 prizes of 2 (100%) | falls under its bar: 2 of 2 (100%) | difference +0 points, winters resampled 90% +0 to +0, above 0 in 0%
+  R5 POSSIBLE: holds at +1 C: 14 prizes of 16 (88%) | falls under its bar: 12 of 18 (67%) | difference +21 points, winters resampled 90% -6 to +44, above 0 in 90%
+  R5 by the share at +1 C: A: 9 in 10+: 2 of 2 | B: 6 to 9 in 10: 16 of 18 | C: under 6 in 10: 12 of 18
+  R5 by how far the count drops at +1 C: drop 1 to 3 in 10: 8 of 11 | drop 3 in 10+: 7 of 10 | drop under 1 in 10: 15 of 17
+
+===== supplementary, not in the plan: the old plan's calls (no travel rule), 6 in 10 and up, graded on the two aimed days
+  big all: holds at +1 C: 14 prizes of 15 (93%) | falls under its bar: 10 of 17 (59%) | difference +35 points, winters resampled 90% +15 to +53, above 0 in 99%
+  big 9 in 10: holds at +1 C: 2 prizes of 2 (100%) | falls under its bar: 4 of 4 (100%) | difference +0 points, winters resampled 90% +0 to +0, above 0 in 0%
+  big 6-8 in 10: holds at +1 C: 12 prizes of 13 (92%) | falls under its bar: 6 of 13 (46%) | difference +46 points, winters resampled 90% +21 to +78, above 0 in 99%
+  R5 all: holds at +1 C: 24 prizes of 54 (44%) | falls under its bar: 26 of 58 (45%) | difference -0 points, winters resampled 90% -18 to +17, above 0 in 51%
+  R5 9 in 10: holds at +1 C: 0 prizes of 2 (0%) | falls under its bar: 5 of 8 (62%) | difference -62 points, winters resampled 90% -100 to -30, above 0 in 0%
+  R5 6-8 in 10: holds at +1 C: 24 prizes of 52 (46%) | falls under its bar: 21 of 50 (42%) | difference +4 points, winters resampled 90% -15 to +22, above 0 in 65%

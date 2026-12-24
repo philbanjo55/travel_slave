@@ -1,0 +1,75 @@
+--- watch.py
++++ watch.py
+@@ -227,6 +227,41 @@
+             if w is None or w + 1e-9 < THR: break
+             e -= 1
+         return e
++    SNOW_IN = float(FLY.get('real_snow_in', 1.0)); SNOW_SHARE = float(FLY.get('real_snow_share', 0.5)); SNOW_MODE = FLY.get('snow_timing', 'off')
++    def real_snow(src, n):
++        """is day n (0 = today) a day of REAL snow: `real_snow_in` inches or more in the next morning's report in
++        `real_snow_share` of the versions? Rain and a dusting do not count. None = not covered."""
++        off = run[src]
++        if off is None: return None
++        k = tot = 0; m_ = n + off
++        for m in data[src].values():
++            s = m.snow.get(m_ + 1)
++            if s is None: continue
++            tot += 1; k += (s + 1e-9 >= SNOW_IN)
++        return (k / tot + 1e-9 >= SNOW_SHARE) if tot else None
++    def snow_start(src, L):
++        """as storm_start, counting only days of real snow: days from today to the first real-snow day of the storm
++        before a clear day L days ahead (L itself if none is called before it)"""
++        e = None
++        for n in (L - 1, L - 2, L):
++            if n < 0 or n > 8: continue
++            if real_snow(src, n): e = n; break
++        if e is None: return L
++        while e - 1 >= 0:
++            if not real_snow(src, e - 1): break
++            e -= 1
++        return e
++    def at_temp(src, L, dt_c):
++        """(versions calling the clear day L ahead, versions counted) if every 850 hPa temperature were dt_c warmer:
++        the same water and the same dry test, the snow worked out again"""
++        off = run[src]; n = L + off; k = tot = 0
++        for key in data[src]:
++            m = C.Member(RAWP[(src, today - off * day, key)], {h: t + dt_c for h, t in RAWT[(src, today - off * day, key)].items()})
++            for j in m.snow: m.snow[j] *= RULE['scale'][src]
++            h = [C.member_hit(m, j, 1.0, NEED) for j in (n, n + 1)]
++            if None in h: continue
++            tot += 1; k += any(h)
++        return k, tot
+     def storm_total(src, a, b):
+         """median over the versions of the snow (in) in the reports of days a+1 .. b from today"""
+         off = run[src]; v = []
+@@ -300,6 +335,12 @@
+             if c is None or L < 2: continue
+             sf = storm_start(src, L); w1 = wet(src, 1); dry1 = w1 is not None and w1 + 1e-9 < THR
+             timing = sf == 2 and dry1; inwin = FLY['lead_min'] <= L <= FLY['lead_max']
++            # be in before the SNOW: no real snow today or tomorrow, and the storm's first real-snow day is the day after
++            # (rain or a dusting on the way in is allowed). 'either' lets it stand in for the dry-day timing; 'info' only reports it.
++            rs = snow_start(src, L) if SNOW_MODE != 'off' else None
++            snow_timing = rs == 2 and real_snow(src, 0) is False and real_snow(src, 1) is False
++            by_snow = SNOW_MODE == 'either' and snow_timing and not timing
++            if by_snow: timing = True
+             if inwin and timing and ok(src, c, FLY['strong']): l2 = 'FLY TOMORROW'
+             elif inwin and timing and ok(src, c, FLY['possible']): l2 = 'POSSIBLE'
+             elif ok(src, c, FLY['possible']) and (sf < 2 or (sf == 2 and not dry1)): l2 = 'LATE'
+@@ -316,6 +357,17 @@
+                         clear_day=str(X), clear_day_most_likely=str(likely), versions_clear_on_first_day=on, versions_clear_only_the_day_after=later,
+                         stay_through=str(X + day), fly_home_from=str(X + 2 * day), storm_snow_in=storm_total(src, sf, L))
+             cand['rain_risk'] = rain_risk(src, L)
++            if SNOW_MODE != 'off':
++                cand['real_snow_starts'] = str(today + rs * day); cand['real_snow_starts_in_days'] = rs
++                cand['in_before_real_snow_if_fly_tomorrow'] = bool(snow_timing)
++                if by_snow and l2 in ('FLY TOMORROW', 'POSSIBLE'):
++                    cand['timing_by'] = 'snow'
++                    cand['travel_day_note'] = f"rain or a dusting is forecast on the way in (under {SNOW_IN:g} in by most versions); the first day with {SNOW_IN:g} in+ is {today + 2 * day}"
++                elif l2 == 'LATE' and snow_timing and inwin:
++                    cand['late_only_by_rain_or_dusting'] = True
++                    cand['would_be_if_rain_did_not_count'] = 'FLY TOMORROW' if ok(src, c, FLY['strong']) else 'POSSIBLE'
++                wm, cm = at_temp(src, L, 1.0), at_temp(src, L, -1.0)
++                cand['calling_if_1c_warmer'] = wm[0]; cand['calling_if_1c_colder'] = cm[0]
+             if l2 == 'POSSIBLE' and c[0] / c[1] + 1e-9 >= FLY['strong']:
+                 cand['short_run'] = f"{c[1]} of {NOMINAL[src]} versions arrived and {c[0]} of them call the clear day of {X}: that clears the strong bar among those that arrived, but too few arrived to call FLY TOMORROW. Read the run again later."
+                 note(f'{src}: ' + cand['short_run'], first=True)

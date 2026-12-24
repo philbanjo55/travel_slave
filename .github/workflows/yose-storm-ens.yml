@@ -38,6 +38,8 @@ jobs:
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json, os
           out = []
+          for ym in ('2023-01', '2023-02', '2023-03'):      # the closure winter, from ECMWF's own bucket (18 Jan 2023 on)
+              if not os.path.exists(f'tools/yose_storm/ecmwf/{ym}.csv.gz'): out.append(f'ecmwf:{ym}')
           for src, y0 in (('ecmwf', 2023), ('gefs', 2020)):
               for y in range(y0, 2027):
                   for ym in [f'{y}-11', f'{y}-12', f'{y + 1}-01', f'{y + 1}-02', f'{y + 1}-03']:

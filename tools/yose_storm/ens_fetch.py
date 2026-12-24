@@ -11,6 +11,7 @@ import sys, os, gzip, json, time, calendar, datetime as dt, urllib.request, conc
 LAT, LON = 37.7456, -119.5936
 here = os.path.dirname(os.path.abspath(__file__))
 EC = 'https://storage.googleapis.com/ecmwf-open-data'
+EC_AWS = 'https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com'
 GE = 'https://noaa-gefs-pds.s3.amazonaws.com'
 
 
@@ -45,8 +46,9 @@ def ecmwf_step(args):
     """one step file of one start day: [(member, param, value)]"""
     init, step, want = args[:3]; cyc = args[3] if len(args) > 3 else 0
     out = []
-    for path in ('ifs/0p25', '0p4-beta', 'ifs/0p4-beta'):
-        base = f'{EC}/{init}/{cyc:02d}z/{path}/enfo/{init}{cyc:02d}0000-{step}h-enfo-ef'
+    # the Google mirror first; runs before Nov 2023 are only in ECMWF's own bucket on AWS (from 18 Jan 2023)
+    hosts = (EC,) if init >= '20231101' else (EC, EC_AWS)
+    for base in (f'{h}/{init}/{cyc:02d}z/{path}/enfo/{init}{cyc:02d}0000-{step}h-enfo-ef' for h in hosts for path in ('ifs/0p25', '0p4-beta', 'ifs/0p4-beta')):
         idx = get(base + '.index')
         if idx: break
     else:
@@ -153,7 +155,7 @@ def main():
     src, ym = sys.argv[1], sys.argv[2]; max_days = int(sys.argv[3]) if len(sys.argv) > 3 else 0
     y, m = int(ym[:4]), int(ym[5:7])
     days = [dt.date(y, m, d) for d in range(1, calendar.monthrange(y, m)[1] + 1)]
-    lo = dt.date(2023, 7, 12) if src == 'ecmwf' else dt.date(2017, 1, 1) if src == 'gefs11' else dt.date(2020, 10, 1)
+    lo = dt.date(2023, 1, 18) if src == 'ecmwf' else dt.date(2017, 1, 1) if src == 'gefs11' else dt.date(2020, 10, 1)
     hi = dt.date(2020, 9, 22) if src == 'gefs11' else dt.date.today() - dt.timedelta(days=1)
     days = [d for d in days if lo <= d <= hi]
     if max_days: days = days[:max_days]

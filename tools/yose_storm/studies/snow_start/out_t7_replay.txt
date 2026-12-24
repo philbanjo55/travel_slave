@@ -1,0 +1,53 @@
+== gefs11 alone (21 versions, 2017-2020): 544 mornings | patch off: identical output on 544 | info: same levels and verdict on 544
+   verdicts now: {'none': 415, 'WATCHING': 54, 'LATE': 43, 'UNDER THE BAR': 11, 'HEADS-UP': 14, 'FLY TOMORROW': 4, 'POSSIBLE': 3}
+   verdicts with "either": {'none': 415, 'WATCHING': 54, 'LATE': 42, 'UNDER THE BAR': 11, 'HEADS-UP': 14, 'FLY TOMORROW': 4, 'POSSIBLE': 4}
+   mornings whose VERDICT changes with "either" (1):
+     2018-11-27: LATE -> POSSIBLE (gefs 13/21, clear day 2018-12-02; rain/dusting starts 2018-11-28, real snow starts 2018-11-29)
+   cells (morning, days ahead) whose level changes with "either": 1
+   info mode: LATE calls flagged "late only by rain or a dusting" (1):
+     2018-11-27: clear day 2018-12-02 (gefs 13/21) would be POSSIBLE; real snow starts 2018-11-29
+== gefs alone (31 versions, Nov 2020 on): 959 mornings | patch off: identical output on 959 | info: same levels and verdict on 959
+   verdicts now: {'none': 805, 'WATCHING': 68, 'HEADS-UP': 19, 'POSSIBLE': 6, 'UNDER THE BAR': 10, 'LATE': 47, 'FLY TOMORROW': 4}
+   verdicts with "either": {'none': 805, 'WATCHING': 68, 'HEADS-UP': 19, 'POSSIBLE': 9, 'UNDER THE BAR': 10, 'LATE': 43, 'FLY TOMORROW': 5}
+   mornings whose VERDICT changes with "either" (4):
+     2021-12-22: LATE -> POSSIBLE (gefs 19/31, clear day 2021-12-26; rain/dusting starts None, real snow starts 2021-12-24)
+     2021-12-23: LATE -> POSSIBLE (gefs 24/31, clear day 2021-12-28; rain/dusting starts None, real snow starts 2021-12-25)
+     2022-12-08: LATE -> FLY TOMORROW (gefs 30/31, clear day 2022-12-12; rain/dusting starts None, real snow starts 2022-12-10)
+     2026-02-14: LATE -> POSSIBLE (gefs 25/31, clear day 2026-02-19; rain/dusting starts 2026-02-15, real snow starts 2026-02-16)
+   cells (morning, days ahead) whose level changes with "either": 9
+   info mode: LATE calls flagged "late only by rain or a dusting" (9):
+     2021-12-22: clear day 2021-12-26 (gefs 19/31) would be POSSIBLE; real snow starts 2021-12-24
+     2021-12-23: clear day 2021-12-26 (gefs 20/31) would be POSSIBLE; real snow starts 2021-12-25
+     2021-12-23: clear day 2021-12-27 (gefs 22/31) would be POSSIBLE; real snow starts 2021-12-25
+     2021-12-23: clear day 2021-12-28 (gefs 24/31) would be POSSIBLE; real snow starts 2021-12-25
+     2022-12-08: clear day 2022-12-11 (gefs 20/31) would be POSSIBLE; real snow starts 2022-12-10
+     2022-12-08: clear day 2022-12-12 (gefs 30/31) would be FLY TOMORROW; real snow starts 2022-12-10
+     2022-12-08: clear day 2022-12-13 (gefs 30/31) would be FLY TOMORROW; real snow starts 2022-12-10
+     2026-02-14: clear day 2026-02-18 (gefs 22/31) would be POSSIBLE; real snow starts 2026-02-16
+     2026-02-14: clear day 2026-02-19 (gefs 25/31) would be POSSIBLE; real snow starts 2026-02-16
+== ecmwf alone (Nov 2023 on): 506 mornings | patch off: identical output on 506 | info: same levels and verdict on 506
+   verdicts now: {'none': 423, 'WATCHING': 62, 'LATE': 14, 'HEADS-UP': 4, 'POSSIBLE': 3}
+   verdicts with "either": {'none': 423, 'WATCHING': 62, 'LATE': 12, 'HEADS-UP': 4, 'POSSIBLE': 4, 'FLY TOMORROW': 1}
+   mornings whose VERDICT changes with "either" (2):
+     2024-02-28: LATE -> FLY TOMORROW (ecmwf 48/51, clear day 2024-03-03; rain/dusting starts 2024-02-29, real snow starts 2024-03-01)
+     2026-02-14: LATE -> POSSIBLE (ecmwf 37/51, clear day 2026-02-20; rain/dusting starts 2026-02-15, real snow starts 2026-02-16)
+   cells (morning, days ahead) whose level changes with "either": 5
+   info mode: LATE calls flagged "late only by rain or a dusting" (5):
+     2024-02-28: clear day 2024-03-02 (ecmwf 34/51) would be POSSIBLE; real snow starts 2024-03-01
+     2024-02-28: clear day 2024-03-03 (ecmwf 48/51) would be FLY TOMORROW; real snow starts 2024-03-01
+     2024-02-28: clear day 2024-03-04 (ecmwf 48/51) would be FLY TOMORROW; real snow starts 2024-03-01
+     2026-02-14: clear day 2026-02-19 (ecmwf 35/51) would be POSSIBLE; real snow starts 2026-02-16
+     2026-02-14: clear day 2026-02-20 (ecmwf 37/51) would be POSSIBLE; real snow starts 2026-02-16
+== both forecasts as live (Nov 2023 on): 506 mornings | patch off: identical output on 506 | info: same levels and verdict on 506
+   verdicts now: {'none': 409, 'HEADS-UP': 11, 'WATCHING': 62, 'LATE': 15, 'FLY TOMORROW': 3, 'POSSIBLE': 2, 'UNDER THE BAR': 4}
+   verdicts with "either": {'none': 409, 'HEADS-UP': 11, 'WATCHING': 62, 'LATE': 13, 'FLY TOMORROW': 4, 'POSSIBLE': 3, 'UNDER THE BAR': 4}
+   mornings whose VERDICT changes with "either" (2):
+     2024-02-28: LATE -> FLY TOMORROW (ecmwf 48/51, clear day 2024-03-03; rain/dusting starts 2024-02-29, real snow starts 2024-03-01)
+     2026-02-14: LATE -> POSSIBLE (gefs 25/31, clear day 2026-02-19; rain/dusting starts 2026-02-15, real snow starts 2026-02-16)
+   cells (morning, days ahead) whose level changes with "either": 6
+   info mode: LATE calls flagged "late only by rain or a dusting" (5):
+     2024-02-28: clear day 2024-03-02 (ecmwf 34/51) would be POSSIBLE; real snow starts 2024-03-01
+     2024-02-28: clear day 2024-03-03 (ecmwf 48/51) would be FLY TOMORROW; real snow starts 2024-03-01
+     2026-02-14: clear day 2026-02-18 (gefs 22/31) would be POSSIBLE; real snow starts 2026-02-16
+     2026-02-14: clear day 2026-02-19 (gefs 25/31) would be POSSIBLE; real snow starts 2026-02-16
+     2026-02-14: clear day 2026-02-20 (ecmwf 37/51) would be POSSIBLE; real snow starts 2026-02-16
