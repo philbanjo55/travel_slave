@@ -6451,8 +6451,10 @@ def pf_days():
                 # "53 min drive, arrives 1h late" into the 5:08 PM motel row (run 47464313327)
                 if 'overlap' not in t and not (re.search(r'arrives .* late', t) and pf_row_end(b) == pf_min(b['time'])):
                     bad6.append(f"{date}: {t!r} between {a['desc']} (to {pf_row_end(a)}) and {b['desc']}: overlap not said")
-                elif said_overlap(t) is not None and abs(said_overlap(t) + gap) > 1:
-                    bad6.append(f"{date}: {t!r} but {a['desc']} (to {pf_row_end(a)}) and {b['desc']} overlap by {-gap} min")
+                # a second stop that ends before the first one does overlaps only for its own length (24 Dec: Cunningham
+                # 12:30 - 1:15 PM inside Snake River's 12:00 - 1:25 PM is 45 min, not 55)
+                elif said_overlap(t) is not None and abs(said_overlap(t) - max(0, min(-gap, (pf_row_end(b) or 0) - pf_min(b['time']) or -gap))) > 1:
+                    bad6.append(f"{date}: {t!r} but {a['desc']} (to {pf_row_end(a)}) and {b['desc']} (to {pf_row_end(b)}) overlap by less or more")
                 else:
                     ev6.append(f'{date}: {t}')
             elif 'between stops' in t:
@@ -8469,9 +8471,18 @@ def pf_stop_pages():
         pf_check('S5', over and bool(marked) and not past_best, f"over {over}; {marked[:1]}; past best-day tiles {past_best}", pg['caps'][-1])
         pf_back_to_trip()
     # S9: a long stay ahead (the Moulton barns first) is judged over the stay
-    ls = pf_find_visit(srv, lambda s: rated(s) and 'Moulton' in s['name'] and int(s.get('duration_minutes') or 0) >= 45, None, ahead=True) \
-        or pf_find_visit(srv, lambda s: rated(s) and int(s.get('duration_minutes') or 0) >= 45, None, ahead=True)
-    pg = pf_stop(ls, 'stay', weather=False) if ls else None
+    # (srv['over'] is as of the run's start: a stay that ended since is over on its page, and the next one is read, 24 Dec)
+    gone, ls, pg = [], None, None
+    for _ in range(3):
+        long_stay = lambda s: rated(s) and int(s.get('duration_minutes') or 0) >= 45 and not any(s is g for g in gone)
+        ls = pf_find_visit(srv, lambda s: long_stay(s) and 'Moulton' in s['name'], None, ahead=True) or pf_find_visit(srv, long_stay, None, ahead=True)
+        pg = pf_stop(ls, 'stay', weather=False) if ls else None
+        if pg is None or 'This visit is over' not in pg['texts']:
+            break
+        print(f"INFO proof S9: {ls['date']} {ls['name'][:30]} ended since the run began, next stay", flush=True)
+        gone.append(ls)
+        pf_back_to_trip()
+        ls = pg = None
     if pg is None:
         pf_check('S9', None if ls is None else False, 'no long stay ahead' if ls is None else f"{ls['name']} page did not open")
     else:
