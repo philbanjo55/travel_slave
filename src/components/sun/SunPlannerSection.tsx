@@ -62,6 +62,8 @@ type Props = {
   // The stop page shows another day than the stop's own (7 Dec 2026, F1: a T visit on that day): sun, 3D and the slider
   // on that date, the slider from timeLabel (T's time there).
   viewDate?: string | null;
+  // Laptop (web) only: height of the 3D / map / photo view when the section has a wide column. Unset = 208, as on the phone.
+  viewH?: number;
 };
 
 export default function SunPlannerSection(props: Props) {
@@ -80,7 +82,7 @@ class SectionGuard extends React.Component<{ children: React.ReactNode }, { fail
   render() { return this.state.failed ? null : this.props.children; }
 }
 
-function SunPlannerInner({ tripId, stopId, timeLabel, stopName, stopPhotos, stopCoords, offDayDate, viewDate }: Props) {
+function SunPlannerInner({ tripId, stopId, timeLabel, stopName, stopPhotos, stopCoords, offDayDate, viewDate, viewH }: Props) {
   const { stop, ready, plan } = useSunStopState(tripId, stopId, offDayDate ?? null, viewDate ?? null);
   const [editing, setEditing] = useState(false);
   const [editVantageId, setEditVantageId] = useState<string | null>(null);
@@ -105,7 +107,7 @@ function SunPlannerInner({ tripId, stopId, timeLabel, stopName, stopPhotos, stop
   }
   return (
     <>
-      <Planner stop={stop} tripId={tripId} stopId={stopId} timeLabel={timeLabel} onEdit={openEditor} plan={plan} stopName={stopName} stopPhotos={stopPhotos} />
+      <Planner stop={stop} tripId={tripId} stopId={stopId} timeLabel={timeLabel} onEdit={openEditor} plan={plan} stopName={stopName} stopPhotos={stopPhotos} viewH={viewH} />
       {editor}
     </>
   );
@@ -129,7 +131,7 @@ async function savedStars(stopIds: string[]): Promise<Record<string, string | nu
   } catch { return {}; }
 }
 
-function Planner({ stop, tripId, stopId, timeLabel, onEdit, plan, stopName, stopPhotos }: { stop: SunStop; tripId?: string | null; stopId?: string | null; timeLabel?: string | null; onEdit: (vantageId?: string | null) => void; plan?: SunPlan | null; stopName?: string | null; stopPhotos?: any[] }) {
+function Planner({ stop, tripId, stopId, timeLabel, onEdit, plan, stopName, stopPhotos, viewH: VH = 208 }: { viewH?: number; stop: SunStop; tripId?: string | null; stopId?: string | null; timeLabel?: string | null; onEdit: (vantageId?: string | null) => void; plan?: SunPlan | null; stopName?: string | null; stopPhotos?: any[] }) {
   const shotChecks = useShotChecks(stopId);   // shots checked off here (hold a chip: Phil, 18 Nov 2026)
   const checkShot = (vid: string) => { if (stopId) toggleShotCheck(stopId, vid).catch(() => {}); };
   const stopMinute = parseTimeLabel(timeLabel);
@@ -309,7 +311,7 @@ function Planner({ stop, tripId, stopId, timeLabel, onEdit, plan, stopName, stop
       </View>
 
       {tab === 'map' ? (
-        <SunMapPanel pair={pair} light={light} moon={moon} riseAz={events.riseAz} setAz={events.setAz} height={208} />
+        <SunMapPanel pair={pair} light={light} moon={moon} riseAz={events.riseAz} setAz={events.setAz} height={VH} />
       ) : tab === 'overhead' ? (
         <View style={{ gap: 6 }}>
           {overLook === '3d' ? (
@@ -319,7 +321,7 @@ function Planner({ stop, tripId, stopId, timeLabel, onEdit, plan, stopName, stop
               onPick={pickPair}
               sun={light.sun}
               shaded={light.label === 'in shadow'}
-              height={208}
+              height={VH}
               fullBar={overBar}
               day0={day0}
               tripId={tripId}
@@ -332,7 +334,7 @@ function Planner({ stop, tripId, stopId, timeLabel, onEdit, plan, stopName, stop
               onPick={pickPair}
               sun={light.sun}
               shaded={light.label === 'in shadow'}
-              height={208}
+              height={VH}
               fullBar={overBar}
               placeName={stopName}
             />
@@ -353,22 +355,22 @@ function Planner({ stop, tripId, stopId, timeLabel, onEdit, plan, stopName, stop
           </View>
         </View>
       ) : tab === 'horizon' ? (
-        <SunHorizonPanel pair={pair} day0={day0} light={light} moon={moon} />
+        <SunHorizonPanel pair={pair} day0={day0} light={light} moon={moon} height={VH === 208 ? undefined : VH} />
       ) : tab === '3d' ? (
         full3d ? (
-          <View style={styles.fullNote}><Text style={styles.fullNoteText}>Showing full screen</Text></View>
+          <View style={[styles.fullNote, { height: VH }]}><Text style={styles.fullNoteText}>Showing full screen</Text></View>
         ) : !nv.near ? (
           // the 3D view starts once this part of the page is (nearly) on screen, never while the stop page opens
           <View ref={nv.ref} collapsable={false} onLayout={nv.onLayout}>
-            <TouchableOpacity onPress={nv.start} style={styles.fullNote} accessibilityRole="button" accessibilityLabel="3D loads here. Tap to load now">
+            <TouchableOpacity onPress={nv.start} style={[styles.fullNote, { height: VH }]} accessibilityRole="button" accessibilityLabel="3D loads here. Tap to load now">
               <Text style={styles.fullNoteText}>3D loads here</Text>
             </TouchableOpacity>
           </View>
         ) : (
-          <Sun3DPanel pair={pair} placeName={stopName} tripId={tripId} sun={light.sun} day0={day0} height={208} onJump={setMinute} onFull={() => setFull3d(true)} hdOn={hd3d} onHd={setHd3d} others={stop.pairs} onPickOther={vid => { const k = stop.pairs.findIndex(p => p.vantage_id === vid); if (k >= 0) { chosen.current = true; setPairIdx(k); } }} />
+          <Sun3DPanel pair={pair} placeName={stopName} tripId={tripId} sun={light.sun} day0={day0} height={VH} onJump={setMinute} onFull={() => setFull3d(true)} hdOn={hd3d} onHd={setHd3d} others={stop.pairs} onPickOther={vid => { const k = stop.pairs.findIndex(p => p.vantage_id === vid); if (k >= 0) { chosen.current = true; setPairIdx(k); } }} />
         )
       ) : (
-        <PhotoPanel pair={pair} onOpen={() => openPhoto(pair)} onAdd={() => onEdit(pair.vantage_id)} />
+        <PhotoPanel pair={pair} onOpen={() => openPhoto(pair)} onAdd={() => onEdit(pair.vantage_id)} height={VH} />
       )}
 
       <View style={styles.timeRow}>
@@ -577,10 +579,10 @@ function PairThumb({ pair, size, onOpen }: { pair: Pair; size: number; onOpen?: 
   );
 }
 
-function PhotoPanel({ pair, onOpen, onAdd }: { pair: Pair; onOpen: () => void; onAdd: () => void }) {
+function PhotoPanel({ pair, onOpen, onAdd, height }: { pair: Pair; onOpen: () => void; onAdd: () => void; height: number }) {
   if (!pair.photo_id) {
     return (
-      <View style={[styles.photoPanel, styles.photoEmpty]}>
+      <View style={[styles.photoPanel, styles.photoEmpty, { height }]}>
         <Text style={styles.photoEmptyText}>No reference photo for {shotTitle(pair)} yet.</Text>
         <TouchableOpacity onPress={onAdd} style={styles.photoAddBtn} accessibilityRole="button">
           <Text style={styles.photoAddText}>＋ Add a reference photo</Text>
@@ -590,7 +592,7 @@ function PhotoPanel({ pair, onOpen, onAdd }: { pair: Pair; onOpen: () => void; o
   }
   return (
     <TouchableOpacity activeOpacity={0.9} onPress={onOpen} accessibilityLabel={`Open the reference photo for ${pairTitle(pair)}`}>
-      <VantagePhoto id={pair.photo_id} url={pair.photo_url} style={styles.photoPanel} resizeMode="contain" />
+      <VantagePhoto id={pair.photo_id} url={pair.photo_url} style={[styles.photoPanel, { height }]} resizeMode="contain" />
       <View style={styles.photoCap} pointerEvents="none">
         <Text style={styles.photoCapText} numberOfLines={1}>{pairTitle(pair)}</Text>
       </View>

@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { Platform } from 'react-native';
 import { NavigationContainer, DarkTheme, createNavigationContainerRef } from '@react-navigation/native';
 import * as Notifications from 'expo-notifications';
 import { PLANNER_ON } from '../utils/variant';
@@ -23,6 +24,7 @@ import DayReviewScreen from '../screens/DayReviewScreen';
 import PhotoSpotScreen from '../screens/PhotoSpotScreen';
 import { resumePhotoSpots } from '../services/photoSpot';
 import { colors } from '../theme';
+import { WideScreen } from './WideScreen';
 
 export type RootStackParamList = {
   Trips: undefined;
@@ -99,6 +101,9 @@ export default function RootNavigator() {
   return (
     <NavigationContainer theme={navigationTheme} ref={navigationRef}>
       <Stack.Navigator
+        // laptop (web) only: a centred column in a wide browser window; the phone gets no wrapper at all
+        // (the library calls this as a plain function, so it must hand back an element, not use hooks itself)
+        screenLayout={Platform.OS === 'web' ? (p => <WideScreen route={p.route}>{p.children}</WideScreen>) : undefined}
         screenOptions={{
           headerShown: false,
           cardStyle: { backgroundColor: colors.background },

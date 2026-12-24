@@ -3272,7 +3272,23 @@ def cam_row_checks():
             C.tap(lb['xy']); time.sleep(2.0); st = C.capture(1); cap = caption(st)
             ok = (want in cap) if want else ("doesn't cover" not in cap and 'edge of the lens' not in cap)
             V.check(f'cam{tag}-cover-{n}', ok, cap[:100] or 'no caption')
+    # 4x10 (24 Dec 2026): a switch shown only while the 8x10 is chosen; half the sheet as its own frame, same four lenses
+    SW = '4 by 10: half of the 8 by 10 sheet'
+    sw = cam(st, SW)
+    V.check('cam410-switch', sw is not None, 'shown with the 8x10 chosen' if sw else 'no 4x10 switch on the 8x10')
+    if sw is not None:
+        C.tap(sw['xy']); time.sleep(2.5); st = C.capture(1)
+        cap, ls = caption(st), lenses(st)
+        V.check('cam410-caption', 'on 4×10' in cap, cap[:80] or 'no caption')
+        V.check('cam410-lenses', len(ls) == 4 and all(x.endswith(' on 4 by 10') for x in ls), '; '.join(ls)[:160] or 'no lens tabs')
+        V.check('cam410-tabs-stay', cam(st, '8 by 10 film') is not None and cam(st, SW) is not None, 'the 8x10 tab and the switch are still there')
+        V.show('cam410', st)
+        sw = cam(st, SW)
+        if sw is not None:
+            C.tap(sw['xy']); time.sleep(2.5); st = C.capture(1)
+            V.check('cam410-off', 'on 8×10' in caption(st), caption(st)[:80] or 'no caption')
     C.tap(cam(st, '4 by 5 film')['xy']); time.sleep(2.5); st = C.capture(1)
+    V.check('cam410-hidden-4x5', cam(st, SW) is None, 'no 4x10 switch on the 4x5' if cam(st, SW) is None else 'the switch shows on the 4x5')
     cap, ls = caption(st), lenses(st)
     V.check('cam617-back-4x5', 'on 4×5' in cap and len(ls) == 4 and not any('6 by 17' in x for x in ls), f'{cap[:60]} / {"; ".join(ls)[:100]}')
     V.check('cam617-alive', C.app_alive() and V.has(st, 'Looking '), 'view still drawn')

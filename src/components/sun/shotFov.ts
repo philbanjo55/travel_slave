@@ -1,7 +1,7 @@
 import type { Pair } from '../../utils/sunEngine';
 
 // A shot's framing as seen from above (the Overhead tab): which way it points and how wide the lens sees, across.
-// Same lenses as the 3D view (Sun3DPanel LENSES): 4x5 film 120 x 96 mm, the Fuji GW690 82.6 x 56 mm, 6x17 56 x 168 mm, 5x7 120 x 170, 8x10 194 x 245.
+// Same lenses as the 3D view (Sun3DPanel LENSES): 4x5 film 120 x 96 mm, the Fuji GW690 82.6 x 56 mm, 6x17 56 x 168 mm, 5x7 120 x 170, 8x10 194 x 245, 4x10 (half an 8x10 sheet) 97 x 245.
 const LENS_MM: Record<string, { f: number; long: number; short: number }> = {
   '75': { f: 75, long: 120, short: 96 },
   '90': { f: 90, long: 120, short: 96 },
@@ -20,6 +20,10 @@ const LENS_MM: Record<string, { f: number; long: number; short: number }> = {
   '810-90': { f: 90, long: 245, short: 194 },
   '810-135': { f: 135, long: 245, short: 194 },
   '810-300': { f: 300, long: 245, short: 194 },
+  '410-75': { f: 75, long: 245, short: 97 },
+  '410-90': { f: 90, long: 245, short: 97 },
+  '410-135': { f: 135, long: 245, short: 97 },
+  '410-300': { f: 300, long: 245, short: 97 },
 };
 
 export type ShotFov = { aim: number | null; fov: number; framed: boolean };

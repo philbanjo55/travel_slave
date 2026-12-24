@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, Image, ScrollView, ActivityIndicator, Dimensions } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, Image, ScrollView, ActivityIndicator } from 'react-native';
+import { stopColW } from '../../utils/wide';
 import { colors, spacing, radius } from '../../theme';
 import { CameraFrame, ago, clockAt, fetchFrames, fetchTripFrames, solverAction } from '../../services/planner';
 import { cachedNear, cachedTrip, storeFrames } from '../../services/cameraCache';
@@ -124,7 +125,7 @@ export function useFeedStatus(tripId: string | null | undefined) {
 // A stuck or not-answering camera never leads when another one works; night ones after the working ones.
 const leadRank = (st: FeedStatus | undefined) => (!st ? 1 : st.status === 'live' ? 0 : st.status === 'night' ? 2 : 3);
 
-const W = Dimensions.get('window').width - spacing.xl * 2;
+const W = stopColW() - spacing.xl * 2;   // the window's width; the stop page's details column on a laptop
 const H = Math.round(W * 0.66);
 
 // TEST app only (mockup S3e): the nearest camera's picture, swipe for the
