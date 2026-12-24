@@ -536,6 +536,26 @@ def replan_button(s):
     return next((c for c in s.clickables if c['label'].startswith('Re-plan: ')), None)
 
 
+def last_day_bar():
+    """The trip's last day, today's new plan just saved: the bar must go back to normal, and never say it plans the later
+    days (24 Dec 2026: it did for 90 s, with none to plan). Watched for up to 2 min; the app asks every 5 to 10 s."""
+    t0 = time.time(); said = None; idle = None
+    shot = getattr(sys.modules.get('verify_buttons') or sys.modules.get('__main__'), 'tour_shot', None)
+    while time.time() - t0 < 120:
+        st = C.capture(1); el = time.time() - t0
+        if any('Planning the later days' in t or 'Getting the newest forecast' in t for t in st.all_texts):
+            if said is None:
+                said = el
+                if shot: shot('lastday-later-words', st)
+        if el > 8 and any(t.startswith('Re-plan from ') for t in st.all_texts):
+            idle = el; break
+        time.sleep(2)
+    if shot: shot('lastday-bar-after')
+    V.check('robot-replan-last-day-bar', said is None and idle is not None and idle < 30,
+            f"today's plan saved, then the bar {'never went' if idle is None else f'was seen back to normal after {idle:.0f} s'}"
+            + (f"; it said it plans the later days {said:.0f} s in" if said is not None else '; no later-days words'))
+
+
 def robot_replan():
     if not prepare('replan'): return
     date, why = day_choice()
@@ -575,10 +595,8 @@ def robot_replan():
     for _ in range(36):   # up to 6 min
         time.sleep(10)
         if last:
-            got = today_replanned(before)
-            rb = replan_button(C.capture(1)) if got else None
-            if rb is not None and 'Re-planning' not in rb['label']:   # saved on the server, and the card is ready again
-                done = got; break
+            done = today_replanned(before)
+            if done: break
             continue
         runs = [r for r in state().get('runs', []) if r['id'] not in seen_runs and r.get('name') != 'app_T']
         # a draft replaced by a newer one is 'stopped' (one-pass restarts the rest-of-trip draft from today's new plan)
@@ -586,6 +604,7 @@ def robot_replan():
             done = runs; break
     secs = time.time() - t0
     print(f'INFO replan runs: {done} after {secs:.0f} s', flush=True)
+    if last and done: last_day_bar()
     V.check('robot-replan-time', done is not None and secs < 240, f'whole re-plan (today + rest of trip) took {secs:.0f} s (aim: under 4 min)')
     V.check('robot-replan-server', bool(done) and done[-1]['status'] == 'done' and not any(r['status'] == 'error' for r in done),
             f"{len(done or [])} new T runs, statuses {[r['status'] for r in done or []]}" if done else 'no new T run finished in 6 min')
