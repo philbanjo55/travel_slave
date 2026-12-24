@@ -1,0 +1,19 @@
+PASS American 28 of 31 with the European low: FLY TOMORROW, American-led  | VERDICT: FLY TOMORROW
+PASS   the strong bar and the margin are printed (28 needed, 0 above)  | (28, 0)
+PASS   the other forecast is shown with its own count and level  | {'source': 'ecmwf', 'calling': 10, 'counted': 50, 'level': None, 'storm_starts': '2026-02-14', 'storm_under_way': False, 'wet_tomorrow_share': 0.0}
+PASS American 27 of 31: POSSIBLE  | VERDICT: POSSIBLE
+PASS European 45 of 50 alone: FLY TOMORROW on the rule, labelled no track record  | European forecast alone: NO track record at this level (ever
+PASS European 44 of 50: POSSIBLE  | VERDICT: POSSIBLE
+PASS European 46 of 50 with the American at 20 of 31: labelled as backed by the American  | European-led with the American also calling it: close to the tested ca
+PASS both complete and agreeing: status ok, no notes  | ('ok', [])
+PASS   one storm listed once  | [('FLY TOMORROW', '2026-02-12')]
+PASS dates: fly tomorrow, snow the day after; the window is the last snow day and the day after, most likely the day after; stay through it  | {'fly_on': '2026-02-11', 'storm_starts': '2026-02-12', 'clear_day_window': ['2026-02-14', '2026-02-15'], 'clear_day_most_likely': '2026-02-15', 'stay_through': '2026-02-15', 'fly_home_from': '2026-02-16'}
+PASS   no bare clear_day field left to misread
+PASS European says fly, American has snow tomorrow: the call carries a timing_conflict  | the American forecast has snow or rain tomorrow, the travel day (94% of its versions)
+PASS a storm near the rain / snow line: the count 1 C warmer is shown and flagged  | ('FLY TOMORROW', 29, [0, 31], [29, 31])
+PASS a cold storm: no temperature flag, same count 1 C warmer  | (29, [29, 31])
+PASS European missing on a FLY morning: degraded and reread_advised are set  | ['European forecast could not be read']
+PASS American missing on a quiet-looking morning: not a clean quiet day  | ('VERDICT: none (PARTIAL: gefs could not be read (2026-02-10: 0 complete', ['American forecast could not be read'])
+PASS 24 of 26 arrived (over 9 in 10 of those, under the bar on the full set): POSSIBLE with the short-run flag  | VERDICT: POSSIBLE (PARTIAL: gefs: 26 of 31 versions arrived and 24 of them call 
+PASS a hanging host: the run is ended by the time limit, not carried on  | ('deadline', 2.0)
+PASS the download checks each field belongs to the run asked for

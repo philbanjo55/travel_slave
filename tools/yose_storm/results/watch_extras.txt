@@ -10,5 +10,6 @@ PASS the closure flag is rare on the forecast alone (under 1 morning in 15)
 PASS afternoon counts for the same clear day equal the ones the study got on all ten mornings {'2021-01-22': (19, 17), '2021-12-10': (30, 30), '2022-12-06': (21, 21), '2023-02-19': (23, 24), '2023-03-02': (19, 29), '2023-03-26': (20, 21), '2024-02-27': (28, 30), '2025-03-09': (26, 27), '2025-03-10': (29, 28), '2026-02-13': (29, 23)}
 PASS the afternoon verdict line never reads as a call or a cancel VERDICT: AFTERNOON READ (PARTIAL: ecmwf 
 PASS no afternoon read on a quiet day (nothing fetched) VERDICT: AFTERNOON not needed
-PASS no morning row: says so, does not invent a read VERDICT: AFTERNOON not needed (no morning read found today)
+PASS no morning row: says the morning read is missing, not "not needed" VERDICT: AFTERNOON morning read missing (no row today)
+PASS morning read ended in ERROR: the afternoon says so VERDICT: AFTERNOON morning read missing (it ended in ERROR)
 PASS afternoon run missing on a call day: an error, not a quiet read VERDICT: ERROR (ecmwf could not be read (2021-12-11: 0 complete versions of 0 read; 50 versions expected); gefs could no

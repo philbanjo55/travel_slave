@@ -26,10 +26,14 @@ def get(url, rng=None, tries=5):
     return None
 
 
-def point(blob):
+def point(blob, expect=None):
+    """the value at the grid point by the valley. expect = (YYYYMMDD, cycle hour): refuse a field that belongs to another
+    run (a stale file served under today's name would otherwise read as today's forecast; reviewer, 23 Dec 2026)"""
     import eccodes as ec
     g = ec.codes_new_from_message(blob)
     try:
+        if expect is not None and (ec.codes_get(g, 'dataDate') != expect[0] or ec.codes_get(g, 'dataTime') != expect[1] * 100):
+            raise ValueError('field is from run %s %04d, not %s %02d00' % (ec.codes_get(g, 'dataDate'), ec.codes_get(g, 'dataTime'), expect[0], expect[1]))
         n = ec.codes_grib_find_nearest(g, LAT, LON % 360 if ec.codes_get(g, 'longitudeOfLastGridPointInDegrees') > 180 else LON)
         if n[0]['distance'] > 60: raise ValueError('grid point %.0f km away: the grid changed' % n[0]['distance'])
         return n[0]['value']
@@ -57,7 +61,7 @@ def ecmwf_step(args):
         blobs = list(ex.map(lambda j: get(base + '.grib2', (j[2], j[2] + j[3] - 1)), jobs))
     for (mem, par, _, _), b in zip(jobs, blobs):
         if not b: continue
-        try: out.append((mem, par, point(b)))
+        try: out.append((mem, par, point(b, (int(init), cyc))))
         except Exception: pass
     return init, step, out
 
@@ -80,7 +84,7 @@ def gefs_file(args):
         if not kind: continue
         b = get(url, (offs[i], end))
         if not b: continue
-        try: out.append((kind, point(b)))
+        try: out.append((kind, point(b, (int(init), cyc))))
         except Exception: pass
     return init, mem, h, out
 
