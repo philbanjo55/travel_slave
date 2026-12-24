@@ -4,9 +4,10 @@
 [build]
   command = "bash build.sh"
   publish = "dist"
-  # Skip a build only when a new commit changed nothing in the app's code or this folder (exit 0 = skip).
-  # The same commit again (first build, a manual "Trigger deploy") always builds.
-  ignore = "[ \"$CACHED_COMMIT_REF\" != \"$COMMIT_REF\" ] && git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ../src ../App.tsx ../app.json ../app.config.js ../package.json ../package-lock.json ../babel.config.js ../tsconfig.json"
+  # Every successful build costs 15 of the account's 300 monthly Netlify credits (free plan), so the site is NOT rebuilt
+  # on every push. It rebuilds only when the file `laptop/RELEASE` changes (write today's date and a word into it and
+  # push), or on a manual "Trigger deploy". Exit 0 = skip.
+  ignore = "[ \"$CACHED_COMMIT_REF\" != \"$COMMIT_REF\" ] && git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- RELEASE"
 
 [build.environment]
   NODE_VERSION = "22"
