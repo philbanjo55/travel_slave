@@ -1,0 +1,197 @@
+{
+ "big strong: harness = arrive.py trip for trip": {
+  "got": true,
+  "want": true,
+  "ok": true
+ },
+ "big strong: trips / strict prizes": {
+  "got": [
+   8,
+   8
+  ],
+  "want": [
+   8,
+   8
+  ],
+  "ok": true
+ },
+ "big strong: prize with the park open": {
+  "got": 7,
+  "want": 7,
+  "ok": true
+ },
+ "big lower: harness = arrive.py trip for trip": {
+  "got": true,
+  "want": true,
+  "ok": true
+ },
+ "big lower: trips / strict prizes": {
+  "got": [
+   15,
+   12
+  ],
+  "want": [
+   15,
+   12
+  ],
+  "ok": true
+ },
+ "big lower: prize with the park open": {
+  "got": 9,
+  "want": 9,
+  "ok": true
+ },
+ "R5 strong: harness = arrive.py trip for trip": {
+  "got": true,
+  "want": true,
+  "ok": true
+ },
+ "R5 strong: trips / strict prizes": {
+  "got": [
+   5,
+   5
+  ],
+  "want": [
+   5,
+   5
+  ],
+  "ok": true
+ },
+ "R5 lower: harness = arrive.py trip for trip": {
+  "got": true,
+  "want": true,
+  "ok": true
+ },
+ "R5 lower: trips / strict prizes": {
+  "got": [
+   38,
+   30
+  ],
+  "want": [
+   38,
+   30
+  ],
+  "ok": true
+ },
+ "big strong: same stays as camera_truth/trips.csv (A0_live)": {
+  "got": true,
+  "want": true,
+  "ok": true
+ },
+ "big strong: trips with a shot morning / trips": {
+  "got": [
+   7,
+   8
+  ],
+  "want": [
+   7,
+   8
+  ],
+  "ok": true
+ },
+ "big strong: stay days not in the camera file": {
+  "got": 0,
+  "want": 0,
+  "ok": true
+ },
+ "big lower: same stays as camera_truth/trips.csv (B)": {
+  "got": true,
+  "want": true,
+  "ok": true
+ },
+ "big lower: trips with a shot morning / trips": {
+  "got": [
+   13,
+   15
+  ],
+  "want": [
+   13,
+   15
+  ],
+  "ok": true
+ },
+ "big lower: stay days not in the camera file": {
+  "got": 0,
+  "want": 0,
+  "ok": true
+ },
+ "R5 strong: same stays as camera_truth/trips.csv (A0_R5)": {
+  "got": true,
+  "want": true,
+  "ok": true
+ },
+ "R5 strong, stays from 2007: trips with a shot morning / trips": {
+  "got": [
+   2,
+   2
+  ],
+  "want": [
+   2,
+   2
+  ],
+  "ok": true
+ },
+ "R5 lower: same stays as camera_truth/trips.csv (B_R5)": {
+  "got": true,
+  "want": true,
+  "ok": true
+ },
+ "R5 lower, stays from 2007: trips with a shot morning / trips": {
+  "got": [
+   21,
+   25
+  ],
+  "want": [
+   21,
+   25
+  ],
+  "ok": true
+ },
+ "storms / seen by the valley camera / with a shot morning": {
+  "got": [
+   128,
+   115,
+   71
+  ],
+  "want": [
+   128,
+   115,
+   71
+  ],
+  "ok": true
+ },
+ "winters 2017-2026: shot storms / of 5 in+": {
+  "got": [
+   40,
+   26
+  ],
+  "want": [
+   40,
+   26
+  ],
+  "ok": true
+ },
+ "big strong: shot storms inside a stay (of 40) / of the 26 of 5 in+": {
+  "got": [
+   7,
+   7
+  ],
+  "want": [
+   7,
+   7
+  ],
+  "ok": true
+ },
+ "big lower: shot storms inside a stay (of 40) / of the 26 of 5 in+": {
+  "got": [
+   13,
+   13
+  ],
+  "want": [
+   13,
+   13
+  ],
+  "ok": true
+ },
+ "ok": true
+}

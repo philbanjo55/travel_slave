@@ -1,0 +1,3889 @@
+{
+ "base": {
+  "big, 4 days": {
+   "stays": 1451,
+   "with_a_shot": 179,
+   "share": 0.123
+  },
+  "big, 5 days": {
+   "stays": 1451,
+   "with_a_shot": 212,
+   "share": 0.146
+  },
+  "big, 6 days": {
+   "stays": 1451,
+   "with_a_shot": 244,
+   "share": 0.168
+  },
+  "big, 8 days": {
+   "stays": 1451,
+   "with_a_shot": 304,
+   "share": 0.21
+  },
+  "R5 Nov 2008 on, 4 days": {
+   "stays": 1724,
+   "with_a_shot": 213,
+   "share": 0.124
+  },
+  "R5 Nov 2008 on, 5 days": {
+   "stays": 1724,
+   "with_a_shot": 253,
+   "share": 0.147
+  },
+  "R5 Nov 2008 on, 6 days": {
+   "stays": 1724,
+   "with_a_shot": 290,
+   "share": 0.168
+  },
+  "R5 Nov 2008 on, 8 days": {
+   "stays": 1724,
+   "with_a_shot": 362,
+   "share": 0.21
+  }
+ },
+ "shot_mornings_by_winter": {
+  "2007": 3,
+  "2008": 5,
+  "2009": 14,
+  "2010": 6,
+  "2011": 12,
+  "2012": 4,
+  "2013": 5,
+  "2014": 3,
+  "2015": 1,
+  "2016": 10,
+  "2017": 9,
+  "2018": 2,
+  "2019": 7,
+  "2020": 6,
+  "2021": 6,
+  "2022": 4,
+  "2023": 14,
+  "2024": 4,
+  "2025": 7,
+  "2026": 4,
+  "2027": 3
+ },
+ "outside_storm_windows": {
+  "days": 159,
+  "shot": 2,
+  "shot_days": [
+   "2008-12-23",
+   "2011-02-16"
+  ],
+  "near": 18
+ },
+ "by_role": {
+  "snow": {
+   "seen": 212,
+   "shot": 90
+  },
+  "after1": {
+   "seen": 110,
+   "shot": 15
+  },
+  "after2": {
+   "seen": 98,
+   "shot": 9
+  },
+  "gap": {
+   "seen": 13,
+   "shot": 2
+  }
+ },
+ "added": {
+  "5 in | 0.6 | 3-8": {
+   "trips": 15,
+   "new_vs_strong": [
+    {
+     "decided": "2018-03-11",
+     "share": 0.619,
+     "stay": "2018-03-13..2018-03-18",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2018-03-17"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "13 Mar: no (partly>socked, trees bare>bare, ground none)",
+      "14 Mar: near (partly>socked, trees bare>bare, ground patchy)",
+      "15 Mar: near (clear>partly, trees dusted>bare, ground patchy)",
+      "16 Mar: no (socked>socked, trees bare>bare, ground patchy)",
+      "17 Mar*=X: YES (partly>partly, trees dusted>dusted, ground cover)",
+      "18 Mar: no (clear>clear, trees bare>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2019-11-24",
+     "share": 0.81,
+     "stay": "2019-11-26..2019-12-02",
+     "station": "snow no view",
+     "camera": "yes",
+     "shot": [
+      "2019-11-28",
+      "2019-11-29"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "26 Nov: no (partly>overcast, trees bare>bare, ground none)",
+      "27 Nov: near (socked>socked, trees plastered>plastered, ground cover)",
+      "28 Nov=X: YES (overcast>overcast, trees plastered>plastered, ground cover)",
+      "29 Nov: YES (socked>partly, trees plastered>plastered, ground cover)",
+      "30 Nov: near (overcast>overcast, trees plastered>plastered, ground cover)",
+      "01 Dec: near (overcast>overcast, trees dusted>dusted, ground cover)",
+      "02 Dec: no (overcast>partly, trees bare>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2021-01-22",
+     "share": 0.613,
+     "stay": "2021-01-24..2021-01-31",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2021-01-25",
+      "2021-01-29"
+     ],
+     "park_open": false,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "24 Jan: no (partly>partly, trees bare>bare, ground none)",
+      "25 Jan: YES (socked>overcast, trees plastered>plastered, ground cover)",
+      "26 Jan: near (clear>clear, trees dusted>bare, ground cover)",
+      "27 Jan: no (socked>socked, trees dusted>dusted, ground cover)",
+      "28 Jan: no (socked>socked, trees dusted>dusted, ground cover)",
+      "29 Jan: YES (socked>socked, trees plastered>dusted, ground cover)",
+      "30 Jan*=X: near (clear>clear, trees bare>bare, ground cover)",
+      "31 Jan: near (clear>clear, trees bare>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2022-12-06",
+     "share": 0.677,
+     "stay": "2022-12-08..2022-12-13",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2022-12-12",
+      "2022-12-13"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "08 Dec: no (clear>partly, trees bare>bare, ground patchy)",
+      "09 Dec: no (partly>clear, trees bare>bare, ground patchy)",
+      "10 Dec: no (socked>socked, trees bare>bare, ground patchy)",
+      "11 Dec: near (socked>socked, trees dusted>dusted, ground cover)",
+      "12 Dec*=X: YES (clear>partly, trees plastered>plastered, ground cover)",
+      "13 Dec: YES (clear>clear, trees dusted>dusted, ground cover)"
+     ]
+    },
+    {
+     "decided": "2023-02-19",
+     "share": 0.742,
+     "stay": "2023-02-21..2023-03-01",
+     "station": "snow no view",
+     "camera": "yes",
+     "shot": [
+      "2023-02-22",
+      "2023-02-26",
+      "2023-03-01"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "21 Feb: no (overcast>overcast, trees bare>bare, ground none)",
+      "22 Feb: YES (overcast>socked, trees dusted>dusted, ground cover)",
+      "23 Feb: near (socked>socked, trees dusted>dusted, ground cover)",
+      "24 Feb: near (socked>socked, trees plastered>plastered, ground cover)",
+      "25 Feb=X: near (socked>socked, trees plastered>na, ground cover)",
+      "26 Feb: YES (overcast>overcast, trees plastered>plastered, ground cover)",
+      "27 Feb: near (socked>socked, trees plastered>plastered, ground cover)",
+      "28 Feb: near (socked>socked, trees plastered>plastered, ground cover)",
+      "01 Mar: YES (socked>partly, trees na>plastered, ground cover)"
+     ]
+    },
+    {
+     "decided": "2023-03-02",
+     "share": 0.613,
+     "stay": "2023-03-04..2023-03-07",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2023-03-06"
+     ],
+     "park_open": false,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "04 Mar: no (overcast>socked, trees bare>bare, ground cover)",
+      "05 Mar: no (socked>socked, trees plastered>plastered, ground cover)",
+      "06 Mar=X: YES (partly>partly, trees plastered>dusted, ground cover)",
+      "07 Mar*: near (clear>clear, trees bare>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2023-03-26",
+     "share": 0.645,
+     "stay": "2023-03-28..2023-04-03",
+     "station": "part",
+     "camera": "no",
+     "shot": [],
+     "park_open": false,
+     "missing": 0,
+     "why": "no snow cover on the meadow",
+     "strip": [
+      "28 Mar: no (overcast>overcast, trees bare>bare, ground patchy)",
+      "29 Mar: near (partly>overcast, trees dusted>bare, ground patchy)",
+      "30 Mar=X: no (partly>partly, trees bare>bare, ground patchy)",
+      "31 Mar: no (clear>clear, trees bare>bare, ground patchy)",
+      "01 Apr: camera down",
+      "02 Apr: camera down",
+      "03 Apr: camera down"
+     ]
+    }
+   ],
+   "new_vs_lower": [],
+   "lower_trips_not_flown": []
+  },
+  "5 in | 0.7 | 3-8": {
+   "trips": 10,
+   "new_vs_strong": [
+    {
+     "decided": "2019-11-24",
+     "share": 0.81,
+     "stay": "2019-11-26..2019-12-02",
+     "station": "snow no view",
+     "camera": "yes",
+     "shot": [
+      "2019-11-28",
+      "2019-11-29"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "26 Nov: no (partly>overcast, trees bare>bare, ground none)",
+      "27 Nov: near (socked>socked, trees plastered>plastered, ground cover)",
+      "28 Nov=X: YES (overcast>overcast, trees plastered>plastered, ground cover)",
+      "29 Nov: YES (socked>partly, trees plastered>plastered, ground cover)",
+      "30 Nov: near (overcast>overcast, trees plastered>plastered, ground cover)",
+      "01 Dec: near (overcast>overcast, trees dusted>dusted, ground cover)",
+      "02 Dec: no (overcast>partly, trees bare>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2023-02-19",
+     "share": 0.742,
+     "stay": "2023-02-21..2023-03-01",
+     "station": "snow no view",
+     "camera": "yes",
+     "shot": [
+      "2023-02-22",
+      "2023-02-26",
+      "2023-03-01"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "21 Feb: no (overcast>overcast, trees bare>bare, ground none)",
+      "22 Feb: YES (overcast>socked, trees dusted>dusted, ground cover)",
+      "23 Feb: near (socked>socked, trees dusted>dusted, ground cover)",
+      "24 Feb: near (socked>socked, trees plastered>plastered, ground cover)",
+      "25 Feb=X: near (socked>socked, trees plastered>na, ground cover)",
+      "26 Feb: YES (overcast>overcast, trees plastered>plastered, ground cover)",
+      "27 Feb: near (socked>socked, trees plastered>plastered, ground cover)",
+      "28 Feb: near (socked>socked, trees plastered>plastered, ground cover)",
+      "01 Mar: YES (socked>partly, trees na>plastered, ground cover)"
+     ]
+    }
+   ],
+   "new_vs_lower": [],
+   "lower_trips_not_flown": [
+    "2018-03-11",
+    "2021-01-22",
+    "2022-12-06",
+    "2023-03-02",
+    "2023-03-26"
+   ]
+  },
+  "5 in | 0.5 | 3-8": {
+   "trips": 19,
+   "new_vs_strong": [
+    {
+     "decided": "2018-03-11",
+     "share": 0.619,
+     "stay": "2018-03-13..2018-03-18",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2018-03-17"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "13 Mar: no (partly>socked, trees bare>bare, ground none)",
+      "14 Mar: near (partly>socked, trees bare>bare, ground patchy)",
+      "15 Mar: near (clear>partly, trees dusted>bare, ground patchy)",
+      "16 Mar: no (socked>socked, trees bare>bare, ground patchy)",
+      "17 Mar*=X: YES (partly>partly, trees dusted>dusted, ground cover)",
+      "18 Mar: no (clear>clear, trees bare>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2018-03-20",
+     "share": 0.571,
+     "stay": "2018-03-22..2018-03-29",
+     "station": "part",
+     "camera": "unknown",
+     "shot": [],
+     "park_open": false,
+     "missing": 8,
+     "why": "days not in the camera file",
+     "strip": [
+      "22 Mar: ?",
+      "23 Mar: ?",
+      "24 Mar: ?",
+      "25 Mar=X: ?",
+      "26 Mar: ?",
+      "27 Mar: ?",
+      "28 Mar: ?",
+      "29 Mar: ?"
+     ]
+    },
+    {
+     "decided": "2019-02-06",
+     "share": 0.571,
+     "stay": "2019-02-08..2019-02-12",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2019-02-09",
+      "2019-02-11"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "08 Feb: near (partly>overcast, trees dusted>bare, ground cover)",
+      "09 Feb: YES (socked>socked, trees plastered>dusted, ground cover)",
+      "10 Feb: near (socked>socked, trees na>plastered, ground cover)",
+      "11 Feb*=X: YES (clear>clear, trees dusted>dusted, ground cover)",
+      "12 Feb: near (overcast>overcast, trees dusted>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2019-11-24",
+     "share": 0.81,
+     "stay": "2019-11-26..2019-12-02",
+     "station": "snow no view",
+     "camera": "yes",
+     "shot": [
+      "2019-11-28",
+      "2019-11-29"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "26 Nov: no (partly>overcast, trees bare>bare, ground none)",
+      "27 Nov: near (socked>socked, trees plastered>plastered, ground cover)",
+      "28 Nov=X: YES (overcast>overcast, trees plastered>plastered, ground cover)",
+      "29 Nov: YES (socked>partly, trees plastered>plastered, ground cover)",
+      "30 Nov: near (overcast>overcast, trees plastered>plastered, ground cover)",
+      "01 Dec: near (overcast>overcast, trees dusted>dusted, ground cover)",
+      "02 Dec: no (overcast>partly, trees bare>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2021-01-22",
+     "share": 0.613,
+     "stay": "2021-01-24..2021-01-31",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2021-01-25",
+      "2021-01-29"
+     ],
+     "park_open": false,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "24 Jan: no (partly>partly, trees bare>bare, ground none)",
+      "25 Jan: YES (socked>overcast, trees plastered>plastered, ground cover)",
+      "26 Jan: near (clear>clear, trees dusted>bare, ground cover)",
+      "27 Jan: no (socked>socked, trees dusted>dusted, ground cover)",
+      "28 Jan: no (socked>socked, trees dusted>dusted, ground cover)",
+      "29 Jan: YES (socked>socked, trees plastered>dusted, ground cover)",
+      "30 Jan*=X: near (clear>clear, trees bare>bare, ground cover)",
+      "31 Jan: near (clear>clear, trees bare>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2021-12-20",
+     "share": 0.516,
+     "stay": "2021-12-22..2021-12-28",
+     "station": "prize",
+     "camera": "unknown",
+     "shot": [],
+     "park_open": false,
+     "missing": 3,
+     "why": "camera down",
+     "strip": [
+      "22 Dec: ?",
+      "23 Dec: ?",
+      "24 Dec: ?",
+      "25 Dec: near (partly>overcast, trees dusted>bare, ground cover)",
+      "26 Dec*: camera down",
+      "27 Dec=X: camera down",
+      "28 Dec: camera down"
+     ]
+    },
+    {
+     "decided": "2022-11-04",
+     "share": 0.548,
+     "stay": "2022-11-06..2022-11-10",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2022-11-09"
+     ],
+     "park_open": true,
+     "missing": 3,
+     "why": null,
+     "strip": [
+      "06 Nov: ?",
+      "07 Nov: ?",
+      "08 Nov: ?",
+      "09 Nov*=X: YES (socked>partly, trees plastered>dusted, ground cover)",
+      "10 Nov: near (clear>clear, trees bare>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2022-12-06",
+     "share": 0.677,
+     "stay": "2022-12-08..2022-12-13",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2022-12-12",
+      "2022-12-13"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "08 Dec: no (clear>partly, trees bare>bare, ground patchy)",
+      "09 Dec: no (partly>clear, trees bare>bare, ground patchy)",
+      "10 Dec: no (socked>socked, trees bare>bare, ground patchy)",
+      "11 Dec: near (socked>socked, trees dusted>dusted, ground cover)",
+      "12 Dec*=X: YES (clear>partly, trees plastered>plastered, ground cover)",
+      "13 Dec: YES (clear>clear, trees dusted>dusted, ground cover)"
+     ]
+    },
+    {
+     "decided": "2023-02-19",
+     "share": 0.742,
+     "stay": "2023-02-21..2023-03-01",
+     "station": "snow no view",
+     "camera": "yes",
+     "shot": [
+      "2023-02-22",
+      "2023-02-26",
+      "2023-03-01"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "21 Feb: no (overcast>overcast, trees bare>bare, ground none)",
+      "22 Feb: YES (overcast>socked, trees dusted>dusted, ground cover)",
+      "23 Feb: near (socked>socked, trees dusted>dusted, ground cover)",
+      "24 Feb: near (socked>socked, trees plastered>plastered, ground cover)",
+      "25 Feb=X: near (socked>socked, trees plastered>na, ground cover)",
+      "26 Feb: YES (overcast>overcast, trees plastered>plastered, ground cover)",
+      "27 Feb: near (socked>socked, trees plastered>plastered, ground cover)",
+      "28 Feb: near (socked>socked, trees plastered>plastered, ground cover)",
+      "01 Mar: YES (socked>partly, trees na>plastered, ground cover)"
+     ]
+    },
+    {
+     "decided": "2023-03-02",
+     "share": 0.613,
+     "stay": "2023-03-04..2023-03-07",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2023-03-06"
+     ],
+     "park_open": false,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "04 Mar: no (overcast>socked, trees bare>bare, ground cover)",
+      "05 Mar: no (socked>socked, trees plastered>plastered, ground cover)",
+      "06 Mar=X: YES (partly>partly, trees plastered>dusted, ground cover)",
+      "07 Mar*: near (clear>clear, trees bare>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2023-03-26",
+     "share": 0.645,
+     "stay": "2023-03-28..2023-04-03",
+     "station": "part",
+     "camera": "no",
+     "shot": [],
+     "park_open": false,
+     "missing": 0,
+     "why": "no snow cover on the meadow",
+     "strip": [
+      "28 Mar: no (overcast>overcast, trees bare>bare, ground patchy)",
+      "29 Mar: near (partly>overcast, trees dusted>bare, ground patchy)",
+      "30 Mar=X: no (partly>partly, trees bare>bare, ground patchy)",
+      "31 Mar: no (clear>clear, trees bare>bare, ground patchy)",
+      "01 Apr: camera down",
+      "02 Apr: camera down",
+      "03 Apr: camera down"
+     ]
+    }
+   ],
+   "new_vs_lower": [
+    {
+     "decided": "2018-03-20",
+     "share": 0.571,
+     "stay": "2018-03-22..2018-03-29",
+     "station": "part",
+     "camera": "unknown",
+     "shot": [],
+     "park_open": false,
+     "missing": 8,
+     "why": "days not in the camera file",
+     "strip": [
+      "22 Mar: ?",
+      "23 Mar: ?",
+      "24 Mar: ?",
+      "25 Mar=X: ?",
+      "26 Mar: ?",
+      "27 Mar: ?",
+      "28 Mar: ?",
+      "29 Mar: ?"
+     ]
+    },
+    {
+     "decided": "2019-02-06",
+     "share": 0.571,
+     "stay": "2019-02-08..2019-02-12",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2019-02-09",
+      "2019-02-11"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "08 Feb: near (partly>overcast, trees dusted>bare, ground cover)",
+      "09 Feb: YES (socked>socked, trees plastered>dusted, ground cover)",
+      "10 Feb: near (socked>socked, trees na>plastered, ground cover)",
+      "11 Feb*=X: YES (clear>clear, trees dusted>dusted, ground cover)",
+      "12 Feb: near (overcast>overcast, trees dusted>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2021-12-20",
+     "share": 0.516,
+     "stay": "2021-12-22..2021-12-28",
+     "station": "prize",
+     "camera": "unknown",
+     "shot": [],
+     "park_open": false,
+     "missing": 3,
+     "why": "camera down",
+     "strip": [
+      "22 Dec: ?",
+      "23 Dec: ?",
+      "24 Dec: ?",
+      "25 Dec: near (partly>overcast, trees dusted>bare, ground cover)",
+      "26 Dec*: camera down",
+      "27 Dec=X: camera down",
+      "28 Dec: camera down"
+     ]
+    },
+    {
+     "decided": "2022-11-04",
+     "share": 0.548,
+     "stay": "2022-11-06..2022-11-10",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2022-11-09"
+     ],
+     "park_open": true,
+     "missing": 3,
+     "why": null,
+     "strip": [
+      "06 Nov: ?",
+      "07 Nov: ?",
+      "08 Nov: ?",
+      "09 Nov*=X: YES (socked>partly, trees plastered>dusted, ground cover)",
+      "10 Nov: near (clear>clear, trees bare>bare, ground cover)"
+     ]
+    }
+   ],
+   "lower_trips_not_flown": []
+  },
+  "6 in | 0.5 | 3-8": {
+   "trips": 15,
+   "new_vs_strong": [
+    {
+     "decided": "2019-02-06",
+     "share": 0.571,
+     "stay": "2019-02-08..2019-02-12",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2019-02-09",
+      "2019-02-11"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "08 Feb: near (partly>overcast, trees dusted>bare, ground cover)",
+      "09 Feb: YES (socked>socked, trees plastered>dusted, ground cover)",
+      "10 Feb: near (socked>socked, trees na>plastered, ground cover)",
+      "11 Feb*=X: YES (clear>clear, trees dusted>dusted, ground cover)",
+      "12 Feb: near (overcast>overcast, trees dusted>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2019-11-24",
+     "share": 0.714,
+     "stay": "2019-11-26..2019-12-02",
+     "station": "snow no view",
+     "camera": "yes",
+     "shot": [
+      "2019-11-28",
+      "2019-11-29"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "26 Nov: no (partly>overcast, trees bare>bare, ground none)",
+      "27 Nov: near (socked>socked, trees plastered>plastered, ground cover)",
+      "28 Nov=X: YES (overcast>overcast, trees plastered>plastered, ground cover)",
+      "29 Nov: YES (socked>partly, trees plastered>plastered, ground cover)",
+      "30 Nov: near (overcast>overcast, trees plastered>plastered, ground cover)",
+      "01 Dec: near (overcast>overcast, trees dusted>dusted, ground cover)",
+      "02 Dec: no (overcast>partly, trees bare>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2021-01-22",
+     "share": 0.548,
+     "stay": "2021-01-24..2021-01-30",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2021-01-25",
+      "2021-01-29"
+     ],
+     "park_open": false,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "24 Jan: no (partly>partly, trees bare>bare, ground none)",
+      "25 Jan: YES (socked>overcast, trees plastered>plastered, ground cover)",
+      "26 Jan: near (clear>clear, trees dusted>bare, ground cover)",
+      "27 Jan: no (socked>socked, trees dusted>dusted, ground cover)",
+      "28 Jan: no (socked>socked, trees dusted>dusted, ground cover)",
+      "29 Jan=X: YES (socked>socked, trees plastered>dusted, ground cover)",
+      "30 Jan*: near (clear>clear, trees bare>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2022-12-06",
+     "share": 0.516,
+     "stay": "2022-12-08..2022-12-13",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2022-12-12",
+      "2022-12-13"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "08 Dec: no (clear>partly, trees bare>bare, ground patchy)",
+      "09 Dec: no (partly>clear, trees bare>bare, ground patchy)",
+      "10 Dec: no (socked>socked, trees bare>bare, ground patchy)",
+      "11 Dec: near (socked>socked, trees dusted>dusted, ground cover)",
+      "12 Dec*=X: YES (clear>partly, trees plastered>plastered, ground cover)",
+      "13 Dec: YES (clear>clear, trees dusted>dusted, ground cover)"
+     ]
+    },
+    {
+     "decided": "2023-02-19",
+     "share": 0.645,
+     "stay": "2023-02-21..2023-03-01",
+     "station": "snow no view",
+     "camera": "yes",
+     "shot": [
+      "2023-02-22",
+      "2023-02-26",
+      "2023-03-01"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "21 Feb: no (overcast>overcast, trees bare>bare, ground none)",
+      "22 Feb: YES (overcast>socked, trees dusted>dusted, ground cover)",
+      "23 Feb: near (socked>socked, trees dusted>dusted, ground cover)",
+      "24 Feb: near (socked>socked, trees plastered>plastered, ground cover)",
+      "25 Feb=X: near (socked>socked, trees plastered>na, ground cover)",
+      "26 Feb: YES (overcast>overcast, trees plastered>plastered, ground cover)",
+      "27 Feb: near (socked>socked, trees plastered>plastered, ground cover)",
+      "28 Feb: near (socked>socked, trees plastered>plastered, ground cover)",
+      "01 Mar: YES (socked>partly, trees na>plastered, ground cover)"
+     ]
+    },
+    {
+     "decided": "2023-03-02",
+     "share": 0.516,
+     "stay": "2023-03-04..2023-03-07",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2023-03-06"
+     ],
+     "park_open": false,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "04 Mar: no (overcast>socked, trees bare>bare, ground cover)",
+      "05 Mar: no (socked>socked, trees plastered>plastered, ground cover)",
+      "06 Mar=X: YES (partly>partly, trees plastered>dusted, ground cover)",
+      "07 Mar*: near (clear>clear, trees bare>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2023-03-26",
+     "share": 0.516,
+     "stay": "2023-03-28..2023-04-03",
+     "station": "part",
+     "camera": "no",
+     "shot": [],
+     "park_open": false,
+     "missing": 0,
+     "why": "no snow cover on the meadow",
+     "strip": [
+      "28 Mar: no (overcast>overcast, trees bare>bare, ground patchy)",
+      "29 Mar: near (partly>overcast, trees dusted>bare, ground patchy)",
+      "30 Mar=X: no (partly>partly, trees bare>bare, ground patchy)",
+      "31 Mar: no (clear>clear, trees bare>bare, ground patchy)",
+      "01 Apr: camera down",
+      "02 Apr: camera down",
+      "03 Apr: camera down"
+     ]
+    }
+   ],
+   "new_vs_lower": [
+    {
+     "decided": "2019-02-06",
+     "share": 0.571,
+     "stay": "2019-02-08..2019-02-12",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2019-02-09",
+      "2019-02-11"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "08 Feb: near (partly>overcast, trees dusted>bare, ground cover)",
+      "09 Feb: YES (socked>socked, trees plastered>dusted, ground cover)",
+      "10 Feb: near (socked>socked, trees na>plastered, ground cover)",
+      "11 Feb*=X: YES (clear>clear, trees dusted>dusted, ground cover)",
+      "12 Feb: near (overcast>overcast, trees dusted>bare, ground cover)"
+     ]
+    }
+   ],
+   "lower_trips_not_flown": [
+    "2018-03-11"
+   ]
+  },
+  "4 in | 0.9 | 3-8": {
+   "trips": 9,
+   "new_vs_strong": [
+    {
+     "decided": "2019-11-24",
+     "share": 0.905,
+     "stay": "2019-11-26..2019-12-03",
+     "station": "snow no view",
+     "camera": "yes",
+     "shot": [
+      "2019-11-28",
+      "2019-11-29"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "26 Nov: no (partly>overcast, trees bare>bare, ground none)",
+      "27 Nov: near (socked>socked, trees plastered>plastered, ground cover)",
+      "28 Nov: YES (overcast>overcast, trees plastered>plastered, ground cover)",
+      "29 Nov=X: YES (socked>partly, trees plastered>plastered, ground cover)",
+      "30 Nov: near (overcast>overcast, trees plastered>plastered, ground cover)",
+      "01 Dec: near (overcast>overcast, trees dusted>dusted, ground cover)",
+      "02 Dec: no (overcast>partly, trees bare>bare, ground cover)",
+      "03 Dec: no (partly>overcast, trees bare>bare, ground cover)"
+     ]
+    }
+   ],
+   "new_vs_lower": [],
+   "lower_trips_not_flown": [
+    "2018-03-11",
+    "2021-01-22",
+    "2022-12-06",
+    "2023-02-19",
+    "2023-03-02",
+    "2023-03-26"
+   ]
+  },
+  "4 in | 0.8 | 3-8": {
+   "trips": 10,
+   "new_vs_strong": [
+    {
+     "decided": "2019-11-24",
+     "share": 0.905,
+     "stay": "2019-11-26..2019-12-03",
+     "station": "snow no view",
+     "camera": "yes",
+     "shot": [
+      "2019-11-28",
+      "2019-11-29"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "26 Nov: no (partly>overcast, trees bare>bare, ground none)",
+      "27 Nov: near (socked>socked, trees plastered>plastered, ground cover)",
+      "28 Nov: YES (overcast>overcast, trees plastered>plastered, ground cover)",
+      "29 Nov=X: YES (socked>partly, trees plastered>plastered, ground cover)",
+      "30 Nov: near (overcast>overcast, trees plastered>plastered, ground cover)",
+      "01 Dec: near (overcast>overcast, trees dusted>dusted, ground cover)",
+      "02 Dec: no (overcast>partly, trees bare>bare, ground cover)",
+      "03 Dec: no (partly>overcast, trees bare>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2022-12-06",
+     "share": 0.839,
+     "stay": "2022-12-08..2022-12-13",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2022-12-12",
+      "2022-12-13"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "08 Dec: no (clear>partly, trees bare>bare, ground patchy)",
+      "09 Dec: no (partly>clear, trees bare>bare, ground patchy)",
+      "10 Dec: no (socked>socked, trees bare>bare, ground patchy)",
+      "11 Dec: near (socked>socked, trees dusted>dusted, ground cover)",
+      "12 Dec*=X: YES (clear>partly, trees plastered>plastered, ground cover)",
+      "13 Dec: YES (clear>clear, trees dusted>dusted, ground cover)"
+     ]
+    }
+   ],
+   "new_vs_lower": [],
+   "lower_trips_not_flown": [
+    "2018-03-11",
+    "2021-01-22",
+    "2023-02-19",
+    "2023-03-02",
+    "2023-03-26"
+   ]
+  },
+  "4 in | 0.7 | 3-8": {
+   "trips": 13,
+   "new_vs_strong": [
+    {
+     "decided": "2019-11-24",
+     "share": 0.905,
+     "stay": "2019-11-26..2019-12-03",
+     "station": "snow no view",
+     "camera": "yes",
+     "shot": [
+      "2019-11-28",
+      "2019-11-29"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "26 Nov: no (partly>overcast, trees bare>bare, ground none)",
+      "27 Nov: near (socked>socked, trees plastered>plastered, ground cover)",
+      "28 Nov: YES (overcast>overcast, trees plastered>plastered, ground cover)",
+      "29 Nov=X: YES (socked>partly, trees plastered>plastered, ground cover)",
+      "30 Nov: near (overcast>overcast, trees plastered>plastered, ground cover)",
+      "01 Dec: near (overcast>overcast, trees dusted>dusted, ground cover)",
+      "02 Dec: no (overcast>partly, trees bare>bare, ground cover)",
+      "03 Dec: no (partly>overcast, trees bare>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2022-11-04",
+     "share": 0.71,
+     "stay": "2022-11-06..2022-11-10",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2022-11-09"
+     ],
+     "park_open": true,
+     "missing": 3,
+     "why": null,
+     "strip": [
+      "06 Nov: ?",
+      "07 Nov: ?",
+      "08 Nov: ?",
+      "09 Nov*=X: YES (socked>partly, trees plastered>dusted, ground cover)",
+      "10 Nov: near (clear>clear, trees bare>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2022-12-06",
+     "share": 0.839,
+     "stay": "2022-12-08..2022-12-13",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2022-12-12",
+      "2022-12-13"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "08 Dec: no (clear>partly, trees bare>bare, ground patchy)",
+      "09 Dec: no (partly>clear, trees bare>bare, ground patchy)",
+      "10 Dec: no (socked>socked, trees bare>bare, ground patchy)",
+      "11 Dec: near (socked>socked, trees dusted>dusted, ground cover)",
+      "12 Dec*=X: YES (clear>partly, trees plastered>plastered, ground cover)",
+      "13 Dec: YES (clear>clear, trees dusted>dusted, ground cover)"
+     ]
+    },
+    {
+     "decided": "2023-02-19",
+     "share": 0.774,
+     "stay": "2023-02-21..2023-03-01",
+     "station": "snow no view",
+     "camera": "yes",
+     "shot": [
+      "2023-02-22",
+      "2023-02-26",
+      "2023-03-01"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "21 Feb: no (overcast>overcast, trees bare>bare, ground none)",
+      "22 Feb: YES (overcast>socked, trees dusted>dusted, ground cover)",
+      "23 Feb: near (socked>socked, trees dusted>dusted, ground cover)",
+      "24 Feb: near (socked>socked, trees plastered>plastered, ground cover)",
+      "25 Feb=X: near (socked>socked, trees plastered>na, ground cover)",
+      "26 Feb: YES (overcast>overcast, trees plastered>plastered, ground cover)",
+      "27 Feb: near (socked>socked, trees plastered>plastered, ground cover)",
+      "28 Feb: near (socked>socked, trees plastered>plastered, ground cover)",
+      "01 Mar: YES (socked>partly, trees na>plastered, ground cover)"
+     ]
+    },
+    {
+     "decided": "2023-03-02",
+     "share": 0.742,
+     "stay": "2023-03-04..2023-03-07",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2023-03-06"
+     ],
+     "park_open": false,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "04 Mar: no (overcast>socked, trees bare>bare, ground cover)",
+      "05 Mar: no (socked>socked, trees plastered>plastered, ground cover)",
+      "06 Mar=X: YES (partly>partly, trees plastered>dusted, ground cover)",
+      "07 Mar*: near (clear>clear, trees bare>bare, ground cover)"
+     ]
+    }
+   ],
+   "new_vs_lower": [
+    {
+     "decided": "2022-11-04",
+     "share": 0.71,
+     "stay": "2022-11-06..2022-11-10",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2022-11-09"
+     ],
+     "park_open": true,
+     "missing": 3,
+     "why": null,
+     "strip": [
+      "06 Nov: ?",
+      "07 Nov: ?",
+      "08 Nov: ?",
+      "09 Nov*=X: YES (socked>partly, trees plastered>dusted, ground cover)",
+      "10 Nov: near (clear>clear, trees bare>bare, ground cover)"
+     ]
+    }
+   ],
+   "lower_trips_not_flown": [
+    "2018-03-11",
+    "2021-01-22",
+    "2023-03-26"
+   ]
+  },
+  "4 in | 0.6 | 3-8": {
+   "trips": 18,
+   "new_vs_strong": [
+    {
+     "decided": "2018-03-11",
+     "share": 0.667,
+     "stay": "2018-03-13..2018-03-18",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2018-03-17"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "13 Mar: no (partly>socked, trees bare>bare, ground none)",
+      "14 Mar: near (partly>socked, trees bare>bare, ground patchy)",
+      "15 Mar: near (clear>partly, trees dusted>bare, ground patchy)",
+      "16 Mar: no (socked>socked, trees bare>bare, ground patchy)",
+      "17 Mar*=X: YES (partly>partly, trees dusted>dusted, ground cover)",
+      "18 Mar: no (clear>clear, trees bare>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2018-03-20",
+     "share": 0.619,
+     "stay": "2018-03-22..2018-03-29",
+     "station": "part",
+     "camera": "unknown",
+     "shot": [],
+     "park_open": false,
+     "missing": 8,
+     "why": "days not in the camera file",
+     "strip": [
+      "22 Mar: ?",
+      "23 Mar: ?",
+      "24 Mar: ?",
+      "25 Mar=X: ?",
+      "26 Mar: ?",
+      "27 Mar: ?",
+      "28 Mar: ?",
+      "29 Mar: ?"
+     ]
+    },
+    {
+     "decided": "2018-11-26",
+     "share": 0.619,
+     "stay": "2018-11-28..2018-12-03",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2018-12-02"
+     ],
+     "park_open": true,
+     "missing": 3,
+     "why": null,
+     "strip": [
+      "28 Nov: ?",
+      "29 Nov: ?",
+      "30 Nov: ?",
+      "01 Dec: no (socked>socked, trees dusted>dusted, ground patchy)",
+      "02 Dec*=X: YES (clear>clear, trees dusted>dusted, ground cover)",
+      "03 Dec: near (partly>partly, trees dusted>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2019-11-24",
+     "share": 0.905,
+     "stay": "2019-11-26..2019-12-03",
+     "station": "snow no view",
+     "camera": "yes",
+     "shot": [
+      "2019-11-28",
+      "2019-11-29"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "26 Nov: no (partly>overcast, trees bare>bare, ground none)",
+      "27 Nov: near (socked>socked, trees plastered>plastered, ground cover)",
+      "28 Nov: YES (overcast>overcast, trees plastered>plastered, ground cover)",
+      "29 Nov=X: YES (socked>partly, trees plastered>plastered, ground cover)",
+      "30 Nov: near (overcast>overcast, trees plastered>plastered, ground cover)",
+      "01 Dec: near (overcast>overcast, trees dusted>dusted, ground cover)",
+      "02 Dec: no (overcast>partly, trees bare>bare, ground cover)",
+      "03 Dec: no (partly>overcast, trees bare>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2021-01-22",
+     "share": 0.613,
+     "stay": "2021-01-24..2021-01-31",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2021-01-25",
+      "2021-01-29"
+     ],
+     "park_open": false,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "24 Jan: no (partly>partly, trees bare>bare, ground none)",
+      "25 Jan: YES (socked>overcast, trees plastered>plastered, ground cover)",
+      "26 Jan: near (clear>clear, trees dusted>bare, ground cover)",
+      "27 Jan: no (socked>socked, trees dusted>dusted, ground cover)",
+      "28 Jan: no (socked>socked, trees dusted>dusted, ground cover)",
+      "29 Jan: YES (socked>socked, trees plastered>dusted, ground cover)",
+      "30 Jan*=X: near (clear>clear, trees bare>bare, ground cover)",
+      "31 Jan: near (clear>clear, trees bare>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2022-11-04",
+     "share": 0.71,
+     "stay": "2022-11-06..2022-11-10",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2022-11-09"
+     ],
+     "park_open": true,
+     "missing": 3,
+     "why": null,
+     "strip": [
+      "06 Nov: ?",
+      "07 Nov: ?",
+      "08 Nov: ?",
+      "09 Nov*=X: YES (socked>partly, trees plastered>dusted, ground cover)",
+      "10 Nov: near (clear>clear, trees bare>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2022-12-06",
+     "share": 0.839,
+     "stay": "2022-12-08..2022-12-13",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2022-12-12",
+      "2022-12-13"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "08 Dec: no (clear>partly, trees bare>bare, ground patchy)",
+      "09 Dec: no (partly>clear, trees bare>bare, ground patchy)",
+      "10 Dec: no (socked>socked, trees bare>bare, ground patchy)",
+      "11 Dec: near (socked>socked, trees dusted>dusted, ground cover)",
+      "12 Dec*=X: YES (clear>partly, trees plastered>plastered, ground cover)",
+      "13 Dec: YES (clear>clear, trees dusted>dusted, ground cover)"
+     ]
+    },
+    {
+     "decided": "2023-02-19",
+     "share": 0.774,
+     "stay": "2023-02-21..2023-03-01",
+     "station": "snow no view",
+     "camera": "yes",
+     "shot": [
+      "2023-02-22",
+      "2023-02-26",
+      "2023-03-01"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "21 Feb: no (overcast>overcast, trees bare>bare, ground none)",
+      "22 Feb: YES (overcast>socked, trees dusted>dusted, ground cover)",
+      "23 Feb: near (socked>socked, trees dusted>dusted, ground cover)",
+      "24 Feb: near (socked>socked, trees plastered>plastered, ground cover)",
+      "25 Feb=X: near (socked>socked, trees plastered>na, ground cover)",
+      "26 Feb: YES (overcast>overcast, trees plastered>plastered, ground cover)",
+      "27 Feb: near (socked>socked, trees plastered>plastered, ground cover)",
+      "28 Feb: near (socked>socked, trees plastered>plastered, ground cover)",
+      "01 Mar: YES (socked>partly, trees na>plastered, ground cover)"
+     ]
+    },
+    {
+     "decided": "2023-03-02",
+     "share": 0.742,
+     "stay": "2023-03-04..2023-03-07",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2023-03-06"
+     ],
+     "park_open": false,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "04 Mar: no (overcast>socked, trees bare>bare, ground cover)",
+      "05 Mar: no (socked>socked, trees plastered>plastered, ground cover)",
+      "06 Mar=X: YES (partly>partly, trees plastered>dusted, ground cover)",
+      "07 Mar*: near (clear>clear, trees bare>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2023-03-26",
+     "share": 0.645,
+     "stay": "2023-03-28..2023-04-03",
+     "station": "part",
+     "camera": "no",
+     "shot": [],
+     "park_open": false,
+     "missing": 0,
+     "why": "no snow cover on the meadow",
+     "strip": [
+      "28 Mar: no (overcast>overcast, trees bare>bare, ground patchy)",
+      "29 Mar: near (partly>overcast, trees dusted>bare, ground patchy)",
+      "30 Mar=X: no (partly>partly, trees bare>bare, ground patchy)",
+      "31 Mar: no (clear>clear, trees bare>bare, ground patchy)",
+      "01 Apr: camera down",
+      "02 Apr: camera down",
+      "03 Apr: camera down"
+     ]
+    }
+   ],
+   "new_vs_lower": [
+    {
+     "decided": "2018-03-20",
+     "share": 0.619,
+     "stay": "2018-03-22..2018-03-29",
+     "station": "part",
+     "camera": "unknown",
+     "shot": [],
+     "park_open": false,
+     "missing": 8,
+     "why": "days not in the camera file",
+     "strip": [
+      "22 Mar: ?",
+      "23 Mar: ?",
+      "24 Mar: ?",
+      "25 Mar=X: ?",
+      "26 Mar: ?",
+      "27 Mar: ?",
+      "28 Mar: ?",
+      "29 Mar: ?"
+     ]
+    },
+    {
+     "decided": "2018-11-26",
+     "share": 0.619,
+     "stay": "2018-11-28..2018-12-03",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2018-12-02"
+     ],
+     "park_open": true,
+     "missing": 3,
+     "why": null,
+     "strip": [
+      "28 Nov: ?",
+      "29 Nov: ?",
+      "30 Nov: ?",
+      "01 Dec: no (socked>socked, trees dusted>dusted, ground patchy)",
+      "02 Dec*=X: YES (clear>clear, trees dusted>dusted, ground cover)",
+      "03 Dec: near (partly>partly, trees dusted>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2022-11-04",
+     "share": 0.71,
+     "stay": "2022-11-06..2022-11-10",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2022-11-09"
+     ],
+     "park_open": true,
+     "missing": 3,
+     "why": null,
+     "strip": [
+      "06 Nov: ?",
+      "07 Nov: ?",
+      "08 Nov: ?",
+      "09 Nov*=X: YES (socked>partly, trees plastered>dusted, ground cover)",
+      "10 Nov: near (clear>clear, trees bare>bare, ground cover)"
+     ]
+    }
+   ],
+   "lower_trips_not_flown": []
+  },
+  "3 in | 0.9 | 3-8": {
+   "trips": 11,
+   "new_vs_strong": [
+    {
+     "decided": "2019-11-24",
+     "share": 0.952,
+     "stay": "2019-11-26..2019-12-03",
+     "station": "snow no view",
+     "camera": "yes",
+     "shot": [
+      "2019-11-28",
+      "2019-11-29"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "26 Nov: no (partly>overcast, trees bare>bare, ground none)",
+      "27 Nov: near (socked>socked, trees plastered>plastered, ground cover)",
+      "28 Nov: YES (overcast>overcast, trees plastered>plastered, ground cover)",
+      "29 Nov=X: YES (socked>partly, trees plastered>plastered, ground cover)",
+      "30 Nov: near (overcast>overcast, trees plastered>plastered, ground cover)",
+      "01 Dec: near (overcast>overcast, trees dusted>dusted, ground cover)",
+      "02 Dec: no (overcast>partly, trees bare>bare, ground cover)",
+      "03 Dec: no (partly>overcast, trees bare>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2022-12-06",
+     "share": 0.903,
+     "stay": "2022-12-08..2022-12-13",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2022-12-12",
+      "2022-12-13"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "08 Dec: no (clear>partly, trees bare>bare, ground patchy)",
+      "09 Dec: no (partly>clear, trees bare>bare, ground patchy)",
+      "10 Dec: no (socked>socked, trees bare>bare, ground patchy)",
+      "11 Dec: near (socked>socked, trees dusted>dusted, ground cover)",
+      "12 Dec*=X: YES (clear>partly, trees plastered>plastered, ground cover)",
+      "13 Dec: YES (clear>clear, trees dusted>dusted, ground cover)"
+     ]
+    },
+    {
+     "decided": "2023-02-19",
+     "share": 0.903,
+     "stay": "2023-02-21..2023-03-01",
+     "station": "snow no view",
+     "camera": "yes",
+     "shot": [
+      "2023-02-22",
+      "2023-02-26",
+      "2023-03-01"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "21 Feb: no (overcast>overcast, trees bare>bare, ground none)",
+      "22 Feb: YES (overcast>socked, trees dusted>dusted, ground cover)",
+      "23 Feb: near (socked>socked, trees dusted>dusted, ground cover)",
+      "24 Feb: near (socked>socked, trees plastered>plastered, ground cover)",
+      "25 Feb=X: near (socked>socked, trees plastered>na, ground cover)",
+      "26 Feb: YES (overcast>overcast, trees plastered>plastered, ground cover)",
+      "27 Feb: near (socked>socked, trees plastered>plastered, ground cover)",
+      "28 Feb: near (socked>socked, trees plastered>plastered, ground cover)",
+      "01 Mar: YES (socked>partly, trees na>plastered, ground cover)"
+     ]
+    }
+   ],
+   "new_vs_lower": [],
+   "lower_trips_not_flown": [
+    "2018-03-11",
+    "2021-01-22",
+    "2023-03-02",
+    "2023-03-26"
+   ]
+  },
+  "3 in | 0.8 | 3-8": {
+   "trips": 14,
+   "new_vs_strong": [
+    {
+     "decided": "2018-03-11",
+     "share": 0.857,
+     "stay": "2018-03-13..2018-03-18",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2018-03-17"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "13 Mar: no (partly>socked, trees bare>bare, ground none)",
+      "14 Mar: near (partly>socked, trees bare>bare, ground patchy)",
+      "15 Mar: near (clear>partly, trees dusted>bare, ground patchy)",
+      "16 Mar: no (socked>socked, trees bare>bare, ground patchy)",
+      "17 Mar*=X: YES (partly>partly, trees dusted>dusted, ground cover)",
+      "18 Mar: no (clear>clear, trees bare>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2019-11-24",
+     "share": 0.952,
+     "stay": "2019-11-26..2019-12-03",
+     "station": "snow no view",
+     "camera": "yes",
+     "shot": [
+      "2019-11-28",
+      "2019-11-29"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "26 Nov: no (partly>overcast, trees bare>bare, ground none)",
+      "27 Nov: near (socked>socked, trees plastered>plastered, ground cover)",
+      "28 Nov: YES (overcast>overcast, trees plastered>plastered, ground cover)",
+      "29 Nov=X: YES (socked>partly, trees plastered>plastered, ground cover)",
+      "30 Nov: near (overcast>overcast, trees plastered>plastered, ground cover)",
+      "01 Dec: near (overcast>overcast, trees dusted>dusted, ground cover)",
+      "02 Dec: no (overcast>partly, trees bare>bare, ground cover)",
+      "03 Dec: no (partly>overcast, trees bare>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2022-11-04",
+     "share": 0.839,
+     "stay": "2022-11-06..2022-11-10",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2022-11-09"
+     ],
+     "park_open": true,
+     "missing": 3,
+     "why": null,
+     "strip": [
+      "06 Nov: ?",
+      "07 Nov: ?",
+      "08 Nov: ?",
+      "09 Nov*=X: YES (socked>partly, trees plastered>dusted, ground cover)",
+      "10 Nov: near (clear>clear, trees bare>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2022-12-06",
+     "share": 0.903,
+     "stay": "2022-12-08..2022-12-13",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2022-12-12",
+      "2022-12-13"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "08 Dec: no (clear>partly, trees bare>bare, ground patchy)",
+      "09 Dec: no (partly>clear, trees bare>bare, ground patchy)",
+      "10 Dec: no (socked>socked, trees bare>bare, ground patchy)",
+      "11 Dec: near (socked>socked, trees dusted>dusted, ground cover)",
+      "12 Dec*=X: YES (clear>partly, trees plastered>plastered, ground cover)",
+      "13 Dec: YES (clear>clear, trees dusted>dusted, ground cover)"
+     ]
+    },
+    {
+     "decided": "2023-02-19",
+     "share": 0.903,
+     "stay": "2023-02-21..2023-03-01",
+     "station": "snow no view",
+     "camera": "yes",
+     "shot": [
+      "2023-02-22",
+      "2023-02-26",
+      "2023-03-01"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "21 Feb: no (overcast>overcast, trees bare>bare, ground none)",
+      "22 Feb: YES (overcast>socked, trees dusted>dusted, ground cover)",
+      "23 Feb: near (socked>socked, trees dusted>dusted, ground cover)",
+      "24 Feb: near (socked>socked, trees plastered>plastered, ground cover)",
+      "25 Feb=X: near (socked>socked, trees plastered>na, ground cover)",
+      "26 Feb: YES (overcast>overcast, trees plastered>plastered, ground cover)",
+      "27 Feb: near (socked>socked, trees plastered>plastered, ground cover)",
+      "28 Feb: near (socked>socked, trees plastered>plastered, ground cover)",
+      "01 Mar: YES (socked>partly, trees na>plastered, ground cover)"
+     ]
+    },
+    {
+     "decided": "2025-03-03",
+     "share": 0.806,
+     "stay": "2025-03-05..2025-03-11",
+     "station": "part",
+     "camera": "yes",
+     "shot": [
+      "2025-03-06"
+     ],
+     "park_open": true,
+     "missing": 1,
+     "why": null,
+     "strip": [
+      "05 Mar: ?",
+      "06 Mar: YES (partly>partly, trees dusted>bare, ground patchy)",
+      "07 Mar=X: no (clear>clear, trees bare>bare, ground none)",
+      "08 Mar: no (clear>clear, trees bare>bare, ground none)",
+      "09 Mar: no (clear>clear, trees bare>bare, ground none)",
+      "10 Mar: no (partly>partly, trees bare>bare, ground none)",
+      "11 Mar: no (partly>partly, trees bare>bare, ground none)"
+     ]
+    }
+   ],
+   "new_vs_lower": [
+    {
+     "decided": "2022-11-04",
+     "share": 0.839,
+     "stay": "2022-11-06..2022-11-10",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2022-11-09"
+     ],
+     "park_open": true,
+     "missing": 3,
+     "why": null,
+     "strip": [
+      "06 Nov: ?",
+      "07 Nov: ?",
+      "08 Nov: ?",
+      "09 Nov*=X: YES (socked>partly, trees plastered>dusted, ground cover)",
+      "10 Nov: near (clear>clear, trees bare>bare, ground cover)"
+     ]
+    }
+   ],
+   "lower_trips_not_flown": [
+    "2021-01-22",
+    "2023-03-02",
+    "2023-03-26"
+   ]
+  },
+  "3 in | 0.7 | 3-8": {
+   "trips": 19,
+   "new_vs_strong": [
+    {
+     "decided": "2018-03-11",
+     "share": 0.857,
+     "stay": "2018-03-13..2018-03-18",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2018-03-17"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "13 Mar: no (partly>socked, trees bare>bare, ground none)",
+      "14 Mar: near (partly>socked, trees bare>bare, ground patchy)",
+      "15 Mar: near (clear>partly, trees dusted>bare, ground patchy)",
+      "16 Mar: no (socked>socked, trees bare>bare, ground patchy)",
+      "17 Mar*=X: YES (partly>partly, trees dusted>dusted, ground cover)",
+      "18 Mar: no (clear>clear, trees bare>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2018-03-20",
+     "share": 0.762,
+     "stay": "2018-03-22..2018-03-29",
+     "station": "part",
+     "camera": "unknown",
+     "shot": [],
+     "park_open": false,
+     "missing": 8,
+     "why": "days not in the camera file",
+     "strip": [
+      "22 Mar: ?",
+      "23 Mar: ?",
+      "24 Mar: ?",
+      "25 Mar=X: ?",
+      "26 Mar: ?",
+      "27 Mar: ?",
+      "28 Mar: ?",
+      "29 Mar: ?"
+     ]
+    },
+    {
+     "decided": "2018-11-25",
+     "share": 0.762,
+     "stay": "2018-11-27..2018-12-02",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2018-12-02"
+     ],
+     "park_open": true,
+     "missing": 4,
+     "why": null,
+     "strip": [
+      "27 Nov: ?",
+      "28 Nov: ?",
+      "29 Nov: ?",
+      "30 Nov: ?",
+      "01 Dec=X: no (socked>socked, trees dusted>dusted, ground patchy)",
+      "02 Dec*: YES (clear>clear, trees dusted>dusted, ground cover)"
+     ]
+    },
+    {
+     "decided": "2019-01-30",
+     "share": 0.762,
+     "stay": "2019-02-01..2019-02-06",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2019-02-06"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "01 Feb: no (overcast>overcast, trees bare>bare, ground none)",
+      "02 Feb: no (socked>socked, trees bare>bare, ground none)",
+      "03 Feb=X: no (socked>socked, trees dusted>dusted, ground cover)",
+      "04 Feb: no (socked>socked, trees dusted>dusted, ground cover)",
+      "05 Feb: near (socked>socked, trees plastered>plastered, ground cover)",
+      "06 Feb*: YES (partly>partly, trees plastered>plastered, ground cover)"
+     ]
+    },
+    {
+     "decided": "2019-02-06",
+     "share": 0.714,
+     "stay": "2019-02-08..2019-02-12",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2019-02-09",
+      "2019-02-11"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "08 Feb: near (partly>overcast, trees dusted>bare, ground cover)",
+      "09 Feb: YES (socked>socked, trees plastered>dusted, ground cover)",
+      "10 Feb: near (socked>socked, trees na>plastered, ground cover)",
+      "11 Feb*=X: YES (clear>clear, trees dusted>dusted, ground cover)",
+      "12 Feb: near (overcast>overcast, trees dusted>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2019-11-24",
+     "share": 0.952,
+     "stay": "2019-11-26..2019-12-03",
+     "station": "snow no view",
+     "camera": "yes",
+     "shot": [
+      "2019-11-28",
+      "2019-11-29"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "26 Nov: no (partly>overcast, trees bare>bare, ground none)",
+      "27 Nov: near (socked>socked, trees plastered>plastered, ground cover)",
+      "28 Nov: YES (overcast>overcast, trees plastered>plastered, ground cover)",
+      "29 Nov=X: YES (socked>partly, trees plastered>plastered, ground cover)",
+      "30 Nov: near (overcast>overcast, trees plastered>plastered, ground cover)",
+      "01 Dec: near (overcast>overcast, trees dusted>dusted, ground cover)",
+      "02 Dec: no (overcast>partly, trees bare>bare, ground cover)",
+      "03 Dec: no (partly>overcast, trees bare>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2022-11-04",
+     "share": 0.839,
+     "stay": "2022-11-06..2022-11-10",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2022-11-09"
+     ],
+     "park_open": true,
+     "missing": 3,
+     "why": null,
+     "strip": [
+      "06 Nov: ?",
+      "07 Nov: ?",
+      "08 Nov: ?",
+      "09 Nov*=X: YES (socked>partly, trees plastered>dusted, ground cover)",
+      "10 Nov: near (clear>clear, trees bare>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2022-12-06",
+     "share": 0.903,
+     "stay": "2022-12-08..2022-12-13",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2022-12-12",
+      "2022-12-13"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "08 Dec: no (clear>partly, trees bare>bare, ground patchy)",
+      "09 Dec: no (partly>clear, trees bare>bare, ground patchy)",
+      "10 Dec: no (socked>socked, trees bare>bare, ground patchy)",
+      "11 Dec: near (socked>socked, trees dusted>dusted, ground cover)",
+      "12 Dec*=X: YES (clear>partly, trees plastered>plastered, ground cover)",
+      "13 Dec: YES (clear>clear, trees dusted>dusted, ground cover)"
+     ]
+    },
+    {
+     "decided": "2023-02-19",
+     "share": 0.903,
+     "stay": "2023-02-21..2023-03-01",
+     "station": "snow no view",
+     "camera": "yes",
+     "shot": [
+      "2023-02-22",
+      "2023-02-26",
+      "2023-03-01"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "21 Feb: no (overcast>overcast, trees bare>bare, ground none)",
+      "22 Feb: YES (overcast>socked, trees dusted>dusted, ground cover)",
+      "23 Feb: near (socked>socked, trees dusted>dusted, ground cover)",
+      "24 Feb: near (socked>socked, trees plastered>plastered, ground cover)",
+      "25 Feb=X: near (socked>socked, trees plastered>na, ground cover)",
+      "26 Feb: YES (overcast>overcast, trees plastered>plastered, ground cover)",
+      "27 Feb: near (socked>socked, trees plastered>plastered, ground cover)",
+      "28 Feb: near (socked>socked, trees plastered>plastered, ground cover)",
+      "01 Mar: YES (socked>partly, trees na>plastered, ground cover)"
+     ]
+    },
+    {
+     "decided": "2023-03-02",
+     "share": 0.742,
+     "stay": "2023-03-04..2023-03-07",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2023-03-06"
+     ],
+     "park_open": false,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "04 Mar: no (overcast>socked, trees bare>bare, ground cover)",
+      "05 Mar: no (socked>socked, trees plastered>plastered, ground cover)",
+      "06 Mar=X: YES (partly>partly, trees plastered>dusted, ground cover)",
+      "07 Mar*: near (clear>clear, trees bare>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2025-03-03",
+     "share": 0.806,
+     "stay": "2025-03-05..2025-03-11",
+     "station": "part",
+     "camera": "yes",
+     "shot": [
+      "2025-03-06"
+     ],
+     "park_open": true,
+     "missing": 1,
+     "why": null,
+     "strip": [
+      "05 Mar: ?",
+      "06 Mar: YES (partly>partly, trees dusted>bare, ground patchy)",
+      "07 Mar=X: no (clear>clear, trees bare>bare, ground none)",
+      "08 Mar: no (clear>clear, trees bare>bare, ground none)",
+      "09 Mar: no (clear>clear, trees bare>bare, ground none)",
+      "10 Mar: no (partly>partly, trees bare>bare, ground none)",
+      "11 Mar: no (partly>partly, trees bare>bare, ground none)"
+     ]
+    }
+   ],
+   "new_vs_lower": [
+    {
+     "decided": "2018-03-20",
+     "share": 0.762,
+     "stay": "2018-03-22..2018-03-29",
+     "station": "part",
+     "camera": "unknown",
+     "shot": [],
+     "park_open": false,
+     "missing": 8,
+     "why": "days not in the camera file",
+     "strip": [
+      "22 Mar: ?",
+      "23 Mar: ?",
+      "24 Mar: ?",
+      "25 Mar=X: ?",
+      "26 Mar: ?",
+      "27 Mar: ?",
+      "28 Mar: ?",
+      "29 Mar: ?"
+     ]
+    },
+    {
+     "decided": "2018-11-25",
+     "share": 0.762,
+     "stay": "2018-11-27..2018-12-02",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2018-12-02"
+     ],
+     "park_open": true,
+     "missing": 4,
+     "why": null,
+     "strip": [
+      "27 Nov: ?",
+      "28 Nov: ?",
+      "29 Nov: ?",
+      "30 Nov: ?",
+      "01 Dec=X: no (socked>socked, trees dusted>dusted, ground patchy)",
+      "02 Dec*: YES (clear>clear, trees dusted>dusted, ground cover)"
+     ]
+    },
+    {
+     "decided": "2019-01-30",
+     "share": 0.762,
+     "stay": "2019-02-01..2019-02-06",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2019-02-06"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "01 Feb: no (overcast>overcast, trees bare>bare, ground none)",
+      "02 Feb: no (socked>socked, trees bare>bare, ground none)",
+      "03 Feb=X: no (socked>socked, trees dusted>dusted, ground cover)",
+      "04 Feb: no (socked>socked, trees dusted>dusted, ground cover)",
+      "05 Feb: near (socked>socked, trees plastered>plastered, ground cover)",
+      "06 Feb*: YES (partly>partly, trees plastered>plastered, ground cover)"
+     ]
+    },
+    {
+     "decided": "2019-02-06",
+     "share": 0.714,
+     "stay": "2019-02-08..2019-02-12",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2019-02-09",
+      "2019-02-11"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "08 Feb: near (partly>overcast, trees dusted>bare, ground cover)",
+      "09 Feb: YES (socked>socked, trees plastered>dusted, ground cover)",
+      "10 Feb: near (socked>socked, trees na>plastered, ground cover)",
+      "11 Feb*=X: YES (clear>clear, trees dusted>dusted, ground cover)",
+      "12 Feb: near (overcast>overcast, trees dusted>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2022-11-04",
+     "share": 0.839,
+     "stay": "2022-11-06..2022-11-10",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2022-11-09"
+     ],
+     "park_open": true,
+     "missing": 3,
+     "why": null,
+     "strip": [
+      "06 Nov: ?",
+      "07 Nov: ?",
+      "08 Nov: ?",
+      "09 Nov*=X: YES (socked>partly, trees plastered>dusted, ground cover)",
+      "10 Nov: near (clear>clear, trees bare>bare, ground cover)"
+     ]
+    }
+   ],
+   "lower_trips_not_flown": [
+    "2021-01-22",
+    "2023-03-26"
+   ]
+  },
+  "3 in | 0.6 | 3-8": {
+   "trips": 30,
+   "new_vs_strong": [
+    {
+     "decided": "2018-01-22",
+     "share": 0.619,
+     "stay": "2018-01-24..2018-01-30",
+     "station": "nothing",
+     "camera": "unknown",
+     "shot": [],
+     "park_open": false,
+     "missing": 7,
+     "why": "days not in the camera file",
+     "strip": [
+      "24 Jan: ?",
+      "25 Jan: ?",
+      "26 Jan=X: ?",
+      "27 Jan: ?",
+      "28 Jan: ?",
+      "29 Jan: ?",
+      "30 Jan: ?"
+     ]
+    },
+    {
+     "decided": "2018-03-11",
+     "share": 0.857,
+     "stay": "2018-03-13..2018-03-18",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2018-03-17"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "13 Mar: no (partly>socked, trees bare>bare, ground none)",
+      "14 Mar: near (partly>socked, trees bare>bare, ground patchy)",
+      "15 Mar: near (clear>partly, trees dusted>bare, ground patchy)",
+      "16 Mar: no (socked>socked, trees bare>bare, ground patchy)",
+      "17 Mar*=X: YES (partly>partly, trees dusted>dusted, ground cover)",
+      "18 Mar: no (clear>clear, trees bare>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2018-03-20",
+     "share": 0.762,
+     "stay": "2018-03-22..2018-03-29",
+     "station": "part",
+     "camera": "unknown",
+     "shot": [],
+     "park_open": false,
+     "missing": 8,
+     "why": "days not in the camera file",
+     "strip": [
+      "22 Mar: ?",
+      "23 Mar: ?",
+      "24 Mar: ?",
+      "25 Mar=X: ?",
+      "26 Mar: ?",
+      "27 Mar: ?",
+      "28 Mar: ?",
+      "29 Mar: ?"
+     ]
+    },
+    {
+     "decided": "2018-11-25",
+     "share": 0.762,
+     "stay": "2018-11-27..2018-12-02",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2018-12-02"
+     ],
+     "park_open": true,
+     "missing": 4,
+     "why": null,
+     "strip": [
+      "27 Nov: ?",
+      "28 Nov: ?",
+      "29 Nov: ?",
+      "30 Nov: ?",
+      "01 Dec=X: no (socked>socked, trees dusted>dusted, ground patchy)",
+      "02 Dec*: YES (clear>clear, trees dusted>dusted, ground cover)"
+     ]
+    },
+    {
+     "decided": "2019-01-03",
+     "share": 0.619,
+     "stay": "2019-01-05..2019-01-11",
+     "station": "nothing",
+     "camera": "unknown",
+     "shot": [],
+     "park_open": false,
+     "missing": 7,
+     "why": "days not in the camera file",
+     "strip": [
+      "05 Jan: ?",
+      "06 Jan: ?",
+      "07 Jan=X: ?",
+      "08 Jan: ?",
+      "09 Jan: ?",
+      "10 Jan: ?",
+      "11 Jan: ?"
+     ]
+    },
+    {
+     "decided": "2019-01-30",
+     "share": 0.762,
+     "stay": "2019-02-01..2019-02-06",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2019-02-06"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "01 Feb: no (overcast>overcast, trees bare>bare, ground none)",
+      "02 Feb: no (socked>socked, trees bare>bare, ground none)",
+      "03 Feb=X: no (socked>socked, trees dusted>dusted, ground cover)",
+      "04 Feb: no (socked>socked, trees dusted>dusted, ground cover)",
+      "05 Feb: near (socked>socked, trees plastered>plastered, ground cover)",
+      "06 Feb*: YES (partly>partly, trees plastered>plastered, ground cover)"
+     ]
+    },
+    {
+     "decided": "2019-02-06",
+     "share": 0.714,
+     "stay": "2019-02-08..2019-02-12",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2019-02-09",
+      "2019-02-11"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "08 Feb: near (partly>overcast, trees dusted>bare, ground cover)",
+      "09 Feb: YES (socked>socked, trees plastered>dusted, ground cover)",
+      "10 Feb: near (socked>socked, trees na>plastered, ground cover)",
+      "11 Feb*=X: YES (clear>clear, trees dusted>dusted, ground cover)",
+      "12 Feb: near (overcast>overcast, trees dusted>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2019-03-03",
+     "share": 0.667,
+     "stay": "2019-03-05..2019-03-11",
+     "station": "prize",
+     "camera": "unknown",
+     "shot": [],
+     "park_open": false,
+     "missing": 5,
+     "why": "days not in the camera file",
+     "strip": [
+      "05 Mar: ?",
+      "06 Mar: ?",
+      "07 Mar: ?",
+      "08 Mar=X: ?",
+      "09 Mar: ?",
+      "10 Mar: no (partly>partly, trees bare>bare, ground patchy)",
+      "11 Mar*: no (clear>clear, trees bare>bare, ground patchy)"
+     ]
+    },
+    {
+     "decided": "2019-03-24",
+     "share": 0.667,
+     "stay": "2019-03-26..2019-04-02",
+     "station": "nothing",
+     "camera": "unknown",
+     "shot": [],
+     "park_open": false,
+     "missing": 8,
+     "why": "days not in the camera file",
+     "strip": [
+      "26 Mar: ?",
+      "27 Mar: ?",
+      "28 Mar: ?",
+      "29 Mar=X: ?",
+      "30 Mar: ?",
+      "31 Mar: ?",
+      "01 Apr: ?",
+      "02 Apr: ?"
+     ]
+    },
+    {
+     "decided": "2019-11-24",
+     "share": 0.952,
+     "stay": "2019-11-26..2019-12-03",
+     "station": "snow no view",
+     "camera": "yes",
+     "shot": [
+      "2019-11-28",
+      "2019-11-29"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "26 Nov: no (partly>overcast, trees bare>bare, ground none)",
+      "27 Nov: near (socked>socked, trees plastered>plastered, ground cover)",
+      "28 Nov: YES (overcast>overcast, trees plastered>plastered, ground cover)",
+      "29 Nov=X: YES (socked>partly, trees plastered>plastered, ground cover)",
+      "30 Nov: near (overcast>overcast, trees plastered>plastered, ground cover)",
+      "01 Dec: near (overcast>overcast, trees dusted>dusted, ground cover)",
+      "02 Dec: no (overcast>partly, trees bare>bare, ground cover)",
+      "03 Dec: no (partly>overcast, trees bare>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2021-01-22",
+     "share": 0.613,
+     "stay": "2021-01-24..2021-01-30",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2021-01-25",
+      "2021-01-29"
+     ],
+     "park_open": false,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "24 Jan: no (partly>partly, trees bare>bare, ground none)",
+      "25 Jan: YES (socked>overcast, trees plastered>plastered, ground cover)",
+      "26 Jan=X: near (clear>clear, trees dusted>bare, ground cover)",
+      "27 Jan: no (socked>socked, trees dusted>dusted, ground cover)",
+      "28 Jan: no (socked>socked, trees dusted>dusted, ground cover)",
+      "29 Jan: YES (socked>socked, trees plastered>dusted, ground cover)",
+      "30 Jan*: near (clear>clear, trees bare>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2021-03-07",
+     "share": 0.677,
+     "stay": "2021-03-09..2021-03-16",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2021-03-10",
+      "2021-03-15"
+     ],
+     "park_open": true,
+     "missing": 2,
+     "why": null,
+     "strip": [
+      "09 Mar: ?",
+      "10 Mar: YES (overcast>overcast, trees dusted>dusted, ground cover)",
+      "11 Mar: near (partly>overcast, trees bare>bare, ground cover)",
+      "12 Mar=X: no (partly>partly, trees bare>bare, ground cover)",
+      "13 Mar: no (clear>clear, trees bare>bare, ground none)",
+      "14 Mar: ?",
+      "15 Mar: YES (partly>overcast, trees dusted>dusted, ground cover)",
+      "16 Mar*: no (clear>clear, trees bare>bare, ground patchy)"
+     ]
+    },
+    {
+     "decided": "2021-12-20",
+     "share": 0.645,
+     "stay": "2021-12-22..2021-12-29",
+     "station": "prize",
+     "camera": "unknown",
+     "shot": [],
+     "park_open": false,
+     "missing": 3,
+     "why": "camera down",
+     "strip": [
+      "22 Dec: ?",
+      "23 Dec: ?",
+      "24 Dec: ?",
+      "25 Dec: near (partly>overcast, trees dusted>bare, ground cover)",
+      "26 Dec*: camera down",
+      "27 Dec: camera down",
+      "28 Dec=X: camera down",
+      "29 Dec: camera down"
+     ]
+    },
+    {
+     "decided": "2022-11-04",
+     "share": 0.839,
+     "stay": "2022-11-06..2022-11-10",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2022-11-09"
+     ],
+     "park_open": true,
+     "missing": 3,
+     "why": null,
+     "strip": [
+      "06 Nov: ?",
+      "07 Nov: ?",
+      "08 Nov: ?",
+      "09 Nov*=X: YES (socked>partly, trees plastered>dusted, ground cover)",
+      "10 Nov: near (clear>clear, trees bare>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2022-11-28",
+     "share": 0.613,
+     "stay": "2022-11-30..2022-12-06",
+     "station": "part",
+     "camera": "unknown",
+     "shot": [],
+     "park_open": false,
+     "missing": 6,
+     "why": "days not in the camera file",
+     "strip": [
+      "30 Nov: ?",
+      "01 Dec: ?",
+      "02 Dec=X: ? (listed, movie not fetched)",
+      "03 Dec: ? (listed, movie not fetched)",
+      "04 Dec: ? (listed, movie not fetched)",
+      "05 Dec: ?",
+      "06 Dec: no (partly>partly, trees bare>bare, ground patchy)"
+     ]
+    },
+    {
+     "decided": "2022-12-06",
+     "share": 0.903,
+     "stay": "2022-12-08..2022-12-13",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2022-12-12",
+      "2022-12-13"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "08 Dec: no (clear>partly, trees bare>bare, ground patchy)",
+      "09 Dec: no (partly>clear, trees bare>bare, ground patchy)",
+      "10 Dec: no (socked>socked, trees bare>bare, ground patchy)",
+      "11 Dec: near (socked>socked, trees dusted>dusted, ground cover)",
+      "12 Dec*=X: YES (clear>partly, trees plastered>plastered, ground cover)",
+      "13 Dec: YES (clear>clear, trees dusted>dusted, ground cover)"
+     ]
+    },
+    {
+     "decided": "2022-12-31",
+     "share": 0.645,
+     "stay": "2023-01-02..2023-01-07",
+     "station": "part",
+     "camera": "unknown",
+     "shot": [],
+     "park_open": false,
+     "missing": 6,
+     "why": "days not in the camera file",
+     "strip": [
+      "02 Jan: ?",
+      "03 Jan=X: ? (listed, movie not fetched)",
+      "04 Jan: ? (listed, movie not fetched)",
+      "05 Jan: ? (listed, movie not fetched)",
+      "06 Jan: ? (listed, movie not fetched)",
+      "07 Jan: ? (listed, movie not fetched)"
+     ]
+    },
+    {
+     "decided": "2023-01-11",
+     "share": 0.677,
+     "stay": "2023-01-13..2023-01-20",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2023-01-15",
+      "2023-01-17",
+      "2023-01-18",
+      "2023-01-19"
+     ],
+     "park_open": true,
+     "missing": 2,
+     "why": null,
+     "strip": [
+      "13 Jan: ? (listed, movie not fetched)",
+      "14 Jan: ?",
+      "15 Jan: YES (overcast>partly, trees plastered>dusted, ground cover)",
+      "16 Jan: no (socked>socked, trees dusted>dusted, ground cover)",
+      "17 Jan*: YES (clear>clear, trees plastered>plastered, ground cover)",
+      "18 Jan: YES (clear>clear, trees dusted>dusted, ground cover)",
+      "19 Jan=X: YES (socked>partly, trees plastered>dusted, ground cover)",
+      "20 Jan*: near (clear>clear, trees bare>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2023-02-19",
+     "share": 0.903,
+     "stay": "2023-02-21..2023-03-01",
+     "station": "snow no view",
+     "camera": "yes",
+     "shot": [
+      "2023-02-22",
+      "2023-02-26",
+      "2023-03-01"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "21 Feb: no (overcast>overcast, trees bare>bare, ground none)",
+      "22 Feb: YES (overcast>socked, trees dusted>dusted, ground cover)",
+      "23 Feb: near (socked>socked, trees dusted>dusted, ground cover)",
+      "24 Feb: near (socked>socked, trees plastered>plastered, ground cover)",
+      "25 Feb=X: near (socked>socked, trees plastered>na, ground cover)",
+      "26 Feb: YES (overcast>overcast, trees plastered>plastered, ground cover)",
+      "27 Feb: near (socked>socked, trees plastered>plastered, ground cover)",
+      "28 Feb: near (socked>socked, trees plastered>plastered, ground cover)",
+      "01 Mar: YES (socked>partly, trees na>plastered, ground cover)"
+     ]
+    },
+    {
+     "decided": "2023-03-02",
+     "share": 0.742,
+     "stay": "2023-03-04..2023-03-07",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2023-03-06"
+     ],
+     "park_open": false,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "04 Mar: no (overcast>socked, trees bare>bare, ground cover)",
+      "05 Mar: no (socked>socked, trees plastered>plastered, ground cover)",
+      "06 Mar=X: YES (partly>partly, trees plastered>dusted, ground cover)",
+      "07 Mar*: near (clear>clear, trees bare>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2023-03-26",
+     "share": 0.645,
+     "stay": "2023-03-28..2023-04-03",
+     "station": "part",
+     "camera": "no",
+     "shot": [],
+     "park_open": false,
+     "missing": 0,
+     "why": "no snow cover on the meadow",
+     "strip": [
+      "28 Mar: no (overcast>overcast, trees bare>bare, ground patchy)",
+      "29 Mar: near (partly>overcast, trees dusted>bare, ground patchy)",
+      "30 Mar=X: no (partly>partly, trees bare>bare, ground patchy)",
+      "31 Mar: no (clear>clear, trees bare>bare, ground patchy)",
+      "01 Apr: camera down",
+      "02 Apr: camera down",
+      "03 Apr: camera down"
+     ]
+    },
+    {
+     "decided": "2025-03-03",
+     "share": 0.806,
+     "stay": "2025-03-05..2025-03-11",
+     "station": "part",
+     "camera": "yes",
+     "shot": [
+      "2025-03-06"
+     ],
+     "park_open": true,
+     "missing": 1,
+     "why": null,
+     "strip": [
+      "05 Mar: ?",
+      "06 Mar: YES (partly>partly, trees dusted>bare, ground patchy)",
+      "07 Mar=X: no (clear>clear, trees bare>bare, ground none)",
+      "08 Mar: no (clear>clear, trees bare>bare, ground none)",
+      "09 Mar: no (clear>clear, trees bare>bare, ground none)",
+      "10 Mar: no (partly>partly, trees bare>bare, ground none)",
+      "11 Mar: no (partly>partly, trees bare>bare, ground none)"
+     ]
+    }
+   ],
+   "new_vs_lower": [
+    {
+     "decided": "2018-01-22",
+     "share": 0.619,
+     "stay": "2018-01-24..2018-01-30",
+     "station": "nothing",
+     "camera": "unknown",
+     "shot": [],
+     "park_open": false,
+     "missing": 7,
+     "why": "days not in the camera file",
+     "strip": [
+      "24 Jan: ?",
+      "25 Jan: ?",
+      "26 Jan=X: ?",
+      "27 Jan: ?",
+      "28 Jan: ?",
+      "29 Jan: ?",
+      "30 Jan: ?"
+     ]
+    },
+    {
+     "decided": "2018-03-20",
+     "share": 0.762,
+     "stay": "2018-03-22..2018-03-29",
+     "station": "part",
+     "camera": "unknown",
+     "shot": [],
+     "park_open": false,
+     "missing": 8,
+     "why": "days not in the camera file",
+     "strip": [
+      "22 Mar: ?",
+      "23 Mar: ?",
+      "24 Mar: ?",
+      "25 Mar=X: ?",
+      "26 Mar: ?",
+      "27 Mar: ?",
+      "28 Mar: ?",
+      "29 Mar: ?"
+     ]
+    },
+    {
+     "decided": "2018-11-25",
+     "share": 0.762,
+     "stay": "2018-11-27..2018-12-02",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2018-12-02"
+     ],
+     "park_open": true,
+     "missing": 4,
+     "why": null,
+     "strip": [
+      "27 Nov: ?",
+      "28 Nov: ?",
+      "29 Nov: ?",
+      "30 Nov: ?",
+      "01 Dec=X: no (socked>socked, trees dusted>dusted, ground patchy)",
+      "02 Dec*: YES (clear>clear, trees dusted>dusted, ground cover)"
+     ]
+    },
+    {
+     "decided": "2019-01-03",
+     "share": 0.619,
+     "stay": "2019-01-05..2019-01-11",
+     "station": "nothing",
+     "camera": "unknown",
+     "shot": [],
+     "park_open": false,
+     "missing": 7,
+     "why": "days not in the camera file",
+     "strip": [
+      "05 Jan: ?",
+      "06 Jan: ?",
+      "07 Jan=X: ?",
+      "08 Jan: ?",
+      "09 Jan: ?",
+      "10 Jan: ?",
+      "11 Jan: ?"
+     ]
+    },
+    {
+     "decided": "2019-01-30",
+     "share": 0.762,
+     "stay": "2019-02-01..2019-02-06",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2019-02-06"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "01 Feb: no (overcast>overcast, trees bare>bare, ground none)",
+      "02 Feb: no (socked>socked, trees bare>bare, ground none)",
+      "03 Feb=X: no (socked>socked, trees dusted>dusted, ground cover)",
+      "04 Feb: no (socked>socked, trees dusted>dusted, ground cover)",
+      "05 Feb: near (socked>socked, trees plastered>plastered, ground cover)",
+      "06 Feb*: YES (partly>partly, trees plastered>plastered, ground cover)"
+     ]
+    },
+    {
+     "decided": "2019-02-06",
+     "share": 0.714,
+     "stay": "2019-02-08..2019-02-12",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2019-02-09",
+      "2019-02-11"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "08 Feb: near (partly>overcast, trees dusted>bare, ground cover)",
+      "09 Feb: YES (socked>socked, trees plastered>dusted, ground cover)",
+      "10 Feb: near (socked>socked, trees na>plastered, ground cover)",
+      "11 Feb*=X: YES (clear>clear, trees dusted>dusted, ground cover)",
+      "12 Feb: near (overcast>overcast, trees dusted>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2019-03-03",
+     "share": 0.667,
+     "stay": "2019-03-05..2019-03-11",
+     "station": "prize",
+     "camera": "unknown",
+     "shot": [],
+     "park_open": false,
+     "missing": 5,
+     "why": "days not in the camera file",
+     "strip": [
+      "05 Mar: ?",
+      "06 Mar: ?",
+      "07 Mar: ?",
+      "08 Mar=X: ?",
+      "09 Mar: ?",
+      "10 Mar: no (partly>partly, trees bare>bare, ground patchy)",
+      "11 Mar*: no (clear>clear, trees bare>bare, ground patchy)"
+     ]
+    },
+    {
+     "decided": "2019-03-24",
+     "share": 0.667,
+     "stay": "2019-03-26..2019-04-02",
+     "station": "nothing",
+     "camera": "unknown",
+     "shot": [],
+     "park_open": false,
+     "missing": 8,
+     "why": "days not in the camera file",
+     "strip": [
+      "26 Mar: ?",
+      "27 Mar: ?",
+      "28 Mar: ?",
+      "29 Mar=X: ?",
+      "30 Mar: ?",
+      "31 Mar: ?",
+      "01 Apr: ?",
+      "02 Apr: ?"
+     ]
+    },
+    {
+     "decided": "2021-03-07",
+     "share": 0.677,
+     "stay": "2021-03-09..2021-03-16",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2021-03-10",
+      "2021-03-15"
+     ],
+     "park_open": true,
+     "missing": 2,
+     "why": null,
+     "strip": [
+      "09 Mar: ?",
+      "10 Mar: YES (overcast>overcast, trees dusted>dusted, ground cover)",
+      "11 Mar: near (partly>overcast, trees bare>bare, ground cover)",
+      "12 Mar=X: no (partly>partly, trees bare>bare, ground cover)",
+      "13 Mar: no (clear>clear, trees bare>bare, ground none)",
+      "14 Mar: ?",
+      "15 Mar: YES (partly>overcast, trees dusted>dusted, ground cover)",
+      "16 Mar*: no (clear>clear, trees bare>bare, ground patchy)"
+     ]
+    },
+    {
+     "decided": "2021-12-20",
+     "share": 0.645,
+     "stay": "2021-12-22..2021-12-29",
+     "station": "prize",
+     "camera": "unknown",
+     "shot": [],
+     "park_open": false,
+     "missing": 3,
+     "why": "camera down",
+     "strip": [
+      "22 Dec: ?",
+      "23 Dec: ?",
+      "24 Dec: ?",
+      "25 Dec: near (partly>overcast, trees dusted>bare, ground cover)",
+      "26 Dec*: camera down",
+      "27 Dec: camera down",
+      "28 Dec=X: camera down",
+      "29 Dec: camera down"
+     ]
+    },
+    {
+     "decided": "2022-11-04",
+     "share": 0.839,
+     "stay": "2022-11-06..2022-11-10",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2022-11-09"
+     ],
+     "park_open": true,
+     "missing": 3,
+     "why": null,
+     "strip": [
+      "06 Nov: ?",
+      "07 Nov: ?",
+      "08 Nov: ?",
+      "09 Nov*=X: YES (socked>partly, trees plastered>dusted, ground cover)",
+      "10 Nov: near (clear>clear, trees bare>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2022-11-28",
+     "share": 0.613,
+     "stay": "2022-11-30..2022-12-06",
+     "station": "part",
+     "camera": "unknown",
+     "shot": [],
+     "park_open": false,
+     "missing": 6,
+     "why": "days not in the camera file",
+     "strip": [
+      "30 Nov: ?",
+      "01 Dec: ?",
+      "02 Dec=X: ? (listed, movie not fetched)",
+      "03 Dec: ? (listed, movie not fetched)",
+      "04 Dec: ? (listed, movie not fetched)",
+      "05 Dec: ?",
+      "06 Dec: no (partly>partly, trees bare>bare, ground patchy)"
+     ]
+    },
+    {
+     "decided": "2022-12-31",
+     "share": 0.645,
+     "stay": "2023-01-02..2023-01-07",
+     "station": "part",
+     "camera": "unknown",
+     "shot": [],
+     "park_open": false,
+     "missing": 6,
+     "why": "days not in the camera file",
+     "strip": [
+      "02 Jan: ?",
+      "03 Jan=X: ? (listed, movie not fetched)",
+      "04 Jan: ? (listed, movie not fetched)",
+      "05 Jan: ? (listed, movie not fetched)",
+      "06 Jan: ? (listed, movie not fetched)",
+      "07 Jan: ? (listed, movie not fetched)"
+     ]
+    },
+    {
+     "decided": "2023-01-11",
+     "share": 0.677,
+     "stay": "2023-01-13..2023-01-20",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2023-01-15",
+      "2023-01-17",
+      "2023-01-18",
+      "2023-01-19"
+     ],
+     "park_open": true,
+     "missing": 2,
+     "why": null,
+     "strip": [
+      "13 Jan: ? (listed, movie not fetched)",
+      "14 Jan: ?",
+      "15 Jan: YES (overcast>partly, trees plastered>dusted, ground cover)",
+      "16 Jan: no (socked>socked, trees dusted>dusted, ground cover)",
+      "17 Jan*: YES (clear>clear, trees plastered>plastered, ground cover)",
+      "18 Jan: YES (clear>clear, trees dusted>dusted, ground cover)",
+      "19 Jan=X: YES (socked>partly, trees plastered>dusted, ground cover)",
+      "20 Jan*: near (clear>clear, trees bare>bare, ground cover)"
+     ]
+    }
+   ],
+   "lower_trips_not_flown": []
+  },
+  "2 in | 0.9 | 3-8": {
+   "trips": 14,
+   "new_vs_strong": [
+    {
+     "decided": "2018-03-20",
+     "share": 0.952,
+     "stay": "2018-03-22..2018-03-29",
+     "station": "part",
+     "camera": "unknown",
+     "shot": [],
+     "park_open": false,
+     "missing": 8,
+     "why": "days not in the camera file",
+     "strip": [
+      "22 Mar: ?",
+      "23 Mar: ?",
+      "24 Mar: ?",
+      "25 Mar=X: ?",
+      "26 Mar: ?",
+      "27 Mar: ?",
+      "28 Mar: ?",
+      "29 Mar: ?"
+     ]
+    },
+    {
+     "decided": "2019-11-24",
+     "share": 0.952,
+     "stay": "2019-11-26..2019-12-03",
+     "station": "snow no view",
+     "camera": "yes",
+     "shot": [
+      "2019-11-28",
+      "2019-11-29"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "26 Nov: no (partly>overcast, trees bare>bare, ground none)",
+      "27 Nov: near (socked>socked, trees plastered>plastered, ground cover)",
+      "28 Nov: YES (overcast>overcast, trees plastered>plastered, ground cover)",
+      "29 Nov=X: YES (socked>partly, trees plastered>plastered, ground cover)",
+      "30 Nov: near (overcast>overcast, trees plastered>plastered, ground cover)",
+      "01 Dec: near (overcast>overcast, trees dusted>dusted, ground cover)",
+      "02 Dec: no (overcast>partly, trees bare>bare, ground cover)",
+      "03 Dec: no (partly>overcast, trees bare>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2022-11-04",
+     "share": 0.903,
+     "stay": "2022-11-06..2022-11-10",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2022-11-09"
+     ],
+     "park_open": true,
+     "missing": 3,
+     "why": null,
+     "strip": [
+      "06 Nov: ?",
+      "07 Nov: ?",
+      "08 Nov: ?",
+      "09 Nov*=X: YES (socked>partly, trees plastered>dusted, ground cover)",
+      "10 Nov: near (clear>clear, trees bare>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2022-12-06",
+     "share": 0.935,
+     "stay": "2022-12-08..2022-12-13",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2022-12-12",
+      "2022-12-13"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "08 Dec: no (clear>partly, trees bare>bare, ground patchy)",
+      "09 Dec: no (partly>clear, trees bare>bare, ground patchy)",
+      "10 Dec: no (socked>socked, trees bare>bare, ground patchy)",
+      "11 Dec: near (socked>socked, trees dusted>dusted, ground cover)",
+      "12 Dec*=X: YES (clear>partly, trees plastered>plastered, ground cover)",
+      "13 Dec: YES (clear>clear, trees dusted>dusted, ground cover)"
+     ]
+    },
+    {
+     "decided": "2023-02-19",
+     "share": 0.903,
+     "stay": "2023-02-21..2023-03-01",
+     "station": "snow no view",
+     "camera": "yes",
+     "shot": [
+      "2023-02-22",
+      "2023-02-26",
+      "2023-03-01"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "21 Feb: no (overcast>overcast, trees bare>bare, ground none)",
+      "22 Feb: YES (overcast>socked, trees dusted>dusted, ground cover)",
+      "23 Feb: near (socked>socked, trees dusted>dusted, ground cover)",
+      "24 Feb: near (socked>socked, trees plastered>plastered, ground cover)",
+      "25 Feb=X: near (socked>socked, trees plastered>na, ground cover)",
+      "26 Feb: YES (overcast>overcast, trees plastered>plastered, ground cover)",
+      "27 Feb: near (socked>socked, trees plastered>plastered, ground cover)",
+      "28 Feb: near (socked>socked, trees plastered>plastered, ground cover)",
+      "01 Mar: YES (socked>partly, trees na>plastered, ground cover)"
+     ]
+    },
+    {
+     "decided": "2025-03-03",
+     "share": 0.935,
+     "stay": "2025-03-05..2025-03-11",
+     "station": "part",
+     "camera": "yes",
+     "shot": [
+      "2025-03-06"
+     ],
+     "park_open": true,
+     "missing": 1,
+     "why": null,
+     "strip": [
+      "05 Mar: ?",
+      "06 Mar: YES (partly>partly, trees dusted>bare, ground patchy)",
+      "07 Mar=X: no (clear>clear, trees bare>bare, ground none)",
+      "08 Mar: no (clear>clear, trees bare>bare, ground none)",
+      "09 Mar: no (clear>clear, trees bare>bare, ground none)",
+      "10 Mar: no (partly>partly, trees bare>bare, ground none)",
+      "11 Mar: no (partly>partly, trees bare>bare, ground none)"
+     ]
+    }
+   ],
+   "new_vs_lower": [
+    {
+     "decided": "2018-03-20",
+     "share": 0.952,
+     "stay": "2018-03-22..2018-03-29",
+     "station": "part",
+     "camera": "unknown",
+     "shot": [],
+     "park_open": false,
+     "missing": 8,
+     "why": "days not in the camera file",
+     "strip": [
+      "22 Mar: ?",
+      "23 Mar: ?",
+      "24 Mar: ?",
+      "25 Mar=X: ?",
+      "26 Mar: ?",
+      "27 Mar: ?",
+      "28 Mar: ?",
+      "29 Mar: ?"
+     ]
+    },
+    {
+     "decided": "2022-11-04",
+     "share": 0.903,
+     "stay": "2022-11-06..2022-11-10",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2022-11-09"
+     ],
+     "park_open": true,
+     "missing": 3,
+     "why": null,
+     "strip": [
+      "06 Nov: ?",
+      "07 Nov: ?",
+      "08 Nov: ?",
+      "09 Nov*=X: YES (socked>partly, trees plastered>dusted, ground cover)",
+      "10 Nov: near (clear>clear, trees bare>bare, ground cover)"
+     ]
+    }
+   ],
+   "lower_trips_not_flown": [
+    "2018-03-11",
+    "2021-01-22",
+    "2023-03-02",
+    "2023-03-26"
+   ]
+  },
+  "2 in | 0.8 | 3-8": {
+   "trips": 25,
+   "new_vs_strong": [
+    {
+     "decided": "2017-02-18",
+     "share": 0.81,
+     "stay": "2017-02-20..2017-02-26",
+     "station": "nothing",
+     "camera": "unknown",
+     "shot": [],
+     "park_open": false,
+     "missing": 7,
+     "why": "days not in the camera file",
+     "strip": [
+      "20 Feb: ?",
+      "21 Feb: ?",
+      "22 Feb=X: ?",
+      "23 Feb: ?",
+      "24 Feb: ?",
+      "25 Feb: ?",
+      "26 Feb: ?"
+     ]
+    },
+    {
+     "decided": "2018-03-11",
+     "share": 0.857,
+     "stay": "2018-03-13..2018-03-18",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2018-03-17"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "13 Mar: no (partly>socked, trees bare>bare, ground none)",
+      "14 Mar: near (partly>socked, trees bare>bare, ground patchy)",
+      "15 Mar: near (clear>partly, trees dusted>bare, ground patchy)",
+      "16 Mar: no (socked>socked, trees bare>bare, ground patchy)",
+      "17 Mar*=X: YES (partly>partly, trees dusted>dusted, ground cover)",
+      "18 Mar: no (clear>clear, trees bare>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2018-03-20",
+     "share": 0.952,
+     "stay": "2018-03-22..2018-03-29",
+     "station": "part",
+     "camera": "unknown",
+     "shot": [],
+     "park_open": false,
+     "missing": 8,
+     "why": "days not in the camera file",
+     "strip": [
+      "22 Mar: ?",
+      "23 Mar: ?",
+      "24 Mar: ?",
+      "25 Mar=X: ?",
+      "26 Mar: ?",
+      "27 Mar: ?",
+      "28 Mar: ?",
+      "29 Mar: ?"
+     ]
+    },
+    {
+     "decided": "2018-11-25",
+     "share": 0.857,
+     "stay": "2018-11-27..2018-12-02",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2018-12-02"
+     ],
+     "park_open": true,
+     "missing": 4,
+     "why": null,
+     "strip": [
+      "27 Nov: ?",
+      "28 Nov: ?",
+      "29 Nov: ?",
+      "30 Nov: ?",
+      "01 Dec=X: no (socked>socked, trees dusted>dusted, ground patchy)",
+      "02 Dec*: YES (clear>clear, trees dusted>dusted, ground cover)"
+     ]
+    },
+    {
+     "decided": "2019-01-30",
+     "share": 0.857,
+     "stay": "2019-02-01..2019-02-06",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2019-02-06"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "01 Feb: no (overcast>overcast, trees bare>bare, ground none)",
+      "02 Feb: no (socked>socked, trees bare>bare, ground none)",
+      "03 Feb=X: no (socked>socked, trees dusted>dusted, ground cover)",
+      "04 Feb: no (socked>socked, trees dusted>dusted, ground cover)",
+      "05 Feb: near (socked>socked, trees plastered>plastered, ground cover)",
+      "06 Feb*: YES (partly>partly, trees plastered>plastered, ground cover)"
+     ]
+    },
+    {
+     "decided": "2019-03-03",
+     "share": 0.81,
+     "stay": "2019-03-05..2019-03-11",
+     "station": "prize",
+     "camera": "unknown",
+     "shot": [],
+     "park_open": false,
+     "missing": 5,
+     "why": "days not in the camera file",
+     "strip": [
+      "05 Mar: ?",
+      "06 Mar: ?",
+      "07 Mar: ?",
+      "08 Mar=X: ?",
+      "09 Mar: ?",
+      "10 Mar: no (partly>partly, trees bare>bare, ground patchy)",
+      "11 Mar*: no (clear>clear, trees bare>bare, ground patchy)"
+     ]
+    },
+    {
+     "decided": "2019-11-24",
+     "share": 0.952,
+     "stay": "2019-11-26..2019-12-03",
+     "station": "snow no view",
+     "camera": "yes",
+     "shot": [
+      "2019-11-28",
+      "2019-11-29"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "26 Nov: no (partly>overcast, trees bare>bare, ground none)",
+      "27 Nov: near (socked>socked, trees plastered>plastered, ground cover)",
+      "28 Nov: YES (overcast>overcast, trees plastered>plastered, ground cover)",
+      "29 Nov=X: YES (socked>partly, trees plastered>plastered, ground cover)",
+      "30 Nov: near (overcast>overcast, trees plastered>plastered, ground cover)",
+      "01 Dec: near (overcast>overcast, trees dusted>dusted, ground cover)",
+      "02 Dec: no (overcast>partly, trees bare>bare, ground cover)",
+      "03 Dec: no (partly>overcast, trees bare>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2021-03-07",
+     "share": 0.839,
+     "stay": "2021-03-09..2021-03-16",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2021-03-10",
+      "2021-03-15"
+     ],
+     "park_open": true,
+     "missing": 2,
+     "why": null,
+     "strip": [
+      "09 Mar: ?",
+      "10 Mar: YES (overcast>overcast, trees dusted>dusted, ground cover)",
+      "11 Mar: near (partly>overcast, trees bare>bare, ground cover)",
+      "12 Mar=X: no (partly>partly, trees bare>bare, ground cover)",
+      "13 Mar: no (clear>clear, trees bare>bare, ground none)",
+      "14 Mar: ?",
+      "15 Mar: YES (partly>overcast, trees dusted>dusted, ground cover)",
+      "16 Mar*: no (clear>clear, trees bare>bare, ground patchy)"
+     ]
+    },
+    {
+     "decided": "2022-11-04",
+     "share": 0.903,
+     "stay": "2022-11-06..2022-11-10",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2022-11-09"
+     ],
+     "park_open": true,
+     "missing": 3,
+     "why": null,
+     "strip": [
+      "06 Nov: ?",
+      "07 Nov: ?",
+      "08 Nov: ?",
+      "09 Nov*=X: YES (socked>partly, trees plastered>dusted, ground cover)",
+      "10 Nov: near (clear>clear, trees bare>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2022-11-28",
+     "share": 0.806,
+     "stay": "2022-11-30..2022-12-06",
+     "station": "part",
+     "camera": "unknown",
+     "shot": [],
+     "park_open": false,
+     "missing": 6,
+     "why": "days not in the camera file",
+     "strip": [
+      "30 Nov: ?",
+      "01 Dec: ?",
+      "02 Dec=X: ? (listed, movie not fetched)",
+      "03 Dec: ? (listed, movie not fetched)",
+      "04 Dec: ? (listed, movie not fetched)",
+      "05 Dec: ?",
+      "06 Dec: no (partly>partly, trees bare>bare, ground patchy)"
+     ]
+    },
+    {
+     "decided": "2022-12-06",
+     "share": 0.935,
+     "stay": "2022-12-08..2022-12-13",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2022-12-12",
+      "2022-12-13"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "08 Dec: no (clear>partly, trees bare>bare, ground patchy)",
+      "09 Dec: no (partly>clear, trees bare>bare, ground patchy)",
+      "10 Dec: no (socked>socked, trees bare>bare, ground patchy)",
+      "11 Dec: near (socked>socked, trees dusted>dusted, ground cover)",
+      "12 Dec*=X: YES (clear>partly, trees plastered>plastered, ground cover)",
+      "13 Dec: YES (clear>clear, trees dusted>dusted, ground cover)"
+     ]
+    },
+    {
+     "decided": "2022-12-31",
+     "share": 0.839,
+     "stay": "2023-01-02..2023-01-07",
+     "station": "part",
+     "camera": "unknown",
+     "shot": [],
+     "park_open": false,
+     "missing": 6,
+     "why": "days not in the camera file",
+     "strip": [
+      "02 Jan: ?",
+      "03 Jan=X: ? (listed, movie not fetched)",
+      "04 Jan: ? (listed, movie not fetched)",
+      "05 Jan: ? (listed, movie not fetched)",
+      "06 Jan: ? (listed, movie not fetched)",
+      "07 Jan: ? (listed, movie not fetched)"
+     ]
+    },
+    {
+     "decided": "2023-01-16",
+     "share": 0.839,
+     "stay": "2023-01-18..2023-01-20",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2023-01-18",
+      "2023-01-19"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "18 Jan: YES (clear>clear, trees dusted>dusted, ground cover)",
+      "19 Jan=X: YES (socked>partly, trees plastered>dusted, ground cover)",
+      "20 Jan*: near (clear>clear, trees bare>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2023-02-19",
+     "share": 0.903,
+     "stay": "2023-02-21..2023-03-01",
+     "station": "snow no view",
+     "camera": "yes",
+     "shot": [
+      "2023-02-22",
+      "2023-02-26",
+      "2023-03-01"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "21 Feb: no (overcast>overcast, trees bare>bare, ground none)",
+      "22 Feb: YES (overcast>socked, trees dusted>dusted, ground cover)",
+      "23 Feb: near (socked>socked, trees dusted>dusted, ground cover)",
+      "24 Feb: near (socked>socked, trees plastered>plastered, ground cover)",
+      "25 Feb=X: near (socked>socked, trees plastered>na, ground cover)",
+      "26 Feb: YES (overcast>overcast, trees plastered>plastered, ground cover)",
+      "27 Feb: near (socked>socked, trees plastered>plastered, ground cover)",
+      "28 Feb: near (socked>socked, trees plastered>plastered, ground cover)",
+      "01 Mar: YES (socked>partly, trees na>plastered, ground cover)"
+     ]
+    },
+    {
+     "decided": "2024-01-04",
+     "share": 0.839,
+     "stay": "2024-01-06..2024-01-08",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2024-01-07"
+     ],
+     "park_open": true,
+     "missing": 1,
+     "why": null,
+     "strip": [
+      "06 Jan: ?",
+      "07 Jan*=X: YES (clear>clear, trees plastered>dusted, ground cover)",
+      "08 Jan: near (clear>clear, trees dusted>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2024-01-29",
+     "share": 0.806,
+     "stay": "2024-01-31..2024-02-07",
+     "station": "nothing",
+     "camera": "unknown",
+     "shot": [],
+     "park_open": false,
+     "missing": 7,
+     "why": "days not in the camera file",
+     "strip": [
+      "31 Jan: ?",
+      "01 Feb: ?",
+      "02 Feb: no (socked>socked, trees bare>bare, ground patchy)",
+      "03 Feb=X: ?",
+      "04 Feb: ?",
+      "05 Feb: ?",
+      "06 Feb: ?",
+      "07 Feb: ?"
+     ]
+    },
+    {
+     "decided": "2025-03-03",
+     "share": 0.935,
+     "stay": "2025-03-05..2025-03-11",
+     "station": "part",
+     "camera": "yes",
+     "shot": [
+      "2025-03-06"
+     ],
+     "park_open": true,
+     "missing": 1,
+     "why": null,
+     "strip": [
+      "05 Mar: ?",
+      "06 Mar: YES (partly>partly, trees dusted>bare, ground patchy)",
+      "07 Mar=X: no (clear>clear, trees bare>bare, ground none)",
+      "08 Mar: no (clear>clear, trees bare>bare, ground none)",
+      "09 Mar: no (clear>clear, trees bare>bare, ground none)",
+      "10 Mar: no (partly>partly, trees bare>bare, ground none)",
+      "11 Mar: no (partly>partly, trees bare>bare, ground none)"
+     ]
+    }
+   ],
+   "new_vs_lower": [
+    {
+     "decided": "2017-02-18",
+     "share": 0.81,
+     "stay": "2017-02-20..2017-02-26",
+     "station": "nothing",
+     "camera": "unknown",
+     "shot": [],
+     "park_open": false,
+     "missing": 7,
+     "why": "days not in the camera file",
+     "strip": [
+      "20 Feb: ?",
+      "21 Feb: ?",
+      "22 Feb=X: ?",
+      "23 Feb: ?",
+      "24 Feb: ?",
+      "25 Feb: ?",
+      "26 Feb: ?"
+     ]
+    },
+    {
+     "decided": "2018-03-20",
+     "share": 0.952,
+     "stay": "2018-03-22..2018-03-29",
+     "station": "part",
+     "camera": "unknown",
+     "shot": [],
+     "park_open": false,
+     "missing": 8,
+     "why": "days not in the camera file",
+     "strip": [
+      "22 Mar: ?",
+      "23 Mar: ?",
+      "24 Mar: ?",
+      "25 Mar=X: ?",
+      "26 Mar: ?",
+      "27 Mar: ?",
+      "28 Mar: ?",
+      "29 Mar: ?"
+     ]
+    },
+    {
+     "decided": "2018-11-25",
+     "share": 0.857,
+     "stay": "2018-11-27..2018-12-02",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2018-12-02"
+     ],
+     "park_open": true,
+     "missing": 4,
+     "why": null,
+     "strip": [
+      "27 Nov: ?",
+      "28 Nov: ?",
+      "29 Nov: ?",
+      "30 Nov: ?",
+      "01 Dec=X: no (socked>socked, trees dusted>dusted, ground patchy)",
+      "02 Dec*: YES (clear>clear, trees dusted>dusted, ground cover)"
+     ]
+    },
+    {
+     "decided": "2019-01-30",
+     "share": 0.857,
+     "stay": "2019-02-01..2019-02-06",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2019-02-06"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "01 Feb: no (overcast>overcast, trees bare>bare, ground none)",
+      "02 Feb: no (socked>socked, trees bare>bare, ground none)",
+      "03 Feb=X: no (socked>socked, trees dusted>dusted, ground cover)",
+      "04 Feb: no (socked>socked, trees dusted>dusted, ground cover)",
+      "05 Feb: near (socked>socked, trees plastered>plastered, ground cover)",
+      "06 Feb*: YES (partly>partly, trees plastered>plastered, ground cover)"
+     ]
+    },
+    {
+     "decided": "2019-03-03",
+     "share": 0.81,
+     "stay": "2019-03-05..2019-03-11",
+     "station": "prize",
+     "camera": "unknown",
+     "shot": [],
+     "park_open": false,
+     "missing": 5,
+     "why": "days not in the camera file",
+     "strip": [
+      "05 Mar: ?",
+      "06 Mar: ?",
+      "07 Mar: ?",
+      "08 Mar=X: ?",
+      "09 Mar: ?",
+      "10 Mar: no (partly>partly, trees bare>bare, ground patchy)",
+      "11 Mar*: no (clear>clear, trees bare>bare, ground patchy)"
+     ]
+    },
+    {
+     "decided": "2021-03-07",
+     "share": 0.839,
+     "stay": "2021-03-09..2021-03-16",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2021-03-10",
+      "2021-03-15"
+     ],
+     "park_open": true,
+     "missing": 2,
+     "why": null,
+     "strip": [
+      "09 Mar: ?",
+      "10 Mar: YES (overcast>overcast, trees dusted>dusted, ground cover)",
+      "11 Mar: near (partly>overcast, trees bare>bare, ground cover)",
+      "12 Mar=X: no (partly>partly, trees bare>bare, ground cover)",
+      "13 Mar: no (clear>clear, trees bare>bare, ground none)",
+      "14 Mar: ?",
+      "15 Mar: YES (partly>overcast, trees dusted>dusted, ground cover)",
+      "16 Mar*: no (clear>clear, trees bare>bare, ground patchy)"
+     ]
+    },
+    {
+     "decided": "2022-11-04",
+     "share": 0.903,
+     "stay": "2022-11-06..2022-11-10",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2022-11-09"
+     ],
+     "park_open": true,
+     "missing": 3,
+     "why": null,
+     "strip": [
+      "06 Nov: ?",
+      "07 Nov: ?",
+      "08 Nov: ?",
+      "09 Nov*=X: YES (socked>partly, trees plastered>dusted, ground cover)",
+      "10 Nov: near (clear>clear, trees bare>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2022-11-28",
+     "share": 0.806,
+     "stay": "2022-11-30..2022-12-06",
+     "station": "part",
+     "camera": "unknown",
+     "shot": [],
+     "park_open": false,
+     "missing": 6,
+     "why": "days not in the camera file",
+     "strip": [
+      "30 Nov: ?",
+      "01 Dec: ?",
+      "02 Dec=X: ? (listed, movie not fetched)",
+      "03 Dec: ? (listed, movie not fetched)",
+      "04 Dec: ? (listed, movie not fetched)",
+      "05 Dec: ?",
+      "06 Dec: no (partly>partly, trees bare>bare, ground patchy)"
+     ]
+    },
+    {
+     "decided": "2022-12-31",
+     "share": 0.839,
+     "stay": "2023-01-02..2023-01-07",
+     "station": "part",
+     "camera": "unknown",
+     "shot": [],
+     "park_open": false,
+     "missing": 6,
+     "why": "days not in the camera file",
+     "strip": [
+      "02 Jan: ?",
+      "03 Jan=X: ? (listed, movie not fetched)",
+      "04 Jan: ? (listed, movie not fetched)",
+      "05 Jan: ? (listed, movie not fetched)",
+      "06 Jan: ? (listed, movie not fetched)",
+      "07 Jan: ? (listed, movie not fetched)"
+     ]
+    },
+    {
+     "decided": "2023-01-16",
+     "share": 0.839,
+     "stay": "2023-01-18..2023-01-20",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2023-01-18",
+      "2023-01-19"
+     ],
+     "park_open": true,
+     "missing": 0,
+     "why": null,
+     "strip": [
+      "18 Jan: YES (clear>clear, trees dusted>dusted, ground cover)",
+      "19 Jan=X: YES (socked>partly, trees plastered>dusted, ground cover)",
+      "20 Jan*: near (clear>clear, trees bare>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2024-01-04",
+     "share": 0.839,
+     "stay": "2024-01-06..2024-01-08",
+     "station": "prize",
+     "camera": "yes",
+     "shot": [
+      "2024-01-07"
+     ],
+     "park_open": true,
+     "missing": 1,
+     "why": null,
+     "strip": [
+      "06 Jan: ?",
+      "07 Jan*=X: YES (clear>clear, trees plastered>dusted, ground cover)",
+      "08 Jan: near (clear>clear, trees dusted>bare, ground cover)"
+     ]
+    },
+    {
+     "decided": "2024-01-29",
+     "share": 0.806,
+     "stay": "2024-01-31..2024-02-07",
+     "station": "nothing",
+     "camera": "unknown",
+     "shot": [],
+     "park_open": false,
+     "missing": 7,
+     "why": "days not in the camera file",
+     "strip": [
+      "31 Jan: ?",
+      "01 Feb: ?",
+      "02 Feb: no (socked>socked, trees bare>bare, ground patchy)",
+      "03 Feb=X: ?",
+      "04 Feb: ?",
+      "05 Feb: ?",
+      "06 Feb: ?",
+      "07 Feb: ?"
+     ]
+    }
+   ],
+   "lower_trips_not_flown": [
+    "2021-01-22",
+    "2023-03-02",
+    "2023-03-26"
+   ]
+  }
+ },
+ "possible_band": {
+  "trips": 8,
+  "shot": 7,
+  "park_open": 5,
+  "station_prize": 5,
+  "station_park_open": 3,
+  "unanimous": 6,
+  "h1": [
+   3,
+   3
+  ],
+  "h2": [
+   4,
+   5
+  ],
+  "wilson_90": {
+   "lo": 0.59,
+   "hi": 0.97
+  },
+  "rows": [
+   {
+    "decided": "2018-03-11",
+    "share": 0.619,
+    "station": "prize",
+    "camera": "yes",
+    "shot": [
+     "2018-03-17"
+    ],
+    "shot_park_open": [
+     "2018-03-17"
+    ]
+   },
+   {
+    "decided": "2019-11-24",
+    "share": 0.81,
+    "station": "snow no view",
+    "camera": "yes",
+    "shot": [
+     "2019-11-28",
+     "2019-11-29"
+    ],
+    "shot_park_open": [
+     "2019-11-28",
+     "2019-11-29"
+    ]
+   },
+   {
+    "decided": "2021-01-22",
+    "share": 0.613,
+    "station": "prize",
+    "camera": "yes",
+    "shot": [
+     "2021-01-25",
+     "2021-01-29"
+    ],
+    "shot_park_open": []
+   },
+   {
+    "decided": "2022-12-06",
+    "share": 0.677,
+    "station": "prize",
+    "camera": "yes",
+    "shot": [
+     "2022-12-12",
+     "2022-12-13"
+    ],
+    "shot_park_open": [
+     "2022-12-12",
+     "2022-12-13"
+    ]
+   },
+   {
+    "decided": "2023-02-19",
+    "share": 0.742,
+    "station": "snow no view",
+    "camera": "yes",
+    "shot": [
+     "2023-02-22",
+     "2023-02-26",
+     "2023-03-01"
+    ],
+    "shot_park_open": [
+     "2023-02-22"
+    ]
+   },
+   {
+    "decided": "2023-03-02",
+    "share": 0.613,
+    "station": "prize",
+    "camera": "yes",
+    "shot": [
+     "2023-03-06"
+    ],
+    "shot_park_open": []
+   },
+   {
+    "decided": "2023-03-26",
+    "share": 0.645,
+    "station": "part",
+    "camera": "no",
+    "shot": [],
+    "shot_park_open": []
+   },
+   {
+    "decided": "2025-03-09",
+    "share": 0.839,
+    "station": "prize",
+    "camera": "yes",
+    "shot": [
+     "2025-03-15"
+    ],
+    "shot_park_open": [
+     "2025-03-15"
+    ]
+   }
+  ]
+ },
+ "possible_band_r5": {
+  "trips": 23,
+  "shot": 19,
+  "no": 4,
+  "unknown": 0,
+  "station_prize": 17,
+  "wilson_90": {
+   "lo": 0.66,
+   "hi": 0.92
+  }
+ },
+ "ranges": {
+  "5 in | 0.9 | 3-8 | big": {
+   "trips": 8,
+   "shot": 7,
+   "winters_resampled_90": {
+    "lo": 0.7,
+    "hi": 1.0
+   },
+   "wilson_90": {
+    "lo": 0.59,
+    "hi": 0.97
+   }
+  },
+  "5 in | 0.9 | 3-8 | r5": {
+   "trips": 2,
+   "shot": 2,
+   "winters_resampled_90": {
+    "lo": 1.0,
+    "hi": 1.0
+   },
+   "wilson_90": {
+    "lo": 0.42,
+    "hi": 1.0
+   }
+  },
+  "5 in | 0.6 | 3-8 | big": {
+   "trips": 15,
+   "shot": 13,
+   "winters_resampled_90": {
+    "lo": 0.76,
+    "hi": 1.0
+   },
+   "wilson_90": {
+    "lo": 0.67,
+    "hi": 0.95
+   }
+  },
+  "5 in | 0.6 | 3-8 | r5": {
+   "trips": 25,
+   "shot": 21,
+   "winters_resampled_90": {
+    "lo": 0.76,
+    "hi": 0.94
+   },
+   "wilson_90": {
+    "lo": 0.69,
+    "hi": 0.93
+   }
+  },
+  "3 in | 0.9 | 3-8 | big": {
+   "trips": 11,
+   "shot": 10,
+   "winters_resampled_90": {
+    "lo": 0.77,
+    "hi": 1.0
+   },
+   "wilson_90": {
+    "lo": 0.68,
+    "hi": 0.98
+   }
+  },
+  "3 in | 0.9 | 3-8 | r5": {
+   "trips": 16,
+   "shot": 15,
+   "winters_resampled_90": {
+    "lo": 0.82,
+    "hi": 1.0
+   },
+   "wilson_90": {
+    "lo": 0.76,
+    "hi": 0.99
+   }
+  },
+  "3 in | 0.8 | 3-8 | big": {
+   "trips": 14,
+   "shot": 13,
+   "winters_resampled_90": {
+    "lo": 0.8,
+    "hi": 1.0
+   },
+   "wilson_90": {
+    "lo": 0.73,
+    "hi": 0.98
+   }
+  },
+  "3 in | 0.8 | 3-8 | r5": {
+   "trips": 32,
+   "shot": 27,
+   "winters_resampled_90": {
+    "lo": 0.78,
+    "hi": 0.92
+   },
+   "wilson_90": {
+    "lo": 0.71,
+    "hi": 0.92
+   }
+  },
+  "3 in | 0.7 | 3-8 | big": {
+   "trips": 19,
+   "shot": 17,
+   "winters_resampled_90": {
+    "lo": 0.79,
+    "hi": 1.0
+   },
+   "wilson_90": {
+    "lo": 0.73,
+    "hi": 0.96
+   }
+  },
+  "3 in | 0.7 | 3-8 | r5": {
+   "trips": 32,
+   "shot": 27,
+   "winters_resampled_90": {
+    "lo": 0.78,
+    "hi": 0.92
+   },
+   "wilson_90": {
+    "lo": 0.71,
+    "hi": 0.92
+   }
+  },
+  "4 in | 0.7 | 3-8 | big": {
+   "trips": 13,
+   "shot": 12,
+   "winters_resampled_90": {
+    "lo": 0.8,
+    "hi": 1.0
+   },
+   "wilson_90": {
+    "lo": 0.72,
+    "hi": 0.98
+   }
+  },
+  "4 in | 0.7 | 3-8 | r5": {
+   "trips": 23,
+   "shot": 21,
+   "winters_resampled_90": {
+    "lo": 0.82,
+    "hi": 1.0
+   },
+   "wilson_90": {
+    "lo": 0.77,
+    "hi": 0.97
+   }
+  },
+  "5 in | 0.5 | 3-8 | big": {
+   "trips": 19,
+   "shot": 15,
+   "winters_resampled_90": {
+    "lo": 0.7,
+    "hi": 0.9
+   },
+   "wilson_90": {
+    "lo": 0.6,
+    "hi": 0.9
+   }
+  },
+  "5 in | 0.5 | 3-8 | r5": {
+   "trips": 25,
+   "shot": 21,
+   "winters_resampled_90": {
+    "lo": 0.76,
+    "hi": 0.94
+   },
+   "wilson_90": {
+    "lo": 0.69,
+    "hi": 0.93
+   }
+  },
+  "3 in | 0.6 | 3-8 | big": {
+   "trips": 30,
+   "shot": 20,
+   "winters_resampled_90": {
+    "lo": 0.58,
+    "hi": 0.81
+   },
+   "wilson_90": {
+    "lo": 0.52,
+    "hi": 0.79
+   }
+  },
+  "3 in | 0.6 | 3-8 | r5": {
+   "trips": 45,
+   "shot": 31,
+   "winters_resampled_90": {
+    "lo": 0.62,
+    "hi": 0.78
+   },
+   "wilson_90": {
+    "lo": 0.57,
+    "hi": 0.79
+   }
+  },
+  "2 in | 0.5 | 3-8 | big": {
+   "trips": 41,
+   "shot": 25,
+   "winters_resampled_90": {
+    "lo": 0.5,
+    "hi": 0.72
+   },
+   "wilson_90": {
+    "lo": 0.48,
+    "hi": 0.72
+   }
+  },
+  "2 in | 0.5 | 3-8 | r5": {
+   "trips": 54,
+   "shot": 33,
+   "winters_resampled_90": {
+    "lo": 0.54,
+    "hi": 0.7
+   },
+   "wilson_90": {
+    "lo": 0.5,
+    "hi": 0.71
+   }
+  }
+ }
+}

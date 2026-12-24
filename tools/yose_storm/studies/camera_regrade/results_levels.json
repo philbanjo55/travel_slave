@@ -1,0 +1,5569 @@
+{
+ "american": {
+  "mornings": 1451,
+  "by_level": {
+   "FLY TOMORROW": {
+    "mornings": 8,
+    "shot": 7,
+    "no": 1,
+    "unknown": 0,
+    "h1": {
+     "yes": 3,
+     "no": 1
+    },
+    "h2": {
+     "yes": 4
+    },
+    "list": [
+     [
+      "2017-01-16",
+      "yes"
+     ],
+     [
+      "2017-03-02",
+      "no"
+     ],
+     [
+      "2018-02-26",
+      "yes"
+     ],
+     [
+      "2020-01-13",
+      "yes"
+     ],
+     [
+      "2021-12-10",
+      "yes"
+     ],
+     [
+      "2024-02-27",
+      "yes"
+     ],
+     [
+      "2025-03-10",
+      "yes"
+     ],
+     [
+      "2026-02-13",
+      "yes"
+     ]
+    ]
+   },
+   "POSSIBLE": {
+    "mornings": 9,
+    "shot": 8,
+    "no": 1,
+    "unknown": 0,
+    "h1": {
+     "yes": 4
+    },
+    "h2": {
+     "yes": 4,
+     "no": 1
+    },
+    "list": [
+     [
+      "2018-03-11",
+      "yes"
+     ],
+     [
+      "2019-11-24",
+      "yes"
+     ],
+     [
+      "2020-01-14",
+      "yes"
+     ],
+     [
+      "2021-01-22",
+      "yes"
+     ],
+     [
+      "2022-12-06",
+      "yes"
+     ],
+     [
+      "2023-02-19",
+      "yes"
+     ],
+     [
+      "2023-03-02",
+      "yes"
+     ],
+     [
+      "2023-03-26",
+      "no"
+     ],
+     [
+      "2025-03-09",
+      "yes"
+     ]
+    ]
+   },
+   "HEADS-UP": {
+    "mornings": 33,
+    "shot": 27,
+    "no": 5,
+    "unknown": 1,
+    "h1": {
+     "yes": 12,
+     "no": 3
+    },
+    "h2": {
+     "yes": 15,
+     "unknown": 1,
+     "no": 2
+    },
+    "list": [
+     [
+      "2017-01-14",
+      "yes"
+     ],
+     [
+      "2017-01-15",
+      "yes"
+     ],
+     [
+      "2017-02-21",
+      "yes"
+     ],
+     [
+      "2017-02-22",
+      "yes"
+     ],
+     [
+      "2017-03-01",
+      "no"
+     ],
+     [
+      "2018-01-21",
+      "no"
+     ],
+     [
+      "2018-02-24",
+      "yes"
+     ],
+     [
+      "2018-02-25",
+      "yes"
+     ],
+     [
+      "2018-03-05",
+      "no"
+     ],
+     [
+      "2019-11-22",
+      "yes"
+     ],
+     [
+      "2019-11-23",
+      "yes"
+     ],
+     [
+      "2020-01-10",
+      "yes"
+     ],
+     [
+      "2020-01-11",
+      "yes"
+     ],
+     [
+      "2020-01-12",
+      "yes"
+     ],
+     [
+      "2021-01-21",
+      "yes"
+     ],
+     [
+      "2021-12-07",
+      "yes"
+     ],
+     [
+      "2021-12-08",
+      "yes"
+     ],
+     [
+      "2021-12-09",
+      "yes"
+     ],
+     [
+      "2022-11-02",
+      "yes"
+     ],
+     [
+      "2022-11-03",
+      "yes"
+     ],
+     [
+      "2023-02-21",
+      "yes"
+     ],
+     [
+      "2023-03-23",
+      "unknown"
+     ],
+     [
+      "2023-03-24",
+      "no"
+     ],
+     [
+      "2023-12-31",
+      "yes"
+     ],
+     [
+      "2024-02-24",
+      "yes"
+     ],
+     [
+      "2024-02-25",
+      "yes"
+     ],
+     [
+      "2024-02-26",
+      "yes"
+     ],
+     [
+      "2025-03-05",
+      "yes"
+     ],
+     [
+      "2025-03-06",
+      "no"
+     ],
+     [
+      "2025-03-07",
+      "yes"
+     ],
+     [
+      "2025-03-08",
+      "yes"
+     ],
+     [
+      "2026-02-11",
+      "yes"
+     ],
+     [
+      "2026-02-12",
+      "yes"
+     ]
+    ]
+   },
+   "LATE": {
+    "mornings": 89,
+    "shot": 76,
+    "no": 9,
+    "unknown": 4,
+    "h1": {
+     "no": 5,
+     "yes": 43
+    },
+    "h2": {
+     "yes": 33,
+     "no": 4,
+     "unknown": 4
+    },
+    "list": null
+   },
+   "UNDER THE BAR": {
+    "mornings": 21,
+    "shot": 12,
+    "no": 5,
+    "unknown": 4,
+    "h1": {
+     "yes": 9,
+     "no": 4
+    },
+    "h2": {
+     "no": 1,
+     "yes": 3,
+     "unknown": 4
+    },
+    "list": [
+     [
+      "2017-01-06",
+      "yes"
+     ],
+     [
+      "2017-02-17",
+      "no"
+     ],
+     [
+      "2018-03-14",
+      "yes"
+     ],
+     [
+      "2018-03-20",
+      "no"
+     ],
+     [
+      "2019-01-13",
+      "yes"
+     ],
+     [
+      "2019-01-19",
+      "yes"
+     ],
+     [
+      "2019-01-31",
+      "yes"
+     ],
+     [
+      "2019-02-06",
+      "yes"
+     ],
+     [
+      "2019-02-12",
+      "yes"
+     ],
+     [
+      "2019-02-24",
+      "no"
+     ],
+     [
+      "2019-02-25",
+      "no"
+     ],
+     [
+      "2021-01-23",
+      "yes"
+     ],
+     [
+      "2021-03-08",
+      "yes"
+     ],
+     [
+      "2021-12-20",
+      "no"
+     ],
+     [
+      "2022-11-04",
+      "yes"
+     ],
+     [
+      "2023-01-08",
+      "yes"
+     ],
+     [
+      "2025-12-19",
+      "unknown"
+     ],
+     [
+      "2025-12-20",
+      "unknown"
+     ],
+     [
+      "2025-12-21",
+      "unknown"
+     ],
+     [
+      "2025-12-23",
+      "unknown"
+     ],
+     [
+      "2026-02-18",
+      "yes"
+     ]
+    ]
+   },
+   "WATCHING": {
+    "mornings": 115,
+    "shot": 51,
+    "no": 45,
+    "unknown": 19,
+    "h1": {
+     "no": 37,
+     "yes": 28
+    },
+    "h2": {
+     "yes": 23,
+     "no": 8,
+     "unknown": 19
+    },
+    "list": null
+   },
+   "none": {
+    "mornings": 1176,
+    "shot": 123,
+    "no": 966,
+    "unknown": 87,
+    "h1": {
+     "no": 493,
+     "yes": 45,
+     "unknown": 8
+    },
+    "h2": {
+     "no": 473,
+     "yes": 78,
+     "unknown": 79
+    },
+    "list": null
+   }
+  },
+  "episodes": {
+   "HEADS-UP": {
+    "episodes": 17,
+    "shot": 13,
+    "unknown": 1,
+    "shot_park_open": 11,
+    "became_fly": 9,
+    "became_fly_or_possible": 13,
+    "became_late_only": 2,
+    "h1": {
+     "n": 9,
+     "shot": 6
+    },
+    "h2": {
+     "n": 8,
+     "shot": 7
+    },
+    "rows": [
+     {
+      "first": "2017-01-14",
+      "last": "2017-01-15",
+      "mornings": 2,
+      "shot": "yes",
+      "shot_mornings": [
+       "2017-01-21"
+      ],
+      "shot_park_open": true,
+      "to_fly": true,
+      "to_fly_or_possible": true,
+      "to_late": true,
+      "winter": 2017
+     },
+     {
+      "first": "2017-02-21",
+      "last": "2017-02-22",
+      "mornings": 2,
+      "shot": "yes",
+      "shot_mornings": [
+       "2017-02-27"
+      ],
+      "shot_park_open": true,
+      "to_fly": true,
+      "to_fly_or_possible": true,
+      "to_late": false,
+      "winter": 2017
+     },
+     {
+      "first": "2017-03-01",
+      "last": "2017-03-01",
+      "mornings": 1,
+      "shot": "no",
+      "shot_mornings": [],
+      "shot_park_open": false,
+      "to_fly": true,
+      "to_fly_or_possible": true,
+      "to_late": true,
+      "winter": 2017
+     },
+     {
+      "first": "2018-01-21",
+      "last": "2018-01-21",
+      "mornings": 1,
+      "shot": "no",
+      "shot_mornings": [],
+      "shot_park_open": false,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": false,
+      "winter": 2018
+     },
+     {
+      "first": "2018-02-24",
+      "last": "2018-02-25",
+      "mornings": 2,
+      "shot": "yes",
+      "shot_mornings": [
+       "2018-03-03"
+      ],
+      "shot_park_open": true,
+      "to_fly": true,
+      "to_fly_or_possible": true,
+      "to_late": true,
+      "winter": 2018
+     },
+     {
+      "first": "2018-03-05",
+      "last": "2018-03-05",
+      "mornings": 1,
+      "shot": "no",
+      "shot_mornings": [],
+      "shot_park_open": false,
+      "to_fly": false,
+      "to_fly_or_possible": true,
+      "to_late": true,
+      "winter": 2018
+     },
+     {
+      "first": "2019-11-22",
+      "last": "2019-11-23",
+      "mornings": 2,
+      "shot": "yes",
+      "shot_mornings": [
+       "2019-11-28",
+       "2019-11-29"
+      ],
+      "shot_park_open": true,
+      "to_fly": false,
+      "to_fly_or_possible": true,
+      "to_late": true,
+      "winter": 2020
+     },
+     {
+      "first": "2020-01-10",
+      "last": "2020-01-12",
+      "mornings": 3,
+      "shot": "yes",
+      "shot_mornings": [
+       "2020-01-17"
+      ],
+      "shot_park_open": true,
+      "to_fly": true,
+      "to_fly_or_possible": true,
+      "to_late": true,
+      "winter": 2020
+     },
+     {
+      "first": "2021-01-21",
+      "last": "2021-01-21",
+      "mornings": 1,
+      "shot": "yes",
+      "shot_mornings": [
+       "2021-01-25",
+       "2021-01-29"
+      ],
+      "shot_park_open": false,
+      "to_fly": false,
+      "to_fly_or_possible": true,
+      "to_late": true,
+      "winter": 2021
+     },
+     {
+      "first": "2021-12-07",
+      "last": "2021-12-09",
+      "mornings": 3,
+      "shot": "yes",
+      "shot_mornings": [
+       "2021-12-15",
+       "2021-12-16"
+      ],
+      "shot_park_open": true,
+      "to_fly": true,
+      "to_fly_or_possible": true,
+      "to_late": true,
+      "winter": 2022
+     },
+     {
+      "first": "2022-11-02",
+      "last": "2022-11-03",
+      "mornings": 2,
+      "shot": "yes",
+      "shot_mornings": [
+       "2022-11-09"
+      ],
+      "shot_park_open": true,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": true,
+      "winter": 2023
+     },
+     {
+      "first": "2023-02-21",
+      "last": "2023-02-21",
+      "mornings": 1,
+      "shot": "yes",
+      "shot_mornings": [
+       "2023-02-22",
+       "2023-02-26",
+       "2023-03-01"
+      ],
+      "shot_park_open": true,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": true,
+      "winter": 2023
+     },
+     {
+      "first": "2023-03-23",
+      "last": "2023-03-24",
+      "mornings": 2,
+      "shot": "unknown",
+      "shot_mornings": [],
+      "shot_park_open": false,
+      "to_fly": false,
+      "to_fly_or_possible": true,
+      "to_late": true,
+      "winter": 2023
+     },
+     {
+      "first": "2023-12-31",
+      "last": "2023-12-31",
+      "mornings": 1,
+      "shot": "yes",
+      "shot_mornings": [
+       "2024-01-07"
+      ],
+      "shot_park_open": true,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": false,
+      "winter": 2024
+     },
+     {
+      "first": "2024-02-24",
+      "last": "2024-02-26",
+      "mornings": 3,
+      "shot": "yes",
+      "shot_mornings": [
+       "2024-03-03"
+      ],
+      "shot_park_open": false,
+      "to_fly": true,
+      "to_fly_or_possible": true,
+      "to_late": true,
+      "winter": 2024
+     },
+     {
+      "first": "2025-03-05",
+      "last": "2025-03-08",
+      "mornings": 4,
+      "shot": "yes",
+      "shot_mornings": [
+       "2025-03-06",
+       "2025-03-15"
+      ],
+      "shot_park_open": true,
+      "to_fly": true,
+      "to_fly_or_possible": true,
+      "to_late": true,
+      "winter": 2025
+     },
+     {
+      "first": "2026-02-11",
+      "last": "2026-02-12",
+      "mornings": 2,
+      "shot": "yes",
+      "shot_mornings": [
+       "2026-02-18",
+       "2026-02-20"
+      ],
+      "shot_park_open": true,
+      "to_fly": true,
+      "to_fly_or_possible": true,
+      "to_late": true,
+      "winter": 2026
+     }
+    ]
+   },
+   "POSSIBLE": {
+    "episodes": 9,
+    "shot": 8,
+    "unknown": 0,
+    "shot_park_open": 6,
+    "became_fly": 1,
+    "became_fly_or_possible": 1,
+    "became_late_only": 8,
+    "h1": {
+     "n": 4,
+     "shot": 4
+    },
+    "h2": {
+     "n": 5,
+     "shot": 4
+    },
+    "rows": [
+     {
+      "first": "2018-03-11",
+      "last": "2018-03-11",
+      "mornings": 1,
+      "shot": "yes",
+      "shot_mornings": [
+       "2018-03-17"
+      ],
+      "shot_park_open": true,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": true,
+      "winter": 2018
+     },
+     {
+      "first": "2019-11-24",
+      "last": "2019-11-24",
+      "mornings": 1,
+      "shot": "yes",
+      "shot_mornings": [
+       "2019-11-28",
+       "2019-11-29"
+      ],
+      "shot_park_open": true,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": true,
+      "winter": 2020
+     },
+     {
+      "first": "2020-01-14",
+      "last": "2020-01-14",
+      "mornings": 1,
+      "shot": "yes",
+      "shot_mornings": [
+       "2020-01-17"
+      ],
+      "shot_park_open": true,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": true,
+      "winter": 2020
+     },
+     {
+      "first": "2021-01-22",
+      "last": "2021-01-22",
+      "mornings": 1,
+      "shot": "yes",
+      "shot_mornings": [
+       "2021-01-25",
+       "2021-01-29"
+      ],
+      "shot_park_open": false,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": true,
+      "winter": 2021
+     },
+     {
+      "first": "2022-12-06",
+      "last": "2022-12-06",
+      "mornings": 1,
+      "shot": "yes",
+      "shot_mornings": [
+       "2022-12-12",
+       "2022-12-13",
+       "2022-12-14"
+      ],
+      "shot_park_open": true,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": true,
+      "winter": 2023
+     },
+     {
+      "first": "2023-02-19",
+      "last": "2023-02-19",
+      "mornings": 1,
+      "shot": "yes",
+      "shot_mornings": [
+       "2023-02-22",
+       "2023-02-26"
+      ],
+      "shot_park_open": true,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": true,
+      "winter": 2023
+     },
+     {
+      "first": "2023-03-02",
+      "last": "2023-03-02",
+      "mornings": 1,
+      "shot": "yes",
+      "shot_mornings": [
+       "2023-03-06"
+      ],
+      "shot_park_open": false,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": true,
+      "winter": 2023
+     },
+     {
+      "first": "2023-03-26",
+      "last": "2023-03-26",
+      "mornings": 1,
+      "shot": "no",
+      "shot_mornings": [],
+      "shot_park_open": false,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": true,
+      "winter": 2023
+     },
+     {
+      "first": "2025-03-09",
+      "last": "2025-03-09",
+      "mornings": 1,
+      "shot": "yes",
+      "shot_mornings": [
+       "2025-03-15"
+      ],
+      "shot_park_open": true,
+      "to_fly": true,
+      "to_fly_or_possible": true,
+      "to_late": true,
+      "winter": 2025
+     }
+    ]
+   },
+   "FLY TOMORROW": {
+    "episodes": 8,
+    "shot": 7,
+    "unknown": 0,
+    "shot_park_open": 6,
+    "became_fly": 0,
+    "became_fly_or_possible": 1,
+    "became_late_only": 7,
+    "h1": {
+     "n": 4,
+     "shot": 3
+    },
+    "h2": {
+     "n": 4,
+     "shot": 4
+    },
+    "rows": [
+     {
+      "first": "2017-01-16",
+      "last": "2017-01-16",
+      "mornings": 1,
+      "shot": "yes",
+      "shot_mornings": [
+       "2017-01-21",
+       "2017-01-24"
+      ],
+      "shot_park_open": true,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": true,
+      "winter": 2017
+     },
+     {
+      "first": "2017-03-02",
+      "last": "2017-03-02",
+      "mornings": 1,
+      "shot": "no",
+      "shot_mornings": [],
+      "shot_park_open": false,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": true,
+      "winter": 2017
+     },
+     {
+      "first": "2018-02-26",
+      "last": "2018-02-26",
+      "mornings": 1,
+      "shot": "yes",
+      "shot_mornings": [
+       "2018-03-03"
+      ],
+      "shot_park_open": true,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": true,
+      "winter": 2018
+     },
+     {
+      "first": "2020-01-13",
+      "last": "2020-01-13",
+      "mornings": 1,
+      "shot": "yes",
+      "shot_mornings": [
+       "2020-01-17"
+      ],
+      "shot_park_open": true,
+      "to_fly": false,
+      "to_fly_or_possible": true,
+      "to_late": true,
+      "winter": 2020
+     },
+     {
+      "first": "2021-12-10",
+      "last": "2021-12-10",
+      "mornings": 1,
+      "shot": "yes",
+      "shot_mornings": [
+       "2021-12-15",
+       "2021-12-16",
+       "2021-12-18"
+      ],
+      "shot_park_open": true,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": true,
+      "winter": 2022
+     },
+     {
+      "first": "2024-02-27",
+      "last": "2024-02-27",
+      "mornings": 1,
+      "shot": "yes",
+      "shot_mornings": [
+       "2024-03-03"
+      ],
+      "shot_park_open": false,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": true,
+      "winter": 2024
+     },
+     {
+      "first": "2025-03-10",
+      "last": "2025-03-10",
+      "mornings": 1,
+      "shot": "yes",
+      "shot_mornings": [
+       "2025-03-15",
+       "2025-03-18"
+      ],
+      "shot_park_open": true,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": true,
+      "winter": 2025
+     },
+     {
+      "first": "2026-02-13",
+      "last": "2026-02-13",
+      "mornings": 1,
+      "shot": "yes",
+      "shot_mornings": [
+       "2026-02-18",
+       "2026-02-20"
+      ],
+      "shot_park_open": true,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": true,
+      "winter": 2026
+     }
+    ]
+   },
+   "LATE": {
+    "episodes": 29,
+    "shot": 24,
+    "unknown": 2,
+    "shot_park_open": 21,
+    "became_fly": 1,
+    "became_fly_or_possible": 3,
+    "became_late_only": 24,
+    "h1": {
+     "n": 17,
+     "shot": 14
+    },
+    "h2": {
+     "n": 12,
+     "shot": 10
+    },
+    "rows": [
+     {
+      "first": "2017-01-03",
+      "last": "2017-01-03",
+      "mornings": 1,
+      "shot": "no",
+      "shot_mornings": [],
+      "shot_park_open": false,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": true,
+      "winter": 2017
+     },
+     {
+      "first": "2017-01-08",
+      "last": "2017-01-10",
+      "mornings": 3,
+      "shot": "yes",
+      "shot_mornings": [
+       "2017-01-13"
+      ],
+      "shot_park_open": true,
+      "to_fly": true,
+      "to_fly_or_possible": true,
+      "to_late": true,
+      "winter": 2017
+     },
+     {
+      "first": "2017-01-17",
+      "last": "2017-01-22",
+      "mornings": 6,
+      "shot": "yes",
+      "shot_mornings": [
+       "2017-01-21",
+       "2017-01-24",
+       "2017-01-25",
+       "2017-01-26"
+      ],
+      "shot_park_open": true,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": true,
+      "winter": 2017
+     },
+     {
+      "first": "2017-03-03",
+      "last": "2017-03-04",
+      "mornings": 2,
+      "shot": "no",
+      "shot_mornings": [],
+      "shot_park_open": false,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": true,
+      "winter": 2017
+     },
+     {
+      "first": "2018-02-27",
+      "last": "2018-03-02",
+      "mornings": 4,
+      "shot": "yes",
+      "shot_mornings": [
+       "2018-03-03"
+      ],
+      "shot_park_open": true,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": true,
+      "winter": 2018
+     },
+     {
+      "first": "2018-03-12",
+      "last": "2018-03-16",
+      "mornings": 4,
+      "shot": "yes",
+      "shot_mornings": [
+       "2018-03-17"
+      ],
+      "shot_park_open": true,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": true,
+      "winter": 2018
+     },
+     {
+      "first": "2018-11-27",
+      "last": "2018-11-29",
+      "mornings": 3,
+      "shot": "yes",
+      "shot_mornings": [
+       "2018-12-02"
+      ],
+      "shot_park_open": true,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": true,
+      "winter": 2019
+     },
+     {
+      "first": "2019-01-04",
+      "last": "2019-01-05",
+      "mornings": 2,
+      "shot": "no",
+      "shot_mornings": [],
+      "shot_park_open": false,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": true,
+      "winter": 2019
+     },
+     {
+      "first": "2019-01-15",
+      "last": "2019-01-15",
+      "mornings": 1,
+      "shot": "yes",
+      "shot_mornings": [
+       "2019-01-21"
+      ],
+      "shot_park_open": true,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": true,
+      "winter": 2019
+     },
+     {
+      "first": "2019-01-20",
+      "last": "2019-01-20",
+      "mornings": 1,
+      "shot": "yes",
+      "shot_mornings": [
+       "2019-01-21"
+      ],
+      "shot_park_open": true,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": false,
+      "winter": 2019
+     },
+     {
+      "first": "2019-02-01",
+      "last": "2019-02-04",
+      "mornings": 4,
+      "shot": "yes",
+      "shot_mornings": [
+       "2019-02-06",
+       "2019-02-07",
+       "2019-02-09",
+       "2019-02-11"
+      ],
+      "shot_park_open": true,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": true,
+      "winter": 2019
+     },
+     {
+      "first": "2019-02-07",
+      "last": "2019-02-09",
+      "mornings": 3,
+      "shot": "yes",
+      "shot_mornings": [
+       "2019-02-09",
+       "2019-02-11"
+      ],
+      "shot_park_open": true,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": true,
+      "winter": 2019
+     },
+     {
+      "first": "2019-02-13",
+      "last": "2019-02-15",
+      "mornings": 3,
+      "shot": "yes",
+      "shot_mornings": [
+       "2019-02-18"
+      ],
+      "shot_park_open": true,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": true,
+      "winter": 2019
+     },
+     {
+      "first": "2019-11-25",
+      "last": "2019-11-26",
+      "mornings": 2,
+      "shot": "yes",
+      "shot_mornings": [
+       "2019-11-28",
+       "2019-11-29"
+      ],
+      "shot_park_open": true,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": true,
+      "winter": 2020
+     },
+     {
+      "first": "2020-01-15",
+      "last": "2020-01-16",
+      "mornings": 2,
+      "shot": "yes",
+      "shot_mornings": [
+       "2020-01-17"
+      ],
+      "shot_park_open": true,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": true,
+      "winter": 2020
+     },
+     {
+      "first": "2020-03-14",
+      "last": "2020-03-15",
+      "mornings": 2,
+      "shot": "yes",
+      "shot_mornings": [
+       "2020-03-17",
+       "2020-03-19"
+      ],
+      "shot_park_open": true,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": true,
+      "winter": 2020
+     },
+     {
+      "first": "2021-01-24",
+      "last": "2021-01-28",
+      "mornings": 5,
+      "shot": "yes",
+      "shot_mornings": [
+       "2021-01-25",
+       "2021-01-29"
+      ],
+      "shot_park_open": false,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": true,
+      "winter": 2021
+     },
+     {
+      "first": "2021-12-11",
+      "last": "2021-12-13",
+      "mornings": 3,
+      "shot": "yes",
+      "shot_mornings": [
+       "2021-12-15",
+       "2021-12-16",
+       "2021-12-18"
+      ],
+      "shot_park_open": true,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": true,
+      "winter": 2022
+     },
+     {
+      "first": "2021-12-22",
+      "last": "2021-12-26",
+      "mornings": 5,
+      "shot": "unknown",
+      "shot_mornings": [],
+      "shot_park_open": false,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": true,
+      "winter": 2022
+     },
+     {
+      "first": "2022-11-05",
+      "last": "2022-11-08",
+      "mornings": 4,
+      "shot": "yes",
+      "shot_mornings": [
+       "2022-11-09"
+      ],
+      "shot_park_open": true,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": true,
+      "winter": 2023
+     },
+     {
+      "first": "2022-12-07",
+      "last": "2022-12-10",
+      "mornings": 4,
+      "shot": "yes",
+      "shot_mornings": [
+       "2022-12-12",
+       "2022-12-13",
+       "2022-12-14"
+      ],
+      "shot_park_open": true,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": true,
+      "winter": 2023
+     },
+     {
+      "first": "2023-01-09",
+      "last": "2023-01-09",
+      "mornings": 1,
+      "shot": "yes",
+      "shot_mornings": [
+       "2023-01-15",
+       "2023-01-17"
+      ],
+      "shot_park_open": true,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": true,
+      "winter": 2023
+     },
+     {
+      "first": "2023-01-14",
+      "last": "2023-01-14",
+      "mornings": 1,
+      "shot": "yes",
+      "shot_mornings": [
+       "2023-01-15",
+       "2023-01-17",
+       "2023-01-18",
+       "2023-01-19"
+      ],
+      "shot_park_open": true,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": false,
+      "winter": 2023
+     },
+     {
+      "first": "2023-02-20",
+      "last": "2023-02-28",
+      "mornings": 8,
+      "shot": "yes",
+      "shot_mornings": [
+       "2023-02-22",
+       "2023-02-26",
+       "2023-03-01",
+       "2023-03-02",
+       "2023-03-06"
+      ],
+      "shot_park_open": true,
+      "to_fly": false,
+      "to_fly_or_possible": true,
+      "to_late": true,
+      "winter": 2023
+     },
+     {
+      "first": "2023-03-03",
+      "last": "2023-03-04",
+      "mornings": 2,
+      "shot": "yes",
+      "shot_mornings": [
+       "2023-03-06"
+      ],
+      "shot_park_open": false,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": true,
+      "winter": 2023
+     },
+     {
+      "first": "2023-03-25",
+      "last": "2023-03-28",
+      "mornings": 3,
+      "shot": "unknown",
+      "shot_mornings": [],
+      "shot_park_open": false,
+      "to_fly": false,
+      "to_fly_or_possible": true,
+      "to_late": true,
+      "winter": 2023
+     },
+     {
+      "first": "2024-02-28",
+      "last": "2024-03-02",
+      "mornings": 4,
+      "shot": "yes",
+      "shot_mornings": [
+       "2024-03-03"
+      ],
+      "shot_park_open": false,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": true,
+      "winter": 2024
+     },
+     {
+      "first": "2025-03-11",
+      "last": "2025-03-12",
+      "mornings": 2,
+      "shot": "yes",
+      "shot_mornings": [
+       "2025-03-15",
+       "2025-03-18"
+      ],
+      "shot_park_open": true,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": true,
+      "winter": 2025
+     },
+     {
+      "first": "2026-02-14",
+      "last": "2026-02-17",
+      "mornings": 4,
+      "shot": "yes",
+      "shot_mornings": [
+       "2026-02-18",
+       "2026-02-20"
+      ],
+      "shot_park_open": true,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": true,
+      "winter": 2026
+     }
+    ]
+   }
+  },
+  "base_rate": {
+   "no": 1032,
+   "yes": 304,
+   "unknown": 115
+  },
+  "possible_never_strong": {
+   "episodes": 8,
+   "shot": 7,
+   "shot_park_open": 5,
+   "rows": [
+    {
+     "first": "2018-03-11",
+     "last": "2018-03-11",
+     "mornings": 1,
+     "shot": "yes",
+     "shot_mornings": [
+      "2018-03-17"
+     ],
+     "shot_park_open": true,
+     "to_fly": false,
+     "to_fly_or_possible": false,
+     "to_late": true,
+     "winter": 2018
+    },
+    {
+     "first": "2019-11-24",
+     "last": "2019-11-24",
+     "mornings": 1,
+     "shot": "yes",
+     "shot_mornings": [
+      "2019-11-28",
+      "2019-11-29"
+     ],
+     "shot_park_open": true,
+     "to_fly": false,
+     "to_fly_or_possible": false,
+     "to_late": true,
+     "winter": 2020
+    },
+    {
+     "first": "2020-01-14",
+     "last": "2020-01-14",
+     "mornings": 1,
+     "shot": "yes",
+     "shot_mornings": [
+      "2020-01-17"
+     ],
+     "shot_park_open": true,
+     "to_fly": false,
+     "to_fly_or_possible": false,
+     "to_late": true,
+     "winter": 2020
+    },
+    {
+     "first": "2021-01-22",
+     "last": "2021-01-22",
+     "mornings": 1,
+     "shot": "yes",
+     "shot_mornings": [
+      "2021-01-25",
+      "2021-01-29"
+     ],
+     "shot_park_open": false,
+     "to_fly": false,
+     "to_fly_or_possible": false,
+     "to_late": true,
+     "winter": 2021
+    },
+    {
+     "first": "2022-12-06",
+     "last": "2022-12-06",
+     "mornings": 1,
+     "shot": "yes",
+     "shot_mornings": [
+      "2022-12-12",
+      "2022-12-13",
+      "2022-12-14"
+     ],
+     "shot_park_open": true,
+     "to_fly": false,
+     "to_fly_or_possible": false,
+     "to_late": true,
+     "winter": 2023
+    },
+    {
+     "first": "2023-02-19",
+     "last": "2023-02-19",
+     "mornings": 1,
+     "shot": "yes",
+     "shot_mornings": [
+      "2023-02-22",
+      "2023-02-26"
+     ],
+     "shot_park_open": true,
+     "to_fly": false,
+     "to_fly_or_possible": false,
+     "to_late": true,
+     "winter": 2023
+    },
+    {
+     "first": "2023-03-02",
+     "last": "2023-03-02",
+     "mornings": 1,
+     "shot": "yes",
+     "shot_mornings": [
+      "2023-03-06"
+     ],
+     "shot_park_open": false,
+     "to_fly": false,
+     "to_fly_or_possible": false,
+     "to_late": true,
+     "winter": 2023
+    },
+    {
+     "first": "2023-03-26",
+     "last": "2023-03-26",
+     "mornings": 1,
+     "shot": "no",
+     "shot_mornings": [],
+     "shot_park_open": false,
+     "to_fly": false,
+     "to_fly_or_possible": false,
+     "to_late": true,
+     "winter": 2023
+    }
+   ]
+  },
+  "replay_vs_test_differences": [
+   [
+    "2018-03-13",
+    "LATE",
+    "UNDER THE BAR"
+   ],
+   [
+    "2019-01-20",
+    "LATE",
+    "none"
+   ],
+   [
+    "2020-01-16",
+    "LATE",
+    "none"
+   ],
+   [
+    "2020-03-15",
+    "LATE",
+    "none"
+   ],
+   [
+    "2021-01-28",
+    "LATE",
+    "none"
+   ],
+   [
+    "2021-12-13",
+    "LATE",
+    "none"
+   ],
+   [
+    "2022-11-08",
+    "LATE",
+    "none"
+   ],
+   [
+    "2024-03-02",
+    "LATE",
+    "UNDER THE BAR"
+   ]
+  ],
+  "levels": {
+   "2017-01-01": "none",
+   "2017-01-02": "WATCHING",
+   "2017-01-03": "LATE",
+   "2017-01-04": "none",
+   "2017-01-05": "none",
+   "2017-01-06": "UNDER THE BAR",
+   "2017-01-07": "none",
+   "2017-01-08": "LATE",
+   "2017-01-09": "LATE",
+   "2017-01-10": "LATE",
+   "2017-01-11": "none",
+   "2017-01-12": "WATCHING",
+   "2017-01-13": "WATCHING",
+   "2017-01-14": "HEADS-UP",
+   "2017-01-15": "HEADS-UP",
+   "2017-01-16": "FLY TOMORROW",
+   "2017-01-17": "LATE",
+   "2017-01-18": "LATE",
+   "2017-01-19": "LATE",
+   "2017-01-20": "LATE",
+   "2017-01-21": "LATE",
+   "2017-01-22": "LATE",
+   "2017-01-23": "none",
+   "2017-01-24": "none",
+   "2017-01-25": "none",
+   "2017-01-26": "none",
+   "2017-01-27": "none",
+   "2017-01-28": "none",
+   "2017-01-29": "none",
+   "2017-01-30": "none",
+   "2017-01-31": "none",
+   "2017-02-01": "none",
+   "2017-02-02": "none",
+   "2017-02-03": "none",
+   "2017-02-04": "none",
+   "2017-02-05": "none",
+   "2017-02-06": "none",
+   "2017-02-07": "none",
+   "2017-02-08": "none",
+   "2017-02-09": "none",
+   "2017-02-10": "none",
+   "2017-02-11": "none",
+   "2017-02-12": "none",
+   "2017-02-13": "none",
+   "2017-02-14": "none",
+   "2017-02-15": "WATCHING",
+   "2017-02-16": "WATCHING",
+   "2017-02-17": "UNDER THE BAR",
+   "2017-02-18": "WATCHING",
+   "2017-02-19": "WATCHING",
+   "2017-02-20": "WATCHING",
+   "2017-02-21": "HEADS-UP",
+   "2017-02-22": "HEADS-UP",
+   "2017-02-23": "none",
+   "2017-02-24": "none",
+   "2017-02-25": "none",
+   "2017-02-26": "none",
+   "2017-02-27": "none",
+   "2017-02-28": "none",
+   "2017-03-01": "HEADS-UP",
+   "2017-03-02": "FLY TOMORROW",
+   "2017-03-03": "LATE",
+   "2017-03-04": "LATE",
+   "2017-03-05": "none",
+   "2017-03-06": "none",
+   "2017-03-07": "none",
+   "2017-03-08": "none",
+   "2017-03-09": "none",
+   "2017-03-10": "none",
+   "2017-03-11": "none",
+   "2017-03-12": "none",
+   "2017-03-13": "none",
+   "2017-03-14": "none",
+   "2017-03-15": "none",
+   "2017-03-16": "none",
+   "2017-03-17": "none",
+   "2017-03-18": "none",
+   "2017-03-19": "none",
+   "2017-03-20": "none",
+   "2017-03-21": "none",
+   "2017-03-22": "none",
+   "2017-03-23": "none",
+   "2017-03-24": "none",
+   "2017-03-25": "none",
+   "2017-03-26": "none",
+   "2017-03-27": "none",
+   "2017-03-28": "none",
+   "2017-03-29": "none",
+   "2017-03-30": "none",
+   "2017-03-31": "none",
+   "2017-11-01": "none",
+   "2017-11-02": "none",
+   "2017-11-03": "none",
+   "2017-11-04": "none",
+   "2017-11-05": "none",
+   "2017-11-06": "none",
+   "2017-11-07": "none",
+   "2017-11-08": "none",
+   "2017-11-09": "none",
+   "2017-11-10": "none",
+   "2017-11-11": "none",
+   "2017-11-12": "none",
+   "2017-11-13": "none",
+   "2017-11-14": "none",
+   "2017-11-15": "none",
+   "2017-11-16": "none",
+   "2017-11-17": "none",
+   "2017-11-18": "none",
+   "2017-11-19": "none",
+   "2017-11-20": "none",
+   "2017-11-21": "none",
+   "2017-11-22": "none",
+   "2017-11-23": "none",
+   "2017-11-24": "none",
+   "2017-11-25": "none",
+   "2017-11-26": "none",
+   "2017-11-27": "none",
+   "2017-11-28": "none",
+   "2017-11-29": "none",
+   "2017-11-30": "none",
+   "2017-12-01": "none",
+   "2017-12-02": "none",
+   "2017-12-03": "none",
+   "2017-12-04": "none",
+   "2017-12-05": "none",
+   "2017-12-06": "none",
+   "2017-12-07": "none",
+   "2017-12-08": "none",
+   "2017-12-09": "none",
+   "2017-12-10": "none",
+   "2017-12-11": "none",
+   "2017-12-12": "none",
+   "2017-12-13": "none",
+   "2017-12-14": "none",
+   "2017-12-15": "none",
+   "2017-12-16": "none",
+   "2017-12-17": "none",
+   "2017-12-18": "none",
+   "2017-12-19": "none",
+   "2017-12-20": "none",
+   "2017-12-21": "none",
+   "2017-12-22": "none",
+   "2017-12-23": "none",
+   "2017-12-24": "none",
+   "2017-12-25": "none",
+   "2017-12-26": "none",
+   "2017-12-27": "none",
+   "2017-12-28": "none",
+   "2017-12-29": "none",
+   "2017-12-30": "none",
+   "2017-12-31": "none",
+   "2018-01-01": "none",
+   "2018-01-02": "none",
+   "2018-01-03": "none",
+   "2018-01-04": "none",
+   "2018-01-05": "none",
+   "2018-01-06": "none",
+   "2018-01-07": "none",
+   "2018-01-08": "none",
+   "2018-01-09": "none",
+   "2018-01-10": "none",
+   "2018-01-11": "none",
+   "2018-01-12": "WATCHING",
+   "2018-01-13": "WATCHING",
+   "2018-01-14": "WATCHING",
+   "2018-01-15": "WATCHING",
+   "2018-01-16": "WATCHING",
+   "2018-01-17": "none",
+   "2018-01-18": "none",
+   "2018-01-19": "none",
+   "2018-01-20": "none",
+   "2018-01-21": "HEADS-UP",
+   "2018-01-22": "WATCHING",
+   "2018-01-23": "WATCHING",
+   "2018-01-24": "WATCHING",
+   "2018-01-25": "none",
+   "2018-01-26": "none",
+   "2018-01-27": "none",
+   "2018-01-28": "none",
+   "2018-01-29": "none",
+   "2018-01-30": "none",
+   "2018-01-31": "none",
+   "2018-02-01": "none",
+   "2018-02-02": "none",
+   "2018-02-03": "none",
+   "2018-02-04": "none",
+   "2018-02-05": "none",
+   "2018-02-06": "none",
+   "2018-02-07": "none",
+   "2018-02-08": "none",
+   "2018-02-09": "none",
+   "2018-02-10": "none",
+   "2018-02-11": "none",
+   "2018-02-12": "none",
+   "2018-02-13": "none",
+   "2018-02-14": "none",
+   "2018-02-15": "none",
+   "2018-02-16": "none",
+   "2018-02-17": "none",
+   "2018-02-18": "none",
+   "2018-02-19": "none",
+   "2018-02-20": "none",
+   "2018-02-21": "none",
+   "2018-02-22": "none",
+   "2018-02-23": "none",
+   "2018-02-24": "HEADS-UP",
+   "2018-02-25": "HEADS-UP",
+   "2018-02-26": "FLY TOMORROW",
+   "2018-02-27": "LATE",
+   "2018-02-28": "LATE",
+   "2018-03-01": "LATE",
+   "2018-03-02": "LATE",
+   "2018-03-03": "none",
+   "2018-03-04": "none",
+   "2018-03-05": "HEADS-UP",
+   "2018-03-06": "none",
+   "2018-03-07": "none",
+   "2018-03-08": "none",
+   "2018-03-09": "none",
+   "2018-03-10": "none",
+   "2018-03-11": "POSSIBLE",
+   "2018-03-12": "LATE",
+   "2018-03-13": "LATE",
+   "2018-03-14": "UNDER THE BAR",
+   "2018-03-15": "LATE",
+   "2018-03-16": "LATE",
+   "2018-03-17": "none",
+   "2018-03-18": "WATCHING",
+   "2018-03-19": "WATCHING",
+   "2018-03-20": "UNDER THE BAR",
+   "2018-03-21": "WATCHING",
+   "2018-03-22": "none",
+   "2018-03-23": "none",
+   "2018-03-24": "none",
+   "2018-03-25": "none",
+   "2018-03-26": "none",
+   "2018-03-27": "none",
+   "2018-03-28": "none",
+   "2018-03-29": "none",
+   "2018-03-30": "none",
+   "2018-03-31": "none",
+   "2018-11-01": "none",
+   "2018-11-02": "none",
+   "2018-11-03": "none",
+   "2018-11-04": "none",
+   "2018-11-05": "none",
+   "2018-11-06": "none",
+   "2018-11-07": "none",
+   "2018-11-08": "none",
+   "2018-11-09": "none",
+   "2018-11-10": "none",
+   "2018-11-11": "none",
+   "2018-11-12": "none",
+   "2018-11-13": "none",
+   "2018-11-14": "none",
+   "2018-11-15": "none",
+   "2018-11-16": "none",
+   "2018-11-17": "none",
+   "2018-11-18": "none",
+   "2018-11-19": "none",
+   "2018-11-20": "none",
+   "2018-11-21": "none",
+   "2018-11-22": "none",
+   "2018-11-23": "none",
+   "2018-11-24": "none",
+   "2018-11-25": "WATCHING",
+   "2018-11-26": "WATCHING",
+   "2018-11-27": "LATE",
+   "2018-11-28": "LATE",
+   "2018-11-29": "LATE",
+   "2018-11-30": "none",
+   "2018-12-01": "none",
+   "2018-12-02": "none",
+   "2018-12-03": "none",
+   "2018-12-04": "none",
+   "2018-12-05": "none",
+   "2018-12-06": "none",
+   "2018-12-07": "none",
+   "2018-12-08": "none",
+   "2018-12-09": "none",
+   "2018-12-10": "none",
+   "2018-12-11": "none",
+   "2018-12-12": "none",
+   "2018-12-13": "none",
+   "2018-12-14": "none",
+   "2018-12-15": "none",
+   "2018-12-16": "none",
+   "2018-12-17": "none",
+   "2018-12-18": "none",
+   "2018-12-19": "WATCHING",
+   "2018-12-20": "none",
+   "2018-12-21": "none",
+   "2018-12-22": "none",
+   "2018-12-23": "none",
+   "2018-12-24": "none",
+   "2018-12-25": "none",
+   "2018-12-26": "none",
+   "2018-12-27": "none",
+   "2018-12-28": "none",
+   "2018-12-29": "none",
+   "2018-12-30": "none",
+   "2018-12-31": "none",
+   "2019-01-01": "WATCHING",
+   "2019-01-02": "WATCHING",
+   "2019-01-03": "WATCHING",
+   "2019-01-04": "LATE",
+   "2019-01-05": "LATE",
+   "2019-01-06": "none",
+   "2019-01-07": "none",
+   "2019-01-08": "none",
+   "2019-01-09": "none",
+   "2019-01-10": "none",
+   "2019-01-11": "none",
+   "2019-01-12": "none",
+   "2019-01-13": "UNDER THE BAR",
+   "2019-01-14": "none",
+   "2019-01-15": "LATE",
+   "2019-01-16": "WATCHING",
+   "2019-01-17": "none",
+   "2019-01-18": "none",
+   "2019-01-19": "UNDER THE BAR",
+   "2019-01-20": "LATE",
+   "2019-01-21": "none",
+   "2019-01-22": "none",
+   "2019-01-23": "none",
+   "2019-01-24": "none",
+   "2019-01-25": "none",
+   "2019-01-26": "none",
+   "2019-01-27": "none",
+   "2019-01-28": "WATCHING",
+   "2019-01-29": "WATCHING",
+   "2019-01-30": "WATCHING",
+   "2019-01-31": "UNDER THE BAR",
+   "2019-02-01": "LATE",
+   "2019-02-02": "LATE",
+   "2019-02-03": "LATE",
+   "2019-02-04": "LATE",
+   "2019-02-05": "WATCHING",
+   "2019-02-06": "UNDER THE BAR",
+   "2019-02-07": "LATE",
+   "2019-02-08": "LATE",
+   "2019-02-09": "LATE",
+   "2019-02-10": "WATCHING",
+   "2019-02-11": "WATCHING",
+   "2019-02-12": "UNDER THE BAR",
+   "2019-02-13": "LATE",
+   "2019-02-14": "LATE",
+   "2019-02-15": "LATE",
+   "2019-02-16": "WATCHING",
+   "2019-02-17": "none",
+   "2019-02-18": "none",
+   "2019-02-19": "WATCHING",
+   "2019-02-20": "none",
+   "2019-02-21": "none",
+   "2019-02-22": "none",
+   "2019-02-23": "none",
+   "2019-02-24": "UNDER THE BAR",
+   "2019-02-25": "UNDER THE BAR",
+   "2019-02-26": "WATCHING",
+   "2019-02-27": "none",
+   "2019-02-28": "none",
+   "2019-03-01": "none",
+   "2019-03-02": "WATCHING",
+   "2019-03-03": "WATCHING",
+   "2019-03-04": "WATCHING",
+   "2019-03-05": "WATCHING",
+   "2019-03-06": "WATCHING",
+   "2019-03-07": "WATCHING",
+   "2019-03-08": "none",
+   "2019-03-09": "none",
+   "2019-03-10": "none",
+   "2019-03-11": "none",
+   "2019-03-12": "none",
+   "2019-03-13": "none",
+   "2019-03-14": "none",
+   "2019-03-15": "none",
+   "2019-03-16": "none",
+   "2019-03-17": "none",
+   "2019-03-18": "none",
+   "2019-03-19": "none",
+   "2019-03-20": "none",
+   "2019-03-21": "none",
+   "2019-03-22": "none",
+   "2019-03-23": "WATCHING",
+   "2019-03-24": "WATCHING",
+   "2019-03-25": "none",
+   "2019-03-26": "none",
+   "2019-03-27": "none",
+   "2019-03-28": "none",
+   "2019-03-29": "none",
+   "2019-03-30": "none",
+   "2019-03-31": "none",
+   "2019-11-01": "none",
+   "2019-11-02": "none",
+   "2019-11-03": "none",
+   "2019-11-04": "none",
+   "2019-11-05": "none",
+   "2019-11-06": "none",
+   "2019-11-07": "none",
+   "2019-11-08": "none",
+   "2019-11-09": "none",
+   "2019-11-10": "none",
+   "2019-11-11": "none",
+   "2019-11-12": "none",
+   "2019-11-13": "none",
+   "2019-11-14": "none",
+   "2019-11-15": "none",
+   "2019-11-16": "none",
+   "2019-11-17": "none",
+   "2019-11-18": "none",
+   "2019-11-19": "none",
+   "2019-11-20": "none",
+   "2019-11-21": "none",
+   "2019-11-22": "HEADS-UP",
+   "2019-11-23": "HEADS-UP",
+   "2019-11-24": "POSSIBLE",
+   "2019-11-25": "LATE",
+   "2019-11-26": "LATE",
+   "2019-11-27": "none",
+   "2019-11-28": "WATCHING",
+   "2019-11-29": "none",
+   "2019-11-30": "none",
+   "2019-12-01": "none",
+   "2019-12-02": "none",
+   "2019-12-03": "none",
+   "2019-12-04": "none",
+   "2019-12-05": "none",
+   "2019-12-06": "none",
+   "2019-12-07": "none",
+   "2019-12-08": "none",
+   "2019-12-09": "none",
+   "2019-12-10": "none",
+   "2019-12-11": "none",
+   "2019-12-12": "none",
+   "2019-12-13": "none",
+   "2019-12-14": "none",
+   "2019-12-15": "none",
+   "2019-12-16": "none",
+   "2019-12-17": "none",
+   "2019-12-18": "none",
+   "2019-12-19": "none",
+   "2019-12-20": "none",
+   "2019-12-21": "none",
+   "2019-12-22": "none",
+   "2019-12-23": "none",
+   "2019-12-24": "none",
+   "2019-12-25": "none",
+   "2019-12-26": "none",
+   "2019-12-27": "none",
+   "2019-12-28": "none",
+   "2019-12-29": "none",
+   "2019-12-30": "none",
+   "2019-12-31": "none",
+   "2020-01-01": "none",
+   "2020-01-02": "none",
+   "2020-01-03": "none",
+   "2020-01-04": "none",
+   "2020-01-05": "WATCHING",
+   "2020-01-06": "WATCHING",
+   "2020-01-07": "WATCHING",
+   "2020-01-08": "WATCHING",
+   "2020-01-09": "none",
+   "2020-01-10": "HEADS-UP",
+   "2020-01-11": "HEADS-UP",
+   "2020-01-12": "HEADS-UP",
+   "2020-01-13": "FLY TOMORROW",
+   "2020-01-14": "POSSIBLE",
+   "2020-01-15": "LATE",
+   "2020-01-16": "LATE",
+   "2020-01-17": "none",
+   "2020-01-18": "none",
+   "2020-01-19": "none",
+   "2020-01-20": "none",
+   "2020-01-21": "none",
+   "2020-01-22": "none",
+   "2020-01-23": "none",
+   "2020-01-24": "none",
+   "2020-01-25": "none",
+   "2020-01-26": "none",
+   "2020-01-27": "none",
+   "2020-01-28": "none",
+   "2020-01-29": "none",
+   "2020-01-30": "none",
+   "2020-01-31": "none",
+   "2020-02-01": "none",
+   "2020-02-02": "none",
+   "2020-02-03": "none",
+   "2020-02-04": "none",
+   "2020-02-05": "none",
+   "2020-02-06": "none",
+   "2020-02-07": "none",
+   "2020-02-08": "none",
+   "2020-02-09": "none",
+   "2020-02-10": "none",
+   "2020-02-11": "none",
+   "2020-02-12": "none",
+   "2020-02-13": "none",
+   "2020-02-14": "none",
+   "2020-02-15": "none",
+   "2020-02-16": "none",
+   "2020-02-17": "none",
+   "2020-02-18": "none",
+   "2020-02-19": "none",
+   "2020-02-20": "none",
+   "2020-02-21": "none",
+   "2020-02-22": "none",
+   "2020-02-23": "none",
+   "2020-02-24": "none",
+   "2020-02-25": "none",
+   "2020-02-26": "none",
+   "2020-02-27": "none",
+   "2020-02-28": "none",
+   "2020-02-29": "none",
+   "2020-03-01": "none",
+   "2020-03-02": "none",
+   "2020-03-03": "none",
+   "2020-03-04": "none",
+   "2020-03-05": "none",
+   "2020-03-06": "none",
+   "2020-03-07": "none",
+   "2020-03-08": "none",
+   "2020-03-09": "none",
+   "2020-03-10": "none",
+   "2020-03-11": "WATCHING",
+   "2020-03-12": "WATCHING",
+   "2020-03-13": "WATCHING",
+   "2020-03-14": "LATE",
+   "2020-03-15": "LATE",
+   "2020-03-16": "none",
+   "2020-03-17": "none",
+   "2020-03-18": "WATCHING",
+   "2020-03-19": "WATCHING",
+   "2020-03-20": "none",
+   "2020-03-21": "WATCHING",
+   "2020-03-22": "none",
+   "2020-03-23": "none",
+   "2020-03-24": "none",
+   "2020-03-25": "none",
+   "2020-03-26": "none",
+   "2020-03-27": "none",
+   "2020-03-28": "none",
+   "2020-03-29": "none",
+   "2020-03-30": "none",
+   "2020-03-31": "none",
+   "2020-11-01": "none",
+   "2020-11-02": "none",
+   "2020-11-03": "none",
+   "2020-11-04": "WATCHING",
+   "2020-11-05": "none",
+   "2020-11-06": "none",
+   "2020-11-07": "none",
+   "2020-11-08": "none",
+   "2020-11-09": "none",
+   "2020-11-10": "none",
+   "2020-11-11": "none",
+   "2020-11-12": "none",
+   "2020-11-13": "none",
+   "2020-11-14": "none",
+   "2020-11-15": "none",
+   "2020-11-16": "none",
+   "2020-11-17": "none",
+   "2020-11-18": "none",
+   "2020-11-19": "none",
+   "2020-11-20": "none",
+   "2020-11-21": "none",
+   "2020-11-22": "none",
+   "2020-11-23": "none",
+   "2020-11-24": "none",
+   "2020-11-25": "none",
+   "2020-11-26": "none",
+   "2020-11-27": "none",
+   "2020-11-28": "none",
+   "2020-11-29": "none",
+   "2020-11-30": "none",
+   "2020-12-01": "none",
+   "2020-12-02": "none",
+   "2020-12-03": "none",
+   "2020-12-04": "none",
+   "2020-12-05": "none",
+   "2020-12-06": "none",
+   "2020-12-07": "none",
+   "2020-12-08": "none",
+   "2020-12-09": "none",
+   "2020-12-10": "none",
+   "2020-12-11": "none",
+   "2020-12-12": "none",
+   "2020-12-13": "none",
+   "2020-12-14": "none",
+   "2020-12-15": "none",
+   "2020-12-16": "none",
+   "2020-12-17": "none",
+   "2020-12-18": "none",
+   "2020-12-19": "none",
+   "2020-12-20": "none",
+   "2020-12-21": "none",
+   "2020-12-22": "none",
+   "2020-12-23": "none",
+   "2020-12-24": "none",
+   "2020-12-25": "none",
+   "2020-12-26": "none",
+   "2020-12-27": "none",
+   "2020-12-28": "none",
+   "2020-12-29": "none",
+   "2020-12-30": "none",
+   "2020-12-31": "none",
+   "2021-01-01": "none",
+   "2021-01-02": "none",
+   "2021-01-03": "none",
+   "2021-01-04": "none",
+   "2021-01-05": "none",
+   "2021-01-06": "none",
+   "2021-01-07": "none",
+   "2021-01-08": "none",
+   "2021-01-09": "none",
+   "2021-01-10": "none",
+   "2021-01-11": "none",
+   "2021-01-12": "none",
+   "2021-01-13": "none",
+   "2021-01-14": "none",
+   "2021-01-15": "none",
+   "2021-01-16": "none",
+   "2021-01-17": "none",
+   "2021-01-18": "none",
+   "2021-01-19": "WATCHING",
+   "2021-01-20": "WATCHING",
+   "2021-01-21": "HEADS-UP",
+   "2021-01-22": "POSSIBLE",
+   "2021-01-23": "UNDER THE BAR",
+   "2021-01-24": "LATE",
+   "2021-01-25": "LATE",
+   "2021-01-26": "LATE",
+   "2021-01-27": "LATE",
+   "2021-01-28": "LATE",
+   "2021-01-29": "WATCHING",
+   "2021-01-30": "none",
+   "2021-01-31": "none",
+   "2021-02-01": "none",
+   "2021-02-02": "none",
+   "2021-02-03": "none",
+   "2021-02-04": "none",
+   "2021-02-05": "none",
+   "2021-02-06": "none",
+   "2021-02-07": "none",
+   "2021-02-08": "none",
+   "2021-02-09": "none",
+   "2021-02-10": "none",
+   "2021-02-11": "none",
+   "2021-02-12": "none",
+   "2021-02-13": "none",
+   "2021-02-14": "none",
+   "2021-02-15": "none",
+   "2021-02-16": "none",
+   "2021-02-17": "none",
+   "2021-02-18": "none",
+   "2021-02-19": "none",
+   "2021-02-20": "none",
+   "2021-02-21": "none",
+   "2021-02-22": "none",
+   "2021-02-23": "none",
+   "2021-02-24": "none",
+   "2021-02-25": "none",
+   "2021-02-26": "none",
+   "2021-02-27": "none",
+   "2021-02-28": "none",
+   "2021-03-01": "none",
+   "2021-03-02": "none",
+   "2021-03-03": "none",
+   "2021-03-04": "WATCHING",
+   "2021-03-05": "none",
+   "2021-03-06": "none",
+   "2021-03-07": "WATCHING",
+   "2021-03-08": "UNDER THE BAR",
+   "2021-03-09": "WATCHING",
+   "2021-03-10": "WATCHING",
+   "2021-03-11": "none",
+   "2021-03-12": "WATCHING",
+   "2021-03-13": "WATCHING",
+   "2021-03-14": "WATCHING",
+   "2021-03-15": "none",
+   "2021-03-16": "none",
+   "2021-03-17": "none",
+   "2021-03-18": "none",
+   "2021-03-19": "none",
+   "2021-03-20": "none",
+   "2021-03-21": "none",
+   "2021-03-22": "none",
+   "2021-03-23": "none",
+   "2021-03-24": "none",
+   "2021-03-25": "none",
+   "2021-03-26": "none",
+   "2021-03-27": "none",
+   "2021-03-28": "none",
+   "2021-03-29": "none",
+   "2021-03-30": "none",
+   "2021-03-31": "none",
+   "2021-11-01": "none",
+   "2021-11-02": "none",
+   "2021-11-03": "none",
+   "2021-11-04": "none",
+   "2021-11-05": "none",
+   "2021-11-06": "none",
+   "2021-11-07": "none",
+   "2021-11-08": "none",
+   "2021-11-09": "none",
+   "2021-11-10": "none",
+   "2021-11-11": "none",
+   "2021-11-12": "none",
+   "2021-11-13": "none",
+   "2021-11-14": "none",
+   "2021-11-15": "none",
+   "2021-11-16": "none",
+   "2021-11-17": "none",
+   "2021-11-18": "none",
+   "2021-11-19": "none",
+   "2021-11-20": "none",
+   "2021-11-21": "none",
+   "2021-11-22": "none",
+   "2021-11-23": "none",
+   "2021-11-24": "none",
+   "2021-11-25": "none",
+   "2021-11-26": "none",
+   "2021-11-27": "none",
+   "2021-11-28": "none",
+   "2021-11-29": "none",
+   "2021-11-30": "none",
+   "2021-12-01": "none",
+   "2021-12-02": "none",
+   "2021-12-03": "none",
+   "2021-12-04": "none",
+   "2021-12-05": "none",
+   "2021-12-06": "none",
+   "2021-12-07": "HEADS-UP",
+   "2021-12-08": "HEADS-UP",
+   "2021-12-09": "HEADS-UP",
+   "2021-12-10": "FLY TOMORROW",
+   "2021-12-11": "LATE",
+   "2021-12-12": "LATE",
+   "2021-12-13": "LATE",
+   "2021-12-14": "none",
+   "2021-12-15": "WATCHING",
+   "2021-12-16": "none",
+   "2021-12-17": "none",
+   "2021-12-18": "none",
+   "2021-12-19": "WATCHING",
+   "2021-12-20": "UNDER THE BAR",
+   "2021-12-21": "WATCHING",
+   "2021-12-22": "LATE",
+   "2021-12-23": "LATE",
+   "2021-12-24": "LATE",
+   "2021-12-25": "LATE",
+   "2021-12-26": "LATE",
+   "2021-12-27": "WATCHING",
+   "2021-12-28": "WATCHING",
+   "2021-12-29": "WATCHING",
+   "2021-12-30": "none",
+   "2021-12-31": "none",
+   "2022-01-01": "none",
+   "2022-01-02": "none",
+   "2022-01-03": "none",
+   "2022-01-04": "none",
+   "2022-01-05": "none",
+   "2022-01-06": "none",
+   "2022-01-07": "none",
+   "2022-01-08": "none",
+   "2022-01-09": "none",
+   "2022-01-10": "none",
+   "2022-01-11": "none",
+   "2022-01-12": "none",
+   "2022-01-13": "none",
+   "2022-01-14": "none",
+   "2022-01-15": "none",
+   "2022-01-16": "none",
+   "2022-01-17": "none",
+   "2022-01-18": "none",
+   "2022-01-19": "none",
+   "2022-01-20": "none",
+   "2022-01-21": "none",
+   "2022-01-22": "none",
+   "2022-01-23": "none",
+   "2022-01-24": "none",
+   "2022-01-25": "none",
+   "2022-01-26": "none",
+   "2022-01-27": "none",
+   "2022-01-28": "none",
+   "2022-01-29": "none",
+   "2022-01-30": "none",
+   "2022-01-31": "none",
+   "2022-02-01": "none",
+   "2022-02-02": "none",
+   "2022-02-03": "none",
+   "2022-02-04": "none",
+   "2022-02-05": "none",
+   "2022-02-06": "none",
+   "2022-02-07": "none",
+   "2022-02-08": "none",
+   "2022-02-09": "none",
+   "2022-02-10": "none",
+   "2022-02-11": "none",
+   "2022-02-12": "none",
+   "2022-02-13": "none",
+   "2022-02-14": "none",
+   "2022-02-15": "none",
+   "2022-02-16": "none",
+   "2022-02-17": "none",
+   "2022-02-18": "none",
+   "2022-02-19": "none",
+   "2022-02-20": "none",
+   "2022-02-21": "none",
+   "2022-02-22": "none",
+   "2022-02-23": "none",
+   "2022-02-24": "none",
+   "2022-02-25": "none",
+   "2022-02-26": "none",
+   "2022-02-27": "none",
+   "2022-02-28": "none",
+   "2022-03-01": "none",
+   "2022-03-02": "none",
+   "2022-03-03": "none",
+   "2022-03-04": "none",
+   "2022-03-05": "none",
+   "2022-03-06": "none",
+   "2022-03-07": "none",
+   "2022-03-08": "none",
+   "2022-03-09": "none",
+   "2022-03-10": "none",
+   "2022-03-11": "none",
+   "2022-03-12": "none",
+   "2022-03-13": "none",
+   "2022-03-14": "none",
+   "2022-03-15": "none",
+   "2022-03-16": "none",
+   "2022-03-17": "none",
+   "2022-03-18": "none",
+   "2022-03-19": "none",
+   "2022-03-20": "none",
+   "2022-03-21": "none",
+   "2022-03-22": "none",
+   "2022-03-23": "none",
+   "2022-03-24": "none",
+   "2022-03-25": "none",
+   "2022-03-26": "none",
+   "2022-03-27": "none",
+   "2022-03-28": "none",
+   "2022-03-29": "none",
+   "2022-03-30": "none",
+   "2022-03-31": "none",
+   "2022-11-01": "none",
+   "2022-11-02": "HEADS-UP",
+   "2022-11-03": "HEADS-UP",
+   "2022-11-04": "UNDER THE BAR",
+   "2022-11-05": "LATE",
+   "2022-11-06": "LATE",
+   "2022-11-07": "LATE",
+   "2022-11-08": "LATE",
+   "2022-11-09": "none",
+   "2022-11-10": "none",
+   "2022-11-11": "none",
+   "2022-11-12": "none",
+   "2022-11-13": "none",
+   "2022-11-14": "none",
+   "2022-11-15": "none",
+   "2022-11-16": "none",
+   "2022-11-17": "none",
+   "2022-11-18": "none",
+   "2022-11-19": "none",
+   "2022-11-20": "none",
+   "2022-11-21": "none",
+   "2022-11-22": "none",
+   "2022-11-23": "none",
+   "2022-11-24": "none",
+   "2022-11-25": "none",
+   "2022-11-26": "none",
+   "2022-11-27": "none",
+   "2022-11-28": "WATCHING",
+   "2022-11-29": "WATCHING",
+   "2022-11-30": "none",
+   "2022-12-01": "WATCHING",
+   "2022-12-02": "none",
+   "2022-12-03": "none",
+   "2022-12-04": "none",
+   "2022-12-05": "none",
+   "2022-12-06": "POSSIBLE",
+   "2022-12-07": "LATE",
+   "2022-12-08": "LATE",
+   "2022-12-09": "LATE",
+   "2022-12-10": "LATE",
+   "2022-12-11": "none",
+   "2022-12-12": "none",
+   "2022-12-13": "none",
+   "2022-12-14": "none",
+   "2022-12-15": "none",
+   "2022-12-16": "none",
+   "2022-12-17": "none",
+   "2022-12-18": "none",
+   "2022-12-19": "none",
+   "2022-12-20": "none",
+   "2022-12-21": "none",
+   "2022-12-22": "none",
+   "2022-12-23": "none",
+   "2022-12-24": "none",
+   "2022-12-25": "none",
+   "2022-12-26": "none",
+   "2022-12-27": "none",
+   "2022-12-28": "none",
+   "2022-12-29": "WATCHING",
+   "2022-12-30": "WATCHING",
+   "2022-12-31": "WATCHING",
+   "2023-01-01": "none",
+   "2023-01-02": "none",
+   "2023-01-03": "none",
+   "2023-01-04": "none",
+   "2023-01-05": "none",
+   "2023-01-06": "WATCHING",
+   "2023-01-07": "WATCHING",
+   "2023-01-08": "UNDER THE BAR",
+   "2023-01-09": "LATE",
+   "2023-01-10": "WATCHING",
+   "2023-01-11": "WATCHING",
+   "2023-01-12": "WATCHING",
+   "2023-01-13": "WATCHING",
+   "2023-01-14": "LATE",
+   "2023-01-15": "WATCHING",
+   "2023-01-16": "none",
+   "2023-01-17": "none",
+   "2023-01-18": "none",
+   "2023-01-19": "none",
+   "2023-01-20": "none",
+   "2023-01-21": "none",
+   "2023-01-22": "none",
+   "2023-01-23": "none",
+   "2023-01-24": "none",
+   "2023-01-25": "none",
+   "2023-01-26": "none",
+   "2023-01-27": "none",
+   "2023-01-28": "none",
+   "2023-01-29": "none",
+   "2023-01-30": "none",
+   "2023-01-31": "none",
+   "2023-02-01": "none",
+   "2023-02-02": "none",
+   "2023-02-03": "WATCHING",
+   "2023-02-04": "WATCHING",
+   "2023-02-05": "none",
+   "2023-02-06": "none",
+   "2023-02-07": "none",
+   "2023-02-08": "none",
+   "2023-02-09": "none",
+   "2023-02-10": "none",
+   "2023-02-11": "none",
+   "2023-02-12": "none",
+   "2023-02-13": "none",
+   "2023-02-14": "none",
+   "2023-02-15": "none",
+   "2023-02-16": "none",
+   "2023-02-17": "WATCHING",
+   "2023-02-18": "WATCHING",
+   "2023-02-19": "POSSIBLE",
+   "2023-02-20": "LATE",
+   "2023-02-21": "HEADS-UP",
+   "2023-02-22": "LATE",
+   "2023-02-23": "LATE",
+   "2023-02-24": "LATE",
+   "2023-02-25": "LATE",
+   "2023-02-26": "LATE",
+   "2023-02-27": "LATE",
+   "2023-02-28": "LATE",
+   "2023-03-01": "none",
+   "2023-03-02": "POSSIBLE",
+   "2023-03-03": "LATE",
+   "2023-03-04": "LATE",
+   "2023-03-05": "none",
+   "2023-03-06": "none",
+   "2023-03-07": "none",
+   "2023-03-08": "none",
+   "2023-03-09": "none",
+   "2023-03-10": "none",
+   "2023-03-11": "none",
+   "2023-03-12": "none",
+   "2023-03-13": "none",
+   "2023-03-14": "none",
+   "2023-03-15": "none",
+   "2023-03-16": "WATCHING",
+   "2023-03-17": "WATCHING",
+   "2023-03-18": "none",
+   "2023-03-19": "none",
+   "2023-03-20": "WATCHING",
+   "2023-03-21": "none",
+   "2023-03-22": "none",
+   "2023-03-23": "HEADS-UP",
+   "2023-03-24": "HEADS-UP",
+   "2023-03-25": "LATE",
+   "2023-03-26": "POSSIBLE",
+   "2023-03-27": "LATE",
+   "2023-03-28": "LATE",
+   "2023-03-29": "none",
+   "2023-03-30": "none",
+   "2023-03-31": "none",
+   "2023-11-01": "none",
+   "2023-11-02": "none",
+   "2023-11-03": "none",
+   "2023-11-04": "none",
+   "2023-11-05": "none",
+   "2023-11-06": "none",
+   "2023-11-07": "none",
+   "2023-11-08": "none",
+   "2023-11-09": "none",
+   "2023-11-10": "none",
+   "2023-11-11": "none",
+   "2023-11-12": "none",
+   "2023-11-13": "none",
+   "2023-11-14": "none",
+   "2023-11-15": "none",
+   "2023-11-16": "none",
+   "2023-11-17": "none",
+   "2023-11-18": "none",
+   "2023-11-19": "none",
+   "2023-11-20": "none",
+   "2023-11-21": "none",
+   "2023-11-22": "none",
+   "2023-11-23": "none",
+   "2023-11-24": "none",
+   "2023-11-25": "none",
+   "2023-11-26": "none",
+   "2023-11-27": "none",
+   "2023-11-28": "none",
+   "2023-11-29": "none",
+   "2023-11-30": "none",
+   "2023-12-01": "none",
+   "2023-12-02": "none",
+   "2023-12-03": "none",
+   "2023-12-04": "none",
+   "2023-12-05": "none",
+   "2023-12-06": "none",
+   "2023-12-07": "none",
+   "2023-12-08": "none",
+   "2023-12-09": "none",
+   "2023-12-10": "none",
+   "2023-12-11": "none",
+   "2023-12-12": "none",
+   "2023-12-13": "none",
+   "2023-12-14": "none",
+   "2023-12-15": "none",
+   "2023-12-16": "none",
+   "2023-12-17": "none",
+   "2023-12-18": "none",
+   "2023-12-19": "none",
+   "2023-12-20": "none",
+   "2023-12-21": "none",
+   "2023-12-22": "none",
+   "2023-12-23": "none",
+   "2023-12-24": "none",
+   "2023-12-25": "none",
+   "2023-12-26": "none",
+   "2023-12-27": "none",
+   "2023-12-28": "none",
+   "2023-12-29": "none",
+   "2023-12-30": "none",
+   "2023-12-31": "HEADS-UP",
+   "2024-01-01": "WATCHING",
+   "2024-01-02": "WATCHING",
+   "2024-01-03": "WATCHING",
+   "2024-01-04": "WATCHING",
+   "2024-01-05": "WATCHING",
+   "2024-01-06": "none",
+   "2024-01-07": "none",
+   "2024-01-08": "none",
+   "2024-01-09": "WATCHING",
+   "2024-01-10": "none",
+   "2024-01-11": "none",
+   "2024-01-12": "none",
+   "2024-01-13": "none",
+   "2024-01-14": "none",
+   "2024-01-15": "none",
+   "2024-01-16": "none",
+   "2024-01-17": "none",
+   "2024-01-18": "none",
+   "2024-01-19": "none",
+   "2024-01-20": "none",
+   "2024-01-21": "none",
+   "2024-01-22": "none",
+   "2024-01-23": "none",
+   "2024-01-24": "none",
+   "2024-01-25": "none",
+   "2024-01-26": "none",
+   "2024-01-27": "none",
+   "2024-01-28": "none",
+   "2024-01-29": "none",
+   "2024-01-30": "none",
+   "2024-01-31": "none",
+   "2024-02-01": "none",
+   "2024-02-02": "none",
+   "2024-02-03": "none",
+   "2024-02-04": "none",
+   "2024-02-05": "WATCHING",
+   "2024-02-06": "none",
+   "2024-02-07": "none",
+   "2024-02-08": "none",
+   "2024-02-09": "none",
+   "2024-02-10": "none",
+   "2024-02-11": "none",
+   "2024-02-12": "none",
+   "2024-02-13": "none",
+   "2024-02-14": "WATCHING",
+   "2024-02-15": "none",
+   "2024-02-16": "none",
+   "2024-02-17": "none",
+   "2024-02-18": "none",
+   "2024-02-19": "none",
+   "2024-02-20": "WATCHING",
+   "2024-02-21": "none",
+   "2024-02-22": "none",
+   "2024-02-23": "WATCHING",
+   "2024-02-24": "HEADS-UP",
+   "2024-02-25": "HEADS-UP",
+   "2024-02-26": "HEADS-UP",
+   "2024-02-27": "FLY TOMORROW",
+   "2024-02-28": "LATE",
+   "2024-02-29": "LATE",
+   "2024-03-01": "LATE",
+   "2024-03-02": "LATE",
+   "2024-03-03": "none",
+   "2024-03-04": "none",
+   "2024-03-05": "none",
+   "2024-03-06": "none",
+   "2024-03-07": "none",
+   "2024-03-08": "none",
+   "2024-03-09": "none",
+   "2024-03-10": "none",
+   "2024-03-11": "none",
+   "2024-03-12": "none",
+   "2024-03-13": "none",
+   "2024-03-14": "none",
+   "2024-03-15": "none",
+   "2024-03-16": "none",
+   "2024-03-17": "none",
+   "2024-03-18": "none",
+   "2024-03-19": "none",
+   "2024-03-20": "none",
+   "2024-03-21": "none",
+   "2024-03-22": "none",
+   "2024-03-23": "none",
+   "2024-03-24": "none",
+   "2024-03-25": "none",
+   "2024-03-26": "none",
+   "2024-03-27": "none",
+   "2024-03-28": "WATCHING",
+   "2024-03-29": "none",
+   "2024-03-30": "none",
+   "2024-03-31": "none",
+   "2024-11-01": "none",
+   "2024-11-02": "none",
+   "2024-11-03": "none",
+   "2024-11-04": "none",
+   "2024-11-05": "none",
+   "2024-11-06": "none",
+   "2024-11-07": "none",
+   "2024-11-08": "none",
+   "2024-11-09": "none",
+   "2024-11-10": "none",
+   "2024-11-11": "none",
+   "2024-11-12": "none",
+   "2024-11-13": "none",
+   "2024-11-14": "none",
+   "2024-11-15": "none",
+   "2024-11-16": "none",
+   "2024-11-17": "none",
+   "2024-11-18": "none",
+   "2024-11-19": "none",
+   "2024-11-20": "none",
+   "2024-11-21": "none",
+   "2024-11-22": "none",
+   "2024-11-23": "none",
+   "2024-11-24": "none",
+   "2024-11-25": "none",
+   "2024-11-26": "none",
+   "2024-11-27": "none",
+   "2024-11-28": "none",
+   "2024-11-29": "none",
+   "2024-11-30": "none",
+   "2024-12-01": "none",
+   "2024-12-02": "none",
+   "2024-12-03": "none",
+   "2024-12-04": "none",
+   "2024-12-05": "none",
+   "2024-12-06": "none",
+   "2024-12-07": "none",
+   "2024-12-08": "none",
+   "2024-12-09": "none",
+   "2024-12-10": "none",
+   "2024-12-11": "WATCHING",
+   "2024-12-12": "none",
+   "2024-12-13": "none",
+   "2024-12-14": "none",
+   "2024-12-15": "none",
+   "2024-12-16": "none",
+   "2024-12-17": "none",
+   "2024-12-18": "none",
+   "2024-12-19": "none",
+   "2024-12-20": "none",
+   "2024-12-21": "none",
+   "2024-12-22": "none",
+   "2024-12-23": "none",
+   "2024-12-24": "none",
+   "2024-12-25": "none",
+   "2024-12-26": "none",
+   "2024-12-27": "none",
+   "2024-12-28": "none",
+   "2024-12-29": "none",
+   "2024-12-30": "none",
+   "2024-12-31": "none",
+   "2025-01-01": "none",
+   "2025-01-02": "none",
+   "2025-01-03": "none",
+   "2025-01-04": "none",
+   "2025-01-05": "none",
+   "2025-01-06": "none",
+   "2025-01-07": "none",
+   "2025-01-08": "none",
+   "2025-01-09": "none",
+   "2025-01-10": "none",
+   "2025-01-11": "none",
+   "2025-01-12": "none",
+   "2025-01-13": "none",
+   "2025-01-14": "none",
+   "2025-01-15": "none",
+   "2025-01-16": "none",
+   "2025-01-17": "none",
+   "2025-01-18": "none",
+   "2025-01-19": "none",
+   "2025-01-20": "none",
+   "2025-01-21": "none",
+   "2025-01-22": "none",
+   "2025-01-23": "none",
+   "2025-01-24": "none",
+   "2025-01-25": "none",
+   "2025-01-26": "none",
+   "2025-01-27": "none",
+   "2025-01-28": "none",
+   "2025-01-29": "none",
+   "2025-01-30": "none",
+   "2025-01-31": "none",
+   "2025-02-01": "none",
+   "2025-02-02": "none",
+   "2025-02-03": "none",
+   "2025-02-04": "none",
+   "2025-02-05": "none",
+   "2025-02-06": "none",
+   "2025-02-07": "none",
+   "2025-02-08": "none",
+   "2025-02-09": "WATCHING",
+   "2025-02-10": "WATCHING",
+   "2025-02-11": "WATCHING",
+   "2025-02-12": "WATCHING",
+   "2025-02-13": "none",
+   "2025-02-14": "none",
+   "2025-02-15": "none",
+   "2025-02-16": "none",
+   "2025-02-17": "none",
+   "2025-02-18": "none",
+   "2025-02-19": "none",
+   "2025-02-20": "none",
+   "2025-02-21": "none",
+   "2025-02-22": "none",
+   "2025-02-23": "none",
+   "2025-02-24": "none",
+   "2025-02-25": "none",
+   "2025-02-26": "none",
+   "2025-02-27": "none",
+   "2025-02-28": "none",
+   "2025-03-01": "none",
+   "2025-03-02": "WATCHING",
+   "2025-03-03": "WATCHING",
+   "2025-03-04": "WATCHING",
+   "2025-03-05": "HEADS-UP",
+   "2025-03-06": "HEADS-UP",
+   "2025-03-07": "HEADS-UP",
+   "2025-03-08": "HEADS-UP",
+   "2025-03-09": "POSSIBLE",
+   "2025-03-10": "FLY TOMORROW",
+   "2025-03-11": "LATE",
+   "2025-03-12": "LATE",
+   "2025-03-13": "WATCHING",
+   "2025-03-14": "none",
+   "2025-03-15": "WATCHING",
+   "2025-03-16": "WATCHING",
+   "2025-03-17": "none",
+   "2025-03-18": "none",
+   "2025-03-19": "none",
+   "2025-03-20": "none",
+   "2025-03-21": "none",
+   "2025-03-22": "none",
+   "2025-03-23": "none",
+   "2025-03-24": "none",
+   "2025-03-25": "none",
+   "2025-03-26": "none",
+   "2025-03-27": "none",
+   "2025-03-28": "none",
+   "2025-03-29": "none",
+   "2025-03-30": "none",
+   "2025-03-31": "none",
+   "2025-11-01": "none",
+   "2025-11-02": "none",
+   "2025-11-03": "none",
+   "2025-11-04": "none",
+   "2025-11-05": "none",
+   "2025-11-06": "none",
+   "2025-11-07": "none",
+   "2025-11-08": "none",
+   "2025-11-09": "none",
+   "2025-11-10": "none",
+   "2025-11-11": "none",
+   "2025-11-12": "none",
+   "2025-11-13": "none",
+   "2025-11-14": "none",
+   "2025-11-15": "none",
+   "2025-11-16": "none",
+   "2025-11-17": "none",
+   "2025-11-18": "none",
+   "2025-11-19": "none",
+   "2025-11-20": "none",
+   "2025-11-21": "none",
+   "2025-11-22": "none",
+   "2025-11-23": "none",
+   "2025-11-24": "none",
+   "2025-11-25": "none",
+   "2025-11-26": "none",
+   "2025-11-27": "none",
+   "2025-11-28": "none",
+   "2025-11-29": "none",
+   "2025-11-30": "none",
+   "2025-12-01": "none",
+   "2025-12-02": "none",
+   "2025-12-03": "none",
+   "2025-12-04": "none",
+   "2025-12-05": "none",
+   "2025-12-06": "none",
+   "2025-12-07": "none",
+   "2025-12-08": "none",
+   "2025-12-09": "none",
+   "2025-12-10": "none",
+   "2025-12-11": "none",
+   "2025-12-12": "none",
+   "2025-12-13": "none",
+   "2025-12-14": "none",
+   "2025-12-15": "none",
+   "2025-12-16": "none",
+   "2025-12-17": "none",
+   "2025-12-18": "none",
+   "2025-12-19": "UNDER THE BAR",
+   "2025-12-20": "UNDER THE BAR",
+   "2025-12-21": "UNDER THE BAR",
+   "2025-12-22": "WATCHING",
+   "2025-12-23": "UNDER THE BAR",
+   "2025-12-24": "WATCHING",
+   "2025-12-25": "none",
+   "2025-12-26": "none",
+   "2025-12-27": "none",
+   "2025-12-28": "none",
+   "2025-12-29": "none",
+   "2025-12-30": "none",
+   "2025-12-31": "none",
+   "2026-01-01": "none",
+   "2026-01-02": "none",
+   "2026-01-03": "none",
+   "2026-01-04": "none",
+   "2026-01-05": "none",
+   "2026-01-06": "none",
+   "2026-01-07": "none",
+   "2026-01-08": "none",
+   "2026-01-09": "none",
+   "2026-01-10": "none",
+   "2026-01-11": "none",
+   "2026-01-12": "none",
+   "2026-01-13": "none",
+   "2026-01-14": "none",
+   "2026-01-15": "none",
+   "2026-01-16": "none",
+   "2026-01-17": "none",
+   "2026-01-18": "none",
+   "2026-01-19": "none",
+   "2026-01-20": "none",
+   "2026-01-21": "none",
+   "2026-01-22": "none",
+   "2026-01-23": "none",
+   "2026-01-24": "none",
+   "2026-01-25": "none",
+   "2026-01-26": "none",
+   "2026-01-27": "none",
+   "2026-01-28": "none",
+   "2026-01-29": "none",
+   "2026-01-30": "none",
+   "2026-01-31": "none",
+   "2026-02-01": "none",
+   "2026-02-02": "none",
+   "2026-02-03": "none",
+   "2026-02-04": "none",
+   "2026-02-05": "none",
+   "2026-02-06": "none",
+   "2026-02-07": "none",
+   "2026-02-08": "none",
+   "2026-02-09": "none",
+   "2026-02-10": "none",
+   "2026-02-11": "HEADS-UP",
+   "2026-02-12": "HEADS-UP",
+   "2026-02-13": "FLY TOMORROW",
+   "2026-02-14": "LATE",
+   "2026-02-15": "LATE",
+   "2026-02-16": "LATE",
+   "2026-02-17": "LATE",
+   "2026-02-18": "UNDER THE BAR",
+   "2026-02-19": "none",
+   "2026-02-20": "none",
+   "2026-02-21": "none",
+   "2026-02-22": "none",
+   "2026-02-23": "none",
+   "2026-02-24": "none",
+   "2026-02-25": "none",
+   "2026-02-26": "none",
+   "2026-02-27": "none",
+   "2026-02-28": "none",
+   "2026-03-01": "none",
+   "2026-03-02": "none",
+   "2026-03-03": "none",
+   "2026-03-04": "none",
+   "2026-03-05": "none",
+   "2026-03-06": "none",
+   "2026-03-07": "none",
+   "2026-03-08": "none",
+   "2026-03-09": "none",
+   "2026-03-10": "none",
+   "2026-03-11": "none",
+   "2026-03-12": "none",
+   "2026-03-13": "none",
+   "2026-03-14": "none",
+   "2026-03-15": "none",
+   "2026-03-16": "none",
+   "2026-03-17": "none",
+   "2026-03-18": "none",
+   "2026-03-19": "none",
+   "2026-03-20": "none",
+   "2026-03-21": "none",
+   "2026-03-22": "none",
+   "2026-03-23": "none",
+   "2026-03-24": "none",
+   "2026-03-25": "none",
+   "2026-03-26": "none",
+   "2026-03-27": "none",
+   "2026-03-28": "none",
+   "2026-03-29": "none",
+   "2026-03-30": "none",
+   "2026-03-31": "none"
+  }
+ },
+ "both": {
+  "mornings": 454,
+  "by_level": {
+   "FLY TOMORROW": {
+    "mornings": 3,
+    "shot": 3,
+    "no": 0,
+    "unknown": 0,
+    "h1": {},
+    "h2": {
+     "yes": 3
+    },
+    "list": [
+     [
+      "2024-02-27",
+      "yes"
+     ],
+     [
+      "2025-03-10",
+      "yes"
+     ],
+     [
+      "2026-02-13",
+      "yes"
+     ]
+    ]
+   },
+   "POSSIBLE": {
+    "mornings": 2,
+    "shot": 1,
+    "no": 0,
+    "unknown": 1,
+    "h1": {},
+    "h2": {
+     "yes": 1,
+     "unknown": 1
+    },
+    "list": [
+     [
+      "2025-03-09",
+      "yes"
+     ],
+     [
+      "2025-12-22",
+      "unknown"
+     ]
+    ]
+   },
+   "HEADS-UP": {
+    "mornings": 11,
+    "shot": 9,
+    "no": 1,
+    "unknown": 1,
+    "h1": {},
+    "h2": {
+     "yes": 9,
+     "unknown": 1,
+     "no": 1
+    },
+    "list": [
+     [
+      "2023-12-31",
+      "yes"
+     ],
+     [
+      "2024-02-24",
+      "yes"
+     ],
+     [
+      "2024-02-25",
+      "yes"
+     ],
+     [
+      "2024-02-26",
+      "yes"
+     ],
+     [
+      "2024-03-31",
+      "unknown"
+     ],
+     [
+      "2025-03-05",
+      "yes"
+     ],
+     [
+      "2025-03-06",
+      "no"
+     ],
+     [
+      "2025-03-07",
+      "yes"
+     ],
+     [
+      "2025-03-08",
+      "yes"
+     ],
+     [
+      "2026-02-11",
+      "yes"
+     ],
+     [
+      "2026-02-12",
+      "yes"
+     ]
+    ]
+   },
+   "LATE": {
+    "mornings": 12,
+    "shot": 11,
+    "no": 0,
+    "unknown": 1,
+    "h1": {},
+    "h2": {
+     "unknown": 1,
+     "yes": 11
+    },
+    "list": [
+     [
+      "2024-01-10",
+      "unknown"
+     ],
+     [
+      "2024-02-28",
+      "yes"
+     ],
+     [
+      "2024-02-29",
+      "yes"
+     ],
+     [
+      "2024-03-01",
+      "yes"
+     ],
+     [
+      "2024-03-02",
+      "yes"
+     ],
+     [
+      "2025-03-11",
+      "yes"
+     ],
+     [
+      "2025-03-12",
+      "yes"
+     ],
+     [
+      "2026-02-14",
+      "yes"
+     ],
+     [
+      "2026-02-15",
+      "yes"
+     ],
+     [
+      "2026-02-16",
+      "yes"
+     ],
+     [
+      "2026-02-17",
+      "yes"
+     ],
+     [
+      "2026-02-18",
+      "yes"
+     ]
+    ]
+   },
+   "UNDER THE BAR": {
+    "mornings": 4,
+    "shot": 0,
+    "no": 0,
+    "unknown": 4,
+    "h1": {},
+    "h2": {
+     "unknown": 4
+    },
+    "list": [
+     [
+      "2025-12-19",
+      "unknown"
+     ],
+     [
+      "2025-12-20",
+      "unknown"
+     ],
+     [
+      "2025-12-21",
+      "unknown"
+     ],
+     [
+      "2025-12-23",
+      "unknown"
+     ]
+    ]
+   },
+   "WATCHING": {
+    "mornings": 56,
+    "shot": 26,
+    "no": 17,
+    "unknown": 13,
+    "h1": {},
+    "h2": {
+     "yes": 26,
+     "unknown": 13,
+     "no": 17
+    },
+    "list": [
+     [
+      "2024-01-01",
+      "yes"
+     ],
+     [
+      "2024-01-02",
+      "yes"
+     ],
+     [
+      "2024-01-03",
+      "yes"
+     ],
+     [
+      "2024-01-04",
+      "yes"
+     ],
+     [
+      "2024-01-05",
+      "yes"
+     ],
+     [
+      "2024-01-06",
+      "yes"
+     ],
+     [
+      "2024-01-07",
+      "unknown"
+     ],
+     [
+      "2024-01-08",
+      "unknown"
+     ],
+     [
+      "2024-01-09",
+      "unknown"
+     ],
+     [
+      "2024-01-27",
+      "no"
+     ],
+     [
+      "2024-01-28",
+      "no"
+     ],
+     [
+      "2024-01-29",
+      "no"
+     ],
+     [
+      "2024-01-30",
+      "no"
+     ],
+     [
+      "2024-02-04",
+      "yes"
+     ],
+     [
+      "2024-02-05",
+      "yes"
+     ],
+     [
+      "2024-02-06",
+      "yes"
+     ],
+     [
+      "2024-02-07",
+      "yes"
+     ],
+     [
+      "2024-02-14",
+      "yes"
+     ],
+     [
+      "2024-02-20",
+      "yes"
+     ],
+     [
+      "2024-02-21",
+      "unknown"
+     ],
+     [
+      "2024-02-22",
+      "unknown"
+     ],
+     [
+      "2024-02-23",
+      "no"
+     ],
+     [
+      "2024-03-18",
+      "unknown"
+     ],
+     [
+      "2024-03-19",
+      "unknown"
+     ],
+     [
+      "2024-03-21",
+      "unknown"
+     ],
+     [
+      "2024-03-22",
+      "unknown"
+     ],
+     [
+      "2024-03-23",
+      "unknown"
+     ],
+     [
+      "2024-03-28",
+      "unknown"
+     ],
+     [
+      "2024-03-30",
+      "unknown"
+     ],
+     [
+      "2024-12-11",
+      "no"
+     ],
+     [
+      "2025-01-30",
+      "no"
+     ],
+     [
+      "2025-01-31",
+      "no"
+     ],
+     [
+      "2025-02-01",
+      "no"
+     ],
+     [
+      "2025-02-03",
+      "no"
+     ],
+     [
+      "2025-02-07",
+      "no"
+     ],
+     [
+      "2025-02-08",
+      "no"
+     ],
+     [
+      "2025-02-09",
+      "no"
+     ],
+     [
+      "2025-02-10",
+      "no"
+     ],
+     [
+      "2025-02-11",
+      "no"
+     ],
+     [
+      "2025-02-12",
+      "no"
+     ],
+     [
+      "2025-02-13",
+      "no"
+     ],
+     [
+      "2025-03-02",
+      "yes"
+     ],
+     [
+      "2025-03-03",
+      "yes"
+     ],
+     [
+      "2025-03-04",
+      "yes"
+     ],
+     [
+      "2025-03-13",
+      "yes"
+     ],
+     [
+      "2025-03-14",
+      "yes"
+     ],
+     [
+      "2025-03-15",
+      "yes"
+     ],
+     [
+      "2025-03-16",
+      "yes"
+     ],
+     [
+      "2025-03-27",
+      "yes"
+     ],
+     [
+      "2025-03-28",
+      "yes"
+     ],
+     [
+      "2025-03-29",
+      "yes"
+     ],
+     [
+      "2025-03-30",
+      "yes"
+     ],
+     [
+      "2025-03-31",
+      "yes"
+     ],
+     [
+      "2025-12-24",
+      "unknown"
+     ],
+     [
+      "2026-01-01",
+      "yes"
+     ],
+     [
+      "2026-02-19",
+      "yes"
+     ]
+    ]
+   },
+   "none": {
+    "mornings": 366,
+    "shot": 41,
+    "no": 303,
+    "unknown": 22,
+    "h1": {},
+    "h2": {
+     "no": 303,
+     "unknown": 22,
+     "yes": 41
+    },
+    "list": null
+   }
+  },
+  "episodes": {
+   "HEADS-UP": {
+    "episodes": 5,
+    "shot": 4,
+    "unknown": 1,
+    "shot_park_open": 3,
+    "became_fly": 3,
+    "became_fly_or_possible": 3,
+    "became_late_only": 0,
+    "h1": {
+     "n": 0,
+     "shot": 0
+    },
+    "h2": {
+     "n": 5,
+     "shot": 4
+    },
+    "rows": [
+     {
+      "first": "2023-12-31",
+      "last": "2023-12-31",
+      "mornings": 1,
+      "shot": "yes",
+      "shot_mornings": [
+       "2024-01-07"
+      ],
+      "shot_park_open": true,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": false,
+      "winter": 2024
+     },
+     {
+      "first": "2024-02-24",
+      "last": "2024-02-26",
+      "mornings": 3,
+      "shot": "yes",
+      "shot_mornings": [
+       "2024-03-03"
+      ],
+      "shot_park_open": false,
+      "to_fly": true,
+      "to_fly_or_possible": true,
+      "to_late": true,
+      "winter": 2024
+     },
+     {
+      "first": "2024-03-31",
+      "last": "2024-03-31",
+      "mornings": 1,
+      "shot": "unknown",
+      "shot_mornings": [],
+      "shot_park_open": false,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": false,
+      "winter": 2024
+     },
+     {
+      "first": "2025-03-05",
+      "last": "2025-03-08",
+      "mornings": 4,
+      "shot": "yes",
+      "shot_mornings": [
+       "2025-03-06",
+       "2025-03-15"
+      ],
+      "shot_park_open": true,
+      "to_fly": true,
+      "to_fly_or_possible": true,
+      "to_late": true,
+      "winter": 2025
+     },
+     {
+      "first": "2026-02-11",
+      "last": "2026-02-12",
+      "mornings": 2,
+      "shot": "yes",
+      "shot_mornings": [
+       "2026-02-18",
+       "2026-02-20"
+      ],
+      "shot_park_open": true,
+      "to_fly": true,
+      "to_fly_or_possible": true,
+      "to_late": true,
+      "winter": 2026
+     }
+    ]
+   },
+   "POSSIBLE": {
+    "episodes": 2,
+    "shot": 1,
+    "unknown": 1,
+    "shot_park_open": 1,
+    "became_fly": 1,
+    "became_fly_or_possible": 1,
+    "became_late_only": 0,
+    "h1": {
+     "n": 0,
+     "shot": 0
+    },
+    "h2": {
+     "n": 2,
+     "shot": 1
+    },
+    "rows": [
+     {
+      "first": "2025-03-09",
+      "last": "2025-03-09",
+      "mornings": 1,
+      "shot": "yes",
+      "shot_mornings": [
+       "2025-03-15"
+      ],
+      "shot_park_open": true,
+      "to_fly": true,
+      "to_fly_or_possible": true,
+      "to_late": true,
+      "winter": 2025
+     },
+     {
+      "first": "2025-12-22",
+      "last": "2025-12-22",
+      "mornings": 1,
+      "shot": "unknown",
+      "shot_mornings": [],
+      "shot_park_open": false,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": false,
+      "winter": 2026
+     }
+    ]
+   },
+   "FLY TOMORROW": {
+    "episodes": 3,
+    "shot": 3,
+    "unknown": 0,
+    "shot_park_open": 2,
+    "became_fly": 0,
+    "became_fly_or_possible": 0,
+    "became_late_only": 3,
+    "h1": {
+     "n": 0,
+     "shot": 0
+    },
+    "h2": {
+     "n": 3,
+     "shot": 3
+    },
+    "rows": [
+     {
+      "first": "2024-02-27",
+      "last": "2024-02-27",
+      "mornings": 1,
+      "shot": "yes",
+      "shot_mornings": [
+       "2024-03-03"
+      ],
+      "shot_park_open": false,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": true,
+      "winter": 2024
+     },
+     {
+      "first": "2025-03-10",
+      "last": "2025-03-10",
+      "mornings": 1,
+      "shot": "yes",
+      "shot_mornings": [
+       "2025-03-15",
+       "2025-03-18"
+      ],
+      "shot_park_open": true,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": true,
+      "winter": 2025
+     },
+     {
+      "first": "2026-02-13",
+      "last": "2026-02-13",
+      "mornings": 1,
+      "shot": "yes",
+      "shot_mornings": [
+       "2026-02-18",
+       "2026-02-20"
+      ],
+      "shot_park_open": true,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": true,
+      "winter": 2026
+     }
+    ]
+   },
+   "LATE": {
+    "episodes": 4,
+    "shot": 3,
+    "unknown": 1,
+    "shot_park_open": 2,
+    "became_fly": 0,
+    "became_fly_or_possible": 0,
+    "became_late_only": 3,
+    "h1": {
+     "n": 0,
+     "shot": 0
+    },
+    "h2": {
+     "n": 4,
+     "shot": 3
+    },
+    "rows": [
+     {
+      "first": "2024-01-10",
+      "last": "2024-01-10",
+      "mornings": 1,
+      "shot": "unknown",
+      "shot_mornings": [],
+      "shot_park_open": false,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": false,
+      "winter": 2024
+     },
+     {
+      "first": "2024-02-28",
+      "last": "2024-03-02",
+      "mornings": 4,
+      "shot": "yes",
+      "shot_mornings": [
+       "2024-03-03"
+      ],
+      "shot_park_open": false,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": true,
+      "winter": 2024
+     },
+     {
+      "first": "2025-03-11",
+      "last": "2025-03-12",
+      "mornings": 2,
+      "shot": "yes",
+      "shot_mornings": [
+       "2025-03-15",
+       "2025-03-18"
+      ],
+      "shot_park_open": true,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": true,
+      "winter": 2025
+     },
+     {
+      "first": "2026-02-14",
+      "last": "2026-02-18",
+      "mornings": 5,
+      "shot": "yes",
+      "shot_mornings": [
+       "2026-02-18",
+       "2026-02-20"
+      ],
+      "shot_park_open": true,
+      "to_fly": false,
+      "to_fly_or_possible": false,
+      "to_late": true,
+      "winter": 2026
+     }
+    ]
+   }
+  },
+  "base_rate": {
+   "no": 321,
+   "unknown": 42,
+   "yes": 91
+  },
+  "possible_never_strong": {
+   "episodes": 1,
+   "shot": 0,
+   "shot_park_open": 0,
+   "rows": [
+    {
+     "first": "2025-12-22",
+     "last": "2025-12-22",
+     "mornings": 1,
+     "shot": "unknown",
+     "shot_mornings": [],
+     "shot_park_open": false,
+     "to_fly": false,
+     "to_fly_or_possible": false,
+     "to_late": false,
+     "winter": 2026
+    }
+   ]
+  },
+  "levels": {
+   "2023-11-01": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-11-02": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-11-03": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-11-04": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-11-05": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-11-06": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-11-07": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-11-08": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-11-09": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-11-10": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-11-11": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-11-12": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-11-13": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-11-14": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-11-15": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-11-16": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-11-17": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-11-18": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-11-19": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-11-20": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-11-21": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-11-22": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-11-23": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-11-24": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-11-25": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-11-26": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-11-27": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-11-28": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-11-29": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-11-30": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-12-01": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-12-02": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-12-03": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-12-04": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-12-05": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-12-06": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-12-07": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-12-08": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-12-09": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-12-10": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-12-11": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-12-12": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-12-13": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-12-14": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-12-15": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-12-16": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-12-17": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-12-18": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-12-19": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-12-20": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-12-21": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-12-22": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-12-23": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-12-24": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-12-25": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-12-26": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-12-27": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-12-28": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-12-29": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-12-30": {
+    "verdict": "none",
+    "source": null
+   },
+   "2023-12-31": {
+    "verdict": "HEADS-UP",
+    "source": "gefs"
+   },
+   "2024-01-01": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2024-01-02": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2024-01-03": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2024-01-04": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2024-01-05": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2024-01-06": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2024-01-07": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2024-01-08": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2024-01-09": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2024-01-10": {
+    "verdict": "LATE",
+    "source": "ecmwf"
+   },
+   "2024-01-11": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-01-12": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-01-13": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-01-14": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-01-15": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-01-16": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-01-17": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-01-18": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-01-19": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-01-20": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-01-21": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-01-22": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-01-23": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-01-24": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-01-25": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-01-26": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-01-27": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2024-01-28": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2024-01-29": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2024-01-30": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2024-01-31": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-02-01": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-02-02": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-02-03": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-02-04": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2024-02-05": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2024-02-06": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2024-02-07": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2024-02-08": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-02-09": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-02-10": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-02-11": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-02-12": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-02-13": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-02-14": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2024-02-15": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-02-16": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-02-17": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-02-18": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-02-19": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-02-20": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2024-02-21": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2024-02-22": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2024-02-23": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2024-02-24": {
+    "verdict": "HEADS-UP",
+    "source": "gefs"
+   },
+   "2024-02-25": {
+    "verdict": "HEADS-UP",
+    "source": "ecmwf"
+   },
+   "2024-02-26": {
+    "verdict": "HEADS-UP",
+    "source": "ecmwf"
+   },
+   "2024-02-27": {
+    "verdict": "FLY TOMORROW",
+    "source": "gefs"
+   },
+   "2024-02-28": {
+    "verdict": "LATE",
+    "source": "gefs"
+   },
+   "2024-02-29": {
+    "verdict": "LATE",
+    "source": "ecmwf"
+   },
+   "2024-03-01": {
+    "verdict": "LATE",
+    "source": "gefs"
+   },
+   "2024-03-02": {
+    "verdict": "LATE",
+    "source": "ecmwf"
+   },
+   "2024-03-03": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-03-04": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-03-05": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-03-06": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-03-07": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-03-08": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-03-09": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-03-10": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-03-11": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-03-12": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-03-13": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-03-14": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-03-15": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-03-16": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-03-17": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-03-18": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2024-03-19": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2024-03-20": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-03-21": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2024-03-22": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2024-03-23": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2024-03-24": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-03-25": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-03-26": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-03-27": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-03-28": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2024-03-29": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-03-30": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2024-03-31": {
+    "verdict": "HEADS-UP",
+    "source": "ecmwf"
+   },
+   "2024-11-01": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-11-02": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-11-03": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-11-04": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-11-05": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-11-06": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-11-07": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-11-08": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-11-09": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-11-10": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-11-11": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-11-12": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-11-13": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-11-14": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-11-15": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-11-16": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-11-17": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-11-18": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-11-19": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-11-20": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-11-21": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-11-22": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-11-23": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-11-24": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-11-25": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-11-26": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-11-27": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-11-28": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-11-29": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-11-30": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-12-01": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-12-02": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-12-03": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-12-04": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-12-05": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-12-06": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-12-07": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-12-08": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-12-09": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-12-10": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-12-11": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2024-12-12": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-12-13": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-12-14": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-12-15": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-12-16": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-12-17": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-12-18": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-12-19": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-12-20": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-12-21": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-12-22": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-12-23": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-12-24": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-12-25": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-12-26": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-12-27": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-12-28": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-12-29": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-12-30": {
+    "verdict": "none",
+    "source": null
+   },
+   "2024-12-31": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-01-01": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-01-02": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-01-03": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-01-04": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-01-05": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-01-06": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-01-07": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-01-08": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-01-09": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-01-10": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-01-11": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-01-12": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-01-13": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-01-14": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-01-15": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-01-16": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-01-17": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-01-18": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-01-19": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-01-20": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-01-21": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-01-22": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-01-23": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-01-24": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-01-25": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-01-26": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-01-27": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-01-28": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-01-29": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-01-30": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2025-01-31": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2025-02-01": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2025-02-02": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-02-03": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2025-02-04": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-02-05": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-02-06": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-02-07": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2025-02-08": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2025-02-09": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2025-02-10": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2025-02-11": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2025-02-12": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2025-02-13": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2025-02-14": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-02-15": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-02-16": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-02-17": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-02-18": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-02-19": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-02-20": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-02-21": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-02-22": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-02-23": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-02-24": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-02-25": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-02-26": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-02-27": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-02-28": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-03-01": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-03-02": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2025-03-03": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2025-03-04": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2025-03-05": {
+    "verdict": "HEADS-UP",
+    "source": "gefs"
+   },
+   "2025-03-06": {
+    "verdict": "HEADS-UP",
+    "source": "gefs"
+   },
+   "2025-03-07": {
+    "verdict": "HEADS-UP",
+    "source": "ecmwf"
+   },
+   "2025-03-08": {
+    "verdict": "HEADS-UP",
+    "source": "gefs"
+   },
+   "2025-03-09": {
+    "verdict": "POSSIBLE",
+    "source": "gefs"
+   },
+   "2025-03-10": {
+    "verdict": "FLY TOMORROW",
+    "source": "gefs"
+   },
+   "2025-03-11": {
+    "verdict": "LATE",
+    "source": "gefs"
+   },
+   "2025-03-12": {
+    "verdict": "LATE",
+    "source": "gefs"
+   },
+   "2025-03-13": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2025-03-14": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2025-03-15": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2025-03-16": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2025-03-17": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-03-18": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-03-19": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-03-20": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-03-21": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-03-22": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-03-23": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-03-24": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-03-25": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-03-26": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-03-27": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2025-03-28": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2025-03-29": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2025-03-30": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2025-03-31": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2025-11-01": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-11-02": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-11-03": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-11-04": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-11-05": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-11-06": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-11-07": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-11-08": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-11-09": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-11-10": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-11-11": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-11-12": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-11-13": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-11-14": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-11-15": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-11-16": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-11-17": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-11-18": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-11-19": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-11-20": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-11-21": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-11-22": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-11-23": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-11-24": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-11-25": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-11-26": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-11-27": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-11-28": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-11-29": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-11-30": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-12-01": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-12-02": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-12-03": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-12-04": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-12-05": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-12-06": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-12-07": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-12-08": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-12-09": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-12-10": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-12-11": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-12-12": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-12-13": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-12-14": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-12-15": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-12-16": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-12-17": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-12-18": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-12-19": {
+    "verdict": "UNDER THE BAR",
+    "source": "gefs"
+   },
+   "2025-12-20": {
+    "verdict": "UNDER THE BAR",
+    "source": "gefs"
+   },
+   "2025-12-21": {
+    "verdict": "UNDER THE BAR",
+    "source": "gefs"
+   },
+   "2025-12-22": {
+    "verdict": "POSSIBLE",
+    "source": "ecmwf"
+   },
+   "2025-12-23": {
+    "verdict": "UNDER THE BAR",
+    "source": "gefs"
+   },
+   "2025-12-24": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2025-12-25": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-12-26": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-12-27": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-12-28": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-12-29": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-12-30": {
+    "verdict": "none",
+    "source": null
+   },
+   "2025-12-31": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-01-01": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2026-01-02": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-01-03": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-01-04": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-01-05": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-01-06": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-01-07": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-01-08": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-01-09": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-01-10": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-01-11": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-01-12": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-01-13": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-01-14": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-01-15": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-01-16": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-01-17": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-01-18": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-01-19": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-01-20": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-01-21": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-01-22": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-01-23": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-01-24": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-01-25": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-01-26": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-01-27": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-01-28": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-01-29": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-01-30": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-01-31": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-02-01": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-02-02": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-02-03": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-02-04": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-02-05": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-02-06": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-02-07": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-02-08": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-02-09": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-02-10": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-02-11": {
+    "verdict": "HEADS-UP",
+    "source": "gefs"
+   },
+   "2026-02-12": {
+    "verdict": "HEADS-UP",
+    "source": "gefs"
+   },
+   "2026-02-13": {
+    "verdict": "FLY TOMORROW",
+    "source": "gefs"
+   },
+   "2026-02-14": {
+    "verdict": "LATE",
+    "source": "gefs"
+   },
+   "2026-02-15": {
+    "verdict": "LATE",
+    "source": "ecmwf"
+   },
+   "2026-02-16": {
+    "verdict": "LATE",
+    "source": "gefs"
+   },
+   "2026-02-17": {
+    "verdict": "LATE",
+    "source": "ecmwf"
+   },
+   "2026-02-18": {
+    "verdict": "LATE",
+    "source": "ecmwf"
+   },
+   "2026-02-19": {
+    "verdict": "WATCHING",
+    "source": null
+   },
+   "2026-02-20": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-02-21": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-02-22": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-02-23": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-02-24": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-02-25": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-02-26": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-02-27": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-02-28": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-03-01": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-03-02": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-03-03": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-03-04": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-03-05": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-03-06": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-03-07": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-03-08": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-03-09": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-03-10": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-03-11": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-03-12": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-03-13": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-03-14": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-03-15": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-03-16": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-03-17": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-03-18": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-03-19": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-03-20": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-03-21": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-03-22": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-03-23": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-03-24": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-03-25": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-03-26": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-03-27": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-03-28": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-03-29": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-03-30": {
+    "verdict": "none",
+    "source": null
+   },
+   "2026-03-31": {
+    "verdict": "none",
+    "source": null
+   }
+  }
+ }
+}

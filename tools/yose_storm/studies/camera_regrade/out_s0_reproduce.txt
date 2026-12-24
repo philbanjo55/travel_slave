@@ -1,0 +1,54 @@
+== station truth and the harness
+  ok  big strong: harness = arrive.py trip for trip: True
+  ok  big strong: trips / strict prizes: (8, 8)
+  ok  big strong: prize with the park open: 7
+  ok  big lower: harness = arrive.py trip for trip: True
+  ok  big lower: trips / strict prizes: (15, 12)
+  ok  big lower: prize with the park open: 9
+  ok  R5 strong: harness = arrive.py trip for trip: True
+  ok  R5 strong: trips / strict prizes: (5, 5)
+  ok  R5 lower: harness = arrive.py trip for trip: True
+  ok  R5 lower: trips / strict prizes: (38, 30)
+== camera
+  ok  big strong: same stays as camera_truth/trips.csv (A0_live): True
+  ok  big strong: trips with a shot morning / trips: (7, 8)
+  ok  big strong: stay days not in the camera file: 0
+  ok  big lower: same stays as camera_truth/trips.csv (B): True
+  ok  big lower: trips with a shot morning / trips: (13, 15)
+  ok  big lower: stay days not in the camera file: 0
+  ok  R5 strong: same stays as camera_truth/trips.csv (A0_R5): True
+  ok  R5 strong, stays from 2007: trips with a shot morning / trips: (2, 2)
+  ok  R5 lower: same stays as camera_truth/trips.csv (B_R5): True
+  ok  R5 lower, stays from 2007: trips with a shot morning / trips: (21, 25)
+== storms
+  ok  storms / seen by the valley camera / with a shot morning: (128, 115, 71)
+  ok  winters 2017-2026: shot storms / of 5 in+: (40, 26)
+  ok  big strong: shot storms inside a stay (of 40) / of the 26 of 5 in+: (7, 7)
+  ok  big lower: shot storms inside a stay (of 40) / of the 26 of 5 in+: (13, 13)
+== the strong and lower-bar trips by camera
+  strong
+    decided 2017-01-16 (90%) fly 2017-01-17 aimed 2017-01-24 stay to 2017-01-25 | station prize        | camera yes shot ['01-21', '01-24', '01-25'] 
+    decided 2017-03-02 (100%) fly 2017-03-03 aimed 2017-03-06 stay to 2017-03-07 | station prize        | camera no  shot [] | near only: white trees and an open sky are both on the labels, the majority still called it one thing short
+    decided 2018-02-26 (100%) fly 2018-02-27 aimed 2018-03-03 stay to 2018-03-04 | station prize        | camera yes shot ['03-03'] 
+    decided 2020-01-13 (90%) fly 2020-01-14 aimed 2020-01-16 stay to 2020-01-17 | station prize        | camera yes shot ['01-17'] 
+    decided 2021-12-10 (97%) fly 2021-12-11 aimed 2021-12-15 stay to 2021-12-16 | station prize        | camera yes shot ['12-15', '12-16'] 
+    decided 2024-02-27 (90%) fly 2024-02-28 aimed 2024-03-03 stay to 2024-03-04 | station prize        | camera yes shot ['03-03'] 
+    decided 2025-03-10 (94%) fly 2025-03-11 aimed 2025-03-14 stay to 2025-03-15 | station prize        | camera yes shot ['03-15'] 
+    decided 2026-02-13 (94%) fly 2026-02-14 aimed 2026-02-19 stay to 2026-02-20 | station prize        | camera yes shot ['02-18', '02-20'] 
+  lower
+    decided 2017-01-16 (90%) fly 2017-01-17 aimed 2017-01-24 stay to 2017-01-25 | station prize        | camera yes shot ['01-21', '01-24', '01-25'] 
+    decided 2017-03-02 (100%) fly 2017-03-03 aimed 2017-03-06 stay to 2017-03-07 | station prize        | camera no  shot [] | near only: white trees and an open sky are both on the labels, the majority still called it one thing short
+    decided 2018-02-26 (100%) fly 2018-02-27 aimed 2018-03-03 stay to 2018-03-04 | station prize        | camera yes shot ['03-03'] 
+    decided 2018-03-11 (62%) fly 2018-03-12 aimed 2018-03-17 stay to 2018-03-18 | station prize        | camera yes shot ['03-17'] 
+    decided 2019-11-24 (81%) fly 2019-11-25 aimed 2019-11-28 stay to 2019-12-02 | station snow no view | camera yes shot ['11-28', '11-29'] 
+    decided 2020-01-13 (90%) fly 2020-01-14 aimed 2020-01-16 stay to 2020-01-17 | station prize        | camera yes shot ['01-17'] 
+    decided 2021-01-22 (61%) fly 2021-01-23 aimed 2021-01-30 stay to 2021-01-31 | station prize        | camera yes shot ['01-25', '01-29'] 
+    decided 2021-12-10 (97%) fly 2021-12-11 aimed 2021-12-15 stay to 2021-12-16 | station prize        | camera yes shot ['12-15', '12-16'] 
+    decided 2022-12-06 (68%) fly 2022-12-07 aimed 2022-12-12 stay to 2022-12-13 | station prize        | camera yes shot ['12-12', '12-13'] 
+    decided 2023-02-19 (74%) fly 2023-02-20 aimed 2023-02-25 stay to 2023-03-01 | station snow no view | camera yes shot ['02-22', '02-26', '03-01'] 
+    decided 2023-03-02 (61%) fly 2023-03-03 aimed 2023-03-06 stay to 2023-03-07 | station prize        | camera yes shot ['03-06'] 
+    decided 2023-03-26 (64%) fly 2023-03-27 aimed 2023-03-30 stay to 2023-04-03 | station part         | camera no  shot [] | no snow cover on the meadow
+    decided 2024-02-27 (90%) fly 2024-02-28 aimed 2024-03-03 stay to 2024-03-04 | station prize        | camera yes shot ['03-03'] 
+    decided 2025-03-09 (84%) fly 2025-03-10 aimed 2025-03-14 stay to 2025-03-15 | station prize        | camera yes shot ['03-15'] 
+    decided 2026-02-13 (94%) fly 2026-02-14 aimed 2026-02-19 stay to 2026-02-20 | station prize        | camera yes shot ['02-18', '02-20'] 
+REPRODUCED

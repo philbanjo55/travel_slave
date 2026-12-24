@@ -1,0 +1,220 @@
+storms seen 115, with a shot morning 71
+all 71 shot storms: 71 storms, 116 shot mornings | earlier in the storm 20 | R-1 10 | R 62 | R+1 15 | R+2 9 | later 0 || first shot: before R 23, R 47, R+1 1, R+2 0 || per storm {'1': 44, '2': 15, '3': 6, '4': 6}
+shot storms of 5 in+: 46 storms, 84 shot mornings | earlier in the storm 20 | R-1 9 | R 39 | R+1 9 | R+2 7 | later 0 || first shot: before R 22, R 24, R+1 0, R+2 0 || per storm {'1': 25, '2': 10, '3': 5, '4': 6}
+shot storms under 5 in: 25 storms, 32 shot mornings | earlier in the storm 0 | R-1 1 | R 23 | R+1 6 | R+2 2 | later 0 || first shot: before R 1, R 23, R+1 1, R+2 0 || per storm {'1': 19, '2': 5, '3': 1}
+shot storms 2017-2026: 40 storms, 63 shot mornings | earlier in the storm 9 | R-1 6 | R 36 | R+1 8 | R+2 4 | later 0 || first shot: before R 12, R 27, R+1 1, R+2 0 || per storm {'1': 25, '2': 10, '3': 2, '4': 3}
+shot storms 2009-2016: 31 storms, 53 shot mornings | earlier in the storm 11 | R-1 4 | R 26 | R+1 7 | R+2 5 | later 0 || first shot: before R 11, R 20, R+1 0, R+2 0 || per storm {'1': 19, '2': 5, '3': 4, '4': 3}
+ALL storms seen (shot or not): 115 storms, 116 shot mornings | earlier in the storm 20 | R-1 10 | R 62 | R+1 15 | R+2 9 | later 0 || first shot: before R 23, R 47, R+1 1, R+2 0 || per storm {'1': 44, '2': 15, '3': 6, '4': 6}
+  chance a morning is a shot morning, all storms seen: R-4: 4/12 | R-3: 5/17 | R-2: 10/27 | R-1: 10/51 | R: 62/112 | R+1: 15/110 | R+2: 9/98
+  mornings R+3 / R+4 that are in the file and belong to no later storm: {'R+3': {'seen': 16, 'shot': 0}, 'R+4': {'seen': 11, 'shot': 1}}
+-- stay rules, all storms seen (115 storms, 71 with a shot morning, 116 shot mornings inside the storm windows)
+   leave the morning before the last snow report              days  237 (2.1/storm) | shot mornings  32 | storms with a shot  24 | shot mornings per 100 days  13.5 | days not in the file 78
+   through the last snow report morning R                     days  352 (3.1/storm) | shot mornings  94 | storms with a shot  71 | shot mornings per 100 days  26.7 | days not in the file 79
+   through R+1                                                days  467 (4.1/storm) | shot mornings 109 | storms with a shot  72 | shot mornings per 100 days  23.3 | days not in the file 80
+   through R+2                                                days  582 (5.1/storm) | shot mornings 118 | storms with a shot  72 | shot mornings per 100 days  20.3 | days not in the file 95
+   through R+3                                                days  697 (6.1/storm) | shot mornings 120 | storms with a shot  73 | shot mornings per 100 days  17.2 | days not in the file 183
+   leave the day after shot morning 1, else stay through R+1  days  341 (3.0/storm) | shot mornings  72 | storms with a shot  72 | shot mornings per 100 days  21.1 | days not in the file 79
+   leave the day after shot morning 1, else stay through R+2  days  384 (3.3/storm) | shot mornings  72 | storms with a shot  72 | shot mornings per 100 days  18.8 | days not in the file 84
+   leave the day after shot morning 2, else stay through R+1  days  437 (3.8/storm) | shot mornings  98 | storms with a shot  72 | shot mornings per 100 days  22.4 | days not in the file 79
+   leave the day after shot morning 2, else stay through R+2  days  526 (4.6/storm) | shot mornings  99 | storms with a shot  72 | shot mornings per 100 days  18.8 | days not in the file 92
+   leave the day after shot morning 2, else stay through R+3  days  614 (5.3/storm) | shot mornings 100 | storms with a shot  73 | shot mornings per 100 days  16.3 | days not in the file 161
+-- stay rules, storms of 5 in+ (58 storms, 46 with a shot morning, 84 shot mornings inside the storm windows)
+   leave the morning before the last snow report              days  166 (2.9/storm) | shot mornings  30 | storms with a shot  22 | shot mornings per 100 days  18.1 | days not in the file 26
+   through the last snow report morning R                     days  224 (3.9/storm) | shot mornings  69 | storms with a shot  46 | shot mornings per 100 days  30.8 | days not in the file 26
+   through R+1                                                days  282 (4.9/storm) | shot mornings  78 | storms with a shot  46 | shot mornings per 100 days  27.7 | days not in the file 27
+   through R+2                                                days  340 (5.9/storm) | shot mornings  85 | storms with a shot  46 | shot mornings per 100 days  25.0 | days not in the file 37
+   through R+3                                                days  398 (6.9/storm) | shot mornings  87 | storms with a shot  47 | shot mornings per 100 days  21.9 | days not in the file 77
+   leave the day after shot morning 1, else stay through R+1  days  183 (3.2/storm) | shot mornings  46 | storms with a shot  46 | shot mornings per 100 days  25.1 | days not in the file 26
+   leave the day after shot morning 1, else stay through R+2  days  195 (3.4/storm) | shot mornings  46 | storms with a shot  46 | shot mornings per 100 days  23.6 | days not in the file 30
+   leave the day after shot morning 2, else stay through R+1  days  252 (4.3/storm) | shot mornings  67 | storms with a shot  46 | shot mornings per 100 days  26.6 | days not in the file 26
+   leave the day after shot morning 2, else stay through R+2  days  289 (5.0/storm) | shot mornings  67 | storms with a shot  46 | shot mornings per 100 days  23.2 | days not in the file 34
+   leave the day after shot morning 2, else stay through R+3  days  326 (5.6/storm) | shot mornings  68 | storms with a shot  47 | shot mornings per 100 days  20.9 | days not in the file 60
+-- stay rules, storms of 3 in+ (85 storms, 60 with a shot morning, 102 shot mornings inside the storm windows)
+   leave the morning before the last snow report              days  205 (2.4/storm) | shot mornings  31 | storms with a shot  23 | shot mornings per 100 days  15.1 | days not in the file 52
+   through the last snow report morning R                     days  290 (3.4/storm) | shot mornings  83 | storms with a shot  60 | shot mornings per 100 days  28.6 | days not in the file 53
+   through R+1                                                days  375 (4.4/storm) | shot mornings  94 | storms with a shot  60 | shot mornings per 100 days  25.1 | days not in the file 54
+   through R+2                                                days  460 (5.4/storm) | shot mornings 103 | storms with a shot  60 | shot mornings per 100 days  22.4 | days not in the file 69
+   through R+3                                                days  545 (6.4/storm) | shot mornings 105 | storms with a shot  61 | shot mornings per 100 days  19.3 | days not in the file 133
+   leave the day after shot morning 1, else stay through R+1  days  261 (3.1/storm) | shot mornings  60 | storms with a shot  60 | shot mornings per 100 days  23.0 | days not in the file 53
+   leave the day after shot morning 1, else stay through R+2  days  286 (3.4/storm) | shot mornings  60 | storms with a shot  60 | shot mornings per 100 days  21.0 | days not in the file 58
+   leave the day after shot morning 2, else stay through R+1  days  345 (4.1/storm) | shot mornings  83 | storms with a shot  60 | shot mornings per 100 days  24.1 | days not in the file 53
+   leave the day after shot morning 2, else stay through R+2  days  407 (4.8/storm) | shot mornings  84 | storms with a shot  60 | shot mornings per 100 days  20.6 | days not in the file 66
+   leave the day after shot morning 2, else stay through R+3  days  468 (5.5/storm) | shot mornings  85 | storms with a shot  61 | shot mornings per 100 days  18.2 | days not in the file 113
+-- stay rules, all storms seen, 2017-2026 (57 storms, 40 with a shot morning, 63 shot mornings inside the storm windows)
+   leave the morning before the last snow report              days  120 (2.1/storm) | shot mornings  15 | storms with a shot  12 | shot mornings per 100 days  12.5 | days not in the file 37
+   through the last snow report morning R                     days  177 (3.1/storm) | shot mornings  51 | storms with a shot  39 | shot mornings per 100 days  28.8 | days not in the file 37
+   through R+1                                                days  234 (4.1/storm) | shot mornings  59 | storms with a shot  40 | shot mornings per 100 days  25.2 | days not in the file 37
+   through R+2                                                days  291 (5.1/storm) | shot mornings  63 | storms with a shot  40 | shot mornings per 100 days  21.6 | days not in the file 47
+   through R+3                                                days  348 (6.1/storm) | shot mornings  64 | storms with a shot  40 | shot mornings per 100 days  18.4 | days not in the file 92
+   leave the day after shot morning 1, else stay through R+1  days  165 (2.9/storm) | shot mornings  40 | storms with a shot  40 | shot mornings per 100 days  24.2 | days not in the file 37
+   leave the day after shot morning 1, else stay through R+2  days  182 (3.2/storm) | shot mornings  40 | storms with a shot  40 | shot mornings per 100 days  22.0 | days not in the file 40
+   leave the day after shot morning 2, else stay through R+1  days  220 (3.9/storm) | shot mornings  54 | storms with a shot  40 | shot mornings per 100 days  24.5 | days not in the file 37
+   leave the day after shot morning 2, else stay through R+2  days  263 (4.6/storm) | shot mornings  55 | storms with a shot  40 | shot mornings per 100 days  20.9 | days not in the file 46
+   leave the day after shot morning 2, else stay through R+3  days  305 (5.4/storm) | shot mornings  55 | storms with a shot  40 | shot mornings per 100 days  18.0 | days not in the file 80
+-- stay rules, all storms seen, 2009-2016 (58 storms, 31 with a shot morning, 53 shot mornings inside the storm windows)
+   leave the morning before the last snow report              days  117 (2.0/storm) | shot mornings  17 | storms with a shot  12 | shot mornings per 100 days  14.5 | days not in the file 41
+   through the last snow report morning R                     days  175 (3.0/storm) | shot mornings  43 | storms with a shot  32 | shot mornings per 100 days  24.6 | days not in the file 42
+   through R+1                                                days  233 (4.0/storm) | shot mornings  50 | storms with a shot  32 | shot mornings per 100 days  21.5 | days not in the file 43
+   through R+2                                                days  291 (5.0/storm) | shot mornings  55 | storms with a shot  32 | shot mornings per 100 days  18.9 | days not in the file 48
+   through R+3                                                days  349 (6.0/storm) | shot mornings  56 | storms with a shot  33 | shot mornings per 100 days  16.0 | days not in the file 91
+   leave the day after shot morning 1, else stay through R+1  days  176 (3.0/storm) | shot mornings  32 | storms with a shot  32 | shot mornings per 100 days  18.2 | days not in the file 42
+   leave the day after shot morning 1, else stay through R+2  days  202 (3.5/storm) | shot mornings  32 | storms with a shot  32 | shot mornings per 100 days  15.8 | days not in the file 44
+   leave the day after shot morning 2, else stay through R+1  days  217 (3.7/storm) | shot mornings  44 | storms with a shot  32 | shot mornings per 100 days  20.3 | days not in the file 42
+   leave the day after shot morning 2, else stay through R+2  days  263 (4.5/storm) | shot mornings  44 | storms with a shot  32 | shot mornings per 100 days  16.7 | days not in the file 46
+   leave the day after shot morning 2, else stay through R+3  days  309 (5.3/storm) | shot mornings  45 | storms with a shot  33 | shot mornings per 100 days  14.6 | days not in the file 81
+-- trips 5 in at 0.9, big: 8 trips
+   shot mornings by day (shot / seen / not in the file): X-4: 0/2/0 | X-3: 1/5/0 | X-2: 0/7/0 | X-1: 1/8/0 | X: 4/8/0 | X+1: 5/8/0 | X+2: 1/8/0 | X+3: 1/6/2 | X+4: 1/1/7 | X+5: 0/1/7
+   first shot morning of the trip: X-3: 1, X-1: 1, X: 3, X+1: 2
+   stay through X-1       : trips with a shot  2 | shot mornings  2 | days  24 | per 100 days 8.3 | days not in the file 0
+   stay through X         : trips with a shot  5 | shot mornings  6 | days  32 | per 100 days 18.8 | days not in the file 0
+   stay through X+1       : trips with a shot  7 | shot mornings 11 | days  40 | per 100 days 27.5 | days not in the file 0
+   stay through X+2       : trips with a shot  7 | shot mornings 12 | days  48 | per 100 days 25.0 | days not in the file 0
+   stay through X+3       : trips with a shot  7 | shot mornings 13 | days  56 | per 100 days 23.2 | days not in the file 2
+   stay through shot1|X+1 : trips with a shot  7 | shot mornings  7 | days  31 | per 100 days 22.6 | days not in the file 0
+   stay through shot1|X+2 : trips with a shot  7 | shot mornings  7 | days  32 | per 100 days 21.9 | days not in the file 0
+   stay through shot2|X+1 : trips with a shot  7 | shot mornings 10 | days  39 | per 100 days 25.6 | days not in the file 0
+   stay through shot2|X+2 : trips with a shot  7 | shot mornings 10 | days  44 | per 100 days 22.7 | days not in the file 0
+   stay through shot1|X+4 : trips with a shot  7 | shot mornings  7 | days  34 | per 100 days 20.6 | days not in the file 2
+-- trips 5 in at 0.9, r5: 2 trips
+   shot mornings by day (shot / seen / not in the file): X-4: 0/1/0 | X-3: 1/1/0 | X-2: 0/2/0 | X-1: 0/2/0 | X: 2/2/0 | X+1: 1/2/0 | X+2: 1/2/0 | X+3: 0/0/2 | X+4: 0/0/2 | X+5: 0/0/2
+   first shot morning of the trip: X-3: 1, X: 1
+   stay through X-1       : trips with a shot  1 | shot mornings  1 | days   7 | per 100 days 14.3 | days not in the file 0
+   stay through X         : trips with a shot  2 | shot mornings  3 | days   9 | per 100 days 33.3 | days not in the file 0
+   stay through X+1       : trips with a shot  2 | shot mornings  4 | days  11 | per 100 days 36.4 | days not in the file 0
+   stay through X+2       : trips with a shot  2 | shot mornings  5 | days  13 | per 100 days 38.5 | days not in the file 0
+   stay through X+3       : trips with a shot  2 | shot mornings  5 | days  15 | per 100 days 33.3 | days not in the file 2
+   stay through shot1|X+1 : trips with a shot  2 | shot mornings  2 | days   6 | per 100 days 33.3 | days not in the file 0
+   stay through shot1|X+2 : trips with a shot  2 | shot mornings  2 | days   6 | per 100 days 33.3 | days not in the file 0
+   stay through shot2|X+1 : trips with a shot  2 | shot mornings  3 | days  10 | per 100 days 30.0 | days not in the file 0
+   stay through shot2|X+2 : trips with a shot  2 | shot mornings  3 | days  11 | per 100 days 27.3 | days not in the file 0
+   stay through shot1|X+4 : trips with a shot  2 | shot mornings  2 | days   6 | per 100 days 33.3 | days not in the file 0
+-- trips 5 in at 0.6, big: 15 trips
+   shot mornings by day (shot / seen / not in the file): X-4: 0/6/0 | X-3: 2/10/0 | X-2: 0/14/0 | X-1: 2/15/0 | X: 8/15/0 | X+1: 8/15/0 | X+2: 2/14/0 | X+3: 1/8/6 | X+4: 2/4/10 | X+5: 1/3/11
+   first shot morning of the trip: X-5: 1, X-3: 2, X-1: 1, X: 7, X+1: 2
+   stay through X-1       : trips with a shot  4 | shot mornings  5 | days  49 | per 100 days 10.2 | days not in the file 0
+   stay through X         : trips with a shot 11 | shot mornings 13 | days  64 | per 100 days 20.3 | days not in the file 0
+   stay through X+1       : trips with a shot 13 | shot mornings 21 | days  79 | per 100 days 26.6 | days not in the file 0
+   stay through X+2       : trips with a shot 13 | shot mornings 23 | days  94 | per 100 days 24.5 | days not in the file 0
+   stay through X+3       : trips with a shot 13 | shot mornings 24 | days 109 | per 100 days 22.0 | days not in the file 6
+   stay through shot1|X+1 : trips with a shot 13 | shot mornings 13 | days  56 | per 100 days 23.2 | days not in the file 0
+   stay through shot1|X+2 : trips with a shot 13 | shot mornings 13 | days  58 | per 100 days 22.4 | days not in the file 0
+   stay through shot2|X+1 : trips with a shot 13 | shot mornings 20 | days  76 | per 100 days 26.3 | days not in the file 0
+   stay through shot2|X+2 : trips with a shot 13 | shot mornings 20 | days  84 | per 100 days 23.8 | days not in the file 0
+   stay through shot1|X+4 : trips with a shot 13 | shot mornings 13 | days  62 | per 100 days 21.0 | days not in the file 2
+-- trips 5 in at 0.6, r5: 25 trips
+   shot mornings by day (shot / seen / not in the file): X-4: 0/8/0 | X-3: 3/16/0 | X-2: 3/20/0 | X-1: 6/24/0 | X: 16/24/0 | X+1: 5/23/0 | X+2: 6/24/0 | X+3: 4/13/12 | X+4: 0/11/14 | X+5: 2/9/15
+   first shot morning of the trip: X-3: 3, X-2: 2, X-1: 6, X: 8, X+1: 1, X+2: 1
+   stay through X-1       : trips with a shot 11 | shot mornings 12 | days  82 | per 100 days 14.6 | days not in the file 0
+   stay through X         : trips with a shot 19 | shot mornings 28 | days 107 | per 100 days 26.2 | days not in the file 0
+   stay through X+1       : trips with a shot 20 | shot mornings 33 | days 132 | per 100 days 25.0 | days not in the file 0
+   stay through X+2       : trips with a shot 21 | shot mornings 39 | days 157 | per 100 days 24.8 | days not in the file 0
+   stay through X+3       : trips with a shot 21 | shot mornings 43 | days 182 | per 100 days 23.6 | days not in the file 12
+   stay through shot1|X+1 : trips with a shot 20 | shot mornings 20 | days  94 | per 100 days 21.3 | days not in the file 0
+   stay through shot1|X+2 : trips with a shot 21 | shot mornings 21 | days  99 | per 100 days 21.2 | days not in the file 0
+   stay through shot2|X+1 : trips with a shot 20 | shot mornings 30 | days 122 | per 100 days 24.6 | days not in the file 0
+   stay through shot2|X+2 : trips with a shot 21 | shot mornings 32 | days 137 | per 100 days 23.4 | days not in the file 0
+   stay through shot1|X+4 : trips with a shot 21 | shot mornings 21 | days 107 | per 100 days 19.6 | days not in the file 2
+-- trips 3 in at 0.9, big: 11 trips
+   shot mornings by day (shot / seen / not in the file): X-4: 0/4/0 | X-3: 2/8/0 | X-2: 0/10/0 | X-1: 2/11/0 | X: 6/11/0 | X+1: 7/11/0 | X+2: 2/11/0 | X+3: 1/8/3 | X+4: 2/3/8 | X+5: 1/3/8
+   first shot morning of the trip: X-3: 2, X-1: 2, X: 4, X+1: 2
+   stay through X-1       : trips with a shot  4 | shot mornings  4 | days  35 | per 100 days 11.4 | days not in the file 0
+   stay through X         : trips with a shot  8 | shot mornings 10 | days  46 | per 100 days 21.7 | days not in the file 0
+   stay through X+1       : trips with a shot 10 | shot mornings 17 | days  57 | per 100 days 29.8 | days not in the file 0
+   stay through X+2       : trips with a shot 10 | shot mornings 19 | days  68 | per 100 days 27.9 | days not in the file 0
+   stay through X+3       : trips with a shot 10 | shot mornings 20 | days  79 | per 100 days 25.3 | days not in the file 3
+   stay through shot1|X+1 : trips with a shot 10 | shot mornings 10 | days  41 | per 100 days 24.4 | days not in the file 0
+   stay through shot1|X+2 : trips with a shot 10 | shot mornings 10 | days  42 | per 100 days 23.8 | days not in the file 0
+   stay through shot2|X+1 : trips with a shot 10 | shot mornings 16 | days  55 | per 100 days 29.1 | days not in the file 0
+   stay through shot2|X+2 : trips with a shot 10 | shot mornings 16 | days  60 | per 100 days 26.7 | days not in the file 0
+   stay through shot1|X+4 : trips with a shot 10 | shot mornings 10 | days  44 | per 100 days 22.7 | days not in the file 2
+-- trips 3 in at 0.9, r5: 16 trips
+   shot mornings by day (shot / seen / not in the file): X-4: 0/5/1 | X-3: 4/8/0 | X-2: 2/10/0 | X-1: 4/15/1 | X: 9/16/0 | X+1: 7/15/1 | X+2: 6/14/2 | X+3: 2/6/10 | X+4: 0/4/12 | X+5: 2/5/11
+   first shot morning of the trip: X-3: 4, X-2: 2, X-1: 2, X: 6, X+1: 1
+   stay through X-1       : trips with a shot  8 | shot mornings 10 | days  45 | per 100 days 22.2 | days not in the file 3
+   stay through X         : trips with a shot 14 | shot mornings 19 | days  61 | per 100 days 31.1 | days not in the file 3
+   stay through X+1       : trips with a shot 15 | shot mornings 26 | days  77 | per 100 days 33.8 | days not in the file 4
+   stay through X+2       : trips with a shot 15 | shot mornings 32 | days  93 | per 100 days 34.4 | days not in the file 6
+   stay through X+3       : trips with a shot 15 | shot mornings 34 | days 109 | per 100 days 31.2 | days not in the file 16
+   stay through shot1|X+1 : trips with a shot 15 | shot mornings 15 | days  45 | per 100 days 33.3 | days not in the file 3
+   stay through shot1|X+2 : trips with a shot 15 | shot mornings 15 | days  46 | per 100 days 32.6 | days not in the file 3
+   stay through shot2|X+1 : trips with a shot 15 | shot mornings 22 | days  70 | per 100 days 31.4 | days not in the file 4
+   stay through shot2|X+2 : trips with a shot 15 | shot mornings 24 | days  79 | per 100 days 30.4 | days not in the file 5
+   stay through shot1|X+4 : trips with a shot 15 | shot mornings 15 | days  48 | per 100 days 31.2 | days not in the file 5
+-- trips 3 in at 0.7, big: 19 trips
+   shot mornings by day (shot / seen / not in the file): X-4: 0/5/1 | X-3: 2/11/3 | X-2: 1/14/4 | X-1: 3/16/3 | X: 10/18/1 | X+1: 8/18/1 | X+2: 2/17/2 | X+3: 2/11/8 | X+4: 3/6/13 | X+5: 1/6/13
+   first shot morning of the trip: X-3: 2, X-2: 1, X-1: 3, X: 7, X+1: 3, X+3: 1
+   stay through X-1       : trips with a shot  6 | shot mornings  6 | days  59 | per 100 days 10.2 | days not in the file 11
+   stay through X         : trips with a shot 13 | shot mornings 16 | days  78 | per 100 days 20.5 | days not in the file 12
+   stay through X+1       : trips with a shot 16 | shot mornings 24 | days  97 | per 100 days 24.7 | days not in the file 13
+   stay through X+2       : trips with a shot 16 | shot mornings 26 | days 116 | per 100 days 22.4 | days not in the file 15
+   stay through X+3       : trips with a shot 17 | shot mornings 28 | days 135 | per 100 days 20.7 | days not in the file 23
+   stay through shot1|X+1 : trips with a shot 16 | shot mornings 16 | days  73 | per 100 days 21.9 | days not in the file 13
+   stay through shot1|X+2 : trips with a shot 16 | shot mornings 16 | days  76 | per 100 days 21.1 | days not in the file 14
+   stay through shot2|X+1 : trips with a shot 16 | shot mornings 23 | days  94 | per 100 days 24.5 | days not in the file 13
+   stay through shot2|X+2 : trips with a shot 16 | shot mornings 23 | days 106 | per 100 days 21.7 | days not in the file 15
+   stay through shot1|X+4 : trips with a shot 17 | shot mornings 17 | days  81 | per 100 days 21.0 | days not in the file 18
+-- trips 3 in at 0.7, r5: 32 trips
+   shot mornings by day (shot / seen / not in the file): X-4: 1/11/4 | X-3: 4/18/2 | X-2: 5/20/3 | X-1: 6/24/6 | X: 16/30/1 | X+1: 9/28/2 | X+2: 9/27/5 | X+3: 4/13/19 | X+4: 0/11/21 | X+5: 2/10/21
+   first shot morning of the trip: X-8: 1, X-5: 1, X-3: 4, X-2: 4, X-1: 5, X: 9, X+1: 2, X+2: 1
+   stay through X-1       : trips with a shot 15 | shot mornings 19 | days 115 | per 100 days 16.5 | days not in the file 18
+   stay through X         : trips with a shot 24 | shot mornings 35 | days 147 | per 100 days 23.8 | days not in the file 19
+   stay through X+1       : trips with a shot 26 | shot mornings 44 | days 179 | per 100 days 24.6 | days not in the file 21
+   stay through X+2       : trips with a shot 27 | shot mornings 53 | days 211 | per 100 days 25.1 | days not in the file 26
+   stay through X+3       : trips with a shot 27 | shot mornings 57 | days 243 | per 100 days 23.5 | days not in the file 45
+   stay through shot1|X+1 : trips with a shot 26 | shot mornings 26 | days 117 | per 100 days 22.2 | days not in the file 17
+   stay through shot1|X+2 : trips with a shot 27 | shot mornings 27 | days 123 | per 100 days 22.0 | days not in the file 18
+   stay through shot2|X+1 : trips with a shot 26 | shot mornings 36 | days 162 | per 100 days 22.2 | days not in the file 20
+   stay through shot2|X+2 : trips with a shot 27 | shot mornings 40 | days 184 | per 100 days 21.7 | days not in the file 24
+   stay through shot1|X+4 : trips with a shot 27 | shot mornings 27 | days 133 | per 100 days 20.3 | days not in the file 22
+-- trips 3 in at 0.6, big: 30 trips
+   shot mornings by day (shot / seen / not in the file): X-4: 1/6/2 | X-3: 2/13/6 | X-2: 3/18/9 | X-1: 5/20/9 | X: 11/22/7 | X+1: 8/22/7 | X+2: 2/19/9 | X+3: 4/14/14 | X+4: 3/10/19 | X+5: 1/9/20
+   first shot morning of the trip: X-4: 1, X-3: 2, X-2: 2, X-1: 4, X: 7, X+1: 3, X+3: 1
+   stay through X-1       : trips with a shot  9 | shot mornings 11 | days  91 | per 100 days 12.1 | days not in the file 30
+   stay through X         : trips with a shot 16 | shot mornings 22 | days 121 | per 100 days 18.2 | days not in the file 37
+   stay through X+1       : trips with a shot 19 | shot mornings 30 | days 151 | per 100 days 19.9 | days not in the file 44
+   stay through X+2       : trips with a shot 19 | shot mornings 32 | days 181 | per 100 days 17.7 | days not in the file 53
+   stay through X+3       : trips with a shot 20 | shot mornings 36 | days 211 | per 100 days 17.1 | days not in the file 67
+   stay through shot1|X+1 : trips with a shot 19 | shot mornings 19 | days 117 | per 100 days 16.2 | days not in the file 44
+   stay through shot1|X+2 : trips with a shot 19 | shot mornings 19 | days 128 | per 100 days 14.8 | days not in the file 50
+   stay through shot2|X+1 : trips with a shot 19 | shot mornings 27 | days 145 | per 100 days 18.6 | days not in the file 44
+   stay through shot2|X+2 : trips with a shot 19 | shot mornings 27 | days 167 | per 100 days 16.2 | days not in the file 52
+   stay through shot1|X+4 : trips with a shot 20 | shot mornings 20 | days 149 | per 100 days 13.4 | days not in the file 64
+-- trips 3 in at 0.6, r5: 45 trips
+   shot mornings by day (shot / seen / not in the file): X-4: 1/14/7 | X-3: 4/21/7 | X-2: 4/24/8 | X-1: 8/29/13 | X: 19/35/7 | X+1: 10/34/8 | X+2: 9/34/11 | X+3: 4/19/26 | X+4: 0/15/30 | X+5: 2/12/32
+   first shot morning of the trip: X-8: 2, X-5: 1, X-3: 4, X-2: 3, X-1: 7, X: 11, X+1: 2, X+2: 1
+   stay through X-1       : trips with a shot 17 | shot mornings 22 | days 158 | per 100 days 13.9 | days not in the file 39
+   stay through X         : trips with a shot 28 | shot mornings 41 | days 203 | per 100 days 20.2 | days not in the file 46
+   stay through X+1       : trips with a shot 30 | shot mornings 51 | days 248 | per 100 days 20.6 | days not in the file 54
+   stay through X+2       : trips with a shot 31 | shot mornings 60 | days 293 | per 100 days 20.5 | days not in the file 65
+   stay through X+3       : trips with a shot 31 | shot mornings 64 | days 338 | per 100 days 18.9 | days not in the file 91
+   stay through shot1|X+1 : trips with a shot 30 | shot mornings 30 | days 174 | per 100 days 17.2 | days not in the file 49
+   stay through shot1|X+2 : trips with a shot 31 | shot mornings 31 | days 189 | per 100 days 16.4 | days not in the file 56
+   stay through shot2|X+1 : trips with a shot 30 | shot mornings 42 | days 223 | per 100 days 18.8 | days not in the file 52
+   stay through shot2|X+2 : trips with a shot 31 | shot mornings 46 | days 256 | per 100 days 18.0 | days not in the file 62
+   stay through shot1|X+4 : trips with a shot 31 | shot mornings 31 | days 217 | per 100 days 14.3 | days not in the file 72
+-- trips 2 in at 0.5, big: 41 trips
+   shot mornings by day (shot / seen / not in the file): X-4: 3/10/6 | X-3: 2/15/13 | X-2: 2/20/18 | X-1: 9/26/13 | X: 15/29/10 | X+1: 7/27/13 | X+2: 2/22/17 | X+3: 3/12/27 | X+4: 2/8/31 | X+5: 3/10/30
+   first shot morning of the trip: X-6: 1, X-5: 1, X-4: 2, X-3: 2, X-2: 1, X-1: 5, X: 11, X+1: 1, X+3: 1
+   stay through X-1       : trips with a shot 12 | shot mornings 18 | days 171 | per 100 days 10.5 | days not in the file 87
+   stay through X         : trips with a shot 23 | shot mornings 33 | days 212 | per 100 days 15.6 | days not in the file 97
+   stay through X+1       : trips with a shot 24 | shot mornings 40 | days 253 | per 100 days 15.8 | days not in the file 110
+   stay through X+2       : trips with a shot 24 | shot mornings 42 | days 294 | per 100 days 14.3 | days not in the file 127
+   stay through X+3       : trips with a shot 25 | shot mornings 45 | days 335 | per 100 days 13.4 | days not in the file 154
+   stay through shot1|X+1 : trips with a shot 24 | shot mornings 24 | days 198 | per 100 days 12.1 | days not in the file 107
+   stay through shot1|X+2 : trips with a shot 24 | shot mornings 24 | days 215 | per 100 days 11.2 | days not in the file 117
+   stay through shot2|X+1 : trips with a shot 24 | shot mornings 36 | days 238 | per 100 days 15.1 | days not in the file 109
+   stay through shot2|X+2 : trips with a shot 24 | shot mornings 36 | days 267 | per 100 days 13.5 | days not in the file 123
+   stay through shot1|X+4 : trips with a shot 25 | shot mornings 25 | days 248 | per 100 days 10.1 | days not in the file 143
+-- trips 2 in at 0.5, r5: 54 trips
+   shot mornings by day (shot / seen / not in the file): X-4: 1/18/6 | X-3: 4/24/10 | X-2: 5/27/13 | X-1: 9/32/18 | X: 19/39/12 | X+1: 10/38/13 | X+2: 9/37/17 | X+3: 4/19/35 | X+4: 0/17/37 | X+5: 2/13/40
+   first shot morning of the trip: X-8: 2, X-5: 1, X-3: 4, X-2: 4, X-1: 7, X: 12, X+1: 2, X+2: 1
+   stay through X-1       : trips with a shot 18 | shot mornings 24 | days 186 | per 100 days 12.9 | days not in the file 52
+   stay through X         : trips with a shot 30 | shot mornings 43 | days 240 | per 100 days 17.9 | days not in the file 64
+   stay through X+1       : trips with a shot 32 | shot mornings 53 | days 294 | per 100 days 18.0 | days not in the file 77
+   stay through X+2       : trips with a shot 33 | shot mornings 62 | days 348 | per 100 days 17.8 | days not in the file 94
+   stay through X+3       : trips with a shot 33 | shot mornings 66 | days 402 | per 100 days 16.4 | days not in the file 129
+   stay through shot1|X+1 : trips with a shot 32 | shot mornings 32 | days 216 | per 100 days 14.8 | days not in the file 72
+   stay through shot1|X+2 : trips with a shot 33 | shot mornings 33 | days 238 | per 100 days 13.9 | days not in the file 84
+   stay through shot2|X+1 : trips with a shot 32 | shot mornings 44 | days 268 | per 100 days 16.4 | days not in the file 75
+   stay through shot2|X+2 : trips with a shot 33 | shot mornings 48 | days 310 | per 100 days 15.5 | days not in the file 90
+   stay through shot1|X+4 : trips with a shot 33 | shot mornings 33 | days 280 | per 100 days 11.8 | days not in the file 111

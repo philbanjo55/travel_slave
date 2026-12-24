@@ -1,0 +1,88 @@
+base rate, big, 4 days {'stays': 1451, 'with_a_shot': 179, 'share': 0.123}
+base rate, big, 5 days {'stays': 1451, 'with_a_shot': 212, 'share': 0.146}
+base rate, big, 6 days {'stays': 1451, 'with_a_shot': 244, 'share': 0.168}
+base rate, big, 8 days {'stays': 1451, 'with_a_shot': 304, 'share': 0.21}
+base rate, R5 Nov 2008 on, 4 days {'stays': 1724, 'with_a_shot': 213, 'share': 0.124}
+base rate, R5 Nov 2008 on, 5 days {'stays': 1724, 'with_a_shot': 253, 'share': 0.147}
+base rate, R5 Nov 2008 on, 6 days {'stays': 1724, 'with_a_shot': 290, 'share': 0.168}
+base rate, R5 Nov 2008 on, 8 days {'stays': 1724, 'with_a_shot': 362, 'share': 0.21}
+shot mornings by winter: {2007: 3, 2008: 5, 2009: 14, 2010: 6, 2011: 12, 2012: 4, 2013: 5, 2014: 3, 2015: 1, 2016: 10, 2017: 9, 2018: 2, 2019: 7, 2020: 6, 2021: 6, 2022: 4, 2023: 14, 2024: 4, 2025: 7, 2026: 4, 2027: 3}
+usable days in the file outside every storm window, Nov 2008 - end of the station record: {'days': 159, 'shot': 2, 'shot_days': ['2008-12-23', '2011-02-16'], 'near': 18}
+by role: {'snow': {'seen': 212, 'shot': 90}, 'after1': {'seen': 110, 'shot': 15}, 'after2': {'seen': 98, 'shot': 9}, 'gap': {'seen': 13, 'shot': 2}}
+5 in | 0.6 | 3-8: 15 trips | storms not flown by the strong rule 7 ({'yes': 6, 'no': 1}) | storms not flown by the lower bar 0 ({}) | lower-bar storms not flown 0
+5 in | 0.7 | 3-8: 10 trips | storms not flown by the strong rule 2 ({'yes': 2}) | storms not flown by the lower bar 0 ({}) | lower-bar storms not flown 5
+5 in | 0.5 | 3-8: 19 trips | storms not flown by the strong rule 11 ({'yes': 8, 'unknown': 2, 'no': 1}) | storms not flown by the lower bar 4 ({'unknown': 2, 'yes': 2}) | lower-bar storms not flown 0
+      new vs the lower bar: decided 2018-03-20 (57%) stay 2018-03-22..2018-03-29 station part camera unknown shot [] missing 8
+      new vs the lower bar: decided 2019-02-06 (57%) stay 2019-02-08..2019-02-12 station prize camera yes shot ['2019-02-09', '2019-02-11'] missing 0
+      new vs the lower bar: decided 2021-12-20 (52%) stay 2021-12-22..2021-12-28 station prize camera unknown shot [] missing 3
+      new vs the lower bar: decided 2022-11-04 (55%) stay 2022-11-06..2022-11-10 station prize camera yes shot ['2022-11-09'] missing 3
+6 in | 0.5 | 3-8: 15 trips | storms not flown by the strong rule 7 ({'yes': 6, 'no': 1}) | storms not flown by the lower bar 1 ({'yes': 1}) | lower-bar storms not flown 1
+      new vs the lower bar: decided 2019-02-06 (57%) stay 2019-02-08..2019-02-12 station prize camera yes shot ['2019-02-09', '2019-02-11'] missing 0
+4 in | 0.9 | 3-8: 9 trips | storms not flown by the strong rule 1 ({'yes': 1}) | storms not flown by the lower bar 0 ({}) | lower-bar storms not flown 6
+4 in | 0.8 | 3-8: 10 trips | storms not flown by the strong rule 2 ({'yes': 2}) | storms not flown by the lower bar 0 ({}) | lower-bar storms not flown 5
+4 in | 0.7 | 3-8: 13 trips | storms not flown by the strong rule 5 ({'yes': 5}) | storms not flown by the lower bar 1 ({'yes': 1}) | lower-bar storms not flown 3
+      new vs the lower bar: decided 2022-11-04 (71%) stay 2022-11-06..2022-11-10 station prize camera yes shot ['2022-11-09'] missing 3
+4 in | 0.6 | 3-8: 18 trips | storms not flown by the strong rule 10 ({'yes': 8, 'unknown': 1, 'no': 1}) | storms not flown by the lower bar 3 ({'unknown': 1, 'yes': 2}) | lower-bar storms not flown 0
+      new vs the lower bar: decided 2018-03-20 (62%) stay 2018-03-22..2018-03-29 station part camera unknown shot [] missing 8
+      new vs the lower bar: decided 2018-11-26 (62%) stay 2018-11-28..2018-12-03 station prize camera yes shot ['2018-12-02'] missing 3
+      new vs the lower bar: decided 2022-11-04 (71%) stay 2022-11-06..2022-11-10 station prize camera yes shot ['2022-11-09'] missing 3
+3 in | 0.9 | 3-8: 11 trips | storms not flown by the strong rule 3 ({'yes': 3}) | storms not flown by the lower bar 0 ({}) | lower-bar storms not flown 4
+3 in | 0.8 | 3-8: 14 trips | storms not flown by the strong rule 6 ({'yes': 6}) | storms not flown by the lower bar 1 ({'yes': 1}) | lower-bar storms not flown 3
+      new vs the lower bar: decided 2022-11-04 (84%) stay 2022-11-06..2022-11-10 station prize camera yes shot ['2022-11-09'] missing 3
+3 in | 0.7 | 3-8: 19 trips | storms not flown by the strong rule 11 ({'yes': 10, 'unknown': 1}) | storms not flown by the lower bar 5 ({'unknown': 1, 'yes': 4}) | lower-bar storms not flown 2
+      new vs the lower bar: decided 2018-03-20 (76%) stay 2018-03-22..2018-03-29 station part camera unknown shot [] missing 8
+      new vs the lower bar: decided 2018-11-25 (76%) stay 2018-11-27..2018-12-02 station prize camera yes shot ['2018-12-02'] missing 4
+      new vs the lower bar: decided 2019-01-30 (76%) stay 2019-02-01..2019-02-06 station prize camera yes shot ['2019-02-06'] missing 0
+      new vs the lower bar: decided 2019-02-06 (71%) stay 2019-02-08..2019-02-12 station prize camera yes shot ['2019-02-09', '2019-02-11'] missing 0
+      new vs the lower bar: decided 2022-11-04 (84%) stay 2022-11-06..2022-11-10 station prize camera yes shot ['2022-11-09'] missing 3
+3 in | 0.6 | 3-8: 30 trips | storms not flown by the strong rule 22 ({'unknown': 8, 'yes': 13, 'no': 1}) | storms not flown by the lower bar 14 ({'unknown': 8, 'yes': 6}) | lower-bar storms not flown 0
+      new vs the lower bar: decided 2018-01-22 (62%) stay 2018-01-24..2018-01-30 station nothing camera unknown shot [] missing 7
+      new vs the lower bar: decided 2018-03-20 (76%) stay 2018-03-22..2018-03-29 station part camera unknown shot [] missing 8
+      new vs the lower bar: decided 2018-11-25 (76%) stay 2018-11-27..2018-12-02 station prize camera yes shot ['2018-12-02'] missing 4
+      new vs the lower bar: decided 2019-01-03 (62%) stay 2019-01-05..2019-01-11 station nothing camera unknown shot [] missing 7
+      new vs the lower bar: decided 2019-01-30 (76%) stay 2019-02-01..2019-02-06 station prize camera yes shot ['2019-02-06'] missing 0
+      new vs the lower bar: decided 2019-02-06 (71%) stay 2019-02-08..2019-02-12 station prize camera yes shot ['2019-02-09', '2019-02-11'] missing 0
+      new vs the lower bar: decided 2019-03-03 (67%) stay 2019-03-05..2019-03-11 station prize camera unknown shot [] missing 5
+      new vs the lower bar: decided 2019-03-24 (67%) stay 2019-03-26..2019-04-02 station nothing camera unknown shot [] missing 8
+      new vs the lower bar: decided 2021-03-07 (68%) stay 2021-03-09..2021-03-16 station prize camera yes shot ['2021-03-10', '2021-03-15'] missing 2
+      new vs the lower bar: decided 2021-12-20 (64%) stay 2021-12-22..2021-12-29 station prize camera unknown shot [] missing 3
+      new vs the lower bar: decided 2022-11-04 (84%) stay 2022-11-06..2022-11-10 station prize camera yes shot ['2022-11-09'] missing 3
+      new vs the lower bar: decided 2022-11-28 (61%) stay 2022-11-30..2022-12-06 station part camera unknown shot [] missing 6
+      new vs the lower bar: decided 2022-12-31 (64%) stay 2023-01-02..2023-01-07 station part camera unknown shot [] missing 6
+      new vs the lower bar: decided 2023-01-11 (68%) stay 2023-01-13..2023-01-20 station prize camera yes shot ['2023-01-15', '2023-01-17', '2023-01-18', '2023-01-19'] missing 2
+2 in | 0.9 | 3-8: 14 trips | storms not flown by the strong rule 6 ({'unknown': 1, 'yes': 5}) | storms not flown by the lower bar 2 ({'unknown': 1, 'yes': 1}) | lower-bar storms not flown 4
+      new vs the lower bar: decided 2018-03-20 (95%) stay 2018-03-22..2018-03-29 station part camera unknown shot [] missing 8
+      new vs the lower bar: decided 2022-11-04 (90%) stay 2022-11-06..2022-11-10 station prize camera yes shot ['2022-11-09'] missing 3
+2 in | 0.8 | 3-8: 25 trips | storms not flown by the strong rule 17 ({'unknown': 6, 'yes': 11}) | storms not flown by the lower bar 12 ({'unknown': 6, 'yes': 6}) | lower-bar storms not flown 3
+      new vs the lower bar: decided 2017-02-18 (81%) stay 2017-02-20..2017-02-26 station nothing camera unknown shot [] missing 7
+      new vs the lower bar: decided 2018-03-20 (95%) stay 2018-03-22..2018-03-29 station part camera unknown shot [] missing 8
+      new vs the lower bar: decided 2018-11-25 (86%) stay 2018-11-27..2018-12-02 station prize camera yes shot ['2018-12-02'] missing 4
+      new vs the lower bar: decided 2019-01-30 (86%) stay 2019-02-01..2019-02-06 station prize camera yes shot ['2019-02-06'] missing 0
+      new vs the lower bar: decided 2019-03-03 (81%) stay 2019-03-05..2019-03-11 station prize camera unknown shot [] missing 5
+      new vs the lower bar: decided 2021-03-07 (84%) stay 2021-03-09..2021-03-16 station prize camera yes shot ['2021-03-10', '2021-03-15'] missing 2
+      new vs the lower bar: decided 2022-11-04 (90%) stay 2022-11-06..2022-11-10 station prize camera yes shot ['2022-11-09'] missing 3
+      new vs the lower bar: decided 2022-11-28 (81%) stay 2022-11-30..2022-12-06 station part camera unknown shot [] missing 6
+      new vs the lower bar: decided 2022-12-31 (84%) stay 2023-01-02..2023-01-07 station part camera unknown shot [] missing 6
+      new vs the lower bar: decided 2023-01-16 (84%) stay 2023-01-18..2023-01-20 station prize camera yes shot ['2023-01-18', '2023-01-19'] missing 0
+      new vs the lower bar: decided 2024-01-04 (84%) stay 2024-01-06..2024-01-08 station prize camera yes shot ['2024-01-07'] missing 1
+      new vs the lower bar: decided 2024-01-29 (81%) stay 2024-01-31..2024-02-07 station nothing camera unknown shot [] missing 7
+5 in | 0.9 | 3-8 big: 7 of 8 | winters resampled 90% {'lo': 0.7, 'hi': 1.0} | Wilson 90% {'lo': 0.59, 'hi': 0.97}
+5 in | 0.9 | 3-8 r5: 2 of 2 | winters resampled 90% {'lo': 1.0, 'hi': 1.0} | Wilson 90% {'lo': 0.42, 'hi': 1.0}
+5 in | 0.6 | 3-8 big: 13 of 15 | winters resampled 90% {'lo': 0.76, 'hi': 1.0} | Wilson 90% {'lo': 0.67, 'hi': 0.95}
+5 in | 0.6 | 3-8 r5: 21 of 25 | winters resampled 90% {'lo': 0.76, 'hi': 0.94} | Wilson 90% {'lo': 0.69, 'hi': 0.93}
+3 in | 0.9 | 3-8 big: 10 of 11 | winters resampled 90% {'lo': 0.77, 'hi': 1.0} | Wilson 90% {'lo': 0.68, 'hi': 0.98}
+3 in | 0.9 | 3-8 r5: 15 of 16 | winters resampled 90% {'lo': 0.82, 'hi': 1.0} | Wilson 90% {'lo': 0.76, 'hi': 0.99}
+3 in | 0.8 | 3-8 big: 13 of 14 | winters resampled 90% {'lo': 0.8, 'hi': 1.0} | Wilson 90% {'lo': 0.73, 'hi': 0.98}
+3 in | 0.8 | 3-8 r5: 27 of 32 | winters resampled 90% {'lo': 0.78, 'hi': 0.92} | Wilson 90% {'lo': 0.71, 'hi': 0.92}
+3 in | 0.7 | 3-8 big: 17 of 19 | winters resampled 90% {'lo': 0.79, 'hi': 1.0} | Wilson 90% {'lo': 0.73, 'hi': 0.96}
+3 in | 0.7 | 3-8 r5: 27 of 32 | winters resampled 90% {'lo': 0.78, 'hi': 0.92} | Wilson 90% {'lo': 0.71, 'hi': 0.92}
+4 in | 0.7 | 3-8 big: 12 of 13 | winters resampled 90% {'lo': 0.8, 'hi': 1.0} | Wilson 90% {'lo': 0.72, 'hi': 0.98}
+4 in | 0.7 | 3-8 r5: 21 of 23 | winters resampled 90% {'lo': 0.82, 'hi': 1.0} | Wilson 90% {'lo': 0.77, 'hi': 0.97}
+5 in | 0.5 | 3-8 big: 15 of 19 | winters resampled 90% {'lo': 0.7, 'hi': 0.9} | Wilson 90% {'lo': 0.6, 'hi': 0.9}
+5 in | 0.5 | 3-8 r5: 21 of 25 | winters resampled 90% {'lo': 0.76, 'hi': 0.94} | Wilson 90% {'lo': 0.69, 'hi': 0.93}
+3 in | 0.6 | 3-8 big: 20 of 30 | winters resampled 90% {'lo': 0.58, 'hi': 0.81} | Wilson 90% {'lo': 0.52, 'hi': 0.79}
+3 in | 0.6 | 3-8 r5: 31 of 45 | winters resampled 90% {'lo': 0.62, 'hi': 0.78} | Wilson 90% {'lo': 0.57, 'hi': 0.79}
+2 in | 0.5 | 3-8 big: 25 of 41 | winters resampled 90% {'lo': 0.5, 'hi': 0.72} | Wilson 90% {'lo': 0.48, 'hi': 0.72}
+2 in | 0.5 | 3-8 r5: 33 of 54 | winters resampled 90% {'lo': 0.54, 'hi': 0.7} | Wilson 90% {'lo': 0.5, 'hi': 0.71}
+possible band: {'trips': 8, 'shot': 7, 'park_open': 5, 'station_prize': 5, 'station_park_open': 3, 'unanimous': 6, 'h1': [3, 3], 'h2': [4, 5], 'wilson_90': {'lo': 0.59, 'hi': 0.97}}
+possible band R5: {'trips': 23, 'shot': 19, 'no': 4, 'unknown': 0, 'station_prize': 17, 'wilson_90': {'lo': 0.66, 'hi': 0.92}}

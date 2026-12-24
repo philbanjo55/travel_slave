@@ -1,0 +1,36 @@
+watcher replay vs the test functions: 1451 mornings, 8 differ [('2018-03-13', 'LATE', 'UNDER THE BAR'), ('2019-01-20', 'LATE', 'none'), ('2020-01-16', 'LATE', 'none'), ('2020-03-15', 'LATE', 'none'), ('2021-01-28', 'LATE', 'none'), ('2021-12-13', 'LATE', 'none'), ('2022-11-08', 'LATE', 'none'), ('2024-03-02', 'LATE', 'UNDER THE BAR')]
+== American forecast only, Jan 2017 - Mar 2026: 1451 mornings | any morning: a shot morning within 8 days on 304 (21%), unknown 115
+   FLY TOMORROW      8 mornings | shot within 8 days   7 | no   1 | unknown  0 | 2017-21 3/4 2022-26 4/4
+   POSSIBLE          9 mornings | shot within 8 days   8 | no   1 | unknown  0 | 2017-21 4/4 2022-26 4/5
+   HEADS-UP         33 mornings | shot within 8 days  27 | no   5 | unknown  1 | 2017-21 12/15 2022-26 15/18
+   LATE             89 mornings | shot within 8 days  76 | no   9 | unknown  4 | 2017-21 43/48 2022-26 33/41
+   UNDER THE BAR    21 mornings | shot within 8 days  12 | no   5 | unknown  4 | 2017-21 9/13 2022-26 3/8
+   WATCHING        115 mornings | shot within 8 days  51 | no  45 | unknown 19 | 2017-21 28/65 2022-26 23/50
+   none           1176 mornings | shot within 8 days 123 | no 966 | unknown 87 | 2017-21 45/546 2022-26 78/630
+   HEADS-UP episodes: 17 | a shot morning within 8 days of the episode 13 (unknown 1; with the park open 11) | went on to FLY TOMORROW 9, to FLY or POSSIBLE 13, only to LATE 2 | 2017-21 6/9 2022-26 7/8
+   POSSIBLE episodes: 9 | a shot morning within 8 days of the episode 8 (unknown 0; with the park open 6) | went on to FLY TOMORROW 1, to FLY or POSSIBLE 1, only to LATE 8 | 2017-21 4/4 2022-26 4/5
+   FLY TOMORROW episodes: 8 | a shot morning within 8 days of the episode 7 (unknown 0; with the park open 6) | went on to FLY TOMORROW 0, to FLY or POSSIBLE 1, only to LATE 7 | 2017-21 3/4 2022-26 4/4
+   LATE episodes: 29 | a shot morning within 8 days of the episode 24 (unknown 2; with the park open 21) | went on to FLY TOMORROW 1, to FLY or POSSIBLE 3, only to LATE 24 | 2017-21 14/17 2022-26 10/12
+   POSSIBLE episodes that never became FLY TOMORROW: 8 | shot morning within 8 days 7 | with the park open 5
+        2018-03-11..2018-03-11 shot yes ['2018-03-17'] park open True
+        2019-11-24..2019-11-24 shot yes ['2019-11-28', '2019-11-29'] park open True
+        2020-01-14..2020-01-14 shot yes ['2020-01-17'] park open True
+        2021-01-22..2021-01-22 shot yes ['2021-01-25', '2021-01-29'] park open False
+        2022-12-06..2022-12-06 shot yes ['2022-12-12', '2022-12-13', '2022-12-14'] park open True
+        2023-02-19..2023-02-19 shot yes ['2023-02-22', '2023-02-26'] park open True
+        2023-03-02..2023-03-02 shot yes ['2023-03-06'] park open False
+        2023-03-26..2023-03-26 shot no [] park open False
+== both forecasts as live, Nov 2023 - Mar 2026 (stored European files): 454 mornings | any morning: a shot morning within 8 days on 91 (20%), unknown 42
+   FLY TOMORROW      3 mornings | shot within 8 days   3 | no   0 | unknown  0 | 2017-21 0/0 2022-26 3/3
+   POSSIBLE          2 mornings | shot within 8 days   1 | no   0 | unknown  1 | 2017-21 0/0 2022-26 1/2
+   HEADS-UP         11 mornings | shot within 8 days   9 | no   1 | unknown  1 | 2017-21 0/0 2022-26 9/11
+   LATE             12 mornings | shot within 8 days  11 | no   0 | unknown  1 | 2017-21 0/0 2022-26 11/12
+   UNDER THE BAR     4 mornings | shot within 8 days   0 | no   0 | unknown  4 | 2017-21 0/0 2022-26 0/4
+   WATCHING         56 mornings | shot within 8 days  26 | no  17 | unknown 13 | 2017-21 0/0 2022-26 26/56
+   none            366 mornings | shot within 8 days  41 | no 303 | unknown 22 | 2017-21 0/0 2022-26 41/366
+   HEADS-UP episodes: 5 | a shot morning within 8 days of the episode 4 (unknown 1; with the park open 3) | went on to FLY TOMORROW 3, to FLY or POSSIBLE 3, only to LATE 0 | 2017-21 0/0 2022-26 4/5
+   POSSIBLE episodes: 2 | a shot morning within 8 days of the episode 1 (unknown 1; with the park open 1) | went on to FLY TOMORROW 1, to FLY or POSSIBLE 1, only to LATE 0 | 2017-21 0/0 2022-26 1/2
+   FLY TOMORROW episodes: 3 | a shot morning within 8 days of the episode 3 (unknown 0; with the park open 2) | went on to FLY TOMORROW 0, to FLY or POSSIBLE 0, only to LATE 3 | 2017-21 0/0 2022-26 3/3
+   LATE episodes: 4 | a shot morning within 8 days of the episode 3 (unknown 1; with the park open 2) | went on to FLY TOMORROW 0, to FLY or POSSIBLE 0, only to LATE 3 | 2017-21 0/0 2022-26 3/4
+   POSSIBLE episodes that never became FLY TOMORROW: 1 | shot morning within 8 days 0 | with the park open 0
+        2025-12-22..2025-12-22 shot unknown [] park open False

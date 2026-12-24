@@ -1,0 +1,220 @@
+===== big, run of the morning 2 days before the first snow day: 49 storms seen by the camera, 36 with a shot morning
+  med_total          n  49 AUC 0.77 (halves 0.84 / 0.63) | thirds 0.0..1.71: 7/17 | 2.04..7.99: 15/16 | 8.03..23.11: 14/16
+  sh_total2          n  49 AUC 0.76 (halves 0.86 / 0.59) | thirds 0.0..0.43: 7/17 | 0.52..0.97: 15/16 | 1.0..1.0: 14/16
+  sh_total3          n  49 AUC 0.76 (halves 0.87 / 0.59) | thirds 0.0..0.33: 8/18 | 0.35..0.95: 15/16 | 0.97..1.0: 13/15
+  sh_total5          n  49 AUC 0.71 (halves 0.83 / 0.51) | thirds 0.0..0.05: 8/17 | 0.13..0.86: 15/16 | 0.87..1.0: 13/16
+  sh_ended           n  49 AUC 0.54 (halves 0.5 / 0.59) | thirds 0.0..0.97: 12/17 | 1.0..1.0: 24/32
+  sh_end3            n  49 AUC 0.76 (halves 0.87 / 0.59) | thirds 0.0..0.32: 8/17 | 0.33..0.94: 14/16 | 0.95..1.0: 14/16
+  med_last12         n  48 AUC 0.47 (halves 0.52 / 0.46) | thirds 0.0..0.0: 25/32 | 0.03..0.5: 11/16
+  med_last24         n  48 AUC 0.59 (halves 0.7 / 0.41) | thirds 0.0..0.32: 11/16 | 0.34..0.72: 11/16 | 0.92..5.42: 14/16
+  sh_last12_1        n  49 AUC 0.66 (halves 0.79 / 0.54) | thirds 0.0..0.0: 17/27 | 0.03..0.05: 7/9 | 0.1..0.43: 12/13
+  sh_last24_2        n  49 AUC 0.7 (halves 0.77 / 0.61) | thirds 0.0..0.03: 9/17 | 0.05..0.16: 13/16 | 0.23..1.0: 14/16
+  med_t_end          n  48 AUC 0.53 (halves 0.54 / 0.54) | thirds -7.85..-4.85: 10/16 | -4.56..-2.7: 14/16 | -2.65..6.2: 12/16
+  med_t_after        n  48 AUC 0.54 (halves 0.51 / 0.58) | thirds -3.55..-0.15: 11/16 | -0.12..1.77: 13/16 | 1.83..9.06: 12/16
+  med_t_wet24        n  48 AUC 0.52 (halves 0.5 / 0.53) | thirds -4.64..-1.97: 11/16 | -1.85..0.25: 14/16 | 0.26..5.96: 11/16
+  sh_cold_end        n  49 AUC 0.52 (halves 0.54 / 0.46) | thirds 0.0..0.67: 12/18 | 0.68..0.94: 15/17 | 0.95..1.0: 9/14
+  sh_snow_cold       n  49 AUC 0.73 (halves 0.85 / 0.51) | thirds 0.0..0.24: 9/18 | 0.33..0.77: 14/15 | 0.81..1.0: 13/16
+  med_dry_days       n  48 AUC 0.56 (halves 0.56 / 0.59) | thirds 1..2.0: 14/22 | 2.5..4: 11/11 | 5..7: 11/15
+  med_gap            n  48 AUC 0.48 (halves 0.39 / 0.61) | thirds 0..9: 25/33 | 12.0..33: 11/15
+  sh_overnight       n  49 AUC 0.63 (halves 0.74 / 0.4) | thirds 0.0..0.42: 11/17 | 0.45..0.65: 12/16 | 0.67..1.0: 13/16
+  sh_snow_overnight  n  49 AUC 0.66 (halves 0.79 / 0.54) | thirds 0.0..0.0: 17/27 | 0.03..0.05: 7/9 | 0.1..0.43: 12/13
+  med_hours          n  48 AUC 0.69 (halves 0.71 / 0.61) | thirds 6..30: 9/16 | 36..66: 17/21 | 72..114: 10/11
+  model [amount]: n 49 leave-one-winter-out Brier 0.1815 (base rate 0.2028) AUC 0.694 | coefficients (per sd) {'med_total': 1.01}
+  model [amount + cold end]: n 48 leave-one-winter-out Brier 0.1903 (base rate 0.1935) AUC 0.583 | coefficients (per sd) {'med_total': 0.99, 'med_t_end': 0.14}
+  model [amount + cold end + overnight end]: n 48 leave-one-winter-out Brier 0.2008 (base rate 0.1935) AUC 0.539 | coefficients (per sd) {'med_total': 0.99, 'med_t_end': 0.14, 'med_gap': -0.02}
+  model [amount + last 12 h + cold end + overnight end + dry days]: n 48 leave-one-winter-out Brier 0.1968 (base rate 0.1935) AUC 0.579 | coefficients (per sd) {'med_total': 1.1, 'med_last12': 0.32, 'med_t_end': 0.16, 'med_gap': 0.1, 'med_dry_days': 0.35}
+  model [share 3 in+ with a dry day after]: n 49 leave-one-winter-out Brier 0.1685 (base rate 0.2028) AUC 0.703 | coefficients (per sd) {'sh_end3': 0.94}
+  model [share 3 in+ with a dry day after + cold end]: n 48 leave-one-winter-out Brier 0.1768 (base rate 0.1935) AUC 0.63 | coefficients (per sd) {'sh_end3': 0.93, 'med_t_end': 0.19}
+===== big, run of the morning 3 days before the first snow day: 49 storms seen by the camera, 36 with a shot morning
+  med_total          n  49 AUC 0.71 (halves 0.83 / 0.53) | thirds 0.0..1.67: 9/17 | 1.67..5.79: 14/16 | 6.06..20.43: 13/16
+  sh_total2          n  49 AUC 0.73 (halves 0.81 / 0.6) | thirds 0.0..0.45: 9/18 | 0.48..0.9: 14/15 | 0.9..1.0: 13/16
+  sh_total3          n  49 AUC 0.71 (halves 0.81 / 0.55) | thirds 0.0..0.24: 9/17 | 0.26..0.77: 15/18 | 0.81..1.0: 12/14
+  sh_total5          n  49 AUC 0.73 (halves 0.82 / 0.63) | thirds 0.0..0.06: 10/18 | 0.1..0.52: 13/15 | 0.57..1.0: 13/16
+  sh_ended           n  49 AUC 0.68 (halves 0.73 / 0.62) | thirds 0.0..0.94: 10/17 | 0.95..1.0: 26/32
+  sh_end3            n  49 AUC 0.72 (halves 0.81 / 0.56) | thirds 0.0..0.23: 9/17 | 0.24..0.76: 13/16 | 0.77..1.0: 14/16
+  med_last12         n  48 AUC 0.53 (halves 0.58 / 0.53) | thirds 0.0..0.0: 19/26 | 0.0..0.02: 6/8 | 0.03..1.65: 11/14
+  med_last24         n  48 AUC 0.62 (halves 0.68 / 0.62) | thirds 0.03..0.27: 9/16 | 0.28..0.97: 14/16 | 1.18..4.83: 13/16
+  sh_last12_1        n  49 AUC 0.56 (halves 0.6 / 0.55) | thirds 0.0..0.0: 21/30 | 0.03..0.03: 3/3 | 0.05..0.62: 12/16
+  sh_last24_2        n  49 AUC 0.65 (halves 0.71 / 0.62) | thirds 0.0..0.03: 13/21 | 0.05..0.33: 11/13 | 0.35..0.95: 12/15
+  med_t_end          n  48 AUC 0.53 (halves 0.64 / 0.47) | thirds -7.85..-4.31: 12/16 | -4.25..-2.65: 11/16 | -2.56..5.3: 13/16
+  med_t_after        n  48 AUC 0.52 (halves 0.54 / 0.45) | thirds -4.04..-0.5: 11/16 | -0.48..2.04: 14/16 | 2.19..7.89: 11/16
+  med_t_wet24        n  48 AUC 0.56 (halves 0.62 / 0.43) | thirds -3.84..-1.72: 12/16 | -1.7..-0.04: 12/16 | 0.03..5.79: 12/16
+  sh_cold_end        n  49 AUC 0.53 (halves 0.51 / 0.5) | thirds 0.0..0.48: 13/17 | 0.52..0.84: 11/17 | 0.86..1.0: 12/15
+  sh_snow_cold       n  49 AUC 0.68 (halves 0.75 / 0.55) | thirds 0.0..0.26: 10/17 | 0.29..0.65: 13/16 | 0.67..1.0: 13/16
+  med_dry_days       n  48 AUC 0.4 (halves 0.34 / 0.51) | thirds 1..2: 17/21 | 2.5..4.0: 13/17 | 5..6.0: 6/10
+  med_gap            n  48 AUC 0.43 (halves 0.39 / 0.39) | thirds 0..9: 28/36 | 12.0..21.0: 8/12
+  sh_overnight       n  49 AUC 0.73 (halves 0.77 / 0.64) | thirds 0.0..0.35: 9/17 | 0.39..0.61: 14/17 | 0.62..1.0: 13/15
+  sh_snow_overnight  n  49 AUC 0.56 (halves 0.6 / 0.55) | thirds 0.0..0.0: 21/30 | 0.03..0.03: 3/3 | 0.05..0.62: 12/16
+  med_hours          n  48 AUC 0.67 (halves 0.69 / 0.55) | thirds 12.0..30.0: 10/16 | 36..60: 15/19 | 66..96: 11/13
+  model [amount]: n 49 leave-one-winter-out Brier 0.1962 (base rate 0.2028) AUC 0.588 | coefficients (per sd) {'med_total': 0.56}
+  model [amount + cold end]: n 48 leave-one-winter-out Brier 0.2048 (base rate 0.1935) AUC 0.414 | coefficients (per sd) {'med_total': 0.5, 'med_t_end': 0.07}
+  model [amount + cold end + overnight end]: n 48 leave-one-winter-out Brier 0.2074 (base rate 0.1935) AUC 0.412 | coefficients (per sd) {'med_total': 0.47, 'med_t_end': 0.11, 'med_gap': -0.23}
+  model [amount + last 12 h + cold end + overnight end + dry days]: n 48 leave-one-winter-out Brier 0.2208 (base rate 0.1935) AUC 0.359 | coefficients (per sd) {'med_total': 0.42, 'med_last12': 0.08, 'med_t_end': 0.06, 'med_gap': -0.18, 'med_dry_days': -0.19}
+  model [share 3 in+ with a dry day after]: n 49 leave-one-winter-out Brier 0.1878 (base rate 0.2028) AUC 0.625 | coefficients (per sd) {'sh_end3': 0.69}
+  model [share 3 in+ with a dry day after + cold end]: n 48 leave-one-winter-out Brier 0.1986 (base rate 0.1935) AUC 0.516 | coefficients (per sd) {'sh_end3': 0.63, 'med_t_end': 0.07}
+===== big, run of the morning 4 days before the first snow day: 49 storms seen by the camera, 36 with a shot morning
+  med_total          n  49 AUC 0.75 (halves 0.9 / 0.54) | thirds 0.0..1.23: 10/17 | 1.45..4.37: 12/16 | 4.61..19.16: 14/16
+  sh_total2          n  49 AUC 0.73 (halves 0.88 / 0.49) | thirds 0.0..0.35: 9/17 | 0.39..0.81: 14/18 | 0.87..1.0: 13/14
+  sh_total3          n  49 AUC 0.73 (halves 0.91 / 0.47) | thirds 0.0..0.19: 9/17 | 0.26..0.68: 12/16 | 0.76..1.0: 15/16
+  sh_total5          n  49 AUC 0.73 (halves 0.9 / 0.53) | thirds 0.0..0.1: 8/17 | 0.1..0.43: 14/16 | 0.48..1.0: 14/16
+  sh_ended           n  49 AUC 0.69 (halves 0.76 / 0.53) | thirds 0.0..0.81: 10/17 | 0.81..0.97: 14/18 | 1.0..1.0: 12/14
+  sh_end3            n  49 AUC 0.73 (halves 0.9 / 0.47) | thirds 0.0..0.19: 9/17 | 0.23..0.58: 12/16 | 0.61..1.0: 15/16
+  med_last12         n  48 AUC 0.48 (halves 0.55 / 0.47) | thirds 0.0..0.0: 22/29 | 0.0..0.02: 2/3 | 0.04..0.24: 12/16
+  med_last24         n  48 AUC 0.51 (halves 0.68 / 0.38) | thirds 0.06..0.35: 12/16 | 0.35..0.78: 11/16 | 0.79..3.94: 13/16
+  sh_last12_1        n  49 AUC 0.57 (halves 0.69 / 0.46) | thirds 0.0..0.0: 15/22 | 0.03..0.05: 8/11 | 0.06..0.29: 13/16
+  sh_last24_2        n  49 AUC 0.64 (halves 0.77 / 0.51) | thirds 0.0..0.05: 11/18 | 0.06..0.19: 13/16 | 0.23..0.81: 12/15
+  med_t_end          n  48 AUC 0.51 (halves 0.54 / 0.5) | thirds -6.75..-4.69: 11/16 | -4.65..-2.36: 12/16 | -1.85..4.05: 13/16
+  med_t_after        n  48 AUC 0.49 (halves 0.46 / 0.54) | thirds -2.55..0.03: 11/16 | 0.06..1.58: 15/16 | 1.65..5.88: 10/16
+  med_t_wet24        n  48 AUC 0.56 (halves 0.62 / 0.47) | thirds -3.6..-1.75: 12/16 | -1.61..0.35: 11/16 | 0.45..3.95: 13/16
+  sh_cold_end        n  49 AUC 0.6 (halves 0.63 / 0.51) | thirds 0.0..0.43: 14/21 | 0.45..0.74: 10/13 | 0.77..1.0: 12/15
+  sh_snow_cold       n  49 AUC 0.67 (halves 0.78 / 0.47) | thirds 0.0..0.19: 10/17 | 0.24..0.52: 13/17 | 0.55..1.0: 13/15
+  med_dry_days       n  48 AUC 0.43 (halves 0.39 / 0.43) | thirds 1..2: 22/27 | 3..3: 5/9 | 4.0..5.0: 9/12
+  med_gap            n  48 AUC 0.5 (halves 0.42 / 0.52) | thirds 3..9.0: 25/33 | 12.0..21: 11/15
+  sh_overnight       n  49 AUC 0.64 (halves 0.79 / 0.39) | thirds 0.0..0.35: 10/17 | 0.38..0.52: 14/16 | 0.55..0.86: 12/16
+  sh_snow_overnight  n  49 AUC 0.57 (halves 0.69 / 0.46) | thirds 0.0..0.0: 15/22 | 0.03..0.05: 8/11 | 0.06..0.29: 13/16
+  med_hours          n  48 AUC 0.68 (halves 0.72 / 0.56) | thirds 12..30: 11/18 | 33.0..48: 12/16 | 54.0..90: 13/14
+  model [amount]: n 49 leave-one-winter-out Brier 0.1889 (base rate 0.2028) AUC 0.613 | coefficients (per sd) {'med_total': 0.94}
+  model [amount + cold end]: n 48 leave-one-winter-out Brier 0.1985 (base rate 0.1935) AUC 0.528 | coefficients (per sd) {'med_total': 0.87, 'med_t_end': 0.02}
+  model [amount + cold end + overnight end]: n 48 leave-one-winter-out Brier 0.2006 (base rate 0.1935) AUC 0.542 | coefficients (per sd) {'med_total': 0.95, 'med_t_end': 0.01, 'med_gap': 0.23}
+  model [amount + last 12 h + cold end + overnight end + dry days]: n 48 leave-one-winter-out Brier 0.2149 (base rate 0.1935) AUC 0.461 | coefficients (per sd) {'med_total': 0.97, 'med_last12': -0.09, 'med_t_end': 0.02, 'med_gap': 0.17, 'med_dry_days': 0.02}
+  model [share 3 in+ with a dry day after]: n 49 leave-one-winter-out Brier 0.1922 (base rate 0.2028) AUC 0.644 | coefficients (per sd) {'sh_end3': 0.76}
+  model [share 3 in+ with a dry day after + cold end]: n 48 leave-one-winter-out Brier 0.2022 (base rate 0.1935) AUC 0.532 | coefficients (per sd) {'sh_end3': 0.69, 'med_t_end': 0.05}
+===== R5, run of the morning 2 days before the first snow day: 73 storms seen by the camera, 43 with a shot morning
+  med_total          n  73 AUC 0.74 (halves 0.66 / 0.81) | thirds 0.0..1.94: 8/25 | 2.04..5.45: 16/24 | 5.49..21.91: 19/24
+  sh_total2          n  73 AUC 0.7 (halves 0.66 / 0.74) | thirds 0.0..0.4: 8/25 | 0.6..1.0: 35/48
+  sh_total3          n  73 AUC 0.72 (halves 0.7 / 0.74) | thirds 0.0..0.2: 10/28 | 0.4..1.0: 33/45
+  sh_total5          n  73 AUC 0.7 (halves 0.63 / 0.79) | thirds 0.0..0.0: 13/33 | 0.2..0.6: 15/22 | 0.8..1.0: 15/18
+  sh_ended           n  73 AUC 0.54 (halves 0.52 / 0.58) | thirds 0.0..1.0: 43/73
+  sh_end3            n  73 AUC 0.73 (halves 0.71 / 0.74) | thirds 0.0..0.2: 10/28 | 0.4..0.8: 16/23 | 1.0..1.0: 17/22
+  med_last12         n  72 AUC 0.55 (halves 0.46 / 0.63) | thirds 0.0..0.0: 24/43 | 0.02..0.02: 2/5 | 0.04..1.08: 17/24
+  med_last24         n  72 AUC 0.57 (halves 0.47 / 0.69) | thirds 0.0..0.36: 11/24 | 0.37..1.12: 17/24 | 1.3..5.75: 15/24
+  sh_last12_1        n  73 AUC 0.57 (halves 0.54 / 0.61) | thirds 0.0..0.0: 30/55 | 0.2..0.6: 13/18
+  sh_last24_2        n  73 AUC 0.64 (halves 0.6 / 0.69) | thirds 0.0..0.0: 16/35 | 0.2..0.4: 18/25 | 0.6..1.0: 9/13
+  med_t_end          n  72 AUC 0.51 (halves 0.55 / 0.46) | thirds -11.35..-6.09: 14/24 | -5.98..-3.65: 16/25 | -3.6..8.67: 13/23
+  med_t_after        n  72 AUC 0.42 (halves 0.57 / 0.28) | thirds -7.16..-0.85: 15/24 | -0.43..2.05: 16/24 | 2.1..7.83: 12/24
+  med_t_wet24        n  72 AUC 0.5 (halves 0.5 / 0.53) | thirds -6.14..-1.89: 15/24 | -1.74..-0.17: 14/24 | 0.01..8.18: 14/24
+  sh_cold_end        n  73 AUC 0.51 (halves 0.42 / 0.6) | thirds 0.0..0.8: 26/42 | 1.0..1.0: 17/31
+  sh_snow_cold       n  73 AUC 0.67 (halves 0.62 / 0.73) | thirds 0.0..0.2: 9/26 | 0.4..0.8: 25/34 | 1.0..1.0: 9/13
+  med_dry_days       n  72 AUC 0.54 (halves 0.39 / 0.68) | thirds 1..2: 18/34 | 2.5..4: 14/18 | 5..7: 11/20
+  med_gap            n  72 AUC 0.47 (halves 0.53 / 0.41) | thirds 3..9: 27/47 | 12.0..12.0: 1/1 | 15..48.0: 15/24
+  sh_overnight       n  73 AUC 0.58 (halves 0.47 / 0.69) | thirds 0.0..0.4: 19/33 | 0.6..0.6: 7/16 | 0.8..1.0: 17/24
+  sh_snow_overnight  n  73 AUC 0.57 (halves 0.54 / 0.61) | thirds 0.0..0.0: 30/55 | 0.2..0.6: 13/18
+  med_hours          n  72 AUC 0.56 (halves 0.51 / 0.58) | thirds 12.0..30: 14/27 | 36..60: 14/21 | 66..138.0: 15/24
+  model [amount]: n 73 leave-one-winter-out Brier 0.2209 (base rate 0.2443) AUC 0.705 | coefficients (per sd) {'med_total': 0.71}
+  model [amount + cold end]: n 72 leave-one-winter-out Brier 0.2342 (base rate 0.2426) AUC 0.627 | coefficients (per sd) {'med_total': 0.68, 'med_t_end': 0.01}
+  model [amount + cold end + overnight end]: n 72 leave-one-winter-out Brier 0.2354 (base rate 0.2426) AUC 0.608 | coefficients (per sd) {'med_total': 0.69, 'med_t_end': 0.09, 'med_gap': -0.24}
+  model [amount + last 12 h + cold end + overnight end + dry days]: n 72 leave-one-winter-out Brier 0.2625 (base rate 0.2426) AUC 0.518 | coefficients (per sd) {'med_total': 0.69, 'med_last12': 0.03, 'med_t_end': 0.09, 'med_gap': -0.22, 'med_dry_days': 0.11}
+  model [share 3 in+ with a dry day after]: n 73 leave-one-winter-out Brier 0.2033 (base rate 0.2443) AUC 0.698 | coefficients (per sd) {'sh_end3': 0.87}
+  model [share 3 in+ with a dry day after + cold end]: n 72 leave-one-winter-out Brier 0.2147 (base rate 0.2426) AUC 0.678 | coefficients (per sd) {'sh_end3': 0.85, 'med_t_end': 0.04}
+===== R5, run of the morning 3 days before the first snow day: 73 storms seen by the camera, 43 with a shot morning
+  med_total          n  73 AUC 0.67 (halves 0.52 / 0.83) | thirds 0.0..1.44: 10/25 | 1.49..4.34: 16/24 | 4.41..19.57: 17/24
+  sh_total2          n  73 AUC 0.63 (halves 0.49 / 0.78) | thirds 0.0..0.4: 13/30 | 0.6..0.8: 18/23 | 1.0..1.0: 12/20
+  sh_total3          n  73 AUC 0.64 (halves 0.5 / 0.79) | thirds 0.0..0.2: 11/29 | 0.4..0.8: 23/29 | 1.0..1.0: 9/15
+  sh_total5          n  73 AUC 0.62 (halves 0.52 / 0.72) | thirds 0.0..0.0: 14/29 | 0.2..0.4: 16/25 | 0.6..1.0: 13/19
+  sh_ended           n  73 AUC 0.65 (halves 0.57 / 0.75) | thirds 0.0..1.0: 43/73
+  sh_end3            n  73 AUC 0.65 (halves 0.51 / 0.79) | thirds 0.0..0.2: 11/29 | 0.4..0.8: 24/31 | 1.0..1.0: 8/13
+  med_last12         n  72 AUC 0.51 (halves 0.47 / 0.58) | thirds 0.0..0.0: 28/47 | 0.02..0.02: 0/1 | 0.02..0.47: 15/24
+  med_last24         n  72 AUC 0.65 (halves 0.54 / 0.76) | thirds 0.02..0.28: 13/24 | 0.29..0.7: 12/24 | 0.73..3.69: 18/24
+  sh_last12_1        n  73 AUC 0.46 (halves 0.43 / 0.5) | thirds 0.0..0.0: 36/59 | 0.2..0.2: 7/14
+  sh_last24_2        n  73 AUC 0.6 (halves 0.47 / 0.73) | thirds 0.0..0.0: 19/36 | 0.2..0.2: 12/21 | 0.4..0.8: 12/16
+  med_t_end          n  72 AUC 0.39 (halves 0.41 / 0.36) | thirds -11.44..-5.77: 16/24 | -5.7..-2.42: 17/24 | -2.37..3.1: 10/24
+  med_t_after        n  72 AUC 0.42 (halves 0.5 / 0.35) | thirds -7.16..-0.77: 16/24 | -0.59..2.13: 14/24 | 2.16..7.78: 13/24
+  med_t_wet24        n  72 AUC 0.43 (halves 0.37 / 0.51) | thirds -5.92..-2.2: 16/24 | -1.98..0.73: 15/24 | 0.74..5.54: 12/24
+  sh_cold_end        n  73 AUC 0.64 (halves 0.57 / 0.71) | thirds 0.0..0.6: 17/35 | 0.8..1.0: 26/38
+  sh_snow_cold       n  73 AUC 0.68 (halves 0.54 / 0.83) | thirds 0.0..0.2: 10/28 | 0.4..0.6: 18/23 | 0.8..1.0: 15/22
+  med_dry_days       n  72 AUC 0.52 (halves 0.47 / 0.57) | thirds 1..2: 22/40 | 2.5..3: 9/10 | 4..7.0: 12/22
+  med_gap            n  72 AUC 0.43 (halves 0.5 / 0.34) | thirds 3..9: 29/44 | 12.0..12.0: 1/5 | 15..21: 13/23
+  sh_overnight       n  73 AUC 0.64 (halves 0.48 / 0.8) | thirds 0.0..0.2: 13/25 | 0.4..0.6: 18/34 | 0.8..1.0: 12/14
+  sh_snow_overnight  n  73 AUC 0.46 (halves 0.43 / 0.5) | thirds 0.0..0.0: 36/59 | 0.2..0.2: 7/14
+  med_hours          n  72 AUC 0.59 (halves 0.55 / 0.62) | thirds 9.0..24: 12/24 | 27.0..57.0: 15/24 | 60..156: 16/24
+  model [amount]: n 73 leave-one-winter-out Brier 0.2436 (base rate 0.2443) AUC 0.597 | coefficients (per sd) {'med_total': 0.34}
+  model [amount + cold end]: n 72 leave-one-winter-out Brier 0.2468 (base rate 0.2426) AUC 0.53 | coefficients (per sd) {'med_total': 0.28, 'med_t_end': -0.32}
+  model [amount + cold end + overnight end]: n 72 leave-one-winter-out Brier 0.2508 (base rate 0.2426) AUC 0.508 | coefficients (per sd) {'med_total': 0.23, 'med_t_end': -0.3, 'med_gap': -0.2}
+  model [amount + last 12 h + cold end + overnight end + dry days]: n 72 leave-one-winter-out Brier 0.2679 (base rate 0.2426) AUC 0.439 | coefficients (per sd) {'med_total': 0.22, 'med_last12': -0.07, 'med_t_end': -0.29, 'med_gap': -0.25, 'med_dry_days': -0.09}
+  model [share 3 in+ with a dry day after]: n 73 leave-one-winter-out Brier 0.2309 (base rate 0.2443) AUC 0.618 | coefficients (per sd) {'sh_end3': 0.52}
+  model [share 3 in+ with a dry day after + cold end]: n 72 leave-one-winter-out Brier 0.2367 (base rate 0.2426) AUC 0.597 | coefficients (per sd) {'sh_end3': 0.44, 'med_t_end': -0.26}
+===== R5, run of the morning 4 days before the first snow day: 74 storms seen by the camera, 43 with a shot morning
+  med_total          n  74 AUC 0.62 (halves 0.62 / 0.61) | thirds 0.0..1.03: 13/25 | 1.17..3.48: 12/24 | 3.55..18.51: 18/25
+  sh_total2          n  74 AUC 0.63 (halves 0.59 / 0.68) | thirds 0.0..0.4: 19/37 | 0.6..0.8: 11/19 | 1.0..1.0: 13/18
+  sh_total3          n  74 AUC 0.67 (halves 0.63 / 0.71) | thirds 0.0..0.2: 14/31 | 0.4..0.6: 16/24 | 0.8..1.0: 13/19
+  sh_total5          n  74 AUC 0.65 (halves 0.63 / 0.68) | thirds 0.0..0.0: 14/31 | 0.2..0.4: 15/26 | 0.6..1.0: 14/17
+  sh_ended           n  74 AUC 0.55 (halves 0.57 / 0.53) | thirds 0.0..0.8: 16/30 | 1.0..1.0: 27/44
+  sh_end3            n  74 AUC 0.66 (halves 0.62 / 0.7) | thirds 0.0..0.2: 17/35 | 0.4..0.6: 14/22 | 0.8..1.0: 12/17
+  med_last12         n  73 AUC 0.59 (halves 0.53 / 0.66) | thirds 0.0..0.0: 21/41 | 0.01..0.02: 7/11 | 0.03..1.59: 15/21
+  med_last24         n  73 AUC 0.49 (halves 0.36 / 0.67) | thirds 0.0..0.31: 16/26 | 0.32..0.96: 14/23 | 0.97..6.51: 13/24
+  sh_last12_1        n  74 AUC 0.5 (halves 0.42 / 0.59) | thirds 0.0..0.0: 34/59 | 0.2..0.6: 9/15
+  sh_last24_2        n  74 AUC 0.58 (halves 0.49 / 0.69) | thirds 0.0..0.0: 15/31 | 0.2..0.2: 17/25 | 0.4..1.0: 11/18
+  med_t_end          n  73 AUC 0.5 (halves 0.52 / 0.52) | thirds -12.04..-4.89: 13/25 | -4.82..-3.0: 18/24 | -2.98..3.22: 12/24
+  med_t_after        n  73 AUC 0.53 (halves 0.56 / 0.52) | thirds -8.77..-0.19: 12/25 | -0.13..1.68: 18/24 | 1.69..7.24: 13/24
+  med_t_wet24        n  73 AUC 0.51 (halves 0.45 / 0.55) | thirds -6.18..-1.52: 15/25 | -1.47..0.35: 14/24 | 0.42..3.92: 14/24
+  sh_cold_end        n  74 AUC 0.53 (halves 0.53 / 0.51) | thirds 0.0..0.4: 15/26 | 0.6..0.8: 17/28 | 1.0..1.0: 11/20
+  sh_snow_cold       n  74 AUC 0.6 (halves 0.59 / 0.61) | thirds 0.0..0.2: 16/31 | 0.4..0.6: 15/27 | 0.8..1.0: 12/16
+  med_dry_days       n  73 AUC 0.42 (halves 0.41 / 0.46) | thirds 1..2.0: 25/41 | 3..3: 9/10 | 3.5..6: 9/22
+  med_gap            n  73 AUC 0.4 (halves 0.52 / 0.25) | thirds 3..9: 32/52 | 12.0..21.0: 11/21
+  sh_overnight       n  74 AUC 0.55 (halves 0.41 / 0.68) | thirds 0.0..0.4: 23/39 | 0.6..0.6: 6/13 | 0.8..1.0: 14/22
+  sh_snow_overnight  n  74 AUC 0.5 (halves 0.42 / 0.59) | thirds 0.0..0.0: 34/59 | 0.2..0.6: 9/15
+  med_hours          n  73 AUC 0.58 (halves 0.59 / 0.55) | thirds 9.0..30: 13/26 | 33.0..42: 16/25 | 48..114: 14/22
+  model [amount]: n 74 leave-one-winter-out Brier 0.2376 (base rate 0.2456) AUC 0.567 | coefficients (per sd) {'med_total': 0.51}
+  model [amount + cold end]: n 73 leave-one-winter-out Brier 0.2461 (base rate 0.2441) AUC 0.553 | coefficients (per sd) {'med_total': 0.51, 'med_t_end': 0.15}
+  model [amount + cold end + overnight end]: n 73 leave-one-winter-out Brier 0.25 (base rate 0.2441) AUC 0.547 | coefficients (per sd) {'med_total': 0.47, 'med_t_end': 0.13, 'med_gap': -0.33}
+  model [amount + last 12 h + cold end + overnight end + dry days]: n 73 leave-one-winter-out Brier 0.2667 (base rate 0.2441) AUC 0.525 | coefficients (per sd) {'med_total': 0.43, 'med_last12': -0.14, 'med_t_end': 0.11, 'med_gap': -0.37, 'med_dry_days': -0.17}
+  model [share 3 in+ with a dry day after]: n 74 leave-one-winter-out Brier 0.2394 (base rate 0.2456) AUC 0.599 | coefficients (per sd) {'sh_end3': 0.51}
+  model [share 3 in+ with a dry day after + cold end]: n 73 leave-one-winter-out Brier 0.2469 (base rate 0.2441) AUC 0.564 | coefficients (per sd) {'sh_end3': 0.52, 'med_t_end': 0.18}
+===== truth side (a): trees white at 08-10 h -> still white at noon
+  all mornings with white trees at 08-10 h             186 of 232 still white at noon | shot morning 123
+  day maximum 0 C or lower                              13 of  16 still white at noon | shot morning 9
+  day maximum 0 to 3 C                                  70 of  75 still white at noon | shot morning 34
+  day maximum 3 to 6 C                                  30 of  35 still white at noon | shot morning 21
+  day maximum over 6 C                                   9 of  27 still white at noon | shot morning 14
+  day maximum not reported                              64 of  79 still white at noon | shot morning 45
+  sky open at 08-10 h (clear / partly)                  86 of 117 still white at noon | shot morning 92
+  sky closed at 08-10 h (overcast / socked)            100 of 115 still white at noon | shot morning 31
+  sky open at 08-10 h and day maximum over 3 C          21 of  34 still white at noon | shot morning 25
+  sky open at 08-10 h and day maximum 3 C or lower      33 of  40 still white at noon | shot morning 33
+===== truth side (b): storm mornings by the valley station temperature
+  last snow report morning: all                                shot  61 near  32 of 110 | trees white at 08-10 h 81
+  last snow report morning: morning minimum -5 C or lower      shot  12 near   6 of  21 | trees white at 08-10 h 16
+  last snow report morning: morning minimum -5 to -2 C         shot  14 near   6 of  22 | trees white at 08-10 h 17
+  last snow report morning: morning minimum over -2 C          shot  15 near  10 of  36 | trees white at 08-10 h 21
+  last snow report morning: day maximum 3 C or lower           shot  19 near   6 of  28 | trees white at 08-10 h 24
+  last snow report morning: day maximum over 3 C               shot  22 near  16 of  51 | trees white at 08-10 h 31
+  after1: all                                                  shot  15 near  40 of 110 | trees white at 08-10 h 28
+  after1: morning minimum -5 C or lower                        shot   8 near  10 of  24 | trees white at 08-10 h 11
+  after1: morning minimum -5 to -2 C                           shot   0 near  10 of  29 | trees white at 08-10 h 2
+  after1: morning minimum over -2 C                            shot   3 near   3 of  23 | trees white at 08-10 h 5
+  after1: day maximum 3 C or lower                             shot   7 near   6 of  15 | trees white at 08-10 h 11
+  after1: day maximum over 3 C                                 shot   3 near  12 of  56 | trees white at 08-10 h 7
+===== truth side (c): when the precipitation ended (hourly reanalysis), last wet hour before 10 AM of the last snow report morning
+  all storms with hourly data                                              storm had a shot morning  71 of 113 | shot on the last report morning itself 62
+  last precipitation within 3 h before sunrise of the last report morning  storm had a shot morning  16 of  21 | shot on the last report morning itself 14
+  3 to 9 h before sunrise (ended overnight)                                storm had a shot morning  17 of  26 | shot on the last report morning itself 16
+  9 to 15 h before sunrise (ended the evening before)                      storm had a shot morning  10 of  22 | shot on the last report morning itself 10
+  over 15 h before sunrise (ended the day before or earlier)               storm had a shot morning  28 of  44 | shot on the last report morning itself 22
+  3 in+ storms: ended within 9 h of sunrise                                storm had a shot morning  28 of  37 | shot on the last report morning itself 25
+  3 in+ storms: ended over 9 h before sunrise                              storm had a shot morning  32 of  48 | shot on the last report morning itself 27
+  AUC of "ended closer to sunrise" for a shot storm: 0.5315224681421864
+===== do the terms sort the calls? (run of the decision morning; first snow day = the day after tomorrow)
+  the POSSIBLE band (6 to under 9 in 10 at 5 in), big: 8 calls, camera yes 7 / no 1 / unknown 0
+     AUC for a shot trip (unknown as no | unknown left out): share 0.57 | 0.57; med_total 0.57 | 0.57; sh_total3 0.14 | 0.14; sh_end3 0.07 | 0.07; med_last12 0.64 | 0.64; med_last24 1.0 | 1.0; med_t_end 0.14 | 0.14; med_t_after 0.29 | 0.29; med_gap 0.14 | 0.14; sh_overnight 0.79 | 0.79; med_dry_days 0.36 | 0.36; med_hours 0.29 | 0.29
+        {'decided': '2018-03-11', 'share': 0.619, 'camera': 'yes', 'station': 'prize', 'med_total': 2.2, 'med_t_end': 0.8, 'med_gap': 3.0, 'sh_end3': 0.33, 'med_last12': 0.07, 'med_dry_days': 1.0}
+        {'decided': '2019-11-24', 'share': 0.81, 'camera': 'yes', 'station': 'snow no view', 'med_total': 8.6, 'med_t_end': -5.4, 'med_gap': 9, 'sh_end3': 1.0, 'med_last12': 0.03, 'med_dry_days': 4}
+        {'decided': '2021-01-22', 'share': 0.613, 'camera': 'yes', 'station': 'prize', 'med_total': 4.2, 'med_t_end': -7.1, 'med_gap': 9, 'sh_end3': 0.74, 'med_last12': 0.0, 'med_dry_days': 1}
+        {'decided': '2022-12-06', 'share': 0.677, 'camera': 'yes', 'station': 'prize', 'med_total': 5.9, 'med_t_end': -5.0, 'med_gap': 12.0, 'sh_end3': 0.74, 'med_last12': 0.0, 'med_dry_days': 2.0}
+        {'decided': '2023-02-19', 'share': 0.742, 'camera': 'yes', 'station': 'snow no view', 'med_total': 9.1, 'med_t_end': -5.8, 'med_gap': 15.0, 'sh_end3': 0.94, 'med_last12': 0.0, 'med_dry_days': 2.0}
+        {'decided': '2023-03-02', 'share': 0.613, 'camera': 'yes', 'station': 'prize', 'med_total': 8.0, 'med_t_end': -7.4, 'med_gap': 15, 'sh_end3': 0.97, 'med_last12': 0.0, 'med_dry_days': 2}
+        {'decided': '2023-03-26', 'share': 0.645, 'camera': 'no', 'station': 'part', 'med_total': 7.3, 'med_t_end': -3.7, 'med_gap': 15, 'sh_end3': 1.0, 'med_last12': 0.0, 'med_dry_days': 2}
+        {'decided': '2025-03-09', 'share': 0.839, 'camera': 'yes', 'station': 'prize', 'med_total': 9.2, 'med_t_end': -4.1, 'med_gap': 9.0, 'sh_end3': 0.97, 'med_last12': 0.0, 'med_dry_days': 1.5}
+  the same band on the 5-version set (3 or 4 of 5): 23 calls, camera yes 19 / no 4 / unknown 0
+     AUC for a shot trip (unknown as no | unknown left out): share 0.79 | 0.79; med_total 0.88 | 0.88; sh_total3 0.68 | 0.68; sh_end3 0.68 | 0.68; med_last12 0.55 | 0.55; med_last24 0.68 | 0.68; med_t_end 0.25 | 0.25; med_t_after 0.32 | 0.32; med_gap 0.42 | 0.42; sh_overnight 0.51 | 0.51; med_dry_days 0.52 | 0.52; med_hours 0.5 | 0.5
+  every call at 5 in, 5 in 10 or more, big: 19 calls, camera yes 15 / no 2 / unknown 2
+     AUC for a shot trip (unknown as no | unknown left out): share 0.65 | 0.35; med_total 0.72 | 0.5; sh_total3 0.58 | 0.2; sh_end3 0.57 | 0.17; med_last12 0.35 | 0.47; med_last24 0.45 | 0.53; med_t_end 0.27 | 0.4; med_t_after 0.43 | 0.2; med_gap 0.57 | 0.35; sh_overnight 0.39 | 0.45; med_dry_days 0.6 | 0.3; med_hours 0.68 | 0.57
+  every call at 3 in, 6 in 10 or more, big: 30 calls, camera yes 20 / no 2 / unknown 8
+     AUC for a shot trip (unknown as no | unknown left out): share 0.84 | 0.51; med_total 0.79 | 0.38; sh_total3 0.76 | 0.15; sh_end3 0.75 | 0.12; med_last12 0.23 | 0.46; med_last24 0.34 | 0.5; med_t_end 0.25 | 0.5; med_t_after 0.41 | 0.25; med_gap 0.71 | 0.35; sh_overnight 0.36 | 0.45; med_dry_days 0.59 | 0.33; med_hours 0.74 | 0.59
+  every call at 3 in, 5 in 10 or more, big: 34 calls, camera yes 22 / no 2 / unknown 10
+     AUC for a shot trip (unknown as no | unknown left out): share 0.8 | 0.44; med_total 0.78 | 0.34; sh_total3 0.77 | 0.14; sh_end3 0.76 | 0.11; med_last12 0.34 | 0.51; med_last24 0.42 | 0.5; med_t_end 0.21 | 0.52; med_t_after 0.39 | 0.27; med_gap 0.59 | 0.33; sh_overnight 0.48 | 0.45; med_dry_days 0.59 | 0.34; med_hours 0.66 | 0.51
+  every call at 2 in, 5 in 10 or more, big (the widest cell): 41 calls, camera yes 25 / no 2 / unknown 14
+     AUC for a shot trip (unknown as no | unknown left out): share 0.69 | 0.44; med_total 0.67 | 0.3; sh_total3 0.67 | 0.12; sh_end3 0.66 | 0.1; med_last12 0.47 | 0.54; med_last24 0.5 | 0.48; med_t_end 0.4 | 0.64; med_t_after 0.47 | 0.38; med_gap 0.53 | 0.33; sh_overnight 0.49 | 0.41; med_dry_days 0.39 | 0.25; med_hours 0.58 | 0.5
+  the widest cell on the 5-version set: 54 calls, camera yes 33 / no 6 / unknown 15
+     AUC for a shot trip (unknown as no | unknown left out): share 0.64 | 0.43; med_total 0.69 | 0.59; sh_total3 0.67 | 0.48; sh_end3 0.7 | 0.53; med_last12 0.56 | 0.55; med_last24 0.66 | 0.67; med_t_end 0.35 | 0.37; med_t_after 0.42 | 0.37; med_gap 0.44 | 0.38; sh_overnight 0.59 | 0.52; med_dry_days 0.44 | 0.45; med_hours 0.53 | 0.38
+  every call at 3 in, 3 of 5 or more, 5-version set: 45 calls, camera yes 31 / no 5 / unknown 9
+     AUC for a shot trip (unknown as no | unknown left out): share 0.8 | 0.63; med_total 0.7 | 0.61; sh_total3 0.67 | 0.51; sh_end3 0.73 | 0.59; med_last12 0.56 | 0.59; med_last24 0.65 | 0.73; med_t_end 0.32 | 0.25; med_t_after 0.37 | 0.22; med_gap 0.43 | 0.34; sh_overnight 0.6 | 0.56; med_dry_days 0.51 | 0.51; med_hours 0.53 | 0.35
