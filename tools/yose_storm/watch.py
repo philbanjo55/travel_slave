@@ -117,6 +117,17 @@ def alerts():
     except Exception as e:
         return [{'error': str(e)[:80]}]
 
+def nbm(today):
+    """the Weather Service's blended forecast (NBM) read at the valley, as information: its own snow on the valley
+    floor, storm start and dry day. A separate process with a time limit; any failure is a note, never an error."""
+    try:
+        r = subprocess.run([sys.executable, os.path.join(here, 'nbm_read.py'), str(today), '--watch'], capture_output=True, text=True, timeout=240)
+        line = [x for x in r.stdout.splitlines() if x.startswith('{')]
+        if r.returncode != 0 or not line: return dict(error=(r.stderr.strip().splitlines() or ['no output'])[-1][:160])
+        return json.loads(line[-1])
+    except Exception as e:
+        return dict(error=str(e)[:160])
+
 def sql(q):
     """run SQL: through the script named in STORM_Q when set, else the Management API (the network adds the token)"""
     s = os.environ.get('STORM_Q')
@@ -294,7 +305,40 @@ def main():
             if b: v.append(max(b))
         v.sort()
         return round(v[len(v) // 2], 1) if v else None
-    RR = RULE['rain_risk']; CL = RULE['closure']
+    def day_kind(src, n):
+        """what the forecast puts on day n (0 = today): 'real snow' (1 in+ in the next morning's report in half the
+        versions), 'dusting' (0.1 in+ in half of them, but not an inch), 'rain' (a wet day by the watcher's test with
+        under half the versions giving any snow), 'dry'. None = not covered. (As tested: studies/snow_start.)"""
+        off = run[src]
+        if off is None: return None
+        v = [m.snow.get(n + off + 1) for m in data[src].values()]; v = [x for x in v if x is not None]
+        if not v: return None
+        if sum(x + 1e-9 >= 1.0 for x in v) / len(v) + 1e-9 >= 0.5: return 'real snow'
+        if sum(x + 1e-9 >= 0.1 for x in v) / len(v) + 1e-9 >= 0.5: return 'dusting'
+        ws = wet(src, n)
+        return 'rain' if ws is not None and ws + 1e-9 >= THR else 'dry'
+    def real_snow_start(src, L):
+        """days from today to the first day of real snow of the storm before a clear day L days ahead (None if none)"""
+        e = next((n for n in (L - 1, L - 2, L) if 0 <= n <= 8 and day_kind(src, n) == 'real snow'), None)
+        if e is None: return None
+        while e - 1 >= 0 and day_kind(src, e - 1) == 'real snow': e -= 1
+        return e
+    def long_spell(src):
+        """the long-snowy-spell reading (information only): share of versions with `inches` or more on the valley floor
+        in the reports of the `days` days from the day after tomorrow, with tomorrow dry and snow the day after"""
+        off = run[src]
+        if off is None or not data[src]: return None
+        N_, K_ = float(LS['inches']), int(LS['days']); k = tot = 0; vals = []
+        for m in data[src].values():
+            v = [m.snow.get(n + off) for n in range(2, K_ + 2)]
+            if None in v: continue
+            s_ = sum(v); tot += 1; k += s_ + 1e-9 >= N_; vals.append(s_)
+        if not tot or tot < 0.8 * NOMINAL[src]: return None
+        vals.sort(); w1, w2 = wet(src, 1), wet(src, 2)
+        dry1 = w1 is not None and w1 + 1e-9 < THR; snow2 = w2 is not None and w2 + 1e-9 >= THR
+        return dict(source=src, versions=k, counted=tot, share=round(k / tot, 2), inches=N_, days=K_, middle_version_in=round(vals[len(vals) // 2], 1),
+                    tomorrow_dry=dry1, snow_the_day_after=snow2, fires=bool(k / tot + 1e-9 >= LS['share'] and dry1 and snow2))
+    RR = RULE['rain_risk']; CL = RULE['closure']; LS = RULE['long_spell']; SEASON = RULE['season']
     best = ('none', None, (0, 0.0)); calls = {}
     for L in range(1, 9):
         X = today + L * day
@@ -365,6 +409,13 @@ def main():
                                              grade='strong' if ok(src, c, FLY['strong']) else 'possible', tested=FLY['fly_today'])
                 else:
                     cand['late_kind'] = 'storm under way'
+                # late only by rain or a dusting: no real snow today or tomorrow, the real snow starts the day after
+                k0, k1, rs = day_kind(src, 0), day_kind(src, 1), real_snow_start(src, L)
+                if rs == 2 and k0 in ('dry', 'rain', 'dusting') and k1 in ('rain', 'dusting'):
+                    by = 'dusting' if 'dusting' in (k0, k1) else 'rain'
+                    cand['early_weather'] = dict(today=k0, tomorrow=k1, real_snow_starts=str(today + rs * day), late_only_by=by,
+                                                 would_be_if_it_did_not_count='strong' if ok(src, c, FLY['strong']) else 'possible',
+                                                 fly_tomorrow_arrives=str(today + day), tested=FLY['early_weather'])
             cand['rain_risk'] = rain_risk(src, L)
             if l2 == 'POSSIBLE' and c[0] / c[1] + 1e-9 >= FLY['strong']:
                 cand['short_run'] = f"{c[1]} of {NOMINAL[src]} versions arrived and {c[0]} of them call the clear day of {X}: that clears the strong bar among those that arrived, but too few arrived to call FLY TOMORROW. Read the run again later."
@@ -446,6 +497,20 @@ def main():
     if big: reasons.append('forecast 3-day snow on the valley floor: ' + ', '.join(big) + f" (the bar is {CL['own_3day_snow_in']} in on this reading, which runs about half the real amount in cold storms)")
     if 'nws_alerts_error' in out: reasons.append('the Weather Service warnings could not be read')
     out['closure_risk'] = dict(level=level, reasons=reasons, forecast_3day_snow_in=s3, note=CL['note'])
+    # --- information lines (Phil, 24 Dec 2026: "Let's do them all"); none of them changes a level
+    ls = {src: long_spell(src) for src in ('gefs', 'ecmwf')}
+    out['long_spell'] = dict(american=ls['gefs'], european=ls['ecmwf'], fires=None if ls['gefs'] is None else ls['gefs']['fires'], tested=LS['tested'])
+    md = (today.month, today.day)
+    if tuple(SEASON['melt_from']) <= md <= tuple(SEASON['end']): out['late_season'] = SEASON['melt_note']
+    out['season_over'] = tuple(SEASON['end']) < md < tuple(SEASON['start'])
+    if PROBE and CYC == 0 and '--date' not in arg and status != 'ERROR':
+        nb = nbm(today); out['nbm'] = nb; out['nbm_note'] = RULE['nbm']['note']
+        if 'error' in nb: note('the Weather Service blend (NBM) could not be read (information only)')
+        else:
+            out['closure_risk']['nbm_largest_3day_floor_in'] = nb.get('largest_3day_floor_in')
+            st_ = nb.get('storm') or {}
+            # worth a line even on a quiet day: its own timing says fly tomorrow (tomorrow dry, snow the day after, a dry day after 3 in+)
+            out['nbm_own_fly_tomorrow'] = bool(st_ and st_.get('level') == 'FLY')
     if CYC == 12:
         w = (morning.get('best') or {}).get('why') or {}; cd = w.get('clear_day') or (morning.get('best') or {}).get('first_day')
         row = next((r for r in out['days'] if r['first_day'] == cd), None)

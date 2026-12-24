@@ -86,7 +86,8 @@
    "ecmwf_with_gefs": "European-led with the American also calling it: close to the tested case; expect about 8 in 10 on paper, about 7 in 10 with park closures.",
    "ecmwf_only": "European forecast alone: NO track record at this level (every tested strong call came from the American forecast, and the two can disagree widely). Treat as a possible, not a sure call."
   },
-  "fly_today": "On a LATE call whose storm is forecast to start tomorrow, a flight today got him to the gate before any snow on the valley floor on every such morning in the record (10 of 10 at 9 in 10 and 18 of 18 at 6 in 10 on the big forecasts, 4 of 4 European, 41 of 42 on the 20-winter set), but snow came later that same day 7 times in 10, so be at the gate by late morning. The prize followed about 3 times in 4 (6 of 8 on the big forecasts, 23 of 28 on the 20-winter set; park closures and road closures not counted). An option, not a call (docs/tests/yose_storm_investigations_2026-12-24.md)."
+  "fly_today": "On a LATE call whose storm is forecast to start tomorrow, a flight today got him to the gate before any snow on the valley floor on every such morning in the record (10 of 10 at 9 in 10 and 18 of 18 at 6 in 10 on the big forecasts, 4 of 4 European, 41 of 42 on the 20-winter set), but snow came later that same day 7 times in 10, so be at the gate by late morning. The prize followed about 3 times in 4 (6 of 8 on the big forecasts, 23 of 28 on the 20-winter set; park closures and road closures not counted). An option, not a call (docs/tests/yose_storm_investigations_2026-12-24.md).",
+  "early_weather": "A LATE call is 'late only by rain' or 'late only by a dusting' when the forecast has no real snow (1 in+ in half the versions) today or tomorrow and the real snow starts the day after. Forecast rain-only days never came with an inch of snow on the valley floor (0 of 239 forecast days, 210 separate days); forecast dustings came with an inch or more about 1 time in 12 and 3 in+ about 1 time in 20 (54 and 30 of 644). Counting such mornings as timely added one storm in ten winters on the big forecasts (Dec 2022) and 4 trips with 2 misses on the 20-winter set: information, not a level (docs/tests/yose_storm_investigations_2026-12-24.md)."
  },
  "rain_risk": {
   "warm_c": 1.5,
@@ -104,5 +105,29 @@
    "Avalanche"
   ],
   "note": "The park closed or every road shut in 8 winter storms since 2010; snow closures came with no notice 5 times of 6; all four formal whole-park weather closures are 2021 or later. Guests with a room inside were sent out with a refund in Mar 2024 and allowed to stay in Feb 2026. The forecast's own snow reading never reached 24 in in 10 winters (8-9 in before the 47 in storm of Feb 2023), so the bar on it is 16 in."
+ },
+ "long_spell": {
+  "inches": 8,
+  "days": 7,
+  "share": 0.6,
+  "tested": "Information only. 6 in 10 American versions giving 8 in+ on the valley floor over 7 days, with tomorrow dry and snow the day after: 16 such trips in 9.6 winters, 15 with a clear morning with fresh snow inside a stay of up to 14 days (about 8 days a trip; 28 of 31 on the 20-winter set). Half of them are storms the fly-tomorrow call catches anyway, the setting was chosen after seeing the results, and a random 14-day stay already gets a prize 29% of the time. Not a fly call."
+ },
+ "season": {
+  "start": [
+   11,
+   1
+  ],
+  "end": [
+   4,
+   15
+  ],
+  "melt_from": [
+   3,
+   16
+  ],
+  "melt_note": "Late season: fresh snow after mid-March is usually gone by the next morning (still 2 in+ deep the next morning on 3 of 9 prize days in 16-31 March and 1 of 10 in April, against 56 of 68 in December to February). Be on the spot at first light on the clear day. No call has ever fired in April in the record (0 in 200 April mornings), and neither April prize was callable in time."
+ },
+ "nbm": {
+  "note": "Weather Service blended forecast (NBM), 07 UTC run, its 2.5 km cell at the valley, snow counted only when its own snow level is at or below the floor. Information, never a veto: its storm totals are right on average but within a factor 1.5 on only 11 of 20 storms, and it read 0-1 in before five storms that dropped 3-7 in. It never contradicted a strong call. Its own fly-tomorrow reading (5 in+) got the prize on 10 of 16 trips (8 with the park open), 3 with nothing. It is built largely from the same two forecasts, so it is not independent evidence."
  }
 }
