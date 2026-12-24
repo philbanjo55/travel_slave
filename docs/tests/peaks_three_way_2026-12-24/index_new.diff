@@ -1,0 +1,35 @@
+135a136,151
+> // Three-way peaks reading (#62, Phil 24 Dec 2026: "the peaks hidden is too strict"; a range with only its tips in cloud
+> // "seem fine to me but not perfect"): asked of the Teton cameras only, the ones it was tested on.
+> // hills_visible stays the yes/no every reader uses: true only for 'out'.
+> const PEAKS = ['out', 'tips_in_cloud', 'hidden', 'cannot_judge'];
+> const asksPeaks = (cam: any) => cam.region === 'Grand Teton';
+> const PEAKS_RULE = `peaks: how the mountains in view look to a photographer. Decide in this order:
+> - cannot_judge: too dark, blank, frozen, or the lens so covered that no sky or mountains can be judged. Never call such a picture hidden.
+> - out: the high summits show, against sky or a higher cloud deck. This includes summits standing out above or between clouds, with cloud lying across the slopes below them, clinging to one side, or streaming off them, as long as most of the highest summits in view can be seen to their tips. Small bits of summit showing through gaps in a cloud layer are not enough.
+> - tips_in_cloud: the range is plainly there (most of its height, its faces and ridges can be read), but the cloud sits on the highest summits so that the tips of most of them, or of the highest one, are cut off, veiled or only glimpsed.
+> - hidden: the range cannot be seen, or only its foot or lower slopes show under the cloud.
+> hills_visible: true when peaks is out, false otherwise.`;
+> const HILLS_RULE = 'hills_visible: the hills in view can be seen to their tops.';
+> if (!RULES.includes(HILLS_RULE)) throw new Error('peaks rule: anchor missing');
+> const withPeaks = (t: string) => t.replace(HILLS_RULE, PEAKS_RULE);
+> const SCHEMA_PEAKS = { ...SCHEMA, required: ['peaks', ...SCHEMA.required], properties: { peaks: { type: 'string', enum: PEAKS }, ...SCHEMA.properties } };
+> 
+175a192
+>   const pk = asksPeaks(cam), words = pk ? withPeaks : (t: string) => t;
+182,183c199,200
+<     output_config: { effort: 'low', format: { type: 'json_schema', schema: SCHEMA } },
+<     ...(cached ? { system: [{ type: 'text', text: SYSTEM_CACHED, cache_control: { type: 'ephemeral' } }] } : {}),
+---
+>     output_config: { effort: 'low', format: { type: 'json_schema', schema: pk ? SCHEMA_PEAKS : SCHEMA } },
+>     ...(cached ? { system: [{ type: 'text', text: words(SYSTEM_CACHED), cache_control: { type: 'ephemeral' } }] } : {}),
+188c205
+<         : [image, { type: 'text', text: PROMPT(cam.region ?? '', cam.name, cam.island ?? '', cam.hint ?? '') }],
+---
+>         : [image, { type: 'text', text: words(PROMPT(cam.region ?? '', cam.name, cam.island ?? '', cam.hint ?? '')) }],
+265c282,284
+<   hills_visible: typeof lab?.hills_visible === 'boolean' ? lab.hills_visible : null,
+---
+>   ...(PEAKS.includes(lab?.peaks) ? { peaks: lab.peaks } : {}),
+>   hills_visible: PEAKS.includes(lab?.peaks) ? (lab.peaks === 'cannot_judge' ? null : lab.peaks === 'out')
+>     : typeof lab?.hills_visible === 'boolean' ? lab.hills_visible : null,
