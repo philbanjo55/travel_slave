@@ -1,0 +1,2094 @@
+date,source,slot,clock_pst,file,bytes,note
+2006-11-01,valley,0800,,,0,"missing: before both archives (movies start January 2007, PhenoCam 28 August 2008)"
+2006-11-01,valley,0900,,,0,"missing: before both archives (movies start January 2007, PhenoCam 28 August 2008)"
+2006-11-01,valley,1000,,,0,"missing: before both archives (movies start January 2007, PhenoCam 28 August 2008)"
+2006-11-01,valley,1200,,,0,"missing: before both archives (movies start January 2007, PhenoCam 28 August 2008)"
+2006-11-01,valley,1500,,,0,"missing: before both archives (movies start January 2007, PhenoCam 28 August 2008)"
+2006-11-01,turtleback,0900,,,0,missing: no pictures in the NPS archive that day
+2006-11-01,turtleback,1200,,,0,missing: no pictures in the NPS archive that day
+2006-11-16,valley,0800,,,0,"missing: before both archives (movies start January 2007, PhenoCam 28 August 2008)"
+2006-11-16,valley,0900,,,0,"missing: before both archives (movies start January 2007, PhenoCam 28 August 2008)"
+2006-11-16,valley,1000,,,0,"missing: before both archives (movies start January 2007, PhenoCam 28 August 2008)"
+2006-11-16,valley,1200,,,0,"missing: before both archives (movies start January 2007, PhenoCam 28 August 2008)"
+2006-11-16,valley,1500,,,0,"missing: before both archives (movies start January 2007, PhenoCam 28 August 2008)"
+2006-11-16,turtleback,0900,,,0,missing: no pictures in the NPS archive that day
+2006-11-16,turtleback,1200,,,0,missing: no pictures in the NPS archive that day
+2007-02-24,halfdome,0800,08:00,img/2007-02-24/halfdome_0800.jpg,29515,clock read in the frame
+2007-02-24,halfdome,0900,09:00,img/2007-02-24/halfdome_0900.jpg,41321,clock read in the frame
+2007-02-24,halfdome,1000,10:01,img/2007-02-24/halfdome_1001.jpg,47426,clock read in the frame
+2007-02-24,halfdome,1200,12:00,img/2007-02-24/halfdome_1200.jpg,56124,clock read in the frame
+2007-02-24,halfdome,1500,15:00,img/2007-02-24/halfdome_1500.jpg,66268,clock read in the frame
+2007-02-24,turtleback,0900,,,0,missing: no pictures in the NPS archive that day
+2007-02-24,turtleback,1200,,,0,missing: no pictures in the NPS archive that day
+2007-03-01,halfdome,0800,08:00,img/2007-03-01/halfdome_0800.jpg,49757,clock fitted from the frames around it
+2007-03-01,halfdome,0900,09:00,img/2007-03-01/halfdome_0900.jpg,55085,clock read in the frame
+2007-03-01,halfdome,1000,10:00,img/2007-03-01/halfdome_1000.jpg,52987,clock read in the frame
+2007-03-01,halfdome,1200,12:00,img/2007-03-01/halfdome_1200.jpg,58351,clock read in the frame
+2007-03-01,halfdome,1500,15:00,img/2007-03-01/halfdome_1500.jpg,56121,clock fitted from the frames around it
+2007-03-01,turtleback,0900,,,0,missing: no pictures in the NPS archive that day
+2007-03-01,turtleback,1200,,,0,missing: no pictures in the NPS archive that day
+2007-03-08,halfdome,0800,08:00,img/2007-03-08/halfdome_0800.jpg,28925,clock read in the frame
+2007-03-08,halfdome,0900,09:00,img/2007-03-08/halfdome_0900.jpg,39160,clock fitted from the frames around it
+2007-03-08,halfdome,1000,10:00,img/2007-03-08/halfdome_1000.jpg,47430,clock read in the frame
+2007-03-08,halfdome,1200,12:00,img/2007-03-08/halfdome_1200.jpg,59691,clock read in the frame
+2007-03-08,halfdome,1500,15:00,img/2007-03-08/halfdome_1500.jpg,56284,clock read in the frame
+2007-03-08,turtleback,0900,,,0,missing: no pictures in the NPS archive that day
+2007-03-08,turtleback,1200,,,0,missing: no pictures in the NPS archive that day
+2007-03-28,halfdome,0800,08:00,img/2007-03-28/halfdome_0800.jpg,32221,"clock read in the frame; printed clock reads as PST against the sun, not the wall clock (PDT): PST used"
+2007-03-28,halfdome,0900,09:00,img/2007-03-28/halfdome_0900.jpg,40778,"clock read in the frame; printed clock reads as PST against the sun, not the wall clock (PDT): PST used"
+2007-03-28,halfdome,1000,10:00,img/2007-03-28/halfdome_1000.jpg,49007,"clock read in the frame; printed clock reads as PST against the sun, not the wall clock (PDT): PST used"
+2007-03-28,halfdome,1200,12:00,img/2007-03-28/halfdome_1200.jpg,63724,"clock read in the frame; printed clock reads as PST against the sun, not the wall clock (PDT): PST used"
+2007-03-28,halfdome,1500,15:00,img/2007-03-28/halfdome_1500.jpg,61252,"clock read in the frame; printed clock reads as PST against the sun, not the wall clock (PDT): PST used"
+2007-03-28,turtleback,0900,,,0,missing: no pictures in the NPS archive that day
+2007-03-28,turtleback,1200,,,0,missing: no pictures in the NPS archive that day
+2007-11-02,halfdome,0800,08:00,img/2007-11-02/halfdome_0800.jpg,29437,"clock read in the frame; printed clock reads as PST against the sun, not the wall clock (PDT): PST used"
+2007-11-02,halfdome,0900,09:00,img/2007-11-02/halfdome_0900.jpg,37896,"clock read in the frame; printed clock reads as PST against the sun, not the wall clock (PDT): PST used"
+2007-11-02,halfdome,1000,10:00,img/2007-11-02/halfdome_1000.jpg,48423,"clock read in the frame; printed clock reads as PST against the sun, not the wall clock (PDT): PST used"
+2007-11-02,halfdome,1200,12:00,img/2007-11-02/halfdome_1200.jpg,54140,"clock read in the frame; printed clock reads as PST against the sun, not the wall clock (PDT): PST used"
+2007-11-02,halfdome,1500,15:00,img/2007-11-02/halfdome_1500.jpg,61995,"clock read in the frame; printed clock reads as PST against the sun, not the wall clock (PDT): PST used"
+2007-11-02,turtleback,0900,09:00,img/2007-11-02/turtleback_0900.jpg,159435,
+2007-11-02,turtleback,1200,12:00,img/2007-11-02/turtleback_1200.jpg,129845,
+2007-12-05,halfdome,0800,07:59,img/2007-12-05/halfdome_0759.jpg,35036,clock read in the frame
+2007-12-05,halfdome,0900,09:00,img/2007-12-05/halfdome_0900.jpg,36134,clock read in the frame
+2007-12-05,halfdome,1000,10:00,img/2007-12-05/halfdome_1000.jpg,41487,clock read in the frame
+2007-12-05,halfdome,1200,12:00,img/2007-12-05/halfdome_1200.jpg,49296,clock read in the frame
+2007-12-05,halfdome,1500,15:00,img/2007-12-05/halfdome_1500.jpg,47684,clock read in the frame
+2007-12-05,turtleback,0900,09:00,img/2007-12-05/turtleback_0900.jpg,106216,
+2007-12-05,turtleback,1200,12:00,img/2007-12-05/turtleback_1200.jpg,113083,
+2007-12-19,halfdome,0800,07:59,img/2007-12-19/halfdome_0759.jpg,53108,clock read in the frame (two readings agree)
+2007-12-19,halfdome,0900,09:01,img/2007-12-19/halfdome_0901.jpg,53296,clock read in the frame (two readings agree)
+2007-12-19,halfdome,1000,10:00,img/2007-12-19/halfdome_1000.jpg,53799,clock read in the frame (two readings agree)
+2007-12-19,halfdome,1200,12:00,img/2007-12-19/halfdome_1200.jpg,51336,clock read in the frame (two readings agree)
+2007-12-19,halfdome,1500,15:00,img/2007-12-19/halfdome_1500.jpg,45497,clock read in the frame (two readings agree)
+2007-12-19,turtleback,0900,09:00,img/2007-12-19/turtleback_0900.jpg,119405,
+2007-12-19,turtleback,1200,12:00,img/2007-12-19/turtleback_1200.jpg,78989,
+2008-01-07,halfdome,0800,08:00,img/2008-01-07/halfdome_0800.jpg,54164,clock fitted from the frames around it
+2008-01-07,halfdome,0900,09:00,img/2008-01-07/halfdome_0900.jpg,48528,clock read in the frame
+2008-01-07,halfdome,1000,10:00,img/2008-01-07/halfdome_1000.jpg,55345,clock read in the frame
+2008-01-07,halfdome,1200,12:00,img/2008-01-07/halfdome_1200.jpg,64237,clock fitted from the frames around it
+2008-01-07,halfdome,1500,15:00,img/2008-01-07/halfdome_1500.jpg,59483,clock read in the frame
+2008-01-07,turtleback,0900,09:00,img/2008-01-07/turtleback_0900.jpg,180814,
+2008-01-07,turtleback,1200,12:00,img/2008-01-07/turtleback_1200.jpg,190522,
+2008-01-09,halfdome,0800,08:00,img/2008-01-09/halfdome_0800.jpg,58585,clock read in the frame
+2008-01-09,halfdome,0900,09:00,img/2008-01-09/halfdome_0900.jpg,54065,clock read in the frame
+2008-01-09,halfdome,1000,10:00,img/2008-01-09/halfdome_1000.jpg,52272,clock read in the frame
+2008-01-09,halfdome,1200,12:00,img/2008-01-09/halfdome_1200.jpg,54552,clock fitted from the frames around it
+2008-01-09,halfdome,1500,15:00,img/2008-01-09/halfdome_1500.jpg,56562,clock read in the frame
+2008-01-09,turtleback,0900,09:00,img/2008-01-09/turtleback_0900.jpg,173078,
+2008-01-09,turtleback,1200,12:00,img/2008-01-09/turtleback_1200.jpg,157198,
+2008-01-26,halfdome,0800,08:00,img/2008-01-26/halfdome_0800.jpg,44988,clock read in the frame
+2008-01-26,halfdome,0900,09:00,img/2008-01-26/halfdome_0900.jpg,42390,clock read in the frame
+2008-01-26,halfdome,1000,10:00,img/2008-01-26/halfdome_1000.jpg,44541,clock read in the frame
+2008-01-26,halfdome,1200,11:57,img/2008-01-26/halfdome_1157.jpg,51248,clock read in the frame
+2008-01-26,halfdome,1500,15:00,img/2008-01-26/halfdome_1500.jpg,57886,clock fitted from the frames around it
+2008-01-26,turtleback,0900,09:00,img/2008-01-26/turtleback_0900.jpg,166167,
+2008-01-26,turtleback,1200,12:00,img/2008-01-26/turtleback_1200.jpg,153447,
+2008-02-04,halfdome,0800,08:00,img/2008-02-04/halfdome_0800.jpg,55658,clock read in the frame
+2008-02-04,halfdome,0900,09:00,img/2008-02-04/halfdome_0900.jpg,44167,clock fitted from the frames around it
+2008-02-04,halfdome,1000,10:00,img/2008-02-04/halfdome_1000.jpg,51221,clock read in the frame
+2008-02-04,halfdome,1200,12:00,img/2008-02-04/halfdome_1200.jpg,57973,clock read in the frame
+2008-02-04,halfdome,1500,15:00,img/2008-02-04/halfdome_1500.jpg,48839,clock read in the frame
+2008-02-04,turtleback,0900,09:00,img/2008-02-04/turtleback_0900.jpg,210878,
+2008-02-04,turtleback,1200,12:00,img/2008-02-04/turtleback_1200.jpg,220882,
+2008-02-05,halfdome,0800,08:00,img/2008-02-05/halfdome_0800.jpg,50358,clock read in the frame
+2008-02-05,halfdome,0900,09:00,img/2008-02-05/halfdome_0900.jpg,40601,clock read in the frame
+2008-02-05,halfdome,1000,10:00,img/2008-02-05/halfdome_1000.jpg,48726,clock read in the frame
+2008-02-05,halfdome,1200,12:00,img/2008-02-05/halfdome_1200.jpg,57960,clock read in the frame
+2008-02-05,halfdome,1500,15:00,img/2008-02-05/halfdome_1500.jpg,62779,clock read in the frame
+2008-02-05,turtleback,0900,09:00,img/2008-02-05/turtleback_0900.jpg,199865,
+2008-02-05,turtleback,1200,12:00,img/2008-02-05/turtleback_1200.jpg,214577,
+2008-02-25,halfdome,0800,07:59,img/2008-02-25/halfdome_0759.jpg,31034,clock read in the frame (two readings agree)
+2008-02-25,halfdome,0900,09:00,img/2008-02-25/halfdome_0900.jpg,44319,clock read in the frame (two readings agree)
+2008-02-25,halfdome,1000,10:00,img/2008-02-25/halfdome_1000.jpg,49575,clock read in the frame (two readings agree)
+2008-02-25,halfdome,1200,11:59,img/2008-02-25/halfdome_1159.jpg,52078,clock read in the frame (two readings agree)
+2008-02-25,halfdome,1500,15:00,img/2008-02-25/halfdome_1500.jpg,53145,clock read in the frame (two readings agree)
+2008-02-25,turtleback,0900,09:00,img/2008-02-25/turtleback_0900.jpg,184132,
+2008-02-25,turtleback,1200,12:00,img/2008-02-25/turtleback_1200.jpg,157286,
+2008-12-16,phenocam,0800,07:29,img/2008-12-16/phenocam_0729.jpg,156375,31 min from the hour
+2008-12-16,phenocam,0900,08:34,img/2008-12-16/phenocam_0834.jpg,164107,26 min from the hour
+2008-12-16,phenocam,1000,10:15,img/2008-12-16/phenocam_1015.jpg,147892,
+2008-12-16,phenocam,1200,12:17,img/2008-12-16/phenocam_1217.jpg,116968,
+2008-12-16,phenocam,1500,15:06,img/2008-12-16/phenocam_1506.jpg,156618,
+2008-12-16,turtleback,0900,09:00,img/2008-12-16/turtleback_0900.jpg,202338,
+2008-12-16,turtleback,1200,12:00,img/2008-12-16/turtleback_1200.jpg,171244,
+2008-12-17,phenocam,0800,08:27,img/2008-12-17/phenocam_0827.jpg,135486,27 min from the hour
+2008-12-17,phenocam,0900,09:25,img/2008-12-17/phenocam_0925.jpg,148983,25 min from the hour
+2008-12-17,phenocam,1000,10:26,img/2008-12-17/phenocam_1026.jpg,164332,26 min from the hour
+2008-12-17,phenocam,1200,12:20,img/2008-12-17/phenocam_1220.jpg,155840,
+2008-12-17,phenocam,1500,15:09,img/2008-12-17/phenocam_1509.jpg,177476,
+2008-12-17,turtleback,0900,09:00,img/2008-12-17/turtleback_0900.jpg,181282,
+2008-12-17,turtleback,1200,12:00,img/2008-12-17/turtleback_1200.jpg,168731,
+2008-12-18,phenocam,0800,08:17,img/2008-12-18/phenocam_0817.jpg,147321,
+2008-12-18,phenocam,0900,09:28,img/2008-12-18/phenocam_0928.jpg,133174,28 min from the hour
+2008-12-18,phenocam,1000,10:17,img/2008-12-18/phenocam_1017.jpg,157695,
+2008-12-18,phenocam,1200,12:15,img/2008-12-18/phenocam_1215.jpg,160924,
+2008-12-18,phenocam,1500,15:07,img/2008-12-18/phenocam_1507.jpg,177876,
+2008-12-18,turtleback,0900,09:00,img/2008-12-18/turtleback_0900.jpg,145826,
+2008-12-18,turtleback,1200,12:00,img/2008-12-18/turtleback_1200.jpg,151754,
+2008-12-26,phenocam,0800,08:06,img/2008-12-26/phenocam_0806.jpg,145413,
+2008-12-26,phenocam,0900,09:06,img/2008-12-26/phenocam_0906.jpg,135564,
+2008-12-26,phenocam,1000,10:10,img/2008-12-26/phenocam_1010.jpg,147214,
+2008-12-26,phenocam,1200,12:06,img/2008-12-26/phenocam_1206.jpg,146883,
+2008-12-26,phenocam,1500,15:05,img/2008-12-26/phenocam_1505.jpg,165422,
+2008-12-26,turtleback,0900,09:00,img/2008-12-26/turtleback_0900.jpg,180714,
+2008-12-26,turtleback,1200,12:00,img/2008-12-26/turtleback_1200.jpg,173217,
+2008-12-27,phenocam,0800,08:06,img/2008-12-27/phenocam_0806.jpg,129892,
+2008-12-27,phenocam,0900,09:05,img/2008-12-27/phenocam_0905.jpg,133702,
+2008-12-27,phenocam,1000,10:05,img/2008-12-27/phenocam_1005.jpg,146165,
+2008-12-27,phenocam,1200,12:05,img/2008-12-27/phenocam_1205.jpg,148868,
+2008-12-27,phenocam,1500,15:05,img/2008-12-27/phenocam_1505.jpg,165097,
+2008-12-27,turtleback,0900,09:00,img/2008-12-27/turtleback_0900.jpg,173507,
+2008-12-27,turtleback,1200,12:00,img/2008-12-27/turtleback_1200.jpg,154531,
+2009-02-10,phenocam,0800,08:05,img/2009-02-10/phenocam_0805.jpg,80880,
+2009-02-10,phenocam,0900,09:05,img/2009-02-10/phenocam_0905.jpg,111351,
+2009-02-10,phenocam,1000,10:05,img/2009-02-10/phenocam_1005.jpg,118157,
+2009-02-10,phenocam,1200,12:05,img/2009-02-10/phenocam_1205.jpg,143467,
+2009-02-10,phenocam,1500,15:05,img/2009-02-10/phenocam_1505.jpg,155764,
+2009-02-10,turtleback,0900,,,0,"missing: NPS archive has 122 pictures that day, none within 2 h (they run 1340-2355)"
+2009-02-10,turtleback,1200,13:40,img/2009-02-10/turtleback_1340.jpg,145070,100 min from the hour
+2009-02-12,phenocam,0800,08:05,img/2009-02-12/phenocam_0805.jpg,113280,
+2009-02-12,phenocam,0900,09:06,img/2009-02-12/phenocam_0906.jpg,125016,
+2009-02-12,phenocam,1000,10:05,img/2009-02-12/phenocam_1005.jpg,133955,
+2009-02-12,phenocam,1200,12:05,img/2009-02-12/phenocam_1205.jpg,134341,
+2009-02-12,phenocam,1500,15:06,img/2009-02-12/phenocam_1506.jpg,145475,
+2009-02-12,turtleback,0900,09:00,img/2009-02-12/turtleback_0900.jpg,184846,
+2009-02-12,turtleback,1200,12:00,img/2009-02-12/turtleback_1200.jpg,178121,
+2009-02-14,phenocam,0800,08:04,img/2009-02-14/phenocam_0804.jpg,80317,
+2009-02-14,phenocam,0900,09:04,img/2009-02-14/phenocam_0904.jpg,103118,
+2009-02-14,phenocam,1000,10:05,img/2009-02-14/phenocam_1005.jpg,115579,
+2009-02-14,phenocam,1200,12:04,img/2009-02-14/phenocam_1204.jpg,116832,
+2009-02-14,phenocam,1500,15:05,img/2009-02-14/phenocam_1505.jpg,140894,
+2009-02-14,turtleback,0900,09:00,img/2009-02-14/turtleback_0900.jpg,204516,
+2009-02-14,turtleback,1200,12:00,img/2009-02-14/turtleback_1200.jpg,207813,
+2009-02-18,phenocam,0800,08:05,img/2009-02-18/phenocam_0805.jpg,116789,
+2009-02-18,phenocam,0900,09:05,img/2009-02-18/phenocam_0905.jpg,143972,
+2009-02-18,phenocam,1000,10:05,img/2009-02-18/phenocam_1005.jpg,148409,
+2009-02-18,phenocam,1200,12:05,img/2009-02-18/phenocam_1205.jpg,148309,
+2009-02-18,phenocam,1500,15:06,img/2009-02-18/phenocam_1506.jpg,156884,
+2009-02-18,turtleback,0900,09:00,img/2009-02-18/turtleback_0900.jpg,221812,
+2009-02-18,turtleback,1200,12:00,img/2009-02-18/turtleback_1200.jpg,201337,
+2009-02-19,phenocam,0800,08:05,img/2009-02-19/phenocam_0805.jpg,77705,
+2009-02-19,phenocam,0900,09:06,img/2009-02-19/phenocam_0906.jpg,102598,
+2009-02-19,phenocam,1000,10:05,img/2009-02-19/phenocam_1005.jpg,110925,
+2009-02-19,phenocam,1200,12:05,img/2009-02-19/phenocam_1205.jpg,129933,
+2009-02-19,phenocam,1500,15:05,img/2009-02-19/phenocam_1505.jpg,151854,
+2009-02-19,turtleback,0900,09:00,img/2009-02-19/turtleback_0900.jpg,178561,
+2009-02-19,turtleback,1200,12:00,img/2009-02-19/turtleback_1200.jpg,170229,
+2009-03-05,valley,0800,,,0,missing: camera down: the movie is one frozen picture
+2009-03-05,valley,0900,,,0,missing: camera down: the movie is one frozen picture
+2009-03-05,valley,1000,,,0,missing: camera down: the movie is one frozen picture
+2009-03-05,valley,1200,,,0,missing: camera down: the movie is one frozen picture
+2009-03-05,valley,1500,,,0,missing: camera down: the movie is one frozen picture
+2009-03-05,turtleback,0900,,,0,missing: no pictures in the NPS archive that day
+2009-03-05,turtleback,1200,,,0,missing: no pictures in the NPS archive that day
+2009-03-23,halfdome,0800,08:00,img/2009-03-23/halfdome_0800.jpg,29688,clock read in the frame (two readings agree)
+2009-03-23,halfdome,0900,09:00,img/2009-03-23/halfdome_0900.jpg,37153,clock read in the frame (two readings agree)
+2009-03-23,halfdome,1000,10:01,img/2009-03-23/halfdome_1001.jpg,39524,clock read in the frame (two readings agree)
+2009-03-23,halfdome,1200,12:01,img/2009-03-23/halfdome_1201.jpg,44899,clock read in the frame (two readings agree)
+2009-03-23,halfdome,1500,14:59,img/2009-03-23/halfdome_1459.jpg,38933,clock read in the frame (two readings agree)
+2009-03-23,turtleback,0900,09:00,img/2009-03-23/turtleback_0900.jpg,18016,"near-uniform picture (cloud or fog at the camera, snow on the lens, or a camera fault)"
+2009-03-23,turtleback,1200,12:00,img/2009-03-23/turtleback_1200.jpg,189959,
+2009-03-24,halfdome,0800,07:58,img/2009-03-24/halfdome_0758.jpg,26773,clock read in the frame (two readings agree)
+2009-03-24,halfdome,0900,09:00,img/2009-03-24/halfdome_0900.jpg,33998,clock read in the frame (two readings agree)
+2009-03-24,halfdome,1000,10:00,img/2009-03-24/halfdome_1000.jpg,37756,clock read in the frame (two readings agree)
+2009-03-24,halfdome,1200,12:00,img/2009-03-24/halfdome_1200.jpg,50284,"clock fitted from the frames around it (small printed clock, hard to read: may be off by up to about 20 min)"
+2009-03-24,halfdome,1500,15:00,img/2009-03-24/halfdome_1500.jpg,49308,clock read in the frame (two readings agree)
+2009-03-24,turtleback,0900,09:00,img/2009-03-24/turtleback_0900.jpg,161823,
+2009-03-24,turtleback,1200,12:00,img/2009-03-24/turtleback_1200.jpg,150772,
+2009-12-08,phenocam,0800,08:01,img/2009-12-08/phenocam_0801.jpg,148280,
+2009-12-08,phenocam,0900,09:00,img/2009-12-08/phenocam_0900.jpg,163385,
+2009-12-08,phenocam,1000,10:01,img/2009-12-08/phenocam_1001.jpg,145143,
+2009-12-08,phenocam,1200,12:01,img/2009-12-08/phenocam_1201.jpg,176961,
+2009-12-08,phenocam,1500,15:00,img/2009-12-08/phenocam_1500.jpg,177149,
+2009-12-08,turtleback,0900,09:00,img/2009-12-08/turtleback_0900.jpg,175204,
+2009-12-08,turtleback,1200,12:00,img/2009-12-08/turtleback_1200.jpg,172886,
+2009-12-09,phenocam,0800,08:00,img/2009-12-09/phenocam_0800.jpg,136054,
+2009-12-09,valley,0900,,,0,missing: no PhenoCam picture near this hour and halfdome.net has no Ahwahnee movie that day
+2009-12-09,phenocam,1000,10:01,img/2009-12-09/phenocam_1001.jpg,132404,
+2009-12-09,phenocam,1200,12:00,img/2009-12-09/phenocam_1200.jpg,176902,
+2009-12-09,phenocam,1500,15:00,img/2009-12-09/phenocam_1500.jpg,173634,
+2009-12-09,turtleback,0900,09:00,img/2009-12-09/turtleback_0900.jpg,157740,
+2009-12-09,turtleback,1200,12:00,img/2009-12-09/turtleback_1200.jpg,152301,
+2009-12-10,phenocam,0800,08:00,img/2009-12-10/phenocam_0800.jpg,138700,
+2009-12-10,phenocam,0900,09:01,img/2009-12-10/phenocam_0901.jpg,131158,
+2009-12-10,phenocam,1000,10:00,img/2009-12-10/phenocam_1000.jpg,140012,
+2009-12-10,phenocam,1200,12:00,img/2009-12-10/phenocam_1200.jpg,146634,
+2009-12-10,phenocam,1500,15:00,img/2009-12-10/phenocam_1500.jpg,136243,
+2009-12-10,turtleback,0900,09:00,img/2009-12-10/turtleback_0900.jpg,154568,
+2009-12-10,turtleback,1200,12:00,img/2009-12-10/turtleback_1200.jpg,136010,
+2010-01-23,phenocam,0800,08:00,img/2010-01-23/phenocam_0800.jpg,152733,
+2010-01-23,phenocam,0900,09:00,img/2010-01-23/phenocam_0900.jpg,142977,
+2010-01-23,phenocam,1000,10:00,img/2010-01-23/phenocam_1000.jpg,136188,
+2010-01-23,phenocam,1200,12:00,img/2010-01-23/phenocam_1200.jpg,143638,
+2010-01-23,phenocam,1500,15:00,img/2010-01-23/phenocam_1500.jpg,175239,
+2010-01-23,turtleback,0900,,,0,missing: no pictures in the NPS archive that day
+2010-01-23,turtleback,1200,,,0,missing: no pictures in the NPS archive that day
+2010-01-24,phenocam,0800,08:00,img/2010-01-24/phenocam_0800.jpg,130021,
+2010-01-24,phenocam,0900,09:00,img/2010-01-24/phenocam_0900.jpg,148434,
+2010-01-24,phenocam,1000,10:00,img/2010-01-24/phenocam_1000.jpg,143310,
+2010-01-24,phenocam,1200,12:00,img/2010-01-24/phenocam_1200.jpg,140417,
+2010-01-24,phenocam,1500,15:00,img/2010-01-24/phenocam_1500.jpg,134555,
+2010-01-24,turtleback,0900,,,0,missing: no pictures in the NPS archive that day
+2010-01-24,turtleback,1200,,,0,missing: no pictures in the NPS archive that day
+2010-01-26,phenocam,0800,08:00,img/2010-01-26/phenocam_0800.jpg,104346,
+2010-01-26,phenocam,0900,09:01,img/2010-01-26/phenocam_0901.jpg,125328,
+2010-01-26,phenocam,1000,10:00,img/2010-01-26/phenocam_1000.jpg,125794,
+2010-01-26,phenocam,1200,12:00,img/2010-01-26/phenocam_1200.jpg,131932,
+2010-01-26,phenocam,1500,15:01,img/2010-01-26/phenocam_1501.jpg,146463,
+2010-01-26,turtleback,0900,,,0,missing: the nearest NPS picture (10:34) is closer to the other hour
+2010-01-26,turtleback,1200,12:00,img/2010-01-26/turtleback_1200.jpg,145516,
+2010-02-13,phenocam,0800,08:01,img/2010-02-13/phenocam_0801.jpg,97273,
+2010-02-13,phenocam,0900,09:01,img/2010-02-13/phenocam_0901.jpg,123451,
+2010-02-13,phenocam,1000,10:00,img/2010-02-13/phenocam_1000.jpg,141311,
+2010-02-13,valley,1200,,,0,"missing: PhenoCam has no picture near this hour; the movie was not fetched because PhenoCam has 8, 9 and 10 AM"
+2010-02-13,valley,1500,,,0,"missing: PhenoCam has no picture near this hour; the movie was not fetched because PhenoCam has 8, 9 and 10 AM"
+2010-02-13,turtleback,0900,09:00,img/2010-02-13/turtleback_0900.jpg,114819,
+2010-02-13,turtleback,1200,12:00,img/2010-02-13/turtleback_1200.jpg,108499,
+2010-02-22,phenocam,0800,08:00,img/2010-02-22/phenocam_0800.jpg,112905,
+2010-02-22,phenocam,0900,09:00,img/2010-02-22/phenocam_0900.jpg,150707,
+2010-02-22,phenocam,1000,10:00,img/2010-02-22/phenocam_1000.jpg,145012,
+2010-02-22,valley,1200,,,0,"missing: PhenoCam has no picture near this hour; the movie was not fetched because PhenoCam has 8, 9 and 10 AM"
+2010-02-22,phenocam,1500,15:00,img/2010-02-22/phenocam_1500.jpg,172504,
+2010-02-22,turtleback,0900,09:00,img/2010-02-22/turtleback_0900.jpg,204537,
+2010-02-22,turtleback,1200,12:00,img/2010-02-22/turtleback_1200.jpg,158033,
+2010-02-23,phenocam,0800,08:00,img/2010-02-23/phenocam_0800.jpg,92613,
+2010-02-23,phenocam,0900,09:01,img/2010-02-23/phenocam_0901.jpg,115400,
+2010-02-23,phenocam,1000,10:01,img/2010-02-23/phenocam_1001.jpg,135607,
+2010-02-23,phenocam,1200,12:00,img/2010-02-23/phenocam_1200.jpg,135726,
+2010-02-23,phenocam,1500,15:00,img/2010-02-23/phenocam_1500.jpg,129649,
+2010-02-23,turtleback,0900,09:00,img/2010-02-23/turtleback_0900.jpg,128293,
+2010-02-23,turtleback,1200,12:00,img/2010-02-23/turtleback_1200.jpg,101516,
+2010-03-05,phenocam,0800,08:00,img/2010-03-05/phenocam_0800.jpg,91446,
+2010-03-05,phenocam,0900,09:00,img/2010-03-05/phenocam_0900.jpg,135972,
+2010-03-05,phenocam,1000,10:00,img/2010-03-05/phenocam_1000.jpg,165396,
+2010-03-05,phenocam,1200,12:00,img/2010-03-05/phenocam_1200.jpg,151698,
+2010-03-05,phenocam,1500,15:00,img/2010-03-05/phenocam_1500.jpg,130071,
+2010-03-05,turtleback,0900,09:00,img/2010-03-05/turtleback_0900.jpg,169479,
+2010-03-05,turtleback,1200,12:00,img/2010-03-05/turtleback_1200.jpg,129924,
+2010-03-07,phenocam,0800,08:00,img/2010-03-07/phenocam_0800.jpg,84507,
+2010-03-07,phenocam,0900,09:00,img/2010-03-07/phenocam_0900.jpg,112947,
+2010-03-07,phenocam,1000,10:00,img/2010-03-07/phenocam_1000.jpg,142221,
+2010-03-07,phenocam,1200,12:00,img/2010-03-07/phenocam_1200.jpg,178539,
+2010-03-07,phenocam,1500,15:00,img/2010-03-07/phenocam_1500.jpg,142666,
+2010-03-07,turtleback,0900,09:00,img/2010-03-07/turtleback_0900.jpg,140426,
+2010-03-07,turtleback,1200,12:00,img/2010-03-07/turtleback_1200.jpg,127867,
+2010-03-09,phenocam,0800,08:00,img/2010-03-09/phenocam_0800.jpg,111631,
+2010-03-09,halfdome,0900,09:01,img/2010-03-09/halfdome_0901.jpg,43920,"clock fitted from the frames around it (small printed clock, hard to read: may be off by up to about 20 min)"
+2010-03-09,phenocam,1000,10:00,img/2010-03-09/phenocam_1000.jpg,119473,
+2010-03-09,phenocam,1200,12:00,img/2010-03-09/phenocam_1200.jpg,198498,
+2010-03-09,phenocam,1500,15:00,img/2010-03-09/phenocam_1500.jpg,97323,
+2010-03-09,turtleback,0900,09:00,img/2010-03-09/turtleback_0900.jpg,186611,
+2010-03-09,turtleback,1200,12:00,img/2010-03-09/turtleback_1200.jpg,127445,
+2010-03-11,phenocam,0800,08:00,img/2010-03-11/phenocam_0800.jpg,83242,
+2010-03-11,phenocam,0900,09:00,img/2010-03-11/phenocam_0900.jpg,113746,
+2010-03-11,phenocam,1000,10:00,img/2010-03-11/phenocam_1000.jpg,141893,
+2010-03-11,phenocam,1200,12:00,img/2010-03-11/phenocam_1200.jpg,168052,
+2010-03-11,phenocam,1500,15:00,img/2010-03-11/phenocam_1500.jpg,148488,
+2010-03-11,turtleback,0900,09:00,img/2010-03-11/turtleback_0900.jpg,132138,
+2010-03-11,turtleback,1200,12:00,img/2010-03-11/turtleback_1200.jpg,115355,
+2010-04-01,phenocam,0800,08:00,img/2010-04-01/phenocam_0800.jpg,76184,
+2010-04-01,halfdome,0900,09:00,img/2010-04-01/halfdome_0900.jpg,35774,clock read in the frame (two readings agree); clock reads agree poorly (59%): times less certain
+2010-04-01,phenocam,1000,10:01,img/2010-04-01/phenocam_1001.jpg,136760,
+2010-04-01,phenocam,1200,12:01,img/2010-04-01/phenocam_1201.jpg,137668,
+2010-04-01,phenocam,1500,15:00,img/2010-04-01/phenocam_1500.jpg,115922,
+2010-04-01,turtleback,0900,09:00,img/2010-04-01/turtleback_0900.jpg,144485,
+2010-04-01,turtleback,1200,12:00,img/2010-04-01/turtleback_1200.jpg,106094,
+2010-04-06,phenocam,0800,08:00,img/2010-04-06/phenocam_0800.jpg,88273,
+2010-04-06,phenocam,0900,09:00,img/2010-04-06/phenocam_0900.jpg,96959,
+2010-04-06,phenocam,1000,10:00,img/2010-04-06/phenocam_1000.jpg,100982,
+2010-04-06,phenocam,1200,12:00,img/2010-04-06/phenocam_1200.jpg,122327,
+2010-04-06,phenocam,1500,15:01,img/2010-04-06/phenocam_1501.jpg,152787,
+2010-04-06,turtleback,0900,09:00,img/2010-04-06/turtleback_0900.jpg,190660,
+2010-04-06,turtleback,1200,12:00,img/2010-04-06/turtleback_1200.jpg,174360,
+2010-04-13,phenocam,0800,08:00,img/2010-04-13/phenocam_0800.jpg,93618,
+2010-04-13,phenocam,0900,09:00,img/2010-04-13/phenocam_0900.jpg,100881,
+2010-04-13,phenocam,1000,10:00,img/2010-04-13/phenocam_1000.jpg,103191,
+2010-04-13,phenocam,1200,12:01,img/2010-04-13/phenocam_1201.jpg,200762,
+2010-04-13,phenocam,1500,15:00,img/2010-04-13/phenocam_1500.jpg,143145,
+2010-04-13,turtleback,0900,09:00,img/2010-04-13/turtleback_0900.jpg,182249,
+2010-04-13,turtleback,1200,12:00,img/2010-04-13/turtleback_1200.jpg,141170,
+2010-11-24,phenocam,0800,08:00,img/2010-11-24/phenocam_0800.jpg,99987,
+2010-11-24,phenocam,0900,09:00,img/2010-11-24/phenocam_0900.jpg,141951,
+2010-11-24,phenocam,1000,10:00,img/2010-11-24/phenocam_1000.jpg,173436,
+2010-11-24,valley,1200,,,0,"missing: PhenoCam has no picture near this hour; the movie was not fetched because PhenoCam has 8, 9 and 10 AM"
+2010-11-24,phenocam,1500,15:00,img/2010-11-24/phenocam_1500.jpg,143914,
+2010-11-24,turtleback,0900,09:00,img/2010-11-24/turtleback_0900.jpg,170192,
+2010-11-24,turtleback,1200,12:00,img/2010-11-24/turtleback_1200.jpg,177850,
+2010-11-25,phenocam,0800,08:00,img/2010-11-25/phenocam_0800.jpg,87348,
+2010-11-25,phenocam,0900,09:00,img/2010-11-25/phenocam_0900.jpg,123386,
+2010-11-25,phenocam,1000,10:00,img/2010-11-25/phenocam_1000.jpg,159789,
+2010-11-25,phenocam,1200,12:00,img/2010-11-25/phenocam_1200.jpg,206873,
+2010-11-25,phenocam,1500,15:00,img/2010-11-25/phenocam_1500.jpg,203719,
+2010-11-25,turtleback,0900,09:00,img/2010-11-25/turtleback_0900.jpg,166616,
+2010-11-25,turtleback,1200,12:00,img/2010-11-25/turtleback_1200.jpg,175312,
+2010-11-28,phenocam,0800,08:00,img/2010-11-28/phenocam_0800.jpg,143460,
+2010-11-28,phenocam,0900,09:00,img/2010-11-28/phenocam_0900.jpg,172502,
+2010-11-28,phenocam,1000,10:00,img/2010-11-28/phenocam_1000.jpg,184190,
+2010-11-28,phenocam,1200,12:00,img/2010-11-28/phenocam_1200.jpg,238282,
+2010-11-28,phenocam,1500,15:00,img/2010-11-28/phenocam_1500.jpg,216845,
+2010-11-28,turtleback,0900,09:00,img/2010-11-28/turtleback_0900.jpg,164954,
+2010-11-28,turtleback,1200,12:00,img/2010-11-28/turtleback_1200.jpg,170666,
+2010-11-29,phenocam,0800,08:00,img/2010-11-29/phenocam_0800.jpg,124862,
+2010-11-29,phenocam,0900,09:00,img/2010-11-29/phenocam_0900.jpg,134689,
+2010-11-29,phenocam,1000,10:00,img/2010-11-29/phenocam_1000.jpg,169421,
+2010-11-29,phenocam,1200,12:00,img/2010-11-29/phenocam_1200.jpg,218365,
+2010-11-29,phenocam,1500,15:00,img/2010-11-29/phenocam_1500.jpg,207201,
+2010-11-29,turtleback,0900,09:00,img/2010-11-29/turtleback_0900.jpg,149517,
+2010-11-29,turtleback,1200,12:00,img/2010-11-29/turtleback_1200.jpg,166743,
+2010-12-30,phenocam,0800,08:00,img/2010-12-30/phenocam_0800.jpg,128341,
+2010-12-30,phenocam,0900,09:00,img/2010-12-30/phenocam_0900.jpg,161508,
+2010-12-30,phenocam,1000,10:00,img/2010-12-30/phenocam_1000.jpg,172194,
+2010-12-30,valley,1200,,,0,"missing: PhenoCam has no picture near this hour; the movie was not fetched because PhenoCam has 8, 9 and 10 AM"
+2010-12-30,phenocam,1500,15:00,img/2010-12-30/phenocam_1500.jpg,136707,
+2010-12-30,turtleback,0900,09:00,img/2010-12-30/turtleback_0900.jpg,173964,
+2010-12-30,turtleback,1200,12:00,img/2010-12-30/turtleback_1200.jpg,195063,
+2010-12-31,phenocam,0800,08:00,img/2010-12-31/phenocam_0800.jpg,120765,
+2010-12-31,phenocam,0900,09:00,img/2010-12-31/phenocam_0900.jpg,150048,
+2010-12-31,phenocam,1000,10:00,img/2010-12-31/phenocam_1000.jpg,165103,
+2010-12-31,phenocam,1200,12:00,img/2010-12-31/phenocam_1200.jpg,205741,
+2010-12-31,phenocam,1500,15:00,img/2010-12-31/phenocam_1500.jpg,167272,
+2010-12-31,turtleback,0900,09:00,img/2010-12-31/turtleback_0900.jpg,157655,
+2010-12-31,turtleback,1200,12:00,img/2010-12-31/turtleback_1200.jpg,191378,
+2011-01-03,halfdome,0800,08:00,img/2011-01-03/halfdome_0800.jpg,62733,clock read in the frame (two readings agree)
+2011-01-03,halfdome,0900,09:00,img/2011-01-03/halfdome_0900.jpg,78138,clock read in the frame (two readings agree)
+2011-01-03,halfdome,1000,10:00,img/2011-01-03/halfdome_1000.jpg,82196,clock read in the frame (two readings agree)
+2011-01-03,halfdome,1200,12:00,img/2011-01-03/halfdome_1200.jpg,92379,clock read in the frame (two readings agree)
+2011-01-03,phenocam,1500,15:00,img/2011-01-03/phenocam_1500.jpg,163183,
+2011-01-03,turtleback,0900,09:00,img/2011-01-03/turtleback_0900.jpg,152985,
+2011-01-03,turtleback,1200,12:00,img/2011-01-03/turtleback_1200.jpg,166268,
+2011-01-04,phenocam,0800,08:00,img/2011-01-04/phenocam_0800.jpg,116820,
+2011-01-04,phenocam,0900,09:00,img/2011-01-04/phenocam_0900.jpg,156598,
+2011-01-04,phenocam,1000,10:00,img/2011-01-04/phenocam_1000.jpg,162899,
+2011-01-04,valley,1200,,,0,"missing: PhenoCam has no picture near this hour; the movie was not fetched because PhenoCam has 8, 9 and 10 AM"
+2011-01-04,phenocam,1500,15:00,img/2011-01-04/phenocam_1500.jpg,182619,
+2011-01-04,turtleback,0900,09:00,img/2011-01-04/turtleback_0900.jpg,132374,
+2011-01-04,turtleback,1200,12:00,img/2011-01-04/turtleback_1200.jpg,154186,
+2011-01-31,phenocam,0800,08:00,img/2011-01-31/phenocam_0800.jpg,94164,
+2011-01-31,phenocam,0900,09:00,img/2011-01-31/phenocam_0900.jpg,109902,
+2011-01-31,phenocam,1000,10:00,img/2011-01-31/phenocam_1000.jpg,143731,
+2011-01-31,phenocam,1200,12:00,img/2011-01-31/phenocam_1200.jpg,167439,
+2011-01-31,phenocam,1500,15:00,img/2011-01-31/phenocam_1500.jpg,215951,
+2011-01-31,turtleback,0900,09:00,img/2011-01-31/turtleback_0900.jpg,154604,
+2011-01-31,turtleback,1200,12:00,img/2011-01-31/turtleback_1200.jpg,145770,
+2011-02-01,phenocam,0800,08:00,img/2011-02-01/phenocam_0800.jpg,97498,
+2011-02-01,phenocam,0900,09:00,img/2011-02-01/phenocam_0900.jpg,113395,
+2011-02-01,phenocam,1000,10:00,img/2011-02-01/phenocam_1000.jpg,129453,
+2011-02-01,phenocam,1200,12:00,img/2011-02-01/phenocam_1200.jpg,164817,
+2011-02-01,phenocam,1500,15:00,img/2011-02-01/phenocam_1500.jpg,216908,
+2011-02-01,turtleback,0900,09:00,img/2011-02-01/turtleback_0900.jpg,122938,
+2011-02-01,turtleback,1200,12:00,img/2011-02-01/turtleback_1200.jpg,144427,
+2011-02-20,halfdome,0800,08:00,img/2011-02-20/halfdome_0800.jpg,40497,clock read in the frame (two readings agree)
+2011-02-20,halfdome,0900,09:05,img/2011-02-20/halfdome_0905.jpg,58666,clock read in the frame (two readings agree)
+2011-02-20,halfdome,1000,10:00,img/2011-02-20/halfdome_1000.jpg,83166,clock read in the frame (two readings agree)
+2011-02-20,halfdome,1200,12:00,img/2011-02-20/halfdome_1200.jpg,95199,clock read in the frame (two readings agree)
+2011-02-20,halfdome,1500,15:00,img/2011-02-20/halfdome_1500.jpg,106319,clock read in the frame (two readings agree)
+2011-02-20,turtleback,0900,09:00,img/2011-02-20/turtleback_0900.jpg,207156,
+2011-02-20,turtleback,1200,12:00,img/2011-02-20/turtleback_1200.jpg,206946,
+2011-02-26,halfdome,0800,08:00,img/2011-02-26/halfdome_0800.jpg,58542,clock read in the frame (two readings agree)
+2011-02-26,halfdome,0900,09:00,img/2011-02-26/halfdome_0900.jpg,67254,clock read in the frame (two readings agree)
+2011-02-26,halfdome,1000,10:00,img/2011-02-26/halfdome_1000.jpg,84013,clock read in the frame (two readings agree)
+2011-02-26,halfdome,1200,12:00,img/2011-02-26/halfdome_1200.jpg,84400,clock read in the frame (two readings agree)
+2011-02-26,halfdome,1500,15:00,img/2011-02-26/halfdome_1500.jpg,88105,clock read in the frame (two readings agree)
+2011-02-26,turtleback,0900,09:00,img/2011-02-26/turtleback_0900.jpg,15089,"near-uniform picture (cloud or fog at the camera, snow on the lens, or a camera fault)"
+2011-02-26,turtleback,1200,12:00,img/2011-02-26/turtleback_1200.jpg,166205,
+2011-02-27,halfdome,0800,08:00,img/2011-02-27/halfdome_0800.jpg,45627,clock read in the frame (two readings agree)
+2011-02-27,halfdome,0900,09:00,img/2011-02-27/halfdome_0900.jpg,64763,clock read in the frame (two readings agree)
+2011-02-27,halfdome,1000,10:00,img/2011-02-27/halfdome_1000.jpg,80398,clock read in the frame (two readings agree)
+2011-02-27,halfdome,1200,12:00,img/2011-02-27/halfdome_1200.jpg,93709,clock read in the frame (two readings agree)
+2011-02-27,halfdome,1500,15:00,img/2011-02-27/halfdome_1500.jpg,109821,clock read in the frame (two readings agree)
+2011-02-27,turtleback,0900,09:00,img/2011-02-27/turtleback_0900.jpg,187036,
+2011-02-27,turtleback,1200,12:00,img/2011-02-27/turtleback_1200.jpg,174320,
+2011-03-14,halfdome,0800,08:00,img/2011-03-14/halfdome_0800.jpg,61141,clock read in the frame (two readings agree)
+2011-03-14,halfdome,0900,09:01,img/2011-03-14/halfdome_0901.jpg,60095,clock read in the frame (two readings agree)
+2011-03-14,halfdome,1000,10:00,img/2011-03-14/halfdome_1000.jpg,78720,clock read in the frame (two readings agree)
+2011-03-14,halfdome,1200,12:00,img/2011-03-14/halfdome_1200.jpg,80637,clock read in the frame (two readings agree)
+2011-03-14,phenocam,1500,15:00,img/2011-03-14/phenocam_1500.jpg,6725,PhenoCam kept only a 160x120 thumbnail
+2011-03-14,turtleback,0900,09:00,img/2011-03-14/turtleback_0900.jpg,118144,
+2011-03-14,turtleback,1200,12:00,img/2011-03-14/turtleback_1200.jpg,128616,
+2011-03-22,valley,0800,,,0,"missing: printed clock could not be followed (reads agree 37%, 60 s a frame)"
+2011-03-22,valley,0900,,,0,"missing: printed clock could not be followed (reads agree 37%, 60 s a frame)"
+2011-03-22,phenocam,1000,10:00,img/2011-03-22/phenocam_1000.jpg,4400,"PhenoCam kept only a 160x120 thumbnail; dark picture (night, covered lens or camera down)"
+2011-03-22,valley,1200,,,0,"missing: printed clock could not be followed (reads agree 37%, 60 s a frame)"
+2011-03-22,valley,1500,,,0,"missing: printed clock could not be followed (reads agree 37%, 60 s a frame)"
+2011-03-22,turtleback,0900,,,0,missing: no pictures in the NPS archive that day
+2011-03-22,turtleback,1200,,,0,missing: no pictures in the NPS archive that day
+2011-05-16,halfdome,0800,08:01,img/2011-05-16/halfdome_0801.jpg,42969,clock read in the frame (two readings agree)
+2011-05-16,halfdome,0900,09:02,img/2011-05-16/halfdome_0902.jpg,68204,clock read in the frame (two readings agree)
+2011-05-16,halfdome,1000,10:00,img/2011-05-16/halfdome_1000.jpg,67445,clock read in the frame (two readings agree)
+2011-05-16,halfdome,1200,12:03,img/2011-05-16/halfdome_1203.jpg,58950,clock read in the frame (two readings agree)
+2011-05-16,halfdome,1500,14:59,img/2011-05-16/halfdome_1459.jpg,73550,clock read in the frame (two readings agree)
+2011-05-16,turtleback,0900,09:00,img/2011-05-16/turtleback_0900.jpg,148379,
+2011-05-16,turtleback,1200,12:00,img/2011-05-16/turtleback_1200.jpg,116452,
+2012-02-15,halfdome,0800,08:00,img/2012-02-15/halfdome_0800.jpg,70399,"clock fitted from the frames around it (small printed clock, hard to read: may be off by up to about 20 min)"
+2012-02-15,halfdome,0900,08:59,img/2012-02-15/halfdome_0859.jpg,87166,clock read in the frame (two readings agree)
+2012-02-15,halfdome,1000,10:00,img/2012-02-15/halfdome_1000.jpg,105970,clock read in the frame (two readings agree)
+2012-02-15,halfdome,1200,12:00,img/2012-02-15/halfdome_1200.jpg,112781,clock read in the frame (two readings agree)
+2012-02-15,halfdome,1500,14:59,img/2012-02-15/halfdome_1459.jpg,118597,clock read in the frame (two readings agree)
+2012-02-15,turtleback,0900,09:00,img/2012-02-15/turtleback_0900.jpg,136899,
+2012-02-15,turtleback,1200,12:00,img/2012-02-15/turtleback_1200.jpg,16219,
+2012-02-16,halfdome,0800,08:00,img/2012-02-16/halfdome_0800.jpg,108213,clock read in the frame (two readings agree)
+2012-02-16,halfdome,0900,08:59,img/2012-02-16/halfdome_0859.jpg,94758,clock read in the frame (two readings agree)
+2012-02-16,halfdome,1000,10:00,img/2012-02-16/halfdome_1000.jpg,114174,clock read in the frame (two readings agree)
+2012-02-16,halfdome,1200,12:00,img/2012-02-16/halfdome_1200.jpg,119816,clock read in the frame (two readings agree)
+2012-02-16,halfdome,1500,14:59,img/2012-02-16/halfdome_1459.jpg,129456,clock read in the frame (two readings agree)
+2012-02-16,turtleback,0900,09:00,img/2012-02-16/turtleback_0900.jpg,144177,
+2012-02-16,turtleback,1200,12:00,img/2012-02-16/turtleback_1200.jpg,143449,
+2012-03-02,halfdome,0800,08:00,img/2012-03-02/halfdome_0800.jpg,66181,clock read in the frame (two readings agree)
+2012-03-02,halfdome,0900,09:08,img/2012-03-02/halfdome_0908.jpg,87449,clock read in the frame (two readings agree)
+2012-03-02,halfdome,1000,10:01,img/2012-03-02/halfdome_1001.jpg,92575,clock read in the frame (two readings agree)
+2012-03-02,halfdome,1200,12:00,img/2012-03-02/halfdome_1200.jpg,110756,clock read in the frame (two readings agree)
+2012-03-02,halfdome,1500,15:02,img/2012-03-02/halfdome_1502.jpg,111262,clock read in the frame (two readings agree)
+2012-03-02,turtleback,0900,09:00,img/2012-03-02/turtleback_0900.jpg,134392,
+2012-03-02,turtleback,1200,12:00,img/2012-03-02/turtleback_1200.jpg,137059,
+2012-03-05,halfdome,0800,08:05,img/2012-03-05/halfdome_0805.jpg,63335,clock read in the frame (two readings agree)
+2012-03-05,halfdome,0900,09:00,img/2012-03-05/halfdome_0900.jpg,74162,clock read in the frame (two readings agree)
+2012-03-05,halfdome,1000,10:00,img/2012-03-05/halfdome_1000.jpg,80738,clock read in the frame (two readings agree)
+2012-03-05,halfdome,1200,12:02,img/2012-03-05/halfdome_1202.jpg,98910,clock read in the frame (two readings agree)
+2012-03-05,halfdome,1500,14:58,img/2012-03-05/halfdome_1458.jpg,112281,"clock fitted from the frames around it (small printed clock, hard to read: may be off by up to about 20 min)"
+2012-03-05,turtleback,0900,09:00,img/2012-03-05/turtleback_0900.jpg,146511,
+2012-03-05,turtleback,1200,12:00,img/2012-03-05/turtleback_1200.jpg,125512,
+2012-03-11,halfdome,0800,08:00,img/2012-03-11/halfdome_0800.jpg,50269,"frame picked by hand from the printed clock: the camera clock was put forward during this day (PST printed in the morning, PDT in the afternoon); frame picked by hand from the printed clock: the camera clock was put forward during this day (PST printed in the morning, PDT in the afternoon)"
+2012-03-11,halfdome,0900,09:01,img/2012-03-11/halfdome_0901.jpg,61444,"frame picked by hand from the printed clock: the camera clock was put forward during this day (PST printed in the morning, PDT in the afternoon); frame picked by hand from the printed clock: the camera clock was put forward during this day (PST printed in the morning, PDT in the afternoon)"
+2012-03-11,halfdome,1000,10:01,img/2012-03-11/halfdome_1001.jpg,67739,"frame picked by hand from the printed clock: the camera clock was put forward during this day (PST printed in the morning, PDT in the afternoon); frame picked by hand from the printed clock: the camera clock was put forward during this day (PST printed in the morning, PDT in the afternoon)"
+2012-03-11,halfdome,1200,12:00,img/2012-03-11/halfdome_1200.jpg,68425,"frame picked by hand from the printed clock: the camera clock was put forward during this day (PST printed in the morning, PDT in the afternoon); frame picked by hand from the printed clock: the camera clock was put forward during this day (PST printed in the morning, PDT in the afternoon)"
+2012-03-11,halfdome,1500,15:00,img/2012-03-11/halfdome_1500.jpg,81909,"frame picked by hand from the printed clock: the camera clock was put forward during this day (PST printed in the morning, PDT in the afternoon); frame picked by hand from the printed clock: the camera clock was put forward during this day (PST printed in the morning, PDT in the afternoon)"
+2012-03-11,turtleback,0900,09:00,img/2012-03-11/turtleback_0900.jpg,104900,
+2012-03-11,turtleback,1200,12:00,img/2012-03-11/turtleback_1200.jpg,93322,
+2012-03-19,halfdome,0800,07:58,img/2012-03-19/halfdome_0758.jpg,77227,clock read in the frame (two readings agree)
+2012-03-19,halfdome,0900,09:00,img/2012-03-19/halfdome_0900.jpg,82014,clock read in the frame (two readings agree)
+2012-03-19,halfdome,1000,09:58,img/2012-03-19/halfdome_0958.jpg,86383,clock read in the frame (two readings agree)
+2012-03-19,halfdome,1200,11:58,img/2012-03-19/halfdome_1158.jpg,97219,clock read in the frame (two readings agree)
+2012-03-19,halfdome,1500,14:58,img/2012-03-19/halfdome_1458.jpg,87013,clock read in the frame (two readings agree)
+2012-03-19,turtleback,0900,09:00,img/2012-03-19/turtleback_0900.jpg,193583,
+2012-03-19,turtleback,1200,12:00,img/2012-03-19/turtleback_1200.jpg,183117,
+2012-03-20,halfdome,0800,08:01,img/2012-03-20/halfdome_0801.jpg,65459,"clock fitted from the frames around it (small printed clock, hard to read: may be off by up to about 20 min)"
+2012-03-20,halfdome,0900,08:59,img/2012-03-20/halfdome_0859.jpg,76707,"clock fitted from the frames around it (small printed clock, hard to read: may be off by up to about 20 min)"
+2012-03-20,halfdome,1000,10:01,img/2012-03-20/halfdome_1001.jpg,77774,clock read in the frame (two readings agree)
+2012-03-20,halfdome,1200,12:00,img/2012-03-20/halfdome_1200.jpg,87573,clock read in the frame (two readings agree)
+2012-03-20,halfdome,1500,15:01,img/2012-03-20/halfdome_1501.jpg,73895,clock read in the frame (two readings agree)
+2012-03-20,turtleback,0900,09:00,img/2012-03-20/turtleback_0900.jpg,214274,
+2012-03-20,turtleback,1200,12:00,img/2012-03-20/turtleback_1200.jpg,172295,
+2012-03-21,halfdome,0800,08:01,img/2012-03-21/halfdome_0801.jpg,55577,clock read in the frame (two readings agree)
+2012-03-21,halfdome,0900,09:03,img/2012-03-21/halfdome_0903.jpg,71581,clock read in the frame (two readings agree)
+2012-03-21,halfdome,1000,09:59,img/2012-03-21/halfdome_0959.jpg,76450,clock read in the frame (two readings agree)
+2012-03-21,halfdome,1200,12:00,img/2012-03-21/halfdome_1200.jpg,90275,clock read in the frame (two readings agree)
+2012-03-21,halfdome,1500,15:00,img/2012-03-21/halfdome_1500.jpg,120245,clock read in the frame (two readings agree)
+2012-03-21,turtleback,0900,09:00,img/2012-03-21/turtleback_0900.jpg,157001,
+2012-03-21,turtleback,1200,12:00,img/2012-03-21/turtleback_1200.jpg,153482,
+2012-04-15,phenocam,0800,08:00,img/2012-04-15/phenocam_0800.jpg,104028,
+2012-04-15,phenocam,0900,09:00,img/2012-04-15/phenocam_0900.jpg,139196,
+2012-04-15,phenocam,1000,10:00,img/2012-04-15/phenocam_1000.jpg,155961,
+2012-04-15,phenocam,1200,12:00,img/2012-04-15/phenocam_1200.jpg,197064,
+2012-04-15,phenocam,1500,15:00,img/2012-04-15/phenocam_1500.jpg,215617,
+2012-04-15,turtleback,0900,09:00,img/2012-04-15/turtleback_0900.jpg,140320,
+2012-04-15,turtleback,1200,12:00,img/2012-04-15/turtleback_1200.jpg,141292,
+2012-11-11,phenocam,0800,08:00,img/2012-11-11/phenocam_0800.jpg,141091,
+2012-11-11,phenocam,0900,09:00,img/2012-11-11/phenocam_0900.jpg,168055,
+2012-11-11,phenocam,1000,10:00,img/2012-11-11/phenocam_1000.jpg,174864,
+2012-11-11,phenocam,1200,12:00,img/2012-11-11/phenocam_1200.jpg,214522,
+2012-11-11,phenocam,1500,15:00,img/2012-11-11/phenocam_1500.jpg,222882,
+2012-11-11,turtleback,0900,09:00,img/2012-11-11/turtleback_0900.jpg,152503,
+2012-11-11,turtleback,1200,12:00,img/2012-11-11/turtleback_1200.jpg,149914,
+2012-12-24,phenocam,0800,08:01,img/2012-12-24/phenocam_0801.jpg,165766,
+2012-12-24,phenocam,0900,09:00,img/2012-12-24/phenocam_0900.jpg,206440,
+2012-12-24,phenocam,1000,10:00,img/2012-12-24/phenocam_1000.jpg,238129,
+2012-12-24,phenocam,1200,12:00,img/2012-12-24/phenocam_1200.jpg,226446,
+2012-12-24,phenocam,1500,15:00,img/2012-12-24/phenocam_1500.jpg,168414,
+2012-12-24,turtleback,0900,,,0,missing: no pictures in the NPS archive that day
+2012-12-24,turtleback,1200,,,0,missing: no pictures in the NPS archive that day
+2012-12-27,phenocam,0800,08:00,img/2012-12-27/phenocam_0800.jpg,172988,
+2012-12-27,phenocam,0900,09:00,img/2012-12-27/phenocam_0900.jpg,233044,
+2012-12-27,phenocam,1000,10:00,img/2012-12-27/phenocam_1000.jpg,241523,
+2012-12-27,phenocam,1200,12:00,img/2012-12-27/phenocam_1200.jpg,223118,
+2012-12-27,phenocam,1500,15:00,img/2012-12-27/phenocam_1500.jpg,209179,
+2012-12-27,turtleback,0900,,,0,missing: no pictures in the NPS archive that day
+2012-12-27,turtleback,1200,,,0,missing: no pictures in the NPS archive that day
+2013-01-30,phenocam,0800,08:00,img/2013-01-30/phenocam_0800.jpg,106734,
+2013-01-30,phenocam,0900,09:00,img/2013-01-30/phenocam_0900.jpg,149062,
+2013-01-30,phenocam,1000,10:00,img/2013-01-30/phenocam_1000.jpg,148002,
+2013-01-30,phenocam,1200,12:00,img/2013-01-30/phenocam_1200.jpg,162490,
+2013-01-30,phenocam,1500,15:00,img/2013-01-30/phenocam_1500.jpg,218049,
+2013-01-30,turtleback,0900,09:00,img/2013-01-30/turtleback_0900.jpg,118513,
+2013-01-30,turtleback,1200,12:00,img/2013-01-30/turtleback_1200.jpg,135827,
+2013-02-05,phenocam,0800,08:00,img/2013-02-05/phenocam_0800.jpg,123036,
+2013-02-05,phenocam,0900,09:00,img/2013-02-05/phenocam_0900.jpg,160086,
+2013-02-05,phenocam,1000,10:00,img/2013-02-05/phenocam_1000.jpg,186447,
+2013-02-05,phenocam,1200,12:00,img/2013-02-05/phenocam_1200.jpg,230266,
+2013-02-05,phenocam,1500,15:00,img/2013-02-05/phenocam_1500.jpg,157082,
+2013-02-05,turtleback,0900,09:00,img/2013-02-05/turtleback_0900.jpg,122018,
+2013-02-05,turtleback,1200,12:00,img/2013-02-05/turtleback_1200.jpg,106904,
+2013-11-05,phenocam,0800,08:00,img/2013-11-05/phenocam_0800.jpg,122745,
+2013-11-05,phenocam,0900,09:00,img/2013-11-05/phenocam_0900.jpg,137140,
+2013-11-05,phenocam,1000,10:00,img/2013-11-05/phenocam_1000.jpg,168324,
+2013-11-05,phenocam,1200,12:00,img/2013-11-05/phenocam_1200.jpg,195553,
+2013-11-05,phenocam,1500,15:00,img/2013-11-05/phenocam_1500.jpg,201449,
+2013-11-05,turtleback,0900,09:00,img/2013-11-05/turtleback_0900.jpg,135452,
+2013-11-05,turtleback,1200,12:00,img/2013-11-05/turtleback_1200.jpg,120434,
+2013-12-08,phenocam,0800,08:00,img/2013-12-08/phenocam_0800.jpg,163128,
+2013-12-08,phenocam,0900,09:00,img/2013-12-08/phenocam_0900.jpg,163334,
+2013-12-08,phenocam,1000,10:00,img/2013-12-08/phenocam_1000.jpg,199511,
+2013-12-08,phenocam,1200,12:00,img/2013-12-08/phenocam_1200.jpg,205095,
+2013-12-08,phenocam,1500,15:00,img/2013-12-08/phenocam_1500.jpg,185037,
+2013-12-08,turtleback,0900,09:00,img/2013-12-08/turtleback_0900.jpg,154557,
+2013-12-08,turtleback,1200,12:00,img/2013-12-08/turtleback_1200.jpg,155011,
+2013-12-09,phenocam,0800,08:00,img/2013-12-09/phenocam_0800.jpg,135595,
+2013-12-09,phenocam,0900,09:00,img/2013-12-09/phenocam_0900.jpg,192392,
+2013-12-09,phenocam,1000,10:00,img/2013-12-09/phenocam_1000.jpg,183989,
+2013-12-09,phenocam,1200,12:00,img/2013-12-09/phenocam_1200.jpg,201848,
+2013-12-09,phenocam,1500,15:00,img/2013-12-09/phenocam_1500.jpg,182205,
+2013-12-09,turtleback,0900,09:00,img/2013-12-09/turtleback_0900.jpg,123195,
+2013-12-09,turtleback,1200,12:00,img/2013-12-09/turtleback_1200.jpg,140810,
+2014-03-06,phenocam,0800,08:00,img/2014-03-06/phenocam_0800.jpg,102000,
+2014-03-06,phenocam,0900,09:00,img/2014-03-06/phenocam_0900.jpg,90271,
+2014-03-06,phenocam,1000,10:00,img/2014-03-06/phenocam_1000.jpg,87071,
+2014-03-06,phenocam,1200,12:00,img/2014-03-06/phenocam_1200.jpg,150819,
+2014-03-06,phenocam,1500,15:00,img/2014-03-06/phenocam_1500.jpg,187125,
+2014-03-06,turtleback,0900,09:00,img/2014-03-06/turtleback_0900.jpg,50768,
+2014-03-06,turtleback,1200,12:00,img/2014-03-06/turtleback_1200.jpg,65271,
+2014-04-03,phenocam,0800,08:00,img/2014-04-03/phenocam_0800.jpg,84742,
+2014-04-03,phenocam,0900,09:00,img/2014-04-03/phenocam_0900.jpg,107173,
+2014-04-03,phenocam,1000,10:00,img/2014-04-03/phenocam_1000.jpg,145777,
+2014-04-03,phenocam,1200,12:00,img/2014-04-03/phenocam_1200.jpg,174134,
+2014-04-03,phenocam,1500,15:00,img/2014-04-03/phenocam_1500.jpg,222723,
+2014-04-03,turtleback,0900,09:00,img/2014-04-03/turtleback_0900.jpg,136568,
+2014-04-03,turtleback,1200,12:00,img/2014-04-03/turtleback_1200.jpg,141553,
+2015-01-28,phenocam,0800,08:00,img/2015-01-28/phenocam_0800.jpg,165692,
+2015-01-28,phenocam,0900,09:00,img/2015-01-28/phenocam_0900.jpg,237467,
+2015-01-28,phenocam,1000,10:00,img/2015-01-28/phenocam_1000.jpg,283500,
+2015-01-28,phenocam,1200,12:00,img/2015-01-28/phenocam_1200.jpg,334324,
+2015-01-28,phenocam,1500,15:00,img/2015-01-28/phenocam_1500.jpg,345818,
+2015-01-28,turtleback,0900,09:00,img/2015-01-28/turtleback_0900.jpg,101282,
+2015-01-28,turtleback,1200,12:00,img/2015-01-28/turtleback_1200.jpg,115790,
+2015-02-06,phenocam,0800,08:00,img/2015-02-06/phenocam_0800.jpg,171666,
+2015-02-06,phenocam,0900,09:00,img/2015-02-06/phenocam_0900.jpg,243273,
+2015-02-06,phenocam,1000,10:00,img/2015-02-06/phenocam_1000.jpg,248188,
+2015-02-06,phenocam,1200,12:00,img/2015-02-06/phenocam_1200.jpg,215912,
+2015-02-06,phenocam,1500,15:00,img/2015-02-06/phenocam_1500.jpg,251347,
+2015-02-06,turtleback,0900,09:00,img/2015-02-06/turtleback_0900.jpg,115958,
+2015-02-06,turtleback,1200,12:00,img/2015-02-06/turtleback_1200.jpg,83020,
+2015-03-07,phenocam,0800,08:00,img/2015-03-07/phenocam_0800.jpg,156458,
+2015-03-07,phenocam,0900,09:00,img/2015-03-07/phenocam_0900.jpg,204051,
+2015-03-07,phenocam,1000,10:00,img/2015-03-07/phenocam_1000.jpg,265512,
+2015-03-07,phenocam,1200,12:00,img/2015-03-07/phenocam_1200.jpg,319763,
+2015-03-07,phenocam,1500,15:00,img/2015-03-07/phenocam_1500.jpg,353947,
+2015-03-07,turtleback,0900,09:00,img/2015-03-07/turtleback_0900.jpg,131492,
+2015-03-07,turtleback,1200,12:00,img/2015-03-07/turtleback_1200.jpg,108150,
+2015-03-24,phenocam,0800,08:00,img/2015-03-24/phenocam_0800.jpg,187699,
+2015-03-24,phenocam,0900,09:00,img/2015-03-24/phenocam_0900.jpg,213134,
+2015-03-24,phenocam,1000,10:00,img/2015-03-24/phenocam_1000.jpg,205980,
+2015-03-24,phenocam,1200,12:00,img/2015-03-24/phenocam_1200.jpg,234881,
+2015-03-24,phenocam,1500,15:00,img/2015-03-24/phenocam_1500.jpg,266673,
+2015-03-24,turtleback,0900,09:00,img/2015-03-24/turtleback_0900.jpg,119516,
+2015-03-24,turtleback,1200,12:00,img/2015-03-24/turtleback_1200.jpg,79169,
+2015-04-26,phenocam,0800,08:00,img/2015-04-26/phenocam_0800.jpg,256189,
+2015-04-26,phenocam,0900,09:00,img/2015-04-26/phenocam_0900.jpg,279538,
+2015-04-26,phenocam,1000,10:00,img/2015-04-26/phenocam_1000.jpg,307466,
+2015-04-26,phenocam,1200,12:00,img/2015-04-26/phenocam_1200.jpg,348656,
+2015-04-26,phenocam,1500,15:00,img/2015-04-26/phenocam_1500.jpg,353602,
+2015-04-26,turtleback,0900,,,0,missing: no pictures in the NPS archive that day
+2015-04-26,turtleback,1200,,,0,missing: no pictures in the NPS archive that day
+2015-11-11,phenocam,0800,08:00,img/2015-11-11/phenocam_0800.jpg,215983,
+2015-11-11,phenocam,0900,09:00,img/2015-11-11/phenocam_0900.jpg,258674,
+2015-11-11,phenocam,1000,10:00,img/2015-11-11/phenocam_1000.jpg,300249,
+2015-11-11,phenocam,1200,12:00,img/2015-11-11/phenocam_1200.jpg,331408,
+2015-11-11,phenocam,1500,15:00,img/2015-11-11/phenocam_1500.jpg,322149,
+2015-11-11,turtleback,0900,09:00,img/2015-11-11/turtleback_0900.jpg,132623,
+2015-11-11,turtleback,1200,12:00,img/2015-11-11/turtleback_1200.jpg,123267,
+2015-11-26,phenocam,0800,08:00,img/2015-11-26/phenocam_0800.jpg,202173,
+2015-11-26,phenocam,0900,09:00,img/2015-11-26/phenocam_0900.jpg,312685,
+2015-11-26,phenocam,1000,10:00,img/2015-11-26/phenocam_1000.jpg,331208,
+2015-11-26,phenocam,1200,12:00,img/2015-11-26/phenocam_1200.jpg,326713,
+2015-11-26,phenocam,1500,15:00,img/2015-11-26/phenocam_1500.jpg,340276,
+2015-11-26,turtleback,0900,09:00,img/2015-11-26/turtleback_0900.jpg,149602,
+2015-11-26,turtleback,1200,12:00,img/2015-11-26/turtleback_1200.jpg,167710,
+2015-11-27,phenocam,0800,08:00,img/2015-11-27/phenocam_0800.jpg,182061,
+2015-11-27,phenocam,0900,09:00,img/2015-11-27/phenocam_0900.jpg,284736,
+2015-11-27,phenocam,1000,10:00,img/2015-11-27/phenocam_1000.jpg,318767,
+2015-11-27,phenocam,1200,12:00,img/2015-11-27/phenocam_1200.jpg,301632,
+2015-11-27,phenocam,1500,15:00,img/2015-11-27/phenocam_1500.jpg,306502,
+2015-11-27,turtleback,0900,09:00,img/2015-11-27/turtleback_0900.jpg,135906,
+2015-11-27,turtleback,1200,12:00,img/2015-11-27/turtleback_1200.jpg,107841,
+2015-12-14,phenocam,0800,08:00,img/2015-12-14/phenocam_0800.jpg,255782,
+2015-12-14,phenocam,0900,09:00,img/2015-12-14/phenocam_0900.jpg,345372,
+2015-12-14,phenocam,1000,10:00,img/2015-12-14/phenocam_1000.jpg,343713,
+2015-12-14,phenocam,1200,12:00,img/2015-12-14/phenocam_1200.jpg,325579,
+2015-12-14,phenocam,1500,15:00,img/2015-12-14/phenocam_1500.jpg,288183,
+2015-12-14,turtleback,0900,,,0,missing: no pictures in the NPS archive that day
+2015-12-14,turtleback,1200,,,0,missing: no pictures in the NPS archive that day
+2015-12-15,phenocam,0800,08:00,img/2015-12-15/phenocam_0800.jpg,236309,
+2015-12-15,phenocam,0900,09:00,img/2015-12-15/phenocam_0900.jpg,307220,
+2015-12-15,phenocam,1000,10:00,img/2015-12-15/phenocam_1000.jpg,311972,
+2015-12-15,phenocam,1200,12:00,img/2015-12-15/phenocam_1200.jpg,319512,
+2015-12-15,phenocam,1500,15:00,img/2015-12-15/phenocam_1500.jpg,300294,
+2015-12-15,turtleback,0900,,,0,missing: no pictures in the NPS archive that day
+2015-12-15,turtleback,1200,,,0,missing: no pictures in the NPS archive that day
+2015-12-25,phenocam,0800,08:00,img/2015-12-25/phenocam_0800.jpg,209233,
+2015-12-25,phenocam,0900,09:00,img/2015-12-25/phenocam_0900.jpg,253982,
+2015-12-25,phenocam,1000,10:00,img/2015-12-25/phenocam_1000.jpg,299710,
+2015-12-25,phenocam,1200,12:00,img/2015-12-25/phenocam_1200.jpg,341420,
+2015-12-25,phenocam,1500,15:00,img/2015-12-25/phenocam_1500.jpg,302871,
+2015-12-25,turtleback,0900,09:00,img/2015-12-25/turtleback_0900.jpg,143540,
+2015-12-25,turtleback,1200,12:00,img/2015-12-25/turtleback_1200.jpg,148418,
+2015-12-26,phenocam,0800,08:00,img/2015-12-26/phenocam_0800.jpg,254881,
+2015-12-26,phenocam,0900,09:00,img/2015-12-26/phenocam_0900.jpg,295308,
+2015-12-26,phenocam,1000,10:00,img/2015-12-26/phenocam_1000.jpg,314471,
+2015-12-26,phenocam,1200,12:00,img/2015-12-26/phenocam_1200.jpg,329026,
+2015-12-26,phenocam,1500,15:00,img/2015-12-26/phenocam_1500.jpg,302403,
+2015-12-26,turtleback,0900,09:00,img/2015-12-26/turtleback_0900.jpg,121030,
+2015-12-26,turtleback,1200,12:00,img/2015-12-26/turtleback_1200.jpg,148425,
+2016-01-08,valley,0800,,,0,missing: camera down: the movie is one frozen picture
+2016-01-08,valley,0900,,,0,missing: camera down: the movie is one frozen picture
+2016-01-08,valley,1000,,,0,missing: camera down: the movie is one frozen picture
+2016-01-08,valley,1200,,,0,missing: camera down: the movie is one frozen picture
+2016-01-08,valley,1500,,,0,missing: camera down: the movie is one frozen picture
+2016-01-08,turtleback,0900,09:00,img/2016-01-08/turtleback_0900.jpg,135190,
+2016-01-08,turtleback,1200,12:00,img/2016-01-08/turtleback_1200.jpg,168308,
+2016-02-01,phenocam,0800,08:00,img/2016-02-01/phenocam_0800.jpg,225684,
+2016-02-01,phenocam,0900,09:00,img/2016-02-01/phenocam_0900.jpg,247625,
+2016-02-01,phenocam,1000,10:00,img/2016-02-01/phenocam_1000.jpg,280276,
+2016-02-01,phenocam,1200,12:00,img/2016-02-01/phenocam_1200.jpg,313394,
+2016-02-01,phenocam,1500,15:00,img/2016-02-01/phenocam_1500.jpg,315551,
+2016-02-01,turtleback,0900,09:00,img/2016-02-01/turtleback_0900.jpg,158434,
+2016-02-01,turtleback,1200,12:00,img/2016-02-01/turtleback_1200.jpg,180799,
+2017-01-13,phenocam,0800,08:00,img/2017-01-13/phenocam_0800.jpg,245896,
+2017-01-13,phenocam,0900,09:00,img/2017-01-13/phenocam_0900.jpg,285562,
+2017-01-13,phenocam,1000,10:00,img/2017-01-13/phenocam_1000.jpg,299463,
+2017-01-13,phenocam,1200,12:00,img/2017-01-13/phenocam_1200.jpg,321391,
+2017-01-13,phenocam,1500,15:00,img/2017-01-13/phenocam_1500.jpg,297740,
+2017-01-13,turtleback,0900,09:00,img/2017-01-13/turtleback_0900.jpg,127276,
+2017-01-13,turtleback,1200,12:00,img/2017-01-13/turtleback_1200.jpg,135040,
+2017-01-14,phenocam,0800,08:00,img/2017-01-14/phenocam_0800.jpg,198613,
+2017-01-14,phenocam,0900,09:00,img/2017-01-14/phenocam_0900.jpg,251285,
+2017-01-14,phenocam,1000,10:00,img/2017-01-14/phenocam_1000.jpg,281672,
+2017-01-14,phenocam,1200,12:00,img/2017-01-14/phenocam_1200.jpg,306874,
+2017-01-14,phenocam,1500,15:00,img/2017-01-14/phenocam_1500.jpg,288810,
+2017-01-14,turtleback,0900,09:00,img/2017-01-14/turtleback_0900.jpg,106012,
+2017-01-14,turtleback,1200,12:00,img/2017-01-14/turtleback_1200.jpg,102352,
+2017-01-16,phenocam,0800,08:00,img/2017-01-16/phenocam_0800.jpg,203614,
+2017-01-16,phenocam,0900,09:00,img/2017-01-16/phenocam_0900.jpg,221808,
+2017-01-16,phenocam,1000,10:00,img/2017-01-16/phenocam_1000.jpg,278435,
+2017-01-16,phenocam,1200,12:00,img/2017-01-16/phenocam_1200.jpg,309193,
+2017-01-16,phenocam,1500,15:00,img/2017-01-16/phenocam_1500.jpg,296734,
+2017-01-16,turtleback,0900,09:00,img/2017-01-16/turtleback_0900.jpg,95395,
+2017-01-16,turtleback,1200,12:00,img/2017-01-16/turtleback_1200.jpg,93791,
+2017-01-17,phenocam,0800,08:00,img/2017-01-17/phenocam_0800.jpg,203258,
+2017-01-17,phenocam,0900,09:00,img/2017-01-17/phenocam_0900.jpg,210816,
+2017-01-17,phenocam,1000,10:00,img/2017-01-17/phenocam_1000.jpg,253219,
+2017-01-17,phenocam,1200,12:00,img/2017-01-17/phenocam_1200.jpg,308616,
+2017-01-17,phenocam,1500,15:00,img/2017-01-17/phenocam_1500.jpg,249985,
+2017-01-17,turtleback,0900,09:00,img/2017-01-17/turtleback_0900.jpg,94687,
+2017-01-17,turtleback,1200,12:00,img/2017-01-17/turtleback_1200.jpg,75004,
+2017-01-18,phenocam,0800,08:00,img/2017-01-18/phenocam_0800.jpg,258776,
+2017-01-18,phenocam,0900,09:00,img/2017-01-18/phenocam_0900.jpg,252470,
+2017-01-18,phenocam,1000,10:00,img/2017-01-18/phenocam_1000.jpg,244180,
+2017-01-18,phenocam,1200,12:00,img/2017-01-18/phenocam_1200.jpg,173993,
+2017-01-18,phenocam,1500,15:00,img/2017-01-18/phenocam_1500.jpg,106084,
+2017-01-18,turtleback,0900,09:00,img/2017-01-18/turtleback_0900.jpg,78608,
+2017-01-18,turtleback,1200,12:00,img/2017-01-18/turtleback_1200.jpg,32932,
+2017-01-19,phenocam,0800,08:00,img/2017-01-19/phenocam_0800.jpg,178947,
+2017-01-19,phenocam,0900,09:00,img/2017-01-19/phenocam_0900.jpg,202564,
+2017-01-19,phenocam,1000,10:00,img/2017-01-19/phenocam_1000.jpg,113834,
+2017-01-19,phenocam,1200,12:00,img/2017-01-19/phenocam_1200.jpg,117720,
+2017-01-19,phenocam,1500,15:00,img/2017-01-19/phenocam_1500.jpg,109418,
+2017-01-19,turtleback,0900,,,0,missing: no pictures in the NPS archive that day
+2017-01-19,turtleback,1200,,,0,missing: no pictures in the NPS archive that day
+2017-01-20,phenocam,0800,08:00,img/2017-01-20/phenocam_0800.jpg,148391,
+2017-01-20,phenocam,0900,09:00,img/2017-01-20/phenocam_0900.jpg,143125,
+2017-01-20,phenocam,1000,10:00,img/2017-01-20/phenocam_1000.jpg,135831,
+2017-01-20,phenocam,1200,12:00,img/2017-01-20/phenocam_1200.jpg,119605,
+2017-01-20,phenocam,1500,15:00,img/2017-01-20/phenocam_1500.jpg,96353,
+2017-01-20,turtleback,0900,,,0,missing: no pictures in the NPS archive that day
+2017-01-20,turtleback,1200,,,0,missing: no pictures in the NPS archive that day
+2017-01-21,phenocam,0800,08:00,img/2017-01-21/phenocam_0800.jpg,108798,
+2017-01-21,phenocam,0900,09:00,img/2017-01-21/phenocam_0900.jpg,113953,
+2017-01-21,phenocam,1000,10:00,img/2017-01-21/phenocam_1000.jpg,195623,
+2017-01-21,phenocam,1200,12:00,img/2017-01-21/phenocam_1200.jpg,205056,
+2017-01-21,phenocam,1500,15:00,img/2017-01-21/phenocam_1500.jpg,241473,
+2017-01-21,turtleback,0900,,,0,missing: no pictures in the NPS archive that day
+2017-01-21,turtleback,1200,,,0,missing: no pictures in the NPS archive that day
+2017-01-22,phenocam,0800,08:00,img/2017-01-22/phenocam_0800.jpg,111253,
+2017-01-22,phenocam,0900,09:00,img/2017-01-22/phenocam_0900.jpg,98835,
+2017-01-22,phenocam,1000,10:00,img/2017-01-22/phenocam_1000.jpg,116654,
+2017-01-22,phenocam,1200,12:00,img/2017-01-22/phenocam_1200.jpg,111294,
+2017-01-22,phenocam,1500,15:00,img/2017-01-22/phenocam_1500.jpg,114657,
+2017-01-22,turtleback,0900,,,0,missing: no pictures in the NPS archive that day
+2017-01-22,turtleback,1200,,,0,missing: no pictures in the NPS archive that day
+2017-01-23,phenocam,0800,08:00,img/2017-01-23/phenocam_0800.jpg,65103,
+2017-01-23,phenocam,0900,09:00,img/2017-01-23/phenocam_0900.jpg,124426,
+2017-01-23,phenocam,1000,10:00,img/2017-01-23/phenocam_1000.jpg,97076,
+2017-01-23,phenocam,1200,12:00,img/2017-01-23/phenocam_1200.jpg,278163,
+2017-01-23,phenocam,1500,15:00,img/2017-01-23/phenocam_1500.jpg,249341,
+2017-01-23,turtleback,0900,,,0,missing: no pictures in the NPS archive that day
+2017-01-23,turtleback,1200,,,0,missing: no pictures in the NPS archive that day
+2017-01-24,phenocam,0800,08:00,img/2017-01-24/phenocam_0800.jpg,255708,
+2017-01-24,phenocam,0900,09:00,img/2017-01-24/phenocam_0900.jpg,292058,
+2017-01-24,phenocam,1000,10:00,img/2017-01-24/phenocam_1000.jpg,324220,
+2017-01-24,phenocam,1200,12:00,img/2017-01-24/phenocam_1200.jpg,341601,
+2017-01-24,phenocam,1500,15:00,img/2017-01-24/phenocam_1500.jpg,322084,
+2017-01-24,turtleback,0900,,,0,"missing: NPS archive has 29 pictures that day, none within 2 h (they run 1445-2145)"
+2017-01-24,turtleback,1200,,,0,"missing: NPS archive has 29 pictures that day, none within 2 h (they run 1445-2145)"
+2017-01-25,phenocam,0800,08:00,img/2017-01-25/phenocam_0800.jpg,259752,
+2017-01-25,phenocam,0900,09:00,img/2017-01-25/phenocam_0900.jpg,279938,
+2017-01-25,phenocam,1000,10:00,img/2017-01-25/phenocam_1000.jpg,283205,
+2017-01-25,phenocam,1200,12:00,img/2017-01-25/phenocam_1200.jpg,321774,
+2017-01-25,phenocam,1500,15:00,img/2017-01-25/phenocam_1500.jpg,324566,
+2017-01-25,turtleback,0900,09:00,img/2017-01-25/turtleback_0900.jpg,130108,
+2017-01-25,turtleback,1200,12:00,img/2017-01-25/turtleback_1200.jpg,119983,
+2017-01-26,phenocam,0800,08:00,img/2017-01-26/phenocam_0800.jpg,228294,
+2017-01-26,phenocam,0900,09:00,img/2017-01-26/phenocam_0900.jpg,262214,
+2017-01-26,phenocam,1000,10:00,img/2017-01-26/phenocam_1000.jpg,298758,
+2017-01-26,phenocam,1200,12:00,img/2017-01-26/phenocam_1200.jpg,282750,
+2017-01-26,phenocam,1500,15:00,img/2017-01-26/phenocam_1500.jpg,319379,
+2017-01-26,turtleback,0900,09:00,img/2017-01-26/turtleback_0900.jpg,126864,
+2017-01-26,turtleback,1200,12:00,img/2017-01-26/turtleback_1200.jpg,125818,
+2017-02-28,phenocam,0800,08:00,img/2017-02-28/phenocam_0800.jpg,152430,
+2017-02-28,phenocam,0900,09:00,img/2017-02-28/phenocam_0900.jpg,227455,
+2017-02-28,phenocam,1000,10:00,img/2017-02-28/phenocam_1000.jpg,300194,
+2017-02-28,phenocam,1200,12:00,img/2017-02-28/phenocam_1200.jpg,307964,
+2017-02-28,phenocam,1500,15:00,img/2017-02-28/phenocam_1500.jpg,334362,
+2017-02-28,turtleback,0900,09:00,img/2017-02-28/turtleback_0900.jpg,110820,
+2017-02-28,turtleback,1200,12:00,img/2017-02-28/turtleback_1200.jpg,94799,
+2017-03-02,phenocam,0800,08:00,img/2017-03-02/phenocam_0800.jpg,127165,
+2017-03-02,phenocam,0900,09:00,img/2017-03-02/phenocam_0900.jpg,177786,
+2017-03-02,phenocam,1000,10:00,img/2017-03-02/phenocam_1000.jpg,243339,
+2017-03-02,phenocam,1200,12:00,img/2017-03-02/phenocam_1200.jpg,304930,
+2017-03-02,phenocam,1500,15:00,img/2017-03-02/phenocam_1500.jpg,327410,
+2017-03-02,turtleback,0900,09:00,img/2017-03-02/turtleback_0900.jpg,114169,
+2017-03-02,turtleback,1200,12:00,img/2017-03-02/turtleback_1200.jpg,93888,
+2017-03-03,phenocam,0800,08:00,img/2017-03-03/phenocam_0800.jpg,120484,
+2017-03-03,phenocam,0900,09:00,img/2017-03-03/phenocam_0900.jpg,173580,
+2017-03-03,phenocam,1000,10:00,img/2017-03-03/phenocam_1000.jpg,217326,
+2017-03-03,phenocam,1200,12:00,img/2017-03-03/phenocam_1200.jpg,309891,
+2017-03-03,phenocam,1500,15:00,img/2017-03-03/phenocam_1500.jpg,309820,
+2017-03-03,turtleback,0900,09:00,img/2017-03-03/turtleback_0900.jpg,100770,
+2017-03-03,turtleback,1200,12:00,img/2017-03-03/turtleback_1200.jpg,86627,
+2017-03-04,phenocam,0800,08:00,img/2017-03-04/phenocam_0800.jpg,138605,
+2017-03-04,phenocam,0900,09:00,img/2017-03-04/phenocam_0900.jpg,156768,
+2017-03-04,phenocam,1000,10:00,img/2017-03-04/phenocam_1000.jpg,189028,
+2017-03-04,phenocam,1200,12:00,img/2017-03-04/phenocam_1200.jpg,281883,
+2017-03-04,phenocam,1500,15:00,img/2017-03-04/phenocam_1500.jpg,298078,
+2017-03-04,turtleback,0900,09:00,img/2017-03-04/turtleback_0900.jpg,121035,
+2017-03-04,turtleback,1200,12:00,img/2017-03-04/turtleback_1200.jpg,89894,
+2017-03-05,phenocam,0800,08:00,img/2017-03-05/phenocam_0800.jpg,107368,
+2017-03-05,phenocam,0900,09:00,img/2017-03-05/phenocam_0900.jpg,68789,
+2017-03-05,phenocam,1000,10:00,img/2017-03-05/phenocam_1000.jpg,71541,
+2017-03-05,phenocam,1200,12:00,img/2017-03-05/phenocam_1200.jpg,154521,
+2017-03-05,phenocam,1500,15:00,img/2017-03-05/phenocam_1500.jpg,89099,
+2017-03-05,turtleback,0900,09:00,img/2017-03-05/turtleback_0900.jpg,23616,
+2017-03-05,turtleback,1200,12:00,img/2017-03-05/turtleback_1200.jpg,19065,"near-uniform picture (cloud or fog at the camera, snow on the lens, or a camera fault)"
+2017-03-06,phenocam,0800,08:00,img/2017-03-06/phenocam_0800.jpg,180454,
+2017-03-06,phenocam,0900,09:00,img/2017-03-06/phenocam_0900.jpg,240005,
+2017-03-06,phenocam,1000,10:00,img/2017-03-06/phenocam_1000.jpg,260729,
+2017-03-06,phenocam,1200,12:00,img/2017-03-06/phenocam_1200.jpg,332727,
+2017-03-06,phenocam,1500,15:00,img/2017-03-06/phenocam_1500.jpg,356147,
+2017-03-06,turtleback,0900,09:00,img/2017-03-06/turtleback_0900.jpg,119093,
+2017-03-06,turtleback,1200,12:00,img/2017-03-06/turtleback_1200.jpg,135178,
+2017-03-07,phenocam,0800,08:00,img/2017-03-07/phenocam_0800.jpg,152260,
+2017-03-07,phenocam,0900,09:00,img/2017-03-07/phenocam_0900.jpg,197139,
+2017-03-07,phenocam,1000,10:00,img/2017-03-07/phenocam_1000.jpg,257717,
+2017-03-07,phenocam,1200,12:00,img/2017-03-07/phenocam_1200.jpg,280043,
+2017-03-07,phenocam,1500,15:00,img/2017-03-07/phenocam_1500.jpg,320517,
+2017-03-07,turtleback,0900,09:00,img/2017-03-07/turtleback_0900.jpg,129735,
+2017-03-07,turtleback,1200,12:00,img/2017-03-07/turtleback_1200.jpg,125675,
+2017-03-08,phenocam,0800,08:00,img/2017-03-08/phenocam_0800.jpg,153696,
+2017-03-08,phenocam,0900,09:00,img/2017-03-08/phenocam_0900.jpg,234217,
+2017-03-08,phenocam,1000,10:00,img/2017-03-08/phenocam_1000.jpg,289126,
+2017-03-08,phenocam,1200,12:00,img/2017-03-08/phenocam_1200.jpg,340978,
+2017-03-08,phenocam,1500,15:00,img/2017-03-08/phenocam_1500.jpg,332772,
+2017-03-08,turtleback,0900,09:00,img/2017-03-08/turtleback_0900.jpg,123591,
+2017-03-08,turtleback,1200,12:00,img/2017-03-08/turtleback_1200.jpg,100245,
+2017-11-29,phenocam,0800,08:00,img/2017-11-29/phenocam_0800.jpg,121012,
+2017-11-29,phenocam,0900,09:00,img/2017-11-29/phenocam_0900.jpg,181454,
+2017-11-29,phenocam,1000,10:00,img/2017-11-29/phenocam_1000.jpg,241110,
+2017-11-29,phenocam,1200,12:00,img/2017-11-29/phenocam_1200.jpg,240253,
+2017-11-29,phenocam,1500,15:00,img/2017-11-29/phenocam_1500.jpg,243008,
+2017-11-29,turtleback,0900,09:00,img/2017-11-29/turtleback_0900.jpg,101946,
+2017-11-29,turtleback,1200,12:00,img/2017-11-29/turtleback_1200.jpg,94173,
+2018-02-23,phenocam,0800,08:00,img/2018-02-23/phenocam_0800.jpg,131427,
+2018-02-23,phenocam,0900,09:00,img/2018-02-23/phenocam_0900.jpg,256570,
+2018-02-23,phenocam,1000,10:00,img/2018-02-23/phenocam_1000.jpg,317883,
+2018-02-23,phenocam,1200,12:00,img/2018-02-23/phenocam_1200.jpg,362591,
+2018-02-23,phenocam,1500,15:00,img/2018-02-23/phenocam_1500.jpg,338660,
+2018-02-23,turtleback,0900,09:00,img/2018-02-23/turtleback_0900.jpg,129450,
+2018-02-23,turtleback,1200,12:00,img/2018-02-23/turtleback_1200.jpg,107856,
+2018-02-24,phenocam,0800,08:00,img/2018-02-24/phenocam_0800.jpg,105937,
+2018-02-24,phenocam,0900,09:00,img/2018-02-24/phenocam_0900.jpg,158671,
+2018-02-24,phenocam,1000,10:00,img/2018-02-24/phenocam_1000.jpg,197081,
+2018-02-24,phenocam,1200,12:00,img/2018-02-24/phenocam_1200.jpg,298414,
+2018-02-24,phenocam,1500,15:00,img/2018-02-24/phenocam_1500.jpg,250369,
+2018-02-24,turtleback,0900,09:00,img/2018-02-24/turtleback_0900.jpg,111260,
+2018-02-24,turtleback,1200,12:00,img/2018-02-24/turtleback_1200.jpg,88864,
+2018-02-26,phenocam,0800,08:00,img/2018-02-26/phenocam_0800.jpg,220786,
+2018-02-26,valley,0900,,,0,missing: no PhenoCam picture near this hour and halfdome.net has no Ahwahnee movie that day (no Falls movie either)
+2018-02-26,valley,1000,,,0,missing: no PhenoCam picture near this hour and halfdome.net has no Ahwahnee movie that day (no Falls movie either)
+2018-02-26,valley,1200,,,0,missing: no PhenoCam picture near this hour and halfdome.net has no Ahwahnee movie that day (no Falls movie either)
+2018-02-26,valley,1500,,,0,missing: no PhenoCam picture near this hour and halfdome.net has no Ahwahnee movie that day (no Falls movie either)
+2018-02-26,turtleback,0900,09:00,img/2018-02-26/turtleback_0900.jpg,73018,
+2018-02-26,turtleback,1200,11:45,img/2018-02-26/turtleback_1145.jpg,61717,
+2018-02-27,valley,0800,,,0,missing: the movie filed under 27 Feb 2018 prints Fri 23 Feb 21:58 (frozen) and then Sat 24 Feb: not this day (camera or feed down)
+2018-02-27,valley,0900,,,0,missing: the movie filed under 27 Feb 2018 prints Fri 23 Feb 21:58 (frozen) and then Sat 24 Feb: not this day (camera or feed down)
+2018-02-27,phenocam,1000,10:00,img/2018-02-27/phenocam_1000.jpg,156779,
+2018-02-27,phenocam,1200,12:00,img/2018-02-27/phenocam_1200.jpg,243109,
+2018-02-27,phenocam,1500,15:00,img/2018-02-27/phenocam_1500.jpg,146186,
+2018-02-27,turtleback,0900,09:45,img/2018-02-27/turtleback_0945.jpg,71062,45 min from the hour
+2018-02-27,turtleback,1200,,,0,"missing: NPS archive has 15 pictures that day, none within 2 h (they run 0700-2145)"
+2018-02-28,phenocam,0800,08:00,img/2018-02-28/phenocam_0800.jpg,123168,
+2018-02-28,phenocam,0900,09:00,img/2018-02-28/phenocam_0900.jpg,175789,
+2018-02-28,phenocam,1000,10:00,img/2018-02-28/phenocam_1000.jpg,248599,
+2018-02-28,phenocam,1200,12:00,img/2018-02-28/phenocam_1200.jpg,201219,
+2018-02-28,phenocam,1500,15:00,img/2018-02-28/phenocam_1500.jpg,238126,
+2018-02-28,turtleback,0900,09:00,img/2018-02-28/turtleback_0900.jpg,106969,
+2018-02-28,turtleback,1200,12:00,img/2018-02-28/turtleback_1200.jpg,70742,
+2018-03-01,phenocam,0800,08:00,img/2018-03-01/phenocam_0800.jpg,135915,
+2018-03-01,phenocam,0900,09:00,img/2018-03-01/phenocam_0900.jpg,125032,
+2018-03-01,phenocam,1000,10:00,img/2018-03-01/phenocam_1000.jpg,123796,
+2018-03-01,phenocam,1200,12:00,img/2018-03-01/phenocam_1200.jpg,138224,
+2018-03-01,phenocam,1500,15:00,img/2018-03-01/phenocam_1500.jpg,139367,
+2018-03-01,turtleback,0900,07:30,img/2018-03-01/turtleback_0730.jpg,44349,90 min from the hour
+2018-03-01,turtleback,1200,,,0,"missing: NPS archive has 1 pictures that day, none within 2 h (they run 0730-0730)"
+2018-03-02,phenocam,0800,08:00,img/2018-03-02/phenocam_0800.jpg,154765,
+2018-03-02,phenocam,0900,09:00,img/2018-03-02/phenocam_0900.jpg,113963,
+2018-03-02,phenocam,1000,10:00,img/2018-03-02/phenocam_1000.jpg,133220,
+2018-03-02,phenocam,1200,12:00,img/2018-03-02/phenocam_1200.jpg,116621,
+2018-03-02,phenocam,1500,15:00,img/2018-03-02/phenocam_1500.jpg,132102,
+2018-03-02,turtleback,0900,08:45,img/2018-03-02/turtleback_0845.jpg,18639,
+2018-03-02,turtleback,1200,,,0,"missing: NPS archive has 45 pictures that day, none within 2 h (they run 0400-2145)"
+2018-03-03,phenocam,0800,08:00,img/2018-03-03/phenocam_0800.jpg,174676,
+2018-03-03,phenocam,0900,09:00,img/2018-03-03/phenocam_0900.jpg,129035,
+2018-03-03,phenocam,1000,10:00,img/2018-03-03/phenocam_1000.jpg,224137,
+2018-03-03,phenocam,1200,12:00,img/2018-03-03/phenocam_1200.jpg,321142,
+2018-03-03,phenocam,1500,15:00,img/2018-03-03/phenocam_1500.jpg,229896,
+2018-03-03,turtleback,0900,09:00,img/2018-03-03/turtleback_0900.jpg,127871,
+2018-03-03,turtleback,1200,12:00,img/2018-03-03/turtleback_1200.jpg,132274,
+2018-03-04,phenocam,0800,08:01,img/2018-03-04/phenocam_0801.jpg,135747,
+2018-03-04,phenocam,0900,09:00,img/2018-03-04/phenocam_0900.jpg,219358,
+2018-03-04,phenocam,1000,10:01,img/2018-03-04/phenocam_1001.jpg,271946,
+2018-03-04,phenocam,1200,12:00,img/2018-03-04/phenocam_1200.jpg,302003,
+2018-03-04,phenocam,1500,15:00,img/2018-03-04/phenocam_1500.jpg,335500,
+2018-03-04,turtleback,0900,09:00,img/2018-03-04/turtleback_0900.jpg,163207,
+2018-03-04,turtleback,1200,12:00,img/2018-03-04/turtleback_1200.jpg,157852,
+2018-03-05,phenocam,0800,08:00,img/2018-03-05/phenocam_0800.jpg,136241,
+2018-03-05,phenocam,0900,09:00,img/2018-03-05/phenocam_0900.jpg,200860,
+2018-03-05,phenocam,1000,10:00,img/2018-03-05/phenocam_1000.jpg,235657,
+2018-03-05,phenocam,1200,12:00,img/2018-03-05/phenocam_1200.jpg,286178,
+2018-03-05,phenocam,1500,15:00,img/2018-03-05/phenocam_1500.jpg,333111,
+2018-03-05,turtleback,0900,09:00,img/2018-03-05/turtleback_0900.jpg,158096,
+2018-03-05,turtleback,1200,12:00,img/2018-03-05/turtleback_1200.jpg,141982,
+2018-03-11,valley,0800,,,0,missing: no PhenoCam picture near this hour and halfdome.net has no Ahwahnee movie that day (no Falls movie either)
+2018-03-11,valley,0900,,,0,missing: no PhenoCam picture near this hour and halfdome.net has no Ahwahnee movie that day (no Falls movie either)
+2018-03-11,valley,1000,,,0,missing: no PhenoCam picture near this hour and halfdome.net has no Ahwahnee movie that day (no Falls movie either)
+2018-03-11,valley,1200,,,0,missing: no PhenoCam picture near this hour and halfdome.net has no Ahwahnee movie that day (no Falls movie either)
+2018-03-11,valley,1500,,,0,missing: no PhenoCam picture near this hour and halfdome.net has no Ahwahnee movie that day (no Falls movie either)
+2018-03-11,turtleback,0900,,,0,missing: no pictures in the NPS archive that day
+2018-03-11,turtleback,1200,,,0,missing: no pictures in the NPS archive that day
+2018-03-12,phenocam,0800,08:04,img/2018-03-12/phenocam_0804.jpg,106497,
+2018-03-12,phenocam,0900,09:04,img/2018-03-12/phenocam_0904.jpg,180390,
+2018-03-12,phenocam,1000,10:02,img/2018-03-12/phenocam_1002.jpg,266093,
+2018-03-12,phenocam,1200,12:04,img/2018-03-12/phenocam_1204.jpg,343998,
+2018-03-12,phenocam,1500,15:04,img/2018-03-12/phenocam_1504.jpg,333536,
+2018-03-12,turtleback,0900,08:45,img/2018-03-12/turtleback_0845.jpg,127134,
+2018-03-12,turtleback,1200,12:00,img/2018-03-12/turtleback_1200.jpg,124593,
+2018-03-13,phenocam,0800,08:04,img/2018-03-13/phenocam_0804.jpg,127113,
+2018-03-13,phenocam,0900,09:04,img/2018-03-13/phenocam_0904.jpg,212609,
+2018-03-13,phenocam,1000,10:04,img/2018-03-13/phenocam_1004.jpg,176284,
+2018-03-13,phenocam,1200,12:00,img/2018-03-13/phenocam_1200.jpg,117061,
+2018-03-13,phenocam,1500,15:04,img/2018-03-13/phenocam_1504.jpg,175344,
+2018-03-13,turtleback,0900,09:00,img/2018-03-13/turtleback_0900.jpg,71785,
+2018-03-13,turtleback,1200,10:45,img/2018-03-13/turtleback_1045.jpg,30409,75 min from the hour
+2018-03-14,phenocam,0800,08:04,img/2018-03-14/phenocam_0804.jpg,194120,
+2018-03-14,phenocam,0900,09:02,img/2018-03-14/phenocam_0902.jpg,225087,
+2018-03-14,phenocam,1000,10:04,img/2018-03-14/phenocam_1004.jpg,143433,
+2018-03-14,phenocam,1200,12:04,img/2018-03-14/phenocam_1204.jpg,111479,
+2018-03-14,phenocam,1500,15:04,img/2018-03-14/phenocam_1504.jpg,103442,
+2018-03-14,turtleback,0900,07:45,img/2018-03-14/turtleback_0745.jpg,66762,75 min from the hour
+2018-03-14,turtleback,1200,,,0,"missing: NPS archive has 16 pictures that day, none within 2 h (they run 0400-0745)"
+2018-03-15,phenocam,0800,08:04,img/2018-03-15/phenocam_0804.jpg,185891,
+2018-03-15,phenocam,0900,09:04,img/2018-03-15/phenocam_0904.jpg,292987,
+2018-03-15,phenocam,1000,10:04,img/2018-03-15/phenocam_1004.jpg,298277,
+2018-03-15,phenocam,1200,12:00,img/2018-03-15/phenocam_1200.jpg,250412,
+2018-03-15,phenocam,1500,15:00,img/2018-03-15/phenocam_1500.jpg,164165,
+2018-03-15,turtleback,0900,,,0,missing: no pictures in the NPS archive that day
+2018-03-15,turtleback,1200,,,0,missing: no pictures in the NPS archive that day
+2018-03-16,phenocam,0800,08:02,img/2018-03-16/phenocam_0802.jpg,145990,
+2018-03-16,phenocam,0900,09:02,img/2018-03-16/phenocam_0902.jpg,123411,
+2018-03-16,phenocam,1000,10:04,img/2018-03-16/phenocam_1004.jpg,158434,
+2018-03-16,phenocam,1200,12:03,img/2018-03-16/phenocam_1203.jpg,100903,
+2018-03-16,phenocam,1500,15:01,img/2018-03-16/phenocam_1501.jpg,111248,
+2018-03-16,turtleback,0900,,,0,missing: no pictures in the NPS archive that day
+2018-03-16,turtleback,1200,,,0,missing: no pictures in the NPS archive that day
+2018-03-17,phenocam,0800,08:00,img/2018-03-17/phenocam_0800.jpg,174678,
+2018-03-17,phenocam,0900,09:00,img/2018-03-17/phenocam_0900.jpg,242222,
+2018-03-17,phenocam,1000,10:04,img/2018-03-17/phenocam_1004.jpg,328707,
+2018-03-17,phenocam,1200,12:02,img/2018-03-17/phenocam_1202.jpg,303240,
+2018-03-17,phenocam,1500,15:00,img/2018-03-17/phenocam_1500.jpg,324495,
+2018-03-17,turtleback,0900,,,0,missing: no pictures in the NPS archive that day
+2018-03-17,turtleback,1200,,,0,missing: no pictures in the NPS archive that day
+2018-03-18,phenocam,0800,08:03,img/2018-03-18/phenocam_0803.jpg,156643,
+2018-03-18,phenocam,0900,09:01,img/2018-03-18/phenocam_0901.jpg,240148,
+2018-03-18,phenocam,1000,10:00,img/2018-03-18/phenocam_1000.jpg,264571,
+2018-03-18,phenocam,1200,12:00,img/2018-03-18/phenocam_1200.jpg,312565,
+2018-03-18,phenocam,1500,15:00,img/2018-03-18/phenocam_1500.jpg,282314,
+2018-03-18,turtleback,0900,,,0,missing: no pictures in the NPS archive that day
+2018-03-18,turtleback,1200,,,0,missing: no pictures in the NPS archive that day
+2018-03-19,phenocam,0800,08:01,img/2018-03-19/phenocam_0801.jpg,166564,
+2018-03-19,phenocam,0900,09:00,img/2018-03-19/phenocam_0900.jpg,257278,
+2018-03-19,phenocam,1000,10:01,img/2018-03-19/phenocam_1001.jpg,319741,
+2018-03-19,phenocam,1200,12:02,img/2018-03-19/phenocam_1202.jpg,380666,
+2018-03-19,phenocam,1500,15:00,img/2018-03-19/phenocam_1500.jpg,294331,
+2018-03-19,turtleback,0900,,,0,missing: no pictures in the NPS archive that day
+2018-03-19,turtleback,1200,,,0,missing: no pictures in the NPS archive that day
+2018-12-02,phenocam,0800,08:00,img/2018-12-02/phenocam_0800.jpg,257708,
+2018-12-02,phenocam,0900,09:00,img/2018-12-02/phenocam_0900.jpg,310487,
+2018-12-02,phenocam,1000,10:00,img/2018-12-02/phenocam_1000.jpg,327169,
+2018-12-02,phenocam,1200,12:00,img/2018-12-02/phenocam_1200.jpg,347585,
+2018-12-02,phenocam,1500,15:00,img/2018-12-02/phenocam_1500.jpg,296018,
+2018-12-02,turtleback,0900,,,0,missing: no pictures in the NPS archive that day
+2018-12-02,turtleback,1200,,,0,missing: no pictures in the NPS archive that day
+2018-12-03,phenocam,0800,08:00,img/2018-12-03/phenocam_0800.jpg,201314,
+2018-12-03,phenocam,0900,09:00,img/2018-12-03/phenocam_0900.jpg,274654,
+2018-12-03,phenocam,1000,10:00,img/2018-12-03/phenocam_1000.jpg,308149,
+2018-12-03,phenocam,1200,12:00,img/2018-12-03/phenocam_1200.jpg,295723,
+2018-12-03,phenocam,1500,15:00,img/2018-12-03/phenocam_1500.jpg,268931,
+2018-12-03,turtleback,0900,,,0,missing: no pictures in the NPS archive that day
+2018-12-03,turtleback,1200,,,0,missing: no pictures in the NPS archive that day
+2019-01-21,phenocam,0800,08:00,img/2019-01-21/phenocam_0800.jpg,176319,
+2019-01-21,phenocam,0900,09:00,img/2019-01-21/phenocam_0900.jpg,195768,
+2019-01-21,phenocam,1000,10:00,img/2019-01-21/phenocam_1000.jpg,211146,
+2019-01-21,phenocam,1200,12:00,img/2019-01-21/phenocam_1200.jpg,252489,
+2019-01-21,phenocam,1500,15:00,img/2019-01-21/phenocam_1500.jpg,218857,
+2019-01-21,turtleback,0900,,,0,missing: no pictures in the NPS archive that day
+2019-01-21,turtleback,1200,,,0,missing: no pictures in the NPS archive that day
+2019-01-22,phenocam,0800,08:00,img/2019-01-22/phenocam_0800.jpg,203108,
+2019-01-22,phenocam,0900,09:00,img/2019-01-22/phenocam_0900.jpg,227036,
+2019-01-22,phenocam,1000,10:00,img/2019-01-22/phenocam_1000.jpg,267024,
+2019-01-22,phenocam,1200,12:00,img/2019-01-22/phenocam_1200.jpg,338721,
+2019-01-22,phenocam,1500,15:00,img/2019-01-22/phenocam_1500.jpg,331346,
+2019-01-22,turtleback,0900,09:00,img/2019-01-22/turtleback_0900.jpg,148161,
+2019-01-22,turtleback,1200,12:00,img/2019-01-22/turtleback_1200.jpg,150036,
+2019-02-01,phenocam,0800,08:00,img/2019-02-01/phenocam_0800.jpg,181087,
+2019-02-01,phenocam,0900,09:00,img/2019-02-01/phenocam_0900.jpg,151904,
+2019-02-01,phenocam,1000,10:00,img/2019-02-01/phenocam_1000.jpg,177734,
+2019-02-01,phenocam,1200,12:00,img/2019-02-01/phenocam_1200.jpg,191646,
+2019-02-01,phenocam,1500,15:00,img/2019-02-01/phenocam_1500.jpg,215012,
+2019-02-01,turtleback,0900,09:00,img/2019-02-01/turtleback_0900.jpg,95557,
+2019-02-01,turtleback,1200,12:00,img/2019-02-01/turtleback_1200.jpg,75749,
+2019-02-02,phenocam,0800,08:00,img/2019-02-02/phenocam_0800.jpg,98291,
+2019-02-02,phenocam,0900,09:00,img/2019-02-02/phenocam_0900.jpg,93139,
+2019-02-02,phenocam,1000,10:00,img/2019-02-02/phenocam_1000.jpg,88444,
+2019-02-02,phenocam,1200,12:00,img/2019-02-02/phenocam_1200.jpg,90911,
+2019-02-02,phenocam,1500,15:00,img/2019-02-02/phenocam_1500.jpg,142730,
+2019-02-02,turtleback,0900,09:00,img/2019-02-02/turtleback_0900.jpg,23759,
+2019-02-02,turtleback,1200,12:00,img/2019-02-02/turtleback_1200.jpg,20492,
+2019-02-03,phenocam,0800,08:00,img/2019-02-03/phenocam_0800.jpg,121439,
+2019-02-03,phenocam,0900,09:00,img/2019-02-03/phenocam_0900.jpg,128962,
+2019-02-03,phenocam,1000,10:00,img/2019-02-03/phenocam_1000.jpg,145618,
+2019-02-03,phenocam,1200,12:00,img/2019-02-03/phenocam_1200.jpg,139073,
+2019-02-03,phenocam,1500,15:00,img/2019-02-03/phenocam_1500.jpg,89097,
+2019-02-03,turtleback,0900,09:00,img/2019-02-03/turtleback_0900.jpg,29641,
+2019-02-03,turtleback,1200,12:00,img/2019-02-03/turtleback_1200.jpg,36325,
+2019-02-04,phenocam,0800,08:00,img/2019-02-04/phenocam_0800.jpg,83619,
+2019-02-04,phenocam,0900,09:00,img/2019-02-04/phenocam_0900.jpg,169613,
+2019-02-04,phenocam,1000,10:00,img/2019-02-04/phenocam_1000.jpg,126205,
+2019-02-04,phenocam,1200,12:00,img/2019-02-04/phenocam_1200.jpg,95468,
+2019-02-04,phenocam,1500,15:00,img/2019-02-04/phenocam_1500.jpg,107314,
+2019-02-04,turtleback,0900,09:00,img/2019-02-04/turtleback_0900.jpg,102531,
+2019-02-04,turtleback,1200,12:00,img/2019-02-04/turtleback_1200.jpg,15928,"near-uniform picture (cloud or fog at the camera, snow on the lens, or a camera fault)"
+2019-02-05,phenocam,0800,08:00,img/2019-02-05/phenocam_0800.jpg,70550,
+2019-02-05,phenocam,0900,09:00,img/2019-02-05/phenocam_0900.jpg,69395,
+2019-02-05,phenocam,1000,10:00,img/2019-02-05/phenocam_1000.jpg,81322,
+2019-02-05,phenocam,1200,12:00,img/2019-02-05/phenocam_1200.jpg,77559,
+2019-02-05,phenocam,1500,15:00,img/2019-02-05/phenocam_1500.jpg,123086,
+2019-02-05,turtleback,0900,09:00,img/2019-02-05/turtleback_0900.jpg,14388,"near-uniform picture (cloud or fog at the camera, snow on the lens, or a camera fault)"
+2019-02-05,turtleback,1200,12:00,img/2019-02-05/turtleback_1200.jpg,14937,"near-uniform picture (cloud or fog at the camera, snow on the lens, or a camera fault)"
+2019-02-06,phenocam,0800,08:00,img/2019-02-06/phenocam_0800.jpg,298545,
+2019-02-06,phenocam,0900,09:00,img/2019-02-06/phenocam_0900.jpg,245022,
+2019-02-06,phenocam,1000,10:00,img/2019-02-06/phenocam_1000.jpg,314308,
+2019-02-06,phenocam,1200,12:00,img/2019-02-06/phenocam_1200.jpg,346291,
+2019-02-06,phenocam,1500,15:00,img/2019-02-06/phenocam_1500.jpg,307077,
+2019-02-06,turtleback,0900,09:00,img/2019-02-06/turtleback_0900.jpg,15492,
+2019-02-06,turtleback,1200,12:00,img/2019-02-06/turtleback_1200.jpg,15172,
+2019-02-07,phenocam,0800,08:00,img/2019-02-07/phenocam_0800.jpg,227231,
+2019-02-07,phenocam,0900,09:00,img/2019-02-07/phenocam_0900.jpg,232867,
+2019-02-07,phenocam,1000,10:00,img/2019-02-07/phenocam_1000.jpg,306706,
+2019-02-07,phenocam,1200,12:00,img/2019-02-07/phenocam_1200.jpg,325216,
+2019-02-07,phenocam,1500,15:00,img/2019-02-07/phenocam_1500.jpg,303867,
+2019-02-07,turtleback,0900,09:00,img/2019-02-07/turtleback_0900.jpg,200264,
+2019-02-07,turtleback,1200,12:00,img/2019-02-07/turtleback_1200.jpg,196586,
+2019-02-08,phenocam,0800,08:00,img/2019-02-08/phenocam_0800.jpg,234097,
+2019-02-08,phenocam,0900,09:00,img/2019-02-08/phenocam_0900.jpg,205296,
+2019-02-08,phenocam,1000,10:00,img/2019-02-08/phenocam_1000.jpg,265447,
+2019-02-08,phenocam,1200,12:00,img/2019-02-08/phenocam_1200.jpg,279709,
+2019-02-08,phenocam,1500,15:00,img/2019-02-08/phenocam_1500.jpg,270366,
+2019-02-08,turtleback,0900,09:00,img/2019-02-08/turtleback_0900.jpg,203790,
+2019-02-08,turtleback,1200,12:00,img/2019-02-08/turtleback_1200.jpg,184559,
+2019-02-09,phenocam,0800,08:00,img/2019-02-09/phenocam_0800.jpg,129349,
+2019-02-09,phenocam,0900,09:00,img/2019-02-09/phenocam_0900.jpg,229762,
+2019-02-09,phenocam,1000,10:00,img/2019-02-09/phenocam_1000.jpg,153436,
+2019-02-09,phenocam,1200,12:00,img/2019-02-09/phenocam_1200.jpg,166775,
+2019-02-09,phenocam,1500,15:00,img/2019-02-09/phenocam_1500.jpg,169256,
+2019-02-09,turtleback,0900,09:00,img/2019-02-09/turtleback_0900.jpg,14392,"near-uniform picture (cloud or fog at the camera, snow on the lens, or a camera fault)"
+2019-02-09,turtleback,1200,12:00,img/2019-02-09/turtleback_1200.jpg,14630,"near-uniform picture (cloud or fog at the camera, snow on the lens, or a camera fault)"
+2019-02-10,phenocam,0800,08:00,img/2019-02-10/phenocam_0800.jpg,67451,
+2019-02-10,phenocam,0900,09:00,img/2019-02-10/phenocam_0900.jpg,68641,
+2019-02-10,phenocam,1000,10:00,img/2019-02-10/phenocam_1000.jpg,63875,
+2019-02-10,phenocam,1200,12:00,img/2019-02-10/phenocam_1200.jpg,72774,
+2019-02-10,phenocam,1500,15:00,img/2019-02-10/phenocam_1500.jpg,300957,
+2019-02-10,turtleback,0900,,,0,missing: no pictures in the NPS archive that day
+2019-02-10,turtleback,1200,,,0,missing: no pictures in the NPS archive that day
+2019-02-11,phenocam,0800,08:00,img/2019-02-11/phenocam_0800.jpg,219181,
+2019-02-11,phenocam,0900,09:00,img/2019-02-11/phenocam_0900.jpg,236398,
+2019-02-11,phenocam,1000,10:00,img/2019-02-11/phenocam_1000.jpg,302877,
+2019-02-11,phenocam,1200,12:00,img/2019-02-11/phenocam_1200.jpg,328699,
+2019-02-11,phenocam,1500,15:00,img/2019-02-11/phenocam_1500.jpg,344898,
+2019-02-11,turtleback,0900,,,0,missing: no pictures in the NPS archive that day
+2019-02-11,turtleback,1200,,,0,missing: no pictures in the NPS archive that day
+2019-02-12,phenocam,0800,08:00,img/2019-02-12/phenocam_0800.jpg,202924,
+2019-02-12,phenocam,0900,09:00,img/2019-02-12/phenocam_0900.jpg,253958,
+2019-02-12,phenocam,1000,10:00,img/2019-02-12/phenocam_1000.jpg,270340,
+2019-02-12,phenocam,1200,12:00,img/2019-02-12/phenocam_1200.jpg,260389,
+2019-02-12,phenocam,1500,15:00,img/2019-02-12/phenocam_1500.jpg,237598,
+2019-02-12,turtleback,0900,,,0,"missing: NPS archive has 35 pictures that day, none within 2 h (they run 1230-2145)"
+2019-02-12,turtleback,1200,12:30,img/2019-02-12/turtleback_1230.jpg,181368,30 min from the hour
+2019-02-13,phenocam,0800,08:00,img/2019-02-13/phenocam_0800.jpg,77987,
+2019-02-13,phenocam,0900,09:00,img/2019-02-13/phenocam_0900.jpg,95949,
+2019-02-13,phenocam,1000,10:00,img/2019-02-13/phenocam_1000.jpg,128502,
+2019-02-13,phenocam,1200,12:00,img/2019-02-13/phenocam_1200.jpg,160971,
+2019-02-13,phenocam,1500,15:00,img/2019-02-13/phenocam_1500.jpg,83129,
+2019-02-13,turtleback,0900,09:00,img/2019-02-13/turtleback_0900.jpg,83492,
+2019-02-13,turtleback,1200,11:45,img/2019-02-13/turtleback_1145.jpg,144010,
+2019-02-18,phenocam,0800,08:00,img/2019-02-18/phenocam_0800.jpg,271496,
+2019-02-18,phenocam,0900,09:00,img/2019-02-18/phenocam_0900.jpg,257483,
+2019-02-18,phenocam,1000,10:00,img/2019-02-18/phenocam_1000.jpg,346050,
+2019-02-18,phenocam,1200,12:00,img/2019-02-18/phenocam_1200.jpg,345678,
+2019-02-18,phenocam,1500,15:00,img/2019-02-18/phenocam_1500.jpg,374791,
+2019-02-18,turtleback,0900,09:00,img/2019-02-18/turtleback_0900.jpg,204710,
+2019-02-18,turtleback,1200,12:00,img/2019-02-18/turtleback_1200.jpg,202806,
+2019-02-19,phenocam,0800,08:00,img/2019-02-19/phenocam_0800.jpg,123582,
+2019-02-19,phenocam,0900,09:00,img/2019-02-19/phenocam_0900.jpg,205626,
+2019-02-19,phenocam,1000,10:00,img/2019-02-19/phenocam_1000.jpg,288884,
+2019-02-19,phenocam,1200,12:00,img/2019-02-19/phenocam_1200.jpg,315847,
+2019-02-19,phenocam,1500,15:00,img/2019-02-19/phenocam_1500.jpg,350501,
+2019-02-19,turtleback,0900,08:45,img/2019-02-19/turtleback_0845.jpg,195014,
+2019-02-19,turtleback,1200,12:00,img/2019-02-19/turtleback_1200.jpg,197124,
+2019-03-11,phenocam,0800,08:00,img/2019-03-11/phenocam_0800.jpg,149558,
+2019-03-11,phenocam,0900,09:00,img/2019-03-11/phenocam_0900.jpg,216321,
+2019-03-11,phenocam,1000,10:00,img/2019-03-11/phenocam_1000.jpg,283201,
+2019-03-11,phenocam,1200,12:00,img/2019-03-11/phenocam_1200.jpg,340186,
+2019-03-11,valley,1500,,,0,"missing: PhenoCam has no picture near this hour; the movie was not fetched because PhenoCam has 8, 9 and 10 AM"
+2019-03-11,turtleback,0900,09:00,img/2019-03-11/turtleback_0900.jpg,141904,
+2019-03-11,turtleback,1200,12:00,img/2019-03-11/turtleback_1200.jpg,131351,
+2019-11-24,phenocam,0800,08:00,img/2019-11-24/phenocam_0800.jpg,124443,
+2019-11-24,phenocam,0900,09:00,img/2019-11-24/phenocam_0900.jpg,199160,
+2019-11-24,phenocam,1000,10:00,img/2019-11-24/phenocam_1000.jpg,283873,
+2019-11-24,phenocam,1200,12:00,img/2019-11-24/phenocam_1200.jpg,279944,
+2019-11-24,phenocam,1500,15:00,img/2019-11-24/phenocam_1500.jpg,281189,
+2019-11-24,turtleback,0900,,,0,"missing: NPS archive has 12 pictures that day, none within 2 h (they run 0400-0645)"
+2019-11-24,turtleback,1200,,,0,"missing: NPS archive has 12 pictures that day, none within 2 h (they run 0400-0645)"
+2019-11-25,phenocam,0800,08:00,img/2019-11-25/phenocam_0800.jpg,143849,
+2019-11-25,phenocam,0900,09:00,img/2019-11-25/phenocam_0900.jpg,183100,
+2019-11-25,phenocam,1000,10:00,img/2019-11-25/phenocam_1000.jpg,257994,
+2019-11-25,phenocam,1200,12:00,img/2019-11-25/phenocam_1200.jpg,273287,
+2019-11-25,phenocam,1500,15:00,img/2019-11-25/phenocam_1500.jpg,263140,
+2019-11-25,turtleback,0900,,,0,missing: no pictures in the NPS archive that day
+2019-11-25,turtleback,1200,,,0,missing: no pictures in the NPS archive that day
+2019-11-26,phenocam,0800,08:00,img/2019-11-26/phenocam_0800.jpg,107911,
+2019-11-26,phenocam,0900,09:00,img/2019-11-26/phenocam_0900.jpg,193809,
+2019-11-26,phenocam,1000,10:00,img/2019-11-26/phenocam_1000.jpg,229753,
+2019-11-26,phenocam,1200,12:00,img/2019-11-26/phenocam_1200.jpg,194570,
+2019-11-26,phenocam,1500,15:00,img/2019-11-26/phenocam_1500.jpg,121023,
+2019-11-26,turtleback,0900,09:00,img/2019-11-26/turtleback_0900.jpg,108535,
+2019-11-26,turtleback,1200,12:00,img/2019-11-26/turtleback_1200.jpg,72300,
+2019-11-27,phenocam,0800,08:00,img/2019-11-27/phenocam_0800.jpg,79999,
+2019-11-27,phenocam,0900,09:00,img/2019-11-27/phenocam_0900.jpg,78394,
+2019-11-27,phenocam,1000,10:00,img/2019-11-27/phenocam_1000.jpg,91387,
+2019-11-27,phenocam,1200,12:00,img/2019-11-27/phenocam_1200.jpg,191615,
+2019-11-27,phenocam,1500,15:00,img/2019-11-27/phenocam_1500.jpg,184205,
+2019-11-27,turtleback,0900,08:45,img/2019-11-27/turtleback_0845.jpg,39819,
+2019-11-27,turtleback,1200,12:00,img/2019-11-27/turtleback_1200.jpg,16406,"near-uniform picture (cloud or fog at the camera, snow on the lens, or a camera fault)"
+2019-11-28,phenocam,0800,08:00,img/2019-11-28/phenocam_0800.jpg,262446,
+2019-11-28,phenocam,0900,09:00,img/2019-11-28/phenocam_0900.jpg,280232,
+2019-11-28,phenocam,1000,10:00,img/2019-11-28/phenocam_1000.jpg,297182,
+2019-11-28,phenocam,1200,12:00,img/2019-11-28/phenocam_1200.jpg,306318,
+2019-11-28,phenocam,1500,15:00,img/2019-11-28/phenocam_1500.jpg,170199,
+2019-11-28,turtleback,0900,09:00,img/2019-11-28/turtleback_0900.jpg,178927,
+2019-11-28,turtleback,1200,12:00,img/2019-11-28/turtleback_1200.jpg,104397,
+2019-11-29,phenocam,0800,08:00,img/2019-11-29/phenocam_0800.jpg,151285,
+2019-11-29,phenocam,0900,09:00,img/2019-11-29/phenocam_0900.jpg,226369,
+2019-11-29,phenocam,1000,10:00,img/2019-11-29/phenocam_1000.jpg,268114,
+2019-11-29,phenocam,1200,12:00,img/2019-11-29/phenocam_1200.jpg,248551,
+2019-11-29,phenocam,1500,15:00,img/2019-11-29/phenocam_1500.jpg,326593,
+2019-11-29,turtleback,0900,09:00,img/2019-11-29/turtleback_0900.jpg,16999,
+2019-11-29,turtleback,1200,12:00,img/2019-11-29/turtleback_1200.jpg,19250,
+2019-11-30,phenocam,0800,08:02,img/2019-11-30/phenocam_0802.jpg,322490,
+2019-11-30,phenocam,0900,09:02,img/2019-11-30/phenocam_0902.jpg,309918,
+2019-11-30,phenocam,1000,10:02,img/2019-11-30/phenocam_1002.jpg,318152,
+2019-11-30,phenocam,1200,12:02,img/2019-11-30/phenocam_1202.jpg,318043,
+2019-11-30,phenocam,1500,15:00,img/2019-11-30/phenocam_1500.jpg,323471,
+2019-11-30,turtleback,0900,,,0,"missing: NPS archive has 39 pictures that day, none within 2 h (they run 1200-2145)"
+2019-11-30,turtleback,1200,12:00,img/2019-11-30/turtleback_1200.jpg,194344,
+2019-12-01,phenocam,0800,08:00,img/2019-12-01/phenocam_0800.jpg,192239,
+2019-12-01,phenocam,0900,09:00,img/2019-12-01/phenocam_0900.jpg,142135,
+2019-12-01,phenocam,1000,10:00,img/2019-12-01/phenocam_1000.jpg,225850,
+2019-12-01,phenocam,1200,12:00,img/2019-12-01/phenocam_1200.jpg,156004,
+2019-12-01,phenocam,1500,15:00,img/2019-12-01/phenocam_1500.jpg,92025,
+2019-12-01,turtleback,0900,09:00,img/2019-12-01/turtleback_0900.jpg,104776,
+2019-12-01,turtleback,1200,11:45,img/2019-12-01/turtleback_1145.jpg,89023,
+2019-12-02,phenocam,0800,08:00,img/2019-12-02/phenocam_0800.jpg,207967,
+2019-12-02,phenocam,0900,09:00,img/2019-12-02/phenocam_0900.jpg,227632,
+2019-12-02,phenocam,1000,10:00,img/2019-12-02/phenocam_1000.jpg,197902,
+2019-12-02,phenocam,1200,12:00,img/2019-12-02/phenocam_1200.jpg,258174,
+2019-12-02,phenocam,1500,15:00,img/2019-12-02/phenocam_1500.jpg,224514,
+2019-12-02,turtleback,0900,08:45,img/2019-12-02/turtleback_0845.jpg,132430,
+2019-12-02,turtleback,1200,11:45,img/2019-12-02/turtleback_1145.jpg,139787,
+2019-12-03,phenocam,0800,08:00,img/2019-12-03/phenocam_0800.jpg,139168,
+2019-12-03,phenocam,0900,09:00,img/2019-12-03/phenocam_0900.jpg,231862,
+2019-12-03,phenocam,1000,10:00,img/2019-12-03/phenocam_1000.jpg,226036,
+2019-12-03,phenocam,1200,12:00,img/2019-12-03/phenocam_1200.jpg,221225,
+2019-12-03,phenocam,1500,15:00,img/2019-12-03/phenocam_1500.jpg,229134,
+2019-12-03,turtleback,0900,09:00,img/2019-12-03/turtleback_0900.jpg,111434,
+2019-12-03,turtleback,1200,12:00,img/2019-12-03/turtleback_1200.jpg,110024,
+2019-12-20,phenocam,0800,08:00,img/2019-12-20/phenocam_0800.jpg,167344,
+2019-12-20,phenocam,0900,09:00,img/2019-12-20/phenocam_0900.jpg,199844,
+2019-12-20,phenocam,1000,10:00,img/2019-12-20/phenocam_1000.jpg,234559,
+2019-12-20,phenocam,1200,12:00,img/2019-12-20/phenocam_1200.jpg,261739,
+2019-12-20,phenocam,1500,15:00,img/2019-12-20/phenocam_1500.jpg,285965,
+2019-12-20,turtleback,0900,09:00,img/2019-12-20/turtleback_0900.jpg,102383,
+2019-12-20,turtleback,1200,12:00,img/2019-12-20/turtleback_1200.jpg,113046,
+2020-01-13,phenocam,0800,08:00,img/2020-01-13/phenocam_0800.jpg,154125,
+2020-01-13,phenocam,0900,09:00,img/2020-01-13/phenocam_0900.jpg,193953,
+2020-01-13,phenocam,1000,10:00,img/2020-01-13/phenocam_1000.jpg,261062,
+2020-01-13,phenocam,1200,12:00,img/2020-01-13/phenocam_1200.jpg,272442,
+2020-01-13,phenocam,1500,15:00,img/2020-01-13/phenocam_1500.jpg,279798,
+2020-01-13,turtleback,0900,09:00,img/2020-01-13/turtleback_0900.jpg,107651,
+2020-01-13,turtleback,1200,12:00,img/2020-01-13/turtleback_1200.jpg,122661,
+2020-01-14,phenocam,0800,08:00,img/2020-01-14/phenocam_0800.jpg,158362,
+2020-01-14,phenocam,0900,09:00,img/2020-01-14/phenocam_0900.jpg,141841,
+2020-01-14,phenocam,1000,10:00,img/2020-01-14/phenocam_1000.jpg,136194,
+2020-01-14,phenocam,1200,12:00,img/2020-01-14/phenocam_1200.jpg,180063,
+2020-01-14,phenocam,1500,15:00,img/2020-01-14/phenocam_1500.jpg,225105,
+2020-01-14,turtleback,0900,09:00,img/2020-01-14/turtleback_0900.jpg,18969,
+2020-01-14,turtleback,1200,12:00,img/2020-01-14/turtleback_1200.jpg,19485,
+2020-01-15,phenocam,0800,08:00,img/2020-01-15/phenocam_0800.jpg,141108,
+2020-01-15,phenocam,0900,09:00,img/2020-01-15/phenocam_0900.jpg,159436,
+2020-01-15,phenocam,1000,10:00,img/2020-01-15/phenocam_1000.jpg,166826,
+2020-01-15,phenocam,1200,12:00,img/2020-01-15/phenocam_1200.jpg,253660,
+2020-01-15,phenocam,1500,15:00,img/2020-01-15/phenocam_1500.jpg,196023,
+2020-01-15,turtleback,0900,09:00,img/2020-01-15/turtleback_0900.jpg,105818,
+2020-01-15,turtleback,1200,12:00,img/2020-01-15/turtleback_1200.jpg,120970,
+2020-01-16,phenocam,0800,08:00,img/2020-01-16/phenocam_0800.jpg,150240,
+2020-01-16,phenocam,0900,09:00,img/2020-01-16/phenocam_0900.jpg,150050,
+2020-01-16,phenocam,1000,10:00,img/2020-01-16/phenocam_1000.jpg,197282,
+2020-01-16,phenocam,1200,12:00,img/2020-01-16/phenocam_1200.jpg,182429,
+2020-01-16,phenocam,1500,15:00,img/2020-01-16/phenocam_1500.jpg,117956,
+2020-01-16,turtleback,0900,09:00,img/2020-01-16/turtleback_0900.jpg,100823,
+2020-01-16,turtleback,1200,12:00,img/2020-01-16/turtleback_1200.jpg,105024,
+2020-01-17,phenocam,0800,08:00,img/2020-01-17/phenocam_0800.jpg,238457,
+2020-01-17,phenocam,0900,09:00,img/2020-01-17/phenocam_0900.jpg,277550,
+2020-01-17,phenocam,1000,10:00,img/2020-01-17/phenocam_1000.jpg,322089,
+2020-01-17,phenocam,1200,12:00,img/2020-01-17/phenocam_1200.jpg,343632,
+2020-01-17,phenocam,1500,15:00,img/2020-01-17/phenocam_1500.jpg,325754,
+2020-01-17,turtleback,0900,09:00,img/2020-01-17/turtleback_0900.jpg,157986,
+2020-01-17,turtleback,1200,12:00,img/2020-01-17/turtleback_1200.jpg,174779,
+2020-01-18,phenocam,0800,08:00,img/2020-01-18/phenocam_0800.jpg,242572,
+2020-01-18,phenocam,0900,09:00,img/2020-01-18/phenocam_0900.jpg,216444,
+2020-01-18,phenocam,1000,10:00,img/2020-01-18/phenocam_1000.jpg,299086,
+2020-01-18,phenocam,1200,12:00,img/2020-01-18/phenocam_1200.jpg,260677,
+2020-01-18,phenocam,1500,15:00,img/2020-01-18/phenocam_1500.jpg,268313,
+2020-01-18,turtleback,0900,09:00,img/2020-01-18/turtleback_0900.jpg,142127,
+2020-01-18,turtleback,1200,12:00,img/2020-01-18/turtleback_1200.jpg,148094,
+2020-03-18,phenocam,0800,08:00,img/2020-03-18/phenocam_0800.jpg,132256,
+2020-03-18,phenocam,0900,09:00,img/2020-03-18/phenocam_0900.jpg,194948,
+2020-03-18,phenocam,1000,10:00,img/2020-03-18/phenocam_1000.jpg,243464,
+2020-03-18,phenocam,1200,12:00,img/2020-03-18/phenocam_1200.jpg,305846,
+2020-03-18,phenocam,1500,15:00,img/2020-03-18/phenocam_1500.jpg,305236,
+2020-03-18,turtleback,0900,09:00,img/2020-03-18/turtleback_0900.jpg,168029,
+2020-03-18,turtleback,1200,12:00,img/2020-03-18/turtleback_1200.jpg,165658,
+2020-03-27,phenocam,0800,08:00,img/2020-03-27/phenocam_0800.jpg,135463,
+2020-03-27,phenocam,0900,09:00,img/2020-03-27/phenocam_0900.jpg,217196,
+2020-03-27,phenocam,1000,10:00,img/2020-03-27/phenocam_1000.jpg,258345,
+2020-03-27,phenocam,1200,12:00,img/2020-03-27/phenocam_1200.jpg,336049,
+2020-03-27,phenocam,1500,15:00,img/2020-03-27/phenocam_1500.jpg,329128,
+2020-03-27,turtleback,0900,09:00,img/2020-03-27/turtleback_0900.jpg,152075,
+2020-03-27,turtleback,1200,12:00,img/2020-03-27/turtleback_1200.jpg,115988,
+2020-04-07,phenocam,0800,08:00,img/2020-04-07/phenocam_0800.jpg,156733,
+2020-04-07,phenocam,0900,09:00,img/2020-04-07/phenocam_0900.jpg,218263,
+2020-04-07,phenocam,1000,10:00,img/2020-04-07/phenocam_1000.jpg,233579,
+2020-04-07,phenocam,1200,12:00,img/2020-04-07/phenocam_1200.jpg,343459,
+2020-04-07,phenocam,1500,15:00,img/2020-04-07/phenocam_1500.jpg,344893,
+2020-04-07,turtleback,0900,09:00,img/2020-04-07/turtleback_0900.jpg,156873,
+2020-04-07,turtleback,1200,12:00,img/2020-04-07/turtleback_1200.jpg,34664,
+2020-11-09,phenocam,0800,08:00,img/2020-11-09/phenocam_0800.jpg,182959,
+2020-11-09,phenocam,0900,09:00,img/2020-11-09/phenocam_0900.jpg,268505,
+2020-11-09,phenocam,1000,10:00,img/2020-11-09/phenocam_1000.jpg,275947,
+2020-11-09,phenocam,1200,12:00,img/2020-11-09/phenocam_1200.jpg,298114,
+2020-11-09,phenocam,1500,15:00,img/2020-11-09/phenocam_1500.jpg,315734,
+2020-11-09,turtleback,0900,09:00,img/2020-11-09/turtleback_0900.jpg,168872,
+2020-11-09,turtleback,1200,12:00,img/2020-11-09/turtleback_1200.jpg,157166,
+2020-12-16,phenocam,0800,08:00,img/2020-12-16/phenocam_0800.jpg,158363,
+2020-12-16,phenocam,0900,09:00,img/2020-12-16/phenocam_0900.jpg,207169,
+2020-12-16,phenocam,1000,10:00,img/2020-12-16/phenocam_1000.jpg,280754,
+2020-12-16,phenocam,1200,12:00,img/2020-12-16/phenocam_1200.jpg,251092,
+2020-12-16,phenocam,1500,15:00,img/2020-12-16/phenocam_1500.jpg,216406,
+2020-12-16,turtleback,0900,09:00,img/2020-12-16/turtleback_0900.jpg,116342,
+2020-12-16,turtleback,1200,12:00,img/2020-12-16/turtleback_1200.jpg,120073,
+2021-01-22,phenocam,0800,08:00,img/2021-01-22/phenocam_0800.jpg,156071,
+2021-01-22,phenocam,0900,09:00,img/2021-01-22/phenocam_0900.jpg,153915,
+2021-01-22,phenocam,1000,10:00,img/2021-01-22/phenocam_1000.jpg,218547,
+2021-01-22,phenocam,1200,12:00,img/2021-01-22/phenocam_1200.jpg,194711,
+2021-01-22,phenocam,1500,15:00,img/2021-01-22/phenocam_1500.jpg,172393,
+2021-01-22,turtleback,0900,,,0,missing: no pictures in the NPS archive that day
+2021-01-22,turtleback,1200,,,0,missing: no pictures in the NPS archive that day
+2021-01-23,phenocam,0800,08:00,img/2021-01-23/phenocam_0800.jpg,184427,
+2021-01-23,phenocam,0900,09:00,img/2021-01-23/phenocam_0900.jpg,206910,
+2021-01-23,phenocam,1000,10:00,img/2021-01-23/phenocam_1000.jpg,221390,
+2021-01-23,phenocam,1200,12:00,img/2021-01-23/phenocam_1200.jpg,278899,
+2021-01-23,phenocam,1500,15:00,img/2021-01-23/phenocam_1500.jpg,169565,
+2021-01-23,turtleback,0900,,,0,missing: no pictures in the NPS archive that day
+2021-01-23,turtleback,1200,,,0,missing: no pictures in the NPS archive that day
+2021-01-24,phenocam,0800,08:00,img/2021-01-24/phenocam_0800.jpg,141614,
+2021-01-24,phenocam,0900,09:00,img/2021-01-24/phenocam_0900.jpg,181631,
+2021-01-24,phenocam,1000,10:00,img/2021-01-24/phenocam_1000.jpg,256406,
+2021-01-24,phenocam,1200,12:00,img/2021-01-24/phenocam_1200.jpg,272004,
+2021-01-24,phenocam,1500,15:00,img/2021-01-24/phenocam_1500.jpg,199258,
+2021-01-24,turtleback,0900,,,0,missing: no pictures in the NPS archive that day
+2021-01-24,turtleback,1200,,,0,missing: no pictures in the NPS archive that day
+2021-01-25,phenocam,0800,08:00,img/2021-01-25/phenocam_0800.jpg,77869,
+2021-01-25,phenocam,0900,09:00,img/2021-01-25/phenocam_0900.jpg,177832,
+2021-01-25,phenocam,1000,10:00,img/2021-01-25/phenocam_1000.jpg,244245,
+2021-01-25,phenocam,1200,12:00,img/2021-01-25/phenocam_1200.jpg,272189,
+2021-01-25,phenocam,1500,15:00,img/2021-01-25/phenocam_1500.jpg,239454,
+2021-01-25,turtleback,0900,,,0,missing: no pictures in the NPS archive that day
+2021-01-25,turtleback,1200,,,0,missing: no pictures in the NPS archive that day
+2021-01-26,phenocam,0800,08:00,img/2021-01-26/phenocam_0800.jpg,211408,
+2021-01-26,phenocam,0900,09:00,img/2021-01-26/phenocam_0900.jpg,222965,
+2021-01-26,phenocam,1000,10:00,img/2021-01-26/phenocam_1000.jpg,258582,
+2021-01-26,phenocam,1200,12:00,img/2021-01-26/phenocam_1200.jpg,304286,
+2021-01-26,phenocam,1500,15:00,img/2021-01-26/phenocam_1500.jpg,288934,
+2021-01-26,turtleback,0900,,,0,missing: the nearest NPS picture (11:00) is closer to the other hour
+2021-01-26,turtleback,1200,12:00,img/2021-01-26/turtleback_1200.jpg,188177,
+2021-01-27,phenocam,0800,08:00,img/2021-01-27/phenocam_0800.jpg,96583,
+2021-01-27,phenocam,0900,09:00,img/2021-01-27/phenocam_0900.jpg,126435,
+2021-01-27,phenocam,1000,10:00,img/2021-01-27/phenocam_1000.jpg,119699,
+2021-01-27,phenocam,1200,12:00,img/2021-01-27/phenocam_1200.jpg,121268,
+2021-01-27,phenocam,1500,15:00,img/2021-01-27/phenocam_1500.jpg,81884,
+2021-01-27,turtleback,0900,09:00,img/2021-01-27/turtleback_0900.jpg,39581,
+2021-01-27,turtleback,1200,12:00,img/2021-01-27/turtleback_1200.jpg,24886,"near-uniform picture (cloud or fog at the camera, snow on the lens, or a camera fault)"
+2021-01-28,phenocam,0800,08:00,img/2021-01-28/phenocam_0800.jpg,86913,
+2021-01-28,phenocam,0900,09:00,img/2021-01-28/phenocam_0900.jpg,108100,
+2021-01-28,phenocam,1000,10:00,img/2021-01-28/phenocam_1000.jpg,103121,
+2021-01-28,phenocam,1200,12:00,img/2021-01-28/phenocam_1200.jpg,87318,
+2021-01-28,phenocam,1500,15:00,img/2021-01-28/phenocam_1500.jpg,85971,
+2021-01-28,turtleback,0900,09:00,img/2021-01-28/turtleback_0900.jpg,23686,"near-uniform picture (cloud or fog at the camera, snow on the lens, or a camera fault)"
+2021-01-28,turtleback,1200,12:00,img/2021-01-28/turtleback_1200.jpg,29107,"near-uniform picture (cloud or fog at the camera, snow on the lens, or a camera fault)"
+2021-01-29,phenocam,0800,08:00,img/2021-01-29/phenocam_0800.jpg,96905,
+2021-01-29,phenocam,0900,09:00,img/2021-01-29/phenocam_0900.jpg,131142,
+2021-01-29,phenocam,1000,10:00,img/2021-01-29/phenocam_1000.jpg,150418,
+2021-01-29,phenocam,1200,12:00,img/2021-01-29/phenocam_1200.jpg,153275,
+2021-01-29,phenocam,1500,15:00,img/2021-01-29/phenocam_1500.jpg,309353,
+2021-01-29,turtleback,0900,,,0,missing: no pictures in the NPS archive that day
+2021-01-29,turtleback,1200,,,0,missing: no pictures in the NPS archive that day
+2021-01-30,phenocam,0800,08:00,img/2021-01-30/phenocam_0800.jpg,220200,
+2021-01-30,phenocam,0900,09:00,img/2021-01-30/phenocam_0900.jpg,220440,
+2021-01-30,phenocam,1000,10:00,img/2021-01-30/phenocam_1000.jpg,249945,
+2021-01-30,phenocam,1200,12:00,img/2021-01-30/phenocam_1200.jpg,312138,
+2021-01-30,phenocam,1500,15:00,img/2021-01-30/phenocam_1500.jpg,344900,
+2021-01-30,turtleback,0900,,,0,missing: no pictures in the NPS archive that day
+2021-01-30,turtleback,1200,,,0,missing: no pictures in the NPS archive that day
+2021-01-31,phenocam,0800,08:00,img/2021-01-31/phenocam_0800.jpg,190660,
+2021-01-31,phenocam,0900,09:00,img/2021-01-31/phenocam_0900.jpg,204840,
+2021-01-31,phenocam,1000,10:00,img/2021-01-31/phenocam_1000.jpg,251786,
+2021-01-31,phenocam,1200,12:00,img/2021-01-31/phenocam_1200.jpg,319184,
+2021-01-31,phenocam,1500,15:00,img/2021-01-31/phenocam_1500.jpg,268074,
+2021-01-31,turtleback,0900,,,0,missing: no pictures in the NPS archive that day
+2021-01-31,turtleback,1200,,,0,missing: no pictures in the NPS archive that day
+2021-02-01,phenocam,0800,08:00,img/2021-02-01/phenocam_0800.jpg,283883,
+2021-02-01,phenocam,0900,09:00,img/2021-02-01/phenocam_0900.jpg,245431,
+2021-02-01,phenocam,1000,10:00,img/2021-02-01/phenocam_1000.jpg,273584,
+2021-02-01,phenocam,1200,12:00,img/2021-02-01/phenocam_1200.jpg,270203,
+2021-02-01,phenocam,1500,15:00,img/2021-02-01/phenocam_1500.jpg,328449,
+2021-02-01,turtleback,0900,,,0,missing: no pictures in the NPS archive that day
+2021-02-01,turtleback,1200,,,0,missing: no pictures in the NPS archive that day
+2021-02-03,phenocam,0800,08:00,img/2021-02-03/phenocam_0800.jpg,131078,
+2021-02-03,phenocam,0900,09:00,img/2021-02-03/phenocam_0900.jpg,172726,
+2021-02-03,phenocam,1000,10:00,img/2021-02-03/phenocam_1000.jpg,271274,
+2021-02-03,phenocam,1200,12:00,img/2021-02-03/phenocam_1200.jpg,284040,
+2021-02-03,phenocam,1500,15:00,img/2021-02-03/phenocam_1500.jpg,332772,
+2021-02-03,turtleback,0900,,,0,missing: no pictures in the NPS archive that day
+2021-02-03,turtleback,1200,,,0,missing: no pictures in the NPS archive that day
+2021-03-12,phenocam,0800,08:00,img/2021-03-12/phenocam_0800.jpg,124791,
+2021-03-12,phenocam,0900,09:00,img/2021-03-12/phenocam_0900.jpg,176546,
+2021-03-12,phenocam,1000,10:00,img/2021-03-12/phenocam_1000.jpg,244761,
+2021-03-12,phenocam,1200,12:00,img/2021-03-12/phenocam_1200.jpg,288757,
+2021-03-12,phenocam,1500,15:00,img/2021-03-12/phenocam_1500.jpg,342231,
+2021-03-12,turtleback,0900,,,0,missing: no pictures in the NPS archive that day
+2021-03-12,turtleback,1200,,,0,missing: no pictures in the NPS archive that day
+2021-03-16,phenocam,0800,08:00,img/2021-03-16/phenocam_0800.jpg,145491,
+2021-03-16,phenocam,0900,09:00,img/2021-03-16/phenocam_0900.jpg,224611,
+2021-03-16,phenocam,1000,10:00,img/2021-03-16/phenocam_1000.jpg,289576,
+2021-03-16,phenocam,1200,12:00,img/2021-03-16/phenocam_1200.jpg,356829,
+2021-03-16,phenocam,1500,15:00,img/2021-03-16/phenocam_1500.jpg,342512,
+2021-03-16,turtleback,0900,,,0,missing: no pictures in the NPS archive that day
+2021-03-16,turtleback,1200,,,0,missing: no pictures in the NPS archive that day
+2021-03-31,phenocam,0800,08:00,img/2021-03-31/phenocam_0800.jpg,109901,
+2021-03-31,phenocam,0900,09:00,img/2021-03-31/phenocam_0900.jpg,174191,
+2021-03-31,phenocam,1000,10:00,img/2021-03-31/phenocam_1000.jpg,234606,
+2021-03-31,phenocam,1200,12:00,img/2021-03-31/phenocam_1200.jpg,331804,
+2021-03-31,phenocam,1500,15:00,img/2021-03-31/phenocam_1500.jpg,331662,
+2021-03-31,turtleback,0900,,,0,missing: no pictures in the NPS archive that day
+2021-03-31,turtleback,1200,,,0,missing: no pictures in the NPS archive that day
+2021-11-07,phenocam,0800,08:00,img/2021-11-07/phenocam_0800.jpg,133279,
+2021-11-07,phenocam,0900,09:00,img/2021-11-07/phenocam_0900.jpg,124368,
+2021-11-07,phenocam,1000,10:00,img/2021-11-07/phenocam_1000.jpg,153181,
+2021-11-07,phenocam,1200,12:00,img/2021-11-07/phenocam_1200.jpg,211966,
+2021-11-07,phenocam,1500,15:00,img/2021-11-07/phenocam_1500.jpg,196194,
+2021-11-07,turtleback,0900,09:00,img/2021-11-07/turtleback_0900.jpg,20953,
+2021-11-07,turtleback,1200,12:00,img/2021-11-07/turtleback_1200.jpg,31539,
+2021-11-19,phenocam,0800,08:00,img/2021-11-19/phenocam_0800.jpg,131336,
+2021-11-19,phenocam,0900,09:00,img/2021-11-19/phenocam_0900.jpg,191354,
+2021-11-19,phenocam,1000,10:00,img/2021-11-19/phenocam_1000.jpg,248427,
+2021-11-19,phenocam,1200,12:00,img/2021-11-19/phenocam_1200.jpg,313474,
+2021-11-19,phenocam,1500,15:00,img/2021-11-19/phenocam_1500.jpg,284851,
+2021-11-19,turtleback,0900,09:00,img/2021-11-19/turtleback_0900.jpg,44093,
+2021-11-19,turtleback,1200,12:00,img/2021-11-19/turtleback_1200.jpg,57230,
+2021-12-10,phenocam,0800,08:00,img/2021-12-10/phenocam_0800.jpg,325840,
+2021-12-10,phenocam,0900,09:00,img/2021-12-10/phenocam_0900.jpg,397075,
+2021-12-10,phenocam,1000,10:00,img/2021-12-10/phenocam_1000.jpg,403822,
+2021-12-10,phenocam,1200,12:00,img/2021-12-10/phenocam_1200.jpg,418976,
+2021-12-10,phenocam,1500,15:00,img/2021-12-10/phenocam_1500.jpg,366726,
+2021-12-10,turtleback,0900,09:00,img/2021-12-10/turtleback_0900.jpg,51518,
+2021-12-10,turtleback,1200,12:00,img/2021-12-10/turtleback_1200.jpg,55588,
+2021-12-11,phenocam,0800,08:00,img/2021-12-11/phenocam_0800.jpg,343170,
+2021-12-11,phenocam,0900,09:00,img/2021-12-11/phenocam_0900.jpg,380345,
+2021-12-11,phenocam,1000,10:00,img/2021-12-11/phenocam_1000.jpg,386294,
+2021-12-11,phenocam,1200,12:00,img/2021-12-11/phenocam_1200.jpg,426554,
+2021-12-11,phenocam,1500,15:00,img/2021-12-11/phenocam_1500.jpg,383888,
+2021-12-11,turtleback,0900,09:00,img/2021-12-11/turtleback_0900.jpg,49710,
+2021-12-11,turtleback,1200,12:00,img/2021-12-11/turtleback_1200.jpg,53200,
+2021-12-12,phenocam,0800,08:00,img/2021-12-12/phenocam_0800.jpg,378518,
+2021-12-12,phenocam,0900,09:00,img/2021-12-12/phenocam_0900.jpg,370230,
+2021-12-12,phenocam,1000,10:00,img/2021-12-12/phenocam_1000.jpg,400890,
+2021-12-12,phenocam,1200,12:00,img/2021-12-12/phenocam_1200.jpg,401452,
+2021-12-12,phenocam,1500,15:00,img/2021-12-12/phenocam_1500.jpg,410395,
+2021-12-12,turtleback,0900,09:00,img/2021-12-12/turtleback_0900.jpg,39434,
+2021-12-12,turtleback,1200,12:00,img/2021-12-12/turtleback_1200.jpg,42129,
+2021-12-13,phenocam,0800,08:00,img/2021-12-13/phenocam_0800.jpg,254068,
+2021-12-13,phenocam,0900,09:00,img/2021-12-13/phenocam_0900.jpg,312901,
+2021-12-13,phenocam,1000,10:00,img/2021-12-13/phenocam_1000.jpg,177633,
+2021-12-13,phenocam,1200,12:00,img/2021-12-13/phenocam_1200.jpg,223615,
+2021-12-13,phenocam,1500,15:00,img/2021-12-13/phenocam_1500.jpg,185198,
+2021-12-13,turtleback,0900,09:00,img/2021-12-13/turtleback_0900.jpg,19345,
+2021-12-13,turtleback,1200,12:00,img/2021-12-13/turtleback_1200.jpg,24982,
+2021-12-14,phenocam,0800,08:00,img/2021-12-14/phenocam_0800.jpg,95609,
+2021-12-14,phenocam,0900,09:00,img/2021-12-14/phenocam_0900.jpg,100245,
+2021-12-14,phenocam,1000,10:00,img/2021-12-14/phenocam_1000.jpg,82993,
+2021-12-14,phenocam,1200,12:00,img/2021-12-14/phenocam_1200.jpg,109402,
+2021-12-14,phenocam,1500,15:00,img/2021-12-14/phenocam_1500.jpg,409536,
+2021-12-14,turtleback,0900,09:00,img/2021-12-14/turtleback_0900.jpg,15898,
+2021-12-14,turtleback,1200,12:00,img/2021-12-14/turtleback_1200.jpg,21178,
+2021-12-15,phenocam,0800,08:00,img/2021-12-15/phenocam_0800.jpg,430576,
+2021-12-15,phenocam,0900,09:00,img/2021-12-15/phenocam_0900.jpg,450735,
+2021-12-15,phenocam,1000,10:00,img/2021-12-15/phenocam_1000.jpg,460678,
+2021-12-15,phenocam,1200,12:00,img/2021-12-15/phenocam_1200.jpg,440150,
+2021-12-15,phenocam,1500,15:00,img/2021-12-15/phenocam_1500.jpg,441179,
+2021-12-15,turtleback,0900,09:00,img/2021-12-15/turtleback_0900.jpg,64065,
+2021-12-15,turtleback,1200,12:00,img/2021-12-15/turtleback_1200.jpg,69668,
+2021-12-16,phenocam,0800,08:00,img/2021-12-16/phenocam_0800.jpg,132459,
+2021-12-16,phenocam,0900,09:00,img/2021-12-16/phenocam_0900.jpg,267163,
+2021-12-16,phenocam,1000,10:00,img/2021-12-16/phenocam_1000.jpg,319746,
+2021-12-16,phenocam,1200,12:00,img/2021-12-16/phenocam_1200.jpg,273779,
+2021-12-16,phenocam,1500,15:00,img/2021-12-16/phenocam_1500.jpg,338031,
+2021-12-16,turtleback,0900,09:00,img/2021-12-16/turtleback_0900.jpg,64367,
+2021-12-16,turtleback,1200,12:00,img/2021-12-16/turtleback_1200.jpg,19275,
+2021-12-17,phenocam,0800,08:00,img/2021-12-17/phenocam_0800.jpg,378813,
+2021-12-17,phenocam,0900,09:00,img/2021-12-17/phenocam_0900.jpg,445554,
+2021-12-17,phenocam,1000,10:00,img/2021-12-17/phenocam_1000.jpg,433489,
+2021-12-17,phenocam,1200,12:00,img/2021-12-17/phenocam_1200.jpg,436972,
+2021-12-17,phenocam,1500,15:00,img/2021-12-17/phenocam_1500.jpg,375335,
+2021-12-17,turtleback,0900,09:00,img/2021-12-17/turtleback_0900.jpg,63026,
+2021-12-17,turtleback,1200,12:00,img/2021-12-17/turtleback_1200.jpg,67112,
+2021-12-26,valley,0800,,,0,missing: camera down: the movie is black; the Falls movie fetched instead: camera down: the movie is one frozen picture (217 frames)
+2021-12-26,valley,0900,,,0,missing: camera down: the movie is black; the Falls movie fetched instead: camera down: the movie is one frozen picture (217 frames)
+2021-12-26,valley,1000,,,0,missing: camera down: the movie is black; the Falls movie fetched instead: camera down: the movie is one frozen picture (217 frames)
+2021-12-26,valley,1200,,,0,missing: camera down: the movie is black; the Falls movie fetched instead: camera down: the movie is one frozen picture (217 frames)
+2021-12-26,valley,1500,,,0,missing: camera down: the movie is black; the Falls movie fetched instead: camera down: the movie is one frozen picture (217 frames)
+2021-12-26,turtleback,0900,09:00,img/2021-12-26/turtleback_0900.jpg,16288,"near-uniform picture (cloud or fog at the camera, snow on the lens, or a camera fault)"
+2021-12-26,turtleback,1200,12:00,img/2021-12-26/turtleback_1200.jpg,61369,
+2021-12-30,valley,0800,,,0,missing: camera down: the movie is black; the Falls movie fetched instead: camera down: the movie is one frozen picture (217 frames)
+2021-12-30,valley,0900,,,0,missing: camera down: the movie is black; the Falls movie fetched instead: camera down: the movie is one frozen picture (217 frames)
+2021-12-30,valley,1000,,,0,missing: camera down: the movie is black; the Falls movie fetched instead: camera down: the movie is one frozen picture (217 frames)
+2021-12-30,valley,1200,,,0,missing: camera down: the movie is black; the Falls movie fetched instead: camera down: the movie is one frozen picture (217 frames)
+2021-12-30,valley,1500,,,0,missing: camera down: the movie is black; the Falls movie fetched instead: camera down: the movie is one frozen picture (217 frames)
+2021-12-30,turtleback,0900,,,0,missing: no pictures in the NPS archive that day
+2021-12-30,turtleback,1200,,,0,missing: no pictures in the NPS archive that day
+2021-12-31,valley,0800,,,0,missing: camera down: the movie is black; the Falls movie fetched instead: camera down: the movie is one frozen picture (217 frames)
+2021-12-31,valley,0900,,,0,missing: camera down: the movie is black; the Falls movie fetched instead: camera down: the movie is one frozen picture (217 frames)
+2021-12-31,valley,1000,,,0,missing: camera down: the movie is black; the Falls movie fetched instead: camera down: the movie is one frozen picture (217 frames)
+2021-12-31,valley,1200,,,0,missing: camera down: the movie is black; the Falls movie fetched instead: camera down: the movie is one frozen picture (217 frames)
+2021-12-31,valley,1500,,,0,missing: camera down: the movie is black; the Falls movie fetched instead: camera down: the movie is one frozen picture (217 frames)
+2021-12-31,turtleback,0900,,,0,missing: no pictures in the NPS archive that day
+2021-12-31,turtleback,1200,,,0,missing: no pictures in the NPS archive that day
+2022-02-04,phenocam,0800,08:00,img/2022-02-04/phenocam_0800.jpg,293624,
+2022-02-04,phenocam,0900,09:00,img/2022-02-04/phenocam_0900.jpg,318915,
+2022-02-04,phenocam,1000,10:00,img/2022-02-04/phenocam_1000.jpg,358724,
+2022-02-04,phenocam,1200,12:00,img/2022-02-04/phenocam_1200.jpg,402771,
+2022-02-04,phenocam,1500,15:00,img/2022-02-04/phenocam_1500.jpg,444914,
+2022-02-04,turtleback,0900,09:00,img/2022-02-04/turtleback_0900.jpg,47560,
+2022-02-04,turtleback,1200,12:00,img/2022-02-04/turtleback_1200.jpg,47870,
+2022-03-27,halfdome,0800,08:00,img/2022-03-27/halfdome_0800.jpg,132912,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-03-27,halfdome,0900,09:00,img/2022-03-27/halfdome_0900.jpg,174131,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-03-27,halfdome,1000,10:00,img/2022-03-27/halfdome_1000.jpg,208449,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-03-27,halfdome,1200,12:00,img/2022-03-27/halfdome_1200.jpg,258750,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-03-27,halfdome,1500,15:00,img/2022-03-27/halfdome_1500.jpg,292119,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-03-27,turtleback,0900,09:00,img/2022-03-27/turtleback_0900.jpg,119678,
+2022-03-27,turtleback,1200,12:00,img/2022-03-27/turtleback_1200.jpg,118599,
+2022-11-09,halfdome,0800,08:00,img/2022-11-09/halfdome_0800.jpg,203825,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-11-09,halfdome,0900,09:00,img/2022-11-09/halfdome_0900.jpg,192049,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-11-09,halfdome,1000,10:00,img/2022-11-09/halfdome_1000.jpg,233269,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-11-09,halfdome,1200,12:00,img/2022-11-09/halfdome_1200.jpg,249938,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-11-09,halfdome,1500,15:00,img/2022-11-09/halfdome_1500.jpg,281411,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-11-09,turtleback,0900,09:00,img/2022-11-09/turtleback_0900.jpg,17329,"near-uniform picture (cloud or fog at the camera, snow on the lens, or a camera fault)"
+2022-11-09,turtleback,1200,12:00,img/2022-11-09/turtleback_1200.jpg,98563,
+2022-11-10,halfdome,0800,08:00,img/2022-11-10/halfdome_0800.jpg,182033,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-11-10,halfdome,0900,09:00,img/2022-11-10/halfdome_0900.jpg,245587,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-11-10,halfdome,1000,10:00,img/2022-11-10/halfdome_1000.jpg,269613,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-11-10,halfdome,1200,12:00,img/2022-11-10/halfdome_1200.jpg,274908,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-11-10,halfdome,1500,15:00,img/2022-11-10/halfdome_1500.jpg,292054,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-11-10,turtleback,0900,09:00,img/2022-11-10/turtleback_0900.jpg,110409,
+2022-11-10,turtleback,1200,12:00,img/2022-11-10/turtleback_1200.jpg,109199,
+2022-12-06,halfdome,0800,08:00,img/2022-12-06/halfdome_0800.jpg,204548,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-12-06,halfdome,0900,09:00,img/2022-12-06/halfdome_0900.jpg,229120,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-12-06,halfdome,1000,10:00,img/2022-12-06/halfdome_1000.jpg,258969,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-12-06,halfdome,1200,12:00,img/2022-12-06/halfdome_1200.jpg,240437,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-12-06,halfdome,1500,15:00,img/2022-12-06/halfdome_1500.jpg,255289,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-12-06,turtleback,0900,09:00,img/2022-12-06/turtleback_0900.jpg,69274,
+2022-12-06,turtleback,1200,12:00,img/2022-12-06/turtleback_1200.jpg,60799,
+2022-12-07,halfdome,0800,08:00,img/2022-12-07/halfdome_0800.jpg,196851,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-12-07,halfdome,0900,09:00,img/2022-12-07/halfdome_0900.jpg,220462,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-12-07,halfdome,1000,10:00,img/2022-12-07/halfdome_1000.jpg,252341,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-12-07,halfdome,1200,12:00,img/2022-12-07/halfdome_1200.jpg,275965,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-12-07,halfdome,1500,15:00,img/2022-12-07/halfdome_1500.jpg,260165,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-12-07,turtleback,0900,09:00,img/2022-12-07/turtleback_0900.jpg,76225,
+2022-12-07,turtleback,1200,12:00,img/2022-12-07/turtleback_1200.jpg,77215,
+2022-12-08,halfdome,0800,08:00,img/2022-12-08/halfdome_0800.jpg,174388,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-12-08,halfdome,0900,09:00,img/2022-12-08/halfdome_0900.jpg,200742,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-12-08,halfdome,1000,10:00,img/2022-12-08/halfdome_1000.jpg,233180,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-12-08,halfdome,1200,12:00,img/2022-12-08/halfdome_1200.jpg,235225,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-12-08,halfdome,1500,15:00,img/2022-12-08/halfdome_1500.jpg,232004,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-12-08,turtleback,0900,09:00,img/2022-12-08/turtleback_0900.jpg,78376,
+2022-12-08,turtleback,1200,12:00,img/2022-12-08/turtleback_1200.jpg,63935,
+2022-12-09,halfdome,0800,08:00,img/2022-12-09/halfdome_0800.jpg,237284,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-12-09,halfdome,0900,09:00,img/2022-12-09/halfdome_0900.jpg,220348,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-12-09,halfdome,1000,10:00,img/2022-12-09/halfdome_1000.jpg,247533,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-12-09,halfdome,1200,12:00,img/2022-12-09/halfdome_1200.jpg,281231,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-12-09,halfdome,1500,15:00,img/2022-12-09/halfdome_1500.jpg,260496,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-12-09,turtleback,0900,09:00,img/2022-12-09/turtleback_0900.jpg,77073,
+2022-12-09,turtleback,1200,12:00,img/2022-12-09/turtleback_1200.jpg,79280,
+2022-12-10,halfdome,0800,08:00,img/2022-12-10/halfdome_0800.jpg,158622,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-12-10,halfdome,0900,09:00,img/2022-12-10/halfdome_0900.jpg,145483,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-12-10,halfdome,1000,10:00,img/2022-12-10/halfdome_1000.jpg,139752,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-12-10,halfdome,1200,12:00,img/2022-12-10/halfdome_1200.jpg,139504,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-12-10,halfdome,1500,15:00,img/2022-12-10/halfdome_1500.jpg,148146,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-12-10,turtleback,0900,09:00,img/2022-12-10/turtleback_0900.jpg,19184,
+2022-12-10,turtleback,1200,12:00,img/2022-12-10/turtleback_1200.jpg,26959,
+2022-12-11,halfdome,0800,08:00,img/2022-12-11/halfdome_0800.jpg,106740,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-12-11,halfdome,0900,09:00,img/2022-12-11/halfdome_0900.jpg,83075,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-12-11,halfdome,1000,10:00,img/2022-12-11/halfdome_1000.jpg,199339,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-12-11,halfdome,1200,12:00,img/2022-12-11/halfdome_1200.jpg,112590,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-12-11,halfdome,1500,15:00,img/2022-12-11/halfdome_1500.jpg,58260,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-12-11,turtleback,0900,09:00,img/2022-12-11/turtleback_0900.jpg,17842,
+2022-12-11,turtleback,1200,12:00,img/2022-12-11/turtleback_1200.jpg,16645,
+2022-12-12,halfdome,0800,08:00,img/2022-12-12/halfdome_0800.jpg,225728,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-12-12,halfdome,0900,09:00,img/2022-12-12/halfdome_0900.jpg,215633,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-12-12,halfdome,1000,10:00,img/2022-12-12/halfdome_1000.jpg,266514,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-12-12,halfdome,1200,12:00,img/2022-12-12/halfdome_1200.jpg,264945,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-12-12,halfdome,1500,15:00,img/2022-12-12/halfdome_1500.jpg,265504,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-12-12,turtleback,0900,09:00,img/2022-12-12/turtleback_0900.jpg,105649,
+2022-12-12,turtleback,1200,12:00,img/2022-12-12/turtleback_1200.jpg,90899,
+2022-12-13,halfdome,0800,08:00,img/2022-12-13/halfdome_0800.jpg,241725,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-12-13,halfdome,0900,09:00,img/2022-12-13/halfdome_0900.jpg,247535,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-12-13,halfdome,1000,10:00,img/2022-12-13/halfdome_1000.jpg,265518,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-12-13,halfdome,1200,12:00,img/2022-12-13/halfdome_1200.jpg,280060,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-12-13,halfdome,1500,15:00,img/2022-12-13/halfdome_1500.jpg,262795,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-12-13,turtleback,0900,09:00,img/2022-12-13/turtleback_0900.jpg,108191,
+2022-12-13,turtleback,1200,12:00,img/2022-12-13/turtleback_1200.jpg,110508,
+2022-12-14,halfdome,0800,08:00,img/2022-12-14/halfdome_0800.jpg,235590,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-12-14,halfdome,0900,09:00,img/2022-12-14/halfdome_0900.jpg,233487,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-12-14,halfdome,1000,10:00,img/2022-12-14/halfdome_1000.jpg,250402,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-12-14,halfdome,1200,12:00,img/2022-12-14/halfdome_1200.jpg,265707,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-12-14,halfdome,1500,15:00,img/2022-12-14/halfdome_1500.jpg,266945,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-12-14,turtleback,0900,09:00,img/2022-12-14/turtleback_0900.jpg,98995,
+2022-12-14,turtleback,1200,12:00,img/2022-12-14/turtleback_1200.jpg,104929,
+2022-12-29,halfdome,0800,08:00,img/2022-12-29/halfdome_0800.jpg,99335,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-12-29,halfdome,0900,09:00,img/2022-12-29/halfdome_0900.jpg,150656,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-12-29,halfdome,1000,10:00,img/2022-12-29/halfdome_1000.jpg,138213,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-12-29,halfdome,1200,12:00,img/2022-12-29/halfdome_1200.jpg,142409,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-12-29,halfdome,1500,15:00,img/2022-12-29/halfdome_1500.jpg,193381,no clock in the frame: time from the frame number (one frame per 5 min)
+2022-12-29,turtleback,0900,09:00,img/2022-12-29/turtleback_0900.jpg,26738,
+2022-12-29,turtleback,1200,12:00,img/2022-12-29/turtleback_1200.jpg,21329,
+2023-01-17,halfdome,0800,08:00,img/2023-01-17/halfdome_0800.jpg,260825,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-01-17,halfdome,0900,09:00,img/2023-01-17/halfdome_0900.jpg,257065,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-01-17,halfdome,1000,10:00,img/2023-01-17/halfdome_1000.jpg,273378,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-01-17,halfdome,1200,12:00,img/2023-01-17/halfdome_1200.jpg,277229,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-01-17,halfdome,1500,15:00,img/2023-01-17/halfdome_1500.jpg,273557,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-01-17,turtleback,0900,09:00,img/2023-01-17/turtleback_0900.jpg,203831,
+2023-01-17,turtleback,1200,12:00,img/2023-01-17/turtleback_1200.jpg,211081,
+2023-01-18,halfdome,0800,08:00,img/2023-01-18/halfdome_0800.jpg,235244,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-01-18,halfdome,0900,09:00,img/2023-01-18/halfdome_0900.jpg,243666,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-01-18,halfdome,1000,10:00,img/2023-01-18/halfdome_1000.jpg,270555,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-01-18,halfdome,1200,12:00,img/2023-01-18/halfdome_1200.jpg,281575,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-01-18,halfdome,1500,15:00,img/2023-01-18/halfdome_1500.jpg,276848,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-01-18,turtleback,0900,09:00,img/2023-01-18/turtleback_0900.jpg,200983,
+2023-01-18,turtleback,1200,12:00,img/2023-01-18/turtleback_1200.jpg,204965,
+2023-01-20,halfdome,0800,08:00,img/2023-01-20/halfdome_0800.jpg,225730,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-01-20,halfdome,0900,09:00,img/2023-01-20/halfdome_0900.jpg,226977,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-01-20,halfdome,1000,10:00,img/2023-01-20/halfdome_1000.jpg,252288,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-01-20,halfdome,1200,12:00,img/2023-01-20/halfdome_1200.jpg,268748,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-01-20,halfdome,1500,15:00,img/2023-01-20/halfdome_1500.jpg,270608,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-01-20,turtleback,0900,09:00,img/2023-01-20/turtleback_0900.jpg,189914,
+2023-01-20,turtleback,1200,12:00,img/2023-01-20/turtleback_1200.jpg,198119,
+2023-01-30,halfdome,0800,08:00,img/2023-01-30/halfdome_0800.jpg,240063,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-01-30,halfdome,0900,09:00,img/2023-01-30/halfdome_0900.jpg,231004,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-01-30,halfdome,1000,10:00,img/2023-01-30/halfdome_1000.jpg,254973,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-01-30,halfdome,1200,12:00,img/2023-01-30/halfdome_1200.jpg,276498,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-01-30,halfdome,1500,15:00,img/2023-01-30/halfdome_1500.jpg,292304,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-01-30,turtleback,0900,09:00,img/2023-01-30/turtleback_0900.jpg,194194,
+2023-01-30,turtleback,1200,12:00,img/2023-01-30/turtleback_1200.jpg,191448,
+2023-01-31,halfdome,0800,08:00,img/2023-01-31/halfdome_0800.jpg,210133,"no clock in the frame: time from the frame number (one frame per 5 min); movie has 148 frames, not 228-229; first light falls where a full movie has it, so the frame-number clock is kept (frames after a break in the feed would read early)"
+2023-01-31,halfdome,0900,09:00,img/2023-01-31/halfdome_0900.jpg,217728,"no clock in the frame: time from the frame number (one frame per 5 min); movie has 148 frames, not 228-229; first light falls where a full movie has it, so the frame-number clock is kept (frames after a break in the feed would read early)"
+2023-01-31,halfdome,1000,10:00,img/2023-01-31/halfdome_1000.jpg,244527,"no clock in the frame: time from the frame number (one frame per 5 min); movie has 148 frames, not 228-229; first light falls where a full movie has it, so the frame-number clock is kept (frames after a break in the feed would read early)"
+2023-01-31,halfdome,1200,12:00,img/2023-01-31/halfdome_1200.jpg,278848,"no clock in the frame: time from the frame number (one frame per 5 min); movie has 148 frames, not 228-229; first light falls where a full movie has it, so the frame-number clock is kept (frames after a break in the feed would read early)"
+2023-01-31,halfdome,1500,15:00,img/2023-01-31/halfdome_1500.jpg,294232,"no clock in the frame: time from the frame number (one frame per 5 min); movie has 148 frames, not 228-229; first light falls where a full movie has it, so the frame-number clock is kept (frames after a break in the feed would read early)"
+2023-01-31,turtleback,0900,09:00,img/2023-01-31/turtleback_0900.jpg,181689,
+2023-01-31,turtleback,1200,12:00,img/2023-01-31/turtleback_1200.jpg,181129,
+2023-02-19,halfdome,0800,08:00,img/2023-02-19/halfdome_0800.jpg,184131,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-02-19,halfdome,0900,09:00,img/2023-02-19/halfdome_0900.jpg,198712,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-02-19,halfdome,1000,10:00,img/2023-02-19/halfdome_1000.jpg,231003,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-02-19,halfdome,1200,12:00,img/2023-02-19/halfdome_1200.jpg,272591,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-02-19,halfdome,1500,15:00,img/2023-02-19/halfdome_1500.jpg,281705,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-02-19,turtleback,0900,09:00,img/2023-02-19/turtleback_0900.jpg,174623,
+2023-02-19,turtleback,1200,12:00,img/2023-02-19/turtleback_1200.jpg,158791,
+2023-02-20,halfdome,0800,08:00,img/2023-02-20/halfdome_0800.jpg,183882,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-02-20,halfdome,0900,09:00,img/2023-02-20/halfdome_0900.jpg,202163,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-02-20,halfdome,1000,10:00,img/2023-02-20/halfdome_1000.jpg,235385,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-02-20,halfdome,1200,12:00,img/2023-02-20/halfdome_1200.jpg,274916,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-02-20,halfdome,1500,15:00,img/2023-02-20/halfdome_1500.jpg,281590,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-02-20,turtleback,0900,09:00,img/2023-02-20/turtleback_0900.jpg,175151,
+2023-02-20,turtleback,1200,12:00,img/2023-02-20/turtleback_1200.jpg,147925,
+2023-02-21,halfdome,0800,08:00,img/2023-02-21/halfdome_0800.jpg,230406,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-02-21,halfdome,0900,09:00,img/2023-02-21/halfdome_0900.jpg,201530,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-02-21,halfdome,1000,10:00,img/2023-02-21/halfdome_1000.jpg,224682,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-02-21,halfdome,1200,12:00,img/2023-02-21/halfdome_1200.jpg,242062,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-02-21,halfdome,1500,15:00,img/2023-02-21/halfdome_1500.jpg,230616,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-02-21,turtleback,0900,09:00,img/2023-02-21/turtleback_0900.jpg,150506,
+2023-02-21,turtleback,1200,12:00,img/2023-02-21/turtleback_1200.jpg,129691,
+2023-02-22,halfdome,0800,08:00,img/2023-02-22/halfdome_0800.jpg,190961,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-02-22,halfdome,0900,09:00,img/2023-02-22/halfdome_0900.jpg,205471,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-02-22,halfdome,1000,10:00,img/2023-02-22/halfdome_1000.jpg,255138,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-02-22,halfdome,1200,12:00,img/2023-02-22/halfdome_1200.jpg,108816,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-02-22,halfdome,1500,15:00,img/2023-02-22/halfdome_1500.jpg,91380,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-02-22,turtleback,0900,09:00,img/2023-02-22/turtleback_0900.jpg,41583,
+2023-02-22,turtleback,1200,12:00,img/2023-02-22/turtleback_1200.jpg,133180,
+2023-02-23,halfdome,0800,08:00,img/2023-02-23/halfdome_0800.jpg,100344,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-02-23,halfdome,0900,09:00,img/2023-02-23/halfdome_0900.jpg,176073,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-02-23,halfdome,1000,10:00,img/2023-02-23/halfdome_1000.jpg,65956,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-02-23,halfdome,1200,12:00,img/2023-02-23/halfdome_1200.jpg,65133,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-02-23,halfdome,1500,15:00,img/2023-02-23/halfdome_1500.jpg,64540,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-02-23,turtleback,0900,09:00,img/2023-02-23/turtleback_0900.jpg,18684,
+2023-02-23,turtleback,1200,12:00,img/2023-02-23/turtleback_1200.jpg,18884,
+2023-02-24,halfdome,0800,08:00,img/2023-02-24/halfdome_0800.jpg,58026,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-02-24,halfdome,0900,09:00,img/2023-02-24/halfdome_0900.jpg,57045,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-02-24,halfdome,1000,10:00,img/2023-02-24/halfdome_1000.jpg,181742,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-02-24,halfdome,1200,12:00,img/2023-02-24/halfdome_1200.jpg,58477,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-02-24,halfdome,1500,15:00,img/2023-02-24/halfdome_1500.jpg,58922,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-02-24,turtleback,0900,09:00,img/2023-02-24/turtleback_0900.jpg,14790,"near-uniform picture (cloud or fog at the camera, snow on the lens, or a camera fault)"
+2023-02-24,turtleback,1200,12:00,img/2023-02-24/turtleback_1200.jpg,15590,"near-uniform picture (cloud or fog at the camera, snow on the lens, or a camera fault)"
+2023-02-25,halfdome,0800,08:00,img/2023-02-25/halfdome_0800.jpg,86576,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-02-25,halfdome,0900,09:00,img/2023-02-25/halfdome_0900.jpg,80057,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-02-25,halfdome,1000,10:00,img/2023-02-25/halfdome_1000.jpg,85506,no clock in the frame: time from the frame number (one frame per 5 min); FROZEN FEED: the same picture repeats for 71 frames in a row (normal 2)
+2023-02-25,halfdome,1200,12:00,img/2023-02-25/halfdome_1200.jpg,85476,no clock in the frame: time from the frame number (one frame per 5 min); FROZEN FEED: the same picture repeats for 71 frames in a row (normal 2)
+2023-02-25,halfdome,1500,15:00,img/2023-02-25/halfdome_1500.jpg,85467,no clock in the frame: time from the frame number (one frame per 5 min); FROZEN FEED: the same picture repeats for 71 frames in a row (normal 2)
+2023-02-25,turtleback,0900,09:00,img/2023-02-25/turtleback_0900.jpg,40278,
+2023-02-25,turtleback,1200,12:00,img/2023-02-25/turtleback_1200.jpg,55289,
+2023-02-26,halfdome,0800,08:00,img/2023-02-26/halfdome_0800.jpg,188573,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-02-26,halfdome,0900,09:00,img/2023-02-26/halfdome_0900.jpg,221262,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-02-26,halfdome,1000,10:00,img/2023-02-26/halfdome_1000.jpg,260227,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-02-26,halfdome,1200,12:00,img/2023-02-26/halfdome_1200.jpg,251291,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-02-26,halfdome,1500,15:00,img/2023-02-26/halfdome_1500.jpg,140346,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-02-26,turtleback,0900,09:00,img/2023-02-26/turtleback_0900.jpg,189919,
+2023-02-26,turtleback,1200,12:00,img/2023-02-26/turtleback_1200.jpg,57114,
+2023-02-27,halfdome,0800,08:00,img/2023-02-27/halfdome_0800.jpg,138767,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-02-27,halfdome,0900,09:00,img/2023-02-27/halfdome_0900.jpg,56918,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-02-27,halfdome,1000,10:00,img/2023-02-27/halfdome_1000.jpg,67344,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-02-27,halfdome,1200,12:00,img/2023-02-27/halfdome_1200.jpg,59001,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-02-27,halfdome,1500,15:00,img/2023-02-27/halfdome_1500.jpg,61130,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-02-27,turtleback,0900,09:00,img/2023-02-27/turtleback_0900.jpg,16462,"near-uniform picture (cloud or fog at the camera, snow on the lens, or a camera fault)"
+2023-02-27,turtleback,1200,12:00,img/2023-02-27/turtleback_1200.jpg,16709,"near-uniform picture (cloud or fog at the camera, snow on the lens, or a camera fault)"
+2023-02-28,halfdome,0800,08:00,img/2023-02-28/halfdome_0800.jpg,221077,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-02-28,halfdome,0900,09:00,img/2023-02-28/halfdome_0900.jpg,92830,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-02-28,halfdome,1000,10:00,img/2023-02-28/halfdome_1000.jpg,86023,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-02-28,halfdome,1200,12:00,img/2023-02-28/halfdome_1200.jpg,71433,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-02-28,halfdome,1500,15:00,img/2023-02-28/halfdome_1500.jpg,39722,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-02-28,turtleback,0900,09:00,img/2023-02-28/turtleback_0900.jpg,78805,
+2023-02-28,turtleback,1200,12:00,img/2023-02-28/turtleback_1200.jpg,28863,
+2023-03-01,halfdome,0800,08:00,img/2023-03-01/halfdome_0800.jpg,90740,no clock in the frame: time from the frame number (one frame per 5 min); FROZEN FEED: the same picture repeats for 53 frames in a row (normal 2)
+2023-03-01,halfdome,0900,09:00,img/2023-03-01/halfdome_0900.jpg,90701,no clock in the frame: time from the frame number (one frame per 5 min); FROZEN FEED: the same picture repeats for 53 frames in a row (normal 2)
+2023-03-01,halfdome,1000,10:00,img/2023-03-01/halfdome_1000.jpg,90704,no clock in the frame: time from the frame number (one frame per 5 min); FROZEN FEED: the same picture repeats for 53 frames in a row (normal 2)
+2023-03-01,halfdome,1200,12:00,img/2023-03-01/halfdome_1200.jpg,265159,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-01,halfdome,1500,15:00,img/2023-03-01/halfdome_1500.jpg,274428,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-01,turtleback,0900,09:00,img/2023-03-01/turtleback_0900.jpg,15951,
+2023-03-01,turtleback,1200,12:00,img/2023-03-01/turtleback_1200.jpg,126342,
+2023-03-02,halfdome,0800,08:00,img/2023-03-02/halfdome_0800.jpg,242746,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-02,halfdome,0900,09:00,img/2023-03-02/halfdome_0900.jpg,231398,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-02,halfdome,1000,10:00,img/2023-03-02/halfdome_1000.jpg,246135,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-02,halfdome,1200,12:00,img/2023-03-02/halfdome_1200.jpg,259482,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-02,halfdome,1500,15:00,img/2023-03-02/halfdome_1500.jpg,275252,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-02,turtleback,0900,09:00,img/2023-03-02/turtleback_0900.jpg,219967,
+2023-03-02,turtleback,1200,12:00,img/2023-03-02/turtleback_1200.jpg,221449,
+2023-03-03,halfdome,0800,08:00,img/2023-03-03/halfdome_0800.jpg,210192,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-03,halfdome,0900,09:00,img/2023-03-03/halfdome_0900.jpg,215160,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-03,halfdome,1000,10:00,img/2023-03-03/halfdome_1000.jpg,234713,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-03,halfdome,1200,12:00,img/2023-03-03/halfdome_1200.jpg,253209,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-03,halfdome,1500,15:00,img/2023-03-03/halfdome_1500.jpg,273000,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-03,turtleback,0900,09:00,img/2023-03-03/turtleback_0900.jpg,216544,
+2023-03-03,turtleback,1200,12:00,img/2023-03-03/turtleback_1200.jpg,214082,
+2023-03-04,halfdome,0800,08:00,img/2023-03-04/halfdome_0800.jpg,235141,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-04,halfdome,0900,09:00,img/2023-03-04/halfdome_0900.jpg,234255,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-04,halfdome,1000,10:00,img/2023-03-04/halfdome_1000.jpg,236763,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-04,halfdome,1200,12:00,img/2023-03-04/halfdome_1200.jpg,142973,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-04,halfdome,1500,15:00,img/2023-03-04/halfdome_1500.jpg,75556,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-04,turtleback,0900,09:00,img/2023-03-04/turtleback_0900.jpg,203825,
+2023-03-04,turtleback,1200,12:00,img/2023-03-04/turtleback_1200.jpg,31782,
+2023-03-05,halfdome,0800,08:00,img/2023-03-05/halfdome_0800.jpg,60801,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-05,halfdome,0900,09:00,img/2023-03-05/halfdome_0900.jpg,76465,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-05,halfdome,1000,10:00,img/2023-03-05/halfdome_1000.jpg,71970,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-05,halfdome,1200,12:00,img/2023-03-05/halfdome_1200.jpg,71231,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-05,halfdome,1500,15:00,img/2023-03-05/halfdome_1500.jpg,144874,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-05,turtleback,0900,09:00,img/2023-03-05/turtleback_0900.jpg,15032,"near-uniform picture (cloud or fog at the camera, snow on the lens, or a camera fault)"
+2023-03-05,turtleback,1200,12:00,img/2023-03-05/turtleback_1200.jpg,15204,"near-uniform picture (cloud or fog at the camera, snow on the lens, or a camera fault)"
+2023-03-06,halfdome,0800,08:00,img/2023-03-06/halfdome_0800.jpg,176003,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-06,halfdome,0900,09:00,img/2023-03-06/halfdome_0900.jpg,234292,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-06,halfdome,1000,10:00,img/2023-03-06/halfdome_1000.jpg,256472,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-06,halfdome,1200,12:00,img/2023-03-06/halfdome_1200.jpg,255968,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-06,halfdome,1500,15:00,img/2023-03-06/halfdome_1500.jpg,258857,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-06,turtleback,0900,09:00,img/2023-03-06/turtleback_0900.jpg,214168,
+2023-03-06,turtleback,1200,12:00,img/2023-03-06/turtleback_1200.jpg,208665,
+2023-03-07,halfdome,0800,08:00,img/2023-03-07/halfdome_0800.jpg,98089,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-07,halfdome,0900,09:00,img/2023-03-07/halfdome_0900.jpg,223077,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-07,halfdome,1000,10:00,img/2023-03-07/halfdome_1000.jpg,241194,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-07,halfdome,1200,12:00,img/2023-03-07/halfdome_1200.jpg,256755,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-07,halfdome,1500,15:00,img/2023-03-07/halfdome_1500.jpg,236554,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-07,turtleback,0900,09:00,img/2023-03-07/turtleback_0900.jpg,215073,
+2023-03-07,turtleback,1200,12:00,img/2023-03-07/turtleback_1200.jpg,216564,
+2023-03-08,halfdome,0800,08:00,img/2023-03-08/halfdome_0800.jpg,222298,"no clock in the frame: time from the frame number (one frame per 5 min); movie has 212 frames, not 228-229; first light falls where a full movie has it, so the frame-number clock is kept (frames after a break in the feed would read early)"
+2023-03-08,halfdome,0900,09:00,img/2023-03-08/halfdome_0900.jpg,219810,"no clock in the frame: time from the frame number (one frame per 5 min); movie has 212 frames, not 228-229; first light falls where a full movie has it, so the frame-number clock is kept (frames after a break in the feed would read early)"
+2023-03-08,halfdome,1000,10:00,img/2023-03-08/halfdome_1000.jpg,166040,"no clock in the frame: time from the frame number (one frame per 5 min); movie has 212 frames, not 228-229; first light falls where a full movie has it, so the frame-number clock is kept (frames after a break in the feed would read early)"
+2023-03-08,halfdome,1200,12:00,img/2023-03-08/halfdome_1200.jpg,65445,"no clock in the frame: time from the frame number (one frame per 5 min); FROZEN FEED: the same picture repeats for 119 frames in a row (normal 2); movie has 212 frames, not 228-229; first light falls where a full movie has it, so the frame-number clock is kept (frames after a break in the feed would read early)"
+2023-03-08,halfdome,1500,15:00,img/2023-03-08/halfdome_1500.jpg,65458,"no clock in the frame: time from the frame number (one frame per 5 min); FROZEN FEED: the same picture repeats for 119 frames in a row (normal 2); movie has 212 frames, not 228-229; first light falls where a full movie has it, so the frame-number clock is kept (frames after a break in the feed would read early)"
+2023-03-08,turtleback,0900,09:00,img/2023-03-08/turtleback_0900.jpg,166265,
+2023-03-08,turtleback,1200,12:00,img/2023-03-08/turtleback_1200.jpg,18514,"near-uniform picture (cloud or fog at the camera, snow on the lens, or a camera fault)"
+2023-03-26,halfdome,0800,08:00,img/2023-03-26/halfdome_0800.jpg,132024,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-26,halfdome,0900,09:00,img/2023-03-26/halfdome_0900.jpg,187376,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-26,halfdome,1000,10:00,img/2023-03-26/halfdome_1000.jpg,217397,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-26,halfdome,1200,12:00,img/2023-03-26/halfdome_1200.jpg,252030,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-26,halfdome,1500,15:00,img/2023-03-26/halfdome_1500.jpg,283837,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-26,turtleback,0900,09:00,img/2023-03-26/turtleback_0900.jpg,167058,
+2023-03-26,turtleback,1200,12:00,img/2023-03-26/turtleback_1200.jpg,143904,
+2023-03-27,halfdome,0800,08:00,img/2023-03-27/halfdome_0800.jpg,138439,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-27,halfdome,0900,09:00,img/2023-03-27/halfdome_0900.jpg,206352,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-27,halfdome,1000,10:00,img/2023-03-27/halfdome_1000.jpg,232752,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-27,halfdome,1200,12:00,img/2023-03-27/halfdome_1200.jpg,267599,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-27,halfdome,1500,15:00,img/2023-03-27/halfdome_1500.jpg,286206,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-27,turtleback,0900,09:00,img/2023-03-27/turtleback_0900.jpg,175695,
+2023-03-27,turtleback,1200,12:00,img/2023-03-27/turtleback_1200.jpg,154389,
+2023-03-28,halfdome,0800,08:00,img/2023-03-28/halfdome_0800.jpg,230773,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-28,halfdome,0900,09:00,img/2023-03-28/halfdome_0900.jpg,217169,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-28,halfdome,1000,10:00,img/2023-03-28/halfdome_1000.jpg,242496,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-28,halfdome,1200,12:00,img/2023-03-28/halfdome_1200.jpg,208340,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-28,halfdome,1500,15:00,img/2023-03-28/halfdome_1500.jpg,97383,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-28,turtleback,0900,09:00,img/2023-03-28/turtleback_0900.jpg,139327,
+2023-03-28,turtleback,1200,12:00,img/2023-03-28/turtleback_1200.jpg,93917,
+2023-03-29,halfdome,0800,08:00,img/2023-03-29/halfdome_0800.jpg,166493,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-29,halfdome,0900,09:00,img/2023-03-29/halfdome_0900.jpg,224036,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-29,halfdome,1000,10:00,img/2023-03-29/halfdome_1000.jpg,251369,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-29,halfdome,1200,12:00,img/2023-03-29/halfdome_1200.jpg,184248,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-29,halfdome,1500,15:00,img/2023-03-29/halfdome_1500.jpg,189447,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-29,turtleback,0900,09:00,img/2023-03-29/turtleback_0900.jpg,187441,
+2023-03-29,turtleback,1200,12:00,img/2023-03-29/turtleback_1200.jpg,99167,
+2023-03-30,halfdome,0800,08:00,img/2023-03-30/halfdome_0800.jpg,175637,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-30,halfdome,0900,09:00,img/2023-03-30/halfdome_0900.jpg,228258,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-30,halfdome,1000,10:00,img/2023-03-30/halfdome_1000.jpg,248947,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-30,halfdome,1200,12:00,img/2023-03-30/halfdome_1200.jpg,285332,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-30,halfdome,1500,15:00,img/2023-03-30/halfdome_1500.jpg,265766,no clock in the frame: time from the frame number (one frame per 5 min)
+2023-03-30,turtleback,0900,09:00,img/2023-03-30/turtleback_0900.jpg,91035,
+2023-03-30,turtleback,1200,12:00,img/2023-03-30/turtleback_1200.jpg,118222,
+2023-03-31,halfdome,0800,08:00,img/2023-03-31/halfdome_0800.jpg,164493,"no clock in the frame: time from the frame number (one frame per 5 min); movie has 225 frames, not 228-229; first light falls where a full movie has it, so the frame-number clock is kept (frames after a break in the feed would read early)"
+2023-03-31,halfdome,0900,09:00,img/2023-03-31/halfdome_0900.jpg,224254,"no clock in the frame: time from the frame number (one frame per 5 min); movie has 225 frames, not 228-229; first light falls where a full movie has it, so the frame-number clock is kept (frames after a break in the feed would read early)"
+2023-03-31,halfdome,1000,10:00,img/2023-03-31/halfdome_1000.jpg,251439,"no clock in the frame: time from the frame number (one frame per 5 min); movie has 225 frames, not 228-229; first light falls where a full movie has it, so the frame-number clock is kept (frames after a break in the feed would read early)"
+2023-03-31,halfdome,1200,12:00,img/2023-03-31/halfdome_1200.jpg,278795,"no clock in the frame: time from the frame number (one frame per 5 min); movie has 225 frames, not 228-229; first light falls where a full movie has it, so the frame-number clock is kept (frames after a break in the feed would read early)"
+2023-03-31,halfdome,1500,15:00,img/2023-03-31/halfdome_1500.jpg,287061,"no clock in the frame: time from the frame number (one frame per 5 min); FROZEN FEED: the same picture repeats for 93 frames in a row (normal 2); movie has 225 frames, not 228-229; first light falls where a full movie has it, so the frame-number clock is kept (frames after a break in the feed would read early)"
+2023-03-31,turtleback,0900,09:00,img/2023-03-31/turtleback_0900.jpg,176677,
+2023-03-31,turtleback,1200,12:00,img/2023-03-31/turtleback_1200.jpg,169634,
+2023-04-01,valley,0800,,,0,missing: camera down: the movie is one frozen picture; the Falls movie fetched instead: camera down: the movie is one frozen picture (730 frames)
+2023-04-01,valley,0900,,,0,missing: camera down: the movie is one frozen picture; the Falls movie fetched instead: camera down: the movie is one frozen picture (730 frames)
+2023-04-01,valley,1000,,,0,missing: camera down: the movie is one frozen picture; the Falls movie fetched instead: camera down: the movie is one frozen picture (730 frames)
+2023-04-01,valley,1200,,,0,missing: camera down: the movie is one frozen picture; the Falls movie fetched instead: camera down: the movie is one frozen picture (730 frames)
+2023-04-01,valley,1500,,,0,missing: camera down: the movie is one frozen picture; the Falls movie fetched instead: camera down: the movie is one frozen picture (730 frames)
+2023-04-01,turtleback,0900,09:00,img/2023-04-01/turtleback_0900.jpg,177146,
+2023-04-01,turtleback,1200,12:00,img/2023-04-01/turtleback_1200.jpg,169210,
+2023-04-02,valley,0800,,,0,missing: no clock and no clear first/last light (4 of 4 frames lit): frames not placed
+2023-04-02,valley,0900,,,0,missing: no clock and no clear first/last light (4 of 4 frames lit): frames not placed
+2023-04-02,valley,1000,,,0,missing: no clock and no clear first/last light (4 of 4 frames lit): frames not placed
+2023-04-02,valley,1200,,,0,missing: no clock and no clear first/last light (4 of 4 frames lit): frames not placed
+2023-04-02,valley,1500,,,0,missing: no clock and no clear first/last light (4 of 4 frames lit): frames not placed
+2023-04-02,turtleback,0900,09:00,img/2023-04-02/turtleback_0900.jpg,179245,
+2023-04-02,turtleback,1200,12:00,img/2023-04-02/turtleback_1200.jpg,135757,
+2023-04-03,valley,0800,,,0,missing: camera down: the movie is black; the Falls movie fetched instead: camera down: the movie is one frozen picture (149 frames)
+2023-04-03,valley,0900,,,0,missing: camera down: the movie is black; the Falls movie fetched instead: camera down: the movie is one frozen picture (149 frames)
+2023-04-03,valley,1000,,,0,missing: camera down: the movie is black; the Falls movie fetched instead: camera down: the movie is one frozen picture (149 frames)
+2023-04-03,valley,1200,,,0,missing: camera down: the movie is black; the Falls movie fetched instead: camera down: the movie is one frozen picture (149 frames)
+2023-04-03,valley,1500,,,0,missing: camera down: the movie is black; the Falls movie fetched instead: camera down: the movie is one frozen picture (149 frames)
+2023-04-03,turtleback,0900,09:00,img/2023-04-03/turtleback_0900.jpg,147788,
+2023-04-03,turtleback,1200,12:00,img/2023-04-03/turtleback_1200.jpg,120492,
+2023-04-04,valley,0800,,,0,missing: camera down: the movie is one frozen picture
+2023-04-04,valley,0900,,,0,missing: camera down: the movie is one frozen picture
+2023-04-04,valley,1000,,,0,missing: camera down: the movie is one frozen picture
+2023-04-04,valley,1200,,,0,missing: camera down: the movie is one frozen picture
+2023-04-04,valley,1500,,,0,missing: camera down: the movie is one frozen picture
+2023-04-04,turtleback,0900,09:00,img/2023-04-04/turtleback_0900.jpg,173453,
+2023-04-04,turtleback,1200,12:00,img/2023-04-04/turtleback_1200.jpg,171103,
+2024-01-04,halfdome,0800,08:00,img/2024-01-04/halfdome_0800.jpg,175930,clock read in the frame
+2024-01-04,halfdome,0900,09:00,img/2024-01-04/halfdome_0900.jpg,217569,clock read in the frame
+2024-01-04,halfdome,1000,10:00,img/2024-01-04/halfdome_1000.jpg,237991,clock read in the frame
+2024-01-04,halfdome,1200,12:00,img/2024-01-04/halfdome_1200.jpg,245159,clock read in the frame
+2024-01-04,halfdome,1500,15:00,img/2024-01-04/halfdome_1500.jpg,228497,clock read in the frame
+2024-01-04,turtleback,0900,09:00,img/2024-01-04/turtleback_0900.jpg,177328,
+2024-01-04,turtleback,1200,12:00,img/2024-01-04/turtleback_1200.jpg,177448,
+2024-01-07,halfdome,0800,08:00,img/2024-01-07/halfdome_0800.jpg,225853,clock read in the frame
+2024-01-07,halfdome,0900,09:00,img/2024-01-07/halfdome_0900.jpg,231898,clock read in the frame
+2024-01-07,halfdome,1000,10:00,img/2024-01-07/halfdome_1000.jpg,238449,clock read in the frame
+2024-01-07,halfdome,1200,12:00,img/2024-01-07/halfdome_1200.jpg,242624,clock read in the frame
+2024-01-07,halfdome,1500,15:00,img/2024-01-07/halfdome_1500.jpg,236440,clock read in the frame
+2024-01-07,turtleback,0900,09:00,img/2024-01-07/turtleback_0900.jpg,202593,
+2024-01-07,turtleback,1200,12:00,img/2024-01-07/turtleback_1200.jpg,207288,
+2024-01-08,halfdome,0800,08:00,img/2024-01-08/halfdome_0800.jpg,197527,clock read in the frame
+2024-01-08,halfdome,0900,09:00,img/2024-01-08/halfdome_0900.jpg,221313,clock read in the frame
+2024-01-08,halfdome,1000,10:00,img/2024-01-08/halfdome_1000.jpg,229401,clock read in the frame
+2024-01-08,halfdome,1200,12:00,img/2024-01-08/halfdome_1200.jpg,238988,clock read in the frame
+2024-01-08,halfdome,1500,15:00,img/2024-01-08/halfdome_1500.jpg,240259,clock read in the frame
+2024-01-08,turtleback,0900,09:00,img/2024-01-08/turtleback_0900.jpg,192628,
+2024-01-08,turtleback,1200,12:00,img/2024-01-08/turtleback_1200.jpg,200478,
+2024-02-02,halfdome,0800,07:59,img/2024-02-02/halfdome_0759.jpg,138196,clock read in the frame
+2024-02-02,halfdome,0900,08:59,img/2024-02-02/halfdome_0859.jpg,162191,clock read in the frame
+2024-02-02,halfdome,1000,09:59,img/2024-02-02/halfdome_0959.jpg,155538,clock read in the frame
+2024-02-02,halfdome,1200,11:59,img/2024-02-02/halfdome_1159.jpg,127508,clock read in the frame
+2024-02-02,halfdome,1500,14:59,img/2024-02-02/halfdome_1459.jpg,156388,clock read in the frame
+2024-02-02,turtleback,0900,09:00,img/2024-02-02/turtleback_0900.jpg,40393,
+2024-02-02,turtleback,1200,12:00,img/2024-02-02/turtleback_1200.jpg,40127,
+2024-02-08,halfdome,0800,07:59,img/2024-02-08/halfdome_0759.jpg,220648,clock read in the frame
+2024-02-08,halfdome,0900,08:59,img/2024-02-08/halfdome_0859.jpg,226392,clock read in the frame
+2024-02-08,halfdome,1000,09:59,img/2024-02-08/halfdome_0959.jpg,231804,clock read in the frame
+2024-02-08,halfdome,1200,11:59,img/2024-02-08/halfdome_1159.jpg,235595,clock read in the frame
+2024-02-08,halfdome,1500,14:59,img/2024-02-08/halfdome_1459.jpg,222999,clock read in the frame
+2024-02-08,turtleback,0900,09:00,img/2024-02-08/turtleback_0900.jpg,224493,
+2024-02-08,turtleback,1200,12:00,img/2024-02-08/turtleback_1200.jpg,51870,
+2024-02-09,halfdome,0800,07:59,img/2024-02-09/halfdome_0759.jpg,168652,clock read in the frame
+2024-02-09,halfdome,0900,08:59,img/2024-02-09/halfdome_0859.jpg,213253,clock read in the frame
+2024-02-09,halfdome,1000,09:59,img/2024-02-09/halfdome_0959.jpg,233932,clock read in the frame
+2024-02-09,halfdome,1200,11:59,img/2024-02-09/halfdome_1159.jpg,245869,clock read in the frame
+2024-02-09,halfdome,1500,14:59,img/2024-02-09/halfdome_1459.jpg,219043,clock read in the frame
+2024-02-09,turtleback,0900,09:00,img/2024-02-09/turtleback_0900.jpg,208551,
+2024-02-09,turtleback,1200,12:00,img/2024-02-09/turtleback_1200.jpg,204115,
+2024-02-13,halfdome,0800,07:59,img/2024-02-13/halfdome_0759.jpg,165444,clock read in the frame
+2024-02-13,halfdome,0900,08:59,img/2024-02-13/halfdome_0859.jpg,190302,clock read in the frame
+2024-02-13,halfdome,1000,09:59,img/2024-02-13/halfdome_0959.jpg,214552,clock read in the frame
+2024-02-13,halfdome,1200,11:59,img/2024-02-13/halfdome_1159.jpg,221521,clock read in the frame
+2024-02-13,halfdome,1500,14:59,img/2024-02-13/halfdome_1459.jpg,231364,clock read in the frame
+2024-02-13,turtleback,0900,09:00,img/2024-02-13/turtleback_0900.jpg,137956,
+2024-02-13,turtleback,1200,12:00,img/2024-02-13/turtleback_1200.jpg,128546,
+2024-02-21,halfdome,0800,07:59,img/2024-02-21/halfdome_0759.jpg,84133,clock read in the frame
+2024-02-21,halfdome,0900,08:59,img/2024-02-21/halfdome_0859.jpg,182145,clock read in the frame
+2024-02-21,halfdome,1000,09:59,img/2024-02-21/halfdome_0959.jpg,222842,clock read in the frame
+2024-02-21,halfdome,1200,11:59,img/2024-02-21/halfdome_1159.jpg,217494,clock read in the frame
+2024-02-21,halfdome,1500,14:59,img/2024-02-21/halfdome_1459.jpg,232682,clock read in the frame
+2024-02-21,turtleback,0900,09:00,img/2024-02-21/turtleback_0900.jpg,160607,
+2024-02-21,turtleback,1200,12:00,img/2024-02-21/turtleback_1200.jpg,134083,
+2024-02-22,halfdome,0800,07:59,img/2024-02-22/halfdome_0759.jpg,131544,clock read in the frame
+2024-02-22,halfdome,0900,08:59,img/2024-02-22/halfdome_0859.jpg,189986,clock read in the frame
+2024-02-22,halfdome,1000,09:59,img/2024-02-22/halfdome_0959.jpg,211602,clock read in the frame
+2024-02-22,halfdome,1200,11:59,img/2024-02-22/halfdome_1159.jpg,253019,clock read in the frame
+2024-02-22,halfdome,1500,14:59,img/2024-02-22/halfdome_1459.jpg,250177,clock read in the frame
+2024-02-22,turtleback,0900,09:00,img/2024-02-22/turtleback_0900.jpg,166053,
+2024-02-22,turtleback,1200,12:00,img/2024-02-22/turtleback_1200.jpg,154363,
+2024-02-27,halfdome,0800,07:59,img/2024-02-27/halfdome_0759.jpg,114448,clock read in the frame
+2024-02-27,halfdome,0900,08:59,img/2024-02-27/halfdome_0859.jpg,176716,clock read in the frame
+2024-02-27,halfdome,1000,09:59,img/2024-02-27/halfdome_0959.jpg,201559,clock read in the frame
+2024-02-27,halfdome,1200,11:59,img/2024-02-27/halfdome_1159.jpg,240214,clock read in the frame
+2024-02-27,halfdome,1500,14:59,img/2024-02-27/halfdome_1459.jpg,248228,clock read in the frame
+2024-02-27,turtleback,0900,09:00,img/2024-02-27/turtleback_0900.jpg,168079,
+2024-02-27,turtleback,1200,12:00,img/2024-02-27/turtleback_1200.jpg,150499,
+2024-02-28,halfdome,0800,07:59,img/2024-02-28/halfdome_0759.jpg,127258,clock read in the frame
+2024-02-28,halfdome,0900,08:59,img/2024-02-28/halfdome_0859.jpg,172563,clock read in the frame
+2024-02-28,halfdome,1000,09:59,img/2024-02-28/halfdome_0959.jpg,200360,clock read in the frame
+2024-02-28,halfdome,1200,11:59,img/2024-02-28/halfdome_1159.jpg,238238,clock read in the frame
+2024-02-28,halfdome,1500,14:59,img/2024-02-28/halfdome_1459.jpg,246860,clock read in the frame
+2024-02-28,turtleback,0900,09:00,img/2024-02-28/turtleback_0900.jpg,170614,
+2024-02-28,turtleback,1200,12:00,img/2024-02-28/turtleback_1200.jpg,147856,
+2024-02-29,halfdome,0800,07:59,img/2024-02-29/halfdome_0759.jpg,200306,clock read in the frame
+2024-02-29,halfdome,0900,08:59,img/2024-02-29/halfdome_0859.jpg,204904,clock read in the frame
+2024-02-29,halfdome,1000,09:59,img/2024-02-29/halfdome_0959.jpg,199644,clock read in the frame
+2024-02-29,halfdome,1200,11:59,img/2024-02-29/halfdome_1159.jpg,214739,clock read in the frame
+2024-02-29,halfdome,1500,14:59,img/2024-02-29/halfdome_1459.jpg,217124,clock read in the frame
+2024-02-29,turtleback,0900,09:00,img/2024-02-29/turtleback_0900.jpg,122780,
+2024-02-29,turtleback,1200,12:00,img/2024-02-29/turtleback_1200.jpg,113968,
+2024-03-01,halfdome,0800,07:59,img/2024-03-01/halfdome_0759.jpg,99851,clock read in the frame
+2024-03-01,halfdome,0900,08:59,img/2024-03-01/halfdome_0859.jpg,119817,clock read in the frame
+2024-03-01,halfdome,1000,09:59,img/2024-03-01/halfdome_0959.jpg,121741,clock read in the frame
+2024-03-01,halfdome,1200,11:59,img/2024-03-01/halfdome_1159.jpg,142682,clock read in the frame
+2024-03-01,halfdome,1500,14:59,img/2024-03-01/halfdome_1459.jpg,105028,clock read in the frame
+2024-03-01,turtleback,0900,09:00,img/2024-03-01/turtleback_0900.jpg,31148,
+2024-03-01,turtleback,1200,12:00,img/2024-03-01/turtleback_1200.jpg,38061,
+2024-03-02,halfdome,0800,07:59,img/2024-03-02/halfdome_0759.jpg,133209,clock read in the frame
+2024-03-02,halfdome,0900,08:59,img/2024-03-02/halfdome_0859.jpg,99696,clock read in the frame
+2024-03-02,halfdome,1000,09:59,img/2024-03-02/halfdome_0959.jpg,173065,clock read in the frame
+2024-03-02,halfdome,1200,11:59,img/2024-03-02/halfdome_1159.jpg,149416,clock read in the frame
+2024-03-02,halfdome,1500,14:59,img/2024-03-02/halfdome_1459.jpg,169365,clock read in the frame
+2024-03-02,turtleback,0900,09:00,img/2024-03-02/turtleback_0900.jpg,38947,
+2024-03-02,turtleback,1200,12:00,img/2024-03-02/turtleback_1200.jpg,31798,
+2024-03-03,halfdome,0800,07:59,img/2024-03-03/halfdome_0759.jpg,217746,clock read in the frame
+2024-03-03,halfdome,0900,08:59,img/2024-03-03/halfdome_0859.jpg,176001,clock read in the frame
+2024-03-03,halfdome,1000,09:59,img/2024-03-03/halfdome_0959.jpg,221641,clock read in the frame
+2024-03-03,halfdome,1200,11:59,img/2024-03-03/halfdome_1159.jpg,195908,clock read in the frame
+2024-03-03,halfdome,1500,14:59,img/2024-03-03/halfdome_1459.jpg,173903,clock read in the frame
+2024-03-03,turtleback,0900,09:00,img/2024-03-03/turtleback_0900.jpg,198868,
+2024-03-03,turtleback,1200,12:00,img/2024-03-03/turtleback_1200.jpg,206118,
+2024-03-04,halfdome,0800,07:59,img/2024-03-04/halfdome_0759.jpg,147593,clock read in the frame
+2024-03-04,halfdome,0900,08:59,img/2024-03-04/halfdome_0859.jpg,204098,clock read in the frame
+2024-03-04,halfdome,1000,09:59,img/2024-03-04/halfdome_0959.jpg,203214,clock read in the frame
+2024-03-04,halfdome,1200,11:59,img/2024-03-04/halfdome_1159.jpg,222924,clock read in the frame
+2024-03-04,halfdome,1500,14:59,img/2024-03-04/halfdome_1459.jpg,209956,clock read in the frame
+2024-03-04,turtleback,0900,09:00,img/2024-03-04/turtleback_0900.jpg,186254,
+2024-03-04,turtleback,1200,12:00,img/2024-03-04/turtleback_1200.jpg,182624,
+2024-03-05,halfdome,0800,07:59,img/2024-03-05/halfdome_0759.jpg,169050,clock read in the frame
+2024-03-05,halfdome,0900,08:59,img/2024-03-05/halfdome_0859.jpg,197574,clock read in the frame
+2024-03-05,halfdome,1000,09:59,img/2024-03-05/halfdome_0959.jpg,212057,clock read in the frame
+2024-03-05,halfdome,1200,11:59,img/2024-03-05/halfdome_1159.jpg,237216,clock read in the frame
+2024-03-05,halfdome,1500,14:59,img/2024-03-05/halfdome_1459.jpg,232169,clock read in the frame
+2024-03-05,turtleback,0900,09:00,img/2024-03-05/turtleback_0900.jpg,170343,
+2024-03-05,turtleback,1200,12:00,img/2024-03-05/turtleback_1200.jpg,146938,
+2024-03-06,halfdome,0800,07:59,img/2024-03-06/halfdome_0759.jpg,206474,clock read in the frame
+2024-03-06,halfdome,0900,08:59,img/2024-03-06/halfdome_0859.jpg,222118,clock read in the frame
+2024-03-06,halfdome,1000,09:59,img/2024-03-06/halfdome_0959.jpg,227833,clock read in the frame
+2024-03-06,halfdome,1200,11:59,img/2024-03-06/halfdome_1159.jpg,237021,clock read in the frame
+2024-03-06,halfdome,1500,14:59,img/2024-03-06/halfdome_1459.jpg,246030,clock read in the frame
+2024-03-06,turtleback,0900,09:00,img/2024-03-06/turtleback_0900.jpg,124444,
+2024-03-06,turtleback,1200,12:00,img/2024-03-06/turtleback_1200.jpg,154421,
+2024-03-18,halfdome,0800,07:59,img/2024-03-18/halfdome_0759.jpg,138430,clock read in the frame
+2024-03-18,halfdome,0900,08:59,img/2024-03-18/halfdome_0859.jpg,176369,clock read in the frame
+2024-03-18,halfdome,1000,10:00,img/2024-03-18/halfdome_1000.jpg,198128,clock fitted from the frames around it
+2024-03-18,halfdome,1200,11:59,img/2024-03-18/halfdome_1159.jpg,237568,clock read in the frame
+2024-03-18,halfdome,1500,14:59,img/2024-03-18/halfdome_1459.jpg,243762,clock read in the frame
+2024-03-18,turtleback,0900,09:00,img/2024-03-18/turtleback_0900.jpg,181384,
+2024-03-18,turtleback,1200,12:00,img/2024-03-18/turtleback_1200.jpg,160087,
+2024-04-06,halfdome,0800,07:59,img/2024-04-06/halfdome_0759.jpg,185134,clock read in the frame
+2024-04-06,halfdome,0900,08:59,img/2024-04-06/halfdome_0859.jpg,204427,clock read in the frame
+2024-04-06,halfdome,1000,09:59,img/2024-04-06/halfdome_0959.jpg,212879,clock read in the frame
+2024-04-06,halfdome,1200,11:59,img/2024-04-06/halfdome_1159.jpg,229903,clock read in the frame
+2024-04-06,halfdome,1500,14:59,img/2024-04-06/halfdome_1459.jpg,256725,clock read in the frame
+2024-04-06,turtleback,0900,09:00,img/2024-04-06/turtleback_0900.jpg,234369,
+2024-04-06,turtleback,1200,12:00,img/2024-04-06/turtleback_1200.jpg,228178,
+2024-04-07,halfdome,0800,07:59,img/2024-04-07/halfdome_0759.jpg,178939,clock read in the frame
+2024-04-07,halfdome,0900,08:59,img/2024-04-07/halfdome_0859.jpg,206472,clock read in the frame
+2024-04-07,halfdome,1000,09:59,img/2024-04-07/halfdome_0959.jpg,228218,clock read in the frame
+2024-04-07,halfdome,1200,11:59,img/2024-04-07/halfdome_1159.jpg,270465,clock read in the frame
+2024-04-07,halfdome,1500,14:59,img/2024-04-07/halfdome_1459.jpg,266080,clock read in the frame
+2024-04-07,turtleback,0900,09:00,img/2024-04-07/turtleback_0900.jpg,219259,
+2024-04-07,turtleback,1200,12:00,img/2024-04-07/turtleback_1200.jpg,196440,
+2024-12-28,halfdome,0800,07:59,img/2024-12-28/halfdome_0759.jpg,173262,clock fitted from the frames around it
+2024-12-28,halfdome,0900,09:01,img/2024-12-28/halfdome_0901.jpg,138711,clock read in the frame
+2024-12-28,halfdome,1000,09:59,img/2024-12-28/halfdome_0959.jpg,167230,clock read in the frame
+2024-12-28,halfdome,1200,11:59,img/2024-12-28/halfdome_1159.jpg,173560,clock read in the frame
+2024-12-28,halfdome,1500,14:59,img/2024-12-28/halfdome_1459.jpg,178092,clock read in the frame
+2024-12-28,turtleback,0900,09:00,img/2024-12-28/turtleback_0900.jpg,153934,
+2024-12-28,turtleback,1200,12:00,img/2024-12-28/turtleback_1200.jpg,123378,
+2025-02-23,halfdome,0800,08:00,img/2025-02-23/halfdome_0800.jpg,103933,clock read in the frame
+2025-02-23,halfdome,0900,08:59,img/2025-02-23/halfdome_0859.jpg,135900,clock read in the frame
+2025-02-23,halfdome,1000,10:01,img/2025-02-23/halfdome_1001.jpg,166078,clock read in the frame
+2025-02-23,halfdome,1200,12:01,img/2025-02-23/halfdome_1201.jpg,167524,clock read in the frame
+2025-02-23,halfdome,1500,15:00,img/2025-02-23/halfdome_1500.jpg,174338,clock read in the frame
+2025-02-23,turtleback,0900,09:00,img/2025-02-23/turtleback_0900.jpg,163059,
+2025-02-23,turtleback,1200,12:00,img/2025-02-23/turtleback_1200.jpg,120888,
+2025-03-09,halfdome,0800,08:01,img/2025-03-09/halfdome_0801.jpg,140455,"clock read in the frame; printed clock reads as PST against the sun, not the wall clock (PDT): PST used"
+2025-03-09,halfdome,0900,09:00,img/2025-03-09/halfdome_0900.jpg,158830,"clock read in the frame; printed clock reads as PST against the sun, not the wall clock (PDT): PST used"
+2025-03-09,halfdome,1000,09:59,img/2025-03-09/halfdome_0959.jpg,176317,"clock read in the frame; printed clock reads as PST against the sun, not the wall clock (PDT): PST used"
+2025-03-09,halfdome,1200,11:59,img/2025-03-09/halfdome_1159.jpg,195604,"clock read in the frame; printed clock reads as PST against the sun, not the wall clock (PDT): PST used"
+2025-03-09,halfdome,1500,15:00,img/2025-03-09/halfdome_1500.jpg,200732,"clock read in the frame; printed clock reads as PST against the sun, not the wall clock (PDT): PST used"
+2025-03-09,turtleback,0900,09:00,img/2025-03-09/turtleback_0900.jpg,161935,
+2025-03-09,turtleback,1200,12:00,img/2025-03-09/turtleback_1200.jpg,149177,
+2025-03-10,halfdome,0800,08:00,img/2025-03-10/halfdome_0800.jpg,137206,"clock read in the frame; printed clock reads as PST against the sun, not the wall clock (PDT): PST used"
+2025-03-10,halfdome,0900,08:59,img/2025-03-10/halfdome_0859.jpg,159933,"clock read in the frame; printed clock reads as PST against the sun, not the wall clock (PDT): PST used"
+2025-03-10,halfdome,1000,09:59,img/2025-03-10/halfdome_0959.jpg,171258,"clock read in the frame; printed clock reads as PST against the sun, not the wall clock (PDT): PST used"
+2025-03-10,halfdome,1200,12:00,img/2025-03-10/halfdome_1200.jpg,193204,"clock read in the frame; printed clock reads as PST against the sun, not the wall clock (PDT): PST used"
+2025-03-10,halfdome,1500,14:59,img/2025-03-10/halfdome_1459.jpg,192979,"clock read in the frame; printed clock reads as PST against the sun, not the wall clock (PDT): PST used"
+2025-03-10,turtleback,0900,09:00,img/2025-03-10/turtleback_0900.jpg,164779,
+2025-03-10,turtleback,1200,12:00,img/2025-03-10/turtleback_1200.jpg,136765,
+2025-03-11,halfdome,0800,08:01,img/2025-03-11/halfdome_0801.jpg,127811,"clock read in the frame; printed clock reads as PST against the sun, not the wall clock (PDT): PST used"
+2025-03-11,halfdome,0900,08:59,img/2025-03-11/halfdome_0859.jpg,155398,"clock read in the frame; printed clock reads as PST against the sun, not the wall clock (PDT): PST used"
+2025-03-11,halfdome,1000,09:59,img/2025-03-11/halfdome_0959.jpg,172427,"clock read in the frame; printed clock reads as PST against the sun, not the wall clock (PDT): PST used"
+2025-03-11,halfdome,1200,11:59,img/2025-03-11/halfdome_1159.jpg,189287,"clock read in the frame; printed clock reads as PST against the sun, not the wall clock (PDT): PST used"
+2025-03-11,halfdome,1500,15:01,img/2025-03-11/halfdome_1501.jpg,174686,"clock read in the frame; printed clock reads as PST against the sun, not the wall clock (PDT): PST used"
+2025-03-11,turtleback,0900,09:00,img/2025-03-11/turtleback_0900.jpg,160369,
+2025-03-11,turtleback,1200,12:00,img/2025-03-11/turtleback_1200.jpg,126703,
+2025-03-12,halfdome,0800,07:59,img/2025-03-12/halfdome_0759.jpg,158147,"clock read in the frame; printed clock reads as PST against the sun, not the wall clock (PDT): PST used"
+2025-03-12,halfdome,0900,09:00,img/2025-03-12/halfdome_0900.jpg,157456,"clock read in the frame; printed clock reads as PST against the sun, not the wall clock (PDT): PST used"
+2025-03-12,halfdome,1000,10:00,img/2025-03-12/halfdome_1000.jpg,163707,"clock read in the frame; printed clock reads as PST against the sun, not the wall clock (PDT): PST used"
+2025-03-12,halfdome,1200,12:01,img/2025-03-12/halfdome_1201.jpg,143724,"clock read in the frame; printed clock reads as PST against the sun, not the wall clock (PDT): PST used"
+2025-03-12,halfdome,1500,15:00,img/2025-03-12/halfdome_1500.jpg,128029,"clock read in the frame; printed clock reads as PST against the sun, not the wall clock (PDT): PST used"
+2025-03-12,turtleback,0900,09:00,img/2025-03-12/turtleback_0900.jpg,95595,
+2025-03-12,turtleback,1200,12:00,img/2025-03-12/turtleback_1200.jpg,113840,
+2025-03-13,halfdome,0800,08:00,img/2025-03-13/halfdome_0800.jpg,44575,"clock read in the frame; printed clock reads as PST against the sun, not the wall clock (PDT): PST used"
+2025-03-13,halfdome,0900,08:59,img/2025-03-13/halfdome_0859.jpg,56420,"clock read in the frame; printed clock reads as PST against the sun, not the wall clock (PDT): PST used"
+2025-03-13,halfdome,1000,10:01,img/2025-03-13/halfdome_1001.jpg,57107,"clock read in the frame; printed clock reads as PST against the sun, not the wall clock (PDT): PST used"
+2025-03-13,halfdome,1200,12:00,img/2025-03-13/halfdome_1200.jpg,157553,"clock read in the frame; printed clock reads as PST against the sun, not the wall clock (PDT): PST used"
+2025-03-13,halfdome,1500,15:00,img/2025-03-13/halfdome_1500.jpg,110967,"clock read in the frame; printed clock reads as PST against the sun, not the wall clock (PDT): PST used"
+2025-03-13,turtleback,0900,09:00,img/2025-03-13/turtleback_0900.jpg,51424,
+2025-03-13,turtleback,1200,12:00,img/2025-03-13/turtleback_1200.jpg,46421,
+2025-03-14,halfdome,0800,07:59,img/2025-03-14/halfdome_0759.jpg,79809,"clock read in the frame; the label clock was put forward during this day: PST printed before the jump, PDT after it"
+2025-03-14,halfdome,0900,08:59,img/2025-03-14/halfdome_0859.jpg,56071,"clock read in the frame; the label clock was put forward during this day: PST printed before the jump, PDT after it"
+2025-03-14,halfdome,1000,09:59,img/2025-03-14/halfdome_0959.jpg,58426,"clock read in the frame; the label clock was put forward during this day: PST printed before the jump, PDT after it"
+2025-03-14,halfdome,1200,12:00,img/2025-03-14/halfdome_1200.jpg,69462,"clock fitted from the frames around it; the label clock was put forward during this day: PST printed before the jump, PDT after it"
+2025-03-14,halfdome,1500,15:00,img/2025-03-14/halfdome_1500.jpg,134752,"clock read in the frame; the label clock was put forward during this day: PST printed before the jump, PDT after it"
+2025-03-14,turtleback,0900,09:00,img/2025-03-14/turtleback_0900.jpg,83047,
+2025-03-14,turtleback,1200,12:00,img/2025-03-14/turtleback_1200.jpg,47911,
+2025-03-15,halfdome,0800,07:59,img/2025-03-15/halfdome_0759.jpg,180106,clock read in the frame
+2025-03-15,halfdome,0900,09:00,img/2025-03-15/halfdome_0900.jpg,172150,clock read in the frame
+2025-03-15,halfdome,1000,10:01,img/2025-03-15/halfdome_1001.jpg,167447,clock read in the frame
+2025-03-15,halfdome,1200,11:59,img/2025-03-15/halfdome_1159.jpg,182257,clock read in the frame
+2025-03-15,halfdome,1500,15:00,img/2025-03-15/halfdome_1500.jpg,190085,clock read in the frame
+2025-03-15,turtleback,0900,09:00,img/2025-03-15/turtleback_0900.jpg,221133,
+2025-03-15,turtleback,1200,12:00,img/2025-03-15/turtleback_1200.jpg,215635,
+2025-03-16,halfdome,0800,07:59,img/2025-03-16/halfdome_0759.jpg,133765,clock read in the frame
+2025-03-16,halfdome,0900,08:59,img/2025-03-16/halfdome_0859.jpg,159695,clock read in the frame
+2025-03-16,halfdome,1000,09:59,img/2025-03-16/halfdome_0959.jpg,166995,clock read in the frame
+2025-03-16,halfdome,1200,12:01,img/2025-03-16/halfdome_1201.jpg,175100,clock read in the frame
+2025-03-16,halfdome,1500,15:00,img/2025-03-16/halfdome_1500.jpg,173016,clock read in the frame
+2025-03-16,turtleback,0900,09:00,img/2025-03-16/turtleback_0900.jpg,201342,
+2025-03-16,turtleback,1200,12:00,img/2025-03-16/turtleback_1200.jpg,185536,
+2025-03-17,halfdome,0800,07:59,img/2025-03-17/halfdome_0759.jpg,81330,clock read in the frame
+2025-03-17,halfdome,0900,08:59,img/2025-03-17/halfdome_0859.jpg,87922,clock read in the frame
+2025-03-17,halfdome,1000,09:59,img/2025-03-17/halfdome_0959.jpg,88264,clock read in the frame
+2025-03-17,halfdome,1200,11:59,img/2025-03-17/halfdome_1159.jpg,91323,clock read in the frame
+2025-03-17,halfdome,1500,14:59,img/2025-03-17/halfdome_1459.jpg,147487,clock read in the frame
+2025-03-17,turtleback,0900,09:00,img/2025-03-17/turtleback_0900.jpg,41976,
+2025-03-17,turtleback,1200,12:00,img/2025-03-17/turtleback_1200.jpg,51137,
+2025-12-27,halfdome,0800,07:59,img/2025-12-27/halfdome_0759.jpg,111977,clock read in the frame
+2025-12-27,halfdome,0900,09:00,img/2025-12-27/halfdome_0900.jpg,181607,clock read in the frame
+2025-12-27,halfdome,1000,10:00,img/2025-12-27/halfdome_1000.jpg,198396,clock read in the frame
+2025-12-27,halfdome,1200,12:00,img/2025-12-27/halfdome_1200.jpg,186012,clock read in the frame
+2025-12-27,halfdome,1500,15:00,img/2025-12-27/halfdome_1500.jpg,177349,clock read in the frame
+2025-12-27,turtleback,0900,09:00,img/2025-12-27/turtleback_0900.jpg,136054,
+2025-12-27,turtleback,1200,12:00,img/2025-12-27/turtleback_1200.jpg,137937,
+2026-02-13,halfdome,0800,08:00,img/2026-02-13/halfdome_0800.jpg,108029,clock read in the frame
+2026-02-13,halfdome,0900,08:59,img/2026-02-13/halfdome_0859.jpg,165176,clock read in the frame
+2026-02-13,halfdome,1000,10:01,img/2026-02-13/halfdome_1001.jpg,188560,clock read in the frame
+2026-02-13,halfdome,1200,12:00,img/2026-02-13/halfdome_1200.jpg,209463,clock read in the frame
+2026-02-13,halfdome,1500,14:59,img/2026-02-13/halfdome_1459.jpg,211609,clock read in the frame
+2026-02-13,turtleback,0900,09:00,img/2026-02-13/turtleback_0900.jpg,150360,
+2026-02-13,turtleback,1200,12:00,img/2026-02-13/turtleback_1200.jpg,140421,
+2026-02-14,halfdome,0800,08:00,img/2026-02-14/halfdome_0800.jpg,105631,clock read in the frame
+2026-02-14,halfdome,0900,09:00,img/2026-02-14/halfdome_0900.jpg,156771,clock read in the frame
+2026-02-14,halfdome,1000,10:00,img/2026-02-14/halfdome_1000.jpg,171885,clock read in the frame
+2026-02-14,halfdome,1200,12:00,img/2026-02-14/halfdome_1200.jpg,184872,clock read in the frame
+2026-02-14,halfdome,1500,14:59,img/2026-02-14/halfdome_1459.jpg,190258,clock read in the frame
+2026-02-14,turtleback,0900,09:00,img/2026-02-14/turtleback_0900.jpg,133211,
+2026-02-14,turtleback,1200,12:00,img/2026-02-14/turtleback_1200.jpg,115476,
+2026-02-15,halfdome,0800,07:59,img/2026-02-15/halfdome_0759.jpg,95390,clock read in the frame
+2026-02-15,halfdome,0900,08:59,img/2026-02-15/halfdome_0859.jpg,149471,clock read in the frame
+2026-02-15,halfdome,1000,10:01,img/2026-02-15/halfdome_1001.jpg,174364,clock read in the frame
+2026-02-15,halfdome,1200,11:59,img/2026-02-15/halfdome_1159.jpg,201023,clock read in the frame
+2026-02-15,halfdome,1500,15:00,img/2026-02-15/halfdome_1500.jpg,213931,clock read in the frame
+2026-02-15,turtleback,0900,09:00,img/2026-02-15/turtleback_0900.jpg,153116,
+2026-02-15,turtleback,1200,12:00,img/2026-02-15/turtleback_1200.jpg,134108,
+2026-02-16,halfdome,0800,07:59,img/2026-02-16/halfdome_0759.jpg,143018,clock read in the frame
+2026-02-16,halfdome,0900,09:01,img/2026-02-16/halfdome_0901.jpg,119552,clock read in the frame
+2026-02-16,halfdome,1000,10:00,img/2026-02-16/halfdome_1000.jpg,102236,clock read in the frame
+2026-02-16,halfdome,1200,11:59,img/2026-02-16/halfdome_1159.jpg,91789,clock read in the frame
+2026-02-16,halfdome,1500,15:00,img/2026-02-16/halfdome_1500.jpg,111713,clock read in the frame
+2026-02-16,turtleback,0900,09:00,img/2026-02-16/turtleback_0900.jpg,51901,
+2026-02-16,turtleback,1200,12:00,img/2026-02-16/turtleback_1200.jpg,51719,
+2026-02-17,halfdome,0800,07:59,img/2026-02-17/halfdome_0759.jpg,165447,clock read in the frame
+2026-02-17,halfdome,0900,08:59,img/2026-02-17/halfdome_0859.jpg,58917,clock read in the frame
+2026-02-17,halfdome,1000,10:00,img/2026-02-17/halfdome_1000.jpg,49791,clock read in the frame
+2026-02-17,halfdome,1200,12:00,img/2026-02-17/halfdome_1200.jpg,46601,clock read in the frame
+2026-02-17,halfdome,1500,14:59,img/2026-02-17/halfdome_1459.jpg,58534,clock read in the frame
+2026-02-17,turtleback,0900,09:00,img/2026-02-17/turtleback_0900.jpg,68308,
+2026-02-17,turtleback,1200,12:00,img/2026-02-17/turtleback_1200.jpg,47236,
+2026-02-18,halfdome,0800,08:01,img/2026-02-18/halfdome_0801.jpg,167576,clock read in the frame
+2026-02-18,halfdome,0900,09:00,img/2026-02-18/halfdome_0900.jpg,106372,clock read in the frame
+2026-02-18,halfdome,1000,09:58,img/2026-02-18/halfdome_0958.jpg,183355,clock read in the frame
+2026-02-18,halfdome,1200,11:59,img/2026-02-18/halfdome_1159.jpg,153763,clock read in the frame
+2026-02-18,halfdome,1500,14:59,img/2026-02-18/halfdome_1459.jpg,74774,clock read in the frame
+2026-02-18,turtleback,0900,09:00,img/2026-02-18/turtleback_0900.jpg,46145,
+2026-02-18,turtleback,1200,12:00,img/2026-02-18/turtleback_1200.jpg,47466,
+2026-02-19,halfdome,0800,08:00,img/2026-02-19/halfdome_0800.jpg,148773,clock read in the frame
+2026-02-19,halfdome,0900,09:00,img/2026-02-19/halfdome_0900.jpg,48216,clock read in the frame
+2026-02-19,halfdome,1000,09:59,img/2026-02-19/halfdome_0959.jpg,77332,clock read in the frame
+2026-02-19,halfdome,1200,11:59,img/2026-02-19/halfdome_1159.jpg,44549,clock read in the frame
+2026-02-19,halfdome,1500,15:00,img/2026-02-19/halfdome_1500.jpg,162162,clock read in the frame
+2026-02-19,turtleback,0900,09:00,img/2026-02-19/turtleback_0900.jpg,53173,
+2026-02-19,turtleback,1200,12:00,img/2026-02-19/turtleback_1200.jpg,47316,
+2026-02-20,halfdome,0800,08:00,img/2026-02-20/halfdome_0800.jpg,153772,clock read in the frame
+2026-02-20,halfdome,0900,09:00,img/2026-02-20/halfdome_0900.jpg,180093,clock read in the frame
+2026-02-20,halfdome,1000,09:59,img/2026-02-20/halfdome_0959.jpg,184009,clock read in the frame
+2026-02-20,halfdome,1200,11:59,img/2026-02-20/halfdome_1159.jpg,194608,clock read in the frame
+2026-02-20,halfdome,1500,14:59,img/2026-02-20/halfdome_1459.jpg,191509,clock read in the frame
+2026-02-20,turtleback,0900,09:00,img/2026-02-20/turtleback_0900.jpg,38601,
+2026-02-20,turtleback,1200,12:00,img/2026-02-20/turtleback_1200.jpg,222967,
+2026-02-21,halfdome,0800,08:01,img/2026-02-21/halfdome_0801.jpg,174443,clock read in the frame
+2026-02-21,halfdome,0900,09:00,img/2026-02-21/halfdome_0900.jpg,169853,clock read in the frame
+2026-02-21,halfdome,1000,10:00,img/2026-02-21/halfdome_1000.jpg,183631,clock read in the frame
+2026-02-21,halfdome,1200,12:00,img/2026-02-21/halfdome_1200.jpg,193681,clock read in the frame
+2026-02-21,halfdome,1500,14:59,img/2026-02-21/halfdome_1459.jpg,214869,clock read in the frame
+2026-02-21,turtleback,0900,09:00,img/2026-02-21/turtleback_0900.jpg,193539,
+2026-02-21,turtleback,1200,12:00,img/2026-02-21/turtleback_1200.jpg,221634,
+2026-02-22,halfdome,0800,08:00,img/2026-02-22/halfdome_0800.jpg,95019,clock read in the frame
+2026-02-22,halfdome,0900,09:00,img/2026-02-22/halfdome_0900.jpg,145324,clock read in the frame
+2026-02-22,halfdome,1000,10:00,img/2026-02-22/halfdome_1000.jpg,163061,clock read in the frame
+2026-02-22,halfdome,1200,12:00,img/2026-02-22/halfdome_1200.jpg,178020,clock read in the frame
+2026-02-22,halfdome,1500,15:00,img/2026-02-22/halfdome_1500.jpg,196197,clock read in the frame
+2026-02-22,turtleback,0900,09:00,img/2026-02-22/turtleback_0900.jpg,216317,
+2026-02-22,turtleback,1200,12:00,img/2026-02-22/turtleback_1200.jpg,213401,
+2026-12-19,halfdome,0800,08:01,img/2026-12-19/halfdome_0801.jpg,116618,clock read in the frame
+2026-12-19,halfdome,0900,09:01,img/2026-12-19/halfdome_0901.jpg,145451,clock read in the frame
+2026-12-19,halfdome,1000,09:59,img/2026-12-19/halfdome_0959.jpg,165005,clock read in the frame
+2026-12-19,halfdome,1200,12:00,img/2026-12-19/halfdome_1200.jpg,183551,clock read in the frame
+2026-12-19,halfdome,1500,15:00,img/2026-12-19/halfdome_1500.jpg,178199,clock read in the frame
+2026-12-19,turtleback,0900,09:00,img/2026-12-19/turtleback_0900.jpg,162882,
+2026-12-19,turtleback,1200,12:00,img/2026-12-19/turtleback_1200.jpg,143189,
+2026-12-20,halfdome,0800,08:01,img/2026-12-20/halfdome_0801.jpg,107179,clock read in the frame
+2026-12-20,halfdome,0900,09:01,img/2026-12-20/halfdome_0901.jpg,146004,clock read in the frame
+2026-12-20,halfdome,1000,10:00,img/2026-12-20/halfdome_1000.jpg,173394,clock read in the frame
+2026-12-20,halfdome,1200,12:00,img/2026-12-20/halfdome_1200.jpg,167106,clock read in the frame
+2026-12-20,halfdome,1500,15:00,img/2026-12-20/halfdome_1500.jpg,156876,clock read in the frame
+2026-12-20,turtleback,0900,09:00,img/2026-12-20/turtleback_0900.jpg,162579,
+2026-12-20,turtleback,1200,12:00,img/2026-12-20/turtleback_1200.jpg,108657,
+2026-12-21,halfdome,0800,08:01,img/2026-12-21/halfdome_0801.jpg,46204,clock read in the frame
+2026-12-21,halfdome,0900,09:01,img/2026-12-21/halfdome_0901.jpg,92677,clock read in the frame
+2026-12-21,halfdome,1000,10:01,img/2026-12-21/halfdome_1001.jpg,117128,clock read in the frame
+2026-12-21,halfdome,1200,11:59,img/2026-12-21/halfdome_1159.jpg,158953,clock read in the frame
+2026-12-21,halfdome,1500,15:00,img/2026-12-21/halfdome_1500.jpg,40315,clock read in the frame
+2026-12-21,turtleback,0900,09:00,img/2026-12-21/turtleback_0900.jpg,46074,
+2026-12-21,turtleback,1200,12:00,img/2026-12-21/turtleback_1200.jpg,45033,
+2026-12-22,halfdome,0800,08:01,img/2026-12-22/halfdome_0801.jpg,172334,clock read in the frame
+2026-12-22,halfdome,0900,09:01,img/2026-12-22/halfdome_0901.jpg,171331,clock read in the frame
+2026-12-22,halfdome,1000,09:59,img/2026-12-22/halfdome_0959.jpg,190771,clock read in the frame
+2026-12-22,halfdome,1200,11:59,img/2026-12-22/halfdome_1159.jpg,202824,clock read in the frame
+2026-12-22,halfdome,1500,15:00,img/2026-12-22/halfdome_1500.jpg,189986,clock read in the frame
+2026-12-22,turtleback,0900,09:00,img/2026-12-22/turtleback_0900.jpg,168941,
+2026-12-22,turtleback,1200,12:00,img/2026-12-22/turtleback_1200.jpg,164196,
+2026-12-23,halfdome,0800,07:59,img/2026-12-23/halfdome_0759.jpg,162761,clock read in the frame
+2026-12-23,halfdome,0900,09:01,img/2026-12-23/halfdome_0901.jpg,161914,clock read in the frame
+2026-12-23,halfdome,1000,10:00,img/2026-12-23/halfdome_1000.jpg,178683,clock read in the frame
+2026-12-23,halfdome,1200,12:01,img/2026-12-23/halfdome_1201.jpg,198181,clock read in the frame
+2026-12-23,halfdome,1500,14:59,img/2026-12-23/halfdome_1459.jpg,183094,clock read in the frame
+2026-12-23,turtleback,0900,09:00,img/2026-12-23/turtleback_0900.jpg,164727,
+2026-12-23,turtleback,1200,12:00,img/2026-12-23/turtleback_1200.jpg,164354,

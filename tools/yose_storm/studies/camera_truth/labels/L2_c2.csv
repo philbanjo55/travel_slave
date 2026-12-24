@@ -1,0 +1,101 @@
+code,usable,sky_am,cliffs_am,ground,trees_am,trees_noon,mist_am,falling_am,sky_noon,prize,best_hour,sure,note
+CEXM,yes,clear,yes,cover,bare,na,no,no,clear,near,10,high,clear cold day snowy cliffs trees bare noon tile missing
+KTIZ,yes,partly,yes,patchy,bare,bare,no,no,partly,no,09,high,thin dusting on meadow autumn leaves trees bare
+BQQU,no,clear,na,na,na,na,na,na,clear,na,na,med,no valley tiles; turtleback clear
+GIRO,yes,partly,yes,cover+,plastered,plastered,no,no,partly,yes,10,high,fresh snow clouds breaking sun by 10h
+ZASQ,yes,partly,yes,cover,dusted,dusted,no,no,partly,near,09,med,snowy valley broken cloud trees lightly dusted
+XKEJ,yes,clear,yes,cover,bare,bare,no,no,clear,near,10,high,clear day old snow meadow trees bare
+CRWT,yes,clear,yes,cover+,plastered,plastered,no,no,clear,yes,09,high,trees white under blue sky fresh snow
+NEQG,yes,partly,yes,cover,dusted,dusted,no,no,clear,near,10,med,snow on trees light; cloud puff at noon
+HQFT,yes,clear,yes,patchy,bare,bare,no,no,clear,no,10,high,clear patchy meadow dark trees
+YGCP,yes,clear,yes,cover,bare,bare,no,no,clear,no,10,high,clear thin snow cover trees bare
+VSOX,no,na,na,na,na,na,na,na,na,na,na,high,no pictures at all
+YYTF,no,na,na,na,na,na,na,na,overcast,na,na,low,no valley; turtleback 09 blank; snowy at noon
+HIRK,yes,clear,yes,cover+,plastered,dusted,no,no,clear,yes,09,high,fresh snow clear sky trees shed by noon
+NWBF,yes,socked,no,cover,bare,bare,yes,yes,socked,no,15,med,snowing fog hides cliffs until afternoon
+UOOX,yes,clear,yes,none,bare,bare,yes,no,clear,no,10,high,dry meadow ground mist at 08h
+FDMD,yes,overcast,yes,cover,bare,bare,no,no,partly,no,15,high,overcast snowy ground dark trees; clears by 15h
+BOCR,yes,socked,no,patchy,bare,bare,yes,yes,socked,no,08,med,cloud hides cliffs snow falling light dusting
+GGJB,yes,partly,yes,none,bare,bare,no,no,partly,no,10,high,dry winter meadow high thin cloud
+NLWP,yes,overcast,yes,patchy,bare,bare,no,no,overcast,no,09,med,white sky patchy old snow dark trees
+IHOG,yes,socked,no,cover+,plastered,plastered,yes,yes,socked,near,15,med,heavy snowfall whiteout; plastered scene appears at 15h
+ASYZ,yes,partly,yes,cover+,plastered,dusted,no,no,partly,yes,09,high,fresh deep snow broken sky trees frosted early
+WCTF,no,partly,na,na,na,na,na,na,partly,na,na,med,no valley tiles; turtleback some cloud
+TNPS,yes,partly,yes,none,bare,bare,no,no,overcast,no,10,high,dry meadow thin cloud hazy later
+PTUN,yes,partly,yes,patchy,bare,bare,yes,no,socked,no,09,high,mist and light dusting; socked by noon
+OJDR,yes,clear,yes,cover,dusted,dusted,no,no,clear,near,09,high,clear morning light frost on trees
+GOLN,yes,clear,yes,cover,bare,bare,no,no,clear,no,10,high,old snow meadow dark trees hazy sun
+HPSD,yes,partly,yes,none,bare,bare,no,no,clear,no,10,high,dry winter meadow contrails
+JUWQ,yes,partly,yes,cover,bare,bare,no,no,clear,near,10,med,snow meadow broken cloud trees dark
+CXQY,yes,clear,yes,cover,dusted,dusted,no,no,partly,near,10,med,bright snow clear; trees lightly snowed
+QECT,yes,clear,yes,cover,dusted,bare,no,no,clear,near,09,med,thin fresh snow light frost on trees
+WXHW,yes,socked,partly,none,bare,bare,yes,no,partly,no,15,med,low cloud on cliffs clearing by afternoon
+BNMB,yes,partly,yes,cover,bare,bare,no,no,overcast,no,10,med,thin snow meadow hazy sun trees bare
+MTHI,yes,socked,no,cover,bare,bare,yes,no,socked,no,15,med,fog all morning clears by 15h
+TQCC,yes,socked,partly,cover+,dusted,dusted,yes,yes,socked,no,09,med,snowing; brief view at 09h
+XCHA,yes,clear,yes,cover,bare,bare,no,no,clear,no,12,high,clear sun thin snow cover
+MNGV,yes,overcast,partly,cover,bare,na,no,no,socked,no,09,med,overcast cloud on Half Dome; feed frozen noon
+CINH,yes,partly,partly,cover+,plastered,plastered,yes,no,overcast,yes,09,med,clearing storm mist sun patches; trees loaded
+SZYP,yes,clear,yes,cover,dusted,bare,yes,no,partly,near,10,med,sunny frost morning mist at 08h
+CQDA,yes,socked,partly,none,bare,bare,yes,no,socked,no,08,med,low cloud dark wet day snow late
+SQXI,yes,socked,no,cover+,plastered,plastered,yes,yes,socked,near,15,med,heavy snowfall; cliffs appear 15h
+QRMT,yes,socked,partly,cover+,plastered,dusted,yes,yes,overcast,yes,15,med,storm clearing from 10h fresh snow
+XEKM,yes,partly,yes,none,bare,bare,no,no,socked,no,09,high,dry meadow dark trees rain later
+JCUY,yes,clear,yes,cover,bare,bare,no,no,partly,no,10,high,thin snow meadow autumn leaves
+XAAP,yes,clear,yes,none,bare,bare,no,no,clear,no,10,high,clear dry meadow snow only high up
+QHNE,yes,partly,yes,cover,bare,bare,no,no,clear,no,12,high,old snow meadow trees bare thin cloud
+IQZF,yes,partly,yes,cover,bare,bare,no,no,partly,no,10,high,snowy ground bright thin overcast trees bare
+WBOD,yes,clear,yes,cover,dusted,dusted,yes,no,clear,near,09,med,thin snow with mist on cliff at 09h
+SMZE,yes,clear,yes,none,bare,bare,no,no,clear,no,10,high,dry clear valley no snow
+PKGG,yes,partly,yes,cover,bare,bare,no,no,partly,no,12,high,old thin snow sun and cloud
+QEVX,yes,clear,yes,patchy,bare,bare,no,no,clear,no,10,high,patchy old snow clear sky
+VKAK,yes,clear,yes,cover,bare,bare,no,no,clear,near,10,high,clear bright snow meadow trees shed
+PRUO,yes,socked,partly,cover+,plastered,dusted,yes,yes,partly,yes,12,med,trees frosted snowing then clearing by noon
+XVZJ,no,partly,na,na,na,na,na,na,partly,na,na,med,no valley tiles; turtleback broken cloud
+CBOH,yes,socked,partly,cover+,plastered,dusted,yes,yes,socked,near,15,med,storm breaking 10h cliffs hidden until afternoon
+FZTB,yes,overcast,yes,none,bare,bare,no,no,overcast,no,10,high,grey sky dry meadow snow up high
+ZVHJ,yes,partly,yes,cover,dusted,dusted,no,no,clear,near,12,med,snowy morning cloud clears by noon
+XTQL,yes,clear,yes,patchy,bare,bare,no,no,clear,no,10,high,clear thin patches meadow
+NBWE,yes,clear,yes,cover,bare,bare,no,no,clear,no,12,med,thin patchy snow clear sunny
+KBLR,yes,partly,yes,none,bare,bare,no,no,clear,no,10,high,dry meadow thin cloud
+ORZC,yes,clear,yes,none,bare,bare,no,no,partly,no,10,high,dry autumn meadow clear
+KBVX,no,clear,na,na,na,na,na,na,clear,na,na,med,no valley tiles; turtleback clear
+APDC,yes,clear,yes,patchy,bare,bare,no,no,clear,no,10,med,frosty thin meadow autumn leaves clear
+EOAB,yes,clear,yes,patchy,bare,bare,no,no,partly,no,10,high,patchy snow thin high cloud
+GNHC,yes,clear,yes,none,bare,bare,no,no,clear,no,10,high,clear dry meadow
+RCWV,yes,partly,yes,cover,bare,bare,no,no,clear,near,10,med,thin fresh cover trees mostly dark
+WGJV,yes,partly,yes,cover+,plastered,dusted,no,no,partly,yes,10,med,fresh snow broken cloud trees white early
+ULWN,yes,partly,yes,none,bare,bare,no,no,partly,no,10,high,dry meadow thin cloud
+PFDB,yes,overcast,yes,none,bare,bare,no,no,overcast,no,15,high,grey morning sunny afternoon
+XQMI,yes,partly,yes,cover,dusted,dusted,no,no,partly,near,10,med,snow meadow thin cloud trees lightly dusted
+VWYX,yes,clear,yes,cover,dusted,bare,no,no,clear,near,10,med,bright clear snow; trees mostly shed
+GXHL,yes,overcast,partly,none,bare,bare,yes,no,partly,no,12,med,low cloud on cliffs; only 10h onward
+PRTT,yes,clear,yes,cover,dusted,dusted,yes,no,partly,near,09,med,ground mist frosty snow glowing
+QFMZ,yes,clear,yes,cover,bare,bare,no,no,clear,no,10,high,clear sunny snow meadow trees bare
+ALEC,yes,clear,yes,cover,dusted,dusted,no,no,clear,near,10,med,clear morning frosted trees and snow
+PPYQ,yes,clear,yes,cover,bare,bare,no,no,clear,no,12,med,thin old snow clear
+XJSQ,no,na,na,na,na,na,na,na,na,na,na,high,only a black frame at 10h
+CLGJ,yes,socked,partly,cover,bare,bare,yes,yes,socked,no,15,med,snow showers cloud hides cliffs
+DKRY,yes,clear,yes,none,bare,bare,no,no,clear,no,10,high,clear dry meadow
+GHUB,yes,socked,partly,cover+,plastered,plastered,yes,yes,socked,near,08,med,heavy snow whiteout after 08h
+WZLY,yes,clear,yes,none,bare,bare,no,no,clear,no,09,high,autumn colour clear dry
+FNTL,yes,clear,yes,cover,dusted,dusted,no,no,clear,near,09,med,deep snow clear contrails trees partly shed
+BRNN,yes,partly,yes,cover+,plastered,plastered,no,no,partly,yes,09,high,fresh snow all white sun and cloud
+AMJN,yes,clear,yes,cover+,plastered,plastered,no,no,clear,yes,09,high,fresh snow under blue sky
+FDIY,yes,partly,yes,cover,dusted,dusted,no,no,overcast,near,10,med,snow meadow bright broken cloud
+TPJY,yes,socked,partly,none,bare,bare,yes,no,socked,no,09,high,low cloud over dry meadow
+KSLS,yes,partly,yes,cover,bare,bare,yes,no,socked,no,08,med,snowy cliffs cloud closing by 10h
+TYIV,yes,clear,yes,none,bare,bare,no,no,clear,no,12,high,clear dry meadow
+DHTZ,yes,clear,yes,cover,bare,bare,no,no,clear,no,10,high,thin snow meadow clear sky
+XBCR,yes,partly,yes,cover+,plastered,plastered,no,no,overcast,yes,08,high,trees loaded broken cloud blue sky
+SIUX,yes,clear,yes,none,bare,bare,no,no,clear,no,10,high,dry meadow snow on rim
+LOKX,yes,clear,yes,none,bare,bare,no,no,clear,no,10,high,dry frosty meadow clear
+EUCZ,yes,clear,yes,cover+,plastered,dusted,no,no,clear,yes,10,high,fresh snow blue sky trees white
+DMRR,yes,socked,partly,cover+,plastered,plastered,yes,yes,overcast,yes,10,med,snow clearing 10h low cloud trees white
+PAVN,yes,partly,yes,none,bare,bare,no,no,partly,no,10,high,dry meadow broken cloud; storm later
+EJXM,yes,partly,yes,none,bare,bare,no,no,partly,no,10,high,dry meadow bright broken cloud
+VGXP,yes,overcast,yes,none,bare,bare,no,no,overcast,no,12,med,high thin overcast dry meadow
+VSMM,yes,clear,yes,patchy,bare,bare,no,no,clear,no,10,high,patchy old snow clear
+ERNE,yes,partly,yes,cover+,plastered,dusted,no,no,overcast,yes,09,med,fresh snow thin cloud trees frosted
+SWSM,yes,partly,yes,cover,dusted,dusted,yes,no,overcast,near,10,med,snowy meadow ground mist trees frosted
+PMLJ,yes,socked,no,cover+,plastered,plastered,yes,yes,socked,near,15,med,heavy snowfall whiteout all morning
