@@ -1,0 +1,110 @@
+========== 9 in 10 (LATE that would be FLY TOMORROW)
+--- big: storms with a LATE label: LATE only -> timely under snow timing: 1; LATE only -> timely under snow timing | prize day in the storm: 1; LATE only, stays late: 14; LATE only, stays late | prize day in the storm: 12; also FLY/POSSIBLE under present timing: 8; also FLY/POSSIBLE under present timing | prize day in the storm: 8
+  gefs       clear day(s) 2021-01-29..2021-01-30 | LATE mornings 2021-01-26..2021-01-28 (3) | prize days ['01-30'] | stays late: real snow today x2
+  gefs       clear day(s) 2021-12-28..2021-12-29 | LATE mornings 2021-12-25..2021-12-25 (1) | prize days ['12-30'] | stays late: real snow today x2
+  gefs       clear day(s) 2022-11-09..2022-11-10 | LATE mornings 2022-11-06..2022-11-07 (2) | prize days ['11-09'] | stays late: real snow tomorrow x2, real snow today x1
+  gefs       clear day(s) 2022-12-12..2022-12-13 | LATE mornings 2022-12-07..2022-12-10 (4) | prize days ['12-12'] | TIMELY under snow timing on 2022-12-08 (97%, clear day +4): fly 2022-12-09, floor snow that day 0.0 in, day before 0.0, 3 days before 0.0
+  gefs       clear day(s) 2023-01-16..2023-01-17 | LATE mornings 2023-01-14..2023-01-14 (1) | prize days ['01-17'] | stays late: real snow today x1
+  gefs       clear day(s) 2023-03-01..2023-03-03 | LATE mornings 2023-02-22..2023-02-28 (7) | prize days ['03-02'] | stays late: real snow today x12
+  gefs       clear day(s) 2023-03-06..2023-03-07 | LATE mornings 2023-03-03..2023-03-03 (1) | prize days ['03-07'] | stays late: real snow tomorrow x2
+  gefs       clear day(s) 2023-03-30..2023-03-31 | LATE mornings 2023-03-27..2023-03-28 (2) | prize days [] | stays late: real snow tomorrow x2, real snow today x1
+  gefs11     clear day(s) 2017-01-12..2017-01-13 | LATE mornings 2017-01-08..2017-01-10 (3) | prize days ['01-13'] | stays late: real snow today x3, real snow tomorrow x2
+  gefs11     clear day(s) 2018-03-17..2018-03-18 | LATE mornings 2018-03-15..2018-03-15 (1) | prize days ['03-17'] | stays late: real snow today x1
+  gefs11     clear day(s) 2019-02-05..2019-02-07 | LATE mornings 2019-02-01..2019-02-04 (4) | prize days ['02-06'] | stays late: real snow today x4, real snow tomorrow x1
+  gefs11     clear day(s) 2019-02-10..2019-02-11 | LATE mornings 2019-02-08..2019-02-09 (2) | prize days ['02-11'] | stays late: real snow today x1
+  gefs11     clear day(s) 2019-02-17..2019-02-18 | LATE mornings 2019-02-15..2019-02-15 (1) | prize days ['02-18'] | stays late: real snow today x1
+  gefs11     clear day(s) 2019-11-28..2019-11-29 | LATE mornings 2019-11-25..2019-11-26 (2) | prize days [] | stays late: real snow tomorrow x1, real snow today x1
+  gefs11     clear day(s) 2020-03-17..2020-03-18 | LATE mornings 2020-03-14..2020-03-14 (1) | prize days ['03-18'] | stays late: real snow today x2
+--- R5: storms with a LATE label: LATE only -> timely under snow timing: 4; LATE only -> timely under snow timing | prize day in the storm: 2; LATE only, stays late: 33; LATE only, stays late | prize day in the storm: 28; also FLY/POSSIBLE under present timing: 4; also FLY/POSSIBLE under present timing | prize day in the storm: 4
+  reforecast clear day(s) 2000-02-25..2000-02-25 | LATE mornings 2000-02-20..2000-02-20 (1) | prize days [] | stays late: real snow today x1
+  reforecast clear day(s) 2001-01-12..2001-01-12 | LATE mornings 2001-01-10..2001-01-10 (1) | prize days ['01-12'] | stays late: 
+  reforecast clear day(s) 2001-01-27..2001-01-28 | LATE mornings 2001-01-25..2001-01-25 (1) | prize days ['01-27'] | stays late: real snow today x1
+  reforecast clear day(s) 2001-11-26..2001-11-26 | LATE mornings 2001-11-23..2001-11-23 (1) | prize days ['11-25'] | stays late: real snow tomorrow x1
+  reforecast clear day(s) 2001-11-30..2001-11-30 | LATE mornings 2001-11-28..2001-11-28 (1) | prize days [] | stays late: 
+  reforecast clear day(s) 2001-12-03..2001-12-04 | LATE mornings 2001-11-30..2001-12-02 (3) | prize days ['12-03'] | stays late: real snow tomorrow x2, real snow today x1
+  reforecast clear day(s) 2002-01-29..2002-01-29 | LATE mornings 2002-01-26..2002-01-26 (1) | prize days ['01-29'] | stays late: real snow today x1
+  reforecast clear day(s) 2002-12-18..2002-12-18 | LATE mornings 2002-12-16..2002-12-16 (1) | prize days ['12-18'] | stays late: 
+  reforecast clear day(s) 2003-12-11..2003-12-12 | LATE mornings 2003-12-09..2003-12-09 (1) | prize days ['12-11'] | stays late: real snow today x1
+  reforecast clear day(s) 2004-01-02..2004-01-04 | LATE mornings 2003-12-29..2004-01-01 (4) | prize days ['01-03'] | stays late: real snow today x5, real snow tomorrow x2
+  reforecast clear day(s) 2005-01-10..2005-01-13 | LATE mornings 2005-01-07..2005-01-10 (2) | prize days ['01-12'] | stays late: real snow today x3
+  reforecast clear day(s) 2005-02-21..2005-02-22 | LATE mornings 2005-02-17..2005-02-17 (1) | prize days [] | TIMELY under snow timing on 2005-02-17 (100%, clear day +4): fly 2005-02-18, floor snow that day 0.0 in, day before 0.0, 3 days before 0.0
+  reforecast clear day(s) 2006-03-15..2006-03-15 | LATE mornings 2006-03-11..2006-03-13 (2) | prize days ['03-15'] | TIMELY under snow timing on 2006-03-11 (100%, clear day +4): fly 2006-03-12, floor snow that day 0.0 in, day before 0.0, 3 days before 9.0
+  reforecast clear day(s) 2007-03-27..2007-03-29 | LATE mornings 2007-03-25..2007-03-25 (1) | prize days ['03-28'] | stays late: real snow tomorrow x2
+  reforecast clear day(s) 2008-01-07..2008-01-07 | LATE mornings 2008-01-05..2008-01-05 (1) | prize days ['01-07'] | stays late: 
+  reforecast clear day(s) 2008-01-28..2008-01-29 | LATE mornings 2008-01-23..2008-01-25 (3) | prize days [] | TIMELY under snow timing on 2008-01-25 (100%, clear day +3): fly 2008-01-26, floor snow that day 0.0 in, day before 0.0, 3 days before 4.5
+  reforecast clear day(s) 2008-02-04..2008-02-05 | LATE mornings 2008-02-02..2008-02-02 (1) | prize days ['02-04'] | stays late: real snow today x1
+  reforecast clear day(s) 2008-02-24..2008-02-26 | LATE mornings 2008-02-19..2008-02-21 (3) | prize days [] | stays late: real snow today x5, real snow tomorrow x3
+  reforecast clear day(s) 2008-12-16..2008-12-17 | LATE mornings 2008-12-14..2008-12-14 (1) | prize days ['12-16'] | stays late: real snow today x1
+  reforecast clear day(s) 2009-02-16..2009-02-19 | LATE mornings 2009-02-11..2009-02-16 (2) | prize days ['02-18'] | stays late: real snow tomorrow x1, real snow today x1
+  reforecast clear day(s) 2009-03-22..2009-03-24 | LATE mornings 2009-03-20..2009-03-21 (2) | prize days ['03-23'] | stays late: real snow tomorrow x1, real snow today x1
+  reforecast clear day(s) 2010-01-23..2010-01-23 | LATE mornings 2010-01-20..2010-01-20 (1) | prize days ['01-23'] | stays late: real snow today x1
+  reforecast clear day(s) 2010-11-22..2010-11-22 | LATE mornings 2010-11-18..2010-11-18 (1) | prize days ['11-24'] | stays late: real snow tomorrow x1
+  reforecast clear day(s) 2011-02-19..2011-02-21 | LATE mornings 2011-02-16..2011-02-18 (2) | prize days ['02-20'] | stays late: real snow today x3
+  reforecast clear day(s) 2011-02-26..2011-02-28 | LATE mornings 2011-02-23..2011-02-25 (3) | prize days ['02-26'] | stays late: real snow tomorrow x2, real snow today x2
+  reforecast clear day(s) 2011-03-25..2011-03-27 | LATE mornings 2011-03-21..2011-03-23 (3) | prize days [] | stays late: real snow today x6
+  reforecast clear day(s) 2012-03-18..2012-03-19 | LATE mornings 2012-03-15..2012-03-16 (2) | prize days ['03-19'] | stays late: real snow tomorrow x1, real snow today x1
+  reforecast clear day(s) 2012-12-24..2012-12-24 | LATE mornings 2012-12-21..2012-12-21 (1) | prize days ['12-24'] | stays late: real snow today x1
+  reforecast clear day(s) 2012-12-27..2012-12-27 | LATE mornings 2012-12-25..2012-12-25 (1) | prize days ['12-27'] | stays late: 
+  reforecast clear day(s) 2016-11-28..2016-11-29 | LATE mornings 2016-11-26..2016-11-26 (1) | prize days [] | stays late: real snow today x1
+  reforecast clear day(s) 2017-01-23..2017-01-25 | LATE mornings 2017-01-17..2017-01-22 (5) | prize days ['01-24'] | stays late: real snow today x7, real snow tomorrow x2
+  reforecast clear day(s) 2017-03-05..2017-03-07 | LATE mornings 2017-03-03..2017-03-04 (2) | prize days ['03-07'] | stays late: real snow tomorrow x2, real snow today x1
+  reforecast clear day(s) 2018-03-03..2018-03-05 | LATE mornings 2018-02-28..2018-03-02 (3) | prize days ['03-04'] | stays late: real snow today x3, real snow tomorrow x2
+  reforecast clear day(s) 2018-03-17..2018-03-19 | LATE mornings 2018-03-14..2018-03-16 (3) | prize days ['03-17'] | stays late: real snow today x4
+  reforecast clear day(s) 2019-02-05..2019-02-07 | LATE mornings 2019-01-31..2019-02-04 (5) | prize days ['02-06'] | TIMELY under snow timing on 2019-01-31 (100%, clear day +5): fly 2019-02-01, floor snow that day 0.0 in, day before 0.0, 3 days before 0.0
+  reforecast clear day(s) 2019-02-10..2019-02-12 | LATE mornings 2019-02-07..2019-02-09 (3) | prize days ['02-11'] | stays late: real snow tomorrow x3, real snow today x2
+  reforecast clear day(s) 2019-02-17..2019-02-18 | LATE mornings 2019-02-13..2019-02-14 (2) | prize days ['02-18'] | stays late: real snow today x2, real snow tomorrow x1
+========== 6 in 10 and up (LATE that would be POSSIBLE or better)
+--- big: storms with a LATE label: LATE only -> timely under snow timing: 2; LATE only -> timely under snow timing | prize day in the storm: 2; LATE only, stays late: 13; LATE only, stays late | prize day in the storm: 9; also FLY/POSSIBLE under present timing: 15; also FLY/POSSIBLE under present timing | prize day in the storm: 12
+  gefs       clear day(s) 2021-12-26..2021-12-29 | LATE mornings 2021-12-22..2021-12-26 (5) | prize days ['12-26', '12-30'] | TIMELY under snow timing on 2021-12-22 (61%, clear day +4): fly 2021-12-23, floor snow that day 0.0 in, day before 0.0, 3 days before 0.0
+  gefs       clear day(s) 2022-11-09..2022-11-10 | LATE mornings 2022-11-05..2022-11-08 (4) | prize days ['11-09'] | stays late: real snow tomorrow x4, real snow today x1
+  gefs       clear day(s) 2023-01-11..2023-01-12 | LATE mornings 2023-01-09..2023-01-09 (1) | prize days [] | stays late: real snow today x1
+  gefs       clear day(s) 2023-01-16..2023-01-17 | LATE mornings 2023-01-14..2023-01-14 (1) | prize days ['01-17'] | stays late: real snow today x1
+  gefs       clear day(s) 2023-03-01..2023-03-03 | LATE mornings 2023-02-22..2023-02-28 (7) | prize days ['03-02'] | stays late: real snow today x16
+  gefs11     clear day(s) 2017-01-05..2017-01-06 | LATE mornings 2017-01-03..2017-01-03 (1) | prize days [] | stays late: real snow today x1
+  gefs11     clear day(s) 2017-01-12..2017-01-13 | LATE mornings 2017-01-08..2017-01-10 (3) | prize days ['01-13'] | stays late: real snow today x3, real snow tomorrow x2
+  gefs11     clear day(s) 2018-12-01..2018-12-02 | LATE mornings 2018-11-27..2018-11-29 (3) | prize days ['12-02'] | TIMELY under snow timing on 2018-11-27 (62%, clear day +5): fly 2018-11-28, floor snow that day 0.0 in, day before 0.0, 3 days before 0.0
+  gefs11     clear day(s) 2019-01-07..2019-01-08 | LATE mornings 2019-01-04..2019-01-05 (2) | prize days [] | stays late: real snow tomorrow x2, real snow today x1
+  gefs11     clear day(s) 2019-01-17..2019-01-18 | LATE mornings 2019-01-15..2019-01-15 (1) | prize days [] | stays late: real snow today x1
+  gefs11     clear day(s) 2019-01-22..2019-01-22 | LATE mornings 2019-01-20..2019-01-20 (1) | prize days ['01-22'] | stays late: 
+  gefs11     clear day(s) 2019-02-05..2019-02-07 | LATE mornings 2019-02-01..2019-02-04 (4) | prize days ['02-06'] | stays late: real snow today x6, real snow tomorrow x2
+  gefs11     clear day(s) 2019-02-10..2019-02-12 | LATE mornings 2019-02-07..2019-02-09 (3) | prize days ['02-11'] | stays late: real snow today x3, real snow tomorrow x2
+  gefs11     clear day(s) 2019-02-17..2019-02-18 | LATE mornings 2019-02-13..2019-02-15 (3) | prize days ['02-18'] | stays late: real snow today x3, real snow tomorrow x2
+  gefs11     clear day(s) 2020-03-17..2020-03-18 | LATE mornings 2020-03-14..2020-03-15 (2) | prize days ['03-18'] | stays late: real snow today x2
+--- R5: storms with a LATE label: LATE only -> timely under snow timing: 15; LATE only -> timely under snow timing | prize day in the storm: 10; LATE only, stays late: 22; LATE only, stays late | prize day in the storm: 14; also FLY/POSSIBLE under present timing: 33; also FLY/POSSIBLE under present timing | prize day in the storm: 27
+  reforecast clear day(s) 2000-03-09..2000-03-10 | LATE mornings 2000-03-04..2000-03-07 (3) | prize days [] | stays late: real snow tomorrow x4, real snow today x1
+  reforecast clear day(s) 2000-12-12..2000-12-12 | LATE mornings 2000-12-07..2000-12-07 (1) | prize days [] | stays late: snow start day 3 x1
+  reforecast clear day(s) 2001-01-26..2001-01-28 | LATE mornings 2001-01-22..2001-01-25 (4) | prize days ['01-25', '01-27'] | stays late: real snow today x3, real snow tomorrow x2
+  reforecast clear day(s) 2001-02-12..2001-02-13 | LATE mornings 2001-02-07..2001-02-07 (1) | prize days ['02-13'] | TIMELY under snow timing on 2001-02-07 (80%, clear day +5): fly 2001-02-08, floor snow that day 0.0 in, day before 0.0, 3 days before 0.0
+  reforecast clear day(s) 2001-02-20..2001-02-20 | LATE mornings 2001-02-17..2001-02-17 (1) | prize days [] | stays late: real snow today x1
+  reforecast clear day(s) 2001-12-15..2001-12-16 | LATE mornings 2001-12-13..2001-12-13 (1) | prize days [] | stays late: real snow today x1
+  reforecast clear day(s) 2001-12-21..2001-12-21 | LATE mornings 2001-12-19..2001-12-19 (1) | prize days ['12-21'] | stays late: 
+  reforecast clear day(s) 2002-01-28..2002-01-30 | LATE mornings 2002-01-24..2002-01-26 (3) | prize days ['01-29'] | TIMELY under snow timing on 2002-01-24 (60%, clear day +4): fly 2002-01-25, floor snow that day 0.0 in, day before 0.0, 3 days before 0.0
+  reforecast clear day(s) 2003-04-05..2003-04-06 | LATE mornings 2003-03-31..2003-03-31 (1) | prize days ['04-05'] | stays late: real snow tomorrow x2
+  reforecast clear day(s) 2003-12-26..2003-12-27 | LATE mornings 2003-12-22..2003-12-22 (1) | prize days ['12-26'] | TIMELY under snow timing on 2003-12-22 (60%, clear day +4): fly 2003-12-23, floor snow that day 0.0 in, day before 0.0, 3 days before 0.0
+  reforecast clear day(s) 2004-12-31..2005-01-03 | LATE mornings 2004-12-27..2004-12-29 (3) | prize days ['01-05'] | stays late: real snow today x8
+  reforecast clear day(s) 2005-01-08..2005-01-13 | LATE mornings 2005-01-05..2005-01-10 (4) | prize days ['01-12'] | TIMELY under snow timing on 2005-01-05 (60%, clear day +5): fly 2005-01-06, floor snow that day 4.0 in, day before 0.0, 3 days before 3.0
+  reforecast clear day(s) 2005-02-21..2005-02-22 | LATE mornings 2005-02-17..2005-02-17 (1) | prize days [] | TIMELY under snow timing on 2005-02-17 (100%, clear day +4): fly 2005-02-18, floor snow that day 0.0 in, day before 0.0, 3 days before 0.0
+  reforecast clear day(s) 2006-03-14..2006-03-16 | LATE mornings 2006-03-10..2006-03-13 (4) | prize days ['03-15'] | TIMELY under snow timing on 2006-03-11 (60%, clear day +3): fly 2006-03-12, floor snow that day 0.0 in, day before 0.0, 3 days before 9.0
+  reforecast clear day(s) 2006-03-29..2006-03-31 | LATE mornings 2006-03-26..2006-03-27 (2) | prize days ['03-29', '04-01'] | TIMELY under snow timing on 2006-03-26 (80%, clear day +3): fly 2006-03-27, floor snow that day 0.0 in, day before 0.0, 3 days before 0.0
+  reforecast clear day(s) 2006-12-11..2006-12-12 | LATE mornings 2006-12-09..2006-12-09 (1) | prize days [] | stays late: real snow today x1
+  reforecast clear day(s) 2008-01-27..2008-01-31 | LATE mornings 2008-01-21..2008-01-28 (7) | prize days [] | TIMELY under snow timing on 2008-01-25 (100%, clear day +3): fly 2008-01-26, floor snow that day 0.0 in, day before 0.0, 3 days before 4.5
+  reforecast clear day(s) 2008-02-03..2008-02-05 | LATE mornings 2008-01-26..2008-02-02 (3) | prize days ['02-04'] | stays late: real snow tomorrow x3, real snow today x1
+  reforecast clear day(s) 2008-12-16..2008-12-18 | LATE mornings 2008-12-11..2008-12-15 (5) | prize days ['12-16'] | TIMELY under snow timing on 2008-12-12 (60%, clear day +5): fly 2008-12-13, floor snow that day 5.6 in, day before 0.5, 3 days before 0.5
+  reforecast clear day(s) 2009-01-27..2009-01-28 | LATE mornings 2009-01-22..2009-01-22 (1) | prize days [] | TIMELY under snow timing on 2009-01-22 (80%, clear day +5): fly 2009-01-23, floor snow that day 0.0 in, day before 0.0, 3 days before 0.0
+  reforecast clear day(s) 2009-02-15..2009-02-19 | LATE mornings 2009-02-09..2009-02-16 (7) | prize days ['02-18'] | stays late: real snow today x8, real snow tomorrow x5, snow start day 4 x2
+  reforecast clear day(s) 2009-03-04..2009-03-08 | LATE mornings 2009-02-28..2009-03-03 (3) | prize days ['03-05'] | TIMELY under snow timing on 2009-03-01 (80%, clear day +5): fly 2009-03-02, floor snow that day 0.0 in, day before 0.0, 3 days before 0.0
+  reforecast clear day(s) 2009-03-22..2009-03-24 | LATE mornings 2009-03-20..2009-03-21 (2) | prize days ['03-23'] | stays late: real snow tomorrow x2, real snow today x1
+  reforecast clear day(s) 2009-12-07..2009-12-08 | LATE mornings 2009-12-05..2009-12-05 (1) | prize days ['12-08'] | stays late: real snow tomorrow x1
+  reforecast clear day(s) 2009-12-13..2009-12-15 | LATE mornings 2009-12-10..2009-12-12 (3) | prize days [] | TIMELY under snow timing on 2009-12-10 (60%, clear day +3): fly 2009-12-11, floor snow that day 0.0 in, day before 0.0, 3 days before 0.0
+  reforecast clear day(s) 2010-01-22..2010-01-24 | LATE mornings 2010-01-16..2010-01-21 (6) | prize days ['01-23'] | TIMELY under snow timing on 2010-01-16 (80%, clear day +6): fly 2010-01-17, floor snow that day 0.0 in, day before 0.0, 3 days before 0.0
+  reforecast clear day(s) 2010-03-04..2010-03-05 | LATE mornings 2010-03-02..2010-03-03 (2) | prize days ['03-05'] | stays late: real snow tomorrow x1
+  reforecast clear day(s) 2010-04-05..2010-04-07 | LATE mornings 2010-03-31..2010-03-31 (1) | prize days ['04-06'] | stays late: snow start day 4 x2, snow start day 7 x1
+  reforecast clear day(s) 2011-03-22..2011-03-27 | LATE mornings 2011-03-18..2011-03-24 (7) | prize days [] | stays late: real snow today x14
+  reforecast clear day(s) 2012-02-29..2012-03-02 | LATE mornings 2012-02-25..2012-02-28 (3) | prize days [] | stays late: real snow today x2, snow start day 4 x1
+  reforecast clear day(s) 2012-12-23..2012-12-28 | LATE mornings 2012-12-20..2012-12-25 (5) | prize days ['12-24', '12-27'] | stays late: real snow tomorrow x4, real snow today x2
+  reforecast clear day(s) 2016-12-24..2016-12-25 | LATE mornings 2016-12-21..2016-12-22 (2) | prize days [] | TIMELY under snow timing on 2016-12-21 (60%, clear day +3): fly 2016-12-22, floor snow that day 0.0 in, day before 0.0, 3 days before 0.0
+  reforecast clear day(s) 2017-01-11..2017-01-13 | LATE mornings 2017-01-09..2017-01-10 (2) | prize days ['01-13'] | stays late: real snow today x2
+  reforecast clear day(s) 2018-03-17..2018-03-19 | LATE mornings 2018-03-14..2018-03-16 (3) | prize days ['03-17'] | stays late: real snow today x4
+  reforecast clear day(s) 2018-12-01..2018-12-03 | LATE mornings 2018-11-27..2018-11-27 (1) | prize days ['12-02'] | TIMELY under snow timing on 2018-11-27 (60%, clear day +4): fly 2018-11-28, floor snow that day 0.0 in, day before 0.0, 3 days before 0.0
+  reforecast clear day(s) 2019-01-07..2019-01-08 | LATE mornings 2019-01-05..2019-01-05 (1) | prize days [] | stays late: real snow today x1
+  reforecast clear day(s) 2019-02-17..2019-02-18 | LATE mornings 2019-02-13..2019-02-15 (3) | prize days ['02-18'] | stays late: real snow today x3, real snow tomorrow x2
