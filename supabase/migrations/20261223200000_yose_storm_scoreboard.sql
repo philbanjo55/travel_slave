@@ -28,7 +28,7 @@ returns jsonb language sql stable as $$
       and not exists (select 1 from cam p where p.day = c.day - 1 and p.clear and p.snow)),
   logs as (
     select (data->>'read')::date as read_day, data->>'verdict' as verdict,
-           coalesce(data->'best'->'why'->>'clear_day', data->'best'->>'first_day')::date as clear_day,
+           coalesce(data->'best'->'why'->>'clear_day_most_likely', data->'best'->'why'->>'clear_day', data->'best'->>'first_day')::date as clear_day,
            data->'best'->'why'->>'fly_on' as fly_on, split_part(message, ':', 1) as watcher, created_at,
            row_number() over (partition by (data->>'read')::date order by created_at desc) rn
     from app_logs where message like 'yose_storm_watch%' and message not like 'yose_storm_watch3_pm:%' and data ? 'read' and (data->>'read')::date >= p_from),
@@ -39,7 +39,7 @@ returns jsonb language sql stable as $$
               from cam c where c.day between d.clear_day and d.clear_day + 1) as cameras_on_the_clear_day_and_next,
            exists (select 1 from prize p where p.day between d.clear_day - 1 and d.clear_day + 2) as prize_like_day_seen
     from daily d
-    where d.verdict in ('FLY TOMORROW', 'POSSIBLE', 'HEADS-UP', 'LATE', 'GO', 'LIKELY') and d.clear_day is not null)
+    where d.verdict in ('FLY TOMORROW', 'POSSIBLE', 'HEADS-UP', 'LATE', 'TRACKING', 'GO', 'LIKELY') and d.clear_day is not null)
   select jsonb_build_object(
     'from', p_from,
     'watch_days', (select count(*) from daily),

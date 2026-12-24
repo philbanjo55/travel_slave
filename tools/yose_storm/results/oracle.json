@@ -1,0 +1,82 @@
+{
+ "both forecasts together (Nov 2023 on)": {
+  "days": 506,
+  "verdict_same": 506,
+  "cells": 4048,
+  "cells_same": 4048,
+  "verdicts": {
+   "none": 409,
+   "HEADS-UP": 11,
+   "WATCHING": 62,
+   "LATE": 15,
+   "FLY TOMORROW": 3,
+   "POSSIBLE": 2,
+   "UNDER THE BAR": 4
+  },
+  "status": {
+   "partial": 506
+  },
+  "headline_source": {
+   "HEADS-UP by gefs": 7,
+   "LATE by ecmwf": 8,
+   "HEADS-UP by ecmwf": 4,
+   "FLY TOMORROW by gefs": 3,
+   "LATE by gefs": 7,
+   "POSSIBLE by gefs": 1,
+   "UNDER THE BAR by gefs": 4,
+   "POSSIBLE by ecmwf": 1
+  },
+  "date_errors": 0,
+  "diffs": []
+ },
+ "American alone (Nov 2020 on)": {
+  "days": 959,
+  "verdict_same": 959,
+  "cells": 7672,
+  "cells_same": 7672,
+  "verdicts": {
+   "none": 805,
+   "WATCHING": 68,
+   "HEADS-UP": 19,
+   "POSSIBLE": 6,
+   "UNDER THE BAR": 10,
+   "LATE": 47,
+   "FLY TOMORROW": 4
+  },
+  "status": {
+   "partial": 959
+  },
+  "headline_source": {
+   "HEADS-UP by gefs": 19,
+   "POSSIBLE by gefs": 6,
+   "UNDER THE BAR by gefs": 10,
+   "LATE by gefs": 47,
+   "FLY TOMORROW by gefs": 4
+  },
+  "date_errors": 0,
+  "diffs": []
+ },
+ "European alone (Nov 2023 on)": {
+  "days": 506,
+  "verdict_same": 506,
+  "cells": 4048,
+  "cells_same": 4048,
+  "verdicts": {
+   "none": 423,
+   "WATCHING": 62,
+   "LATE": 14,
+   "HEADS-UP": 4,
+   "POSSIBLE": 3
+  },
+  "status": {
+   "partial": 506
+  },
+  "headline_source": {
+   "LATE by ecmwf": 14,
+   "HEADS-UP by ecmwf": 4,
+   "POSSIBLE by ecmwf": 3
+  },
+  "date_errors": 0,
+  "diffs": []
+ }
+}

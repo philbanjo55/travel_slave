@@ -57,8 +57,8 @@ def pcut(k):
 o, v, c = run('2021-01-22', pcut(3)); check('3 of 31 versions stop at hour 216: the far days say how many versions reach them', any('reach' in n for n in o['notes']) and o['status'] == 'partial', v[:140])
 o, v, c = run('2021-01-22', pcut(31)); check('every version stops at hour 216: the 8-days-ahead call is not made quietly', any('reach' in n for n in o['notes']) or o['status'] != 'ok', v[:140] + ' | level ' + o['verdict'])
 o, v, c = run('2021-12-10', full); w = o['best']['why']
-check('FLY TOMORROW dates: fly tomorrow, storm the day after, clear day and stay as in the test', w['fly_on'] == '2021-12-11' and w['storm_starts'] == '2021-12-12' and w['clear_day'] == '2021-12-15' and w['stay_through'] == '2021-12-16' and w['decision_morning'] == '2021-12-10', str({k: w[k] for k in ('fly_on', 'storm_starts', 'clear_day', 'clear_day_most_likely', 'stay_through', 'fly_home_from')}))
-o, v, c = run('2021-12-11', full); check('the morning after: LATE row carries the storm start, no fly_on', o['verdict'] == 'LATE' and o['best']['why']['fly_on'] is None, v[:60])
+check('FLY TOMORROW dates: fly tomorrow, storm the day after, clear day and stay as in the test', w['fly_on'] == '2021-12-11' and w['storm_starts'] == '2021-12-12' and w['clear_day_window'][0] == '2021-12-15' and w['stay_through'] == '2021-12-16' and w['decision_morning'] == '2021-12-10', str({k: w[k] for k in ('fly_on', 'storm_starts', 'clear_day_window', 'clear_day_most_likely', 'stay_through', 'fly_home_from')}))
+o, v, c = run('2021-12-11', full); check('the morning after, no log read: LATE row carries the storm start, no fly_on', o['verdict'] == 'LATE' and o['best']['why']['fly_on'] is None, v[:60])
 import subprocess, tempfile, shutil
 tmp = tempfile.mkdtemp(); shutil.copy(os.path.join(here, 'watch.py'), tmp); shutil.copy(os.path.join(here, 'rule.json'), tmp)
 r = subprocess.run([sys.executable, os.path.join(tmp, 'watch.py')], capture_output=True, text=True)
@@ -77,6 +77,7 @@ def run_e(date):
     s = buf.getvalue(); return json.loads(s[:s.rindex('VERDICT')])
 for d, want in (('2021-12-11', True), ('2021-12-14', True), ('2021-12-19', True), ('2021-12-21', False)):
     o = run_e(d); got = 'earlier_call' in o
+    if want: check(f'{d}: the verdict is TRACKING, never LATE or quiet (the forecast level today is kept: {o.get("forecast_level_today")})', o['verdict'] == 'TRACKING')
     check(f'{d}: earlier call {"carried" if want else "dropped (over)"}; first dry day after snow: {o["tracking"]["first_dry_day_after_snow"]}', got == want)
 o = run_e('2021-12-14'); check('the morning before the clear day: tracking names it (not silence)', ((o['tracking']['first_dry_day_after_snow'] or {}).get('gefs') or {}).get('day') in ('2021-12-15', '2021-12-16'), str(o['tracking']))
 o, v, c = run('2026-01-20', full); check('a quiet day stays quiet', o['verdict'] in ('none', 'WATCHING'), v)

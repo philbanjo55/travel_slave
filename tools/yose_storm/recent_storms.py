@@ -47,7 +47,7 @@ for X in prize + cam:
         if not o: seq.append(f'{m.strftime("%d %b")} -'); continue
         hit = None
         for c in o['calls']:
-            cd = C.D.fromisoformat(c['clear_day'])
+            cd = C.D.fromisoformat(c['clear_day_window'][0])
             if abs((cd - X).days) <= 1 or cd == X - 2 * day:
                 if hit is None or watch.LEVELS.index(c['level']) > watch.LEVELS.index(hit['level']): hit = c
         if hit:
@@ -72,9 +72,9 @@ print('\nFLY TOMORROW / POSSIBLE mornings in the period and what followed:')
 for d in sorted(OUT):
     o = OUT[d]
     if o['verdict'] in ('FLY TOMORROW', 'POSSIBLE'):
-        w = o['best']['why']; cd = C.D.fromisoformat(w['clear_day'])
+        w = o['best']['why']; cd = C.D.fromisoformat(w['clear_day_window'][0])
         got = [x for x in prize + cam if -1 <= (x - cd).days <= 2]
-        print(f"  {d} {o['verdict']} ({w['source']} {w['calling']}/{w['counted']}, other {w['other_forecast']['calling']}/{w['other_forecast']['counted']}) clear day {w['clear_day']}: " + ('prize ' + ', '.join(str(x) for x in got) if got else ('not graded yet' if cd > C.TRUTH_END and not got else 'NO prize')))
+        print(f"  {d} {o['verdict']} ({w['source']} {w['calling']}/{w['counted']}, other {w['other_forecast']['calling']}/{w['other_forecast']['counted']}) clear day {w['clear_day_window'][0]}: " + ('prize ' + ', '.join(str(x) for x in got) if got else ('not graded yet' if cd > C.TRUTH_END or (ab.TR['strict'].get(cd) is None and ab.TR['strict'].get(cd + day) is None) else 'NO prize')))
 
 print('\nEvery snow of 3 in+ on the valley floor in the period (station record), whether or not a clear day followed:')
 snowy = sorted(d for d in ab.TR['fresh'] if d >= FROM and (ab.TR['fresh'][d] or 0) >= C.MIN_IN)

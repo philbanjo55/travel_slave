@@ -49,3 +49,16 @@ for src, slot, nver in (('gefs', 'gefs', 31), ('gefs11', 'gefs', 21), ('ecmwf', 
                     watcher_FLY_days=len(flydays), watcher_FLY_or_POSSIBLE_days=len(posdays))
     print(src, json.dumps({k: v for k, v in OUT[src].items() if k != 'differences'})); [print('   DIFF', d) for d in diffs[:12]]
 if '--json' in argv0: json.dump(OUT, open(argv0[argv0.index('--json') + 1], 'w'), indent=1, default=str)
+# pass / fail (reviewer, 23 Dec 2026): the American sets must agree on every cell and every trip morning must be called;
+# the European set may differ only on runs before 29 Feb 2024 (older grid, which the test rescales and the live watcher never reads)
+bad = []
+for src in ('gefs', 'gefs11'):
+    o = OUT[src]
+    if o['same'] != o['cells']: bad.append(f"{src}: {o['cells'] - o['same']} cells differ")
+    if o['strong_trip_mornings_called_FLY'] != o['test_strong_trips']: bad.append(f'{src}: a strong trip morning is not called FLY TOMORROW')
+    if o['B_trip_mornings_called_FLY_or_POSSIBLE'] != o['test_B_trips']: bad.append(f'{src}: a possible trip morning is not called')
+    if o['watcher_FLY_days'] != o['test_strong_trips']: bad.append(f"{src}: {o['watcher_FLY_days']} FLY TOMORROW mornings against {o['test_strong_trips']} tested trips")
+late = [d for d in OUT['ecmwf']['differences'] if d[0] >= '2024-02-29']
+if late: bad.append(f'ecmwf: {len(late)} cells differ on the present grid')
+print('REPLAY', 'FAIL: ' + '; '.join(bad) if bad else 'PASS')
+sys.exit(1 if bad else 0)
