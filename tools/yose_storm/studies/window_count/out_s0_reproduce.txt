@@ -1,0 +1,30 @@
+big A0: arrive.py 8 trips / 8 prizes | harness 8 / 8 | same trips: True | park open 7 | ungraded 0
+      decided 2017-01-16 (19 of 21) fly 2017-01-17 aimed 2017-01-24 stay to 2017-01-25 prize prize ['2017-01-24'] open True
+      decided 2017-03-02 (21 of 21) fly 2017-03-03 aimed 2017-03-06 stay to 2017-03-07 prize prize ['2017-03-07'] open True
+      decided 2018-02-26 (21 of 21) fly 2018-02-27 aimed 2018-03-03 stay to 2018-03-04 prize prize ['2018-03-04'] open True
+      decided 2020-01-13 (19 of 21) fly 2020-01-14 aimed 2020-01-16 stay to 2020-01-17 prize prize ['2020-01-17'] open True
+      decided 2021-12-10 (30 of 31) fly 2021-12-11 aimed 2021-12-15 stay to 2021-12-16 prize prize ['2021-12-15'] open True
+      decided 2024-02-27 (28 of 31) fly 2024-02-28 aimed 2024-03-03 stay to 2024-03-04 prize prize ['2024-03-04'] open True
+      decided 2025-03-10 (29 of 31) fly 2025-03-11 aimed 2025-03-14 stay to 2025-03-15 prize prize ['2025-03-15'] open True
+      decided 2026-02-13 (29 of 31) fly 2026-02-14 aimed 2026-02-19 stay to 2026-02-20 prize prize ['2026-02-20'] open False
+big B : arrive.py 15 trips / 12 prizes | harness 15 / 12 | same trips: True | park open 9 | ungraded 0
+      decided 2017-01-16 (19 of 21) fly 2017-01-17 aimed 2017-01-24 stay to 2017-01-25 prize prize ['2017-01-24'] open True
+      decided 2017-03-02 (21 of 21) fly 2017-03-03 aimed 2017-03-06 stay to 2017-03-07 prize prize ['2017-03-07'] open True
+      decided 2018-02-26 (21 of 21) fly 2018-02-27 aimed 2018-03-03 stay to 2018-03-04 prize prize ['2018-03-04'] open True
+      decided 2018-03-11 (13 of 21) fly 2018-03-12 aimed 2018-03-17 stay to 2018-03-18 prize prize ['2018-03-17'] open True
+      decided 2019-11-24 (17 of 21) fly 2019-11-25 aimed 2019-11-28 stay to 2019-12-02 snow no view prize [] open False
+      decided 2020-01-13 (19 of 21) fly 2020-01-14 aimed 2020-01-16 stay to 2020-01-17 prize prize ['2020-01-17'] open True
+      decided 2021-01-22 (19 of 31) fly 2021-01-23 aimed 2021-01-30 stay to 2021-01-31 prize prize ['2021-01-30'] open False
+      decided 2021-12-10 (30 of 31) fly 2021-12-11 aimed 2021-12-15 stay to 2021-12-16 prize prize ['2021-12-15'] open True
+      decided 2022-12-06 (21 of 31) fly 2022-12-07 aimed 2022-12-12 stay to 2022-12-13 prize prize ['2022-12-12'] open True
+      decided 2023-02-19 (23 of 31) fly 2023-02-20 aimed 2023-02-25 stay to 2023-03-01 snow no view prize [] open False
+      decided 2023-03-02 (19 of 31) fly 2023-03-03 aimed 2023-03-06 stay to 2023-03-07 prize prize ['2023-03-07'] open False
+      decided 2023-03-26 (20 of 31) fly 2023-03-27 aimed 2023-03-30 stay to 2023-04-03 part prize [] open False
+      decided 2024-02-27 (28 of 31) fly 2024-02-28 aimed 2024-03-03 stay to 2024-03-04 prize prize ['2024-03-04'] open True
+      decided 2025-03-09 (26 of 31) fly 2025-03-10 aimed 2025-03-14 stay to 2025-03-15 prize prize ['2025-03-15'] open True
+      decided 2026-02-13 (29 of 31) fly 2026-02-14 aimed 2026-02-19 stay to 2026-02-20 prize prize ['2026-02-20'] open False
+R5  A0: arrive.py 5 trips / 5 prizes | harness 5 / 5 | same trips: True | park open 5 | ungraded 0
+R5  B : arrive.py 38 trips / 30 prizes | harness 38 / 30 | same trips: True | park open 30 | ungraded 1
+truth strict prize mornings, big period: 38
+truth strict prize mornings, R5 period: 86
+REPRODUCED

@@ -1,0 +1,1876 @@
+{
+ "wednesdays": {
+  "files": 431,
+  "with_5set": 431,
+  "usable_11": 431,
+  "first": "2000-01-05",
+  "last": "2019-12-25",
+  "sizes": {
+   "(5, 6)": 431
+  }
+ },
+ "A_all_pairs": {
+  "5": {
+   "n": 28,
+   "by_k11": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    1,
+    3,
+    9,
+    12
+   ],
+   "ten_plus": 21,
+   "nine_plus": 24
+  },
+  "4": {
+   "n": 24,
+   "by_k11": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    3,
+    3,
+    7,
+    3,
+    7,
+    0
+   ],
+   "ten_plus": 7,
+   "nine_plus": 10
+  },
+  "3": {
+   "n": 47,
+   "by_k11": [
+    0,
+    0,
+    0,
+    11,
+    6,
+    11,
+    7,
+    7,
+    4,
+    1,
+    0,
+    0
+   ],
+   "ten_plus": 0,
+   "nine_plus": 1
+  },
+  "2": {
+   "n": 58,
+   "by_k11": [
+    0,
+    0,
+    9,
+    18,
+    15,
+    10,
+    5,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "ten_plus": 0,
+   "nine_plus": 0
+  },
+  "1": {
+   "n": 176,
+   "by_k11": [
+    0,
+    73,
+    67,
+    18,
+    16,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "ten_plus": 0,
+   "nine_plus": 0
+  },
+  "0": {
+   "n": 2253,
+   "by_k11": [
+    2138,
+    89,
+    19,
+    5,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "ten_plus": 0,
+   "nine_plus": 0
+  }
+ },
+ "A_workable_pairs": {
+  "5": {
+   "n": 0,
+   "by_k11": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "ten_plus": 0,
+   "nine_plus": 0
+  },
+  "4": {
+   "n": 9,
+   "by_k11": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    2,
+    1,
+    4,
+    0
+   ],
+   "ten_plus": 4,
+   "nine_plus": 5
+  },
+  "3": {
+   "n": 13,
+   "by_k11": [
+    0,
+    0,
+    0,
+    6,
+    0,
+    2,
+    3,
+    0,
+    2,
+    0,
+    0,
+    0
+   ],
+   "ten_plus": 0,
+   "nine_plus": 0
+  },
+  "2": {
+   "n": 8,
+   "by_k11": [
+    0,
+    0,
+    1,
+    1,
+    5,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "ten_plus": 0,
+   "nine_plus": 0
+  },
+  "1": {
+   "n": 31,
+   "by_k11": [
+    0,
+    9,
+    14,
+    6,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "ten_plus": 0,
+   "nine_plus": 0
+  },
+  "0": {
+   "n": 129,
+   "by_k11": [
+    120,
+    7,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "ten_plus": 0,
+   "nine_plus": 0
+  }
+ },
+ "A_six_given_5of5": {
+  "1": 1,
+  "2": 2,
+  "3": 1,
+  "4": 3,
+  "5": 9,
+  "6": 12
+ },
+ "A_six_given_4of5": {
+  "1": 1,
+  "2": 3,
+  "3": 3,
+  "4": 7,
+  "5": 3,
+  "6": 7
+ },
+ "B": {
+  "11 versions|0.9": {
+   "trips": 3,
+   "prize": 3,
+   "open": 3,
+   "wasted": 0,
+   "nothing": 0,
+   "in_first": 3,
+   "days": 16,
+   "days_per_trip": 5.3,
+   "days_per_prize": 5.3,
+   "caught": 0,
+   "of": 0,
+   "need": "10 of 11",
+   "ungraded": [],
+   "trip_list": [
+    {
+     "src": "refc11w",
+     "decided": "2010-11-17",
+     "fly": "2010-11-18",
+     "aimed_clear_day": "2010-11-22",
+     "stay_from": "2010-11-19",
+     "stay_to": "2010-11-24",
+     "days_on_site": 6,
+     "out": "prize",
+     "prize_days": [
+      "2010-11-24"
+     ],
+     "prize_vs_aimed": 2,
+     "in_planned_stay": false,
+     "park_closed_days": 0,
+     "prize_with_park_open": true,
+     "in_first": true,
+     "count": "10 of 11",
+     "share": 0.909,
+     "stored_2day_share": 0.909,
+     "merged": 0,
+     "winter": 2011
+    },
+    {
+     "src": "refc11w",
+     "decided": "2012-03-14",
+     "fly": "2012-03-15",
+     "aimed_clear_day": "2012-03-19",
+     "stay_from": "2012-03-16",
+     "stay_to": "2012-03-20",
+     "days_on_site": 5,
+     "out": "prize",
+     "prize_days": [
+      "2012-03-19"
+     ],
+     "prize_vs_aimed": 0,
+     "in_planned_stay": true,
+     "park_closed_days": 0,
+     "prize_with_park_open": true,
+     "in_first": true,
+     "count": "10 of 11",
+     "share": 0.909,
+     "stored_2day_share": 0.909,
+     "merged": 0,
+     "winter": 2012
+    },
+    {
+     "src": "refc11w",
+     "decided": "2019-02-06",
+     "fly": "2019-02-07",
+     "aimed_clear_day": "2019-02-11",
+     "stay_from": "2019-02-08",
+     "stay_to": "2019-02-12",
+     "days_on_site": 5,
+     "out": "prize",
+     "prize_days": [
+      "2019-02-11"
+     ],
+     "prize_vs_aimed": 0,
+     "in_planned_stay": true,
+     "park_closed_days": 0,
+     "prize_with_park_open": true,
+     "in_first": true,
+     "count": "10 of 11",
+     "share": 0.909,
+     "stored_2day_share": 0.909,
+     "merged": 0,
+     "winter": 2019
+    }
+   ]
+  },
+  "11 versions|0.8": {
+   "trips": 3,
+   "prize": 3,
+   "open": 3,
+   "wasted": 0,
+   "nothing": 0,
+   "in_first": 3,
+   "days": 16,
+   "days_per_trip": 5.3,
+   "days_per_prize": 5.3,
+   "caught": 0,
+   "of": 0,
+   "need": "9 of 11",
+   "ungraded": [],
+   "trip_list": [
+    {
+     "src": "refc11w",
+     "decided": "2010-11-17",
+     "fly": "2010-11-18",
+     "aimed_clear_day": "2010-11-22",
+     "stay_from": "2010-11-19",
+     "stay_to": "2010-11-24",
+     "days_on_site": 6,
+     "out": "prize",
+     "prize_days": [
+      "2010-11-24"
+     ],
+     "prize_vs_aimed": 2,
+     "in_planned_stay": false,
+     "park_closed_days": 0,
+     "prize_with_park_open": true,
+     "in_first": true,
+     "count": "10 of 11",
+     "share": 0.909,
+     "stored_2day_share": 0.909,
+     "merged": 0,
+     "winter": 2011
+    },
+    {
+     "src": "refc11w",
+     "decided": "2012-03-14",
+     "fly": "2012-03-15",
+     "aimed_clear_day": "2012-03-19",
+     "stay_from": "2012-03-16",
+     "stay_to": "2012-03-20",
+     "days_on_site": 5,
+     "out": "prize",
+     "prize_days": [
+      "2012-03-19"
+     ],
+     "prize_vs_aimed": 0,
+     "in_planned_stay": true,
+     "park_closed_days": 0,
+     "prize_with_park_open": true,
+     "in_first": true,
+     "count": "10 of 11",
+     "share": 0.909,
+     "stored_2day_share": 0.909,
+     "merged": 0,
+     "winter": 2012
+    },
+    {
+     "src": "refc11w",
+     "decided": "2019-02-06",
+     "fly": "2019-02-07",
+     "aimed_clear_day": "2019-02-11",
+     "stay_from": "2019-02-08",
+     "stay_to": "2019-02-12",
+     "days_on_site": 5,
+     "out": "prize",
+     "prize_days": [
+      "2019-02-11"
+     ],
+     "prize_vs_aimed": 0,
+     "in_planned_stay": true,
+     "park_closed_days": 0,
+     "prize_with_park_open": true,
+     "in_first": true,
+     "count": "10 of 11",
+     "share": 0.909,
+     "stored_2day_share": 0.909,
+     "merged": 0,
+     "winter": 2019
+    }
+   ]
+  },
+  "11 versions|0.7": {
+   "trips": 4,
+   "prize": 4,
+   "open": 4,
+   "wasted": 0,
+   "nothing": 0,
+   "in_first": 4,
+   "days": 22,
+   "days_per_trip": 5.5,
+   "days_per_prize": 5.5,
+   "caught": 0,
+   "of": 0,
+   "need": "8 of 11",
+   "ungraded": [],
+   "trip_list": [
+    {
+     "src": "refc11w",
+     "decided": "2010-11-17",
+     "fly": "2010-11-18",
+     "aimed_clear_day": "2010-11-22",
+     "stay_from": "2010-11-19",
+     "stay_to": "2010-11-24",
+     "days_on_site": 6,
+     "out": "prize",
+     "prize_days": [
+      "2010-11-24"
+     ],
+     "prize_vs_aimed": 2,
+     "in_planned_stay": false,
+     "park_closed_days": 0,
+     "prize_with_park_open": true,
+     "in_first": true,
+     "count": "10 of 11",
+     "share": 0.909,
+     "stored_2day_share": 0.909,
+     "merged": 0,
+     "winter": 2011
+    },
+    {
+     "src": "refc11w",
+     "decided": "2012-03-14",
+     "fly": "2012-03-15",
+     "aimed_clear_day": "2012-03-19",
+     "stay_from": "2012-03-16",
+     "stay_to": "2012-03-20",
+     "days_on_site": 5,
+     "out": "prize",
+     "prize_days": [
+      "2012-03-19"
+     ],
+     "prize_vs_aimed": 0,
+     "in_planned_stay": true,
+     "park_closed_days": 0,
+     "prize_with_park_open": true,
+     "in_first": true,
+     "count": "10 of 11",
+     "share": 0.909,
+     "stored_2day_share": 0.909,
+     "merged": 0,
+     "winter": 2012
+    },
+    {
+     "src": "refc11w",
+     "decided": "2019-01-30",
+     "fly": "2019-01-31",
+     "aimed_clear_day": "2019-02-04",
+     "stay_from": "2019-02-01",
+     "stay_to": "2019-02-06",
+     "days_on_site": 6,
+     "out": "prize",
+     "prize_days": [
+      "2019-02-06"
+     ],
+     "prize_vs_aimed": 2,
+     "in_planned_stay": false,
+     "park_closed_days": 1,
+     "prize_with_park_open": true,
+     "in_first": true,
+     "count": "8 of 11",
+     "share": 0.727,
+     "stored_2day_share": 0.727,
+     "merged": 0,
+     "winter": 2019
+    },
+    {
+     "src": "refc11w",
+     "decided": "2019-02-06",
+     "fly": "2019-02-07",
+     "aimed_clear_day": "2019-02-11",
+     "stay_from": "2019-02-08",
+     "stay_to": "2019-02-12",
+     "days_on_site": 5,
+     "out": "prize",
+     "prize_days": [
+      "2019-02-11"
+     ],
+     "prize_vs_aimed": 0,
+     "in_planned_stay": true,
+     "park_closed_days": 0,
+     "prize_with_park_open": true,
+     "in_first": true,
+     "count": "10 of 11",
+     "share": 0.909,
+     "stored_2day_share": 0.909,
+     "merged": 0,
+     "winter": 2019
+    }
+   ]
+  },
+  "11 versions|0.6": {
+   "trips": 5,
+   "prize": 5,
+   "open": 5,
+   "wasted": 0,
+   "nothing": 0,
+   "in_first": 5,
+   "days": 29,
+   "days_per_trip": 5.8,
+   "days_per_prize": 5.8,
+   "caught": 0,
+   "of": 0,
+   "need": "7 of 11",
+   "ungraded": [],
+   "trip_list": [
+    {
+     "src": "refc11w",
+     "decided": "2002-12-11",
+     "fly": "2002-12-12",
+     "aimed_clear_day": "2002-12-18",
+     "stay_from": "2002-12-13",
+     "stay_to": "2002-12-19",
+     "days_on_site": 7,
+     "out": "prize",
+     "prize_days": [
+      "2002-12-18"
+     ],
+     "prize_vs_aimed": 0,
+     "in_planned_stay": true,
+     "park_closed_days": 0,
+     "prize_with_park_open": true,
+     "in_first": true,
+     "count": "7 of 11",
+     "share": 0.636,
+     "stored_2day_share": 0.636,
+     "merged": 0,
+     "winter": 2003
+    },
+    {
+     "src": "refc11w",
+     "decided": "2010-11-17",
+     "fly": "2010-11-18",
+     "aimed_clear_day": "2010-11-22",
+     "stay_from": "2010-11-19",
+     "stay_to": "2010-11-24",
+     "days_on_site": 6,
+     "out": "prize",
+     "prize_days": [
+      "2010-11-24"
+     ],
+     "prize_vs_aimed": 2,
+     "in_planned_stay": false,
+     "park_closed_days": 0,
+     "prize_with_park_open": true,
+     "in_first": true,
+     "count": "10 of 11",
+     "share": 0.909,
+     "stored_2day_share": 0.909,
+     "merged": 0,
+     "winter": 2011
+    },
+    {
+     "src": "refc11w",
+     "decided": "2012-03-14",
+     "fly": "2012-03-15",
+     "aimed_clear_day": "2012-03-19",
+     "stay_from": "2012-03-16",
+     "stay_to": "2012-03-20",
+     "days_on_site": 5,
+     "out": "prize",
+     "prize_days": [
+      "2012-03-19"
+     ],
+     "prize_vs_aimed": 0,
+     "in_planned_stay": true,
+     "park_closed_days": 0,
+     "prize_with_park_open": true,
+     "in_first": true,
+     "count": "10 of 11",
+     "share": 0.909,
+     "stored_2day_share": 0.909,
+     "merged": 0,
+     "winter": 2012
+    },
+    {
+     "src": "refc11w",
+     "decided": "2019-01-30",
+     "fly": "2019-01-31",
+     "aimed_clear_day": "2019-02-04",
+     "stay_from": "2019-02-01",
+     "stay_to": "2019-02-06",
+     "days_on_site": 6,
+     "out": "prize",
+     "prize_days": [
+      "2019-02-06"
+     ],
+     "prize_vs_aimed": 2,
+     "in_planned_stay": false,
+     "park_closed_days": 1,
+     "prize_with_park_open": true,
+     "in_first": true,
+     "count": "8 of 11",
+     "share": 0.727,
+     "stored_2day_share": 0.727,
+     "merged": 0,
+     "winter": 2019
+    },
+    {
+     "src": "refc11w",
+     "decided": "2019-02-06",
+     "fly": "2019-02-07",
+     "aimed_clear_day": "2019-02-11",
+     "stay_from": "2019-02-08",
+     "stay_to": "2019-02-12",
+     "days_on_site": 5,
+     "out": "prize",
+     "prize_days": [
+      "2019-02-11"
+     ],
+     "prize_vs_aimed": 0,
+     "in_planned_stay": true,
+     "park_closed_days": 0,
+     "prize_with_park_open": true,
+     "in_first": true,
+     "count": "10 of 11",
+     "share": 0.909,
+     "stored_2day_share": 0.909,
+     "merged": 0,
+     "winter": 2019
+    }
+   ]
+  },
+  "5 versions, same Wednesdays|0.9": {
+   "trips": 0,
+   "prize": 0,
+   "open": 0,
+   "wasted": 0,
+   "nothing": 0,
+   "in_first": 0,
+   "days": 0,
+   "days_per_trip": null,
+   "days_per_prize": null,
+   "caught": 0,
+   "of": 0,
+   "need": "5 of 5",
+   "ungraded": [],
+   "trip_list": []
+  },
+  "5 versions, same Wednesdays|0.8": {
+   "trips": 6,
+   "prize": 6,
+   "open": 6,
+   "wasted": 0,
+   "nothing": 0,
+   "in_first": 6,
+   "days": 35,
+   "days_per_trip": 5.8,
+   "days_per_prize": 5.8,
+   "caught": 0,
+   "of": 0,
+   "need": "4 of 5",
+   "ungraded": [],
+   "trip_list": [
+    {
+     "src": "reforecast",
+     "decided": "2002-12-11",
+     "fly": "2002-12-12",
+     "aimed_clear_day": "2002-12-18",
+     "stay_from": "2002-12-13",
+     "stay_to": "2002-12-19",
+     "days_on_site": 7,
+     "out": "prize",
+     "prize_days": [
+      "2002-12-18"
+     ],
+     "prize_vs_aimed": 0,
+     "in_planned_stay": true,
+     "park_closed_days": 0,
+     "prize_with_park_open": true,
+     "in_first": true,
+     "count": "4 of 5",
+     "share": 0.8,
+     "stored_2day_share": 0.8,
+     "merged": 0,
+     "winter": 2003
+    },
+    {
+     "src": "reforecast",
+     "decided": "2004-01-28",
+     "fly": "2004-01-29",
+     "aimed_clear_day": "2004-02-03",
+     "stay_from": "2004-01-30",
+     "stay_to": "2004-02-04",
+     "days_on_site": 6,
+     "out": "prize",
+     "prize_days": [
+      "2004-02-04"
+     ],
+     "prize_vs_aimed": 1,
+     "in_planned_stay": true,
+     "park_closed_days": 0,
+     "prize_with_park_open": true,
+     "in_first": true,
+     "count": "4 of 5",
+     "share": 0.8,
+     "stored_2day_share": 0.8,
+     "merged": 0,
+     "winter": 2004
+    },
+    {
+     "src": "reforecast",
+     "decided": "2010-11-17",
+     "fly": "2010-11-18",
+     "aimed_clear_day": "2010-11-22",
+     "stay_from": "2010-11-19",
+     "stay_to": "2010-11-24",
+     "days_on_site": 6,
+     "out": "prize",
+     "prize_days": [
+      "2010-11-24"
+     ],
+     "prize_vs_aimed": 2,
+     "in_planned_stay": false,
+     "park_closed_days": 0,
+     "prize_with_park_open": true,
+     "in_first": true,
+     "count": "4 of 5",
+     "share": 0.8,
+     "stored_2day_share": 0.8,
+     "merged": 0,
+     "winter": 2011
+    },
+    {
+     "src": "reforecast",
+     "decided": "2012-03-14",
+     "fly": "2012-03-15",
+     "aimed_clear_day": "2012-03-19",
+     "stay_from": "2012-03-16",
+     "stay_to": "2012-03-20",
+     "days_on_site": 5,
+     "out": "prize",
+     "prize_days": [
+      "2012-03-19"
+     ],
+     "prize_vs_aimed": 0,
+     "in_planned_stay": true,
+     "park_closed_days": 0,
+     "prize_with_park_open": true,
+     "in_first": true,
+     "count": "4 of 5",
+     "share": 0.8,
+     "stored_2day_share": 0.8,
+     "merged": 0,
+     "winter": 2012
+    },
+    {
+     "src": "reforecast",
+     "decided": "2019-01-30",
+     "fly": "2019-01-31",
+     "aimed_clear_day": "2019-02-04",
+     "stay_from": "2019-02-01",
+     "stay_to": "2019-02-06",
+     "days_on_site": 6,
+     "out": "prize",
+     "prize_days": [
+      "2019-02-06"
+     ],
+     "prize_vs_aimed": 2,
+     "in_planned_stay": false,
+     "park_closed_days": 1,
+     "prize_with_park_open": true,
+     "in_first": true,
+     "count": "4 of 5",
+     "share": 0.8,
+     "stored_2day_share": 0.8,
+     "merged": 0,
+     "winter": 2019
+    },
+    {
+     "src": "reforecast",
+     "decided": "2019-02-06",
+     "fly": "2019-02-07",
+     "aimed_clear_day": "2019-02-11",
+     "stay_from": "2019-02-08",
+     "stay_to": "2019-02-12",
+     "days_on_site": 5,
+     "out": "prize",
+     "prize_days": [
+      "2019-02-11"
+     ],
+     "prize_vs_aimed": 0,
+     "in_planned_stay": true,
+     "park_closed_days": 0,
+     "prize_with_park_open": true,
+     "in_first": true,
+     "count": "4 of 5",
+     "share": 0.8,
+     "stored_2day_share": 0.8,
+     "merged": 0,
+     "winter": 2019
+    }
+   ]
+  },
+  "5 versions, same Wednesdays|0.7": {
+   "trips": 6,
+   "prize": 6,
+   "open": 6,
+   "wasted": 0,
+   "nothing": 0,
+   "in_first": 6,
+   "days": 35,
+   "days_per_trip": 5.8,
+   "days_per_prize": 5.8,
+   "caught": 0,
+   "of": 0,
+   "need": "4 of 5",
+   "ungraded": [],
+   "trip_list": [
+    {
+     "src": "reforecast",
+     "decided": "2002-12-11",
+     "fly": "2002-12-12",
+     "aimed_clear_day": "2002-12-18",
+     "stay_from": "2002-12-13",
+     "stay_to": "2002-12-19",
+     "days_on_site": 7,
+     "out": "prize",
+     "prize_days": [
+      "2002-12-18"
+     ],
+     "prize_vs_aimed": 0,
+     "in_planned_stay": true,
+     "park_closed_days": 0,
+     "prize_with_park_open": true,
+     "in_first": true,
+     "count": "4 of 5",
+     "share": 0.8,
+     "stored_2day_share": 0.8,
+     "merged": 0,
+     "winter": 2003
+    },
+    {
+     "src": "reforecast",
+     "decided": "2004-01-28",
+     "fly": "2004-01-29",
+     "aimed_clear_day": "2004-02-03",
+     "stay_from": "2004-01-30",
+     "stay_to": "2004-02-04",
+     "days_on_site": 6,
+     "out": "prize",
+     "prize_days": [
+      "2004-02-04"
+     ],
+     "prize_vs_aimed": 1,
+     "in_planned_stay": true,
+     "park_closed_days": 0,
+     "prize_with_park_open": true,
+     "in_first": true,
+     "count": "4 of 5",
+     "share": 0.8,
+     "stored_2day_share": 0.8,
+     "merged": 0,
+     "winter": 2004
+    },
+    {
+     "src": "reforecast",
+     "decided": "2010-11-17",
+     "fly": "2010-11-18",
+     "aimed_clear_day": "2010-11-22",
+     "stay_from": "2010-11-19",
+     "stay_to": "2010-11-24",
+     "days_on_site": 6,
+     "out": "prize",
+     "prize_days": [
+      "2010-11-24"
+     ],
+     "prize_vs_aimed": 2,
+     "in_planned_stay": false,
+     "park_closed_days": 0,
+     "prize_with_park_open": true,
+     "in_first": true,
+     "count": "4 of 5",
+     "share": 0.8,
+     "stored_2day_share": 0.8,
+     "merged": 0,
+     "winter": 2011
+    },
+    {
+     "src": "reforecast",
+     "decided": "2012-03-14",
+     "fly": "2012-03-15",
+     "aimed_clear_day": "2012-03-19",
+     "stay_from": "2012-03-16",
+     "stay_to": "2012-03-20",
+     "days_on_site": 5,
+     "out": "prize",
+     "prize_days": [
+      "2012-03-19"
+     ],
+     "prize_vs_aimed": 0,
+     "in_planned_stay": true,
+     "park_closed_days": 0,
+     "prize_with_park_open": true,
+     "in_first": true,
+     "count": "4 of 5",
+     "share": 0.8,
+     "stored_2day_share": 0.8,
+     "merged": 0,
+     "winter": 2012
+    },
+    {
+     "src": "reforecast",
+     "decided": "2019-01-30",
+     "fly": "2019-01-31",
+     "aimed_clear_day": "2019-02-04",
+     "stay_from": "2019-02-01",
+     "stay_to": "2019-02-06",
+     "days_on_site": 6,
+     "out": "prize",
+     "prize_days": [
+      "2019-02-06"
+     ],
+     "prize_vs_aimed": 2,
+     "in_planned_stay": false,
+     "park_closed_days": 1,
+     "prize_with_park_open": true,
+     "in_first": true,
+     "count": "4 of 5",
+     "share": 0.8,
+     "stored_2day_share": 0.8,
+     "merged": 0,
+     "winter": 2019
+    },
+    {
+     "src": "reforecast",
+     "decided": "2019-02-06",
+     "fly": "2019-02-07",
+     "aimed_clear_day": "2019-02-11",
+     "stay_from": "2019-02-08",
+     "stay_to": "2019-02-12",
+     "days_on_site": 5,
+     "out": "prize",
+     "prize_days": [
+      "2019-02-11"
+     ],
+     "prize_vs_aimed": 0,
+     "in_planned_stay": true,
+     "park_closed_days": 0,
+     "prize_with_park_open": true,
+     "in_first": true,
+     "count": "4 of 5",
+     "share": 0.8,
+     "stored_2day_share": 0.8,
+     "merged": 0,
+     "winter": 2019
+    }
+   ]
+  },
+  "5 versions, same Wednesdays|0.6": {
+   "trips": 9,
+   "prize": 8,
+   "open": 8,
+   "wasted": 1,
+   "nothing": 1,
+   "in_first": 9,
+   "days": 52,
+   "days_per_trip": 5.8,
+   "days_per_prize": 6.5,
+   "caught": 0,
+   "of": 0,
+   "need": "3 of 5",
+   "ungraded": [],
+   "trip_list": [
+    {
+     "src": "reforecast",
+     "decided": "2002-12-11",
+     "fly": "2002-12-12",
+     "aimed_clear_day": "2002-12-18",
+     "stay_from": "2002-12-13",
+     "stay_to": "2002-12-19",
+     "days_on_site": 7,
+     "out": "prize",
+     "prize_days": [
+      "2002-12-18"
+     ],
+     "prize_vs_aimed": 0,
+     "in_planned_stay": true,
+     "park_closed_days": 0,
+     "prize_with_park_open": true,
+     "in_first": true,
+     "count": "4 of 5",
+     "share": 0.8,
+     "stored_2day_share": 0.8,
+     "merged": 0,
+     "winter": 2003
+    },
+    {
+     "src": "reforecast",
+     "decided": "2004-01-28",
+     "fly": "2004-01-29",
+     "aimed_clear_day": "2004-02-03",
+     "stay_from": "2004-01-30",
+     "stay_to": "2004-02-04",
+     "days_on_site": 6,
+     "out": "prize",
+     "prize_days": [
+      "2004-02-04"
+     ],
+     "prize_vs_aimed": 1,
+     "in_planned_stay": true,
+     "park_closed_days": 0,
+     "prize_with_park_open": true,
+     "in_first": true,
+     "count": "4 of 5",
+     "share": 0.8,
+     "stored_2day_share": 0.8,
+     "merged": 0,
+     "winter": 2004
+    },
+    {
+     "src": "reforecast",
+     "decided": "2005-12-28",
+     "fly": "2005-12-29",
+     "aimed_clear_day": "2006-01-02",
+     "stay_from": "2005-12-30",
+     "stay_to": "2006-01-06",
+     "days_on_site": 8,
+     "out": "nothing",
+     "prize_days": [],
+     "prize_vs_aimed": null,
+     "in_planned_stay": null,
+     "park_closed_days": 0,
+     "prize_with_park_open": false,
+     "in_first": true,
+     "count": "3 of 5",
+     "share": 0.6,
+     "stored_2day_share": 0.6,
+     "merged": 0,
+     "winter": 2006
+    },
+    {
+     "src": "reforecast",
+     "decided": "2006-01-11",
+     "fly": "2006-01-12",
+     "aimed_clear_day": "2006-01-14",
+     "stay_from": "2006-01-13",
+     "stay_to": "2006-01-15",
+     "days_on_site": 3,
+     "out": "prize",
+     "prize_days": [
+      "2006-01-15"
+     ],
+     "prize_vs_aimed": 1,
+     "in_planned_stay": true,
+     "park_closed_days": 0,
+     "prize_with_park_open": true,
+     "in_first": true,
+     "count": "3 of 5",
+     "share": 0.6,
+     "stored_2day_share": 0.6,
+     "merged": 0,
+     "winter": 2006
+    },
+    {
+     "src": "reforecast",
+     "decided": "2010-11-17",
+     "fly": "2010-11-18",
+     "aimed_clear_day": "2010-11-22",
+     "stay_from": "2010-11-19",
+     "stay_to": "2010-11-24",
+     "days_on_site": 6,
+     "out": "prize",
+     "prize_days": [
+      "2010-11-24"
+     ],
+     "prize_vs_aimed": 2,
+     "in_planned_stay": false,
+     "park_closed_days": 0,
+     "prize_with_park_open": true,
+     "in_first": true,
+     "count": "4 of 5",
+     "share": 0.8,
+     "stored_2day_share": 0.8,
+     "merged": 0,
+     "winter": 2011
+    },
+    {
+     "src": "reforecast",
+     "decided": "2012-03-14",
+     "fly": "2012-03-15",
+     "aimed_clear_day": "2012-03-19",
+     "stay_from": "2012-03-16",
+     "stay_to": "2012-03-20",
+     "days_on_site": 5,
+     "out": "prize",
+     "prize_days": [
+      "2012-03-19"
+     ],
+     "prize_vs_aimed": 0,
+     "in_planned_stay": true,
+     "park_closed_days": 0,
+     "prize_with_park_open": true,
+     "in_first": true,
+     "count": "4 of 5",
+     "share": 0.8,
+     "stored_2day_share": 0.8,
+     "merged": 0,
+     "winter": 2012
+    },
+    {
+     "src": "reforecast",
+     "decided": "2016-01-27",
+     "fly": "2016-01-28",
+     "aimed_clear_day": "2016-02-02",
+     "stay_from": "2016-01-29",
+     "stay_to": "2016-02-03",
+     "days_on_site": 6,
+     "out": "prize",
+     "prize_days": [
+      "2016-02-01"
+     ],
+     "prize_vs_aimed": -1,
+     "in_planned_stay": true,
+     "park_closed_days": 0,
+     "prize_with_park_open": true,
+     "in_first": true,
+     "count": "3 of 5",
+     "share": 0.6,
+     "stored_2day_share": 0.6,
+     "merged": 0,
+     "winter": 2016
+    },
+    {
+     "src": "reforecast",
+     "decided": "2019-01-30",
+     "fly": "2019-01-31",
+     "aimed_clear_day": "2019-02-04",
+     "stay_from": "2019-02-01",
+     "stay_to": "2019-02-06",
+     "days_on_site": 6,
+     "out": "prize",
+     "prize_days": [
+      "2019-02-06"
+     ],
+     "prize_vs_aimed": 2,
+     "in_planned_stay": false,
+     "park_closed_days": 1,
+     "prize_with_park_open": true,
+     "in_first": true,
+     "count": "4 of 5",
+     "share": 0.8,
+     "stored_2day_share": 0.8,
+     "merged": 0,
+     "winter": 2019
+    },
+    {
+     "src": "reforecast",
+     "decided": "2019-02-06",
+     "fly": "2019-02-07",
+     "aimed_clear_day": "2019-02-11",
+     "stay_from": "2019-02-08",
+     "stay_to": "2019-02-12",
+     "days_on_site": 5,
+     "out": "prize",
+     "prize_days": [
+      "2019-02-11"
+     ],
+     "prize_vs_aimed": 0,
+     "in_planned_stay": true,
+     "park_closed_days": 0,
+     "prize_with_park_open": true,
+     "in_first": true,
+     "count": "4 of 5",
+     "share": 0.8,
+     "stored_2day_share": 0.8,
+     "merged": 0,
+     "winter": 2019
+    }
+   ]
+  }
+ },
+ "B_bands11": {
+  "0": [
+   28,
+   2
+  ],
+  "2": [
+   4,
+   0
+  ],
+  "7": [
+   1,
+   1
+  ],
+  "6": [
+   1,
+   1
+  ],
+  "1": [
+   4,
+   3
+  ],
+  "3": [
+   3,
+   2
+  ],
+  "5": [
+   2,
+   2
+  ],
+  "10": [
+   3,
+   3
+  ],
+  "4": [
+   2,
+   1
+  ],
+  "8": [
+   1,
+   1
+  ]
+ },
+ "B_bands5": {
+  "0": [
+   29,
+   3
+  ],
+  "1": [
+   9,
+   3
+  ],
+  "4": [
+   6,
+   6
+  ],
+  "3": [
+   3,
+   2
+  ],
+  "2": [
+   2,
+   2
+  ]
+ },
+ "C_exact": {
+  "full_share_given_5of5": {
+   "under 6": 0.052,
+   "6-7": 0.044,
+   "9 in 10+": 0.726,
+   "7-8": 0.034,
+   "8-9": 0.145
+  },
+  "full_share_given_4of5": {
+   "under 6": 0.363,
+   "6-7": 0.147,
+   "9 in 10+": 0.245,
+   "7-8": 0.076,
+   "8-9": 0.169
+  },
+  "p_5of5_given_strong": 0.707,
+  "pairs": {
+   "under 6": 230,
+   "6-7": 8,
+   "9 in 10+": 15,
+   "7-8": 3,
+   "8-9": 6
+  }
+ },
+ "C_binom": [
+  {
+   "p": 0.95,
+   "five_of_five": 0.774,
+   "ge28_of_31": 0.933,
+   "ge10_of_11": 0.898
+  },
+  {
+   "p": 0.9,
+   "five_of_five": 0.59,
+   "ge28_of_31": 0.624,
+   "ge10_of_11": 0.697
+  },
+  {
+   "p": 0.85,
+   "five_of_five": 0.444,
+   "ge28_of_31": 0.296,
+   "ge10_of_11": 0.492
+  },
+  {
+   "p": 0.8,
+   "five_of_five": 0.328,
+   "ge28_of_31": 0.107,
+   "ge10_of_11": 0.322
+  },
+  {
+   "p": 0.7,
+   "five_of_five": 0.168,
+   "ge28_of_31": 0.007,
+   "ge10_of_11": 0.113
+  },
+  {
+   "p": 0.6,
+   "five_of_five": 0.078,
+   "ge28_of_31": 0.0,
+   "ge10_of_11": 0.03
+  }
+ ],
+ "C_sub": {
+  "5": {
+   "first": {
+    "trips": 7,
+    "prize": 5,
+    "a0": 5,
+    "under9": 2,
+    "under6": 1
+   },
+   "draws": [
+    {
+     "trips": 9,
+     "prize": 8,
+     "a0": 7,
+     "under9": 2,
+     "under6": 0
+    },
+    {
+     "trips": 9,
+     "prize": 6,
+     "a0": 6,
+     "under9": 4,
+     "under6": 1
+    },
+    {
+     "trips": 9,
+     "prize": 8,
+     "a0": 8,
+     "under9": 2,
+     "under6": 0
+    },
+    {
+     "trips": 9,
+     "prize": 9,
+     "a0": 8,
+     "under9": 2,
+     "under6": 0
+    },
+    {
+     "trips": 6,
+     "prize": 5,
+     "a0": 5,
+     "under9": 1,
+     "under6": 0
+    },
+    {
+     "trips": 8,
+     "prize": 8,
+     "a0": 8,
+     "under9": 0,
+     "under6": 0
+    },
+    {
+     "trips": 8,
+     "prize": 7,
+     "a0": 7,
+     "under9": 2,
+     "under6": 1
+    },
+    {
+     "trips": 8,
+     "prize": 8,
+     "a0": 7,
+     "under9": 1,
+     "under6": 0
+    },
+    {
+     "trips": 6,
+     "prize": 6,
+     "a0": 6,
+     "under9": 0,
+     "under6": 0
+    },
+    {
+     "trips": 6,
+     "prize": 5,
+     "a0": 5,
+     "under9": 2,
+     "under6": 0
+    },
+    {
+     "trips": 6,
+     "prize": 6,
+     "a0": 6,
+     "under9": 0,
+     "under6": 0
+    },
+    {
+     "trips": 9,
+     "prize": 8,
+     "a0": 6,
+     "under9": 2,
+     "under6": 1
+    },
+    {
+     "trips": 6,
+     "prize": 6,
+     "a0": 6,
+     "under9": 0,
+     "under6": 0
+    },
+    {
+     "trips": 7,
+     "prize": 6,
+     "a0": 5,
+     "under9": 2,
+     "under6": 1
+    },
+    {
+     "trips": 8,
+     "prize": 6,
+     "a0": 6,
+     "under9": 2,
+     "under6": 0
+    },
+    {
+     "trips": 6,
+     "prize": 6,
+     "a0": 6,
+     "under9": 0,
+     "under6": 0
+    },
+    {
+     "trips": 6,
+     "prize": 5,
+     "a0": 4,
+     "under9": 2,
+     "under6": 1
+    },
+    {
+     "trips": 7,
+     "prize": 7,
+     "a0": 7,
+     "under9": 1,
+     "under6": 0
+    },
+    {
+     "trips": 7,
+     "prize": 6,
+     "a0": 6,
+     "under9": 2,
+     "under6": 0
+    },
+    {
+     "trips": 7,
+     "prize": 5,
+     "a0": 4,
+     "under9": 3,
+     "under6": 1
+    },
+    {
+     "trips": 7,
+     "prize": 7,
+     "a0": 7,
+     "under9": 0,
+     "under6": 0
+    },
+    {
+     "trips": 10,
+     "prize": 8,
+     "a0": 8,
+     "under9": 2,
+     "under6": 0
+    },
+    {
+     "trips": 7,
+     "prize": 6,
+     "a0": 6,
+     "under9": 1,
+     "under6": 0
+    },
+    {
+     "trips": 10,
+     "prize": 8,
+     "a0": 7,
+     "under9": 3,
+     "under6": 2
+    },
+    {
+     "trips": 10,
+     "prize": 7,
+     "a0": 6,
+     "under9": 4,
+     "under6": 2
+    },
+    {
+     "trips": 9,
+     "prize": 8,
+     "a0": 8,
+     "under9": 1,
+     "under6": 0
+    },
+    {
+     "trips": 8,
+     "prize": 7,
+     "a0": 7,
+     "under9": 2,
+     "under6": 1
+    },
+    {
+     "trips": 6,
+     "prize": 5,
+     "a0": 5,
+     "under9": 2,
+     "under6": 0
+    },
+    {
+     "trips": 8,
+     "prize": 7,
+     "a0": 7,
+     "under9": 1,
+     "under6": 0
+    },
+    {
+     "trips": 10,
+     "prize": 8,
+     "a0": 8,
+     "under9": 2,
+     "under6": 0
+    }
+   ],
+   "mean_trips": 7.73,
+   "mean_prize": 6.73,
+   "mean_a0": 6.4,
+   "mean_under9": 1.6,
+   "mean_under6": 0.37,
+   "need": "5 of 5"
+  },
+  "11": {
+   "first": {
+    "trips": 7,
+    "prize": 7,
+    "a0": 7,
+    "under9": 1,
+    "under6": 0
+   },
+   "draws": [
+    {
+     "trips": 8,
+     "prize": 8,
+     "a0": 8,
+     "under9": 0,
+     "under6": 0
+    },
+    {
+     "trips": 10,
+     "prize": 8,
+     "a0": 8,
+     "under9": 2,
+     "under6": 0
+    },
+    {
+     "trips": 8,
+     "prize": 7,
+     "a0": 7,
+     "under9": 2,
+     "under6": 0
+    },
+    {
+     "trips": 6,
+     "prize": 6,
+     "a0": 6,
+     "under9": 0,
+     "under6": 0
+    },
+    {
+     "trips": 9,
+     "prize": 8,
+     "a0": 8,
+     "under9": 1,
+     "under6": 0
+    },
+    {
+     "trips": 9,
+     "prize": 7,
+     "a0": 7,
+     "under9": 2,
+     "under6": 0
+    },
+    {
+     "trips": 7,
+     "prize": 7,
+     "a0": 7,
+     "under9": 0,
+     "under6": 0
+    },
+    {
+     "trips": 8,
+     "prize": 6,
+     "a0": 6,
+     "under9": 3,
+     "under6": 0
+    },
+    {
+     "trips": 8,
+     "prize": 7,
+     "a0": 7,
+     "under9": 1,
+     "under6": 0
+    },
+    {
+     "trips": 8,
+     "prize": 8,
+     "a0": 8,
+     "under9": 1,
+     "under6": 0
+    },
+    {
+     "trips": 7,
+     "prize": 7,
+     "a0": 7,
+     "under9": 0,
+     "under6": 0
+    },
+    {
+     "trips": 10,
+     "prize": 8,
+     "a0": 8,
+     "under9": 3,
+     "under6": 0
+    },
+    {
+     "trips": 7,
+     "prize": 7,
+     "a0": 7,
+     "under9": 0,
+     "under6": 0
+    },
+    {
+     "trips": 9,
+     "prize": 8,
+     "a0": 8,
+     "under9": 1,
+     "under6": 0
+    },
+    {
+     "trips": 6,
+     "prize": 6,
+     "a0": 5,
+     "under9": 1,
+     "under6": 0
+    },
+    {
+     "trips": 8,
+     "prize": 8,
+     "a0": 8,
+     "under9": 0,
+     "under6": 0
+    },
+    {
+     "trips": 5,
+     "prize": 5,
+     "a0": 5,
+     "under9": 0,
+     "under6": 0
+    },
+    {
+     "trips": 9,
+     "prize": 8,
+     "a0": 8,
+     "under9": 1,
+     "under6": 0
+    },
+    {
+     "trips": 6,
+     "prize": 6,
+     "a0": 6,
+     "under9": 0,
+     "under6": 0
+    },
+    {
+     "trips": 8,
+     "prize": 8,
+     "a0": 8,
+     "under9": 0,
+     "under6": 0
+    },
+    {
+     "trips": 9,
+     "prize": 8,
+     "a0": 8,
+     "under9": 1,
+     "under6": 0
+    },
+    {
+     "trips": 9,
+     "prize": 7,
+     "a0": 7,
+     "under9": 3,
+     "under6": 0
+    },
+    {
+     "trips": 7,
+     "prize": 7,
+     "a0": 7,
+     "under9": 0,
+     "under6": 0
+    },
+    {
+     "trips": 9,
+     "prize": 7,
+     "a0": 7,
+     "under9": 2,
+     "under6": 0
+    },
+    {
+     "trips": 8,
+     "prize": 8,
+     "a0": 8,
+     "under9": 0,
+     "under6": 0
+    },
+    {
+     "trips": 8,
+     "prize": 7,
+     "a0": 7,
+     "under9": 2,
+     "under6": 0
+    },
+    {
+     "trips": 6,
+     "prize": 6,
+     "a0": 6,
+     "under9": 0,
+     "under6": 0
+    },
+    {
+     "trips": 8,
+     "prize": 6,
+     "a0": 6,
+     "under9": 3,
+     "under6": 0
+    },
+    {
+     "trips": 7,
+     "prize": 7,
+     "a0": 7,
+     "under9": 0,
+     "under6": 0
+    },
+    {
+     "trips": 9,
+     "prize": 8,
+     "a0": 8,
+     "under9": 1,
+     "under6": 0
+    }
+   ],
+   "mean_trips": 7.87,
+   "mean_prize": 7.13,
+   "mean_a0": 7.1,
+   "mean_under9": 1.0,
+   "mean_under6": 0.0,
+   "need": "10 of 11"
+  }
+ },
+ "D_overlap": {
+  "common_mornings": 453,
+  "all": {
+   "9 in 10+": [
+    1,
+    2,
+    6,
+    5,
+    6,
+    22
+   ],
+   "6 to 9": [
+    6,
+    5,
+    8,
+    4,
+    11,
+    11
+   ],
+   "3 to 6": [
+    60,
+    29,
+    19,
+    9,
+    6,
+    7
+   ],
+   "under 3": [
+    481,
+    130,
+    29,
+    7,
+    2,
+    1
+   ]
+  },
+  "workable": {
+   "9 in 10+": [
+    0,
+    0,
+    1,
+    4,
+    1,
+    0
+   ],
+   "6 to 9": [
+    0,
+    0,
+    2,
+    1,
+    0,
+    0
+   ],
+   "3 to 6": [
+    19,
+    4,
+    4,
+    1,
+    3,
+    0
+   ],
+   "under 3": [
+    58,
+    7,
+    5,
+    0,
+    1,
+    0
+   ]
+  }
+ }
+}

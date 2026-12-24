@@ -1,0 +1,1219 @@
+{
+ "mornings": [
+  {
+   "decided": "2017-01-16",
+   "src": "gefs11",
+   "L": 8,
+   "counts": {
+    "exact": "10/21",
+    "stored": "19/21",
+    "pm1": "19/21",
+    "plus2": "19/21",
+    "wide4": "19/21",
+    "any39": "19/21"
+   },
+   "stored_4in": "20/21",
+   "stored_3in": "21/21",
+   "any39_3in": "21/21",
+   "yesterday": "5/21",
+   "out": "prize",
+   "prize_days": [
+    "2017-01-24"
+   ],
+   "level": "FLY TOMORROW (A0)",
+   "park_open": true
+  },
+  {
+   "decided": "2017-03-02",
+   "src": "gefs11",
+   "L": 4,
+   "counts": {
+    "exact": "19/21",
+    "stored": "21/21",
+    "pm1": "21/21",
+    "plus2": "21/21",
+    "wide4": "21/21",
+    "any39": "21/21"
+   },
+   "stored_4in": "21/21",
+   "stored_3in": "21/21",
+   "any39_3in": "21/21",
+   "yesterday": "20/21",
+   "out": "prize",
+   "prize_days": [
+    "2017-03-07"
+   ],
+   "level": "FLY TOMORROW (A0)",
+   "park_open": true
+  },
+  {
+   "decided": "2018-01-16",
+   "src": "gefs11",
+   "L": 6,
+   "counts": {
+    "exact": "3/21",
+    "stored": "9/21",
+    "pm1": "12/21",
+    "plus2": "10/21",
+    "wide4": "13/21",
+    "any39": "14/21"
+   },
+   "stored_4in": "9/21",
+   "stored_3in": "11/21",
+   "any39_3in": "16/21",
+   "yesterday": "4/21",
+   "out": "nothing",
+   "prize_days": [],
+   "level": "no call: stored count under 6 in 10 on every workable day",
+   "park_open": false
+  },
+  {
+   "decided": "2018-02-26",
+   "src": "gefs11",
+   "L": 5,
+   "counts": {
+    "exact": "11/21",
+    "stored": "21/21",
+    "pm1": "21/21",
+    "plus2": "21/21",
+    "wide4": "21/21",
+    "any39": "21/21"
+   },
+   "stored_4in": "21/21",
+   "stored_3in": "21/21",
+   "any39_3in": "21/21",
+   "yesterday": "20/21",
+   "out": "prize",
+   "prize_days": [
+    "2018-03-04"
+   ],
+   "level": "FLY TOMORROW (A0)",
+   "park_open": true
+  },
+  {
+   "decided": "2018-03-11",
+   "src": "gefs11",
+   "L": 6,
+   "counts": {
+    "exact": "6/21",
+    "stored": "13/21",
+    "pm1": "16/21",
+    "plus2": "14/21",
+    "wide4": "17/21",
+    "any39": "17/21"
+   },
+   "stored_4in": "14/21",
+   "stored_3in": "18/21",
+   "any39_3in": "20/21",
+   "yesterday": "4/21",
+   "out": "prize",
+   "prize_days": [
+    "2018-03-17"
+   ],
+   "level": "POSSIBLE (B)",
+   "park_open": true
+  },
+  {
+   "decided": "2018-11-25",
+   "src": "gefs11",
+   "L": 6,
+   "counts": {
+    "exact": "4/21",
+    "stored": "10/21",
+    "pm1": "10/21",
+    "plus2": "10/21",
+    "wide4": "10/21",
+    "any39": "12/21"
+   },
+   "stored_4in": "12/21",
+   "stored_3in": "16/21",
+   "any39_3in": "17/21",
+   "yesterday": "6/21",
+   "out": "prize",
+   "prize_days": [
+    "2018-12-02"
+   ],
+   "level": "no call: stored count under 6 in 10 on every workable day",
+   "park_open": true
+  },
+  {
+   "decided": "2018-11-26",
+   "src": "gefs11",
+   "L": 6,
+   "counts": {
+    "exact": "4/21",
+    "stored": "10/21",
+    "pm1": "12/21",
+    "plus2": "10/21",
+    "wide4": "12/21",
+    "any39": "12/21"
+   },
+   "stored_4in": "13/21",
+   "stored_3in": "14/21",
+   "any39_3in": "18/21",
+   "yesterday": "10/21",
+   "out": "prize",
+   "prize_days": [
+    "2018-12-02"
+   ],
+   "level": "no call: stored count under 6 in 10 on every workable day",
+   "park_open": true
+  },
+  {
+   "decided": "2019-01-03",
+   "src": "gefs11",
+   "L": 4,
+   "counts": {
+    "exact": "6/21",
+    "stored": "7/21",
+    "pm1": "7/21",
+    "plus2": "8/21",
+    "wide4": "8/21",
+    "any39": "10/21"
+   },
+   "stored_4in": "10/21",
+   "stored_3in": "13/21",
+   "any39_3in": "17/21",
+   "yesterday": "8/21",
+   "out": "nothing",
+   "prize_days": [],
+   "level": "no call: stored count under 6 in 10 on every workable day",
+   "park_open": false
+  },
+  {
+   "decided": "2019-01-30",
+   "src": "gefs11",
+   "L": 4,
+   "counts": {
+    "exact": "7/21",
+    "stored": "10/21",
+    "pm1": "10/21",
+    "plus2": "11/21",
+    "wide4": "11/21",
+    "any39": "11/21"
+   },
+   "stored_4in": "12/21",
+   "stored_3in": "16/21",
+   "any39_3in": "19/21",
+   "yesterday": "4/21",
+   "out": "prize",
+   "prize_days": [
+    "2019-02-06"
+   ],
+   "level": "no call: stored count under 6 in 10 on every workable day",
+   "park_open": true
+  },
+  {
+   "decided": "2019-02-06",
+   "src": "gefs11",
+   "L": 5,
+   "counts": {
+    "exact": "10/21",
+    "stored": "12/21",
+    "pm1": "12/21",
+    "plus2": "13/21",
+    "wide4": "13/21",
+    "any39": "15/21"
+   },
+   "stored_4in": "12/21",
+   "stored_3in": "15/21",
+   "any39_3in": "18/21",
+   "yesterday": "9/21",
+   "out": "prize",
+   "prize_days": [
+    "2019-02-11"
+   ],
+   "level": "no call: stored count under 6 in 10 on every workable day",
+   "park_open": true
+  },
+  {
+   "decided": "2019-11-24",
+   "src": "gefs11",
+   "L": 4,
+   "counts": {
+    "exact": "10/21",
+    "stored": "17/21",
+    "pm1": "17/21",
+    "plus2": "18/21",
+    "wide4": "18/21",
+    "any39": "18/21"
+   },
+   "stored_4in": "18/21",
+   "stored_3in": "19/21",
+   "any39_3in": "20/21",
+   "yesterday": "12/21",
+   "out": "snow no view",
+   "prize_days": [],
+   "level": "POSSIBLE (B)",
+   "park_open": false
+  },
+  {
+   "decided": "2020-01-06",
+   "src": "gefs11",
+   "L": 5,
+   "counts": {
+    "exact": "0/21",
+    "stored": "2/21",
+    "pm1": "2/21",
+    "plus2": "2/21",
+    "wide4": "2/21",
+    "any39": "7/21"
+   },
+   "stored_4in": "2/21",
+   "stored_3in": "5/21",
+   "any39_3in": "18/21",
+   "yesterday": "3/21",
+   "out": "nothing",
+   "prize_days": [],
+   "level": "no call: stored count under 6 in 10 on every workable day",
+   "park_open": false
+  },
+  {
+   "decided": "2020-01-13",
+   "src": "gefs11",
+   "L": 3,
+   "counts": {
+    "exact": "0/21",
+    "stored": "19/21",
+    "pm1": "19/21",
+    "plus2": "19/21",
+    "wide4": "19/21",
+    "any39": "19/21"
+   },
+   "stored_4in": "21/21",
+   "stored_3in": "21/21",
+   "any39_3in": "21/21",
+   "yesterday": "17/21",
+   "out": "prize",
+   "prize_days": [
+    "2020-01-17"
+   ],
+   "level": "FLY TOMORROW (A0)",
+   "park_open": true
+  },
+  {
+   "decided": "2021-01-22",
+   "src": "gefs",
+   "L": 8,
+   "counts": {
+    "exact": "15/31",
+    "stored": "19/31",
+    "pm1": "21/31",
+    "plus2": "19/31",
+    "wide4": "21/31",
+    "any39": "23/31"
+   },
+   "stored_4in": "19/31",
+   "stored_3in": "19/31",
+   "any39_3in": "29/31",
+   "yesterday": "17/31",
+   "out": "prize",
+   "prize_days": [
+    "2021-01-30"
+   ],
+   "level": "POSSIBLE (B)",
+   "park_open": false
+  },
+  {
+   "decided": "2021-12-10",
+   "src": "gefs",
+   "L": 5,
+   "counts": {
+    "exact": "28/31",
+    "stored": "30/31",
+    "pm1": "30/31",
+    "plus2": "30/31",
+    "wide4": "30/31",
+    "any39": "31/31"
+   },
+   "stored_4in": "30/31",
+   "stored_3in": "30/31",
+   "any39_3in": "31/31",
+   "yesterday": "24/31",
+   "out": "prize",
+   "prize_days": [
+    "2021-12-15"
+   ],
+   "level": "FLY TOMORROW (A0)",
+   "park_open": true
+  },
+  {
+   "decided": "2021-12-20",
+   "src": "gefs",
+   "L": 7,
+   "counts": {
+    "exact": "8/31",
+    "stored": "16/31",
+    "pm1": "18/31",
+    "plus2": "17/31",
+    "wide4": "19/31",
+    "any39": "20/31"
+   },
+   "stored_4in": "17/31",
+   "stored_3in": "19/31",
+   "any39_3in": "23/31",
+   "yesterday": "15/31",
+   "out": "prize",
+   "prize_days": [
+    "2021-12-26"
+   ],
+   "level": "no call: stored count under 6 in 10 on every workable day",
+   "park_open": true
+  },
+  {
+   "decided": "2022-11-04",
+   "src": "gefs",
+   "L": 5,
+   "counts": {
+    "exact": "8/31",
+    "stored": "17/31",
+    "pm1": "17/31",
+    "plus2": "17/31",
+    "wide4": "17/31",
+    "any39": "17/31"
+   },
+   "stored_4in": "22/31",
+   "stored_3in": "26/31",
+   "any39_3in": "27/31",
+   "yesterday": "22/31",
+   "out": "prize",
+   "prize_days": [
+    "2022-11-09"
+   ],
+   "level": "no call: stored count under 6 in 10 on every workable day",
+   "park_open": true
+  },
+  {
+   "decided": "2022-11-28",
+   "src": "gefs",
+   "L": 4,
+   "counts": {
+    "exact": "4/31",
+    "stored": "5/31",
+    "pm1": "5/31",
+    "plus2": "6/31",
+    "wide4": "6/31",
+    "any39": "10/31"
+   },
+   "stored_4in": "8/31",
+   "stored_3in": "19/31",
+   "any39_3in": "26/31",
+   "yesterday": "4/31",
+   "out": "part",
+   "prize_days": [],
+   "level": "no call: stored count under 6 in 10 on every workable day",
+   "park_open": false
+  },
+  {
+   "decided": "2022-12-06",
+   "src": "gefs",
+   "L": 6,
+   "counts": {
+    "exact": "19/31",
+    "stored": "21/31",
+    "pm1": "21/31",
+    "plus2": "21/31",
+    "wide4": "21/31",
+    "any39": "21/31"
+   },
+   "stored_4in": "26/31",
+   "stored_3in": "28/31",
+   "any39_3in": "28/31",
+   "yesterday": "3/31",
+   "out": "prize",
+   "prize_days": [
+    "2022-12-12"
+   ],
+   "level": "POSSIBLE (B)",
+   "park_open": true
+  },
+  {
+   "decided": "2022-12-31",
+   "src": "gefs",
+   "L": 3,
+   "counts": {
+    "exact": "5/31",
+    "stored": "6/31",
+    "pm1": "6/31",
+    "plus2": "6/31",
+    "wide4": "6/31",
+    "any39": "12/31"
+   },
+   "stored_4in": "13/31",
+   "stored_3in": "20/31",
+   "any39_3in": "25/31",
+   "yesterday": "5/31",
+   "out": "part",
+   "prize_days": [],
+   "level": "no call: stored count under 6 in 10 on every workable day",
+   "park_open": false
+  },
+  {
+   "decided": "2023-01-11",
+   "src": "gefs",
+   "L": 8,
+   "counts": {
+    "exact": "10/31",
+    "stored": "12/31",
+    "pm1": "12/31",
+    "plus2": "12/31",
+    "wide4": "12/31",
+    "any39": "18/31"
+   },
+   "stored_4in": "16/31",
+   "stored_3in": "21/31",
+   "any39_3in": "29/31",
+   "yesterday": "14/31",
+   "out": "prize",
+   "prize_days": [
+    "2023-01-17"
+   ],
+   "level": "no call: stored count under 6 in 10 on every workable day",
+   "park_open": true
+  },
+  {
+   "decided": "2023-02-19",
+   "src": "gefs",
+   "L": 6,
+   "counts": {
+    "exact": "18/31",
+    "stored": "23/31",
+    "pm1": "24/31",
+    "plus2": "23/31",
+    "wide4": "24/31",
+    "any39": "24/31"
+   },
+   "stored_4in": "24/31",
+   "stored_3in": "28/31",
+   "any39_3in": "28/31",
+   "yesterday": "12/31",
+   "out": "snow no view",
+   "prize_days": [],
+   "level": "POSSIBLE (B)",
+   "park_open": false
+  },
+  {
+   "decided": "2023-03-02",
+   "src": "gefs",
+   "L": 4,
+   "counts": {
+    "exact": "8/31",
+    "stored": "19/31",
+    "pm1": "19/31",
+    "plus2": "19/31",
+    "wide4": "19/31",
+    "any39": "19/31"
+   },
+   "stored_4in": "23/31",
+   "stored_3in": "23/31",
+   "any39_3in": "24/31",
+   "yesterday": "8/31",
+   "out": "prize",
+   "prize_days": [
+    "2023-03-07"
+   ],
+   "level": "POSSIBLE (B)",
+   "park_open": false
+  },
+  {
+   "decided": "2023-03-23",
+   "src": "gefs",
+   "L": 3,
+   "counts": {
+    "exact": "0/31",
+    "stored": "0/31",
+    "pm1": "0/31",
+    "plus2": "0/31",
+    "wide4": "0/31",
+    "any39": "21/31"
+   },
+   "stored_4in": "0/31",
+   "stored_3in": "0/31",
+   "any39_3in": "23/31",
+   "yesterday": "0/31",
+   "out": "part",
+   "prize_days": [],
+   "level": "no call: stored count under 6 in 10 on every workable day",
+   "park_open": false
+  },
+  {
+   "decided": "2023-03-26",
+   "src": "gefs",
+   "L": 4,
+   "counts": {
+    "exact": "2/31",
+    "stored": "20/31",
+    "pm1": "20/31",
+    "plus2": "20/31",
+    "wide4": "20/31",
+    "any39": "21/31"
+   },
+   "stored_4in": "20/31",
+   "stored_3in": "20/31",
+   "any39_3in": "22/31",
+   "yesterday": "27/31",
+   "out": "part",
+   "prize_days": [],
+   "level": "POSSIBLE (B)",
+   "park_open": false
+  },
+  {
+   "decided": "2024-01-04",
+   "src": "gefs",
+   "L": 3,
+   "counts": {
+    "exact": "6/31",
+    "stored": "8/31",
+    "pm1": "8/31",
+    "plus2": "8/31",
+    "wide4": "8/31",
+    "any39": "17/31"
+   },
+   "stored_4in": "14/31",
+   "stored_3in": "18/31",
+   "any39_3in": "25/31",
+   "yesterday": "4/31",
+   "out": "prize",
+   "prize_days": [
+    "2024-01-07"
+   ],
+   "level": "no call: stored count under 6 in 10 on every workable day",
+   "park_open": true
+  },
+  {
+   "decided": "2024-02-24",
+   "src": "gefs",
+   "L": 3,
+   "counts": {
+    "exact": "0/31",
+    "stored": "0/31",
+    "pm1": "0/31",
+    "plus2": "0/31",
+    "wide4": "0/31",
+    "any39": "27/31"
+   },
+   "stored_4in": "0/31",
+   "stored_3in": "2/31",
+   "any39_3in": "27/31",
+   "yesterday": "1/31",
+   "out": "prize",
+   "prize_days": [
+    "2024-03-04"
+   ],
+   "level": "no call: stored count under 6 in 10 on every workable day",
+   "park_open": true
+  },
+  {
+   "decided": "2024-02-27",
+   "src": "gefs",
+   "L": 5,
+   "counts": {
+    "exact": "6/31",
+    "stored": "28/31",
+    "pm1": "28/31",
+    "plus2": "29/31",
+    "wide4": "29/31",
+    "any39": "29/31"
+   },
+   "stored_4in": "28/31",
+   "stored_3in": "28/31",
+   "any39_3in": "30/31",
+   "yesterday": "25/31",
+   "out": "prize",
+   "prize_days": [
+    "2024-03-04"
+   ],
+   "level": "FLY TOMORROW (A0)",
+   "park_open": true
+  },
+  {
+   "decided": "2025-03-03",
+   "src": "gefs",
+   "L": 4,
+   "counts": {
+    "exact": "9/31",
+    "stored": "12/31",
+    "pm1": "12/31",
+    "plus2": "12/31",
+    "wide4": "12/31",
+    "any39": "18/31"
+   },
+   "stored_4in": "17/31",
+   "stored_3in": "25/31",
+   "any39_3in": "28/31",
+   "yesterday": "4/31",
+   "out": "part",
+   "prize_days": [],
+   "level": "no call: stored count under 6 in 10 on every workable day",
+   "park_open": false
+  },
+  {
+   "decided": "2025-03-09",
+   "src": "gefs",
+   "L": 5,
+   "counts": {
+    "exact": "12/31",
+    "stored": "26/31",
+    "pm1": "26/31",
+    "plus2": "26/31",
+    "wide4": "26/31",
+    "any39": "27/31"
+   },
+   "stored_4in": "26/31",
+   "stored_3in": "26/31",
+   "any39_3in": "29/31",
+   "yesterday": "27/31",
+   "out": "prize",
+   "prize_days": [
+    "2025-03-15"
+   ],
+   "level": "POSSIBLE (B)",
+   "park_open": true
+  },
+  {
+   "decided": "2025-03-10",
+   "src": "gefs",
+   "L": 4,
+   "counts": {
+    "exact": "5/31",
+    "stored": "29/31",
+    "pm1": "29/31",
+    "plus2": "30/31",
+    "wide4": "30/31",
+    "any39": "30/31"
+   },
+   "stored_4in": "30/31",
+   "stored_3in": "30/31",
+   "any39_3in": "31/31",
+   "yesterday": "26/31",
+   "out": "prize",
+   "prize_days": [
+    "2025-03-15"
+   ],
+   "level": "FLY TOMORROW (A0)",
+   "park_open": true
+  },
+  {
+   "decided": "2026-02-13",
+   "src": "gefs",
+   "L": 6,
+   "counts": {
+    "exact": "9/31",
+    "stored": "29/31",
+    "pm1": "29/31",
+    "plus2": "29/31",
+    "wide4": "29/31",
+    "any39": "29/31"
+   },
+   "stored_4in": "29/31",
+   "stored_3in": "29/31",
+   "any39_3in": "29/31",
+   "yesterday": "10/31",
+   "out": "prize",
+   "prize_days": [
+    "2026-02-20"
+   ],
+   "level": "FLY TOMORROW (A0)",
+   "park_open": false
+  }
+ ],
+ "prize_mornings": [
+  {
+   "prize_day": "2017-01-13",
+   "workable_mornings": 2,
+   "best": {
+    "i": "2017-01-05",
+    "src": "gefs11",
+    "L": 8,
+    "k": 6,
+    "n": 21,
+    "hit": 6,
+    "other_day": 4,
+    "snowy_not_dry": 3,
+    "under_5in": 8
+   }
+  },
+  {
+   "prize_day": "2017-01-24",
+   "workable_mornings": 2,
+   "best": {
+    "i": "2017-01-16",
+    "src": "gefs11",
+    "L": 8,
+    "k": 19,
+    "n": 21,
+    "hit": 19,
+    "other_day": 0,
+    "snowy_not_dry": 0,
+    "under_5in": 2
+   }
+  },
+  {
+   "prize_day": "2017-02-28",
+   "workable_mornings": 2,
+   "best": {
+    "i": "2017-02-24",
+    "src": "gefs11",
+    "L": 3,
+    "k": 1,
+    "n": 21,
+    "hit": 1,
+    "other_day": 0,
+    "snowy_not_dry": 0,
+    "under_5in": 20
+   }
+  },
+  {
+   "prize_day": "2017-03-07",
+   "workable_mornings": 2,
+   "best": {
+    "i": "2017-03-02",
+    "src": "gefs11",
+    "L": 4,
+    "k": 21,
+    "n": 21,
+    "hit": 21,
+    "other_day": 0,
+    "snowy_not_dry": 0,
+    "under_5in": 0
+   }
+  },
+  {
+   "prize_day": "2018-02-23",
+   "workable_mornings": 0,
+   "best": null
+  },
+  {
+   "prize_day": "2018-03-04",
+   "workable_mornings": 2,
+   "best": {
+    "i": "2018-02-26",
+    "src": "gefs11",
+    "L": 5,
+    "k": 21,
+    "n": 21,
+    "hit": 21,
+    "other_day": 0,
+    "snowy_not_dry": 0,
+    "under_5in": 0
+   }
+  },
+  {
+   "prize_day": "2018-03-17",
+   "workable_mornings": 2,
+   "best": {
+    "i": "2018-03-11",
+    "src": "gefs11",
+    "L": 6,
+    "k": 13,
+    "n": 21,
+    "hit": 13,
+    "other_day": 4,
+    "snowy_not_dry": 1,
+    "under_5in": 3
+   }
+  },
+  {
+   "prize_day": "2018-12-02",
+   "workable_mornings": 4,
+   "best": {
+    "i": "2018-11-26",
+    "src": "gefs11",
+    "L": 6,
+    "k": 10,
+    "n": 21,
+    "hit": 10,
+    "other_day": 2,
+    "snowy_not_dry": 0,
+    "under_5in": 9
+   }
+  },
+  {
+   "prize_day": "2019-01-22",
+   "workable_mornings": 2,
+   "best": {
+    "i": "2019-01-18",
+    "src": "gefs11",
+    "L": 3,
+    "k": 5,
+    "n": 21,
+    "hit": 5,
+    "other_day": 0,
+    "snowy_not_dry": 0,
+    "under_5in": 16
+   }
+  },
+  {
+   "prize_day": "2019-02-06",
+   "workable_mornings": 1,
+   "best": {
+    "i": "2019-01-30",
+    "src": "gefs11",
+    "L": 6,
+    "k": 4,
+    "n": 21,
+    "hit": 4,
+    "other_day": 7,
+    "snowy_not_dry": 1,
+    "under_5in": 9
+   }
+  },
+  {
+   "prize_day": "2019-02-11",
+   "workable_mornings": 2,
+   "best": {
+    "i": "2019-02-06",
+    "src": "gefs11",
+    "L": 5,
+    "k": 12,
+    "n": 21,
+    "hit": 12,
+    "other_day": 3,
+    "snowy_not_dry": 0,
+    "under_5in": 6
+   }
+  },
+  {
+   "prize_day": "2019-02-18",
+   "workable_mornings": 0,
+   "best": null
+  },
+  {
+   "prize_day": "2019-03-11",
+   "workable_mornings": 1,
+   "best": {
+    "i": "2019-03-03",
+    "src": "gefs11",
+    "L": 7,
+    "k": 4,
+    "n": 21,
+    "hit": 4,
+    "other_day": 4,
+    "snowy_not_dry": 0,
+    "under_5in": 13
+   }
+  },
+  {
+   "prize_day": "2020-01-17",
+   "workable_mornings": 4,
+   "best": {
+    "i": "2020-01-13",
+    "src": "gefs11",
+    "L": 3,
+    "k": 19,
+    "n": 21,
+    "hit": 19,
+    "other_day": 0,
+    "snowy_not_dry": 0,
+    "under_5in": 2
+   }
+  },
+  {
+   "prize_day": "2020-03-18",
+   "workable_mornings": 0,
+   "best": null
+  },
+  {
+   "prize_day": "2020-03-27",
+   "workable_mornings": 2,
+   "best": {
+    "i": "2020-03-20",
+    "src": "gefs11",
+    "L": 6,
+    "k": 2,
+    "n": 21,
+    "hit": 2,
+    "other_day": 2,
+    "snowy_not_dry": 1,
+    "under_5in": 16
+   }
+  },
+  {
+   "prize_day": "2020-04-07",
+   "workable_mornings": 0,
+   "best": null
+  },
+  {
+   "prize_day": "2020-11-09",
+   "workable_mornings": 2,
+   "best": {
+    "i": "2020-11-04",
+    "src": "gefs",
+    "L": 4,
+    "k": 4,
+    "n": 31,
+    "hit": 4,
+    "other_day": 0,
+    "snowy_not_dry": 0,
+    "under_5in": 27
+   }
+  },
+  {
+   "prize_day": "2021-01-30",
+   "workable_mornings": 2,
+   "best": {
+    "i": "2021-01-22",
+    "src": "gefs",
+    "L": 8,
+    "k": 19,
+    "n": 31,
+    "hit": 19,
+    "other_day": 4,
+    "snowy_not_dry": 5,
+    "under_5in": 3
+   }
+  },
+  {
+   "prize_day": "2021-03-16",
+   "workable_mornings": 2,
+   "best": {
+    "i": "2021-03-12",
+    "src": "gefs",
+    "L": 4,
+    "k": 4,
+    "n": 31,
+    "hit": 4,
+    "other_day": 0,
+    "snowy_not_dry": 0,
+    "under_5in": 27
+   }
+  },
+  {
+   "prize_day": "2021-12-15",
+   "workable_mornings": 2,
+   "best": {
+    "i": "2021-12-10",
+    "src": "gefs",
+    "L": 5,
+    "k": 30,
+    "n": 31,
+    "hit": 30,
+    "other_day": 1,
+    "snowy_not_dry": 0,
+    "under_5in": 0
+   }
+  },
+  {
+   "prize_day": "2021-12-26",
+   "workable_mornings": 4,
+   "best": {
+    "i": "2021-12-19",
+    "src": "gefs",
+    "L": 7,
+    "k": 12,
+    "n": 31,
+    "hit": 12,
+    "other_day": 4,
+    "snowy_not_dry": 3,
+    "under_5in": 12
+   }
+  },
+  {
+   "prize_day": "2021-12-30",
+   "workable_mornings": 0,
+   "best": null
+  },
+  {
+   "prize_day": "2022-11-09",
+   "workable_mornings": 2,
+   "best": {
+    "i": "2022-11-04",
+    "src": "gefs",
+    "L": 5,
+    "k": 17,
+    "n": 31,
+    "hit": 17,
+    "other_day": 0,
+    "snowy_not_dry": 0,
+    "under_5in": 14
+   }
+  },
+  {
+   "prize_day": "2022-12-12",
+   "workable_mornings": 2,
+   "best": {
+    "i": "2022-12-06",
+    "src": "gefs",
+    "L": 6,
+    "k": 21,
+    "n": 31,
+    "hit": 21,
+    "other_day": 0,
+    "snowy_not_dry": 1,
+    "under_5in": 9
+   }
+  },
+  {
+   "prize_day": "2023-01-17",
+   "workable_mornings": 2,
+   "best": {
+    "i": "2023-01-11",
+    "src": "gefs",
+    "L": 5,
+    "k": 10,
+    "n": 31,
+    "hit": 10,
+    "other_day": 8,
+    "snowy_not_dry": 3,
+    "under_5in": 10
+   }
+  },
+  {
+   "prize_day": "2023-01-20",
+   "workable_mornings": 3,
+   "best": {
+    "i": "2023-01-11",
+    "src": "gefs",
+    "L": 8,
+    "k": 12,
+    "n": 31,
+    "hit": 12,
+    "other_day": 6,
+    "snowy_not_dry": 1,
+    "under_5in": 12
+   }
+  },
+  {
+   "prize_day": "2023-01-30",
+   "workable_mornings": 3,
+   "best": {
+    "i": "2023-01-27",
+    "src": "gefs",
+    "L": 3,
+    "k": 1,
+    "n": 31,
+    "hit": 1,
+    "other_day": 0,
+    "snowy_not_dry": 0,
+    "under_5in": 30
+   }
+  },
+  {
+   "prize_day": "2023-03-02",
+   "workable_mornings": 0,
+   "best": null
+  },
+  {
+   "prize_day": "2023-03-07",
+   "workable_mornings": 2,
+   "best": {
+    "i": "2023-03-02",
+    "src": "gefs",
+    "L": 4,
+    "k": 19,
+    "n": 31,
+    "hit": 19,
+    "other_day": 0,
+    "snowy_not_dry": 5,
+    "under_5in": 7
+   }
+  },
+  {
+   "prize_day": "2024-01-04",
+   "workable_mornings": 2,
+   "best": {
+    "i": "2023-12-31",
+    "src": "gefs",
+    "L": 3,
+    "k": 0,
+    "n": 31,
+    "hit": 0,
+    "other_day": 17,
+    "snowy_not_dry": 0,
+    "under_5in": 14
+   }
+  },
+  {
+   "prize_day": "2024-01-07",
+   "workable_mornings": 1,
+   "best": {
+    "i": "2024-01-04",
+    "src": "gefs",
+    "L": 3,
+    "k": 8,
+    "n": 31,
+    "hit": 8,
+    "other_day": 9,
+    "snowy_not_dry": 0,
+    "under_5in": 14
+   }
+  },
+  {
+   "prize_day": "2024-02-08",
+   "workable_mornings": 0,
+   "best": null
+  },
+  {
+   "prize_day": "2024-02-21",
+   "workable_mornings": 4,
+   "best": {
+    "i": "2024-02-15",
+    "src": "gefs",
+    "L": 6,
+    "k": 10,
+    "n": 31,
+    "hit": 10,
+    "other_day": 0,
+    "snowy_not_dry": 0,
+    "under_5in": 21
+   }
+  },
+  {
+   "prize_day": "2024-03-04",
+   "workable_mornings": 2,
+   "best": {
+    "i": "2024-02-27",
+    "src": "gefs",
+    "L": 5,
+    "k": 28,
+    "n": 31,
+    "hit": 28,
+    "other_day": 1,
+    "snowy_not_dry": 2,
+    "under_5in": 0
+   }
+  },
+  {
+   "prize_day": "2024-04-06",
+   "workable_mornings": 0,
+   "best": null
+  },
+  {
+   "prize_day": "2025-03-15",
+   "workable_mornings": 4,
+   "best": {
+    "i": "2025-03-10",
+    "src": "gefs",
+    "L": 4,
+    "k": 29,
+    "n": 31,
+    "hit": 29,
+    "other_day": 1,
+    "snowy_not_dry": 0,
+    "under_5in": 1
+   }
+  },
+  {
+   "prize_day": "2026-02-20",
+   "workable_mornings": 2,
+   "best": {
+    "i": "2026-02-13",
+    "src": "gefs",
+    "L": 6,
+    "k": 29,
+    "n": 31,
+    "hit": 29,
+    "other_day": 0,
+    "snowy_not_dry": 2,
+    "under_5in": 0
+   }
+  }
+ ],
+ "under_bar_split": {
+  "other_day": 74,
+  "snowy_not_dry": 24,
+  "under_5in": 300,
+  "versions": 398,
+  "mornings": 22
+ }
+}

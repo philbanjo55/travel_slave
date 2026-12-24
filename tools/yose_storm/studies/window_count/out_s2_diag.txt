@@ -1,0 +1,75 @@
+decided    src    L | exact stored pm1 plus2 wide4 any39 | stored at 4 in, 3 in | any39 at 3 in | yesterday stored (same days) | outcome (stored-window trip or first variant that flew)
+2017-01-16 gefs11 8 | 10/21 19/21 19/21 19/21 19/21 19/21 | 20/21 21/21 | 21/21 |  5/21 | prize ['2017-01-24'] | FLY TOMORROW (A0)
+2017-03-02 gefs11 4 | 19/21 21/21 21/21 21/21 21/21 21/21 | 21/21 21/21 | 21/21 | 20/21 | prize ['2017-03-07'] | FLY TOMORROW (A0)
+2018-01-16 gefs11 6 |  3/21  9/21 12/21 10/21 13/21 14/21 |  9/21 11/21 | 16/21 |  4/21 | nothing [] | no call: stored count under 6 in 10 on every workable day
+2018-02-26 gefs11 5 | 11/21 21/21 21/21 21/21 21/21 21/21 | 21/21 21/21 | 21/21 | 20/21 | prize ['2018-03-04'] | FLY TOMORROW (A0)
+2018-03-11 gefs11 6 |  6/21 13/21 16/21 14/21 17/21 17/21 | 14/21 18/21 | 20/21 |  4/21 | prize ['2018-03-17'] | POSSIBLE (B)
+2018-11-25 gefs11 6 |  4/21 10/21 10/21 10/21 10/21 12/21 | 12/21 16/21 | 17/21 |  6/21 | prize ['2018-12-02'] | no call: stored count under 6 in 10 on every workable day
+2018-11-26 gefs11 6 |  4/21 10/21 12/21 10/21 12/21 12/21 | 13/21 14/21 | 18/21 | 10/21 | prize ['2018-12-02'] | no call: stored count under 6 in 10 on every workable day
+2019-01-03 gefs11 4 |  6/21  7/21  7/21  8/21  8/21 10/21 | 10/21 13/21 | 17/21 |  8/21 | nothing [] | no call: stored count under 6 in 10 on every workable day
+2019-01-30 gefs11 4 |  7/21 10/21 10/21 11/21 11/21 11/21 | 12/21 16/21 | 19/21 |  4/21 | prize ['2019-02-06'] | no call: stored count under 6 in 10 on every workable day
+2019-02-06 gefs11 5 | 10/21 12/21 12/21 13/21 13/21 15/21 | 12/21 15/21 | 18/21 |  9/21 | prize ['2019-02-11'] | no call: stored count under 6 in 10 on every workable day
+2019-11-24 gefs11 4 | 10/21 17/21 17/21 18/21 18/21 18/21 | 18/21 19/21 | 20/21 | 12/21 | snow no view [] | POSSIBLE (B)
+2020-01-06 gefs11 5 |  0/21  2/21  2/21  2/21  2/21  7/21 |  2/21  5/21 | 18/21 |  3/21 | nothing [] | no call: stored count under 6 in 10 on every workable day
+2020-01-13 gefs11 3 |  0/21 19/21 19/21 19/21 19/21 19/21 | 21/21 21/21 | 21/21 | 17/21 | prize ['2020-01-17'] | FLY TOMORROW (A0)
+2021-01-22 gefs   8 | 15/31 19/31 21/31 19/31 21/31 23/31 | 19/31 19/31 | 29/31 | 17/31 | prize ['2021-01-30'] | POSSIBLE (B)
+2021-12-10 gefs   5 | 28/31 30/31 30/31 30/31 30/31 31/31 | 30/31 30/31 | 31/31 | 24/31 | prize ['2021-12-15'] | FLY TOMORROW (A0)
+2021-12-20 gefs   7 |  8/31 16/31 18/31 17/31 19/31 20/31 | 17/31 19/31 | 23/31 | 15/31 | prize ['2021-12-26'] | no call: stored count under 6 in 10 on every workable day
+2022-11-04 gefs   5 |  8/31 17/31 17/31 17/31 17/31 17/31 | 22/31 26/31 | 27/31 | 22/31 | prize ['2022-11-09'] | no call: stored count under 6 in 10 on every workable day
+2022-11-28 gefs   4 |  4/31  5/31  5/31  6/31  6/31 10/31 |  8/31 19/31 | 26/31 |  4/31 | part [] | no call: stored count under 6 in 10 on every workable day
+2022-12-06 gefs   6 | 19/31 21/31 21/31 21/31 21/31 21/31 | 26/31 28/31 | 28/31 |  3/31 | prize ['2022-12-12'] | POSSIBLE (B)
+2022-12-31 gefs   3 |  5/31  6/31  6/31  6/31  6/31 12/31 | 13/31 20/31 | 25/31 |  5/31 | part [] | no call: stored count under 6 in 10 on every workable day
+2023-01-11 gefs   8 | 10/31 12/31 12/31 12/31 12/31 18/31 | 16/31 21/31 | 29/31 | 14/31 | prize ['2023-01-17'] | no call: stored count under 6 in 10 on every workable day
+2023-02-19 gefs   6 | 18/31 23/31 24/31 23/31 24/31 24/31 | 24/31 28/31 | 28/31 | 12/31 | snow no view [] | POSSIBLE (B)
+2023-03-02 gefs   4 |  8/31 19/31 19/31 19/31 19/31 19/31 | 23/31 23/31 | 24/31 |  8/31 | prize ['2023-03-07'] | POSSIBLE (B)
+2023-03-23 gefs   3 |  0/31  0/31  0/31  0/31  0/31 21/31 |  0/31  0/31 | 23/31 |  0/31 | part [] | no call: stored count under 6 in 10 on every workable day
+2023-03-26 gefs   4 |  2/31 20/31 20/31 20/31 20/31 21/31 | 20/31 20/31 | 22/31 | 27/31 | part [] | POSSIBLE (B)
+2024-01-04 gefs   3 |  6/31  8/31  8/31  8/31  8/31 17/31 | 14/31 18/31 | 25/31 |  4/31 | prize ['2024-01-07'] | no call: stored count under 6 in 10 on every workable day
+2024-02-24 gefs   3 |  0/31  0/31  0/31  0/31  0/31 27/31 |  0/31  2/31 | 27/31 |  1/31 | prize ['2024-03-04'] | no call: stored count under 6 in 10 on every workable day
+2024-02-27 gefs   5 |  6/31 28/31 28/31 29/31 29/31 29/31 | 28/31 28/31 | 30/31 | 25/31 | prize ['2024-03-04'] | FLY TOMORROW (A0)
+2025-03-03 gefs   4 |  9/31 12/31 12/31 12/31 12/31 18/31 | 17/31 25/31 | 28/31 |  4/31 | part [] | no call: stored count under 6 in 10 on every workable day
+2025-03-09 gefs   5 | 12/31 26/31 26/31 26/31 26/31 27/31 | 26/31 26/31 | 29/31 | 27/31 | prize ['2025-03-15'] | POSSIBLE (B)
+2025-03-10 gefs   4 |  5/31 29/31 29/31 30/31 30/31 30/31 | 30/31 30/31 | 31/31 | 26/31 | prize ['2025-03-15'] | FLY TOMORROW (A0)
+2026-02-13 gefs   6 |  9/31 29/31 29/31 29/31 29/31 29/31 | 29/31 29/31 | 29/31 | 10/31 | prize ['2026-02-20'] | FLY TOMORROW (A0)
+
+truth prize mornings (big period): the workable mornings 3-9 days before (forecast: tomorrow dry, first snow day the day after, for that clear day)
+  2017-01-13: best workable morning 2017-01-05 gefs11 L=8: 6/21 call it | of the rest: clear on another day 4, 5 in+ but not dry 3, under 5 in 8
+  2017-01-24: best workable morning 2017-01-16 gefs11 L=8: 19/21 call it | of the rest: clear on another day 0, 5 in+ but not dry 0, under 5 in 2
+  2017-02-28: best workable morning 2017-02-24 gefs11 L=3: 1/21 call it | of the rest: clear on another day 0, 5 in+ but not dry 0, under 5 in 20
+  2017-03-07: best workable morning 2017-03-02 gefs11 L=4: 21/21 call it | of the rest: clear on another day 0, 5 in+ but not dry 0, under 5 in 0
+  2018-02-23: no workable morning (no morning had tomorrow dry and the snow starting the day after for this clear day)
+  2018-03-04: best workable morning 2018-02-26 gefs11 L=5: 21/21 call it | of the rest: clear on another day 0, 5 in+ but not dry 0, under 5 in 0
+  2018-03-17: best workable morning 2018-03-11 gefs11 L=6: 13/21 call it | of the rest: clear on another day 4, 5 in+ but not dry 1, under 5 in 3
+  2018-12-02: best workable morning 2018-11-26 gefs11 L=6: 10/21 call it | of the rest: clear on another day 2, 5 in+ but not dry 0, under 5 in 9
+  2019-01-22: best workable morning 2019-01-18 gefs11 L=3: 5/21 call it | of the rest: clear on another day 0, 5 in+ but not dry 0, under 5 in 16
+  2019-02-06: best workable morning 2019-01-30 gefs11 L=6: 4/21 call it | of the rest: clear on another day 7, 5 in+ but not dry 1, under 5 in 9
+  2019-02-11: best workable morning 2019-02-06 gefs11 L=5: 12/21 call it | of the rest: clear on another day 3, 5 in+ but not dry 0, under 5 in 6
+  2019-02-18: no workable morning (no morning had tomorrow dry and the snow starting the day after for this clear day)
+  2019-03-11: best workable morning 2019-03-03 gefs11 L=7: 4/21 call it | of the rest: clear on another day 4, 5 in+ but not dry 0, under 5 in 13
+  2020-01-17: best workable morning 2020-01-13 gefs11 L=3: 19/21 call it | of the rest: clear on another day 0, 5 in+ but not dry 0, under 5 in 2
+  2020-03-18: no workable morning (no morning had tomorrow dry and the snow starting the day after for this clear day)
+  2020-03-27: best workable morning 2020-03-20 gefs11 L=6: 2/21 call it | of the rest: clear on another day 2, 5 in+ but not dry 1, under 5 in 16
+  2020-04-07: no workable morning (no morning had tomorrow dry and the snow starting the day after for this clear day)
+  2020-11-09: best workable morning 2020-11-04 gefs L=4: 4/31 call it | of the rest: clear on another day 0, 5 in+ but not dry 0, under 5 in 27
+  2021-01-30: best workable morning 2021-01-22 gefs L=8: 19/31 call it | of the rest: clear on another day 4, 5 in+ but not dry 5, under 5 in 3
+  2021-03-16: best workable morning 2021-03-12 gefs L=4: 4/31 call it | of the rest: clear on another day 0, 5 in+ but not dry 0, under 5 in 27
+  2021-12-15: best workable morning 2021-12-10 gefs L=5: 30/31 call it | of the rest: clear on another day 1, 5 in+ but not dry 0, under 5 in 0
+  2021-12-26: best workable morning 2021-12-19 gefs L=7: 12/31 call it | of the rest: clear on another day 4, 5 in+ but not dry 3, under 5 in 12
+  2021-12-30: no workable morning (no morning had tomorrow dry and the snow starting the day after for this clear day)
+  2022-11-09: best workable morning 2022-11-04 gefs L=5: 17/31 call it | of the rest: clear on another day 0, 5 in+ but not dry 0, under 5 in 14
+  2022-12-12: best workable morning 2022-12-06 gefs L=6: 21/31 call it | of the rest: clear on another day 0, 5 in+ but not dry 1, under 5 in 9
+  2023-01-17: best workable morning 2023-01-11 gefs L=5: 10/31 call it | of the rest: clear on another day 8, 5 in+ but not dry 3, under 5 in 10
+  2023-01-20: best workable morning 2023-01-11 gefs L=8: 12/31 call it | of the rest: clear on another day 6, 5 in+ but not dry 1, under 5 in 12
+  2023-01-30: best workable morning 2023-01-27 gefs L=3: 1/31 call it | of the rest: clear on another day 0, 5 in+ but not dry 0, under 5 in 30
+  2023-03-02: no workable morning (no morning had tomorrow dry and the snow starting the day after for this clear day)
+  2023-03-07: best workable morning 2023-03-02 gefs L=4: 19/31 call it | of the rest: clear on another day 0, 5 in+ but not dry 5, under 5 in 7
+  2024-01-04: best workable morning 2023-12-31 gefs L=3: 0/31 call it | of the rest: clear on another day 17, 5 in+ but not dry 0, under 5 in 14
+  2024-01-07: best workable morning 2024-01-04 gefs L=3: 8/31 call it | of the rest: clear on another day 9, 5 in+ but not dry 0, under 5 in 14
+  2024-02-08: no workable morning (no morning had tomorrow dry and the snow starting the day after for this clear day)
+  2024-02-21: best workable morning 2024-02-15 gefs L=6: 10/31 call it | of the rest: clear on another day 0, 5 in+ but not dry 0, under 5 in 21
+  2024-03-04: best workable morning 2024-02-27 gefs L=5: 28/31 call it | of the rest: clear on another day 1, 5 in+ but not dry 2, under 5 in 0
+  2024-04-06: no workable morning (no morning had tomorrow dry and the snow starting the day after for this clear day)
+  2025-03-15: best workable morning 2025-03-10 gefs L=4: 29/31 call it | of the rest: clear on another day 1, 5 in+ but not dry 0, under 5 in 1
+  2026-02-20: best workable morning 2026-02-13 gefs L=6: 29/31 call it | of the rest: clear on another day 0, 5 in+ but not dry 2, under 5 in 0
+
+on the best workable mornings that stayed under 9 in 10: {'other_day': 74, 'snowy_not_dry': 24, 'under_5in': 300, 'versions': 398, 'mornings': 22}

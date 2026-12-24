@@ -1,0 +1,91 @@
+Wednesdays with p05-p10: 431 | also in the daily 5-version set: 431 | (5-set versions, extra versions) per day: {(5, 6): 431}
+weekday of the extra runs: {'Wed': 431}
+usable Wednesdays with all 11 versions (Nov-Mar, truth reaches): 431 2000-01-05 2019-12-25
+
+A. every Wednesday x target day 3-8 ahead (stored 2-day window, 5 in)
+  5-set count | 11-set count 0..11 (number of Wednesday x target-day pairs)
+  5 of 5  n=   28 |   0   0   0   0   0   0   1   2   1   3   9  12 | 10+ of 11: 21  9+ of 11: 24
+  4 of 5  n=   24 |   0   0   0   0   0   1   3   3   7   3   7   0 | 10+ of 11: 7  9+ of 11: 10
+  3 of 5  n=   47 |   0   0   0  11   6  11   7   7   4   1   0   0 | 10+ of 11: 0  9+ of 11: 1
+  2 of 5  n=   58 |   0   0   9  18  15  10   5   1   0   0   0   0 | 10+ of 11: 0  9+ of 11: 0
+  1 of 5  n=  176 |   0  73  67  18  16   2   0   0   0   0   0   0 | 10+ of 11: 0  9+ of 11: 0
+  0 of 5  n= 2253 | (0 of 11: 2138)   89  19   5   1   1   0   0   0   0   0   0 | 10+ of 11: 0  9+ of 11: 0
+
+A. only the pairs whose travel timing works (tomorrow dry, first snow day the day after; read on the 11)
+  5-set count | 11-set count 0..11 (number of Wednesday x target-day pairs)
+  5 of 5  n=    0 |   0   0   0   0   0   0   0   0   0   0   0   0 | 10+ of 11: 0  9+ of 11: 0
+  4 of 5  n=    9 |   0   0   0   0   0   0   1   1   2   1   4   0 | 10+ of 11: 4  9+ of 11: 5
+  3 of 5  n=   13 |   0   0   0   6   0   2   3   0   2   0   0   0 | 10+ of 11: 0  9+ of 11: 0
+  2 of 5  n=    8 |   0   0   1   1   5   1   0   0   0   0   0   0 | 10+ of 11: 0  9+ of 11: 0
+  1 of 5  n=   31 |   0   9  14   6   1   1   0   0   0   0   0   0 | 10+ of 11: 0  9+ of 11: 0
+  0 of 5  n=  129 | (0 of 11: 120)    7   2   0   0   0   0   0   0   0   0   0 | 10+ of 11: 0  9+ of 11: 0
+
+  the 6 extra versions alone, when the stored 5 say 5 of 5: {1: 1, 2: 2, 3: 1, 4: 3, 5: 9, 6: 12}
+  the 6 extra versions alone, when the stored 5 say 4 of 5: {1: 1, 2: 3, 3: 3, 4: 7, 5: 3, 6: 7}
+
+B. Wednesday decision mornings (one morning in seven), stored window, policy last
+  11 versions                  9 in 10 (= 10 of 11+): 3 trips, 3 strict prizes, 0 nothing, ungraded 0
+      decided 2010-11-17 10 of 11 (stored five: 4 of 5) fly 2010-11-18 aimed 2010-11-22 stay to 2010-11-24 | prize ['2010-11-24'] (prize vs aimed day 2)
+      decided 2012-03-14 10 of 11 (stored five: 4 of 5) fly 2012-03-15 aimed 2012-03-19 stay to 2012-03-20 | prize ['2012-03-19'] (prize vs aimed day 0)
+      decided 2019-02-06 10 of 11 (stored five: 4 of 5) fly 2019-02-07 aimed 2019-02-11 stay to 2019-02-12 | prize ['2019-02-11'] (prize vs aimed day 0)
+  11 versions                  8 in 10 (= 9 of 11+): 3 trips, 3 strict prizes, 0 nothing, ungraded 0
+      decided 2010-11-17 10 of 11 (stored five: 4 of 5) fly 2010-11-18 aimed 2010-11-22 stay to 2010-11-24 | prize ['2010-11-24'] (prize vs aimed day 2)
+      decided 2012-03-14 10 of 11 (stored five: 4 of 5) fly 2012-03-15 aimed 2012-03-19 stay to 2012-03-20 | prize ['2012-03-19'] (prize vs aimed day 0)
+      decided 2019-02-06 10 of 11 (stored five: 4 of 5) fly 2019-02-07 aimed 2019-02-11 stay to 2019-02-12 | prize ['2019-02-11'] (prize vs aimed day 0)
+  11 versions                  7 in 10 (= 8 of 11+): 4 trips, 4 strict prizes, 0 nothing, ungraded 0
+      decided 2010-11-17 10 of 11 (stored five: 4 of 5) fly 2010-11-18 aimed 2010-11-22 stay to 2010-11-24 | prize ['2010-11-24'] (prize vs aimed day 2)
+      decided 2012-03-14 10 of 11 (stored five: 4 of 5) fly 2012-03-15 aimed 2012-03-19 stay to 2012-03-20 | prize ['2012-03-19'] (prize vs aimed day 0)
+      decided 2019-01-30 8 of 11 (stored five: 4 of 5) fly 2019-01-31 aimed 2019-02-04 stay to 2019-02-06 | prize ['2019-02-06'] (prize vs aimed day 2)
+      decided 2019-02-06 10 of 11 (stored five: 4 of 5) fly 2019-02-07 aimed 2019-02-11 stay to 2019-02-12 | prize ['2019-02-11'] (prize vs aimed day 0)
+  11 versions                  6 in 10 (= 7 of 11+): 5 trips, 5 strict prizes, 0 nothing, ungraded 0
+      decided 2002-12-11 7 of 11 (stored five: 4 of 5) fly 2002-12-12 aimed 2002-12-18 stay to 2002-12-19 | prize ['2002-12-18'] (prize vs aimed day 0)
+      decided 2010-11-17 10 of 11 (stored five: 4 of 5) fly 2010-11-18 aimed 2010-11-22 stay to 2010-11-24 | prize ['2010-11-24'] (prize vs aimed day 2)
+      decided 2012-03-14 10 of 11 (stored five: 4 of 5) fly 2012-03-15 aimed 2012-03-19 stay to 2012-03-20 | prize ['2012-03-19'] (prize vs aimed day 0)
+      decided 2019-01-30 8 of 11 (stored five: 4 of 5) fly 2019-01-31 aimed 2019-02-04 stay to 2019-02-06 | prize ['2019-02-06'] (prize vs aimed day 2)
+      decided 2019-02-06 10 of 11 (stored five: 4 of 5) fly 2019-02-07 aimed 2019-02-11 stay to 2019-02-12 | prize ['2019-02-11'] (prize vs aimed day 0)
+  5 versions, same Wednesdays  9 in 10 (= 5 of 5+): 0 trips, 0 strict prizes, 0 nothing, ungraded 0
+  5 versions, same Wednesdays  8 in 10 (= 4 of 5+): 6 trips, 6 strict prizes, 0 nothing, ungraded 0
+  5 versions, same Wednesdays  7 in 10 (= 4 of 5+): 6 trips, 6 strict prizes, 0 nothing, ungraded 0
+  5 versions, same Wednesdays  6 in 10 (= 3 of 5+): 9 trips, 8 strict prizes, 1 nothing, ungraded 0
+
+  every Wednesday morning whose timing works, by the 11-version count for the best target day (graded as one trip each)
+      10 of 11:   3 mornings,  3 with the strict prize in the stay
+       8 of 11:   1 mornings,  1 with the strict prize in the stay
+       7 of 11:   1 mornings,  1 with the strict prize in the stay
+       6 of 11:   1 mornings,  1 with the strict prize in the stay
+       5 of 11:   2 mornings,  2 with the strict prize in the stay
+       4 of 11:   2 mornings,  1 with the strict prize in the stay
+       3 of 11:   3 mornings,  2 with the strict prize in the stay
+       2 of 11:   4 mornings,  0 with the strict prize in the stay
+       1 of 11:   4 mornings,  3 with the strict prize in the stay
+       0 of 11:  28 mornings,  2 with the strict prize in the stay
+    the same mornings by the stored five: {4: (6, 6), 3: (3, 2), 2: (2, 2), 1: (9, 3), 0: (29, 3)}
+
+C(i). big sets, every start day x target day 3-8 with the travel timing working: given k of N call it, a random 5 all call it with chance C(k,5)/C(N,5)
+   full-ensemble share on the mornings a random 5 would read 5 of 5: {'under 6': '5%', '6-7': '4%', '9 in 10+': '73%', '7-8': '3%', '8-9': '14%'} (expected number of such pairs 14.6)
+   full-ensemble share on the mornings a random 5 would read exactly 4 of 5: {'under 6': '36%', '6-7': '15%', '9 in 10+': '24%', '7-8': '8%', '8-9': '17%'} (expected 16.0)
+   when the full ensemble is at 9 in 10+ (15 pairs), a random 5 reads 5 of 5 71% of the time
+   binomial reading, if every version called it independently with chance p:  p   P(5 of 5)   P(28+ of 31)   P(10+ of 11)
+      0.95   0.77        0.93          0.90
+      0.90   0.59        0.62          0.70
+      0.85   0.44        0.30          0.49
+      0.80   0.33        0.11          0.32
+      0.70   0.17        0.01          0.11
+      0.60   0.08        0.00          0.03
+
+C(ii). the big sets cut down to m versions (the first m in the file, then 30 random draws), same trip simulation, 9 in 10
+   5 versions, strong = 5 of 5: first 5 in the file: 7 trips, 5 prizes, 5 of them A0's storms | 30 random draws: mean 7.7 trips (range 6-10), 6.7 prizes = 87%, A0's storms among them 6.4 of 8; trips whose full-ensemble count was under 9 in 10: 1.6, under 6 in 10: 0.4
+   11 versions, strong = 10 of 11: first 11 in the file: 7 trips, 7 prizes, 7 of them A0's storms | 30 random draws: mean 7.9 trips (range 5-10), 7.1 prizes = 91%, A0's storms among them 7.1 of 8; trips whose full-ensemble count was under 9 in 10: 1.0, under 6 in 10: 0.0
+   for reference, the full ensembles: A0 8 trips / 8 prizes; B 15 / 12
+
+D. same mornings, same target days, Jan 2017 - Dec 2019: 5-version reforecast count against the 21-version operational share (all pairs with either above 0)
+  all pairs (453 common mornings)
+     operational 9 in 10+ : reforecast 0..5 of 5 = [1, 2, 6, 5, 6, 22]
+     operational 6 to 9   : reforecast 0..5 of 5 = [6, 5, 8, 4, 11, 11]
+     operational 3 to 6   : reforecast 0..5 of 5 = [60, 29, 19, 9, 6, 7]
+     operational under 3  : reforecast 0..5 of 5 = [481, 130, 29, 7, 2, 1]
+  pairs whose timing works on the 21-version read (453 common mornings)
+     operational 9 in 10+ : reforecast 0..5 of 5 = [0, 0, 1, 4, 1, 0]
+     operational 6 to 9   : reforecast 0..5 of 5 = [0, 0, 2, 1, 0, 0]
+     operational 3 to 6   : reforecast 0..5 of 5 = [19, 4, 4, 1, 3, 0]
+     operational under 3  : reforecast 0..5 of 5 = [58, 7, 5, 0, 1, 0]
