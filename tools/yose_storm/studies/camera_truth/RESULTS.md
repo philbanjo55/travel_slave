@@ -63,3 +63,18 @@ Checks (all three independent):
 3. Why the uncovered storms were not flown (`checks/misses_classified.json`): of 52 uncovered storms in 2017-2026, 33 are under
    5 in, 3 outside the test, 9 had a dry day before but the forecast was too late or too weak, 7 began as rain running into the
    snow so the rule's "tomorrow dry" failed. 6 Apr 2020 should not count (park shut for COVID). Storm sizes mix the two stations.
+
+# Round 3 (24 Dec 2026): 116 more days, 792 in all
+
+`R3_MERGE_RESULTS.md`, `merged_all_r3.csv` (use this file from now on; `merged_all.csv` is rounds 1-2, kept so the earlier
+studies still reproduce), `labels/R3_*`, `blind_key_r3.csv`. The 116 days: the 70 trip days the re-grade study needed, and
+the 54 storm days round 2 had listed without a valley picture (re-labelled with one).
+
+- Storms seen by the valley camera 115 -> 125; with a camera-yes morning 71 -> 78 (4.3 a winter); all seven new ones are
+  storms of 1 to 2.5 in in winters 2023-2024. By size: 1-3 in 18 of 40; 3-6 in 16 of 29; 6-12 in 22 of 31; 12 in+ 22 of 25.
+- Winters 2017-2026: 47 shot storms (26 of 5 in+, unchanged); a strong-rule stay covers 7, a lower-bar stay 13 (unchanged).
+- Trips with a camera-yes morning: unchanged (strong 7 of 8, lower bar 13 of 15, reforecast 2 of 2 and 21 of 25).
+- Re-grade: trip counts unchanged in every cell; 7 unknown trips settled (4 yes, 3 no); 3 in at 7 in 10 is 17 of 19 final;
+  either forecast at 6 in 10 is 16 of 18. The verdicts stand.
+- Picture check of round 3 by eye (33 days): agree on 30; three majority-yes days would be "near" (2021-12-21, 2024-01-09,
+  2024-01-12) and four more are weak; with all seven read as near: 76 shot storms, 45 in 2017-2026.
