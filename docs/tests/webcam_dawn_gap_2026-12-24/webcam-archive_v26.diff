@@ -1,0 +1,196 @@
+--- index.orig.ts	2026-12-24 20:53:51.182714695 +0000
++++ index.ts	2026-12-24 21:22:50.778437172 +0000
+@@ -61,11 +61,38 @@
+ // POST {heal: code, reason?, dry?} runs one camera's healing now (dry = report only, writes nothing; a forced
+ // reason skips the stuck test and is refused on a voting camera unless dry);
+ // {only: code} captures just that camera (tests), with no backfill or prune.
++//
++// v26 (24 Dec 2026, the dawn gap): the platform stops a worker at 2 s of CPU (all its requests together) and drops
++// a request that has not answered in 150 s. A plain call ran the cameras as 8 fixed shards from inside one long
++// request, which shared a worker with the first shard: in the two hours when the Faroes and the Tetons are both
++// in daylight (14:37 and 15:37 UTC in December) that shard held 9 Faroes pictures (four of them 1080p since
++// 16 Dec) plus 4 Teton / Yosemite ones, the worker passed 2 s after 11 pictures ('CPU Time exceeded', 546) and
++// took the plain call down with it, so no other shard ran; on the good days the 150 s limit still cut shards 6-7,
++// and in any hour a worker that took a second shard could die partway through it. Now a plain call
++//  - works out which cameras are still due this hour itself (not night, no picture yet): nothing due = no calls;
++//  - sends them in small requests ({codes: [...]}): one camera that is read by Claude per request, the biggest
++//    pictures first (a 4K picture costs about 1 s of CPU by itself, so it must start in a fresh worker), then the
++//    voting ones, then the rest; cameras that are only saved (label_paused) go after them, up to SAVE_BATCH_MP
++//    megapixels a request. Measured 18-24 Dec: about 0.12 s of CPU per megapixel read, 0.08 s saved only; a
++//    worker takes a new request until it has used 1 s, so no request may need more than about 1 s;
++//  - starts no request after LEAD_START_MS and answers by LEAD_ANSWER_MS, never across the hour's end, and says
++//    which cameras are left; a later plain call the same hour (cron passes at :43 / :48 / :53, a Re-plan now)
++//    saves exactly those;
++//  - runs the backfill and the prune as their own last request ({codes: [], extras: true}).
++// {shard, shards} still works as before (the old fan-out's requests); {slot} on a sub-request makes it a no-op
++// once the hour has rolled.
+ 
+ const BUCKET = 'webcams';
+ const KEEP_DAYS = 7;
+ const NIGHT_ALT = -6;
+-const SHARDS = 8;
++const HEAVY_MP = 6;               // a read camera this big (megapixels) goes first, in a fresh worker
++const SAVE_BATCH_MP = 8;          // save-only cameras per request: up to this many megapixels (~0.65 s of CPU)
++const SAVE_BATCH_MAX = 8;         // and this many cameras
++const UNKNOWN_MP = 2;             // a camera with no recent picture counts as 1080p
++const LEAD_START_MS = 122_000;    // a plain call starts no new request after this
++const LEAD_ANSWER_MS = 143_000;   // and answers by this (the gateway gives up at 150 s)
++const SLOT_GUARD_MS = 20_000;     // nor in the last seconds of the hour (the picture would land in the next slot)
++const NEST_PER_MIN = 24;          // the platform allows 30 function-to-function calls a minute
+ const FETCH_TIMEOUT_MS = 20_000;
+ const TEMPLATE_STEP_MIN = 15;
+ const MODEL = Deno.env.get('CLAUDE_LABEL_MODEL') ?? 'claude-opus-5-5';
+@@ -388,36 +415,96 @@
+       return json({ ok: true, n: out.length, hills_agree_old: agree('old'), hills_agree_cached: agree('cached'), rows: out });
+     }
+     if (body.heal) return json(await healOne(String(body.heal), body.reason ?? null, body.dry === true));
+-    if (body.shard == null && !body.backfill && !body.only) {
++    const codesIn: string[] | null = Array.isArray(body.codes) ? body.codes.map(String) : null;
++    if (body.shard == null && !body.backfill && !body.only && !codesIn) {
++      // v26: the plain call (cron, planner_t_now) plans small requests of its own, one after another (v22: run at
++      // once they shared one worker's memory), and answers inside the gateway's 150 s. See the top of the file.
++      const t0 = Date.now(), at = new Date(t0);
+       const url = `${Deno.env.get('SUPABASE_URL')}/functions/v1/webcam-archive`;
+-      // One after another (v22): run at once, the shards shared one worker's memory and the Teton
+-      // ones (the 4K Kelly picture, Claude labels) died with WORKER_RESOURCE_LIMIT on 7 Nov.
+-      const parts: any[] = [];
+-      for (let i = 0; i < SHARDS; i++) {
+-        parts.push(await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+-                                      body: JSON.stringify({ ...body, shard: i, shards: SHARDS }) })
+-          .then(r => r.json()).catch(e => ({ ok: false, shard: i, error: String(e) })));
++      const sb = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
++      const slot0 = new Date(Date.UTC(at.getUTCFullYear(), at.getUTCMonth(), at.getUTCDate(), at.getUTCHours()));
++      const { data: camsL, error: lErr } = await sb.from('webcam_cameras').select('code,lat,lng,label_paused,votes').eq('active', true);
++      if (lErr) throw lErr;
++      const { data: have, error: hErr } = await sb.from('webcam_frames').select('camera_code')
++        .eq('captured_at', slot0.toISOString()).limit(5000);
++      if (hErr) throw hErr;
++      const done = new Set<string>((have ?? []).map((f: any) => f.camera_code));
++      // Still due this hour: the same two tests each request makes again for itself (night at the moment of the fetch,
++      // no picture yet), so a camera that turns out not to be due costs one cheap skip, never a second picture.
++      const due = [...(camsL ?? [])].sort((a: any, b: any) => String(a.code).localeCompare(String(b.code)))
++        .filter((c: any) => body.force === true
++          || (!done.has(c.code) && !(c.lat != null && sunAltitude(c.lat, c.lng, at) < NIGHT_ALT)));
++      // Picture sizes from recent hours (this morning, yesterday): a camera's CPU cost is its decode.
++      const sizeSlots = [1, 2, 20, 22, 24].map(h => new Date(slot0.getTime() - h * 3600_000).toISOString());
++      const { data: sizes } = await sb.from('webcam_frames').select('camera_code,width,height')
++        .in('captured_at', sizeSlots).not('width', 'is', null).limit(5000);
++      const mp = new Map<string, number>();
++      for (const f of (sizes ?? []) as any[]) mp.set(f.camera_code, Math.max(mp.get(f.camera_code) ?? 0, (f.width * f.height) / 1e6));
++      const mpOf = (c: any) => mp.get(c.code) ?? UNKNOWN_MP;
++      const bySize = (a: any, b: any) => mpOf(b) - mpOf(a);
++      // Read cameras one per request: the biggest pictures first, then the voting ones (the planner's camera look
++      // needs them within minutes), then the rest; save-only cameras after them, a few per request.
++      const read = due.filter((c: any) => !c.label_paused), saveOnly = due.filter((c: any) => c.label_paused).sort(bySize);
++      const light = read.filter((c: any) => mpOf(c) < HEAVY_MP);
++      const batches: string[][] = [...read.filter((c: any) => mpOf(c) >= HEAVY_MP).sort(bySize),
++        ...light.filter((c: any) => c.votes !== false).sort(bySize), ...light.filter((c: any) => c.votes === false).sort(bySize)]
++        .map((c: any) => [c.code]);
++      let cur: string[] = [], curMp = 0;
++      for (const c of saveOnly) {
++        if (cur.length && (curMp + mpOf(c) > SAVE_BATCH_MP || cur.length >= SAVE_BATCH_MAX)) { batches.push(cur); cur = []; curMp = 0; }
++        cur.push(c.code); curMp += mpOf(c);
++      }
++      if (cur.length) batches.push(cur);
++      const hourEnd = slot0.getTime() + 3600_000;
++      const startBy = Math.min(t0 + LEAD_START_MS, hourEnd - SLOT_GUARD_MS), answerBy = Math.min(t0 + LEAD_ANSWER_MS, hourEnd);
++      const starts: number[] = [];
++      const call = async (b: any) => {
++        while (starts.filter(t => t > Date.now() - 60_000).length >= NEST_PER_MIN && Date.now() < startBy) {
++          await new Promise(r => setTimeout(r, 500));
++        }
++        starts.push(Date.now());
++        return await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' },
++                                  body: JSON.stringify({ ...body, ...b, slot: slot0.toISOString() }),
++                                  signal: AbortSignal.timeout(Math.max(1_000, answerBy - Date.now())) })
++          .then(r => r.json()).catch(e => ({ ok: false, error: String(e) }));
++      };
++      const parts: any[] = [], left: string[] = [];
++      for (const codes of batches) {
++        if (Date.now() >= startBy) { left.push(...codes); continue; }
++        parts.push({ codes, ...(await call({ codes })) });
+       }
+-      return json({ ok: parts.every((x: any) => x.ok), shards: parts });
++      // The backfill and the prune (shard 0's extras until v25): their own request, when there is time left.
++      if (Date.now() < startBy) parts.push({ extras: true, ...(await call({ codes: [], extras: true })) });
++      return json({ ok: left.length === 0 && parts.every((x: any) => x.ok), slot: slot0.toISOString(),
++                    due: due.length, left, ms: Date.now() - t0, parts });
+     }
+-    const shards = Number(body.shards ?? 1), shard = Number(body.shard ?? 0), lead = shard === 0 && !body.only;
++    const shards = Number(body.shards ?? 1), shard = Number(body.shard ?? 0);
++    const lead = codesIn ? body.extras === true : shard === 0 && !body.only;
+     const supabase = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
+     const apiKey = Deno.env.get('CLAUDE_LABELS') === 'false' ? undefined : Deno.env.get('ANTHROPIC_API_KEY');
+     const claude = apiKey ? new Anthropic({ apiKey }) : null;
+ 
+-    // Calls left today under the cap.
+-    const dayStart = new Date(); dayStart.setUTCHours(0, 0, 0, 0);
+-    const { count: usedToday } = await supabase.from('webcam_frames').select('id', { count: 'exact', head: true })
+-      .like('label_model', 'claude%').gte('captured_at', dayStart.toISOString());
+-    let budget = Math.max(0, DAILY_CAP - (usedToday ?? 0));
+-    const { data: spentMonth } = await supabase.rpc('claude_spend_month');
+-    let spent = Number(spentMonth ?? 0);
++    // Calls left today under the cap. v26: looked up when a request first wants a reading (a plain call is many small
++    // requests now, and those that only save or skip never ask).
++    let budget = 0, spent = 0, capsRead = false;
++    const readCaps = async () => {
++      if (capsRead) return;
++      const dayStart = new Date(); dayStart.setUTCHours(0, 0, 0, 0);
++      const { count: usedToday } = await supabase.from('webcam_frames').select('id', { count: 'exact', head: true })
++        .like('label_model', 'claude%').gte('captured_at', dayStart.toISOString());
++      budget = Math.max(0, DAILY_CAP - (usedToday ?? 0));
++      const { data: spentMonth } = await supabase.rpc('claude_spend_month');
++      spent = Number(spentMonth ?? 0);
++      capsRead = true;
++    };
+     const tokens = { input: 0, output: 0 };
+     const tryLabel = async (cam: any, buf: Uint8Array) => {
+       // v18 (Phil, 6 Nov 2026): a camera can be saved without being read (webcam_cameras.label_paused;
+       // the Faroes cameras Nov-Mar, when only the off-season practice trip uses them).
+       if (cam.label_paused) return { lab: null, model: null, err: 'labels paused for this camera' };
+-      if (!claude || budget <= 0) return { lab: null, model: null, err: claude ? 'daily cap reached' : null };
++      if (!claude) return { lab: null, model: null, err: null };
++      await readCaps();
++      if (budget <= 0) return { lab: null, model: null, err: 'daily cap reached' };
+       if (spent >= MONTHLY_CAP_USD) return { lab: null, model: null, err: 'monthly spend cap reached' };
+       budget--;
+       try {
+@@ -440,6 +527,8 @@
+     // Captures are stamped to the hour so re-runs in the same hour are no-ops.
+     const now = new Date();
+     const slot = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), now.getUTCHours()));
++    // v26: a request planned for one hour does nothing once that hour is over.
++    if (body.slot && String(body.slot) !== slot.toISOString()) return json({ ok: true, slot: slot.toISOString(), skipped: 'hour rolled' });
+     const { data: cams, error: cErr } = await supabase.from('webcam_cameras').select('*').eq('active', true);
+     if (cErr) throw cErr;
+ 
+@@ -450,7 +539,8 @@
+ 
+     const results: any[] = [];
+     const mine = [...(cams ?? [])].sort((a: any, b: any) => String(a.code).localeCompare(String(b.code)))
+-      .filter((_: any, i: number) => i % shards === shard).filter((c: any) => !body.only || c.code === body.only);
++      .filter((c: any, i: number) => codesIn ? codesIn.includes(c.code) : i % shards === shard)
++      .filter((c: any) => !body.only || c.code === body.only);
+     let healMs = 0;
+     // v25: heal a stuck camera; never throws, never runs past the shard's 90 s healing budget.
+     const healCheck = async (cam: any, fetchFailed: boolean, alt: number | null) => {
+@@ -521,14 +611,17 @@
+ 
+     // v24: the hours the planner needs now (paid slots), for this shard's session cameras whose
+     // picture was taken before the need came up (Re-plan now after :37).
+-    const mySession = mine.filter((c: any) => c.label_by === 'session' && !c.label_paused).map((c: any) => c.code);
++    // v26: a plain call's extras request does this for every camera (a camera that already has its picture is in no
++    // other request of that call).
++    const pool: any[] = codesIn && body.extras === true ? (cams ?? []) : mine;
++    const mySession = pool.filter((c: any) => c.label_by === 'session' && !c.label_paused).map((c: any) => c.code);
+     if (claude && !body.backfill && paid.size && mySession.length) {
+       const { data: due } = await supabase.from('webcam_frames')
+         .select('id,camera_code,storage_path,captured_at').in('camera_code', mySession)
+         .in('captured_at', [...paid]).is('label', null).is('label_model', null)
+         .not('storage_path', 'is', null).eq('stale', false);
+       for (const f of due ?? []) {
+-        const cam = mine.find((c: any) => c.code === f.camera_code);
++        const cam = pool.find((c: any) => c.code === f.camera_code);
+         const { data: blob } = await supabase.storage.from(BUCKET).download(f.storage_path);
+         if (!cam || !blob) continue;
+         const l = await tryLabel(cam, new Uint8Array(await blob.arrayBuffer()));

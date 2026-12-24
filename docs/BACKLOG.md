@@ -55,6 +55,10 @@ Shipped 7 Dec evening: #41 Tell T resent-request guard (t-notes, live ~9:15 PM E
 
 ## Decision needed (you)
 
+**URGENT for the Tetons trip (found 24 Dec):**
+- **#63 Claude reading budget is used up:** $200 of $200 for December. Until 1 Jan the cameras are saved but not read, and the plan check and Tell T notes stop: that is the first four days of the trip. About $45-50 more covers 25-31 Dec. Your call (money): say a number and I set it.
+- **#64 Dawn camera pictures:** cause found (the hourly camera run dies at dawn when the Faroes and the Tetons are both in daylight; on 9 December mornings only 2 Teton cameras were saved). Fix ready: three extra passes an hour. Needs your go-ahead to switch on.
+
 **NEXT, after your nap, one at a time and in this order (you, 24 Dec: "do not forget 1-4 ... the thing we need to do next"):**
 
 1. **#61 Moulton barn shots: tidy up** (you, 24 Dec: "a lot are quite similar"): 10 shots on the stop. My picks (10 down to 8): drop T14 (same as T4) and T12 (same as T15); put T4 on T8's standing spot and T15 on T11's (same spot, two framings each); leave T13, T3, T10 and T9 (T9's photo looks like the other barn: your eye). Nothing changes until you say. Dropping a shot here drops it on the practice trips too.
