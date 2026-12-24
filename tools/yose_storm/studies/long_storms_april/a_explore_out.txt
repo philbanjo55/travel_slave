@@ -1,0 +1,479 @@
+share N K M entry | BIG: trips prize empty nothing | prize w/ park open | travel day 1 in+ | Feb19 trips w/ prize, Feb-Mar23 trips w/ prize | new vs strong (prize) | days || R5: trips prize empty nothing | Feb19 | new (prize) | travel day 1 in+
+0.6    5 5  7 E1 |  23  16   7  2 |  13 |  0 | 1 1 | 15 ( 8) |  6.3 ||  46  34  12  6 | 1 | 41 (29) | 0 <== both trains
+0.6    5 5  7 E2 |  29  17  12  3 |  15 |  0 | 1 1 | 21 (11) |  6.4 ||  55  34  21  9 | 1 | 50 (30) | 0 <== both trains
+0.6    5 5 10 E1 |  21  15   6  2 |  12 |  0 | 1 1 | 13 ( 7) |  7.4 ||  47  36  11  6 | 1 | 42 (31) | 0 <== both trains
+0.6    5 5 10 E2 |  26  18   8  3 |  15 |  0 | 1 1 | 18 (10) |  7.8 ||  56  40  16  7 | 1 | 51 (35) | 0 <== both trains
+0.6    5 5 14 E1 |  21  15   6  2 |  12 |  0 | 1 1 | 13 ( 7) |  8.6 ||  46  36  10  4 | 1 | 41 (31) | 0 <== both trains
+0.6    5 5 14 E2 |  25  19   6  2 |  16 |  0 | 1 1 | 16 (10) |  9.0 ||  55  42  13  5 | 1 | 50 (37) | 0 <== both trains
+0.6    5 7  7 E1 |  30  14  16  6 |  13 |  0 | 2 1 | 22 (10) |  6.5 ||  61  36  25 12 | 1 | 56 (32) | 0 <== both trains
+0.6    5 7  7 E2 |  32  11  21  7 |  10 |  0 | 1 1 | 24 ( 9) |  6.7 ||  75  31  44 23 | 1 | 70 (30) | 0 <== both trains
+0.6    5 7 10 E1 |  28  18  10  3 |  16 |  0 | 2 1 | 20 (12) |  8.3 ||  62  46  16  9 | 1 | 57 (41) | 0 <== both trains
+0.6    5 7 10 E2 |  30  18  12  4 |  16 |  0 | 2 1 | 22 (12) |  8.7 ||  73  48  25 14 | 1 | 68 (43) | 0 <== both trains
+0.6    5 7 14 E1 |  28  22   6  2 |  19 |  0 | 2 1 | 20 (14) |  9.7 ||  61  48  13  6 | 1 | 56 (43) | 0 <== both trains
+0.6    5 7 14 E2 |  29  23   6  2 |  20 |  0 | 2 1 | 21 (15) | 10.3 ||  71  50  21 10 | 1 | 66 (45) | 0 <== both trains
+0.6    8 5  7 E1 |   9   9   0  0 |   7 |  0 | 0 0 |  2 ( 2) |  6.1 ||  19  17   2  1 | 1 | 15 (13) | 2
+0.6    8 5  7 E2 |   9   8   1  0 |   7 |  0 | 0 0 |  2 ( 2) |  6.6 ||  23  19   4  1 | 1 | 19 (15) | 2
+0.6    8 5 10 E1 |   9   9   0  0 |   7 |  0 | 0 0 |  2 ( 2) |  6.3 ||  19  17   2  1 | 1 | 15 (13) | 2
+0.6    8 5 10 E2 |   9   9   0  0 |   7 |  0 | 0 0 |  2 ( 2) |  7.1 ||  23  20   3  1 | 1 | 19 (16) | 2
+0.6    8 5 14 E1 |   9   9   0  0 |   7 |  0 | 0 0 |  2 ( 2) |  6.3 ||  19  17   2  1 | 1 | 15 (13) | 2
+0.6    8 5 14 E2 |   9   9   0  0 |   7 |  0 | 0 0 |  2 ( 2) |  7.1 ||  23  20   3  1 | 1 | 19 (16) | 2
+0.6    8 7  7 E1 |  16  11   5  2 |   9 |  0 | 1 0 |  8 ( 5) |  6.4 ||  30  24   6  1 | 1 | 25 (19) | 1
+0.6    8 7  7 E2 |  17  10   7  2 |   9 |  0 | 1 0 |  9 ( 6) |  6.6 ||  38  23  15  6 | 1 | 34 (20) | 0
+0.6    8 7 10 E1 |  16  13   3  2 |  10 |  0 | 1 1 |  8 ( 6) |  7.4 ||  31  27   4  1 | 1 | 26 (22) | 1 <== both trains
+0.6    8 7 10 E2 |  17  13   4  2 |  11 |  0 | 1 0 |  9 ( 6) |  7.9 ||  38  29   9  5 | 1 | 33 (24) | 0
+0.6    8 7 14 E1 |  16  15   1  1 |  12 |  0 | 1 1 |  8 ( 7) |  8.1 ||  31  28   3  1 | 1 | 26 (23) | 1 <== both trains
+0.6    8 7 14 E2 |  17  16   1  1 |  13 |  0 | 1 1 |  9 ( 8) |  8.6 ||  37  30   7  3 | 1 | 32 (25) | 0 <== both trains
+0.6   12 5  7 E1 |   4   4   0  0 |   3 |  0 | 0 0 |  0 ( 0) |  6.5 ||  10  10   0  0 | 1 |  7 ( 7) | 1
+0.6   12 5  7 E2 |   4   4   0  0 |   3 |  0 | 0 0 |  0 ( 0) |  6.5 ||  12  12   0  0 | 1 |  9 ( 9) | 1
+0.6   12 5 10 E1 |   4   4   0  0 |   3 |  0 | 0 0 |  0 ( 0) |  6.8 ||  10  10   0  0 | 1 |  7 ( 7) | 1
+0.6   12 5 10 E2 |   4   4   0  0 |   3 |  0 | 0 0 |  0 ( 0) |  6.8 ||  12  12   0  0 | 1 |  9 ( 9) | 1
+0.6   12 5 14 E1 |   4   4   0  0 |   3 |  0 | 0 0 |  0 ( 0) |  6.8 ||  10  10   0  0 | 1 |  7 ( 7) | 1
+0.6   12 5 14 E2 |   4   4   0  0 |   3 |  0 | 0 0 |  0 ( 0) |  6.8 ||  12  12   0  0 | 1 |  9 ( 9) | 1
+0.6   12 7  7 E1 |   5   5   0  0 |   3 |  0 | 0 0 |  1 ( 1) |  6.6 ||  17  14   3  1 | 1 | 14 (11) | 1
+0.6   12 7  7 E2 |   5   4   1  0 |   3 |  0 | 0 0 |  1 ( 1) |  6.8 ||  21  15   6  2 | 1 | 18 (13) | 1
+0.6   12 7 10 E1 |   5   5   0  0 |   3 |  0 | 0 0 |  1 ( 1) |  7.0 ||  18  16   2  1 | 1 | 15 (13) | 1
+0.6   12 7 10 E2 |   5   5   0  0 |   3 |  0 | 0 0 |  1 ( 1) |  7.6 ||  22  19   3  1 | 1 | 18 (15) | 1
+0.6   12 7 14 E1 |   5   5   0  0 |   3 |  0 | 0 0 |  1 ( 1) |  7.0 ||  18  16   2  1 | 1 | 15 (13) | 1
+0.6   12 7 14 E2 |   5   5   0  0 |   3 |  0 | 0 0 |  1 ( 1) |  7.6 ||  22  20   2  1 | 1 | 18 (16) | 1
+0.7    5 5  7 E1 |  17  13   4  0 |  10 |  0 | 0 1 |  9 ( 5) |  6.1 ||  31  27   4  1 | 1 | 26 (22) | 1
+0.7    5 5  7 E2 |  20  14   6  0 |  12 |  0 | 0 1 | 12 ( 8) |  6.4 ||  38  28  10  3 | 1 | 33 (23) | 1
+0.7    5 5 10 E1 |  16  13   3  0 |  10 |  0 | 0 1 |  8 ( 5) |  7.1 ||  31  27   4  1 | 1 | 26 (22) | 1
+0.7    5 5 10 E2 |  19  16   3  0 |  13 |  0 | 0 1 | 11 ( 8) |  7.4 ||  38  31   7  2 | 1 | 33 (26) | 1
+0.7    5 5 14 E1 |  16  13   3  0 |  10 |  0 | 0 1 |  8 ( 5) |  7.9 ||  31  27   4  1 | 1 | 26 (22) | 1
+0.7    5 5 14 E2 |  19  16   3  0 |  13 |  0 | 0 1 | 10 ( 7) |  8.1 ||  38  32   6  2 | 1 | 33 (27) | 1
+0.7    5 7  7 E1 |  26  15  11  4 |  12 |  0 | 1 1 | 18 ( 9) |  6.3 ||  45  29  16  4 | 1 | 40 (25) | 0 <== both trains
+0.7    5 7  7 E2 |  29  13  16  5 |  12 |  0 | 1 1 | 21 (10) |  6.6 ||  54  26  28  9 | 1 | 50 (25) | 0 <== both trains
+0.7    5 7 10 E1 |  24  17   7  3 |  14 |  0 | 1 1 | 16 (10) |  7.8 ||  47  36  11  4 | 1 | 42 (31) | 0 <== both trains
+0.7    5 7 10 E2 |  27  18   9  4 |  15 |  0 | 1 1 | 19 (11) |  8.2 ||  56  40  16  7 | 1 | 51 (35) | 0 <== both trains
+0.7    5 7 14 E1 |  24  19   5  2 |  16 |  0 | 1 1 | 16 (11) |  8.9 ||  47  38   9  3 | 1 | 42 (33) | 0 <== both trains
+0.7    5 7 14 E2 |  26  21   5  2 |  18 |  0 | 1 1 | 18 (13) |  9.5 ||  55  41  14  5 | 1 | 50 (36) | 0 <== both trains
+0.7    8 5  7 E1 |   7   7   0  0 |   5 |  0 | 0 0 |  1 ( 1) |  6.1 ||  15  14   1  0 | 1 | 11 (10) | 2
+0.7    8 5  7 E2 |   7   6   1  0 |   5 |  0 | 0 0 |  1 ( 1) |  6.6 ||  17  15   2  0 | 1 | 13 (11) | 2
+0.7    8 5 10 E1 |   7   7   0  0 |   5 |  0 | 0 0 |  1 ( 1) |  6.4 ||  15  14   1  0 | 1 | 11 (10) | 2
+0.7    8 5 10 E2 |   7   7   0  0 |   5 |  0 | 0 0 |  1 ( 1) |  7.3 ||  17  16   1  0 | 1 | 13 (12) | 2
+0.7    8 5 14 E1 |   7   7   0  0 |   5 |  0 | 0 0 |  1 ( 1) |  6.4 ||  15  14   1  0 | 1 | 11 (10) | 2
+0.7    8 5 14 E2 |   7   7   0  0 |   5 |  0 | 0 0 |  1 ( 1) |  7.3 ||  17  16   1  0 | 1 | 13 (12) | 2
+0.7    8 7  7 E1 |  10   8   2  1 |   6 |  0 | 1 0 |  4 ( 3) |  6.3 ||  22  17   5  1 | 1 | 17 (12) | 2
+0.7    8 7  7 E2 |  12   6   6  1 |   5 |  0 | 1 0 |  6 ( 4) |  6.6 ||  27  19   8  2 | 1 | 23 (16) | 2
+0.7    8 7 10 E1 |  10   9   1  1 |   7 |  0 | 1 0 |  4 ( 3) |  7.0 ||  23  19   4  1 | 1 | 18 (14) | 2
+0.7    8 7 10 E2 |  12  10   2  1 |   8 |  0 | 1 0 |  6 ( 4) |  7.9 ||  28  24   4  1 | 1 | 23 (19) | 2
+0.7    8 7 14 E1 |  10  10   0  0 |   8 |  0 | 1 0 |  4 ( 4) |  7.4 ||  23  20   3  1 | 1 | 18 (15) | 2
+0.7    8 7 14 E2 |  12  12   0  0 |   9 |  0 | 1 1 |  6 ( 6) |  8.5 ||  27  24   3  1 | 1 | 22 (19) | 2 <== both trains
+0.7   12 5  7 E1 |   2   2   0  0 |   1 |  0 | 0 0 |  0 ( 0) |  7.0 ||   7   7   0  0 | 1 |  5 ( 5) | 0
+0.7   12 5  7 E2 |   2   2   0  0 |   1 |  0 | 0 0 |  0 ( 0) |  7.0 ||   9   9   0  0 | 1 |  7 ( 7) | 0
+0.7   12 5 10 E1 |   2   2   0  0 |   1 |  0 | 0 0 |  0 ( 0) |  7.5 ||   7   7   0  0 | 1 |  5 ( 5) | 0
+0.7   12 5 10 E2 |   2   2   0  0 |   1 |  0 | 0 0 |  0 ( 0) |  7.5 ||   9   9   0  0 | 1 |  7 ( 7) | 0
+0.7   12 5 14 E1 |   2   2   0  0 |   1 |  0 | 0 0 |  0 ( 0) |  7.5 ||   7   7   0  0 | 1 |  5 ( 5) | 0
+0.7   12 5 14 E2 |   2   2   0  0 |   1 |  0 | 0 0 |  0 ( 0) |  7.5 ||   9   9   0  0 | 1 |  7 ( 7) | 0
+0.7   12 7  7 E1 |   3   3   0  0 |   1 |  0 | 0 0 |  1 ( 1) |  7.0 ||  12  12   0  0 | 1 |  9 ( 9) | 1
+0.7   12 7  7 E2 |   3   2   1  0 |   1 |  0 | 0 0 |  1 ( 1) |  7.0 ||  15  15   0  0 | 1 | 12 (12) | 1
+0.7   12 7 10 E1 |   3   3   0  0 |   1 |  0 | 0 0 |  1 ( 1) |  7.7 ||  13  13   0  0 | 1 | 10 (10) | 1
+0.7   12 7 10 E2 |   3   3   0  0 |   1 |  0 | 0 0 |  1 ( 1) |  8.3 ||  16  16   0  0 | 1 | 13 (13) | 1
+0.7   12 7 14 E1 |   3   3   0  0 |   1 |  0 | 0 0 |  1 ( 1) |  7.7 ||  13  13   0  0 | 1 | 10 (10) | 1
+0.7   12 7 14 E2 |   3   3   0  0 |   1 |  0 | 0 0 |  1 ( 1) |  8.3 ||  16  16   0  0 | 1 | 13 (13) | 1
+0.8    5 5  7 E1 |  15  12   3  0 |   9 |  0 | 0 1 |  7 ( 4) |  6.1 ||  31  27   4  1 | 1 | 26 (22) | 1
+0.8    5 5  7 E2 |  16  11   5  0 |   9 |  0 | 0 1 |  8 ( 5) |  6.5 ||  38  28  10  3 | 1 | 33 (23) | 1
+0.8    5 5 10 E1 |  14  12   2  0 |   9 |  0 | 0 1 |  6 ( 4) |  6.9 ||  31  27   4  1 | 1 | 26 (22) | 1
+0.8    5 5 10 E2 |  15  13   2  0 |  10 |  0 | 0 1 |  7 ( 5) |  7.6 ||  38  31   7  2 | 1 | 33 (26) | 1
+0.8    5 5 14 E1 |  14  12   2  0 |   9 |  0 | 0 1 |  6 ( 4) |  7.6 ||  31  27   4  1 | 1 | 26 (22) | 1
+0.8    5 5 14 E2 |  15  13   2  0 |  10 |  0 | 0 1 |  7 ( 5) |  8.2 ||  38  32   6  2 | 1 | 33 (27) | 1
+0.8    5 7  7 E1 |  20  13   7  1 |  10 |  0 | 1 1 | 12 ( 7) |  6.1 ||  45  29  16  4 | 1 | 40 (25) | 0 <== both trains
+0.8    5 7  7 E2 |  23  12  11  1 |  10 |  0 | 1 1 | 15 ( 9) |  6.4 ||  54  26  28  9 | 1 | 50 (25) | 0 <== both trains
+0.8    5 7 10 E1 |  18  13   5  1 |  10 |  0 | 1 1 | 10 ( 6) |  7.4 ||  47  36  11  4 | 1 | 42 (31) | 0 <== both trains
+0.8    5 7 10 E2 |  22  15   7  1 |  12 |  0 | 1 1 | 14 ( 8) |  8.0 ||  56  40  16  7 | 1 | 51 (35) | 0 <== both trains
+0.8    5 7 14 E1 |  18  15   3  0 |  12 |  0 | 1 1 | 10 ( 7) |  8.4 ||  47  38   9  3 | 1 | 42 (33) | 0 <== both trains
+0.8    5 7 14 E2 |  21  18   3  0 |  15 |  0 | 1 1 | 13 (10) |  9.1 ||  55  41  14  5 | 1 | 50 (36) | 0 <== both trains
+0.8    8 5  7 E1 |   7   7   0  0 |   5 |  0 | 0 0 |  1 ( 1) |  6.1 ||  15  14   1  0 | 1 | 11 (10) | 2
+0.8    8 5  7 E2 |   7   6   1  0 |   5 |  0 | 0 0 |  1 ( 1) |  6.6 ||  17  15   2  0 | 1 | 13 (11) | 2
+0.8    8 5 10 E1 |   7   7   0  0 |   5 |  0 | 0 0 |  1 ( 1) |  6.4 ||  15  14   1  0 | 1 | 11 (10) | 2
+0.8    8 5 10 E2 |   7   7   0  0 |   5 |  0 | 0 0 |  1 ( 1) |  7.1 ||  17  16   1  0 | 1 | 13 (12) | 2
+0.8    8 5 14 E1 |   7   7   0  0 |   5 |  0 | 0 0 |  1 ( 1) |  6.4 ||  15  14   1  0 | 1 | 11 (10) | 2
+0.8    8 5 14 E2 |   7   7   0  0 |   5 |  0 | 0 0 |  1 ( 1) |  7.1 ||  17  16   1  0 | 1 | 13 (12) | 2
+0.8    8 7  7 E1 |   7   6   1  0 |   4 |  0 | 0 0 |  1 ( 1) |  6.4 ||  22  17   5  1 | 1 | 17 (12) | 2
+0.8    8 7  7 E2 |   7   3   4  0 |   2 |  0 | 0 0 |  1 ( 1) |  6.6 ||  27  19   8  2 | 1 | 23 (16) | 2
+0.8    8 7 10 E1 |   7   7   0  0 |   5 |  0 | 0 0 |  1 ( 1) |  7.0 ||  23  19   4  1 | 1 | 18 (14) | 2
+0.8    8 7 10 E2 |   7   7   0  0 |   5 |  0 | 0 0 |  1 ( 1) |  7.9 ||  28  24   4  1 | 1 | 23 (19) | 2
+0.8    8 7 14 E1 |   7   7   0  0 |   5 |  0 | 0 0 |  1 ( 1) |  7.0 ||  23  20   3  1 | 1 | 18 (15) | 2
+0.8    8 7 14 E2 |   7   7   0  0 |   5 |  0 | 0 0 |  1 ( 1) |  7.9 ||  27  24   3  1 | 1 | 22 (19) | 2
+0.8   12 5  7 E1 |   2   2   0  0 |   1 |  0 | 0 0 |  0 ( 0) |  7.0 ||   7   7   0  0 | 1 |  5 ( 5) | 0
+0.8   12 5  7 E2 |   2   2   0  0 |   1 |  0 | 0 0 |  0 ( 0) |  7.0 ||   9   9   0  0 | 1 |  7 ( 7) | 0
+0.8   12 5 10 E1 |   2   2   0  0 |   1 |  0 | 0 0 |  0 ( 0) |  7.5 ||   7   7   0  0 | 1 |  5 ( 5) | 0
+0.8   12 5 10 E2 |   2   2   0  0 |   1 |  0 | 0 0 |  0 ( 0) |  7.5 ||   9   9   0  0 | 1 |  7 ( 7) | 0
+0.8   12 5 14 E1 |   2   2   0  0 |   1 |  0 | 0 0 |  0 ( 0) |  7.5 ||   7   7   0  0 | 1 |  5 ( 5) | 0
+0.8   12 5 14 E2 |   2   2   0  0 |   1 |  0 | 0 0 |  0 ( 0) |  7.5 ||   9   9   0  0 | 1 |  7 ( 7) | 0
+0.8   12 7  7 E1 |   2   2   0  0 |   1 |  0 | 0 0 |  0 ( 0) |  7.0 ||  12  12   0  0 | 1 |  9 ( 9) | 1
+0.8   12 7  7 E2 |   2   1   1  0 |   1 |  0 | 0 0 |  0 ( 0) |  7.0 ||  15  15   0  0 | 1 | 12 (12) | 1
+0.8   12 7 10 E1 |   2   2   0  0 |   1 |  0 | 0 0 |  0 ( 0) |  7.5 ||  13  13   0  0 | 1 | 10 (10) | 1
+0.8   12 7 10 E2 |   2   2   0  0 |   1 |  0 | 0 0 |  0 ( 0) |  8.5 ||  16  16   0  0 | 1 | 13 (13) | 1
+0.8   12 7 14 E1 |   2   2   0  0 |   1 |  0 | 0 0 |  0 ( 0) |  7.5 ||  13  13   0  0 | 1 | 10 (10) | 1
+0.8   12 7 14 E2 |   2   2   0  0 |   1 |  0 | 0 0 |  0 ( 0) |  8.5 ||  16  16   0  0 | 1 | 13 (13) | 1
+0.9    5 5  7 E1 |  13  10   3  0 |   8 |  0 | 0 0 |  5 ( 2) |  6.2 ||  18  16   2  0 | 1 | 13 (11) | 1
+0.9    5 5  7 E2 |  14  11   3  0 |   9 |  0 | 0 0 |  6 ( 3) |  6.6 ||  22  16   6  0 | 1 | 17 (11) | 1
+0.9    5 5 10 E1 |  13  11   2  0 |   8 |  0 | 0 1 |  5 ( 3) |  7.0 ||  18  16   2  0 | 1 | 13 (11) | 1
+0.9    5 5 10 E2 |  14  12   2  0 |   9 |  0 | 0 1 |  6 ( 4) |  7.4 ||  22  19   3  0 | 1 | 17 (14) | 1
+0.9    5 5 14 E1 |  13  11   2  0 |   8 |  0 | 0 1 |  5 ( 3) |  7.7 ||  18  16   2  0 | 1 | 13 (11) | 1
+0.9    5 5 14 E2 |  14  12   2  0 |   9 |  0 | 0 1 |  6 ( 4) |  8.1 ||  22  20   2  0 | 1 | 17 (15) | 1
+0.9    5 7  7 E1 |  16  10   6  1 |   7 |  0 | 0 1 |  8 ( 4) |  6.2 ||  27  20   7  1 | 1 | 22 (16) | 1
+0.9    5 7  7 E2 |  17   9   8  1 |   7 |  0 | 0 1 |  9 ( 5) |  6.5 ||  32  19  13  2 | 1 | 27 (17) | 0
+0.9    5 7 10 E1 |  15  11   4  1 |   8 |  0 | 0 1 |  7 ( 4) |  7.6 ||  29  24   5  1 | 1 | 24 (19) | 1
+0.9    5 7 10 E2 |  16  12   4  1 |   9 |  0 | 0 1 |  8 ( 5) |  8.0 ||  34  29   5  1 | 1 | 29 (24) | 0
+0.9    5 7 14 E1 |  15  13   2  0 |  10 |  0 | 0 1 |  7 ( 5) |  8.6 ||  29  25   4  1 | 1 | 24 (20) | 1
+0.9    5 7 14 E2 |  16  14   2  0 |  11 |  0 | 0 1 |  8 ( 6) |  8.9 ||  33  29   4  1 | 1 | 28 (24) | 0
+0.9    8 5  7 E1 |   5   5   0  0 |   4 |  0 | 0 0 |  0 ( 0) |  6.0 ||   9   9   0  0 | 0 |  6 ( 6) | 0
+0.9    8 5  7 E2 |   5   5   0  0 |   4 |  0 | 0 0 |  0 ( 0) |  6.0 ||  11  11   0  0 | 0 |  8 ( 8) | 0
+0.9    8 5 10 E1 |   5   5   0  0 |   4 |  0 | 0 0 |  0 ( 0) |  6.2 ||   9   9   0  0 | 0 |  6 ( 6) | 0
+0.9    8 5 10 E2 |   5   5   0  0 |   4 |  0 | 0 0 |  0 ( 0) |  6.2 ||  11  11   0  0 | 0 |  8 ( 8) | 0
+0.9    8 5 14 E1 |   5   5   0  0 |   4 |  0 | 0 0 |  0 ( 0) |  6.2 ||   9   9   0  0 | 0 |  6 ( 6) | 0
+0.9    8 5 14 E2 |   5   5   0  0 |   4 |  0 | 0 0 |  0 ( 0) |  6.2 ||  11  11   0  0 | 0 |  8 ( 8) | 0
+0.9    8 7  7 E1 |   7   6   1  0 |   4 |  0 | 0 0 |  1 ( 1) |  6.4 ||  10  10   0  0 | 0 |  7 ( 7) | 0
+0.9    8 7  7 E2 |   7   5   2  0 |   4 |  0 | 0 0 |  1 ( 1) |  6.6 ||  12  10   2  0 | 0 |  9 ( 8) | 0
+0.9    8 7 10 E1 |   7   7   0  0 |   5 |  0 | 0 0 |  1 ( 1) |  7.0 ||  11  11   0  0 | 0 |  8 ( 8) | 0
+0.9    8 7 10 E2 |   7   7   0  0 |   5 |  0 | 0 0 |  1 ( 1) |  7.4 ||  13  13   0  0 | 0 | 10 (10) | 0
+0.9    8 7 14 E1 |   7   7   0  0 |   5 |  0 | 0 0 |  1 ( 1) |  7.0 ||  11  11   0  0 | 0 |  8 ( 8) | 0
+0.9    8 7 14 E2 |   7   7   0  0 |   5 |  0 | 0 0 |  1 ( 1) |  7.4 ||  13  13   0  0 | 0 | 10 (10) | 0
+0.9   12 5  7 E1 |   1   1   0  0 |   0 |  0 | 0 0 |  0 ( 0) |  7.0 ||   3   3   0  0 | 0 |  2 ( 2) | 0
+0.9   12 5  7 E2 |   1   1   0  0 |   0 |  0 | 0 0 |  0 ( 0) |  7.0 ||   4   4   0  0 | 0 |  3 ( 3) | 0
+0.9   12 5 10 E1 |   1   1   0  0 |   0 |  0 | 0 0 |  0 ( 0) |  7.0 ||   3   3   0  0 | 0 |  2 ( 2) | 0
+0.9   12 5 10 E2 |   1   1   0  0 |   0 |  0 | 0 0 |  0 ( 0) |  7.0 ||   4   4   0  0 | 0 |  3 ( 3) | 0
+0.9   12 5 14 E1 |   1   1   0  0 |   0 |  0 | 0 0 |  0 ( 0) |  7.0 ||   3   3   0  0 | 0 |  2 ( 2) | 0
+0.9   12 5 14 E2 |   1   1   0  0 |   0 |  0 | 0 0 |  0 ( 0) |  7.0 ||   4   4   0  0 | 0 |  3 ( 3) | 0
+0.9   12 7  7 E1 |   2   2   0  0 |   1 |  0 | 0 0 |  0 ( 0) |  7.0 ||   7   7   0  0 | 0 |  4 ( 4) | 0
+0.9   12 7  7 E2 |   2   1   1  0 |   1 |  0 | 0 0 |  0 ( 0) |  7.0 ||   9   9   0  0 | 0 |  6 ( 6) | 0
+0.9   12 7 10 E1 |   2   2   0  0 |   1 |  0 | 0 0 |  0 ( 0) |  7.5 ||   7   7   0  0 | 0 |  4 ( 4) | 0
+0.9   12 7 10 E2 |   2   2   0  0 |   1 |  0 | 0 0 |  0 ( 0) |  8.5 ||   9   9   0  0 | 0 |  6 ( 6) | 0
+0.9   12 7 14 E1 |   2   2   0  0 |   1 |  0 | 0 0 |  0 ( 0) |  7.5 ||   7   7   0  0 | 0 |  4 ( 4) | 0
+0.9   12 7 14 E2 |   2   2   0  0 |   1 |  0 | 0 0 |  0 ( 0) |  8.5 ||   9   9   0  0 | 0 |  6 ( 6) | 0
+0.8    5 5 10 E0 |  26  22   4  2 |  18 |  4 | 3 2 | 18 (14) |  7.2 ||  67  52  15  4 | 3 | 62 (47) | 8 <== both trains
+0.8    5 5 14 E0 |  25  22   3  1 |  19 |  3 | 3 1 | 17 (14) |  8.0 ||  67  55  12  2 | 3 | 62 (50) | 8 <== both trains
+0.8    5 7 10 E0 |  34  23  11  5 |  20 |  5 | 3 1 | 25 (15) |  7.7 ||  81  59  22 10 | 3 | 76 (54) | 10 <== both trains
+0.8    5 7 14 E0 |  32  27   5  1 |  24 |  5 | 3 1 | 23 (18) |  9.0 ||  76  58  18  7 | 3 | 71 (53) | 6 <== both trains
+0.8    8 5 10 E0 |  17  16   1  0 |  13 |  6 | 3 1 | 10 ( 9) |  6.3 ||  39  33   6  1 | 3 | 34 (28) | 10 <== both trains
+0.8    8 5 14 E0 |  17  16   1  0 |  13 |  6 | 3 1 | 10 ( 9) |  6.5 ||  39  34   5  1 | 3 | 33 (28) | 10 <== both trains
+0.8    8 7 10 E0 |  19  17   2  1 |  14 |  6 | 3 1 | 12 (10) |  7.1 ||  50  41   9  2 | 3 | 45 (36) | 9 <== both trains
+0.8    8 7 14 E0 |  19  17   2  0 |  14 |  6 | 3 1 | 11 ( 9) |  7.5 ||  49  42   7  2 | 3 | 43 (36) | 8 <== both trains
+0.8   12 5 10 E0 |  11  11   0  0 |   8 |  6 | 2 1 |  7 ( 7) |  5.5 ||  22  19   3  0 | 3 | 18 (15) | 6 <== both trains
+0.8   12 5 14 E0 |  11  11   0  0 |   8 |  6 | 2 1 |  7 ( 7) |  5.5 ||  22  20   2  0 | 3 | 18 (16) | 6 <== both trains
+0.8   12 7 10 E0 |  11  11   0  0 |   8 |  5 | 2 1 |  7 ( 7) |  6.2 ||  30  27   3  0 | 3 | 25 (22) | 7 <== both trains
+0.8   12 7 14 E0 |  11  11   0  0 |   8 |  5 | 2 1 |  7 ( 7) |  6.2 ||  30  28   2  0 | 3 | 25 (23) | 7 <== both trains
+0.9    5 5 10 E0 |  24  20   4  1 |  16 |  4 | 3 2 | 16 (12) |  6.8 ||  52  45   7  1 | 3 | 47 (40) | 14 <== both trains
+0.9    5 5 14 E0 |  23  20   3  1 |  17 |  3 | 3 1 | 15 (12) |  7.6 ||  53  48   5  1 | 3 | 47 (42) | 13 <== both trains
+0.9    5 7 10 E0 |  28  20   8  4 |  16 |  6 | 3 2 | 20 (13) |  7.8 ||  57  47  10  3 | 3 | 52 (42) | 10 <== both trains
+0.9    5 7 14 E0 |  26  22   4  1 |  19 |  5 | 3 1 | 18 (14) |  9.1 ||  59  52   7  2 | 3 | 53 (46) | 11 <== both trains
+0.9    8 5 10 E0 |  16  15   1  0 |  12 |  6 | 3 1 |  9 ( 8) |  5.9 ||  28  24   4  0 | 2 | 23 (19) | 6 <== both trains
+0.9    8 5 14 E0 |  16  15   1  0 |  12 |  6 | 3 1 |  9 ( 8) |  6.2 ||  28  25   3  0 | 2 | 22 (19) | 6 <== both trains
+0.9    8 7 10 E0 |  16  15   1  0 |  12 |  6 | 3 1 |  9 ( 8) |  6.7 ||  38  34   4  0 | 3 | 33 (29) | 9 <== both trains
+0.9    8 7 14 E0 |  16  15   1  0 |  12 |  6 | 3 1 |  9 ( 8) |  6.9 ||  38  35   3  0 | 3 | 32 (29) | 9 <== both trains
+0.9   12 5 10 E0 |   8   8   0  0 |   5 |  6 | 2 1 |  5 ( 5) |  5.5 ||  12  10   2  0 | 1 |  9 ( 7) | 2 <== both trains
+0.9   12 5 14 E0 |   8   8   0  0 |   5 |  6 | 2 1 |  5 ( 5) |  5.5 ||  12  11   1  0 | 1 |  9 ( 8) | 2 <== both trains
+0.9   12 7 10 E0 |  10  10   0  0 |   7 |  6 | 2 1 |  6 ( 6) |  5.9 ||  19  17   2  0 | 1 | 15 (13) | 4 <== both trains
+0.9   12 7 14 E0 |  10  10   0  0 |   7 |  6 | 2 1 |  6 ( 6) |  5.9 ||  19  18   1  0 | 1 | 15 (14) | 4 <== both trains
+
+== trips of a few settings, big forecasts
+-- N 8 in, K 7 d, M 10 d, E1, share 0.9:   7 trips (0.7/w) prize  7 empty  0 (nothing 0) | park open on prize day  5 (lodge guest 6) closed during stay 3 | travel day <1 in 7/7, lull entries 0 | first prize day 6 (max 8), days on site 7.0
+         long   decided 2017-01-16 (gefs11, 100%, middle 25 in) fly 17 Jan (travel-day snow 0.0 in) on site 18 Jan-25 Jan (8 d) | prize: 24 Jan (day 7)
+         long   decided 2018-02-26 (gefs11, 90%, middle 14 in) fly 27 Feb (travel-day snow 0.0 in) on site 28 Feb-05 Mar (6 d) | prize: 04 Mar (day 5)
+  NEW    long   decided 2021-01-22 (gefs, 90%, middle 15 in) fly 23 Jan (travel-day snow 0.0 in) on site 24 Jan-31 Jan (8 d) | prize: 30 Jan (day 7) | PARK CLOSED 9 of his days incl. arrival; prize with park open: no
+         long   decided 2021-12-10 (gefs, 97%, middle 12 in) fly 11 Dec (travel-day snow 0.0 in) on site 12 Dec-16 Dec (5 d) | prize: 15 Dec (day 4)
+         long   decided 2024-02-24 (gefs, 90%, middle 12 in) fly 25 Feb (travel-day snow 0.0 in) on site 26 Feb-05 Mar (9 d) | prize: 04 Mar (day 8) | PARK CLOSED 3 of his days; prize with park open: yes
+         long   decided 2025-03-09 (gefs, 94%, middle 11 in) fly 10 Mar (travel-day snow 0.0 in) on site 11 Mar-16 Mar (6 d) | prize: 15 Mar (day 5)
+         long   decided 2026-02-13 (gefs, 100%, middle 21 in) fly 14 Feb (travel-day snow 0.0 in) on site 15 Feb-21 Feb (7 d) | prize: 20 Feb (day 6) | PARK CLOSED 2 of his days; prize with park open: no
+   per winter (trips/with a prize): {2017: (1, 1), 2018: (1, 1), 2019: (0, 0), 2020: (0, 0), 2021: (1, 1), 2022: (1, 1), 2023: (0, 0), 2024: (1, 1), 2025: (1, 1), 2026: (1, 1)}
+-- N 5 in, K 7 d, M 14 d, E1, share 0.9:  15 trips (1.6/w) prize 13 empty  2 (nothing 0) | park open on prize day 10 (lodge guest 11) closed during stay 4 | travel day <1 in 15/15, lull entries 0 | first prize day 6 (max 13), days on site 8.6
+         long   decided 2017-01-16 (gefs11, 100%, middle 25 in) fly 17 Jan (travel-day snow 0.0 in) on site 18 Jan-25 Jan (8 d) | prize: 24 Jan (day 7)
+  NEW    long   decided 2017-02-14 (gefs11, 100%, middle 10 in) fly 15 Feb (travel-day snow 0.0 in) on site 16 Feb-01 Mar (14 d) | prize: 28 Feb (day 13)
+         long   decided 2017-03-02 (gefs11, 100%, middle 9 in) fly 03 Mar (travel-day snow 0.0 in) on site 04 Mar-08 Mar (5 d) | prize: 07 Mar (day 4)
+         long   decided 2018-02-26 (gefs11, 100%, middle 14 in) fly 27 Feb (travel-day snow 0.0 in) on site 28 Feb-05 Mar (6 d) | prize: 04 Mar (day 5)
+  NEW    long   decided 2018-03-11 (gefs11, 95%, middle 9 in) fly 12 Mar (travel-day snow 0.0 in) on site 13 Mar-18 Mar (6 d) | prize: 17 Mar (day 5)
+  NEW    long   decided 2019-11-24 (gefs11, 90%, middle 9 in) fly 25 Nov (travel-day snow 0.0 in) on site 26 Nov-09 Dec (14 d) | snow no view: -
+         long   decided 2020-01-13 (gefs11, 90%, middle 6 in) fly 14 Jan (travel-day snow 0.0 in) on site 15 Jan-18 Jan (4 d) | prize: 17 Jan (day 3)
+  NEW    long   decided 2021-01-22 (gefs, 97%, middle 15 in) fly 23 Jan (travel-day snow 0.0 in) on site 24 Jan-31 Jan (8 d) | prize: 30 Jan (day 7) | PARK CLOSED 9 of his days incl. arrival; prize with park open: no
+         long   decided 2021-12-10 (gefs, 100%, middle 12 in) fly 11 Dec (travel-day snow 0.0 in) on site 12 Dec-16 Dec (5 d) | prize: 15 Dec (day 4)
+  NEW    long   decided 2023-01-11 (gefs, 90%, middle 10 in) fly 12 Jan (travel-day snow 0.0 in) on site 13 Jan-18 Jan (6 d) | prize: 17 Jan (day 5) | more if he stays: 20 Jan
+  NEW    long   decided 2023-02-19 (gefs, 94%, middle 9 in) fly 20 Feb (travel-day snow 0.0 in) on site 21 Feb-03 Mar (11 d) | prize: 02 Mar (day 10) | PARK CLOSED 7 of his days; prize with park open: no
+  NEW    long   decided 2023-03-26 (gefs, 100%, middle 8 in) fly 27 Mar (travel-day snow 0.0 in) on site 28 Mar-10 Apr (14 d) | part: -
+         long   decided 2024-02-24 (gefs, 97%, middle 12 in) fly 25 Feb (travel-day snow 0.0 in) on site 26 Feb-05 Mar (9 d) | prize: 04 Mar (day 8) | PARK CLOSED 3 of his days; prize with park open: yes
+         long   decided 2025-03-03 (gefs, 94%, middle 9 in) fly 04 Mar (travel-day snow 0.0 in) on site 05 Mar-16 Mar (12 d) | prize: 15 Mar (day 11)
+         long   decided 2026-02-13 (gefs, 100%, middle 21 in) fly 14 Feb (travel-day snow 0.0 in) on site 15 Feb-21 Feb (7 d) | prize: 20 Feb (day 6) | PARK CLOSED 2 of his days; prize with park open: no
+   per winter (trips/with a prize): {2017: (3, 3), 2018: (2, 2), 2019: (0, 0), 2020: (2, 1), 2021: (1, 1), 2022: (1, 1), 2023: (3, 2), 2024: (1, 1), 2025: (1, 1), 2026: (1, 1)}
+-- N 8 in, K 7 d, M 10 d, E1, share 0.6:  16 trips (1.7/w) prize 13 empty  3 (nothing 2) | park open on prize day 10 (lodge guest 11) closed during stay 4 | travel day <1 in 16/16, lull entries 0 | first prize day 5 (max 10), days on site 7.4
+         long   decided 2017-01-16 (gefs11, 100%, middle 25 in) fly 17 Jan (travel-day snow 0.0 in) on site 18 Jan-25 Jan (8 d) | prize: 24 Jan (day 7)
+  NEW    long   decided 2017-02-14 (gefs11, 71%, middle 10 in) fly 15 Feb (travel-day snow 0.0 in) on site 16 Feb-25 Feb (10 d) | nothing: -
+         long   decided 2017-03-02 (gefs11, 67%, middle 9 in) fly 03 Mar (travel-day snow 0.0 in) on site 04 Mar-08 Mar (5 d) | prize: 07 Mar (day 4)
+  NEW    long   decided 2018-01-16 (gefs11, 62%, middle 10 in) fly 17 Jan (travel-day snow 0.0 in) on site 18 Jan-27 Jan (10 d) | nothing: -
+         long   decided 2018-02-26 (gefs11, 90%, middle 14 in) fly 27 Feb (travel-day snow 0.0 in) on site 28 Feb-05 Mar (6 d) | prize: 04 Mar (day 5)
+  NEW    long   decided 2018-03-11 (gefs11, 76%, middle 9 in) fly 12 Mar (travel-day snow 0.0 in) on site 13 Mar-18 Mar (6 d) | prize: 17 Mar (day 5)
+  NEW    long   decided 2019-02-06 (gefs11, 71%, middle 10 in) fly 07 Feb (travel-day snow 0.0 in) on site 08 Feb-12 Feb (5 d) | prize: 11 Feb (day 4)
+         long   decided 2020-01-10 (gefs11, 67%, middle 13 in) fly 11 Jan (travel-day snow 0.0 in) on site 12 Jan-18 Jan (7 d) | prize: 17 Jan (day 6)
+  NEW    long   decided 2021-01-22 (gefs, 90%, middle 15 in) fly 23 Jan (travel-day snow 0.0 in) on site 24 Jan-31 Jan (8 d) | prize: 30 Jan (day 7) | PARK CLOSED 9 of his days incl. arrival; prize with park open: no
+         long   decided 2021-12-10 (gefs, 97%, middle 12 in) fly 11 Dec (travel-day snow 0.0 in) on site 12 Dec-16 Dec (5 d) | prize: 15 Dec (day 4)
+  NEW    long   decided 2021-12-20 (gefs, 65%, middle 14 in) fly 21 Dec (travel-day snow 0.0 in) on site 22 Dec-27 Dec (6 d) | prize: 26 Dec (day 5) | more if he stays: 30 Dec
+  NEW    long   decided 2023-01-11 (gefs, 65%, middle 10 in) fly 12 Jan (travel-day snow 0.0 in) on site 13 Jan-18 Jan (6 d) | prize: 17 Jan (day 5) | more if he stays: 20 Jan
+  NEW    long   decided 2023-02-19 (gefs, 68%, middle 9 in) fly 20 Feb (travel-day snow 0.0 in) on site 21 Feb-02 Mar (10 d) | prize: 02 Mar (day 10) | PARK CLOSED 6 of his days; prize with park open: no
+         long   decided 2024-02-24 (gefs, 90%, middle 12 in) fly 25 Feb (travel-day snow 0.0 in) on site 26 Feb-05 Mar (9 d) | prize: 04 Mar (day 8) | PARK CLOSED 3 of his days; prize with park open: yes
+         long   decided 2025-03-03 (gefs, 61%, middle 9 in) fly 04 Mar (travel-day snow 0.0 in) on site 05 Mar-14 Mar (10 d) | part: -
+         long   decided 2026-02-13 (gefs, 100%, middle 21 in) fly 14 Feb (travel-day snow 0.0 in) on site 15 Feb-21 Feb (7 d) | prize: 20 Feb (day 6) | PARK CLOSED 2 of his days; prize with park open: no
+   per winter (trips/with a prize): {2017: (3, 2), 2018: (3, 2), 2019: (1, 1), 2020: (1, 1), 2021: (1, 1), 2022: (2, 2), 2023: (2, 2), 2024: (1, 1), 2025: (1, 0), 2026: (1, 1)}
+-- N 5 in, K 7 d, M 14 d, E1, share 0.6:  28 trips (2.9/w) prize 22 empty  6 (nothing 2) | park open on prize day 19 (lodge guest 20) closed during stay 6 | travel day <1 in 28/28, lull entries 3 | first prize day 7 (max 13), days on site 9.7
+  NEW    long   decided 2017-01-05 (gefs11, 67%, middle 7 in) fly 06 Jan (travel-day snow 0.0 in, LULL: snow before it) on site 07 Jan-14 Jan (8 d) | prize: 13 Jan (day 7) | PARK CLOSED 3 of his days; prize with park open: yes
+         long   decided 2017-01-16 (gefs11, 100%, middle 25 in) fly 17 Jan (travel-day snow 0.0 in) on site 18 Jan-25 Jan (8 d) | prize: 24 Jan (day 7)
+  NEW    long   decided 2017-02-14 (gefs11, 100%, middle 10 in) fly 15 Feb (travel-day snow 0.0 in) on site 16 Feb-01 Mar (14 d) | prize: 28 Feb (day 13)
+         long   decided 2017-03-02 (gefs11, 100%, middle 9 in) fly 03 Mar (travel-day snow 0.0 in) on site 04 Mar-08 Mar (5 d) | prize: 07 Mar (day 4)
+  NEW    long   decided 2018-01-16 (gefs11, 76%, middle 10 in) fly 17 Jan (travel-day snow 0.0 in) on site 18 Jan-31 Jan (14 d) | nothing: -
+         long   decided 2018-02-26 (gefs11, 100%, middle 14 in) fly 27 Feb (travel-day snow 0.0 in) on site 28 Feb-05 Mar (6 d) | prize: 04 Mar (day 5)
+  NEW    long   decided 2018-03-11 (gefs11, 95%, middle 9 in) fly 12 Mar (travel-day snow 0.0 in) on site 13 Mar-18 Mar (6 d) | prize: 17 Mar (day 5)
+  NEW    long   decided 2018-03-20 (gefs11, 62%, middle 6 in) fly 21 Mar (travel-day snow 0.0 in) on site 22 Mar-04 Apr (14 d) | part: -
+  NEW    long   decided 2018-11-26 (gefs11, 81%, middle 7 in) fly 27 Nov (travel-day snow 0.0 in) on site 28 Nov-03 Dec (6 d) | prize: 02 Dec (day 5)
+  NEW    long   decided 2019-01-03 (gefs11, 76%, middle 7 in) fly 04 Jan (travel-day snow 0.0 in) on site 05 Jan-18 Jan (14 d) | nothing: -
+  NEW    long   decided 2019-01-30 (gefs11, 62%, middle 6 in) fly 31 Jan (travel-day snow 0.0 in) on site 01 Feb-07 Feb (7 d) | prize: 06 Feb (day 6) | more if he stays: 11 Feb | PARK CLOSED 1 of his days; prize with park open: yes
+  NEW    long   decided 2019-02-10 (gefs11, 76%, middle 8 in) fly 11 Feb (travel-day snow 0.0 in, LULL: snow before it) on site 12 Feb-19 Feb (8 d) | prize: 18 Feb (day 7)
+  NEW    long   decided 2019-11-24 (gefs11, 90%, middle 9 in) fly 25 Nov (travel-day snow 0.0 in) on site 26 Nov-09 Dec (14 d) | snow no view: -
+         long   decided 2020-01-06 (gefs11, 67%, middle 6 in) fly 07 Jan (travel-day snow 0.0 in) on site 08 Jan-18 Jan (11 d) | prize: 17 Jan (day 10)
+  NEW    long   decided 2021-01-20 (gefs, 61%, middle 7 in) fly 21 Jan (travel-day snow 0.0 in) on site 22 Jan-31 Jan (10 d) | prize: 30 Jan (day 9) | PARK CLOSED 11 of his days incl. arrival; prize with park open: no
+  NEW    long   decided 2021-03-07 (gefs, 77%, middle 7 in) fly 08 Mar (travel-day snow 0.0 in) on site 09 Mar-17 Mar (9 d) | prize: 16 Mar (day 8)
+         long   decided 2021-12-10 (gefs, 100%, middle 12 in) fly 11 Dec (travel-day snow 0.0 in) on site 12 Dec-16 Dec (5 d) | prize: 15 Dec (day 4)
+  NEW    long   decided 2021-12-19 (gefs, 61%, middle 10 in) fly 20 Dec (travel-day snow 0.0 in) on site 21 Dec-27 Dec (7 d) | prize: 26 Dec (day 6) | more if he stays: 30 Dec
+  NEW    long   decided 2022-11-04 (gefs, 61%, middle 5 in) fly 05 Nov (travel-day snow 0.0 in) on site 06 Nov-10 Nov (5 d) | prize: 09 Nov (day 4)
+  NEW    long   decided 2022-11-28 (gefs, 65%, middle 5 in) fly 29 Nov (travel-day snow 0.0 in) on site 30 Nov-13 Dec (14 d) | prize: 12 Dec (day 13)
+  NEW    long   decided 2022-12-31 (gefs, 81%, middle 8 in) fly 01 Jan (travel-day snow 0.0 in) on site 02 Jan-15 Jan (14 d) | part: -
+  NEW    long   decided 2023-02-19 (gefs, 94%, middle 9 in) fly 20 Feb (travel-day snow 0.0 in) on site 21 Feb-03 Mar (11 d) | prize: 02 Mar (day 10) | PARK CLOSED 7 of his days; prize with park open: no
+  NEW    long   decided 2023-03-23 (gefs, 87%, middle 8 in) fly 24 Mar (travel-day snow 0.0 in, LULL: snow before it) on site 25 Mar-07 Apr (14 d) | part: -
+  NEW    long   decided 2023-12-31 (gefs, 81%, middle 8 in) fly 01 Jan (travel-day snow 0.0 in) on site 02 Jan-05 Jan (4 d) | prize: 04 Jan (day 3) | more if he stays: 07 Jan
+  NEW    long   decided 2024-01-29 (gefs, 74%, middle 7 in) fly 30 Jan (travel-day snow 0.0 in) on site 31 Jan-09 Feb (10 d) | prize: 08 Feb (day 9)
+         long   decided 2024-02-24 (gefs, 97%, middle 12 in) fly 25 Feb (travel-day snow 0.0 in) on site 26 Feb-05 Mar (9 d) | prize: 04 Mar (day 8) | PARK CLOSED 3 of his days; prize with park open: yes
+         long   decided 2025-03-03 (gefs, 94%, middle 9 in) fly 04 Mar (travel-day snow 0.0 in) on site 05 Mar-16 Mar (12 d) | prize: 15 Mar (day 11)
+         long   decided 2026-02-08 (gefs, 65%, middle 6 in) fly 09 Feb (travel-day snow 0.0 in) on site 10 Feb-21 Feb (12 d) | prize: 20 Feb (day 11) | PARK CLOSED 2 of his days; prize with park open: no
+   per winter (trips/with a prize): {2017: (4, 4), 2018: (4, 2), 2019: (4, 3), 2020: (2, 1), 2021: (2, 2), 2022: (2, 2), 2023: (5, 3), 2024: (3, 3), 2025: (1, 1), 2026: (1, 1)}
+-- N 8 in, K 7 d, M 14 d, E1, share 0.7:  10 trips (1.0/w) prize 10 empty  0 (nothing 0) | park open on prize day  8 (lodge guest 9) closed during stay 3 | travel day <1 in 10/10, lull entries 0 | first prize day 6 (max 13), days on site 7.4
+         long   decided 2017-01-16 (gefs11, 100%, middle 25 in) fly 17 Jan (travel-day snow 0.0 in) on site 18 Jan-25 Jan (8 d) | prize: 24 Jan (day 7)
+  NEW    long   decided 2017-02-14 (gefs11, 71%, middle 10 in) fly 15 Feb (travel-day snow 0.0 in) on site 16 Feb-01 Mar (14 d) | prize: 28 Feb (day 13)
+         long   decided 2018-02-26 (gefs11, 90%, middle 14 in) fly 27 Feb (travel-day snow 0.0 in) on site 28 Feb-05 Mar (6 d) | prize: 04 Mar (day 5)
+  NEW    long   decided 2018-03-11 (gefs11, 76%, middle 9 in) fly 12 Mar (travel-day snow 0.0 in) on site 13 Mar-18 Mar (6 d) | prize: 17 Mar (day 5)
+  NEW    long   decided 2019-02-06 (gefs11, 71%, middle 10 in) fly 07 Feb (travel-day snow 0.0 in) on site 08 Feb-12 Feb (5 d) | prize: 11 Feb (day 4) | more if he stays: 18 Feb
+  NEW    long   decided 2021-01-22 (gefs, 90%, middle 15 in) fly 23 Jan (travel-day snow 0.0 in) on site 24 Jan-31 Jan (8 d) | prize: 30 Jan (day 7) | PARK CLOSED 9 of his days incl. arrival; prize with park open: no
+         long   decided 2021-12-10 (gefs, 97%, middle 12 in) fly 11 Dec (travel-day snow 0.0 in) on site 12 Dec-16 Dec (5 d) | prize: 15 Dec (day 4)
+         long   decided 2024-02-24 (gefs, 90%, middle 12 in) fly 25 Feb (travel-day snow 0.0 in) on site 26 Feb-05 Mar (9 d) | prize: 04 Mar (day 8) | PARK CLOSED 3 of his days; prize with park open: yes
+         long   decided 2025-03-09 (gefs, 94%, middle 11 in) fly 10 Mar (travel-day snow 0.0 in) on site 11 Mar-16 Mar (6 d) | prize: 15 Mar (day 5)
+         long   decided 2026-02-13 (gefs, 100%, middle 21 in) fly 14 Feb (travel-day snow 0.0 in) on site 15 Feb-21 Feb (7 d) | prize: 20 Feb (day 6) | PARK CLOSED 2 of his days; prize with park open: no
+   per winter (trips/with a prize): {2017: (2, 2), 2018: (2, 2), 2019: (1, 1), 2020: (0, 0), 2021: (1, 1), 2022: (1, 1), 2023: (0, 0), 2024: (1, 1), 2025: (1, 1), 2026: (1, 1)}
+-- N 8 in, K 7 d, M 10 d, E0, share 0.9:  16 trips (1.7/w) prize 15 empty  1 (nothing 0) | park open on prize day 12 (lodge guest 13) closed during stay 6 | travel day <1 in 10/16, lull entries 1 | first prize day 6 (max 9), days on site 6.7
+  NEW    long   decided 2017-01-06 (gefs11, 95%, middle 17 in) fly 07 Jan (travel-day snow 0.0 in) on site 08 Jan-14 Jan (7 d) | prize: 13 Jan (day 6) | PARK CLOSED 3 of his days incl. arrival; prize with park open: yes
+         long   decided 2017-01-16 (gefs11, 100%, middle 25 in) fly 17 Jan (travel-day snow 0.0 in) on site 18 Jan-25 Jan (8 d) | prize: 24 Jan (day 7)
+         long   decided 2017-03-03 (gefs11, 90%, middle 10 in) fly 04 Mar (travel-day snow 2.2 in) on site 05 Mar-08 Mar (4 d) | prize: 07 Mar (day 3)
+         long   decided 2018-02-25 (gefs11, 100%, middle 17 in) fly 26 Feb (travel-day snow 0.5 in) on site 27 Feb-05 Mar (7 d) | prize: 04 Mar (day 6)
+  NEW    long   decided 2018-03-12 (gefs11, 95%, middle 16 in) fly 13 Mar (travel-day snow 0.0 in) on site 14 Mar-18 Mar (5 d) | prize: 17 Mar (day 4)
+  NEW    long   decided 2019-02-01 (gefs11, 95%, middle 17 in) fly 02 Feb (travel-day snow 2.5 in) on site 03 Feb-07 Feb (5 d) | prize: 06 Feb (day 4) | more if he stays: 11 Feb | PARK CLOSED 1 of his days; prize with park open: yes
+  NEW    long   decided 2019-02-08 (gefs11, 95%, middle 16 in) fly 09 Feb (travel-day snow 14.0 in, LULL: snow before it) on site 10 Feb-12 Feb (3 d) | prize: 11 Feb (day 2) | more if he stays: 18 Feb
+  NEW    long   decided 2019-02-13 (gefs11, 100%, middle 16 in) fly 14 Feb (travel-day snow 7.8 in) on site 15 Feb-19 Feb (5 d) | prize: 18 Feb (day 4)
+  NEW    long   decided 2019-11-25 (gefs11, 95%, middle 11 in) fly 26 Nov (travel-day snow 14.0 in) on site 27 Nov-06 Dec (10 d) | snow no view: -
+  NEW    long   decided 2021-01-21 (gefs, 90%, middle 17 in) fly 22 Jan (travel-day snow 0.0 in) on site 23 Jan-31 Jan (9 d) | prize: 30 Jan (day 8) | PARK CLOSED 10 of his days incl. arrival; prize with park open: no
+         long   decided 2021-12-10 (gefs, 97%, middle 12 in) fly 11 Dec (travel-day snow 0.0 in) on site 12 Dec-16 Dec (5 d) | prize: 15 Dec (day 4)
+  NEW    long   decided 2021-12-22 (gefs, 90%, middle 14 in) fly 23 Dec (travel-day snow 0.0 in) on site 24 Dec-27 Dec (4 d) | prize: 26 Dec (day 3) | more if he stays: 30 Dec
+  NEW    long   decided 2023-02-20 (gefs, 97%, middle 17 in) fly 21 Feb (travel-day snow 4.0 in) on site 22 Feb-03 Mar (10 d) | prize: 02 Mar (day 9) | PARK CLOSED 7 of his days; prize with park open: no
+         long   decided 2024-02-24 (gefs, 90%, middle 12 in) fly 25 Feb (travel-day snow 0.0 in) on site 26 Feb-05 Mar (9 d) | prize: 04 Mar (day 8) | PARK CLOSED 3 of his days; prize with park open: yes
+         long   decided 2025-03-08 (gefs, 90%, middle 11 in) fly 09 Mar (travel-day snow 0.0 in) on site 10 Mar-16 Mar (7 d) | prize: 15 Mar (day 6)
+         long   decided 2026-02-11 (gefs, 100%, middle 18 in) fly 12 Feb (travel-day snow 0.0 in) on site 13 Feb-21 Feb (9 d) | prize: 20 Feb (day 8) | PARK CLOSED 2 of his days; prize with park open: no
+   per winter (trips/with a prize): {2017: (3, 3), 2018: (2, 2), 2019: (3, 3), 2020: (1, 0), 2021: (1, 1), 2022: (2, 2), 2023: (1, 1), 2024: (1, 1), 2025: (1, 1), 2026: (1, 1)}
+
+== leave one winter out over the WIDER grid (exploratory), E1/E2 only
+  big long alone c=0.5:  28 trips (2.9/w) prize 22 empty  6 (nothing 2) | park open on prize day 19 (lodge guest 20) closed during stay 7 | travel day <1 in 28/28, lull entries 3 | first prize day 8 (max 13), days on site 10.4 | prize share range 68%-91% | new vs strong 20 (prize 14)
+      picked: [('N 5 in, K 7 d, M 14 d, E2, share 0.6', 9), ('N 5 in, K 7 d, M 14 d, E1, share 0.6', 1)]
+  big union c=0.5:  28 trips (2.9/w) prize 22 empty  6 (nothing 2) | park open on prize day 19 (lodge guest 20) closed during stay 7 | travel day <1 in 28/28, lull entries 3 | first prize day 8 (max 13), days on site 10.4 | vs strong alone +14 trips with a prize (+1.46 a winter), more in 100% of resamples (0.8 to 2.0)
+      picked: [('N 5 in, K 7 d, M 14 d, E2, share 0.6', 9), ('N 5 in, K 7 d, M 14 d, E1, share 0.6', 1)]
+  big long alone c=1.0:  28 trips (2.9/w) prize 22 empty  6 (nothing 2) | park open on prize day 19 (lodge guest 20) closed during stay 7 | travel day <1 in 28/28, lull entries 3 | first prize day 8 (max 13), days on site 10.4 | prize share range 68%-91% | new vs strong 20 (prize 14)
+      picked: [('N 5 in, K 7 d, M 14 d, E2, share 0.6', 9), ('N 5 in, K 7 d, M 14 d, E1, share 0.6', 1)]
+    long   decided 2017-01-05 (gefs11, 67%, middle 7 in) fly 06 Jan (travel-day snow 0.0 in, LULL: snow before it) on site 07 Jan-14 Jan (8 d) | prize: 13 Jan (day 7) | PARK CLOSED 3 of his days; prize with park open: yes
+    long   decided 2017-01-15 (gefs11, 95%, middle 12 in) fly 16 Jan (travel-day snow 0.0 in) on site 17 Jan-25 Jan (9 d) | prize: 24 Jan (day 8)
+    long   decided 2017-02-14 (gefs11, 100%, middle 10 in) fly 15 Feb (travel-day snow 0.0 in) on site 16 Feb-01 Mar (14 d) | prize: 28 Feb (day 13)
+    long   decided 2017-03-02 (gefs11, 100%, middle 9 in) fly 03 Mar (travel-day snow 0.0 in) on site 04 Mar-08 Mar (5 d) | prize: 07 Mar (day 4)
+    long   decided 2018-01-15 (gefs11, 67%, middle 7 in) fly 16 Jan (travel-day snow 0.0 in) on site 17 Jan-30 Jan (14 d) | nothing: -
+    long   decided 2018-02-22 (gefs11, 86%, middle 8 in) fly 23 Feb (travel-day snow 0.0 in, LULL: snow before it) on site 24 Feb-05 Mar (10 d) | prize: 04 Mar (day 9)
+    long   decided 2018-03-10 (gefs11, 90%, middle 10 in) fly 11 Mar (travel-day snow 0.0 in) on site 12 Mar-18 Mar (7 d) | prize: 17 Mar (day 6)
+    long   decided 2018-03-20 (gefs11, 62%, middle 6 in) fly 21 Mar (travel-day snow 0.0 in) on site 22 Mar-04 Apr (14 d) | part: -
+    long   decided 2018-11-26 (gefs11, 81%, middle 7 in) fly 27 Nov (travel-day snow 0.0 in) on site 28 Nov-03 Dec (6 d) | prize: 02 Dec (day 5)
+    long   decided 2019-01-03 (gefs11, 76%, middle 7 in) fly 04 Jan (travel-day snow 0.0 in) on site 05 Jan-18 Jan (14 d) | nothing: -
+    long   decided 2019-01-28 (gefs11, 62%, middle 6 in) fly 29 Jan (travel-day snow 0.0 in) on site 30 Jan-07 Feb (9 d) | prize: 06 Feb (day 8) | more if he stays: 11 Feb | PARK CLOSED 1 of his days; prize with park open: yes
+    long   decided 2019-02-10 (gefs11, 76%, middle 8 in) fly 11 Feb (travel-day snow 0.0 in, LULL: snow before it) on site 12 Feb-19 Feb (8 d) | prize: 18 Feb (day 7)
+    long   decided 2019-11-24 (gefs11, 90%, middle 9 in) fly 25 Nov (travel-day snow 0.0 in) on site 26 Nov-09 Dec (14 d) | snow no view: -
+    long   decided 2020-01-06 (gefs11, 67%, middle 6 in) fly 07 Jan (travel-day snow 0.0 in) on site 08 Jan-18 Jan (11 d) | prize: 17 Jan (day 10)
+    long   decided 2021-01-19 (gefs, 71%, middle 6 in) fly 20 Jan (travel-day snow 0.0 in) on site 21 Jan-31 Jan (11 d) | prize: 30 Jan (day 10) | PARK CLOSED 12 of his days incl. arrival; prize with park open: no
+    long   decided 2021-03-03 (gefs, 65%, middle 8 in) fly 04 Mar (travel-day snow 0.0 in) on site 05 Mar-17 Mar (13 d) | prize: 16 Mar (day 12)
+    long   decided 2021-12-09 (gefs, 100%, middle 10 in) fly 10 Dec (travel-day snow 0.0 in) on site 11 Dec-16 Dec (6 d) | prize: 15 Dec (day 5)
+    long   decided 2021-12-17 (gefs, 61%, middle 7 in) fly 18 Dec (travel-day snow 0.0 in) on site 19 Dec-27 Dec (9 d) | prize: 26 Dec (day 8) | more if he stays: 30 Dec
+    long   decided 2022-11-02 (gefs, 61%, middle 7 in) fly 03 Nov (travel-day snow 0.0 in) on site 04 Nov-10 Nov (7 d) | prize: 09 Nov (day 6)
+    long   decided 2022-11-28 (gefs, 65%, middle 5 in) fly 29 Nov (travel-day snow 0.0 in) on site 30 Nov-13 Dec (14 d) | prize: 12 Dec (day 13)
+    long   decided 2022-12-31 (gefs, 81%, middle 8 in) fly 01 Jan (travel-day snow 0.0 in) on site 02 Jan-15 Jan (14 d) | part: -
+    long   decided 2023-02-17 (gefs, 87%, middle 11 in) fly 18 Feb (travel-day snow 0.0 in) on site 19 Feb-03 Mar (13 d) | prize: 02 Mar (day 12) | PARK CLOSED 7 of his days; prize with park open: no
+    long   decided 2023-03-16 (gefs, 77%, middle 8 in) fly 17 Mar (travel-day snow 0.0 in) on site 18 Mar-31 Mar (14 d) | part: - | PARK CLOSED 1 of his days incl. arrival; prize with park open: no
+    long   decided 2023-12-31 (gefs, 81%, middle 8 in) fly 01 Jan (travel-day snow 0.0 in) on site 02 Jan-05 Jan (4 d) | prize: 04 Jan (day 3) | more if he stays: 07 Jan
+    long   decided 2024-01-29 (gefs, 74%, middle 7 in) fly 30 Jan (travel-day snow 0.0 in) on site 31 Jan-09 Feb (10 d) | prize: 08 Feb (day 9)
+    long   decided 2024-02-24 (gefs, 97%, middle 12 in) fly 25 Feb (travel-day snow 0.0 in) on site 26 Feb-05 Mar (9 d) | prize: 04 Mar (day 8) | PARK CLOSED 3 of his days; prize with park open: yes
+    long   decided 2025-03-03 (gefs, 94%, middle 9 in) fly 04 Mar (travel-day snow 0.0 in) on site 05 Mar-16 Mar (12 d) | prize: 15 Mar (day 11)
+    long   decided 2026-02-08 (gefs, 65%, middle 6 in) fly 09 Feb (travel-day snow 0.0 in) on site 10 Feb-21 Feb (12 d) | prize: 20 Feb (day 11) | PARK CLOSED 2 of his days; prize with park open: no
+  big union c=1.0:  28 trips (2.9/w) prize 22 empty  6 (nothing 2) | park open on prize day 19 (lodge guest 20) closed during stay 7 | travel day <1 in 28/28, lull entries 3 | first prize day 8 (max 13), days on site 10.4 | vs strong alone +14 trips with a prize (+1.46 a winter), more in 100% of resamples (0.8 to 2.0)
+      picked: [('N 5 in, K 7 d, M 14 d, E2, share 0.6', 9), ('N 5 in, K 7 d, M 14 d, E1, share 0.6', 1)]
+    long   decided 2017-01-05 (gefs11, 67%, middle 7 in) fly 06 Jan (travel-day snow 0.0 in, LULL: snow before it) on site 07 Jan-14 Jan (8 d) | prize: 13 Jan (day 7) | PARK CLOSED 3 of his days; prize with park open: yes
+    long   decided 2017-01-15 (gefs11, 95%, middle 12 in) fly 16 Jan (travel-day snow 0.0 in) on site 17 Jan-25 Jan (9 d) | prize: 24 Jan (day 8)
+    long   decided 2017-02-14 (gefs11, 100%, middle 10 in) fly 15 Feb (travel-day snow 0.0 in) on site 16 Feb-01 Mar (14 d) | prize: 28 Feb (day 13)
+    strong decided 2017-03-02 (gefs11, 100%) fly 03 Mar (travel-day snow 0.0 in) on site 04 Mar-07 Mar (4 d) | prize: 07 Mar (day 4)
+    long   decided 2018-01-15 (gefs11, 67%, middle 7 in) fly 16 Jan (travel-day snow 0.0 in) on site 17 Jan-30 Jan (14 d) | nothing: -
+    long   decided 2018-02-22 (gefs11, 86%, middle 8 in) fly 23 Feb (travel-day snow 0.0 in, LULL: snow before it) on site 24 Feb-05 Mar (10 d) | prize: 04 Mar (day 9)
+    long   decided 2018-03-10 (gefs11, 90%, middle 10 in) fly 11 Mar (travel-day snow 0.0 in) on site 12 Mar-18 Mar (7 d) | prize: 17 Mar (day 6)
+    long   decided 2018-03-20 (gefs11, 62%, middle 6 in) fly 21 Mar (travel-day snow 0.0 in) on site 22 Mar-04 Apr (14 d) | part: -
+    long   decided 2018-11-26 (gefs11, 81%, middle 7 in) fly 27 Nov (travel-day snow 0.0 in) on site 28 Nov-03 Dec (6 d) | prize: 02 Dec (day 5)
+    long   decided 2019-01-03 (gefs11, 76%, middle 7 in) fly 04 Jan (travel-day snow 0.0 in) on site 05 Jan-18 Jan (14 d) | nothing: -
+    long   decided 2019-01-28 (gefs11, 62%, middle 6 in) fly 29 Jan (travel-day snow 0.0 in) on site 30 Jan-07 Feb (9 d) | prize: 06 Feb (day 8) | more if he stays: 11 Feb | PARK CLOSED 1 of his days; prize with park open: yes
+    long   decided 2019-02-10 (gefs11, 76%, middle 8 in) fly 11 Feb (travel-day snow 0.0 in, LULL: snow before it) on site 12 Feb-19 Feb (8 d) | prize: 18 Feb (day 7)
+    long   decided 2019-11-24 (gefs11, 90%, middle 9 in) fly 25 Nov (travel-day snow 0.0 in) on site 26 Nov-09 Dec (14 d) | snow no view: -
+    long   decided 2020-01-06 (gefs11, 67%, middle 6 in) fly 07 Jan (travel-day snow 0.0 in) on site 08 Jan-18 Jan (11 d) | prize: 17 Jan (day 10)
+    long   decided 2021-01-19 (gefs, 71%, middle 6 in) fly 20 Jan (travel-day snow 0.0 in) on site 21 Jan-31 Jan (11 d) | prize: 30 Jan (day 10) | PARK CLOSED 12 of his days incl. arrival; prize with park open: no
+    long   decided 2021-03-03 (gefs, 65%, middle 8 in) fly 04 Mar (travel-day snow 0.0 in) on site 05 Mar-17 Mar (13 d) | prize: 16 Mar (day 12)
+    long   decided 2021-12-09 (gefs, 100%, middle 10 in) fly 10 Dec (travel-day snow 0.0 in) on site 11 Dec-16 Dec (6 d) | prize: 15 Dec (day 5)
+    long   decided 2021-12-17 (gefs, 61%, middle 7 in) fly 18 Dec (travel-day snow 0.0 in) on site 19 Dec-27 Dec (9 d) | prize: 26 Dec (day 8) | more if he stays: 30 Dec
+    long   decided 2022-11-02 (gefs, 61%, middle 7 in) fly 03 Nov (travel-day snow 0.0 in) on site 04 Nov-10 Nov (7 d) | prize: 09 Nov (day 6)
+    long   decided 2022-11-28 (gefs, 65%, middle 5 in) fly 29 Nov (travel-day snow 0.0 in) on site 30 Nov-13 Dec (14 d) | prize: 12 Dec (day 13)
+    long   decided 2022-12-31 (gefs, 81%, middle 8 in) fly 01 Jan (travel-day snow 0.0 in) on site 02 Jan-15 Jan (14 d) | part: -
+    long   decided 2023-02-17 (gefs, 87%, middle 11 in) fly 18 Feb (travel-day snow 0.0 in) on site 19 Feb-03 Mar (13 d) | prize: 02 Mar (day 12) | PARK CLOSED 7 of his days; prize with park open: no
+    long   decided 2023-03-16 (gefs, 77%, middle 8 in) fly 17 Mar (travel-day snow 0.0 in) on site 18 Mar-31 Mar (14 d) | part: - | PARK CLOSED 1 of his days incl. arrival; prize with park open: no
+    long   decided 2023-12-31 (gefs, 81%, middle 8 in) fly 01 Jan (travel-day snow 0.0 in) on site 02 Jan-05 Jan (4 d) | prize: 04 Jan (day 3) | more if he stays: 07 Jan
+    long   decided 2024-01-29 (gefs, 74%, middle 7 in) fly 30 Jan (travel-day snow 0.0 in) on site 31 Jan-09 Feb (10 d) | prize: 08 Feb (day 9)
+    long   decided 2024-02-24 (gefs, 97%, middle 12 in) fly 25 Feb (travel-day snow 0.0 in) on site 26 Feb-05 Mar (9 d) | prize: 04 Mar (day 8) | PARK CLOSED 3 of his days; prize with park open: yes
+    long   decided 2025-03-03 (gefs, 94%, middle 9 in) fly 04 Mar (travel-day snow 0.0 in) on site 05 Mar-16 Mar (12 d) | prize: 15 Mar (day 11)
+    long   decided 2026-02-08 (gefs, 65%, middle 6 in) fly 09 Feb (travel-day snow 0.0 in) on site 10 Feb-21 Feb (12 d) | prize: 20 Feb (day 11) | PARK CLOSED 2 of his days; prize with park open: no
+  big long alone c=2.0:  17 trips (1.8/w) prize 14 empty  3 (nothing 1) | park open on prize day 11 (lodge guest 12) closed during stay 4 | travel day <1 in 17/17, lull entries 1 | first prize day 7 (max 13), days on site 9.5 | prize share range 67%-100% | new vs strong 9 (prize 6)
+      picked: [('N 8 in, K 7 d, M 14 d, E2, share 0.6', 8), ('N 8 in, K 7 d, M 14 d, E1, share 0.6', 1), ('N 5 in, K 7 d, M 14 d, E2, share 0.8', 1)]
+  big union c=2.0:  16 trips (1.7/w) prize 13 empty  3 (nothing 1) | park open on prize day 10 (lodge guest 11) closed during stay 4 | travel day <1 in 16/16, lull entries 1 | first prize day 7 (max 13), days on site 9.4 | vs strong alone +5 trips with a prize (+0.52 a winter), more in 100% of resamples (0.2 to 0.8)
+      picked: [('N 8 in, K 7 d, M 14 d, E2, share 0.6', 7), ('N 8 in, K 7 d, M 14 d, E1, share 0.6', 1), ('N 8 in, K 7 d, M 14 d, E2, share 0.7', 1), ('N 5 in, K 7 d, M 14 d, E2, share 0.8', 1)]
+  R5 long alone c=0.5:  61 trips (3.0/w) prize 48 empty 13 (nothing 6) | park open on prize day 48 (lodge guest 48) closed during stay 2 | travel day <1 in 61/61, lull entries 2 | first prize day 6 (max 14), days on site 8.5 | prize share range 72%-85% | new vs strong 56 (prize 43)
+      picked: [('N 5 in, K 7 d, M 14 d, E1, share 0.6', 21)]
+  R5 union c=0.5:  61 trips (3.0/w) prize 48 empty 13 (nothing 6) | park open on prize day 48 (lodge guest 48) closed during stay 2 | travel day <1 in 61/61, lull entries 2 | first prize day 6 (max 14), days on site 8.5 | vs strong alone +43 trips with a prize (+2.15 a winter), more in 100% of resamples (1.57 to 2.52)
+      picked: [('N 5 in, K 7 d, M 14 d, E1, share 0.6', 21)]
+  R5 long alone c=1.0:  61 trips (3.0/w) prize 48 empty 13 (nothing 6) | park open on prize day 48 (lodge guest 48) closed during stay 2 | travel day <1 in 61/61, lull entries 2 | first prize day 6 (max 14), days on site 8.5 | prize share range 72%-85% | new vs strong 56 (prize 43)
+      picked: [('N 5 in, K 7 d, M 14 d, E1, share 0.6', 21)]
+    long   decided 2000-02-18 (reforecast, 100%, middle 13 in) fly 19 Feb (travel-day snow 0.0 in) on site 20 Feb-29 Feb (10 d) | prize: 28 Feb (day 9)
+    long   decided 2000-03-02 (reforecast, 100%, middle 8 in) fly 03 Mar (travel-day snow 0.0 in) on site 04 Mar-17 Mar (14 d) | nothing: -
+    long   decided 2001-01-06 (reforecast, 60%, middle 8 in) fly 07 Jan (travel-day snow 0.0 in) on site 08 Jan-13 Jan (6 d) | prize: 12 Jan (day 5)
+    long   decided 2001-01-19 (reforecast, 60%, middle 5 in) fly 20 Jan (travel-day snow 0.0 in) on site 21 Jan-26 Jan (6 d) | prize: 25 Jan (day 5) | more if he stays: 27 Jan
+    long   decided 2001-02-04 (reforecast, 80%, middle 9 in) fly 05 Feb (travel-day snow 0.0 in) on site 06 Feb-14 Feb (9 d) | prize: 13 Feb (day 8)
+    long   decided 2001-02-15 (reforecast, 60%, middle 5 in) fly 16 Feb (travel-day snow 0.0 in) on site 17 Feb-26 Feb (10 d) | prize: 25 Feb (day 9)
+    long   decided 2001-11-26 (reforecast, 100%, middle 12 in) fly 27 Nov (travel-day snow 0.0 in) on site 28 Nov-04 Dec (7 d) | prize: 03 Dec (day 6)
+    long   decided 2002-01-19 (reforecast, 60%, middle 6 in) fly 20 Jan (travel-day snow 0.0 in) on site 21 Jan-30 Jan (10 d) | prize: 29 Jan (day 9)
+    long   decided 2002-03-03 (reforecast, 80%, middle 6 in) fly 04 Mar (travel-day snow 0.0 in) on site 05 Mar-18 Mar (14 d) | prize: 18 Mar (day 14)
+    long   decided 2002-12-11 (reforecast, 100%, middle 9 in) fly 12 Dec (travel-day snow 0.0 in) on site 13 Dec-19 Dec (7 d) | prize: 18 Dec (day 6) | more if he stays: 21 Dec
+    long   decided 2002-12-24 (reforecast, 80%, middle 7 in) fly 25 Dec (travel-day snow 0.0 in) on site 26 Dec-08 Jan (14 d) | snow no view: -
+    long   decided 2003-03-30 (reforecast, 100%, middle 13 in) fly 31 Mar (travel-day snow 1.0 in) on site 01 Apr-04 Apr (4 d) | prize: 03 Apr (day 3) | more if he stays: 05 Apr
+    long   decided 2003-12-07 (reforecast, 100%, middle 8 in) fly 08 Dec (travel-day snow 0.0 in) on site 09 Dec-12 Dec (4 d) | prize: 11 Dec (day 3) | more if he stays: 15 Dec
+    long   decided 2003-12-26 (reforecast, 100%, middle 11 in) fly 27 Dec (travel-day snow 0.0 in) on site 28 Dec-04 Jan (8 d) | prize: 03 Jan (day 7)
+    long   decided 2004-01-25 (reforecast, 60%, middle 5 in) fly 26 Jan (travel-day snow 0.0 in) on site 27 Jan-05 Feb (10 d) | prize: 04 Feb (day 9)
+    long   decided 2004-02-18 (reforecast, 100%, middle 5 in) fly 19 Feb (travel-day snow 0.0 in) on site 20 Feb-28 Feb (9 d) | prize: 27 Feb (day 8)
+    long   decided 2004-12-24 (reforecast, 100%, middle 10 in) fly 25 Dec (travel-day snow 0.0 in) on site 26 Dec-06 Jan (12 d) | prize: 05 Jan (day 11)
+    long   decided 2005-12-28 (reforecast, 60%, middle 6 in) fly 29 Dec (travel-day snow 0.0 in) on site 30 Dec-12 Jan (14 d) | nothing: -
+    long   decided 2006-02-24 (reforecast, 100%, middle 14 in) fly 25 Feb (travel-day snow 0.0 in) on site 26 Feb-05 Mar (8 d) | prize: 04 Mar (day 7)
+    long   decided 2006-03-18 (reforecast, 60%, middle 7 in) fly 19 Mar (travel-day snow 0.0 in) on site 20 Mar-22 Mar (3 d) | prize: 21 Mar (day 2) | more if he stays: 29 Mar, 01 Apr
+    long   decided 2006-03-25 (reforecast, 60%, middle 6 in) fly 26 Mar (travel-day snow 0.0 in) on site 27 Mar-30 Mar (4 d) | prize: 29 Mar (day 3) | more if he stays: 01 Apr, 06 Apr
+    long   decided 2006-03-31 (reforecast, 60%, middle 5 in) fly 01 Apr (travel-day snow 0.0 in, LULL: snow before it) on site 02 Apr-07 Apr (6 d) | prize: 06 Apr (day 5)
+    long   decided 2007-02-19 (reforecast, 100%, middle 19 in) fly 20 Feb (travel-day snow 0.0 in) on site 21 Feb-25 Feb (5 d) | prize: 24 Feb (day 4) | more if he stays: 01 Mar
+    long   decided 2007-03-24 (reforecast, 80%, middle 6 in) fly 25 Mar (travel-day snow 0.0 in) on site 26 Mar-29 Mar (4 d) | prize: 28 Mar (day 3)
+    long   decided 2007-12-15 (reforecast, 60%, middle 6 in) fly 16 Dec (travel-day snow 0.0 in) on site 17 Dec-20 Dec (4 d) | prize: 19 Dec (day 3)
+    long   decided 2008-01-01 (reforecast, 100%, middle 20 in) fly 02 Jan (travel-day snow 0.0 in) on site 03 Jan-08 Jan (6 d) | prize: 07 Jan (day 5)
+    long   decided 2008-02-17 (reforecast, 100%, middle 12 in) fly 18 Feb (travel-day snow 0.0 in) on site 19 Feb-03 Mar (14 d) | part: -
+    long   decided 2008-12-10 (reforecast, 80%, middle 13 in) fly 11 Dec (travel-day snow 0.0 in) on site 12 Dec-17 Dec (6 d) | prize: 16 Dec (day 5)
+    long   decided 2008-12-19 (reforecast, 100%, middle 20 in) fly 20 Dec (travel-day snow 0.0 in, LULL: snow before it) on site 21 Dec-27 Dec (7 d) | prize: 26 Dec (day 6)
+    long   decided 2009-01-20 (reforecast, 80%, middle 8 in) fly 21 Jan (travel-day snow 0.0 in) on site 22 Jan-04 Feb (14 d) | part: -
+    long   decided 2009-02-06 (reforecast, 100%, middle 7 in) fly 07 Feb (travel-day snow 0.0 in) on site 08 Feb-11 Feb (4 d) | prize: 10 Feb (day 3) | more if he stays: 12 Feb, 18 Feb
+    long   decided 2009-12-04 (reforecast, 80%, middle 7 in) fly 05 Dec (travel-day snow 0.0 in) on site 06 Dec-09 Dec (4 d) | prize: 08 Dec (day 3)
+    long   decided 2010-01-14 (reforecast, 100%, middle 14 in) fly 15 Jan (travel-day snow 0.0 in) on site 16 Jan-24 Jan (9 d) | prize: 23 Jan (day 8)
+    long   decided 2010-02-06 (reforecast, 60%, middle 6 in) fly 07 Feb (travel-day snow 0.0 in) on site 08 Feb-21 Feb (14 d) | day off: -
+    long   decided 2010-02-24 (reforecast, 60%, middle 6 in) fly 25 Feb (travel-day snow 0.0 in) on site 26 Feb-06 Mar (9 d) | prize: 05 Mar (day 8)
+    long   decided 2010-03-28 (reforecast, 100%, middle 13 in) fly 29 Mar (travel-day snow 0.0 in) on site 30 Mar-02 Apr (4 d) | prize: 01 Apr (day 3) | more if he stays: 06 Apr
+    long   decided 2010-11-17 (reforecast, 100%, middle 17 in) fly 18 Nov (travel-day snow 0.0 in) on site 19 Nov-25 Nov (7 d) | prize: 24 Nov (day 6) | more if he stays: 28 Nov
+    long   decided 2010-12-26 (reforecast, 60%, middle 5 in) fly 27 Dec (travel-day snow 0.0 in) on site 28 Dec-31 Dec (4 d) | prize: 30 Dec (day 3) | more if he stays: 03 Jan
+    long   decided 2011-02-12 (reforecast, 100%, middle 19 in) fly 13 Feb (travel-day snow 0.0 in) on site 14 Feb-21 Feb (8 d) | prize: 20 Feb (day 7) | more if he stays: 26 Feb
+    long   decided 2011-02-22 (reforecast, 100%, middle 8 in) fly 23 Feb (travel-day snow 0.0 in) on site 24 Feb-27 Feb (4 d) | prize: 26 Feb (day 3)
+    long   decided 2011-03-13 (reforecast, 80%, middle 8 in) fly 14 Mar (travel-day snow 0.0 in) on site 15 Mar-28 Mar (14 d) | part: - | PARK CLOSED 4 of his days; prize with park open: no
+    long   decided 2012-01-17 (reforecast, 60%, middle 6 in) fly 18 Jan (travel-day snow 0.0 in) on site 19 Jan-01 Feb (14 d) | part: -
+    long   decided 2012-03-11 (reforecast, 100%, middle 14 in) fly 12 Mar (travel-day snow 0.0 in) on site 13 Mar-20 Mar (8 d) | prize: 19 Mar (day 7)
+    long   decided 2012-12-13 (reforecast, 100%, middle 6 in) fly 14 Dec (travel-day snow 0.0 in) on site 15 Dec-25 Dec (11 d) | prize: 24 Dec (day 10) | more if he stays: 27 Dec
+    long   decided 2014-03-29 (reforecast, 80%, middle 6 in) fly 30 Mar (travel-day snow 0.0 in) on site 31 Mar-04 Apr (5 d) | prize: 03 Apr (day 4)
+    long   decided 2015-12-08 (reforecast, 80%, middle 9 in) fly 09 Dec (travel-day snow 0.0 in) on site 10 Dec-15 Dec (6 d) | prize: 14 Dec (day 5)
+    long   decided 2015-12-16 (reforecast, 80%, middle 6 in) fly 17 Dec (travel-day snow 0.0 in) on site 18 Dec-26 Dec (9 d) | prize: 25 Dec (day 8)
+    long   decided 2016-01-02 (reforecast, 100%, middle 10 in) fly 03 Jan (travel-day snow 0.0 in) on site 04 Jan-09 Jan (6 d) | prize: 08 Jan (day 5)
+    long   decided 2016-01-27 (reforecast, 60%, middle 8 in) fly 28 Jan (travel-day snow 0.0 in) on site 29 Jan-02 Feb (5 d) | prize: 01 Feb (day 4)
+    long   decided 2016-03-01 (reforecast, 80%, middle 5 in) fly 02 Mar (travel-day snow 0.0 in) on site 03 Mar-16 Mar (14 d) | nothing: -
+    long   decided 2016-11-24 (reforecast, 60%, middle 6 in) fly 25 Nov (travel-day snow 0.0 in) on site 26 Nov-09 Dec (14 d) | nothing: -
+    long   decided 2017-01-16 (reforecast, 100%, middle 20 in) fly 17 Jan (travel-day snow 0.0 in) on site 18 Jan-25 Jan (8 d) | prize: 24 Jan (day 7)
+    long   decided 2017-02-14 (reforecast, 60%, middle 6 in) fly 15 Feb (travel-day snow 0.0 in) on site 16 Feb-01 Mar (14 d) | prize: 28 Feb (day 13)
+    long   decided 2017-03-02 (reforecast, 80%, middle 6 in) fly 03 Mar (travel-day snow 0.0 in) on site 04 Mar-08 Mar (5 d) | prize: 07 Mar (day 4)
+    long   decided 2018-02-26 (reforecast, 100%, middle 13 in) fly 27 Feb (travel-day snow 0.0 in) on site 28 Feb-05 Mar (6 d) | prize: 04 Mar (day 5)
+    long   decided 2018-03-08 (reforecast, 80%, middle 6 in) fly 09 Mar (travel-day snow 0.0 in) on site 10 Mar-18 Mar (9 d) | prize: 17 Mar (day 8)
+    long   decided 2018-11-26 (reforecast, 60%, middle 5 in) fly 27 Nov (travel-day snow 0.0 in) on site 28 Nov-03 Dec (6 d) | prize: 02 Dec (day 5)
+    long   decided 2019-01-03 (reforecast, 60%, middle 6 in) fly 04 Jan (travel-day snow 0.0 in) on site 05 Jan-18 Jan (14 d) | nothing: -
+    long   decided 2019-01-30 (reforecast, 80%, middle 8 in) fly 31 Jan (travel-day snow 0.0 in) on site 01 Feb-07 Feb (7 d) | prize: 06 Feb (day 6) | more if he stays: 11 Feb | PARK CLOSED 1 of his days; prize with park open: yes
+    long   decided 2019-11-24 (reforecast, 100%, middle 8 in) fly 25 Nov (travel-day snow 0.0 in) on site 26 Nov-09 Dec (14 d) | snow no view: -
+    long   decided 2019-12-19 (reforecast, 60%, middle 5 in) fly 20 Dec (travel-day snow 0.0 in) on site 21 Dec-03 Jan (14 d) | nothing: -
+  R5 union c=1.0:  61 trips (3.0/w) prize 48 empty 13 (nothing 6) | park open on prize day 48 (lodge guest 48) closed during stay 2 | travel day <1 in 61/61, lull entries 2 | first prize day 6 (max 14), days on site 8.5 | vs strong alone +43 trips with a prize (+2.15 a winter), more in 100% of resamples (1.57 to 2.52)
+      picked: [('N 5 in, K 7 d, M 14 d, E1, share 0.6', 21)]
+    long   decided 2000-02-18 (reforecast, 100%, middle 13 in) fly 19 Feb (travel-day snow 0.0 in) on site 20 Feb-29 Feb (10 d) | prize: 28 Feb (day 9)
+    long   decided 2000-03-02 (reforecast, 100%, middle 8 in) fly 03 Mar (travel-day snow 0.0 in) on site 04 Mar-17 Mar (14 d) | nothing: -
+    long   decided 2001-01-06 (reforecast, 60%, middle 8 in) fly 07 Jan (travel-day snow 0.0 in) on site 08 Jan-13 Jan (6 d) | prize: 12 Jan (day 5)
+    long   decided 2001-01-19 (reforecast, 60%, middle 5 in) fly 20 Jan (travel-day snow 0.0 in) on site 21 Jan-26 Jan (6 d) | prize: 25 Jan (day 5) | more if he stays: 27 Jan
+    long   decided 2001-02-04 (reforecast, 80%, middle 9 in) fly 05 Feb (travel-day snow 0.0 in) on site 06 Feb-14 Feb (9 d) | prize: 13 Feb (day 8)
+    long   decided 2001-02-15 (reforecast, 60%, middle 5 in) fly 16 Feb (travel-day snow 0.0 in) on site 17 Feb-26 Feb (10 d) | prize: 25 Feb (day 9)
+    long   decided 2001-11-26 (reforecast, 100%, middle 12 in) fly 27 Nov (travel-day snow 0.0 in) on site 28 Nov-04 Dec (7 d) | prize: 03 Dec (day 6)
+    long   decided 2002-01-19 (reforecast, 60%, middle 6 in) fly 20 Jan (travel-day snow 0.0 in) on site 21 Jan-30 Jan (10 d) | prize: 29 Jan (day 9)
+    long   decided 2002-03-03 (reforecast, 80%, middle 6 in) fly 04 Mar (travel-day snow 0.0 in) on site 05 Mar-18 Mar (14 d) | prize: 18 Mar (day 14)
+    long   decided 2002-12-11 (reforecast, 100%, middle 9 in) fly 12 Dec (travel-day snow 0.0 in) on site 13 Dec-19 Dec (7 d) | prize: 18 Dec (day 6) | more if he stays: 21 Dec
+    long   decided 2002-12-24 (reforecast, 80%, middle 7 in) fly 25 Dec (travel-day snow 0.0 in) on site 26 Dec-08 Jan (14 d) | snow no view: -
+    long   decided 2003-03-30 (reforecast, 100%, middle 13 in) fly 31 Mar (travel-day snow 1.0 in) on site 01 Apr-04 Apr (4 d) | prize: 03 Apr (day 3) | more if he stays: 05 Apr
+    long   decided 2003-12-07 (reforecast, 100%, middle 8 in) fly 08 Dec (travel-day snow 0.0 in) on site 09 Dec-12 Dec (4 d) | prize: 11 Dec (day 3) | more if he stays: 15 Dec
+    long   decided 2003-12-26 (reforecast, 100%, middle 11 in) fly 27 Dec (travel-day snow 0.0 in) on site 28 Dec-04 Jan (8 d) | prize: 03 Jan (day 7)
+    long   decided 2004-01-25 (reforecast, 60%, middle 5 in) fly 26 Jan (travel-day snow 0.0 in) on site 27 Jan-05 Feb (10 d) | prize: 04 Feb (day 9)
+    long   decided 2004-02-18 (reforecast, 100%, middle 5 in) fly 19 Feb (travel-day snow 0.0 in) on site 20 Feb-28 Feb (9 d) | prize: 27 Feb (day 8)
+    long   decided 2004-12-24 (reforecast, 100%, middle 10 in) fly 25 Dec (travel-day snow 0.0 in) on site 26 Dec-06 Jan (12 d) | prize: 05 Jan (day 11)
+    long   decided 2005-12-28 (reforecast, 60%, middle 6 in) fly 29 Dec (travel-day snow 0.0 in) on site 30 Dec-12 Jan (14 d) | nothing: -
+    long   decided 2006-02-24 (reforecast, 100%, middle 14 in) fly 25 Feb (travel-day snow 0.0 in) on site 26 Feb-05 Mar (8 d) | prize: 04 Mar (day 7)
+    long   decided 2006-03-18 (reforecast, 60%, middle 7 in) fly 19 Mar (travel-day snow 0.0 in) on site 20 Mar-22 Mar (3 d) | prize: 21 Mar (day 2) | more if he stays: 29 Mar, 01 Apr
+    long   decided 2006-03-25 (reforecast, 60%, middle 6 in) fly 26 Mar (travel-day snow 0.0 in) on site 27 Mar-30 Mar (4 d) | prize: 29 Mar (day 3) | more if he stays: 01 Apr, 06 Apr
+    long   decided 2006-03-31 (reforecast, 60%, middle 5 in) fly 01 Apr (travel-day snow 0.0 in, LULL: snow before it) on site 02 Apr-07 Apr (6 d) | prize: 06 Apr (day 5)
+    strong decided 2007-02-19 (reforecast, 100%) fly 20 Feb (travel-day snow 0.0 in) on site 21 Feb-24 Feb (4 d) | prize: 24 Feb (day 4)
+    long   decided 2007-03-24 (reforecast, 80%, middle 6 in) fly 25 Mar (travel-day snow 0.0 in) on site 26 Mar-29 Mar (4 d) | prize: 28 Mar (day 3)
+    long   decided 2007-12-15 (reforecast, 60%, middle 6 in) fly 16 Dec (travel-day snow 0.0 in) on site 17 Dec-20 Dec (4 d) | prize: 19 Dec (day 3)
+    long   decided 2008-01-01 (reforecast, 100%, middle 20 in) fly 02 Jan (travel-day snow 0.0 in) on site 03 Jan-08 Jan (6 d) | prize: 07 Jan (day 5)
+    long   decided 2008-02-17 (reforecast, 100%, middle 12 in) fly 18 Feb (travel-day snow 0.0 in) on site 19 Feb-03 Mar (14 d) | part: -
+    long   decided 2008-12-10 (reforecast, 80%, middle 13 in) fly 11 Dec (travel-day snow 0.0 in) on site 12 Dec-17 Dec (6 d) | prize: 16 Dec (day 5)
+    strong decided 2008-12-19 (reforecast, 100%) fly 20 Dec (travel-day snow 0.0 in, LULL: snow before it) on site 21 Dec-27 Dec (7 d) | prize: 26 Dec (day 6)
+    long   decided 2009-01-20 (reforecast, 80%, middle 8 in) fly 21 Jan (travel-day snow 0.0 in) on site 22 Jan-04 Feb (14 d) | part: -
+    long   decided 2009-02-06 (reforecast, 100%, middle 7 in) fly 07 Feb (travel-day snow 0.0 in) on site 08 Feb-11 Feb (4 d) | prize: 10 Feb (day 3) | more if he stays: 12 Feb, 18 Feb
+    long   decided 2009-12-04 (reforecast, 80%, middle 7 in) fly 05 Dec (travel-day snow 0.0 in) on site 06 Dec-09 Dec (4 d) | prize: 08 Dec (day 3)
+    long   decided 2010-01-14 (reforecast, 100%, middle 14 in) fly 15 Jan (travel-day snow 0.0 in) on site 16 Jan-24 Jan (9 d) | prize: 23 Jan (day 8)
+    long   decided 2010-02-06 (reforecast, 60%, middle 6 in) fly 07 Feb (travel-day snow 0.0 in) on site 08 Feb-21 Feb (14 d) | day off: -
+    long   decided 2010-02-24 (reforecast, 60%, middle 6 in) fly 25 Feb (travel-day snow 0.0 in) on site 26 Feb-06 Mar (9 d) | prize: 05 Mar (day 8)
+    long   decided 2010-03-28 (reforecast, 100%, middle 13 in) fly 29 Mar (travel-day snow 0.0 in) on site 30 Mar-02 Apr (4 d) | prize: 01 Apr (day 3) | more if he stays: 06 Apr
+    long   decided 2010-11-17 (reforecast, 100%, middle 17 in) fly 18 Nov (travel-day snow 0.0 in) on site 19 Nov-25 Nov (7 d) | prize: 24 Nov (day 6) | more if he stays: 28 Nov
+    long   decided 2010-12-26 (reforecast, 60%, middle 5 in) fly 27 Dec (travel-day snow 0.0 in) on site 28 Dec-31 Dec (4 d) | prize: 30 Dec (day 3) | more if he stays: 03 Jan
+    long   decided 2011-02-12 (reforecast, 100%, middle 19 in) fly 13 Feb (travel-day snow 0.0 in) on site 14 Feb-21 Feb (8 d) | prize: 20 Feb (day 7) | more if he stays: 26 Feb
+    long   decided 2011-02-22 (reforecast, 100%, middle 8 in) fly 23 Feb (travel-day snow 0.0 in) on site 24 Feb-27 Feb (4 d) | prize: 26 Feb (day 3)
+    long   decided 2011-03-13 (reforecast, 80%, middle 8 in) fly 14 Mar (travel-day snow 0.0 in) on site 15 Mar-28 Mar (14 d) | part: - | PARK CLOSED 4 of his days; prize with park open: no
+    long   decided 2012-01-17 (reforecast, 60%, middle 6 in) fly 18 Jan (travel-day snow 0.0 in) on site 19 Jan-01 Feb (14 d) | part: -
+    long   decided 2012-03-11 (reforecast, 100%, middle 14 in) fly 12 Mar (travel-day snow 0.0 in) on site 13 Mar-20 Mar (8 d) | prize: 19 Mar (day 7)
+    long   decided 2012-12-13 (reforecast, 100%, middle 6 in) fly 14 Dec (travel-day snow 0.0 in) on site 15 Dec-25 Dec (11 d) | prize: 24 Dec (day 10) | more if he stays: 27 Dec
+    long   decided 2014-03-29 (reforecast, 80%, middle 6 in) fly 30 Mar (travel-day snow 0.0 in) on site 31 Mar-04 Apr (5 d) | prize: 03 Apr (day 4)
+    long   decided 2015-12-08 (reforecast, 80%, middle 9 in) fly 09 Dec (travel-day snow 0.0 in) on site 10 Dec-15 Dec (6 d) | prize: 14 Dec (day 5)
+    long   decided 2015-12-16 (reforecast, 80%, middle 6 in) fly 17 Dec (travel-day snow 0.0 in) on site 18 Dec-26 Dec (9 d) | prize: 25 Dec (day 8)
+    long   decided 2016-01-02 (reforecast, 100%, middle 10 in) fly 03 Jan (travel-day snow 0.0 in) on site 04 Jan-09 Jan (6 d) | prize: 08 Jan (day 5)
+    long   decided 2016-01-27 (reforecast, 60%, middle 8 in) fly 28 Jan (travel-day snow 0.0 in) on site 29 Jan-02 Feb (5 d) | prize: 01 Feb (day 4)
+    long   decided 2016-03-01 (reforecast, 80%, middle 5 in) fly 02 Mar (travel-day snow 0.0 in) on site 03 Mar-16 Mar (14 d) | nothing: -
+    long   decided 2016-11-24 (reforecast, 60%, middle 6 in) fly 25 Nov (travel-day snow 0.0 in) on site 26 Nov-09 Dec (14 d) | nothing: -
+    long   decided 2017-01-16 (reforecast, 100%, middle 20 in) fly 17 Jan (travel-day snow 0.0 in) on site 18 Jan-25 Jan (8 d) | prize: 24 Jan (day 7)
+    long   decided 2017-02-14 (reforecast, 60%, middle 6 in) fly 15 Feb (travel-day snow 0.0 in) on site 16 Feb-01 Mar (14 d) | prize: 28 Feb (day 13)
+    long   decided 2017-03-02 (reforecast, 80%, middle 6 in) fly 03 Mar (travel-day snow 0.0 in) on site 04 Mar-08 Mar (5 d) | prize: 07 Mar (day 4)
+    long   decided 2018-02-26 (reforecast, 100%, middle 13 in) fly 27 Feb (travel-day snow 0.0 in) on site 28 Feb-05 Mar (6 d) | prize: 04 Mar (day 5)
+    long   decided 2018-03-08 (reforecast, 80%, middle 6 in) fly 09 Mar (travel-day snow 0.0 in) on site 10 Mar-18 Mar (9 d) | prize: 17 Mar (day 8)
+    long   decided 2018-11-26 (reforecast, 60%, middle 5 in) fly 27 Nov (travel-day snow 0.0 in) on site 28 Nov-03 Dec (6 d) | prize: 02 Dec (day 5)
+    long   decided 2019-01-03 (reforecast, 60%, middle 6 in) fly 04 Jan (travel-day snow 0.0 in) on site 05 Jan-18 Jan (14 d) | nothing: -
+    long   decided 2019-01-30 (reforecast, 80%, middle 8 in) fly 31 Jan (travel-day snow 0.0 in) on site 01 Feb-07 Feb (7 d) | prize: 06 Feb (day 6) | more if he stays: 11 Feb | PARK CLOSED 1 of his days; prize with park open: yes
+    long   decided 2019-11-24 (reforecast, 100%, middle 8 in) fly 25 Nov (travel-day snow 0.0 in) on site 26 Nov-09 Dec (14 d) | snow no view: -
+    long   decided 2019-12-19 (reforecast, 60%, middle 5 in) fly 20 Dec (travel-day snow 0.0 in) on site 21 Dec-03 Jan (14 d) | nothing: -
+  R5 long alone c=2.0:  48 trips (2.4/w) prize 35 empty 13 (nothing 6) | park open on prize day 35 (lodge guest 35) closed during stay 2 | travel day <1 in 47/48, lull entries 2 | first prize day 5 (max 13), days on site 8.8 | prize share range 65%-80% | new vs strong 43 (prize 30)
+      picked: [('N 5 in, K 7 d, M 14 d, E1, share 0.6', 12), ('N 8 in, K 7 d, M 14 d, E1, share 0.6', 9)]
+  R5 union c=2.0:  48 trips (2.4/w) prize 35 empty 13 (nothing 6) | park open on prize day 35 (lodge guest 35) closed during stay 2 | travel day <1 in 47/48, lull entries 2 | first prize day 5 (max 13), days on site 8.8 | vs strong alone +30 trips with a prize (+1.50 a winter), more in 100% of resamples (1.05 to 1.86)
+      picked: [('N 5 in, K 7 d, M 14 d, E1, share 0.6', 12), ('N 8 in, K 7 d, M 14 d, E1, share 0.6', 9)]

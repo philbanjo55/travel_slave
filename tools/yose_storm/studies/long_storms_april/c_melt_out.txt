@@ -1,0 +1,48 @@
+strict prize days in the record with a depth report that morning: 111 (valley 55, Hetch Hetchy standing in 56)
+time of year | prize days | fresh snow (in) | depth prize morning | next morning | 2 mornings after | share of depth kept to next morning | next morning under 2 in | under half | station max temp on the prize day (C) | noon sun height
+  Nov        |   8 |  4.0 |  3.5 |  2.0 (n 8) |  3.0 | 60% | 4/8 | 3/7 |  2.8 (n 7) | 32 deg
+  Dec-Feb    |  69 |  7.0 |  8.0 |  7.0 (n 62) |  7.5 | 84% | 12/62 | 10/60 |  2.8 (n 64) | 31 deg
+  Mar 1-15   |  12 |  6.2 |  7.5 |  5.0 (n 9) |  2.0 | 62% | 2/9 | 1/8 |  7.8 (n 11) | 47 deg
+  Mar 16-31  |  10 |  4.0 |  3.5 |  0.0 (n 9) |  0.0 | 11% | 6/9 | 4/6 |  7.8 (n 10) | 53 deg
+  Apr        |  11 |  4.0 |  3.0 |  0.0 (n 8) |  0.0 | 0% | 7/8 | 5/6 | 10.8 (n 10) | 59 deg
+  other      |   1 |  0.0 |  0.0 |  0.0 (n 1) |  0.0 | nan% | 1/1 | 0/0 | 11.1 (n 1) | 
+
+new snow only (no old snow under it: depth two mornings before the prize under 1 in), to compare like with like:
+  Nov        |   4 prize days | depth prize morning  3.0 in | kept to the next morning 33% | bare (under 1 in) the next morning 3/4
+  Dec-Feb    |  27 prize days | depth prize morning  5.0 in | kept to the next morning 63% | bare (under 1 in) the next morning 10/26
+  Mar 1-15   |   1 prize days | depth prize morning 14.0 in | kept to the next morning 57% | bare (under 1 in) the next morning 0/1
+  Mar 16-31  |   6 prize days | depth prize morning  2.5 in | kept to the next morning 0% | bare (under 1 in) the next morning 5/6
+  Apr        |   7 prize days | depth prize morning  3.0 in | kept to the next morning 0% | bare (under 1 in) the next morning 6/7
+  other      |   1 prize days | depth prize morning  0.0 in | kept to the next morning nan% | bare (under 1 in) the next morning 1/1
+
+every prize day from 10 March on:
+  2002-03-18 (valley) fresh  3.0 in | depth before  1.0 | prize morning  3.0 | next  0.0 | +2  -  | max temp  8.3 C (ERA5 cell 6.3)
+  2003-04-03 (hetch ) fresh  6.0 in | depth before  0.0 | prize morning  7.0 | next  8.0 | +2  3.0 | max temp  6.7 C (ERA5 cell 4.7)
+  2003-04-05 (valley) fresh  5.0 in | depth before  -  | prize morning  5.0 | next  -  | +2  -  | max temp  8.9 C (ERA5 cell 5.3)
+  2005-04-04 (hetch ) fresh  3.0 in | depth before  0.0 | prize morning  3.0 | next  0.0 | +2  0.0 | max temp 11.7 C (ERA5 cell 8.5)
+  2005-04-09 (hetch ) fresh  3.0 in | depth before  0.0 | prize morning  3.0 | next  0.0 | +2  0.0 | max temp 11.1 C (ERA5 cell 9.0)
+  2006-03-15 (valley) fresh  5.0 in | depth before  -  | prize morning 10.0 | next  -  | +2  -  | max temp  7.8 C (ERA5 cell 6.2)
+  2006-03-21 (hetch ) fresh  9.0 in | depth before  2.0 | prize morning  9.0 | next  2.0 | +2  -  | max temp  7.8 C (ERA5 cell 5.1)
+  2006-03-29 (hetch ) fresh  4.0 in | depth before  -  | prize morning  4.0 | next  -  | +2  0.0 | max temp 17.8 C (ERA5 cell 5.6)
+  2006-04-01 (hetch ) fresh  3.0 in | depth before  -  | prize morning  3.0 | next  -  | +2  -  | max temp  9.4 C (ERA5 cell 7.1)
+  2007-03-28 (hetch ) fresh  5.0 in | depth before  0.0 | prize morning  0.0 | next  0.0 | +2  0.0 | max temp 15.0 C (ERA5 cell 10.1)
+  2009-03-23 (hetch ) fresh  4.0 in | depth before  0.0 | prize morning  4.0 | next  0.0 | +2  0.0 | max temp  7.8 C (ERA5 cell 7.4)
+  2010-04-06 (hetch ) fresh 10.0 in | depth before  0.0 | prize morning  2.0 | next  0.0 | +2  0.0 | max temp 11.7 C (ERA5 cell 9.7)
+  2010-04-13 (hetch ) fresh  3.0 in | depth before  -  | prize morning  0.0 | next  0.0 | +2  0.0 | max temp 11.7 C (ERA5 cell 8.6)
+  2011-05-16 (valley) fresh  0.0 in | depth before  0.0 | prize morning  0.0 | next  0.0 | +2  0.0 | max temp 11.1 C (ERA5 cell 7.7)
+  2012-03-19 (hetch ) fresh  9.0 in | depth before  3.0 | prize morning 10.0 | next  6.0 | +2  2.0 | max temp  3.3 C (ERA5 cell 4.5)
+  2014-04-03 (valley) fresh  4.0 in | depth before  3.0 | prize morning  0.0 | next  -  | +2  -  | max temp  -  C (ERA5 cell 9.2)
+  2015-04-26 (hetch ) fresh  0.0 in | depth before  0.0 | prize morning  0.0 | next  0.0 | +2  0.0 | max temp 16.7 C (ERA5 cell 14.6)
+  2018-03-17 (valley) fresh  7.7 in | depth before  1.0 | prize morning  7.0 | next  4.0 | +2  -  | max temp  3.9 C (ERA5 cell 2.3)
+  2019-03-11 (valley) fresh  0.0 in | depth before  3.0 | prize morning  2.0 | next  1.0 | +2  0.0 | max temp 12.8 C (ERA5 cell 8.0)
+  2020-03-18 (hetch ) fresh  3.0 in | depth before  0.0 | prize morning  0.0 | next  1.0 | +2  0.0 | max temp  7.2 C (ERA5 cell 4.7)
+  2020-03-27 (hetch ) fresh  4.0 in | depth before  2.0 | prize morning  0.0 | next  0.0 | +2  0.0 | max temp  8.9 C (ERA5 cell 5.2)
+  2020-04-07 (hetch ) fresh  9.0 in | depth before  0.0 | prize morning  1.0 | next  0.0 | +2  0.0 | max temp 10.6 C (ERA5 cell 8.5)
+  2021-03-16 (valley) fresh  4.0 in | depth before  0.0 | prize morning  2.0 | next  0.0 | +2  0.0 | max temp  7.2 C (ERA5 cell 6.5)
+  2024-04-06 (hetch ) fresh  7.0 in | depth before  0.0 | prize morning  7.0 | next  0.0 | +2  0.0 | max temp  9.4 C (ERA5 cell 5.5)
+  2025-03-15 (hetch ) fresh 13.5 in | depth before  -  | prize morning  9.0 | next  5.0 | +2  2.0 | max temp  8.9 C (ERA5 cell 8.8)
+
+strict prize days in April, whole record: ['2003-04-03', '2003-04-05', '2005-04-04', '2005-04-09', '2006-04-01', '2006-04-06', '2010-04-01', '2010-04-06', '2010-04-13', '2014-04-03', '2015-04-26', '2020-04-07', '2024-04-06']
+strict prize days by month, 2000-2026: {1: 24, 2: 24, 3: 22, 4: 13, 5: 1, 11: 8, 12: 22}
+strict prize days by month, Nov 2016 on (the big-forecast years): {1: 10, 2: 8, 3: 11, 4: 2, 11: 2, 12: 5}
+16-31 Mar: 10  1-15 Apr: 12  16-30 Apr: 1  May: 1
