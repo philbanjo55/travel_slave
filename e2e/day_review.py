@@ -110,7 +110,9 @@ def shot(tag, s=None):
 
 
 def on_review(s):
-    return V.has(s, 'REVIEW YOUR DAY')
+    # the review's own heading, in its capitals: the trip page's button reads 'Review your day' (24 Dec 2026: after a blocked
+    # Save the test took the trip page for the review and never saw it come back)
+    return any(t.strip() == 'REVIEW YOUR DAY' for t in s.all_texts)
 
 
 def clickable(s, prefix):

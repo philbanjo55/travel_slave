@@ -757,8 +757,8 @@ def robot_tell():
         if not V.tap_text(st, 'Close Tell T'): V.back()
     st = None
     # The note is about tomorrow ("Tomorrow back at the hotel by 4 PM"), so it is listed on tomorrow's card, not today's.
-    nxt = (datetime.date.fromisoformat(date) + datetime.timedelta(days=1)).isoformat()
-    open_day(nxt, 'tell-next')
+    # nd = the day the note names: the day after the card's, or the card's own day on the trip's last day (24 Dec 2026)
+    open_day(nd.isoformat(), 'tell-next')
     for _ in range(4):   # the card refreshes its notes after the sheet closes: give it a few tries
         scroll_top()
         st = find('YOUR NOTES FOR T', 8)

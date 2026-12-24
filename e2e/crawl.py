@@ -111,7 +111,8 @@ class State:
                                     'xy': ((x1 + x2) // 2, (y1 + y2) // 2)})
             elif n.get('clickable') == 'true' and n.get('enabled') == 'true':
                 lab = ' | '.join(texts(n))[:90] or n.get('resource-id') or f'<unlabelled {cls.split(".")[-1]}>'
-                self.clickables.append({'label': lab, 'xy': ((x1 + x2) // 2, (y1 + y2) // 2), 'y': y1})
+                # 'full' = the label uncut (24 Dec 2026: ", the day you opened" sat past the 90th character)
+                self.clickables.append({'label': lab, 'full': ' | '.join(texts(n)) or lab, 'xy': ((x1 + x2) // 2, (y1 + y2) // 2), 'y': y1})
         self.clickables.sort(key=lambda c: (c['y'], c['xy'][0]))
 
 

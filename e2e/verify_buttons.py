@@ -7,7 +7,7 @@ without changing anything: each check looks for the button, presses the safe one
 and then checks that the app is alive and the blocked request was the one expected
 (E2E_BLOCKED in the log). Prints CHECK / TEXT / INFO lines to the job log.
 """
-import os, re, sys, time, datetime, json
+import os, re, sys, time, datetime, json, math
 from zoneinfo import ZoneInfo
 sys.path.insert(0, os.path.dirname(__file__))
 import crawl as C
@@ -4067,7 +4067,7 @@ def option3_checks():
                 tour_shot('ba-added-card', st, run='ba')
                 tour_shot('ba-added-opened', C.capture(4), run='ba')
                 seen_a, _ = V.texts_all(2)
-                V.check('o3-added-opens-day', any(t.startswith('T adds it ') or (t.startswith('T goes ') and ' · your row is ' in t) or t.startswith('Showing ') for t in seen_a) and not seen_has(seen_a, 'This visit is over'),
+                V.check('o3-added-opens-day', any(t.startswith('T adds it ') or (t.startswith('T goes ') and re.search(r' · (your row is |no row of yours ahead|not on a day of yours)', t)) or t.startswith('Showing ') for t in seen_a) and not seen_has(seen_a, 'This visit is over'),
                         ' | '.join(t for t in seen_a if t.startswith('T ') or 'visit is over' in t)[:160])
                 C.screenshot('o3-added-stop')
                 V.back()
@@ -4117,7 +4117,7 @@ def _o3_open_shoot_stop():
     for k in range(12):
         # round 12 (R4-4: run 13 opened "6:15 AM Mountain Modern Motel — Depart", a hotel row with no chance, and the review
         # read its "No chance for this stop" as the offline stop page losing Oxbow's number): photo stops only
-        hit = next((c for c in s.clickables if re.match(r'^\d{1,2}:\d\d [AP]M ', c['label']) and not re.search(r'Wyoming|Skinny|Jenny|Sleep|Motel|Hotel|Inn\b|Lodge|Depart|Arrive|Return|Dinner|JAC', c['label'])
+        hit = next((c for c in s.clickables if re.match(r'^\d{1,2}:\d\d [AP]M ', c['label']) and not re.search(r'Wyoming|Skinny|Jenny|Sleep|Motel|Hotel|Inn\b|Lodge|Depart|Arrive|Return|Dinner|JAC|Check[ -]?(?:Out|In)\b|Townhouse', c['label'])
                     and 0.3 * R.screen_h() <= c['xy'][1] <= 0.8 * R.screen_h()), None)
         if hit:
             print('INFO o3 offline stop: ' + hit['label'][:80], flush=True)
@@ -4249,6 +4249,7 @@ def offline_o3():
 
 # ---- weather grid (open-list item 3, Phil 30 Nov / 2 Dec 2026) -------------------------------------------------------
 # score check (7 Dec 2026): a third that is over and graded by the cameras ends '; checked: peaks out | peaks hidden | cameras split'
+WG_LIVE = '7e57bed0-0000-4000-8000-000000000003'   # Teton Live
 WG_CELL = re.compile(r'^(.+) (Mon|Tue|Wed|Thu|Fri|Sat|Sun) (morning|midday|afternoon): (\d{1,3})%(, best)?(?:; checked: [a-z ]+)?$')
 WG_HOUR = re.compile(r'^(.+) (\d{1,2}) (AM|PM): (\d{1,3})%(, best)?$')
 
@@ -4369,18 +4370,39 @@ def weather_grid():
     seen, _ = V.texts_all(2)
     V.check('wg-no-object-text', not seen_has(seen, '[object Object]') and not seen_has(seen, 'undefined') and not seen_has(seen, 'NaN'))
     # review 2, N2-7: fine-in-cloud is a cloud mark by the tier letter (label 'Fine in cloud'), never a text line under
-    # the name; Teton Live has Swan Lake / Emily's Pond marked
-    marks = [n for n in g.root.iter('node') if (n.get('content-desc') or '').strip() == 'Fine in cloud'] if g.root is not None else []
-    lines = [n for n in g.root.iter('node') if (n.get('text') or '').strip() == 'Fine in cloud'] if g.root is not None else []
-    V.check('wg-cloud-mark', bool(marks) and not lines, f'{len(marks)} cloud marks, {len(lines)} "Fine in cloud" text lines')
+    # the name. Rows go by tier, so a C place is below the first screen (24 Dec 2026): read on the way down, below, and
+    # judged against the places the server has as fine under cloud
+    marked, named, lines = set(), set(), 0
+    def read_marks(st):
+        nonlocal lines
+        for n in (st.root.iter('node') if st.root is not None else []):
+            d = (n.get('content-desc') or '').strip()
+            if (n.get('text') or '').strip() == 'Fine in cloud':
+                lines += 1
+            if d.endswith('. Open its stop page'):
+                nm = d[:-len('. Open its stop page')]
+                named.add(nm)
+                if any((x.get('content-desc') or '').strip() == 'Fine in cloud' or (x.get('text') or '').strip() == '\uf25d' for x in n.iter('node')):
+                    marked.add(nm)
+    read_marks(g)
     # a scrolling page: rows pass under the buttons mid-way by design; the page's END must clear them
     prev = None
     for _ in range(12):
         e = C.capture(0.6)
+        read_marks(e)
         if prev is not None and e.all_texts == prev:
             break
         prev = e.all_texts
         C.adb('shell', 'input', 'swipe', '540', '1700', '540', '700', '450')
+    try:
+        want = {(r.get('stops') or {}).get('name') for r in R.rest('solver_stop_settings?needs_peaks=is.false&tier=not.is.null'
+                f"&select=stop_id,stops!inner(name,trip_id)&stops.trip_id=eq.{WG_LIVE}") or []}
+    except Exception as ex:
+        want = None
+        print(f'INFO wg-cloud-mark: fine-under-cloud places not read ({ex!r})', flush=True)
+    due = sorted(n for n in named if n in (want or set()))
+    V.check('wg-cloud-mark', None if not want or not due else (set(due) == marked and not lines),
+            f'marked {sorted(marked)}, fine under cloud on the server and in the grid {due}, {len(named)} rows read, {lines} "Fine in cloud" text lines')
     cut_off('wg-grid-end', C.capture(1))
     scroll_top()
     g = C.capture(1)
@@ -4502,9 +4524,11 @@ def weather_grid():
         w = _wg_open()
         if w is not None:
             tour_shot('wg-real-trip', w)
-            offs = [c for c in w.all_nodes if (c.get('label') or '').startswith('No forecast yet')] if hasattr(w, 'all_nodes') else []
-            V.check('wg-real-3-days', sum(1 for t in w.all_texts if t == 'No forecast') == 3 or len(offs) == 3,
-                    ' | '.join(w.all_texts[:12])[:200])
+            # three day columns, with a forecast ("Open Mon 28 Dec by the hour") or without one ("No forecast"): the forecast
+            # reaches the trip in its last days before the start (24 Dec 2026)
+            heads = {t for t in w.all_texts if re.match(r'^Open (Mon|Tue|Wed|Thu|Fri|Sat|Sun) \d{1,2} [A-Z][a-z]{2} by the hour', t)}
+            offs = sum(1 for t in w.all_texts if t == 'No forecast')
+            V.check('wg-real-3-days', len(heads) == 3 or offs == 3, f'day columns {sorted(heads)}, {offs} "No forecast"; ' + ' | '.join(w.all_texts[:6])[:160])
             V.check('wg-real-range', any(re.match(r'^\w{3} \d{1,2} \w{3} to \w{3} \d{1,2} \w{3}', t) for t in w.all_texts), ' | '.join(w.all_texts[:4])[:160])
             # review 2, N2-8: no forecast on any day = no 'best slot' key, and the days say only 'No forecast yet'
             if not _wg_cells(w):
@@ -6388,7 +6412,11 @@ def pf_days():
                     ev_f.append(f"{date}: {b['name'][:20]} from {src['name'][:20]} past the faded {a['name'][:20]}")
             a = src
             gap = pf_min(b['time']) - pf_row_end(a)
-            if gap < 0:
+            if gap < 0 and (r['finished'] or pf_history(b)):
+                # a drive into a row that is over is history: the minutes only, on purpose (sweep 2, A-3; 24 Dec 2026)
+                if 'overlap' in t or re.search(r'arrives .* late', t):
+                    bad6.append(f"{date}: {t!r} into {b['desc']}, which is over")
+            elif gap < 0:
                 # rows that overlap say so (round 8, NEWER-6: Sunday read "32 min drive, 0 min between stops" for rows
                 # overlapping by almost six hours)
                 # a row with no length that starts inside the row above says how late it gets there (sweep 2, N8-2):
@@ -6438,6 +6466,19 @@ def pf_days():
                    if any(f in t for f in forb16) or (t in r['tiles'] and tile_same(t)) or t.strip().lower() == 'same'
                    or re.search(r'\b\d+ of \d+ forecasts\b|\bin 10 forecasts\b', t)})
     pf_check('T16', not hits, ' | '.join(hits)[:600] or 'none of the old words on any day page, tile or details')
+    # ---- T17b (24 Dec 2026): a morning row never reads 'After sunset' (Taggart Lake 6:30 AM on a finished day did), an
+    # evening one never 'Before sunrise'; finished days included
+    bad, n_dark = [], 0
+    for date, r in sorted(days.items()):
+        for x in r['rows']:
+            at = pf_min(x['time'])
+            w = next((t for t in x['texts'] if t in ('Before sunrise', 'After sunset')), None)
+            if at is None or w is None:
+                continue
+            n_dark += 1
+            if (w == 'After sunset') != (at >= 720):
+                bad.append(f"{date} {x['desc']}: {w!r}")
+    pf_check('T17b', not bad, '; '.join(bad)[:600] or f'{n_dark} rows say Before sunrise / After sunset, each on the right side of noon')
     # ---- T17 rows that end after sunset
     bad, ev = [], []
     for date, r in sorted(days.items()):
@@ -6663,10 +6704,18 @@ def pf_round10_days(srv, days, last):
     today = srv['today']
     tz = ZoneInfo('America/Denver')
     # ---- R3-1
-    ids = [st['id'] for d in ahead for st in srv['by_date'][d]['stops'] if st['shoot']]
+    # every row of the day, the hotel's too: a card at a time of T's borrows the day's reading nearest in time from any stop
+    # within 20 km (services/cardWeather; 24 Dec 2026: Glacier View 7:30 AM showed the hotel row's 7 AM 4°F)
+    ids = [st['id'] for d in ahead for st in srv['by_date'][d]['stops']]
     rows = []
     for i in range(0, len(ids), 30):
         rows += R.rest(f"weather_forecasts?stop_id=in.({','.join(ids[i:i + 30])})&select=stop_id,forecast_valid_for,temperature_c,fetched_at,models:raw->models&order=fetched_at.desc") or []
+    def km(a, b):
+        try:
+            la, lo, lb, lp = (math.radians(float(x)) for x in (a['lat'], a['lng'], b['lat'], b['lng']))
+        except (TypeError, ValueError, KeyError):
+            return None
+        return 12742 * math.asin(math.sqrt(math.sin((lb - la) / 2) ** 2 + math.cos(la) * math.cos(lb) * math.sin((lp - lo) / 2) ** 2))
     newest = {}
     for w in rows:
         newest.setdefault(w['stop_id'], w)
@@ -6683,7 +6732,7 @@ def pf_round10_days(srv, days, last):
                     w = {**w, 'temperature_c': tm[h] if len(tm) % 2 else (tm[h - 1] + tm[h]) / 2}
                 at = datetime.datetime.fromisoformat(str(w['forecast_valid_for']).replace(' ', 'T').replace('+00', '+00:00') if not str(w['forecast_valid_for']).endswith(('+00:00', 'Z')) else str(w['forecast_valid_for']).replace('Z', '+00:00'))
                 loc = at.astimezone(tz)
-                by_day.setdefault(d, []).append((loc.hour * 60 + loc.minute, round(float(w['temperature_c']) * 9 / 5 + 32), st['name']))
+                by_day.setdefault(d, []).append((loc.hour * 60 + loc.minute, round(float(w['temperature_c']) * 9 / 5 + 32), st['name'], st))
     bad1, ev1 = [], []
     for date, r in sorted(ahead.items()):
         for x in r['rows']:
@@ -6693,7 +6742,9 @@ def pf_round10_days(srv, days, last):
             if not m:
                 continue
             at = pf_min(x['time'])
-            near = [(abs(a - at), f, nm) for a, f, nm in by_day.get(date, []) if at is not None and abs(a - at) <= 50]
+            here = pf_stop_of(srv, date, x['name']) or next((s for d in srv['days'] for s in d['stops'] if s['name'] == x['name']), None)
+            near = [(abs(a - at), f, nm) for a, f, nm, st in by_day.get(date, []) if at is not None and abs(a - at) <= 50
+                    and (here is None or nm == x['name'] or (km(here, st) or 0) <= 20)]
             shown = int(m.group(1))
             if not near:
                 bad1.append(f"{date} {x['name'][:20]} at {x['time']}: {shown}°F but no reading within 50 min of that time")
@@ -7271,13 +7322,20 @@ def pf_menu_planner():
                 # the over day's plan: run 12 read Wednesday's chip number as the over day's (proof-R3-7). Judge the
                 # numbers on the plan body only: every text minus the texts of the day chips.
                 chip = re.compile(r'^(Mon|Tue|Wed|Thu|Fri|Sat|Sun) \d{1,2} (Nov|Dec|Jan), ')
-                body = list(tx)
+                # by the texts themselves, not by the tappable chips: after a swipe the strip is scrolled away, its chips are
+                # no longer tappable but their texts are still read (24 Dec 2026: Thursday's 4/10). A chip = its label,
+                # weekday, date, number if it has one, tag.
+                body = []
                 for c in oc:
-                    for k in c.clickables:
-                        if chip.match(k['label']):
-                            for part in k['label'].split(' | '):
-                                if part in body:
-                                    body.remove(part)
+                    ts, i = list(c.all_texts), 0
+                    while i < len(ts):
+                        if chip.match(ts[i]):
+                            i += 1
+                            for part in (r'(Mon|Tue|Wed|Thu|Fri|Sat|Sun)$', r'\d{1,2} (Nov|Dec|Jan)$', r'\d{1,2}/10$', r'[A-Z][A-Z ]+$'):
+                                if i < len(ts) and re.match(part, ts[i]):
+                                    i += 1
+                            continue
+                        body.append(ts[i]); i += 1
                 PF['plans_over'] = (over[-1]['label'].split(' | ')[0], tx, oc[0], body)
             else:
                 PF['plans_over'] = None
@@ -7468,7 +7526,7 @@ def pf_round13_days(days):
         if r['finished'] or not any(t == 'DAY WEATHER' for t in r['details']):
             continue
         counted = any(re.search(r'say peaks (hidden|out)', t) for t in r['details'])
-        src = next((t for t in r['details'] if re.match(r'^\d+ weather sources for this day\. The count can change', t)), None)
+        src = next((t for t in r['details'] if re.match(r'^\d+ weather sources this day \(', t)), None)
         if counted and not src:
             bad.append(f'{date}: day weather counts sources but does not say why the number can differ')
         elif src:
@@ -8441,9 +8499,9 @@ def pf_stop_pages():
                  f'highest shown chance by day {hi[1] if hi else "not read"} -> {hi[0] if hi else None!r}', pg['caps'][-1] if pg else None)
     if pg is not None:
         # look-around (5 Dec 2026): the green box = the day of the page you opened, and no tile claims a best day
-        # uiautomator cuts a label at ~90 characters, so the opened day's long label loses its "Open that day" end (run
-        # 47464313327): take every day tile by its "Saturday 5 Dec: " start
-        labs_ = list(dict.fromkeys(cc['label'].split(' | ')[0] for cp in pg['caps'] for cc in cp.clickables
+        # the short 'label' is cut at 90 characters (crawl.py), so the opened day's long label loses its end (run
+        # 47464313327): the uncut one, taken by its "Saturday 5 Dec: " start
+        labs_ = list(dict.fromkeys(cc['full'].split(' | ')[0] for cp in pg['caps'] for cc in cp.clickables
                                    if re.match(r'^[A-Z][a-z]+day \d{1,2} [A-Z][a-z]{2}: ', cc['label'].split(' | ')[0])))
         if labs_:
             d0 = datetime.date.fromisoformat(sr['date'])
