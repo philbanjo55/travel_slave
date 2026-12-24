@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useRef, useEffect, useCallback } from 'react';
 import {
   View, Text, StyleSheet, ScrollView, TouchableOpacity,
-  TextInput, Dimensions, Vibration, Modal, Alert, BackHandler, Platform,
+  TextInput, Vibration, Modal, Alert, BackHandler, Platform,
 } from 'react-native';
 import * as Notifications from 'expo-notifications';
 import { requireOptionalNativeModule } from 'expo-modules-core';
@@ -9,8 +9,9 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
 import { colors, typography, spacing, radius } from '../theme';
+import { pageW } from '../utils/wide';
 
-const { width } = Dimensions.get('window');
+const width = pageW();   // the window's width; the centred column's on a laptop
 
 // Keep the screen on while an exposure runs (expo-keep-awake's native module ships with expo;
 // optional so an old build without it just skips this).

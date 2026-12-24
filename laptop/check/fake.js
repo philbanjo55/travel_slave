@@ -89,6 +89,8 @@ async function open(url, { width = 1440, height = 900, scale = 1, log = console.
     if (u.pathname === '/rest/v1/rpc/trip_sun_plan') { let b = {}; try { b = JSON.parse(req.postData() ?? '{}'); } catch { /* none */ } return json(sunPlan(b.p_trip_id)); }
     if (/^\/rest\/v1\/rpc\//.test(u.pathname)) return json(null);
     if (table) return json([], method === 'POST' ? 201 : 200);   // a write: accepted, kept nowhere
+    // an edge function (feeds, camera pictures): empty lists, so those screens draw instead of failing on a bare {}
+    if (/^\/functions\/v1\//.test(u.pathname)) return json({ cameras: [], stations: [], frames: [], silent: [] });
     return json({});
   });
   // map pictures are not reachable from a cloud session: fail them quietly

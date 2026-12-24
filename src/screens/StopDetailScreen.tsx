@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   View, Text, StyleSheet, ScrollView, TouchableOpacity,
-  Image, Linking, Dimensions, Alert, ActivityIndicator,
+  Image, Linking, Alert, ActivityIndicator, useWindowDimensions,
 } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useNavigation, useRoute } from '@react-navigation/native';
@@ -39,8 +39,9 @@ import { format, parseISO } from 'date-fns';
 import { minutesToHoursMin, addMinutesToTimeLabel } from '../utils/helpers';
 import { photoGroupPhotos, photoGroupStops, splitStopPhotos } from '../utils/photoGroups';
 import { cleanNote, clockOrder, previousByClock } from '../services/stopNote';
+import { STOP_LEFT_W, stopColW, useWide } from '../utils/wide';
 
-const { width } = Dimensions.get('window');
+const width = stopColW();   // the window's width; the details column's on a laptop
 
 
 
@@ -110,6 +111,8 @@ export default function StopDetailScreen() {
   const navigation = useNavigation<any>();
   const route = useRoute<any>();
   const insets = useSafeAreaInsets();   // the page draws under Android's Home / Back buttons: keep its end above them
+  const wide = useWide();   // laptop (web) only: two columns, the details left and Sun & Moon right; never on the phone
+  const winW = useWindowDimensions().width;
   const { stopId, dayId } = route.params;
   // opened for one of T's visits (services/openVisit, 7 Dec 2026): the day it is on (viewDate) and T's time there (tTime)
   const viewDate: string | undefined = route.params?.viewDate;
@@ -349,6 +352,16 @@ export default function StopDetailScreen() {
   };
   const signal = stop.signal_status ? SIGNAL_CONFIG[stop.signal_status] : null;
 
+  // Sun & Moon: in the page's flow on the phone, the right column on a laptop (taller views there)
+  const sunBlock = (
+    <SunPlannerSection tripId={currentTripData?.trip?.id} stopId={stop.id} timeLabel={atTime} stopName={stop.name} stopPhotos={[...refPhotos, ...fieldPhotos]}
+      offDayDate={offDay ? offDaySunDate(currentTripData?.days ?? [], clock.date) : null} viewDate={away ? shown.date : null}
+      stopCoords={stop.lat != null && stop.lng != null ? { lat: stop.lat, lng: stop.lng }
+        : (() => { const o = stops.find((x: any) => x.lat != null && x.lng != null); return o ? { lat: o.lat, lng: o.lng } : null; })()}
+      viewH={wide ? Math.max(208, Math.min(460, Math.round((Math.min(winW, WIDE_MAX) - STOP_LEFT_W) * 0.5))) : undefined}
+    />
+  );
+
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       <View style={styles.header}>
@@ -391,6 +404,7 @@ export default function StopDetailScreen() {
       <ScrollView showsVerticalScrollIndicator={false} directionalLockEnabled disableScrollViewPanResponder
         onScroll={pingNearView} scrollEventThrottle={100}
         contentContainerStyle={{ paddingBottom: insets.bottom + 16 }}>
+        <WideCols on={wide} right={sunBlock}>
         {hero ? <StopCameraHero cams={cams} weather={OPTION3_UI ? null : stop.weather ?? null} timeLabel={atTime} onClosed={reloadCams} dayDate={shown.date ?? day?.date} compact={OPTION3_UI} tripId={currentTripData?.trip?.id ?? null}
           past={stopOver ? { tz: skyTz ?? null, onDay: pastOnDay } : null} /> : null}
         {/* Option 3 (Phil, 29 Nov 2026): the weather is a small card that is always there, More opens the full one. */}
@@ -482,12 +496,8 @@ export default function StopDetailScreen() {
           <StopWeatherCard stopId={stop.id} shotType={stop.shot_type} dayDate={day?.date} weather={stop.weather ?? null} foldable hideHeadline />
         ) : null}
 
-        {/* Sun & Moon — or a small "add vantage" button when the stop has none */}
-        <SunPlannerSection tripId={currentTripData?.trip?.id} stopId={stop.id} timeLabel={atTime} stopName={stop.name} stopPhotos={[...refPhotos, ...fieldPhotos]}
-          offDayDate={offDay ? offDaySunDate(currentTripData?.days ?? [], clock.date) : null} viewDate={away ? shown.date : null}
-          stopCoords={stop.lat != null && stop.lng != null ? { lat: stop.lat, lng: stop.lng }
-            : (() => { const o = stops.find((x: any) => x.lat != null && x.lng != null); return o ? { lat: o.lat, lng: o.lng } : null; })()}
-        />
+        {/* Sun & Moon — or a small "add vantage" button when the stop has none (on a laptop it is the right column) */}
+        {wide ? null : sunBlock}
 
         {/* Info (TEST: under the map instead) */}
         {!PLANNER_ON && stop.info && cleanNote(stop.info) ? (
@@ -691,6 +701,7 @@ export default function StopDetailScreen() {
         </View>
 
         <View style={{ height: 80 }} />
+        </WideCols>
       </ScrollView>
       {offDay ? null : <StopDurationEditor visible={editingDuration} onClose={() => setEditingDuration(false)} stop={stop} dayStops={stops} />}
       <StopLocationEditor
@@ -716,6 +727,19 @@ export default function StopDetailScreen() {
   );
 }
 
+// Laptop (web) only: the page's parts in a left column, Sun & Moon beside them. On the phone (and in a narrow browser
+// window) the parts are handed back as they are, so the page is one column exactly as before.
+const WIDE_MAX = 1500;   // the two columns together, centred in a wider window
+function WideCols({ on, right, children }: { on: boolean; right: React.ReactNode; children: React.ReactNode }) {
+  if (!on) return <>{children}</>;
+  return (
+    <View style={styles.wideRow}>
+      <View style={styles.wideLeft}>{children}</View>
+      <View style={styles.wideRight}>{right}</View>
+    </View>
+  );
+}
+
 const darkMapStyle = [
   { elementType: 'geometry', stylers: [{ color: '#111111' }] },
   { elementType: 'labels.text.fill', stylers: [{ color: '#888888' }] },
@@ -727,6 +751,9 @@ const darkMapStyle = [
 ];
 
 const styles = StyleSheet.create({
+  wideRow: { flexDirection: 'row', alignItems: 'flex-start', width: '100%', maxWidth: WIDE_MAX, alignSelf: 'center' },
+  wideLeft: { width: STOP_LEFT_W, flexGrow: 0, flexShrink: 0 },
+  wideRight: { flex: 1, minWidth: 0, borderLeftWidth: StyleSheet.hairlineWidth, borderLeftColor: colors.border },
   wxMore: { paddingHorizontal: spacing.xl, paddingVertical: spacing.sm },
   wxMoreText: { fontSize: 12, fontWeight: '700', color: colors.signalOk },
   container: { flex: 1, backgroundColor: colors.background },
