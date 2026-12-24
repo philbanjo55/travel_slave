@@ -48,7 +48,7 @@ Shipped 7 Dec evening: #41 Tell T resent-request guard (t-notes, live ~9:15 PM E
 
 ## Next
 
-- **#62 The cameras' "peaks hidden" reading is too strict** (found 24 Dec while checking the Teton forecast; report only, nothing changed): a by-eye look at this December's pictures shows about 1 in 4 "hidden" readings were not really hidden (the range was visible with the tips in cloud, or the summits stood above a low band); black or broken frames count as hidden votes; near sunrise often only one camera has a picture. It makes T's score card look worse than the days were, and feeds its odds. For after the trip: propose a three-way reading (out / tips clipped / hidden), drop broken frames, and get more cameras read at sunrise. Your OK needed before anything in T changes.
+- **#62 The cameras' "peaks hidden" reading is too strict** (found 24 Dec while checking the Teton forecast; report only, nothing changed): a by-eye look at this December's pictures shows about 1 in 4 "hidden" readings were not really hidden (the range was visible with the tips in cloud, or the summits stood above a low band); black or broken frames count as hidden votes; near sunrise often only one camera has a picture. It makes T's score card look worse than the days were, and feeds its odds. You, 24 Dec: "we need to change that before the trip": NOW, before Mon 28 Dec. Two kinds found in the pictures: summits standing out of the cloud, and range showing with the highest tips in cloud (your call whether that counts as out). Plan: a three-way reading (out / tips clipped / hidden), drop broken frames, and get more cameras read at sunrise. Your OK needed before anything in T changes.
 
 | # | Item | Status |
 |---|------|--------|
@@ -56,7 +56,7 @@ Shipped 7 Dec evening: #41 Tell T resent-request guard (t-notes, live ~9:15 PM E
 ## Decision needed (you)
 
 **URGENT for the Tetons trip (found 24 Dec):**
-- **#63 Claude reading budget is used up:** $200 of $200 for December. Until 1 Jan the cameras are saved but not read, and the plan check and Tell T notes stop: that is the first four days of the trip. About $45-50 more covers 25-31 Dec. Your call (money): say a number and I set it.
+- **#63 Claude reading budget: DONE** (you, 24 Dec: "Yes, raise it by $50"): December's limit is $250 since 5:40 PM ET; a day costs about $4-5, so it lasts past 31 Dec. Teton cameras saved and read again at 5:44 PM ET. January goes back to $200 (reminder set for 31 Dec evening). Separate cause found: nothing was saved from about 3 to 5 PM ET because the database had used up its disk allowance (several heavy analyses at once).
 - **#64 Dawn camera pictures:** cause found (the hourly camera run dies at dawn when the Faroes and the Tetons are both in daylight; on 9 December mornings only 2 Teton cameras were saved). Fix ready: three extra passes an hour. Needs your go-ahead to switch on.
 
 **NEXT, after your nap, one at a time and in this order (you, 24 Dec: "do not forget 1-4 ... the thing we need to do next"):**
