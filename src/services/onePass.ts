@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
 import { AppState } from 'react-native';
 import { supabase } from './supabase';
-import { fetchPlanningStatus, latestT, nowStatus, waitForT, PlanRun } from './planner';
+import { dateAt, fetchPlanningStatus, latestT, nowStatus, waitForT, PlanRun } from './planner';
 import { clearReplanNow, trackReplanNow } from './replanNowStore';
 import { kickPlanning } from './planningStatus';
 import { isNoSignal } from '../utils/errText';
+import { isLastDay } from './lastDay';
+import { useTripStore } from '../store/tripStore';
 
 // One-pass Re-plan (Phil, 15 Nov 2026: "if my initial plan has stop A on it but when I replan stop A is no longer
 // there I want that to trickle down to the rest of the week ... at the same time"). One button instead of Re-plan now
@@ -70,6 +72,11 @@ export function startOnePass(tripId: string, title?: string): Promise<OnePassSta
   inFlight.set(tripId, p);
   return p;
 }
+// The open trip is on its last day where it is; false when another trip (or none) is loaded: never a guess.
+function onLastDay(tripId: string): boolean {
+  const d = useTripStore.getState().currentTripData;
+  return d?.trip?.id === tripId && isLastDay(d.days, dateAt(d.trip.timezone, new Date()));
+}
 async function startOnePassOnce(tripId: string, title?: string): Promise<OnePassStart> {
   clearReplanNow(tripId);
   const ctl = new AbortController();
@@ -86,7 +93,9 @@ async function startOnePassOnce(tripId: string, title?: string): Promise<OnePass
   if (error && offline(String(error.message ?? ''))) throw new Error(NO_SIGNAL);
   // The strip stays on while the server works before the week draft exists: today's re-plan (60 s), or, tomorrow on,
   // the forecast download a Re-plan now starts first (week.waiting, about a minute; 28 Nov 2026).
-  kickPlanning(tripId, data?.mode === 'today' ? 60_000 : data?.week?.waiting ? 120_000 : 0);
+  // On the trip's last day no later days follow today's re-plan, so no strip (24 Dec 2026: the bar said "Planning the later
+  // days" for 90 s with today's plan ready after 20 s); today's own part is followed below (trackReplanNow).
+  if (!(data?.ok && data.mode === 'today' && data.now?.id != null && onLastDay(tripId))) kickPlanning(tripId, data?.mode === 'today' ? 60_000 : data?.week?.waiting ? 120_000 : 0);
   if (error) throw error;
   if (!data?.ok) throw new Error(data?.error ?? data?.week?.error ?? 'T could not start');
   if (data.mode === 'today' && data.now?.id != null) {
