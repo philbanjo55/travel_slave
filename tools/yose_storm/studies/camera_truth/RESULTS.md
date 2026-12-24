@@ -32,3 +32,12 @@ before the test's "first clear day". Examples: 3 Mar 2018, 28-29 Nov 2019, 25 Ja
 Labellers were a smaller model looking at 410 px tiles (full size opened for only part of the tree calls); "prize yes" with a socked
 8-10 h sky rests on the noon tile; three control hits of 40 is too few to count photogenic mornings per winter; days were chosen from
 the test's own lists, so mornings outside them are unseen; the strict list already used an earlier camera reading for "cliffs visible".
+
+## Where the shot morning falls against the watcher's own aimed day (15 trips at 6 in 10, incl. the 8 strong ones)
+The watcher's message gives a clear-day window [X, X+1] ("clear morning most likely X, could be X+1") and a stay through X+1.
+Camera-yes mornings relative to X: X: 8, X+1: 8, earlier in the stay: 5 (X-1: 2, X-3: 2, X-5: 1), later: 1 (X+4, in the extra days).
+First camera-yes morning of a trip: X on 7 trips, X+1 on 2, earlier on 4, none on 2.
+So the message's window and stay already cover the shot. The "a day earlier" shift is against the TEST's strict prize day (which is
+often X+1, the first fully clear day), not against what the message tells him. No date in the message needs to move. Possible
+wording only: the scene often comes as the storm breaks, so shoot the last snow morning too (4 of 15 trips had a shot morning
+before X). Checked by eye (main session): 3 Mar 2018, 4 Mar 2018, 6-7 Mar 2017, 3 Mar 2024, 15 Mar 2025 agree with the labels.
