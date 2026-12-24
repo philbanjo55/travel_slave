@@ -1,4 +1,5 @@
-# Trickles the archived ECMWF ensemble forecasts (TIGGE, winters 2016-2022) for the Yosemite storm-watch tests.
+# Trickles archived ensemble forecasts (TIGGE) for the Yosemite storm-watch tests: the plans in
+# tools/yose_storm/tigge/state.json on the data branch (NCEP 2007-2017, then ECMWF 2006-2016).
 # The ECMWF Data Store serves 2 requests per user from a long queue, so this just calls in every two hours:
 # collect what finished, submit the next pair, save the state and the files on the data branch. Stops doing
 # anything once every month is written. Needs the repository secret ECDS_KEY (the owner's Data Store key).
@@ -49,5 +50,5 @@ jobs:
         run: |
           cd tools/yose_storm/tigge
           git config user.name "tigge-fetch"; git config user.email "actions@users.noreply.github.com"
-          git add state.json out/*.csv.gz 2>/dev/null || git add state.json
+          git add state.json out
           git diff --cached --quiet || { git commit -q -m "TIGGE fetch: state and files [skip ci]"; git push -q origin HEAD:claude/tigge-data; }
