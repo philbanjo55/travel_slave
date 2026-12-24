@@ -1,0 +1,137 @@
+all variables: ['10_m_u_component_of_wind', '10_m_v_component_of_wind', '2_m_dewpoint_temperature', '2_m_temperature', 'convective_available_potential_energy', 'convective_inhibition', 'field_capacity', 'geopotential_height', 'land_sea_mask', 'maximum_2_m_temperature_in_the_last_6_hours', 'mean_sea_level_pressure', 'minimum_2_m_temperature_in_the_last_6_hours', 'orography', 'potential_temperature', 'potential_vorticity', 'skin_temperature', 'snow_depth_water_equivalent', 'soil_moisture', 'soil_moisture_top_20_cm', 'soil_temperature', 'soil_temperature_top_20_cm', 'specific_humidity', 'sunshine_duration', 'surface_pressure', 'temperature', 'total_cloud_cover', 'total_column_water', 'u_component_of_wind', 'v_component_of_wind', 'wilting_point', 'snow_fall_water_equivalent', 'surface_latent_heat_flux', 'surface_net_solar_radiation', 'surface_net_thermal_radiation', 'surface_sensible_heat_flux', 'top_net_thermal_radiation', 'total_precipitation']
+constraint keys {'day': 22982, 'forecast_type': 22982, 'leadtime_hour': 22982, 'level_type': 22982, 'month': 22982, 'origin': 22982, 'time': 22982, 'variable': 22982, 'year': 22982, 'level_value': 14467}
+
+##### total_precipitation [single_level]
+bom     perturbed: 2007-09..2025-06 (101 months, 113 gap months: [(2010, 8), (2010, 9), (2010, 10), (2010, 11), (2010, 12), (2011, 1), (2011, 2), (2011, 3)]); winter-starts 2007..2024 n=9; runs ['00:00', '06:00', '12:00', '18:00']; leads 6..246 steps [6] n=41
+bom     control_f: 2007-09..2025-06 (101 months, 113 gap months: [(2010, 8), (2010, 9), (2010, 10), (2010, 11), (2010, 12), (2011, 1), (2011, 2), (2011, 3)]); winter-starts 2007..2024 n=9; runs ['00:00', '06:00', '12:00', '18:00']; leads 6..240 steps [6] n=40
+cma     perturbed: 2007-05..2025-04 (211 months, 5 gap months: [(2014, 10), (2014, 11), (2014, 12), (2015, 1), (2015, 2)]); winter-starts 2007..2024 n=18; runs ['00:00', '12:00']; leads 0..360 steps [6] n=61
+cma     control_f: 2007-05..2025-04 (211 months, 5 gap months: [(2014, 10), (2014, 11), (2014, 12), (2015, 1), (2015, 2)]); winter-starts 2007..2024 n=18; runs ['00:00', '12:00']; leads 0..360 steps [6] n=61
+cptec   perturbed: 2008-02..2020-04 (147 months, 0 gap months); winter-starts 2007..2019 n=13; runs ['00:00', '12:00']; leads 6..360 steps [6] n=60
+cptec   control_f: 2008-02..2020-04 (147 months, 0 gap months); winter-starts 2007..2019 n=13; runs ['00:00', '12:00']; leads 6..360 steps [6] n=60
+dwd     perturbed: 2020-03..2026-12 (82 months, 0 gap months); winter-starts 2019..2026 n=8; runs ['00:00', '12:00']; leads 0..180 steps [6] n=31
+eccc    perturbed: 2007-10..2026-12 (223 months, 8 gap months: [(2017, 2), (2017, 3), (2017, 4), (2017, 5), (2017, 8), (2017, 9), (2018, 2), (2018, 3)]); winter-starts 2007..2026 n=20; runs ['00:00', '12:00']; leads 6..384 steps [6] n=64
+eccc    control_f: 2007-10..2026-12 (223 months, 8 gap months: [(2017, 2), (2017, 3), (2017, 4), (2017, 5), (2017, 8), (2017, 9), (2018, 2), (2018, 3)]); winter-starts 2007..2026 n=20; runs ['00:00', '12:00']; leads 6..384 steps [6] n=64
+ecmwf   perturbed: 2006-10..2026-12 (243 months, 0 gap months); winter-starts 2006..2026 n=21; runs ['00:00', '12:00']; leads 0..360 steps [6] n=61
+ecmwf   control_f: 2006-10..2026-12 (243 months, 0 gap months); winter-starts 2006..2026 n=21; runs ['00:00', '12:00']; leads 0..360 steps [6] n=61
+imd     perturbed: 2020-07..2025-10 (62 months, 2 gap months: [(2025, 1), (2025, 8)]); winter-starts 2020..2024 n=5; runs ['00:00', '12:00']; leads 0..240 steps [6] n=41
+imd     control_f: 2020-07..2025-10 (62 months, 2 gap months: [(2025, 1), (2025, 8)]); winter-starts 2020..2024 n=5; runs ['00:00', '12:00']; leads 0..240 steps [6] n=41
+jma     perturbed: 2006-10..2026-12 (243 months, 0 gap months); winter-starts 2006..2026 n=21; runs ['00:00', '12:00']; leads 0..264 steps [6] n=45
+jma     control_f: 2006-10..2026-12 (243 months, 0 gap months); winter-starts 2006..2026 n=21; runs ['00:00', '12:00']; leads 0..264 steps [6] n=45
+kma     perturbed: 2009-12..2026-12 (202 months, 3 gap months: [(2010, 12), (2011, 1), (2011, 2)]); winter-starts 2009..2026 n=18; runs ['00:00', '12:00']; leads 0..288 steps [6] n=49
+kma     control_f: 2009-12..2026-12 (202 months, 3 gap months: [(2010, 12), (2011, 1), (2011, 2)]); winter-starts 2009..2026 n=18; runs ['00:00', '12:00']; leads 0..288 steps [6] n=49
+mf      perturbed: 2007-10..2026-12 (231 months, 0 gap months); winter-starts 2007..2026 n=20; runs ['00:00', '06:00', '12:00', '18:00']; leads 6..108 steps [6] n=18
+mf      control_f: 2007-10..2026-12 (231 months, 0 gap months); winter-starts 2007..2026 n=20; runs ['00:00', '06:00', '12:00', '18:00']; leads 6..108 steps [6] n=18
+ncep    perturbed: 2007-03..2026-12 (238 months, 0 gap months); winter-starts 2006..2026 n=21; runs ['00:00', '06:00', '12:00', '18:00']; leads 0..384 steps [6] n=65
+ncep    control_f: 2007-03..2026-12 (238 months, 0 gap months); winter-starts 2006..2026 n=21; runs ['00:00', '06:00', '12:00', '18:00']; leads 0..384 steps [6] n=65
+ncmrwf  perturbed: 2017-08..2026-12 (101 months, 12 gap months: [(2025, 8), (2025, 11), (2025, 12), (2026, 1), (2026, 2), (2026, 3), (2026, 4), (2026, 5)]); winter-starts 2017..2026 n=9; runs ['00:00', '12:00']; leads 0..240 steps [6] n=41
+ncmrwf  control_f: 2017-08..2026-12 (101 months, 12 gap months: [(2025, 8), (2025, 11), (2025, 12), (2026, 1), (2026, 2), (2026, 3), (2026, 4), (2026, 5)]); winter-starts 2017..2026 n=9; runs ['00:00', '12:00']; leads 0..240 steps [6] n=41
+ukmo    perturbed: 2006-10..2026-12 (240 months, 3 gap months: [(2014, 8), (2014, 9), (2014, 10)]); winter-starts 2006..2026 n=21; runs ['00:00', '06:00', '12:00', '18:00']; leads 0..360 steps [6] n=61
+ukmo    control_f: 2006-10..2026-12 (240 months, 3 gap months: [(2014, 8), (2014, 9), (2014, 10)]); winter-starts 2006..2026 n=21; runs ['00:00', '06:00', '12:00', '18:00']; leads 0..360 steps [6] n=61
+
+##### temperature [pressure 850 hPa]
+bom     perturbed: 2007-09..2025-06 (101 months, 113 gap months: [(2010, 8), (2010, 9), (2010, 10), (2010, 11), (2010, 12), (2011, 1), (2011, 2), (2011, 3)]); winter-starts 2007..2024 n=9; runs ['00:00', '06:00', '12:00', '18:00']; leads 0..240 steps [6] n=41
+bom     control_f: 2007-09..2025-06 (101 months, 113 gap months: [(2010, 8), (2010, 9), (2010, 10), (2010, 11), (2010, 12), (2011, 1), (2011, 2), (2011, 3)]); winter-starts 2007..2024 n=9; runs ['00:00', '06:00', '12:00', '18:00']; leads 0..240 steps [6] n=41
+cma     perturbed: 2007-05..2025-04 (211 months, 5 gap months: [(2014, 10), (2014, 11), (2014, 12), (2015, 1), (2015, 2)]); winter-starts 2007..2024 n=18; runs ['00:00', '12:00']; leads 0..360 steps [6] n=61
+cma     control_f: 2007-05..2025-04 (211 months, 5 gap months: [(2014, 10), (2014, 11), (2014, 12), (2015, 1), (2015, 2)]); winter-starts 2007..2024 n=18; runs ['00:00', '12:00']; leads 0..360 steps [6] n=61
+cptec   perturbed: 2008-02..2020-04 (147 months, 0 gap months); winter-starts 2007..2019 n=13; runs ['00:00', '12:00']; leads 0..360 steps [6] n=61
+cptec   control_f: 2008-02..2020-04 (147 months, 0 gap months); winter-starts 2007..2019 n=13; runs ['00:00', '12:00']; leads 0..360 steps [6] n=61
+dwd     perturbed: 2020-03..2026-12 (82 months, 0 gap months); winter-starts 2019..2026 n=8; runs ['00:00', '12:00']; leads 0..180 steps [6] n=31
+eccc    perturbed: 2007-10..2026-12 (223 months, 8 gap months: [(2017, 2), (2017, 3), (2017, 4), (2017, 5), (2017, 8), (2017, 9), (2018, 2), (2018, 3)]); winter-starts 2007..2026 n=20; runs ['00:00', '12:00']; leads 0..384 steps [6] n=65
+eccc    control_f: 2007-10..2026-12 (223 months, 8 gap months: [(2017, 2), (2017, 3), (2017, 4), (2017, 5), (2017, 8), (2017, 9), (2018, 2), (2018, 3)]); winter-starts 2007..2026 n=20; runs ['00:00', '12:00']; leads 0..384 steps [6] n=65
+ecmwf   perturbed: 2006-10..2026-12 (243 months, 0 gap months); winter-starts 2006..2026 n=21; runs ['00:00', '12:00']; leads 0..360 steps [6] n=61
+ecmwf   control_f: 2006-10..2026-12 (243 months, 0 gap months); winter-starts 2006..2026 n=21; runs ['00:00', '12:00']; leads 0..360 steps [6] n=61
+imd     perturbed: 2020-07..2025-10 (62 months, 2 gap months: [(2025, 1), (2025, 8)]); winter-starts 2020..2024 n=5; runs ['00:00', '12:00']; leads 0..240 steps [6] n=41
+imd     control_f: 2020-07..2025-10 (62 months, 2 gap months: [(2025, 1), (2025, 8)]); winter-starts 2020..2024 n=5; runs ['00:00', '12:00']; leads 0..240 steps [6] n=41
+jma     perturbed: 2006-10..2026-12 (243 months, 0 gap months); winter-starts 2006..2026 n=21; runs ['00:00', '12:00']; leads 0..264 steps [6] n=45
+jma     control_f: 2006-10..2026-12 (243 months, 0 gap months); winter-starts 2006..2026 n=21; runs ['00:00', '12:00']; leads 0..264 steps [6] n=45
+kma     perturbed: 2007-12..2026-12 (226 months, 3 gap months: [(2010, 12), (2011, 1), (2011, 2)]); winter-starts 2007..2026 n=20; runs ['00:00', '12:00']; leads 0..288 steps [6] n=49
+kma     control_f: 2007-12..2026-12 (226 months, 3 gap months: [(2010, 12), (2011, 1), (2011, 2)]); winter-starts 2007..2026 n=20; runs ['00:00', '12:00']; leads 0..288 steps [6] n=49
+mf      perturbed: 2007-10..2026-12 (231 months, 0 gap months); winter-starts 2007..2026 n=20; runs ['00:00', '06:00', '12:00', '18:00']; leads 0..108 steps [6] n=19
+mf      control_f: 2007-10..2026-12 (231 months, 0 gap months); winter-starts 2007..2026 n=20; runs ['00:00', '06:00', '12:00', '18:00']; leads 0..108 steps [6] n=19
+ncep    perturbed: 2007-03..2026-12 (238 months, 0 gap months); winter-starts 2006..2026 n=21; runs ['00:00', '06:00', '12:00', '18:00']; leads 0..384 steps [6] n=65
+ncep    control_f: 2007-03..2026-12 (238 months, 0 gap months); winter-starts 2006..2026 n=21; runs ['00:00', '06:00', '12:00', '18:00']; leads 0..384 steps [6] n=65
+ncmrwf  perturbed: 2017-08..2026-12 (101 months, 12 gap months: [(2025, 8), (2025, 11), (2025, 12), (2026, 1), (2026, 2), (2026, 3), (2026, 4), (2026, 5)]); winter-starts 2017..2026 n=9; runs ['00:00', '12:00']; leads 0..240 steps [6] n=41
+ncmrwf  control_f: 2017-08..2026-12 (101 months, 12 gap months: [(2025, 8), (2025, 11), (2025, 12), (2026, 1), (2026, 2), (2026, 3), (2026, 4), (2026, 5)]); winter-starts 2017..2026 n=9; runs ['00:00', '12:00']; leads 0..240 steps [6] n=41
+ukmo    perturbed: 2006-10..2026-12 (240 months, 3 gap months: [(2014, 8), (2014, 9), (2014, 10)]); winter-starts 2006..2026 n=21; runs ['00:00', '06:00', '12:00', '18:00']; leads 0..360 steps [6] n=61
+ukmo    control_f: 2006-10..2026-12 (240 months, 3 gap months: [(2014, 8), (2014, 9), (2014, 10)]); winter-starts 2006..2026 n=21; runs ['00:00', '06:00', '12:00', '18:00']; leads 0..360 steps [6] n=61
+
+##### snow_fall_water_equivalent [single_level]
+bom     perturbed: 2007-09..2010-07 (35 months, 0 gap months); winter-starts 2007..2009 n=3; runs ['00:00', '12:00']; leads 6..240 steps [6] n=40
+bom     control_f: 2007-09..2010-07 (35 months, 0 gap months); winter-starts 2007..2009 n=3; runs ['00:00', '12:00']; leads 6..240 steps [6] n=40
+cma     perturbed: 2007-05..2025-04 (211 months, 5 gap months: [(2014, 10), (2014, 11), (2014, 12), (2015, 1), (2015, 2)]); winter-starts 2007..2024 n=18; runs ['00:00', '12:00']; leads 0..360 steps [6] n=61
+cma     control_f: 2007-05..2025-04 (211 months, 5 gap months: [(2014, 10), (2014, 11), (2014, 12), (2015, 1), (2015, 2)]); winter-starts 2007..2024 n=18; runs ['00:00', '12:00']; leads 0..360 steps [6] n=61
+cptec   perturbed: 2008-02..2020-04 (147 months, 0 gap months); winter-starts 2007..2019 n=13; runs ['00:00', '12:00']; leads 6..360 steps [6] n=60
+cptec   control_f: 2008-02..2020-04 (147 months, 0 gap months); winter-starts 2007..2019 n=13; runs ['00:00', '12:00']; leads 6..360 steps [6] n=60
+dwd     perturbed: 2020-03..2026-12 (82 months, 0 gap months); winter-starts 2019..2026 n=8; runs ['00:00', '12:00']; leads 0..180 steps [6] n=31
+ecmwf   perturbed: 2006-10..2026-12 (243 months, 0 gap months); winter-starts 2006..2026 n=21; runs ['00:00', '12:00']; leads 0..360 steps [6] n=61
+ecmwf   control_f: 2006-10..2026-12 (243 months, 0 gap months); winter-starts 2006..2026 n=21; runs ['00:00', '12:00']; leads 0..360 steps [6] n=61
+mf      perturbed: 2007-10..2026-12 (231 months, 0 gap months); winter-starts 2007..2026 n=20; runs ['00:00', '06:00', '12:00', '18:00']; leads 6..108 steps [6] n=18
+mf      control_f: 2007-10..2026-12 (231 months, 0 gap months); winter-starts 2007..2026 n=20; runs ['00:00', '06:00', '12:00', '18:00']; leads 6..108 steps [6] n=18
+ncep    perturbed: 2008-08..2026-12 (221 months, 0 gap months); winter-starts 2008..2026 n=19; runs ['00:00', '06:00', '12:00', '18:00']; leads 0..384 steps [6] n=65
+ncep    control_f: 2008-08..2026-12 (221 months, 0 gap months); winter-starts 2008..2026 n=19; runs ['00:00', '06:00', '12:00', '18:00']; leads 0..384 steps [6] n=65
+ukmo    perturbed: 2006-10..2026-12 (240 months, 3 gap months: [(2014, 8), (2014, 9), (2014, 10)]); winter-starts 2006..2026 n=21; runs ['00:00', '06:00', '12:00', '18:00']; leads 0..360 steps [6] n=61
+ukmo    control_f: 2006-10..2026-12 (240 months, 3 gap months: [(2014, 8), (2014, 9), (2014, 10)]); winter-starts 2006..2026 n=21; runs ['00:00', '06:00', '12:00', '18:00']; leads 0..360 steps [6] n=61
+
+##### 2_m_temperature [single_level]
+bom     perturbed: 2007-09..2025-06 (101 months, 113 gap months: [(2010, 8), (2010, 9), (2010, 10), (2010, 11), (2010, 12), (2011, 1), (2011, 2), (2011, 3)]); winter-starts 2007..2024 n=9; runs ['00:00', '06:00', '12:00', '18:00']; leads 6..246 steps [6] n=41
+bom     control_f: 2007-09..2025-06 (101 months, 113 gap months: [(2010, 8), (2010, 9), (2010, 10), (2010, 11), (2010, 12), (2011, 1), (2011, 2), (2011, 3)]); winter-starts 2007..2024 n=9; runs ['00:00', '06:00', '12:00', '18:00']; leads 6..240 steps [6] n=40
+cma     perturbed: 2007-05..2025-04 (211 months, 5 gap months: [(2014, 10), (2014, 11), (2014, 12), (2015, 1), (2015, 2)]); winter-starts 2007..2024 n=18; runs ['00:00', '12:00']; leads 0..360 steps [6] n=61
+cma     control_f: 2007-05..2025-04 (211 months, 5 gap months: [(2014, 10), (2014, 11), (2014, 12), (2015, 1), (2015, 2)]); winter-starts 2007..2024 n=18; runs ['00:00', '12:00']; leads 0..360 steps [6] n=61
+cptec   perturbed: 2008-02..2020-04 (147 months, 0 gap months); winter-starts 2007..2019 n=13; runs ['00:00', '12:00']; leads 0..360 steps [6] n=61
+cptec   control_f: 2008-02..2020-04 (147 months, 0 gap months); winter-starts 2007..2019 n=13; runs ['00:00', '12:00']; leads 0..360 steps [6] n=61
+dwd     perturbed: 2020-03..2026-12 (82 months, 0 gap months); winter-starts 2019..2026 n=8; runs ['00:00', '12:00']; leads 0..180 steps [6] n=31
+eccc    perturbed: 2007-10..2026-12 (223 months, 8 gap months: [(2017, 2), (2017, 3), (2017, 4), (2017, 5), (2017, 8), (2017, 9), (2018, 2), (2018, 3)]); winter-starts 2007..2026 n=20; runs ['00:00', '12:00']; leads 0..384 steps [6] n=65
+eccc    control_f: 2007-10..2026-12 (223 months, 8 gap months: [(2017, 2), (2017, 3), (2017, 4), (2017, 5), (2017, 8), (2017, 9), (2018, 2), (2018, 3)]); winter-starts 2007..2026 n=20; runs ['00:00', '12:00']; leads 0..384 steps [6] n=65
+ecmwf   perturbed: 2006-10..2026-12 (243 months, 0 gap months); winter-starts 2006..2026 n=21; runs ['00:00', '12:00']; leads 0..360 steps [6] n=61
+ecmwf   control_f: 2006-10..2026-12 (243 months, 0 gap months); winter-starts 2006..2026 n=21; runs ['00:00', '12:00']; leads 0..360 steps [6] n=61
+imd     perturbed: 2020-07..2025-10 (62 months, 2 gap months: [(2025, 1), (2025, 8)]); winter-starts 2020..2024 n=5; runs ['00:00', '12:00']; leads 0..240 steps [6] n=41
+imd     control_f: 2020-07..2025-10 (62 months, 2 gap months: [(2025, 1), (2025, 8)]); winter-starts 2020..2024 n=5; runs ['00:00', '12:00']; leads 0..240 steps [6] n=41
+jma     perturbed: 2006-10..2026-12 (243 months, 0 gap months); winter-starts 2006..2026 n=21; runs ['00:00', '12:00']; leads 0..264 steps [6] n=45
+jma     control_f: 2006-10..2026-12 (243 months, 0 gap months); winter-starts 2006..2026 n=21; runs ['00:00', '12:00']; leads 0..264 steps [6] n=45
+kma     perturbed: 2007-12..2026-12 (226 months, 3 gap months: [(2010, 12), (2011, 1), (2011, 2)]); winter-starts 2007..2026 n=20; runs ['00:00', '12:00']; leads 0..288 steps [6] n=49
+kma     control_f: 2007-12..2026-12 (226 months, 3 gap months: [(2010, 12), (2011, 1), (2011, 2)]); winter-starts 2007..2026 n=20; runs ['00:00', '12:00']; leads 0..288 steps [6] n=49
+mf      perturbed: 2007-10..2026-12 (231 months, 0 gap months); winter-starts 2007..2026 n=20; runs ['00:00', '06:00', '12:00', '18:00']; leads 0..108 steps [6] n=19
+mf      control_f: 2007-10..2026-12 (231 months, 0 gap months); winter-starts 2007..2026 n=20; runs ['00:00', '06:00', '12:00', '18:00']; leads 0..108 steps [6] n=19
+ncep    perturbed: 2007-03..2026-12 (238 months, 0 gap months); winter-starts 2006..2026 n=21; runs ['00:00', '06:00', '12:00', '18:00']; leads 0..384 steps [6] n=65
+ncep    control_f: 2007-03..2026-12 (238 months, 0 gap months); winter-starts 2006..2026 n=21; runs ['00:00', '06:00', '12:00', '18:00']; leads 0..384 steps [6] n=65
+ncmrwf  perturbed: 2017-08..2026-12 (101 months, 12 gap months: [(2025, 8), (2025, 11), (2025, 12), (2026, 1), (2026, 2), (2026, 3), (2026, 4), (2026, 5)]); winter-starts 2017..2026 n=9; runs ['00:00', '12:00']; leads 0..240 steps [6] n=41
+ncmrwf  control_f: 2017-08..2026-12 (101 months, 12 gap months: [(2025, 8), (2025, 11), (2025, 12), (2026, 1), (2026, 2), (2026, 3), (2026, 4), (2026, 5)]); winter-starts 2017..2026 n=9; runs ['00:00', '12:00']; leads 0..240 steps [6] n=41
+ukmo    perturbed: 2006-10..2026-12 (240 months, 3 gap months: [(2014, 8), (2014, 9), (2014, 10)]); winter-starts 2006..2026 n=21; runs ['00:00', '06:00', '12:00', '18:00']; leads 0..360 steps [6] n=61
+ukmo    control_f: 2006-10..2026-12 (240 months, 3 gap months: [(2014, 8), (2014, 9), (2014, 10)]); winter-starts 2006..2026 n=21; runs ['00:00', '06:00', '12:00', '18:00']; leads 0..360 steps [6] n=61
+
+##### snow_depth_water_equivalent [single_level]
+cma     perturbed: 2007-05..2020-05 (152 months, 5 gap months: [(2014, 10), (2014, 11), (2014, 12), (2015, 1), (2015, 2)]); winter-starts 2007..2019 n=13; runs ['00:00', '12:00']; leads 0..360 steps [6] n=61
+cma     control_f: 2007-05..2020-05 (152 months, 5 gap months: [(2014, 10), (2014, 11), (2014, 12), (2015, 1), (2015, 2)]); winter-starts 2007..2019 n=13; runs ['00:00', '12:00']; leads 0..360 steps [6] n=61
+dwd     perturbed: 2020-03..2026-12 (82 months, 0 gap months); winter-starts 2019..2026 n=8; runs ['00:00', '12:00']; leads 0..180 steps [6] n=31
+eccc    perturbed: 2007-10..2026-12 (223 months, 8 gap months: [(2017, 2), (2017, 3), (2017, 4), (2017, 5), (2017, 8), (2017, 9), (2018, 2), (2018, 3)]); winter-starts 2007..2026 n=20; runs ['00:00', '12:00']; leads 0..384 steps [6] n=65
+eccc    control_f: 2007-10..2026-12 (223 months, 8 gap months: [(2017, 2), (2017, 3), (2017, 4), (2017, 5), (2017, 8), (2017, 9), (2018, 2), (2018, 3)]); winter-starts 2007..2026 n=20; runs ['00:00', '12:00']; leads 0..384 steps [6] n=65
+ecmwf   perturbed: 2006-10..2026-12 (243 months, 0 gap months); winter-starts 2006..2026 n=21; runs ['00:00', '12:00']; leads 0..360 steps [6] n=61
+ecmwf   control_f: 2006-10..2026-12 (243 months, 0 gap months); winter-starts 2006..2026 n=21; runs ['00:00', '12:00']; leads 0..360 steps [6] n=61
+jma     perturbed: 2007-03..2026-12 (238 months, 0 gap months); winter-starts 2006..2026 n=21; runs ['00:00', '12:00']; leads 0..264 steps [6] n=45
+jma     control_f: 2007-03..2026-12 (238 months, 0 gap months); winter-starts 2006..2026 n=21; runs ['00:00', '12:00']; leads 0..264 steps [6] n=45
+kma     perturbed: 2011-03..2026-12 (190 months, 0 gap months); winter-starts 2010..2026 n=17; runs ['00:00', '12:00']; leads 0..288 steps [6] n=49
+kma     control_f: 2011-03..2026-12 (190 months, 0 gap months); winter-starts 2010..2026 n=17; runs ['00:00', '12:00']; leads 0..288 steps [6] n=49
+mf      perturbed: 2007-10..2026-12 (231 months, 0 gap months); winter-starts 2007..2026 n=20; runs ['00:00', '06:00', '12:00', '18:00']; leads 0..108 steps [6] n=19
+mf      control_f: 2007-10..2026-12 (231 months, 0 gap months); winter-starts 2007..2026 n=20; runs ['00:00', '06:00', '12:00', '18:00']; leads 0..108 steps [6] n=19
+ncep    perturbed: 2007-03..2015-01 (95 months, 0 gap months); winter-starts 2006..2014 n=9; runs ['00:00', '06:00', '12:00', '18:00']; leads 0..384 steps [6] n=65
+ncep    control_f: 2007-03..2015-01 (95 months, 0 gap months); winter-starts 2006..2014 n=9; runs ['00:00', '06:00', '12:00', '18:00']; leads 0..384 steps [6] n=65
+ncmrwf  perturbed: 2017-08..2026-12 (101 months, 12 gap months: [(2025, 8), (2025, 11), (2025, 12), (2026, 1), (2026, 2), (2026, 3), (2026, 4), (2026, 5)]); winter-starts 2017..2026 n=9; runs ['00:00', '12:00']; leads 0..240 steps [6] n=41
+ncmrwf  control_f: 2017-08..2026-12 (101 months, 12 gap months: [(2025, 8), (2025, 11), (2025, 12), (2026, 1), (2026, 2), (2026, 3), (2026, 4), (2026, 5)]); winter-starts 2017..2026 n=9; runs ['00:00', '12:00']; leads 0..240 steps [6] n=41
+ukmo    perturbed: 2006-10..2026-12 (240 months, 3 gap months: [(2014, 8), (2014, 9), (2014, 10)]); winter-starts 2006..2026 n=21; runs ['00:00', '06:00', '12:00', '18:00']; leads 0..360 steps [6] n=61
+ukmo    control_f: 2006-10..2026-12 (240 months, 3 gap months: [(2014, 8), (2014, 9), (2014, 10)]); winter-starts 2006..2026 n=21; runs ['00:00', '06:00', '12:00', '18:00']; leads 0..360 steps [6] n=61
+
+##### per centre, per year: max lead (h) of perturbed total_precipitation, 00:00 run, any winter month (Nov-Mar); '-' = none; T850 max lead in ()
+centre        06       07       08       09       10       11       12       13       14       15       16       17       18       19       20       21       22       23       24       25       26
+bom         -(-) 240(240) 240(240) 240(240) 240(240)     -(-)     -(-)     -(-)     -(-)     -(-)     -(-)     -(-)     -(-)     -(-) 240(240) 240(240) 240(240) 240(240) 240(240) 240(240)     -(-)
+cma         -(-) 240(240) 240(240) 240(240) 240(240) 240(240) 240(240) 240(240) 240(240) 360(360) 360(360) 360(360) 360(360) 360(360) 360(360) 360(360) 360(360) 360(360) 360(360) 360(360)     -(-)
+cptec       -(-)     -(-) 360(360) 360(360) 360(360) 360(360) 360(360) 360(360) 360(360) 360(360) 360(360) 360(360) 360(360) 360(360) 360(360)     -(-)     -(-)     -(-)     -(-)     -(-)     -(-)
+dwd         -(-)     -(-)     -(-)     -(-)     -(-)     -(-)     -(-)     -(-)     -(-)     -(-)     -(-)     -(-)     -(-)     -(-) 180(180) 180(180) 180(180) 180(180) 180(180) 180(180) 180(180)
+eccc        -(-) 384(384) 384(384) 384(384) 384(384) 384(384) 384(384) 384(384) 384(384) 384(384) 384(384) 384(384) 384(384) 384(384) 384(384) 384(384) 384(384) 384(384) 384(384) 384(384) 384(384)
+ecmwf   360(360) 360(360) 360(360) 360(360) 360(360) 360(360) 360(360) 360(360) 360(360) 360(360) 360(360) 360(360) 360(360) 360(360) 360(360) 360(360) 360(360) 360(360) 360(360) 360(360) 360(360)
+imd         -(-)     -(-)     -(-)     -(-)     -(-)     -(-)     -(-)     -(-)     -(-)     -(-)     -(-)     -(-)     -(-)     -(-) 240(240) 240(240) 240(240) 240(240) 240(240) 240(240)     -(-)
+jma         -(-)     -(-)     -(-)     -(-)     -(-)     -(-)     -(-)     -(-) 264(264) 264(264) 264(264) 264(264) 264(264) 264(264) 264(264) 264(264) 264(264) 264(264) 264(264) 264(264) 264(264)
+kma         -(-)   -(240)   -(240) 252(252) 252(252) 240(240) 240(240) 240(240) 240(240) 240(240) 240(240) 240(240) 240(240) 240(240) 288(288) 288(288) 288(288) 288(288) 288(288) 288(288) 288(288)
+mf          -(-)     -(-)     -(-)     -(-)     -(-)     -(-)     -(-)     -(-)     -(-)     -(-)     -(-)     -(-)     -(-)     -(-)     -(-)   48(48)   48(48)   48(48)   48(48)   48(48)   48(48)
+ncep        -(-) 384(384) 384(384) 384(384) 384(384) 384(384) 384(384) 384(384) 384(384) 384(384) 384(384) 384(384) 384(384) 384(384) 384(384) 384(384) 384(384) 384(384) 384(384) 384(384) 384(384)
+ncmrwf      -(-)     -(-)     -(-)     -(-)     -(-)     -(-)     -(-)     -(-)     -(-)     -(-)     -(-) 240(240) 240(240) 240(240) 240(240) 240(240) 240(240) 240(240) 240(240) 240(240) 240(240)
+ukmo    360(360) 360(360) 360(360) 360(360) 360(360) 360(360) 360(360) 360(360) 360(360) 174(174) 174(174) 174(174) 174(174) 174(174) 174(174) 174(174) 174(174) 174(174) 174(174) 174(174) 246(246)
