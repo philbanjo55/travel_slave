@@ -1,0 +1,4 @@
+No change: still a heads-up for snow starting Fri 15 Jan. The fly-or-not call would come on the morning of Wed 13 Jan, to fly Thu 14 Jan.
+The park is closed right now (closed by a rockfall on the El Portal Road). Book only what you can cancel.
+---
+kind: heads_up_no_change | email: yes | subject: Storm watch: PARK CLOSED: heads-up, no change | words: 49

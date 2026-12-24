@@ -1,0 +1,3 @@
+The heads-up for snow starting Fri 15 Jan has faded. If you booked the flight, cancel it for credit, and release the car.
+---
+kind: heads_up_faded | email: yes | subject: Storm watch: the heads-up has faded: cancel the flight | words: 23

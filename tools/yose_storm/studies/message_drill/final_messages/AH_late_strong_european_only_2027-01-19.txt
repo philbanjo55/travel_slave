@@ -1,0 +1,13 @@
+Storm watch: late and weak. A flight TODAY would still get you in, but it rests on the European forecast alone. Not a call.
+Suspect read: the American forecast shows 0 mm of water over the next 9 days against 90 mm in the European, so one of them is probably misread. The level could be wrong either way, and a real fly call could be hiding: ask Claude for a re-read before you decide.
+If you go: fly to Fresno today, sleep in Fresno, Mariposa or El Portal, enter by Highway 140 tomorrow morning, valley room from tomorrow night through the night of Sat 23 Jan, AWD with chains. Check the park and Highway 140 are open before driving up.
+
+Strength: 47 of 50 European versions; the American forecast only 5 of 31.
+It rests on the European forecast alone, which has no track record.
+The snow starts tomorrow (Wed 20 Jan). Be at the park entrance by late morning tomorrow: in past cases the snow never began before then, but 7 times in 10 it began later that day.
+Clear morning most likely Sat 23 Jan. Stay through Sat 23 Jan. Fly home Sun 24 Jan or later.
+Odds: unknown for the European forecast alone. The record (about 3 in 4) is for bets the American forecast led.
+Closure risk WATCH: 3-day snow about 23 in (European). Hold a refundable room in El Portal as a fallback.
+Rain risk low.
+---
+kind: late_fly_today | email: yes | subject: Storm watch: late, weak option to fly today (European forecast only) [suspect read] | words: 242

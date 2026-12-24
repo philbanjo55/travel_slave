@@ -1,0 +1,4 @@
+No storm worth chasing in the forecast. (Both forecasts read.)
+Yesterday's note is not repeated: its day to fly is today, and nothing new backs it. If you are travelling on it, ask Claude for a read on that storm.
+---
+kind: quiet | email: no | subject: Storm watch: no storm | words: 40

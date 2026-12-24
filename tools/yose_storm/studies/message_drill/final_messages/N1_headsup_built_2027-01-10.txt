@@ -1,0 +1,10 @@
+Storm watch: heads-up. Snow looks set to start Fri 15 Jan.
+Do now: (1) book a flight to Fresno for Thu 14 Jan, home Tue 19 Jan or later, on a fare you can cancel for credit (main cabin, not basic economy); (2) hold a refundable AWD at Fresno with chains from that day; (3) look at valley rooms from that night but do not book yet; (4) tell your boss one may be building.
+
+The fly-or-not call would come on the morning of Wed 13 Jan, to fly Thu 14 Jan. Clear morning around Mon 18 Jan.
+20 of 31 American versions; the European forecast 30 of 50.
+Closure risk WATCH: 3-day snow about 23 in (European), 18 in (American). If this becomes a fly call, add a refundable room in El Portal as a fallback.
+Rain risk low.
+About half of these go on to a fly call.
+---
+kind: heads_up | email: yes | subject: Storm watch: heads-up: book a flight for Thu 14 Jan | words: 150

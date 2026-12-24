@@ -1,0 +1,4 @@
+If you passed on yesterday's possible storm and still hold a flight or car from the heads-up, cancel them now.
+No storm worth chasing in the forecast. (Both forecasts read.)
+---
+kind: quiet | email: yes | subject: Storm watch: cancel the held flight; no storm | words: 30

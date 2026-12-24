@@ -386,7 +386,8 @@ def main():
                         other_forecast=dict(source=other, calling=None if oc is None else oc[0], counted=None if oc is None else oc[1],
                                             level=None if o is None else o['level'],
                                             storm_starts=None if o is None or o['sf'] == 0 else str(today + o['sf'] * day), storm_under_way=None if o is None else o['sf'] == 0,
-                                            wet_tomorrow_share=None if o is None or o['w1'] is None else round(o['w1'], 2)),
+                                            wet_tomorrow_share=None if o is None or o['w1'] is None else round(o['w1'], 2),
+                                            would_fly_on=None if o is None or o['sf'] < 1 else str(today + (o['sf'] - 1) * day)),
                         storm_under_way=sf == 0, storm_starts=None if sf == 0 else str(today + sf * day), storm_starts_in_days=sf, tomorrow_dry=dry1,
                         last_dry_day=str(today + (sf - 1) * day) if sf >= 1 else None,
                         decision_morning=str(today + (sf - 2) * day) if sf >= 2 else None,
@@ -400,6 +401,9 @@ def main():
                     cand['timing_conflict'] = f"the {'European' if other == 'ecmwf' else 'American'} forecast has snow or rain tomorrow, the travel day ({round((o['w1'] or 0) * 100)}% of its versions)"
                 if wc is not None and not ok(src, wc, FLY['strong' if l2 == 'FLY TOMORROW' else 'possible']):
                     cand['temperature_edge'] = f"1 C warmer and the count is {wc[0]} of {wc[1]}, under this level's bar: the storm sits near the rain / snow line"
+            if l2 == 'FLY TOMORROW' and c[1] < NOMINAL[src]:
+                # some versions did not arrive: would the call stand if every missing one said no?
+                cand['if_missing_all_no'] = dict(missing=NOMINAL[src] - c[1], calling=c[0], of=NOMINAL[src], still_a_fly_call=bool(c[0] / NOMINAL[src] + 1e-9 >= FLY['strong']))
             if l2 == 'LATE':
                 # which kind of late (Phil, 24 Dec 2026: "ya add the fly today option"): when the forecast has the storm
                 # starting TOMORROW, a flight today was at the gate before any snow on the floor every time in the record
@@ -476,7 +480,12 @@ def main():
     out['status'] = status; out['notes'] = NOTES
     out['degraded'] = ([suspect] if suspect else []) + ([f"{'European' if s_ == 'ecmwf' else 'American'} forecast " + ('could not be read' if run[s_] is None else 'is a day old' if run[s_] else f'is short ({len(data[s_])} of {NOMINAL[s_]} versions)')
                        for s_ in ('ecmwf', 'gefs') if run[s_] is None or run[s_] or len(data[s_]) < NOMINAL[s_]])
+    out['degraded_items'] = ([dict(forecast='both', problem='suspect')] if suspect else []) + [
+        dict(forecast='European' if s_ == 'ecmwf' else 'American', problem='missing' if run[s_] is None else 'a day old' if run[s_] else 'short', versions=len(data[s_]), expected=NOMINAL[s_])
+        for s_ in ('ecmwf', 'gefs') if run[s_] is None or run[s_] or len(data[s_]) < NOMINAL[s_]]
     out['reread_advised'] = bool(out['degraded']) and status != 'ERROR'
+    if run['gefs'] is None or run['gefs'] or (run['gefs'] is not None and len(data['gefs']) < NOMINAL['gefs']):
+        out['american_forecast_degraded'] = FLY['american_degraded']
     out['verdict'] = best[0] if status != 'ERROR' else 'ERROR'; out['best'] = best[1]
     if CYC == 0 and status != 'ERROR' and out.get('earlier_call') and out['verdict'] not in ('FLY TOMORROW', 'POSSIBLE'):
         out['forecast_level_today'] = out['verdict']; out['verdict'] = 'TRACKING'     # the mornings after a call: never LATE or quiet
@@ -508,9 +517,10 @@ def main():
         if 'error' in nb: note('the Weather Service blend (NBM) could not be read (information only)')
         else:
             out['closure_risk']['nbm_largest_3day_floor_in'] = nb.get('largest_3day_floor_in')
-            st_ = nb.get('storm') or {}
             # worth a line even on a quiet day: its own timing says fly tomorrow (tomorrow dry, snow the day after, a dry day after 3 in+)
-            out['nbm_own_fly_tomorrow'] = bool(st_ and st_.get('level') == 'FLY')
+            f5, f3 = nb.get('level_5in') == 'FLY', nb.get('level_3in') == 'FLY'
+            out['nbm_own_fly_tomorrow'] = bool(f5 or f3)
+            if f5 or f3: out['nbm_own_fly_size'] = '5 in+' if f5 else '3 in+'; out['nbm_own_fly_record'] = RULE['nbm']['own_fly_record']['5' if f5 else '3']
     if CYC == 12:
         w = (morning.get('best') or {}).get('why') or {}; cd = w.get('clear_day') or (morning.get('best') or {}).get('first_day')
         row = next((r for r in out['days'] if r['first_day'] == cd), None)

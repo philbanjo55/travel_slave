@@ -1,0 +1,4 @@
+No storm worth chasing in the forecast.
+Half a read: the European forecast could not be read. The American forecast, which makes the fly calls, was read in full.
+---
+kind: quiet | email: no | subject: Storm watch: no storm [half a read] | words: 29

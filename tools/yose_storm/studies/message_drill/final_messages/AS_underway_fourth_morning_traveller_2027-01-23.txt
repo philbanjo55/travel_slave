@@ -1,0 +1,4 @@
+A storm is under way in Yosemite Valley: 29 of 31 American versions call a clear day with 5 in or more around Mon 25 Jan. If you are at home: too late to get in ahead of it, nothing to do.
+If you travelled on the late option of Tue 19 Jan: clear morning most likely Mon 25 Jan. The window is now 3 days later than on Tue 19 Jan: keep the room through Tue 26 Jan (it was Sat 23 Jan), and fly home Wed 27 Jan or later.
+---
+kind: late_under_way | email: yes | subject: Storm watch: storm under way; if you flew, keep the room through Tue 26 Jan | words: 92

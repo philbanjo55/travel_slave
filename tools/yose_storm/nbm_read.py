@@ -236,7 +236,7 @@ if __name__ == '__main__':
     t = time.time(); R = read(d, mode)
     import nbm_rule as NR
     if '--watch' in sys.argv:      # for watch.py: one JSON object, the reading in short
-        r = NR.Reading(R); s5, s3 = r.level(5), r.level(3); best = s5[1] or s3[1]
+        r = NR.Reading(R); s5, s3 = r.level(5), r.level(3); best = s5[1] if s5[0] == 'FLY' else s3[1] if s3[0] == 'FLY' else (s5[1] or s3[1])
         print(json.dumps(dict(run=f"{R.get('cyc', 7):02d} UTC" + ('' if R.get('cyc', 7) == 7 else ' of the day before'), mode=R.get('mode'),
                               largest_3day_floor_in=None if r.best3() is None else round(r.best3(), 1), largest_3day_cell_in=None if r.best3('cell') is None else round(r.best3('cell'), 1),
                               level_5in=s5[0], level_3in=s3[0], storm=best, tomorrow_dry=None if not r.full else r.wet(1) is False,

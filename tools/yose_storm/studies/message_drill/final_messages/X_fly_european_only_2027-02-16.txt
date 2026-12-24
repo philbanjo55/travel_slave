@@ -1,0 +1,13 @@
+Storm watch: possible storm, not a fly call. Only the European forecast says fly tomorrow (Wed 17 Feb), and it has no track record. Your call.
+Suspect read: the American forecast shows 0 mm of water over the next 9 days against 90 mm in the European, so one of them is probably misread. The level could be wrong either way, and a real fly call could be hiding: ask Claude for a re-read before you decide.
+If you go: a flight to Fresno tomorrow (Wed 17 Feb), the valley room from tomorrow night through the night of Sun 21 Feb, and an AWD with chains. Book only what you can cancel until the re-read.
+If you pass: nothing to cancel. Tomorrow is the last dry day, so the most tomorrow's message can offer is a same-day flight.
+
+Snow starts Thu 18 Feb. Clear morning most likely Sun 21 Feb. Stay through Sun 21 Feb. Fly home Mon 22 Feb or later.
+47 of 50 European versions (2 over the bar of 45); the American forecast 12 of 31, under 6 in 10.
+Odds: unknown. Every tested fly call came from the American forecast.
+Closure risk WATCH: 3-day snow about 23 in (European). Hold a refundable room in El Portal as a fallback.
+Rain risk low.
+An afternoon read arrives by itself after 3:45 PM Eastern; ask for the re-read before then.
+---
+kind: fly_european_only | email: yes | subject: Storm watch: possible storm, European forecast only (would fly Wed 17 Feb) [suspect read] | words: 232

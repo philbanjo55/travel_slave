@@ -1,0 +1,5 @@
+Storm watch: a storm is arriving while you are in the valley on your March trip. Clear morning most likely Sun 7 Mar. Keep the room through Mon 8 Mar and move the flight home to Tue 9 Mar or later.
+29 of 31 American versions; the European forecast 46 of 50.
+Closure risk low.
+---
+kind: in_valley | email: yes | subject: Storm watch: a storm while you are in the valley: clear morning Sun 7 Mar | words: 55

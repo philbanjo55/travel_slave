@@ -1,0 +1,4 @@
+The heads-up for snow starting Mon 26 Feb has faded. If you booked the flight, cancel it for credit, and release the car.
+Still being watched: a possible storm around Sat 2 Mar (15 of 31 American versions). Keep the flight credit.
+---
+kind: heads_up_faded | email: yes | subject: Storm watch: the heads-up has faded: cancel the flight | words: 42
