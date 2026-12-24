@@ -1,0 +1,29 @@
+== 51452502016
+CHECK spot-done-photo FAIL the photo with a finished job shows Your spot
+CHECK o3-settings-open FAIL no settings summary row
+CHECK o3-added-opens-day FAIL T goes Thu 10:30 AM · no row of yours ahead | T goes Thu 10:30 AM · no row of yours ahead | T · THU 24 DEC | T goes 10:30 AM · 47% · Toss-up | T goes Thu 10:30 
+CHECK wg-cloud-mark FAIL 0 cloud marks, 0 "Fine in cloud" text lines
+CHECK wg-real-3-days FAIL Back |  | Weather | 5 sources | Mon 28 Dec to Wed 30 Dec · forecast Wed 1:04 PM | Tue: 4 of 5 sources (no France) · Wed: 4 of 5 sources (no France) | All 5 sources | All 5 | average of every source |
+CHECK wg-fo-fewer FAIL 3 forecast days
+CHECK offo3-tcard-number FAIL Not a photo stop: T gives it no chance.
+CHECK tell-button-on-card FAIL today's card on the trip page -> sheet
+CHECK proof-NEWER6 FAIL 2026-12-22: '16 min' between 6:30 AM Taggart Lake (to 790) and 7:00 AM Wister G Townhouse — Depart: overlap not said
+CHECK proof-N5-7 FAIL 2026-12-24: day weather counts sources but does not say why the number can differ
+CHECK proof-R3-4c FAIL no day ahead ends after dark; Accept bar "⚠ T's plan ends after sunset: Wed T.A. Moulton Barn to 5:00 PM (sunset 4:50 PM, dark 5:22 PM)"
+CHECK proof-R3-7 FAIL over day 'Wed 23 Dec, over': numbers ['4/10']
+CHECK proof-X6 FAIL  cards []; sun at Moran 7°
+CHECK proof-LA-strip FAIL 2026-12-24 Snake River Overlook: opened-day tiles []; best-day tiles []
+CHECK proof-S11 FAIL stop pages: no clock / pulled / raw codes; camera bands ['2 cameras · Sun 20 Dec 11:36 AM ›', '2 cameras · Sun 20 Dec 12:36 PM ›', '2 cameras · Yesterday 4:37 PM ›']; feeds: cards []; sun at Moran 7°
+CHECK robot-tell-next-tab FAIL no tab Dec 25
+CHECK dr-teton-readonly FAIL 2026-12-23: bar ['Re-plan: from now on, Today + rest of trip. Plan again and Re-plan now with the cameras in', 'Re-plan from now on', 'Today is done', '4 stops · none marked yet', 'Review your day', 'Review your day']; the review opened with 4 cards; after 'Nailed it' the screen shows None and says 
+== 51473734277
+CHECK o3-added-opens-day FAIL T goes Thu 9:30 AM · no row of yours ahead | T · THU 24 DEC | T goes Thu 9:30 AM · no row of yours ahead | T · THU 24 DEC | T goes 9:30 AM · 45% · Toss-up | T 9
+CHECK wg-cloud-mark FAIL 0 cloud marks, 0 "Fine in cloud" text lines
+CHECK wg-real-3-days FAIL Back |  | Weather | 5 sources | Mon 28 Dec to Wed 30 Dec · forecast Wed 4:04 PM | Tue: 4 of 5 sources (no France) · Wed: 4 of 5 sources (no France) | All 5 sources | All 5 | average of every source |
+CHECK offo3-tcard-number FAIL Not a photo stop: T gives it no chance.
+CHECK proof-NEWER6 FAIL 2026-12-22: '16 min' between 6:30 AM Taggart Lake (to 790) and 7:00 AM Wister G Townhouse — Depart: overlap not said
+CHECK proof-R3-1 FAIL 2026-12-24 Glacier View Turnout at 7:30 AM: 4°F, readings near that time [(5, 'Chapel of the ')]
+CHECK proof-R3-7 FAIL over day 'Wed 23 Dec, over': numbers ['4/10']
+CHECK proof-LA-strip FAIL 2026-12-24 Snake River Overlook: opened-day tiles []; best-day tiles []
+CHECK robot-tell-next-tab FAIL no tab Dec 25
+CHECK dr-teton-readonly FAIL 2026-12-23: bar ['Re-plan: from tomorrow on, Tomorrow on. Plan again and Re-plan now with the cameras in one', 'Re-plan from tomorrow on', 'Today is done', '4 stops · none marked yet', 'Review your day', 'Review your day']; the review opened with 4 cards; after 'Nailed it' the screen shows None and 
