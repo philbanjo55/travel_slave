@@ -356,6 +356,15 @@ def main():
                     cand['timing_conflict'] = f"the {'European' if other == 'ecmwf' else 'American'} forecast has snow or rain tomorrow, the travel day ({round((o['w1'] or 0) * 100)}% of its versions)"
                 if wc is not None and not ok(src, wc, FLY['strong' if l2 == 'FLY TOMORROW' else 'possible']):
                     cand['temperature_edge'] = f"1 C warmer and the count is {wc[0]} of {wc[1]}, under this level's bar: the storm sits near the rain / snow line"
+            if l2 == 'LATE':
+                # which kind of late (Phil, 24 Dec 2026: "ya add the fly today option"): when the forecast has the storm
+                # starting TOMORROW, a flight today was at the gate before any snow on the floor every time in the record
+                if sf == 1:
+                    cand['late_kind'] = 'storm starts tomorrow'
+                    cand['fly_today'] = dict(fly_on=str(today), be_at_the_gate_by=str(today + day) + ' late morning',
+                                             grade='strong' if ok(src, c, FLY['strong']) else 'possible', tested=FLY['fly_today'])
+                else:
+                    cand['late_kind'] = 'storm under way'
             cand['rain_risk'] = rain_risk(src, L)
             if l2 == 'POSSIBLE' and c[0] / c[1] + 1e-9 >= FLY['strong']:
                 cand['short_run'] = f"{c[1]} of {NOMINAL[src]} versions arrived and {c[0]} of them call the clear day of {X}: that clears the strong bar among those that arrived, but too few arrived to call FLY TOMORROW. Read the run again later."
@@ -375,7 +384,7 @@ def main():
     out['legend'] = dict(
         days="one row per possible first clear day. payoff = [versions with 3 in+ of new snow and a dry late morning and afternoon on that day or the next, versions counted]; payoff_5in = the same with 5 in+; storm = versions with 3 in+ whether or not it clears; wet_day_share = share of versions with snow or rain that day; median_new_snow_in = the middle version's new snow in that morning's report; older_signal = the pre-23-Dec levels, for the record only, never an instruction",
         tracking="for the mornings after a call: next_payoff_day = the nearest day half the versions of a forecast give 3 in+ of NEW snow and a dry day (snow already on the ground is not counted, so it goes quiet once the storm has mostly fallen); first_dry_day_after_snow = per forecast, the first day, right after a snow or rain day, on which at least half the versions have a dry late morning and afternoon: the clear morning to aim at",
-        why="source = the forecast that calls it (ecmwf = European, gefs = American); calling / counted / expected = versions calling it, versions that arrived, versions in a full run; other_forecast = the other forecast's count for the same day; fly_on = the day to travel; storm_starts = first forecast snow day; clear_day_window = the two days the count covers and clear_day_most_likely = the one most calling versions have it (aim at that one); strong_bar / above_strong_bar = versions needed for a strong call and how far above; if_1c_warmer / if_1c_colder = the count if every temperature were 1 C warmer or colder; other_forecast = what the other forecast says about the same day, with its own storm start; timing_conflict and temperature_edge are warnings; stay_through = the last day of the clear-day window (in the test the prize fell on that last day 6 times of 8); fly_home_from = the first day to leave; spare_day = one more day to keep free if the checkout and flight can flex",
+        why="source = the forecast that calls it (ecmwf = European, gefs = American); calling / counted / expected = versions calling it, versions that arrived, versions in a full run; other_forecast = the other forecast's count for the same day; fly_on = the day to travel; storm_starts = first forecast snow day; clear_day_window = the two days the count covers and clear_day_most_likely = the one most calling versions have it (aim at that one); strong_bar / above_strong_bar = versions needed for a strong call and how far above; if_1c_warmer / if_1c_colder = the count if every temperature were 1 C warmer or colder; other_forecast = what the other forecast says about the same day, with its own storm start; timing_conflict and temperature_edge are warnings; on a LATE call late_kind says whether the storm starts tomorrow or is under way, and fly_today (only when it starts tomorrow) is the option to fly TODAY; stay_through = the last day of the clear-day window (in the test the prize fell on that last day 6 times of 8); fly_home_from = the first day to leave; spare_day = one more day to keep free if the checkout and flight can flex",
         levels=FLY.get('odds'))
     # the next clear morning with fresh snow the forecast shows now (for re-aiming once on the way or on site)
     trk = None
