@@ -1,0 +1,30 @@
+A0: arrive.py 8 trips / 8 prizes | harness 8 / 8 | same trips True | park open 7
+   decided 2017-01-16 (19 of 21) fly 2017-01-17 aimed 2017-01-24 stay to 2017-01-25 prize open True camera yes 3 of 8 seen
+   decided 2017-03-02 (21 of 21) fly 2017-03-03 aimed 2017-03-06 stay to 2017-03-07 prize open True camera yes 0 of 4 seen
+   decided 2018-02-26 (21 of 21) fly 2018-02-27 aimed 2018-03-03 stay to 2018-03-04 prize open True camera yes 1 of 5 seen
+   decided 2020-01-13 (19 of 21) fly 2020-01-14 aimed 2020-01-16 stay to 2020-01-17 prize open True camera yes 1 of 3 seen
+   decided 2021-12-10 (30 of 31) fly 2021-12-11 aimed 2021-12-15 stay to 2021-12-16 prize open True camera yes 2 of 5 seen
+   decided 2024-02-27 (28 of 31) fly 2024-02-28 aimed 2024-03-03 stay to 2024-03-04 prize open True camera yes 1 of 5 seen
+   decided 2025-03-10 (29 of 31) fly 2025-03-11 aimed 2025-03-14 stay to 2025-03-15 prize open True camera yes 1 of 4 seen
+   decided 2026-02-13 (29 of 31) fly 2026-02-14 aimed 2026-02-19 stay to 2026-02-20 prize open False camera yes 2 of 6 seen
+   with a camera shot morning: 7 of 8
+B: arrive.py 15 trips / 12 prizes | harness 15 / 12 | same trips True | park open 9
+   decided 2017-01-16 (19 of 21) fly 2017-01-17 aimed 2017-01-24 stay to 2017-01-25 prize open True camera yes 3 of 8 seen
+   decided 2017-03-02 (21 of 21) fly 2017-03-03 aimed 2017-03-06 stay to 2017-03-07 prize open True camera yes 0 of 4 seen
+   decided 2018-02-26 (21 of 21) fly 2018-02-27 aimed 2018-03-03 stay to 2018-03-04 prize open True camera yes 1 of 5 seen
+   decided 2018-03-11 (13 of 21) fly 2018-03-12 aimed 2018-03-17 stay to 2018-03-18 prize open True camera yes 1 of 6 seen
+   decided 2019-11-24 (17 of 21) fly 2019-11-25 aimed 2019-11-28 stay to 2019-12-02 snow no view open False camera yes 2 of 7 seen
+   decided 2020-01-13 (19 of 21) fly 2020-01-14 aimed 2020-01-16 stay to 2020-01-17 prize open True camera yes 1 of 3 seen
+   decided 2021-01-22 (19 of 31) fly 2021-01-23 aimed 2021-01-30 stay to 2021-01-31 prize open False camera yes 2 of 8 seen
+   decided 2021-12-10 (30 of 31) fly 2021-12-11 aimed 2021-12-15 stay to 2021-12-16 prize open True camera yes 2 of 5 seen
+   decided 2022-12-06 (21 of 31) fly 2022-12-07 aimed 2022-12-12 stay to 2022-12-13 prize open True camera yes 2 of 6 seen
+   decided 2023-02-19 (23 of 31) fly 2023-02-20 aimed 2023-02-25 stay to 2023-03-01 snow no view open False camera yes 3 of 9 seen
+   decided 2023-03-02 (19 of 31) fly 2023-03-03 aimed 2023-03-06 stay to 2023-03-07 prize open False camera yes 1 of 4 seen
+   decided 2023-03-26 (20 of 31) fly 2023-03-27 aimed 2023-03-30 stay to 2023-04-03 part open False camera yes 0 of 4 seen
+   decided 2024-02-27 (28 of 31) fly 2024-02-28 aimed 2024-03-03 stay to 2024-03-04 prize open True camera yes 1 of 5 seen
+   decided 2025-03-09 (26 of 31) fly 2025-03-10 aimed 2025-03-14 stay to 2025-03-15 prize open True camera yes 1 of 5 seen
+   decided 2026-02-13 (29 of 31) fly 2026-02-14 aimed 2026-02-19 stay to 2026-02-20 prize open False camera yes 2 of 6 seen
+   with a camera shot morning: 13 of 15
+stored mornings: 1451 | mornings at 5 in 10+ with workable timing: 23 | 6 in 10+: 17 | 9 in 10+: 8
+storms 2017-2026: 68 | first 6-in-10 morning differs from misses_classified.json on 0
+REPRODUCED

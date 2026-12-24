@@ -1,0 +1,737 @@
+== every storm (lead = hours from the product being SENT to 4 AM Pacific on the first snow day; negative = sent after)
+storm first..last report   val   het shot | watch: n lead_h  low_ft | warning: n lead_h | adv n | lowest height any text / snow level | floor amount in text | covered
+S001  2008-12-14..12-16  14.6  11.5    Y |        1   -8.6    None |          1  -24.4 |     1 |         1000 /   1000 |   12-24 in |        | 
+S002  2008-12-19..12-19   0.0   2.0    . |        1    0.8    3500 |          0   None |     1 |         3500 /   None |    8-10 in |        | 
+S003  2008-12-25..12-26   0.0  10.0    Y |        1   24.1    2000 |          1   16.0 |     0 |         2000 /   2000 |   12-24 in |        | 
+S004  2009-01-26..01-26   0.0   2.0    . |        0   None    None |          0   None |     1 |         None /   None |            |        | 
+S005  2009-02-09..02-14   9.5  27.5    Y |        3   13.5    2500 |          2    0.5 |     2 |         2000 /   2000 |   12-18 in |        | 
+S006  2009-02-17..02-18   0.0  12.0    Y |        1   61.5    5000 |          1   25.6 |     0 |         3500 /   3500 |            |        | 
+S007  2009-03-04..03-06   0.5   4.0    . |        1   13.0    7500 |          1    0.8 |     1 |         4500 /   4500 |            |        | 
+S008  2009-03-22..03-23   0.0   4.0    Y |        1   38.2    3000 |          1   14.6 |     0 |         3000 /   3000 |   12-12 in |        | 
+S009  2009-04-08..04-08   0.0   1.0    - |        0   None    None |          0   None |     1 |         None /   None |            |        | 
+S010  2009-12-07..12-08   0.0  12.0    Y |        1   13.5    1000 |          1   -6.3 |     0 |         1000 /   1000 |   12-24 in |        | 
+S011  2009-12-13..12-13   0.0   2.0    . |        1   49.0    4000 |          1   12.4 |     0 |         4000 /   4000 |    6-12 in |        | 
+S012  2009-12-22..12-22   0.0   1.0    Y |        0   None    None |          0   None |     0 |         None /   None |            |        | 
+S013  2009-12-27..12-27   0.0   2.0    . |        0   None    None |          0   None |     0 |         None /   None |            |        | 
+S014  2010-01-19..01-23  28.9  20.0    . |        1   47.8    4000 |          1   24.0 |     0 |         2000 /   2000 |     4-6 in |        | 
+S015  2010-02-22..02-22   3.0   0.0    Y |        0   None    None |          0   None |     1 |         None /   None |            |        | 
+S016  2010-03-04..03-04   6.0   5.5    Y |        0   None    None |          0   None |     2 |         None /   None |            |        | 
+S017  2010-03-09..03-10   2.5   4.0    Y |        0   None    None |          0   None |     0 |         None /   None |            |        | 
+S018  2010-03-13..03-13   1.0   0.0    . |        1   25.5    4000 |          1   12.0 |     0 |         4000 /   4000 |            |        | 
+S019  2010-03-31..03-31   0.0   3.0    Y |        0   None    None |          1   14.9 |     0 |         4000 /   None |            |        | 
+S020  2010-04-05..04-05   0.0  10.0    . |        1   25.2    5000 |          1    8.7 |     0 |         4000 /   None |            |        | 
+S021  2010-04-12..04-12   0.0   3.0    . |        1   25.6    5000 |          1   12.3 |     0 |         4000 /   4000 |            |        | 
+S022  2010-11-20..11-24   0.0  30.0    Y |        2   37.1    4000 |          2   13.3 |     0 |         4000 /   4000 |   12-24 in |        | 
+S023  2010-11-28..11-28   0.0   6.0    Y |        1   37.6    5000 |          1   25.1 |     0 |         5000 /   None |            |        | 
+S024  2010-12-20..12-21   0.0   3.0    Y |        1   83.8    6000 |          1   62.4 |     1 |         4500 /   4500 |            |        | 
+S025  2010-12-26..12-26   0.0   2.0    Y |        1   25.2    4500 |          1    6.5 |     0 |         4500 /   4500 |            |        | 
+S026  2010-12-29..01-02   6.0   7.0    . |        2   25.0    4000 |          2   12.8 |     0 |         4000 /   4000 |   12-12 in |        | 
+S027  2011-01-30..01-31   3.5   4.0    . |        1   16.5    4000 |          0   None |     1 |         4000 /   4000 |            |        | 
+S028  2011-02-17..02-19  20.5  27.5    Y |        2   38.4    4000 |          2   15.0 |     0 |         2000 /   2000 |    6-12 in |        | 
+S029  2011-02-25..02-26  10.0   7.5    Y |        1   12.9    4000 |          1    0.9 |     0 |         4000 /   None |   36-36 in |        | 
+S030  2011-03-18..03-21  28.5   0.0    . |        2    9.2    3500 |          2  -33.6 |     2 |         2500 /   2500 |   48-48 in |        | 
+S031  2011-03-24..03-25  10.0   0.0    . |        1   35.7    3500 |          1   14.3 |     0 |         3000 /   3500 |   36-36 in |        | 
+S032  2011-04-07..04-09   2.2   1.0    . |        0   None    None |          0   None |     2 |         None /   None |            |        | 
+S033  2011-11-04..11-06   4.5   5.5    - |        0   None    None |          0   None |     2 |         None /   None |            |        | 
+S034  2012-02-13..02-15  10.0   3.0    Y |        0   None    None |          0   None |     1 |         None /   None |            |        | 
+S035  2012-02-29..03-01   3.0   3.0    . |        0   None    None |          1   -9.4 |     0 |         None /   None |            |        | 
+S036  2012-03-17..03-21  23.0  11.5    Y |        1   38.0    6000 |          1   15.7 |     1 |         2500 /   None |     4-8 in |        | 
+S037  2012-04-01..04-01   2.5   5.0    Y |        0   None    None |          1   14.6 |     0 |         4000 /   None |     3-6 in |        | 
+S038  2012-04-13..04-14   3.0   0.0    . |        2   62.1    4000 |          1   -1.9 |     1 |         4000 /   None |   24-24 in |        | 
+S039  2012-11-09..11-10   6.5   6.0    Y |        0   None    None |          0   None |     0 |         None /   None |            |        | 
+S040  2012-12-13..12-13   2.0   0.0    Y |        0   None    None |          0   None |     1 |         None /   None |            |        | 
+S041  2012-12-22..12-26  12.5   0.0    Y |        1   60.1    4000 |          1   24.1 |     1 |         4000 /   4000 |            |        | 
+S042  2013-01-10..01-10   2.0   0.0    . |        0   None    None |          0   None |     0 |         None /   None |            |        | 
+S043  2013-01-29..01-29   1.0   0.0    . |        0   None    None |          0   None |     0 |         None /   None |            |        | 
+S044  2013-02-20..02-20   1.1   0.0    . |        1   40.1    None |          1   16.9 |     0 |         None /   None |            |        | 
+S045  2013-12-07..12-08  10.0   6.0    Y |        1   61.1    1000 |          0   None |     1 |         1000 /   1000 |    6-12 in |        | 
+S046  2014-02-06..02-06   2.0   1.0    . |        0   None    None |          0   None |     1 |         None /   None |            |        | 
+S047  2014-03-30..04-02   8.5   5.0    Y |        1    0.4    5000 |          1  -34.6 |     3 |         5000 /   None |            |        | 
+S048  2015-04-08..04-08   1.5   4.0    . |        0   None    None |          0   None |     1 |         None /   None |            |        | 
+S049  2015-04-25..04-25   3.0   0.0    Y |        0   None    None |          0   None |     1 |         None /   None |            |        | 
+S050  2015-11-16..11-16   2.0   0.0    Y |        0   None    None |          0   None |     1 |         None /   None |            |        | 
+S051  2015-11-25..11-26   3.0   2.5    . |        0   None    None |          0   None |     1 |         None /   None |            |        | 
+S052  2015-12-11..12-11   2.2   7.5    . |        1   48.4    4000 |          1   37.2 |     0 |         4000 /   4000 |     2-4 in |        | 
+S053  2015-12-14..12-14   4.0   2.5    Y |        1   39.3    5000 |          1   14.7 |     0 |         5000 /   None |            |        | 
+S054  2015-12-20..12-20   1.0   0.0    . |        0   None    None |          0   None |     1 |         None /   None |            |        | 
+S055  2015-12-24..12-26  11.1   5.0    Y |        0   None    None |          2   62.0 |     0 |         7000 /   None |            |        | 
+S056  2016-01-06..01-07   9.1  10.0    Y |        1   39.0    5000 |          2   15.9 |     0 |         4000 /   6000 |    8-16 in |        | 
+S057  2016-01-20..01-20   2.0   0.0    . |        0   None    None |          0   None |     1 |         None /   None |            |        | 
+S058  2016-01-31..02-01   5.8   6.0    Y |        1   62.1    4000 |          1   39.6 |     1 |         2500 /   2500 |     3-6 in |        | 
+S059  2016-02-18..02-18   1.0   3.5    . |        1   41.0    5000 |          1   15.6 |     0 |         4000 /   5000 |            |        | 
+S060  2016-03-12..03-12   0.0   1.0    . |        0   None    None |          1    0.7 |     2 |         4500 /   4500 |            |        | 
+S061  2016-11-27..11-27   0.5   6.0    Y |        0   None    None |          1   14.9 |     0 |         4000 /   4000 |            |        | 
+S062  2016-12-24..12-24   2.2   1.8    Y |        1   62.2    4000 |          1   39.5 |     0 |         4000 /   4000 |    8-16 in |        | 
+S063  2017-01-03..01-04   3.5   0.0    . |        0   None    None |          1   -9.2 |     0 |         4000 /   4000 |            |        | 
+S064  2017-01-11..01-13  11.0   4.0    Y |        0   None    None |          1   24.4 |     0 |         4000 /   4000 |   12-12 in |        | 
+S065  2017-01-20..01-24  39.6  27.5    Y |        0   None    None |          3   48.4 |     0 |         3000 /   3000 |            | strong | 
+S066  2017-02-06..02-06   1.0   0.0    . |        1   14.9    6000 |          1   -0.4 |     0 |         6000 /   None |            |        | 
+S067  2017-02-27..02-27   3.0   3.0    Y |        0   None    None |          0   None |     0 |         None /   None |            |        | 
+S068  2017-03-05..03-06   8.7   7.5    . |        1   50.0    4000 |          1   14.8 |     0 |         3000 /   4000 |    3-12 in | strong | 
+S069  2017-11-25..11-25   0.0   1.0    . |        0   None    None |          0   None |     0 |         None /   None |            |        | 
+S070  2018-02-20..02-20   1.0   0.0    . |        0   None    None |          0   None |     0 |         None /   None |            |        | 
+S071  2018-02-23..02-23   0.0   8.5    . |        0   None    None |          0   None |     0 |         None /   None |            |        | 
+S072  2018-02-27..03-04  20.9  38.5    Y |        1  -33.0    7000 |          1  -48.5 |     0 |         7000 /   None |            | strong | 
+S073  2018-03-15..03-17   9.0   4.5    Y |        2   63.5    4000 |          3   47.9 |     1 |         4000 /   4000 |   12-24 in | 6in10  | 
+S074  2018-04-16..04-17   1.8   4.5    . |        0   None    None |          0   None |     1 |         None /   None |            |        | 
+S075  2018-12-01..12-02   6.0   7.5    Y |        1   85.9    7000 |          1   50.0 |     1 |         5000 /   None |            |        | 
+S076  2019-01-21..01-21   3.8   4.5    Y |        0   None    None |          0   None |     1 |         None /   None |            |        | 
+S077  2019-02-03..02-06  25.5  19.0    Y |        1   51.0    4000 |          1   25.1 |     0 |         4000 /   4000 |            |        | 
+S078  2019-02-09..02-11  22.5  16.0    Y |        1   24.2    3000 |          1    3.6 |     0 |         3000 /   None |            |        | 
+S079  2019-02-15..02-18  20.0  25.5    Y |        1   63.2    5000 |          2   39.1 |     1 |         4500 /   4500 |            |        | 
+S080  2019-02-21..02-21   0.8   1.0    . |        0   None    None |          0   None |     0 |         None /   None |            |        | 
+S081  2019-03-10..03-10   0.0   3.0    . |        0   None    None |          0   None |     0 |         None /   None |            |        | 
+S082  2019-11-27..11-29  26.0  16.0    Y |        1   74.9    1500 |          1   37.7 |     0 |         1500 /   None |    6-12 in | 6in10  | 
+S083  2020-01-17..01-17   4.5   8.5    Y |        1   95.7    4000 |          1   39.8 |     0 |         4000 /   None |     4-8 in | strong | 
+S084  2020-03-17..03-17   3.0   3.0    Y |        1   87.8    4000 |          1   49.2 |     0 |         3000 /   None |   18-30 in |        | 
+S085  2020-03-25..03-26   0.1   6.0    . |        0   None    None |          0   None |     1 |         None /   None |            |        | 
+S086  2020-04-06..04-06   0.0   9.0    Y |        1   63.5    4500 |          1   25.0 |     0 |         4500 /   None |   12-24 in |        | 
+S087  2020-11-08..11-08   0.0   3.0    Y |        1   49.7    4000 |          1   26.6 |     0 |         4000 /   None |    6-12 in |        | 
+S088  2021-01-25..01-29   1.0  27.0    Y |        1   38.4    3000 |          1  -48.1 |     1 |         2000 /   None |    4-12 in | 6in10  | 
+S089  2021-02-20..02-20   1.0   0.5    . |        0   None    None |          0   None |     0 |         None /   None |            |        | 
+S090  2021-03-10..03-11   8.0   7.0    Y |        1   25.1    3000 |          1   15.6 |     0 |         3000 /   None |     3-9 in |        | 
+S091  2021-03-15..03-15   4.0   6.0    Y |        1   23.1    4000 |          0   None |     1 |         4000 /   None |    5-10 in |        | 
+S092  2021-12-14..12-16  13.7  12.5    Y |        0   None    None |          0   None |     1 |         None /   None |            | strong | park zone: watch lead 72.4 h, low 3000
+S093  2021-12-25..12-30  29.1  21.5    . |        2   -7.4    1500 |          1  -47.2 |     2 |         1500 /   None |     6-6 in |        | park zone: watch lead 110.9 h, low 6000
+S094  2022-02-22..02-22   1.0   3.5    . |        0   None    None |          0   None |     1 |         None /   None |            |        | 
+S095  2022-03-05..03-05   1.5   5.0    - |        0   None    None |          0   None |     0 |         None /   None |            |        | 
+S096  2022-04-22..04-22   1.5   1.5    Y |        0   None    None |          0   None |     0 |         None /   None |            |        | park zone: watch lead 39.3 h, low 5000
+S097  2022-11-09..11-09   0.0   5.0    Y |        0   None    None |          1   65.5 |     0 |         4000 /   None |   12-24 in |        | park zone: watch lead 112.5 h, low 4000
+S098  2022-12-02..12-02   0.0   1.5    - |        0   None    None |          0   None |     0 |         None /   None |            |        | park zone: watch lead 64.2 h, low 4000
+S099  2022-12-11..12-12   0.0  15.0    Y |        1   63.6    3500 |          1   39.1 |     0 |         3000 /   3000 |            | 6in10  | park zone: watch lead 63.6 h, low 3000
+S100  2023-01-03..01-03   1.5   0.5    - |        0   None    None |          0   None |     1 |         None /   None |            |        | 
+S101  2023-01-06..01-06   2.5   1.5    - |        0   None    None |          0   None |     0 |         None /   None |            |        | park zone: watch lead 64.4 h, low 4000
+S102  2023-01-11..01-11   0.7   1.0    - |        0   None    None |          0   None |     0 |         None /   None |            |        | park zone: watch lead 98.3 h, low 6000
+S103  2023-01-15..01-19  14.5  18.0    Y |        0   None    None |          0   None |     0 |         None /   None |            |        | park zone: watch lead 62.9 h, low 3500
+S104  2023-01-30..01-30   3.0   3.0    Y |        0   None    None |          0   None |     0 |         None /   None |            |        | 
+S105  2023-02-05..02-06   2.5   0.0    - |        0   None    None |          1   16.0 |     0 |         4000 /   4000 |     3-8 in |        | park zone: watch lead 40.5 h, low 4000
+S106  2023-02-22..03-01  47.0  51.0    Y |        2   28.0    1000 |          3   16.2 |     0 |         1000 /   2000 |   24-60 in | 6in10  | park zone: watch lead 28.0 h, low 1000
+S107  2023-03-05..03-06   0.0  16.0    Y |        0   None    None |          1   38.9 |     0 |         1000 /   1000 |            | 6in10  | park zone: watch lead None h, low 1000
+S108  2023-03-22..03-22   2.0   0.0    - |        1   85.7    4000 |          1   14.6 |     0 |         4000 /   None |            |        | park zone: watch lead 85.7 h, low 4000
+S109  2023-03-29..03-30   2.5   4.0    . |        1   87.5    3000 |          1   39.7 |     0 |         3000 /   None |   12-24 in | 6in10  | park zone: watch lead 87.5 h, low 3000
+S110  2023-04-03..04-03   0.0   1.0    - |        0   None    None |          0   None |     0 |         None /   None |            | 6in10  | 
+S111  2024-01-03..01-03   0.0   6.0    . |        0   None    None |          1   -8.4 |     1 |         4000 /   None |     3-6 in |        | park zone: watch lead None h, low 4000
+S112  2024-01-07..01-07   0.0   6.0    Y |        1   50.6    4000 |          1   39.1 |     0 |         4000 /   None |    6-12 in |        | park zone: watch lead 50.6 h, low 4000
+S113  2024-01-11..01-11   0.0   2.0    - |        0   None    None |          0   None |     1 |         None /   None |            |        | 
+S114  2024-02-08..02-08   5.0   6.0    Y |        0   None    None |          0   None |     1 |         None /   None |            |        | 
+S115  2024-02-21..02-21   3.0   1.0    Y |        0   None    None |          0   None |     0 |         None /   None |            |        | park zone: watch lead 110.4 h, low 6000
+S116  2024-03-03..03-04   7.0   9.0    Y |        1  110.5    2500 |          1   86.2 |     0 |         2500 /   None |   12-24 in | strong | park zone: watch lead 111.0 h, low 2500
+S117  2024-03-24..03-24   1.0   1.0    - |        0   None    None |          0   None |     0 |         None /   None |            |        | park zone: watch lead None h, low 4000
+S118  2024-03-30..03-30   2.0   0.0    - |        0   None    None |          0   None |     0 |         None /   None |            |        | park zone: watch lead None h, low 5000
+S119  2024-04-06..04-06   0.0   7.0    . |        0   None    None |          0   None |     1 |         None /   None |            |        | 
+S120  2025-01-26..01-26   0.0   1.5    Y |        0   None    None |          0   None |     1 |         None /   None |            |        | 
+S121  2025-03-02..03-02   0.0   2.0    Y |        0   None    None |          0   None |     0 |         None /   None |            |        | 
+S122  2025-03-06..03-06   0.0   2.0    Y |        0   None    None |          0   None |     0 |         None /   None |            |        | park zone: watch lead None h, low 6000
+S123  2025-03-13..03-18  14.4  17.3    Y |        1   63.1    3000 |          1   39.5 |     0 |         3000 /   None |   48-48 in | strong | park zone: watch lead 63.1 h, low 3000
+S124  2025-04-02..04-02   2.8   4.0    Y |        0   None    None |          0   None |     0 |         None /   None |            |        | park zone: watch lead None h, low None
+S125  2026-01-04..01-04   2.8   0.0    Y |        0   None    None |          0   None |     0 |         None /   None |            |        | park zone: watch lead None h, low 6000
+S126  2026-01-08..01-08   0.0   1.0    Y |        0   None    None |          0   None |     0 |         None /   None |            |        | 
+S127  2026-02-17..02-20  35.0  21.5    Y |        1   64.2    3000 |          1   40.2 |     0 |         2000 /   2000 |   12-24 in | strong | park zone: watch lead 64.2 h, low 2000
+S128  2026-04-12..04-12   2.0   1.8    . |        0   None    None |          0   None |     0 |         None /   None |            |        | park zone: watch lead 61.2 h, low 7000
+
+== 2x2: all winters 2009-2026
+   outcome: shot storm (camera)   (71 of 115 storms)
+      predictor                                                                              | pred+out+  pred+out-  pred-out+  pred-out- | precision  recall
+      watch issued for the storm (any time)                                                  |        40         19         31         25 |      0.68    0.56
+      watch sent before the first snow day                                                   |        38         18         33         26 |      0.68    0.54
+      watch out 48 h+ ahead (last workable morning)                                          |        20          5         51         39 |       0.8    0.28
+      warning issued for the storm                                                           |        46         21         25         23 |      0.69    0.65
+      watch or warning                                                                       |        48         23         23         21 |      0.68    0.68
+      watch, warning or advisory                                                             |        58         34         13         10 |      0.63    0.82
+      watch / warning text names a height <= 4,500 ft                                        |        42         20         29         24 |      0.68    0.59
+      watch / warning text names a height <= 4,000 ft                                        |        38         18         33         26 |      0.68    0.54
+      watch / warning text <= 4,500 ft, sent before the snow                                 |        36         12         35         32 |      0.75    0.51
+      any product text (incl. advisory) <= 4,500 ft                                          |        50         28         21         16 |      0.64     0.7
+      watch / warning text snow level <= 4,500 ft                                            |        24         13         47         31 |      0.65    0.34
+      watch / warning that speaks for the floor (<= 4,500 ft, or the valley zone with no height) |        42         20         29         24 |      0.68    0.59
+      ... sent before the first snow day                                                     |        36         12         35         32 |      0.75    0.51
+      watch or warning for the valley OR the park zone CAZ323 (2022 on)                      |        55         24         16         20 |       0.7    0.77
+      watch for the valley OR the park zone, out 48 h+ ahead                                 |        24          7         47         37 |      0.77    0.34
+   outcome: 5 in+ (larger station total)   (60 of 128 storms)
+      predictor                                                                              | pred+out+  pred+out-  pred-out+  pred-out- | precision  recall
+      watch issued for the storm (any time)                                                  |        41         19         19         49 |      0.68    0.68
+      watch sent before the first snow day                                                   |        38         19         22         49 |      0.67    0.63
+      watch out 48 h+ ahead (last workable morning)                                          |        18          8         42         60 |      0.69     0.3
+      warning issued for the storm                                                           |        47         22         13         46 |      0.68    0.78
+      watch or warning                                                                       |        49         24         11         44 |      0.67    0.82
+      watch, warning or advisory                                                             |        56         42          4         26 |      0.57    0.93
+      watch / warning text names a height <= 4,500 ft                                        |        44         20         16         48 |      0.69    0.73
+      watch / warning text names a height <= 4,000 ft                                        |        42         16         18         52 |      0.72     0.7
+      watch / warning text <= 4,500 ft, sent before the snow                                 |        36         14         24         54 |      0.72     0.6
+      any product text (incl. advisory) <= 4,500 ft                                          |        50         34         10         34 |       0.6    0.83
+      watch / warning text snow level <= 4,500 ft                                            |        26         12         34         56 |      0.68    0.43
+      watch / warning that speaks for the floor (<= 4,500 ft, or the valley zone with no height) |        44         20         16         48 |      0.69    0.73
+      ... sent before the first snow day                                                     |        36         14         24         54 |      0.72     0.6
+      watch or warning for the valley OR the park zone CAZ323 (2022 on)                      |        51         35          9         33 |      0.59    0.85
+      watch for the valley OR the park zone, out 48 h+ ahead                                 |        22         13         38         55 |      0.63    0.37
+   outcome: 5 in+ at the valley station   (37 of 128 storms)
+      predictor                                                                              | pred+out+  pred+out-  pred-out+  pred-out- | precision  recall
+      watch issued for the storm (any time)                                                  |        28         32          9         59 |      0.47    0.76
+      watch sent before the first snow day                                                   |        25         32         12         59 |      0.44    0.68
+      watch out 48 h+ ahead (last workable morning)                                          |        12         14         25         77 |      0.46    0.32
+      warning issued for the storm                                                           |        30         39          7         52 |      0.43    0.81
+      watch or warning                                                                       |        31         42          6         49 |      0.42    0.84
+      watch, warning or advisory                                                             |        35         63          2         28 |      0.36    0.95
+      watch / warning text names a height <= 4,500 ft                                        |        27         37         10         54 |      0.42    0.73
+      watch / warning text names a height <= 4,000 ft                                        |        26         32         11         59 |      0.45     0.7
+      watch / warning text <= 4,500 ft, sent before the snow                                 |        22         28         15         63 |      0.44    0.59
+      any product text (incl. advisory) <= 4,500 ft                                          |        30         54          7         37 |      0.36    0.81
+      watch / warning text snow level <= 4,500 ft                                            |        18         20         19         71 |      0.47    0.49
+      watch / warning that speaks for the floor (<= 4,500 ft, or the valley zone with no height) |        27         37         10         54 |      0.42    0.73
+      ... sent before the first snow day                                                     |        22         28         15         63 |      0.44    0.59
+      watch or warning for the valley OR the park zone CAZ323 (2022 on)                      |        33         53          4         38 |      0.38    0.89
+      watch for the valley OR the park zone, out 48 h+ ahead                                 |        15         20         22         71 |      0.43    0.41
+   outcome: shot storm of 5 in+   (46 of 115 storms)
+      predictor                                                                              | pred+out+  pred+out-  pred-out+  pred-out- | precision  recall
+      watch issued for the storm (any time)                                                  |        33         26         13         43 |      0.56    0.72
+      watch sent before the first snow day                                                   |        31         25         15         44 |      0.55    0.67
+      watch out 48 h+ ahead (last workable morning)                                          |        16          9         30         60 |      0.64    0.35
+      warning issued for the storm                                                           |        38         29          8         40 |      0.57    0.83
+      watch or warning                                                                       |        40         31          6         38 |      0.56    0.87
+      watch, warning or advisory                                                             |        44         48          2         21 |      0.48    0.96
+      watch / warning text names a height <= 4,500 ft                                        |        35         27         11         42 |      0.56    0.76
+      watch / warning text names a height <= 4,000 ft                                        |        33         23         13         46 |      0.59    0.72
+      watch / warning text <= 4,500 ft, sent before the snow                                 |        30         18         16         51 |      0.62    0.65
+      any product text (incl. advisory) <= 4,500 ft                                          |        38         40          8         29 |      0.49    0.83
+      watch / warning text snow level <= 4,500 ft                                            |        20         17         26         52 |      0.54    0.43
+      watch / warning that speaks for the floor (<= 4,500 ft, or the valley zone with no height) |        35         27         11         42 |      0.56    0.76
+      ... sent before the first snow day                                                     |        30         18         16         51 |      0.62    0.65
+      watch or warning for the valley OR the park zone CAZ323 (2022 on)                      |        42         37          4         32 |      0.53    0.91
+      watch for the valley OR the park zone, out 48 h+ ahead                                 |        19         12         27         57 |      0.61    0.41
+   among storms of 5 in+ only (58): predictor x shot storm
+      watch issued for the storm (any time)                                                  |        33          8         13          4 |       0.8    0.72
+      watch sent before the first snow day                                                   |        31          7         15          5 |      0.82    0.67
+      watch out 48 h+ ahead (last workable morning)                                          |        16          2         30         10 |      0.89    0.35
+      warning issued for the storm                                                           |        38          9          8          3 |      0.81    0.83
+      watch or warning                                                                       |        40          9          6          3 |      0.82    0.87
+      watch, warning or advisory                                                             |        44         11          2          1 |       0.8    0.96
+      watch / warning text names a height <= 4,500 ft                                        |        35          9         11          3 |       0.8    0.76
+      watch / warning text names a height <= 4,000 ft                                        |        33          9         13          3 |      0.79    0.72
+      watch / warning text <= 4,500 ft, sent before the snow                                 |        30          6         16          6 |      0.83    0.65
+      any product text (incl. advisory) <= 4,500 ft                                          |        38         11          8          1 |      0.78    0.83
+      watch / warning text snow level <= 4,500 ft                                            |        20          6         26          6 |      0.77    0.43
+      watch / warning that speaks for the floor (<= 4,500 ft, or the valley zone with no height) |        35          9         11          3 |       0.8    0.76
+      ... sent before the first snow day                                                     |        30          6         16          6 |      0.83    0.65
+      watch or warning for the valley OR the park zone CAZ323 (2022 on)                      |        42          9          4          3 |      0.82    0.91
+      watch for the valley OR the park zone, out 48 h+ ahead                                 |        19          3         27          9 |      0.86    0.41
+
+== 2x2: A 2009-2019 CAZ096 (big zone)
+   outcome: shot storm (camera)   (43 of 79 storms)
+      predictor                                                                              | pred+out+  pred+out-  pred-out+  pred-out- | precision  recall
+      watch issued for the storm (any time)                                                  |        26         17         17         19 |       0.6     0.6
+      watch sent before the first snow day                                                   |        24         17         19         19 |      0.59    0.56
+      watch out 48 h+ ahead (last workable morning)                                          |        10          4         33         32 |      0.71    0.23
+      warning issued for the storm                                                           |        31         18         12         18 |      0.63    0.72
+      watch or warning                                                                       |        32         20         11         16 |      0.62    0.74
+      watch, warning or advisory                                                             |        39         28          4          8 |      0.58    0.91
+      watch / warning text names a height <= 4,500 ft                                        |        26         17         17         19 |       0.6     0.6
+      watch / warning text names a height <= 4,000 ft                                        |        23         15         20         21 |      0.61    0.53
+      watch / warning text <= 4,500 ft, sent before the snow                                 |        20         11         23         25 |      0.65    0.47
+      any product text (incl. advisory) <= 4,500 ft                                          |        33         22         10         14 |       0.6    0.77
+      watch / warning text snow level <= 4,500 ft                                            |        20         13         23         23 |      0.61    0.47
+      watch / warning that speaks for the floor (<= 4,500 ft, or the valley zone with no height) |        26         17         17         19 |       0.6     0.6
+      ... sent before the first snow day                                                     |        20         11         23         25 |      0.65    0.47
+      watch or warning for the valley OR the park zone CAZ323 (2022 on)                      |        32         20         11         16 |      0.62    0.74
+      watch for the valley OR the park zone, out 48 h+ ahead                                 |        10          4         33         32 |      0.71    0.23
+   outcome: 5 in+ (larger station total)   (38 of 81 storms)
+      predictor                                                                              | pred+out+  pred+out-  pred-out+  pred-out- | precision  recall
+      watch issued for the storm (any time)                                                  |        28         15         10         28 |      0.65    0.74
+      watch sent before the first snow day                                                   |        26         15         12         28 |      0.63    0.68
+      watch out 48 h+ ahead (last workable morning)                                          |        10          4         28         39 |      0.71    0.26
+      warning issued for the storm                                                           |        32         17          6         26 |      0.65    0.84
+      watch or warning                                                                       |        33         19          5         24 |      0.63    0.87
+      watch, warning or advisory                                                             |        36         33          2         10 |      0.52    0.95
+      watch / warning text names a height <= 4,500 ft                                        |        28         15         10         28 |      0.65    0.74
+      watch / warning text names a height <= 4,000 ft                                        |        27         11         11         32 |      0.71    0.71
+      watch / warning text <= 4,500 ft, sent before the snow                                 |        22          9         16         34 |      0.71    0.58
+      any product text (incl. advisory) <= 4,500 ft                                          |        31         26          7         17 |      0.54    0.82
+      watch / warning text snow level <= 4,500 ft                                            |        22         11         16         32 |      0.67    0.58
+      watch / warning that speaks for the floor (<= 4,500 ft, or the valley zone with no height) |        28         15         10         28 |      0.65    0.74
+      ... sent before the first snow day                                                     |        22          9         16         34 |      0.71    0.58
+      watch or warning for the valley OR the park zone CAZ323 (2022 on)                      |        33         19          5         24 |      0.63    0.87
+      watch for the valley OR the park zone, out 48 h+ ahead                                 |        10          4         28         39 |      0.71    0.26
+   outcome: 5 in+ at the valley station   (27 of 81 storms)
+      predictor                                                                              | pred+out+  pred+out-  pred-out+  pred-out- | precision  recall
+      watch issued for the storm (any time)                                                  |        21         22          6         32 |      0.49    0.78
+      watch sent before the first snow day                                                   |        19         22          8         32 |      0.46     0.7
+      watch out 48 h+ ahead (last workable morning)                                          |         8          6         19         48 |      0.57     0.3
+      warning issued for the storm                                                           |        23         26          4         28 |      0.47    0.85
+      watch or warning                                                                       |        24         28          3         26 |      0.46    0.89
+      watch, warning or advisory                                                             |        26         43          1         11 |      0.38    0.96
+      watch / warning text names a height <= 4,500 ft                                        |        20         23          7         31 |      0.47    0.74
+      watch / warning text names a height <= 4,000 ft                                        |        19         19          8         35 |       0.5     0.7
+      watch / warning text <= 4,500 ft, sent before the snow                                 |        16         15         11         39 |      0.52    0.59
+      any product text (incl. advisory) <= 4,500 ft                                          |        22         35          5         19 |      0.39    0.81
+      watch / warning text snow level <= 4,500 ft                                            |        16         17         11         37 |      0.48    0.59
+      watch / warning that speaks for the floor (<= 4,500 ft, or the valley zone with no height) |        20         23          7         31 |      0.47    0.74
+      ... sent before the first snow day                                                     |        16         15         11         39 |      0.52    0.59
+      watch or warning for the valley OR the park zone CAZ323 (2022 on)                      |        24         28          3         26 |      0.46    0.89
+      watch for the valley OR the park zone, out 48 h+ ahead                                 |         8          6         19         48 |      0.57     0.3
+   outcome: shot storm of 5 in+   (29 of 79 storms)
+      predictor                                                                              | pred+out+  pred+out-  pred-out+  pred-out- | precision  recall
+      watch issued for the storm (any time)                                                  |        21         22          8         28 |      0.49    0.72
+      watch sent before the first snow day                                                   |        19         22         10         28 |      0.46    0.66
+      watch out 48 h+ ahead (last workable morning)                                          |         8          6         21         44 |      0.57    0.28
+      warning issued for the storm                                                           |        25         24          4         26 |      0.51    0.86
+      watch or warning                                                                       |        26         26          3         24 |       0.5     0.9
+      watch, warning or advisory                                                             |        28         39          1         11 |      0.42    0.97
+      watch / warning text names a height <= 4,500 ft                                        |        21         22          8         28 |      0.49    0.72
+      watch / warning text names a height <= 4,000 ft                                        |        20         18          9         32 |      0.53    0.69
+      watch / warning text <= 4,500 ft, sent before the snow                                 |        16         15         13         35 |      0.52    0.55
+      any product text (incl. advisory) <= 4,500 ft                                          |        23         32          6         18 |      0.42    0.79
+      watch / warning text snow level <= 4,500 ft                                            |        16         17         13         33 |      0.48    0.55
+      watch / warning that speaks for the floor (<= 4,500 ft, or the valley zone with no height) |        21         22          8         28 |      0.49    0.72
+      ... sent before the first snow day                                                     |        16         15         13         35 |      0.52    0.55
+      watch or warning for the valley OR the park zone CAZ323 (2022 on)                      |        26         26          3         24 |       0.5     0.9
+      watch for the valley OR the park zone, out 48 h+ ahead                                 |         8          6         21         44 |      0.57    0.28
+   among storms of 5 in+ only (37): predictor x shot storm
+      watch issued for the storm (any time)                                                  |        21          7          8          1 |      0.75    0.72
+      watch sent before the first snow day                                                   |        19          7         10          1 |      0.73    0.66
+      watch out 48 h+ ahead (last workable morning)                                          |         8          2         21          6 |       0.8    0.28
+      warning issued for the storm                                                           |        25          7          4          1 |      0.78    0.86
+      watch or warning                                                                       |        26          7          3          1 |      0.79     0.9
+      watch, warning or advisory                                                             |        28          7          1          1 |       0.8    0.97
+      watch / warning text names a height <= 4,500 ft                                        |        21          7          8          1 |      0.75    0.72
+      watch / warning text names a height <= 4,000 ft                                        |        20          7          9          1 |      0.74    0.69
+      watch / warning text <= 4,500 ft, sent before the snow                                 |        16          6         13          2 |      0.73    0.55
+      any product text (incl. advisory) <= 4,500 ft                                          |        23          7          6          1 |      0.77    0.79
+      watch / warning text snow level <= 4,500 ft                                            |        16          6         13          2 |      0.73    0.55
+      watch / warning that speaks for the floor (<= 4,500 ft, or the valley zone with no height) |        21          7          8          1 |      0.75    0.72
+      ... sent before the first snow day                                                     |        16          6         13          2 |      0.73    0.55
+      watch or warning for the valley OR the park zone CAZ323 (2022 on)                      |        26          7          3          1 |      0.79     0.9
+      watch for the valley OR the park zone, out 48 h+ ahead                                 |         8          2         21          6 |       0.8    0.28
+
+== 2x2: B 2020-2021 CAZ192 (big zone)
+   outcome: shot storm (camera)   (8 of 10 storms)
+      predictor                                                                              | pred+out+  pred+out-  pred-out+  pred-out- | precision  recall
+      watch issued for the storm (any time)                                                  |         8          0          0          2 |       1.0     1.0  (under 10 cases with the predictor)
+      watch sent before the first snow day                                                   |         8          0          0          2 |       1.0     1.0  (under 10 cases with the predictor)
+      watch out 48 h+ ahead (last workable morning)                                          |         5          0          3          2 |       1.0    0.62  (under 10 cases with the predictor)
+      warning issued for the storm                                                           |         7          0          1          2 |       1.0    0.88  (under 10 cases with the predictor)
+      watch or warning                                                                       |         8          0          0          2 |       1.0     1.0  (under 10 cases with the predictor)
+      watch, warning or advisory                                                             |         8          1          0          1 |      0.89     1.0  (under 10 cases with the predictor)
+      watch / warning text names a height <= 4,500 ft                                        |         8          0          0          2 |       1.0     1.0  (under 10 cases with the predictor)
+      watch / warning text names a height <= 4,000 ft                                        |         7          0          1          2 |       1.0    0.88  (under 10 cases with the predictor)
+      watch / warning text <= 4,500 ft, sent before the snow                                 |         8          0          0          2 |       1.0     1.0  (under 10 cases with the predictor)
+      any product text (incl. advisory) <= 4,500 ft                                          |         8          1          0          1 |      0.89     1.0  (under 10 cases with the predictor)
+      watch / warning text snow level <= 4,500 ft                                            |         0          0          8          2 |      None     0.0  (under 10 cases with the predictor)
+      watch / warning that speaks for the floor (<= 4,500 ft, or the valley zone with no height) |         8          0          0          2 |       1.0     1.0  (under 10 cases with the predictor)
+      ... sent before the first snow day                                                     |         8          0          0          2 |       1.0     1.0  (under 10 cases with the predictor)
+      watch or warning for the valley OR the park zone CAZ323 (2022 on)                      |         8          0          0          2 |       1.0     1.0  (under 10 cases with the predictor)
+      watch for the valley OR the park zone, out 48 h+ ahead                                 |         5          0          3          2 |       1.0    0.62  (under 10 cases with the predictor)
+   outcome: 5 in+ (larger station total)   (7 of 10 storms)
+      predictor                                                                              | pred+out+  pred+out-  pred-out+  pred-out- | precision  recall
+      watch issued for the storm (any time)                                                  |         6          2          1          1 |      0.75    0.86  (under 10 cases with the predictor)
+      watch sent before the first snow day                                                   |         6          2          1          1 |      0.75    0.86  (under 10 cases with the predictor)
+      watch out 48 h+ ahead (last workable morning)                                          |         3          2          4          1 |       0.6    0.43  (under 10 cases with the predictor)
+      warning issued for the storm                                                           |         5          2          2          1 |      0.71    0.71  (under 10 cases with the predictor)
+      watch or warning                                                                       |         6          2          1          1 |      0.75    0.86  (under 10 cases with the predictor)
+      watch, warning or advisory                                                             |         7          2          0          1 |      0.78     1.0  (under 10 cases with the predictor)
+      watch / warning text names a height <= 4,500 ft                                        |         6          2          1          1 |      0.75    0.86  (under 10 cases with the predictor)
+      watch / warning text names a height <= 4,000 ft                                        |         5          2          2          1 |      0.71    0.71  (under 10 cases with the predictor)
+      watch / warning text <= 4,500 ft, sent before the snow                                 |         6          2          1          1 |      0.75    0.86  (under 10 cases with the predictor)
+      any product text (incl. advisory) <= 4,500 ft                                          |         7          2          0          1 |      0.78     1.0  (under 10 cases with the predictor)
+      watch / warning text snow level <= 4,500 ft                                            |         0          0          7          3 |      None     0.0  (under 10 cases with the predictor)
+      watch / warning that speaks for the floor (<= 4,500 ft, or the valley zone with no height) |         6          2          1          1 |      0.75    0.86  (under 10 cases with the predictor)
+      ... sent before the first snow day                                                     |         6          2          1          1 |      0.75    0.86  (under 10 cases with the predictor)
+      watch or warning for the valley OR the park zone CAZ323 (2022 on)                      |         6          2          1          1 |      0.75    0.86  (under 10 cases with the predictor)
+      watch for the valley OR the park zone, out 48 h+ ahead                                 |         3          2          4          1 |       0.6    0.43  (under 10 cases with the predictor)
+   outcome: 5 in+ at the valley station   (2 of 10 storms)
+      predictor                                                                              | pred+out+  pred+out-  pred-out+  pred-out- | precision  recall
+      watch issued for the storm (any time)                                                  |         2          6          0          2 |      0.25     1.0  (under 10 cases with the predictor)
+      watch sent before the first snow day                                                   |         2          6          0          2 |      0.25     1.0  (under 10 cases with the predictor)
+      watch out 48 h+ ahead (last workable morning)                                          |         1          4          1          4 |       0.2     0.5  (under 10 cases with the predictor)
+      warning issued for the storm                                                           |         2          5          0          3 |      0.29     1.0  (under 10 cases with the predictor)
+      watch or warning                                                                       |         2          6          0          2 |      0.25     1.0  (under 10 cases with the predictor)
+      watch, warning or advisory                                                             |         2          7          0          1 |      0.22     1.0  (under 10 cases with the predictor)
+      watch / warning text names a height <= 4,500 ft                                        |         2          6          0          2 |      0.25     1.0  (under 10 cases with the predictor)
+      watch / warning text names a height <= 4,000 ft                                        |         2          5          0          3 |      0.29     1.0  (under 10 cases with the predictor)
+      watch / warning text <= 4,500 ft, sent before the snow                                 |         2          6          0          2 |      0.25     1.0  (under 10 cases with the predictor)
+      any product text (incl. advisory) <= 4,500 ft                                          |         2          7          0          1 |      0.22     1.0  (under 10 cases with the predictor)
+      watch / warning text snow level <= 4,500 ft                                            |         0          0          2          8 |      None     0.0  (under 10 cases with the predictor)
+      watch / warning that speaks for the floor (<= 4,500 ft, or the valley zone with no height) |         2          6          0          2 |      0.25     1.0  (under 10 cases with the predictor)
+      ... sent before the first snow day                                                     |         2          6          0          2 |      0.25     1.0  (under 10 cases with the predictor)
+      watch or warning for the valley OR the park zone CAZ323 (2022 on)                      |         2          6          0          2 |      0.25     1.0  (under 10 cases with the predictor)
+      watch for the valley OR the park zone, out 48 h+ ahead                                 |         1          4          1          4 |       0.2     0.5  (under 10 cases with the predictor)
+   outcome: shot storm of 5 in+   (6 of 10 storms)
+      predictor                                                                              | pred+out+  pred+out-  pred-out+  pred-out- | precision  recall
+      watch issued for the storm (any time)                                                  |         6          2          0          2 |      0.75     1.0  (under 10 cases with the predictor)
+      watch sent before the first snow day                                                   |         6          2          0          2 |      0.75     1.0  (under 10 cases with the predictor)
+      watch out 48 h+ ahead (last workable morning)                                          |         3          2          3          2 |       0.6     0.5  (under 10 cases with the predictor)
+      warning issued for the storm                                                           |         5          2          1          2 |      0.71    0.83  (under 10 cases with the predictor)
+      watch or warning                                                                       |         6          2          0          2 |      0.75     1.0  (under 10 cases with the predictor)
+      watch, warning or advisory                                                             |         6          3          0          1 |      0.67     1.0  (under 10 cases with the predictor)
+      watch / warning text names a height <= 4,500 ft                                        |         6          2          0          2 |      0.75     1.0  (under 10 cases with the predictor)
+      watch / warning text names a height <= 4,000 ft                                        |         5          2          1          2 |      0.71    0.83  (under 10 cases with the predictor)
+      watch / warning text <= 4,500 ft, sent before the snow                                 |         6          2          0          2 |      0.75     1.0  (under 10 cases with the predictor)
+      any product text (incl. advisory) <= 4,500 ft                                          |         6          3          0          1 |      0.67     1.0  (under 10 cases with the predictor)
+      watch / warning text snow level <= 4,500 ft                                            |         0          0          6          4 |      None     0.0  (under 10 cases with the predictor)
+      watch / warning that speaks for the floor (<= 4,500 ft, or the valley zone with no height) |         6          2          0          2 |      0.75     1.0  (under 10 cases with the predictor)
+      ... sent before the first snow day                                                     |         6          2          0          2 |      0.75     1.0  (under 10 cases with the predictor)
+      watch or warning for the valley OR the park zone CAZ323 (2022 on)                      |         6          2          0          2 |      0.75     1.0  (under 10 cases with the predictor)
+      watch for the valley OR the park zone, out 48 h+ ahead                                 |         3          2          3          2 |       0.6     0.5  (under 10 cases with the predictor)
+   among storms of 5 in+ only (7): predictor x shot storm
+      watch issued for the storm (any time)                                                  |         6          0          0          1 |       1.0     1.0
+      watch sent before the first snow day                                                   |         6          0          0          1 |       1.0     1.0
+      watch out 48 h+ ahead (last workable morning)                                          |         3          0          3          1 |       1.0     0.5
+      warning issued for the storm                                                           |         5          0          1          1 |       1.0    0.83
+      watch or warning                                                                       |         6          0          0          1 |       1.0     1.0
+      watch, warning or advisory                                                             |         6          1          0          0 |      0.86     1.0
+      watch / warning text names a height <= 4,500 ft                                        |         6          0          0          1 |       1.0     1.0
+      watch / warning text names a height <= 4,000 ft                                        |         5          0          1          1 |       1.0    0.83
+      watch / warning text <= 4,500 ft, sent before the snow                                 |         6          0          0          1 |       1.0     1.0
+      any product text (incl. advisory) <= 4,500 ft                                          |         6          1          0          0 |      0.86     1.0
+      watch / warning text snow level <= 4,500 ft                                            |         0          0          6          1 |      None     0.0
+      watch / warning that speaks for the floor (<= 4,500 ft, or the valley zone with no height) |         6          0          0          1 |       1.0     1.0
+      ... sent before the first snow day                                                     |         6          0          0          1 |       1.0     1.0
+      watch or warning for the valley OR the park zone CAZ323 (2022 on)                      |         6          0          0          1 |       1.0     1.0
+      watch for the valley OR the park zone, out 48 h+ ahead                                 |         3          0          3          1 |       1.0     0.5
+
+== 2x2: A+B big zone 2009-2021
+   outcome: shot storm (camera)   (51 of 89 storms)
+      predictor                                                                              | pred+out+  pred+out-  pred-out+  pred-out- | precision  recall
+      watch issued for the storm (any time)                                                  |        34         17         17         21 |      0.67    0.67
+      watch sent before the first snow day                                                   |        32         17         19         21 |      0.65    0.63
+      watch out 48 h+ ahead (last workable morning)                                          |        15          4         36         34 |      0.79    0.29
+      warning issued for the storm                                                           |        38         18         13         20 |      0.68    0.75
+      watch or warning                                                                       |        40         20         11         18 |      0.67    0.78
+      watch, warning or advisory                                                             |        47         29          4          9 |      0.62    0.92
+      watch / warning text names a height <= 4,500 ft                                        |        34         17         17         21 |      0.67    0.67
+      watch / warning text names a height <= 4,000 ft                                        |        30         15         21         23 |      0.67    0.59
+      watch / warning text <= 4,500 ft, sent before the snow                                 |        28         11         23         27 |      0.72    0.55
+      any product text (incl. advisory) <= 4,500 ft                                          |        41         23         10         15 |      0.64     0.8
+      watch / warning text snow level <= 4,500 ft                                            |        20         13         31         25 |      0.61    0.39
+      watch / warning that speaks for the floor (<= 4,500 ft, or the valley zone with no height) |        34         17         17         21 |      0.67    0.67
+      ... sent before the first snow day                                                     |        28         11         23         27 |      0.72    0.55
+      watch or warning for the valley OR the park zone CAZ323 (2022 on)                      |        40         20         11         18 |      0.67    0.78
+      watch for the valley OR the park zone, out 48 h+ ahead                                 |        15          4         36         34 |      0.79    0.29
+   outcome: 5 in+ (larger station total)   (45 of 91 storms)
+      predictor                                                                              | pred+out+  pred+out-  pred-out+  pred-out- | precision  recall
+      watch issued for the storm (any time)                                                  |        34         17         11         29 |      0.67    0.76
+      watch sent before the first snow day                                                   |        32         17         13         29 |      0.65    0.71
+      watch out 48 h+ ahead (last workable morning)                                          |        13          6         32         40 |      0.68    0.29
+      warning issued for the storm                                                           |        37         19          8         27 |      0.66    0.82
+      watch or warning                                                                       |        39         21          6         25 |      0.65    0.87
+      watch, warning or advisory                                                             |        43         35          2         11 |      0.55    0.96
+      watch / warning text names a height <= 4,500 ft                                        |        34         17         11         29 |      0.67    0.76
+      watch / warning text names a height <= 4,000 ft                                        |        32         13         13         33 |      0.71    0.71
+      watch / warning text <= 4,500 ft, sent before the snow                                 |        28         11         17         35 |      0.72    0.62
+      any product text (incl. advisory) <= 4,500 ft                                          |        38         28          7         18 |      0.58    0.84
+      watch / warning text snow level <= 4,500 ft                                            |        22         11         23         35 |      0.67    0.49
+      watch / warning that speaks for the floor (<= 4,500 ft, or the valley zone with no height) |        34         17         11         29 |      0.67    0.76
+      ... sent before the first snow day                                                     |        28         11         17         35 |      0.72    0.62
+      watch or warning for the valley OR the park zone CAZ323 (2022 on)                      |        39         21          6         25 |      0.65    0.87
+      watch for the valley OR the park zone, out 48 h+ ahead                                 |        13          6         32         40 |      0.68    0.29
+   outcome: 5 in+ at the valley station   (29 of 91 storms)
+      predictor                                                                              | pred+out+  pred+out-  pred-out+  pred-out- | precision  recall
+      watch issued for the storm (any time)                                                  |        23         28          6         34 |      0.45    0.79
+      watch sent before the first snow day                                                   |        21         28          8         34 |      0.43    0.72
+      watch out 48 h+ ahead (last workable morning)                                          |         9         10         20         52 |      0.47    0.31
+      warning issued for the storm                                                           |        25         31          4         31 |      0.45    0.86
+      watch or warning                                                                       |        26         34          3         28 |      0.43     0.9
+      watch, warning or advisory                                                             |        28         50          1         12 |      0.36    0.97
+      watch / warning text names a height <= 4,500 ft                                        |        22         29          7         33 |      0.43    0.76
+      watch / warning text names a height <= 4,000 ft                                        |        21         24          8         38 |      0.47    0.72
+      watch / warning text <= 4,500 ft, sent before the snow                                 |        18         21         11         41 |      0.46    0.62
+      any product text (incl. advisory) <= 4,500 ft                                          |        24         42          5         20 |      0.36    0.83
+      watch / warning text snow level <= 4,500 ft                                            |        16         17         13         45 |      0.48    0.55
+      watch / warning that speaks for the floor (<= 4,500 ft, or the valley zone with no height) |        22         29          7         33 |      0.43    0.76
+      ... sent before the first snow day                                                     |        18         21         11         41 |      0.46    0.62
+      watch or warning for the valley OR the park zone CAZ323 (2022 on)                      |        26         34          3         28 |      0.43     0.9
+      watch for the valley OR the park zone, out 48 h+ ahead                                 |         9         10         20         52 |      0.47    0.31
+   outcome: shot storm of 5 in+   (35 of 89 storms)
+      predictor                                                                              | pred+out+  pred+out-  pred-out+  pred-out- | precision  recall
+      watch issued for the storm (any time)                                                  |        27         24          8         30 |      0.53    0.77
+      watch sent before the first snow day                                                   |        25         24         10         30 |      0.51    0.71
+      watch out 48 h+ ahead (last workable morning)                                          |        11          8         24         46 |      0.58    0.31
+      warning issued for the storm                                                           |        30         26          5         28 |      0.54    0.86
+      watch or warning                                                                       |        32         28          3         26 |      0.53    0.91
+      watch, warning or advisory                                                             |        34         42          1         12 |      0.45    0.97
+      watch / warning text names a height <= 4,500 ft                                        |        27         24          8         30 |      0.53    0.77
+      watch / warning text names a height <= 4,000 ft                                        |        25         20         10         34 |      0.56    0.71
+      watch / warning text <= 4,500 ft, sent before the snow                                 |        22         17         13         37 |      0.56    0.63
+      any product text (incl. advisory) <= 4,500 ft                                          |        29         35          6         19 |      0.45    0.83
+      watch / warning text snow level <= 4,500 ft                                            |        16         17         19         37 |      0.48    0.46
+      watch / warning that speaks for the floor (<= 4,500 ft, or the valley zone with no height) |        27         24          8         30 |      0.53    0.77
+      ... sent before the first snow day                                                     |        22         17         13         37 |      0.56    0.63
+      watch or warning for the valley OR the park zone CAZ323 (2022 on)                      |        32         28          3         26 |      0.53    0.91
+      watch for the valley OR the park zone, out 48 h+ ahead                                 |        11          8         24         46 |      0.58    0.31
+   among storms of 5 in+ only (44): predictor x shot storm
+      watch issued for the storm (any time)                                                  |        27          7          8          2 |      0.79    0.77
+      watch sent before the first snow day                                                   |        25          7         10          2 |      0.78    0.71
+      watch out 48 h+ ahead (last workable morning)                                          |        11          2         24          7 |      0.85    0.31
+      warning issued for the storm                                                           |        30          7          5          2 |      0.81    0.86
+      watch or warning                                                                       |        32          7          3          2 |      0.82    0.91
+      watch, warning or advisory                                                             |        34          8          1          1 |      0.81    0.97
+      watch / warning text names a height <= 4,500 ft                                        |        27          7          8          2 |      0.79    0.77
+      watch / warning text names a height <= 4,000 ft                                        |        25          7         10          2 |      0.78    0.71
+      watch / warning text <= 4,500 ft, sent before the snow                                 |        22          6         13          3 |      0.79    0.63
+      any product text (incl. advisory) <= 4,500 ft                                          |        29          8          6          1 |      0.78    0.83
+      watch / warning text snow level <= 4,500 ft                                            |        16          6         19          3 |      0.73    0.46
+      watch / warning that speaks for the floor (<= 4,500 ft, or the valley zone with no height) |        27          7          8          2 |      0.79    0.77
+      ... sent before the first snow day                                                     |        22          6         13          3 |      0.79    0.63
+      watch or warning for the valley OR the park zone CAZ323 (2022 on)                      |        32          7          3          2 |      0.82    0.91
+      watch for the valley OR the park zone, out 48 h+ ahead                                 |        11          2         24          7 |      0.85    0.31
+
+== 2x2: C 2022-2026 CAZ324 (valley zone)
+   outcome: shot storm (camera)   (20 of 26 storms)
+      predictor                                                                              | pred+out+  pred+out-  pred-out+  pred-out- | precision  recall
+      watch issued for the storm (any time)                                                  |         6          2         14          4 |      0.75     0.3  (under 10 cases with the predictor)
+      watch sent before the first snow day                                                   |         6          1         14          5 |      0.86     0.3  (under 10 cases with the predictor)
+      watch out 48 h+ ahead (last workable morning)                                          |         5          1         15          5 |      0.83    0.25  (under 10 cases with the predictor)
+      warning issued for the storm                                                           |         8          3         12          3 |      0.73     0.4
+      watch or warning                                                                       |         8          3         12          3 |      0.73     0.4
+      watch, warning or advisory                                                             |        11          5          9          1 |      0.69    0.55
+      watch / warning text names a height <= 4,500 ft                                        |         8          3         12          3 |      0.73     0.4
+      watch / warning text names a height <= 4,000 ft                                        |         8          3         12          3 |      0.73     0.4
+      watch / warning text <= 4,500 ft, sent before the snow                                 |         8          1         12          5 |      0.89     0.4  (under 10 cases with the predictor)
+      any product text (incl. advisory) <= 4,500 ft                                          |         9          5         11          1 |      0.64    0.45
+      watch / warning text snow level <= 4,500 ft                                            |         4          0         16          6 |       1.0     0.2  (under 10 cases with the predictor)
+      watch / warning that speaks for the floor (<= 4,500 ft, or the valley zone with no height) |         8          3         12          3 |      0.73     0.4
+      ... sent before the first snow day                                                     |         8          1         12          5 |      0.89     0.4  (under 10 cases with the predictor)
+      watch or warning for the valley OR the park zone CAZ323 (2022 on)                      |        15          4          5          2 |      0.79    0.75
+      watch for the valley OR the park zone, out 48 h+ ahead                                 |         9          3         11          3 |      0.75    0.45
+   outcome: 5 in+ (larger station total)   (15 of 37 storms)
+      predictor                                                                              | pred+out+  pred+out-  pred-out+  pred-out- | precision  recall
+      watch issued for the storm (any time)                                                  |         7          2          8         20 |      0.78    0.47  (under 10 cases with the predictor)
+      watch sent before the first snow day                                                   |         6          2          9         20 |      0.75     0.4  (under 10 cases with the predictor)
+      watch out 48 h+ ahead (last workable morning)                                          |         5          2         10         20 |      0.71    0.33  (under 10 cases with the predictor)
+      warning issued for the storm                                                           |        10          3          5         19 |      0.77    0.67
+      watch or warning                                                                       |        10          3          5         19 |      0.77    0.67
+      watch, warning or advisory                                                             |        13          7          2         15 |      0.65    0.87
+      watch / warning text names a height <= 4,500 ft                                        |        10          3          5         19 |      0.77    0.67
+      watch / warning text names a height <= 4,000 ft                                        |        10          3          5         19 |      0.77    0.67
+      watch / warning text <= 4,500 ft, sent before the snow                                 |         8          3          7         19 |      0.73    0.53
+      any product text (incl. advisory) <= 4,500 ft                                          |        12          6          3         16 |      0.67     0.8
+      watch / warning text snow level <= 4,500 ft                                            |         4          1         11         21 |       0.8    0.27  (under 10 cases with the predictor)
+      watch / warning that speaks for the floor (<= 4,500 ft, or the valley zone with no height) |        10          3          5         19 |      0.77    0.67
+      ... sent before the first snow day                                                     |         8          3          7         19 |      0.73    0.53
+      watch or warning for the valley OR the park zone CAZ323 (2022 on)                      |        12         14          3          8 |      0.46     0.8
+      watch for the valley OR the park zone, out 48 h+ ahead                                 |         9          7          6         15 |      0.56     0.6
+   outcome: 5 in+ at the valley station   (8 of 37 storms)
+      predictor                                                                              | pred+out+  pred+out-  pred-out+  pred-out- | precision  recall
+      watch issued for the storm (any time)                                                  |         5          4          3         25 |      0.56    0.62  (under 10 cases with the predictor)
+      watch sent before the first snow day                                                   |         4          4          4         25 |       0.5     0.5  (under 10 cases with the predictor)
+      watch out 48 h+ ahead (last workable morning)                                          |         3          4          5         25 |      0.43    0.38  (under 10 cases with the predictor)
+      warning issued for the storm                                                           |         5          8          3         21 |      0.38    0.62
+      watch or warning                                                                       |         5          8          3         21 |      0.38    0.62
+      watch, warning or advisory                                                             |         7         13          1         16 |      0.35    0.88
+      watch / warning text names a height <= 4,500 ft                                        |         5          8          3         21 |      0.38    0.62
+      watch / warning text names a height <= 4,000 ft                                        |         5          8          3         21 |      0.38    0.62
+      watch / warning text <= 4,500 ft, sent before the snow                                 |         4          7          4         22 |      0.36     0.5
+      any product text (incl. advisory) <= 4,500 ft                                          |         6         12          2         17 |      0.33    0.75
+      watch / warning text snow level <= 4,500 ft                                            |         2          3          6         26 |       0.4    0.25  (under 10 cases with the predictor)
+      watch / warning that speaks for the floor (<= 4,500 ft, or the valley zone with no height) |         5          8          3         21 |      0.38    0.62
+      ... sent before the first snow day                                                     |         4          7          4         22 |      0.36     0.5
+      watch or warning for the valley OR the park zone CAZ323 (2022 on)                      |         7         19          1         10 |      0.27    0.88
+      watch for the valley OR the park zone, out 48 h+ ahead                                 |         6         10          2         19 |      0.38    0.75
+   outcome: shot storm of 5 in+   (11 of 26 storms)
+      predictor                                                                              | pred+out+  pred+out-  pred-out+  pred-out- | precision  recall
+      watch issued for the storm (any time)                                                  |         6          2          5         13 |      0.75    0.55  (under 10 cases with the predictor)
+      watch sent before the first snow day                                                   |         6          1          5         14 |      0.86    0.55  (under 10 cases with the predictor)
+      watch out 48 h+ ahead (last workable morning)                                          |         5          1          6         14 |      0.83    0.45  (under 10 cases with the predictor)
+      warning issued for the storm                                                           |         8          3          3         12 |      0.73    0.73
+      watch or warning                                                                       |         8          3          3         12 |      0.73    0.73
+      watch, warning or advisory                                                             |        10          6          1          9 |      0.62    0.91
+      watch / warning text names a height <= 4,500 ft                                        |         8          3          3         12 |      0.73    0.73
+      watch / warning text names a height <= 4,000 ft                                        |         8          3          3         12 |      0.73    0.73
+      watch / warning text <= 4,500 ft, sent before the snow                                 |         8          1          3         14 |      0.89    0.73  (under 10 cases with the predictor)
+      any product text (incl. advisory) <= 4,500 ft                                          |         9          5          2         10 |      0.64    0.82
+      watch / warning text snow level <= 4,500 ft                                            |         4          0          7         15 |       1.0    0.36  (under 10 cases with the predictor)
+      watch / warning that speaks for the floor (<= 4,500 ft, or the valley zone with no height) |         8          3          3         12 |      0.73    0.73
+      ... sent before the first snow day                                                     |         8          1          3         14 |      0.89    0.73  (under 10 cases with the predictor)
+      watch or warning for the valley OR the park zone CAZ323 (2022 on)                      |        10          9          1          6 |      0.53    0.91
+      watch for the valley OR the park zone, out 48 h+ ahead                                 |         8          4          3         11 |      0.67    0.73
+   among storms of 5 in+ only (14): predictor x shot storm
+      watch issued for the storm (any time)                                                  |         6          1          5          2 |      0.86    0.55
+      watch sent before the first snow day                                                   |         6          0          5          3 |       1.0    0.55
+      watch out 48 h+ ahead (last workable morning)                                          |         5          0          6          3 |       1.0    0.45
+      warning issued for the storm                                                           |         8          2          3          1 |       0.8    0.73
+      watch or warning                                                                       |         8          2          3          1 |       0.8    0.73
+      watch, warning or advisory                                                             |        10          3          1          0 |      0.77    0.91
+      watch / warning text names a height <= 4,500 ft                                        |         8          2          3          1 |       0.8    0.73
+      watch / warning text names a height <= 4,000 ft                                        |         8          2          3          1 |       0.8    0.73
+      watch / warning text <= 4,500 ft, sent before the snow                                 |         8          0          3          3 |       1.0    0.73
+      any product text (incl. advisory) <= 4,500 ft                                          |         9          3          2          0 |      0.75    0.82
+      watch / warning text snow level <= 4,500 ft                                            |         4          0          7          3 |       1.0    0.36
+      watch / warning that speaks for the floor (<= 4,500 ft, or the valley zone with no height) |         8          2          3          1 |       0.8    0.73
+      ... sent before the first snow day                                                     |         8          0          3          3 |       1.0    0.73
+      watch or warning for the valley OR the park zone CAZ323 (2022 on)                      |        10          2          1          1 |      0.83    0.91
+      watch for the valley OR the park zone, out 48 h+ ahead                                 |         8          1          3          2 |      0.89    0.73
+
+== 2x2: ensemble winters 2017-2026
+   outcome: shot storm (camera)   (40 of 57 storms)
+      predictor                                                                              | pred+out+  pred+out-  pred-out+  pred-out- | precision  recall
+      watch issued for the storm (any time)                                                  |        21          4         19         13 |      0.84    0.53
+      watch sent before the first snow day                                                   |        20          3         20         14 |      0.87     0.5
+      watch out 48 h+ ahead (last workable morning)                                          |        15          2         25         15 |      0.88    0.38
+      warning issued for the storm                                                           |        25          6         15         11 |      0.81    0.62
+      watch or warning                                                                       |        26          6         14         11 |      0.81    0.65
+      watch, warning or advisory                                                             |        30         10         10          7 |      0.75    0.75
+      watch / warning text names a height <= 4,500 ft                                        |        24          5         16         12 |      0.83     0.6
+      watch / warning text names a height <= 4,000 ft                                        |        22          5         18         12 |      0.81    0.55
+      watch / warning text <= 4,500 ft, sent before the snow                                 |        22          2         18         15 |      0.92    0.55
+      any product text (incl. advisory) <= 4,500 ft                                          |        26          9         14          8 |      0.74    0.65
+      watch / warning text snow level <= 4,500 ft                                            |        11          2         29         15 |      0.85    0.28
+      watch / warning that speaks for the floor (<= 4,500 ft, or the valley zone with no height) |        24          5         16         12 |      0.83     0.6
+      ... sent before the first snow day                                                     |        22          2         18         15 |      0.92    0.55
+      watch or warning for the valley OR the park zone CAZ323 (2022 on)                      |        33          7          7         10 |      0.82    0.82
+      watch for the valley OR the park zone, out 48 h+ ahead                                 |        19          4         21         13 |      0.83    0.47
+   outcome: 5 in+ (larger station total)   (33 of 68 storms)
+      predictor                                                                              | pred+out+  pred+out-  pred-out+  pred-out- | precision  recall
+      watch issued for the storm (any time)                                                  |        20          6         13         29 |      0.77    0.61
+      watch sent before the first snow day                                                   |        18          6         15         29 |      0.75    0.55
+      watch out 48 h+ ahead (last workable morning)                                          |        13          5         20         30 |      0.72    0.39
+      warning issued for the storm                                                           |        25          8          8         27 |      0.76    0.76
+      watch or warning                                                                       |        26          8          7         27 |      0.76    0.79
+      watch, warning or advisory                                                             |        30         14          3         21 |      0.68    0.91
+      watch / warning text names a height <= 4,500 ft                                        |        24          7          9         28 |      0.77    0.73
+      watch / warning text names a height <= 4,000 ft                                        |        22          7         11         28 |      0.76    0.67
+      watch / warning text <= 4,500 ft, sent before the snow                                 |        20          6         13         29 |      0.77    0.61
+      any product text (incl. advisory) <= 4,500 ft                                          |        27         12          6         23 |      0.69    0.82
+      watch / warning text snow level <= 4,500 ft                                            |        11          3         22         32 |      0.79    0.33
+      watch / warning that speaks for the floor (<= 4,500 ft, or the valley zone with no height) |        24          7          9         28 |      0.77    0.73
+      ... sent before the first snow day                                                     |        20          6         13         29 |      0.77    0.61
+      watch or warning for the valley OR the park zone CAZ323 (2022 on)                      |        28         19          5         16 |       0.6    0.85
+      watch for the valley OR the park zone, out 48 h+ ahead                                 |        17         10         16         25 |      0.63    0.52
+   outcome: 5 in+ at the valley station   (19 of 68 storms)
+      predictor                                                                              | pred+out+  pred+out-  pred-out+  pred-out- | precision  recall
+      watch issued for the storm (any time)                                                  |        14         12          5         37 |      0.54    0.74
+      watch sent before the first snow day                                                   |        12         12          7         37 |       0.5    0.63
+      watch out 48 h+ ahead (last workable morning)                                          |         9          9         10         40 |       0.5    0.47
+      warning issued for the storm                                                           |        16         17          3         32 |      0.48    0.84
+      watch or warning                                                                       |        16         18          3         31 |      0.47    0.84
+      watch, warning or advisory                                                             |        18         26          1         23 |      0.41    0.95
+      watch / warning text names a height <= 4,500 ft                                        |        14         17          5         32 |      0.45    0.74
+      watch / warning text names a height <= 4,000 ft                                        |        13         16          6         33 |      0.45    0.68
+      watch / warning text <= 4,500 ft, sent before the snow                                 |        11         15          8         34 |      0.42    0.58
+      any product text (incl. advisory) <= 4,500 ft                                          |        15         24          4         25 |      0.38    0.79
+      watch / warning text snow level <= 4,500 ft                                            |         8          6         11         43 |      0.57    0.42
+      watch / warning that speaks for the floor (<= 4,500 ft, or the valley zone with no height) |        14         17          5         32 |      0.45    0.74
+      ... sent before the first snow day                                                     |        11         15          8         34 |      0.42    0.58
+      watch or warning for the valley OR the park zone CAZ323 (2022 on)                      |        18         29          1         20 |      0.38    0.95
+      watch for the valley OR the park zone, out 48 h+ ahead                                 |        12         15          7         34 |      0.44    0.63
+   outcome: shot storm of 5 in+   (26 of 57 storms)
+      predictor                                                                              | pred+out+  pred+out-  pred-out+  pred-out- | precision  recall
+      watch issued for the storm (any time)                                                  |        18          7          8         24 |      0.72    0.69
+      watch sent before the first snow day                                                   |        17          6          9         25 |      0.74    0.65
+      watch out 48 h+ ahead (last workable morning)                                          |        12          5         14         26 |      0.71    0.46
+      warning issued for the storm                                                           |        22          9          4         22 |      0.71    0.85
+      watch or warning                                                                       |        23          9          3         22 |      0.72    0.88
+      watch, warning or advisory                                                             |        25         15          1         16 |      0.62    0.96
+      watch / warning text names a height <= 4,500 ft                                        |        21          8          5         23 |      0.72    0.81
+      watch / warning text names a height <= 4,000 ft                                        |        19          8          7         23 |       0.7    0.73
+      watch / warning text <= 4,500 ft, sent before the snow                                 |        19          5          7         26 |      0.79    0.73
+      any product text (incl. advisory) <= 4,500 ft                                          |        22         13          4         18 |      0.63    0.85
+      watch / warning text snow level <= 4,500 ft                                            |        10          3         16         28 |      0.77    0.38
+      watch / warning that speaks for the floor (<= 4,500 ft, or the valley zone with no height) |        21          8          5         23 |      0.72    0.81
+      ... sent before the first snow day                                                     |        19          5          7         26 |      0.79    0.73
+      watch or warning for the valley OR the park zone CAZ323 (2022 on)                      |        25         15          1         16 |      0.62    0.96
+      watch for the valley OR the park zone, out 48 h+ ahead                                 |        15          8         11         23 |      0.65    0.58
+   among storms of 5 in+ only (32): predictor x shot storm
+      watch issued for the storm (any time)                                                  |        18          2          8          4 |       0.9    0.69
+      watch sent before the first snow day                                                   |        17          1          9          5 |      0.94    0.65
+      watch out 48 h+ ahead (last workable morning)                                          |        12          1         14          5 |      0.92    0.46
+      warning issued for the storm                                                           |        22          3          4          3 |      0.88    0.85
+      watch or warning                                                                       |        23          3          3          3 |      0.88    0.88
+      watch, warning or advisory                                                             |        25          5          1          1 |      0.83    0.96
+      watch / warning text names a height <= 4,500 ft                                        |        21          3          5          3 |      0.88    0.81
+      watch / warning text names a height <= 4,000 ft                                        |        19          3          7          3 |      0.86    0.73
+      watch / warning text <= 4,500 ft, sent before the snow                                 |        19          1          7          5 |      0.95    0.73
+      any product text (incl. advisory) <= 4,500 ft                                          |        22          5          4          1 |      0.81    0.85
+      watch / warning text snow level <= 4,500 ft                                            |        10          1         16          5 |      0.91    0.38
+      watch / warning that speaks for the floor (<= 4,500 ft, or the valley zone with no height) |        21          3          5          3 |      0.88    0.81
+      ... sent before the first snow day                                                     |        19          1          7          5 |      0.95    0.73
+      watch or warning for the valley OR the park zone CAZ323 (2022 on)                      |        25          3          1          3 |      0.89    0.96
+      watch for the valley OR the park zone, out 48 h+ ahead                                 |        15          2         11          4 |      0.88    0.58
+
+== the watch / warning as a storm detector, by episode (an episode = products for one weather system; Nov-Apr only)
+   watch            2006-2008 (before the camera table) :  32 episodes | 1 in+ on the floor  20 | 5 in+  11 | under 1 in (false alarm for the floor)  12 | shot storm   0 || text <= 4,500 ft:  22, of them 1 in+  17, 5 in+  10, shot   0
+   watch            2009-2019 CAZ096                    :  89 episodes | 1 in+ on the floor  51 | 5 in+  28 | under 1 in (false alarm for the floor)  38 | shot storm  31 || text <= 4,500 ft:  43, of them 1 in+  32, 5 in+  19, shot  19
+   watch            2020-2021 CAZ192                    :  14 episodes | 1 in+ on the floor   8 | 5 in+   3 | under 1 in (false alarm for the floor)   6 | shot storm   8 || text <= 4,500 ft:   8, of them 1 in+   8, 5 in+   3, shot   8
+   watch            2022-2026 CAZ324                    :  12 episodes | 1 in+ on the floor  10 | 5 in+   8 | under 1 in (false alarm for the floor)   2 | shot storm   7 || text <= 4,500 ft:  10, of them 1 in+  10, 5 in+   8, shot   7
+   watch            2017-2026                           :  52 episodes | 1 in+ on the floor  28 | 5 in+  18 | under 1 in (false alarm for the floor)  24 | shot storm  23 || text <= 4,500 ft:  25, of them 1 in+  23, 5 in+  15, shot  19
+   watch episodes with under 1 in on the valley floor, per winter (episodes / under 1 in / under 5 in):
+     2006: 16/8/11  2007: 8/3/5  2008: 8/1/5  2009: 12/3/7  2010: 12/6/10  2011: 16/3/7  2012: 5/2/4  2013: 3/1/2  2014: 4/2/2  2015: 3/2/3  2016: 8/3/7  2017: 8/5/7  2018: 7/4/5  2019: 11/7/7  2020: 7/3/5  2021: 7/3/6  2022: 1/0/0  2023: 5/0/2  2024: 3/1/1  2025: 2/1/1  2026: 1/0/0
+   warning          2006-2008 (before the camera table) :  32 episodes | 1 in+ on the floor  18 | 5 in+  10 | under 1 in (false alarm for the floor)  14 | shot storm   0 || text <= 4,500 ft:  23, of them 1 in+  17, 5 in+   9, shot   0
+   warning          2009-2019 CAZ096                    :  98 episodes | 1 in+ on the floor  55 | 5 in+  30 | under 1 in (false alarm for the floor)  43 | shot storm  36 || text <= 4,500 ft:  55, of them 1 in+  43, 5 in+  24, shot  27
+   warning          2020-2021 CAZ192                    :  11 episodes | 1 in+ on the floor   7 | 5 in+   4 | under 1 in (false alarm for the floor)   4 | shot storm   7 || text <= 4,500 ft:   7, of them 1 in+   7, 5 in+   4, shot   7
+   warning          2022-2026 CAZ324                    :  15 episodes | 1 in+ on the floor  14 | 5 in+  11 | under 1 in (false alarm for the floor)   1 | shot storm   9 || text <= 4,500 ft:  14, of them 1 in+  14, 5 in+  11, shot   9
+   warning          2017-2026                           :  58 episodes | 1 in+ on the floor  35 | 5 in+  24 | under 1 in (false alarm for the floor)  23 | shot storm  28 || text <= 4,500 ft:  33, of them 1 in+  31, 5 in+  21, shot  25
+   watch or warning 2006-2008 (before the camera table) :  34 episodes | 1 in+ on the floor  20 | 5 in+  11 | under 1 in (false alarm for the floor)  14 | shot storm   0 || text <= 4,500 ft:  24, of them 1 in+  18, 5 in+  10, shot   0
+   watch or warning 2009-2019 CAZ096                    : 102 episodes | 1 in+ on the floor  58 | 5 in+  31 | under 1 in (false alarm for the floor)  44 | shot storm  38 || text <= 4,500 ft:  63, of them 1 in+  48, 5 in+  26, shot  31
+   watch or warning 2020-2021 CAZ192                    :  15 episodes | 1 in+ on the floor   9 | 5 in+   4 | under 1 in (false alarm for the floor)   6 | shot storm   9 || text <= 4,500 ft:   9, of them 1 in+   9, 5 in+   4, shot   9
+   watch or warning 2022-2026 CAZ324                    :  16 episodes | 1 in+ on the floor  14 | 5 in+  11 | under 1 in (false alarm for the floor)   2 | shot storm   9 || text <= 4,500 ft:  14, of them 1 in+  14, 5 in+  11, shot   9
+   watch or warning 2017-2026                           :  63 episodes | 1 in+ on the floor  37 | 5 in+  24 | under 1 in (false alarm for the floor)  26 | shot storm  30 || text <= 4,500 ft:  37, of them 1 in+  34, 5 in+  22, shot  28
+   advisory         2006-2008 (before the camera table) :  17 episodes | 1 in+ on the floor  11 | 5 in+   4 | under 1 in (false alarm for the floor)   6 | shot storm   0 || text <= 4,500 ft:   6, of them 1 in+   5, 5 in+   2, shot   0
+   advisory         2009-2019 CAZ096                    :  78 episodes | 1 in+ on the floor  34 | 5 in+  12 | under 1 in (false alarm for the floor)  44 | shot storm  20 || text <= 4,500 ft:  39, of them 1 in+  24, 5 in+   8, shot  15
+   advisory         2020-2021 CAZ192                    :  17 episodes | 1 in+ on the floor   3 | 5 in+   0 | under 1 in (false alarm for the floor)  14 | shot storm   2 || text <= 4,500 ft:   5, of them 1 in+   3, 5 in+   0, shot   2
+   advisory         2022-2026 CAZ324                    :  12 episodes | 1 in+ on the floor  10 | 5 in+   4 | under 1 in (false alarm for the floor)   2 | shot storm   3 || text <= 4,500 ft:   9, of them 1 in+   8, 5 in+   4, shot   1
+   advisory         2017-2026                           :  47 episodes | 1 in+ on the floor  18 | 5 in+   7 | under 1 in (false alarm for the floor)  29 | shot storm   9 || text <= 4,500 ft:  19, of them 1 in+  14, 5 in+   5, shot   5
+
+== timing: was a watch (or a watch / warning) for the storm already SENT at 4 AM Pacific, k mornings before the first snow day
+   (2 mornings before = the last morning a next-day flight is in before the snow; 3 = one day of slack; 1 = too late to be in first)
+   all storms           all winters 2009-2026              n 128 | watch ever  60 | watch out at 4 AM: 1 morning before  48, 2 before  26, 3 before   8, 4 before   1 | watch or warning:  53  29   8   1 | with text <= 4,500 ft:  31  14   4 | watch lead h: median 39.3, quartiles 25.0 to 62.2, range -33.0 to 110.5 || measured to the first 3 in+ day instead (14 storms open with a light day): watch out 1 / 2 / 3 / 4 mornings before 50 30 12 4
+   all storms           A 2009-2019 CAZ096 (big zone)      n  81 | watch ever  43 | watch out at 4 AM: 1 morning before  32, 2 before  14, 3 before   2, 4 before   0 | watch or warning:  35  16   2   0 | with text <= 4,500 ft:  14   4   0 | watch lead h: median 38.0, quartiles 16.5 to 51.0, range -33.0 to 85.9 || measured to the first 3 in+ day instead (12 storms open with a light day): watch out 1 / 2 / 3 / 4 mornings before 34 18 6 3
+   all storms           B 2020-2021 CAZ192 (big zone)      n  10 | watch ever   8 | watch out at 4 AM: 1 morning before   8, 2 before   5, 3 before   3, 4 before   0 | watch or warning:   8   5   3   0 | with text <= 4,500 ft:   8   3   2 | watch lead h: median 63.5, quartiles 38.4 to 87.8, range 23.1 to 95.7 || measured to the first 3 in+ day instead (1 storms open with a light day): watch out 1 / 2 / 3 / 4 mornings before 8 5 3 0
+   all storms           A+B big zone 2009-2021             n  91 | watch ever  51 | watch out at 4 AM: 1 morning before  40, 2 before  19, 3 before   5, 4 before   0 | watch or warning:  43  21   5   0 | with text <= 4,500 ft:  22   7   2 | watch lead h: median 38.4, quartiles 24.1 to 61.1, range -33.0 to 95.7 || measured to the first 3 in+ day instead (13 storms open with a light day): watch out 1 / 2 / 3 / 4 mornings before 42 23 9 3
+   all storms           C 2022-2026 CAZ324 (valley zone)   n  37 | watch ever   9 | watch out at 4 AM: 1 morning before   8, 2 before   7, 3 before   3, 4 before   1 | watch or warning:  10   8   3   1 | with text <= 4,500 ft:   9   7   2 | watch lead h: median 63.6, quartiles 50.6 to 85.7, range -7.4 to 110.5 || measured to the first 3 in+ day instead (1 storms open with a light day): watch out 1 / 2 / 3 / 4 mornings before 8 7 3 1 | valley or park-zone watch 2 mornings before: 16
+   all storms           ensemble winters 2017-2026         n  68 | watch ever  26 | watch out at 4 AM: 1 morning before  23, 2 before  18, 3 before   7, 4 before   1 | watch or warning:  27  20   7   1 | with text <= 4,500 ft:  20  11   4 | watch lead h: median 63.1, quartiles 28.0 to 74.9, range -33.0 to 110.5 || measured to the first 3 in+ day instead (7 storms open with a light day): watch out 1 / 2 / 3 / 4 mornings before 24 18 10 3
+   storms of 5 in+      all winters 2009-2026              n  60 | watch ever  41 | watch out at 4 AM: 1 morning before  33, 2 before  18, 3 before   4, 4 before   1 | watch or warning:  38  21   4   1 | with text <= 4,500 ft:  26  12   2 | watch lead h: median 38.4, quartiles 24.2 to 62.1, range -33.0 to 110.5 || measured to the first 3 in+ day instead (14 storms open with a light day): watch out 1 / 2 / 3 / 4 mornings before 35 22 8 4
+   storms of 5 in+      A 2009-2019 CAZ096 (big zone)      n  38 | watch ever  28 | watch out at 4 AM: 1 morning before  21, 2 before  10, 3 before   1, 4 before   0 | watch or warning:  24  12   1   0 | with text <= 4,500 ft:  12   4   0 | watch lead h: median 38.0, quartiles 24.1 to 60.1, range -33.0 to 85.9 || measured to the first 3 in+ day instead (12 storms open with a light day): watch out 1 / 2 / 3 / 4 mornings before 23 14 5 3
+   storms of 5 in+      B 2020-2021 CAZ192 (big zone)      n   7 | watch ever   6 | watch out at 4 AM: 1 morning before   6, 2 before   3, 3 before   2, 4 before   0 | watch or warning:   6   3   2   0 | with text <= 4,500 ft:   6   2   1 | watch lead h: median 63.5, quartiles 25.1 to 74.9, range 23.1 to 95.7 || measured to the first 3 in+ day instead (1 storms open with a light day): watch out 1 / 2 / 3 / 4 mornings before 6 3 2 0
+   storms of 5 in+      A+B big zone 2009-2021             n  45 | watch ever  34 | watch out at 4 AM: 1 morning before  27, 2 before  13, 3 before   3, 4 before   0 | watch or warning:  30  15   3   0 | with text <= 4,500 ft:  18   6   1 | watch lead h: median 38.4, quartiles 24.1 to 61.1, range -33.0 to 95.7 || measured to the first 3 in+ day instead (13 storms open with a light day): watch out 1 / 2 / 3 / 4 mornings before 29 17 7 3
+   storms of 5 in+      C 2022-2026 CAZ324 (valley zone)   n  15 | watch ever   7 | watch out at 4 AM: 1 morning before   6, 2 before   5, 3 before   1, 4 before   1 | watch or warning:   8   6   1   1 | with text <= 4,500 ft:   8   6   1 | watch lead h: median 63.1, quartiles 28.0 to 64.2, range -7.4 to 110.5 || measured to the first 3 in+ day instead (1 storms open with a light day): watch out 1 / 2 / 3 / 4 mornings before 6 5 1 1 | valley or park-zone watch 2 mornings before: 9
+   storms of 5 in+      ensemble winters 2017-2026         n  33 | watch ever  20 | watch out at 4 AM: 1 morning before  18, 2 before  13, 3 before   4, 4 before   1 | watch or warning:  22  15   4   1 | with text <= 4,500 ft:  16   9   2 | watch lead h: median 63.1, quartiles 28.0 to 64.2, range -33.0 to 110.5 || measured to the first 3 in+ day instead (7 storms open with a light day): watch out 1 / 2 / 3 / 4 mornings before 19 13 7 3
+   shot storms of 5 in+ all winters 2009-2026              n  46 | watch ever  33 | watch out at 4 AM: 1 morning before  27, 2 before  16, 3 before   4, 4 before   1 | watch or warning:  32  19   4   1 | with text <= 4,500 ft:  22  11   2 | watch lead h: median 39.0, quartiles 24.2 to 63.2, range -33.0 to 110.5 || measured to the first 3 in+ day instead (10 storms open with a light day): watch out 1 / 2 / 3 / 4 mornings before 29 19 7 4
+   shot storms of 5 in+ A 2009-2019 CAZ096 (big zone)      n  29 | watch ever  21 | watch out at 4 AM: 1 morning before  15, 2 before   8, 3 before   1, 4 before   0 | watch or warning:  18  10   1   0 | with text <= 4,500 ft:   8   3   0 | watch lead h: median 38.0, quartiles 13.5 to 61.1, range -33.0 to 85.9 || measured to the first 3 in+ day instead (10 storms open with a light day): watch out 1 / 2 / 3 / 4 mornings before 17 11 4 3
+   shot storms of 5 in+ B 2020-2021 CAZ192 (big zone)      n   6 | watch ever   6 | watch out at 4 AM: 1 morning before   6, 2 before   3, 3 before   2, 4 before   0 | watch or warning:   6   3   2   0 | with text <= 4,500 ft:   6   2   1 | watch lead h: median 63.5, quartiles 25.1 to 74.9, range 23.1 to 95.7 || measured to the first 3 in+ day instead (0 storms open with a light day): watch out 1 / 2 / 3 / 4 mornings before 6 3 2 0
+   shot storms of 5 in+ A+B big zone 2009-2021             n  35 | watch ever  27 | watch out at 4 AM: 1 morning before  21, 2 before  11, 3 before   3, 4 before   0 | watch or warning:  24  13   3   0 | with text <= 4,500 ft:  14   5   1 | watch lead h: median 38.4, quartiles 23.1 to 62.1, range -33.0 to 95.7 || measured to the first 3 in+ day instead (10 storms open with a light day): watch out 1 / 2 / 3 / 4 mornings before 23 14 6 3
+   shot storms of 5 in+ C 2022-2026 CAZ324 (valley zone)   n  11 | watch ever   6 | watch out at 4 AM: 1 morning before   6, 2 before   5, 3 before   1, 4 before   1 | watch or warning:   8   6   1   1 | with text <= 4,500 ft:   8   6   1 | watch lead h: median 63.6, quartiles 50.6 to 64.2, range 28.0 to 110.5 || measured to the first 3 in+ day instead (0 storms open with a light day): watch out 1 / 2 / 3 / 4 mornings before 6 5 1 1 | valley or park-zone watch 2 mornings before: 8
+   shot storms of 5 in+ ensemble winters 2017-2026         n  26 | watch ever  18 | watch out at 4 AM: 1 morning before  17, 2 before  12, 3 before   4, 4 before   1 | watch or warning:  21  14   4   1 | with text <= 4,500 ft:  16   9   2 | watch lead h: median 63.2, quartiles 28.0 to 64.2, range -33.0 to 110.5 || measured to the first 3 in+ day instead (4 storms open with a light day): watch out 1 / 2 / 3 / 4 mornings before 18 12 6 3
+   shot storms          all winters 2009-2026              n  71 | watch ever  40 | watch out at 4 AM: 1 morning before  34, 2 before  20, 3 before   6, 4 before   1 | watch or warning:  39  23   6   1 | with text <= 4,500 ft:  26  12   3 | watch lead h: median 49.7, quartiles 25.2 to 63.5, range -33.0 to 110.5 || measured to the first 3 in+ day instead (10 storms open with a light day): watch out 1 / 2 / 3 / 4 mornings before 36 23 9 4
+   shot storms          A 2009-2019 CAZ096 (big zone)      n  43 | watch ever  26 | watch out at 4 AM: 1 morning before  20, 2 before  10, 3 before   2, 4 before   0 | watch or warning:  23  12   2   0 | with text <= 4,500 ft:  10   3   0 | watch lead h: median 38.4, quartiles 24.1 to 61.5, range -33.0 to 85.9 || measured to the first 3 in+ day instead (10 storms open with a light day): watch out 1 / 2 / 3 / 4 mornings before 22 13 5 3
+   shot storms          B 2020-2021 CAZ192 (big zone)      n   8 | watch ever   8 | watch out at 4 AM: 1 morning before   8, 2 before   5, 3 before   3, 4 before   0 | watch or warning:   8   5   3   0 | with text <= 4,500 ft:   8   3   2 | watch lead h: median 63.5, quartiles 38.4 to 87.8, range 23.1 to 95.7 || measured to the first 3 in+ day instead (0 storms open with a light day): watch out 1 / 2 / 3 / 4 mornings before 8 5 3 0
+   shot storms          A+B big zone 2009-2021             n  51 | watch ever  34 | watch out at 4 AM: 1 morning before  28, 2 before  15, 3 before   5, 4 before   0 | watch or warning:  31  17   5   0 | with text <= 4,500 ft:  18   6   2 | watch lead h: median 39.0, quartiles 24.2 to 62.2, range -33.0 to 95.7 || measured to the first 3 in+ day instead (10 storms open with a light day): watch out 1 / 2 / 3 / 4 mornings before 30 18 8 3
+   shot storms          C 2022-2026 CAZ324 (valley zone)   n  20 | watch ever   6 | watch out at 4 AM: 1 morning before   6, 2 before   5, 3 before   1, 4 before   1 | watch or warning:   8   6   1   1 | with text <= 4,500 ft:   8   6   1 | watch lead h: median 63.6, quartiles 50.6 to 64.2, range 28.0 to 110.5 || measured to the first 3 in+ day instead (0 storms open with a light day): watch out 1 / 2 / 3 / 4 mornings before 6 5 1 1 | valley or park-zone watch 2 mornings before: 9
+   shot storms          ensemble winters 2017-2026         n  40 | watch ever  21 | watch out at 4 AM: 1 morning before  20, 2 before  15, 3 before   5, 4 before   1 | watch or warning:  24  17   5   1 | with text <= 4,500 ft:  19  10   3 | watch lead h: median 63.1, quartiles 38.4 to 64.2, range -33.0 to 110.5 || measured to the first 3 in+ day instead (4 storms open with a light day): watch out 1 / 2 / 3 / 4 mornings before 21 15 7 3
+
+== winters 2017-2026, storms of 5 in+: the morning a watch was first out vs the morning the ensemble count first reached 5 / 6 / 9 in 10 for that storm
+   (days = mornings before the first snow day; 2 = the last workable morning. "fly" = mornings on which the count AND the travel timing both worked)
+storm first report   val   het shot cov   | watch first out (days before) | watch/warning | ens 5in10 6in10 9in10 (days before, any timing) | fly mornings 5/6/9 in 10 | watch vs 6in10 | reason not flown
+S061  2016-11-27     0.5   6.0    Y   -   |                          None |             0 |      None  None  None                          |        0/0/0            |       no watch | no_forecast
+S064  2017-01-11    11.0   4.0    Y   -   |                          None |             1 |         4     2     2                          |        0/0/0            |       no watch | late
+S065  2017-01-20    39.6  27.5    Y   A   |                          None |             2 |         5     5     3                          |        1/1/1            |       no watch | 
+S068  2017-03-05     8.7   7.5    .   A   |                             2 |             2 |         3     3     3                          |        1/1/1            |     watch -1 d | 
+S071  2018-02-23     0.0   8.5    .   -   |                          None |          None |      None  None  None                          |        0/0/0            |       no watch | wet_spell
+S072  2018-02-27    20.9  38.5    Y   A   |                            -2 |            -2 |         2     2     1                          |        1/1/1            |     watch -4 d | 
+S073  2018-03-15     9.0   4.5    Y   B   |                             2 |             2 |         3     3  None                          |        1/1/0            |     watch -1 d | 
+S075  2018-12-01     6.0   7.5    Y   -   |                             3 |             3 |         3     3  None                          |        0/0/0            |     watch +0 d | rain
+S077  2019-02-03    25.5  19.0    Y   -   |                             2 |             2 |         2     1     1                          |        0/0/0            |     watch +1 d | rain
+S078  2019-02-09    22.5  16.0    Y   -   |                             1 |             1 |         2     1     0                          |        1/0/0            |     watch +0 d | late
+S079  2019-02-15    20.0  25.5    Y   -   |                             2 |             2 |         2     1  None                          |        0/0/0            |     watch +1 d | late
+S082  2019-11-27    26.0  16.0    Y   B   |                             3 |             3 |         4     3     1                          |        1/1/0            |     watch +0 d | 
+S083  2020-01-17     4.5   8.5    Y   A   |                             3 |             3 |         6     5     4                          |        2/2/1            |     watch -2 d | 
+S085  2020-03-25     0.1   6.0    .   -   |                          None |          None |      None  None  None                          |        0/0/0            |       no watch | weak
+S086  2020-04-06     0.0   9.0    Y   -   |                             2 |             2 |      None  None  None                          |        0/0/0            |       no 6in10 | wet_spell
+S088  2021-01-25     1.0  27.0    Y   B   |                             1 |             1 |         3     3  None                          |        1/1/0            |     watch -2 d | 
+S090  2021-03-10     8.0   7.0    Y   -   |                             1 |             1 |         1  None  None                          |        0/0/0            |       no 6in10 | weak
+S091  2021-03-15     4.0   6.0    Y   -   |                             1 |             1 |      None  None  None                          |        0/0/0            |       no 6in10 | weak
+S092  2021-12-14    13.7  12.5    Y   A   |                          None |          None |         6     6     3                          |        1/1/1            |       no watch | 
+S093  2021-12-25    29.1  21.5    .   -   |                            -1 |            -1 |         4     2  None                          |        1/0/0            |     watch -3 d | late
+S095  2022-03-05     1.5   5.0    .   -   |                          None |          None |      None  None  None                          |        0/0/0            |       no watch | weak
+S097  2022-11-09     0.0   5.0    Y   -   |                          None |             2 |         6     5     2                          |        1/0/0            |       no watch | rain
+S099  2022-12-11     0.0  15.0    Y   B   |                             2 |             2 |         4     4     3                          |        1/1/0            |     watch -2 d | 
+S103  2023-01-15    14.5  18.0    Y   -   |                          None |          None |         0     0     0                          |        0/0/0            |       no watch | rain
+S106  2023-02-22    47.0  51.0    Y   B   |                             1 |             1 |         2     2  None                          |        1/1/0            |     watch -1 d | 
+S107  2023-03-05     0.0  16.0    Y   B   |                          None |             1 |         2     2     1                          |        1/1/0            |       no watch | 
+S111  2024-01-03     0.0   6.0    .   -   |                          None |            -1 |      None  None  None                          |        0/0/0            |       no watch | weak
+S112  2024-01-07     0.0   6.0    Y   -   |                             2 |             2 |         6  None  None                          |        0/0/0            |       no 6in10 | weak
+S114  2024-02-08     5.0   6.0    Y   -   |                          None |          None |      None  None  None                          |        0/0/0            |       no watch | wet_spell
+S116  2024-03-03     7.0   9.0    Y   A   |                             4 |             4 |         7     7     5                          |        1/1/1            |     watch -3 d | 
+S119  2024-04-06     0.0   7.0    .   -   |                          None |          None |      None  None  None                          |        0/0/0            |       no watch | wet_spell
+S123  2025-03-13    14.4  17.3    Y   A   |                             2 |             2 |         7     6     2                          |        2/2/1            |     watch -4 d | 
+S127  2026-02-17    35.0  21.5    Y   A   |                             2 |             2 |         5     5     3                          |        1/1/1            |     watch -3 d | 
+   summary: {"n": 33, "watch": 20, "ens6": 22, "ens9": 16, "watch_ge2": 13, "watch_ge3": 4, "watch_ge4": 1, "ww_ge2": 15, "ens5_ge2": 22, "ens6_ge2": 18, "ens9_ge2": 10, "ens6_ge3": 13, "ens9_ge3": 7, "watch_earlier_than_ens6": 2, "same": 3, "watch_later_than_ens6": 11, "watch_no_ens6": 4, "ens6_no_watch": 6}
+   not flown by the 6-in-10 rule: n 19 | watch out 2+ mornings before the snow 5 | 3+ 1 | ensemble at 6 in 10 2+ mornings before 4 | at 5 in 10 8
+   flown: n 14 | watch out 2+ mornings before the snow 8 | 3+ 3 | ensemble at 6 in 10 2+ mornings before 14 | at 5 in 10 14

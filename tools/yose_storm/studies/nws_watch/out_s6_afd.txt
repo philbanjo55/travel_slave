@@ -1,0 +1,180 @@
+discussions cached: 12694 from 2008-10-01 to 2026-12-24
+per winter: {2009: 943, 2010: 946, 2011: 962, 2012: 929, 2013: 866, 2014: 756, 2015: 630, 2016: 556, 2017: 518, 2018: 543, 2019: 537, 2020: 567, 2021: 605, 2022: 564, 2023: 549, 2024: 535, 2025: 812, 2026: 607, 2027: 269}
+
+== (a) storms of 5 in+: the flag on each morning before the first snow day (S = snow level <= 4,500 ft named, s = <= 5,000, V = names the valley, B = heavy-snow words, . = none, x = that morning belongs to an earlier storm, ? = no discussion)
+storm first report   val   het shot | mornings before the snow: 8  7  6  5  4  3  2  1 | lead (unbroken run) sl45 sl50 valley big | ensemble first 5in10 / 6in10 (days before)
+S001  2008-12-14    14.6  11.5    Y |                          .  .  .  S SV  S  S  S  |                       5    5      0   0 |          / 
+S003  2008-12-25     0.0  10.0    Y |                          x  x  x  x  S  B  S  .  |                       0    0      0   0 |          / 
+S005  2009-02-09     9.5  27.5    Y |                          .  .  .  s sB  . SB  S  |                       2    2      0   0 |          / 
+S006  2009-02-17     0.0  12.0    Y |                          x  x  x  x  x  x  x  B  |                       0    0      0   1 |          / 
+S010  2009-12-07     0.0  12.0    Y |                          S  .  .  .  .  .  . SV  |                       1    1      1   0 |          / 
+S014  2010-01-19    28.9  20.0    . |                          .  B  B  B  .  s  B  B  |                       0    0      0   2 |          / 
+S016  2010-03-04     6.0   5.5    Y |                         SB SB  B SB  s  .  .  S  |                       1    1      0   0 |          / 
+S020  2010-04-05     0.0  10.0    . |                          x  x  x  x  x  .  B  .  |                       0    0      0   0 |          / 
+S022  2010-11-20     0.0  30.0    Y |                          .  .  .  .  .  .  .  .  |                       0    0      0   0 |          / 
+S023  2010-11-28     0.0   6.0    Y |                          x  x  x  x  x  x  S SB  |                       2    2      0   1 |          / 
+S026  2010-12-29     6.0   7.0    . |                          x  x  x  x  x  x  x  B  |                       0    0      0   1 |          / 
+S028  2011-02-17    20.5  27.5    Y |                          .  .  .  .  S  .  .  B  |                       0    0      0   1 |          / 
+S029  2011-02-25    10.0   7.5    Y |                          x  x  x  x SB SV  . SVB |                       1    1      1   1 |          / 
+S030  2011-03-18    28.5   0.0    . |                          .  .  .  .  .  .  .  S  |                       1    1      0   0 |          / 
+S031  2011-03-24    10.0   0.0    . |                          x  x  x  x  x  x  x  .  |                       0    0      0   0 |          / 
+S033  2011-11-04     4.5   5.5    . |                          .  .  .  .  .  S  S  S  |                       3    3      0   0 |          / 
+S034  2012-02-13    10.0   3.0    Y |                          .  .  .  .  .  .  S  S  |                       2    2      0   0 |          / 
+S036  2012-03-17    23.0  11.5    Y |                          .  .  .  .  .  S  S  .  |                       0    0      0   0 |          / 
+S037  2012-04-01     2.5   5.0    Y |                          .  B  S  .  .  .  .  .  |                       0    0      0   0 |          / 
+S039  2012-11-09     6.5   6.0    Y |                          .  .  .  S  .  .  .  .  |                       0    0      0   0 |          / 
+S041  2012-12-22    12.5   0.0    Y |                          x  .  . SB SVB .  .  B  |                       0    0      0   1 |          / 
+S045  2013-12-07    10.0   6.0    Y |                          S  S  S  .  S  .  S  .  |                       0    0      0   0 |          / 
+S047  2014-03-30     8.5   5.0    Y |                          .  . sV  s  .  .  S  S  |                       2    2      0   0 |          / 
+S052  2015-12-11     2.2   7.5    . |                          .  .  .  .  S SB SB SB  |                       4    4      0   3 |          / 
+S055  2015-12-24    11.1   5.0    Y |                          x  x  x  x  x  x  B  B  |                       0    0      0   2 |          / 
+S056  2016-01-06     9.1  10.0    Y |                          .  .  .  .  .  B  .  .  |                       0    0      0   0 |          / 
+S058  2016-01-31     5.8   6.0    Y |                          .  B  .  .  S  S SB SB  |                       4    4      0   2 |          / 
+S061  2016-11-27     0.5   6.0    Y |                          .  .  .  .  .  . SB  .  |                       0    0      0   0 |     None / None
+S064  2017-01-11    11.0   4.0    Y |                          x  x  x  B  B  B  B  .  |                       0    0      0   0 |        4 / 2
+S065  2017-01-20    39.6  27.5    Y |                          x  x  x  S  S  .  S  B  |                       0    0      0   1 |        5 / 5
+S068  2017-03-05     8.7   7.5    . |                          x  x  x  x  .  .  S  S  |                       2    2      0   0 |        3 / 3
+S071  2018-02-23     0.0   8.5    . |                          x  x  x  x  x  x  x  .  |                       0    0      0   0 |     None / None
+S072  2018-02-27    20.9  38.5    Y |                          x  x  x  x  x  x  S  S  |                       2    2      0   0 |        2 / 2
+S073  2018-03-15     9.0   4.5    Y |                          .  .  .  S  .  .  B  S  |                       1    1      0   0 |        3 / 3
+S075  2018-12-01     6.0   7.5    Y |                          .  .  .  B  B  B  B  B  |                       0    0      0   5 |        3 / 3
+S077  2019-02-03    25.5  19.0    Y |                          .  .  .  .  . sB  . SB  |                       1    1      0   1 |        2 / 1
+S078  2019-02-09    22.5  16.0    Y |                          x  x  x  x  x  x  x  .  |                       0    0      0   0 |        2 / 1
+S079  2019-02-15    20.0  25.5    Y |                          x  x  x  x  x  x sB sB  |                       0    2      0   2 |        2 / 1
+S082  2019-11-27    26.0  16.0    Y |                          s  .  .  B  S SB  S  S  |                       4    4      0   0 |        4 / 3
+S083  2020-01-17     4.5   8.5    Y |                          .  S  .  .  B  S  S SB  |                       3    3      0   1 |        6 / 5
+S085  2020-03-25     0.1   6.0    . |                          x  x  S SB  B  .  S  .  |                       0    0      0   0 |     None / None
+S086  2020-04-06     0.0   9.0    Y |                          S  .  .  .  .  B  S  .  |                       0    0      0   0 |     None / None
+S088  2021-01-25     1.0  27.0    Y |                          .  .  .  .  .  S  S SB  |                       3    3      0   1 |        3 / 3
+S090  2021-03-10     8.0   7.0    Y |                          .  .  .  .  .  .  S  S  |                       2    2      0   0 |        1 / None
+S091  2021-03-15     4.0   6.0    Y |                          x  x  x  x  x  x SB  S  |                       2    2      0   0 |     None / None
+S092  2021-12-14    13.7  12.5    Y |                          .  s  S  .  s sB sB SB  |                       1    4      0   3 |        6 / 6
+S093  2021-12-25    29.1  21.5    . |                          x  .  .  B  S SB SB SB  |                       4    4      0   3 |        4 / 2
+S095  2022-03-05     1.5   5.0    . |                          .  .  .  .  .  .  S  S  |                       2    2      0   0 |     None / None
+S097  2022-11-09     0.0   5.0    Y |                          B  .  .  . SVB S SB  B  |                       0    0      0   2 |        6 / 5
+S099  2022-12-11     0.0  15.0    Y |                          x SB  B  s  .  .  B  .  |                       0    0      0   0 |        4 / 4
+S103  2023-01-15    14.5  18.0    Y |                          x  x  x  x  x  x  . SB  |                       1    1      0   1 |        0 / 0
+S106  2023-02-22    47.0  51.0    Y |                          .  S  .  .  S  S  S SB  |                       4    4      0   1 |        2 / 2
+S107  2023-03-05     0.0  16.0    Y |                          x  x  x  x  x  x SB  S  |                       2    2      0   0 |        2 / 2
+S111  2024-01-03     0.0   6.0    . |                          .  . sB  .  .  B  S  S  |                       2    2      0   0 |     None / None
+S112  2024-01-07     0.0   6.0    Y |                          x  x  x  x  x  x SB SVB |                       2    2      1   2 |        6 / None
+S114  2024-02-08     5.0   6.0    Y |                          S  .  B SB  .  B  .  B  |                       0    0      0   1 |     None / None
+S116  2024-03-03     7.0   9.0    Y |                         SB  .  S SB SB SB  B SB  |                       1    1      0   5 |        7 / 7
+S119  2024-04-06     0.0   7.0    . |                          x  x  x sB  S  S  S  S  |                       4    5      0   0 |     None / None
+S123  2025-03-13    14.4  17.3    Y |                          x  x  x  S SB SB SB  B  |                       0    0      0   4 |        7 / 6
+S127  2026-02-17    35.0  21.5    Y |                         SB SB SB  .  B  .  . SB  |                       1    1      0   1 |        5 / 5
+
+   share of storms with the flag on the morning k days before the first snow day (flag present and not belonging to an earlier storm / storms with a discussion)
+   all storms of 5 in+ 2009-2026 (n 60)
+      sl45     k=1..8: 32/60 31/60 15/60 16/60 10/60  6/60  6/60  7/60   | unbroken lead >= 2: 22, >= 3: 10, >= 4: 7, >= 5: 1
+      sl50     k=1..8: 33/60 33/60 18/60 19/60 14/60  8/60  7/60  8/60   | unbroken lead >= 2: 24, >= 3: 11, >= 4: 8, >= 5: 2
+      el45     k=1..8: 39/60 34/60 15/60 16/60 10/60  7/60  6/60  7/60   | unbroken lead >= 2: 29, >= 3: 13, >= 4: 10, >= 5: 2
+      valley   k=1..8:  3/60  0/60  1/60  3/60  0/60  1/60  0/60  0/60   | unbroken lead >= 2: 0, >= 3: 0, >= 4: 0, >= 5: 0
+      big      k=1..8: 26/60 20/60 14/60 11/60 11/60  6/60  6/60  4/60   | unbroken lead >= 2: 12, >= 3: 6, >= 4: 3, >= 5: 2
+      sl45big  k=1..8: 14/60 10/60  5/60  5/60  5/60  1/60  3/60  3/60   | unbroken lead >= 2: 4, >= 3: 2, >= 4: 0, >= 5: 0
+   shot storms of 5 in+ (n 46)
+      sl45     k=1..8: 24/46 23/46 11/46 13/46  9/46  5/46  6/46  7/46   | unbroken lead >= 2: 15, >= 3: 6, >= 4: 4, >= 5: 1
+      sl50     k=1..8: 25/46 25/46 13/46 16/46 12/46  6/46  7/46  8/46   | unbroken lead >= 2: 17, >= 3: 7, >= 4: 5, >= 5: 1
+      el45     k=1..8: 30/46 26/46 11/46 13/46  9/46  6/46  6/46  7/46   | unbroken lead >= 2: 22, >= 3: 9, >= 4: 7, >= 5: 2
+      valley   k=1..8:  3/46  0/46  1/46  3/46  0/46  1/46  0/46  0/46   | unbroken lead >= 2: 0, >= 3: 0, >= 4: 0, >= 5: 0
+      big      k=1..8: 22/46 16/46 11/46 10/46  7/46  4/46  5/46  4/46   | unbroken lead >= 2: 9, >= 3: 4, >= 4: 3, >= 5: 2
+      sl45big  k=1..8: 12/46  8/46  3/46  5/46  4/46  1/46  3/46  3/46   | unbroken lead >= 2: 2, >= 3: 0, >= 4: 0, >= 5: 0
+   5 in+ at the valley station (n 37)
+      sl45     k=1..8: 20/37 15/37  9/37 12/37  9/37  4/37  4/37  5/37   | unbroken lead >= 2: 11, >= 3: 5, >= 4: 5, >= 5: 1
+      sl50     k=1..8: 21/37 17/37 12/37 15/37 11/37  5/37  5/37  6/37   | unbroken lead >= 2: 13, >= 3: 6, >= 4: 6, >= 5: 1
+      el45     k=1..8: 24/37 17/37  9/37 12/37  9/37  4/37  4/37  5/37   | unbroken lead >= 2: 15, >= 3: 7, >= 4: 7, >= 5: 2
+      valley   k=1..8:  1/37  0/37  1/37  2/37  0/37  1/37  0/37  0/37   | unbroken lead >= 2: 0, >= 3: 0, >= 4: 0, >= 5: 0
+      big      k=1..8: 19/37 12/37 10/37  8/37  9/37  4/37  4/37  3/37   | unbroken lead >= 2: 9, >= 3: 5, >= 4: 3, >= 5: 2
+      sl45big  k=1..8:  9/37  4/37  4/37  4/37  4/37  1/37  2/37  3/37   | unbroken lead >= 2: 2, >= 3: 1, >= 4: 0, >= 5: 0
+   12 in+ (larger total) (n 25)
+      sl45     k=1..8: 14/25 11/25  7/25  8/25  4/25  2/25  3/25  2/25   | unbroken lead >= 2: 8, >= 3: 5, >= 4: 4, >= 5: 1
+      sl50     k=1..8: 15/25 13/25 10/25 10/25  6/25  2/25  4/25  3/25   | unbroken lead >= 2: 10, >= 3: 6, >= 4: 5, >= 5: 1
+      el45     k=1..8: 16/25 12/25  7/25  8/25  4/25  2/25  3/25  2/25   | unbroken lead >= 2: 10, >= 3: 5, >= 4: 4, >= 5: 1
+      valley   k=1..8:  1/25  0/25  0/25  2/25  0/25  0/25  0/25  0/25   | unbroken lead >= 2: 0, >= 3: 0, >= 4: 0, >= 5: 0
+      big      k=1..8: 14/25  8/25  5/25  4/25  4/25  3/25  3/25  1/25   | unbroken lead >= 2: 5, >= 3: 3, >= 4: 1, >= 5: 0
+      sl45big  k=1..8:  7/25  4/25  3/25  2/25  1/25  1/25  2/25  1/25   | unbroken lead >= 2: 1, >= 3: 1, >= 4: 0, >= 5: 0
+   winters 2017-2026 (n 33)
+      sl45     k=1..8: 20/33 20/33  9/33  8/33  6/33  4/33  4/33  4/33   | unbroken lead >= 2: 14, >= 3: 6, >= 4: 4, >= 5: 0
+      sl50     k=1..8: 21/33 22/33 11/33  9/33  8/33  5/33  5/33  5/33   | unbroken lead >= 2: 16, >= 3: 7, >= 4: 5, >= 5: 1
+      el45     k=1..8: 24/33 22/33  9/33  8/33  6/33  5/33  4/33  4/33   | unbroken lead >= 2: 19, >= 3: 8, >= 4: 6, >= 5: 1
+      valley   k=1..8:  1/33  0/33  0/33  1/33  0/33  0/33  0/33  0/33   | unbroken lead >= 2: 0, >= 3: 0, >= 4: 0, >= 5: 0
+      big      k=1..8: 16/33 14/33 11/33  8/33  8/33  4/33  2/33  3/33   | unbroken lead >= 2: 8, >= 3: 5, >= 4: 3, >= 5: 2
+      sl45big  k=1..8: 10/33  7/33  4/33  3/33  3/33  1/33  2/33  2/33   | unbroken lead >= 2: 2, >= 3: 1, >= 4: 0, >= 5: 0
+   2017-2026, not flown by the 6-in-10 rule (n 19)
+      sl45     k=1..8:  9/19 11/19  3/19  3/19  2/19  1/19  0/19  2/19   | unbroken lead >= 2: 7, >= 3: 2, >= 4: 2, >= 5: 0
+      sl50     k=1..8: 10/19 12/19  4/19  3/19  3/19  2/19  0/19  2/19   | unbroken lead >= 2: 8, >= 3: 2, >= 4: 2, >= 5: 1
+      el45     k=1..8: 11/19 11/19  3/19  3/19  2/19  2/19  0/19  2/19   | unbroken lead >= 2: 9, >= 3: 3, >= 4: 3, >= 5: 0
+      valley   k=1..8:  1/19  0/19  0/19  1/19  0/19  0/19  0/19  0/19   | unbroken lead >= 2: 0, >= 3: 0, >= 4: 0, >= 5: 0
+      big      k=1..8:  8/19  8/19  7/19  4/19  6/19  2/19  0/19  1/19   | unbroken lead >= 2: 5, >= 3: 2, >= 4: 1, >= 5: 1
+      sl45big  k=1..8:  4/19  5/19  1/19  1/19  2/19  0/19  0/19  0/19   | unbroken lead >= 2: 2, >= 3: 1, >= 4: 0, >= 5: 0
+
+== (b) winter mornings Nov-Mar 2008-2026 with a discussion, no storm under way (no snow day of a storm on that day or the day before)
+   mornings: 2265 | a 5 in+ storm starts 2-3 days later on 87 (3.8%) | 4-7 days later on 170 (7.5%)
+   flag       | mornings with it | then a 5 in+ storm starts in 2-3 days | in 4-7 days | in 4-7 days and NOT in 1-3 days | of all the 4-7 day cases the flag catches | lift over all mornings (4-7 d)
+   sl45       |              297 |    37 (12%)                         |   41 (14%) |    31                            | 41/170 (24%)                               | x1.84
+   sl50       |              378 |    41 (11%)                         |   51 (13%) |    40                            | 51/170 (30%)                               | x1.80
+   el45       |              339 |    40 (12%)                         |   43 (13%) |    32                            | 43/170 (25%)                               | x1.69
+   valley     |               15 |     1 (7%)                         |    4 (27%) |     4                            | 4/170 (2%)                               | x3.55
+   big        |              295 |    27 (9%)                         |   34 (12%) |    30                            | 34/170 (20%)                               | x1.54
+   sl45big    |               84 |    12 (14%)                         |   14 (17%) |    12                            | 14/170 (8%)                               | x2.22
+   any_snow   |             1336 |    75 (6%)                         |  135 (10%) |   117                            | 135/170 (79%)                               | x1.35
+   mornings with no storm starting in the next 3 days either: 1978 | a 5 in+ storm starts 4-7 days later on 150 (7.6%)
+   sl45       |   177 mornings | then a 5 in+ storm in 4-7 days  31 (18%) | catches 31/150 | lift x2.31
+   sl50       |   247 mornings | then a 5 in+ storm in 4-7 days  40 (16%) | catches 40/150 | lift x2.14
+   el45       |   205 mornings | then a 5 in+ storm in 4-7 days  32 (16%) | catches 32/150 | lift x2.06
+   valley     |    10 mornings | then a 5 in+ storm in 4-7 days   4 (40%) | catches 4/150 | lift x5.27
+   big        |   203 mornings | then a 5 in+ storm in 4-7 days  30 (15%) | catches 30/150 | lift x1.95
+   sl45big    |    44 mornings | then a 5 in+ storm in 4-7 days  12 (27%) | catches 12/150 | lift x3.60
+   any_snow   |  1081 mornings | then a 5 in+ storm in 4-7 days 117 (11%) | catches 117/150 | lift x1.43
+
+== (c) winters 2017-2026, mornings with no storm starting in the next 3 days: the discussion flag vs the ensemble count at 3 in 10+ / 5 in 10+ (any target day 3-8 ahead) as a 4-7 day heads-up
+   mornings: 1064 | a 5 in+ storm starts 4-7 days later on 75 (7.0%)
+   discussion: snow level <= 4,500 ft                         |   99 mornings | then a 5 in+ storm in 4-7 days  17 (17%) | catches 17/75
+   discussion: snow level <= 5,000 ft                         |  145 mornings | then a 5 in+ storm in 4-7 days  21 (14%) | catches 21/75
+   discussion: heavy-snow words                               |  142 mornings | then a 5 in+ storm in 4-7 days  19 (13%) | catches 19/75
+   discussion: names the valley with snow                     |    5 mornings | then a 5 in+ storm in 4-7 days   1 (20%) | catches 1/75
+   ensemble best count >= 3 in 10                             |   73 mornings | then a 5 in+ storm in 4-7 days  31 (42%) | catches 31/75
+   ensemble best count >= 5 in 10                             |   37 mornings | then a 5 in+ storm in 4-7 days  21 (57%) | catches 21/75
+   ensemble >= 3 in 10 OR discussion snow level <= 4,500      |  146 mornings | then a 5 in+ storm in 4-7 days  36 (25%) | catches 36/75
+   ensemble < 3 in 10 AND discussion snow level <= 4,500      |   73 mornings | then a 5 in+ storm in 4-7 days   5 (7%) | catches 5/75
+   ensemble < 3 in 10 AND discussion heavy-snow words         |  113 mornings | then a 5 in+ storm in 4-7 days   7 (6%) | catches 7/75
+   ensemble >= 3 in 10 AND discussion snow level <= 4,500     |   26 mornings | then a 5 in+ storm in 4-7 days  12 (46%) | catches 12/75
+   ensemble >= 3 in 10 AND NOT discussion snow level <= 4,500 |   47 mornings | then a 5 in+ storm in 4-7 days  19 (40%) | catches 19/75
+
+   per storm of 5 in+ (2017-2026): unbroken discussion lead (snow level <= 4,500 / heavy-snow words) vs the ensemble first 5-in-10 and 6-in-10 morning
+   S061 2016-11-27 val   0.5 het   6.0 | discussion sl45 lead 0 d, sl50 0 d, heavy-snow words 0 d | ensemble 5in10 None d, 6in10 None d | not flown
+   S064 2017-01-11 val  11.0 het   4.0 | discussion sl45 lead 0 d, sl50 0 d, heavy-snow words 0 d | ensemble 5in10 4 d, 6in10 2 d | not flown
+   S065 2017-01-20 val  39.6 het  27.5 | discussion sl45 lead 0 d, sl50 0 d, heavy-snow words 1 d | ensemble 5in10 5 d, 6in10 5 d | flown
+   S068 2017-03-05 val   8.7 het   7.5 | discussion sl45 lead 2 d, sl50 2 d, heavy-snow words 0 d | ensemble 5in10 3 d, 6in10 3 d | flown
+   S071 2018-02-23 val   0.0 het   8.5 | discussion sl45 lead 0 d, sl50 0 d, heavy-snow words 0 d | ensemble 5in10 None d, 6in10 None d | not flown
+   S072 2018-02-27 val  20.9 het  38.5 | discussion sl45 lead 2 d, sl50 2 d, heavy-snow words 0 d | ensemble 5in10 2 d, 6in10 2 d | flown
+   S073 2018-03-15 val   9.0 het   4.5 | discussion sl45 lead 1 d, sl50 1 d, heavy-snow words 0 d | ensemble 5in10 3 d, 6in10 3 d | flown
+   S075 2018-12-01 val   6.0 het   7.5 | discussion sl45 lead 0 d, sl50 0 d, heavy-snow words 5 d | ensemble 5in10 3 d, 6in10 3 d | not flown
+   S077 2019-02-03 val  25.5 het  19.0 | discussion sl45 lead 1 d, sl50 1 d, heavy-snow words 1 d | ensemble 5in10 2 d, 6in10 1 d | not flown
+   S078 2019-02-09 val  22.5 het  16.0 | discussion sl45 lead 0 d, sl50 0 d, heavy-snow words 0 d | ensemble 5in10 2 d, 6in10 1 d | not flown
+   S079 2019-02-15 val  20.0 het  25.5 | discussion sl45 lead 0 d, sl50 2 d, heavy-snow words 2 d | ensemble 5in10 2 d, 6in10 1 d | not flown
+   S082 2019-11-27 val  26.0 het  16.0 | discussion sl45 lead 4 d, sl50 4 d, heavy-snow words 0 d | ensemble 5in10 4 d, 6in10 3 d | flown
+   S083 2020-01-17 val   4.5 het   8.5 | discussion sl45 lead 3 d, sl50 3 d, heavy-snow words 1 d | ensemble 5in10 6 d, 6in10 5 d | flown
+   S085 2020-03-25 val   0.1 het   6.0 | discussion sl45 lead 0 d, sl50 0 d, heavy-snow words 0 d | ensemble 5in10 None d, 6in10 None d | not flown
+   S086 2020-04-06 val   0.0 het   9.0 | discussion sl45 lead 0 d, sl50 0 d, heavy-snow words 0 d | ensemble 5in10 None d, 6in10 None d | not flown
+   S088 2021-01-25 val   1.0 het  27.0 | discussion sl45 lead 3 d, sl50 3 d, heavy-snow words 1 d | ensemble 5in10 3 d, 6in10 3 d | flown
+   S090 2021-03-10 val   8.0 het   7.0 | discussion sl45 lead 2 d, sl50 2 d, heavy-snow words 0 d | ensemble 5in10 1 d, 6in10 None d | not flown
+   S091 2021-03-15 val   4.0 het   6.0 | discussion sl45 lead 2 d, sl50 2 d, heavy-snow words 0 d | ensemble 5in10 None d, 6in10 None d | not flown
+   S092 2021-12-14 val  13.7 het  12.5 | discussion sl45 lead 1 d, sl50 4 d, heavy-snow words 3 d | ensemble 5in10 6 d, 6in10 6 d | flown
+   S093 2021-12-25 val  29.1 het  21.5 | discussion sl45 lead 4 d, sl50 4 d, heavy-snow words 3 d | ensemble 5in10 4 d, 6in10 2 d | not flown
+   S095 2022-03-05 val   1.5 het   5.0 | discussion sl45 lead 2 d, sl50 2 d, heavy-snow words 0 d | ensemble 5in10 None d, 6in10 None d | not flown
+   S097 2022-11-09 val   0.0 het   5.0 | discussion sl45 lead 0 d, sl50 0 d, heavy-snow words 2 d | ensemble 5in10 6 d, 6in10 5 d | not flown
+   S099 2022-12-11 val   0.0 het  15.0 | discussion sl45 lead 0 d, sl50 0 d, heavy-snow words 0 d | ensemble 5in10 4 d, 6in10 4 d | flown
+   S103 2023-01-15 val  14.5 het  18.0 | discussion sl45 lead 1 d, sl50 1 d, heavy-snow words 1 d | ensemble 5in10 0 d, 6in10 0 d | not flown
+   S106 2023-02-22 val  47.0 het  51.0 | discussion sl45 lead 4 d, sl50 4 d, heavy-snow words 1 d | ensemble 5in10 2 d, 6in10 2 d | flown
+   S107 2023-03-05 val   0.0 het  16.0 | discussion sl45 lead 2 d, sl50 2 d, heavy-snow words 0 d | ensemble 5in10 2 d, 6in10 2 d | flown
+   S111 2024-01-03 val   0.0 het   6.0 | discussion sl45 lead 2 d, sl50 2 d, heavy-snow words 0 d | ensemble 5in10 None d, 6in10 None d | not flown
+   S112 2024-01-07 val   0.0 het   6.0 | discussion sl45 lead 2 d, sl50 2 d, heavy-snow words 2 d | ensemble 5in10 6 d, 6in10 None d | not flown
+   S114 2024-02-08 val   5.0 het   6.0 | discussion sl45 lead 0 d, sl50 0 d, heavy-snow words 1 d | ensemble 5in10 None d, 6in10 None d | not flown
+   S116 2024-03-03 val   7.0 het   9.0 | discussion sl45 lead 1 d, sl50 1 d, heavy-snow words 5 d | ensemble 5in10 7 d, 6in10 7 d | flown
+   S119 2024-04-06 val   0.0 het   7.0 | discussion sl45 lead 4 d, sl50 5 d, heavy-snow words 0 d | ensemble 5in10 None d, 6in10 None d | not flown
+   S123 2025-03-13 val  14.4 het  17.3 | discussion sl45 lead 0 d, sl50 0 d, heavy-snow words 4 d | ensemble 5in10 7 d, 6in10 6 d | flown
+   S127 2026-02-17 val  35.0 het  21.5 | discussion sl45 lead 1 d, sl50 1 d, heavy-snow words 1 d | ensemble 5in10 5 d, 6in10 5 d | flown
+   of 33: discussion snow-level lead longer than the ensemble's 5-in-10 lead: 7 | shorter: 16 | same: 10
+   heavy-snow words lead longer than the 5-in-10 lead: 3 | shorter: 21 | same: 9
+   discussion sl45 lead >= 4 days: 4 | ensemble 5in10 >= 4 days: 12 | ensemble 6in10 >= 4 days: 8

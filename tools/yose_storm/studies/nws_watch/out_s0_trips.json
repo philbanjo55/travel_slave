@@ -1,0 +1,628 @@
+{
+ "A0": [
+  {
+   "src": "gefs11",
+   "decided": "2017-01-16",
+   "fly": "2017-01-17",
+   "aimed_clear_day": "2017-01-24",
+   "stay_from": "2017-01-18",
+   "stay_to": "2017-01-25",
+   "days_on_site": 8,
+   "out": "prize",
+   "prize_days": [
+    "2017-01-24"
+   ],
+   "prize_vs_aimed": 0,
+   "in_planned_stay": true,
+   "park_closed_days": 0,
+   "prize_with_park_open": true,
+   "in_first": true,
+   "count": "19 of 21",
+   "share": 0.905,
+   "stored_2day_share": 0.905,
+   "merged": 0,
+   "winter": 2017,
+   "camera_yes": [
+    "2017-01-21",
+    "2017-01-24",
+    "2017-01-25"
+   ],
+   "camera_seen": 8
+  },
+  {
+   "src": "gefs11",
+   "decided": "2017-03-02",
+   "fly": "2017-03-03",
+   "aimed_clear_day": "2017-03-06",
+   "stay_from": "2017-03-04",
+   "stay_to": "2017-03-07",
+   "days_on_site": 4,
+   "out": "prize",
+   "prize_days": [
+    "2017-03-07"
+   ],
+   "prize_vs_aimed": 1,
+   "in_planned_stay": true,
+   "park_closed_days": 0,
+   "prize_with_park_open": true,
+   "in_first": true,
+   "count": "21 of 21",
+   "share": 1.0,
+   "stored_2day_share": 1.0,
+   "merged": 0,
+   "winter": 2017,
+   "camera_yes": [],
+   "camera_seen": 4
+  },
+  {
+   "src": "gefs11",
+   "decided": "2018-02-26",
+   "fly": "2018-02-27",
+   "aimed_clear_day": "2018-03-03",
+   "stay_from": "2018-02-28",
+   "stay_to": "2018-03-04",
+   "days_on_site": 5,
+   "out": "prize",
+   "prize_days": [
+    "2018-03-04"
+   ],
+   "prize_vs_aimed": 1,
+   "in_planned_stay": true,
+   "park_closed_days": 0,
+   "prize_with_park_open": true,
+   "in_first": true,
+   "count": "21 of 21",
+   "share": 1.0,
+   "stored_2day_share": 1.0,
+   "merged": 0,
+   "winter": 2018,
+   "camera_yes": [
+    "2018-03-03"
+   ],
+   "camera_seen": 5
+  },
+  {
+   "src": "gefs11",
+   "decided": "2020-01-13",
+   "fly": "2020-01-14",
+   "aimed_clear_day": "2020-01-16",
+   "stay_from": "2020-01-15",
+   "stay_to": "2020-01-17",
+   "days_on_site": 3,
+   "out": "prize",
+   "prize_days": [
+    "2020-01-17"
+   ],
+   "prize_vs_aimed": 1,
+   "in_planned_stay": true,
+   "park_closed_days": 0,
+   "prize_with_park_open": true,
+   "in_first": true,
+   "count": "19 of 21",
+   "share": 0.905,
+   "stored_2day_share": 0.905,
+   "merged": 0,
+   "winter": 2020,
+   "camera_yes": [
+    "2020-01-17"
+   ],
+   "camera_seen": 3
+  },
+  {
+   "src": "gefs",
+   "decided": "2021-12-10",
+   "fly": "2021-12-11",
+   "aimed_clear_day": "2021-12-15",
+   "stay_from": "2021-12-12",
+   "stay_to": "2021-12-16",
+   "days_on_site": 5,
+   "out": "prize",
+   "prize_days": [
+    "2021-12-15"
+   ],
+   "prize_vs_aimed": 0,
+   "in_planned_stay": true,
+   "park_closed_days": 0,
+   "prize_with_park_open": true,
+   "in_first": true,
+   "count": "30 of 31",
+   "share": 0.968,
+   "stored_2day_share": 0.968,
+   "merged": 0,
+   "winter": 2022,
+   "camera_yes": [
+    "2021-12-15",
+    "2021-12-16"
+   ],
+   "camera_seen": 5
+  },
+  {
+   "src": "gefs",
+   "decided": "2024-02-27",
+   "fly": "2024-02-28",
+   "aimed_clear_day": "2024-03-03",
+   "stay_from": "2024-02-29",
+   "stay_to": "2024-03-04",
+   "days_on_site": 5,
+   "out": "prize",
+   "prize_days": [
+    "2024-03-04"
+   ],
+   "prize_vs_aimed": 1,
+   "in_planned_stay": true,
+   "park_closed_days": 3,
+   "prize_with_park_open": true,
+   "in_first": true,
+   "count": "28 of 31",
+   "share": 0.903,
+   "stored_2day_share": 0.903,
+   "merged": 0,
+   "winter": 2024,
+   "camera_yes": [
+    "2024-03-03"
+   ],
+   "camera_seen": 5
+  },
+  {
+   "src": "gefs",
+   "decided": "2025-03-10",
+   "fly": "2025-03-11",
+   "aimed_clear_day": "2025-03-14",
+   "stay_from": "2025-03-12",
+   "stay_to": "2025-03-15",
+   "days_on_site": 4,
+   "out": "prize",
+   "prize_days": [
+    "2025-03-15"
+   ],
+   "prize_vs_aimed": 1,
+   "in_planned_stay": true,
+   "park_closed_days": 0,
+   "prize_with_park_open": true,
+   "in_first": true,
+   "count": "29 of 31",
+   "share": 0.936,
+   "stored_2day_share": 0.935,
+   "merged": 0,
+   "winter": 2025,
+   "camera_yes": [
+    "2025-03-15"
+   ],
+   "camera_seen": 4
+  },
+  {
+   "src": "gefs",
+   "decided": "2026-02-13",
+   "fly": "2026-02-14",
+   "aimed_clear_day": "2026-02-19",
+   "stay_from": "2026-02-15",
+   "stay_to": "2026-02-20",
+   "days_on_site": 6,
+   "out": "prize",
+   "prize_days": [
+    "2026-02-20"
+   ],
+   "prize_vs_aimed": 1,
+   "in_planned_stay": true,
+   "park_closed_days": 2,
+   "prize_with_park_open": false,
+   "in_first": true,
+   "count": "29 of 31",
+   "share": 0.936,
+   "stored_2day_share": 0.935,
+   "merged": 0,
+   "winter": 2026,
+   "camera_yes": [
+    "2026-02-18",
+    "2026-02-20"
+   ],
+   "camera_seen": 6
+  }
+ ],
+ "B": [
+  {
+   "src": "gefs11",
+   "decided": "2017-01-16",
+   "fly": "2017-01-17",
+   "aimed_clear_day": "2017-01-24",
+   "stay_from": "2017-01-18",
+   "stay_to": "2017-01-25",
+   "days_on_site": 8,
+   "out": "prize",
+   "prize_days": [
+    "2017-01-24"
+   ],
+   "prize_vs_aimed": 0,
+   "in_planned_stay": true,
+   "park_closed_days": 0,
+   "prize_with_park_open": true,
+   "in_first": true,
+   "count": "19 of 21",
+   "share": 0.905,
+   "stored_2day_share": 0.905,
+   "merged": 0,
+   "winter": 2017,
+   "camera_yes": [
+    "2017-01-21",
+    "2017-01-24",
+    "2017-01-25"
+   ],
+   "camera_seen": 8
+  },
+  {
+   "src": "gefs11",
+   "decided": "2017-03-02",
+   "fly": "2017-03-03",
+   "aimed_clear_day": "2017-03-06",
+   "stay_from": "2017-03-04",
+   "stay_to": "2017-03-07",
+   "days_on_site": 4,
+   "out": "prize",
+   "prize_days": [
+    "2017-03-07"
+   ],
+   "prize_vs_aimed": 1,
+   "in_planned_stay": true,
+   "park_closed_days": 0,
+   "prize_with_park_open": true,
+   "in_first": true,
+   "count": "21 of 21",
+   "share": 1.0,
+   "stored_2day_share": 1.0,
+   "merged": 0,
+   "winter": 2017,
+   "camera_yes": [],
+   "camera_seen": 4
+  },
+  {
+   "src": "gefs11",
+   "decided": "2018-02-26",
+   "fly": "2018-02-27",
+   "aimed_clear_day": "2018-03-03",
+   "stay_from": "2018-02-28",
+   "stay_to": "2018-03-04",
+   "days_on_site": 5,
+   "out": "prize",
+   "prize_days": [
+    "2018-03-04"
+   ],
+   "prize_vs_aimed": 1,
+   "in_planned_stay": true,
+   "park_closed_days": 0,
+   "prize_with_park_open": true,
+   "in_first": true,
+   "count": "21 of 21",
+   "share": 1.0,
+   "stored_2day_share": 1.0,
+   "merged": 0,
+   "winter": 2018,
+   "camera_yes": [
+    "2018-03-03"
+   ],
+   "camera_seen": 5
+  },
+  {
+   "src": "gefs11",
+   "decided": "2018-03-11",
+   "fly": "2018-03-12",
+   "aimed_clear_day": "2018-03-17",
+   "stay_from": "2018-03-13",
+   "stay_to": "2018-03-18",
+   "days_on_site": 6,
+   "out": "prize",
+   "prize_days": [
+    "2018-03-17"
+   ],
+   "prize_vs_aimed": 0,
+   "in_planned_stay": true,
+   "park_closed_days": 0,
+   "prize_with_park_open": true,
+   "in_first": true,
+   "count": "13 of 21",
+   "share": 0.619,
+   "stored_2day_share": 0.619,
+   "merged": 0,
+   "winter": 2018,
+   "camera_yes": [
+    "2018-03-17"
+   ],
+   "camera_seen": 6
+  },
+  {
+   "src": "gefs11",
+   "decided": "2019-11-24",
+   "fly": "2019-11-25",
+   "aimed_clear_day": "2019-11-28",
+   "stay_from": "2019-11-26",
+   "stay_to": "2019-12-02",
+   "days_on_site": 7,
+   "out": "snow no view",
+   "prize_days": [],
+   "prize_vs_aimed": null,
+   "in_planned_stay": null,
+   "park_closed_days": 0,
+   "prize_with_park_open": false,
+   "in_first": true,
+   "count": "17 of 21",
+   "share": 0.81,
+   "stored_2day_share": 0.81,
+   "merged": 0,
+   "winter": 2020,
+   "camera_yes": [
+    "2019-11-28",
+    "2019-11-29"
+   ],
+   "camera_seen": 7
+  },
+  {
+   "src": "gefs11",
+   "decided": "2020-01-13",
+   "fly": "2020-01-14",
+   "aimed_clear_day": "2020-01-16",
+   "stay_from": "2020-01-15",
+   "stay_to": "2020-01-17",
+   "days_on_site": 3,
+   "out": "prize",
+   "prize_days": [
+    "2020-01-17"
+   ],
+   "prize_vs_aimed": 1,
+   "in_planned_stay": true,
+   "park_closed_days": 0,
+   "prize_with_park_open": true,
+   "in_first": true,
+   "count": "19 of 21",
+   "share": 0.905,
+   "stored_2day_share": 0.905,
+   "merged": 0,
+   "winter": 2020,
+   "camera_yes": [
+    "2020-01-17"
+   ],
+   "camera_seen": 3
+  },
+  {
+   "src": "gefs",
+   "decided": "2021-01-22",
+   "fly": "2021-01-23",
+   "aimed_clear_day": "2021-01-30",
+   "stay_from": "2021-01-24",
+   "stay_to": "2021-01-31",
+   "days_on_site": 8,
+   "out": "prize",
+   "prize_days": [
+    "2021-01-30"
+   ],
+   "prize_vs_aimed": 0,
+   "in_planned_stay": true,
+   "park_closed_days": 9,
+   "prize_with_park_open": false,
+   "in_first": true,
+   "count": "19 of 31",
+   "share": 0.613,
+   "stored_2day_share": 0.613,
+   "merged": 0,
+   "winter": 2021,
+   "camera_yes": [
+    "2021-01-25",
+    "2021-01-29"
+   ],
+   "camera_seen": 8
+  },
+  {
+   "src": "gefs",
+   "decided": "2021-12-10",
+   "fly": "2021-12-11",
+   "aimed_clear_day": "2021-12-15",
+   "stay_from": "2021-12-12",
+   "stay_to": "2021-12-16",
+   "days_on_site": 5,
+   "out": "prize",
+   "prize_days": [
+    "2021-12-15"
+   ],
+   "prize_vs_aimed": 0,
+   "in_planned_stay": true,
+   "park_closed_days": 0,
+   "prize_with_park_open": true,
+   "in_first": true,
+   "count": "30 of 31",
+   "share": 0.968,
+   "stored_2day_share": 0.968,
+   "merged": 0,
+   "winter": 2022,
+   "camera_yes": [
+    "2021-12-15",
+    "2021-12-16"
+   ],
+   "camera_seen": 5
+  },
+  {
+   "src": "gefs",
+   "decided": "2022-12-06",
+   "fly": "2022-12-07",
+   "aimed_clear_day": "2022-12-12",
+   "stay_from": "2022-12-08",
+   "stay_to": "2022-12-13",
+   "days_on_site": 6,
+   "out": "prize",
+   "prize_days": [
+    "2022-12-12"
+   ],
+   "prize_vs_aimed": 0,
+   "in_planned_stay": true,
+   "park_closed_days": 0,
+   "prize_with_park_open": true,
+   "in_first": true,
+   "count": "21 of 31",
+   "share": 0.677,
+   "stored_2day_share": 0.677,
+   "merged": 0,
+   "winter": 2023,
+   "camera_yes": [
+    "2022-12-12",
+    "2022-12-13"
+   ],
+   "camera_seen": 6
+  },
+  {
+   "src": "gefs",
+   "decided": "2023-02-19",
+   "fly": "2023-02-20",
+   "aimed_clear_day": "2023-02-25",
+   "stay_from": "2023-02-21",
+   "stay_to": "2023-03-01",
+   "days_on_site": 9,
+   "out": "snow no view",
+   "prize_days": [],
+   "prize_vs_aimed": null,
+   "in_planned_stay": null,
+   "park_closed_days": 5,
+   "prize_with_park_open": false,
+   "in_first": true,
+   "count": "23 of 31",
+   "share": 0.742,
+   "stored_2day_share": 0.742,
+   "merged": 0,
+   "winter": 2023,
+   "camera_yes": [
+    "2023-02-22",
+    "2023-02-26",
+    "2023-03-01"
+   ],
+   "camera_seen": 9
+  },
+  {
+   "src": "gefs",
+   "decided": "2023-03-02",
+   "fly": "2023-03-03",
+   "aimed_clear_day": "2023-03-06",
+   "stay_from": "2023-03-04",
+   "stay_to": "2023-03-07",
+   "days_on_site": 4,
+   "out": "prize",
+   "prize_days": [
+    "2023-03-07"
+   ],
+   "prize_vs_aimed": 1,
+   "in_planned_stay": true,
+   "park_closed_days": 5,
+   "prize_with_park_open": false,
+   "in_first": true,
+   "count": "19 of 31",
+   "share": 0.613,
+   "stored_2day_share": 0.613,
+   "merged": 0,
+   "winter": 2023,
+   "camera_yes": [
+    "2023-03-06"
+   ],
+   "camera_seen": 4
+  },
+  {
+   "src": "gefs",
+   "decided": "2023-03-26",
+   "fly": "2023-03-27",
+   "aimed_clear_day": "2023-03-30",
+   "stay_from": "2023-03-28",
+   "stay_to": "2023-04-03",
+   "days_on_site": 7,
+   "out": "part",
+   "prize_days": [],
+   "prize_vs_aimed": null,
+   "in_planned_stay": null,
+   "park_closed_days": 0,
+   "prize_with_park_open": false,
+   "in_first": true,
+   "count": "20 of 31",
+   "share": 0.645,
+   "stored_2day_share": 0.645,
+   "merged": 0,
+   "winter": 2023,
+   "camera_yes": [],
+   "camera_seen": 4
+  },
+  {
+   "src": "gefs",
+   "decided": "2024-02-27",
+   "fly": "2024-02-28",
+   "aimed_clear_day": "2024-03-03",
+   "stay_from": "2024-02-29",
+   "stay_to": "2024-03-04",
+   "days_on_site": 5,
+   "out": "prize",
+   "prize_days": [
+    "2024-03-04"
+   ],
+   "prize_vs_aimed": 1,
+   "in_planned_stay": true,
+   "park_closed_days": 3,
+   "prize_with_park_open": true,
+   "in_first": true,
+   "count": "28 of 31",
+   "share": 0.903,
+   "stored_2day_share": 0.903,
+   "merged": 0,
+   "winter": 2024,
+   "camera_yes": [
+    "2024-03-03"
+   ],
+   "camera_seen": 5
+  },
+  {
+   "src": "gefs",
+   "decided": "2025-03-09",
+   "fly": "2025-03-10",
+   "aimed_clear_day": "2025-03-14",
+   "stay_from": "2025-03-11",
+   "stay_to": "2025-03-15",
+   "days_on_site": 5,
+   "out": "prize",
+   "prize_days": [
+    "2025-03-15"
+   ],
+   "prize_vs_aimed": 1,
+   "in_planned_stay": true,
+   "park_closed_days": 0,
+   "prize_with_park_open": true,
+   "in_first": true,
+   "count": "26 of 31",
+   "share": 0.839,
+   "stored_2day_share": 0.839,
+   "merged": 0,
+   "winter": 2025,
+   "camera_yes": [
+    "2025-03-15"
+   ],
+   "camera_seen": 5
+  },
+  {
+   "src": "gefs",
+   "decided": "2026-02-13",
+   "fly": "2026-02-14",
+   "aimed_clear_day": "2026-02-19",
+   "stay_from": "2026-02-15",
+   "stay_to": "2026-02-20",
+   "days_on_site": 6,
+   "out": "prize",
+   "prize_days": [
+    "2026-02-20"
+   ],
+   "prize_vs_aimed": 1,
+   "in_planned_stay": true,
+   "park_closed_days": 2,
+   "prize_with_park_open": false,
+   "in_first": true,
+   "count": "29 of 31",
+   "share": 0.936,
+   "stored_2day_share": 0.935,
+   "merged": 0,
+   "winter": 2026,
+   "camera_yes": [
+    "2026-02-18",
+    "2026-02-20"
+   ],
+   "camera_seen": 6
+  }
+ ]
+}

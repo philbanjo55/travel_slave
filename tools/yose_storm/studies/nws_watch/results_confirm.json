@@ -1,0 +1,3348 @@
+{
+ "mornings": [
+  {
+   "morning": "2017-01-16",
+   "grade": "strong",
+   "role": "A0 trip",
+   "count": "19 of 21",
+   "aimed": "2017-01-24",
+   "nws": {
+    "watch": [],
+    "warning": [],
+    "advisory": []
+   },
+   "afd": {
+    "sent": "2017-01-16 11:10:00+00:00",
+    "hours_before": 0.8,
+    "sl_min": null,
+    "el_min": null,
+    "valley": false,
+    "big": false,
+    "sentences": [],
+    "valley_sentences": []
+   },
+   "trip": {
+    "decided": "2017-01-16",
+    "fly": "2017-01-17",
+    "aimed_clear_day": "2017-01-24",
+    "stay_from": "2017-01-18",
+    "stay_to": "2017-01-25",
+    "days_on_site": 8,
+    "out": "prize",
+    "prize_days": [
+     "2017-01-24"
+    ],
+    "park_open_prize": true,
+    "park_closed_days": 0,
+    "camera_yes": [
+     "2017-01-21",
+     "2017-01-24",
+     "2017-01-25"
+    ],
+    "camera_seen": 8,
+    "in_first": true,
+    "share": 0.905,
+    "winter": 2017,
+    "merged": 0,
+    "src": "gefs11"
+   },
+   "watch_out": false,
+   "early_warning_out": false,
+   "any_watch_or_warning": false,
+   "advisory_out": false,
+   "low_text": null,
+   "afd_valley": false,
+   "afd_sl": null,
+   "afd_big": false,
+   "park_zone": {
+    "watch": [],
+    "warning": [],
+    "advisory": []
+   },
+   "park_ahead": false,
+   "park_low": null,
+   "park_hours_out": null
+  },
+  {
+   "morning": "2017-03-02",
+   "grade": "strong",
+   "role": "A0 trip",
+   "count": "21 of 21",
+   "aimed": "2017-03-06",
+   "nws": {
+    "watch": [
+     {
+      "key": "2017_WS_A_0005",
+      "zone": "CAZ096",
+      "sent": "2017-03-02 10:03:00+00:00",
+      "hours_out": 1.9,
+      "started": false,
+      "hazard_start": "Sat 04 Mar 22:00",
+      "hazard_end": "Sun 05 Mar 22:00",
+      "min_elev": null,
+      "snow_level": null,
+      "floor_amt": null,
+      "floor_clause": null,
+      "names_valley": false,
+      "what": null
+     }
+    ],
+    "warning": [],
+    "advisory": []
+   },
+   "afd": {
+    "sent": "2017-03-02 10:57:00+00:00",
+    "hours_before": 1.1,
+    "sl_min": 3000,
+    "el_min": 3000,
+    "valley": false,
+    "big": false,
+    "sentences": [
+     "Upslope showers and rapidly lowering snow levels post frontal will bring snow levels down to around 3000 feet Sunday evening"
+    ],
+    "valley_sentences": []
+   },
+   "trip": {
+    "decided": "2017-03-02",
+    "fly": "2017-03-03",
+    "aimed_clear_day": "2017-03-06",
+    "stay_from": "2017-03-04",
+    "stay_to": "2017-03-07",
+    "days_on_site": 4,
+    "out": "prize",
+    "prize_days": [
+     "2017-03-07"
+    ],
+    "park_open_prize": true,
+    "park_closed_days": 0,
+    "camera_yes": [],
+    "camera_seen": 4,
+    "in_first": true,
+    "share": 1.0,
+    "winter": 2017,
+    "merged": 0,
+    "src": "gefs11"
+   },
+   "watch_out": true,
+   "early_warning_out": false,
+   "any_watch_or_warning": true,
+   "advisory_out": false,
+   "low_text": null,
+   "afd_valley": false,
+   "afd_sl": 3000,
+   "afd_big": false,
+   "park_zone": {
+    "watch": [],
+    "warning": [],
+    "advisory": []
+   },
+   "park_ahead": false,
+   "park_low": null,
+   "park_hours_out": null
+  },
+  {
+   "morning": "2018-02-26",
+   "grade": "strong",
+   "role": "A0 trip",
+   "count": "21 of 21",
+   "aimed": "2018-03-03",
+   "nws": {
+    "watch": [],
+    "warning": [],
+    "advisory": []
+   },
+   "afd": {
+    "sent": "2018-02-25 22:20:00+00:00",
+    "hours_before": 13.7,
+    "sl_min": null,
+    "el_min": 2500,
+    "valley": false,
+    "big": false,
+    "sentences": [
+     "This system will bring limited moisture, but is expected to be cold enough for the potential of snow at elevations mainly above 2,500 feet"
+    ],
+    "valley_sentences": []
+   },
+   "trip": {
+    "decided": "2018-02-26",
+    "fly": "2018-02-27",
+    "aimed_clear_day": "2018-03-03",
+    "stay_from": "2018-02-28",
+    "stay_to": "2018-03-04",
+    "days_on_site": 5,
+    "out": "prize",
+    "prize_days": [
+     "2018-03-04"
+    ],
+    "park_open_prize": true,
+    "park_closed_days": 0,
+    "camera_yes": [
+     "2018-03-03"
+    ],
+    "camera_seen": 5,
+    "in_first": true,
+    "share": 1.0,
+    "winter": 2018,
+    "merged": 0,
+    "src": "gefs11"
+   },
+   "watch_out": false,
+   "early_warning_out": false,
+   "any_watch_or_warning": false,
+   "advisory_out": false,
+   "low_text": null,
+   "afd_valley": false,
+   "afd_sl": null,
+   "afd_big": false,
+   "park_zone": {
+    "watch": [],
+    "warning": [],
+    "advisory": []
+   },
+   "park_ahead": false,
+   "park_low": null,
+   "park_hours_out": null
+  },
+  {
+   "morning": "2018-03-11",
+   "grade": "lower-bar",
+   "role": "B trip",
+   "count": "13 of 21",
+   "aimed": "2018-03-17",
+   "nws": {
+    "watch": [],
+    "warning": [],
+    "advisory": []
+   },
+   "afd": {
+    "sent": "2018-03-10 22:48:00+00:00",
+    "hours_before": 12.2,
+    "sl_min": 7000,
+    "el_min": 7000,
+    "valley": false,
+    "big": false,
+    "sentences": [
+     "With this warm system snow levels remain high, above 7000 feet, although a quick burst of 2-5\" this evening/overnight will fall in the Sierra",
+     "Regardless, much colder air will arrive and snow levels will be low"
+    ],
+    "valley_sentences": []
+   },
+   "trip": {
+    "decided": "2018-03-11",
+    "fly": "2018-03-12",
+    "aimed_clear_day": "2018-03-17",
+    "stay_from": "2018-03-13",
+    "stay_to": "2018-03-18",
+    "days_on_site": 6,
+    "out": "prize",
+    "prize_days": [
+     "2018-03-17"
+    ],
+    "park_open_prize": true,
+    "park_closed_days": 0,
+    "camera_yes": [
+     "2018-03-17"
+    ],
+    "camera_seen": 6,
+    "in_first": true,
+    "share": 0.619,
+    "winter": 2018,
+    "merged": 0,
+    "src": "gefs11"
+   },
+   "watch_out": false,
+   "early_warning_out": false,
+   "any_watch_or_warning": false,
+   "advisory_out": false,
+   "low_text": null,
+   "afd_valley": false,
+   "afd_sl": 7000,
+   "afd_big": false,
+   "park_zone": {
+    "watch": [],
+    "warning": [],
+    "advisory": []
+   },
+   "park_ahead": false,
+   "park_low": null,
+   "park_hours_out": null
+  },
+  {
+   "morning": "2018-03-20",
+   "grade": "5 in 10",
+   "role": "5-in-10 trip",
+   "count": "12 of 21",
+   "aimed": "2018-03-25",
+   "nws": {
+    "watch": [],
+    "warning": [
+     {
+      "key": "2018_WS_W_0006",
+      "zone": "CAZ096",
+      "sent": "2018-03-20 10:12:00+00:00",
+      "hours_out": 0.8,
+      "started": false,
+      "hazard_start": "Tue 20 Mar 17:00",
+      "hazard_end": "Thu 22 Mar 23:00",
+      "min_elev": 8000,
+      "snow_level": null,
+      "floor_amt": null,
+      "floor_clause": null,
+      "names_valley": false,
+      "what": "Heavy snow expected. Total snow accumulations of 2 to 3 feet with localized amounts up to 5 feet. "
+     }
+    ],
+    "advisory": []
+   },
+   "afd": {
+    "sent": "2018-03-20 10:57:00+00:00",
+    "hours_before": 0.1,
+    "sl_min": null,
+    "el_min": null,
+    "valley": false,
+    "big": false,
+    "sentences": [
+     "Due to the fact that subtropical moisture will stream into the region, the source of the moisture is from a warm region which will keep snow levels at very high elevations during the event"
+    ],
+    "valley_sentences": []
+   },
+   "trip": {
+    "decided": "2018-03-20",
+    "fly": "2018-03-21",
+    "aimed_clear_day": "2018-03-25",
+    "stay_from": "2018-03-22",
+    "stay_to": "2018-03-29",
+    "days_on_site": 8,
+    "out": "part",
+    "prize_days": [],
+    "park_open_prize": false,
+    "park_closed_days": 0,
+    "camera_yes": [],
+    "camera_seen": 0,
+    "in_first": true,
+    "share": 0.571,
+    "winter": 2018,
+    "merged": 0,
+    "src": "gefs11"
+   },
+   "watch_out": false,
+   "early_warning_out": true,
+   "any_watch_or_warning": true,
+   "advisory_out": false,
+   "low_text": 8000,
+   "afd_valley": false,
+   "afd_sl": null,
+   "afd_big": false,
+   "park_zone": {
+    "watch": [],
+    "warning": [],
+    "advisory": []
+   },
+   "park_ahead": false,
+   "park_low": null,
+   "park_hours_out": null
+  },
+  {
+   "morning": "2019-02-06",
+   "grade": "5 in 10",
+   "role": "5-in-10 trip",
+   "count": "12 of 21",
+   "aimed": "2019-02-11",
+   "nws": {
+    "watch": [],
+    "warning": [],
+    "advisory": []
+   },
+   "afd": {
+    "sent": "2019-02-05 21:20:00+00:00",
+    "hours_before": 14.7,
+    "sl_min": 2000,
+    "el_min": 2000,
+    "valley": false,
+    "big": false,
+    "sentences": [
+     "Radar composites are scattered showers across our area, mainly from Fresno County northward with the snow level running around 2000 feet",
+     "With snow levels progged to be between 2500 and 3500 feet, the major passes in Kern County might be impacted by winter weather this weekend"
+    ],
+    "valley_sentences": []
+   },
+   "trip": {
+    "decided": "2019-02-06",
+    "fly": "2019-02-07",
+    "aimed_clear_day": "2019-02-11",
+    "stay_from": "2019-02-08",
+    "stay_to": "2019-02-12",
+    "days_on_site": 5,
+    "out": "prize",
+    "prize_days": [
+     "2019-02-11"
+    ],
+    "park_open_prize": true,
+    "park_closed_days": 0,
+    "camera_yes": [
+     "2019-02-09",
+     "2019-02-11"
+    ],
+    "camera_seen": 5,
+    "in_first": true,
+    "share": 0.571,
+    "winter": 2019,
+    "merged": 0,
+    "src": "gefs11"
+   },
+   "watch_out": false,
+   "early_warning_out": false,
+   "any_watch_or_warning": false,
+   "advisory_out": false,
+   "low_text": null,
+   "afd_valley": false,
+   "afd_sl": 2000,
+   "afd_big": false,
+   "park_zone": {
+    "watch": [],
+    "warning": [],
+    "advisory": []
+   },
+   "park_ahead": false,
+   "park_low": null,
+   "park_hours_out": null
+  },
+  {
+   "morning": "2019-11-24",
+   "grade": "lower-bar",
+   "role": "B trip",
+   "count": "17 of 21",
+   "aimed": "2019-11-28",
+   "nws": {
+    "watch": [
+     {
+      "key": "2019_WS_A_0016",
+      "zone": "CAZ192",
+      "sent": "2019-11-23 09:06:00+00:00",
+      "hours_out": 26.9,
+      "started": false,
+      "hazard_start": "Tue 26 Nov 10:00",
+      "hazard_end": "Fri 29 Nov 04:00",
+      "min_elev": 1500,
+      "snow_level": null,
+      "floor_amt": null,
+      "floor_clause": null,
+      "names_valley": false,
+      "what": "Heavy snow possible. Several feet of snow is likely in the Sierra above 4,000 feet and in the Kern County Mountains above 5,000 feet. Several inches of snow could accumulate in the Sierra foothills between Wednesday afternoon and Thursday evening. Accumulating snow is possible as low as 1,500 feet by Thanksgiving Day morning. "
+     }
+    ],
+    "warning": [],
+    "advisory": []
+   },
+   "afd": {
+    "sent": "2019-11-23 23:04:00+00:00",
+    "hours_before": 12.9,
+    "sl_min": 3000,
+    "el_min": 3000,
+    "valley": false,
+    "big": false,
+    "sentences": [
+     "Furthermore, the very cold air being introduced into the region (minus 32 Deg-C at 500mb [near 18000 ft]) will result in snow levels lowering into the foothills below 3000 feet"
+    ],
+    "valley_sentences": []
+   },
+   "trip": {
+    "decided": "2019-11-24",
+    "fly": "2019-11-25",
+    "aimed_clear_day": "2019-11-28",
+    "stay_from": "2019-11-26",
+    "stay_to": "2019-12-02",
+    "days_on_site": 7,
+    "out": "snow no view",
+    "prize_days": [],
+    "park_open_prize": false,
+    "park_closed_days": 0,
+    "camera_yes": [
+     "2019-11-28",
+     "2019-11-29"
+    ],
+    "camera_seen": 7,
+    "in_first": true,
+    "share": 0.81,
+    "winter": 2020,
+    "merged": 0,
+    "src": "gefs11"
+   },
+   "watch_out": true,
+   "early_warning_out": false,
+   "any_watch_or_warning": true,
+   "advisory_out": false,
+   "low_text": 1500,
+   "afd_valley": false,
+   "afd_sl": 3000,
+   "afd_big": false,
+   "park_zone": {
+    "watch": [],
+    "warning": [],
+    "advisory": []
+   },
+   "park_ahead": false,
+   "park_low": null,
+   "park_hours_out": null
+  },
+  {
+   "morning": "2020-01-13",
+   "grade": "strong",
+   "role": "A0 trip",
+   "count": "19 of 21",
+   "aimed": "2020-01-16",
+   "nws": {
+    "watch": [
+     {
+      "key": "2020_WS_A_0001",
+      "zone": "CAZ192",
+      "sent": "2020-01-12 12:20:00+00:00",
+      "hours_out": 23.7,
+      "started": false,
+      "hazard_start": "Thu 16 Jan 03:00",
+      "hazard_end": "Fri 17 Jan 04:00",
+      "min_elev": null,
+      "snow_level": null,
+      "floor_amt": null,
+      "floor_clause": null,
+      "names_valley": false,
+      "what": "Snow accumulation with heavy amounts possible. Total snow accumulations of up to 2 feet possible. Winds could gust as high as 40 mph. "
+     }
+    ],
+    "warning": [],
+    "advisory": []
+   },
+   "afd": {
+    "sent": "2020-01-13 11:40:00+00:00",
+    "hours_before": 0.3,
+    "sl_min": 4000,
+    "el_min": 4000,
+    "valley": false,
+    "big": false,
+    "sentences": [
+     "If the storm is able to be very deep, snow level will start at higher levels, but, should drop to levels near and below 4000 feet during the winter storm event"
+    ],
+    "valley_sentences": []
+   },
+   "trip": {
+    "decided": "2020-01-13",
+    "fly": "2020-01-14",
+    "aimed_clear_day": "2020-01-16",
+    "stay_from": "2020-01-15",
+    "stay_to": "2020-01-17",
+    "days_on_site": 3,
+    "out": "prize",
+    "prize_days": [
+     "2020-01-17"
+    ],
+    "park_open_prize": true,
+    "park_closed_days": 0,
+    "camera_yes": [
+     "2020-01-17"
+    ],
+    "camera_seen": 3,
+    "in_first": true,
+    "share": 0.905,
+    "winter": 2020,
+    "merged": 0,
+    "src": "gefs11"
+   },
+   "watch_out": true,
+   "early_warning_out": false,
+   "any_watch_or_warning": true,
+   "advisory_out": false,
+   "low_text": null,
+   "afd_valley": false,
+   "afd_sl": 4000,
+   "afd_big": false,
+   "park_zone": {
+    "watch": [],
+    "warning": [],
+    "advisory": []
+   },
+   "park_ahead": false,
+   "park_low": null,
+   "park_hours_out": null
+  },
+  {
+   "morning": "2020-01-14",
+   "grade": "lower-bar",
+   "role": "on site / merged into the trip before",
+   "count": "15 of 21",
+   "aimed": "2020-01-17",
+   "nws": {
+    "watch": [
+     {
+      "key": "2020_WS_A_0001",
+      "zone": "CAZ192",
+      "sent": "2020-01-12 12:20:00+00:00",
+      "hours_out": 47.7,
+      "started": false,
+      "hazard_start": "Thu 16 Jan 03:00",
+      "hazard_end": "Fri 17 Jan 04:00",
+      "min_elev": null,
+      "snow_level": null,
+      "floor_amt": null,
+      "floor_clause": null,
+      "names_valley": false,
+      "what": "Snow accumulation with heavy amounts possible. Total snow accumulations of up to 2 feet possible. Winds could gust as high as 40 mph. "
+     }
+    ],
+    "warning": [],
+    "advisory": []
+   },
+   "afd": {
+    "sent": "2020-01-14 10:34:00+00:00",
+    "hours_before": 1.4,
+    "sl_min": 4000,
+    "el_min": 4000,
+    "valley": false,
+    "big": false,
+    "sentences": [
+     "Snow levels look to be around 4000 feet with this system with preliminary snow totals up to 2 feet from Sierra NF north to Yosemite NP...where some isolated amounts of up to 3 feet are possible"
+    ],
+    "valley_sentences": []
+   },
+   "trip": null,
+   "watch_out": true,
+   "early_warning_out": false,
+   "any_watch_or_warning": true,
+   "advisory_out": false,
+   "low_text": null,
+   "afd_valley": false,
+   "afd_sl": 4000,
+   "afd_big": false,
+   "park_zone": {
+    "watch": [],
+    "warning": [],
+    "advisory": []
+   },
+   "park_ahead": false,
+   "park_low": null,
+   "park_hours_out": null
+  },
+  {
+   "morning": "2021-01-22",
+   "grade": "lower-bar",
+   "role": "B trip",
+   "count": "19 of 31",
+   "aimed": "2021-01-30",
+   "nws": {
+    "watch": [],
+    "warning": [],
+    "advisory": []
+   },
+   "afd": {
+    "sent": "2021-01-22 11:09:00+00:00",
+    "hours_before": 0.8,
+    "sl_min": 4000,
+    "el_min": 1500,
+    "valley": false,
+    "big": false,
+    "sentences": [
+     "About 2-4 inches of snow is likely in the Sierra above 4,000 feet, although isolated slightly higher amounts are possible",
+     "Snow levels will be generally around 4,000 over the mountain areas, though remain a bit higher in Kern County until this afternoon",
+     "This storm will be quite cold, and snow will likely fall at elevations down to around 1,500 feet and possibly a little lower",
+     "Snow levels rise to around 4,000 feet on Wednesday with the potential to rise a bit more by Thursday",
+     "It is going to depend on whether we can tap into additional subtropical moisture in terms of snow levels rising even further"
+    ],
+    "valley_sentences": []
+   },
+   "trip": {
+    "decided": "2021-01-22",
+    "fly": "2021-01-23",
+    "aimed_clear_day": "2021-01-30",
+    "stay_from": "2021-01-24",
+    "stay_to": "2021-01-31",
+    "days_on_site": 8,
+    "out": "prize",
+    "prize_days": [
+     "2021-01-30"
+    ],
+    "park_open_prize": false,
+    "park_closed_days": 9,
+    "camera_yes": [
+     "2021-01-25",
+     "2021-01-29"
+    ],
+    "camera_seen": 8,
+    "in_first": true,
+    "share": 0.613,
+    "winter": 2021,
+    "merged": 0,
+    "src": "gefs"
+   },
+   "watch_out": false,
+   "early_warning_out": false,
+   "any_watch_or_warning": false,
+   "advisory_out": false,
+   "low_text": null,
+   "afd_valley": false,
+   "afd_sl": 4000,
+   "afd_big": false,
+   "park_zone": {
+    "watch": [],
+    "warning": [],
+    "advisory": []
+   },
+   "park_ahead": false,
+   "park_low": null,
+   "park_hours_out": null
+  },
+  {
+   "morning": "2021-12-10",
+   "grade": "strong",
+   "role": "A0 trip",
+   "count": "30 of 31",
+   "aimed": "2021-12-15",
+   "nws": {
+    "watch": [],
+    "warning": [],
+    "advisory": []
+   },
+   "afd": {
+    "sent": "2021-12-10 01:11:00+00:00",
+    "hours_before": 10.8,
+    "sl_min": 5000,
+    "el_min": 5000,
+    "valley": false,
+    "big": true,
+    "sentences": [
+     "In the mountains, snow levels are mainly around 5,000 to 6,000 feet during Sunday night until at least Monday night",
+     "Snow amounts are rather impressive for Sunday night until Tuesday, especially towards Yosemite to Sequoia National Park, where likely storm total amounts range from 2 to 3 feet, with higher amounts around 4 feet along the crest possible (with up to 60 percent probability for at least two feet, or 24 inches, by Wednesday, though lowers to around 20 percent for 48 inch amounts in the highest elevations)",
+     "To the south, or areas south of Sequoia National Park in Tulare County, around one to two feet of snow is projected and quite likely (50 to 60 percent chance for at least 12 inches, though lowers to 25 to 35 percent for amounts of 24 inches or more)",
+     "Afterward, snow levels will drop during the day on Tuesday, including to pass levels in Kern County"
+    ],
+    "valley_sentences": []
+   },
+   "trip": {
+    "decided": "2021-12-10",
+    "fly": "2021-12-11",
+    "aimed_clear_day": "2021-12-15",
+    "stay_from": "2021-12-12",
+    "stay_to": "2021-12-16",
+    "days_on_site": 5,
+    "out": "prize",
+    "prize_days": [
+     "2021-12-15"
+    ],
+    "park_open_prize": true,
+    "park_closed_days": 0,
+    "camera_yes": [
+     "2021-12-15",
+     "2021-12-16"
+    ],
+    "camera_seen": 5,
+    "in_first": true,
+    "share": 0.968,
+    "winter": 2022,
+    "merged": 0,
+    "src": "gefs"
+   },
+   "watch_out": false,
+   "early_warning_out": false,
+   "any_watch_or_warning": false,
+   "advisory_out": false,
+   "low_text": null,
+   "afd_valley": false,
+   "afd_sl": 5000,
+   "afd_big": true,
+   "park_zone": {
+    "watch": [
+     {
+      "key": "2021_WS_A_0008",
+      "zone": "CAZ323",
+      "sent": "2021-12-10 11:35:00+00:00",
+      "hours_out": 0.4,
+      "started": false,
+      "hazard_start": "Mon 13 Dec 04:00",
+      "hazard_end": "Wed 15 Dec 04:00",
+      "min_elev": 5000,
+      "snow_level": null,
+      "floor_amt": null,
+      "floor_clause": null,
+      "names_valley": false,
+      "what": "Heavy snow possible. Total snow accumulations of 1 to 4 feet above 5000 feet with localized accumulations up to 6 feet possible over high elevations. Winds could gust around 65 mph. "
+     }
+    ],
+    "warning": [],
+    "advisory": []
+   },
+   "park_ahead": true,
+   "park_low": 5000,
+   "park_hours_out": 0.4
+  },
+  {
+   "morning": "2021-12-20",
+   "grade": "5 in 10",
+   "role": "5-in-10 trip",
+   "count": "16 of 31",
+   "aimed": "2021-12-27",
+   "nws": {
+    "watch": [],
+    "warning": [],
+    "advisory": []
+   },
+   "afd": {
+    "sent": "2021-12-20 00:37:00+00:00",
+    "hours_before": 11.4,
+    "sl_min": 3000,
+    "el_min": 3000,
+    "valley": false,
+    "big": false,
+    "sentences": [
+     "Snow levels will start out rather high at around 7000 feet through Wednesday, but will lower to around 5000 feet on Thursday and possibly 3000 feet on Friday"
+    ],
+    "valley_sentences": []
+   },
+   "trip": {
+    "decided": "2021-12-20",
+    "fly": "2021-12-21",
+    "aimed_clear_day": "2021-12-27",
+    "stay_from": "2021-12-22",
+    "stay_to": "2021-12-28",
+    "days_on_site": 7,
+    "out": "prize",
+    "prize_days": [
+     "2021-12-26"
+    ],
+    "park_open_prize": true,
+    "park_closed_days": 0,
+    "camera_yes": [],
+    "camera_seen": 1,
+    "in_first": true,
+    "share": 0.516,
+    "winter": 2022,
+    "merged": 0,
+    "src": "gefs"
+   },
+   "watch_out": false,
+   "early_warning_out": false,
+   "any_watch_or_warning": false,
+   "advisory_out": false,
+   "low_text": null,
+   "afd_valley": false,
+   "afd_sl": 3000,
+   "afd_big": false,
+   "park_zone": {
+    "watch": [
+     {
+      "key": "2021_WS_A_0011",
+      "zone": "CAZ323",
+      "sent": "2021-12-19 21:08:00+00:00",
+      "hours_out": 14.9,
+      "started": false,
+      "hazard_start": "Wed 22 Dec 04:00",
+      "hazard_end": "Sun 26 Dec 16:00",
+      "min_elev": null,
+      "snow_level": null,
+      "floor_amt": null,
+      "floor_clause": null,
+      "names_valley": false,
+      "what": "Heavy snow possible. Total snow accumulations of 1 to 5 feet with localized accumulations up to 8 feet possible over higher elevations. Winds could gust as high as 65 mph. "
+     }
+    ],
+    "warning": [],
+    "advisory": []
+   },
+   "park_ahead": true,
+   "park_low": null,
+   "park_hours_out": 14.9
+  },
+  {
+   "morning": "2022-11-04",
+   "grade": "5 in 10",
+   "role": "5-in-10 trip",
+   "count": "17 of 31",
+   "aimed": "2022-11-09",
+   "nws": {
+    "watch": [],
+    "warning": [],
+    "advisory": []
+   },
+   "afd": {
+    "sent": "2022-11-04 09:54:00+00:00",
+    "hours_before": 1.1,
+    "sl_min": 3000,
+    "el_min": 3000,
+    "valley": true,
+    "big": true,
+    "sentences": [
+     "In terms of snow, snow levels are expected to start around 8500 feet Sunday afternoon and fall to about 5000 feet by late Monday morning as the cold front passes through",
+     "This slow moving storm is forecast to bring 2-3 feet of snow in the Sierra Nevada through Wednesday morning, with isolated accumulations up to 4 feet above 8000 feet, so a Winter Storm Watch has been issued Sunday PM through Wednesday AM in the Sierra Nevada",
+     "NBM has snow levels dropping to about 4500 feet in a few areas Tuesday afternoon, to as low as 3000 feet by mid morning Wednesday, which could bring a couple of inches of snow across Yosemite Valley"
+    ],
+    "valley_sentences": [
+     "NBM has snow levels dropping to about 4500 feet in a few areas Tuesday afternoon, to as low as 3000 feet by mid morning Wednesday, which could bring a couple of inches of snow across Yosemite Valley"
+    ]
+   },
+   "trip": {
+    "decided": "2022-11-04",
+    "fly": "2022-11-05",
+    "aimed_clear_day": "2022-11-09",
+    "stay_from": "2022-11-06",
+    "stay_to": "2022-11-10",
+    "days_on_site": 5,
+    "out": "prize",
+    "prize_days": [
+     "2022-11-09"
+    ],
+    "park_open_prize": true,
+    "park_closed_days": 0,
+    "camera_yes": [
+     "2022-11-09"
+    ],
+    "camera_seen": 2,
+    "in_first": true,
+    "share": 0.548,
+    "winter": 2023,
+    "merged": 0,
+    "src": "gefs"
+   },
+   "watch_out": false,
+   "early_warning_out": false,
+   "any_watch_or_warning": false,
+   "advisory_out": false,
+   "low_text": null,
+   "afd_valley": true,
+   "afd_sl": 3000,
+   "afd_big": true,
+   "park_zone": {
+    "watch": [
+     {
+      "key": "2022_WS_A_0004",
+      "zone": "CAZ323",
+      "sent": "2022-11-03 19:28:00+00:00",
+      "hours_out": 15.5,
+      "started": false,
+      "hazard_start": "Sun 06 Nov 12:00",
+      "hazard_end": "Wed 09 Nov 10:00",
+      "min_elev": 8000,
+      "snow_level": null,
+      "floor_amt": null,
+      "floor_clause": null,
+      "names_valley": false,
+      "what": "Heavy snow possible. Total snow accumulation of 2 to 3 feet. Isolated amounts of 4 feet of snow above 8000 feet. Westerly winds could gust as high as 50 mph. "
+     }
+    ],
+    "warning": [],
+    "advisory": []
+   },
+   "park_ahead": true,
+   "park_low": 8000,
+   "park_hours_out": 15.5
+  },
+  {
+   "morning": "2022-12-06",
+   "grade": "lower-bar",
+   "role": "B trip",
+   "count": "21 of 31",
+   "aimed": "2022-12-12",
+   "nws": {
+    "watch": [],
+    "warning": [],
+    "advisory": []
+   },
+   "afd": {
+    "sent": "2022-12-06 08:31:00+00:00",
+    "hours_before": 3.5,
+    "sl_min": null,
+    "el_min": null,
+    "valley": false,
+    "big": false,
+    "sentences": [],
+    "valley_sentences": []
+   },
+   "trip": {
+    "decided": "2022-12-06",
+    "fly": "2022-12-07",
+    "aimed_clear_day": "2022-12-12",
+    "stay_from": "2022-12-08",
+    "stay_to": "2022-12-13",
+    "days_on_site": 6,
+    "out": "prize",
+    "prize_days": [
+     "2022-12-12"
+    ],
+    "park_open_prize": true,
+    "park_closed_days": 0,
+    "camera_yes": [
+     "2022-12-12",
+     "2022-12-13"
+    ],
+    "camera_seen": 6,
+    "in_first": true,
+    "share": 0.677,
+    "winter": 2023,
+    "merged": 0,
+    "src": "gefs"
+   },
+   "watch_out": false,
+   "early_warning_out": false,
+   "any_watch_or_warning": false,
+   "advisory_out": false,
+   "low_text": null,
+   "afd_valley": false,
+   "afd_sl": null,
+   "afd_big": false,
+   "park_zone": {
+    "watch": [],
+    "warning": [],
+    "advisory": []
+   },
+   "park_ahead": false,
+   "park_low": null,
+   "park_hours_out": null
+  },
+  {
+   "morning": "2023-02-19",
+   "grade": "lower-bar",
+   "role": "B trip",
+   "count": "23 of 31",
+   "aimed": "2023-02-25",
+   "nws": {
+    "watch": [],
+    "warning": [],
+    "advisory": []
+   },
+   "afd": {
+    "sent": "2023-02-19 10:29:00+00:00",
+    "hours_before": 1.5,
+    "sl_min": 1000,
+    "el_min": 1000,
+    "valley": false,
+    "big": false,
+    "sentences": [
+     "This will prevail into Wednesday, where snow levels could drop as low as 1000ft, affecting the foothills more"
+    ],
+    "valley_sentences": []
+   },
+   "trip": {
+    "decided": "2023-02-19",
+    "fly": "2023-02-20",
+    "aimed_clear_day": "2023-02-25",
+    "stay_from": "2023-02-21",
+    "stay_to": "2023-03-01",
+    "days_on_site": 9,
+    "out": "snow no view",
+    "prize_days": [],
+    "park_open_prize": false,
+    "park_closed_days": 5,
+    "camera_yes": [
+     "2023-02-22",
+     "2023-02-26",
+     "2023-03-01"
+    ],
+    "camera_seen": 9,
+    "in_first": true,
+    "share": 0.742,
+    "winter": 2023,
+    "merged": 0,
+    "src": "gefs"
+   },
+   "watch_out": false,
+   "early_warning_out": false,
+   "any_watch_or_warning": false,
+   "advisory_out": false,
+   "low_text": null,
+   "afd_valley": false,
+   "afd_sl": 1000,
+   "afd_big": false,
+   "park_zone": {
+    "watch": [],
+    "warning": [],
+    "advisory": []
+   },
+   "park_ahead": false,
+   "park_low": null,
+   "park_hours_out": null
+  },
+  {
+   "morning": "2023-03-02",
+   "grade": "lower-bar",
+   "role": "B trip",
+   "count": "19 of 31",
+   "aimed": "2023-03-06",
+   "nws": {
+    "watch": [],
+    "warning": [],
+    "advisory": []
+   },
+   "afd": {
+    "sent": "2023-03-02 10:21:00+00:00",
+    "hours_before": 1.6,
+    "sl_min": 2500,
+    "el_min": 2500,
+    "valley": false,
+    "big": true,
+    "sentences": [
+     "One to two and a half feet of snow are forecasted for some areas, and snow levels will be 2500-3500 feet, with the lowest snow levels occurring on Sunday morning"
+    ],
+    "valley_sentences": []
+   },
+   "trip": {
+    "decided": "2023-03-02",
+    "fly": "2023-03-03",
+    "aimed_clear_day": "2023-03-06",
+    "stay_from": "2023-03-04",
+    "stay_to": "2023-03-07",
+    "days_on_site": 4,
+    "out": "prize",
+    "prize_days": [
+     "2023-03-07"
+    ],
+    "park_open_prize": false,
+    "park_closed_days": 5,
+    "camera_yes": [
+     "2023-03-06"
+    ],
+    "camera_seen": 4,
+    "in_first": true,
+    "share": 0.613,
+    "winter": 2023,
+    "merged": 0,
+    "src": "gefs"
+   },
+   "watch_out": false,
+   "early_warning_out": false,
+   "any_watch_or_warning": false,
+   "advisory_out": false,
+   "low_text": null,
+   "afd_valley": false,
+   "afd_sl": 2500,
+   "afd_big": true,
+   "park_zone": {
+    "watch": [],
+    "warning": [],
+    "advisory": []
+   },
+   "park_ahead": false,
+   "park_low": null,
+   "park_hours_out": null
+  },
+  {
+   "morning": "2023-03-26",
+   "grade": "lower-bar",
+   "role": "B trip",
+   "count": "20 of 31",
+   "aimed": "2023-03-30",
+   "nws": {
+    "watch": [
+     {
+      "key": "2023_WS_A_0009",
+      "zone": "CAZ324",
+      "sent": "2023-03-24 19:33:00+00:00",
+      "hours_out": 39.5,
+      "started": false,
+      "hazard_start": "Mon 27 Mar 23:00",
+      "hazard_end": "Wed 29 Mar 23:00",
+      "min_elev": 3000,
+      "snow_level": null,
+      "floor_amt": [
+       12.0,
+       24.0
+      ],
+      "floor_clause": "Snow accumulations of one to two feet possible from 4000 feet to 5000 feet",
+      "names_valley": false,
+      "what": "Heavy snow possible above 3000 feet. Total snow of two to three feet conceivable above 5000 feet. Snow accumulations of one to two feet possible from 4000 feet to 5000 feet. Total snow of six to twelve inches conceivable from 3000 feet to 4000 feet. Winds could gust as high as 50 mph on exposed ridgetops and along the crest. "
+     }
+    ],
+    "warning": [],
+    "advisory": []
+   },
+   "afd": {
+    "sent": "2023-03-26 08:34:00+00:00",
+    "hours_before": 2.4,
+    "sl_min": null,
+    "el_min": 3000,
+    "valley": false,
+    "big": true,
+    "sentences": [
+     "Probabilities of at least a foot of snow in the higher elevations of the Sierra Nevada (generally above 6,000 feet) are around 60 to 70 percent, although a few locations have a similar probability for 18 inches",
+     "Notably lower amounts are expected down to 3,000 feet, and there remains a slight chance (20 percent or less) for a dusting of snow to about an inch at the passes in Kern County (i.e"
+    ],
+    "valley_sentences": []
+   },
+   "trip": {
+    "decided": "2023-03-26",
+    "fly": "2023-03-27",
+    "aimed_clear_day": "2023-03-30",
+    "stay_from": "2023-03-28",
+    "stay_to": "2023-04-03",
+    "days_on_site": 7,
+    "out": "part",
+    "prize_days": [],
+    "park_open_prize": false,
+    "park_closed_days": 0,
+    "camera_yes": [],
+    "camera_seen": 4,
+    "in_first": true,
+    "share": 0.645,
+    "winter": 2023,
+    "merged": 0,
+    "src": "gefs"
+   },
+   "watch_out": true,
+   "early_warning_out": false,
+   "any_watch_or_warning": true,
+   "advisory_out": false,
+   "low_text": 3000,
+   "afd_valley": false,
+   "afd_sl": null,
+   "afd_big": true,
+   "park_zone": {
+    "watch": [
+     {
+      "key": "2023_WS_A_0009",
+      "zone": "CAZ323",
+      "sent": "2023-03-24 19:33:00+00:00",
+      "hours_out": 39.5,
+      "started": false,
+      "hazard_start": "Mon 27 Mar 23:00",
+      "hazard_end": "Wed 29 Mar 23:00",
+      "min_elev": 3000,
+      "snow_level": null,
+      "floor_amt": [
+       12.0,
+       24.0
+      ],
+      "floor_clause": "Snow accumulations of one to two feet possible from 4000 feet to 5000 feet",
+      "names_valley": false,
+      "what": "Heavy snow possible above 3000 feet. Total snow of two to three feet conceivable above 5000 feet. Snow accumulations of one to two feet possible from 4000 feet to 5000 feet. Total snow of six to twelve inches conceivable from 3000 feet to 4000 feet. Winds could gust as high as 50 mph on exposed ridgetops and along the crest. "
+     }
+    ],
+    "warning": [],
+    "advisory": []
+   },
+   "park_ahead": true,
+   "park_low": 3000,
+   "park_hours_out": 39.5
+  },
+  {
+   "morning": "2024-02-27",
+   "grade": "strong",
+   "role": "A0 trip",
+   "count": "28 of 31",
+   "aimed": "2024-03-03",
+   "nws": {
+    "watch": [
+     {
+      "key": "2024_WS_A_0007",
+      "zone": "CAZ324",
+      "sent": "2024-02-26 21:31:00+00:00",
+      "hours_out": 14.5,
+      "started": false,
+      "hazard_start": "Sat 02 Mar 04:00",
+      "hazard_end": "Sun 03 Mar 22:00",
+      "min_elev": 2500,
+      "snow_level": null,
+      "floor_amt": [
+       6.0,
+       12.0
+      ],
+      "floor_clause": "Total snow accumulations 6 to 12 inches above 2500 Feet",
+      "names_valley": false,
+      "what": "Heavy snow possible. Total snow accumulations 6 to 12 inches above 2500 Feet. "
+     }
+    ],
+    "warning": [],
+    "advisory": []
+   },
+   "afd": {
+    "sent": "2024-02-27 08:42:00+00:00",
+    "hours_before": 3.3,
+    "sl_min": 2500,
+    "el_min": 2500,
+    "valley": false,
+    "big": true,
+    "sentences": [
+     "There is a 60-70% chance of extreme winter storm impacts in the Sierra Nevada Friday through Saturday evening due to snow load and snow amounts up to six feet",
+     "In the Sierra Nevada, there is a high probability (60-70%) of extreme winter storm conditions Friday through Saturday evening due to snow load and snow amounts up to six feet",
+     "In the Sierra Nevada foothills, snow levels should fall to about 2,500 feet Saturday",
+     "A Winter Storm Watch is in effect for elevations above 2,500 feet in the Sierra Nevada foothills due to snow amounts up to one feet",
+     "In the Kern County mountains, the snow level should fall to pass elevation Saturday evening"
+    ],
+    "valley_sentences": []
+   },
+   "trip": {
+    "decided": "2024-02-27",
+    "fly": "2024-02-28",
+    "aimed_clear_day": "2024-03-03",
+    "stay_from": "2024-02-29",
+    "stay_to": "2024-03-04",
+    "days_on_site": 5,
+    "out": "prize",
+    "prize_days": [
+     "2024-03-04"
+    ],
+    "park_open_prize": true,
+    "park_closed_days": 3,
+    "camera_yes": [
+     "2024-03-03"
+    ],
+    "camera_seen": 5,
+    "in_first": true,
+    "share": 0.903,
+    "winter": 2024,
+    "merged": 0,
+    "src": "gefs"
+   },
+   "watch_out": true,
+   "early_warning_out": false,
+   "any_watch_or_warning": true,
+   "advisory_out": false,
+   "low_text": 2500,
+   "afd_valley": false,
+   "afd_sl": 2500,
+   "afd_big": true,
+   "park_zone": {
+    "watch": [
+     {
+      "key": "2024_WS_A_0007",
+      "zone": "CAZ323",
+      "sent": "2024-02-26 21:00:00+00:00",
+      "hours_out": 15.0,
+      "started": false,
+      "hazard_start": "Thu 29 Feb 16:00",
+      "hazard_end": "Sun 03 Mar 16:00",
+      "min_elev": 4000,
+      "snow_level": null,
+      "floor_amt": [
+       12.0,
+       24.0
+      ],
+      "floor_clause": "Snowfall 1 to 2 feet from 4000 feet to 5000 feet",
+      "names_valley": false,
+      "what": "Heavy snow possible. Snow accumulations 4 to 6 feet above 6000 feet. Total snow 2 to 4 feet from 5000 feet to 6000 feet. Snowfall 1 to 2 feet from 4000 feet to 5000 feet. Winds may gust as high as 55 mph on exposed ridgetops and along the crest. "
+     }
+    ],
+    "warning": [],
+    "advisory": []
+   },
+   "park_ahead": true,
+   "park_low": 4000,
+   "park_hours_out": 15.0
+  },
+  {
+   "morning": "2025-03-09",
+   "grade": "lower-bar",
+   "role": "B trip",
+   "count": "26 of 31",
+   "aimed": "2025-03-14",
+   "nws": {
+    "watch": [],
+    "warning": [],
+    "advisory": []
+   },
+   "afd": {
+    "sent": "2025-03-09 10:39:00+00:00",
+    "hours_before": 0.3,
+    "sl_min": 2800,
+    "el_min": 2800,
+    "valley": false,
+    "big": true,
+    "sentences": [
+     "The primary concern is the snow levels with this event",
+     "The storm begins on midday on Wednesday with snow levels around 5500 feet on average",
+     "The peak snowfall rates occur Wednesday night into Thursday morning snow levels come down to 3800 feet for heavy snow to sneaking down to the upper levels of the foothills",
+     "The the event is on the way down Thursday evening snow levels fall to 2800 to 3200 feet across the region",
+     "Looking at probabilities for snow going with over 5000 feet the PoE of 24 inches is 70 to near 100 percent for the 48 hour period of the storm",
+     "Above 5000 feet it is going to be feet of snow"
+    ],
+    "valley_sentences": []
+   },
+   "trip": {
+    "decided": "2025-03-09",
+    "fly": "2025-03-10",
+    "aimed_clear_day": "2025-03-14",
+    "stay_from": "2025-03-11",
+    "stay_to": "2025-03-15",
+    "days_on_site": 5,
+    "out": "prize",
+    "prize_days": [
+     "2025-03-15"
+    ],
+    "park_open_prize": true,
+    "park_closed_days": 0,
+    "camera_yes": [
+     "2025-03-15"
+    ],
+    "camera_seen": 5,
+    "in_first": true,
+    "share": 0.839,
+    "winter": 2025,
+    "merged": 0,
+    "src": "gefs"
+   },
+   "watch_out": false,
+   "early_warning_out": false,
+   "any_watch_or_warning": false,
+   "advisory_out": false,
+   "low_text": null,
+   "afd_valley": false,
+   "afd_sl": 2800,
+   "afd_big": true,
+   "park_zone": {
+    "watch": [],
+    "warning": [],
+    "advisory": []
+   },
+   "park_ahead": false,
+   "park_low": null,
+   "park_hours_out": null
+  },
+  {
+   "morning": "2025-03-10",
+   "grade": "strong",
+   "role": "A0 trip",
+   "count": "29 of 31",
+   "aimed": "2025-03-14",
+   "nws": {
+    "watch": [
+     {
+      "key": "2025_WS_A_0004",
+      "zone": "CAZ324",
+      "sent": "2025-03-09 19:52:00+00:00",
+      "hours_out": 15.1,
+      "started": false,
+      "hazard_start": "Tue 11 Mar 23:00",
+      "hazard_end": "Thu 13 Mar 23:00",
+      "min_elev": 4000,
+      "snow_level": null,
+      "floor_amt": [
+       48.0,
+       48.0
+      ],
+      "floor_clause": "Total snow accumulations of 1 to 3 feet above 4000 feet and up to 4 feet on the highest elevations",
+      "names_valley": false,
+      "what": "Heavy snow possible. Total snow accumulations of 1 to 3 feet above 4000 feet and up to 4 feet on the highest elevations. Winds could gust as high as 55 mph. "
+     }
+    ],
+    "warning": [],
+    "advisory": []
+   },
+   "afd": {
+    "sent": "2025-03-10 10:51:00+00:00",
+    "hours_before": 0.1,
+    "sl_min": 3000,
+    "el_min": 3000,
+    "valley": false,
+    "big": true,
+    "sentences": [
+     "A Winter Storm Watch has been issued for the Sierra Nevada above 3,000 feet from 11 PM Tuesday through 11 PM Thursday due to possible heavy snow through the time period",
+     "Total snow accumulations of 1 to 3 feet above 4,000 feet and up to 4 feet at the highest elevations of the Sierra Nevada can be expected",
+     "In addition to the impacts mentioned above, there is potential for heavy snowfall in the Sierra Nevada with this system as the incoming moisture interacts with progressively lowering snow levels",
+     "Snow levels on Wednesday are expected to be around 6,000 feet initially, lowering to near 3,000 feet on Thursday while PoPs are still above 90 percent",
+     "The resulting snow accumulations are one to three feet above 4,000 feet in elevation with totals over four feet at the highest elevations",
+     "The lower snow levels will also result in potential impacts for the mountain passes of Kern County, including Tehachapi and Tejon pass",
+     "For the foothills areas, and in areas below the snow levels, the large swaths of moisture interacting with the mountainous terrain will bring periods of moderate to heavy rainfall"
+    ],
+    "valley_sentences": []
+   },
+   "trip": {
+    "decided": "2025-03-10",
+    "fly": "2025-03-11",
+    "aimed_clear_day": "2025-03-14",
+    "stay_from": "2025-03-12",
+    "stay_to": "2025-03-15",
+    "days_on_site": 4,
+    "out": "prize",
+    "prize_days": [
+     "2025-03-15"
+    ],
+    "park_open_prize": true,
+    "park_closed_days": 0,
+    "camera_yes": [
+     "2025-03-15"
+    ],
+    "camera_seen": 4,
+    "in_first": true,
+    "share": 0.935,
+    "winter": 2025,
+    "merged": 0,
+    "src": "gefs"
+   },
+   "watch_out": true,
+   "early_warning_out": false,
+   "any_watch_or_warning": true,
+   "advisory_out": false,
+   "low_text": 4000,
+   "afd_valley": false,
+   "afd_sl": 3000,
+   "afd_big": true,
+   "park_zone": {
+    "watch": [
+     {
+      "key": "2025_WS_A_0004",
+      "zone": "CAZ323",
+      "sent": "2025-03-09 19:52:00+00:00",
+      "hours_out": 15.1,
+      "started": false,
+      "hazard_start": "Tue 11 Mar 23:00",
+      "hazard_end": "Thu 13 Mar 23:00",
+      "min_elev": 4000,
+      "snow_level": null,
+      "floor_amt": [
+       48.0,
+       48.0
+      ],
+      "floor_clause": "Total snow accumulations of 1 to 3 feet above 4000 feet and up to 4 feet on the highest elevations",
+      "names_valley": false,
+      "what": "Heavy snow possible. Total snow accumulations of 1 to 3 feet above 4000 feet and up to 4 feet on the highest elevations. Winds could gust as high as 55 mph. "
+     }
+    ],
+    "warning": [],
+    "advisory": []
+   },
+   "park_ahead": true,
+   "park_low": 4000,
+   "park_hours_out": 15.1
+  },
+  {
+   "morning": "2025-12-19",
+   "grade": "5 in 10",
+   "role": "not graded (station reports missing)",
+   "count": "17 of 31",
+   "aimed": "2025-12-27",
+   "nws": {
+    "watch": [],
+    "warning": [],
+    "advisory": []
+   },
+   "afd": {
+    "sent": "2025-12-19 11:49:00+00:00",
+    "hours_before": 0.2,
+    "sl_min": 7000,
+    "el_min": 7000,
+    "valley": false,
+    "big": true,
+    "sentences": [
+     "A second, stronger system is expected to arrive Tuesday, with a moderate risk for heavy precipitation throughout Central California, and a high risk for heavy snow in the Sierra Nevada expected from Christmas Eve through the 26th next week",
+     "Snow levels will be above 8,000 feet until at least Monday and lower to about 7,000 feet for Tuesday onward"
+    ],
+    "valley_sentences": []
+   },
+   "trip": null,
+   "watch_out": false,
+   "early_warning_out": false,
+   "any_watch_or_warning": false,
+   "advisory_out": false,
+   "low_text": null,
+   "afd_valley": false,
+   "afd_sl": 7000,
+   "afd_big": true,
+   "park_zone": {
+    "watch": [],
+    "warning": [],
+    "advisory": []
+   },
+   "park_ahead": false,
+   "park_low": null,
+   "park_hours_out": null
+  },
+  {
+   "morning": "2025-12-21",
+   "grade": "5 in 10",
+   "role": "not graded (station reports missing)",
+   "count": "16 of 31",
+   "aimed": "2025-12-27",
+   "nws": {
+    "watch": [],
+    "warning": [],
+    "advisory": []
+   },
+   "afd": {
+    "sent": "2025-12-21 05:44:00+00:00",
+    "hours_before": 6.3,
+    "sl_min": 6000,
+    "el_min": 6000,
+    "valley": false,
+    "big": true,
+    "sentences": [
+     "A second, stronger system is expected to arrive Tuesday, with a moderate risk for heavy precipitation throughout Central California, and a moderate risk for heavy snow in the Sierra Nevada expected from Christmas Eve through Friday of next week",
+     "The best chances for measureable precipitation remain near Yosemite NP, currently at 70-80 percent, with snow levels above 9,000 feet until Monday",
+     "Snow levels lower to 7,000-8,000 feet on Tuesday and gradually lower to 6,000 feet by the evening of Christmas Day"
+    ],
+    "valley_sentences": []
+   },
+   "trip": null,
+   "watch_out": false,
+   "early_warning_out": false,
+   "any_watch_or_warning": false,
+   "advisory_out": false,
+   "low_text": null,
+   "afd_valley": false,
+   "afd_sl": 6000,
+   "afd_big": true,
+   "park_zone": {
+    "watch": [],
+    "warning": [
+     {
+      "key": "2025_WS_W_0010",
+      "zone": "CAZ323",
+      "sent": "2025-12-20 12:01:00+00:00",
+      "hours_out": 24.0,
+      "started": true,
+      "hazard_start": "Sat 20 Dec 16:00",
+      "hazard_end": "Fri 26 Dec 16:00",
+      "min_elev": 6000,
+      "snow_level": 6000,
+      "floor_amt": null,
+      "floor_clause": null,
+      "names_valley": false,
+      "what": "Heavy snow possible. Total snow accumulations of 6 to 8 feet. Winds could gust as high as 50 mph. "
+     }
+    ],
+    "advisory": []
+   },
+   "park_ahead": false,
+   "park_low": null,
+   "park_hours_out": null
+  },
+  {
+   "morning": "2026-02-13",
+   "grade": "strong",
+   "role": "A0 trip",
+   "count": "29 of 31",
+   "aimed": "2026-02-19",
+   "nws": {
+    "watch": [],
+    "warning": [],
+    "advisory": []
+   },
+   "afd": {
+    "sent": "2026-02-13 06:30:00+00:00",
+    "hours_before": 5.5,
+    "sl_min": null,
+    "el_min": 6000,
+    "valley": false,
+    "big": false,
+    "sentences": [
+     "There is a 70 to 90 percent chance of two feet or more of snow ending 4 AM Wednesday above 6,000 feet in the Sierra Nevada"
+    ],
+    "valley_sentences": []
+   },
+   "trip": {
+    "decided": "2026-02-13",
+    "fly": "2026-02-14",
+    "aimed_clear_day": "2026-02-19",
+    "stay_from": "2026-02-15",
+    "stay_to": "2026-02-20",
+    "days_on_site": 6,
+    "out": "prize",
+    "prize_days": [
+     "2026-02-20"
+    ],
+    "park_open_prize": false,
+    "park_closed_days": 2,
+    "camera_yes": [
+     "2026-02-18",
+     "2026-02-20"
+    ],
+    "camera_seen": 6,
+    "in_first": true,
+    "share": 0.935,
+    "winter": 2026,
+    "merged": 0,
+    "src": "gefs"
+   },
+   "watch_out": false,
+   "early_warning_out": false,
+   "any_watch_or_warning": false,
+   "advisory_out": false,
+   "low_text": null,
+   "afd_valley": false,
+   "afd_sl": null,
+   "afd_big": false,
+   "park_zone": {
+    "watch": [],
+    "warning": [],
+    "advisory": []
+   },
+   "park_ahead": false,
+   "park_low": null,
+   "park_hours_out": null
+  }
+ ],
+ "separation": {
+  "the 8 strong-call trips (A0)": {
+   "a watch out (hazard not started)": {
+    "yes": {
+     "n": 4,
+     "prize": 4,
+     "park_open": 4,
+     "camera": 3,
+     "mornings": [
+      "2017-03-02",
+      "2020-01-13",
+      "2024-02-27",
+      "2025-03-10"
+     ]
+    },
+    "no": {
+     "n": 4,
+     "prize": 4,
+     "park_open": 3,
+     "camera": 4,
+     "mornings": [
+      "2017-01-16",
+      "2018-02-26",
+      "2021-12-10",
+      "2026-02-13"
+     ]
+    }
+   },
+   "a watch or an early warning out": {
+    "yes": {
+     "n": 4,
+     "prize": 4,
+     "park_open": 4,
+     "camera": 3,
+     "mornings": [
+      "2017-03-02",
+      "2020-01-13",
+      "2024-02-27",
+      "2025-03-10"
+     ]
+    },
+    "no": {
+     "n": 4,
+     "prize": 4,
+     "park_open": 3,
+     "camera": 4,
+     "mornings": [
+      "2017-01-16",
+      "2018-02-26",
+      "2021-12-10",
+      "2026-02-13"
+     ]
+    }
+   },
+   "any watch / warning / advisory in effect": {
+    "yes": {
+     "n": 4,
+     "prize": 4,
+     "park_open": 4,
+     "camera": 3,
+     "mornings": [
+      "2017-03-02",
+      "2020-01-13",
+      "2024-02-27",
+      "2025-03-10"
+     ]
+    },
+    "no": {
+     "n": 4,
+     "prize": 4,
+     "park_open": 3,
+     "camera": 4,
+     "mornings": [
+      "2017-01-16",
+      "2018-02-26",
+      "2021-12-10",
+      "2026-02-13"
+     ]
+    }
+   },
+   "watch / warning text names a height <= 4,500 ft": {
+    "yes": {
+     "n": 2,
+     "prize": 2,
+     "park_open": 2,
+     "camera": 2,
+     "mornings": [
+      "2024-02-27",
+      "2025-03-10"
+     ]
+    },
+    "no": {
+     "n": 6,
+     "prize": 6,
+     "park_open": 5,
+     "camera": 5,
+     "mornings": [
+      "2017-01-16",
+      "2017-03-02",
+      "2018-02-26",
+      "2020-01-13",
+      "2021-12-10",
+      "2026-02-13"
+     ]
+    }
+   },
+   "discussion names a snow level <= 4,500 ft": {
+    "yes": {
+     "n": 4,
+     "prize": 4,
+     "park_open": 4,
+     "camera": 3,
+     "mornings": [
+      "2017-03-02",
+      "2020-01-13",
+      "2024-02-27",
+      "2025-03-10"
+     ]
+    },
+    "no": {
+     "n": 4,
+     "prize": 4,
+     "park_open": 3,
+     "camera": 4,
+     "mornings": [
+      "2017-01-16",
+      "2018-02-26",
+      "2021-12-10",
+      "2026-02-13"
+     ]
+    }
+   },
+   "discussion names a snow level <= 5,000 ft": {
+    "yes": {
+     "n": 5,
+     "prize": 5,
+     "park_open": 5,
+     "camera": 4,
+     "mornings": [
+      "2017-03-02",
+      "2020-01-13",
+      "2021-12-10",
+      "2024-02-27",
+      "2025-03-10"
+     ]
+    },
+    "no": {
+     "n": 3,
+     "prize": 3,
+     "park_open": 2,
+     "camera": 3,
+     "mornings": [
+      "2017-01-16",
+      "2018-02-26",
+      "2026-02-13"
+     ]
+    }
+   },
+   "discussion names Yosemite Valley / valley floor with snow": {
+    "yes": {
+     "n": 0,
+     "prize": 0,
+     "park_open": 0,
+     "camera": 0,
+     "mornings": []
+    },
+    "no": {
+     "n": 8,
+     "prize": 8,
+     "park_open": 7,
+     "camera": 7,
+     "mornings": [
+      "2017-01-16",
+      "2017-03-02",
+      "2018-02-26",
+      "2020-01-13",
+      "2021-12-10",
+      "2024-02-27",
+      "2025-03-10",
+      "2026-02-13"
+     ]
+    }
+   },
+   "discussion uses heavy-snow / winter-storm words": {
+    "yes": {
+     "n": 3,
+     "prize": 3,
+     "park_open": 3,
+     "camera": 3,
+     "mornings": [
+      "2021-12-10",
+      "2024-02-27",
+      "2025-03-10"
+     ]
+    },
+    "no": {
+     "n": 5,
+     "prize": 5,
+     "park_open": 4,
+     "camera": 4,
+     "mornings": [
+      "2017-01-16",
+      "2017-03-02",
+      "2018-02-26",
+      "2020-01-13",
+      "2026-02-13"
+     ]
+    }
+   },
+   "a watch / early warning for the valley OR the park zone": {
+    "yes": {
+     "n": 5,
+     "prize": 5,
+     "park_open": 5,
+     "camera": 4,
+     "mornings": [
+      "2017-03-02",
+      "2020-01-13",
+      "2021-12-10",
+      "2024-02-27",
+      "2025-03-10"
+     ]
+    },
+    "no": {
+     "n": 3,
+     "prize": 3,
+     "park_open": 2,
+     "camera": 3,
+     "mornings": [
+      "2017-01-16",
+      "2018-02-26",
+      "2026-02-13"
+     ]
+    }
+   },
+   "valley or park zone product with a height <= 4,500 ft (or the valley zone itself)": {
+    "yes": {
+     "n": 4,
+     "prize": 4,
+     "park_open": 4,
+     "camera": 3,
+     "mornings": [
+      "2017-03-02",
+      "2020-01-13",
+      "2024-02-27",
+      "2025-03-10"
+     ]
+    },
+    "no": {
+     "n": 4,
+     "prize": 4,
+     "park_open": 3,
+     "camera": 4,
+     "mornings": [
+      "2017-01-16",
+      "2018-02-26",
+      "2021-12-10",
+      "2026-02-13"
+     ]
+    }
+   },
+   "watch out OR discussion snow level <= 4,500 ft": {
+    "yes": {
+     "n": 4,
+     "prize": 4,
+     "park_open": 4,
+     "camera": 3,
+     "mornings": [
+      "2017-03-02",
+      "2020-01-13",
+      "2024-02-27",
+      "2025-03-10"
+     ]
+    },
+    "no": {
+     "n": 4,
+     "prize": 4,
+     "park_open": 3,
+     "camera": 4,
+     "mornings": [
+      "2017-01-16",
+      "2018-02-26",
+      "2021-12-10",
+      "2026-02-13"
+     ]
+    }
+   }
+  },
+  "the 15 lower-bar trips (B)": {
+   "a watch out (hazard not started)": {
+    "yes": {
+     "n": 5,
+     "prize": 3,
+     "park_open": 3,
+     "camera": 3,
+     "mornings": [
+      "2017-03-02",
+      "2019-11-24",
+      "2020-01-13",
+      "2023-03-26",
+      "2024-02-27"
+     ]
+    },
+    "no": {
+     "n": 10,
+     "prize": 9,
+     "park_open": 6,
+     "camera": 10,
+     "mornings": [
+      "2017-01-16",
+      "2018-02-26",
+      "2018-03-11",
+      "2021-01-22",
+      "2021-12-10",
+      "2022-12-06",
+      "2023-02-19",
+      "2023-03-02",
+      "2025-03-09",
+      "2026-02-13"
+     ]
+    }
+   },
+   "a watch or an early warning out": {
+    "yes": {
+     "n": 5,
+     "prize": 3,
+     "park_open": 3,
+     "camera": 3,
+     "mornings": [
+      "2017-03-02",
+      "2019-11-24",
+      "2020-01-13",
+      "2023-03-26",
+      "2024-02-27"
+     ]
+    },
+    "no": {
+     "n": 10,
+     "prize": 9,
+     "park_open": 6,
+     "camera": 10,
+     "mornings": [
+      "2017-01-16",
+      "2018-02-26",
+      "2018-03-11",
+      "2021-01-22",
+      "2021-12-10",
+      "2022-12-06",
+      "2023-02-19",
+      "2023-03-02",
+      "2025-03-09",
+      "2026-02-13"
+     ]
+    }
+   },
+   "any watch / warning / advisory in effect": {
+    "yes": {
+     "n": 5,
+     "prize": 3,
+     "park_open": 3,
+     "camera": 3,
+     "mornings": [
+      "2017-03-02",
+      "2019-11-24",
+      "2020-01-13",
+      "2023-03-26",
+      "2024-02-27"
+     ]
+    },
+    "no": {
+     "n": 10,
+     "prize": 9,
+     "park_open": 6,
+     "camera": 10,
+     "mornings": [
+      "2017-01-16",
+      "2018-02-26",
+      "2018-03-11",
+      "2021-01-22",
+      "2021-12-10",
+      "2022-12-06",
+      "2023-02-19",
+      "2023-03-02",
+      "2025-03-09",
+      "2026-02-13"
+     ]
+    }
+   },
+   "watch / warning text names a height <= 4,500 ft": {
+    "yes": {
+     "n": 3,
+     "prize": 1,
+     "park_open": 1,
+     "camera": 2,
+     "mornings": [
+      "2019-11-24",
+      "2023-03-26",
+      "2024-02-27"
+     ]
+    },
+    "no": {
+     "n": 12,
+     "prize": 11,
+     "park_open": 8,
+     "camera": 11,
+     "mornings": [
+      "2017-01-16",
+      "2017-03-02",
+      "2018-02-26",
+      "2018-03-11",
+      "2020-01-13",
+      "2021-01-22",
+      "2021-12-10",
+      "2022-12-06",
+      "2023-02-19",
+      "2023-03-02",
+      "2025-03-09",
+      "2026-02-13"
+     ]
+    }
+   },
+   "discussion names a snow level <= 4,500 ft": {
+    "yes": {
+     "n": 8,
+     "prize": 6,
+     "park_open": 4,
+     "camera": 7,
+     "mornings": [
+      "2017-03-02",
+      "2019-11-24",
+      "2020-01-13",
+      "2021-01-22",
+      "2023-02-19",
+      "2023-03-02",
+      "2024-02-27",
+      "2025-03-09"
+     ]
+    },
+    "no": {
+     "n": 7,
+     "prize": 6,
+     "park_open": 5,
+     "camera": 6,
+     "mornings": [
+      "2017-01-16",
+      "2018-02-26",
+      "2018-03-11",
+      "2021-12-10",
+      "2022-12-06",
+      "2023-03-26",
+      "2026-02-13"
+     ]
+    }
+   },
+   "discussion names a snow level <= 5,000 ft": {
+    "yes": {
+     "n": 9,
+     "prize": 7,
+     "park_open": 5,
+     "camera": 8,
+     "mornings": [
+      "2017-03-02",
+      "2019-11-24",
+      "2020-01-13",
+      "2021-01-22",
+      "2021-12-10",
+      "2023-02-19",
+      "2023-03-02",
+      "2024-02-27",
+      "2025-03-09"
+     ]
+    },
+    "no": {
+     "n": 6,
+     "prize": 5,
+     "park_open": 4,
+     "camera": 5,
+     "mornings": [
+      "2017-01-16",
+      "2018-02-26",
+      "2018-03-11",
+      "2022-12-06",
+      "2023-03-26",
+      "2026-02-13"
+     ]
+    }
+   },
+   "discussion names Yosemite Valley / valley floor with snow": {
+    "yes": {
+     "n": 0,
+     "prize": 0,
+     "park_open": 0,
+     "camera": 0,
+     "mornings": []
+    },
+    "no": {
+     "n": 15,
+     "prize": 12,
+     "park_open": 9,
+     "camera": 13,
+     "mornings": [
+      "2017-01-16",
+      "2017-03-02",
+      "2018-02-26",
+      "2018-03-11",
+      "2019-11-24",
+      "2020-01-13",
+      "2021-01-22",
+      "2021-12-10",
+      "2022-12-06",
+      "2023-02-19",
+      "2023-03-02",
+      "2023-03-26",
+      "2024-02-27",
+      "2025-03-09",
+      "2026-02-13"
+     ]
+    }
+   },
+   "discussion uses heavy-snow / winter-storm words": {
+    "yes": {
+     "n": 5,
+     "prize": 4,
+     "park_open": 3,
+     "camera": 4,
+     "mornings": [
+      "2021-12-10",
+      "2023-03-02",
+      "2023-03-26",
+      "2024-02-27",
+      "2025-03-09"
+     ]
+    },
+    "no": {
+     "n": 10,
+     "prize": 8,
+     "park_open": 6,
+     "camera": 9,
+     "mornings": [
+      "2017-01-16",
+      "2017-03-02",
+      "2018-02-26",
+      "2018-03-11",
+      "2019-11-24",
+      "2020-01-13",
+      "2021-01-22",
+      "2022-12-06",
+      "2023-02-19",
+      "2026-02-13"
+     ]
+    }
+   },
+   "a watch / early warning for the valley OR the park zone": {
+    "yes": {
+     "n": 6,
+     "prize": 4,
+     "park_open": 4,
+     "camera": 4,
+     "mornings": [
+      "2017-03-02",
+      "2019-11-24",
+      "2020-01-13",
+      "2021-12-10",
+      "2023-03-26",
+      "2024-02-27"
+     ]
+    },
+    "no": {
+     "n": 9,
+     "prize": 8,
+     "park_open": 5,
+     "camera": 9,
+     "mornings": [
+      "2017-01-16",
+      "2018-02-26",
+      "2018-03-11",
+      "2021-01-22",
+      "2022-12-06",
+      "2023-02-19",
+      "2023-03-02",
+      "2025-03-09",
+      "2026-02-13"
+     ]
+    }
+   },
+   "valley or park zone product with a height <= 4,500 ft (or the valley zone itself)": {
+    "yes": {
+     "n": 5,
+     "prize": 3,
+     "park_open": 3,
+     "camera": 3,
+     "mornings": [
+      "2017-03-02",
+      "2019-11-24",
+      "2020-01-13",
+      "2023-03-26",
+      "2024-02-27"
+     ]
+    },
+    "no": {
+     "n": 10,
+     "prize": 9,
+     "park_open": 6,
+     "camera": 10,
+     "mornings": [
+      "2017-01-16",
+      "2018-02-26",
+      "2018-03-11",
+      "2021-01-22",
+      "2021-12-10",
+      "2022-12-06",
+      "2023-02-19",
+      "2023-03-02",
+      "2025-03-09",
+      "2026-02-13"
+     ]
+    }
+   },
+   "watch out OR discussion snow level <= 4,500 ft": {
+    "yes": {
+     "n": 9,
+     "prize": 6,
+     "park_open": 4,
+     "camera": 7,
+     "mornings": [
+      "2017-03-02",
+      "2019-11-24",
+      "2020-01-13",
+      "2021-01-22",
+      "2023-02-19",
+      "2023-03-02",
+      "2023-03-26",
+      "2024-02-27",
+      "2025-03-09"
+     ]
+    },
+    "no": {
+     "n": 6,
+     "prize": 6,
+     "park_open": 5,
+     "camera": 6,
+     "mornings": [
+      "2017-01-16",
+      "2018-02-26",
+      "2018-03-11",
+      "2021-12-10",
+      "2022-12-06",
+      "2026-02-13"
+     ]
+    }
+   }
+  },
+  "B trips that are not strong calls (6 to 8 in 10)": {
+   "a watch out (hazard not started)": {
+    "yes": {
+     "n": 2,
+     "prize": 0,
+     "park_open": 0,
+     "camera": 1,
+     "mornings": [
+      "2019-11-24",
+      "2023-03-26"
+     ]
+    },
+    "no": {
+     "n": 6,
+     "prize": 5,
+     "park_open": 3,
+     "camera": 6,
+     "mornings": [
+      "2018-03-11",
+      "2021-01-22",
+      "2022-12-06",
+      "2023-02-19",
+      "2023-03-02",
+      "2025-03-09"
+     ]
+    }
+   },
+   "a watch or an early warning out": {
+    "yes": {
+     "n": 2,
+     "prize": 0,
+     "park_open": 0,
+     "camera": 1,
+     "mornings": [
+      "2019-11-24",
+      "2023-03-26"
+     ]
+    },
+    "no": {
+     "n": 6,
+     "prize": 5,
+     "park_open": 3,
+     "camera": 6,
+     "mornings": [
+      "2018-03-11",
+      "2021-01-22",
+      "2022-12-06",
+      "2023-02-19",
+      "2023-03-02",
+      "2025-03-09"
+     ]
+    }
+   },
+   "any watch / warning / advisory in effect": {
+    "yes": {
+     "n": 2,
+     "prize": 0,
+     "park_open": 0,
+     "camera": 1,
+     "mornings": [
+      "2019-11-24",
+      "2023-03-26"
+     ]
+    },
+    "no": {
+     "n": 6,
+     "prize": 5,
+     "park_open": 3,
+     "camera": 6,
+     "mornings": [
+      "2018-03-11",
+      "2021-01-22",
+      "2022-12-06",
+      "2023-02-19",
+      "2023-03-02",
+      "2025-03-09"
+     ]
+    }
+   },
+   "watch / warning text names a height <= 4,500 ft": {
+    "yes": {
+     "n": 2,
+     "prize": 0,
+     "park_open": 0,
+     "camera": 1,
+     "mornings": [
+      "2019-11-24",
+      "2023-03-26"
+     ]
+    },
+    "no": {
+     "n": 6,
+     "prize": 5,
+     "park_open": 3,
+     "camera": 6,
+     "mornings": [
+      "2018-03-11",
+      "2021-01-22",
+      "2022-12-06",
+      "2023-02-19",
+      "2023-03-02",
+      "2025-03-09"
+     ]
+    }
+   },
+   "discussion names a snow level <= 4,500 ft": {
+    "yes": {
+     "n": 5,
+     "prize": 3,
+     "park_open": 1,
+     "camera": 5,
+     "mornings": [
+      "2019-11-24",
+      "2021-01-22",
+      "2023-02-19",
+      "2023-03-02",
+      "2025-03-09"
+     ]
+    },
+    "no": {
+     "n": 3,
+     "prize": 2,
+     "park_open": 2,
+     "camera": 2,
+     "mornings": [
+      "2018-03-11",
+      "2022-12-06",
+      "2023-03-26"
+     ]
+    }
+   },
+   "discussion names a snow level <= 5,000 ft": {
+    "yes": {
+     "n": 5,
+     "prize": 3,
+     "park_open": 1,
+     "camera": 5,
+     "mornings": [
+      "2019-11-24",
+      "2021-01-22",
+      "2023-02-19",
+      "2023-03-02",
+      "2025-03-09"
+     ]
+    },
+    "no": {
+     "n": 3,
+     "prize": 2,
+     "park_open": 2,
+     "camera": 2,
+     "mornings": [
+      "2018-03-11",
+      "2022-12-06",
+      "2023-03-26"
+     ]
+    }
+   },
+   "discussion names Yosemite Valley / valley floor with snow": {
+    "yes": {
+     "n": 0,
+     "prize": 0,
+     "park_open": 0,
+     "camera": 0,
+     "mornings": []
+    },
+    "no": {
+     "n": 8,
+     "prize": 5,
+     "park_open": 3,
+     "camera": 7,
+     "mornings": [
+      "2018-03-11",
+      "2019-11-24",
+      "2021-01-22",
+      "2022-12-06",
+      "2023-02-19",
+      "2023-03-02",
+      "2023-03-26",
+      "2025-03-09"
+     ]
+    }
+   },
+   "discussion uses heavy-snow / winter-storm words": {
+    "yes": {
+     "n": 3,
+     "prize": 2,
+     "park_open": 1,
+     "camera": 2,
+     "mornings": [
+      "2023-03-02",
+      "2023-03-26",
+      "2025-03-09"
+     ]
+    },
+    "no": {
+     "n": 5,
+     "prize": 3,
+     "park_open": 2,
+     "camera": 5,
+     "mornings": [
+      "2018-03-11",
+      "2019-11-24",
+      "2021-01-22",
+      "2022-12-06",
+      "2023-02-19"
+     ]
+    }
+   },
+   "a watch / early warning for the valley OR the park zone": {
+    "yes": {
+     "n": 2,
+     "prize": 0,
+     "park_open": 0,
+     "camera": 1,
+     "mornings": [
+      "2019-11-24",
+      "2023-03-26"
+     ]
+    },
+    "no": {
+     "n": 6,
+     "prize": 5,
+     "park_open": 3,
+     "camera": 6,
+     "mornings": [
+      "2018-03-11",
+      "2021-01-22",
+      "2022-12-06",
+      "2023-02-19",
+      "2023-03-02",
+      "2025-03-09"
+     ]
+    }
+   },
+   "valley or park zone product with a height <= 4,500 ft (or the valley zone itself)": {
+    "yes": {
+     "n": 2,
+     "prize": 0,
+     "park_open": 0,
+     "camera": 1,
+     "mornings": [
+      "2019-11-24",
+      "2023-03-26"
+     ]
+    },
+    "no": {
+     "n": 6,
+     "prize": 5,
+     "park_open": 3,
+     "camera": 6,
+     "mornings": [
+      "2018-03-11",
+      "2021-01-22",
+      "2022-12-06",
+      "2023-02-19",
+      "2023-03-02",
+      "2025-03-09"
+     ]
+    }
+   },
+   "watch out OR discussion snow level <= 4,500 ft": {
+    "yes": {
+     "n": 6,
+     "prize": 3,
+     "park_open": 1,
+     "camera": 5,
+     "mornings": [
+      "2019-11-24",
+      "2021-01-22",
+      "2023-02-19",
+      "2023-03-02",
+      "2023-03-26",
+      "2025-03-09"
+     ]
+    },
+    "no": {
+     "n": 2,
+     "prize": 2,
+     "park_open": 2,
+     "camera": 2,
+     "mornings": [
+      "2018-03-11",
+      "2022-12-06"
+     ]
+    }
+   }
+  },
+  "5-in-10 trips (E5), all": {
+   "a watch out (hazard not started)": {
+    "yes": {
+     "n": 5,
+     "prize": 3,
+     "park_open": 3,
+     "camera": 3,
+     "mornings": [
+      "2017-03-02",
+      "2019-11-24",
+      "2020-01-13",
+      "2023-03-26",
+      "2024-02-27"
+     ]
+    },
+    "no": {
+     "n": 14,
+     "prize": 12,
+     "park_open": 9,
+     "camera": 12,
+     "mornings": [
+      "2017-01-16",
+      "2018-02-26",
+      "2018-03-11",
+      "2018-03-20",
+      "2019-02-06",
+      "2021-01-22",
+      "2021-12-10",
+      "2021-12-20",
+      "2022-11-04",
+      "2022-12-06",
+      "2023-02-19",
+      "2023-03-02",
+      "2025-03-09",
+      "2026-02-13"
+     ]
+    }
+   },
+   "a watch or an early warning out": {
+    "yes": {
+     "n": 6,
+     "prize": 3,
+     "park_open": 3,
+     "camera": 3,
+     "mornings": [
+      "2017-03-02",
+      "2018-03-20",
+      "2019-11-24",
+      "2020-01-13",
+      "2023-03-26",
+      "2024-02-27"
+     ]
+    },
+    "no": {
+     "n": 13,
+     "prize": 12,
+     "park_open": 9,
+     "camera": 12,
+     "mornings": [
+      "2017-01-16",
+      "2018-02-26",
+      "2018-03-11",
+      "2019-02-06",
+      "2021-01-22",
+      "2021-12-10",
+      "2021-12-20",
+      "2022-11-04",
+      "2022-12-06",
+      "2023-02-19",
+      "2023-03-02",
+      "2025-03-09",
+      "2026-02-13"
+     ]
+    }
+   },
+   "any watch / warning / advisory in effect": {
+    "yes": {
+     "n": 6,
+     "prize": 3,
+     "park_open": 3,
+     "camera": 3,
+     "mornings": [
+      "2017-03-02",
+      "2018-03-20",
+      "2019-11-24",
+      "2020-01-13",
+      "2023-03-26",
+      "2024-02-27"
+     ]
+    },
+    "no": {
+     "n": 13,
+     "prize": 12,
+     "park_open": 9,
+     "camera": 12,
+     "mornings": [
+      "2017-01-16",
+      "2018-02-26",
+      "2018-03-11",
+      "2019-02-06",
+      "2021-01-22",
+      "2021-12-10",
+      "2021-12-20",
+      "2022-11-04",
+      "2022-12-06",
+      "2023-02-19",
+      "2023-03-02",
+      "2025-03-09",
+      "2026-02-13"
+     ]
+    }
+   },
+   "watch / warning text names a height <= 4,500 ft": {
+    "yes": {
+     "n": 3,
+     "prize": 1,
+     "park_open": 1,
+     "camera": 2,
+     "mornings": [
+      "2019-11-24",
+      "2023-03-26",
+      "2024-02-27"
+     ]
+    },
+    "no": {
+     "n": 16,
+     "prize": 14,
+     "park_open": 11,
+     "camera": 13,
+     "mornings": [
+      "2017-01-16",
+      "2017-03-02",
+      "2018-02-26",
+      "2018-03-11",
+      "2018-03-20",
+      "2019-02-06",
+      "2020-01-13",
+      "2021-01-22",
+      "2021-12-10",
+      "2021-12-20",
+      "2022-11-04",
+      "2022-12-06",
+      "2023-02-19",
+      "2023-03-02",
+      "2025-03-09",
+      "2026-02-13"
+     ]
+    }
+   },
+   "discussion names a snow level <= 4,500 ft": {
+    "yes": {
+     "n": 11,
+     "prize": 9,
+     "park_open": 7,
+     "camera": 9,
+     "mornings": [
+      "2017-03-02",
+      "2019-02-06",
+      "2019-11-24",
+      "2020-01-13",
+      "2021-01-22",
+      "2021-12-20",
+      "2022-11-04",
+      "2023-02-19",
+      "2023-03-02",
+      "2024-02-27",
+      "2025-03-09"
+     ]
+    },
+    "no": {
+     "n": 8,
+     "prize": 6,
+     "park_open": 5,
+     "camera": 6,
+     "mornings": [
+      "2017-01-16",
+      "2018-02-26",
+      "2018-03-11",
+      "2018-03-20",
+      "2021-12-10",
+      "2022-12-06",
+      "2023-03-26",
+      "2026-02-13"
+     ]
+    }
+   },
+   "discussion names a snow level <= 5,000 ft": {
+    "yes": {
+     "n": 12,
+     "prize": 10,
+     "park_open": 8,
+     "camera": 10,
+     "mornings": [
+      "2017-03-02",
+      "2019-02-06",
+      "2019-11-24",
+      "2020-01-13",
+      "2021-01-22",
+      "2021-12-10",
+      "2021-12-20",
+      "2022-11-04",
+      "2023-02-19",
+      "2023-03-02",
+      "2024-02-27",
+      "2025-03-09"
+     ]
+    },
+    "no": {
+     "n": 7,
+     "prize": 5,
+     "park_open": 4,
+     "camera": 5,
+     "mornings": [
+      "2017-01-16",
+      "2018-02-26",
+      "2018-03-11",
+      "2018-03-20",
+      "2022-12-06",
+      "2023-03-26",
+      "2026-02-13"
+     ]
+    }
+   },
+   "discussion names Yosemite Valley / valley floor with snow": {
+    "yes": {
+     "n": 1,
+     "prize": 1,
+     "park_open": 1,
+     "camera": 1,
+     "mornings": [
+      "2022-11-04"
+     ]
+    },
+    "no": {
+     "n": 18,
+     "prize": 14,
+     "park_open": 11,
+     "camera": 14,
+     "mornings": [
+      "2017-01-16",
+      "2017-03-02",
+      "2018-02-26",
+      "2018-03-11",
+      "2018-03-20",
+      "2019-02-06",
+      "2019-11-24",
+      "2020-01-13",
+      "2021-01-22",
+      "2021-12-10",
+      "2021-12-20",
+      "2022-12-06",
+      "2023-02-19",
+      "2023-03-02",
+      "2023-03-26",
+      "2024-02-27",
+      "2025-03-09",
+      "2026-02-13"
+     ]
+    }
+   },
+   "discussion uses heavy-snow / winter-storm words": {
+    "yes": {
+     "n": 6,
+     "prize": 5,
+     "park_open": 4,
+     "camera": 5,
+     "mornings": [
+      "2021-12-10",
+      "2022-11-04",
+      "2023-03-02",
+      "2023-03-26",
+      "2024-02-27",
+      "2025-03-09"
+     ]
+    },
+    "no": {
+     "n": 13,
+     "prize": 10,
+     "park_open": 8,
+     "camera": 10,
+     "mornings": [
+      "2017-01-16",
+      "2017-03-02",
+      "2018-02-26",
+      "2018-03-11",
+      "2018-03-20",
+      "2019-02-06",
+      "2019-11-24",
+      "2020-01-13",
+      "2021-01-22",
+      "2021-12-20",
+      "2022-12-06",
+      "2023-02-19",
+      "2026-02-13"
+     ]
+    }
+   },
+   "a watch / early warning for the valley OR the park zone": {
+    "yes": {
+     "n": 9,
+     "prize": 6,
+     "park_open": 6,
+     "camera": 5,
+     "mornings": [
+      "2017-03-02",
+      "2018-03-20",
+      "2019-11-24",
+      "2020-01-13",
+      "2021-12-10",
+      "2021-12-20",
+      "2022-11-04",
+      "2023-03-26",
+      "2024-02-27"
+     ]
+    },
+    "no": {
+     "n": 10,
+     "prize": 9,
+     "park_open": 6,
+     "camera": 10,
+     "mornings": [
+      "2017-01-16",
+      "2018-02-26",
+      "2018-03-11",
+      "2019-02-06",
+      "2021-01-22",
+      "2022-12-06",
+      "2023-02-19",
+      "2023-03-02",
+      "2025-03-09",
+      "2026-02-13"
+     ]
+    }
+   },
+   "valley or park zone product with a height <= 4,500 ft (or the valley zone itself)": {
+    "yes": {
+     "n": 6,
+     "prize": 3,
+     "park_open": 3,
+     "camera": 3,
+     "mornings": [
+      "2017-03-02",
+      "2018-03-20",
+      "2019-11-24",
+      "2020-01-13",
+      "2023-03-26",
+      "2024-02-27"
+     ]
+    },
+    "no": {
+     "n": 13,
+     "prize": 12,
+     "park_open": 9,
+     "camera": 12,
+     "mornings": [
+      "2017-01-16",
+      "2018-02-26",
+      "2018-03-11",
+      "2019-02-06",
+      "2021-01-22",
+      "2021-12-10",
+      "2021-12-20",
+      "2022-11-04",
+      "2022-12-06",
+      "2023-02-19",
+      "2023-03-02",
+      "2025-03-09",
+      "2026-02-13"
+     ]
+    }
+   },
+   "watch out OR discussion snow level <= 4,500 ft": {
+    "yes": {
+     "n": 13,
+     "prize": 9,
+     "park_open": 7,
+     "camera": 9,
+     "mornings": [
+      "2017-03-02",
+      "2018-03-20",
+      "2019-02-06",
+      "2019-11-24",
+      "2020-01-13",
+      "2021-01-22",
+      "2021-12-20",
+      "2022-11-04",
+      "2023-02-19",
+      "2023-03-02",
+      "2023-03-26",
+      "2024-02-27",
+      "2025-03-09"
+     ]
+    },
+    "no": {
+     "n": 6,
+     "prize": 6,
+     "park_open": 5,
+     "camera": 6,
+     "mornings": [
+      "2017-01-16",
+      "2018-02-26",
+      "2018-03-11",
+      "2021-12-10",
+      "2022-12-06",
+      "2026-02-13"
+     ]
+    }
+   }
+  },
+  "5-in-10 trips below 9 in 10": {
+   "a watch out (hazard not started)": {
+    "yes": {
+     "n": 2,
+     "prize": 0,
+     "park_open": 0,
+     "camera": 1,
+     "mornings": [
+      "2019-11-24",
+      "2023-03-26"
+     ]
+    },
+    "no": {
+     "n": 10,
+     "prize": 8,
+     "park_open": 6,
+     "camera": 8,
+     "mornings": [
+      "2018-03-11",
+      "2018-03-20",
+      "2019-02-06",
+      "2021-01-22",
+      "2021-12-20",
+      "2022-11-04",
+      "2022-12-06",
+      "2023-02-19",
+      "2023-03-02",
+      "2025-03-09"
+     ]
+    }
+   },
+   "a watch or an early warning out": {
+    "yes": {
+     "n": 3,
+     "prize": 0,
+     "park_open": 0,
+     "camera": 1,
+     "mornings": [
+      "2018-03-20",
+      "2019-11-24",
+      "2023-03-26"
+     ]
+    },
+    "no": {
+     "n": 9,
+     "prize": 8,
+     "park_open": 6,
+     "camera": 8,
+     "mornings": [
+      "2018-03-11",
+      "2019-02-06",
+      "2021-01-22",
+      "2021-12-20",
+      "2022-11-04",
+      "2022-12-06",
+      "2023-02-19",
+      "2023-03-02",
+      "2025-03-09"
+     ]
+    }
+   },
+   "any watch / warning / advisory in effect": {
+    "yes": {
+     "n": 3,
+     "prize": 0,
+     "park_open": 0,
+     "camera": 1,
+     "mornings": [
+      "2018-03-20",
+      "2019-11-24",
+      "2023-03-26"
+     ]
+    },
+    "no": {
+     "n": 9,
+     "prize": 8,
+     "park_open": 6,
+     "camera": 8,
+     "mornings": [
+      "2018-03-11",
+      "2019-02-06",
+      "2021-01-22",
+      "2021-12-20",
+      "2022-11-04",
+      "2022-12-06",
+      "2023-02-19",
+      "2023-03-02",
+      "2025-03-09"
+     ]
+    }
+   },
+   "watch / warning text names a height <= 4,500 ft": {
+    "yes": {
+     "n": 2,
+     "prize": 0,
+     "park_open": 0,
+     "camera": 1,
+     "mornings": [
+      "2019-11-24",
+      "2023-03-26"
+     ]
+    },
+    "no": {
+     "n": 10,
+     "prize": 8,
+     "park_open": 6,
+     "camera": 8,
+     "mornings": [
+      "2018-03-11",
+      "2018-03-20",
+      "2019-02-06",
+      "2021-01-22",
+      "2021-12-20",
+      "2022-11-04",
+      "2022-12-06",
+      "2023-02-19",
+      "2023-03-02",
+      "2025-03-09"
+     ]
+    }
+   },
+   "discussion names a snow level <= 4,500 ft": {
+    "yes": {
+     "n": 8,
+     "prize": 6,
+     "park_open": 4,
+     "camera": 7,
+     "mornings": [
+      "2019-02-06",
+      "2019-11-24",
+      "2021-01-22",
+      "2021-12-20",
+      "2022-11-04",
+      "2023-02-19",
+      "2023-03-02",
+      "2025-03-09"
+     ]
+    },
+    "no": {
+     "n": 4,
+     "prize": 2,
+     "park_open": 2,
+     "camera": 2,
+     "mornings": [
+      "2018-03-11",
+      "2018-03-20",
+      "2022-12-06",
+      "2023-03-26"
+     ]
+    }
+   },
+   "discussion names a snow level <= 5,000 ft": {
+    "yes": {
+     "n": 8,
+     "prize": 6,
+     "park_open": 4,
+     "camera": 7,
+     "mornings": [
+      "2019-02-06",
+      "2019-11-24",
+      "2021-01-22",
+      "2021-12-20",
+      "2022-11-04",
+      "2023-02-19",
+      "2023-03-02",
+      "2025-03-09"
+     ]
+    },
+    "no": {
+     "n": 4,
+     "prize": 2,
+     "park_open": 2,
+     "camera": 2,
+     "mornings": [
+      "2018-03-11",
+      "2018-03-20",
+      "2022-12-06",
+      "2023-03-26"
+     ]
+    }
+   },
+   "discussion names Yosemite Valley / valley floor with snow": {
+    "yes": {
+     "n": 1,
+     "prize": 1,
+     "park_open": 1,
+     "camera": 1,
+     "mornings": [
+      "2022-11-04"
+     ]
+    },
+    "no": {
+     "n": 11,
+     "prize": 7,
+     "park_open": 5,
+     "camera": 8,
+     "mornings": [
+      "2018-03-11",
+      "2018-03-20",
+      "2019-02-06",
+      "2019-11-24",
+      "2021-01-22",
+      "2021-12-20",
+      "2022-12-06",
+      "2023-02-19",
+      "2023-03-02",
+      "2023-03-26",
+      "2025-03-09"
+     ]
+    }
+   },
+   "discussion uses heavy-snow / winter-storm words": {
+    "yes": {
+     "n": 4,
+     "prize": 3,
+     "park_open": 2,
+     "camera": 3,
+     "mornings": [
+      "2022-11-04",
+      "2023-03-02",
+      "2023-03-26",
+      "2025-03-09"
+     ]
+    },
+    "no": {
+     "n": 8,
+     "prize": 5,
+     "park_open": 4,
+     "camera": 6,
+     "mornings": [
+      "2018-03-11",
+      "2018-03-20",
+      "2019-02-06",
+      "2019-11-24",
+      "2021-01-22",
+      "2021-12-20",
+      "2022-12-06",
+      "2023-02-19"
+     ]
+    }
+   },
+   "a watch / early warning for the valley OR the park zone": {
+    "yes": {
+     "n": 5,
+     "prize": 2,
+     "park_open": 2,
+     "camera": 2,
+     "mornings": [
+      "2018-03-20",
+      "2019-11-24",
+      "2021-12-20",
+      "2022-11-04",
+      "2023-03-26"
+     ]
+    },
+    "no": {
+     "n": 7,
+     "prize": 6,
+     "park_open": 4,
+     "camera": 7,
+     "mornings": [
+      "2018-03-11",
+      "2019-02-06",
+      "2021-01-22",
+      "2022-12-06",
+      "2023-02-19",
+      "2023-03-02",
+      "2025-03-09"
+     ]
+    }
+   },
+   "valley or park zone product with a height <= 4,500 ft (or the valley zone itself)": {
+    "yes": {
+     "n": 3,
+     "prize": 0,
+     "park_open": 0,
+     "camera": 1,
+     "mornings": [
+      "2018-03-20",
+      "2019-11-24",
+      "2023-03-26"
+     ]
+    },
+    "no": {
+     "n": 9,
+     "prize": 8,
+     "park_open": 6,
+     "camera": 8,
+     "mornings": [
+      "2018-03-11",
+      "2019-02-06",
+      "2021-01-22",
+      "2021-12-20",
+      "2022-11-04",
+      "2022-12-06",
+      "2023-02-19",
+      "2023-03-02",
+      "2025-03-09"
+     ]
+    }
+   },
+   "watch out OR discussion snow level <= 4,500 ft": {
+    "yes": {
+     "n": 10,
+     "prize": 6,
+     "park_open": 4,
+     "camera": 7,
+     "mornings": [
+      "2018-03-20",
+      "2019-02-06",
+      "2019-11-24",
+      "2021-01-22",
+      "2021-12-20",
+      "2022-11-04",
+      "2023-02-19",
+      "2023-03-02",
+      "2023-03-26",
+      "2025-03-09"
+     ]
+    },
+    "no": {
+     "n": 2,
+     "prize": 2,
+     "park_open": 2,
+     "camera": 2,
+     "mornings": [
+      "2018-03-11",
+      "2022-12-06"
+     ]
+    }
+   }
+  }
+ }
+}

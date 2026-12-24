@@ -1,0 +1,9750 @@
+{
+ "per_storm": [
+  {
+   "sid": "S001",
+   "winter": 2009,
+   "first_report": "2008-12-14",
+   "first_snow_day": "2008-12-13",
+   "valley_in": 14.6,
+   "hetch_in": 11.5,
+   "shot": true,
+   "covB": false,
+   "cat": null,
+   "flags": {
+    "1": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 1500,
+     "blocked": false
+    },
+    "2": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 2000,
+     "blocked": false
+    },
+    "3": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 1000,
+     "blocked": false
+    },
+    "4": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": true,
+     "big": false,
+     "sl45big": false,
+     "sl": 2500,
+     "blocked": false
+    },
+    "5": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 2000,
+     "blocked": false
+    },
+    "6": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "7": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "8": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    }
+   },
+   "lead": {
+    "sl45": 5,
+    "sl50": 5,
+    "el45": 5,
+    "valley": 0,
+    "big": 0,
+    "sl45big": 0
+   }
+  },
+  {
+   "sid": "S003",
+   "winter": 2009,
+   "first_report": "2008-12-25",
+   "first_snow_day": "2008-12-24",
+   "valley_in": 0.0,
+   "hetch_in": 10.0,
+   "shot": true,
+   "covB": false,
+   "cat": null,
+   "flags": {
+    "1": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "2": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 4000,
+     "blocked": false
+    },
+    "3": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "4": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 4000,
+     "blocked": false
+    },
+    "5": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 3000,
+     "blocked": true
+    },
+    "6": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 3500,
+     "blocked": true
+    },
+    "7": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": null,
+     "blocked": true
+    },
+    "8": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": null,
+     "blocked": true
+    }
+   },
+   "lead": {
+    "sl45": 0,
+    "sl50": 0,
+    "el45": 0,
+    "valley": 0,
+    "big": 0,
+    "sl45big": 0
+   }
+  },
+  {
+   "sid": "S005",
+   "winter": 2009,
+   "first_report": "2009-02-09",
+   "first_snow_day": "2009-02-08",
+   "valley_in": 9.5,
+   "hetch_in": 27.5,
+   "shot": true,
+   "covB": false,
+   "cat": null,
+   "flags": {
+    "1": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 3000,
+     "blocked": false
+    },
+    "2": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 3500,
+     "blocked": false
+    },
+    "3": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "4": {
+     "sl45": false,
+     "sl50": true,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": 5000,
+     "blocked": false
+    },
+    "5": {
+     "sl45": false,
+     "sl50": true,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 5000,
+     "blocked": false
+    },
+    "6": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "7": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "8": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 8000,
+     "blocked": false
+    }
+   },
+   "lead": {
+    "sl45": 2,
+    "sl50": 2,
+    "el45": 2,
+    "valley": 0,
+    "big": 0,
+    "sl45big": 0
+   }
+  },
+  {
+   "sid": "S006",
+   "winter": 2009,
+   "first_report": "2009-02-17",
+   "first_snow_day": "2009-02-16",
+   "valley_in": 0.0,
+   "hetch_in": 12.0,
+   "shot": true,
+   "covB": false,
+   "cat": null,
+   "flags": {
+    "1": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "2": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": true
+    },
+    "3": {
+     "sl45": false,
+     "sl50": false,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": null,
+     "blocked": true
+    },
+    "4": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": true
+    },
+    "5": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 2000,
+     "blocked": true
+    },
+    "6": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": null,
+     "blocked": true
+    },
+    "7": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": true
+    },
+    "8": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": true
+    }
+   },
+   "lead": {
+    "sl45": 0,
+    "sl50": 0,
+    "el45": 0,
+    "valley": 0,
+    "big": 1,
+    "sl45big": 0
+   }
+  },
+  {
+   "sid": "S010",
+   "winter": 2010,
+   "first_report": "2009-12-07",
+   "first_snow_day": "2009-12-06",
+   "valley_in": 0.0,
+   "hetch_in": 12.0,
+   "shot": true,
+   "covB": false,
+   "cat": null,
+   "flags": {
+    "1": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": true,
+     "big": false,
+     "sl45big": false,
+     "sl": 1000,
+     "blocked": false
+    },
+    "2": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "3": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "4": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "5": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "6": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "7": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "8": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 4000,
+     "blocked": false
+    }
+   },
+   "lead": {
+    "sl45": 1,
+    "sl50": 1,
+    "el45": 1,
+    "valley": 1,
+    "big": 0,
+    "sl45big": 0
+   }
+  },
+  {
+   "sid": "S014",
+   "winter": 2010,
+   "first_report": "2010-01-19",
+   "first_snow_day": "2010-01-18",
+   "valley_in": 28.9,
+   "hetch_in": 20.0,
+   "shot": false,
+   "covB": false,
+   "cat": null,
+   "flags": {
+    "1": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": 6000,
+     "blocked": false
+    },
+    "2": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "3": {
+     "sl45": false,
+     "sl50": true,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 5000,
+     "blocked": false
+    },
+    "4": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "5": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "6": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "7": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "8": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    }
+   },
+   "lead": {
+    "sl45": 0,
+    "sl50": 0,
+    "el45": 0,
+    "valley": 0,
+    "big": 2,
+    "sl45big": 0
+   }
+  },
+  {
+   "sid": "S016",
+   "winter": 2010,
+   "first_report": "2010-03-04",
+   "first_snow_day": "2010-03-03",
+   "valley_in": 6.0,
+   "hetch_in": 5.5,
+   "shot": true,
+   "covB": false,
+   "cat": null,
+   "flags": {
+    "1": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 3500,
+     "blocked": false
+    },
+    "2": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "3": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 6000,
+     "blocked": false
+    },
+    "4": {
+     "sl45": false,
+     "sl50": true,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 5000,
+     "blocked": false
+    },
+    "5": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 4500,
+     "blocked": false
+    },
+    "6": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "7": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 3500,
+     "blocked": false
+    },
+    "8": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 3500,
+     "blocked": false
+    }
+   },
+   "lead": {
+    "sl45": 1,
+    "sl50": 1,
+    "el45": 1,
+    "valley": 0,
+    "big": 0,
+    "sl45big": 0
+   }
+  },
+  {
+   "sid": "S020",
+   "winter": 2010,
+   "first_report": "2010-04-05",
+   "first_snow_day": "2010-04-04",
+   "valley_in": 0.0,
+   "hetch_in": 10.0,
+   "shot": false,
+   "covB": false,
+   "cat": null,
+   "flags": {
+    "1": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "2": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "3": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "4": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 1000,
+     "blocked": true
+    },
+    "5": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 2000,
+     "blocked": true
+    },
+    "6": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 2500,
+     "blocked": true
+    },
+    "7": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 1500,
+     "blocked": true
+    },
+    "8": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 2500,
+     "blocked": true
+    }
+   },
+   "lead": {
+    "sl45": 0,
+    "sl50": 0,
+    "el45": 0,
+    "valley": 0,
+    "big": 0,
+    "sl45big": 0
+   }
+  },
+  {
+   "sid": "S022",
+   "winter": 2011,
+   "first_report": "2010-11-20",
+   "first_snow_day": "2010-11-19",
+   "valley_in": 0.0,
+   "hetch_in": 30.0,
+   "shot": true,
+   "covB": false,
+   "cat": null,
+   "flags": {
+    "1": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "2": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "3": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "4": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "5": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "6": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "7": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "8": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    }
+   },
+   "lead": {
+    "sl45": 0,
+    "sl50": 0,
+    "el45": 0,
+    "valley": 0,
+    "big": 0,
+    "sl45big": 0
+   }
+  },
+  {
+   "sid": "S023",
+   "winter": 2011,
+   "first_report": "2010-11-28",
+   "first_snow_day": "2010-11-27",
+   "valley_in": 0.0,
+   "hetch_in": 6.0,
+   "shot": true,
+   "covB": false,
+   "cat": null,
+   "flags": {
+    "1": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 3000,
+     "blocked": false
+    },
+    "2": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 3500,
+     "blocked": false
+    },
+    "3": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": true
+    },
+    "4": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": true
+    },
+    "5": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": true
+    },
+    "6": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 2500,
+     "blocked": true
+    },
+    "7": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 2500,
+     "blocked": true
+    },
+    "8": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 2500,
+     "blocked": true
+    }
+   },
+   "lead": {
+    "sl45": 2,
+    "sl50": 2,
+    "el45": 2,
+    "valley": 0,
+    "big": 1,
+    "sl45big": 1
+   }
+  },
+  {
+   "sid": "S026",
+   "winter": 2011,
+   "first_report": "2010-12-29",
+   "first_snow_day": "2010-12-28",
+   "valley_in": 6.0,
+   "hetch_in": 7.0,
+   "shot": false,
+   "covB": false,
+   "cat": null,
+   "flags": {
+    "1": {
+     "sl45": false,
+     "sl50": false,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "2": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": true
+    },
+    "3": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": null,
+     "blocked": true
+    },
+    "4": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": true
+    },
+    "5": {
+     "sl45": false,
+     "sl50": true,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": 5000,
+     "blocked": true
+    },
+    "6": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": null,
+     "blocked": true
+    },
+    "7": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": true
+    },
+    "8": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": true
+    }
+   },
+   "lead": {
+    "sl45": 0,
+    "sl50": 0,
+    "el45": 1,
+    "valley": 0,
+    "big": 1,
+    "sl45big": 0
+   }
+  },
+  {
+   "sid": "S028",
+   "winter": 2011,
+   "first_report": "2011-02-17",
+   "first_snow_day": "2011-02-16",
+   "valley_in": 20.5,
+   "hetch_in": 27.5,
+   "shot": true,
+   "covB": false,
+   "cat": null,
+   "flags": {
+    "1": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "2": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "3": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "4": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 3000,
+     "blocked": false
+    },
+    "5": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "6": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "7": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "8": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    }
+   },
+   "lead": {
+    "sl45": 0,
+    "sl50": 0,
+    "el45": 0,
+    "valley": 0,
+    "big": 1,
+    "sl45big": 0
+   }
+  },
+  {
+   "sid": "S029",
+   "winter": 2011,
+   "first_report": "2011-02-25",
+   "first_snow_day": "2011-02-24",
+   "valley_in": 10.0,
+   "hetch_in": 7.5,
+   "shot": true,
+   "covB": false,
+   "cat": null,
+   "flags": {
+    "1": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": true,
+     "big": true,
+     "sl45big": true,
+     "sl": 1000,
+     "blocked": false
+    },
+    "2": {
+     "sl45": false,
+     "sl50": false,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "3": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": true,
+     "big": false,
+     "sl45big": false,
+     "sl": 1000,
+     "blocked": false
+    },
+    "4": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 2000,
+     "blocked": false
+    },
+    "5": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": null,
+     "blocked": true
+    },
+    "6": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 3000,
+     "blocked": true
+    },
+    "7": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": true
+    },
+    "8": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": null,
+     "blocked": true
+    }
+   },
+   "lead": {
+    "sl45": 1,
+    "sl50": 1,
+    "el45": 4,
+    "valley": 1,
+    "big": 1,
+    "sl45big": 1
+   }
+  },
+  {
+   "sid": "S030",
+   "winter": 2011,
+   "first_report": "2011-03-18",
+   "first_snow_day": "2011-03-17",
+   "valley_in": 28.5,
+   "hetch_in": 0.0,
+   "shot": false,
+   "covB": false,
+   "cat": null,
+   "flags": {
+    "1": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 4000,
+     "blocked": false
+    },
+    "2": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 7000,
+     "blocked": false
+    },
+    "3": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 6500,
+     "blocked": false
+    },
+    "4": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "5": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "6": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "7": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "8": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    }
+   },
+   "lead": {
+    "sl45": 1,
+    "sl50": 1,
+    "el45": 1,
+    "valley": 0,
+    "big": 0,
+    "sl45big": 0
+   }
+  },
+  {
+   "sid": "S031",
+   "winter": 2011,
+   "first_report": "2011-03-24",
+   "first_snow_day": "2011-03-23",
+   "valley_in": 10.0,
+   "hetch_in": 0.0,
+   "shot": false,
+   "covB": false,
+   "cat": null,
+   "flags": {
+    "1": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "2": {
+     "sl45": false,
+     "sl50": false,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": null,
+     "blocked": true
+    },
+    "3": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": true
+    },
+    "4": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 2000,
+     "blocked": true
+    },
+    "5": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 3500,
+     "blocked": true
+    },
+    "6": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 4000,
+     "blocked": true
+    },
+    "7": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 4000,
+     "blocked": true
+    },
+    "8": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 7000,
+     "blocked": true
+    }
+   },
+   "lead": {
+    "sl45": 0,
+    "sl50": 0,
+    "el45": 0,
+    "valley": 0,
+    "big": 0,
+    "sl45big": 0
+   }
+  },
+  {
+   "sid": "S033",
+   "winter": 2012,
+   "first_report": "2011-11-04",
+   "first_snow_day": "2011-11-03",
+   "valley_in": 4.5,
+   "hetch_in": 5.5,
+   "shot": false,
+   "covB": false,
+   "cat": null,
+   "flags": {
+    "1": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 3500,
+     "blocked": false
+    },
+    "2": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 4000,
+     "blocked": false
+    },
+    "3": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 4000,
+     "blocked": false
+    },
+    "4": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "5": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "6": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "7": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "8": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    }
+   },
+   "lead": {
+    "sl45": 3,
+    "sl50": 3,
+    "el45": 3,
+    "valley": 0,
+    "big": 0,
+    "sl45big": 0
+   }
+  },
+  {
+   "sid": "S034",
+   "winter": 2012,
+   "first_report": "2012-02-13",
+   "first_snow_day": "2012-02-12",
+   "valley_in": 10.0,
+   "hetch_in": 3.0,
+   "shot": true,
+   "covB": false,
+   "cat": null,
+   "flags": {
+    "1": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 3500,
+     "blocked": false
+    },
+    "2": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 3500,
+     "blocked": false
+    },
+    "3": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "4": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "5": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "6": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "7": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "8": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    }
+   },
+   "lead": {
+    "sl45": 2,
+    "sl50": 2,
+    "el45": 2,
+    "valley": 0,
+    "big": 0,
+    "sl45big": 0
+   }
+  },
+  {
+   "sid": "S036",
+   "winter": 2012,
+   "first_report": "2012-03-17",
+   "first_snow_day": "2012-03-16",
+   "valley_in": 23.0,
+   "hetch_in": 11.5,
+   "shot": true,
+   "covB": false,
+   "cat": null,
+   "flags": {
+    "1": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "2": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 3000,
+     "blocked": false
+    },
+    "3": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 3000,
+     "blocked": false
+    },
+    "4": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "5": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "6": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "7": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "8": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    }
+   },
+   "lead": {
+    "sl45": 0,
+    "sl50": 0,
+    "el45": 0,
+    "valley": 0,
+    "big": 0,
+    "sl45big": 0
+   }
+  },
+  {
+   "sid": "S037",
+   "winter": 2012,
+   "first_report": "2012-04-01",
+   "first_snow_day": "2012-03-31",
+   "valley_in": 2.5,
+   "hetch_in": 5.0,
+   "shot": true,
+   "covB": false,
+   "cat": null,
+   "flags": {
+    "1": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "2": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "3": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "4": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 5500,
+     "blocked": false
+    },
+    "5": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "6": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 4500,
+     "blocked": false
+    },
+    "7": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "8": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    }
+   },
+   "lead": {
+    "sl45": 0,
+    "sl50": 0,
+    "el45": 0,
+    "valley": 0,
+    "big": 0,
+    "sl45big": 0
+   }
+  },
+  {
+   "sid": "S039",
+   "winter": 2013,
+   "first_report": "2012-11-09",
+   "first_snow_day": "2012-11-08",
+   "valley_in": 6.5,
+   "hetch_in": 6.0,
+   "shot": true,
+   "covB": false,
+   "cat": null,
+   "flags": {
+    "1": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "2": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "3": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "4": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "5": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 4500,
+     "blocked": false
+    },
+    "6": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "7": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "8": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    }
+   },
+   "lead": {
+    "sl45": 0,
+    "sl50": 0,
+    "el45": 0,
+    "valley": 0,
+    "big": 0,
+    "sl45big": 0
+   }
+  },
+  {
+   "sid": "S041",
+   "winter": 2013,
+   "first_report": "2012-12-22",
+   "first_snow_day": "2012-12-21",
+   "valley_in": 12.5,
+   "hetch_in": 0.0,
+   "shot": true,
+   "covB": false,
+   "cat": null,
+   "flags": {
+    "1": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "2": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "3": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 6000,
+     "blocked": false
+    },
+    "4": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": true,
+     "big": true,
+     "sl45big": true,
+     "sl": 3500,
+     "blocked": false
+    },
+    "5": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 4000,
+     "blocked": false
+    },
+    "6": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "7": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "8": {
+     "sl45": false,
+     "sl50": false,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": true
+    }
+   },
+   "lead": {
+    "sl45": 0,
+    "sl50": 0,
+    "el45": 0,
+    "valley": 0,
+    "big": 1,
+    "sl45big": 0
+   }
+  },
+  {
+   "sid": "S045",
+   "winter": 2014,
+   "first_report": "2013-12-07",
+   "first_snow_day": "2013-12-06",
+   "valley_in": 10.0,
+   "hetch_in": 6.0,
+   "shot": true,
+   "covB": false,
+   "cat": null,
+   "flags": {
+    "1": {
+     "sl45": false,
+     "sl50": false,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "2": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 1000,
+     "blocked": false
+    },
+    "3": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "4": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 2000,
+     "blocked": false
+    },
+    "5": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "6": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 2000,
+     "blocked": false
+    },
+    "7": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 1500,
+     "blocked": false
+    },
+    "8": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 2000,
+     "blocked": false
+    }
+   },
+   "lead": {
+    "sl45": 0,
+    "sl50": 0,
+    "el45": 2,
+    "valley": 0,
+    "big": 0,
+    "sl45big": 0
+   }
+  },
+  {
+   "sid": "S047",
+   "winter": 2014,
+   "first_report": "2014-03-30",
+   "first_snow_day": "2014-03-29",
+   "valley_in": 8.5,
+   "hetch_in": 5.0,
+   "shot": true,
+   "covB": false,
+   "cat": null,
+   "flags": {
+    "1": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 3500,
+     "blocked": false
+    },
+    "2": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 3500,
+     "blocked": false
+    },
+    "3": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "4": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "5": {
+     "sl45": false,
+     "sl50": true,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 5000,
+     "blocked": false
+    },
+    "6": {
+     "sl45": false,
+     "sl50": true,
+     "el45": false,
+     "valley": true,
+     "big": false,
+     "sl45big": false,
+     "sl": 5000,
+     "blocked": false
+    },
+    "7": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "8": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    }
+   },
+   "lead": {
+    "sl45": 2,
+    "sl50": 2,
+    "el45": 2,
+    "valley": 0,
+    "big": 0,
+    "sl45big": 0
+   }
+  },
+  {
+   "sid": "S052",
+   "winter": 2016,
+   "first_report": "2015-12-11",
+   "first_snow_day": "2015-12-10",
+   "valley_in": 2.2,
+   "hetch_in": 7.5,
+   "shot": false,
+   "covB": false,
+   "cat": null,
+   "flags": {
+    "1": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 4000,
+     "blocked": false
+    },
+    "2": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 4000,
+     "blocked": false
+    },
+    "3": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 4000,
+     "blocked": false
+    },
+    "4": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 4000,
+     "blocked": false
+    },
+    "5": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "6": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "7": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "8": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    }
+   },
+   "lead": {
+    "sl45": 4,
+    "sl50": 4,
+    "el45": 4,
+    "valley": 0,
+    "big": 3,
+    "sl45big": 3
+   }
+  },
+  {
+   "sid": "S055",
+   "winter": 2016,
+   "first_report": "2015-12-24",
+   "first_snow_day": "2015-12-23",
+   "valley_in": 11.1,
+   "hetch_in": 5.0,
+   "shot": true,
+   "covB": false,
+   "cat": null,
+   "flags": {
+    "1": {
+     "sl45": false,
+     "sl50": false,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "2": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "3": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 6500,
+     "blocked": true
+    },
+    "4": {
+     "sl45": false,
+     "sl50": true,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 5000,
+     "blocked": true
+    },
+    "5": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 4000,
+     "blocked": true
+    },
+    "6": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": true
+    },
+    "7": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": true
+    },
+    "8": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": true
+    }
+   },
+   "lead": {
+    "sl45": 0,
+    "sl50": 0,
+    "el45": 1,
+    "valley": 0,
+    "big": 2,
+    "sl45big": 0
+   }
+  },
+  {
+   "sid": "S056",
+   "winter": 2016,
+   "first_report": "2016-01-06",
+   "first_snow_day": "2016-01-05",
+   "valley_in": 9.1,
+   "hetch_in": 10.0,
+   "shot": true,
+   "covB": false,
+   "cat": null,
+   "flags": {
+    "1": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "2": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 6000,
+     "blocked": false
+    },
+    "3": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "4": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "5": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "6": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "7": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "8": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    }
+   },
+   "lead": {
+    "sl45": 0,
+    "sl50": 0,
+    "el45": 0,
+    "valley": 0,
+    "big": 0,
+    "sl45big": 0
+   }
+  },
+  {
+   "sid": "S058",
+   "winter": 2016,
+   "first_report": "2016-01-31",
+   "first_snow_day": "2016-01-30",
+   "valley_in": 5.8,
+   "hetch_in": 6.0,
+   "shot": true,
+   "covB": false,
+   "cat": null,
+   "flags": {
+    "1": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 2500,
+     "blocked": false
+    },
+    "2": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 3000,
+     "blocked": false
+    },
+    "3": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 2500,
+     "blocked": false
+    },
+    "4": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 3000,
+     "blocked": false
+    },
+    "5": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "6": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 7000,
+     "blocked": false
+    },
+    "7": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "8": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 6000,
+     "blocked": false
+    }
+   },
+   "lead": {
+    "sl45": 4,
+    "sl50": 4,
+    "el45": 4,
+    "valley": 0,
+    "big": 2,
+    "sl45big": 2
+   }
+  },
+  {
+   "sid": "S061",
+   "winter": 2017,
+   "first_report": "2016-11-27",
+   "first_snow_day": "2016-11-26",
+   "valley_in": 0.5,
+   "hetch_in": 6.0,
+   "shot": true,
+   "covB": false,
+   "cat": "no_forecast",
+   "flags": {
+    "1": {
+     "sl45": false,
+     "sl50": false,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "2": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 4000,
+     "blocked": false
+    },
+    "3": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "4": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "5": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "6": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "7": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "8": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    }
+   },
+   "lead": {
+    "sl45": 0,
+    "sl50": 0,
+    "el45": 2,
+    "valley": 0,
+    "big": 0,
+    "sl45big": 0
+   },
+   "ens_first5_days": null,
+   "ens_first6_days": null,
+   "ens_first9_days": null,
+   "ens_counts": {}
+  },
+  {
+   "sid": "S064",
+   "winter": 2017,
+   "first_report": "2017-01-11",
+   "first_snow_day": "2017-01-10",
+   "valley_in": 11.0,
+   "hetch_in": 4.0,
+   "shot": true,
+   "covB": false,
+   "cat": "late",
+   "flags": {
+    "1": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 6000,
+     "blocked": false
+    },
+    "2": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": 5500,
+     "blocked": false
+    },
+    "3": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": 6000,
+     "blocked": false
+    },
+    "4": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": 6000,
+     "blocked": false
+    },
+    "5": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": 8000,
+     "blocked": false
+    },
+    "6": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": 7500,
+     "blocked": true
+    },
+    "7": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": null,
+     "blocked": true
+    },
+    "8": {
+     "sl45": false,
+     "sl50": false,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 7000,
+     "blocked": true
+    }
+   },
+   "lead": {
+    "sl45": 0,
+    "sl50": 0,
+    "el45": 0,
+    "valley": 0,
+    "big": 0,
+    "sl45big": 0
+   },
+   "ens_first5_days": 4,
+   "ens_first6_days": 2,
+   "ens_first9_days": 2,
+   "ens_counts": {
+    "7": "5/21",
+    "6": "3/21",
+    "5": "6/21",
+    "4": "12/21",
+    "3": "9/21",
+    "2": "21/21",
+    "1": "20/21",
+    "0": "21/21"
+   }
+  },
+  {
+   "sid": "S065",
+   "winter": 2017,
+   "first_report": "2017-01-20",
+   "first_snow_day": "2017-01-19",
+   "valley_in": 39.6,
+   "hetch_in": 27.5,
+   "shot": true,
+   "covB": true,
+   "cat": "busy",
+   "flags": {
+    "1": {
+     "sl45": false,
+     "sl50": false,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "2": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 2000,
+     "blocked": false
+    },
+    "3": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "4": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 2500,
+     "blocked": false
+    },
+    "5": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 2500,
+     "blocked": false
+    },
+    "6": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 4000,
+     "blocked": true
+    },
+    "7": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 3500,
+     "blocked": true
+    },
+    "8": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": true
+    }
+   },
+   "lead": {
+    "sl45": 0,
+    "sl50": 0,
+    "el45": 2,
+    "valley": 0,
+    "big": 1,
+    "sl45big": 0
+   },
+   "ens_first5_days": 5,
+   "ens_first6_days": 5,
+   "ens_first9_days": 3,
+   "ens_counts": {
+    "7": "8/21",
+    "6": "9/21",
+    "5": "14/21",
+    "4": "15/21",
+    "3": "19/21",
+    "2": "21/21",
+    "1": "18/21",
+    "0": "20/21"
+   }
+  },
+  {
+   "sid": "S068",
+   "winter": 2017,
+   "first_report": "2017-03-05",
+   "first_snow_day": "2017-03-04",
+   "valley_in": 8.7,
+   "hetch_in": 7.5,
+   "shot": false,
+   "covB": true,
+   "cat": "busy",
+   "flags": {
+    "1": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 3000,
+     "blocked": false
+    },
+    "2": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 3000,
+     "blocked": false
+    },
+    "3": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "4": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "5": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 1500,
+     "blocked": true
+    },
+    "6": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 4000,
+     "blocked": true
+    },
+    "7": {
+     "sl45": false,
+     "sl50": false,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": true
+    },
+    "8": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": true
+    }
+   },
+   "lead": {
+    "sl45": 2,
+    "sl50": 2,
+    "el45": 2,
+    "valley": 0,
+    "big": 0,
+    "sl45big": 0
+   },
+   "ens_first5_days": 3,
+   "ens_first6_days": 3,
+   "ens_first9_days": 3,
+   "ens_counts": {
+    "7": "0/21",
+    "6": "1/21",
+    "5": "3/21",
+    "4": "7/21",
+    "3": "20/21",
+    "2": "21/21",
+    "1": "21/21",
+    "0": "20/21"
+   }
+  },
+  {
+   "sid": "S071",
+   "winter": 2018,
+   "first_report": "2018-02-23",
+   "first_snow_day": "2018-02-22",
+   "valley_in": 0.0,
+   "hetch_in": 8.5,
+   "shot": false,
+   "covB": false,
+   "cat": "wet_spell",
+   "flags": {
+    "1": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "2": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 2000,
+     "blocked": true
+    },
+    "3": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": true
+    },
+    "4": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": true
+    },
+    "5": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": true
+    },
+    "6": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": true
+    },
+    "7": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": true
+    },
+    "8": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": true
+    }
+   },
+   "lead": {
+    "sl45": 0,
+    "sl50": 0,
+    "el45": 0,
+    "valley": 0,
+    "big": 0,
+    "sl45big": 0
+   },
+   "ens_first5_days": null,
+   "ens_first6_days": null,
+   "ens_first9_days": null,
+   "ens_counts": {
+    "7": "2/21",
+    "6": "2/21",
+    "5": "2/21",
+    "4": "4/21",
+    "3": "1/21",
+    "2": "3/21",
+    "1": "0/21",
+    "0": "1/21"
+   }
+  },
+  {
+   "sid": "S072",
+   "winter": 2018,
+   "first_report": "2018-02-27",
+   "first_snow_day": "2018-02-26",
+   "valley_in": 20.9,
+   "hetch_in": 38.5,
+   "shot": true,
+   "covB": true,
+   "cat": "busy",
+   "flags": {
+    "1": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 3000,
+     "blocked": false
+    },
+    "2": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 2500,
+     "blocked": false
+    },
+    "3": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 1500,
+     "blocked": true
+    },
+    "4": {
+     "sl45": false,
+     "sl50": false,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": true
+    },
+    "5": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": true
+    },
+    "6": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 2000,
+     "blocked": true
+    },
+    "7": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": true
+    },
+    "8": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": true
+    }
+   },
+   "lead": {
+    "sl45": 2,
+    "sl50": 2,
+    "el45": 2,
+    "valley": 0,
+    "big": 0,
+    "sl45big": 0
+   },
+   "ens_first5_days": 2,
+   "ens_first6_days": 2,
+   "ens_first9_days": 1,
+   "ens_counts": {
+    "7": "1/21",
+    "6": "3/21",
+    "5": "6/21",
+    "4": "6/21",
+    "3": "3/21",
+    "2": "17/21",
+    "1": "20/21",
+    "0": "21/21"
+   }
+  },
+  {
+   "sid": "S073",
+   "winter": 2018,
+   "first_report": "2018-03-15",
+   "first_snow_day": "2018-03-14",
+   "valley_in": 9.0,
+   "hetch_in": 4.5,
+   "shot": true,
+   "covB": true,
+   "cat": "busy",
+   "flags": {
+    "1": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 4000,
+     "blocked": false
+    },
+    "2": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "3": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 7000,
+     "blocked": false
+    },
+    "4": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "5": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 3500,
+     "blocked": false
+    },
+    "6": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 7000,
+     "blocked": false
+    },
+    "7": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 7000,
+     "blocked": false
+    },
+    "8": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    }
+   },
+   "lead": {
+    "sl45": 1,
+    "sl50": 1,
+    "el45": 1,
+    "valley": 0,
+    "big": 0,
+    "sl45big": 0
+   },
+   "ens_first5_days": 3,
+   "ens_first6_days": 3,
+   "ens_first9_days": null,
+   "ens_counts": {
+    "7": "2/21",
+    "6": "2/21",
+    "5": "4/21",
+    "4": "5/21",
+    "3": "13/21",
+    "2": "13/21",
+    "1": "11/21",
+    "0": "12/21"
+   }
+  },
+  {
+   "sid": "S075",
+   "winter": 2019,
+   "first_report": "2018-12-01",
+   "first_snow_day": "2018-11-30",
+   "valley_in": 6.0,
+   "hetch_in": 7.5,
+   "shot": true,
+   "covB": false,
+   "cat": "rain",
+   "flags": {
+    "1": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": 7000,
+     "blocked": false
+    },
+    "2": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "3": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": 6000,
+     "blocked": false
+    },
+    "4": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": 5500,
+     "blocked": false
+    },
+    "5": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "6": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "7": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "8": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    }
+   },
+   "lead": {
+    "sl45": 0,
+    "sl50": 0,
+    "el45": 0,
+    "valley": 0,
+    "big": 5,
+    "sl45big": 0
+   },
+   "ens_first5_days": 3,
+   "ens_first6_days": 3,
+   "ens_first9_days": null,
+   "ens_counts": {
+    "7": "1/21",
+    "6": "6/21",
+    "5": "10/21",
+    "4": "10/21",
+    "3": "13/21",
+    "2": "15/21",
+    "1": "18/21",
+    "0": "0/21"
+   }
+  },
+  {
+   "sid": "S077",
+   "winter": 2019,
+   "first_report": "2019-02-03",
+   "first_snow_day": "2019-02-02",
+   "valley_in": 25.5,
+   "hetch_in": 19.0,
+   "shot": true,
+   "covB": false,
+   "cat": "rain",
+   "flags": {
+    "1": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 3000,
+     "blocked": false
+    },
+    "2": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "3": {
+     "sl45": false,
+     "sl50": true,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": 5000,
+     "blocked": false
+    },
+    "4": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "5": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "6": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "7": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "8": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    }
+   },
+   "lead": {
+    "sl45": 1,
+    "sl50": 1,
+    "el45": 1,
+    "valley": 0,
+    "big": 1,
+    "sl45big": 1
+   },
+   "ens_first5_days": 2,
+   "ens_first6_days": 1,
+   "ens_first9_days": 1,
+   "ens_counts": {
+    "7": "3/21",
+    "6": "1/21",
+    "5": "10/21",
+    "4": "5/21",
+    "3": "10/21",
+    "2": "12/21",
+    "1": "20/21",
+    "0": "21/21"
+   }
+  },
+  {
+   "sid": "S078",
+   "winter": 2019,
+   "first_report": "2019-02-09",
+   "first_snow_day": "2019-02-08",
+   "valley_in": 22.5,
+   "hetch_in": 16.0,
+   "shot": true,
+   "covB": false,
+   "cat": "late",
+   "flags": {
+    "1": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "2": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 2000,
+     "blocked": true
+    },
+    "3": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 2000,
+     "blocked": true
+    },
+    "4": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 4000,
+     "blocked": true
+    },
+    "5": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 2000,
+     "blocked": true
+    },
+    "6": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 4000,
+     "blocked": true
+    },
+    "7": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 3000,
+     "blocked": true
+    },
+    "8": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": true
+    }
+   },
+   "lead": {
+    "sl45": 0,
+    "sl50": 0,
+    "el45": 0,
+    "valley": 0,
+    "big": 0,
+    "sl45big": 0
+   },
+   "ens_first5_days": 2,
+   "ens_first6_days": 1,
+   "ens_first9_days": 0,
+   "ens_counts": {
+    "7": "0/21",
+    "6": "2/21",
+    "5": "3/21",
+    "4": "1/21",
+    "3": "9/21",
+    "2": "12/21",
+    "1": "18/21",
+    "0": "21/21"
+   }
+  },
+  {
+   "sid": "S079",
+   "winter": 2019,
+   "first_report": "2019-02-15",
+   "first_snow_day": "2019-02-14",
+   "valley_in": 20.0,
+   "hetch_in": 25.5,
+   "shot": true,
+   "covB": false,
+   "cat": "late",
+   "flags": {
+    "1": {
+     "sl45": false,
+     "sl50": true,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": 5000,
+     "blocked": false
+    },
+    "2": {
+     "sl45": false,
+     "sl50": true,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": 5000,
+     "blocked": false
+    },
+    "3": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 5500,
+     "blocked": true
+    },
+    "4": {
+     "sl45": false,
+     "sl50": false,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": true
+    },
+    "5": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 3000,
+     "blocked": true
+    },
+    "6": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 3000,
+     "blocked": true
+    },
+    "7": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": true
+    },
+    "8": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 2000,
+     "blocked": true
+    }
+   },
+   "lead": {
+    "sl45": 0,
+    "sl50": 2,
+    "el45": 0,
+    "valley": 0,
+    "big": 2,
+    "sl45big": 0
+   },
+   "ens_first5_days": 2,
+   "ens_first6_days": 1,
+   "ens_first9_days": null,
+   "ens_counts": {
+    "7": "5/21",
+    "6": "6/21",
+    "5": "9/21",
+    "4": "7/21",
+    "3": "6/21",
+    "2": "11/21",
+    "1": "18/21",
+    "0": "18/21"
+   }
+  },
+  {
+   "sid": "S082",
+   "winter": 2020,
+   "first_report": "2019-11-27",
+   "first_snow_day": "2019-11-26",
+   "valley_in": 26.0,
+   "hetch_in": 16.0,
+   "shot": true,
+   "covB": true,
+   "cat": "busy",
+   "flags": {
+    "1": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 2000,
+     "blocked": false
+    },
+    "2": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 3000,
+     "blocked": false
+    },
+    "3": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 2200,
+     "blocked": false
+    },
+    "4": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 3000,
+     "blocked": false
+    },
+    "5": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "6": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "7": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "8": {
+     "sl45": false,
+     "sl50": true,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 5000,
+     "blocked": false
+    }
+   },
+   "lead": {
+    "sl45": 4,
+    "sl50": 4,
+    "el45": 4,
+    "valley": 0,
+    "big": 0,
+    "sl45big": 0
+   },
+   "ens_first5_days": 4,
+   "ens_first6_days": 3,
+   "ens_first9_days": 1,
+   "ens_counts": {
+    "7": "1/21",
+    "6": "1/21",
+    "5": "4/21",
+    "4": "12/21",
+    "3": "13/21",
+    "2": "17/21",
+    "1": "21/21",
+    "0": "19/21"
+   }
+  },
+  {
+   "sid": "S083",
+   "winter": 2020,
+   "first_report": "2020-01-17",
+   "first_snow_day": "2020-01-16",
+   "valley_in": 4.5,
+   "hetch_in": 8.5,
+   "shot": true,
+   "covB": true,
+   "cat": "busy",
+   "flags": {
+    "1": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 3500,
+     "blocked": false
+    },
+    "2": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 4000,
+     "blocked": false
+    },
+    "3": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 4000,
+     "blocked": false
+    },
+    "4": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "5": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "6": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "7": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 4000,
+     "blocked": false
+    },
+    "8": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    }
+   },
+   "lead": {
+    "sl45": 3,
+    "sl50": 3,
+    "el45": 3,
+    "valley": 0,
+    "big": 1,
+    "sl45big": 1
+   },
+   "ens_first5_days": 6,
+   "ens_first6_days": 5,
+   "ens_first9_days": 4,
+   "ens_counts": {
+    "7": "2/21",
+    "6": "11/21",
+    "5": "16/21",
+    "4": "20/21",
+    "3": "19/21",
+    "2": "15/21",
+    "1": "16/21",
+    "0": "0/21"
+   }
+  },
+  {
+   "sid": "S085",
+   "winter": 2020,
+   "first_report": "2020-03-25",
+   "first_snow_day": "2020-03-24",
+   "valley_in": 0.1,
+   "hetch_in": 6.0,
+   "shot": false,
+   "covB": false,
+   "cat": "weak",
+   "flags": {
+    "1": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "2": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 3000,
+     "blocked": false
+    },
+    "3": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "4": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": 6000,
+     "blocked": false
+    },
+    "5": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 3000,
+     "blocked": false
+    },
+    "6": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 4000,
+     "blocked": false
+    },
+    "7": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 3000,
+     "blocked": true
+    },
+    "8": {
+     "sl45": false,
+     "sl50": false,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": null,
+     "blocked": true
+    }
+   },
+   "lead": {
+    "sl45": 0,
+    "sl50": 0,
+    "el45": 0,
+    "valley": 0,
+    "big": 0,
+    "sl45big": 0
+   },
+   "ens_first5_days": null,
+   "ens_first6_days": null,
+   "ens_first9_days": null,
+   "ens_counts": {
+    "7": "2/21",
+    "6": "9/21",
+    "5": "9/21",
+    "4": "4/21",
+    "3": "1/21",
+    "2": "1/21",
+    "1": "0/21",
+    "0": "0/21"
+   }
+  },
+  {
+   "sid": "S086",
+   "winter": 2020,
+   "first_report": "2020-04-06",
+   "first_snow_day": "2020-04-05",
+   "valley_in": 0.0,
+   "hetch_in": 9.0,
+   "shot": true,
+   "covB": false,
+   "cat": "wet_spell",
+   "flags": {
+    "1": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "2": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 4000,
+     "blocked": false
+    },
+    "3": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "4": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "5": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "6": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "7": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "8": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 4500,
+     "blocked": false
+    }
+   },
+   "lead": {
+    "sl45": 0,
+    "sl50": 0,
+    "el45": 0,
+    "valley": 0,
+    "big": 0,
+    "sl45big": 0
+   },
+   "ens_first5_days": null,
+   "ens_first6_days": null,
+   "ens_first9_days": null,
+   "ens_counts": {
+    "7": "0/21",
+    "6": "2/21",
+    "5": "4/21"
+   }
+  },
+  {
+   "sid": "S088",
+   "winter": 2021,
+   "first_report": "2021-01-25",
+   "first_snow_day": "2021-01-24",
+   "valley_in": 1.0,
+   "hetch_in": 27.0,
+   "shot": true,
+   "covB": true,
+   "cat": "busy",
+   "flags": {
+    "1": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 1500,
+     "blocked": false
+    },
+    "2": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 4000,
+     "blocked": false
+    },
+    "3": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 2000,
+     "blocked": false
+    },
+    "4": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "5": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "6": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "7": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "8": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    }
+   },
+   "lead": {
+    "sl45": 3,
+    "sl50": 3,
+    "el45": 3,
+    "valley": 0,
+    "big": 1,
+    "sl45big": 1
+   },
+   "ens_first5_days": 3,
+   "ens_first6_days": 3,
+   "ens_first9_days": null,
+   "ens_counts": {
+    "7": "2/31",
+    "6": "4/31",
+    "5": "12/31",
+    "4": "11/31",
+    "3": "23/31",
+    "2": "19/31",
+    "1": "16/31",
+    "0": "20/31"
+   }
+  },
+  {
+   "sid": "S090",
+   "winter": 2021,
+   "first_report": "2021-03-10",
+   "first_snow_day": "2021-03-09",
+   "valley_in": 8.0,
+   "hetch_in": 7.0,
+   "shot": true,
+   "covB": false,
+   "cat": "weak",
+   "flags": {
+    "1": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 3000,
+     "blocked": false
+    },
+    "2": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 2500,
+     "blocked": false
+    },
+    "3": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "4": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "5": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "6": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "7": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "8": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    }
+   },
+   "lead": {
+    "sl45": 2,
+    "sl50": 2,
+    "el45": 2,
+    "valley": 0,
+    "big": 0,
+    "sl45big": 0
+   },
+   "ens_first5_days": 1,
+   "ens_first6_days": null,
+   "ens_first9_days": null,
+   "ens_counts": {
+    "7": "5/31",
+    "6": "7/31",
+    "5": "12/31",
+    "4": "4/31",
+    "3": "2/31",
+    "2": "11/31",
+    "1": "17/31",
+    "0": "15/31"
+   }
+  },
+  {
+   "sid": "S091",
+   "winter": 2021,
+   "first_report": "2021-03-15",
+   "first_snow_day": "2021-03-14",
+   "valley_in": 4.0,
+   "hetch_in": 6.0,
+   "shot": true,
+   "covB": false,
+   "cat": "weak",
+   "flags": {
+    "1": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 2500,
+     "blocked": false
+    },
+    "2": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 2500,
+     "blocked": false
+    },
+    "3": {
+     "sl45": false,
+     "sl50": false,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": null,
+     "blocked": true
+    },
+    "4": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 2500,
+     "blocked": true
+    },
+    "5": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": null,
+     "blocked": true
+    },
+    "6": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 3000,
+     "blocked": true
+    },
+    "7": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 2500,
+     "blocked": true
+    },
+    "8": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": true
+    }
+   },
+   "lead": {
+    "sl45": 2,
+    "sl50": 2,
+    "el45": 2,
+    "valley": 0,
+    "big": 0,
+    "sl45big": 0
+   },
+   "ens_first5_days": null,
+   "ens_first6_days": null,
+   "ens_first9_days": null,
+   "ens_counts": {
+    "7": "2/31",
+    "6": "0/31",
+    "5": "1/31",
+    "4": "5/31",
+    "3": "1/31",
+    "2": "4/31",
+    "1": "4/31",
+    "0": "1/31"
+   }
+  },
+  {
+   "sid": "S092",
+   "winter": 2022,
+   "first_report": "2021-12-14",
+   "first_snow_day": "2021-12-13",
+   "valley_in": 13.7,
+   "hetch_in": 12.5,
+   "shot": true,
+   "covB": true,
+   "cat": "busy",
+   "flags": {
+    "1": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 3500,
+     "blocked": false
+    },
+    "2": {
+     "sl45": false,
+     "sl50": true,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": 5000,
+     "blocked": false
+    },
+    "3": {
+     "sl45": false,
+     "sl50": true,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": 5000,
+     "blocked": false
+    },
+    "4": {
+     "sl45": false,
+     "sl50": true,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 5000,
+     "blocked": false
+    },
+    "5": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "6": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 4000,
+     "blocked": false
+    },
+    "7": {
+     "sl45": false,
+     "sl50": true,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 5000,
+     "blocked": false
+    },
+    "8": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    }
+   },
+   "lead": {
+    "sl45": 1,
+    "sl50": 4,
+    "el45": 1,
+    "valley": 0,
+    "big": 3,
+    "sl45big": 1
+   },
+   "ens_first5_days": 6,
+   "ens_first6_days": 6,
+   "ens_first9_days": 3,
+   "ens_counts": {
+    "7": "8/31",
+    "6": "24/31",
+    "5": "24/31",
+    "4": "24/31",
+    "3": "30/31",
+    "2": "29/31",
+    "1": "31/31",
+    "0": "7/31"
+   }
+  },
+  {
+   "sid": "S093",
+   "winter": 2022,
+   "first_report": "2021-12-25",
+   "first_snow_day": "2021-12-24",
+   "valley_in": 29.1,
+   "hetch_in": 21.5,
+   "shot": false,
+   "covB": false,
+   "cat": "late",
+   "flags": {
+    "1": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 2500,
+     "blocked": false
+    },
+    "2": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 3000,
+     "blocked": false
+    },
+    "3": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 3500,
+     "blocked": false
+    },
+    "4": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 3000,
+     "blocked": false
+    },
+    "5": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": 7000,
+     "blocked": false
+    },
+    "6": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "7": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "8": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": true
+    }
+   },
+   "lead": {
+    "sl45": 4,
+    "sl50": 4,
+    "el45": 4,
+    "valley": 0,
+    "big": 3,
+    "sl45big": 3
+   },
+   "ens_first5_days": 4,
+   "ens_first6_days": 2,
+   "ens_first9_days": null,
+   "ens_counts": {
+    "7": "11/31",
+    "6": "8/31",
+    "5": "15/31",
+    "4": "16/31",
+    "3": "13/31",
+    "2": "19/31",
+    "1": "24/31",
+    "0": "27/31"
+   }
+  },
+  {
+   "sid": "S095",
+   "winter": 2022,
+   "first_report": "2022-03-05",
+   "first_snow_day": "2022-03-04",
+   "valley_in": 1.5,
+   "hetch_in": 5.0,
+   "shot": false,
+   "covB": false,
+   "cat": "weak",
+   "flags": {
+    "1": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 1500,
+     "blocked": false
+    },
+    "2": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 4000,
+     "blocked": false
+    },
+    "3": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "4": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 6000,
+     "blocked": false
+    },
+    "5": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 6000,
+     "blocked": false
+    },
+    "6": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "7": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "8": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    }
+   },
+   "lead": {
+    "sl45": 2,
+    "sl50": 2,
+    "el45": 2,
+    "valley": 0,
+    "big": 0,
+    "sl45big": 0
+   },
+   "ens_first5_days": null,
+   "ens_first6_days": null,
+   "ens_first9_days": null,
+   "ens_counts": {
+    "7": "0/31",
+    "6": "0/31",
+    "5": "1/31",
+    "4": "1/31",
+    "3": "6/31",
+    "2": "3/31",
+    "1": "0/31",
+    "0": "0/31"
+   }
+  },
+  {
+   "sid": "S097",
+   "winter": 2023,
+   "first_report": "2022-11-09",
+   "first_snow_day": "2022-11-08",
+   "valley_in": 0.0,
+   "hetch_in": 5.0,
+   "shot": true,
+   "covB": false,
+   "cat": "rain",
+   "flags": {
+    "1": {
+     "sl45": false,
+     "sl50": false,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "2": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 4000,
+     "blocked": false
+    },
+    "3": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 3000,
+     "blocked": false
+    },
+    "4": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": true,
+     "big": true,
+     "sl45big": true,
+     "sl": 3000,
+     "blocked": false
+    },
+    "5": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "6": {
+     "sl45": false,
+     "sl50": false,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "7": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "8": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    }
+   },
+   "lead": {
+    "sl45": 0,
+    "sl50": 0,
+    "el45": 4,
+    "valley": 0,
+    "big": 2,
+    "sl45big": 0
+   },
+   "ens_first5_days": 6,
+   "ens_first6_days": 5,
+   "ens_first9_days": 2,
+   "ens_counts": {
+    "7": "2/31",
+    "6": "17/31",
+    "5": "22/31",
+    "4": "17/31",
+    "3": "21/31",
+    "2": "29/31",
+    "1": "28/31",
+    "0": "0/31"
+   }
+  },
+  {
+   "sid": "S099",
+   "winter": 2023,
+   "first_report": "2022-12-11",
+   "first_snow_day": "2022-12-10",
+   "valley_in": 0.0,
+   "hetch_in": 15.0,
+   "shot": true,
+   "covB": true,
+   "cat": "busy",
+   "flags": {
+    "1": {
+     "sl45": false,
+     "sl50": false,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "2": {
+     "sl45": false,
+     "sl50": false,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "3": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "4": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "5": {
+     "sl45": false,
+     "sl50": true,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 5000,
+     "blocked": false
+    },
+    "6": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "7": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 4000,
+     "blocked": false
+    },
+    "8": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": 8000,
+     "blocked": true
+    }
+   },
+   "lead": {
+    "sl45": 0,
+    "sl50": 0,
+    "el45": 2,
+    "valley": 0,
+    "big": 0,
+    "sl45big": 0
+   },
+   "ens_first5_days": 4,
+   "ens_first6_days": 4,
+   "ens_first9_days": 3,
+   "ens_counts": {
+    "7": "3/31",
+    "6": "3/31",
+    "5": "3/31",
+    "4": "21/31",
+    "3": "31/31",
+    "2": "30/31",
+    "1": "29/31",
+    "0": "29/31"
+   }
+  },
+  {
+   "sid": "S103",
+   "winter": 2023,
+   "first_report": "2023-01-15",
+   "first_snow_day": "2023-01-14",
+   "valley_in": 14.5,
+   "hetch_in": 18.0,
+   "shot": true,
+   "covB": false,
+   "cat": "rain",
+   "flags": {
+    "1": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 4000,
+     "blocked": false
+    },
+    "2": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "3": {
+     "sl45": false,
+     "sl50": false,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": true
+    },
+    "4": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 4000,
+     "blocked": true
+    },
+    "5": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": true
+    },
+    "6": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 4500,
+     "blocked": true
+    },
+    "7": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 6000,
+     "blocked": true
+    },
+    "8": {
+     "sl45": false,
+     "sl50": true,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 5000,
+     "blocked": true
+    }
+   },
+   "lead": {
+    "sl45": 1,
+    "sl50": 1,
+    "el45": 1,
+    "valley": 0,
+    "big": 1,
+    "sl45big": 1
+   },
+   "ens_first5_days": 0,
+   "ens_first6_days": 0,
+   "ens_first9_days": 0,
+   "ens_counts": {
+    "7": "4/31",
+    "6": "1/31",
+    "5": "3/31",
+    "4": "15/31",
+    "3": "12/31",
+    "2": "13/31",
+    "1": "14/31",
+    "0": "29/31"
+   }
+  },
+  {
+   "sid": "S106",
+   "winter": 2023,
+   "first_report": "2023-02-22",
+   "first_snow_day": "2023-02-21",
+   "valley_in": 47.0,
+   "hetch_in": 51.0,
+   "shot": true,
+   "covB": true,
+   "cat": "busy",
+   "flags": {
+    "1": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 1000,
+     "blocked": false
+    },
+    "2": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 1000,
+     "blocked": false
+    },
+    "3": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 1000,
+     "blocked": false
+    },
+    "4": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 1000,
+     "blocked": false
+    },
+    "5": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "6": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "7": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 2000,
+     "blocked": false
+    },
+    "8": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    }
+   },
+   "lead": {
+    "sl45": 4,
+    "sl50": 4,
+    "el45": 4,
+    "valley": 0,
+    "big": 1,
+    "sl45big": 1
+   },
+   "ens_first5_days": 2,
+   "ens_first6_days": 2,
+   "ens_first9_days": null,
+   "ens_counts": {
+    "7": "0/31",
+    "6": "2/31",
+    "5": "5/31",
+    "4": "15/31",
+    "3": "12/31",
+    "2": "23/31",
+    "1": "23/31",
+    "0": "25/31"
+   }
+  },
+  {
+   "sid": "S107",
+   "winter": 2023,
+   "first_report": "2023-03-05",
+   "first_snow_day": "2023-03-04",
+   "valley_in": 0.0,
+   "hetch_in": 16.0,
+   "shot": true,
+   "covB": true,
+   "cat": "busy",
+   "flags": {
+    "1": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 1000,
+     "blocked": false
+    },
+    "2": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 2500,
+     "blocked": false
+    },
+    "3": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": true
+    },
+    "4": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 1000,
+     "blocked": true
+    },
+    "5": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 2000,
+     "blocked": true
+    },
+    "6": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 1500,
+     "blocked": true
+    },
+    "7": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 1000,
+     "blocked": true
+    },
+    "8": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 2000,
+     "blocked": true
+    }
+   },
+   "lead": {
+    "sl45": 2,
+    "sl50": 2,
+    "el45": 2,
+    "valley": 0,
+    "big": 0,
+    "sl45big": 0
+   },
+   "ens_first5_days": 2,
+   "ens_first6_days": 2,
+   "ens_first9_days": 1,
+   "ens_counts": {
+    "7": "2/31",
+    "6": "2/31",
+    "5": "3/31",
+    "4": "7/31",
+    "3": "8/31",
+    "2": "19/31",
+    "1": "30/31",
+    "0": "19/31"
+   }
+  },
+  {
+   "sid": "S111",
+   "winter": 2024,
+   "first_report": "2024-01-03",
+   "first_snow_day": "2024-01-02",
+   "valley_in": 0.0,
+   "hetch_in": 6.0,
+   "shot": false,
+   "covB": false,
+   "cat": "weak",
+   "flags": {
+    "1": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 4000,
+     "blocked": false
+    },
+    "2": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 4500,
+     "blocked": false
+    },
+    "3": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "4": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 6000,
+     "blocked": false
+    },
+    "5": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 6000,
+     "blocked": false
+    },
+    "6": {
+     "sl45": false,
+     "sl50": true,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": 5000,
+     "blocked": false
+    },
+    "7": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 6000,
+     "blocked": false
+    },
+    "8": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    }
+   },
+   "lead": {
+    "sl45": 2,
+    "sl50": 2,
+    "el45": 2,
+    "valley": 0,
+    "big": 0,
+    "sl45big": 0
+   },
+   "ens_first5_days": null,
+   "ens_first6_days": null,
+   "ens_first9_days": null,
+   "ens_counts": {
+    "7": "0/31",
+    "6": "0/31",
+    "5": "1/31",
+    "4": "0/31",
+    "3": "0/31",
+    "2": "0/31",
+    "1": "3/31",
+    "0": "6/31"
+   }
+  },
+  {
+   "sid": "S112",
+   "winter": 2024,
+   "first_report": "2024-01-07",
+   "first_snow_day": "2024-01-06",
+   "valley_in": 0.0,
+   "hetch_in": 6.0,
+   "shot": true,
+   "covB": false,
+   "cat": "weak",
+   "flags": {
+    "1": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": true,
+     "big": true,
+     "sl45big": true,
+     "sl": 2500,
+     "blocked": false
+    },
+    "2": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 2500,
+     "blocked": false
+    },
+    "3": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 4000,
+     "blocked": true
+    },
+    "4": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 3000,
+     "blocked": true
+    },
+    "5": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 4000,
+     "blocked": true
+    },
+    "6": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 4500,
+     "blocked": true
+    },
+    "7": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": null,
+     "blocked": true
+    },
+    "8": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 6000,
+     "blocked": true
+    }
+   },
+   "lead": {
+    "sl45": 2,
+    "sl50": 2,
+    "el45": 2,
+    "valley": 1,
+    "big": 2,
+    "sl45big": 2
+   },
+   "ens_first5_days": 6,
+   "ens_first6_days": null,
+   "ens_first9_days": null,
+   "ens_counts": {
+    "7": "8/31",
+    "6": "17/31",
+    "5": "5/31",
+    "4": "6/31",
+    "3": "4/31",
+    "2": "8/31",
+    "1": "1/31",
+    "0": "0/31"
+   }
+  },
+  {
+   "sid": "S114",
+   "winter": 2024,
+   "first_report": "2024-02-08",
+   "first_snow_day": "2024-02-07",
+   "valley_in": 5.0,
+   "hetch_in": 6.0,
+   "shot": true,
+   "covB": false,
+   "cat": "wet_spell",
+   "flags": {
+    "1": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "2": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "3": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "4": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "5": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 4000,
+     "blocked": false
+    },
+    "6": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "7": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "8": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 4000,
+     "blocked": false
+    }
+   },
+   "lead": {
+    "sl45": 0,
+    "sl50": 0,
+    "el45": 0,
+    "valley": 0,
+    "big": 1,
+    "sl45big": 0
+   },
+   "ens_first5_days": null,
+   "ens_first6_days": null,
+   "ens_first9_days": null,
+   "ens_counts": {
+    "7": "2/31",
+    "6": "1/31",
+    "5": "3/31",
+    "4": "4/31",
+    "3": "1/31",
+    "2": "2/31",
+    "1": "0/31",
+    "0": "4/31"
+   }
+  },
+  {
+   "sid": "S116",
+   "winter": 2024,
+   "first_report": "2024-03-03",
+   "first_snow_day": "2024-03-02",
+   "valley_in": 7.0,
+   "hetch_in": 9.0,
+   "shot": true,
+   "covB": true,
+   "cat": "busy",
+   "flags": {
+    "1": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 2500,
+     "blocked": false
+    },
+    "2": {
+     "sl45": false,
+     "sl50": false,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "3": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 2000,
+     "blocked": false
+    },
+    "4": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 2500,
+     "blocked": false
+    },
+    "5": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 2500,
+     "blocked": false
+    },
+    "6": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 2500,
+     "blocked": false
+    },
+    "7": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 6000,
+     "blocked": false
+    },
+    "8": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 4000,
+     "blocked": false
+    }
+   },
+   "lead": {
+    "sl45": 1,
+    "sl50": 1,
+    "el45": 6,
+    "valley": 0,
+    "big": 5,
+    "sl45big": 1
+   },
+   "ens_first5_days": 7,
+   "ens_first6_days": 7,
+   "ens_first9_days": 5,
+   "ens_counts": {
+    "7": "26/31",
+    "6": "25/31",
+    "5": "28/31",
+    "4": "28/31",
+    "3": "31/31",
+    "2": "25/31",
+    "1": "28/31",
+    "0": "17/31"
+   }
+  },
+  {
+   "sid": "S119",
+   "winter": 2024,
+   "first_report": "2024-04-06",
+   "first_snow_day": "2024-04-05",
+   "valley_in": 0.0,
+   "hetch_in": 7.0,
+   "shot": false,
+   "covB": false,
+   "cat": "wet_spell",
+   "flags": {
+    "1": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 2000,
+     "blocked": false
+    },
+    "2": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 2000,
+     "blocked": false
+    },
+    "3": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 2000,
+     "blocked": false
+    },
+    "4": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 2000,
+     "blocked": false
+    },
+    "5": {
+     "sl45": false,
+     "sl50": true,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": 5000,
+     "blocked": false
+    },
+    "6": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 4000,
+     "blocked": true
+    },
+    "7": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 4000,
+     "blocked": true
+    },
+    "8": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 4500,
+     "blocked": true
+    }
+   },
+   "lead": {
+    "sl45": 4,
+    "sl50": 5,
+    "el45": 4,
+    "valley": 0,
+    "big": 0,
+    "sl45big": 0
+   },
+   "ens_first5_days": null,
+   "ens_first6_days": null,
+   "ens_first9_days": null,
+   "ens_counts": {
+    "7": "1/31",
+    "6": "1/31",
+    "5": "4/31"
+   }
+  },
+  {
+   "sid": "S123",
+   "winter": 2025,
+   "first_report": "2025-03-13",
+   "first_snow_day": "2025-03-12",
+   "valley_in": 14.4,
+   "hetch_in": 17.3,
+   "shot": true,
+   "covB": true,
+   "cat": "busy",
+   "flags": {
+    "1": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "2": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 3000,
+     "blocked": false
+    },
+    "3": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 2800,
+     "blocked": false
+    },
+    "4": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 2500,
+     "blocked": false
+    },
+    "5": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 3500,
+     "blocked": false
+    },
+    "6": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": null,
+     "blocked": true
+    },
+    "7": {
+     "sl45": false,
+     "sl50": false,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": null,
+     "blocked": true
+    },
+    "8": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": 3000,
+     "blocked": true
+    }
+   },
+   "lead": {
+    "sl45": 0,
+    "sl50": 0,
+    "el45": 0,
+    "valley": 0,
+    "big": 4,
+    "sl45big": 0
+   },
+   "ens_first5_days": 7,
+   "ens_first6_days": 6,
+   "ens_first9_days": 2,
+   "ens_counts": {
+    "7": "16/31",
+    "6": "20/31",
+    "5": "22/31",
+    "4": "27/31",
+    "3": "26/31",
+    "2": "29/31",
+    "1": "31/31",
+    "0": "31/31"
+   }
+  },
+  {
+   "sid": "S127",
+   "winter": 2026,
+   "first_report": "2026-02-17",
+   "first_snow_day": "2026-02-16",
+   "valley_in": 35.0,
+   "hetch_in": 21.5,
+   "shot": true,
+   "covB": true,
+   "cat": "busy",
+   "flags": {
+    "1": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 2500,
+     "blocked": false
+    },
+    "2": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "3": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "4": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": true,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "5": {
+     "sl45": false,
+     "sl50": false,
+     "el45": false,
+     "valley": false,
+     "big": false,
+     "sl45big": false,
+     "sl": null,
+     "blocked": false
+    },
+    "6": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 2500,
+     "blocked": false
+    },
+    "7": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 2000,
+     "blocked": false
+    },
+    "8": {
+     "sl45": true,
+     "sl50": true,
+     "el45": true,
+     "valley": false,
+     "big": true,
+     "sl45big": true,
+     "sl": 4000,
+     "blocked": false
+    }
+   },
+   "lead": {
+    "sl45": 1,
+    "sl50": 1,
+    "el45": 1,
+    "valley": 0,
+    "big": 1,
+    "sl45big": 1
+   },
+   "ens_first5_days": 5,
+   "ens_first6_days": 5,
+   "ens_first9_days": 3,
+   "ens_counts": {
+    "7": "8/31",
+    "6": "10/31",
+    "5": "23/31",
+    "4": "17/31",
+    "3": "29/31",
+    "2": "25/31",
+    "1": "28/31",
+    "0": "28/31"
+   }
+  }
+ ],
+ "share_by_morning": {
+  "all storms of 5 in+ 2009-2026": {
+   "sl45": {
+    "1": [
+     32,
+     60
+    ],
+    "2": [
+     31,
+     60
+    ],
+    "3": [
+     15,
+     60
+    ],
+    "4": [
+     16,
+     60
+    ],
+    "5": [
+     10,
+     60
+    ],
+    "6": [
+     6,
+     60
+    ],
+    "7": [
+     6,
+     60
+    ],
+    "8": [
+     7,
+     60
+    ],
+    "lead_ge": {
+     "1": 32,
+     "2": 22,
+     "3": 10,
+     "4": 7,
+     "5": 1,
+     "6": 0,
+     "7": 0
+    }
+   },
+   "sl50": {
+    "1": [
+     33,
+     60
+    ],
+    "2": [
+     33,
+     60
+    ],
+    "3": [
+     18,
+     60
+    ],
+    "4": [
+     19,
+     60
+    ],
+    "5": [
+     14,
+     60
+    ],
+    "6": [
+     8,
+     60
+    ],
+    "7": [
+     7,
+     60
+    ],
+    "8": [
+     8,
+     60
+    ],
+    "lead_ge": {
+     "1": 33,
+     "2": 24,
+     "3": 11,
+     "4": 8,
+     "5": 2,
+     "6": 0,
+     "7": 0
+    }
+   },
+   "el45": {
+    "1": [
+     39,
+     60
+    ],
+    "2": [
+     34,
+     60
+    ],
+    "3": [
+     15,
+     60
+    ],
+    "4": [
+     16,
+     60
+    ],
+    "5": [
+     10,
+     60
+    ],
+    "6": [
+     7,
+     60
+    ],
+    "7": [
+     6,
+     60
+    ],
+    "8": [
+     7,
+     60
+    ],
+    "lead_ge": {
+     "1": 39,
+     "2": 29,
+     "3": 13,
+     "4": 10,
+     "5": 2,
+     "6": 1,
+     "7": 0
+    }
+   },
+   "valley": {
+    "1": [
+     3,
+     60
+    ],
+    "2": [
+     0,
+     60
+    ],
+    "3": [
+     1,
+     60
+    ],
+    "4": [
+     3,
+     60
+    ],
+    "5": [
+     0,
+     60
+    ],
+    "6": [
+     1,
+     60
+    ],
+    "7": [
+     0,
+     60
+    ],
+    "8": [
+     0,
+     60
+    ],
+    "lead_ge": {
+     "1": 3,
+     "2": 0,
+     "3": 0,
+     "4": 0,
+     "5": 0,
+     "6": 0,
+     "7": 0
+    }
+   },
+   "big": {
+    "1": [
+     26,
+     60
+    ],
+    "2": [
+     20,
+     60
+    ],
+    "3": [
+     14,
+     60
+    ],
+    "4": [
+     11,
+     60
+    ],
+    "5": [
+     11,
+     60
+    ],
+    "6": [
+     6,
+     60
+    ],
+    "7": [
+     6,
+     60
+    ],
+    "8": [
+     4,
+     60
+    ],
+    "lead_ge": {
+     "1": 26,
+     "2": 12,
+     "3": 6,
+     "4": 3,
+     "5": 2,
+     "6": 0,
+     "7": 0
+    }
+   },
+   "sl45big": {
+    "1": [
+     14,
+     60
+    ],
+    "2": [
+     10,
+     60
+    ],
+    "3": [
+     5,
+     60
+    ],
+    "4": [
+     5,
+     60
+    ],
+    "5": [
+     5,
+     60
+    ],
+    "6": [
+     1,
+     60
+    ],
+    "7": [
+     3,
+     60
+    ],
+    "8": [
+     3,
+     60
+    ],
+    "lead_ge": {
+     "1": 14,
+     "2": 4,
+     "3": 2,
+     "4": 0,
+     "5": 0,
+     "6": 0,
+     "7": 0
+    }
+   }
+  },
+  "shot storms of 5 in+": {
+   "sl45": {
+    "1": [
+     24,
+     46
+    ],
+    "2": [
+     23,
+     46
+    ],
+    "3": [
+     11,
+     46
+    ],
+    "4": [
+     13,
+     46
+    ],
+    "5": [
+     9,
+     46
+    ],
+    "6": [
+     5,
+     46
+    ],
+    "7": [
+     6,
+     46
+    ],
+    "8": [
+     7,
+     46
+    ],
+    "lead_ge": {
+     "1": 24,
+     "2": 15,
+     "3": 6,
+     "4": 4,
+     "5": 1,
+     "6": 0,
+     "7": 0
+    }
+   },
+   "sl50": {
+    "1": [
+     25,
+     46
+    ],
+    "2": [
+     25,
+     46
+    ],
+    "3": [
+     13,
+     46
+    ],
+    "4": [
+     16,
+     46
+    ],
+    "5": [
+     12,
+     46
+    ],
+    "6": [
+     6,
+     46
+    ],
+    "7": [
+     7,
+     46
+    ],
+    "8": [
+     8,
+     46
+    ],
+    "lead_ge": {
+     "1": 25,
+     "2": 17,
+     "3": 7,
+     "4": 5,
+     "5": 1,
+     "6": 0,
+     "7": 0
+    }
+   },
+   "el45": {
+    "1": [
+     30,
+     46
+    ],
+    "2": [
+     26,
+     46
+    ],
+    "3": [
+     11,
+     46
+    ],
+    "4": [
+     13,
+     46
+    ],
+    "5": [
+     9,
+     46
+    ],
+    "6": [
+     6,
+     46
+    ],
+    "7": [
+     6,
+     46
+    ],
+    "8": [
+     7,
+     46
+    ],
+    "lead_ge": {
+     "1": 30,
+     "2": 22,
+     "3": 9,
+     "4": 7,
+     "5": 2,
+     "6": 1,
+     "7": 0
+    }
+   },
+   "valley": {
+    "1": [
+     3,
+     46
+    ],
+    "2": [
+     0,
+     46
+    ],
+    "3": [
+     1,
+     46
+    ],
+    "4": [
+     3,
+     46
+    ],
+    "5": [
+     0,
+     46
+    ],
+    "6": [
+     1,
+     46
+    ],
+    "7": [
+     0,
+     46
+    ],
+    "8": [
+     0,
+     46
+    ],
+    "lead_ge": {
+     "1": 3,
+     "2": 0,
+     "3": 0,
+     "4": 0,
+     "5": 0,
+     "6": 0,
+     "7": 0
+    }
+   },
+   "big": {
+    "1": [
+     22,
+     46
+    ],
+    "2": [
+     16,
+     46
+    ],
+    "3": [
+     11,
+     46
+    ],
+    "4": [
+     10,
+     46
+    ],
+    "5": [
+     7,
+     46
+    ],
+    "6": [
+     4,
+     46
+    ],
+    "7": [
+     5,
+     46
+    ],
+    "8": [
+     4,
+     46
+    ],
+    "lead_ge": {
+     "1": 22,
+     "2": 9,
+     "3": 4,
+     "4": 3,
+     "5": 2,
+     "6": 0,
+     "7": 0
+    }
+   },
+   "sl45big": {
+    "1": [
+     12,
+     46
+    ],
+    "2": [
+     8,
+     46
+    ],
+    "3": [
+     3,
+     46
+    ],
+    "4": [
+     5,
+     46
+    ],
+    "5": [
+     4,
+     46
+    ],
+    "6": [
+     1,
+     46
+    ],
+    "7": [
+     3,
+     46
+    ],
+    "8": [
+     3,
+     46
+    ],
+    "lead_ge": {
+     "1": 12,
+     "2": 2,
+     "3": 0,
+     "4": 0,
+     "5": 0,
+     "6": 0,
+     "7": 0
+    }
+   }
+  },
+  "5 in+ at the valley station": {
+   "sl45": {
+    "1": [
+     20,
+     37
+    ],
+    "2": [
+     15,
+     37
+    ],
+    "3": [
+     9,
+     37
+    ],
+    "4": [
+     12,
+     37
+    ],
+    "5": [
+     9,
+     37
+    ],
+    "6": [
+     4,
+     37
+    ],
+    "7": [
+     4,
+     37
+    ],
+    "8": [
+     5,
+     37
+    ],
+    "lead_ge": {
+     "1": 20,
+     "2": 11,
+     "3": 5,
+     "4": 5,
+     "5": 1,
+     "6": 0,
+     "7": 0
+    }
+   },
+   "sl50": {
+    "1": [
+     21,
+     37
+    ],
+    "2": [
+     17,
+     37
+    ],
+    "3": [
+     12,
+     37
+    ],
+    "4": [
+     15,
+     37
+    ],
+    "5": [
+     11,
+     37
+    ],
+    "6": [
+     5,
+     37
+    ],
+    "7": [
+     5,
+     37
+    ],
+    "8": [
+     6,
+     37
+    ],
+    "lead_ge": {
+     "1": 21,
+     "2": 13,
+     "3": 6,
+     "4": 6,
+     "5": 1,
+     "6": 0,
+     "7": 0
+    }
+   },
+   "el45": {
+    "1": [
+     24,
+     37
+    ],
+    "2": [
+     17,
+     37
+    ],
+    "3": [
+     9,
+     37
+    ],
+    "4": [
+     12,
+     37
+    ],
+    "5": [
+     9,
+     37
+    ],
+    "6": [
+     4,
+     37
+    ],
+    "7": [
+     4,
+     37
+    ],
+    "8": [
+     5,
+     37
+    ],
+    "lead_ge": {
+     "1": 24,
+     "2": 15,
+     "3": 7,
+     "4": 7,
+     "5": 2,
+     "6": 1,
+     "7": 0
+    }
+   },
+   "valley": {
+    "1": [
+     1,
+     37
+    ],
+    "2": [
+     0,
+     37
+    ],
+    "3": [
+     1,
+     37
+    ],
+    "4": [
+     2,
+     37
+    ],
+    "5": [
+     0,
+     37
+    ],
+    "6": [
+     1,
+     37
+    ],
+    "7": [
+     0,
+     37
+    ],
+    "8": [
+     0,
+     37
+    ],
+    "lead_ge": {
+     "1": 1,
+     "2": 0,
+     "3": 0,
+     "4": 0,
+     "5": 0,
+     "6": 0,
+     "7": 0
+    }
+   },
+   "big": {
+    "1": [
+     19,
+     37
+    ],
+    "2": [
+     12,
+     37
+    ],
+    "3": [
+     10,
+     37
+    ],
+    "4": [
+     8,
+     37
+    ],
+    "5": [
+     9,
+     37
+    ],
+    "6": [
+     4,
+     37
+    ],
+    "7": [
+     4,
+     37
+    ],
+    "8": [
+     3,
+     37
+    ],
+    "lead_ge": {
+     "1": 19,
+     "2": 9,
+     "3": 5,
+     "4": 3,
+     "5": 2,
+     "6": 0,
+     "7": 0
+    }
+   },
+   "sl45big": {
+    "1": [
+     9,
+     37
+    ],
+    "2": [
+     4,
+     37
+    ],
+    "3": [
+     4,
+     37
+    ],
+    "4": [
+     4,
+     37
+    ],
+    "5": [
+     4,
+     37
+    ],
+    "6": [
+     1,
+     37
+    ],
+    "7": [
+     2,
+     37
+    ],
+    "8": [
+     3,
+     37
+    ],
+    "lead_ge": {
+     "1": 9,
+     "2": 2,
+     "3": 1,
+     "4": 0,
+     "5": 0,
+     "6": 0,
+     "7": 0
+    }
+   }
+  },
+  "12 in+ (larger total)": {
+   "sl45": {
+    "1": [
+     14,
+     25
+    ],
+    "2": [
+     11,
+     25
+    ],
+    "3": [
+     7,
+     25
+    ],
+    "4": [
+     8,
+     25
+    ],
+    "5": [
+     4,
+     25
+    ],
+    "6": [
+     2,
+     25
+    ],
+    "7": [
+     3,
+     25
+    ],
+    "8": [
+     2,
+     25
+    ],
+    "lead_ge": {
+     "1": 14,
+     "2": 8,
+     "3": 5,
+     "4": 4,
+     "5": 1,
+     "6": 0,
+     "7": 0
+    }
+   },
+   "sl50": {
+    "1": [
+     15,
+     25
+    ],
+    "2": [
+     13,
+     25
+    ],
+    "3": [
+     10,
+     25
+    ],
+    "4": [
+     10,
+     25
+    ],
+    "5": [
+     6,
+     25
+    ],
+    "6": [
+     2,
+     25
+    ],
+    "7": [
+     4,
+     25
+    ],
+    "8": [
+     3,
+     25
+    ],
+    "lead_ge": {
+     "1": 15,
+     "2": 10,
+     "3": 6,
+     "4": 5,
+     "5": 1,
+     "6": 0,
+     "7": 0
+    }
+   },
+   "el45": {
+    "1": [
+     16,
+     25
+    ],
+    "2": [
+     12,
+     25
+    ],
+    "3": [
+     7,
+     25
+    ],
+    "4": [
+     8,
+     25
+    ],
+    "5": [
+     4,
+     25
+    ],
+    "6": [
+     2,
+     25
+    ],
+    "7": [
+     3,
+     25
+    ],
+    "8": [
+     2,
+     25
+    ],
+    "lead_ge": {
+     "1": 16,
+     "2": 10,
+     "3": 5,
+     "4": 4,
+     "5": 1,
+     "6": 0,
+     "7": 0
+    }
+   },
+   "valley": {
+    "1": [
+     1,
+     25
+    ],
+    "2": [
+     0,
+     25
+    ],
+    "3": [
+     0,
+     25
+    ],
+    "4": [
+     2,
+     25
+    ],
+    "5": [
+     0,
+     25
+    ],
+    "6": [
+     0,
+     25
+    ],
+    "7": [
+     0,
+     25
+    ],
+    "8": [
+     0,
+     25
+    ],
+    "lead_ge": {
+     "1": 1,
+     "2": 0,
+     "3": 0,
+     "4": 0,
+     "5": 0,
+     "6": 0,
+     "7": 0
+    }
+   },
+   "big": {
+    "1": [
+     14,
+     25
+    ],
+    "2": [
+     8,
+     25
+    ],
+    "3": [
+     5,
+     25
+    ],
+    "4": [
+     4,
+     25
+    ],
+    "5": [
+     4,
+     25
+    ],
+    "6": [
+     3,
+     25
+    ],
+    "7": [
+     3,
+     25
+    ],
+    "8": [
+     1,
+     25
+    ],
+    "lead_ge": {
+     "1": 14,
+     "2": 5,
+     "3": 3,
+     "4": 1,
+     "5": 0,
+     "6": 0,
+     "7": 0
+    }
+   },
+   "sl45big": {
+    "1": [
+     7,
+     25
+    ],
+    "2": [
+     4,
+     25
+    ],
+    "3": [
+     3,
+     25
+    ],
+    "4": [
+     2,
+     25
+    ],
+    "5": [
+     1,
+     25
+    ],
+    "6": [
+     1,
+     25
+    ],
+    "7": [
+     2,
+     25
+    ],
+    "8": [
+     1,
+     25
+    ],
+    "lead_ge": {
+     "1": 7,
+     "2": 1,
+     "3": 1,
+     "4": 0,
+     "5": 0,
+     "6": 0,
+     "7": 0
+    }
+   }
+  },
+  "winters 2017-2026": {
+   "sl45": {
+    "1": [
+     20,
+     33
+    ],
+    "2": [
+     20,
+     33
+    ],
+    "3": [
+     9,
+     33
+    ],
+    "4": [
+     8,
+     33
+    ],
+    "5": [
+     6,
+     33
+    ],
+    "6": [
+     4,
+     33
+    ],
+    "7": [
+     4,
+     33
+    ],
+    "8": [
+     4,
+     33
+    ],
+    "lead_ge": {
+     "1": 20,
+     "2": 14,
+     "3": 6,
+     "4": 4,
+     "5": 0,
+     "6": 0,
+     "7": 0
+    }
+   },
+   "sl50": {
+    "1": [
+     21,
+     33
+    ],
+    "2": [
+     22,
+     33
+    ],
+    "3": [
+     11,
+     33
+    ],
+    "4": [
+     9,
+     33
+    ],
+    "5": [
+     8,
+     33
+    ],
+    "6": [
+     5,
+     33
+    ],
+    "7": [
+     5,
+     33
+    ],
+    "8": [
+     5,
+     33
+    ],
+    "lead_ge": {
+     "1": 21,
+     "2": 16,
+     "3": 7,
+     "4": 5,
+     "5": 1,
+     "6": 0,
+     "7": 0
+    }
+   },
+   "el45": {
+    "1": [
+     24,
+     33
+    ],
+    "2": [
+     22,
+     33
+    ],
+    "3": [
+     9,
+     33
+    ],
+    "4": [
+     8,
+     33
+    ],
+    "5": [
+     6,
+     33
+    ],
+    "6": [
+     5,
+     33
+    ],
+    "7": [
+     4,
+     33
+    ],
+    "8": [
+     4,
+     33
+    ],
+    "lead_ge": {
+     "1": 24,
+     "2": 19,
+     "3": 8,
+     "4": 6,
+     "5": 1,
+     "6": 1,
+     "7": 0
+    }
+   },
+   "valley": {
+    "1": [
+     1,
+     33
+    ],
+    "2": [
+     0,
+     33
+    ],
+    "3": [
+     0,
+     33
+    ],
+    "4": [
+     1,
+     33
+    ],
+    "5": [
+     0,
+     33
+    ],
+    "6": [
+     0,
+     33
+    ],
+    "7": [
+     0,
+     33
+    ],
+    "8": [
+     0,
+     33
+    ],
+    "lead_ge": {
+     "1": 1,
+     "2": 0,
+     "3": 0,
+     "4": 0,
+     "5": 0,
+     "6": 0,
+     "7": 0
+    }
+   },
+   "big": {
+    "1": [
+     16,
+     33
+    ],
+    "2": [
+     14,
+     33
+    ],
+    "3": [
+     11,
+     33
+    ],
+    "4": [
+     8,
+     33
+    ],
+    "5": [
+     8,
+     33
+    ],
+    "6": [
+     4,
+     33
+    ],
+    "7": [
+     2,
+     33
+    ],
+    "8": [
+     3,
+     33
+    ],
+    "lead_ge": {
+     "1": 16,
+     "2": 8,
+     "3": 5,
+     "4": 3,
+     "5": 2,
+     "6": 0,
+     "7": 0
+    }
+   },
+   "sl45big": {
+    "1": [
+     10,
+     33
+    ],
+    "2": [
+     7,
+     33
+    ],
+    "3": [
+     4,
+     33
+    ],
+    "4": [
+     3,
+     33
+    ],
+    "5": [
+     3,
+     33
+    ],
+    "6": [
+     1,
+     33
+    ],
+    "7": [
+     2,
+     33
+    ],
+    "8": [
+     2,
+     33
+    ],
+    "lead_ge": {
+     "1": 10,
+     "2": 2,
+     "3": 1,
+     "4": 0,
+     "5": 0,
+     "6": 0,
+     "7": 0
+    }
+   }
+  },
+  "2017-2026, not flown by the 6-in-10 rule": {
+   "sl45": {
+    "1": [
+     9,
+     19
+    ],
+    "2": [
+     11,
+     19
+    ],
+    "3": [
+     3,
+     19
+    ],
+    "4": [
+     3,
+     19
+    ],
+    "5": [
+     2,
+     19
+    ],
+    "6": [
+     1,
+     19
+    ],
+    "7": [
+     0,
+     19
+    ],
+    "8": [
+     2,
+     19
+    ],
+    "lead_ge": {
+     "1": 9,
+     "2": 7,
+     "3": 2,
+     "4": 2,
+     "5": 0,
+     "6": 0,
+     "7": 0
+    }
+   },
+   "sl50": {
+    "1": [
+     10,
+     19
+    ],
+    "2": [
+     12,
+     19
+    ],
+    "3": [
+     4,
+     19
+    ],
+    "4": [
+     3,
+     19
+    ],
+    "5": [
+     3,
+     19
+    ],
+    "6": [
+     2,
+     19
+    ],
+    "7": [
+     0,
+     19
+    ],
+    "8": [
+     2,
+     19
+    ],
+    "lead_ge": {
+     "1": 10,
+     "2": 8,
+     "3": 2,
+     "4": 2,
+     "5": 1,
+     "6": 0,
+     "7": 0
+    }
+   },
+   "el45": {
+    "1": [
+     11,
+     19
+    ],
+    "2": [
+     11,
+     19
+    ],
+    "3": [
+     3,
+     19
+    ],
+    "4": [
+     3,
+     19
+    ],
+    "5": [
+     2,
+     19
+    ],
+    "6": [
+     2,
+     19
+    ],
+    "7": [
+     0,
+     19
+    ],
+    "8": [
+     2,
+     19
+    ],
+    "lead_ge": {
+     "1": 11,
+     "2": 9,
+     "3": 3,
+     "4": 3,
+     "5": 0,
+     "6": 0,
+     "7": 0
+    }
+   },
+   "valley": {
+    "1": [
+     1,
+     19
+    ],
+    "2": [
+     0,
+     19
+    ],
+    "3": [
+     0,
+     19
+    ],
+    "4": [
+     1,
+     19
+    ],
+    "5": [
+     0,
+     19
+    ],
+    "6": [
+     0,
+     19
+    ],
+    "7": [
+     0,
+     19
+    ],
+    "8": [
+     0,
+     19
+    ],
+    "lead_ge": {
+     "1": 1,
+     "2": 0,
+     "3": 0,
+     "4": 0,
+     "5": 0,
+     "6": 0,
+     "7": 0
+    }
+   },
+   "big": {
+    "1": [
+     8,
+     19
+    ],
+    "2": [
+     8,
+     19
+    ],
+    "3": [
+     7,
+     19
+    ],
+    "4": [
+     4,
+     19
+    ],
+    "5": [
+     6,
+     19
+    ],
+    "6": [
+     2,
+     19
+    ],
+    "7": [
+     0,
+     19
+    ],
+    "8": [
+     1,
+     19
+    ],
+    "lead_ge": {
+     "1": 8,
+     "2": 5,
+     "3": 2,
+     "4": 1,
+     "5": 1,
+     "6": 0,
+     "7": 0
+    }
+   },
+   "sl45big": {
+    "1": [
+     4,
+     19
+    ],
+    "2": [
+     5,
+     19
+    ],
+    "3": [
+     1,
+     19
+    ],
+    "4": [
+     1,
+     19
+    ],
+    "5": [
+     2,
+     19
+    ],
+    "6": [
+     0,
+     19
+    ],
+    "7": [
+     0,
+     19
+    ],
+    "8": [
+     0,
+     19
+    ],
+    "lead_ge": {
+     "1": 4,
+     "2": 2,
+     "3": 1,
+     "4": 0,
+     "5": 0,
+     "6": 0,
+     "7": 0
+    }
+   }
+  }
+ },
+ "ordinary_mornings": {
+  "sl45": {
+   "mornings": 297,
+   "then_2_3": 37,
+   "then_4_7": 41,
+   "then_4_7_only": 31,
+   "all_4_7": 170,
+   "quiet": 2265,
+   "base_4_7": 0.075,
+   "ppv_4_7": 0.138,
+   "recall_4_7": 0.241
+  },
+  "sl50": {
+   "mornings": 378,
+   "then_2_3": 41,
+   "then_4_7": 51,
+   "then_4_7_only": 40,
+   "all_4_7": 170,
+   "quiet": 2265,
+   "base_4_7": 0.075,
+   "ppv_4_7": 0.135,
+   "recall_4_7": 0.3
+  },
+  "el45": {
+   "mornings": 339,
+   "then_2_3": 40,
+   "then_4_7": 43,
+   "then_4_7_only": 32,
+   "all_4_7": 170,
+   "quiet": 2265,
+   "base_4_7": 0.075,
+   "ppv_4_7": 0.127,
+   "recall_4_7": 0.253
+  },
+  "valley": {
+   "mornings": 15,
+   "then_2_3": 1,
+   "then_4_7": 4,
+   "then_4_7_only": 4,
+   "all_4_7": 170,
+   "quiet": 2265,
+   "base_4_7": 0.075,
+   "ppv_4_7": 0.267,
+   "recall_4_7": 0.024
+  },
+  "big": {
+   "mornings": 295,
+   "then_2_3": 27,
+   "then_4_7": 34,
+   "then_4_7_only": 30,
+   "all_4_7": 170,
+   "quiet": 2265,
+   "base_4_7": 0.075,
+   "ppv_4_7": 0.115,
+   "recall_4_7": 0.2
+  },
+  "sl45big": {
+   "mornings": 84,
+   "then_2_3": 12,
+   "then_4_7": 14,
+   "then_4_7_only": 12,
+   "all_4_7": 170,
+   "quiet": 2265,
+   "base_4_7": 0.075,
+   "ppv_4_7": 0.167,
+   "recall_4_7": 0.082
+  },
+  "any_snow": {
+   "mornings": 1336,
+   "then_2_3": 75,
+   "then_4_7": 135,
+   "then_4_7_only": 117,
+   "all_4_7": 170,
+   "quiet": 2265,
+   "base_4_7": 0.075,
+   "ppv_4_7": 0.101,
+   "recall_4_7": 0.794
+  }
+ },
+ "ordinary_mornings_no_storm_3d": {
+  "sl45": {
+   "mornings": 177,
+   "then_4_7": 31,
+   "all_4_7": 150,
+   "quiet": 1978
+  },
+  "sl50": {
+   "mornings": 247,
+   "then_4_7": 40,
+   "all_4_7": 150,
+   "quiet": 1978
+  },
+  "el45": {
+   "mornings": 205,
+   "then_4_7": 32,
+   "all_4_7": 150,
+   "quiet": 1978
+  },
+  "valley": {
+   "mornings": 10,
+   "then_4_7": 4,
+   "all_4_7": 150,
+   "quiet": 1978
+  },
+  "big": {
+   "mornings": 203,
+   "then_4_7": 30,
+   "all_4_7": 150,
+   "quiet": 1978
+  },
+  "sl45big": {
+   "mornings": 44,
+   "then_4_7": 12,
+   "all_4_7": 150,
+   "quiet": 1978
+  },
+  "any_snow": {
+   "mornings": 1081,
+   "then_4_7": 117,
+   "all_4_7": 150,
+   "quiet": 1978
+  }
+ },
+ "vs_ensemble_mornings": {
+  "mornings": 1064,
+  "storm_4_7": 75,
+  "discussion: snow level <= 4,500 ft": {
+   "mornings": 99,
+   "then_4_7": 17
+  },
+  "discussion: snow level <= 5,000 ft": {
+   "mornings": 145,
+   "then_4_7": 21
+  },
+  "discussion: heavy-snow words": {
+   "mornings": 142,
+   "then_4_7": 19
+  },
+  "discussion: names the valley with snow": {
+   "mornings": 5,
+   "then_4_7": 1
+  },
+  "ensemble best count >= 3 in 10": {
+   "mornings": 73,
+   "then_4_7": 31
+  },
+  "ensemble best count >= 5 in 10": {
+   "mornings": 37,
+   "then_4_7": 21
+  },
+  "ensemble >= 3 in 10 OR discussion snow level <= 4,500": {
+   "mornings": 146,
+   "then_4_7": 36
+  },
+  "ensemble < 3 in 10 AND discussion snow level <= 4,500": {
+   "mornings": 73,
+   "then_4_7": 5
+  },
+  "ensemble < 3 in 10 AND discussion heavy-snow words": {
+   "mornings": 113,
+   "then_4_7": 7
+  },
+  "ensemble >= 3 in 10 AND discussion snow level <= 4,500": {
+   "mornings": 26,
+   "then_4_7": 12
+  },
+  "ensemble >= 3 in 10 AND NOT discussion snow level <= 4,500": {
+   "mornings": 47,
+   "then_4_7": 19
+  }
+ },
+ "vs_ensemble_storms": [
+  {
+   "sid": "S061",
+   "first_report": "2016-11-27",
+   "lead_sl45": 0,
+   "lead_big": 0,
+   "lead_sl50": 0,
+   "ens5": null,
+   "ens6": null,
+   "covB": false,
+   "shot": true
+  },
+  {
+   "sid": "S064",
+   "first_report": "2017-01-11",
+   "lead_sl45": 0,
+   "lead_big": 0,
+   "lead_sl50": 0,
+   "ens5": 4,
+   "ens6": 2,
+   "covB": false,
+   "shot": true
+  },
+  {
+   "sid": "S065",
+   "first_report": "2017-01-20",
+   "lead_sl45": 0,
+   "lead_big": 1,
+   "lead_sl50": 0,
+   "ens5": 5,
+   "ens6": 5,
+   "covB": true,
+   "shot": true
+  },
+  {
+   "sid": "S068",
+   "first_report": "2017-03-05",
+   "lead_sl45": 2,
+   "lead_big": 0,
+   "lead_sl50": 2,
+   "ens5": 3,
+   "ens6": 3,
+   "covB": true,
+   "shot": false
+  },
+  {
+   "sid": "S071",
+   "first_report": "2018-02-23",
+   "lead_sl45": 0,
+   "lead_big": 0,
+   "lead_sl50": 0,
+   "ens5": null,
+   "ens6": null,
+   "covB": false,
+   "shot": false
+  },
+  {
+   "sid": "S072",
+   "first_report": "2018-02-27",
+   "lead_sl45": 2,
+   "lead_big": 0,
+   "lead_sl50": 2,
+   "ens5": 2,
+   "ens6": 2,
+   "covB": true,
+   "shot": true
+  },
+  {
+   "sid": "S073",
+   "first_report": "2018-03-15",
+   "lead_sl45": 1,
+   "lead_big": 0,
+   "lead_sl50": 1,
+   "ens5": 3,
+   "ens6": 3,
+   "covB": true,
+   "shot": true
+  },
+  {
+   "sid": "S075",
+   "first_report": "2018-12-01",
+   "lead_sl45": 0,
+   "lead_big": 5,
+   "lead_sl50": 0,
+   "ens5": 3,
+   "ens6": 3,
+   "covB": false,
+   "shot": true
+  },
+  {
+   "sid": "S077",
+   "first_report": "2019-02-03",
+   "lead_sl45": 1,
+   "lead_big": 1,
+   "lead_sl50": 1,
+   "ens5": 2,
+   "ens6": 1,
+   "covB": false,
+   "shot": true
+  },
+  {
+   "sid": "S078",
+   "first_report": "2019-02-09",
+   "lead_sl45": 0,
+   "lead_big": 0,
+   "lead_sl50": 0,
+   "ens5": 2,
+   "ens6": 1,
+   "covB": false,
+   "shot": true
+  },
+  {
+   "sid": "S079",
+   "first_report": "2019-02-15",
+   "lead_sl45": 0,
+   "lead_big": 2,
+   "lead_sl50": 2,
+   "ens5": 2,
+   "ens6": 1,
+   "covB": false,
+   "shot": true
+  },
+  {
+   "sid": "S082",
+   "first_report": "2019-11-27",
+   "lead_sl45": 4,
+   "lead_big": 0,
+   "lead_sl50": 4,
+   "ens5": 4,
+   "ens6": 3,
+   "covB": true,
+   "shot": true
+  },
+  {
+   "sid": "S083",
+   "first_report": "2020-01-17",
+   "lead_sl45": 3,
+   "lead_big": 1,
+   "lead_sl50": 3,
+   "ens5": 6,
+   "ens6": 5,
+   "covB": true,
+   "shot": true
+  },
+  {
+   "sid": "S085",
+   "first_report": "2020-03-25",
+   "lead_sl45": 0,
+   "lead_big": 0,
+   "lead_sl50": 0,
+   "ens5": null,
+   "ens6": null,
+   "covB": false,
+   "shot": false
+  },
+  {
+   "sid": "S086",
+   "first_report": "2020-04-06",
+   "lead_sl45": 0,
+   "lead_big": 0,
+   "lead_sl50": 0,
+   "ens5": null,
+   "ens6": null,
+   "covB": false,
+   "shot": true
+  },
+  {
+   "sid": "S088",
+   "first_report": "2021-01-25",
+   "lead_sl45": 3,
+   "lead_big": 1,
+   "lead_sl50": 3,
+   "ens5": 3,
+   "ens6": 3,
+   "covB": true,
+   "shot": true
+  },
+  {
+   "sid": "S090",
+   "first_report": "2021-03-10",
+   "lead_sl45": 2,
+   "lead_big": 0,
+   "lead_sl50": 2,
+   "ens5": 1,
+   "ens6": null,
+   "covB": false,
+   "shot": true
+  },
+  {
+   "sid": "S091",
+   "first_report": "2021-03-15",
+   "lead_sl45": 2,
+   "lead_big": 0,
+   "lead_sl50": 2,
+   "ens5": null,
+   "ens6": null,
+   "covB": false,
+   "shot": true
+  },
+  {
+   "sid": "S092",
+   "first_report": "2021-12-14",
+   "lead_sl45": 1,
+   "lead_big": 3,
+   "lead_sl50": 4,
+   "ens5": 6,
+   "ens6": 6,
+   "covB": true,
+   "shot": true
+  },
+  {
+   "sid": "S093",
+   "first_report": "2021-12-25",
+   "lead_sl45": 4,
+   "lead_big": 3,
+   "lead_sl50": 4,
+   "ens5": 4,
+   "ens6": 2,
+   "covB": false,
+   "shot": false
+  },
+  {
+   "sid": "S095",
+   "first_report": "2022-03-05",
+   "lead_sl45": 2,
+   "lead_big": 0,
+   "lead_sl50": 2,
+   "ens5": null,
+   "ens6": null,
+   "covB": false,
+   "shot": false
+  },
+  {
+   "sid": "S097",
+   "first_report": "2022-11-09",
+   "lead_sl45": 0,
+   "lead_big": 2,
+   "lead_sl50": 0,
+   "ens5": 6,
+   "ens6": 5,
+   "covB": false,
+   "shot": true
+  },
+  {
+   "sid": "S099",
+   "first_report": "2022-12-11",
+   "lead_sl45": 0,
+   "lead_big": 0,
+   "lead_sl50": 0,
+   "ens5": 4,
+   "ens6": 4,
+   "covB": true,
+   "shot": true
+  },
+  {
+   "sid": "S103",
+   "first_report": "2023-01-15",
+   "lead_sl45": 1,
+   "lead_big": 1,
+   "lead_sl50": 1,
+   "ens5": 0,
+   "ens6": 0,
+   "covB": false,
+   "shot": true
+  },
+  {
+   "sid": "S106",
+   "first_report": "2023-02-22",
+   "lead_sl45": 4,
+   "lead_big": 1,
+   "lead_sl50": 4,
+   "ens5": 2,
+   "ens6": 2,
+   "covB": true,
+   "shot": true
+  },
+  {
+   "sid": "S107",
+   "first_report": "2023-03-05",
+   "lead_sl45": 2,
+   "lead_big": 0,
+   "lead_sl50": 2,
+   "ens5": 2,
+   "ens6": 2,
+   "covB": true,
+   "shot": true
+  },
+  {
+   "sid": "S111",
+   "first_report": "2024-01-03",
+   "lead_sl45": 2,
+   "lead_big": 0,
+   "lead_sl50": 2,
+   "ens5": null,
+   "ens6": null,
+   "covB": false,
+   "shot": false
+  },
+  {
+   "sid": "S112",
+   "first_report": "2024-01-07",
+   "lead_sl45": 2,
+   "lead_big": 2,
+   "lead_sl50": 2,
+   "ens5": 6,
+   "ens6": null,
+   "covB": false,
+   "shot": true
+  },
+  {
+   "sid": "S114",
+   "first_report": "2024-02-08",
+   "lead_sl45": 0,
+   "lead_big": 1,
+   "lead_sl50": 0,
+   "ens5": null,
+   "ens6": null,
+   "covB": false,
+   "shot": true
+  },
+  {
+   "sid": "S116",
+   "first_report": "2024-03-03",
+   "lead_sl45": 1,
+   "lead_big": 5,
+   "lead_sl50": 1,
+   "ens5": 7,
+   "ens6": 7,
+   "covB": true,
+   "shot": true
+  },
+  {
+   "sid": "S119",
+   "first_report": "2024-04-06",
+   "lead_sl45": 4,
+   "lead_big": 0,
+   "lead_sl50": 5,
+   "ens5": null,
+   "ens6": null,
+   "covB": false,
+   "shot": false
+  },
+  {
+   "sid": "S123",
+   "first_report": "2025-03-13",
+   "lead_sl45": 0,
+   "lead_big": 4,
+   "lead_sl50": 0,
+   "ens5": 7,
+   "ens6": 6,
+   "covB": true,
+   "shot": true
+  },
+  {
+   "sid": "S127",
+   "first_report": "2026-02-17",
+   "lead_sl45": 1,
+   "lead_big": 1,
+   "lead_sl50": 1,
+   "ens5": 5,
+   "ens6": 5,
+   "covB": true,
+   "shot": true
+  }
+ ],
+ "missed_extracts": [
+  {
+   "sid": "S064",
+   "days_before": 5,
+   "morning": "2017-01-05",
+   "sent": "2017-01-05 11:24:00+00:00",
+   "sl_min": 8000,
+   "valley": false,
+   "big": true,
+   "count": "6 of 21 (low)",
+   "sentences": [
+    "Elsewhere, impressive 4-6 inch rain totals abound in the Sierra with snow levels at 8000-8500 feet",
+    "Obviously very heavy snow is falling over the high country and the Winter Storm Warning will remain in effect"
+   ]
+  },
+  {
+   "sid": "S064",
+   "days_before": 4,
+   "morning": "2017-01-06",
+   "sent": "2017-01-06 10:47:00+00:00",
+   "sl_min": 6000,
+   "valley": false,
+   "big": true,
+   "count": "12 of 21 (HEADS-UP)",
+   "sentences": [
+    "Periods of heavy rain and high country heavy snow in the Sierra will be probable Saturday night through Monday morning",
+    "Snow levels will start out around 6000 feet and rise quickly to above 9000 feet by Saturday night",
+    "However, we are still expecting significant rainfall in the Sierra below the snow line"
+   ]
+  },
+  {
+   "sid": "S064",
+   "days_before": 3,
+   "morning": "2017-01-07",
+   "sent": "2017-01-06 23:37:00+00:00",
+   "sl_min": 6000,
+   "valley": false,
+   "big": true,
+   "count": "9 of 21 (low)",
+   "sentences": [
+    "Periods of heavy rain and high country heavy snow in the Sierra will be probable Saturday through Monday",
+    "Snow levels will start out around 6000 feet and rise quickly to above 9000 feet by Saturday night",
+    "Snow level in the Sierra should lower around 7kft Monday"
+   ]
+  },
+  {
+   "sid": "S064",
+   "days_before": 2,
+   "morning": "2017-01-08",
+   "sent": "2017-01-07 23:49:00+00:00",
+   "sl_min": 5500,
+   "valley": false,
+   "big": true,
+   "count": "21 of 21 (LATE)",
+   "sentences": [
+    "This will keep the threat of heavy snow above 9kft and maintain a threat of damaging weather to flash flooding in the mountains and areal flooding in the valley",
+    "Snow levels will lower to about 5500 feet in the Sierra Monday afternoon, then fluctuate little through Tuesday night"
+   ]
+  },
+  {
+   "sid": "S064",
+   "days_before": 1,
+   "morning": "2017-01-09",
+   "sent": "2017-01-08 22:15:00+00:00",
+   "sl_min": 6000,
+   "valley": false,
+   "big": false,
+   "count": "20 of 21 (LATE)",
+   "sentences": [
+    "Therefore, average snow levels should range just above 10000 feet but, will lower after the passage the cold front overnight to around 6000 feet"
+   ]
+  },
+  {
+   "sid": "S071",
+   "days_before": 5,
+   "morning": "2018-02-17",
+   "sent": "2018-02-17 11:51:00+00:00",
+   "sl_min": null,
+   "valley": false,
+   "big": false,
+   "count": "2 of 21 (low)",
+   "sentences": [
+    "Snow levels should lower down into the foothills, though no significant accumulating snow is expected with this system"
+   ]
+  },
+  {
+   "sid": "S071",
+   "days_before": 4,
+   "morning": "2018-02-18",
+   "sent": "2018-02-17 23:20:00+00:00",
+   "sl_min": null,
+   "valley": false,
+   "big": false,
+   "count": "4 of 21 (low)",
+   "sentences": [
+    "While cold air will filter down to the Grapevine by Monday, the lack of significant moisture may make it difficult for much accumulating snow during the event"
+   ]
+  },
+  {
+   "sid": "S071",
+   "days_before": 3,
+   "morning": "2018-02-19",
+   "sent": "2018-02-18 23:35:00+00:00",
+   "sl_min": null,
+   "valley": false,
+   "big": false,
+   "count": "1 of 21 (low)",
+   "sentences": [
+    "Clouds development from marginal instability will be the other saving grace, but will also produce spotty showers tonight as snow level could reach down into the foothills"
+   ]
+  },
+  {
+   "sid": "S071",
+   "days_before": 2,
+   "morning": "2018-02-20",
+   "sent": "2018-02-20 00:04:00+00:00",
+   "sl_min": 2000,
+   "valley": false,
+   "big": false,
+   "count": "3 of 21 (low)",
+   "sentences": [
+    "Snow levels have fallen below 2000 feet and there has been some accumulating snow on the roadways in the foothills causing travel difficulties"
+   ]
+  },
+  {
+   "sid": "S071",
+   "days_before": 1,
+   "morning": "2018-02-21",
+   "sent": "2018-02-20 23:35:00+00:00",
+   "sl_min": null,
+   "valley": false,
+   "big": false,
+   "count": "0 of 21 (low)",
+   "sentences": [
+    "Snow levels will remain very low during this period, so this feature will likely bring a renewed threat of accumulating snow to the lower foothills and Tehachapis"
+   ]
+  },
+  {
+   "sid": "S075",
+   "days_before": 5,
+   "morning": "2018-11-25",
+   "sent": "2018-11-25 11:57:00+00:00",
+   "sl_min": null,
+   "valley": false,
+   "big": true,
+   "count": "10 of 21 (low)",
+   "sentences": [
+    "Heavy snow accumulations are likely over the higher elevations of the Sierra during this time as well"
+   ]
+  },
+  {
+   "sid": "S075",
+   "days_before": 4,
+   "morning": "2018-11-26",
+   "sent": "2018-11-26 12:00:00+00:00",
+   "sl_min": 5500,
+   "valley": false,
+   "big": true,
+   "count": "10 of 21 (low)",
+   "sentences": [
+    "Rainfall will likely be heavy at times below the snow line, including over the recent burn scars towards Yosemite/Mariposa County, and these areas remain a concern for flash flooding/debris flow potential",
+    "Moderate to heavy snow is expected at and above the snow line in the Sierra Nevada",
+    "Snow levels will remain above 7,000 feet on Wednesday but will start to lower by Thursday as the cooler air begins to flow southeastward with the upper- level trough moving inland",
+    "Snow levels are expected to lower to around 5,500 feet by Thursday night, although most of the precipitation will be done by that point"
+   ]
+  },
+  {
+   "sid": "S075",
+   "days_before": 3,
+   "morning": "2018-11-27",
+   "sent": "2018-11-27 11:12:00+00:00",
+   "sl_min": 6000,
+   "valley": false,
+   "big": true,
+   "count": "13 of 21 (LATE)",
+   "sentences": [
+    "Expect heavy snow in the higher elevations of the Sierra Nevada Wednesday night into Thursday and moderate to heavy rain at times elsewhere",
+    "Snow levels will remain around 7,000 feet on Wednesday before falling to around 6,000 feet during Thursday",
+    "Afterward, or when most of the precipitation has ended, snow levels will continue to fall a little",
+    "Afterward, or mainly during Saturday and Saturday night, another colder system could potentially lower snow levels further, including down to the pass levels in Kern County"
+   ]
+  },
+  {
+   "sid": "S075",
+   "days_before": 2,
+   "morning": "2018-11-28",
+   "sent": "2018-11-28 00:49:00+00:00",
+   "sl_min": null,
+   "valley": false,
+   "big": true,
+   "count": "15 of 21 (LATE)",
+   "sentences": [
+    "Expect heavy snow in the higher elevations of the Sierra Nevada Wednesday night into Thursday and moderate to heavy rain at times elsewhere",
+    "While this first storm has the potential of providing the district with wetting precipitation, the second storm right behind the first will threaten the Central California Interior with significant rain and snow amounts",
+    "Winter Weather Watches in the form of possible Flash Flooding and Heavy Snow and have been posted for the foothills and higher terrain of the Sierra Nevada, respectively",
+    "In addition, the same storm has the potential of producing from one to two feet of snow across the Sierra Nevada (especially above 7000 feet) on Thursday as the bulk of moisture slams into the mountain range",
+    "Will keep the current Winter Storm Watch in effect for heavy mountain snow centered around Thursday when models show the best potential for high snow accumuation"
+   ]
+  },
+  {
+   "sid": "S075",
+   "days_before": 1,
+   "morning": "2018-11-29",
+   "sent": "2018-11-28 23:42:00+00:00",
+   "sl_min": 7000,
+   "valley": false,
+   "big": true,
+   "count": "18 of 21 (LATE)",
+   "sentences": [
+    "Heavy snow is expected in the higher elevations of the Sierra Nevada this evening into Thursday night, while moderate to heavy rain at times will fall elsewhere",
+    "As for snow, observation from across the Sierra Nevada continue to indicate snow levels at near 7000 to 8000 feet this afternoon",
+    "While snow levels will fall overnight, after the passage of the weak cold front, most of the heavier precipitation will have fallen"
+   ]
+  },
+  {
+   "sid": "S077",
+   "days_before": 5,
+   "morning": "2019-01-28",
+   "sent": "2019-01-28 10:03:00+00:00",
+   "sl_min": null,
+   "valley": false,
+   "big": false,
+   "count": "10 of 21 (low)",
+   "sentences": []
+  },
+  {
+   "sid": "S077",
+   "days_before": 4,
+   "morning": "2019-01-29",
+   "sent": "2019-01-29 11:46:00+00:00",
+   "sl_min": null,
+   "valley": false,
+   "big": false,
+   "count": "5 of 21 (low)",
+   "sentences": [
+    "The higher elevations above 7000 feet could see a few inches of snowfall"
+   ]
+  },
+  {
+   "sid": "S077",
+   "days_before": 3,
+   "morning": "2019-01-30",
+   "sent": "2019-01-30 11:55:00+00:00",
+   "sl_min": 5000,
+   "valley": false,
+   "big": true,
+   "count": "10 of 21 (low)",
+   "sentences": [
+    "Snow levels look to be around 7000-8000 feet with the front",
+    "Up to 2 feet of snow is expected with the Friday system and up to an additional foot or 2 is possible post frontal with strong upslope conditions on Saturday",
+    "Snow levels will drop to around 5000 feet behind the front on Saturday"
+   ]
+  },
+  {
+   "sid": "S077",
+   "days_before": 2,
+   "morning": "2019-01-31",
+   "sent": "2019-01-31 00:32:00+00:00",
+   "sl_min": null,
+   "valley": false,
+   "big": false,
+   "count": "12 of 21 (HEADS-UP)",
+   "sentences": [
+    "Therefore, confidence is high in the chances of measurable precipitation, but low on this storm able to produce significant rain/snow amounts across the Central California Interior"
+   ]
+  },
+  {
+   "sid": "S077",
+   "days_before": 1,
+   "morning": "2019-02-01",
+   "sent": "2019-01-31 23:59:00+00:00",
+   "sl_min": 3000,
+   "valley": false,
+   "big": true,
+   "count": "20 of 21 (LATE)",
+   "sentences": [
+    "A third system will move through Sunday into early next week for more precipitation and lower snow levels",
+    "Snow levels will be around 7000 feet during the bulk of the heavy snowfall through Saturday with up to 3 feet of new snow possible",
+    "This will be a much colder storm system with snow levels lowering to 3000-4000 feet on Monday"
+   ]
+  },
+  {
+   "sid": "S078",
+   "days_before": 5,
+   "morning": "2019-02-03",
+   "sent": "2019-02-03 07:43:00+00:00",
+   "sl_min": 2000,
+   "valley": false,
+   "big": true,
+   "count": "3 of 21 (low)",
+   "sentences": [
+    "The first system will continue to move through the area tonight with significant mountain snow, moderate to heavy rain, and strong winds at times",
+    "A second, but colder storm system will affect the region Monday and Tuesday which will drop snow levels significantly on Monday",
+    "Snow levels will run around 4500 ft in the north to around 5500 ft in the south ahead of the colder approaching system",
+    "By Monday night into Tuesday the colder system will drop snow levels to around 2 to 3 thousand feet"
+   ]
+  },
+  {
+   "sid": "S078",
+   "days_before": 4,
+   "morning": "2019-02-04",
+   "sent": "2019-02-03 23:06:00+00:00",
+   "sl_min": 4000,
+   "valley": false,
+   "big": true,
+   "count": "1 of 21 (low)",
+   "sentences": [
+    "A third, but colder storm system will affect the region Monday night and Tuesday which will drop snow levels significantly",
+    "Snow levels running around 5 to 6 thousand ft will lower to around 4 to 5 thousand ft tonight and additional significant accumulations of snow can be expected at the higher elevations",
+    "Snow levels will lower more significantly with this colder system moving through",
+    "Snow could fall as low as 2500 ft Tuesday and fall even further Wednesday as some showers linger behind the departing system",
+    "A Winter Storm Warning is in effect for the Sierra zones through 4 pm Tuesday for the additional heavy snow accumulation",
+    "A Winter Weather Advisory is also in effect for the Kern Co mountains through 4 am Wednesday for snow which may also accumulate on the passes by Tuesday as snow levels continue to lower"
+   ]
+  },
+  {
+   "sid": "S078",
+   "days_before": 3,
+   "morning": "2019-02-05",
+   "sent": "2019-02-04 21:52:00+00:00",
+   "sl_min": 2000,
+   "valley": false,
+   "big": false,
+   "count": "9 of 21 (low)",
+   "sentences": [
+    "Rain and mountain snow can be expected with snow levels lowering significantly tonight and Tuesday",
+    "The snow levels will be dropping to around 4000 this evening and by early tomorrow morning will be dropping to around 2000 feet"
+   ]
+  },
+  {
+   "sid": "S078",
+   "days_before": 2,
+   "morning": "2019-02-06",
+   "sent": "2019-02-05 21:20:00+00:00",
+   "sl_min": 2000,
+   "valley": false,
+   "big": false,
+   "count": "12 of 21 (HEADS-UP)",
+   "sentences": [
+    "Radar composites are scattered showers across our area, mainly from Fresno County northward with the snow level running around 2000 feet",
+    "With snow levels progged to be between 2500 and 3500 feet, the major passes in Kern County might be impacted by winter weather this weekend"
+   ]
+  },
+  {
+   "sid": "S078",
+   "days_before": 1,
+   "morning": "2019-02-07",
+   "sent": "2019-02-06 23:15:00+00:00",
+   "sl_min": null,
+   "valley": false,
+   "big": false,
+   "count": "18 of 21 (LATE)",
+   "sentences": [
+    "Snow levels look to be around 3000', so accumulating snowfall is possible into the foothills"
+   ]
+  },
+  {
+   "sid": "S079",
+   "days_before": 5,
+   "morning": "2019-02-09",
+   "sent": "2019-02-08 22:54:00+00:00",
+   "sl_min": 3000,
+   "valley": false,
+   "big": true,
+   "count": "9 of 21 (low)",
+   "sentences": [
+    "There is some concern for an inch or two of snow near I-5 in the Grapevine/Lebec areas tonight associated with the storm system coming through as snow levels could drop below 4,000 feet",
+    "The second storm system on Sunday could also produce some snow with lower snow levels around 3,000 feet, which could be hazardous for commuters on I-5 due to snow Sunday night",
+    "Both storm systems will produce snow in the mountains, with snow totals ranging in the 1-3 foot range in the Southern Sierra Nevada, with some local areas getting up to 4 feet of snow",
+    "The Sierra Nevada Foothills below 4,000 feet could receive some snow Sunday night, with a couple of inches possible"
+   ]
+  },
+  {
+   "sid": "S079",
+   "days_before": 4,
+   "morning": "2019-02-10",
+   "sent": "2019-02-09 22:52:00+00:00",
+   "sl_min": null,
+   "valley": false,
+   "big": false,
+   "count": "7 of 21 (low)",
+   "sentences": [
+    "This storm system is much colder than any storm system that has impacted Central California this year, which will result in low snow levels tonight and tomorrow",
+    "The chance of snow in the Southern Sierra Nevada Foothills has prompted us to issue a Winter Weather Advisory for foothills above 2,500 feet tonight",
+    "This storm system could produce some hydrologic concerns with the warm rain and rapidly increasing snow levels"
+   ]
+  },
+  {
+   "sid": "S079",
+   "days_before": 3,
+   "morning": "2019-02-11",
+   "sent": "2019-02-11 11:35:00+00:00",
+   "sl_min": 5500,
+   "valley": false,
+   "big": false,
+   "count": "6 of 21 (low)",
+   "sentences": [
+    "This system is also accompanied by a much warmer airmass which will push snow levels above 8000 feet by the time the heavier precipitation arrives Wednesday afternoon",
+    "This system will bring a period of moderate to heavy precipitation across our area Wednesday afternoon through Wednesday night with the precipitation becoming showery on Thursday as a cooler airmass pushes in and lowers the snow level to 5500 to 6000 feet"
+   ]
+  },
+  {
+   "sid": "S079",
+   "days_before": 2,
+   "morning": "2019-02-12",
+   "sent": "2019-02-12 10:46:00+00:00",
+   "sl_min": 5000,
+   "valley": false,
+   "big": true,
+   "count": "11 of 21 (HEADS-UP)",
+   "sentences": [
+    "By later on Thursday, colder air is progged to infiltrate the area from the northern low and this will bring down snow levels to around 5000 feet",
+    "This scenario certainly adds lots of concern at elevations below 8000 feet that very heavy rain will fall on the deep snow pack and the potential for significant flooding is real",
+    "This could bring another round of very low snow levels especially if the ECMWF solution pans out",
+    "There is a high potential for flooding and extremely heavy snow over the higher Sierra through Thursday night"
+   ]
+  },
+  {
+   "sid": "S079",
+   "days_before": 1,
+   "morning": "2019-02-13",
+   "sent": "2019-02-12 22:49:00+00:00",
+   "sl_min": 5000,
+   "valley": false,
+   "big": true,
+   "count": "18 of 21 (LATE)",
+   "sentences": [
+    "Due to the warm nature of the subtropical airmass. snow levels will rise rapidly Wednesday morning and will be near or just above 8000 feet in the afternoon",
+    "By later on Thursday, colder air is progged to infiltrate the area from the northern low and this will bring down snow levels to around 5000 feet",
+    "The next concern is for elevations below 8000 feet that heavy rain will fall on the deep snow pack",
+    "This could bring another round of very low snow levels by Sunday, although at this time precipitation amounts look light"
+   ]
+  },
+  {
+   "sid": "S085",
+   "days_before": 5,
+   "morning": "2020-03-19",
+   "sent": "2020-03-19 11:00:00+00:00",
+   "sl_min": 3000,
+   "valley": false,
+   "big": true,
+   "count": "9 of 21 (low)",
+   "sentences": [
+    "Rainfall amounts have mostly been a few hundredths of an inch or less, but as much as a couple of tenths has fallen in the Sierra north of Kings Canyon, with snow levels down as low as 4500 feet",
+    "Some of the developing shower activity will produce locally heavier precipitation amounts, but still, total rain and snow accumulations are forecast to remain below significant thresholds",
+    "This will mean more significant precipitation amounts, with a few feet of snow accumulation in the higher Sierra elevations during the first half of next week",
+    "By Wednesday, snow levels could drop down as low as around 3000 feet, where a few inches of snow may accumulate"
+   ]
+  },
+  {
+   "sid": "S085",
+   "days_before": 4,
+   "morning": "2020-03-20",
+   "sent": "2020-03-20 10:00:00+00:00",
+   "sl_min": 6000,
+   "valley": false,
+   "big": true,
+   "count": "4 of 21 (low)",
+   "sentences": [
+    "This storm will bring widespread precipitation to our area on Sunday night and Monday with snow levels ranging from 6000 to 7000 feet",
+    "Heavy snowfall will be possible above the snow line Sunday night and Monday"
+   ]
+  },
+  {
+   "sid": "S085",
+   "days_before": 3,
+   "morning": "2020-03-21",
+   "sent": "2020-03-21 08:49:00+00:00",
+   "sl_min": null,
+   "valley": false,
+   "big": false,
+   "count": "1 of 21 (low)",
+   "sentences": []
+  },
+  {
+   "sid": "S085",
+   "days_before": 2,
+   "morning": "2020-03-22",
+   "sent": "2020-03-22 10:23:00+00:00",
+   "sl_min": 3000,
+   "valley": false,
+   "big": false,
+   "count": "1 of 21 (low)",
+   "sentences": [
+    "Most of the precip is expected in the Sierra Tuesday night through Wednesday with snow levels falling to near 3000 feet Wednesday morning",
+    "Snow levels are also expected to lower to the major pass levels in the Kern County Mountains by Thursday morning"
+   ]
+  },
+  {
+   "sid": "S085",
+   "days_before": 1,
+   "morning": "2020-03-23",
+   "sent": "2020-03-23 09:59:00+00:00",
+   "sl_min": null,
+   "valley": false,
+   "big": false,
+   "count": "0 of 21 (low)",
+   "sentences": []
+  },
+  {
+   "sid": "S090",
+   "days_before": 5,
+   "morning": "2021-03-04",
+   "sent": "2021-03-04 11:43:00+00:00",
+   "sl_min": null,
+   "valley": false,
+   "big": false,
+   "count": "12 of 31 (low)",
+   "sentences": [
+    "Skiers should be delighted to know that these cold upper level troughs will produce generous snow in the Sierra above 6,000 feet next week"
+   ]
+  },
+  {
+   "sid": "S090",
+   "days_before": 4,
+   "morning": "2021-03-05",
+   "sent": "2021-03-05 10:50:00+00:00",
+   "sl_min": null,
+   "valley": false,
+   "big": false,
+   "count": "4 of 31 (low)",
+   "sentences": [
+    "In the Sierra above 5,000 feet, snow showers could bring a quick dusting to a couple of inches by midday Saturday",
+    "Considering the origin of this low pressure system over the Gulf of Alaska, the cold air associated with it will likely bring snow levels down to pass level at some point"
+   ]
+  },
+  {
+   "sid": "S090",
+   "days_before": 3,
+   "morning": "2021-03-06",
+   "sent": "2021-03-06 11:50:00+00:00",
+   "sl_min": null,
+   "valley": false,
+   "big": false,
+   "count": "2 of 31 (low)",
+   "sentences": []
+  },
+  {
+   "sid": "S090",
+   "days_before": 2,
+   "morning": "2021-03-07",
+   "sent": "2021-03-07 11:36:00+00:00",
+   "sl_min": 2500,
+   "valley": false,
+   "big": false,
+   "count": "11 of 31 (low)",
+   "sentences": [
+    "Given the fact that this system is out of the Gulf and AK, it will be a cold storm and snow levels will lower from 4000 to 4500 feet at the onset of precipitation on Tuesday to 2500 to 3000 feet by the time precipitation tapers off on Wednesday night"
+   ]
+  },
+  {
+   "sid": "S090",
+   "days_before": 1,
+   "morning": "2021-03-08",
+   "sent": "2021-03-07 21:39:00+00:00",
+   "sl_min": 3000,
+   "valley": false,
+   "big": false,
+   "count": "17 of 31 (HEADS-UP)",
+   "sentences": [
+    "Given the fact that this system is out of the Gulf and AK, it will be a cold storm and snow levels will lower from around 4000 feet at the onset of precipitation on Tuesday to around 3000 feet Tuesday night"
+   ]
+  },
+  {
+   "sid": "S091",
+   "days_before": 5,
+   "morning": "2021-03-09",
+   "sent": "2021-03-08 20:10:00+00:00",
+   "sl_min": null,
+   "valley": false,
+   "big": true,
+   "count": "1 of 31 (low)",
+   "sentences": [
+    "On the subject of snow, snow levels will be low with this system given its cold origins, which will minimize the threat of debris flow/flash flood across our mountains",
+    "Still, with the amount of instability there is potential of brief downpours before the snow level and even heavy snow showers above it"
+   ]
+  },
+  {
+   "sid": "S091",
+   "days_before": 4,
+   "morning": "2021-03-10",
+   "sent": "2021-03-09 21:21:00+00:00",
+   "sl_min": 2500,
+   "valley": false,
+   "big": true,
+   "count": "5 of 31 (low)",
+   "sentences": [
+    "A cold storm system will bring scattered showers to the district through Thursday with snow above 2,500 feet",
+    "Heavy snow accumulations are likely above 5.000 feet by Thursday evening",
+    "Snow levels will lower to about 3500 feet tonight, but could drop as low as 2500 feet in heavier showers Wednesday afternoon and evening"
+   ]
+  },
+  {
+   "sid": "S091",
+   "days_before": 3,
+   "morning": "2021-03-11",
+   "sent": "2021-03-10 21:15:00+00:00",
+   "sl_min": null,
+   "valley": false,
+   "big": true,
+   "count": "1 of 31 (low)",
+   "sentences": [
+    "A cold storm system will continue to bring scattered showers and isolated thunderstorms to the district through Thursday with snow above 2,500 feet",
+    "Heavy snow accumulations are likely above 5.000 feet by Thursday evening",
+    "This storm has already produced generous snow totals in the mountains since Tuesday evening and snow has been observed at elevations as low as 2500 feet",
+    "By late this morning up to 10 inches of snow had fallen in the vicinity of Bass Lake and a few automated gages in the Sierra above 7,000 feet reported new snow accumulations of a foot or more",
+    "Meanwhile, additional snow will fall at elevations above 2500 feet tonight and about 3500 feet on Thursday with associated hazardous winter impacts above these elevations for motorists",
+    "Whatever the case, elevations in the Sierra above 5,000 feet will probably receive several new inches of snow from this storm system by Monday evening"
+   ]
+  },
+  {
+   "sid": "S091",
+   "days_before": 2,
+   "morning": "2021-03-12",
+   "sent": "2021-03-11 22:06:00+00:00",
+   "sl_min": 2500,
+   "valley": false,
+   "big": true,
+   "count": "4 of 31 (low)",
+   "sentences": [
+    "Heavy snow accumulations are expected in the higher elevations of the Kern County mountains into this evening",
+    "Snow levels will remain around 3000 to 3500 feet in these areas until this evening, except could briefly lower towards 2500 feet at times with heavier showers",
+    "Another 1 to 3 inches of snow is possible from around 2500 to 4000 feet, with another 3 to 6 inches at the higher elevations towards Frazier Park and Mt Pinos",
+    "Snow levels will most likely rise above the pass levels in Kern County",
+    "Snow levels will be considerably higher upon arrival of this system, or around 5000-6000 feet",
+    "By Monday, there is a slight chance for rain and mountain snow as far south as Kern County, although snow levels by Monday will likely lower to around 4000 feet towards Yosemite and around 5000 feet to the south, including in Kern County and the southern Sierra Nevada for much of Tulare County"
+   ]
+  },
+  {
+   "sid": "S091",
+   "days_before": 1,
+   "morning": "2021-03-13",
+   "sent": "2021-03-12 21:51:00+00:00",
+   "sl_min": 2500,
+   "valley": false,
+   "big": false,
+   "count": "4 of 31 (low)",
+   "sentences": [
+    "Snow levels could reach as low as 3,000 feet by early Monday morning in the Kern County mountains, including towards Tehachapi and the Grapevine",
+    "Snow levels may be around 2,500 feet elsewhere, including into the Sierra Nevada foothills from Tulare County northward",
+    "The probabilities for lower elevation snow in the Sierra Nevada and Kern County mountains, as well as gusty winds in the Kern County desert and through/below the mountain passes are increasing significantly for Sunday night and Monday, compared to this time yesterday",
+    "In addition, our guidance (NBM) is showing at least a 70 percent chance of snow levels falling below 4,000 feet over much of the mountains"
+   ]
+  },
+  {
+   "sid": "S093",
+   "days_before": 5,
+   "morning": "2021-12-19",
+   "sent": "2021-12-19 11:50:00+00:00",
+   "sl_min": 7000,
+   "valley": false,
+   "big": true,
+   "count": "15 of 31 (low)",
+   "sentences": [
+    "Snow levels should be on rise with One to three feet of snow possible in the Sierra Nevada above 7,000 feet Tuesday night through Wednesday night"
+   ]
+  },
+  {
+   "sid": "S093",
+   "days_before": 4,
+   "morning": "2021-12-20",
+   "sent": "2021-12-20 00:37:00+00:00",
+   "sl_min": 3000,
+   "valley": false,
+   "big": false,
+   "count": "16 of 31 (HEADS-UP)",
+   "sentences": [
+    "Snow levels will start out rather high at around 7000 feet through Wednesday, but will lower to around 5000 feet on Thursday and possibly 3000 feet on Friday"
+   ]
+  },
+  {
+   "sid": "S093",
+   "days_before": 3,
+   "morning": "2021-12-21",
+   "sent": "2021-12-21 11:11:00+00:00",
+   "sl_min": 3500,
+   "valley": false,
+   "big": true,
+   "count": "13 of 31 (low)",
+   "sentences": [
+    "Snow levels will rise above 7000 feet in the warm southwesterly flow ahead of the approaching system",
+    "Larger accumulations of rain and snow will occur, and snow levels will lower as colder air moves into the region",
+    "By Thursday snow levels begin lowering and will be down to around 4000 ft by Friday, then as low as 3500 ft over the weekend",
+    "With additional widespread snow accumulations of 1 to 5 feet expected, A Winter Storm Warning has been issued for the Sierra north of Lake Isabella from Wednesday afternoon through Sunday afternoon"
+   ]
+  },
+  {
+   "sid": "S093",
+   "days_before": 2,
+   "morning": "2021-12-22",
+   "sent": "2021-12-22 08:29:00+00:00",
+   "sl_min": 3000,
+   "valley": false,
+   "big": true,
+   "count": "19 of 31 (LATE)",
+   "sentences": [
+    "Snow levels could fall to Kern County mountain pass levels Saturday night",
+    "Two to four feet of snow is likely in the Sierra Nevada above 5,000 feet, with isolated amounts up to six feet above 7,000 feet tonight through Friday afternoon",
+    "In the Sierra Nevada, snow levels will start at around 4,000 feet Saturday, before falling to about 3,000 feet Saturday night",
+    "In the Kern County mountains, snow levels will start at around 5,000 feet Saturday morning",
+    "Snow levels in the Kern County mountains could fall to pass levels Saturday afternoon or Saturday night, resulting in light snow along Interstate 5 over Tejon Pass and light snow along Highway 58 over Tehachapi Pass as early as Saturday afternoon and more likely Saturday night",
+    "In the Sierra Nevada, an additional one to two feet of snow is possible Saturday and Saturday night"
+   ]
+  },
+  {
+   "sid": "S093",
+   "days_before": 1,
+   "morning": "2021-12-23",
+   "sent": "2021-12-23 00:01:00+00:00",
+   "sl_min": 2500,
+   "valley": false,
+   "big": true,
+   "count": "24 of 31 (LATE)",
+   "sentences": [
+    "Heavy mountain snow and significant lower elevation rain will occur through the middle of next week",
+    "Snow levels will start out rather high with the first impulse due to the lower latitude origin of the airmass associated with the front",
+    "Area snow level radar data suggests the snow level starting out around 9000 feet this afternoon and model data suggests that the snow levels will stay in the 8000-9000 foot range through the next 24 hours or so as the warm, subtropical atmospheric river targets the forecast area",
+    "Total snowfall amounts in the Sierra above 7500 feet could reach to as much as 120+ inches over the higher terrain as the topography lines up perpendicular to the moist atmospheric river flow",
+    "This feature will have colder air and snow levels will begin to drop to as low as 2500-3500 feet on Sunday",
+    "Winter storm warning will remain in effect for the Sierra for higher elevation very heavy snow through Friday"
+   ]
+  },
+  {
+   "sid": "S095",
+   "days_before": 5,
+   "morning": "2022-02-27",
+   "sent": "2022-02-27 11:36:00+00:00",
+   "sl_min": 6000,
+   "valley": false,
+   "big": false,
+   "count": "1 of 31 (low)",
+   "sentences": [
+    "Several inches of snow could fall in the higher elevations with forecasted snow levels around 6000 feet"
+   ]
+  },
+  {
+   "sid": "S095",
+   "days_before": 4,
+   "morning": "2022-02-28",
+   "sent": "2022-02-28 10:52:00+00:00",
+   "sl_min": 6000,
+   "valley": false,
+   "big": false,
+   "count": "1 of 31 (low)",
+   "sentences": [
+    "Snow levels will run around 6000 feet for the duration of the system and a trace to about 2 inches of snowfall may be expected with localized amounts to around 4 inches",
+    "Again, the higher snowfall amounts will be in the northern parts of the area such as in the vicinity of the Yosemite National Park"
+   ]
+  },
+  {
+   "sid": "S095",
+   "days_before": 3,
+   "morning": "2022-03-01",
+   "sent": "2022-03-01 11:15:00+00:00",
+   "sl_min": null,
+   "valley": false,
+   "big": false,
+   "count": "6 of 31 (low)",
+   "sentences": []
+  },
+  {
+   "sid": "S095",
+   "days_before": 2,
+   "morning": "2022-03-02",
+   "sent": "2022-03-02 11:33:00+00:00",
+   "sl_min": 4000,
+   "valley": false,
+   "big": false,
+   "count": "3 of 31 (low)",
+   "sentences": [
+    "Therefore, we may be more concern with snow levels than rain and snow amounts",
+    "The subtropical nature the initial storm will maintain snow levels at or above 6000 feet through Friday",
+    "While the bulk of the storm\u2019s dynamic lift and moisture will have moved through, lingering showers and snow level below 4000 feet may cause problems on Interstate 5 and Highway 58 by Saturday morning"
+   ]
+  },
+  {
+   "sid": "S095",
+   "days_before": 1,
+   "morning": "2022-03-03",
+   "sent": "2022-03-03 08:48:00+00:00",
+   "sl_min": 1500,
+   "valley": false,
+   "big": false,
+   "count": "0 of 31 (low)",
+   "sentences": [
+    "The snow level will start at around 6,000 feet tonight, before falling to about 5,000 feet Friday morning",
+    "Four to eight inches of snow is expected above 5,000 feet late tonight through Friday evening",
+    "Snow levels will start at around 3,000 feet Friday night, before falling to around 1,500 feet Saturday morning",
+    "In the Sierra Nevada foothills, an inch or less of snow is likely from 1,500 feet to 4,000 feet Friday night through Saturday afternoon",
+    "One to three inches of snow is possible in the Sierra Nevada from 4,000 feet to 5,000 feet Friday night through Saturday evening",
+    "Three to six inches of snow is conceivable in the Sierra Nevada above 5,000 feet Friday night through Saturday evening"
+   ]
+  },
+  {
+   "sid": "S097",
+   "days_before": 5,
+   "morning": "2022-11-03",
+   "sent": "2022-11-03 07:27:00+00:00",
+   "sl_min": null,
+   "valley": false,
+   "big": false,
+   "count": "22 of 31 (HEADS-UP)",
+   "sentences": []
+  },
+  {
+   "sid": "S097",
+   "days_before": 4,
+   "morning": "2022-11-04",
+   "sent": "2022-11-04 09:54:00+00:00",
+   "sl_min": 3000,
+   "valley": true,
+   "big": true,
+   "count": "17 of 31 (HEADS-UP)",
+   "sentences": [
+    "In terms of snow, snow levels are expected to start around 8500 feet Sunday afternoon and fall to about 5000 feet by late Monday morning as the cold front passes through",
+    "This slow moving storm is forecast to bring 2-3 feet of snow in the Sierra Nevada through Wednesday morning, with isolated accumulations up to 4 feet above 8000 feet, so a Winter Storm Watch has been issued Sunday PM through Wednesday AM in the Sierra Nevada",
+    "NBM has snow levels dropping to about 4500 feet in a few areas Tuesday afternoon, to as low as 3000 feet by mid morning Wednesday, which could bring a couple of inches of snow across Yosemite Valley"
+   ]
+  },
+  {
+   "sid": "S097",
+   "days_before": 3,
+   "morning": "2022-11-05",
+   "sent": "2022-11-05 09:41:00+00:00",
+   "sl_min": 3000,
+   "valley": false,
+   "big": false,
+   "count": "21 of 31 (LATE)",
+   "sentences": [
+    "Precipitation amounts should not be heavy with a couple of tenths possible and a high snow level above 8kft",
+    "The snow level will begin 8000-9000 feet on Sunday then lower to 6000-7000 feet Sunday night",
+    "Snow levels continue to lower to 5000-6000 feet on Monday, 4000-5000 feet Monday night and Tuesday, then 3000-3500 feet on Tuesday night and Wednesday",
+    "Total snow accumulations may reach 3 to 4 feet above 7000 feet, 2 to 3 feet from 5000-7000 feet, and 1 to 2 feet from 4000-5000 feet"
+   ]
+  },
+  {
+   "sid": "S097",
+   "days_before": 2,
+   "morning": "2022-11-06",
+   "sent": "2022-11-06 10:29:00+00:00",
+   "sl_min": 4000,
+   "valley": false,
+   "big": true,
+   "count": "29 of 31 (LATE)",
+   "sentences": [
+    "Precipitation amounts should not be heavy with a couple of tenths possible over the Central sierra and a high snow level around 8kft",
+    "Total accumulations around 4 feet are possible in the higher elevations, with as much as 1-2 feet down around 4000 ft as snow levels lower with the incoming storm system",
+    "By later Monday, significant snow amounts begin to accumulate at the higher elevations in Kern County, with as much as 7-14 inches on the highest peaks",
+    "As snow levels drops to pass level Tuesday night through Wednesday, we could see snow impacting travel over the passes of Kern County"
+   ]
+  },
+  {
+   "sid": "S097",
+   "days_before": 1,
+   "morning": "2022-11-07",
+   "sent": "2022-11-07 10:41:00+00:00",
+   "sl_min": null,
+   "valley": false,
+   "big": true,
+   "count": "28 of 31 (LATE)",
+   "sentences": [
+    "Impressive snow amounts are forecast over the Sierra Nevada with 4 to 6 feet above 8,000 feet",
+    "Snow amounts from 2 to 5 feet are possible from 5,000 to 8,000 feet and up to 1 foot of snow down to 4,000 feet",
+    "Snowfall over the Kern County mountains is expected to range from 6 to 12 inches above 5,500 feet and from 2 to 5 inches from 4,500 to 5,500 feet",
+    "The snow level is forecast to fall to around the major highway pass levels late Tuesday night into Wednesday morning"
+   ]
+  },
+  {
+   "sid": "S103",
+   "days_before": 5,
+   "morning": "2023-01-09",
+   "sent": "2023-01-09 08:49:00+00:00",
+   "sl_min": null,
+   "valley": false,
+   "big": false,
+   "count": "3 of 31 (low)",
+   "sentences": [
+    "Periods of moderate to heavy rains will be likely through the morning and afternoon hours with heavy amounts of high elevation snow above 8,000 feet",
+    "Snowfall will be near 2 to 8 feet for lower mountain elevations with upwards of 10 to 12 feet possible for elevations above 8,000 feet"
+   ]
+  },
+  {
+   "sid": "S103",
+   "days_before": 4,
+   "morning": "2023-01-10",
+   "sent": "2023-01-10 10:00:00+00:00",
+   "sl_min": 4000,
+   "valley": false,
+   "big": false,
+   "count": "15 of 31 (low)",
+   "sentences": [
+    "Radar composites are showing some light showers over the Sierra Nevada at this time with Mesowest indicating the snow level running between 7500 and 8000 feet",
+    "As the cold front pushes through our area, the snow level is progged to plunge to around 4000 feet over Yosemite Park to around 5000 feet near the Grapevine"
+   ]
+  },
+  {
+   "sid": "S103",
+   "days_before": 3,
+   "morning": "2023-01-11",
+   "sent": "2023-01-11 11:37:00+00:00",
+   "sl_min": null,
+   "valley": false,
+   "big": false,
+   "count": "12 of 31 (low)",
+   "sentences": []
+  },
+  {
+   "sid": "S103",
+   "days_before": 2,
+   "morning": "2023-01-12",
+   "sent": "2023-01-12 11:55:00+00:00",
+   "sl_min": null,
+   "valley": false,
+   "big": false,
+   "count": "13 of 31 (low)",
+   "sentences": []
+  },
+  {
+   "sid": "S103",
+   "days_before": 1,
+   "morning": "2023-01-13",
+   "sent": "2023-01-13 10:52:00+00:00",
+   "sl_min": 4000,
+   "valley": false,
+   "big": true,
+   "count": "14 of 31 (low)",
+   "sentences": [
+    "This will combine with the abundant moisture and bring our area another period of moderate to heavy precipitation with heavy snowfall possible above 6000 feet",
+    "A Winter Storm Warning remains in effect for the Sierra Nevada between 1000 am PST Saturday and 400 am Tuesday as a second system is progged to move through our area during Martin Luther King holiday and bring additional snowfall to the Sierra Nevada",
+    "Between 1.50 and 2.50 inches of additional liquid precipitation is expected across the Sierra Nevada with the total snowfall from the two systems combined expected to reach 2 to 4 feet with local amounts up to 5 feet above 6000 feet",
+    "Snow levels are expected to be a bit lower with the second system and will lower to around 4000 feet by Monday evening with light snowfall possible along the major passes in Kern County on Monday evening"
+   ]
+  },
+  {
+   "sid": "S111",
+   "days_before": 5,
+   "morning": "2023-12-28",
+   "sent": "2023-12-27 23:23:00+00:00",
+   "sl_min": 6000,
+   "valley": false,
+   "big": false,
+   "count": "1 of 31 (low)",
+   "sentences": [
+    "Snowfall remains a possibility for the Sierra Nevada, mainly in areas including and around Yosemite National Park",
+    "However, there is a low chance (20-40%) for greater than 2\u201d over the next 24 hours with snow levels largely above 6000 to 7000 feet",
+    "However a combination of greater moisture and snow levels below and 6000 feet will lead to an increased likelihood of higher and more widespread accumulations"
+   ]
+  },
+  {
+   "sid": "S111",
+   "days_before": 4,
+   "morning": "2023-12-29",
+   "sent": "2023-12-29 10:20:00+00:00",
+   "sl_min": 6000,
+   "valley": false,
+   "big": false,
+   "count": "0 of 31 (low)",
+   "sentences": [
+    "Much of the Sierra Nevada is progged to pick up between 0.75 and 1.5 inches of liquid precipitation with the snow level between 6000 and 6500 feet"
+   ]
+  },
+  {
+   "sid": "S111",
+   "days_before": 3,
+   "morning": "2023-12-30",
+   "sent": "2023-12-30 10:25:00+00:00",
+   "sl_min": null,
+   "valley": false,
+   "big": true,
+   "count": "0 of 31 (low)",
+   "sentences": [
+    "A storm system will move through the area today, bringing rain and afternoon thunderstorms across the San Joaquin Valley and snow to Sierra Nevada elevations of 6,000 feet or higher from Yosemite National Park down to Tulare County",
+    "Yet, moderate precipitation will make it over the Coastal Range as moderate to locally heavy snow falls across the Sierra Nevada today",
+    "Will monitor the situation for higher precipitation values and conditions that are still favorable for advisory level snowfall above 6000 feet today",
+    "Currently, NBM is showing probability of exceedance of reaching 4 inches of new snow at 60 percent near 6000 feet and closer to 90 percent for higher elevations"
+   ]
+  },
+  {
+   "sid": "S111",
+   "days_before": 2,
+   "morning": "2023-12-31",
+   "sent": "2023-12-31 10:15:00+00:00",
+   "sl_min": 4500,
+   "valley": false,
+   "big": false,
+   "count": "0 of 31 (low)",
+   "sentences": [
+    "An upper level low pressure system will bring valley rain and mountain snow to the area on Wednesday and Wednesday night, with a 40% Probability of snow levels at 4500 feet, along Tejon Pass/I-5, Wednesday night into Thursday morning",
+    "The incoming system is progged to push through CA tonight and bring a chance of mountain showers to our area with the snow level around 5500 feet",
+    "There is also a 40% probability that snow levels fall to 4500 feet Wednesday night into Thursday morning, especially along I-5 along Tejon Pass and SR 58 along Tehachapi Pass and adversely impact travel"
+   ]
+  },
+  {
+   "sid": "S111",
+   "days_before": 1,
+   "morning": "2024-01-01",
+   "sent": "2024-01-01 11:35:00+00:00",
+   "sl_min": 4000,
+   "valley": false,
+   "big": false,
+   "count": "3 of 31 (low)",
+   "sentences": [
+    "Disturbance on Wednesday and Thursday brings rain with snow levels as low as 4,000 feet",
+    "These lower snow levels can impact Tehachapi and Tejon Passes",
+    "Unsetteld conditions will continue into next weekend bringing more rain and snow levels that reach into the foothills below 4000 feet",
+    "Listed below are NBM probabilities of a wetting rain (a tenth of an inch) which could lead toward having similar products with lower snow levels as cold air from the previous storm now lingers over the region",
+    "NBM precipitation type still favors rain at 4000 feet as probability of precipitation type being snow is less then 20 percent"
+   ]
+  },
+  {
+   "sid": "S112",
+   "days_before": 5,
+   "morning": "2024-01-01",
+   "sent": "2024-01-01 11:35:00+00:00",
+   "sl_min": 4000,
+   "valley": false,
+   "big": false,
+   "count": "5 of 31 (low)",
+   "sentences": [
+    "Disturbance on Wednesday and Thursday brings rain with snow levels as low as 4,000 feet",
+    "These lower snow levels can impact Tehachapi and Tejon Passes",
+    "Unsetteld conditions will continue into next weekend bringing more rain and snow levels that reach into the foothills below 4000 feet",
+    "Listed below are NBM probabilities of a wetting rain (a tenth of an inch) which could lead toward having similar products with lower snow levels as cold air from the previous storm now lingers over the region",
+    "NBM precipitation type still favors rain at 4000 feet as probability of precipitation type being snow is less then 20 percent"
+   ]
+  },
+  {
+   "sid": "S112",
+   "days_before": 4,
+   "morning": "2024-01-02",
+   "sent": "2024-01-02 11:10:00+00:00",
+   "sl_min": 3000,
+   "valley": false,
+   "big": false,
+   "count": "6 of 31 (low)",
+   "sentences": [
+    "Snow levels will start at 5,000 and drop to 4,000",
+    "Elevations above 6,000 feet could see 12 inches or more of snow",
+    "Snow levels will be lower than the first storm, beginning at 4,000 feet and dropping to 3,000, again bringing potential light snow to the Tejon and Tehachapi passes",
+    "Snow levels will lower from the last system that impacted the area",
+    "Snow levels will start out around 5,500 feet on Tuesday night but lower to around 4,000 feet by Thursday morning",
+    "These snow levels are right at Kern highway passes such as Tejon and Tehachapi, and travel along these highways may be impacted",
+    "NBM probabilities show a 70% chance or higher of elevations above 6,000 feet receiving 12 inches of snow or more",
+    "While storm totals will be lower than the first storm, snow levels will be lower as well, starting at 4,000 feet and then lowering to around 3,000 feet by Sunday evening"
+   ]
+  },
+  {
+   "sid": "S112",
+   "days_before": 3,
+   "morning": "2024-01-03",
+   "sent": "2024-01-03 08:12:00+00:00",
+   "sl_min": 4000,
+   "valley": false,
+   "big": true,
+   "count": "4 of 31 (low)",
+   "sentences": [
+    "Snow amounts up to 18 inches in the Sierra Nevada above 6,000 feet today and tonight",
+    "Snow amounts up to 6 inches in the Kern County mountains above 4,500 feet today and tonight",
+    "Snow levels in the Sierra Nevada will drop to around 4,000 feet this morning",
+    "Snow accumulations of 12 to 18 inches expected in the Sierra Nevada above 6,000 feet today and tonight",
+    "Total snow of 6 to 12 inches anticipated in the Sierra Nevada from 5,000 feet to 6,000 feet today and tonight",
+    "Snow accumulations of 3 to 6 inches expected in the Sierra Nevada from 4,000 feet to 5,000 feet today and tonight",
+    "Farther south, in Kern County, the snow level should bottom out at around 4,500 feet",
+    "Total snow accumulations of 3 to 6 inches anticipated in the Kern County mountains above 4,500 feet today and tonight",
+    "This atmospheric disturbance will be responsible for low snow levels"
+   ]
+  },
+  {
+   "sid": "S112",
+   "days_before": 2,
+   "morning": "2024-01-04",
+   "sent": "2024-01-04 09:59:00+00:00",
+   "sl_min": 2500,
+   "valley": false,
+   "big": true,
+   "count": "8 of 31 (low)",
+   "sentences": [
+    "A colder storm system with 10 inches or more of snow in the Sierra Nevada at elevations above 4,000 feet will impact the area Saturday through Sunday morning",
+    "Snow levels with this system will drop to around 2,500 feet, resulting in the possibility of hazardous travel over the Kern County mountain passes Saturday night through Sunday morning",
+    "This storm system being colder will result in snow levels being lower than the last storm",
+    "Snow levels will begin at 4,000 feet and end at around 2,500 feet",
+    "Elevations at 4,000 feet and higher have around a 40% chance or higher of 8 inches of snow accumulation",
+    "At elevations above 6,000 feet, there is the possibility of 12 to 18 inches of snow",
+    "In the Sierra Crest, at above 8,000 feet, isolated snow accumulations of above 18 inches are possible",
+    "Additionally, due to snow levels being so low, there are chances of light snow accumulations along the Kern County mountain passes, which has the potential to impact weekend travel"
+   ]
+  },
+  {
+   "sid": "S112",
+   "days_before": 1,
+   "morning": "2024-01-05",
+   "sent": "2024-01-05 10:05:00+00:00",
+   "sl_min": 2500,
+   "valley": true,
+   "big": true,
+   "count": "1 of 31 (low)",
+   "sentences": [
+    "A colder storm system with 10 inches or more of snow in the Sierra Nevada at elevations above 4,000 feet will impact the area Saturday through Sunday morning",
+    "Snow levels with this system will drop to around 2,500 feet, resulting in the possibility of hazardous travel over the Kern County mountain passes Saturday evening through Sunday morning",
+    "Snow levels will begin at 4,000 feet and drop to around 2,500 feet by Sunday morning",
+    "High wind gusts will lead to blowing snow and decreased visibilities, making travel very difficult to impossible - as such, a Winter Storm Warning has been issued for the Sierra Nevada above 4,000 feet from 10am Saturday through 10am Sunday",
+    "Currently, areas above 4,000 feet have a 45% chance or greater of seeing 8 inches of snow or more",
+    "Here are specific probabilities that certain Sierra Nevada locations will see 8 inches of snow or more through Sunday morning: Tioga Pass: 69% Yosemite Valley: 46% Badger Pass Ski Area: 80% Wawona: 46% Huntington Lake: 86% Shaver Lake: 52% Lodgepole: 93% Grant Grove: 82%",
+    "Elevations above 6,000 feet have a 35% chance or higher of seeing 12 or more inches of snow",
+    "Additionally, since snow levels get down to 2,500 feet, there is a 30% chance or higher for some areas in and near the Kern County mountain passes to see an inch or less of snow"
+   ]
+  },
+  {
+   "sid": "S114",
+   "days_before": 5,
+   "morning": "2024-02-02",
+   "sent": "2024-02-02 11:30:00+00:00",
+   "sl_min": 4000,
+   "valley": false,
+   "big": true,
+   "count": "3 of 31 (low)",
+   "sentences": [
+    "1.Moderate to Major winter storm impacts in the Sierra nevada above 5,000 feet through this evening due to snow amounts up to three feet",
+    "In addition, the Winter Storm Warning will remain in effect through today as ensemble show snow level nearing the 4000 foot line",
+    "As for the Winter Storm Warning, this products remains based on snow levels and amounts",
+    "Ensemble have been showing the influx of cold air behind the front as show a weak possibility of having snow levels reach 4000 feet this morning"
+   ]
+  },
+  {
+   "sid": "S114",
+   "days_before": 4,
+   "morning": "2024-02-03",
+   "sent": "2024-02-03 11:55:00+00:00",
+   "sl_min": null,
+   "valley": false,
+   "big": false,
+   "count": "4 of 31 (low)",
+   "sentences": [
+    "Extreme winter storm impacts in the Sierra nevada above 5,000 feet Saturday night through Sunday night due to snow load and snow amounts up to six feet"
+   ]
+  },
+  {
+   "sid": "S114",
+   "days_before": 3,
+   "morning": "2024-02-04",
+   "sent": "2024-02-04 10:33:00+00:00",
+   "sl_min": null,
+   "valley": false,
+   "big": true,
+   "count": "1 of 31 (low)",
+   "sentences": [
+    "Extreme winter storm impacts in the Sierra Nevada above 5,000 feet Saturday night through Sunday night due to snow load and snow amounts up to six feet",
+    "In the Sierra Nevada above 5,000 feet, heavy snowfall totaling 4-6 feet will occur alongside high winds, creating blowing snow and significant travel issues"
+   ]
+  },
+  {
+   "sid": "S114",
+   "days_before": 2,
+   "morning": "2024-02-05",
+   "sent": "2024-02-05 09:44:00+00:00",
+   "sl_min": null,
+   "valley": false,
+   "big": false,
+   "count": "2 of 31 (low)",
+   "sentences": [
+    "Extreme winter storm impacts in the Sierra Nevada above 5,000 feet through Monday night due to snow load and snow amounts up to six feet"
+   ]
+  },
+  {
+   "sid": "S114",
+   "days_before": 1,
+   "morning": "2024-02-06",
+   "sent": "2024-02-06 08:46:00+00:00",
+   "sl_min": null,
+   "valley": false,
+   "big": true,
+   "count": "0 of 31 (low)",
+   "sentences": [
+    "Major winter storm impacts are expected in the Tulare County portion of the Sierra Nevada today through Thursday morning due to snow amounts up to two feet",
+    "The snow level may fall to pass elevations in Kern County Thursday morning"
+   ]
+  }
+ ]
+}

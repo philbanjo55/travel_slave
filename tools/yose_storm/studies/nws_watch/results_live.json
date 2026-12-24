@@ -1,0 +1,247 @@
+{
+ "valley point": {
+  "updated": "2026-12-24T20:00:00+00:00",
+  "alerts": []
+ },
+ "zone CAZ324 Yosemite Valley": {
+  "updated": "2026-12-24T20:00:18+00:00",
+  "alerts": []
+ },
+ "zone CAZ323 Yosemite NP outside of the valley": {
+  "updated": "2026-12-24T20:00:24+00:00",
+  "alerts": [
+   {
+    "event": "Winter Weather Advisory",
+    "sent": "2026-12-24T01:27:00-08:00",
+    "onset": "2026-12-24T22:00:00-08:00",
+    "ends": "2026-12-25T16:00:00-08:00",
+    "vtec": [
+     "/O.CON.KHNX.WW.Y.0011.261225T0600Z-261226T0000Z/"
+    ],
+    "zones": [
+     "CAZ323"
+    ],
+    "what": "Snow expected with Winter Storm Severity Index at Minor to Moderate Levels. Above 6000 feet, total snow accumulations between 3 and 5 inches, up to 8 inches at the highest elevations. Winds gusting as high as 45 mph. ",
+    "lowest_height_ft": 6000,
+    "floor_amount_in": null
+   }
+  ]
+ },
+ "point": {
+  "grid": "HNX/67,143",
+  "forecast_zone": "CAZ324",
+  "county": "CAC043",
+  "fire_zone": "CAZ592"
+ },
+ "grid": {
+  "elevation_m": 1450.848,
+  "above_floor_m": 231,
+  "updated": "2026-12-24T18:56:18+00:00",
+  "periods": [
+   {
+    "start": "Thu 24 Dec 22:00",
+    "water_mm": 2.3,
+    "snow_in": 0.0,
+    "snow_level_ft": [
+     3400,
+     3100
+    ]
+   },
+   {
+    "start": "Fri 25 Dec 04:00",
+    "water_mm": 10.7,
+    "snow_in": 3.6,
+    "snow_level_ft": [
+     3300,
+     4500
+    ]
+   },
+   {
+    "start": "Fri 25 Dec 10:00",
+    "water_mm": 0.3,
+    "snow_in": 0.0,
+    "snow_level_ft": [
+     4800,
+     5300
+    ]
+   },
+   {
+    "start": "Fri 25 Dec 22:00",
+    "water_mm": 0.5,
+    "snow_in": 0.1,
+    "snow_level_ft": [
+     3600,
+     3800
+    ]
+   },
+   {
+    "start": "Sat 26 Dec 04:00",
+    "water_mm": 0.5,
+    "snow_in": 0.1,
+    "snow_level_ft": [
+     3800,
+     4000
+    ]
+   },
+   {
+    "start": "Sat 26 Dec 10:00",
+    "water_mm": 19.3,
+    "snow_in": 0.8,
+    "snow_level_ft": [
+     5100,
+     5600
+    ]
+   },
+   {
+    "start": "Sat 26 Dec 16:00",
+    "water_mm": 18.0,
+    "snow_in": 0.2,
+    "snow_level_ft": [
+     5700,
+     5100
+    ]
+   },
+   {
+    "start": "Mon 28 Dec 10:00",
+    "water_mm": 3.3,
+    "snow_in": 0.1,
+    "snow_level_ft": [
+     5800,
+     6000
+    ]
+   },
+   {
+    "start": "Mon 28 Dec 16:00",
+    "water_mm": 6.3,
+    "snow_in": 0.3,
+    "snow_level_ft": [
+     5800,
+     5000
+    ]
+   },
+   {
+    "start": "Mon 28 Dec 22:00",
+    "water_mm": 0.5,
+    "snow_in": 0.1,
+    "snow_level_ft": [
+     4800,
+     4700
+    ]
+   },
+   {
+    "start": "Tue 29 Dec 04:00",
+    "water_mm": 0.3,
+    "snow_in": 0.1,
+    "snow_level_ft": [
+     4500,
+     4300
+    ]
+   },
+   {
+    "start": "Tue 29 Dec 10:00",
+    "water_mm": 3.8,
+    "snow_in": 0.4,
+    "snow_level_ft": [
+     5100,
+     5500
+    ]
+   },
+   {
+    "start": "Tue 29 Dec 16:00",
+    "water_mm": 11.4,
+    "snow_in": 0.6,
+    "snow_level_ft": [
+     5500,
+     5500
+    ]
+   },
+   {
+    "start": "Tue 29 Dec 22:00",
+    "water_mm": 22.6,
+    "snow_in": 2.5,
+    "snow_level_ft": [
+     5700,
+     6000
+    ]
+   },
+   {
+    "start": "Wed 30 Dec 04:00",
+    "water_mm": 25.9,
+    "snow_in": 2.8,
+    "snow_level_ft": [
+     6300,
+     6600
+    ]
+   },
+   {
+    "start": "Wed 30 Dec 10:00",
+    "water_mm": 26.9,
+    "snow_in": 0.7,
+    "snow_level_ft": [
+     6900,
+     7000
+    ]
+   },
+   {
+    "start": "Wed 30 Dec 16:00",
+    "water_mm": 24.9,
+    "snow_in": 0.0,
+    "snow_level_ft": [
+     7000,
+     7000
+    ]
+   },
+   {
+    "start": "Wed 30 Dec 22:00",
+    "water_mm": 24.6,
+    "snow_in": 0.0,
+    "snow_level_ft": [
+     6900,
+     6800
+    ]
+   },
+   {
+    "start": "Thu 31 Dec 04:00",
+    "water_mm": 22.6,
+    "snow_in": 1.3,
+    "snow_level_ft": [
+     6700,
+     6600
+    ]
+   },
+   {
+    "start": "Thu 31 Dec 10:00",
+    "water_mm": 19.3,
+    "snow_in": 1.6,
+    "snow_level_ft": [
+     6500,
+     6500
+    ]
+   },
+   {
+    "start": "Thu 31 Dec 16:00",
+    "water_mm": 18.0,
+    "snow_in": null,
+    "snow_level_ft": [
+     6500,
+     null
+    ]
+   }
+  ],
+  "snowfall_total_in": 15.3
+ },
+ "afd": {
+  "issued": "2026-12-24T12:29:00+00:00",
+  "lowest_snow_level_ft": null,
+  "lowest_height_ft": 4000,
+  "sentences": [
+   "Above average confidence for a multi-day heavy rain and snow event starting next Wednesday",
+   "In terms of snowfall, the majority of snowfall is expected in our northern Sierra regions, with only minor snowfall accumulations further south along the Sierra",
+   "The probability of greater than 4 inches of snowfall is around 55 to 70% above 7500 feet in elevation in the northern Sierra, with only a 30 to 50% chance for greater than 8 inches of snowfall in the highest elevations of our far northern Sierra zone",
+   "In the edge of our forecast area, strong wind gusts greater than 50 mph remain possible above 10000 feet in elevation (around 45 to 65%), resulting in potential for blowing snow",
+   "In areas above 8000 feet in elevation, there is about a 55 to 75% chance for at least 10 inches of snow, with even greater totals in the highest elevations",
+   "The lowest elevations for a trace of snow with the first storm system would be around 4000 feet in elevation, while with the second storm system the lowest values would be around 5000 feet",
+   "For the high Sierra, the chances for at least 2 feet of snow over 24 hours within the same timeframe are around 70 to 90%. While all signs are point towards a strong system by mid- week next week, this is still several days out and conditions are subject to change"
+  ]
+ }
+}
