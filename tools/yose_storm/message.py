@@ -22,8 +22,10 @@ def D(s): return s if isinstance(s, dt.date) else dt.date.fromisoformat(s)
 def f(x): x = D(x); return f"{x:%a} {x.day} {x:%b}"
 def inches(v):
     v = float(v)
-    return f"{v:.1f}" if v < 5 else str(int(v + 0.5))
+    return f"{v:.1f}" if round(v, 1) < 5 else str(int(v + 0.5))
 def other(src): return 'gefs' if src == 'ecmwf' else 'ecmwf'
+
+def of(c, n): return f"only {c} of {n}" if n and c / n < 0.2 else f"{c} of {n}"
 
 def counts(W, bar=False):
     s = f"{W['calling']} of {W['counted']} {NAME[W['source']]} versions"
@@ -32,18 +34,23 @@ def counts(W, bar=False):
         s += f" ({a} over the bar of {b})" if a > 0 else f" (right at the bar of {b})" if a == 0 else f" ({-a} short of the fly bar of {b})"
     o = W.get('other_forecast') or {}; on = NAME[other(W['source'])]
     if o.get('calling') is None or not o.get('counted'): s += f"; the {on} forecast was not read."
-    else: s += f"; the {on} forecast {o['calling']} of {o['counted']}" + (", under 6 in 10." if o['calling'] / o['counted'] < 0.6 else ".")
+    else: s += f"; the {on} forecast {of(o['calling'], o['counted'])}" + (", under 6 in 10." if 0.2 <= o['calling'] / o['counted'] < 0.6 else ".")
     return s
 
-def clear_line(W, home=True):
-    likely = W['clear_day_most_likely']; alt = [x for x in W['clear_day_window'] if x != likely]
-    s = f"Clear morning most likely {f(likely)}" + (f" (could be {f(alt[0])})" if alt else '') + '.'
-    return s + (f" Stay through {f(W['stay_through'])}; fly home {f(W['fly_home_from'])} or later." if home else '')
+def clear_line(W, home=True, stay=True):
+    likely = W['clear_day_most_likely']; win = W['clear_day_window']; alt = [x for x in win if x != likely]
+    n_alt = None
+    if alt: n_alt = W.get('versions_clear_only_the_day_after') if alt[0] == win[1] else W.get('versions_clear_on_first_day')
+    s = f"Clear morning most likely {f(likely)}" + (f" (could be {f(alt[0])})" if alt and (n_alt is None or n_alt > 0) else '') + '.'
+    if stay: s += f" Stay through {f(W['stay_through'])}."
+    if home: s += f" Fly home {f(W['fly_home_from'])} or later."
+    return s
 
 def blend(out, start=None, own=False):
     """the Weather Service blend line; `start` = the day the call has the (real) snow starting, to compare with"""
     nb = out.get('nbm')
-    if not isinstance(nb, dict) or 'error' in nb: return None
+    if not isinstance(nb, dict): return None
+    if 'error' in nb: return "Weather Service blend: not read today."
     st = nb.get('storm')
     if not st or st.get('total') is None:
         b3 = nb.get('largest_3day_floor_in')
@@ -56,31 +63,36 @@ def blend(out, start=None, own=False):
     if own and out.get('nbm_own_fly_tomorrow'): s += " Its own timing also says fly tomorrow."
     return s
 
-def closure(out, inside=False):
-    cr = out.get('closure_risk') or {}; lv = cr.get('level', 'LOW')
-    if lv == 'LOW': return None
+def closure(out, inside=False, closed=False, heads=False):
+    cr = out.get('closure_risk') or {}; lv = cr.get('level', 'LOW'); nb = cr.get('nbm_largest_3day_floor_in')
+    if lv == 'LOW':
+        if nb is not None and nb >= 20 and not inside: return f"Closure risk low on the watcher's own reading, but the blend's {inches(nb)} in would be closure-sized: keep an El Portal fallback in mind."
+        return None
     parts = sorted({a['event'] for a in (out.get('nws_alerts') or []) if a.get('event')})
     parts = [f"Weather Service {e}" for e in parts]
     s3 = cr.get('forecast_3day_snow_in') or {}; big = [(k, v) for k, v in s3.items() if v is not None and v >= 16]
     if big: parts.append("3-day snow about " + ', '.join(f"{inches(v)} in ({NAME[k]})" for k, v in sorted(big, key=lambda x: -x[1])))
     if not parts: parts = ['see the park page']
-    return f"Closure risk {lv}: {'; '.join(parts)}. " + ("If the park closes, ask the front desk whether guests may stay." if inside else "Hold a refundable room in El Portal as a fallback.")
+    s = f"Closure risk {lv}: {'; '.join(parts)}."
+    if closed: return s
+    return s + (" If the park closes, ask the front desk whether guests may stay." if inside else " If this becomes a fly call, add a refundable room in El Portal as a fallback." if heads else " Hold a refundable room in El Portal as a fallback.")
 
-def risks(out, W, inside=False, rain=True):
-    c = closure(out, inside); rr = (W or {}).get('rain_risk') or {}
+def risks(out, W, inside=False, rain=True, closed=False, heads=False, label='Rain risk', quiet_low=False):
+    c = closure(out, inside, closed, heads); rr = (W or {}).get('rain_risk') or {}
     r = None
     if rain and rr.get('level') in ('some', 'high'):
-        r = f"Rain risk {rr['level']}: about {rr.get('storm_temp_c')} C at snow level, {rr.get('versions_too_warm')} of {rr.get('counted')} versions too warm for snow on the floor. Storms this warm gave real snow about 1 time in 3."
+        r = f"{label} {rr['level']}: about {rr.get('storm_temp_c')} C at snow level, {rr.get('versions_too_warm')} of {rr.get('counted')} versions too warm for snow on the floor. Storms this warm gave real snow about 1 time in 3."
     if not rain: return [c] if c else ["Closure risk low."]
-    if c is None and r is None: return ["Closure risk low. Rain risk low."]
-    return [c or "Closure risk low.", r or "Rain risk low."]
+    low = None if quiet_low else f"{label} low."
+    if c is None and r is None: return ["Closure risk low." + (f" {low}" if low else '')]
+    return [x for x in (c or "Closure risk low.", r or low) if x]
 
 def half_read(out, verdict, W):
-    """the lines for a read that is still degraded after the re-reads"""
+    """the line for a read that is still degraded after the re-reads"""
     if not out.get('reread_advised'): return []
     items = out.get('degraded_items') or []
     if any(i.get('problem') == 'suspect' for i in items):
-        return ["Half a read: the two forecasts disagree wildly on total water, so one may be misread. The level could be wrong either way: ask Claude for a re-read before acting."]
+        return ["Suspect read: the two forecasts disagree wildly on total water, so one may be misread. The level could be wrong either way: ask Claude for a re-read before acting."]
     def one(i):
         p = i['problem']
         return f"the {i['forecast']} forecast " + ('could not be read' if p == 'missing' else 'is a day old' if p == 'a day old' else f"is short ({i['versions']} of {i['expected']} versions)")
@@ -89,41 +101,32 @@ def half_read(out, verdict, W):
     if verdict == 'FLY TOMORROW':
         if src in bad:
             m = (W or {}).get('if_missing_all_no')
-            if m and not m['still_a_fly_call']: tail = f"{m['missing']} versions did not arrive: if they all said no, this would be {m['calling']} of {m['of']}, under the fly bar. Ask Claude for a re-read before you pay for the room."
+            if m and not m['still_a_fly_call']: tail = f"{m['missing']} versions did not arrive: if they all said no, this would be {m['calling']} of {m['of']}, under the fly bar."
             elif m: tail = "The call stands even if every missing version said no."
-            else: tail = "The call rests on an older run: ask Claude for a re-read before you pay for the room."
+            else: tail = "The call rests on an older run."
         elif src == 'American': tail = "The call rests on the American forecast, as every tested fly call did."
         else: tail = "The American forecast, which made every tested fly call, is the one affected: ask Claude for a re-read later this morning."
     elif 'American' in bad:
         tail = "Every tested fly call came from the American forecast, so today may read LOWER than it really is" + (": this could be a fly call" if verdict in ('POSSIBLE', 'LATE') + QUIET else '') + ". Ask Claude for a re-read later this morning."
-        if verdict in QUIET: tail += " This is not an all-clear."
     else:
         tail = "The American forecast, which makes the fly calls, was read in full."
     return [head + ' ' + tail]
 
-def park_lines(park, text, kind):
-    """kind: go (a message he might travel on), heads, inside (tracking)"""
-    t = f" ({text.strip().rstrip('.')})" if text else ''
-    if park == 'closed':
-        if kind == 'go': return [f"The park is closed right now{t}. You may not get in: book only what you can cancel (the flight for credit, the car), not the valley room, and check the park's page again tonight."]
-        if kind == 'heads': return [f"The park is closed right now{t}. Book only what you can cancel."]
-        return [f"The park is closed right now{t}. If you are inside, ask the front desk whether guests may stay; if you are on the way, check the park's page before driving up."]
-    if park == 'unread': return ["I could not read the park's alerts page: check it before you go."]
-    return []
-
-def heads_up_rows(rows, storm_start, days=8):
-    """was a HEADS-UP sent in the earlier rows for a storm starting within 2 days of storm_start?"""
+def held_flight(rows, storm_start):
+    """is a flight probably held from a HEADS-UP for this storm (a heads-up in the earlier rows, newest first, for a
+    storm starting within 2 days of storm_start, with no quiet morning since)?"""
     for r in rows:
+        if r.get('verdict') in QUIET: return False
         w = r.get('why') or {}
         if r.get('verdict') == 'HEADS-UP' and w.get('storm_starts') and storm_start and abs((D(w['storm_starts']) - D(storm_start)).days) <= 2: return True
     return False
 
-def flight_day(W, today):
+def flight_day(W, today, away=None):
     """HEADS-UP: the day to book = the earlier of the two forecasts' fly days (when the other one is at 5 in 10 or more)"""
     F = D(W['fly_on']); o = W.get('other_forecast') or {}; early = False
     if o.get('would_fly_on') and o.get('calling') is not None and o.get('counted') and o['calling'] / o['counted'] >= 0.5:
         G = D(o['would_fly_on'])
-        if today < G < F: F, early = G, True
+        if today + DAY < G < F and not (away and away[0] <= G <= away[1] and not (away[0] <= F <= away[1])): F, early = G, True
     return F, early
 
 def away_overlap(away, a, b):
@@ -132,191 +135,288 @@ def away_overlap(away, a, b):
 def build(out, rows=(), park='open', park_text='', away=None):
     """-> dict(message, email, subject, kind)"""
     rows = list(rows); today = D(out['read']); tom = today + DAY
-    verdict = out['verdict']; W = (out.get('best') or {}).get('why') or {}
-    L = []; flags = ''
+    verdict = out['verdict']; best = out.get('best') or {}; W = best.get('why') or {}
+    L = []; tags = []
+    ptext = f" ({park_text.strip().rstrip('.')})" if park_text else ''
+    closed = park == 'closed'
     def done(kind, core, email=True):
-        if out.get('season_over'): L.append("The storm season is over: this watch should be switched off.")
-        return dict(message='\n'.join(x for x in L if x), email=bool(email), subject=f"Storm watch: {core}{flags}", kind=kind)
+        if out.get('season_over') and kind in ('quiet', 'quiet_note'): L.append("The storm season is over. Tell Claude to switch this watch off.")
+        sub = ('PARK CLOSED: ' if closed and kind not in ('quiet', 'away', 'heads_up_no_change') else '') + core + ''.join(f" [{t}]" for t in tags)
+        return dict(message='\n'.join(x for x in L if x is not None), email=bool(email), subject=f"Storm watch: {sub}", kind=kind)
     hr = half_read(out, verdict, W)
-    if hr: flags += ' [half a read]'
-    def lead(kind):                       # the lines that follow the verdict line
-        nonlocal flags
-        pl = park_lines(park, park_text, kind)
-        if park == 'closed': flags += ' [park closed]'
-        return pl + hr
+    if hr: tags.append('suspect read' if hr[0].startswith('Suspect') else 'half a read')
+    unread = ["I could not read the park's alerts page: check it before you book the room."] if park == 'unread' else []
+    if unread: tags.append('park page unread')
+    hold = "Book only what you can cancel: the flight for credit and the AWD. Do not pay for a valley room. Check the park's page tonight; if it is still closed, going means waiting outside the gate (El Portal)."
     def away_line(likely):
+        tags.clear()
         L.append(f"A storm with a clear morning after it looks likely in Yosemite Valley around {f(likely)}, while you are away. Nothing to do.")
         return done('away', 'a storm while you are away', email=False)
     late_season = "Late season: the fresh snow melts fast. Be on the spot at first light on the clear morning." if out.get('late_season') else None
     spell = (out.get('long_spell') or {}).get('fires') is True
     yrow = next((r for r in rows if r.get('read') == str(today - DAY)), None)
+    def march(a, b):
+        if today <= MARCH_TO and today >= MARCH_FROM: return f"If this trip replaces your 3-7 March trip, move or cancel that lodge, flight and Jeep by {f(MARCH_TO)}; after that it costs."
+        if away_overlap((dt.date(2027, 3, 3), dt.date(2027, 3, 7)), a, b) and today.year == 2027: return "This overlaps your 3-7 March bookings (lodge, flight, Jeep): they no longer move for free."
+        return None
+    afternoon = "An afternoon read arrives by itself after 3:45 PM Eastern; it does not change the call."
 
     # ------------------------------------------------------------------ FLY TOMORROW and POSSIBLE
     if verdict in ('FLY TOMORROW', 'POSSIBLE'):
-        if away_overlap(away, W['fly_on'], W['stay_through']): return away_line(W['clear_day_most_likely'])
+        if away_overlap(away, W['fly_on'], W['fly_home_from']): return away_line(W['clear_day_most_likely'])
         o = W.get('other_forecast') or {}; src = W['source']; on = NAME[other(src)]
-        euro_only = src == 'ecmwf' and o.get('level') not in ('FLY TOMORROW', 'POSSIBLE')
+        o_ok = o.get('calling') is not None and o.get('counted')
+        euro_only = src == 'ecmwf' and o.get('level') not in ('FLY TOMORROW', 'POSSIBLE') and not (o_ok and o['calling'] / o['counted'] >= 0.6)
         fly = verdict == 'FLY TOMORROW' and not euro_only
-        if fly: L.append(f"Storm watch: FLY TOMORROW ({f(W['fly_on'])})."); core = f"FLY TOMORROW ({f(W['fly_on'])})"
+        today_too = bool(o_ok and o.get('would_fly_on') == str(today) and o['calling'] / o['counted'] >= 0.5)       # the other forecast starts the snow on the travel day
+        m = W.get('if_missing_all_no'); shaky = bool(fly and m and not m['still_a_fly_call'])
+        stay = f"the night of {f(W['stay_through'])}"
+        if fly and closed: L.append(f"Storm watch: fly call for tomorrow ({f(W['fly_on'])}), ON HOLD: the park is closed right now{ptext}."); core = f"fly call for {f(W['fly_on'])} on hold"
+        elif fly and today_too: L.append(f"Storm watch: FLY, today if you can, tomorrow ({f(W['fly_on'])}) at the latest."); core = f"FLY, today if you can, {f(W['fly_on'])} at the latest"
+        elif shaky: L.append(f"Storm watch: FLY TOMORROW ({f(W['fly_on'])}), subject to a re-read."); core = f"FLY TOMORROW ({f(W['fly_on'])}), subject to a re-read"
+        elif fly: L.append(f"Storm watch: FLY TOMORROW ({f(W['fly_on'])})."); core = f"FLY TOMORROW ({f(W['fly_on'])})"
         elif verdict == 'FLY TOMORROW':
-            L.append(f"Storm watch: FLY TOMORROW by the European forecast alone ({f(W['fly_on'])}). It has no track record: treat it as a possible storm, your call."); core = f"fly tomorrow, European forecast only ({f(W['fly_on'])})"
-        else: L.append("Storm watch: possible storm. Below your bar: your call."); core = f"possible storm (fly {f(tom)})"
-        L.extend(lead('go'))
-        # warnings
-        if o.get('would_fly_on') == str(today) and o.get('calling') is not None:
-            L.append(f"Warning: the {on} forecast ({o['calling']} of {o['counted']}) starts the snow tomorrow ({f(tom)}), your travel day. To be sure of being in before it, fly today.")
+            L.append(f"Storm watch: possible storm, not a fly call. Only the European forecast says fly tomorrow ({f(W['fly_on'])}), and it has no track record. Your call."); core = f"possible storm, European forecast only (would fly {f(W['fly_on'])})"
+        else: L.append("Storm watch: possible storm. Below your bar: your call." + (f" The park is closed right now{ptext}." if closed else '')); core = f"possible storm, your call (would fly {f(tom)})"
+        if closed and not fly and verdict == 'FLY TOMORROW': L.append(f"The park is closed right now{ptext}.")
+        L.extend(unread); L.extend(hr)
+        if today_too:
+            L.append(f"Warning: the {on} forecast ({o['calling']} of {o['counted']}) starts the snow tomorrow ({f(tom)}), your travel day.")
         elif W.get('timing_conflict'):
             pct = o.get('wet_tomorrow_share')
             L.append(f"Warning: the {on} forecast has snow or rain tomorrow ({f(tom)}), your travel day" + (f" ({round(pct * 100)}% of its versions)" if pct is not None else '') + ". Take the earliest flight you can.")
-        if W.get('temperature_edge') and W.get('if_1c_warmer'):
-            L.append(f"Warning: near the rain / snow line. If 1 C warmer, only {W['if_1c_warmer'][0]} of {W['if_1c_warmer'][1]} versions would call it.")
+        if fly and src == 'ecmwf':
+            L.append(f"Note: this call is led by the European forecast, which has no track record of its own; the American forecast backs it at {o['calling']} of {o['counted']}.")
         if verdict == 'POSSIBLE' and W.get('short_run'):
             L.append("Enough versions agree for a fly call among those that arrived, but too few arrived. Ask Claude for a re-read later this morning.")
         if verdict == 'POSSIBLE' and euro_only:
             L.append("This comes from the European forecast alone, which has no track record.")
-        act = f"get on a flight to Fresno tomorrow ({f(tom)}), book the valley room from tomorrow night through the night of {f(W['stay_through'])}, and pick up the AWD with chains."
-        if park == 'closed': L.append("If the park reopens before the snow: " + act)
-        elif fly: L.append("Do now: " + act)
-        else: L.append("If you go: " + act)
-        if fly and MARCH_FROM <= today <= MARCH_TO: L.append(f"Your March bookings (lodge 3-7 Mar, flight, Jeep) move for free only until {f(MARCH_TO)}.")
-        L.append(f"Snow starts {f(W['storm_starts'])}. " + clear_line(W))
+        if closed: L.append("Book only what you can cancel: tomorrow's flight (for credit) and the AWD. Not the valley room. Check the park's page tonight: reopened = fly tomorrow and book the room then; still closed = cancel both.")
+        elif fly and today_too:
+            L.append(f"Do now: fly to Fresno TODAY if you can, sleep in Fresno, Mariposa or El Portal, and enter by Highway 140 tomorrow morning. If you cannot, take the first flight tomorrow and be at the park entrance by late morning. Valley room from tomorrow night through {stay}, and an AWD with chains.")
+        elif shaky:
+            L.append(f"Do now: book a flight to Fresno for tomorrow ({f(tom)}) on a fare you can cancel for credit, and an AWD with chains, and ask Claude for a re-read. Pay for the valley room (tomorrow night through {stay}) once the re-read confirms.")
+        elif fly: L.append(f"Do now: book a flight to Fresno for tomorrow ({f(tom)}), the valley room from tomorrow night through {stay}, and an AWD with chains.")
+        else: L.append(f"If you go: a flight to Fresno tomorrow ({f(tom)}), the valley room from tomorrow night through {stay}, and an AWD with chains.")
+        c_ = closure(out, closed=closed)
+        if fly and (out.get('closure_risk') or {}).get('level') == 'HIGH': L.append(c_)
+        if not closed: L.append(late_season)
+        L.append('')
+        if today_too: L.append(f"Snow starts {f(tom)} ({on}) or {f(W['storm_starts'])} ({NAME[src]}). " + clear_line(W))
+        else: L.append(f"Snow starts {f(W['storm_starts'])}. " + clear_line(W))
         L.append(counts(W, bar=True))
-        if fly and W.get('storm_snow_in') is not None: L.append(f"Snow: about {inches(W['storm_snow_in'])} in on this reading, which runs low.")
+        w1 = W.get('if_1c_warmer')
+        if W.get('temperature_edge') and w1:
+            short = (W.get('strong_bar') or 0) - w1[0]
+            L.append(f"Close call on temperature: if 1 C warmer it is {w1[0]} of {w1[1]}" + (f", {short} short of a fly call." if fly and short > 0 else ", under this level's bar."))
+        if fly and W.get('storm_snow_in') is not None: L.append(f"Snow: the forecast's own figure is about {inches(W['storm_snow_in'])} in; real totals in cold storms run about double.")
         L.append(blend(out, W['storm_starts'], own=not fly))
-        if fly: L.append("Odds: about 8 in 10 (8 of 8 in a small record); about 7 in 10 counting park closures.")
-        elif verdict == 'FLY TOMORROW': L.append("Odds: unknown. Every tested fly call came from the American forecast.")
-        else: L.append("Odds: about 1 in 4 with the park open.")
-        L.extend(risks(out, W))
-        if spell: L.append(f"A long snowy spell is building: the stay could run past {f(W['stay_through'])}.")
-        L.append(late_season)
-        if not fly:
-            L.append("If you pass: keep the flight and car one more day in case tomorrow firms up, then cancel." if heads_up_rows(rows, W['storm_starts']) else "If you pass: nothing to cancel. Tomorrow's read may firm up.")
-        L.append("Enter by Highway 140. Afternoon read after 3:45 PM Eastern, for information only." if fly else "Afternoon read after 3:45 PM Eastern, for information only.")
+        if closed: pass
+        elif fly and src == 'gefs': L.append("Odds: about 8 in 10 (all 8 past calls like this paid, but 8 is few); about 7 in 10 counting park closures." + (" A storm this warm lowers that." if (W.get('rain_risk') or {}).get('level') in ('some', 'high') else '') + (" After mid-March the snow may not last to the morning." if out.get('late_season') else ''))
+        elif fly: L.append(f"Odds: untested for a call led by the European forecast; the American forecast backs it ({o['calling']} of {o['counted']}).")
+        elif euro_only: L.append("Odds: unknown. Every tested fly call came from the American forecast.")
+        else: L.append("Odds: about 1 in 4, before counting park closures.")
+        rk = risks(out, W, closed=closed, quiet_low=bool(W.get('temperature_edge')))
+        L.extend([x for x in rk if not (fly and x == c_ and (out.get('closure_risk') or {}).get('level') == 'HIGH')])
+        if fly: L.append(march(W['fly_on'], W['fly_home_from']))
+        if spell: L.append(f"A long snowy spell is building: the stay could run past {f(W['stay_through'])}. Book a flight home you can move.")
+        if closed: L.append(late_season)
+        if not fly and not closed:
+            L.append("If you are unsure: keep tomorrow's flight and the car until tomorrow's 7 AM message. If it firms up, you fly on it; if not, cancel both before the flight departs." if held_flight(rows, W['storm_starts'])
+                     else "If you pass: nothing to cancel. Tomorrow is the last dry day, so the most tomorrow's message can offer is a same-day flight.")
+        L.append(("Enter by Highway 140. " if fly and not today_too and not closed else '') + afternoon)
         return done('fly' if fly else 'fly_european_only' if verdict == 'FLY TOMORROW' else 'possible', core)
 
     # ------------------------------------------------------------------ HEADS-UP
     if verdict == 'HEADS-UP':
-        F, early = flight_day(W, today)
-        if away_overlap(away, F, W['stay_through']): return away_line(W['clear_day_most_likely'])
+        F, early = flight_day(W, today, away)
+        if away_overlap(away, F, W['fly_home_from']): return away_line(W['clear_day_most_likely'])
+        o = W.get('other_forecast') or {}; on = NAME[other(W['source'])]; me = NAME[W['source']]
+        extra = ([f"The park is closed right now{ptext}. Book only what you can cancel."] if closed else []) + unread + hr
+        early_line = f"The {on} forecast starts the snow earlier ({f(o['storm_starts'])}) than the {me} ({f(W['storm_starts'])}): plan on the earlier, a flight is easier to move later than earlier." if early else None
         yw = (yrow or {}).get('why') or {}
         if yrow and yrow.get('verdict') == 'HEADS-UP' and yw.get('storm_starts') and yw.get('fly_on') and abs((D(yw['storm_starts']) - D(W['storm_starts'])).days) <= 2:
-            yF, _ = flight_day(yw, today - DAY)
+            yF, _ = flight_day(yw, today - DAY, away)
             if yF == F:
                 L.append(f"No change: still a heads-up for snow starting {f(W['storm_starts'])}. The fly-or-not call would come on the morning of {f(F - DAY)}, to fly {f(F)}.")
-                return done('heads_up_no_change', 'heads-up, no change', email=False)
-            L.append(f"Storm watch: heads-up update. Snow now looks set to start {f(W['storm_starts'])}, so the day to fly has moved to {f(F)} (it was {f(yF)}). The fly-or-not call would come on the morning of {f(F - DAY)}. Move the flight and the car.")
-            L.extend(lead('heads')); L.append(f"Clear morning around {f(W['clear_day_most_likely'])}."); L.append(counts(W)); L.append(blend(out, W['storm_starts'])); L.extend(risks(out, W))
+                L.extend(extra)
+                return done('heads_up_no_change', 'heads-up, no change', email=bool(extra))
+            L.append(f"Storm watch: heads-up update. The day to fly has moved one day {'later' if F > yF else 'earlier'}, to {f(F)} (it was {f(yF)}): move the flight and the car. The fly-or-not call would come on the morning of {f(F - DAY)}.")
+            L.extend(extra); L.append(early_line)
+            L.append(f"The earliest start for the snow is now {f(o['storm_starts'] if early else W['storm_starts'])}. Clear morning around {f(W['clear_day_most_likely'])}."); L.append(counts(W)); L.append(blend(out, W['storm_starts'])); L.extend(risks(out, W, closed=closed, heads=True))
             return done('heads_up_moved', f"heads-up, fly day moved to {f(F)}")
-        L.append(f"Storm watch: heads-up. Snow looks set to start {f(W['storm_starts'])}.")
-        L.extend(lead('heads'))
-        o = W.get('other_forecast') or {}
-        if early: L.append(f"The {NAME[other(W['source'])]} forecast starts the snow earlier ({f(o['storm_starts'])}), so plan on its timing: a flight is easier to move later than earlier.")
+        L.append("Storm watch: heads-up. Snow looks set to start " + (f"between {f(o['storm_starts'])} and {f(W['storm_starts'])}." if early else f"{f(W['storm_starts'])}."))
+        L.extend(extra)
+        L.append(f"Do now: (1) book a flight to Fresno for {f(F)}, home {f(W['fly_home_from'])} or later, on a fare you can cancel for credit (main cabin, not basic economy); (2) hold a refundable AWD at Fresno with chains from that day; (3) look at valley rooms from that night but do not book yet; (4) tell your boss one may be building.")
+        if held_flight(rows, W['storm_starts']) is False and any(r.get('verdict') == 'HEADS-UP' for r in rows[:3]): L.append("This is a different storm from the earlier heads-up: if you hold a flight from that one, move it to this day.")
+        L.append('')
+        L.append(early_line)
         L.append(f"The fly-or-not call would come on the morning of {f(F - DAY)}, to fly {f(F)}. Clear morning around {f(W['clear_day_most_likely'])}.")
-        L.append(f"Do now: (1) book a flight to Fresno for {f(F)} on a fare you can cancel for credit (main cabin, not basic economy); (2) hold a refundable AWD at Fresno with chains from that day; (3) look at valley rooms from that night but do not book yet; (4) tell your boss one may be building.")
-        L.append(counts(W)); L.append(blend(out, W['storm_starts'])); L.extend(risks(out, W))
+        L.append(counts(W)); L.append(blend(out, W['storm_starts'])); L.extend(risks(out, W, closed=closed, heads=True))
         L.append("About half of these go on to a fly call."); L.append(late_season)
-        return done('heads_up', f"heads-up, snow from {f(W['storm_starts'])}")
+        return done('heads_up', f"heads-up: book a flight for {f(F)}")
 
     # ------------------------------------------------------------------ LATE
     if verdict == 'LATE':
         ft, ew = W.get('fly_today'), W.get('early_weather')
-        src = NAME[W['source']]
+        src = NAME[W['source']]; o = W.get('other_forecast') or {}; on = NAME[other(W['source'])]
+        o_ok = o.get('calling') is not None and o.get('counted')
+        alone = W['source'] == 'ecmwf' and not (o_ok and o['calling'] / o['counted'] >= 0.6)
         if ft:
-            if away_overlap(away, today, W['stay_through']): return away_line(W['clear_day_most_likely'])
-            L.append("Storm watch: late, but a flight TODAY still gets you in. An option, not a call: your choice.")
-            L.extend(lead('go'))
-            L.append(f"Strength: {W['calling']} of {W['counted']} {src} versions, " + ("as strong as a fly call, one day late." if ft.get('grade') == 'strong' else "a possible-grade bet, below your bar."))
+            if away_overlap(away, today, W['fly_home_from']): return away_line(W['clear_day_most_likely'])
+            strong = ft.get('grade') == 'strong' and not alone
+            L.append(("Storm watch: late, but a strong option: a flight TODAY still gets you in. Not a call: your choice." if strong
+                      else "Storm watch: late and weak. A flight TODAY would still get you in, but this is a below-the-bar bet. Not a call.") + (f" The park is closed right now{ptext}." if closed else ''))
+            L.extend(unread); L.extend(hr)
+            if closed: L.append("Check the park's page before you leave for the airport: still closed = do not go.")
+            else: L.append(f"If you go: fly to Fresno today, sleep in Fresno, Mariposa or El Portal, enter by Highway 140 tomorrow morning, valley room from tomorrow night through the night of {f(W['stay_through'])}, AWD with chains. Check the park and Highway 140 are open before driving up.")
+            if held_flight(rows, W['storm_starts']): L.append("The flight you hold from the heads-up is for a later day: move it to today, or cancel it for credit if you pass.")
+            L.append('')
+            L.append(f"Strength: {W['calling']} of {W['counted']} {src} versions" + ('' if alone else ", as strong as a fly call, one day late" if ft.get('grade') == 'strong' else ", under the fly bar") + f"; the {on} forecast " + ("was not read." if not o_ok else f"{of(o['calling'], o['counted'])}."))
+            if alone: L.append("It rests on the European forecast alone, which has no track record.")
             w1 = W.get('if_1c_warmer')
-            if w1 and w1[1] and w1[0] / w1[1] < 0.6: L.append(f"Near the rain / snow line: if 1 C warmer, only {w1[0]} of {w1[1]} versions would call it.")
-            L.append(f"The snow starts tomorrow ({f(W['storm_starts'])}). In the record a flight today was at the gate before any snow every time, but snow came later that day 7 times in 10: be at the gate by late morning.")
-            act = f"fly to Fresno today, sleep in Fresno, Mariposa or El Portal, enter by Highway 140 tomorrow morning, valley room from tomorrow night through the night of {f(W['stay_through'])}, AWD with chains. Check the park and Highway 140 are open before driving up."
-            L.append(("If the park reopens before the snow: " if park == 'closed' else "If you go: ") + act)
-            L.append(clear_line(W)[:-1].replace('; fly home', '. Fly home') + '.')
-            o = W.get('other_forecast') or {}; on = NAME[other(W['source'])]
-            L.append(f"The {on} forecast " + ("was not read." if o.get('calling') is None else f"has {o['calling']} of {o['counted']}" + (", under 6 in 10." if o['calling'] / o['counted'] < 0.6 else ".")))
+            if w1 and w1[1] and w1[0] / w1[1] < 0.6: L.append(f"Close call on temperature: if 1 C warmer, only {w1[0]} of {w1[1]} versions would call it.")
+            L.append(f"The snow starts tomorrow ({f(W['storm_starts'])}). Be at the park entrance by late morning tomorrow: in past cases the snow never began before then, but 7 times in 10 it began later that day.")
+            L.append(clear_line(W))
             if ew: L.append(f"Tomorrow's weather is forecast as only {'rain' if ew['late_only_by'] == 'rain' else 'a dusting'}; the real snow starts {f(ew['real_snow_starts'])}.")
             L.append(blend(out, (ew or {}).get('real_snow_starts') or W['storm_starts']))
-            L.append("Odds: the prize followed about 3 times in 4 across strong and possible bets together (a small record; closures not counted)." + ("" if ft.get('grade') == 'strong' else " Expect less at this strength."))
-            L.extend(risks(out, W)); L.append(late_season)
-            return done('late_fly_today', 'late, but a flight today still works')
+            if not closed:
+                L.append("Odds: a clear morning with fresh snow followed about 3 times in 4 on late bets like this (a small record; closures not counted)." if strong
+                         else "Odds: well under the 3 in 4 of the stronger late bets" + ("; unknown for the European forecast alone." if alone else "."))
+            L.extend(risks(out, W, closed=closed)); L.append(late_season)
+            return done('late_fly_today', 'late, strong option to fly today' if strong else 'late, weak option to fly today')
         if ew:
-            if away_overlap(away, tom, W['stay_through']): return away_line(W['clear_day_most_likely'])
+            if away_overlap(away, tom, W['fly_home_from']): return away_line(W['clear_day_most_likely'])
             what = 'rain' if ew['late_only_by'] == 'rain' else 'a dusting'
-            L.append(f"Storm watch: late, but only by {what}. The real snow starts {f(ew['real_snow_starts'])}. Information, not a call: your choice.")
-            L.extend(lead('go'))
-            L.append("Without that light weather this would be a fly call." if ew.get('would_be_if_it_did_not_count') == 'strong' else "Without it this would be a possible storm.")
+            when_ = 'today and tomorrow' if ew.get('today') in ('rain', 'dusting') else 'tomorrow'
+            L.append(f"Storm watch: no fly call, because {what} falls {when_}, before you could arrive. The real snow starts {f(ew['real_snow_starts'])}. Information, not a call: your choice." + (f" The park is closed right now{ptext}." if closed else ''))
+            L.extend(unread); L.extend(hr)
+            L.append(f"Without the {'rain' if what == 'rain' else 'dusting'} this would be " + ("a fly call." if ew.get('would_be_if_it_did_not_count') == 'strong' else "a possible storm."))
+            if closed: L.append(hold)
+            else: L.append(f"If you go: a flight to Fresno tomorrow ({f(tom)}), the valley room from tomorrow night through the night of {f(W['stay_through'])}, and an AWD with chains.")
+            if held_flight(rows, ew['real_snow_starts']): L.append("If you hold a flight from the heads-up and pass, cancel it for credit before it departs.")
+            L.append('')
             L.append("Flying tomorrow means driving in through rain, not snow: a forecast of rain alone never came with an inch of snow on the valley floor in the record." if what == 'rain'
                      else "Flying tomorrow means driving in through a forecast dusting, which turned into an inch or more about 1 time in 12.")
-            act = f"fly to Fresno tomorrow ({f(tom)}), valley room from tomorrow night through the night of {f(W['stay_through'])}, AWD with chains."
-            L.append(("If the park reopens before the snow: " if park == 'closed' else "If you go: ") + act)
-            L.append(clear_line(W)[:-1].replace('; fly home', '. Fly home') + '.')
+            L.append(clear_line(W))
             L.append(counts(W)); L.append(blend(out, ew['real_snow_starts'], own=True))
-            L.append("Odds: thin. Counting mornings like this as on time added one prize in ten winters, and two misses in four on a longer record.")
-            L.extend(risks(out, W)); L.append(late_season)
-            return done('late_light_weather', f"late, but only by {what}")
+            if not closed: L.append("Odds: not well known. Mornings like this are rare: one in ten winters on the main record, and 2 of 4 paid on the longer one.")
+            L.extend(risks(out, W, closed=closed, label='Rain risk for the storm itself')); L.append(late_season)
+            return done('late_light_weather', f"no fly call, late only by {what}")
         # storm under way
-        L.append(f"A storm is under way in Yosemite Valley: {W['calling']} of {W['counted']} {src} versions call a clear day with 5 in or more around {f(W['clear_day_most_likely'])}. Too late to get in ahead of it: nothing to do.")
-        mail = False
         went = next((r for r in rows[:3] if r.get('verdict') == 'LATE' and ((r.get('why') or {}).get('fly_today') or (r.get('why') or {}).get('early_weather'))), None)
-        if went: L.append(f"If you travelled on the earlier option: clear morning most likely {f(W['clear_day_most_likely'])}; stay through {f(W['stay_through'])}."); mail = True
-        elif any(r.get('verdict') == 'HEADS-UP' for r in rows[:4]): L.append("If you booked the flight at the heads-up, cancel it for credit, and release the car."); mail = True
+        base = f"A storm is under way in Yosemite Valley: {W['calling']} of {W['counted']} {src} versions call a clear day with 5 in or more around {f(W['clear_day_most_likely'])}."
+        mail = False
+        if went:
+            ow = went.get('why') or {}
+            L.append(base + " If you are at home: too late to get in ahead of it, nothing to do.")
+            s = f"If you travelled on yesterday's option: clear morning most likely {f(W['clear_day_most_likely'])}. "
+            if ow.get('stay_through') and D(W['stay_through']) > D(ow['stay_through']): s += f"Keep the room one more night, through {f(W['stay_through'])} (it was {f(ow['stay_through'])}), and fly home {f(W['fly_home_from'])} or later."
+            else: s += f"Keep the room through {f(W['stay_through'])} and fly home {f(W['fly_home_from'])} or later."
+            L.append(s); mail = True
+            if closed: L.append(f"The park is closed right now{ptext}. If you are inside and the notice does not say guests may stay, ask the front desk; if you are on the way, check the park's page before driving up.")
+            L.extend(unread)
+        else:
+            L.append(base + " Too late to get in ahead of it: nothing to do.")
+            if held_flight(rows, today): L.append("If you booked the flight at the heads-up, cancel it for credit, and release the car."); mail = True
         L.extend(hr)
-        later = next((c for c in (out.get('calls') or []) if c.get('level') == 'HEADS-UP' and c.get('storm_starts')), None)
-        if later and not away_overlap(away, flight_day(later, today)[0], later['stay_through']):
-            F, _ = flight_day(later, today)
-            L.append(f"Behind it, a heads-up: snow looks set to start again {f(later['storm_starts'])}. The fly-or-not call would come on the morning of {f(F - DAY)}, to fly {f(F)}. Book a flight for that day on a fare you can cancel for credit, and hold a refundable AWD with chains.")
-            L.append(counts(later)); mail = True
-        return done('late_under_way', 'storm under way', email=mail or bool(hr))
+        later = next((c for c in (out.get('calls') or []) if c.get('level') == 'HEADS-UP' and c.get('storm_starts') and c.get('fly_on')), None)
+        if later:
+            F, _ = flight_day(later, today, away)
+            if not away_overlap(away, F, later['fly_home_from']):
+                L.append(f"Behind it, a heads-up: snow looks set to start again {f(later['storm_starts'])}. The fly-or-not call would come on the morning of {f(F - DAY)}, to fly {f(F)}. Book a flight for that day on a fare you can cancel for credit, and hold a refundable AWD with chains.")
+                L.append(counts(later)); mail = True
+        return done('late_under_way', f"storm under way; if you flew, keep the room through {f(W['stay_through'])}" if went else 'storm under way', email=mail or bool(hr))
 
     # ------------------------------------------------------------------ TRACKING
     if verdict == 'TRACKING':
         ec = out.get('earlier_call') or {}; tr = out.get('tracking') or {}; fd = tr.get('first_dry_day_after_snow') or {}
-        es = ec.get('source') if ec.get('source') in fd else next(iter(fd), None)
-        if not es:
-            L.append("Storm watch: today's forecast no longer shows the storm you were called for. The watch has nothing more to add: go by the sky and the park's page.")
-            L.extend(lead('inside')); L.extend(risks(out, None, inside=True, rain=False))
-            return done('tracking_lost', 'the storm has dropped out of the forecast')
-        aim = D(fd[es]['day']); old = D(ec['clear_day']) if ec.get('clear_day') else None
-        if old is None or aim == old: L.append("Storm watch: on track."); core = f"on track, clear morning {f(aim)}"
-        else: L.append(f"Storm watch: the clear morning has moved to {f(aim)} (it was {f(old)})."); core = f"clear morning moved to {f(aim)}"
-        L.extend(lead('inside'))
-        s = f"Aim at {f(aim)}: {fd[es]['versions_dry']} of {fd[es]['counted']} {NAME[es]} versions have it dry"
-        oo = other(es)
-        if oo in fd: s += f"; the {NAME[oo]} forecast " + (f"{fd[oo]['versions_dry']} of {fd[oo]['counted']}" if fd[oo]['day'] == fd[es]['day'] else f"has {f(fd[oo]['day'])}")
-        L.append(s + '.')
-        keep = max(aim, D(ec['stay_through'])) if ec.get('stay_through') else aim
-        if ec.get('stay_through') and keep == D(ec['stay_through']): L.append(f"Keep the room through {f(keep)}, as planned. If {f(aim)} comes up cloudy, the next morning is the fallback.")
-        else: L.append(f"Extend the room through {f(keep)}. If {f(aim)} comes up cloudy, the next morning is the fallback.")
-        L.append(blend(out)); L.extend(risks(out, None, inside=True, rain=False)); L.append(late_season)
-        return done('tracking', core)
+        old = D(ec['clear_day']) if ec.get('clear_day') else None; old_stay = D(ec['stay_through']) if ec.get('stay_through') else None
+        if ec.get('fly_on') and ec.get('stay_through') and away_overlap(away, ec['fly_on'], D(ec['stay_through']) + DAY):
+            tags.clear(); L.append("No storm you can act on: the one called earlier is running while you are away.")
+            return done('away', 'a storm while you are away', email=False)
+        park_in = ([f"The park is closed right now{ptext}. If you are inside and the notice does not say guests may stay, ask the front desk; if you are on the way, check the park's page before driving up."] if closed else []) + unread
+        same = bool(W.get('clear_day_window')) and old is not None and -2 <= (D(W['clear_day_most_likely']) - old).days <= 3
+        if same:
+            aim = D(W['clear_day_most_likely']); keep = max(D(W['stay_through']), old_stay or aim); home = max(D(W['fly_home_from']), keep + DAY)
+            detail = clear_line(W, home=False, stay=False) + f" {W['calling']} of {W['counted']} {NAME[W['source']]} versions call it."
+        else:
+            es = ec.get('source') if ec.get('source') in fd else next(iter(fd), None)
+            if not es:
+                if out.get('reread_advised'):
+                    L.append("Storm watch: today's read was incomplete, so there is no update on your storm. Yesterday's plan stands.")
+                else:
+                    L.append("Storm watch: today's forecast no longer shows the storm you were called for. The watch has nothing more to add: go by the sky and the park's page.")
+                L.extend(park_in); L.extend(hr); L.extend(risks(out, None, inside=True, rain=False, closed=closed))
+                return done('tracking_lost', 'no update on your storm' if out.get('reread_advised') else 'the storm has dropped out of the forecast')
+            aim = D(fd[es]['day'])
+            if old is not None and aim < old - DAY: aim = old            # a dry gap before the main snow is not the clear morning
+            keep = max(aim + DAY, old_stay or aim); home = keep + DAY
+            detail = f"Clear morning most likely {f(aim)}" + (f": {fd[es]['versions_dry']} of {fd[es]['counted']} {NAME[es]} versions have it dry." if D(fd[es]['day']) == aim else ", as first given.")
+        moved = old is not None and aim != old
+        L.append(f"Storm watch: the clear morning has moved to {f(aim)} (it was {f(old)})." if moved else "Storm watch: storm on track.")
+        L.extend(park_in); L.extend(hr)
+        L.append(detail)
+        if old_stay and keep > old_stay: L.append(f"Extend the room through {f(keep)} (it was {f(old_stay)}), and fly home {f(home)} or later.")
+        else: L.append(f"Keep the room through {f(keep)}, as planned, and fly home {f(home)} or later.")
+        if away_overlap(away, keep, home): L.append(f"That runs into the days you are away (from {f(away[0])}): your call which gives.")
+        L.append(blend(out)); L.extend(risks(out, None, inside=True, rain=False, closed=closed)); L.append(late_season)
+        return done('tracking', f"clear morning moved to {f(aim)}" if moved else f"on track, clear morning {f(aim)}")
 
     # ------------------------------------------------------------------ quiet days
-    ys = ((yrow or {}).get('why') or {}).get('storm_starts')
-    if yrow and yrow.get('verdict') == 'HEADS-UP' and ys:
-        L.append(f"The heads-up for snow starting {f(ys)} has faded. If you booked the flight, cancel it for credit, and release the car.")
-        if W.get('storm_starts') and W.get('calling') is not None and D(W['storm_starts']) > today:
-            L.append(f"A weaker signal remains for snow starting {f(W['storm_starts'])} ({W['calling']} of {W['counted']} {NAME[W['source']]} versions): nothing to act on yet.")
+    american_bad = any(i.get('forecast') == 'American' and i.get('problem') in ('missing', 'a day old') for i in (out.get('degraded_items') or [])) and bool(out.get('reread_advised'))
+    prev = rows[0] if rows and (today - D(rows[0]['read'])).days <= 3 else None
+    ys = ((prev or {}).get('why') or {}).get('storm_starts')
+    if prev and prev.get('verdict') == 'HEADS-UP' and ys:
+        tags[:] = [t for t in tags]
+        if verdict == 'UNDER THE BAR' and W.get('storm_starts') and abs((D(W['storm_starts']) - D(ys)).days) <= 2:
+            L.append(f"The heads-up for snow starting {f(ys)} did not firm up into a call: {counts(W)[:-1]}, under your bar, with the storm now too close to fly ahead of. If you booked the flight, cancel it for credit, and release the car.")
+        else:
+            L.append(f"The heads-up for snow starting {f(ys)} has faded. If you booked the flight, cancel it for credit, and release the car.")
+            if W.get('storm_starts') and W.get('calling') is not None and D(W['storm_starts']) > today:
+                L.append(f"A weaker signal remains for snow starting {f(W['storm_starts'])} ({W['calling']} of {W['counted']} {NAME[W['source']]} versions): nothing to act on yet.")
+            elif best.get('first_day') and not W:
+                p = {k: (best.get(k) or {}).get('payoff_5in') for k in ('gefs', 'ecmwf')}; bits = [f"{p[k][0]} of {p[k][1]} {NAME[k]}" for k in ('gefs', 'ecmwf') if p[k]]
+                L.append(f"Still being watched: a possible storm around {f(best['first_day'])}" + (f" ({', '.join(bits)} versions)" if bits else '') + ". Keep the flight credit.")
         L.extend(hr)
-        return done('heads_up_faded', 'the heads-up has faded')
+        return done('heads_up_faded', 'the heads-up has faded: cancel the flight')
     nb = out.get('nbm') if isinstance(out.get('nbm'), dict) else {}
     st = nb.get('storm') or {}
     blend_note = bool(out.get('nbm_own_fly_tomorrow')) and st.get('total') is not None
     if (spell or blend_note) and not away_overlap(away, tom, tom + 6 * DAY):
-        L.append("No fly call today, but worth knowing:")
+        L.append("No fly call today and nothing you need to do. For information:")
+        L.extend(hr)
         if spell:
             a = out['long_spell']['american']
             L.append(f"A long snowy spell is building: {a['versions']} of {a['counted']} American versions give 8 in or more over the next 7 days, and tomorrow ({f(tom)}) is the last dry day. Stays for spells like this ran about 8 days, up to 14, before a clear morning.")
         if blend_note:
-            paid = "about 6 times in 10" if out.get('nbm_own_fly_size') == '5 in+' else "a bit over half the time"
-            L.append(f"The Weather Service blend shows about {inches(st['total'])} in on the valley floor: tomorrow dry, snow from {f(st['starts'])}, clear around {f(st['clear_likely'])}. Its readings of this size paid {paid}.")
+            small = float(st['total']) < 5
+            rec = "Readings of 5 in or more from the blend were followed by a clear morning with fresh snow about 6 times in 10." if out.get('nbm_own_fly_size') == '5 in+' else "Readings of 3 in or more from the blend were followed by a clear morning with fresh snow a bit over half the time."
+            L.append(f"The Weather Service blend shows about {inches(st['total'])} in on the valley floor" + (" (under your 5 in)" if small else '') + f": tomorrow dry, snow from {f(st['starts'])}, clear around {f(st['clear_likely'])}. {rec}")
+        p = {k: (best.get(k) or {}).get('payoff_5in') for k in ('gefs', 'ecmwf')} if not W else {}
+        bits = [f"{NAME[k]} {p[k][0]} of {p[k][1]}" for k in ('gefs', 'ecmwf') if p.get(k)]
+        if bits: L.append("Both forecasts are under your bar today (" + ', '.join(bits) + ").")
         L.append(f"Going on this would mean flying tomorrow ({f(tom)}). Information, not a call: your choice.")
-        L.extend(hr)
-        return done('quiet_note', 'no fly call, but worth knowing')
-    L.append("No storm worth chasing in the forecast." + ('' if hr else " (Both forecasts read.)"))
+        return done('quiet_note', 'no fly call; a long snowy spell is building' if spell else f"no fly call; blend shows {inches(st['total'])} in from {f(st['starts'])}", email=spell or out.get('nbm_own_fly_size') == '5 in+')
+    if american_bad:
+        tags.clear()
+        L.append("No all-clear today: the American forecast, which makes the fly calls, could not be read. The European forecast shows no storm worth chasing. Ask Claude for a re-read later this morning.")
+        return done('quiet', 'NOT an all-clear: American forecast not read', email=True)
+    both = '' if hr else " (Both forecasts read.)"; watching = False
+    if verdict == 'UNDER THE BAR' and W.get('calling') is not None:
+        L.append(f"Nothing to act on. A storm is forecast" + (f" from {f(W['storm_starts'])}" if W.get('storm_starts') else ", already starting") + f", but only about half the versions give 5 in and a clear morning ({counts(W)[:-1]}): under your bar."
+                 + (" Tomorrow is the last dry day, so the most tomorrow's message can offer is a same-day flight." if W.get('storm_starts') == str(tom + DAY) else ''))
+        return done('quiet', 'nothing to act on (a storm under your bar)', email=False)
+    elif verdict == 'WATCHING' and best.get('first_day') and not W:
+        p = {k: (best.get(k) or {}).get('payoff_5in') for k in ('gefs', 'ecmwf')}; bits = [f"{p[k][0]} of {p[k][1]} {NAME[k]}" for k in ('gefs', 'ecmwf') if p[k]]
+        L.append(f"Nothing to act on. Watching a possible storm around {f(best['first_day'])}" + (f" ({', '.join(bits)} versions)" if bits else '') + ": too weak or too far off to call." + both)
+        watching = True
+    else:
+        L.append("No storm worth chasing in the forecast." + both)
     if yrow and yrow.get('verdict') in QUIET and (yrow.get('long_spell_fires') in (True, 'true') or yrow.get('nbm_own_fly_tomorrow') in (True, 'true')):
-        L.append("Yesterday's note has run its course: its travel day was today, and the snow it described is now a day closer. Nothing to do.")
+        L.append("Yesterday's note: its day to fly was today, so it is closed for anyone at home. If you flew on it, carry on: the snow it described is still due.")
     L.extend(hr)
-    return done('quiet', 'no storm, but only half a read' if hr else 'no storm', email=bool(hr) and 'not an all-clear' in ' '.join(hr))
+    return done('quiet', ('nothing to act on (watching)' if watching else 'no storm') + ('; the season is over, switch the watch off' if out.get('season_over') else ''), email=False)
 
 def load_out(path):
     t = open(path).read()
@@ -337,13 +437,16 @@ def main():
         import watch
         try:
             rows = watch.sql("select data->>'read' as read, data->>'verdict' as verdict, data->'long_spell'->>'fires' as long_spell_fires, data->>'nbm_own_fly_tomorrow' as nbm_own_fly_tomorrow, data->'best'->'why' as why from app_logs where message like 'yose_storm_watch3:%' "
-                             f"and data->>'read' < '{out['read']}' order by created_at desc limit 8")
+                             f"and data->>'read' < '{out['read']}' order by created_at desc limit 24")
             for r in rows:
                 if isinstance(r.get('why'), str): r['why'] = json.loads(r['why'])
             seen = set(); rows = [r for r in rows if not (r['read'] in seen or seen.add(r['read']))]      # the newest row of each morning
         except Exception as e:
             rows = []; print('earlier rows could not be read: ' + str(e)[:100], file=sys.stderr)
-    print(json.dumps(build(out, rows, park, text, away), indent=1))
+    try: m = build(out, rows, park, text, away)
+    except Exception as e:
+        m = dict(message=f"Storm watch: the message could not be built (verdict: {out.get('verdict')}; {type(e).__name__}: {str(e)[:80]}). This is not an all-clear: ask Claude to read today's storm watch.", email=True, subject='Storm watch: message could not be built', kind='error')
+    print(json.dumps(m, indent=1))
 
 if __name__ == '__main__':
     main()
