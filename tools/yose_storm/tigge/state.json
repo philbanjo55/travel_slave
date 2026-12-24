@@ -2894,9 +2894,8 @@
    "tries": 0
   },
   "test_2019-02-01/cf_sfc": {
-   "finished_at": "2026-12-24T04:29:01.467635",
    "job": "test_2019-02-01",
-   "job_id": "52865367-3092-4622-bf04-2210b582a18b",
+   "job_id": "aac64022-e93c-4634-8a35-148050ee2f4e",
    "last_rejection": {
     "at": "2026-12-24T04:34:18Z",
     "job_id": "52865367-3092-4622-bf04-2210b582a18b",
@@ -2965,10 +2964,9 @@
     "year": "2019"
    },
    "service_status": "rejected",
-   "started_at": null,
-   "status": "planned",
-   "submitted_at": "2026-12-24T04:28:56Z",
-   "tries": 0
+   "status": "submitted",
+   "submitted_at": "2026-12-24T13:16:51Z",
+   "tries": 1
   },
   "test_2019-02-01/pf_pl": {
    "finished_at": null,
@@ -3024,10 +3022,13 @@
    "tries": 1
   },
   "test_2019-02-01/pf_sfc": {
-   "finished_at": null,
+   "bytes": 544000,
+   "collected_at": "2026-12-24T13:16:47Z",
+   "finished_at": "2026-12-24T09:33:00.709942",
    "job": "test_2019-02-01",
    "job_id": "bdb60cac-8553-4819-a63b-db00fbe63a36",
    "part": "pf_sfc",
+   "raw": "raw/test_2019-02-01_pf_sfc.grib",
    "request": {
     "area": [
      38.0,
@@ -3089,9 +3090,9 @@
     ],
     "year": "2019"
    },
-   "service_status": "accepted",
-   "started_at": null,
-   "status": "submitted",
+   "service_status": "successful",
+   "started_at": "2026-12-24T09:30:02.034027",
+   "status": "downloaded",
    "submitted_at": "2026-12-24T04:24:52Z",
    "tries": 1
   }
