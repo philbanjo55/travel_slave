@@ -48,6 +48,8 @@ Shipped 7 Dec evening: #41 Tell T resent-request guard (t-notes, live ~9:15 PM E
 
 ## Next
 
+- **#62 The cameras' "peaks hidden" reading is too strict** (found 24 Dec while checking the Teton forecast; report only, nothing changed): a by-eye look at this December's pictures shows about 1 in 4 "hidden" readings were not really hidden (the range was visible with the tips in cloud, or the summits stood above a low band); black or broken frames count as hidden votes; near sunrise often only one camera has a picture. It makes T's score card look worse than the days were, and feeds its odds. For after the trip: propose a three-way reading (out / tips clipped / hidden), drop broken frames, and get more cameras read at sunrise. Your OK needed before anything in T changes.
+
 | # | Item | Status |
 |---|------|--------|
 
