@@ -2836,9 +2836,8 @@
    "tries": 0
   },
   "test_2019-02-01/cf_pl": {
-   "finished_at": "2026-12-24T04:29:01.641159",
    "job": "test_2019-02-01",
-   "job_id": "dee1a3bd-5a82-4cf0-8ed9-ac66525f248f",
+   "job_id": "150c8840-5585-42b5-9d54-42ae0df6a271",
    "last_rejection": {
     "at": "2026-12-24T04:34:18Z",
     "job_id": "dee1a3bd-5a82-4cf0-8ed9-ac66525f248f",
@@ -2888,12 +2887,14 @@
     "year": "2019"
    },
    "service_status": "rejected",
-   "started_at": null,
-   "status": "planned",
-   "submitted_at": "2026-12-24T04:28:59Z",
-   "tries": 0
+   "status": "submitted",
+   "submitted_at": "2026-12-24T17:23:29Z",
+   "tries": 1
   },
   "test_2019-02-01/cf_sfc": {
+   "bytes": 10880,
+   "collected_at": "2026-12-24T17:23:25Z",
+   "finished_at": "2026-12-24T14:35:51.075804",
    "job": "test_2019-02-01",
    "job_id": "aac64022-e93c-4634-8a35-148050ee2f4e",
    "last_rejection": {
@@ -2902,6 +2903,7 @@
     "why": "Maximum number queued requests for this dataset has been reached. Please configure your scripts to request data sequentially"
    },
    "part": "cf_sfc",
+   "raw": "raw/test_2019-02-01_cf_sfc.grib",
    "request": {
     "area": [
      38.0,
@@ -2963,8 +2965,9 @@
     ],
     "year": "2019"
    },
-   "service_status": "rejected",
-   "status": "submitted",
+   "service_status": "successful",
+   "started_at": "2026-12-24T14:35:35.914405",
+   "status": "downloaded",
    "submitted_at": "2026-12-24T13:16:51Z",
    "tries": 1
   },
