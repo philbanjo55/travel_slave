@@ -44,6 +44,18 @@ cold = dict(snow_days=(2, 3, 4), mm=30.0, tk=266.0)
 o, v, c = run(D, gefs=host({D: rows('gefs', [(29, cold), (2, quiet)])})); w = o['best']['why']
 check('a cold storm: no temperature flag, same count 1 C warmer', 'temperature_edge' not in w and w['if_1c_warmer'][0] == w['calling'], (w['calling'], w['if_1c_warmer']))
 
+# --- late storms: the fly-today option only when the storm starts tomorrow
+tomorrow_storm = dict(snow_days=(1, 2, 3), mm=30.0)
+o, v, c = run(D, gefs=host({D: rows('gefs', [(29, tomorrow_storm), (2, quiet)])})); w = (o['best'] or {}).get('why') or {}
+check('a storm starting tomorrow at 29 of 31: LATE, with the fly-today option (strong grade)', o['verdict'] == 'LATE' and w.get('late_kind') == 'storm starts tomorrow' and (w.get('fly_today') or {}).get('fly_on') == D and w['fly_today']['grade'] == 'strong', (v[:40], w.get('late_kind'), w.get('fly_today', {}).get('be_at_the_gate_by')))
+o, v, c = run(D, gefs=host({D: rows('gefs', [(21, tomorrow_storm), (10, quiet)])})); w = (o['best'] or {}).get('why') or {}
+check('the same at 21 of 31: LATE, fly-today option graded possible', o['verdict'] == 'LATE' and (w.get('fly_today') or {}).get('grade') == 'possible', (v[:40], w.get('fly_today', {}).get('grade')))
+under_way = dict(snow_days=(0, 1, 2), mm=30.0)
+o, v, c = run(D, gefs=host({D: rows('gefs', [(29, under_way), (2, quiet)])})); w = (o['best'] or {}).get('why') or {}
+check('a storm already under way: LATE with no fly-today option', o['verdict'] == 'LATE' and w.get('late_kind') == 'storm under way' and 'fly_today' not in w, (v[:40], w.get('late_kind')))
+o, v, c = run(D, gefs=g(29)); w = o['best']['why']
+check('a FLY TOMORROW call carries no fly-today option', 'fly_today' not in w and 'late_kind' not in w)
+
 # --- a forecast missing: said first, a re-read advised
 o, v, c = run(D, gefs=g(29)); check('European missing on a FLY morning: degraded and reread_advised are set', o['verdict'] == 'FLY TOMORROW' and o['reread_advised'] and any('European' in x for x in o['degraded']), o['degraded'])
 o, v, c = run(D, ecmwf=e(10)); check('American missing on a quiet-looking morning: not a clean quiet day', o['status'] == 'partial' and o['reread_advised'] and any('American' in x for x in o['degraded']), (v[:70], o['degraded']))

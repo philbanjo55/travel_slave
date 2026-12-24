@@ -75,7 +75,7 @@
    "FLY TOMORROW": "9 in 10 versions, tomorrow dry, snow the day after. 8 of 8 such calls got the prize in the record (about 10 winters, all American-led); that is a small sample: expect about 8 in 10 on paper and about 7 in 10 with park closures. It fires for about 1 clear-with-fresh-snow day in 5.",
    "POSSIBLE": "6 to 8 in 10 versions, same timing. 4 or 5 of 8-9 such calls got the prize on paper, 2 of 8 with the park open: about a 1 in 4 bet.",
    "HEADS-UP": "half the versions call it and the snow is 3 or more days off. About half of these went on to a fly-tomorrow call.",
-   "LATE": "the storm is called but starts today or tomorrow: no dry day left to get in first.",
+   "LATE": "the storm is called but starts today or tomorrow: no dry day left to fly tomorrow. If it starts tomorrow, flying TODAY is an option (fly_today).",
    "UNDER THE BAR": "the snow starts within 2 days and only 5 to 6 in 10 versions call it: no call.",
    "WATCHING": "a weaker 3 in+ signal: logged only.",
    "AFTERNOON READ": "A second read of the 12 UTC runs on a call day. In the test an afternoon veto could only lose prizes; counts move about 5 versions between the two runs. Information only.",
@@ -85,7 +85,8 @@
    "gefs": "American-led: the tested case. 8 of 8 such calls got the prize in about 10 winters; expect about 8 in 10 on paper, about 7 in 10 with park closures.",
    "ecmwf_with_gefs": "European-led with the American also calling it: close to the tested case; expect about 8 in 10 on paper, about 7 in 10 with park closures.",
    "ecmwf_only": "European forecast alone: NO track record at this level (every tested strong call came from the American forecast, and the two can disagree widely). Treat as a possible, not a sure call."
-  }
+  },
+  "fly_today": "On a LATE call whose storm is forecast to start tomorrow, a flight today got him to the gate before any snow on the valley floor on every such morning in the record (10 of 10 at 9 in 10 and 18 of 18 at 6 in 10 on the big forecasts, 4 of 4 European, 41 of 42 on the 20-winter set), but snow came later that same day 7 times in 10, so be at the gate by late morning. The prize followed about 3 times in 4 (6 of 8 on the big forecasts, 23 of 28 on the 20-winter set; park closures and road closures not counted). An option, not a call (docs/tests/yose_storm_investigations_2026-12-24.md)."
  },
  "rain_risk": {
   "warm_c": 1.5,
