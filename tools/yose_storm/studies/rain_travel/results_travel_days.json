@@ -1,0 +1,2559 @@
+{
+ "a": {
+  "big|0.9|V1": {
+   "mornings": 1,
+   "graded": 1,
+   "with_1in_on_travel_day": 0,
+   "any_snow": 0,
+   "most_in": 0.0,
+   "with_1in_in_24h_before": 0,
+   "by_class": {
+    "dusting": 1
+   },
+   "by_class_1in": {
+    "dusting": 0
+   },
+   "rows": [
+    {
+     "morning": "2022-12-08",
+     "set": "gefs",
+     "travel": "2022-12-09",
+     "fc_class": "dusting",
+     "fc_water_mm": 5.6,
+     "fc_850_c": 0.7,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 0.9
+    }
+   ]
+  },
+  "big|0.9|V2": {
+   "mornings": 3,
+   "graded": 3,
+   "with_1in_on_travel_day": 0,
+   "any_snow": 1,
+   "most_in": 0.5118110236220472,
+   "with_1in_in_24h_before": 0,
+   "by_class": {
+    "dusting": 2,
+    "dry": 1
+   },
+   "by_class_1in": {
+    "dusting": 0,
+    "dry": 0
+   },
+   "rows": [
+    {
+     "morning": "2022-12-08",
+     "set": "gefs",
+     "travel": "2022-12-09",
+     "fc_class": "dusting",
+     "fc_water_mm": 5.6,
+     "fc_850_c": 0.7,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 0.9
+    },
+    {
+     "morning": "2017-03-01",
+     "set": "gefs11",
+     "travel": "2017-03-02",
+     "fc_class": "dry",
+     "fc_water_mm": 0.0,
+     "fc_850_c": null,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2018-02-25",
+     "set": "gefs11",
+     "travel": "2018-02-26",
+     "fc_class": "dusting",
+     "fc_water_mm": 1.9,
+     "fc_850_c": -2.1,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.5118110236220472,
+     "era_08_20_mm": 5.9,
+     "era_20_32_mm": 3.2
+    }
+   ]
+  },
+  "big|0.9|V3": {
+   "mornings": 5,
+   "graded": 5,
+   "with_1in_on_travel_day": 0,
+   "any_snow": 0,
+   "most_in": 0.0,
+   "with_1in_in_24h_before": 0,
+   "by_class": {
+    "dusting": 4,
+    "rain": 1
+   },
+   "by_class_1in": {
+    "dusting": 0,
+    "rain": 0
+   },
+   "rows": [
+    {
+     "morning": "2022-11-06",
+     "set": "gefs",
+     "travel": "2022-11-06",
+     "fc_class": "dusting",
+     "fc_water_mm": 18.9,
+     "fc_850_c": 4.9,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 4.5,
+     "era_20_32_mm": 16.8
+    },
+    {
+     "morning": "2022-12-09",
+     "set": "gefs",
+     "travel": "2022-12-09",
+     "fc_class": "dusting",
+     "fc_water_mm": 3.7,
+     "fc_850_c": 1.3,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 0.9
+    },
+    {
+     "morning": "2025-03-11",
+     "set": "gefs",
+     "travel": "2025-03-11",
+     "fc_class": "rain",
+     "fc_water_mm": 4.5,
+     "fc_850_c": 5.1,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 0.5
+    },
+    {
+     "morning": "2026-02-15",
+     "set": "gefs",
+     "travel": "2026-02-15",
+     "fc_class": "dusting",
+     "fc_water_mm": 7.9,
+     "fc_850_c": 3.6,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 3.1
+    },
+    {
+     "morning": "2017-01-08",
+     "set": "gefs11",
+     "travel": "2017-01-08",
+     "fc_class": "dusting",
+     "fc_water_mm": 80.5,
+     "fc_850_c": 6.3,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 30.8,
+     "era_20_32_mm": 57.4
+    }
+   ]
+  },
+  "big|0.6|V1": {
+   "mornings": 7,
+   "graded": 7,
+   "with_1in_on_travel_day": 1,
+   "any_snow": 1,
+   "most_in": 0.984251968503937,
+   "with_1in_in_24h_before": 1,
+   "by_class": {
+    "dusting": 7
+   },
+   "by_class_1in": {
+    "dusting": 1
+   },
+   "rows": [
+    {
+     "morning": "2021-01-24",
+     "set": "gefs",
+     "travel": "2021-01-25",
+     "fc_class": "dusting",
+     "fc_water_mm": 3.1,
+     "fc_850_c": -4.2,
+     "snow_before_in": 0.984251968503937,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 2.9,
+     "era_20_32_mm": 1.4
+    },
+    {
+     "morning": "2021-12-22",
+     "set": "gefs",
+     "travel": "2021-12-23",
+     "fc_class": "dusting",
+     "fc_water_mm": 67.7,
+     "fc_850_c": 4.6,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 30.2,
+     "era_20_32_mm": 10.6
+    },
+    {
+     "morning": "2021-12-23",
+     "set": "gefs",
+     "travel": "2021-12-24",
+     "fc_class": "dusting",
+     "fc_water_mm": 6.4,
+     "fc_850_c": 1.7,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.984251968503937,
+     "era_08_20_mm": 18.5,
+     "era_20_32_mm": 0.6
+    },
+    {
+     "morning": "2022-12-08",
+     "set": "gefs",
+     "travel": "2022-12-09",
+     "fc_class": "dusting",
+     "fc_water_mm": 5.6,
+     "fc_850_c": 0.7,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 0.9
+    },
+    {
+     "morning": "2026-02-14",
+     "set": "gefs",
+     "travel": "2026-02-15",
+     "fc_class": "dusting",
+     "fc_water_mm": 13.7,
+     "fc_850_c": 2.7,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 3.1
+    },
+    {
+     "morning": "2018-11-27",
+     "set": "gefs11",
+     "travel": "2018-11-28",
+     "fc_class": "dusting",
+     "fc_water_mm": 14.6,
+     "fc_850_c": 3.7,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 10.0,
+     "era_20_32_mm": 25.9
+    },
+    {
+     "morning": "2019-01-15",
+     "set": "gefs11",
+     "travel": "2019-01-16",
+     "fc_class": "dusting",
+     "fc_water_mm": 46.5,
+     "fc_850_c": 5.3,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 6.6,
+     "era_20_32_mm": 50.2
+    }
+   ]
+  },
+  "big|0.6|V2": {
+   "mornings": 15,
+   "graded": 15,
+   "with_1in_on_travel_day": 2,
+   "any_snow": 3,
+   "most_in": 1.4960629921259843,
+   "with_1in_in_24h_before": 2,
+   "by_class": {
+    "dusting": 11,
+    "dry": 4
+   },
+   "by_class_1in": {
+    "dusting": 2,
+    "dry": 0
+   },
+   "rows": [
+    {
+     "morning": "2021-01-24",
+     "set": "gefs",
+     "travel": "2021-01-25",
+     "fc_class": "dusting",
+     "fc_water_mm": 3.1,
+     "fc_850_c": -4.2,
+     "snow_before_in": 0.984251968503937,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 2.9,
+     "era_20_32_mm": 1.4
+    },
+    {
+     "morning": "2021-12-09",
+     "set": "gefs",
+     "travel": "2021-12-10",
+     "fc_class": "dry",
+     "fc_water_mm": 0.0,
+     "fc_850_c": null,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2021-12-22",
+     "set": "gefs",
+     "travel": "2021-12-23",
+     "fc_class": "dusting",
+     "fc_water_mm": 67.7,
+     "fc_850_c": 4.6,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 30.2,
+     "era_20_32_mm": 10.6
+    },
+    {
+     "morning": "2021-12-23",
+     "set": "gefs",
+     "travel": "2021-12-24",
+     "fc_class": "dusting",
+     "fc_water_mm": 6.4,
+     "fc_850_c": 1.7,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.984251968503937,
+     "era_08_20_mm": 18.5,
+     "era_20_32_mm": 0.6
+    },
+    {
+     "morning": "2022-12-08",
+     "set": "gefs",
+     "travel": "2022-12-09",
+     "fc_class": "dusting",
+     "fc_water_mm": 5.6,
+     "fc_850_c": 0.7,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 0.9
+    },
+    {
+     "morning": "2023-03-24",
+     "set": "gefs",
+     "travel": "2023-03-25",
+     "fc_class": "dusting",
+     "fc_water_mm": 1.7,
+     "fc_850_c": -1.1,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.5,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2023-03-25",
+     "set": "gefs",
+     "travel": "2023-03-26",
+     "fc_class": "dusting",
+     "fc_water_mm": 0.9,
+     "fc_850_c": -1.1,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.1,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2026-02-14",
+     "set": "gefs",
+     "travel": "2026-02-15",
+     "fc_class": "dusting",
+     "fc_water_mm": 13.7,
+     "fc_850_c": 2.7,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 3.1
+    },
+    {
+     "morning": "2017-01-15",
+     "set": "gefs11",
+     "travel": "2017-01-16",
+     "fc_class": "dry",
+     "fc_water_mm": 0.0,
+     "fc_850_c": null,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2017-03-01",
+     "set": "gefs11",
+     "travel": "2017-03-02",
+     "fc_class": "dry",
+     "fc_water_mm": 0.0,
+     "fc_850_c": null,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2018-02-25",
+     "set": "gefs11",
+     "travel": "2018-02-26",
+     "fc_class": "dusting",
+     "fc_water_mm": 1.9,
+     "fc_850_c": -2.1,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.5118110236220472,
+     "era_08_20_mm": 5.9,
+     "era_20_32_mm": 3.2
+    },
+    {
+     "morning": "2018-11-27",
+     "set": "gefs11",
+     "travel": "2018-11-28",
+     "fc_class": "dusting",
+     "fc_water_mm": 14.6,
+     "fc_850_c": 3.7,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 10.0,
+     "era_20_32_mm": 25.9
+    },
+    {
+     "morning": "2019-01-15",
+     "set": "gefs11",
+     "travel": "2019-01-16",
+     "fc_class": "dusting",
+     "fc_water_mm": 46.5,
+     "fc_850_c": 5.3,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 6.6,
+     "era_20_32_mm": 50.2
+    },
+    {
+     "morning": "2019-02-09",
+     "set": "gefs11",
+     "travel": "2019-02-10",
+     "fc_class": "dusting",
+     "fc_water_mm": 0.6,
+     "fc_850_c": -6.2,
+     "snow_before_in": 14.015748031496063,
+     "snow_on_in": 1.4960629921259843,
+     "era_08_20_mm": 14.8,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2019-11-23",
+     "set": "gefs11",
+     "travel": "2019-11-24",
+     "fc_class": "dry",
+     "fc_water_mm": 0.0,
+     "fc_850_c": null,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 0.0
+    }
+   ]
+  },
+  "big|0.6|V3": {
+   "mornings": 10,
+   "graded": 10,
+   "with_1in_on_travel_day": 1,
+   "any_snow": 1,
+   "most_in": 0.984251968503937,
+   "with_1in_in_24h_before": 1,
+   "by_class": {
+    "dusting": 8,
+    "rain": 2
+   },
+   "by_class_1in": {
+    "dusting": 1,
+    "rain": 0
+   },
+   "rows": [
+    {
+     "morning": "2021-01-25",
+     "set": "gefs",
+     "travel": "2021-01-25",
+     "fc_class": "dusting",
+     "fc_water_mm": 3.3,
+     "fc_850_c": -3.0,
+     "snow_before_in": 0.984251968503937,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 2.9,
+     "era_20_32_mm": 1.4
+    },
+    {
+     "morning": "2021-12-24",
+     "set": "gefs",
+     "travel": "2021-12-24",
+     "fc_class": "dusting",
+     "fc_water_mm": 13.1,
+     "fc_850_c": 1.7,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.984251968503937,
+     "era_08_20_mm": 18.5,
+     "era_20_32_mm": 0.6
+    },
+    {
+     "morning": "2022-11-06",
+     "set": "gefs",
+     "travel": "2022-11-06",
+     "fc_class": "dusting",
+     "fc_water_mm": 18.9,
+     "fc_850_c": 4.9,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 4.5,
+     "era_20_32_mm": 16.8
+    },
+    {
+     "morning": "2022-12-09",
+     "set": "gefs",
+     "travel": "2022-12-09",
+     "fc_class": "dusting",
+     "fc_water_mm": 3.7,
+     "fc_850_c": 1.3,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 0.9
+    },
+    {
+     "morning": "2024-02-29",
+     "set": "gefs",
+     "travel": "2024-02-29",
+     "fc_class": "dusting",
+     "fc_water_mm": 27.5,
+     "fc_850_c": 2.7,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 2.4,
+     "era_20_32_mm": 18.4
+    },
+    {
+     "morning": "2025-03-11",
+     "set": "gefs",
+     "travel": "2025-03-11",
+     "fc_class": "rain",
+     "fc_water_mm": 4.5,
+     "fc_850_c": 5.1,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 0.5
+    },
+    {
+     "morning": "2026-02-15",
+     "set": "gefs",
+     "travel": "2026-02-15",
+     "fc_class": "dusting",
+     "fc_water_mm": 7.9,
+     "fc_850_c": 3.6,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 3.1
+    },
+    {
+     "morning": "2017-01-08",
+     "set": "gefs11",
+     "travel": "2017-01-08",
+     "fc_class": "dusting",
+     "fc_water_mm": 80.5,
+     "fc_850_c": 6.3,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 30.8,
+     "era_20_32_mm": 57.4
+    },
+    {
+     "morning": "2018-11-28",
+     "set": "gefs11",
+     "travel": "2018-11-28",
+     "fc_class": "dusting",
+     "fc_water_mm": 19.8,
+     "fc_850_c": 3.7,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 10.0,
+     "era_20_32_mm": 25.9
+    },
+    {
+     "morning": "2019-02-13",
+     "set": "gefs11",
+     "travel": "2019-02-13",
+     "fc_class": "rain",
+     "fc_water_mm": 61.4,
+     "fc_850_c": 5.5,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 34.5,
+     "era_20_32_mm": 18.3
+    }
+   ]
+  },
+  "R5|0.9|V1": {
+   "mornings": 7,
+   "graded": 7,
+   "with_1in_on_travel_day": 0,
+   "any_snow": 1,
+   "most_in": 0.5118110236220472,
+   "with_1in_in_24h_before": 1,
+   "by_class": {
+    "rain": 1,
+    "dusting": 6
+   },
+   "by_class_1in": {
+    "rain": 0,
+    "dusting": 0
+   },
+   "rows": [
+    {
+     "morning": "2000-02-20",
+     "set": "reforecast",
+     "travel": "2000-02-21",
+     "fc_class": "rain",
+     "fc_water_mm": 1.7,
+     "fc_850_c": 2.4,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.2,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2005-02-17",
+     "set": "reforecast",
+     "travel": "2005-02-18",
+     "fc_class": "dusting",
+     "fc_water_mm": 12.8,
+     "fc_850_c": 4.2,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 11.1,
+     "era_20_32_mm": 0.2
+    },
+    {
+     "morning": "2006-03-11",
+     "set": "reforecast",
+     "travel": "2006-03-12",
+     "fc_class": "dusting",
+     "fc_water_mm": 3.6,
+     "fc_850_c": -3.9,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 1.1,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2008-01-23",
+     "set": "reforecast",
+     "travel": "2008-01-24",
+     "fc_class": "dusting",
+     "fc_water_mm": 3.7,
+     "fc_850_c": -2.3,
+     "snow_before_in": 4.015748031496063,
+     "snow_on_in": 0.5118110236220472,
+     "era_08_20_mm": 7.0,
+     "era_20_32_mm": 4.1
+    },
+    {
+     "morning": "2008-01-25",
+     "set": "reforecast",
+     "travel": "2008-01-26",
+     "fc_class": "dusting",
+     "fc_water_mm": 29.5,
+     "fc_850_c": 3.3,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 13.3
+    },
+    {
+     "morning": "2008-02-19",
+     "set": "reforecast",
+     "travel": "2008-02-20",
+     "fc_class": "dusting",
+     "fc_water_mm": 5.9,
+     "fc_850_c": 0.1,
+     "snow_before_in": 0.5118110236220472,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 5.1,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2019-01-31",
+     "set": "reforecast",
+     "travel": "2019-02-01",
+     "fc_class": "dusting",
+     "fc_water_mm": 63.2,
+     "fc_850_c": 4.6,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.9,
+     "era_20_32_mm": 28.9
+    }
+   ]
+  },
+  "R5|0.9|V2": {
+   "mornings": 15,
+   "graded": 15,
+   "with_1in_on_travel_day": 1,
+   "any_snow": 3,
+   "most_in": 1.4960629921259843,
+   "with_1in_in_24h_before": 4,
+   "by_class": {
+    "rain": 2,
+    "dry": 4,
+    "dusting": 9
+   },
+   "by_class_1in": {
+    "rain": 0,
+    "dry": 0,
+    "dusting": 1
+   },
+   "rows": [
+    {
+     "morning": "2000-02-20",
+     "set": "reforecast",
+     "travel": "2000-02-21",
+     "fc_class": "rain",
+     "fc_water_mm": 1.7,
+     "fc_850_c": 2.4,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.2,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2002-01-23",
+     "set": "reforecast",
+     "travel": "2002-01-24",
+     "fc_class": "dry",
+     "fc_water_mm": 0.0,
+     "fc_850_c": null,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2003-12-29",
+     "set": "reforecast",
+     "travel": "2003-12-30",
+     "fc_class": "dusting",
+     "fc_water_mm": 4.6,
+     "fc_850_c": 2.0,
+     "snow_before_in": 2.9921259842519685,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2005-02-17",
+     "set": "reforecast",
+     "travel": "2005-02-18",
+     "fc_class": "dusting",
+     "fc_water_mm": 12.8,
+     "fc_850_c": 4.2,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 11.1,
+     "era_20_32_mm": 0.2
+    },
+    {
+     "morning": "2006-03-11",
+     "set": "reforecast",
+     "travel": "2006-03-12",
+     "fc_class": "dusting",
+     "fc_water_mm": 3.6,
+     "fc_850_c": -3.9,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 1.1,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2007-02-18",
+     "set": "reforecast",
+     "travel": "2007-02-19",
+     "fc_class": "dry",
+     "fc_water_mm": 0.0,
+     "fc_850_c": null,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2007-12-31",
+     "set": "reforecast",
+     "travel": "2008-01-01",
+     "fc_class": "dry",
+     "fc_water_mm": 0.0,
+     "fc_850_c": null,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2008-01-23",
+     "set": "reforecast",
+     "travel": "2008-01-24",
+     "fc_class": "dusting",
+     "fc_water_mm": 3.7,
+     "fc_850_c": -2.3,
+     "snow_before_in": 4.015748031496063,
+     "snow_on_in": 0.5118110236220472,
+     "era_08_20_mm": 7.0,
+     "era_20_32_mm": 4.1
+    },
+    {
+     "morning": "2008-01-25",
+     "set": "reforecast",
+     "travel": "2008-01-26",
+     "fc_class": "dusting",
+     "fc_water_mm": 29.5,
+     "fc_850_c": 3.3,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 13.3
+    },
+    {
+     "morning": "2008-02-19",
+     "set": "reforecast",
+     "travel": "2008-02-20",
+     "fc_class": "dusting",
+     "fc_water_mm": 5.9,
+     "fc_850_c": 0.1,
+     "snow_before_in": 0.5118110236220472,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 5.1,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2012-03-13",
+     "set": "reforecast",
+     "travel": "2012-03-14",
+     "fc_class": "rain",
+     "fc_water_mm": 5.2,
+     "fc_850_c": 5.9,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 2.7,
+     "era_20_32_mm": 0.1
+    },
+    {
+     "morning": "2015-12-10",
+     "set": "reforecast",
+     "travel": "2015-12-11",
+     "fc_class": "dry",
+     "fc_water_mm": 0.6,
+     "fc_850_c": 1.7,
+     "snow_before_in": 2.204724409448819,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 3.7,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2018-02-25",
+     "set": "reforecast",
+     "travel": "2018-02-26",
+     "fc_class": "dusting",
+     "fc_water_mm": 6.1,
+     "fc_850_c": -1.4,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.5118110236220472,
+     "era_08_20_mm": 5.9,
+     "era_20_32_mm": 3.2
+    },
+    {
+     "morning": "2019-01-31",
+     "set": "reforecast",
+     "travel": "2019-02-01",
+     "fc_class": "dusting",
+     "fc_water_mm": 63.2,
+     "fc_850_c": 4.6,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.9,
+     "era_20_32_mm": 28.9
+    },
+    {
+     "morning": "2019-02-09",
+     "set": "reforecast",
+     "travel": "2019-02-10",
+     "fc_class": "dusting",
+     "fc_water_mm": 1.3,
+     "fc_850_c": -6.3,
+     "snow_before_in": 14.015748031496063,
+     "snow_on_in": 1.4960629921259843,
+     "era_08_20_mm": 14.8,
+     "era_20_32_mm": 0.0
+    }
+   ]
+  },
+  "R5|0.9|V3": {
+   "mornings": 7,
+   "graded": 7,
+   "with_1in_on_travel_day": 3,
+   "any_snow": 3,
+   "most_in": 5.0,
+   "with_1in_in_24h_before": 2,
+   "by_class": {
+    "dusting": 6,
+    "rain": 1
+   },
+   "by_class_1in": {
+    "dusting": 3,
+    "rain": 0
+   },
+   "rows": [
+    {
+     "morning": "2001-11-30",
+     "set": "reforecast",
+     "travel": "2001-11-30",
+     "fc_class": "dusting",
+     "fc_water_mm": 4.6,
+     "fc_850_c": 1.2,
+     "snow_before_in": 0.0,
+     "snow_on_in": 2.0078740157480315,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 2.9
+    },
+    {
+     "morning": "2003-12-30",
+     "set": "reforecast",
+     "travel": "2003-12-30",
+     "fc_class": "dusting",
+     "fc_water_mm": 1.9,
+     "fc_850_c": 2.3,
+     "snow_before_in": 2.9921259842519685,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2008-02-20",
+     "set": "reforecast",
+     "travel": "2008-02-20",
+     "fc_class": "dusting",
+     "fc_water_mm": 3.6,
+     "fc_850_c": 1.8,
+     "snow_before_in": 0.5118110236220472,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 5.1,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2008-12-23",
+     "set": "reforecast",
+     "travel": "2008-12-23",
+     "fc_class": "dusting",
+     "fc_water_mm": 4.6,
+     "fc_850_c": 1.7,
+     "snow_before_in": null,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.3,
+     "era_20_32_mm": 2.1
+    },
+    {
+     "morning": "2009-02-11",
+     "set": "reforecast",
+     "travel": "2009-02-11",
+     "fc_class": "dusting",
+     "fc_water_mm": 4.8,
+     "fc_850_c": -4.9,
+     "snow_before_in": 3.5039370078740157,
+     "snow_on_in": 5.0,
+     "era_08_20_mm": 3.7,
+     "era_20_32_mm": 8.0
+    },
+    {
+     "morning": "2018-02-28",
+     "set": "reforecast",
+     "travel": "2018-02-28",
+     "fc_class": "dusting",
+     "fc_water_mm": 14.2,
+     "fc_850_c": 1.4,
+     "snow_before_in": 0.0,
+     "snow_on_in": 1.6141732283464567,
+     "era_08_20_mm": 0.1,
+     "era_20_32_mm": 5.7
+    },
+    {
+     "morning": "2019-02-13",
+     "set": "reforecast",
+     "travel": "2019-02-13",
+     "fc_class": "rain",
+     "fc_water_mm": 63.8,
+     "fc_850_c": 8.1,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 34.5,
+     "era_20_32_mm": 18.3
+    }
+   ]
+  },
+  "R5|0.6|V1": {
+   "mornings": 33,
+   "graded": 32,
+   "with_1in_on_travel_day": 6,
+   "any_snow": 7,
+   "most_in": 15.0,
+   "with_1in_in_24h_before": 6,
+   "by_class": {
+    "rain": 5,
+    "dusting": 28
+   },
+   "by_class_1in": {
+    "rain": 0,
+    "dusting": 6
+   },
+   "rows": [
+    {
+     "morning": "2000-02-20",
+     "set": "reforecast",
+     "travel": "2000-02-21",
+     "fc_class": "rain",
+     "fc_water_mm": 1.7,
+     "fc_850_c": 2.4,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.2,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2001-02-07",
+     "set": "reforecast",
+     "travel": "2001-02-08",
+     "fc_class": "dusting",
+     "fc_water_mm": 2.7,
+     "fc_850_c": -2.4,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 0.3
+    },
+    {
+     "morning": "2001-11-22",
+     "set": "reforecast",
+     "travel": "2001-11-23",
+     "fc_class": "dusting",
+     "fc_water_mm": 31.9,
+     "fc_850_c": 6.5,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 10.0
+    },
+    {
+     "morning": "2002-01-24",
+     "set": "reforecast",
+     "travel": "2002-01-25",
+     "fc_class": "dusting",
+     "fc_water_mm": 5.1,
+     "fc_850_c": 0.5,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2002-12-12",
+     "set": "reforecast",
+     "travel": "2002-12-13",
+     "fc_class": "rain",
+     "fc_water_mm": 15.0,
+     "fc_850_c": 5.4,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 3.3,
+     "era_20_32_mm": 6.9
+    },
+    {
+     "morning": "2002-12-14",
+     "set": "reforecast",
+     "travel": "2002-12-15",
+     "fc_class": "dusting",
+     "fc_water_mm": 27.8,
+     "fc_850_c": 3.0,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 1.0,
+     "era_20_32_mm": 21.0
+    },
+    {
+     "morning": "2002-12-26",
+     "set": "reforecast",
+     "travel": "2002-12-27",
+     "fc_class": "rain",
+     "fc_water_mm": 3.9,
+     "fc_850_c": 5.9,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2002-12-28",
+     "set": "reforecast",
+     "travel": "2002-12-29",
+     "fc_class": "dusting",
+     "fc_water_mm": 2.4,
+     "fc_850_c": 2.5,
+     "snow_before_in": 9.015748031496063,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.7,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2003-12-22",
+     "set": "reforecast",
+     "travel": "2003-12-23",
+     "fc_class": "rain",
+     "fc_water_mm": 10.4,
+     "fc_850_c": 4.9,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 9.1,
+     "era_20_32_mm": 4.9
+    },
+    {
+     "morning": "2004-02-23",
+     "set": "reforecast",
+     "travel": "2004-02-24",
+     "fc_class": "dusting",
+     "fc_water_mm": 24.5,
+     "fc_850_c": 4.8,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2005-01-05",
+     "set": "reforecast",
+     "travel": "2005-01-06",
+     "fc_class": "dusting",
+     "fc_water_mm": 20.5,
+     "fc_850_c": 3.6,
+     "snow_before_in": 0.0,
+     "snow_on_in": 4.015748031496063,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 8.9
+    },
+    {
+     "morning": "2005-02-17",
+     "set": "reforecast",
+     "travel": "2005-02-18",
+     "fc_class": "dusting",
+     "fc_water_mm": 12.8,
+     "fc_850_c": 4.2,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 11.1,
+     "era_20_32_mm": 0.2
+    },
+    {
+     "morning": "2006-03-11",
+     "set": "reforecast",
+     "travel": "2006-03-12",
+     "fc_class": "dusting",
+     "fc_water_mm": 3.6,
+     "fc_850_c": -3.9,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 1.1,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2006-03-26",
+     "set": "reforecast",
+     "travel": "2006-03-27",
+     "fc_class": "dusting",
+     "fc_water_mm": 8.2,
+     "fc_850_c": 3.8,
+     "snow_before_in": null,
+     "snow_on_in": null,
+     "era_08_20_mm": 1.9,
+     "era_20_32_mm": 20.3
+    },
+    {
+     "morning": "2007-02-24",
+     "set": "reforecast",
+     "travel": "2007-02-25",
+     "fc_class": "dusting",
+     "fc_water_mm": 5.8,
+     "fc_850_c": -0.3,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 16.2,
+     "era_20_32_mm": 2.7
+    },
+    {
+     "morning": "2008-01-02",
+     "set": "reforecast",
+     "travel": "2008-01-03",
+     "fc_class": "dusting",
+     "fc_water_mm": 28.0,
+     "fc_850_c": 3.8,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 13.1
+    },
+    {
+     "morning": "2008-01-23",
+     "set": "reforecast",
+     "travel": "2008-01-24",
+     "fc_class": "dusting",
+     "fc_water_mm": 3.7,
+     "fc_850_c": -2.3,
+     "snow_before_in": 4.015748031496063,
+     "snow_on_in": 0.5118110236220472,
+     "era_08_20_mm": 7.0,
+     "era_20_32_mm": 4.1
+    },
+    {
+     "morning": "2008-01-25",
+     "set": "reforecast",
+     "travel": "2008-01-26",
+     "fc_class": "dusting",
+     "fc_water_mm": 29.5,
+     "fc_850_c": 3.3,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 13.3
+    },
+    {
+     "morning": "2008-01-27",
+     "set": "reforecast",
+     "travel": "2008-01-28",
+     "fc_class": "dusting",
+     "fc_water_mm": 1.2,
+     "fc_850_c": -4.5,
+     "snow_before_in": 4.015748031496063,
+     "snow_on_in": 0.984251968503937,
+     "era_08_20_mm": 3.5,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2008-02-19",
+     "set": "reforecast",
+     "travel": "2008-02-20",
+     "fc_class": "dusting",
+     "fc_water_mm": 5.9,
+     "fc_850_c": 0.1,
+     "snow_before_in": 0.5118110236220472,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 5.1,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2008-12-12",
+     "set": "reforecast",
+     "travel": "2008-12-13",
+     "fc_class": "dusting",
+     "fc_water_mm": 3.8,
+     "fc_850_c": -4.2,
+     "snow_before_in": 0.5118110236220472,
+     "snow_on_in": 5.590551181102363,
+     "era_08_20_mm": 2.9,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2008-12-22",
+     "set": "reforecast",
+     "travel": "2008-12-23",
+     "fc_class": "dusting",
+     "fc_water_mm": 6.8,
+     "fc_850_c": 1.3,
+     "snow_before_in": null,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.3,
+     "era_20_32_mm": 2.1
+    },
+    {
+     "morning": "2009-01-22",
+     "set": "reforecast",
+     "travel": "2009-01-23",
+     "fc_class": "dusting",
+     "fc_water_mm": 24.9,
+     "fc_850_c": 4.9,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 13.7,
+     "era_20_32_mm": 19.7
+    },
+    {
+     "morning": "2009-02-13",
+     "set": "reforecast",
+     "travel": "2009-02-14",
+     "fc_class": "dusting",
+     "fc_water_mm": 6.4,
+     "fc_850_c": -0.7,
+     "snow_before_in": 0.984251968503937,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2009-03-01",
+     "set": "reforecast",
+     "travel": "2009-03-02",
+     "fc_class": "dusting",
+     "fc_water_mm": 23.3,
+     "fc_850_c": 3.7,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 24.9,
+     "era_20_32_mm": 4.6
+    },
+    {
+     "morning": "2009-12-10",
+     "set": "reforecast",
+     "travel": "2009-12-11",
+     "fc_class": "dusting",
+     "fc_water_mm": 32.6,
+     "fc_850_c": 3.9,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 17.1,
+     "era_20_32_mm": 27.4
+    },
+    {
+     "morning": "2010-01-16",
+     "set": "reforecast",
+     "travel": "2010-01-17",
+     "fc_class": "dusting",
+     "fc_water_mm": 17.8,
+     "fc_850_c": 3.6,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 17.7,
+     "era_20_32_mm": 7.1
+    },
+    {
+     "morning": "2010-11-21",
+     "set": "reforecast",
+     "travel": "2010-11-22",
+     "fc_class": "dusting",
+     "fc_water_mm": 5.9,
+     "fc_850_c": -0.6,
+     "snow_before_in": 9.015748031496063,
+     "snow_on_in": 2.9921259842519685,
+     "era_08_20_mm": 1.0,
+     "era_20_32_mm": 2.7
+    },
+    {
+     "morning": "2011-03-18",
+     "set": "reforecast",
+     "travel": "2011-03-19",
+     "fc_class": "dusting",
+     "fc_water_mm": 7.2,
+     "fc_850_c": 0.9,
+     "snow_before_in": 2.9921259842519685,
+     "snow_on_in": 15.0,
+     "era_08_20_mm": 5.8,
+     "era_20_32_mm": 34.0
+    },
+    {
+     "morning": "2012-02-27",
+     "set": "reforecast",
+     "travel": "2012-02-28",
+     "fc_class": "dusting",
+     "fc_water_mm": 5.2,
+     "fc_850_c": -0.8,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.984251968503937,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 1.5
+    },
+    {
+     "morning": "2016-12-21",
+     "set": "reforecast",
+     "travel": "2016-12-22",
+     "fc_class": "dusting",
+     "fc_water_mm": 2.7,
+     "fc_850_c": 2.4,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2018-11-27",
+     "set": "reforecast",
+     "travel": "2018-11-28",
+     "fc_class": "rain",
+     "fc_water_mm": 43.0,
+     "fc_850_c": 5.1,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 10.0,
+     "era_20_32_mm": 25.9
+    },
+    {
+     "morning": "2019-01-31",
+     "set": "reforecast",
+     "travel": "2019-02-01",
+     "fc_class": "dusting",
+     "fc_water_mm": 63.2,
+     "fc_850_c": 4.6,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.9,
+     "era_20_32_mm": 28.9
+    }
+   ]
+  },
+  "R5|0.6|V2": {
+   "mornings": 58,
+   "graded": 57,
+   "with_1in_on_travel_day": 7,
+   "any_snow": 10,
+   "most_in": 15.0,
+   "with_1in_in_24h_before": 12,
+   "by_class": {
+    "rain": 9,
+    "dusting": 38,
+    "dry": 11
+   },
+   "by_class_1in": {
+    "rain": 0,
+    "dusting": 7,
+    "dry": 0
+   },
+   "rows": [
+    {
+     "morning": "2000-02-20",
+     "set": "reforecast",
+     "travel": "2000-02-21",
+     "fc_class": "rain",
+     "fc_water_mm": 1.7,
+     "fc_850_c": 2.4,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.2,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2000-12-07",
+     "set": "reforecast",
+     "travel": "2000-12-08",
+     "fc_class": "rain",
+     "fc_water_mm": 1.1,
+     "fc_850_c": 6.0,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2001-01-07",
+     "set": "reforecast",
+     "travel": "2001-01-08",
+     "fc_class": "dusting",
+     "fc_water_mm": 5.0,
+     "fc_850_c": 3.8,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 8.5,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2001-02-06",
+     "set": "reforecast",
+     "travel": "2001-02-07",
+     "fc_class": "dry",
+     "fc_water_mm": 0.0,
+     "fc_850_c": null,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2001-02-07",
+     "set": "reforecast",
+     "travel": "2001-02-08",
+     "fc_class": "dusting",
+     "fc_water_mm": 2.7,
+     "fc_850_c": -2.4,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 0.3
+    },
+    {
+     "morning": "2001-11-22",
+     "set": "reforecast",
+     "travel": "2001-11-23",
+     "fc_class": "dusting",
+     "fc_water_mm": 31.9,
+     "fc_850_c": 6.5,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 10.0
+    },
+    {
+     "morning": "2002-01-23",
+     "set": "reforecast",
+     "travel": "2002-01-24",
+     "fc_class": "dry",
+     "fc_water_mm": 0.0,
+     "fc_850_c": null,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2002-01-24",
+     "set": "reforecast",
+     "travel": "2002-01-25",
+     "fc_class": "dusting",
+     "fc_water_mm": 5.1,
+     "fc_850_c": 0.5,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2002-12-12",
+     "set": "reforecast",
+     "travel": "2002-12-13",
+     "fc_class": "rain",
+     "fc_water_mm": 15.0,
+     "fc_850_c": 5.4,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 3.3,
+     "era_20_32_mm": 6.9
+    },
+    {
+     "morning": "2002-12-14",
+     "set": "reforecast",
+     "travel": "2002-12-15",
+     "fc_class": "dusting",
+     "fc_water_mm": 27.8,
+     "fc_850_c": 3.0,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 1.0,
+     "era_20_32_mm": 21.0
+    },
+    {
+     "morning": "2002-12-26",
+     "set": "reforecast",
+     "travel": "2002-12-27",
+     "fc_class": "rain",
+     "fc_water_mm": 3.9,
+     "fc_850_c": 5.9,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2002-12-28",
+     "set": "reforecast",
+     "travel": "2002-12-29",
+     "fc_class": "dusting",
+     "fc_water_mm": 2.4,
+     "fc_850_c": 2.5,
+     "snow_before_in": 9.015748031496063,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.7,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2003-12-22",
+     "set": "reforecast",
+     "travel": "2003-12-23",
+     "fc_class": "rain",
+     "fc_water_mm": 10.4,
+     "fc_850_c": 4.9,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 9.1,
+     "era_20_32_mm": 4.9
+    },
+    {
+     "morning": "2003-12-29",
+     "set": "reforecast",
+     "travel": "2003-12-30",
+     "fc_class": "dusting",
+     "fc_water_mm": 4.6,
+     "fc_850_c": 2.0,
+     "snow_before_in": 2.9921259842519685,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2004-02-23",
+     "set": "reforecast",
+     "travel": "2004-02-24",
+     "fc_class": "dusting",
+     "fc_water_mm": 24.5,
+     "fc_850_c": 4.8,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2005-01-05",
+     "set": "reforecast",
+     "travel": "2005-01-06",
+     "fc_class": "dusting",
+     "fc_water_mm": 20.5,
+     "fc_850_c": 3.6,
+     "snow_before_in": 0.0,
+     "snow_on_in": 4.015748031496063,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 8.9
+    },
+    {
+     "morning": "2005-02-17",
+     "set": "reforecast",
+     "travel": "2005-02-18",
+     "fc_class": "dusting",
+     "fc_water_mm": 12.8,
+     "fc_850_c": 4.2,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 11.1,
+     "era_20_32_mm": 0.2
+    },
+    {
+     "morning": "2006-03-10",
+     "set": "reforecast",
+     "travel": "2006-03-11",
+     "fc_class": "dusting",
+     "fc_water_mm": 3.0,
+     "fc_850_c": -6.0,
+     "snow_before_in": 5.984251968503937,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 3.8,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2006-03-11",
+     "set": "reforecast",
+     "travel": "2006-03-12",
+     "fc_class": "dusting",
+     "fc_water_mm": 3.6,
+     "fc_850_c": -3.9,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 1.1,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2006-03-26",
+     "set": "reforecast",
+     "travel": "2006-03-27",
+     "fc_class": "dusting",
+     "fc_water_mm": 8.2,
+     "fc_850_c": 3.8,
+     "snow_before_in": null,
+     "snow_on_in": null,
+     "era_08_20_mm": 1.9,
+     "era_20_32_mm": 20.3
+    },
+    {
+     "morning": "2007-02-18",
+     "set": "reforecast",
+     "travel": "2007-02-19",
+     "fc_class": "dry",
+     "fc_water_mm": 0.0,
+     "fc_850_c": null,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2007-02-23",
+     "set": "reforecast",
+     "travel": "2007-02-24",
+     "fc_class": "dusting",
+     "fc_water_mm": 4.9,
+     "fc_850_c": 1.6,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 9.9
+    },
+    {
+     "morning": "2007-02-24",
+     "set": "reforecast",
+     "travel": "2007-02-25",
+     "fc_class": "dusting",
+     "fc_water_mm": 5.8,
+     "fc_850_c": -0.3,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 16.2,
+     "era_20_32_mm": 2.7
+    },
+    {
+     "morning": "2007-12-31",
+     "set": "reforecast",
+     "travel": "2008-01-01",
+     "fc_class": "dry",
+     "fc_water_mm": 0.0,
+     "fc_850_c": null,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2008-01-02",
+     "set": "reforecast",
+     "travel": "2008-01-03",
+     "fc_class": "dusting",
+     "fc_water_mm": 28.0,
+     "fc_850_c": 3.8,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 13.1
+    },
+    {
+     "morning": "2008-01-23",
+     "set": "reforecast",
+     "travel": "2008-01-24",
+     "fc_class": "dusting",
+     "fc_water_mm": 3.7,
+     "fc_850_c": -2.3,
+     "snow_before_in": 4.015748031496063,
+     "snow_on_in": 0.5118110236220472,
+     "era_08_20_mm": 7.0,
+     "era_20_32_mm": 4.1
+    },
+    {
+     "morning": "2008-01-25",
+     "set": "reforecast",
+     "travel": "2008-01-26",
+     "fc_class": "dusting",
+     "fc_water_mm": 29.5,
+     "fc_850_c": 3.3,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 13.3
+    },
+    {
+     "morning": "2008-01-27",
+     "set": "reforecast",
+     "travel": "2008-01-28",
+     "fc_class": "dusting",
+     "fc_water_mm": 1.2,
+     "fc_850_c": -4.5,
+     "snow_before_in": 4.015748031496063,
+     "snow_on_in": 0.984251968503937,
+     "era_08_20_mm": 3.5,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2008-02-19",
+     "set": "reforecast",
+     "travel": "2008-02-20",
+     "fc_class": "dusting",
+     "fc_water_mm": 5.9,
+     "fc_850_c": 0.1,
+     "snow_before_in": 0.5118110236220472,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 5.1,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2008-12-11",
+     "set": "reforecast",
+     "travel": "2008-12-12",
+     "fc_class": "dusting",
+     "fc_water_mm": 3.2,
+     "fc_850_c": -0.5,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.5118110236220472,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 3.5
+    },
+    {
+     "morning": "2008-12-12",
+     "set": "reforecast",
+     "travel": "2008-12-13",
+     "fc_class": "dusting",
+     "fc_water_mm": 3.8,
+     "fc_850_c": -4.2,
+     "snow_before_in": 0.5118110236220472,
+     "snow_on_in": 5.590551181102363,
+     "era_08_20_mm": 2.9,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2008-12-18",
+     "set": "reforecast",
+     "travel": "2008-12-19",
+     "fc_class": "dusting",
+     "fc_water_mm": 4.3,
+     "fc_850_c": -1.3,
+     "snow_before_in": 2.0078740157480315,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 4.3,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2008-12-22",
+     "set": "reforecast",
+     "travel": "2008-12-23",
+     "fc_class": "dusting",
+     "fc_water_mm": 6.8,
+     "fc_850_c": 1.3,
+     "snow_before_in": null,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.3,
+     "era_20_32_mm": 2.1
+    },
+    {
+     "morning": "2009-01-22",
+     "set": "reforecast",
+     "travel": "2009-01-23",
+     "fc_class": "dusting",
+     "fc_water_mm": 24.9,
+     "fc_850_c": 4.9,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 13.7,
+     "era_20_32_mm": 19.7
+    },
+    {
+     "morning": "2009-02-05",
+     "set": "reforecast",
+     "travel": "2009-02-06",
+     "fc_class": "dusting",
+     "fc_water_mm": 21.0,
+     "fc_850_c": 3.6,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 13.8,
+     "era_20_32_mm": 1.7
+    },
+    {
+     "morning": "2009-02-13",
+     "set": "reforecast",
+     "travel": "2009-02-14",
+     "fc_class": "dusting",
+     "fc_water_mm": 6.4,
+     "fc_850_c": -0.7,
+     "snow_before_in": 0.984251968503937,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2009-02-28",
+     "set": "reforecast",
+     "travel": "2009-03-01",
+     "fc_class": "rain",
+     "fc_water_mm": 43.7,
+     "fc_850_c": 5.9,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 1.6,
+     "era_20_32_mm": 13.4
+    },
+    {
+     "morning": "2009-03-01",
+     "set": "reforecast",
+     "travel": "2009-03-02",
+     "fc_class": "dusting",
+     "fc_water_mm": 23.3,
+     "fc_850_c": 3.7,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 24.9,
+     "era_20_32_mm": 4.6
+    },
+    {
+     "morning": "2009-12-10",
+     "set": "reforecast",
+     "travel": "2009-12-11",
+     "fc_class": "dusting",
+     "fc_water_mm": 32.6,
+     "fc_850_c": 3.9,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 17.1,
+     "era_20_32_mm": 27.4
+    },
+    {
+     "morning": "2010-01-16",
+     "set": "reforecast",
+     "travel": "2010-01-17",
+     "fc_class": "dusting",
+     "fc_water_mm": 17.8,
+     "fc_850_c": 3.6,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 17.7,
+     "era_20_32_mm": 7.1
+    },
+    {
+     "morning": "2010-11-16",
+     "set": "reforecast",
+     "travel": "2010-11-17",
+     "fc_class": "dry",
+     "fc_water_mm": 0.0,
+     "fc_850_c": null,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2010-11-21",
+     "set": "reforecast",
+     "travel": "2010-11-22",
+     "fc_class": "dusting",
+     "fc_water_mm": 5.9,
+     "fc_850_c": -0.6,
+     "snow_before_in": 9.015748031496063,
+     "snow_on_in": 2.9921259842519685,
+     "era_08_20_mm": 1.0,
+     "era_20_32_mm": 2.7
+    },
+    {
+     "morning": "2011-03-18",
+     "set": "reforecast",
+     "travel": "2011-03-19",
+     "fc_class": "dusting",
+     "fc_water_mm": 7.2,
+     "fc_850_c": 0.9,
+     "snow_before_in": 2.9921259842519685,
+     "snow_on_in": 15.0,
+     "era_08_20_mm": 5.8,
+     "era_20_32_mm": 34.0
+    },
+    {
+     "morning": "2012-02-27",
+     "set": "reforecast",
+     "travel": "2012-02-28",
+     "fc_class": "dusting",
+     "fc_water_mm": 5.2,
+     "fc_850_c": -0.8,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.984251968503937,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 1.5
+    },
+    {
+     "morning": "2012-03-13",
+     "set": "reforecast",
+     "travel": "2012-03-14",
+     "fc_class": "rain",
+     "fc_water_mm": 5.2,
+     "fc_850_c": 5.9,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 2.7,
+     "era_20_32_mm": 0.1
+    },
+    {
+     "morning": "2012-03-28",
+     "set": "reforecast",
+     "travel": "2012-03-29",
+     "fc_class": "dry",
+     "fc_water_mm": 0.0,
+     "fc_850_c": null,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2015-12-10",
+     "set": "reforecast",
+     "travel": "2015-12-11",
+     "fc_class": "dry",
+     "fc_water_mm": 0.6,
+     "fc_850_c": 1.7,
+     "snow_before_in": 2.204724409448819,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 3.7,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2015-12-21",
+     "set": "reforecast",
+     "travel": "2015-12-22",
+     "fc_class": "rain",
+     "fc_water_mm": 4.1,
+     "fc_850_c": 4.9,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 10.9,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2016-01-03",
+     "set": "reforecast",
+     "travel": "2016-01-04",
+     "fc_class": "dusting",
+     "fc_water_mm": 16.9,
+     "fc_850_c": 3.6,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 4.6,
+     "era_20_32_mm": 8.2
+    },
+    {
+     "morning": "2016-12-20",
+     "set": "reforecast",
+     "travel": "2016-12-21",
+     "fc_class": "dry",
+     "fc_water_mm": 0.0,
+     "fc_850_c": null,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2016-12-21",
+     "set": "reforecast",
+     "travel": "2016-12-22",
+     "fc_class": "dusting",
+     "fc_water_mm": 2.7,
+     "fc_850_c": 2.4,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2017-01-15",
+     "set": "reforecast",
+     "travel": "2017-01-16",
+     "fc_class": "dry",
+     "fc_water_mm": 0.0,
+     "fc_850_c": null,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2018-02-25",
+     "set": "reforecast",
+     "travel": "2018-02-26",
+     "fc_class": "dusting",
+     "fc_water_mm": 6.1,
+     "fc_850_c": -1.4,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.5118110236220472,
+     "era_08_20_mm": 5.9,
+     "era_20_32_mm": 3.2
+    },
+    {
+     "morning": "2018-11-27",
+     "set": "reforecast",
+     "travel": "2018-11-28",
+     "fc_class": "rain",
+     "fc_water_mm": 43.0,
+     "fc_850_c": 5.1,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 10.0,
+     "era_20_32_mm": 25.9
+    },
+    {
+     "morning": "2019-01-02",
+     "set": "reforecast",
+     "travel": "2019-01-03",
+     "fc_class": "dry",
+     "fc_water_mm": 0.0,
+     "fc_850_c": null,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2019-01-31",
+     "set": "reforecast",
+     "travel": "2019-02-01",
+     "fc_class": "dusting",
+     "fc_water_mm": 63.2,
+     "fc_850_c": 4.6,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.9,
+     "era_20_32_mm": 28.9
+    },
+    {
+     "morning": "2019-02-05",
+     "set": "reforecast",
+     "travel": "2019-02-06",
+     "fc_class": "dry",
+     "fc_water_mm": 0.2,
+     "fc_850_c": null,
+     "snow_before_in": 2.9921259842519685,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2019-02-09",
+     "set": "reforecast",
+     "travel": "2019-02-10",
+     "fc_class": "dusting",
+     "fc_water_mm": 1.3,
+     "fc_850_c": -6.3,
+     "snow_before_in": 14.015748031496063,
+     "snow_on_in": 1.4960629921259843,
+     "era_08_20_mm": 14.8,
+     "era_20_32_mm": 0.0
+    }
+   ]
+  },
+  "R5|0.6|V3": {
+   "mornings": 24,
+   "graded": 23,
+   "with_1in_on_travel_day": 7,
+   "any_snow": 7,
+   "most_in": 5.590551181102363,
+   "with_1in_in_24h_before": 4,
+   "by_class": {
+    "dusting": 20,
+    "rain": 4
+   },
+   "by_class_1in": {
+    "dusting": 7,
+    "rain": 0
+   },
+   "rows": [
+    {
+     "morning": "2000-03-06",
+     "set": "reforecast",
+     "travel": "2000-03-06",
+     "fc_class": "dusting",
+     "fc_water_mm": 2.8,
+     "fc_850_c": 0.0,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.1,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2001-01-22",
+     "set": "reforecast",
+     "travel": "2001-01-22",
+     "fc_class": "rain",
+     "fc_water_mm": 1.5,
+     "fc_850_c": 4.8,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2001-11-30",
+     "set": "reforecast",
+     "travel": "2001-11-30",
+     "fc_class": "dusting",
+     "fc_water_mm": 4.6,
+     "fc_850_c": 1.2,
+     "snow_before_in": 0.0,
+     "snow_on_in": 2.0078740157480315,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 2.9
+    },
+    {
+     "morning": "2002-12-13",
+     "set": "reforecast",
+     "travel": "2002-12-13",
+     "fc_class": "rain",
+     "fc_water_mm": 9.4,
+     "fc_850_c": 5.9,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 3.3,
+     "era_20_32_mm": 6.9
+    },
+    {
+     "morning": "2002-12-15",
+     "set": "reforecast",
+     "travel": "2002-12-15",
+     "fc_class": "dusting",
+     "fc_water_mm": 31.7,
+     "fc_850_c": 4.4,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 1.0,
+     "era_20_32_mm": 21.0
+    },
+    {
+     "morning": "2003-12-30",
+     "set": "reforecast",
+     "travel": "2003-12-30",
+     "fc_class": "dusting",
+     "fc_water_mm": 1.9,
+     "fc_850_c": 2.3,
+     "snow_before_in": 2.9921259842519685,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2005-01-06",
+     "set": "reforecast",
+     "travel": "2005-01-06",
+     "fc_class": "dusting",
+     "fc_water_mm": 39.5,
+     "fc_850_c": 4.0,
+     "snow_before_in": 0.0,
+     "snow_on_in": 4.015748031496063,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 8.9
+    },
+    {
+     "morning": "2005-12-30",
+     "set": "reforecast",
+     "travel": "2005-12-30",
+     "fc_class": "rain",
+     "fc_water_mm": 76.9,
+     "fc_850_c": 7.5,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 6.4,
+     "era_20_32_mm": 41.8
+    },
+    {
+     "morning": "2006-03-12",
+     "set": "reforecast",
+     "travel": "2006-03-12",
+     "fc_class": "dusting",
+     "fc_water_mm": 3.4,
+     "fc_850_c": -3.7,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 1.1,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2006-03-27",
+     "set": "reforecast",
+     "travel": "2006-03-27",
+     "fc_class": "dusting",
+     "fc_water_mm": 24.8,
+     "fc_850_c": 4.3,
+     "snow_before_in": null,
+     "snow_on_in": null,
+     "era_08_20_mm": 1.9,
+     "era_20_32_mm": 20.3
+    },
+    {
+     "morning": "2007-12-17",
+     "set": "reforecast",
+     "travel": "2007-12-17",
+     "fc_class": "dusting",
+     "fc_water_mm": 19.7,
+     "fc_850_c": 2.3,
+     "snow_before_in": 0.0,
+     "snow_on_in": 2.9921259842519685,
+     "era_08_20_mm": 2.5,
+     "era_20_32_mm": 9.4
+    },
+    {
+     "morning": "2008-01-03",
+     "set": "reforecast",
+     "travel": "2008-01-03",
+     "fc_class": "dusting",
+     "fc_water_mm": 43.2,
+     "fc_850_c": 4.6,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 13.1
+    },
+    {
+     "morning": "2008-01-28",
+     "set": "reforecast",
+     "travel": "2008-01-28",
+     "fc_class": "dusting",
+     "fc_water_mm": 2.9,
+     "fc_850_c": -4.8,
+     "snow_before_in": 4.015748031496063,
+     "snow_on_in": 0.984251968503937,
+     "era_08_20_mm": 3.5,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2008-02-20",
+     "set": "reforecast",
+     "travel": "2008-02-20",
+     "fc_class": "dusting",
+     "fc_water_mm": 3.6,
+     "fc_850_c": 1.8,
+     "snow_before_in": 0.5118110236220472,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 5.1,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2008-12-13",
+     "set": "reforecast",
+     "travel": "2008-12-13",
+     "fc_class": "dusting",
+     "fc_water_mm": 3.6,
+     "fc_850_c": -4.8,
+     "snow_before_in": 0.5118110236220472,
+     "snow_on_in": 5.590551181102363,
+     "era_08_20_mm": 2.9,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2008-12-23",
+     "set": "reforecast",
+     "travel": "2008-12-23",
+     "fc_class": "dusting",
+     "fc_water_mm": 4.6,
+     "fc_850_c": 1.7,
+     "snow_before_in": null,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.3,
+     "era_20_32_mm": 2.1
+    },
+    {
+     "morning": "2009-02-11",
+     "set": "reforecast",
+     "travel": "2009-02-11",
+     "fc_class": "dusting",
+     "fc_water_mm": 4.8,
+     "fc_850_c": -4.9,
+     "snow_before_in": 3.5039370078740157,
+     "snow_on_in": 5.0,
+     "era_08_20_mm": 3.7,
+     "era_20_32_mm": 8.0
+    },
+    {
+     "morning": "2009-02-14",
+     "set": "reforecast",
+     "travel": "2009-02-14",
+     "fc_class": "dusting",
+     "fc_water_mm": 1.8,
+     "fc_850_c": -0.1,
+     "snow_before_in": 0.984251968503937,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2009-12-11",
+     "set": "reforecast",
+     "travel": "2009-12-11",
+     "fc_class": "dusting",
+     "fc_water_mm": 29.8,
+     "fc_850_c": 3.6,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 17.1,
+     "era_20_32_mm": 27.4
+    },
+    {
+     "morning": "2010-01-17",
+     "set": "reforecast",
+     "travel": "2010-01-17",
+     "fc_class": "dusting",
+     "fc_water_mm": 41.4,
+     "fc_850_c": 4.1,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 17.7,
+     "era_20_32_mm": 7.1
+    },
+    {
+     "morning": "2010-03-02",
+     "set": "reforecast",
+     "travel": "2010-03-02",
+     "fc_class": "dusting",
+     "fc_water_mm": 12.9,
+     "fc_850_c": 2.2,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 13.0,
+     "era_20_32_mm": 2.1
+    },
+    {
+     "morning": "2016-12-22",
+     "set": "reforecast",
+     "travel": "2016-12-22",
+     "fc_class": "dusting",
+     "fc_water_mm": 3.0,
+     "fc_850_c": 1.6,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 0.0,
+     "era_20_32_mm": 0.0
+    },
+    {
+     "morning": "2018-02-28",
+     "set": "reforecast",
+     "travel": "2018-02-28",
+     "fc_class": "dusting",
+     "fc_water_mm": 14.2,
+     "fc_850_c": 1.4,
+     "snow_before_in": 0.0,
+     "snow_on_in": 1.6141732283464567,
+     "era_08_20_mm": 0.1,
+     "era_20_32_mm": 5.7
+    },
+    {
+     "morning": "2019-02-13",
+     "set": "reforecast",
+     "travel": "2019-02-13",
+     "fc_class": "rain",
+     "fc_water_mm": 63.8,
+     "fc_850_c": 8.1,
+     "snow_before_in": 0.0,
+     "snow_on_in": 0.0,
+     "era_08_20_mm": 34.5,
+     "era_20_32_mm": 18.3
+    }
+   ]
+  }
+ },
+ "b": {
+  "gefs": {
+   "+2 to +4 C": {
+    "days": 44,
+    "with_1in": 2,
+    "any_snow": 3,
+    "most_in": 2.9921259842519685
+   },
+   "colder than 0 C": {
+    "days": 19,
+    "with_1in": 1,
+    "any_snow": 2,
+    "most_in": 2.5196850393700787
+   },
+   "0 to +2 C": {
+    "days": 29,
+    "with_1in": 3,
+    "any_snow": 3,
+    "most_in": 5.0
+   },
+   "+4 C or warmer": {
+    "days": 17,
+    "with_1in": 1,
+    "any_snow": 2,
+    "most_in": 2.7952755905511815
+   }
+  },
+  "gefs11": {
+   "0 to +2 C": {
+    "days": 9,
+    "with_1in": 1,
+    "any_snow": 2,
+    "most_in": 2.0078740157480315
+   },
+   "+4 C or warmer": {
+    "days": 14,
+    "with_1in": 0,
+    "any_snow": 1,
+    "most_in": 0.5118110236220472
+   },
+   "colder than 0 C": {
+    "days": 28,
+    "with_1in": 10,
+    "any_snow": 16,
+    "most_in": 8.503937007874017
+   },
+   "+2 to +4 C": {
+    "days": 24,
+    "with_1in": 0,
+    "any_snow": 0,
+    "most_in": 0.0
+   },
+   "under 1 mm of water": {
+    "days": 1,
+    "with_1in": 0,
+    "any_snow": 1,
+    "most_in": 0.5118110236220472
+   }
+  },
+  "reforecast": {
+   "+2 to +4 C": {
+    "days": 132,
+    "with_1in": 5,
+    "any_snow": 8,
+    "most_in": 4.015748031496063
+   },
+   "+4 C or warmer": {
+    "days": 73,
+    "with_1in": 1,
+    "any_snow": 3,
+    "most_in": 2.0078740157480315
+   },
+   "colder than 0 C": {
+    "days": 117,
+    "with_1in": 29,
+    "any_snow": 42,
+    "most_in": 8.503937007874017
+   },
+   "0 to +2 C": {
+    "days": 82,
+    "with_1in": 13,
+    "any_snow": 18,
+    "most_in": 15.0
+   },
+   "under 1 mm of water": {
+    "days": 4,
+    "with_1in": 1,
+    "any_snow": 1,
+    "most_in": 10.0
+   }
+  },
+  "all": {
+   "+2 to +4 C": {
+    "days": 200,
+    "with_1in": 7,
+    "most_in": 4.015748031496063
+   },
+   "colder than 0 C": {
+    "days": 164,
+    "with_1in": 40,
+    "most_in": 8.503937007874017
+   },
+   "0 to +2 C": {
+    "days": 120,
+    "with_1in": 17,
+    "most_in": 15.0
+   },
+   "+4 C or warmer": {
+    "days": 104,
+    "with_1in": 2,
+    "most_in": 2.7952755905511815
+   },
+   "under 1 mm of water": {
+    "days": 5,
+    "with_1in": 1,
+    "most_in": 10.0
+   }
+  }
+ }
+}

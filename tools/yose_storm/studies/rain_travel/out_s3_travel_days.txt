@@ -1,0 +1,46 @@
+== (a) mornings on which the variant would fly and the stored timing would not (target day 3-8 ahead)
+  big 0.9 V1:   1 mornings ({'dusting': 1}), graded 1: 1 in+ on the travel day on 0 (by class {'dusting': 0}), any snow 0, most 0.0 in; 1 in+ in the 24 h before on 0
+  big 0.9 V2:   3 mornings ({'dusting': 2, 'dry': 1}), graded 3: 1 in+ on the travel day on 0 (by class {'dusting': 0, 'dry': 0}), any snow 1, most 0.5 in; 1 in+ in the 24 h before on 0
+  big 0.9 V3:   5 mornings ({'dusting': 4, 'rain': 1}), graded 5: 1 in+ on the travel day on 0 (by class {'dusting': 0, 'rain': 0}), any snow 0, most 0.0 in; 1 in+ in the 24 h before on 0
+  big 0.6 V1:   7 mornings ({'dusting': 7}), graded 7: 1 in+ on the travel day on 1 (by class {'dusting': 1}), any snow 1, most 1.0 in; 1 in+ in the 24 h before on 1
+        2021-12-23 travel 2021-12-24 forecast dusting 6.4 mm at 1.7 C -> 1.0 in (reanalysis 8 AM-8 PM 18.5 mm, 8 PM-8 AM 0.6 mm)
+  big 0.6 V2:  15 mornings ({'dusting': 11, 'dry': 4}), graded 15: 1 in+ on the travel day on 2 (by class {'dusting': 2, 'dry': 0}), any snow 3, most 1.5 in; 1 in+ in the 24 h before on 2
+        2021-12-23 travel 2021-12-24 forecast dusting 6.4 mm at 1.7 C -> 1.0 in (reanalysis 8 AM-8 PM 18.5 mm, 8 PM-8 AM 0.6 mm)
+        2019-02-09 travel 2019-02-10 forecast dusting 0.6 mm at -6.2 C -> 1.5 in (reanalysis 8 AM-8 PM 14.8 mm, 8 PM-8 AM 0.0 mm)
+  big 0.6 V3:  10 mornings ({'dusting': 8, 'rain': 2}), graded 10: 1 in+ on the travel day on 1 (by class {'dusting': 1, 'rain': 0}), any snow 1, most 1.0 in; 1 in+ in the 24 h before on 1
+        2021-12-24 travel 2021-12-24 forecast dusting 13.1 mm at 1.7 C -> 1.0 in (reanalysis 8 AM-8 PM 18.5 mm, 8 PM-8 AM 0.6 mm)
+  R5  0.9 V1:   7 mornings ({'rain': 1, 'dusting': 6}), graded 7: 1 in+ on the travel day on 0 (by class {'rain': 0, 'dusting': 0}), any snow 1, most 0.5 in; 1 in+ in the 24 h before on 1
+  R5  0.9 V2:  15 mornings ({'rain': 2, 'dry': 4, 'dusting': 9}), graded 15: 1 in+ on the travel day on 1 (by class {'rain': 0, 'dry': 0, 'dusting': 1}), any snow 3, most 1.5 in; 1 in+ in the 24 h before on 4
+        2019-02-09 travel 2019-02-10 forecast dusting 1.3 mm at -6.3 C -> 1.5 in (reanalysis 8 AM-8 PM 14.8 mm, 8 PM-8 AM 0.0 mm)
+  R5  0.9 V3:   7 mornings ({'dusting': 6, 'rain': 1}), graded 7: 1 in+ on the travel day on 3 (by class {'dusting': 3, 'rain': 0}), any snow 3, most 5.0 in; 1 in+ in the 24 h before on 2
+        2001-11-30 travel 2001-11-30 forecast dusting 4.6 mm at 1.2 C -> 2.0 in (reanalysis 8 AM-8 PM 0.0 mm, 8 PM-8 AM 2.9 mm)
+        2009-02-11 travel 2009-02-11 forecast dusting 4.8 mm at -4.9 C -> 5.0 in (reanalysis 8 AM-8 PM 3.7 mm, 8 PM-8 AM 8.0 mm)
+        2018-02-28 travel 2018-02-28 forecast dusting 14.2 mm at 1.4 C -> 1.6 in (reanalysis 8 AM-8 PM 0.1 mm, 8 PM-8 AM 5.7 mm)
+  R5  0.6 V1:  33 mornings ({'rain': 5, 'dusting': 28}), graded 32: 1 in+ on the travel day on 6 (by class {'rain': 0, 'dusting': 6}), any snow 7, most 15.0 in; 1 in+ in the 24 h before on 6
+        2005-01-05 travel 2005-01-06 forecast dusting 20.5 mm at 3.6 C -> 4.0 in (reanalysis 8 AM-8 PM 0.0 mm, 8 PM-8 AM 8.9 mm)
+        2008-01-27 travel 2008-01-28 forecast dusting 1.2 mm at -4.5 C -> 1.0 in (reanalysis 8 AM-8 PM 3.5 mm, 8 PM-8 AM 0.0 mm)
+        2008-12-12 travel 2008-12-13 forecast dusting 3.8 mm at -4.2 C -> 5.6 in (reanalysis 8 AM-8 PM 2.9 mm, 8 PM-8 AM 0.0 mm)
+        2010-11-21 travel 2010-11-22 forecast dusting 5.9 mm at -0.6 C -> 3.0 in (reanalysis 8 AM-8 PM 1.0 mm, 8 PM-8 AM 2.7 mm)
+        2011-03-18 travel 2011-03-19 forecast dusting 7.2 mm at 0.9 C -> 15.0 in (reanalysis 8 AM-8 PM 5.8 mm, 8 PM-8 AM 34.0 mm)
+        2012-02-27 travel 2012-02-28 forecast dusting 5.2 mm at -0.8 C -> 1.0 in (reanalysis 8 AM-8 PM 0.0 mm, 8 PM-8 AM 1.5 mm)
+  R5  0.6 V2:  58 mornings ({'rain': 9, 'dusting': 38, 'dry': 11}), graded 57: 1 in+ on the travel day on 7 (by class {'rain': 0, 'dusting': 7, 'dry': 0}), any snow 10, most 15.0 in; 1 in+ in the 24 h before on 12
+        2005-01-05 travel 2005-01-06 forecast dusting 20.5 mm at 3.6 C -> 4.0 in (reanalysis 8 AM-8 PM 0.0 mm, 8 PM-8 AM 8.9 mm)
+        2008-01-27 travel 2008-01-28 forecast dusting 1.2 mm at -4.5 C -> 1.0 in (reanalysis 8 AM-8 PM 3.5 mm, 8 PM-8 AM 0.0 mm)
+        2008-12-12 travel 2008-12-13 forecast dusting 3.8 mm at -4.2 C -> 5.6 in (reanalysis 8 AM-8 PM 2.9 mm, 8 PM-8 AM 0.0 mm)
+        2010-11-21 travel 2010-11-22 forecast dusting 5.9 mm at -0.6 C -> 3.0 in (reanalysis 8 AM-8 PM 1.0 mm, 8 PM-8 AM 2.7 mm)
+        2011-03-18 travel 2011-03-19 forecast dusting 7.2 mm at 0.9 C -> 15.0 in (reanalysis 8 AM-8 PM 5.8 mm, 8 PM-8 AM 34.0 mm)
+        2012-02-27 travel 2012-02-28 forecast dusting 5.2 mm at -0.8 C -> 1.0 in (reanalysis 8 AM-8 PM 0.0 mm, 8 PM-8 AM 1.5 mm)
+        2019-02-09 travel 2019-02-10 forecast dusting 1.3 mm at -6.3 C -> 1.5 in (reanalysis 8 AM-8 PM 14.8 mm, 8 PM-8 AM 0.0 mm)
+  R5  0.6 V3:  24 mornings ({'dusting': 20, 'rain': 4}), graded 23: 1 in+ on the travel day on 7 (by class {'dusting': 7, 'rain': 0}), any snow 7, most 5.6 in; 1 in+ in the 24 h before on 4
+        2001-11-30 travel 2001-11-30 forecast dusting 4.6 mm at 1.2 C -> 2.0 in (reanalysis 8 AM-8 PM 0.0 mm, 8 PM-8 AM 2.9 mm)
+        2005-01-06 travel 2005-01-06 forecast dusting 39.5 mm at 4.0 C -> 4.0 in (reanalysis 8 AM-8 PM 0.0 mm, 8 PM-8 AM 8.9 mm)
+        2007-12-17 travel 2007-12-17 forecast dusting 19.7 mm at 2.3 C -> 3.0 in (reanalysis 8 AM-8 PM 2.5 mm, 8 PM-8 AM 9.4 mm)
+        2008-01-28 travel 2008-01-28 forecast dusting 2.9 mm at -4.8 C -> 1.0 in (reanalysis 8 AM-8 PM 3.5 mm, 8 PM-8 AM 0.0 mm)
+        2008-12-13 travel 2008-12-13 forecast dusting 3.6 mm at -4.8 C -> 5.6 in (reanalysis 8 AM-8 PM 2.9 mm, 8 PM-8 AM 0.0 mm)
+        2009-02-11 travel 2009-02-11 forecast dusting 4.8 mm at -4.9 C -> 5.0 in (reanalysis 8 AM-8 PM 3.7 mm, 8 PM-8 AM 8.0 mm)
+        2018-02-28 travel 2018-02-28 forecast dusting 14.2 mm at 1.4 C -> 1.6 in (reanalysis 8 AM-8 PM 0.1 mm, 8 PM-8 AM 5.7 mm)
+== (b) post hoc: what fell on a day the forecast (made the morning before) classed as dusting, by how warm the forecast was
+  gefs       colder than 0 C: 19 days, 1 in+ on 1, most 2.5 in | 0 to +2 C: 29 days, 1 in+ on 3, most 5.0 in | +2 to +4 C: 44 days, 1 in+ on 2, most 3.0 in | +4 C or warmer: 17 days, 1 in+ on 1, most 2.8 in
+  gefs11     colder than 0 C: 28 days, 1 in+ on 10, most 8.5 in | 0 to +2 C: 9 days, 1 in+ on 1, most 2.0 in | +2 to +4 C: 24 days, 1 in+ on 0, most 0.0 in | +4 C or warmer: 14 days, 1 in+ on 0, most 0.5 in | under 1 mm of water: 1 days, 1 in+ on 0, most 0.5 in
+  reforecast colder than 0 C: 117 days, 1 in+ on 29, most 8.5 in | 0 to +2 C: 82 days, 1 in+ on 13, most 15.0 in | +2 to +4 C: 132 days, 1 in+ on 5, most 4.0 in | +4 C or warmer: 73 days, 1 in+ on 1, most 2.0 in | under 1 mm of water: 4 days, 1 in+ on 1, most 10.0 in
+  all three  colder than 0 C: 164 days, 1 in+ on 40 (24%), most 8.5 in | 0 to +2 C: 120 days, 1 in+ on 17 (14%), most 15.0 in | +2 to +4 C: 200 days, 1 in+ on 7 (4%), most 4.0 in | +4 C or warmer: 104 days, 1 in+ on 2 (2%), most 2.8 in | under 1 mm of water: 5 days, 1 in+ on 1 (20%), most 10.0 in

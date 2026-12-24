@@ -1,0 +1,2401 @@
+{
+ "11-13 Jan 2017": {
+  "prize_days": [
+   "2017-01-13"
+  ],
+  "episodes": [
+   {
+    "prize_days": [
+     "2017-01-13"
+    ],
+    "mornings": [
+     {
+      "morning": "2017-01-04",
+      "set": "gefs11",
+      "count": "3 of 21",
+      "share": 0.14,
+      "bar": "-",
+      "target": "2017-01-12",
+      "lead": 8,
+      "kinds": [
+       "real snow",
+       "dusting",
+       "dry",
+       "rain",
+       "dusting"
+      ],
+      "wet_start": 3,
+      "real_snow_start": 7,
+      "timing_ok": [],
+      "tomorrow_any_snow": 0.81,
+      "tomorrow_1in": 0.24,
+      "tomorrow_median_snow_in": 0.8,
+      "tomorrow_median_water_mm": 5.0,
+      "tomorrow_median_850_c": 1.0,
+      "truth_snow_tomorrow_in": 0.0,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2017-01-05",
+      "set": "gefs11",
+      "count": "6 of 21",
+      "share": 0.29,
+      "bar": "-",
+      "target": "2017-01-13",
+      "lead": 8,
+      "kinds": [
+       "dusting",
+       "dry",
+       "rain",
+       "dusting",
+       "dusting"
+      ],
+      "wet_start": 2,
+      "real_snow_start": null,
+      "timing_ok": [
+       "P"
+      ],
+      "tomorrow_any_snow": 0.43,
+      "tomorrow_1in": 0.0,
+      "tomorrow_median_snow_in": 0.1,
+      "tomorrow_median_water_mm": 5.9,
+      "tomorrow_median_850_c": 4.5,
+      "truth_snow_tomorrow_in": 0.0,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2017-01-06",
+      "set": "gefs11",
+      "count": "12 of 21",
+      "share": 0.57,
+      "bar": "-",
+      "target": "2017-01-12",
+      "lead": 6,
+      "kinds": [
+       "dusting",
+       "rain",
+       "dusting",
+       "real snow",
+       "real snow"
+      ],
+      "wet_start": 0,
+      "real_snow_start": 3,
+      "timing_ok": [
+       "V2",
+       "V2r"
+      ],
+      "tomorrow_any_snow": 0.05,
+      "tomorrow_1in": 0.0,
+      "tomorrow_median_snow_in": 0.0,
+      "tomorrow_median_water_mm": 84.1,
+      "tomorrow_median_850_c": 7.3,
+      "truth_snow_tomorrow_in": 0.0,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2017-01-07",
+      "set": "gefs11",
+      "count": "9 of 21",
+      "share": 0.43,
+      "bar": "-",
+      "target": "2017-01-12",
+      "lead": 5,
+      "kinds": [
+       "rain",
+       "dusting",
+       "real snow",
+       "real snow",
+       "dusting"
+      ],
+      "wet_start": 0,
+      "real_snow_start": 2,
+      "timing_ok": [
+       "V1",
+       "V2"
+      ],
+      "tomorrow_any_snow": 1.0,
+      "tomorrow_1in": 0.33,
+      "tomorrow_median_snow_in": 0.9,
+      "tomorrow_median_water_mm": 86.1,
+      "tomorrow_median_850_c": 6.3,
+      "truth_snow_tomorrow_in": 0.0,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2017-01-08",
+      "set": "gefs11",
+      "count": "21 of 21",
+      "share": 1.0,
+      "bar": "strong",
+      "target": "2017-01-12",
+      "lead": 4,
+      "kinds": [
+       "dusting",
+       "real snow",
+       "real snow",
+       "real snow",
+       "dusting"
+      ],
+      "wet_start": 0,
+      "real_snow_start": 1,
+      "timing_ok": [
+       "V3"
+      ],
+      "tomorrow_any_snow": 1.0,
+      "tomorrow_1in": 1.0,
+      "tomorrow_median_snow_in": 5.6,
+      "tomorrow_median_water_mm": 27.8,
+      "tomorrow_median_850_c": 0.8,
+      "truth_snow_tomorrow_in": 0.0,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2017-01-09",
+      "set": "gefs11",
+      "count": "20 of 21",
+      "share": 0.95,
+      "bar": "strong",
+      "target": "2017-01-12",
+      "lead": 3,
+      "kinds": [
+       "real snow",
+       "real snow",
+       "real snow",
+       "dusting",
+       "dry"
+      ],
+      "wet_start": 0,
+      "real_snow_start": 0,
+      "timing_ok": [],
+      "tomorrow_any_snow": 1.0,
+      "tomorrow_1in": 1.0,
+      "tomorrow_median_snow_in": 6.2,
+      "tomorrow_median_water_mm": 64.0,
+      "tomorrow_median_850_c": 2.3,
+      "truth_snow_tomorrow_in": 2.9921259842519685,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2017-01-10",
+      "set": "gefs11",
+      "count": "21 of 21",
+      "share": 1.0,
+      "bar": "strong",
+      "target": "2017-01-12",
+      "lead": 2,
+      "kinds": [
+       "real snow",
+       "real snow",
+       "dusting",
+       "dry",
+       "dry"
+      ],
+      "wet_start": 0,
+      "real_snow_start": 0,
+      "timing_ok": [],
+      "tomorrow_any_snow": 1.0,
+      "tomorrow_1in": 0.95,
+      "tomorrow_median_snow_in": 3.5,
+      "tomorrow_median_water_mm": 10.9,
+      "tomorrow_median_850_c": -0.6,
+      "truth_snow_tomorrow_in": 5.984251968503937,
+      "truth_snow_today_in": 2.9921259842519685
+     },
+     {
+      "morning": "2017-01-11",
+      "set": "gefs11",
+      "count": "0 of 21",
+      "share": 0.0,
+      "bar": "-",
+      "target": "2017-01-13",
+      "lead": 2,
+      "kinds": [
+       "real snow",
+       "dusting",
+       "dry",
+       "dry",
+       "dry"
+      ],
+      "wet_start": 0,
+      "real_snow_start": 0,
+      "timing_ok": [],
+      "tomorrow_any_snow": 0.86,
+      "tomorrow_1in": 0.33,
+      "tomorrow_median_snow_in": 0.8,
+      "tomorrow_median_water_mm": 3.5,
+      "tomorrow_median_850_c": 0.6,
+      "truth_snow_tomorrow_in": 2.0078740157480315,
+      "truth_snow_today_in": 5.984251968503937
+     },
+     {
+      "morning": "2017-01-12",
+      "count": null,
+      "kinds": [
+       "real snow",
+       "dry",
+       "dry",
+       "dry",
+       "dry"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "1-2 Dec 2018": {
+  "prize_days": [
+   "2018-12-02"
+  ],
+  "episodes": [
+   {
+    "prize_days": [
+     "2018-12-02"
+    ],
+    "mornings": [
+     {
+      "morning": "2018-11-23",
+      "set": "gefs11",
+      "count": "1 of 21",
+      "share": 0.05,
+      "bar": "-",
+      "target": "2018-12-01",
+      "lead": 8,
+      "kinds": [
+       "rain",
+       "dry",
+       "dry",
+       "dry",
+       "dry"
+      ],
+      "wet_start": 5,
+      "real_snow_start": null,
+      "timing_ok": [],
+      "tomorrow_any_snow": 0.0,
+      "tomorrow_1in": 0.0,
+      "tomorrow_median_snow_in": 0.0,
+      "tomorrow_median_water_mm": 0.0,
+      "tomorrow_median_850_c": null,
+      "truth_snow_tomorrow_in": 0.0,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2018-11-24",
+      "set": "gefs11",
+      "count": "6 of 21",
+      "share": 0.29,
+      "bar": "-",
+      "target": "2018-12-01",
+      "lead": 7,
+      "kinds": [
+       "dry",
+       "dry",
+       "dry",
+       "rain",
+       "dusting"
+      ],
+      "wet_start": 3,
+      "real_snow_start": 5,
+      "timing_ok": [],
+      "tomorrow_any_snow": 0.0,
+      "tomorrow_1in": 0.0,
+      "tomorrow_median_snow_in": 0.0,
+      "tomorrow_median_water_mm": 0.0,
+      "tomorrow_median_850_c": null,
+      "truth_snow_tomorrow_in": 0.0,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2018-11-25",
+      "set": "gefs11",
+      "count": "10 of 21",
+      "share": 0.48,
+      "bar": "-",
+      "target": "2018-12-01",
+      "lead": 6,
+      "kinds": [
+       "dry",
+       "dry",
+       "rain",
+       "dusting",
+       "real snow"
+      ],
+      "wet_start": 2,
+      "real_snow_start": 4,
+      "timing_ok": [
+       "P"
+      ],
+      "tomorrow_any_snow": 0.0,
+      "tomorrow_1in": 0.0,
+      "tomorrow_median_snow_in": 0.0,
+      "tomorrow_median_water_mm": 0.0,
+      "tomorrow_median_850_c": null,
+      "truth_snow_tomorrow_in": 0.0,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2018-11-26",
+      "set": "gefs11",
+      "count": "10 of 21",
+      "share": 0.48,
+      "bar": "-",
+      "target": "2018-12-02",
+      "lead": 6,
+      "kinds": [
+       "dry",
+       "dry",
+       "dusting",
+       "real snow",
+       "real snow"
+      ],
+      "wet_start": 2,
+      "real_snow_start": 3,
+      "timing_ok": [
+       "P",
+       "V2",
+       "V2r"
+      ],
+      "tomorrow_any_snow": 0.14,
+      "tomorrow_1in": 0.0,
+      "tomorrow_median_snow_in": 0.0,
+      "tomorrow_median_water_mm": 5.1,
+      "tomorrow_median_850_c": 5.8,
+      "truth_snow_tomorrow_in": 0.0,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2018-11-27",
+      "set": "gefs11",
+      "count": "13 of 21",
+      "share": 0.62,
+      "bar": "B",
+      "target": "2018-12-02",
+      "lead": 5,
+      "kinds": [
+       "dry",
+       "dusting",
+       "real snow",
+       "real snow",
+       "real snow"
+      ],
+      "wet_start": 1,
+      "real_snow_start": 2,
+      "timing_ok": [
+       "V1",
+       "V2",
+       "P3"
+      ],
+      "tomorrow_any_snow": 1.0,
+      "tomorrow_1in": 0.14,
+      "tomorrow_median_snow_in": 0.6,
+      "tomorrow_median_water_mm": 14.6,
+      "tomorrow_median_850_c": 3.7,
+      "truth_snow_tomorrow_in": 0.0,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2018-11-28",
+      "set": "gefs11",
+      "count": "15 of 21",
+      "share": 0.71,
+      "bar": "B",
+      "target": "2018-12-02",
+      "lead": 4,
+      "kinds": [
+       "dusting",
+       "real snow",
+       "real snow",
+       "real snow",
+       "dry"
+      ],
+      "wet_start": 0,
+      "real_snow_start": 1,
+      "timing_ok": [
+       "V3"
+      ],
+      "tomorrow_any_snow": 0.95,
+      "tomorrow_1in": 0.62,
+      "tomorrow_median_snow_in": 1.4,
+      "tomorrow_median_water_mm": 14.0,
+      "tomorrow_median_850_c": 2.1,
+      "truth_snow_tomorrow_in": 0.0,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2018-11-29",
+      "set": "gefs11",
+      "count": "18 of 21",
+      "share": 0.86,
+      "bar": "B",
+      "target": "2018-12-01",
+      "lead": 2,
+      "kinds": [
+       "real snow",
+       "real snow",
+       "dusting",
+       "dry",
+       "dry"
+      ],
+      "wet_start": 0,
+      "real_snow_start": 0,
+      "timing_ok": [],
+      "tomorrow_any_snow": 1.0,
+      "tomorrow_1in": 1.0,
+      "tomorrow_median_snow_in": 3.2,
+      "tomorrow_median_water_mm": 9.9,
+      "tomorrow_median_850_c": -1.4,
+      "truth_snow_tomorrow_in": 5.984251968503937,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2018-11-30",
+      "set": "gefs11",
+      "count": "0 of 21",
+      "share": 0.0,
+      "bar": "-",
+      "target": "2018-12-02",
+      "lead": 2,
+      "kinds": [
+       "dusting",
+       "real snow",
+       "dry",
+       "dry",
+       "dry"
+      ],
+      "wet_start": 0,
+      "real_snow_start": 1,
+      "timing_ok": [
+       "V3"
+      ],
+      "tomorrow_any_snow": 1.0,
+      "tomorrow_1in": 0.57,
+      "tomorrow_median_snow_in": 1.2,
+      "tomorrow_median_water_mm": 3.7,
+      "tomorrow_median_850_c": -1.2,
+      "truth_snow_tomorrow_in": 5.0,
+      "truth_snow_today_in": 5.984251968503937
+     },
+     {
+      "morning": "2018-12-01",
+      "count": null,
+      "kinds": [
+       "dusting",
+       "dry",
+       "dry",
+       "dusting",
+       "rain"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "15-18 Feb 2019": {
+  "prize_days": [
+   "2019-02-18"
+  ],
+  "episodes": [
+   {
+    "prize_days": [
+     "2019-02-18"
+    ],
+    "mornings": [
+     {
+      "morning": "2019-02-09",
+      "set": "gefs11",
+      "count": "9 of 21",
+      "share": 0.43,
+      "bar": "-",
+      "target": "2019-02-17",
+      "lead": 8,
+      "kinds": [
+       "real snow",
+       "dusting",
+       "dry",
+       "real snow",
+       "dusting"
+      ],
+      "wet_start": 6,
+      "real_snow_start": 6,
+      "timing_ok": [],
+      "tomorrow_any_snow": 0.86,
+      "tomorrow_1in": 0.05,
+      "tomorrow_median_snow_in": 0.2,
+      "tomorrow_median_water_mm": 0.6,
+      "tomorrow_median_850_c": -6.2,
+      "truth_snow_tomorrow_in": 1.4960629921259843,
+      "truth_snow_today_in": 14.015748031496063
+     },
+     {
+      "morning": "2019-02-10",
+      "set": "gefs11",
+      "count": "7 of 21",
+      "share": 0.33,
+      "bar": "-",
+      "target": "2019-02-17",
+      "lead": 7,
+      "kinds": [
+       "dusting",
+       "dry",
+       "real snow",
+       "real snow",
+       "dry"
+      ],
+      "wet_start": 5,
+      "real_snow_start": 6,
+      "timing_ok": [],
+      "tomorrow_any_snow": 0.0,
+      "tomorrow_1in": 0.0,
+      "tomorrow_median_snow_in": 0.0,
+      "tomorrow_median_water_mm": 0.0,
+      "tomorrow_median_850_c": null,
+      "truth_snow_tomorrow_in": 0.0,
+      "truth_snow_today_in": 1.4960629921259843
+     },
+     {
+      "morning": "2019-02-11",
+      "set": "gefs11",
+      "count": "5 of 21",
+      "share": 0.24,
+      "bar": "-",
+      "target": "2019-02-17",
+      "lead": 6,
+      "kinds": [
+       "dry",
+       "dusting",
+       "dusting",
+       "dusting",
+       "real snow"
+      ],
+      "wet_start": 1,
+      "real_snow_start": 4,
+      "timing_ok": [
+       "P3"
+      ],
+      "tomorrow_any_snow": 0.95,
+      "tomorrow_1in": 0.19,
+      "tomorrow_median_snow_in": 0.6,
+      "tomorrow_median_water_mm": 8.5,
+      "tomorrow_median_850_c": 2.9,
+      "truth_snow_tomorrow_in": 0.0,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2019-02-12",
+      "set": "gefs11",
+      "count": "10 of 21",
+      "share": 0.48,
+      "bar": "-",
+      "target": "2019-02-17",
+      "lead": 5,
+      "kinds": [
+       "dusting",
+       "dusting",
+       "real snow",
+       "real snow",
+       "dusting"
+      ],
+      "wet_start": 0,
+      "real_snow_start": 2,
+      "timing_ok": [
+       "V1",
+       "V2"
+      ],
+      "tomorrow_any_snow": 0.9,
+      "tomorrow_1in": 0.43,
+      "tomorrow_median_snow_in": 0.7,
+      "tomorrow_median_water_mm": 79.5,
+      "tomorrow_median_850_c": 5.1,
+      "truth_snow_tomorrow_in": 0.0,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2019-02-13",
+      "set": "gefs11",
+      "count": "18 of 21",
+      "share": 0.86,
+      "bar": "B",
+      "target": "2019-02-17",
+      "lead": 4,
+      "kinds": [
+       "rain",
+       "real snow",
+       "real snow",
+       "real snow",
+       "dusting"
+      ],
+      "wet_start": 0,
+      "real_snow_start": 1,
+      "timing_ok": [
+       "V3",
+       "V3r"
+      ],
+      "tomorrow_any_snow": 1.0,
+      "tomorrow_1in": 1.0,
+      "tomorrow_median_snow_in": 8.4,
+      "tomorrow_median_water_mm": 42.5,
+      "tomorrow_median_850_c": 0.9,
+      "truth_snow_tomorrow_in": 7.7952755905511815,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2019-02-14",
+      "set": "gefs11",
+      "count": "18 of 21",
+      "share": 0.86,
+      "bar": "B",
+      "target": "2019-02-17",
+      "lead": 3,
+      "kinds": [
+       "real snow",
+       "real snow",
+       "real snow",
+       "dusting",
+       "dry"
+      ],
+      "wet_start": 0,
+      "real_snow_start": 0,
+      "timing_ok": [],
+      "tomorrow_any_snow": 1.0,
+      "tomorrow_1in": 1.0,
+      "tomorrow_median_snow_in": 8.7,
+      "tomorrow_median_water_mm": 24.0,
+      "tomorrow_median_850_c": -3.4,
+      "truth_snow_tomorrow_in": 7.0078740157480315,
+      "truth_snow_today_in": 7.7952755905511815
+     },
+     {
+      "morning": "2019-02-15",
+      "set": "gefs11",
+      "count": "20 of 21",
+      "share": 0.95,
+      "bar": "strong",
+      "target": "2019-02-17",
+      "lead": 2,
+      "kinds": [
+       "real snow",
+       "real snow",
+       "dusting",
+       "dry",
+       "dry"
+      ],
+      "wet_start": 0,
+      "real_snow_start": 0,
+      "timing_ok": [],
+      "tomorrow_any_snow": 1.0,
+      "tomorrow_1in": 1.0,
+      "tomorrow_median_snow_in": 3.2,
+      "tomorrow_median_water_mm": 8.6,
+      "tomorrow_median_850_c": -4.4,
+      "truth_snow_tomorrow_in": 4.212598425196851,
+      "truth_snow_today_in": 7.0078740157480315
+     },
+     {
+      "morning": "2019-02-16",
+      "set": "gefs11",
+      "count": "8 of 21",
+      "share": 0.38,
+      "bar": "-",
+      "target": "2019-02-18",
+      "lead": 2,
+      "kinds": [
+       "real snow",
+       "dusting",
+       "dry",
+       "dry",
+       "dusting"
+      ],
+      "wet_start": 0,
+      "real_snow_start": 0,
+      "timing_ok": [],
+      "tomorrow_any_snow": 1.0,
+      "tomorrow_1in": 0.29,
+      "tomorrow_median_snow_in": 0.8,
+      "tomorrow_median_water_mm": 2.1,
+      "tomorrow_median_850_c": -4.1,
+      "truth_snow_tomorrow_in": 0.984251968503937,
+      "truth_snow_today_in": 4.212598425196851
+     },
+     {
+      "morning": "2019-02-17",
+      "count": null,
+      "kinds": [
+       "real snow",
+       "dry",
+       "dry",
+       "dusting",
+       "dusting"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "25-30 Dec 2021": {
+  "prize_days": [
+   "2021-12-26",
+   "2021-12-30"
+  ],
+  "episodes": [
+   {
+    "prize_days": [
+     "2021-12-26"
+    ],
+    "mornings": [
+     {
+      "morning": "2021-12-17",
+      "set": "gefs",
+      "count": "11 of 31",
+      "share": 0.35,
+      "bar": "-",
+      "target": "2021-12-25",
+      "lead": 8,
+      "kinds": [
+       "dry",
+       "dry",
+       "dry",
+       "dry",
+       "dusting"
+      ],
+      "wet_start": 4,
+      "real_snow_start": 6,
+      "timing_ok": [],
+      "tomorrow_any_snow": 0.0,
+      "tomorrow_1in": 0.0,
+      "tomorrow_median_snow_in": 0.0,
+      "tomorrow_median_water_mm": 0.0,
+      "tomorrow_median_850_c": null,
+      "truth_snow_tomorrow_in": 0.0,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2021-12-18",
+      "set": "gefs",
+      "count": "8 of 31",
+      "share": 0.26,
+      "bar": "-",
+      "target": "2021-12-26",
+      "lead": 8,
+      "kinds": [
+       "dry",
+       "dry",
+       "dry",
+       "dusting",
+       "dusting"
+      ],
+      "wet_start": 3,
+      "real_snow_start": 5,
+      "timing_ok": [],
+      "tomorrow_any_snow": 0.0,
+      "tomorrow_1in": 0.0,
+      "tomorrow_median_snow_in": 0.0,
+      "tomorrow_median_water_mm": 0.0,
+      "tomorrow_median_850_c": null,
+      "truth_snow_tomorrow_in": 0.0,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2021-12-19",
+      "set": "gefs",
+      "count": "12 of 31",
+      "share": 0.39,
+      "bar": "-",
+      "target": "2021-12-26",
+      "lead": 7,
+      "kinds": [
+       "dry",
+       "dry",
+       "rain",
+       "dusting",
+       "real snow"
+      ],
+      "wet_start": 2,
+      "real_snow_start": 6,
+      "timing_ok": [
+       "P"
+      ],
+      "tomorrow_any_snow": 0.0,
+      "tomorrow_1in": 0.0,
+      "tomorrow_median_snow_in": 0.0,
+      "tomorrow_median_water_mm": 0.0,
+      "tomorrow_median_850_c": null,
+      "truth_snow_tomorrow_in": 0.0,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2021-12-20",
+      "set": "gefs",
+      "count": "11 of 31",
+      "share": 0.35,
+      "bar": "-",
+      "target": "2021-12-26",
+      "lead": 6,
+      "kinds": [
+       "dry",
+       "dry",
+       "rain",
+       "dusting",
+       "dusting"
+      ],
+      "wet_start": 2,
+      "real_snow_start": 5,
+      "timing_ok": [
+       "P"
+      ],
+      "tomorrow_any_snow": 0.29,
+      "tomorrow_1in": 0.0,
+      "tomorrow_median_snow_in": 0.0,
+      "tomorrow_median_water_mm": 2.3,
+      "tomorrow_median_850_c": 4.5,
+      "truth_snow_tomorrow_in": 0.0,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2021-12-21",
+      "set": "gefs",
+      "count": "8 of 31",
+      "share": 0.26,
+      "bar": "-",
+      "target": "2021-12-26",
+      "lead": 5,
+      "kinds": [
+       "dry",
+       "rain",
+       "dusting",
+       "dusting",
+       "real snow"
+      ],
+      "wet_start": 1,
+      "real_snow_start": 4,
+      "timing_ok": [
+       "P3"
+      ],
+      "tomorrow_any_snow": 0.19,
+      "tomorrow_1in": 0.0,
+      "tomorrow_median_snow_in": 0.0,
+      "tomorrow_median_water_mm": 42.5,
+      "tomorrow_median_850_c": 5.3,
+      "truth_snow_tomorrow_in": 0.0,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2021-12-22",
+      "set": "gefs",
+      "count": "19 of 31",
+      "share": 0.61,
+      "bar": "B",
+      "target": "2021-12-26",
+      "lead": 4,
+      "kinds": [
+       "rain",
+       "dusting",
+       "real snow",
+       "real snow",
+       "real snow"
+      ],
+      "wet_start": 0,
+      "real_snow_start": 2,
+      "timing_ok": [
+       "V1",
+       "V2"
+      ],
+      "tomorrow_any_snow": 0.9,
+      "tomorrow_1in": 0.35,
+      "tomorrow_median_snow_in": 0.7,
+      "tomorrow_median_water_mm": 67.7,
+      "tomorrow_median_850_c": 4.6,
+      "truth_snow_tomorrow_in": 0.0,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2021-12-23",
+      "set": "gefs",
+      "count": "20 of 31",
+      "share": 0.65,
+      "bar": "B",
+      "target": "2021-12-26",
+      "lead": 3,
+      "kinds": [
+       "dusting",
+       "dusting",
+       "real snow",
+       "real snow",
+       "real snow"
+      ],
+      "wet_start": 0,
+      "real_snow_start": 2,
+      "timing_ok": [
+       "V1",
+       "V2"
+      ],
+      "tomorrow_any_snow": 0.87,
+      "tomorrow_1in": 0.16,
+      "tomorrow_median_snow_in": 0.4,
+      "tomorrow_median_water_mm": 6.4,
+      "tomorrow_median_850_c": 1.7,
+      "truth_snow_tomorrow_in": 0.984251968503937,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2021-12-24",
+      "set": "gefs",
+      "count": "16 of 31",
+      "share": 0.52,
+      "bar": "-",
+      "target": "2021-12-26",
+      "lead": 2,
+      "kinds": [
+       "dusting",
+       "real snow",
+       "real snow",
+       "real snow",
+       "dry"
+      ],
+      "wet_start": 0,
+      "real_snow_start": 1,
+      "timing_ok": [
+       "V3"
+      ],
+      "tomorrow_any_snow": 1.0,
+      "tomorrow_1in": 1.0,
+      "tomorrow_median_snow_in": 6.8,
+      "tomorrow_median_water_mm": 40.0,
+      "tomorrow_median_850_c": -1.5,
+      "truth_snow_tomorrow_in": 8.503937007874017,
+      "truth_snow_today_in": 0.984251968503937
+     },
+     {
+      "morning": "2021-12-25",
+      "count": null,
+      "kinds": [
+       "real snow",
+       "real snow",
+       "real snow",
+       "dry",
+       "dry"
+      ]
+     }
+    ]
+   },
+   {
+    "prize_days": [
+     "2021-12-30"
+    ],
+    "mornings": [
+     {
+      "morning": "2021-12-21",
+      "set": "gefs",
+      "count": "13 of 31",
+      "share": 0.42,
+      "bar": "-",
+      "target": "2021-12-29",
+      "lead": 8,
+      "kinds": [
+       "dry",
+       "rain",
+       "dusting",
+       "dusting",
+       "real snow"
+      ],
+      "wet_start": 1,
+      "real_snow_start": 6,
+      "timing_ok": [
+       "P3"
+      ],
+      "tomorrow_any_snow": 0.19,
+      "tomorrow_1in": 0.0,
+      "tomorrow_median_snow_in": 0.0,
+      "tomorrow_median_water_mm": 42.5,
+      "tomorrow_median_850_c": 5.3,
+      "truth_snow_tomorrow_in": 0.0,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2021-12-22",
+      "set": "gefs",
+      "count": "6 of 31",
+      "share": 0.19,
+      "bar": "-",
+      "target": "2021-12-29",
+      "lead": 7,
+      "kinds": [
+       "rain",
+       "dusting",
+       "real snow",
+       "real snow",
+       "real snow"
+      ],
+      "wet_start": 0,
+      "real_snow_start": 2,
+      "timing_ok": [
+       "V1",
+       "V2"
+      ],
+      "tomorrow_any_snow": 0.9,
+      "tomorrow_1in": 0.35,
+      "tomorrow_median_snow_in": 0.7,
+      "tomorrow_median_water_mm": 67.7,
+      "tomorrow_median_850_c": 4.6,
+      "truth_snow_tomorrow_in": 0.0,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2021-12-23",
+      "set": "gefs",
+      "count": "13 of 31",
+      "share": 0.42,
+      "bar": "-",
+      "target": "2021-12-29",
+      "lead": 6,
+      "kinds": [
+       "dusting",
+       "dusting",
+       "real snow",
+       "real snow",
+       "real snow"
+      ],
+      "wet_start": 0,
+      "real_snow_start": 2,
+      "timing_ok": [
+       "V1",
+       "V2"
+      ],
+      "tomorrow_any_snow": 0.87,
+      "tomorrow_1in": 0.16,
+      "tomorrow_median_snow_in": 0.4,
+      "tomorrow_median_water_mm": 6.4,
+      "tomorrow_median_850_c": 1.7,
+      "truth_snow_tomorrow_in": 0.984251968503937,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2021-12-24",
+      "set": "gefs",
+      "count": "20 of 31",
+      "share": 0.65,
+      "bar": "B",
+      "target": "2021-12-29",
+      "lead": 5,
+      "kinds": [
+       "dusting",
+       "real snow",
+       "real snow",
+       "real snow",
+       "dry"
+      ],
+      "wet_start": 0,
+      "real_snow_start": 1,
+      "timing_ok": [
+       "V3"
+      ],
+      "tomorrow_any_snow": 1.0,
+      "tomorrow_1in": 1.0,
+      "tomorrow_median_snow_in": 6.8,
+      "tomorrow_median_water_mm": 40.0,
+      "tomorrow_median_850_c": -1.5,
+      "truth_snow_tomorrow_in": 8.503937007874017,
+      "truth_snow_today_in": 0.984251968503937
+     },
+     {
+      "morning": "2021-12-25",
+      "set": "gefs",
+      "count": "28 of 31",
+      "share": 0.9,
+      "bar": "strong",
+      "target": "2021-12-29",
+      "lead": 4,
+      "kinds": [
+       "real snow",
+       "real snow",
+       "real snow",
+       "dry",
+       "dry"
+      ],
+      "wet_start": 0,
+      "real_snow_start": 0,
+      "timing_ok": [],
+      "tomorrow_any_snow": 1.0,
+      "tomorrow_1in": 0.97,
+      "tomorrow_median_snow_in": 4.1,
+      "tomorrow_median_water_mm": 21.3,
+      "tomorrow_median_850_c": -2.5,
+      "truth_snow_tomorrow_in": 7.51968503937008,
+      "truth_snow_today_in": 8.503937007874017
+     },
+     {
+      "morning": "2021-12-26",
+      "set": "gefs",
+      "count": "25 of 31",
+      "share": 0.81,
+      "bar": "B",
+      "target": "2021-12-29",
+      "lead": 3,
+      "kinds": [
+       "real snow",
+       "real snow",
+       "dusting",
+       "dry",
+       "dry"
+      ],
+      "wet_start": 0,
+      "real_snow_start": 0,
+      "timing_ok": [],
+      "tomorrow_any_snow": 1.0,
+      "tomorrow_1in": 1.0,
+      "tomorrow_median_snow_in": 4.0,
+      "tomorrow_median_water_mm": 20.2,
+      "tomorrow_median_850_c": -2.2,
+      "truth_snow_tomorrow_in": 7.51968503937008,
+      "truth_snow_today_in": 7.51968503937008
+     },
+     {
+      "morning": "2021-12-27",
+      "set": "gefs",
+      "count": "13 of 31",
+      "share": 0.42,
+      "bar": "-",
+      "target": "2021-12-29",
+      "lead": 2,
+      "kinds": [
+       "real snow",
+       "dusting",
+       "real snow",
+       "dry",
+       "dry"
+      ],
+      "wet_start": 0,
+      "real_snow_start": 0,
+      "timing_ok": [],
+      "tomorrow_any_snow": 0.65,
+      "tomorrow_1in": 0.03,
+      "tomorrow_median_snow_in": 0.1,
+      "tomorrow_median_water_mm": 0.7,
+      "tomorrow_median_850_c": -1.2,
+      "truth_snow_tomorrow_in": 2.5196850393700787,
+      "truth_snow_today_in": 7.51968503937008
+     },
+     {
+      "morning": "2021-12-28",
+      "set": "gefs",
+      "count": "7 of 31",
+      "share": 0.23,
+      "bar": "-",
+      "target": "2021-12-30",
+      "lead": 2,
+      "kinds": [
+       "real snow",
+       "real snow",
+       "dry",
+       "dry",
+       "dry"
+      ],
+      "wet_start": 0,
+      "real_snow_start": 0,
+      "timing_ok": [],
+      "tomorrow_any_snow": 0.97,
+      "tomorrow_1in": 0.87,
+      "tomorrow_median_snow_in": 2.5,
+      "tomorrow_median_water_mm": 16.6,
+      "tomorrow_median_850_c": 0.0,
+      "truth_snow_tomorrow_in": 2.0078740157480315,
+      "truth_snow_today_in": 2.5196850393700787
+     },
+     {
+      "morning": "2021-12-29",
+      "count": null,
+      "kinds": [
+       "real snow",
+       "dry",
+       "dry",
+       "dry",
+       "dry"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "Nov 2022": {
+  "prize_days": [
+   "2022-11-09"
+  ],
+  "episodes": [
+   {
+    "prize_days": [
+     "2022-11-09"
+    ],
+    "mornings": [
+     {
+      "morning": "2022-11-01",
+      "set": "gefs",
+      "count": "2 of 31",
+      "share": 0.06,
+      "bar": "-",
+      "target": "2022-11-08",
+      "lead": 7,
+      "kinds": [
+       "real snow",
+       "dusting",
+       "dry",
+       "dry",
+       "dry"
+      ],
+      "wet_start": 7,
+      "real_snow_start": null,
+      "timing_ok": [],
+      "tomorrow_any_snow": 1.0,
+      "tomorrow_1in": 0.23,
+      "tomorrow_median_snow_in": 0.6,
+      "tomorrow_median_water_mm": 4.7,
+      "tomorrow_median_850_c": -0.8,
+      "truth_snow_tomorrow_in": 0.0,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2022-11-02",
+      "set": "gefs",
+      "count": "17 of 31",
+      "share": 0.55,
+      "bar": "-",
+      "target": "2022-11-09",
+      "lead": 7,
+      "kinds": [
+       "real snow",
+       "dry",
+       "dry",
+       "dry",
+       "dusting"
+      ],
+      "wet_start": 4,
+      "real_snow_start": 5,
+      "timing_ok": [],
+      "tomorrow_any_snow": 0.0,
+      "tomorrow_1in": 0.0,
+      "tomorrow_median_snow_in": 0.0,
+      "tomorrow_median_water_mm": 0.0,
+      "tomorrow_median_850_c": null,
+      "truth_snow_tomorrow_in": 0.0,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2022-11-03",
+      "set": "gefs",
+      "count": "22 of 31",
+      "share": 0.71,
+      "bar": "B",
+      "target": "2022-11-09",
+      "lead": 6,
+      "kinds": [
+       "dry",
+       "dry",
+       "dry",
+       "dusting",
+       "real snow"
+      ],
+      "wet_start": 3,
+      "real_snow_start": 4,
+      "timing_ok": [],
+      "tomorrow_any_snow": 0.0,
+      "tomorrow_1in": 0.0,
+      "tomorrow_median_snow_in": 0.0,
+      "tomorrow_median_water_mm": 0.0,
+      "tomorrow_median_850_c": null,
+      "truth_snow_tomorrow_in": 0.0,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2022-11-04",
+      "set": "gefs",
+      "count": "17 of 31",
+      "share": 0.55,
+      "bar": "-",
+      "target": "2022-11-09",
+      "lead": 5,
+      "kinds": [
+       "dry",
+       "dry",
+       "dusting",
+       "real snow",
+       "real snow"
+      ],
+      "wet_start": 2,
+      "real_snow_start": 3,
+      "timing_ok": [
+       "P",
+       "V2",
+       "V2r"
+      ],
+      "tomorrow_any_snow": 0.0,
+      "tomorrow_1in": 0.0,
+      "tomorrow_median_snow_in": 0.0,
+      "tomorrow_median_water_mm": 1.2,
+      "tomorrow_median_850_c": 8.0,
+      "truth_snow_tomorrow_in": 0.0,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2022-11-05",
+      "set": "gefs",
+      "count": "21 of 31",
+      "share": 0.68,
+      "bar": "B",
+      "target": "2022-11-09",
+      "lead": 4,
+      "kinds": [
+       "dry",
+       "real snow",
+       "real snow",
+       "real snow",
+       "dry"
+      ],
+      "wet_start": 1,
+      "real_snow_start": 1,
+      "timing_ok": [
+       "V3",
+       "P3",
+       "V3r"
+      ],
+      "tomorrow_any_snow": 0.97,
+      "tomorrow_1in": 0.65,
+      "tomorrow_median_snow_in": 1.3,
+      "tomorrow_median_water_mm": 24.3,
+      "tomorrow_median_850_c": 2.5,
+      "truth_snow_tomorrow_in": 0.0,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2022-11-06",
+      "set": "gefs",
+      "count": "29 of 31",
+      "share": 0.94,
+      "bar": "strong",
+      "target": "2022-11-09",
+      "lead": 3,
+      "kinds": [
+       "dusting",
+       "real snow",
+       "real snow",
+       "dusting",
+       "dry"
+      ],
+      "wet_start": 0,
+      "real_snow_start": 1,
+      "timing_ok": [
+       "V3"
+      ],
+      "tomorrow_any_snow": 1.0,
+      "tomorrow_1in": 0.87,
+      "tomorrow_median_snow_in": 1.9,
+      "tomorrow_median_water_mm": 23.7,
+      "tomorrow_median_850_c": 1.6,
+      "truth_snow_tomorrow_in": 0.0,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2022-11-07",
+      "set": "gefs",
+      "count": "28 of 31",
+      "share": 0.9,
+      "bar": "strong",
+      "target": "2022-11-09",
+      "lead": 2,
+      "kinds": [
+       "real snow",
+       "real snow",
+       "dusting",
+       "dry",
+       "dry"
+      ],
+      "wet_start": 0,
+      "real_snow_start": 0,
+      "timing_ok": [],
+      "tomorrow_any_snow": 1.0,
+      "tomorrow_1in": 1.0,
+      "tomorrow_median_snow_in": 5.9,
+      "tomorrow_median_water_mm": 51.5,
+      "tomorrow_median_850_c": 0.9,
+      "truth_snow_tomorrow_in": 5.0,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2022-11-08",
+      "count": null,
+      "kinds": [
+       "real snow",
+       "dry",
+       "dry",
+       "dry",
+       "dry"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "15-19 Jan 2023": {
+  "prize_days": [
+   "2023-01-17",
+   "2023-01-20"
+  ],
+  "episodes": [
+   {
+    "prize_days": [
+     "2023-01-17"
+    ],
+    "mornings": [
+     {
+      "morning": "2023-01-08",
+      "set": "gefs",
+      "count": "1 of 31",
+      "share": 0.03,
+      "bar": "-",
+      "target": "2023-01-16",
+      "lead": 8,
+      "kinds": [
+       "dusting",
+       "real snow",
+       "real snow",
+       "dry",
+       "dry"
+      ],
+      "wet_start": 6,
+      "real_snow_start": null,
+      "timing_ok": [],
+      "tomorrow_any_snow": 0.9,
+      "tomorrow_1in": 0.71,
+      "tomorrow_median_snow_in": 1.9,
+      "tomorrow_median_water_mm": 93.8,
+      "tomorrow_median_850_c": 4.0,
+      "truth_snow_tomorrow_in": 0.0,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2023-01-09",
+      "set": "gefs",
+      "count": "3 of 31",
+      "share": 0.1,
+      "bar": "-",
+      "target": "2023-01-17",
+      "lead": 8,
+      "kinds": [
+       "real snow",
+       "real snow",
+       "dry",
+       "dry",
+       "dusting"
+      ],
+      "wet_start": 4,
+      "real_snow_start": 7,
+      "timing_ok": [],
+      "tomorrow_any_snow": 1.0,
+      "tomorrow_1in": 1.0,
+      "tomorrow_median_snow_in": 4.2,
+      "tomorrow_median_water_mm": 33.7,
+      "tomorrow_median_850_c": 0.5,
+      "truth_snow_tomorrow_in": 0.7086614173228347,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2023-01-10",
+      "set": "gefs",
+      "count": "5 of 31",
+      "share": 0.16,
+      "bar": "-",
+      "target": "2023-01-16",
+      "lead": 6,
+      "kinds": [
+       "real snow",
+       "rain",
+       "dry",
+       "dusting",
+       "real snow"
+      ],
+      "wet_start": 3,
+      "real_snow_start": 4,
+      "timing_ok": [],
+      "tomorrow_any_snow": 0.23,
+      "tomorrow_1in": 0.0,
+      "tomorrow_median_snow_in": 0.1,
+      "tomorrow_median_water_mm": 4.4,
+      "tomorrow_median_850_c": 4.4,
+      "truth_snow_tomorrow_in": 0.0,
+      "truth_snow_today_in": 0.7086614173228347
+     },
+     {
+      "morning": "2023-01-11",
+      "set": "gefs",
+      "count": "10 of 31",
+      "share": 0.32,
+      "bar": "-",
+      "target": "2023-01-16",
+      "lead": 5,
+      "kinds": [
+       "dusting",
+       "dry",
+       "dusting",
+       "real snow",
+       "real snow"
+      ],
+      "wet_start": 2,
+      "real_snow_start": 3,
+      "timing_ok": [
+       "P",
+       "V2",
+       "V2r"
+      ],
+      "tomorrow_any_snow": 0.03,
+      "tomorrow_1in": 0.0,
+      "tomorrow_median_snow_in": 0.0,
+      "tomorrow_median_water_mm": 0.0,
+      "tomorrow_median_850_c": 4.3,
+      "truth_snow_tomorrow_in": 0.0,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2023-01-12",
+      "set": "gefs",
+      "count": "13 of 31",
+      "share": 0.42,
+      "bar": "-",
+      "target": "2023-01-16",
+      "lead": 4,
+      "kinds": [
+       "dry",
+       "dusting",
+       "real snow",
+       "real snow",
+       "real snow"
+      ],
+      "wet_start": 1,
+      "real_snow_start": 2,
+      "timing_ok": [
+       "V1",
+       "V2",
+       "P3"
+      ],
+      "tomorrow_any_snow": 1.0,
+      "tomorrow_1in": 0.32,
+      "tomorrow_median_snow_in": 0.8,
+      "tomorrow_median_water_mm": 22.8,
+      "tomorrow_median_850_c": 2.8,
+      "truth_snow_tomorrow_in": 0.0,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2023-01-13",
+      "set": "gefs",
+      "count": "14 of 31",
+      "share": 0.45,
+      "bar": "-",
+      "target": "2023-01-17",
+      "lead": 4,
+      "kinds": [
+       "dusting",
+       "real snow",
+       "real snow",
+       "real snow",
+       "dry"
+      ],
+      "wet_start": 0,
+      "real_snow_start": 1,
+      "timing_ok": [
+       "V3"
+      ],
+      "tomorrow_any_snow": 1.0,
+      "tomorrow_1in": 1.0,
+      "tomorrow_median_snow_in": 4.1,
+      "tomorrow_median_water_mm": 62.5,
+      "tomorrow_median_850_c": 2.1,
+      "truth_snow_tomorrow_in": 4.015748031496063,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2023-01-14",
+      "set": "gefs",
+      "count": "29 of 31",
+      "share": 0.94,
+      "bar": "strong",
+      "target": "2023-01-17",
+      "lead": 3,
+      "kinds": [
+       "real snow",
+       "real snow",
+       "real snow",
+       "dry",
+       "dry"
+      ],
+      "wet_start": 0,
+      "real_snow_start": 0,
+      "timing_ok": [],
+      "tomorrow_any_snow": 1.0,
+      "tomorrow_1in": 0.74,
+      "tomorrow_median_snow_in": 1.1,
+      "tomorrow_median_water_mm": 23.2,
+      "tomorrow_median_850_c": 2.0,
+      "truth_snow_tomorrow_in": 1.4960629921259843,
+      "truth_snow_today_in": 4.015748031496063
+     },
+     {
+      "morning": "2023-01-15",
+      "set": "gefs",
+      "count": "1 of 31",
+      "share": 0.03,
+      "bar": "-",
+      "target": "2023-01-17",
+      "lead": 2,
+      "kinds": [
+       "dusting",
+       "real snow",
+       "dry",
+       "real snow",
+       "dusting"
+      ],
+      "wet_start": 0,
+      "real_snow_start": 1,
+      "timing_ok": [
+       "V3"
+      ],
+      "tomorrow_any_snow": 1.0,
+      "tomorrow_1in": 0.55,
+      "tomorrow_median_snow_in": 1.1,
+      "tomorrow_median_water_mm": 6.4,
+      "tomorrow_median_850_c": -0.9,
+      "truth_snow_tomorrow_in": 5.984251968503937,
+      "truth_snow_today_in": 1.4960629921259843
+     },
+     {
+      "morning": "2023-01-16",
+      "count": null,
+      "kinds": [
+       "real snow",
+       "dry",
+       "real snow",
+       "dusting",
+       "dry"
+      ]
+     }
+    ]
+   },
+   {
+    "prize_days": [
+     "2023-01-20"
+    ],
+    "mornings": [
+     {
+      "morning": "2023-01-11",
+      "set": "gefs",
+      "count": "12 of 31",
+      "share": 0.39,
+      "bar": "-",
+      "target": "2023-01-19",
+      "lead": 8,
+      "kinds": [
+       "dusting",
+       "dry",
+       "dusting",
+       "real snow",
+       "real snow"
+      ],
+      "wet_start": 2,
+      "real_snow_start": 7,
+      "timing_ok": [
+       "P"
+      ],
+      "tomorrow_any_snow": 0.03,
+      "tomorrow_1in": 0.0,
+      "tomorrow_median_snow_in": 0.0,
+      "tomorrow_median_water_mm": 0.0,
+      "tomorrow_median_850_c": 4.3,
+      "truth_snow_tomorrow_in": 0.0,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2023-01-12",
+      "set": "gefs",
+      "count": "12 of 31",
+      "share": 0.39,
+      "bar": "-",
+      "target": "2023-01-19",
+      "lead": 7,
+      "kinds": [
+       "dry",
+       "dusting",
+       "real snow",
+       "real snow",
+       "real snow"
+      ],
+      "wet_start": 1,
+      "real_snow_start": 2,
+      "timing_ok": [
+       "V1",
+       "V2",
+       "P3"
+      ],
+      "tomorrow_any_snow": 1.0,
+      "tomorrow_1in": 0.32,
+      "tomorrow_median_snow_in": 0.8,
+      "tomorrow_median_water_mm": 22.8,
+      "tomorrow_median_850_c": 2.8,
+      "truth_snow_tomorrow_in": 0.0,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2023-01-13",
+      "set": "gefs",
+      "count": "12 of 31",
+      "share": 0.39,
+      "bar": "-",
+      "target": "2023-01-19",
+      "lead": 6,
+      "kinds": [
+       "dusting",
+       "real snow",
+       "real snow",
+       "real snow",
+       "dry"
+      ],
+      "wet_start": 5,
+      "real_snow_start": 5,
+      "timing_ok": [],
+      "tomorrow_any_snow": 1.0,
+      "tomorrow_1in": 1.0,
+      "tomorrow_median_snow_in": 4.1,
+      "tomorrow_median_water_mm": 62.5,
+      "tomorrow_median_850_c": 2.1,
+      "truth_snow_tomorrow_in": 4.015748031496063,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2023-01-14",
+      "set": "gefs",
+      "count": "2 of 31",
+      "share": 0.06,
+      "bar": "-",
+      "target": "2023-01-19",
+      "lead": 5,
+      "kinds": [
+       "real snow",
+       "real snow",
+       "real snow",
+       "dry",
+       "dry"
+      ],
+      "wet_start": 5,
+      "real_snow_start": null,
+      "timing_ok": [],
+      "tomorrow_any_snow": 1.0,
+      "tomorrow_1in": 0.74,
+      "tomorrow_median_snow_in": 1.1,
+      "tomorrow_median_water_mm": 23.2,
+      "tomorrow_median_850_c": 2.0,
+      "truth_snow_tomorrow_in": 1.4960629921259843,
+      "truth_snow_today_in": 4.015748031496063
+     },
+     {
+      "morning": "2023-01-15",
+      "set": "gefs",
+      "count": "4 of 31",
+      "share": 0.13,
+      "bar": "-",
+      "target": "2023-01-19",
+      "lead": 4,
+      "kinds": [
+       "dusting",
+       "real snow",
+       "dry",
+       "real snow",
+       "dusting"
+      ],
+      "wet_start": 3,
+      "real_snow_start": 3,
+      "timing_ok": [],
+      "tomorrow_any_snow": 1.0,
+      "tomorrow_1in": 0.55,
+      "tomorrow_median_snow_in": 1.1,
+      "tomorrow_median_water_mm": 6.4,
+      "tomorrow_median_850_c": -0.9,
+      "truth_snow_tomorrow_in": 5.984251968503937,
+      "truth_snow_today_in": 1.4960629921259843
+     },
+     {
+      "morning": "2023-01-16",
+      "set": "gefs",
+      "count": "5 of 31",
+      "share": 0.16,
+      "bar": "-",
+      "target": "2023-01-19",
+      "lead": 3,
+      "kinds": [
+       "real snow",
+       "dry",
+       "real snow",
+       "dusting",
+       "dry"
+      ],
+      "wet_start": 2,
+      "real_snow_start": 2,
+      "timing_ok": [
+       "P",
+       "V1",
+       "V2",
+       "V1r",
+       "V2r"
+      ],
+      "tomorrow_any_snow": 0.1,
+      "tomorrow_1in": 0.0,
+      "tomorrow_median_snow_in": 0.0,
+      "tomorrow_median_water_mm": 0.1,
+      "tomorrow_median_850_c": -0.4,
+      "truth_snow_tomorrow_in": 0.0,
+      "truth_snow_today_in": 5.984251968503937
+     },
+     {
+      "morning": "2023-01-17",
+      "set": "gefs",
+      "count": "0 of 31",
+      "share": 0.0,
+      "bar": "-",
+      "target": "2023-01-19",
+      "lead": 2,
+      "kinds": [
+       "dry",
+       "real snow",
+       "dusting",
+       "dry",
+       "dry"
+      ],
+      "wet_start": 1,
+      "real_snow_start": 1,
+      "timing_ok": [
+       "V3",
+       "P3",
+       "V3r"
+      ],
+      "tomorrow_any_snow": 1.0,
+      "tomorrow_1in": 0.77,
+      "tomorrow_median_snow_in": 1.8,
+      "tomorrow_median_water_mm": 9.1,
+      "tomorrow_median_850_c": -2.0,
+      "truth_snow_tomorrow_in": 2.9921259842519685,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2023-01-18",
+      "set": "gefs",
+      "count": "0 of 31",
+      "share": 0.0,
+      "bar": "-",
+      "target": "2023-01-20",
+      "lead": 2,
+      "kinds": [
+       "real snow",
+       "dusting",
+       "dry",
+       "dry",
+       "dry"
+      ],
+      "wet_start": 0,
+      "real_snow_start": 0,
+      "timing_ok": [],
+      "tomorrow_any_snow": 0.81,
+      "tomorrow_1in": 0.0,
+      "tomorrow_median_snow_in": 0.1,
+      "tomorrow_median_water_mm": 0.8,
+      "tomorrow_median_850_c": -1.3,
+      "truth_snow_tomorrow_in": 0.0,
+      "truth_snow_today_in": 2.9921259842519685
+     },
+     {
+      "morning": "2023-01-19",
+      "count": null,
+      "kinds": [
+       "dusting",
+       "dry",
+       "dry",
+       "dry",
+       "dry"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "Feb 2024": {
+  "prize_days": [
+   "2024-02-08",
+   "2024-02-21"
+  ],
+  "episodes": [
+   {
+    "prize_days": [
+     "2024-02-08"
+    ],
+    "mornings": [
+     {
+      "morning": "2024-01-30",
+      "set": "gefs",
+      "count": "5 of 31",
+      "share": 0.16,
+      "bar": "-",
+      "target": "2024-02-07",
+      "lead": 8,
+      "kinds": [
+       "dry",
+       "dusting",
+       "real snow",
+       "dusting",
+       "dusting"
+      ],
+      "wet_start": 1,
+      "real_snow_start": null,
+      "timing_ok": [
+       "P3"
+      ],
+      "tomorrow_any_snow": 1.0,
+      "tomorrow_1in": 0.42,
+      "tomorrow_median_snow_in": 1.0,
+      "tomorrow_median_water_mm": 40.9,
+      "tomorrow_median_850_c": 3.5,
+      "truth_snow_tomorrow_in": 0.0,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2024-01-31",
+      "set": "gefs",
+      "count": "2 of 31",
+      "share": 0.06,
+      "bar": "-",
+      "target": "2024-02-08",
+      "lead": 8,
+      "kinds": [
+       "dusting",
+       "real snow",
+       "dusting",
+       "dusting",
+       "dusting"
+      ],
+      "wet_start": 0,
+      "real_snow_start": null,
+      "timing_ok": [],
+      "tomorrow_any_snow": 1.0,
+      "tomorrow_1in": 0.52,
+      "tomorrow_median_snow_in": 1.1,
+      "tomorrow_median_water_mm": 12.3,
+      "tomorrow_median_850_c": 1.5,
+      "truth_snow_tomorrow_in": 0.0,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2024-02-01",
+      "set": "gefs",
+      "count": "1 of 31",
+      "share": 0.03,
+      "bar": "-",
+      "target": "2024-02-07",
+      "lead": 6,
+      "kinds": [
+       "dusting",
+       "real snow",
+       "dusting",
+       "real snow",
+       "dusting"
+      ],
+      "wet_start": 0,
+      "real_snow_start": null,
+      "timing_ok": [],
+      "tomorrow_any_snow": 1.0,
+      "tomorrow_1in": 0.52,
+      "tomorrow_median_snow_in": 1.1,
+      "tomorrow_median_water_mm": 7.1,
+      "tomorrow_median_850_c": -0.2,
+      "truth_snow_tomorrow_in": 0.0,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2024-02-02",
+      "set": "gefs",
+      "count": "3 of 31",
+      "share": 0.1,
+      "bar": "-",
+      "target": "2024-02-08",
+      "lead": 6,
+      "kinds": [
+       "real snow",
+       "dusting",
+       "dusting",
+       "dusting",
+       "dusting"
+      ],
+      "wet_start": 0,
+      "real_snow_start": null,
+      "timing_ok": [],
+      "tomorrow_any_snow": 0.9,
+      "tomorrow_1in": 0.16,
+      "tomorrow_median_snow_in": 0.6,
+      "tomorrow_median_water_mm": 17.1,
+      "tomorrow_median_850_c": 3.1,
+      "truth_snow_tomorrow_in": 0.0,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2024-02-03",
+      "set": "gefs",
+      "count": "5 of 31",
+      "share": 0.16,
+      "bar": "-",
+      "target": "2024-02-07",
+      "lead": 4,
+      "kinds": [
+       "dusting",
+       "dusting",
+       "real snow",
+       "dusting",
+       "dusting"
+      ],
+      "wet_start": 0,
+      "real_snow_start": 2,
+      "timing_ok": [
+       "V1",
+       "V2"
+      ],
+      "tomorrow_any_snow": 1.0,
+      "tomorrow_1in": 0.45,
+      "tomorrow_median_snow_in": 1.0,
+      "tomorrow_median_water_mm": 61.7,
+      "tomorrow_median_850_c": 4.1,
+      "truth_snow_tomorrow_in": 0.0,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2024-02-04",
+      "set": "gefs",
+      "count": "1 of 31",
+      "share": 0.03,
+      "bar": "-",
+      "target": "2024-02-08",
+      "lead": 4,
+      "kinds": [
+       "dusting",
+       "dusting",
+       "dusting",
+       "dusting",
+       "dusting"
+      ],
+      "wet_start": 0,
+      "real_snow_start": null,
+      "timing_ok": [],
+      "tomorrow_any_snow": 1.0,
+      "tomorrow_1in": 0.29,
+      "tomorrow_median_snow_in": 0.7,
+      "tomorrow_median_water_mm": 18.1,
+      "tomorrow_median_850_c": 2.3,
+      "truth_snow_tomorrow_in": 0.0,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2024-02-05",
+      "set": "gefs",
+      "count": "1 of 31",
+      "share": 0.03,
+      "bar": "-",
+      "target": "2024-02-08",
+      "lead": 3,
+      "kinds": [
+       "dusting",
+       "dusting",
+       "real snow",
+       "dusting",
+       "dusting"
+      ],
+      "wet_start": 0,
+      "real_snow_start": 2,
+      "timing_ok": [
+       "V1",
+       "V2"
+      ],
+      "tomorrow_any_snow": 1.0,
+      "tomorrow_1in": 0.29,
+      "tomorrow_median_snow_in": 0.8,
+      "tomorrow_median_water_mm": 9.1,
+      "tomorrow_median_850_c": 1.6,
+      "truth_snow_tomorrow_in": 0.0,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2024-02-06",
+      "set": "gefs",
+      "count": "0 of 31",
+      "share": 0.0,
+      "bar": "-",
+      "target": "2024-02-08",
+      "lead": 2,
+      "kinds": [
+       "dusting",
+       "dusting",
+       "dusting",
+       "dusting",
+       "dry"
+      ],
+      "wet_start": 0,
+      "real_snow_start": null,
+      "timing_ok": [],
+      "tomorrow_any_snow": 0.94,
+      "tomorrow_1in": 0.29,
+      "tomorrow_median_snow_in": 0.5,
+      "tomorrow_median_water_mm": 4.4,
+      "tomorrow_median_850_c": 0.3,
+      "truth_snow_tomorrow_in": 5.0,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2024-02-07",
+      "count": null,
+      "kinds": [
+       "real snow",
+       "dry",
+       "dry",
+       "dry",
+       "dry"
+      ]
+     }
+    ]
+   },
+   {
+    "prize_days": [
+     "2024-02-21"
+    ],
+    "mornings": [
+     {
+      "morning": "2024-02-12",
+      "set": "gefs",
+      "count": "6 of 31",
+      "share": 0.19,
+      "bar": "-",
+      "target": "2024-02-20",
+      "lead": 8,
+      "kinds": [
+       "dry",
+       "dry",
+       "dry",
+       "dry",
+       "dry"
+      ],
+      "wet_start": 5,
+      "real_snow_start": 7,
+      "timing_ok": [],
+      "tomorrow_any_snow": 0.0,
+      "tomorrow_1in": 0.0,
+      "tomorrow_median_snow_in": 0.0,
+      "tomorrow_median_water_mm": 0.0,
+      "tomorrow_median_850_c": null,
+      "truth_snow_tomorrow_in": 0.0,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2024-02-13",
+      "set": "gefs",
+      "count": "9 of 31",
+      "share": 0.29,
+      "bar": "-",
+      "target": "2024-02-21",
+      "lead": 8,
+      "kinds": [
+       "dry",
+       "dusting",
+       "dry",
+       "dry",
+       "dusting"
+      ],
+      "wet_start": 4,
+      "real_snow_start": 6,
+      "timing_ok": [],
+      "tomorrow_any_snow": 0.77,
+      "tomorrow_1in": 0.39,
+      "tomorrow_median_snow_in": 0.8,
+      "tomorrow_median_water_mm": 17.2,
+      "tomorrow_median_850_c": 2.5,
+      "truth_snow_tomorrow_in": 0.0,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2024-02-14",
+      "set": "gefs",
+      "count": "8 of 31",
+      "share": 0.26,
+      "bar": "-",
+      "target": "2024-02-21",
+      "lead": 7,
+      "kinds": [
+       "real snow",
+       "dry",
+       "dry",
+       "dusting",
+       "dusting"
+      ],
+      "wet_start": 3,
+      "real_snow_start": 5,
+      "timing_ok": [],
+      "tomorrow_any_snow": 0.0,
+      "tomorrow_1in": 0.0,
+      "tomorrow_median_snow_in": 0.0,
+      "tomorrow_median_water_mm": 0.2,
+      "tomorrow_median_850_c": 2.9,
+      "truth_snow_tomorrow_in": 0.0,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2024-02-15",
+      "set": "gefs",
+      "count": "10 of 31",
+      "share": 0.32,
+      "bar": "-",
+      "target": "2024-02-21",
+      "lead": 6,
+      "kinds": [
+       "dry",
+       "dry",
+       "dusting",
+       "real snow",
+       "real snow"
+      ],
+      "wet_start": 2,
+      "real_snow_start": 3,
+      "timing_ok": [
+       "P",
+       "V2",
+       "V2r"
+      ],
+      "tomorrow_any_snow": 0.0,
+      "tomorrow_1in": 0.0,
+      "tomorrow_median_snow_in": 0.0,
+      "tomorrow_median_water_mm": 0.0,
+      "tomorrow_median_850_c": null,
+      "truth_snow_tomorrow_in": 0.0,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2024-02-16",
+      "set": "gefs",
+      "count": "0 of 31",
+      "share": 0.0,
+      "bar": "-",
+      "target": "2024-02-20",
+      "lead": 4,
+      "kinds": [
+       "dry",
+       "dusting",
+       "dusting",
+       "dusting",
+       "real snow"
+      ],
+      "wet_start": 1,
+      "real_snow_start": 4,
+      "timing_ok": [
+       "P3"
+      ],
+      "tomorrow_any_snow": 0.97,
+      "tomorrow_1in": 0.03,
+      "tomorrow_median_snow_in": 0.4,
+      "tomorrow_median_water_mm": 19.6,
+      "tomorrow_median_850_c": 4.0,
+      "truth_snow_tomorrow_in": 0.0,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2024-02-17",
+      "set": "gefs",
+      "count": "0 of 31",
+      "share": 0.0,
+      "bar": "-",
+      "target": "2024-02-20",
+      "lead": 3,
+      "kinds": [
+       "dusting",
+       "dry",
+       "dusting",
+       "dusting",
+       "rain"
+      ],
+      "wet_start": 2,
+      "real_snow_start": null,
+      "timing_ok": [
+       "P"
+      ],
+      "tomorrow_any_snow": 0.32,
+      "tomorrow_1in": 0.03,
+      "tomorrow_median_snow_in": 0.0,
+      "tomorrow_median_water_mm": 72.6,
+      "tomorrow_median_850_c": 5.9,
+      "truth_snow_tomorrow_in": 0.0,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2024-02-18",
+      "set": "gefs",
+      "count": "0 of 31",
+      "share": 0.0,
+      "bar": "-",
+      "target": "2024-02-20",
+      "lead": 2,
+      "kinds": [
+       "dusting",
+       "dusting",
+       "real snow",
+       "dry",
+       "dry"
+      ],
+      "wet_start": 0,
+      "real_snow_start": 2,
+      "timing_ok": [
+       "V1",
+       "V2"
+      ],
+      "tomorrow_any_snow": 1.0,
+      "tomorrow_1in": 0.13,
+      "tomorrow_median_snow_in": 0.4,
+      "tomorrow_median_water_mm": 13.7,
+      "tomorrow_median_850_c": 3.1,
+      "truth_snow_tomorrow_in": 0.0,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2024-02-19",
+      "set": "gefs",
+      "count": "0 of 31",
+      "share": 0.0,
+      "bar": "-",
+      "target": "2024-02-21",
+      "lead": 2,
+      "kinds": [
+       "dusting",
+       "dusting",
+       "rain",
+       "dry",
+       "dry"
+      ],
+      "wet_start": 0,
+      "real_snow_start": null,
+      "timing_ok": [],
+      "tomorrow_any_snow": 0.9,
+      "tomorrow_1in": 0.42,
+      "tomorrow_median_snow_in": 0.6,
+      "tomorrow_median_water_mm": 14.2,
+      "tomorrow_median_850_c": 2.4,
+      "truth_snow_tomorrow_in": 2.9921259842519685,
+      "truth_snow_today_in": 0.0
+     },
+     {
+      "morning": "2024-02-20",
+      "count": null,
+      "kinds": [
+       "dusting",
+       "rain",
+       "dry",
+       "dry",
+       "dry"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

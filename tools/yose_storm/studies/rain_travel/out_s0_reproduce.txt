@@ -1,0 +1,38 @@
+big 0.9 (3, 8): arrive.py 8 trips / 8 prizes | this harness 8 / 8 | same trips: True | park open 7 | ungraded 0
+      decided 2017-01-16 (19 of 21) fly 2017-01-17 aimed 2017-01-24 stay to 2017-01-25 prize prize ['2017-01-24']
+      decided 2017-03-02 (21 of 21) fly 2017-03-03 aimed 2017-03-06 stay to 2017-03-07 prize prize ['2017-03-07']
+      decided 2018-02-26 (21 of 21) fly 2018-02-27 aimed 2018-03-03 stay to 2018-03-04 prize prize ['2018-03-04']
+      decided 2020-01-13 (19 of 21) fly 2020-01-14 aimed 2020-01-16 stay to 2020-01-17 prize prize ['2020-01-17']
+      decided 2021-12-10 (30 of 31) fly 2021-12-11 aimed 2021-12-15 stay to 2021-12-16 prize prize ['2021-12-15']
+      decided 2024-02-27 (28 of 31) fly 2024-02-28 aimed 2024-03-03 stay to 2024-03-04 prize prize ['2024-03-04']
+      decided 2025-03-10 (29 of 31) fly 2025-03-11 aimed 2025-03-14 stay to 2025-03-15 prize prize ['2025-03-15']
+      decided 2026-02-13 (29 of 31) fly 2026-02-14 aimed 2026-02-19 stay to 2026-02-20 prize prize ['2026-02-20']
+big 0.9 (2, 8): arrive.py 8 trips / 8 prizes | this harness 8 / 8 | same trips: True | park open 7 | ungraded 0
+big 0.6 (3, 8): arrive.py 15 trips / 12 prizes | this harness 15 / 12 | same trips: True | park open 9 | ungraded 0
+      decided 2017-01-16 (19 of 21) fly 2017-01-17 aimed 2017-01-24 stay to 2017-01-25 prize prize ['2017-01-24']
+      decided 2017-03-02 (21 of 21) fly 2017-03-03 aimed 2017-03-06 stay to 2017-03-07 prize prize ['2017-03-07']
+      decided 2018-02-26 (21 of 21) fly 2018-02-27 aimed 2018-03-03 stay to 2018-03-04 prize prize ['2018-03-04']
+      decided 2018-03-11 (13 of 21) fly 2018-03-12 aimed 2018-03-17 stay to 2018-03-18 prize prize ['2018-03-17']
+      decided 2019-11-24 (17 of 21) fly 2019-11-25 aimed 2019-11-28 stay to 2019-12-02 snow no view prize []
+      decided 2020-01-13 (19 of 21) fly 2020-01-14 aimed 2020-01-16 stay to 2020-01-17 prize prize ['2020-01-17']
+      decided 2021-01-22 (19 of 31) fly 2021-01-23 aimed 2021-01-30 stay to 2021-01-31 prize prize ['2021-01-30']
+      decided 2021-12-10 (30 of 31) fly 2021-12-11 aimed 2021-12-15 stay to 2021-12-16 prize prize ['2021-12-15']
+      decided 2022-12-06 (21 of 31) fly 2022-12-07 aimed 2022-12-12 stay to 2022-12-13 prize prize ['2022-12-12']
+      decided 2023-02-19 (23 of 31) fly 2023-02-20 aimed 2023-02-25 stay to 2023-03-01 snow no view prize []
+      decided 2023-03-02 (19 of 31) fly 2023-03-03 aimed 2023-03-06 stay to 2023-03-07 prize prize ['2023-03-07']
+      decided 2023-03-26 (20 of 31) fly 2023-03-27 aimed 2023-03-30 stay to 2023-04-03 part prize []
+      decided 2024-02-27 (28 of 31) fly 2024-02-28 aimed 2024-03-03 stay to 2024-03-04 prize prize ['2024-03-04']
+      decided 2025-03-09 (26 of 31) fly 2025-03-10 aimed 2025-03-14 stay to 2025-03-15 prize prize ['2025-03-15']
+      decided 2026-02-13 (29 of 31) fly 2026-02-14 aimed 2026-02-19 stay to 2026-02-20 prize prize ['2026-02-20']
+big 0.6 (2, 8): arrive.py 15 trips / 12 prizes | this harness 15 / 12 | same trips: True | park open 9 | ungraded 0
+R5  0.9 (3, 8): arrive.py 5 trips / 5 prizes | this harness 5 / 5 | same trips: True | park open 5 | ungraded 0
+R5  0.9 (2, 8): arrive.py 5 trips / 5 prizes | this harness 5 / 5 | same trips: True | park open 5 | ungraded 0
+R5  0.6 (3, 8): arrive.py 38 trips / 30 prizes | this harness 38 / 30 | same trips: True | park open 30 | ungraded 1
+R5  0.6 (2, 8): arrive.py 38 trips / 30 prizes | this harness 38 / 30 | same trips: True | park open 30 | ungraded 1
+gefs       forecast for tomorrow -> days, days with 1 in+ on the floor: dry 677, 0 (most 1.0 in) | dusting 109, 5 (most 5.0 in) | rain 37, 0 (most 0.0 in) | real snow 80, 54 (most 22.0 in) | matches the earlier table: True
+           the same with a report of exactly 1 in (stored as 25 mm = 0.98 in) counted as 1 in+: dry 1 of 677 | dusting 7 of 109 | rain 0 of 37 | real snow 60 of 80
+gefs11     forecast for tomorrow -> days, days with 1 in+ on the floor: dry 393, 2 (most 12.0 in) | dusting 76, 9 (most 8.5 in) | rain 18, 0 (most 0.0 in) | real snow 56, 27 (most 26.0 in) | matches the earlier table: True
+           the same with a report of exactly 1 in (stored as 25 mm = 0.98 in) counted as 1 in+: dry 2 of 393 | dusting 11 of 76 | rain 0 of 18 | real snow 29 of 56
+reforecast forecast for tomorrow -> days, days with 1 in+ on the floor: dry 2096, 9 (most 8.5 in) | dusting 408, 36 (most 15.0 in) | rain 153, 0 (most 0.0 in) | real snow 293, 157 (most 26.0 in) | matches the earlier table: True
+           the same with a report of exactly 1 in (stored as 25 mm = 0.98 in) counted as 1 in+: dry 14 of 2096 | dusting 49 of 408 | rain 0 of 153 | real snow 187 of 293
+REPRODUCED
