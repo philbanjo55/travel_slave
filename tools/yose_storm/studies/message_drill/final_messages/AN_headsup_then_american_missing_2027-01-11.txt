@@ -1,0 +1,4 @@
+No all-clear today: the American forecast, which makes the fly calls, could not be read. What was read shows no storm worth chasing. Ask Claude for a re-read later this morning.
+The heads-up for snow starting Fri 15 Jan stands until a full read: keep any flight you booked.
+---
+kind: quiet | email: yes | subject: Storm watch: NOT an all-clear: American forecast not read in full | words: 49

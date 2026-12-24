@@ -1,0 +1,3 @@
+No all-clear today: the American forecast, which makes the fly calls, could not be read. What was read shows no storm worth chasing. Ask Claude for a re-read later this morning.
+---
+kind: quiet | email: yes | subject: Storm watch: NOT an all-clear: American forecast not read in full | words: 31

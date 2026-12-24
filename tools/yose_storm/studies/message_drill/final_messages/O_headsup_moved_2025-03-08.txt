@@ -1,0 +1,7 @@
+Storm watch: heads-up update. The day to fly has moved 1 day later, to Mon 10 Mar (it was Sun 9 Mar): move the flight and the car. The fly-or-not call would come on the morning of Sun 9 Mar.
+The earliest start for the snow is now Tue 11 Mar. Clear morning around Sat 15 Mar.
+27 of 31 American versions; the European forecast 17 of 51, under 6 in 10.
+Weather Service blend: about 15 in on the valley floor, snow from Wed 12 Mar, clear around Sat 15 Mar. It agrees.
+Closure risk low. Rain risk low.
+---
+kind: heads_up_moved | email: yes | subject: Storm watch: heads-up, fly day moved to Mon 10 Mar | words: 100

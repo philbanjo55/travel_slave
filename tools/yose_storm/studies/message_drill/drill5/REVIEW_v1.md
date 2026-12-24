@@ -1,0 +1,53 @@
+# Drill 5, reviewer v1
+
+Dry test. Nothing sent, no network, database or git. Only `message.py`, `cases/`, `messages/` and `BRIEF.md` were read.
+Work files here: `rebuild.py` (rebuild + compare), `facts.py` (dates / counts), `show.py`, `probes.py` (30 altered JSONs, saved in `alt/` with their output), `built/` (the 57 rebuilt messages).
+
+## What was run
+
+- The folder holds 58 cases and 58 messages, not 59.
+- Rebuild: 57 of 58 build and are identical to `messages/` (body, kind, email flag, subject, word count). `AP_unknown_verdict` raises `ValueError: unknown verdict 'FLY TODAY'` in `build()`, as meant; through `main()` it prints the "could not be built ... This is not an all-clear" text. `messages/AP_unknown_verdict.txt` holds only the 4-word placeholder "could not be built", not that text.
+- Facts by code: 339 dates (weekday right, and each one present in the case JSON, the rows, the away dates or today / tomorrow) and 87 "N of M" counts (each one a pair in the JSON): nothing wrong. Every "tomorrow (date)" is today + 1. The record sentences (late bets 3 in 4, dusting 1 in 12, rain never, spells about 8 days up to 14, fly calls 8 of 8) match the `tested` / `track_record` text in the JSON.
+- Not checkable from the files: "storms this warm gave real snow about 1 time in 3", and what the email flag does on delivery (if email "no" means he is not notified, items 2 and 3 below are worse).
+
+## The ten blockers
+
+1. CLEARED (AA). "Storm watch: FLY TOMORROW (Wed 20 Jan), a warm storm." / "Odds: lower than the usual 8 in 10 for a fly call, because the storm is warm (see the warning above)."
+2. HALF. W and AV CLEARED: "...on a fare you can cancel for credit ... Pay for the valley room ... once the re-read confirms; if it does not, cancel the flight and the car." X and AH NOT: their suspect-read line says "ask Claude for a re-read before you decide", but the booking line has no cancel wording: X "If you go: a flight to Fresno tomorrow (Wed 17 Feb), the valley room from tomorrow night ...", AH "If you go: fly to Fresno today ... valley room from tomorrow night ...".
+3. CLEARED (AM). "Storm watch: possible storm. Below your bar: your call. The park is closed right now (closed until further notice)." / "If you pass: nothing to cancel. ..." / "Odds: about 1 in 4, before counting park closures."
+4. CLEARED. AN: "The heads-up for snow starting Fri 15 Jan stands until a full read: keep any flight you booked." AP (through `main()`): "Storm watch: the message could not be built (verdict: FLY TODAY; ...). This is not an all-clear: ask Claude to read today's storm watch."
+5. CLEARED for the two cases. AS: "If you travelled on the late option of Tue 19 Jan: clear morning most likely Mon 25 Jan. ... keep the room through Tue 26 Jan (it was Sat 23 Jan), and fly home Wed 27 Jan or later." F2 the same. The following breaks on one non-LATE morning (problem 3).
+6. CLEARED. K / ZC / AU head "Storm watch: storm on track; one more night needed.", subject "on track, keep the room through Tue 5 Mar". AU: "Travel day: the forecast now has the storm starting today. If you have not left, you may be driving in through snow: check the park and Highway 140 before you commit." AK carries the move ("the clear morning has moved to Mon 4 Mar (it was Sat 2 Mar)"); its two extra nights are only on line 3.
+7. CLEARED. AC is a full fly call ("Storm watch: FLY TOMORROW (Tue 22 Dec)."). R and R2 have no earlier rows, so they only show "Nothing to do."; with a heads-up row added (probe P03) the code gives "Cancel the flight and car you hold from the heads-up.", email yes, subject "...; cancel the held flight".
+8. CLEARED for the five cases. ZB / AO: "No all-clear today: the American forecast, which makes the fly calls, could not be read." AY: "If you passed on yesterday's possible storm and still hold a flight or car from the heads-up, cancel them now.", email yes. AO's JSON marks the American read "missing", not short; a short read (P16) also gives "No all-clear today". Two holes next to it: problems 1 and 2.
+9. CLEARED. C / AH: "Odds: unknown for the European forecast alone. The record (about 3 in 4) is for bets the American forecast led." D / AX / AI: "about 3 times in 4 on late bets like this, strong or not (a small record; closures not counted)". AJ: "Check the park's page before you leave for the airport: still closed = do not go. If it has reopened and you go: fly to Fresno today, ..." (AJ has no odds line: it is dropped when the park is closed.)
+10. CLEARED. Z: "If you pass: cancel the flight and car you hold from the heads-up before the flight departs." AQ: "Warning: the European forecast (45 of 50) starts the snow tomorrow (Wed 13 Jan), your travel day." L: "Storm watch: possible storm on half a read: it could be a fly call." B: pass line present.
+
+## Real problems, worst first
+
+1. **A flight he was told to keep is never cancelled (P08, P07).** After the AN morning ("keep any flight you booked"), the next morning's full quiet read gives only "No storm worth chasing in the forecast. (Both forecasts read.)", email no, subject "no storm". If that next morning is a POSSIBLE instead, the pass line is "If you pass: nothing to cancel." Cause: `held_flight()` and the quiet path's `prev` stop at any quiet row, and a row does not say whether it was a not-all-clear morning. Fix: log `reread_advised` (American not read in full) on each row and skip such quiet rows in `held_flight()` and when picking `prev`.
+2. **Possible fades to under the bar with a kept flight (P27).** Body line 1: "If you passed on yesterday's possible storm and still hold a flight or car from the heads-up, cancel them now." but email no and subject "Storm watch: nothing to act on (a storm under your bar)". Fix: in the UNDER THE BAR return use `email=kept` and the "cancel the held flight; " subject prefix, as the plain quiet return does.
+3. **A traveller on a late option is dropped by one quiet morning.** AT (stored): "If you travelled on the late option of Tue 19 Jan: today's read has no call on that storm. Ask Claude for a read on it." with email no, subject "no storm". P01 (AS with the morning before read quiet): "Too late to get in ahead of it: nothing to do.", email no; the stay line is gone. P02 (AT + American missing): the traveller line is gone. Fix: in the under-way loop skip quiet rows instead of stopping at the first non-LATE row; email yes and a subject that names the traveller when `travelled`; add the traveller line to the not-all-clear message.
+4. **European-led fly call on a short or day-old American read books a room that cannot be cancelled (P09, P10).** "Half a read: the American forecast is short (26 of 31 versions). ... ask Claude for a re-read later this morning." then "Do now: book a flight to Fresno for tomorrow (Wed 20 Jan), the valley room from tomorrow night ...". The American 16 of 26 is what makes it a fly call; 16 of 31 would not be. Fix: `shaky` also when the call is European-led and the American forecast is in `degraded_items`.
+5. **AC: the trip ends against the away period and the message does not say so.** "Fly home Sun 27 Dec or later." and "A long snowy spell is building: the stay could run past Sat 26 Dec. Book a flight home you can move." Fix: when `fly_home_from` is the first away day, write "Fly home Sun 27 Dec: you are away from then" and replace the spell line with "if the clear morning slips past Sat 26 Dec you will miss it".
+6. **X, AH (blocker 2):** add "book only what you can cancel until the re-read" to the If-you-go line on a suspect read.
+7. **P12, travel day with the park closed:** "Travel day: snow still starts Thu 29 Feb. Go." followed by "The park is closed right now (closed until further notice). ... if you are on the way, check the park's page before driving up." Fix: no "Go." when the park is closed.
+8. **AW:** "Weather Service blend: no storm of 3 in or more on the valley floor (largest three days 12 in). It reads lower." The blend has a 12 in storm with no dates. Fix: "about 12 in on the valley floor, dates not given".
+9. **AS:** "Today's read moves the window a day: keep the room through Tue 26 Jan (it was Sat 23 Jan)". It is three days. Fix: "moves the window later".
+10. Smaller. P16: "What was read shows no storm worth chasing." on a short American read that shows a storm at 14 of 26. AQ: subject "would fly Wed 13 Jan" while the body says "fly to Fresno TODAY if you can". P11: head "possible storm. Below your bar: your call." when 19 of the 20 American versions that arrived call it. P05: heads-up books Tue 5 Jan and does not say the American forecast (21 of 31) starts the snow Mon 4 Jan, inside away. P13: verdict none the morning after a FLY TOMORROW row gives "No storm worth chasing", email no (no guard if the watcher fails to send TRACKING). P15: a heads-up 4 days old with three mornings missed gets no cancel line. P14 / P19: a held heads-up flight for another day is not mentioned. P17: a fly call for 3 Mar, the day his own trip starts, says "book a flight". AA: "real totals in cold storms run about double" on a warm storm.
+
+## Bugs, exact output
+
+- `message.py <empty OUT file> --park open --rows rows.json` -> traceback `json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)`, exit 1, no message. `load_out`, the `--away` parse, the rows file and `import watch` are all outside the `try` in `main()`.
+- A JSON string that holds the word VERDICT (P24, a note "gefs: late run, VERDICT held back until the re-read" on case A) -> `json.decoder.JSONDecodeError: Unterminated string starting at: line 1 column 1951`, no message: `load_out` cuts at the last "VERDICT" anywhere in the file.
+- P06, `fly_on` not tomorrow: "Storm watch: FLY TOMORROW (Thu 29 Feb)." then "Do now: book a flight to Fresno for tomorrow (Wed 28 Feb)". No check that `fly_on` is today + 1.
+- P18, quiet note with a blend storm without dates -> "Storm watch: the message could not be built (verdict: WATCHING; TypeError: fromisoformat: argument must be str). This is not an all-clear ..." (ends in the right text; an error on what should be a quiet morning).
+- P22, fly call with `stay_through` missing -> the "could not be built ... not an all-clear" text. Correct.
+
+## Probes that came out right
+
+P03 (away with a held flight), P04 (tracking runs into away: "That runs into the days you are away (from Sun 27 Dec): your call which gives."), P20, P21, P25 (late option whose trip would end 28 Dec is refused), P26, P29, P30.
+
+## Verdict
+
+Not yet. No wrong fact in the 57 built messages, and nine of the ten blockers are cleared with blocker 2 half cleared, but the cancel chain still breaks: fix problem 1 first.

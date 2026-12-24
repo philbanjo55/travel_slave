@@ -1,0 +1,3 @@
+A storm is under way in Yosemite Valley: 29 of 31 American versions call a clear day with 5 in or more around Fri 22 Jan. Too late to get in ahead of it: nothing to do.
+---
+kind: late_under_way | email: no | subject: Storm watch: storm under way | words: 37

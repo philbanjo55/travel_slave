@@ -1,0 +1,13 @@
+Storm watch: late and weak. A flight TODAY would still get you in, but it rests on the European forecast alone. Not a call.
+If you go: fly to Fresno today, sleep in Fresno, Mariposa or El Portal, enter by Highway 140 tomorrow morning, valley room from tomorrow night through the night of Tue 22 Dec, AWD with chains. Check the park and Highway 140 are open before driving up.
+
+Strength: 32 of 50 European versions; the American forecast only 2 of 31.
+It rests on the European forecast alone, which has no track record.
+Close call on temperature: if 1 C warmer, only 15 of 50 versions would call it.
+The snow starts tomorrow (Sun 20 Dec). Be at the park entrance by late morning tomorrow: in past cases the snow never began before then, but 7 times in 10 it began later that day.
+Clear morning most likely Tue 22 Dec. Stay through Tue 22 Dec. Fly home Wed 23 Dec or later.
+Weather Service blend: about 4.6 in on the valley floor, snow from Sun 20 Dec, clear around Tue 22 Dec. It reads lower.
+Odds: unknown for the European forecast alone. The record (about 3 in 4) is for bets the American forecast led.
+Closure risk low. Rain risk low.
+---
+kind: late_fly_today | email: yes | subject: Storm watch: late, weak option to fly today (European forecast only) | words: 214

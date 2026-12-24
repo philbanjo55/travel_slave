@@ -1,0 +1,4 @@
+A storm is under way in Yosemite Valley: 47 of 50 European versions call a clear day with 5 in or more around Tue 22 Dec. If you are at home: too late to get in ahead of it, nothing to do.
+If you travelled on the late option of Sat 19 Dec: clear morning most likely Tue 22 Dec. The window is now 1 day later than on Sat 19 Dec: keep the room through Wed 23 Dec (it was Tue 22 Dec), and fly home Thu 24 Dec or later.
+---
+kind: late_under_way | email: yes | subject: Storm watch: storm under way; if you flew, keep the room through Wed 23 Dec | words: 92

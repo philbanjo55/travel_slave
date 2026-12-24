@@ -1,0 +1,12 @@
+Storm watch: heads-up. Snow looks set to start between Mon 10 Mar and Wed 12 Mar.
+Do now: (1) book a flight to Fresno for Sun 9 Mar, home Sun 16 Mar or later, on a fare you can cancel for credit (main cabin, not basic economy); (2) hold a refundable AWD at Fresno with chains from that day; (3) look at valley rooms from that night but do not book yet; (4) tell your boss one may be building.
+
+The American forecast starts the snow earlier (Mon 10 Mar) than the European (Wed 12 Mar): plan on the earlier, a flight is easier to move later than earlier.
+The fly-or-not call would come on the morning of Sat 8 Mar, to fly Sun 9 Mar. Clear morning around Sat 15 Mar.
+38 of 51 European versions; the American forecast 21 of 31.
+Weather Service blend: about 31 in on the valley floor, snow from Wed 12 Mar, clear around Sat 15 Mar. It agrees.
+Closure risk low on the watcher's own reading, but the blend's 31 in would be closure-sized: keep an El Portal fallback in mind.
+Rain risk low.
+About half of these go on to a fly call.
+---
+kind: heads_up | email: yes | subject: Storm watch: heads-up: book a flight for Sun 9 Mar | words: 201

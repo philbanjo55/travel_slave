@@ -23,7 +23,7 @@ def stored(d, nb='fx', **kw):
 def syn(d, gy, ey, kwg=S, kwe=S, ng=31, ne=50, nb=None, **kw):
     o, v, c = H.run(d, gefs=host({d: rows('gefs', [(gy, kwg), (ng - gy, Q)])}) if ng else None, ecmwf=host({d: rows('ecmwf', [(ey, kwe), (ne - ey, Q)], first=1)}) if ne else None, **kw)
     return addnbm(o, nb)
-def row(o, why=None): return dict(read=o['read'], verdict=o['verdict'], long_spell_fires=(o.get('long_spell') or {}).get('fires'), nbm_own_fly_tomorrow=o.get('nbm_own_fly_tomorrow'), why=why if why is not None else (o.get('best') or {}).get('why'))
+def row(o, why=None): return dict(read=o['read'], verdict=o['verdict'], half=o.get('reread_advised'), long_spell_fires=(o.get('long_spell') or {}).get('fires'), nbm_own_fly_tomorrow=o.get('nbm_own_fly_tomorrow'), why=why if why is not None else (o.get('best') or {}).get('why'))
 def mixed(layout, light_days, light_mm, warm, n_yes, n, first=0):
     out = []
     for k in range(n):
@@ -109,6 +109,16 @@ o = copy.deepcopy(oK); o['read'] = '2024-02-28'; case('AU_tracking_on_travel_day
 o = syn('2027-02-10', 30, 47); o['degraded_items'] = [dict(forecast='American', problem='a day old', versions=31, expected=31)]; o['reread_advised'] = True; o['degraded'] = ['American forecast is a day old']
 case('AV_fly_on_day_old_american_2027-02-10', o)
 o = copy.deepcopy(oA); o['nbm'] = dict(storm=dict(total=12.0, starts=None, clear_likely=None, level='AHEAD'), largest_3day_floor_in=12.0); case('AW_blend_storm_without_dates_2024-02-27', o)
+# ---- drill 5
+oKc = copy.deepcopy(oK); oKc['read'] = '2024-02-28'; case('BA_tracking_travel_day_park_closed_2024-02-28', oKc, [row(oA)], park='closed', text='closed until further notice')
+oKp = copy.deepcopy(oK); oKp['read'] = '2024-02-28'; oKp['earlier_call'] = dict(oKp['earlier_call'], level='POSSIBLE'); case('BB_tracking_travel_day_after_possible_2024-02-28', oKp, [row(oA)])
+hrow = dict(read='2027-01-11', verdict='none', half=True, why=None)
+case('BC_headsup_then_halfread_then_quiet_2027-01-12', syn('2027-01-12', 0, 0), [hrow, row(oH1)])
+rws_gap = [dict(read='2027-01-22', verdict='LATE', why=dict(late_kind='storm under way')), dict(read='2027-01-21', verdict='WATCHING', why=None), dict(read='2027-01-20', verdict='LATE', why=dict(late_kind='storm under way')), row(oFT)]
+case('BD_underway_traveller_with_a_quiet_gap_2027-01-23', syn('2027-01-23', 29, 46, kwg=UW, kwe=UW), rws_gap)
+o = syn('2027-01-19', 21, 47); o['best']['why']['rain_risk'] = dict(level='high', storm_temp_c=2.4, versions_too_warm=30, counted=50); case('BE_fly_european_led_warm_2027-01-19', o)
+case('BF_underway_on_his_march_trip_2027-03-05', syn('2027-03-05', 29, 46, kwg=UW, kwe=UW))
+oAKm = copy.deepcopy(oM); case('BG_tracking_moved_later_head_2024-02-29', oAKm, [row(oA)])
 case('AX_late_possible_american_led_2027-01-19', syn('2027-01-19', 21, 33, kwg=dict(snow_days=(1, 2, 3), mm=30.0), kwe=dict(snow_days=(1, 2, 3), mm=30.0)))
 case('AY_quiet_after_possible_with_kept_flight_2027-01-13', syn('2027-01-13', 0, 0), [dict(read='2027-01-12', verdict='POSSIBLE', why=dict(source='gefs', storm_starts='2027-01-14', fly_on='2027-01-13')), dict(read='2027-01-11', verdict='HEADS-UP', why=dict(source='gefs', storm_starts='2027-01-14', fly_on='2027-01-13', other_forecast={}))])
 
@@ -149,7 +159,7 @@ e = t('E_late_dusting_2022-12-08')
 check('E: late by a dusting: says why there is no fly call, names the real snow day, readable odds', first('E_late_dusting_2022-12-08').startswith('Storm watch: no fly call, because a dusting falls today and tomorrow, before you could arrive. The real snow starts Sat 10 Dec.') and 'Odds: not well known' in e and 'Without the dusting this would be a fly call' in e, e[:200])
 check('F: storm under way names the forecast, no email', '47 of 50 European versions' in t('F_underway_2026-12-20') and MSG['F_underway_2026-12-20']['email'] is False)
 f2 = t('F2_underway_after_flytoday_2026-12-20')
-check('F2: the morning after a fly-today option: at home nothing to do; a traveller is told the extra night and the flight home', 'If you are at home' in f2 and 'moves the window a day: keep the room through Wed 23 Dec (it was Tue 22 Dec), and fly home Thu 24 Dec or later' in f2 and 'late option of Sat 19 Dec' in f2 and MSG['F2_underway_after_flytoday_2026-12-20']['email'])
+check('F2: the morning after a fly-today option: at home nothing to do; a traveller is told the extra night and the flight home', 'If you are at home' in f2 and 'The window is now 1 day later than on Sat 19 Dec: keep the room through Wed 23 Dec (it was Tue 22 Dec), and fly home Thu 24 Dec or later' in f2 and 'late option of Sat 19 Dec' in f2 and MSG['F2_underway_after_flytoday_2026-12-20']['email'])
 g = t('G_quiet_both_notes_2025-03-03')
 check('G: the quiet-day note says nothing is needed, keeps its last line, and shows the forecasts are under the bar', first('G_quiet_both_notes_2025-03-03').startswith('No fly call today and nothing you need to do') and 'Going on this would mean flying tomorrow (Tue 4 Mar)' in g and 'not a call' in g and 'under your 5 in' in g, g)
 check('G2: the morning after a note says the note is not repeated, and claims nothing about the snow', kind('G2_quiet_notes_next_day_2025-03-04') != 'quiet' or ("Yesterday's note is not repeated" in t('G2_quiet_notes_next_day_2025-03-04') and 'still due' not in t('G2_quiet_notes_next_day_2025-03-04')), t('G2_quiet_notes_next_day_2025-03-04'))
@@ -166,7 +176,7 @@ check('N2: the same heads-up a day later is one "No change" line with its dates,
 p = t('P_headsup_faded_2024-02-23')
 check('P: a faded heads-up says cancel, names what is still watched, emailed', p.startswith('The heads-up for snow starting Mon 26 Feb has faded') and 'Still being watched: a possible storm around Sat 2 Mar' in p and MSG['P_headsup_faded_2024-02-23']['email'])
 k = t('K_tracking_2024-02-29')
-check("K: tracking uses today's read: the extra night and the flight home are named", k.startswith('Storm watch: storm on track; one more night needed.') and 'Extend the room through Tue 5 Mar (it was Mon 4 Mar), and fly home Wed 6 Mar or later' in k and 'El Portal' not in k and 'keep the room through Tue 5 Mar' in sub('K_tracking_2024-02-29'), k[:300])
+check("K: tracking uses today's read: the extra night and the flight home are named", k.startswith('Storm watch: storm on track; 1 more night needed.') and 'Extend the room through Tue 5 Mar (it was Mon 4 Mar), and fly home Wed 6 Mar or later' in k and 'El Portal' not in k and 'keep the room through Tue 5 Mar' in sub('K_tracking_2024-02-29'), k[:300])
 q = t('Q_fly_park_closed_2027-02-10')
 check('Q: park closed: the call is ON HOLD in line 1 and the subject starts PARK CLOSED; cancellable bookings only; no odds, no "Do now"', 'ON HOLD: the park is closed right now' in first('Q_fly_park_closed_2027-02-10') and sub('Q_fly_park_closed_2027-02-10').startswith('Storm watch: PARK CLOSED') and 'Not the valley room' in q and 'still closed = cancel both' in q and 'Odds' not in q and 'Do now' not in q and 'Highway 140' not in q, q[:300])
 check('Q2: park page unread on a fly call: check before booking the room; closure HIGH is in the first four lines; subject tagged', 'before you book the room' in t('Q2_fly_park_unread_2027-02-10') and any(x.startswith('Closure risk HIGH') for x in t('Q2_fly_park_unread_2027-02-10').split('\n')[:4]) and 'park page unread' in sub('Q2_fly_park_unread_2027-02-10'))
@@ -230,12 +240,45 @@ au = t('AU_tracking_on_travel_day_2024-02-28')
 check('AU: tracking on the travel day says whether the snow has moved onto it', 'Travel day:' in au, au[:300])
 av = t('AV_fly_on_day_old_american_2027-02-10')
 check('AV: a fly call on a day-old American run is subject to a re-read, room after it confirms', 'subject to a re-read' in first('AV_fly_on_day_old_american_2027-02-10') and 'once the re-read confirms' in av, av[:300])
-check('AW: a blend storm with no dates does not crash the message', kind('AW_blend_storm_without_dates_2024-02-27') == 'fly' and 'Weather Service blend: no storm' in t('AW_blend_storm_without_dates_2024-02-27'))
+check('AW: a blend storm with no dates does not crash the message', kind('AW_blend_storm_without_dates_2024-02-27') == 'fly' and 'Weather Service blend: about 12 in on the valley floor (its dates were not read)' in t('AW_blend_storm_without_dates_2024-02-27'))
+ba = t('BA_tracking_travel_day_park_closed_2024-02-28')
+check('BA: travel day with the park closed: never "Go."; do not fly, cancel', 'Go.' not in ba and 'Do not fly on this one; cancel the flight and the car' in ba, ba[:300])
+bb = t('BB_tracking_travel_day_after_possible_2024-02-28')
+check('BB: travel day after a POSSIBLE: "If you are going", never a bare "Go."', ('If you are going, go.' in bb or 'starting today' in bb) and not bb.split('Travel day')[1].split('\n')[0].rstrip().endswith('. Go.'), bb[:300])
+bc = t('BC_headsup_then_halfread_then_quiet_2027-01-12')
+check('BC: a heads-up, a half-read morning, then a full quiet read: the cancel is still said, and emailed', 'has faded' in bc and 'cancel it for credit' in bc and MSG['BC_headsup_then_halfread_then_quiet_2027-01-12']['email'], bc)
+bd = t('BD_underway_traveller_with_a_quiet_gap_2027-01-23')
+check('BD: a traveller on a late option is still followed after a quiet morning in between', 'If you travelled on the late option of Tue 19 Jan' in bd and MSG['BD_underway_traveller_with_a_quiet_gap_2027-01-23']['email'], bd)
+be = t('BE_fly_european_led_warm_2027-01-19')
+check('BE: a warm European-led fly call: warm in the head and subject, odds lowered, no "8 in 10 on paper"', 'a warm storm' in first('BE_fly_european_led_warm_2027-01-19') and 'warm storm' in sub('BE_fly_european_led_warm_2027-01-19') and 'lower than the usual 8 in 10' in be and 'expect about 8 in 10' not in be, be[:400])
+bf = t('BF_underway_on_his_march_trip_2027-03-05')
+check('BF: a storm arriving while he is in the valley on his March trip: stay and extend, emailed', 'while you are in the valley on your March trip' in bf and 'Too late' not in bf and MSG['BF_underway_on_his_march_trip_2027-03-05']['email'], bf[:300])
+check('BG: the clear morning moved later: the extra nights are in the first line and the subject', 'more night' in first('BG_tracking_moved_later_head_2024-02-29') and 'keep the room through' in sub('BG_tracking_moved_later_head_2024-02-29'), (first('BG_tracking_moved_later_head_2024-02-29'), sub('BG_tracking_moved_later_head_2024-02-29')))
+check('AC: flying home on the first away day: said plainly, no spare day, no long-spell line', 'the day your time away starts: no spare day' in t('AC_fly_home_first_away_day_2026-12-21') and 'could run past' not in t('AC_fly_home_first_away_day_2026-12-21'), t('AC_fly_home_first_away_day_2026-12-21')[:400])
+check('X: a suspect read on a non-call: bookings cancellable until the re-read', 'Book only what you can cancel until the re-read' in t('X_fly_european_only_2027-02-16'))
 ax = t('AX_late_possible_american_led_2027-01-19')
 check('AX: an American-led late option below the bar: an option, with the 3-in-4 record as the data has it', first('AX_late_possible_american_led_2027-01-19').startswith('Storm watch: late, but an option') and 'Below your bar' in first('AX_late_possible_american_led_2027-01-19') and 'about 3 times in 4' in ax and 'strong or not' in ax, ax[:300])
 ay = t('AY_quiet_after_possible_with_kept_flight_2027-01-13')
 check('AY: a quiet morning after a possible with a kept flight says cancel now, and is emailed', 'cancel them now' in ay and MSG['AY_quiet_after_possible_with_kept_flight_2027-01-13']['email'] and 'cancel' in sub('AY_quiet_after_possible_with_kept_flight_2027-01-13'), ay)
+o = copy.deepcopy(oI); o['best']['gefs']['payoff_5in'] = [2, 31]
+if (o['best'].get('ecmwf') or {}).get('payoff_5in'): o['best']['ecmwf']['payoff_5in'] = [2, 50]
+check('a watched storm at 2 of 31 is not named: the plain quiet line', M.build(o)['message'] == 'No storm worth chasing in the forecast. (Both forecasts read.)', M.build(o)['message'])
+o = syn('2027-01-19', 16, 47, ng=26); mm_ = M.build(o, [], 'open', '', AWAY)
+check('a European-led fly call on a short American read is subject to a re-read, room after it confirms', o['verdict'] != 'FLY TOMORROW' or mm_['kind'] != 'fly' or ('subject to a re-read' in mm_['message'].lower() and 'once the re-read confirms' in mm_['message'] or 'once it confirms' in mm_['message']), (o['verdict'], mm_['kind'], mm_['message'][:200]))
+o = copy.deepcopy(oA); o['best']['why']['fly_on'] = '2024-02-29'
+try: M.build(o); bad_fly = False
+except ValueError: bad_fly = True
+check('a fly day that is not tomorrow raises (the fallback goes out), never "FLY TOMORROW (the wrong day)"', bad_fly)
+o = copy.deepcopy(oI); o['nbm'] = dict(storm=dict(total=6.0, starts=None, clear_likely=None, level='FLY')); o['nbm_own_fly_tomorrow'] = True
+check('a quiet morning with a blend storm without dates does not crash', M.build(o)['kind'] == 'quiet', M.build(o)['message'][:120])
 import subprocess, tempfile
+for label, content, extra in (('not JSON at all', 'Traceback (most recent call last): boom', []), ('a JSON list', '[1, 2]', []), ('cut short', '{"read": "2027-01-12", "verdict": "FLY TOMOR', []), ('one --away date', json.dumps(dict(read='2027-01-12', verdict='none', best=None)), ['--away', '2026-12-27'])):
+    tfx = tempfile.NamedTemporaryFile('w', suffix='.json', delete=False); tfx.write(content); tfx.close(); open(tfx.name + '.rows', 'w').write('[]')
+    rr_ = subprocess.run([sys.executable, os.path.join(HERE, 'message.py'), tfx.name, '--park', 'open', '--rows', tfx.name + '.rows'] + extra, capture_output=True, text=True)
+    mx = json.loads(rr_.stdout) if rr_.stdout.strip().startswith('{') else {}
+    check(f'watcher output that is {label}: a message still goes out, never a traceback', bool(mx.get('message')) and (label == 'one --away date' or 'not an all-clear' in mx['message']), (rr_.stdout[:120], rr_.stderr[-160:]))
+rr_ = subprocess.run([sys.executable, os.path.join(HERE, 'message.py'), tfx.name, '--park', 'open', '--rows', '/nonexistent/rows.json'], capture_output=True, text=True)
+check('a missing rows file: a message still goes out', rr_.stdout.strip().startswith('{'), rr_.stderr[-160:])
 tf = tempfile.NamedTemporaryFile('w', suffix='.json', delete=False); json.dump(dict(read='2027-01-12', verdict='FLY TOMORROW', best=dict(why={})), tf); tf.close()
 r = subprocess.run([sys.executable, os.path.join(HERE, 'message.py'), tf.name, '--park', 'open', '--rows', tf.name.replace('.json', '.rows')], capture_output=True, text=True)
 open(tf.name.replace('.json', '.rows'), 'w').write('[]')

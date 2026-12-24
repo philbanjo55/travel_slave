@@ -1,0 +1,3 @@
+Nothing to act on. A storm is forecast from Thu 7 Jan, but only about half the versions give 5 in and a clear morning (26 of 50 European versions; the American forecast 16 of 31, under 6 in 10): under your bar. Tomorrow is the last dry day, so the most tomorrow's message can offer is a same-day flight.
+---
+kind: quiet | email: no | subject: Storm watch: nothing to act on (a storm under your bar) | words: 60
