@@ -21,8 +21,9 @@ Mostly the storm's last day or a break inside it (trees plastered, sky socked or
 before the test's "first clear day". Examples: 3 Mar 2018, 28-29 Nov 2019, 25 Jan 2021, 14 Dec 2022, 6 Mar 2023, 18 Feb 2026.
 
 ## The simulated trips
-- Strong rule (7 trips in this set): 6 had at least one camera-yes morning during the stay; March 2017 had only "near" (snow on the
-  ground, clear, bare trees). The test counted 7 of 7.
+- Strong rule as live (leads 3-8: 8 trips; this set's `trips.csv` lists 7 under A0 because `arrive.A0` uses leads 2-7, and the 8th,
+  decided 16 Jan 2017, sits under B): 7 of 8 had at least one camera-yes morning during the stay (Jan 2017: 21, 24, 25 Jan);
+  March 2017 had only "near" (thin snow on the ground, clear, bare trees). The test counted 8 of 8.
 - 6-in-10 rule (15 trips): 13 had a camera-yes morning (the test counted 12): the two trips the test scored "snow, no view"
   (Nov 2019, Feb 2023) each had camera-yes mornings.
 - The camera-yes morning is often NOT the day the test called the prize: it is usually a day earlier (the tail of the storm).
