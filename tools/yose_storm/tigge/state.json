@@ -1,0 +1,1221 @@
+{
+ "months": {
+  "2015-11": {
+   "done": false
+  },
+  "2015-12": {
+   "done": false
+  },
+  "2016-01": {
+   "done": false
+  },
+  "2016-02": {
+   "done": false
+  },
+  "2016-03": {
+   "done": false
+  },
+  "2016-11": {
+   "done": false
+  },
+  "2016-12": {
+   "done": false
+  },
+  "2017-01": {
+   "done": false
+  },
+  "2017-02": {
+   "done": false
+  },
+  "2017-03": {
+   "done": false
+  },
+  "2017-11": {
+   "done": false
+  },
+  "2017-12": {
+   "done": false
+  },
+  "2018-01": {
+   "done": false
+  },
+  "2018-02": {
+   "done": false
+  },
+  "2018-03": {
+   "done": false
+  },
+  "2018-11": {
+   "done": false
+  },
+  "2018-12": {
+   "done": false
+  },
+  "2019-01": {
+   "done": false
+  },
+  "2019-02": {
+   "done": false
+  },
+  "2019-03": {
+   "done": false
+  },
+  "2019-11": {
+   "done": false
+  },
+  "2019-12": {
+   "done": false
+  },
+  "2020-01": {
+   "done": false
+  },
+  "2020-02": {
+   "done": false
+  },
+  "2020-03": {
+   "done": false
+  },
+  "2020-11": {
+   "done": false
+  },
+  "2020-12": {
+   "done": false
+  },
+  "2021-01": {
+   "done": false
+  },
+  "2021-02": {
+   "done": false
+  },
+  "2021-03": {
+   "done": false
+  },
+  "2021-11": {
+   "done": false
+  },
+  "2021-12": {
+   "done": false
+  },
+  "2022-01": {
+   "done": false
+  },
+  "2022-02": {
+   "done": false
+  },
+  "2022-03": {
+   "done": false
+  },
+  "test_2019-02-01": {
+   "done": false
+  }
+ },
+ "notes": [
+  {
+   "at": "2026-12-24T04:28:55Z",
+   "note": "first try of test_2019-02-01/pf_sfc with a one-point area [37.5,-119.5,37.5,-119.5] failed at the service in 10 s (job 3c770b92-6ef3-4fce-8d6b-46bcfaeddef6): MARS \"Area: non-empty area crop/mask (to at least one point)\": no regridding, so the box must hold a point of the model grid"
+  }
+ ],
+ "requests": {
+  "2015-11/cf_pl": {
+   "job": "2015-11",
+   "part": "cf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2015-11/cf_sfc": {
+   "job": "2015-11",
+   "part": "cf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2015-11/pf_pl": {
+   "job": "2015-11",
+   "part": "pf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2015-11/pf_sfc": {
+   "job": "2015-11",
+   "part": "pf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2015-12/cf_pl": {
+   "job": "2015-12",
+   "part": "cf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2015-12/cf_sfc": {
+   "job": "2015-12",
+   "part": "cf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2015-12/pf_pl": {
+   "job": "2015-12",
+   "part": "pf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2015-12/pf_sfc": {
+   "job": "2015-12",
+   "part": "pf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2016-01/cf_pl": {
+   "job": "2016-01",
+   "part": "cf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2016-01/cf_sfc": {
+   "job": "2016-01",
+   "part": "cf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2016-01/pf_pl": {
+   "job": "2016-01",
+   "part": "pf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2016-01/pf_sfc": {
+   "job": "2016-01",
+   "part": "pf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2016-02/cf_pl": {
+   "job": "2016-02",
+   "part": "cf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2016-02/cf_sfc": {
+   "job": "2016-02",
+   "part": "cf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2016-02/pf_pl": {
+   "job": "2016-02",
+   "part": "pf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2016-02/pf_sfc": {
+   "job": "2016-02",
+   "part": "pf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2016-03/cf_pl": {
+   "job": "2016-03",
+   "part": "cf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2016-03/cf_sfc": {
+   "job": "2016-03",
+   "part": "cf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2016-03/pf_pl": {
+   "job": "2016-03",
+   "part": "pf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2016-03/pf_sfc": {
+   "job": "2016-03",
+   "part": "pf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2016-11/cf_pl": {
+   "job": "2016-11",
+   "part": "cf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2016-11/cf_sfc": {
+   "job": "2016-11",
+   "part": "cf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2016-11/pf_pl": {
+   "job": "2016-11",
+   "part": "pf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2016-11/pf_sfc": {
+   "job": "2016-11",
+   "part": "pf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2016-12/cf_pl": {
+   "job": "2016-12",
+   "part": "cf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2016-12/cf_sfc": {
+   "job": "2016-12",
+   "part": "cf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2016-12/pf_pl": {
+   "job": "2016-12",
+   "part": "pf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2016-12/pf_sfc": {
+   "job": "2016-12",
+   "part": "pf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2017-01/cf_pl": {
+   "job": "2017-01",
+   "part": "cf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2017-01/cf_sfc": {
+   "job": "2017-01",
+   "part": "cf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2017-01/pf_pl": {
+   "job": "2017-01",
+   "part": "pf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2017-01/pf_sfc": {
+   "job": "2017-01",
+   "part": "pf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2017-02/cf_pl": {
+   "job": "2017-02",
+   "part": "cf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2017-02/cf_sfc": {
+   "job": "2017-02",
+   "part": "cf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2017-02/pf_pl": {
+   "job": "2017-02",
+   "part": "pf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2017-02/pf_sfc": {
+   "job": "2017-02",
+   "part": "pf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2017-03/cf_pl": {
+   "job": "2017-03",
+   "part": "cf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2017-03/cf_sfc": {
+   "job": "2017-03",
+   "part": "cf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2017-03/pf_pl": {
+   "job": "2017-03",
+   "part": "pf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2017-03/pf_sfc": {
+   "job": "2017-03",
+   "part": "pf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2017-11/cf_pl": {
+   "job": "2017-11",
+   "part": "cf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2017-11/cf_sfc": {
+   "job": "2017-11",
+   "part": "cf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2017-11/pf_pl": {
+   "job": "2017-11",
+   "part": "pf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2017-11/pf_sfc": {
+   "job": "2017-11",
+   "part": "pf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2017-12/cf_pl": {
+   "job": "2017-12",
+   "part": "cf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2017-12/cf_sfc": {
+   "job": "2017-12",
+   "part": "cf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2017-12/pf_pl": {
+   "job": "2017-12",
+   "part": "pf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2017-12/pf_sfc": {
+   "job": "2017-12",
+   "part": "pf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2018-01/cf_pl": {
+   "job": "2018-01",
+   "part": "cf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2018-01/cf_sfc": {
+   "job": "2018-01",
+   "part": "cf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2018-01/pf_pl": {
+   "job": "2018-01",
+   "part": "pf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2018-01/pf_sfc": {
+   "job": "2018-01",
+   "part": "pf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2018-02/cf_pl": {
+   "job": "2018-02",
+   "part": "cf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2018-02/cf_sfc": {
+   "job": "2018-02",
+   "part": "cf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2018-02/pf_pl": {
+   "job": "2018-02",
+   "part": "pf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2018-02/pf_sfc": {
+   "job": "2018-02",
+   "part": "pf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2018-03/cf_pl": {
+   "job": "2018-03",
+   "part": "cf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2018-03/cf_sfc": {
+   "job": "2018-03",
+   "part": "cf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2018-03/pf_pl": {
+   "job": "2018-03",
+   "part": "pf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2018-03/pf_sfc": {
+   "job": "2018-03",
+   "part": "pf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2018-11/cf_pl": {
+   "job": "2018-11",
+   "part": "cf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2018-11/cf_sfc": {
+   "job": "2018-11",
+   "part": "cf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2018-11/pf_pl": {
+   "job": "2018-11",
+   "part": "pf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2018-11/pf_sfc": {
+   "job": "2018-11",
+   "part": "pf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2018-12/cf_pl": {
+   "job": "2018-12",
+   "part": "cf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2018-12/cf_sfc": {
+   "job": "2018-12",
+   "part": "cf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2018-12/pf_pl": {
+   "job": "2018-12",
+   "part": "pf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2018-12/pf_sfc": {
+   "job": "2018-12",
+   "part": "pf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2019-01/cf_pl": {
+   "job": "2019-01",
+   "part": "cf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2019-01/cf_sfc": {
+   "job": "2019-01",
+   "part": "cf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2019-01/pf_pl": {
+   "job": "2019-01",
+   "part": "pf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2019-01/pf_sfc": {
+   "job": "2019-01",
+   "part": "pf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2019-02/cf_pl": {
+   "job": "2019-02",
+   "part": "cf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2019-02/cf_sfc": {
+   "job": "2019-02",
+   "part": "cf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2019-02/pf_pl": {
+   "job": "2019-02",
+   "part": "pf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2019-02/pf_sfc": {
+   "job": "2019-02",
+   "part": "pf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2019-03/cf_pl": {
+   "job": "2019-03",
+   "part": "cf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2019-03/cf_sfc": {
+   "job": "2019-03",
+   "part": "cf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2019-03/pf_pl": {
+   "job": "2019-03",
+   "part": "pf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2019-03/pf_sfc": {
+   "job": "2019-03",
+   "part": "pf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2019-11/cf_pl": {
+   "job": "2019-11",
+   "part": "cf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2019-11/cf_sfc": {
+   "job": "2019-11",
+   "part": "cf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2019-11/pf_pl": {
+   "job": "2019-11",
+   "part": "pf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2019-11/pf_sfc": {
+   "job": "2019-11",
+   "part": "pf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2019-12/cf_pl": {
+   "job": "2019-12",
+   "part": "cf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2019-12/cf_sfc": {
+   "job": "2019-12",
+   "part": "cf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2019-12/pf_pl": {
+   "job": "2019-12",
+   "part": "pf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2019-12/pf_sfc": {
+   "job": "2019-12",
+   "part": "pf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2020-01/cf_pl": {
+   "job": "2020-01",
+   "part": "cf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2020-01/cf_sfc": {
+   "job": "2020-01",
+   "part": "cf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2020-01/pf_pl": {
+   "job": "2020-01",
+   "part": "pf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2020-01/pf_sfc": {
+   "job": "2020-01",
+   "part": "pf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2020-02/cf_pl": {
+   "job": "2020-02",
+   "part": "cf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2020-02/cf_sfc": {
+   "job": "2020-02",
+   "part": "cf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2020-02/pf_pl": {
+   "job": "2020-02",
+   "part": "pf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2020-02/pf_sfc": {
+   "job": "2020-02",
+   "part": "pf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2020-03/cf_pl": {
+   "job": "2020-03",
+   "part": "cf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2020-03/cf_sfc": {
+   "job": "2020-03",
+   "part": "cf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2020-03/pf_pl": {
+   "job": "2020-03",
+   "part": "pf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2020-03/pf_sfc": {
+   "job": "2020-03",
+   "part": "pf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2020-11/cf_pl": {
+   "job": "2020-11",
+   "part": "cf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2020-11/cf_sfc": {
+   "job": "2020-11",
+   "part": "cf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2020-11/pf_pl": {
+   "job": "2020-11",
+   "part": "pf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2020-11/pf_sfc": {
+   "job": "2020-11",
+   "part": "pf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2020-12/cf_pl": {
+   "job": "2020-12",
+   "part": "cf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2020-12/cf_sfc": {
+   "job": "2020-12",
+   "part": "cf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2020-12/pf_pl": {
+   "job": "2020-12",
+   "part": "pf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2020-12/pf_sfc": {
+   "job": "2020-12",
+   "part": "pf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2021-01/cf_pl": {
+   "job": "2021-01",
+   "part": "cf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2021-01/cf_sfc": {
+   "job": "2021-01",
+   "part": "cf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2021-01/pf_pl": {
+   "job": "2021-01",
+   "part": "pf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2021-01/pf_sfc": {
+   "job": "2021-01",
+   "part": "pf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2021-02/cf_pl": {
+   "job": "2021-02",
+   "part": "cf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2021-02/cf_sfc": {
+   "job": "2021-02",
+   "part": "cf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2021-02/pf_pl": {
+   "job": "2021-02",
+   "part": "pf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2021-02/pf_sfc": {
+   "job": "2021-02",
+   "part": "pf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2021-03/cf_pl": {
+   "job": "2021-03",
+   "part": "cf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2021-03/cf_sfc": {
+   "job": "2021-03",
+   "part": "cf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2021-03/pf_pl": {
+   "job": "2021-03",
+   "part": "pf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2021-03/pf_sfc": {
+   "job": "2021-03",
+   "part": "pf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2021-11/cf_pl": {
+   "job": "2021-11",
+   "part": "cf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2021-11/cf_sfc": {
+   "job": "2021-11",
+   "part": "cf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2021-11/pf_pl": {
+   "job": "2021-11",
+   "part": "pf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2021-11/pf_sfc": {
+   "job": "2021-11",
+   "part": "pf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2021-12/cf_pl": {
+   "job": "2021-12",
+   "part": "cf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2021-12/cf_sfc": {
+   "job": "2021-12",
+   "part": "cf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2021-12/pf_pl": {
+   "job": "2021-12",
+   "part": "pf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2021-12/pf_sfc": {
+   "job": "2021-12",
+   "part": "pf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2022-01/cf_pl": {
+   "job": "2022-01",
+   "part": "cf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2022-01/cf_sfc": {
+   "job": "2022-01",
+   "part": "cf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2022-01/pf_pl": {
+   "job": "2022-01",
+   "part": "pf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2022-01/pf_sfc": {
+   "job": "2022-01",
+   "part": "pf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2022-02/cf_pl": {
+   "job": "2022-02",
+   "part": "cf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2022-02/cf_sfc": {
+   "job": "2022-02",
+   "part": "cf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2022-02/pf_pl": {
+   "job": "2022-02",
+   "part": "pf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2022-02/pf_sfc": {
+   "job": "2022-02",
+   "part": "pf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2022-03/cf_pl": {
+   "job": "2022-03",
+   "part": "cf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2022-03/cf_sfc": {
+   "job": "2022-03",
+   "part": "cf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "2022-03/pf_pl": {
+   "job": "2022-03",
+   "part": "pf_pl",
+   "status": "planned",
+   "tries": 0
+  },
+  "2022-03/pf_sfc": {
+   "job": "2022-03",
+   "part": "pf_sfc",
+   "status": "planned",
+   "tries": 0
+  },
+  "test_2019-02-01/cf_pl": {
+   "finished_at": "2026-12-24T04:29:01.641159",
+   "job": "test_2019-02-01",
+   "job_id": "dee1a3bd-5a82-4cf0-8ed9-ac66525f248f",
+   "last_rejection": {
+    "at": "2026-12-24T04:34:18Z",
+    "job_id": "dee1a3bd-5a82-4cf0-8ed9-ac66525f248f",
+    "why": "Maximum number queued requests for this dataset has been reached. Please configure your scripts to request data sequentially"
+   },
+   "part": "cf_pl",
+   "request": {
+    "area": [
+     38.0,
+     -120.0,
+     37.25,
+     -119.25
+    ],
+    "data_format": "grib",
+    "day": "01",
+    "forecast_type": "control_forecast",
+    "leadtime_hour": [
+     "24",
+     "36",
+     "48",
+     "60",
+     "72",
+     "84",
+     "96",
+     "108",
+     "120",
+     "132",
+     "144",
+     "156",
+     "168",
+     "180",
+     "192",
+     "204",
+     "216",
+     "228"
+    ],
+    "level_type": "pressure",
+    "level_value": [
+     "850_hpa"
+    ],
+    "month": "02",
+    "origin": "ecmwf",
+    "time": "00:00",
+    "variable": [
+     "temperature"
+    ],
+    "year": "2019"
+   },
+   "service_status": "rejected",
+   "started_at": null,
+   "status": "planned",
+   "submitted_at": "2026-12-24T04:28:59Z",
+   "tries": 0
+  },
+  "test_2019-02-01/cf_sfc": {
+   "finished_at": "2026-12-24T04:29:01.467635",
+   "job": "test_2019-02-01",
+   "job_id": "52865367-3092-4622-bf04-2210b582a18b",
+   "last_rejection": {
+    "at": "2026-12-24T04:34:18Z",
+    "job_id": "52865367-3092-4622-bf04-2210b582a18b",
+    "why": "Maximum number queued requests for this dataset has been reached. Please configure your scripts to request data sequentially"
+   },
+   "part": "cf_sfc",
+   "request": {
+    "area": [
+     38.0,
+     -120.0,
+     37.25,
+     -119.25
+    ],
+    "data_format": "grib",
+    "day": "01",
+    "forecast_type": "control_forecast",
+    "leadtime_hour": [
+     "6",
+     "12",
+     "18",
+     "24",
+     "30",
+     "36",
+     "42",
+     "48",
+     "54",
+     "60",
+     "66",
+     "72",
+     "78",
+     "84",
+     "90",
+     "96",
+     "102",
+     "108",
+     "114",
+     "120",
+     "126",
+     "132",
+     "138",
+     "144",
+     "150",
+     "156",
+     "162",
+     "168",
+     "174",
+     "180",
+     "186",
+     "192",
+     "198",
+     "204",
+     "210",
+     "216",
+     "222",
+     "228",
+     "234",
+     "240"
+    ],
+    "level_type": "single_level",
+    "month": "02",
+    "origin": "ecmwf",
+    "time": "00:00",
+    "variable": [
+     "total_precipitation"
+    ],
+    "year": "2019"
+   },
+   "service_status": "rejected",
+   "started_at": null,
+   "status": "planned",
+   "submitted_at": "2026-12-24T04:28:56Z",
+   "tries": 0
+  },
+  "test_2019-02-01/pf_pl": {
+   "finished_at": null,
+   "job": "test_2019-02-01",
+   "job_id": "57007c92-b38e-48af-8c31-87e39b789a46",
+   "part": "pf_pl",
+   "request": {
+    "area": [
+     38.0,
+     -120.0,
+     37.25,
+     -119.25
+    ],
+    "data_format": "grib",
+    "day": "01",
+    "forecast_type": "perturbed_forecast",
+    "leadtime_hour": [
+     "24",
+     "36",
+     "48",
+     "60",
+     "72",
+     "84",
+     "96",
+     "108",
+     "120",
+     "132",
+     "144",
+     "156",
+     "168",
+     "180",
+     "192",
+     "204",
+     "216",
+     "228"
+    ],
+    "level_type": "pressure",
+    "level_value": [
+     "850_hpa"
+    ],
+    "month": "02",
+    "origin": "ecmwf",
+    "time": "00:00",
+    "variable": [
+     "temperature"
+    ],
+    "year": "2019"
+   },
+   "service_status": "accepted",
+   "started_at": null,
+   "status": "submitted",
+   "submitted_at": "2026-12-24T04:24:55Z",
+   "tries": 1
+  },
+  "test_2019-02-01/pf_sfc": {
+   "finished_at": null,
+   "job": "test_2019-02-01",
+   "job_id": "bdb60cac-8553-4819-a63b-db00fbe63a36",
+   "part": "pf_sfc",
+   "request": {
+    "area": [
+     38.0,
+     -120.0,
+     37.25,
+     -119.25
+    ],
+    "data_format": "grib",
+    "day": "01",
+    "forecast_type": "perturbed_forecast",
+    "leadtime_hour": [
+     "6",
+     "12",
+     "18",
+     "24",
+     "30",
+     "36",
+     "42",
+     "48",
+     "54",
+     "60",
+     "66",
+     "72",
+     "78",
+     "84",
+     "90",
+     "96",
+     "102",
+     "108",
+     "114",
+     "120",
+     "126",
+     "132",
+     "138",
+     "144",
+     "150",
+     "156",
+     "162",
+     "168",
+     "174",
+     "180",
+     "186",
+     "192",
+     "198",
+     "204",
+     "210",
+     "216",
+     "222",
+     "228",
+     "234",
+     "240"
+    ],
+    "level_type": "single_level",
+    "month": "02",
+    "origin": "ecmwf",
+    "time": "00:00",
+    "variable": [
+     "total_precipitation"
+    ],
+    "year": "2019"
+   },
+   "service_status": "accepted",
+   "started_at": null,
+   "status": "submitted",
+   "submitted_at": "2026-12-24T04:24:52Z",
+   "tries": 1
+  }
+ },
+ "version": 1
+}
