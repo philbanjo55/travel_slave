@@ -24,7 +24,7 @@ permissions:
   issues: write
 
 env:
-  WATCHER_COMMIT: 8fd43ec680805650c0522684be3ef1978018970e
+  WATCHER_COMMIT: fc47cda9ee454f6e574c72a30f1cc7d96254cf2a
 
 jobs:
   backup:
@@ -35,7 +35,7 @@ jobs:
         id: season
         run: |
           m=$(date -u +%m); d=$(date -u +%d)
-          if [ "$m" = "11" ] || [ "$m" = "12" ] || [ "$m" = "01" ] || [ "$m" = "02" ] || { [ "$m" = "03" ] && [ "$d" -le 20 ]; } || [ "${{ inputs.drill }}" = "yes" ]; then echo "on=yes" >> "$GITHUB_OUTPUT"; else echo "on=no" >> "$GITHUB_OUTPUT"; fi
+          if [ "$m" = "11" ] || [ "$m" = "12" ] || [ "$m" = "01" ] || [ "$m" = "02" ] || [ "$m" = "03" ] || { [ "$m" = "04" ] && [ "$d" -le 15 ]; } || [ "${{ inputs.drill }}" = "yes" ]; then echo "on=yes" >> "$GITHUB_OUTPUT"; else echo "on=no" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/checkout@v4
         if: steps.season.outputs.on == 'yes'
         with:
@@ -44,7 +44,7 @@ jobs:
       - name: Read the forecast (no log row, nothing written anywhere)
         if: steps.season.outputs.on == 'yes'
         run: |
-          pip install -q eccodes
+          pip install -q eccodes numpy
           cd tools/yose_storm
           for try in 1 2; do
             python3 watch.py > /tmp/out.json 2> /tmp/err.txt; echo "$?" > /tmp/code.txt
