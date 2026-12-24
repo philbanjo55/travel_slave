@@ -198,6 +198,10 @@ def download(url, dest, size=None, checksum=None):
 
 def cmd_collect(st):
     os.makedirs(RAW, exist_ok=True); os.makedirs(OUT, exist_ok=True)
+    # a downloaded file that is no longer on this machine (a fresh runner) is fetched again while the service still holds the result
+    for key, r in st['requests'].items():
+        if r.get('status') == 'downloaded' and not st['months'].get(key.split('/')[0], {}).get('done') and not os.path.exists(os.path.join(HERE, r.get('raw', ''))):
+            r['status'] = 'submitted'
     for key, r in sorted(st['requests'].items()):
         if r['status'] != 'submitted': continue
         code, d = http('GET', API + '/jobs/' + r['job_id'])
