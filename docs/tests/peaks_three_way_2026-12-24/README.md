@@ -15,3 +15,17 @@
 - T, undone trials on 20 Dec: Re-plan now and the look before leaving go 5% -> 31% like the after-sunrise look; Yosemite unchanged (99.2%); Phil's own "hidden" beats the cameras; an hour of unreadable pictures counts no camera.
 - Not tested: a full plan made with it (which stops T picks), and the app's words. One very dark picture was called hidden instead of can't-judge.
 - Test spend in all: $10.46.
+
+## Full range of tests, 24 Dec evening ET (Phil: "Full range"): nothing switched on
+
+`index_new.ts.txt` now holds the FINAL wording: two lines added since the tests above (a camera turned away from the high peaks = can't judge; from the Idaho side a clear front ridge with the high peaks missing = hidden). `peaks_three_way_UNDO.sql` puts T's two functions back.
+
+1. Every voting camera, ten December mornings (100 pictures; the 87 not judged before were judged blind by three checkers). Per hour, the cameras' vote against the vote made from the by-eye codes: final wording 9 of 10 right, old reader 2 of 10 (8 of the 10 are tips mornings, an answer the old reader cannot give). Miss: 23 Dec 9:37 AM, by eye out, new says tips.
+2. Per picture on those 80 judgeable dawn pictures, "out or not": 62 of 80 for both. Main slip: 12 tips pictures read as out (summit just touching the cloud base). One of 17 hidden pictures read as out.
+3. Final wording on pictures it was not tuned on: the 60 valley ones, 58 of 59 read (old 56 of 59); 36 back-side and ski-resort ones, 33 of 36 codes right, out-or-not 26 of 29 (old 25), and all 7 look-away pictures left out (the old reader let them vote).
+4. Same picture twice: 24 of 24 the same (wording before the last two lines).
+5. T's after-sunrise chance, old -> new (undone trials): 1 Dec 70 -> 40, 7 Dec 30 -> 30, 17 Dec 39 -> 60, 18 Dec 14 -> 44, 20 Dec 5 -> 31, 23 Dec 51 -> 69 (9:45 AM look), 24 Dec 78 -> 78. 17 and 18 Dec went up although the summit never came out (17 Dec cap cloud on the crest, 18 Dec grey deck at the tips).
+6. Whole day plans with T's planner run on this machine (exact live code, database writes blocked), real-trip stops: 1, 7, 18, 24 Dec same plan. 20 Dec: two afternoon stops swapped, T's own score 16.5 -> 17.2. 23 Dec: one stop more (North of Kelly), 8.0 -> 9.5. 17 Dec: Cunningham Cabin dropped, order changed, 5.5 -> 4.3. The old plan run twice gave the same plan each time. T's score still counts a tips day as a miss.
+7. Code test on the final file: 17 pass, 0 fail (black, blank, junk answer, failed read; Faroes and Yosemite wording unchanged). Undo: both functions return to their exact text.
+
+Limits: seven mornings, first planned day only; 17 and 23 Dec had few dawn pictures, so their 9:37 AM pictures stood in. The app's words are not made yet. Test spend in all: $15.82. The test function is deleted.

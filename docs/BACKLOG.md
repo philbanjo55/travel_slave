@@ -5,10 +5,10 @@ Updated: Tue 22 Dec 2026, afternoon ET. Every item has a fixed number (#1, #2 ..
 Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `backlog`). Ask Claude "what's on the backlog?" for the latest.
 
 <!-- OPEN-LIST -->
-## Open list (24 Dec, 6:30 PM ET): everything not finished, in order
+## Open list (24 Dec, evening ET): everything not finished, in order
 
 **Before the trip (Mon 28 Dec)**
-1. #62 Peaks reading less strict: built, tested on 214 pictures; waits for your OK to switch on. After that: the app's words ("tips in cloud"), with a before / after picture.
+1. #62 Peaks reading less strict: full range of tests done 24 Dec; waits for your OK to switch on. After that: the app's words ("tips in cloud"), with a before / after picture.
 2. #64 Dawn camera pictures: fix ready; waits for your go-ahead. Go live together with #62 (same camera reader).
 3. #56 Map of the shots for Mon 28 Dec: to do.
 4. #61 Moulton barn shots, 10 down to 8: your call.
@@ -18,7 +18,7 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 **Watching**
 - #60 Last-day fix: first real closing is tonight; checked 25 Dec 9:20 AM ET.
 - Camera saving after the database slowdown on 24 Dec afternoon.
-- #63 Claude budget: $211 of $250 on 24 Dec, about $5 a day; back to $200 for January (31 Dec evening).
+- #63 Claude budget: $217 of $250 on 24 Dec, about $5 a day; back to $200 for January (31 Dec evening).
 - #36 The real trip: the nightly watchdog checks that each evening's plan was made.
 
 **After the trip / Yosemite (your calls):** Y64 fly-call email lookups, Y57 storm chase SOP, Y65 one trip a winter.
@@ -69,7 +69,7 @@ Shipped 7 Dec evening: #41 Tell T resent-request guard (t-notes, live ~9:15 PM E
 
 ## Next
 
-- **#62 The cameras' "peaks hidden" reading is too strict** (found 24 Dec while checking the Teton forecast; report only, nothing changed): a by-eye look at this December's pictures shows about 1 in 4 "hidden" readings were not really hidden (the range was visible with the tips in cloud, or the summits stood above a low band); black or broken frames count as hidden votes; near sunrise often only one camera has a picture. It makes T's score card look worse than the days were, and feeds its odds. You, 24 Dec: "we need to change that before the trip": NOW, before Mon 28 Dec. Two kinds found in the pictures: summits standing out of the cloud, and range showing with the highest tips in cloud (your call whether that counts as out). BUILT AND TESTED, waits for your OK to switch on: out / tips in cloud (counts half) / hidden, right on "out or not" 135 of 146 pictures (old reading: 133 of 154), and 59 of 60 on pictures it had never seen (old: 57); docs/tests/peaks_three_way_2026-12-24. The plan was: a three-way reading (out / tips clipped / hidden), drop broken frames, and get more cameras read at sunrise. Your OK needed before anything in T changes.
+- **#62 The cameras' "peaks hidden" reading is too strict** (found 24 Dec while checking the Teton forecast; report only, nothing changed): a by-eye look at this December's pictures shows about 1 in 4 "hidden" readings were not really hidden (the range was visible with the tips in cloud, or the summits stood above a low band); black or broken frames count as hidden votes; near sunrise often only one camera has a picture. It makes T's score card look worse than the days were, and feeds its odds. You, 24 Dec: "we need to change that before the trip": NOW, before Mon 28 Dec. Two kinds found in the pictures: summits standing out of the cloud, and range showing with the highest tips in cloud (your call whether that counts as out). BUILT AND TESTED, waits for your OK to switch on: out / tips in cloud (counts half) / hidden, right on "out or not" 135 of 146 pictures (old reading: 133 of 154), and 59 of 60 on pictures it had never seen (old: 57). FULL RANGE 24 Dec evening: the cameras' answer for the morning matched the pictures on 9 of 10 December mornings (old: 2 of 10); T's day plan stayed the same on 4 of 7 days, a bit better on 2, a bit worse on 1 (17 Dec, cap cloud on the summit all day); undo tested; docs/tests/peaks_three_way_2026-12-24. The plan was: a three-way reading (out / tips clipped / hidden), drop broken frames, and get more cameras read at sunrise. Your OK needed before anything in T changes.
 
 | # | Item | Status |
 |---|------|--------|

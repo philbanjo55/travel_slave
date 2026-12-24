@@ -1,35 +1,62 @@
-135a136,151
-> // Three-way peaks reading (#62, Phil 24 Dec 2026: "the peaks hidden is too strict"; a range with only its tips in cloud
-> // "seem fine to me but not perfect"): asked of the Teton cameras only, the ones it was tested on.
-> // hills_visible stays the yes/no every reader uses: true only for 'out'.
-> const PEAKS = ['out', 'tips_in_cloud', 'hidden', 'cannot_judge'];
-> const asksPeaks = (cam: any) => cam.region === 'Grand Teton';
-> const PEAKS_RULE = `peaks: how the mountains in view look to a photographer. Decide in this order:
-> - cannot_judge: too dark, blank, frozen, or the lens so covered that no sky or mountains can be judged. Never call such a picture hidden.
-> - out: the high summits show, against sky or a higher cloud deck. This includes summits standing out above or between clouds, with cloud lying across the slopes below them, clinging to one side, or streaming off them, as long as most of the highest summits in view can be seen to their tips. Small bits of summit showing through gaps in a cloud layer are not enough.
-> - tips_in_cloud: the range is plainly there (most of its height, its faces and ridges can be read), but the cloud sits on the highest summits so that the tips of most of them, or of the highest one, are cut off, veiled or only glimpsed.
-> - hidden: the range cannot be seen, or only its foot or lower slopes show under the cloud.
-> hills_visible: true when peaks is out, false otherwise.`;
-> const HILLS_RULE = 'hills_visible: the hills in view can be seen to their tops.';
-> if (!RULES.includes(HILLS_RULE)) throw new Error('peaks rule: anchor missing');
-> const withPeaks = (t: string) => t.replace(HILLS_RULE, PEAKS_RULE);
-> const SCHEMA_PEAKS = { ...SCHEMA, required: ['peaks', ...SCHEMA.required], properties: { peaks: { type: 'string', enum: PEAKS }, ...SCHEMA.properties } };
-> 
-175a192
->   const pk = asksPeaks(cam), words = pk ? withPeaks : (t: string) => t;
-182,183c199,200
-<     output_config: { effort: 'low', format: { type: 'json_schema', schema: SCHEMA } },
-<     ...(cached ? { system: [{ type: 'text', text: SYSTEM_CACHED, cache_control: { type: 'ephemeral' } }] } : {}),
----
->     output_config: { effort: 'low', format: { type: 'json_schema', schema: pk ? SCHEMA_PEAKS : SCHEMA } },
->     ...(cached ? { system: [{ type: 'text', text: words(SYSTEM_CACHED), cache_control: { type: 'ephemeral' } }] } : {}),
-188c205
-<         : [image, { type: 'text', text: PROMPT(cam.region ?? '', cam.name, cam.island ?? '', cam.hint ?? '') }],
----
->         : [image, { type: 'text', text: words(PROMPT(cam.region ?? '', cam.name, cam.island ?? '', cam.hint ?? '')) }],
-265c282,284
-<   hills_visible: typeof lab?.hills_visible === 'boolean' ? lab.hills_visible : null,
----
->   ...(PEAKS.includes(lab?.peaks) ? { peaks: lab.peaks } : {}),
->   hills_visible: PEAKS.includes(lab?.peaks) ? (lab.peaks === 'cannot_judge' ? null : lab.peaks === 'out')
->     : typeof lab?.hills_visible === 'boolean' ? lab.hills_visible : null,
+diff --git a/supabase/functions/webcam-archive/index.ts b/docs/tests/peaks_three_way_2026-12-24/index_new.ts.txt
+index f853eca..a8e97e0 100644
+--- a/supabase/functions/webcam-archive/index.ts
++++ new
+@@ -133,6 +133,22 @@ const SCHEMA = {
+   },
+ };
+ 
++// Three-way peaks reading (#62, Phil 24 Dec 2026: "the peaks hidden is too strict"; a range with only its tips in cloud
++// "seem fine to me but not perfect"): asked of the Teton cameras only, the ones it was tested on.
++// hills_visible stays the yes/no every reader uses: true only for 'out'.
++const PEAKS = ['out', 'tips_in_cloud', 'hidden', 'cannot_judge'];
++const asksPeaks = (cam: any) => cam.region === 'Grand Teton';
++const PEAKS_RULE = `peaks: how the mountains in view look to a photographer. Decide in this order:
++- cannot_judge: too dark, blank, frozen, or the lens so covered that no sky or mountains can be judged; or the camera is turned away and the high Teton peaks could not be in view even in clear weather (only a ski slope, a nearby ridge, the valley, far ranges or sky). Never call such a picture hidden or out.
++- out: the high summits show, against sky or a higher cloud deck. This includes summits standing out above or between clouds, with cloud lying across the slopes below them, clinging to one side, or streaming off them, as long as most of the highest summits in view can be seen to their tips. Small bits of summit showing through gaps in a cloud layer are not enough.
++- tips_in_cloud: the range is plainly there (most of its height, its faces and ridges can be read), but the cloud sits on the highest summits so that the tips of most of them, or of the highest one, are cut off, veiled or only glimpsed.
++- hidden: the range cannot be seen, or only its foot or lower slopes show under the cloud. From the west (Idaho) side the high peaks stand behind a lower front ridge: when that ridge is clear but the high peaks behind it are in cloud, the answer is hidden.
++hills_visible: true when peaks is out, false otherwise.`;
++const HILLS_RULE = 'hills_visible: the hills in view can be seen to their tops.';
++if (!RULES.includes(HILLS_RULE)) throw new Error('peaks rule: anchor missing');
++const withPeaks = (t: string) => t.replace(HILLS_RULE, PEAKS_RULE);
++const SCHEMA_PEAKS = { ...SCHEMA, required: ['peaks', ...SCHEMA.required], properties: { peaks: { type: 'string', enum: PEAKS }, ...SCHEMA.properties } };
++
+ // Solar altitude in degrees (low-precision almanac formula, ~0.5 deg).
+ function sunAltitude(lat: number, lng: number, d: Date) {
+   const rad = Math.PI / 180;
+@@ -173,19 +189,20 @@ function hazeMetrics(buf: Uint8Array) {
+ }
+ 
+ async function label(client: Anthropic, cam: any, buf: Uint8Array, cached = LABEL_CACHE) {
++  const pk = asksPeaks(cam), words = pk ? withPeaks : (t: string) => t;
+   const image = { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: encodeBase64(buf) } };
+   const msg: any = await client.beta.messages.create({
+     model: MODEL,
+     max_tokens: 4000,
+     betas: ['server-side-fallback-2026-07-01'],
+     fallbacks: 'default',
+-    output_config: { effort: 'low', format: { type: 'json_schema', schema: SCHEMA } },
+-    ...(cached ? { system: [{ type: 'text', text: SYSTEM_CACHED, cache_control: { type: 'ephemeral' } }] } : {}),
++    output_config: { effort: 'low', format: { type: 'json_schema', schema: pk ? SCHEMA_PEAKS : SCHEMA } },
++    ...(cached ? { system: [{ type: 'text', text: words(SYSTEM_CACHED), cache_control: { type: 'ephemeral' } }] } : {}),
+     messages: [{
+       role: 'user',
+       content: cached
+         ? [image, { type: 'text', text: `${CAMERA_LINE(cam.name, cam.island ?? '', cam.hint ?? '')} Region: ${cam.region ?? 'unknown'}.` }]
+-        : [image, { type: 'text', text: PROMPT(cam.region ?? '', cam.name, cam.island ?? '', cam.hint ?? '') }],
++        : [image, { type: 'text', text: words(PROMPT(cam.region ?? '', cam.name, cam.island ?? '', cam.hint ?? '')) }],
+     }],
+   } as any);
+   if (msg.stop_reason === 'refusal') throw new Error(`refused: ${msg.stop_details?.category ?? ''}`);
+@@ -262,7 +279,9 @@ async function fetchImage(cam: any, now: Date): Promise<{ buf: Uint8Array; time:
+ 
+ const labelColumns = (lab: any, model: string | null, err: string | null) => ({
+   label: LABELS.includes(lab?.label) ? lab.label : null,
+-  hills_visible: typeof lab?.hills_visible === 'boolean' ? lab.hills_visible : null,
++  ...(PEAKS.includes(lab?.peaks) ? { peaks: lab.peaks } : {}),
++  hills_visible: PEAKS.includes(lab?.peaks) ? (lab.peaks === 'cannot_judge' ? null : lab.peaks === 'out')
++    : typeof lab?.hills_visible === 'boolean' ? lab.hills_visible : null,
+   cloud_on_hills: CLOUD.includes(lab?.cloud_on_hills) ? lab.cloud_on_hills : null,
+   sea_visible: typeof lab?.sea_visible === 'boolean' ? lab.sea_visible : null,
+   rain_or_wet_lens: typeof lab?.rain_or_wet_lens === 'boolean' ? lab.rain_or_wet_lens : null,

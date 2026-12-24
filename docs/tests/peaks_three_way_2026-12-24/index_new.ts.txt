@@ -139,10 +139,10 @@ const SCHEMA = {
 const PEAKS = ['out', 'tips_in_cloud', 'hidden', 'cannot_judge'];
 const asksPeaks = (cam: any) => cam.region === 'Grand Teton';
 const PEAKS_RULE = `peaks: how the mountains in view look to a photographer. Decide in this order:
-- cannot_judge: too dark, blank, frozen, or the lens so covered that no sky or mountains can be judged. Never call such a picture hidden.
+- cannot_judge: too dark, blank, frozen, or the lens so covered that no sky or mountains can be judged; or the camera is turned away and the high Teton peaks could not be in view even in clear weather (only a ski slope, a nearby ridge, the valley, far ranges or sky). Never call such a picture hidden or out.
 - out: the high summits show, against sky or a higher cloud deck. This includes summits standing out above or between clouds, with cloud lying across the slopes below them, clinging to one side, or streaming off them, as long as most of the highest summits in view can be seen to their tips. Small bits of summit showing through gaps in a cloud layer are not enough.
 - tips_in_cloud: the range is plainly there (most of its height, its faces and ridges can be read), but the cloud sits on the highest summits so that the tips of most of them, or of the highest one, are cut off, veiled or only glimpsed.
-- hidden: the range cannot be seen, or only its foot or lower slopes show under the cloud.
+- hidden: the range cannot be seen, or only its foot or lower slopes show under the cloud. From the west (Idaho) side the high peaks stand behind a lower front ridge: when that ridge is clear but the high peaks behind it are in cloud, the answer is hidden.
 hills_visible: true when peaks is out, false otherwise.`;
 const HILLS_RULE = 'hills_visible: the hills in view can be seen to their tops.';
 if (!RULES.includes(HILLS_RULE)) throw new Error('peaks rule: anchor missing');
