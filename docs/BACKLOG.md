@@ -55,7 +55,7 @@ Shipped 7 Dec evening: #41 Tell T resent-request guard (t-notes, live ~9:15 PM E
 
 **NEXT, after your nap, one at a time and in this order (you, 24 Dec: "do not forget 1-4 ... the thing we need to do next"):**
 
-1. **#58 Moulton barn shots: tidy up** (you, 24 Dec: "a lot are quite similar"): 10 shots on the stop. My picks (10 down to 8): drop T14 (same as T4) and T12 (same as T15); put T4 on T8's standing spot and T15 on T11's (same spot, two framings each); leave T13, T3, T10 and T9 (T9's photo looks like the other barn: your eye). Nothing changes until you say. Dropping a shot here drops it on the practice trips too.
+1. **#61 Moulton barn shots: tidy up** (you, 24 Dec: "a lot are quite similar"): 10 shots on the stop. My picks (10 down to 8): drop T14 (same as T4) and T12 (same as T15); put T4 on T8's standing spot and T15 on T11's (same spot, two framings each); leave T13, T3, T10 and T9 (T9's photo looks like the other barn: your eye). Nothing changes until you say. Dropping a shot here drops it on the practice trips too.
 2. **Y64 Fly-call email:** add the flight, Lodge and car lookup to it, yes or no (draft: `docs/trips/yosemite/fly_call_lookups_draft.md`).
 3. **Y57 Storm chase SOP:** read it over and correct it (`docs/trips/yosemite/storm_chase_sop.md`).
 4. **Y65 One-trip-a-winter plan:** yes or no (strong call any time: go; nothing strong by mid-February: take a weaker call; otherwise your March dates).
