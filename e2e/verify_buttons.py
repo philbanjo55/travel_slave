@@ -9903,8 +9903,46 @@ def offline_sweep():
         print('INFO offsw network back: ' + (ping[-1] if ping else 'no answer')[:100], flush=True)
 
 
+def borrowed_temp():
+    """#65 (24 Dec 2026): a place T adds to a day you have no row of it borrows a stop's temperature. When that reading is
+    not for the page's time (more than 50 min away), the card prints the reading's own time beside it ("at 12:00 PM").
+    Read-only on the real trip's first day (your rows: the airport and the Lodge)."""
+    if _sw_open('gt') is None:
+        V.check('borrowed-temp', None, 'trip page not open'); return
+    if not _sw_day(1):
+        V.check('borrowed-temp', None, 'no Day 1 tile'); return
+    st, added = C.capture(4), None
+    for _ in range(12):
+        added = next((t for t in st.all_texts if 'T adds this' in t), None)
+        if added is not None:
+            break
+        C.adb('shell', 'input', 'swipe', '540', '1500', '540', '900', '500'); st = C.capture(1.2)
+    if added is None:
+        V.check('borrowed-temp', None, 'no T-added card on day 1: ' + ' | '.join(st.all_texts)[:200]); return
+    if not V.tap_text(mid_screen(st, added), added):
+        V.check('borrowed-temp', False, 'tap failed: ' + added[:60]); return
+    C.capture(5)
+    seen, last = V.texts_all(3)
+    tour_shot('borrowed-temp', last, run='ba')
+    norm = lambda t: re.sub(r'[\u00a0\u202f]', ' ', t)
+    seen = [norm(t) for t in seen]
+    T12 = r'(\d{1,2}:\d\d ?[AP]M)'
+    foot = next((m for t in seen for m in [re.search(r"Numbers: (.+?)'s forecast, " + T12, t)] if m), None)
+    wx = next((m for t in seen for m in [re.match(r'Weather at ' + T12 + r': (-?\d+)°F( at ' + T12 + r')?', t)] if m), None)
+    print(f"INFO borrowed-temp: card {added[:50]!r}; weather {wx.group(0) if wx else None!r}; foot {foot.group(0) if foot else None!r}", flush=True)
+    if wx is None or foot is None:
+        V.check('borrowed-temp', None, f"no borrowed numbers on this page (weather {bool(wx)}, foot {bool(foot)}): " + ' | '.join(t for t in seen if '°F' in t or 'Numbers' in t)[:200])
+    else:
+        page, lender, shown = pf_min(wx.group(1)), pf_min(foot.group(2)), wx.group(4)
+        far = page is not None and lender is not None and abs(page - lender) > 50
+        ok = (shown is not None and pf_min(shown) == lender) if far else shown is None
+        V.check('borrowed-temp', ok, f"page {wx.group(1)}, numbers from {foot.group(1)[:30]} {foot.group(2)}: temperature {wx.group(2)}°F" + (f" at {shown}" if shown else ' with no time of its own')
+                + ('; wanted its own time beside it' if far and not ok else '; wanted no second time' if not far and not ok else ''))
+    V.back()
+
+
 def main():
-    sections = R.SECTIONS + (trip_order, find_spot, sun_3d, overhead_walk, stops_page, today_auto_open, side_by_side_card, plan_check_card, replan_now_card, ghost_accept, plans_tab, tell_t, tell_t_setup, faroes_3d, emily_3d, yose_3d, offline_3d, jenny_3d, offline_jenny, option3_shots, option3_checks, weather_grid, offline_o3, sense_tour, sense_tour_deep, sense_tour_deep2, sense_proof, day_review, bug_hunt2, day_ttag, day_fold, offline_sweep, streak_warn, snow_look, offline_snow_look, yose3d_real, offline_yose3d_real, yose3d_copy, offline_yose3d_copy)
+    sections = R.SECTIONS + (trip_order, find_spot, sun_3d, overhead_walk, stops_page, today_auto_open, side_by_side_card, plan_check_card, replan_now_card, ghost_accept, plans_tab, tell_t, tell_t_setup, faroes_3d, emily_3d, yose_3d, offline_3d, jenny_3d, offline_jenny, option3_shots, option3_checks, weather_grid, offline_o3, sense_tour, sense_tour_deep, sense_tour_deep2, sense_proof, day_review, bug_hunt2, day_ttag, day_fold, offline_sweep, streak_warn, snow_look, offline_snow_look, yose3d_real, offline_yose3d_real, yose3d_copy, offline_yose3d_copy, borrowed_temp)
     # E2E_ONLY = comma list of section names: the workflow runs the sections on several emulators at once (16 Nov 2026)
     only = [x.strip() for x in os.environ.get('E2E_ONLY', '').split(',') if x.strip()]
     if only:
