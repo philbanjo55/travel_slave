@@ -8,7 +8,7 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 ## Open list (24 Dec, evening ET): everything not finished, in order
 
 **Before the trip (Mon 28 Dec)**
-1. #62 Peaks reading less strict: LIVE 24 Dec evening for the seven valley cameras; watched on the mornings of 25, 26 and 27 Dec. The app's words ("tips in cloud"): you said "yes put them in" to the before / after picture; server part live, emulator test running, then your phone.
+1. #62 Peaks reading less strict: LIVE 24 Dec evening for the seven valley cameras; watched on the mornings of 25, 26 and 27 Dec. The app's words ("tips in cloud"): ON YOUR PHONE since 24 Dec 9:43 PM ET (you: "yes put them in"); emulator: the new check passes, and the old app run as a control fails the same 11 checks (the practice trip had ended).
 2. #64 Dawn camera pictures: ON since 24 Dec about 8 PM ET (three extra tries an hour); first real sunrise 25 Dec.
 3. #56 Map of the shots for Mon 28 Dec: to do, when you say so.
 4. #61 Moulton barn shots: the compare page is ready, your picks there.
@@ -29,7 +29,7 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 - "No answer from T" seen once (24 Dec 11:00 AM ET, emulator): a pretend fault another test had switched on; the request never left the emulator. On the trip the same words mean no answer in 20 s on a weak signal: nothing was changed, tap to try again.
 
 **After the trip / Yosemite (your calls):** Y64 fly-call email lookups, Y57 storm chase SOP, Y65 one trip a winter.
-**Open work, not urgent:** #57 next release to your Mac (label fix + Re-plan bar fix), F7 Faroes Live stuck. (#11, #17, #37 to #40 left the list 24 Dec: you had ticked them off on the board.)
+**Open work, not urgent:** F7 Faroes Live stuck. (#57 laptop version: rebuilt 24 Dec 9:41 PM ET with the tips-in-cloud words, the label fix and the Re-plan bar fix.) (#11, #17, #37 to #40 left the list 24 Dec: you had ticked them off on the board.)
 <!-- /OPEN-LIST -->
 
 ## Now: being worked on
@@ -76,7 +76,7 @@ Shipped 7 Dec evening: #41 Tell T resent-request guard (t-notes, live ~9:15 PM E
 
 ## Next
 
-- **#62 The cameras' "peaks hidden" reading is too strict** (found 24 Dec while checking the Teton forecast; report only, nothing changed): a by-eye look at this December's pictures shows about 1 in 4 "hidden" readings were not really hidden (the range was visible with the tips in cloud, or the summits stood above a low band); black or broken frames count as hidden votes; near sunrise often only one camera has a picture. It makes T's score card look worse than the days were, and feeds its odds. You, 24 Dec: "we need to change that before the trip": NOW, before Mon 28 Dec. Two kinds found in the pictures: summits standing out of the cloud, and range showing with the highest tips in cloud (your call whether that counts as out). LIVE since 24 Dec 7:50 PM ET (you: "ok switch it on") on the seven valley cameras: out / tips in cloud (counts half) / hidden. On your 100 pictures the new reading matched you on 82, the old on 65; one pass mark was a tie, so not met by the letter. The side cameras keep the old reading. Watched on the mornings of 25, 26 and 27 Dec; the way back is ready (docs/tests/peaks_three_way_2026-12-24). Still open: the app's words ("tips in cloud") with a before / after picture, and more cameras read at sunrise (#64).
+- **#62 The cameras' "peaks hidden" reading is too strict** (found 24 Dec while checking the Teton forecast; report only, nothing changed): a by-eye look at this December's pictures shows about 1 in 4 "hidden" readings were not really hidden (the range was visible with the tips in cloud, or the summits stood above a low band); black or broken frames count as hidden votes; near sunrise often only one camera has a picture. It makes T's score card look worse than the days were, and feeds its odds. You, 24 Dec: "we need to change that before the trip": NOW, before Mon 28 Dec. Two kinds found in the pictures: summits standing out of the cloud, and range showing with the highest tips in cloud (your call whether that counts as out). LIVE since 24 Dec 7:50 PM ET (you: "ok switch it on") on the seven valley cameras: out / tips in cloud (counts half) / hidden. On your 100 pictures the new reading matched you on 82, the old on 65; one pass mark was a tie, so not met by the letter. The side cameras keep the old reading. Watched on the mornings of 25, 26 and 27 Dec; the way back is ready (docs/tests/peaks_three_way_2026-12-24). The app's words ("tips in cloud") shipped 24 Dec 9:43 PM ET (commit 6a1fe75; solver-actions v39 returns the picture's answer). Side cameras stay on the old reading (your 20 side pictures: old 13, new 12).
 
 | # | Item | Status |
 |---|------|--------|
