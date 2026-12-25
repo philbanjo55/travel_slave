@@ -9,8 +9,8 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 
 **Before the trip (Mon 28 Dec)**
 1. #62 Peaks reading less strict: LIVE 24 Dec evening for the seven valley cameras; watched on the mornings of 25, 26 and 27 Dec. Still to make: the app's words ("tips in cloud"), with a before / after picture.
-2. #64 Dawn camera pictures: fix ready; waits for your go-ahead. Go live together with #62 (same camera reader).
-3. #56 Map of the shots for Mon 28 Dec: to do.
+2. #64 Dawn camera pictures: ON since 24 Dec about 8 PM ET (three extra tries an hour); first real sunrise 25 Dec.
+3. #56 Map of the shots for Mon 28 Dec: started 24 Dec evening (base maps, sun times and shots gathered).
 4. #61 Moulton barn shots, 10 down to 8: your call.
 5. #35 Which app you carry on the trip: your call (was due 21 Dec).
 6. #34 Readiness check: run 24 Dec, all OK except the small notes on that item.
@@ -78,7 +78,7 @@ Shipped 7 Dec evening: #41 Tell T resent-request guard (t-notes, live ~9:15 PM E
 
 **URGENT for the Tetons trip (found 24 Dec):**
 - **#63 Claude reading budget: DONE** (you, 24 Dec: "Yes, raise it by $50"): December's limit was $250 from 5:40 PM ET, and $260 since about 8 PM ET ("raise it by $10"); a day costs about $5, so it should last to 31 Dec. Teton cameras saved and read again at 5:44 PM ET. January goes back to $200 (reminder set for 31 Dec evening). Separate cause found: nothing was saved from about 3 to 5 PM ET because the database had used up its disk allowance (several heavy analyses at once).
-- **#64 Dawn camera pictures:** cause found (the hourly camera run dies at dawn when the Faroes and the Tetons are both in daylight; on 9 December mornings only 2 Teton cameras were saved). Fix ready: three extra passes an hour. Needs your go-ahead to switch on.
+- **#64 Dawn camera pictures:** cause found (the hourly camera run dies at dawn when the Faroes and the Tetons are both in daylight; on 9 December mornings only 2 Teton cameras were saved). You: "Yes ... test it let's go": three extra tries an hour (:43, :48, :53) ON since 24 Dec about 8 PM ET. Tested live: a camera made to look missed was picked up in seconds, the other nine were left alone, and the first automatic try saved a Yosemite camera the normal run had missed. Not seen yet: a real Teton sunrise (25 Dec).
 
 **NEXT, after your nap, one at a time and in this order (you, 24 Dec: "do not forget 1-4 ... the thing we need to do next"):**
 
