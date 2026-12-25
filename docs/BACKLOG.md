@@ -8,16 +8,16 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 ## Open list (24 Dec, evening ET): everything not finished, in order
 
 **Before the trip (Mon 28 Dec)**
-1. #62 Peaks reading less strict: LIVE 24 Dec evening for the seven valley cameras; watched on the mornings of 25, 26 and 27 Dec. The app's words ("tips in cloud"): ON YOUR PHONE since 24 Dec 9:43 PM ET (you: "yes put them in"); emulator: the new check passes, and the old app run as a control fails the same 11 checks (the practice trip had ended).
-2. #64 Dawn camera pictures: ON since 24 Dec about 8 PM ET (three extra tries an hour); first real sunrise 25 Dec.
-3. #56 Map of the shots for Mon 28 Dec: to do, when you say so.
-4. #35 Which app you carry on the trip: DECIDED 24 Dec evening (you: "yes the TEST app").
-5. #34 Readiness check: run 24 Dec, all OK except the small notes on that item.
-6. #65 Stop page shows a borrowed temperature under the wrong time (the "Cunningham Cabin 13°F / 19°F" oddity): cause found, fix built and tested (12 of 12), before / after picture sent; waiting for your OK, then the emulator.
-7. #66 Five trip dinners had no map location: DONE 24 Dec evening (Bapp, FIGS, The Kitchen, Hand Fire Pizza, Gather; backup kept).
+1. #65 Stop page shows a borrowed temperature under the wrong time (the "Cunningham Cabin 13°F / 19°F" oddity): cause found, fix built and tested (12 of 12), before / after picture sent; NOT on your phone yet: waiting for your OK, then the emulator. The only Teton item that still needs you.
+
+**Done 24 Dec (you, late evening: "these all seem done"), each with an automatic check still to come**
+- #60 Last-day fix: live on every trip; first real closing tonight, checked 25 Dec 9:20 AM ET.
+- #62 Peaks reading less strict: live for the seven valley cameras, the app's words ("tips in cloud") on your phone; checked on the mornings of 25, 26 and 27 Dec, and you hear only if it should go back.
+- #64 Dawn camera pictures: on (three extra tries an hour); first real sunrise checked 25 Dec 9:50 AM ET.
+- #56 Map of the shots for Mon 28 Dec: you marked it done on the board (24 Dec: "skip that"). Every stop now has its shooting order instead (#61).
+- #35 the TEST app on the trip, #34 readiness check, #66 the five dinner pins: done.
 
 **Watching**
-- #60 Last-day fix: first real closing is tonight; checked 25 Dec 9:20 AM ET.
 - Camera saving after the database slowdown on 24 Dec afternoon.
 - #63 Claude budget: $220.19 of $260 on 24 Dec evening (you: "raise it by $10"); the cameras cost about $4.80 a day, so about $5 to spare on 31 Dec. No more test reads this month. Back to $200 for January (31 Dec evening).
 - #36 The real trip: the nightly watchdog checks that each evening's plan was made.
