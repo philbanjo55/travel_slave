@@ -42,3 +42,13 @@ export function buildTour(plan: SunPlan | null, days: DayLike[] | null | undefin
   }
   return out;
 }
+
+// Inside one stop the arrows follow the stop's own shot order, as its shot list shows it (Phil, 24 Dec 2026: the
+// shooting order he set on the Moulton barns: "i want that ordering to be the shot ordering"). Before, they went by
+// shot code (T3, T4, T8...), which undid any order set on the stop. A shot the list does not hold goes last.
+export function stopOrder<T extends { pair: { vantage_id: string } }>(shots: T[], pairs: { vantage_id: string }[]): T[] {
+  const at = new Map(pairs.map((p, i) => [p.vantage_id, i] as [string, number]));
+  return shots.map((t, i) => ({ t, i }))
+    .sort((x, y) => (at.get(x.t.pair.vantage_id) ?? 1e9) - (at.get(y.t.pair.vantage_id) ?? 1e9) || x.i - y.i)
+    .map(o => o.t);
+}

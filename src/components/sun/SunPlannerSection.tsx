@@ -8,7 +8,7 @@ import { colors, spacing, typography } from '../../theme';
 import { SunPlan, SunStop, SUN_PLANNER_ENABLED, useSunStopState } from '../../services/sunPlan';
 import { toggleShotCheck, useShotChecks } from '../../services/shotChecks';
 import { useTripStore } from '../../store/tripStore';
-import { buildTour, TourShot } from './shotTour';
+import { buildTour, stopOrder, TourShot } from './shotTour';
 import SunPairEditor from './SunPairEditor';
 import {
   dayEvents, dayStartMs, fmtMinute, lightAt, moonPosition, parseTimeLabel,
@@ -196,13 +196,13 @@ function Planner({ stop, tripId, stopId, timeLabel, onEdit, plan, stopName, stop
     savedStars(Object.keys(planStops)).then(v => { if (alive) setStars(v); });
     return () => { alive = false; };
   }, [full3d, planStops]);
-  // Only this stop's shots, by their code (T3, T4, T8, T13...): Phil, 25 Nov 2026 ("only let me go thru shots within a stop")
+  // Only this stop's shots (Phil, 25 Nov 2026: "only let me go thru shots within a stop"), in the stop's own order as its
+  // shot list shows them (24 Dec 2026: the shooting order he set; they used to go by code T3, T4, T8...)
   // a stop on no day has no date in the plan: its shots go into the tour on the date this section draws it for
   const tourPlan = useMemo(() => (plan && stopId && plan.stops?.[stopId] && plan.stops[stopId].date !== stop.date
     ? { ...plan, stops: { ...plan.stops, [stopId]: stop } } : plan), [plan, stopId, stop]);
-  const tour = useMemo(() => (full3d ? buildTour(tourPlan ?? null, tripDays, stars).filter(t => t.stopId === stopId)
-    .sort((x, y) => (x.pair.code ? 0 : 1) - (y.pair.code ? 0 : 1) || (x.pair.code ?? '').localeCompare(y.pair.code ?? '', undefined, { numeric: true })) : []),
-  [full3d, tourPlan, tripDays, stars, stopId]);
+  const tour = useMemo(() => (full3d ? stopOrder(buildTour(tourPlan ?? null, tripDays, stars).filter(t => t.stopId === stopId), stop.pairs) : []),
+  [full3d, tourPlan, tripDays, stars, stopId, stop.pairs]);
   // kept as ids and looked up in the tour, so a save (new stand spot) that refreshes the sun plan shows at once
   const [awayKey, setAwayKey] = useState<{ stopId: string; vid: string } | null>(null);
   useEffect(() => { if (!full3d) setAwayKey(null); }, [full3d]);
