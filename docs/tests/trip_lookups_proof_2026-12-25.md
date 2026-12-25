@@ -95,3 +95,6 @@ Phil, same evening: the Lodge's booking page loads on his phone. So the engine r
 
 ## nationalparkreservations.com (Phil sent the link, 25 Dec; host allowed the same evening)
 The booking page loads from here. It is a five-step reservation REQUEST form run by a third-party company, not the Lodge. Its own words on step 1: "This form is a reservation request. It should not be used to check availability. To check availability call ...". No availability calendar, no rates by date, no data address behind it. Not a source of open rooms.
+
+## The one-tap link idea: not possible (25 Dec)
+Phil pasted the address his phone lands on after a date search: `.../Yosemite/Plan-Your-Trip/Accommodation-Search/Results`, with no dates in it. The Lodge site's own booking script (`travelyosemite.com/blocks/booking/booking.js`, readable from here) says why: the dates go to the booking engine in a hidden POST form (fields `ArrivalDate`, `DepartureDate` as YYYY-MM-DD, `Adults`, `Children`) together with a Google reCAPTCHA Enterprise token. So no plain link can carry dates, and the engine's refusal of machines is a deliberate bot check (not worked around). Best link: the Lodge's own page with its booking box (`https://www.travelyosemite.com/stay/yosemite-valley-lodge`), with the dates to pick written beside it.
