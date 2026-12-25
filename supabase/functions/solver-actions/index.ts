@@ -211,7 +211,7 @@ Deno.serve(async (req) => {
           const l = await resolveRoundshot({ url: c0.live_url, time: c0.live_time });
           const c = { ...c0, live_url: l.url, live_time: l.time };
           const { data: f } = await db.from('webcam_frames')
-            .select('id, captured_at, fetched_at, camera_time, source_time, storage_path, label, hills_visible, cloud_on_hills, sun_on_land, label_note, label_model, label_error, phil_label, edge_top')
+            .select('id, captured_at, fetched_at, camera_time, source_time, storage_path, label, hills_visible, peaks, cloud_on_hills, sun_on_land, label_note, label_model, label_error, phil_label, edge_top')
             .eq('camera_code', c.code).not('storage_path', 'is', null).gt('sun_altitude', 0).eq('stale', false)
             .lte('captured_at', body.at ?? new Date().toISOString())
             .order('captured_at', { ascending: false }).limit(1).maybeSingle();
@@ -381,10 +381,10 @@ Deno.serve(async (req) => {
             } catch { /* no answer: unknown */ }
           }
           const { data: last } = await db.from('webcam_frames')
-            .select('captured_at, fetched_at, camera_time, source_time, stale, stale_reason, storage_path, label, hills_visible, cloud_on_hills, label_note')
+            .select('captured_at, fetched_at, camera_time, source_time, stale, stale_reason, storage_path, label, hills_visible, peaks, cloud_on_hills, label_note')
             .eq('camera_code', c.code).order('captured_at', { ascending: false }).limit(1).maybeSingle();
           const { data: good } = await db.from('webcam_frames')
-            .select('captured_at, fetched_at, camera_time, source_time, storage_path, label, hills_visible, cloud_on_hills, label_note')
+            .select('captured_at, fetched_at, camera_time, source_time, storage_path, label, hills_visible, peaks, cloud_on_hills, label_note')
             .eq('camera_code', c.code).eq('stale', false).not('storage_path', 'is', null).gt('sun_altitude', 0)
             .order('captured_at', { ascending: false }).limit(1).maybeSingle();
           const ageMin = (t?: string | null) => (t ? Math.round((now.getTime() - Date.parse(t)) / 60000) : null);
@@ -404,7 +404,7 @@ Deno.serve(async (req) => {
             live_url: l.url, live_time: l.time, live_source_time: liveSource,
             last_checked: lastAt,
             frame: good ? { url, taken_at: good.camera_time ?? good.source_time ?? good.fetched_at ?? good.captured_at,
-                            label: good.label, hills_visible: good.hills_visible, cloud_on_hills: good.cloud_on_hills, note: good.label_note,
+                            label: good.label, hills_visible: good.hills_visible, cloud_on_hills: good.cloud_on_hills, peaks: good.peaks, note: good.label_note,
                             has_clock: good.camera_time != null } : null,
           };
         }));
