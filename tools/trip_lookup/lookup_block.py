@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds the lookups email that follows a fly call: room, flights, car. Wording is fixed here, not written by a model.
 
-  python3 lookup_block.py --dates DATES.json [--flights FLIGHTS.json] [--car CAR.json] [--stay STAY.json] [--read "7:31 AM ET"]
+  python3 lookup_block.py --dates DATES.json [--flights FLIGHTS.json] [--car CAR.json] [--stay STAY.json] [--site SITE.json] [--read "7:31 AM ET"]
 
 DATES   = output of fly_dates.py.
 FLIGHTS = output of flights_block.py build (uses its "text").
@@ -13,6 +13,7 @@ STAY    = written by the session from the connector answers, numbers only, null 
    "el_portal_tonight": [...] | null        (only for a fly-today option: one night, tonight),
    "lodge_site": {"checked": "Fri 25 Dec, 6:20 PM ET", "checked_date": "2026-12-25",
                   "nights": [{"date": "2027-01-12", "lodge": "Open|Limited|No", "ahwahnee": "...", "curry": "..."}, ...]} | null}
+   --site SITE.json gives lodge_site as a file instead (what site.sh fetches; "nights" may be a {date: {...}} map).
    lodge_site = the Lodge's OWN calendar, copied from the availability doc a Claude with a browser on Phil's side keeps
    (the cloud cannot read that site). Only the nights of the stay. It is shown with its age: it is not a live read.
 A missing or broken part never stops the email: that part says it could not be read.
@@ -46,9 +47,10 @@ def hotels(rows, want=None):
 
 def site_rows(site, rin, rout, today=None):
     """the stay's nights from the Lodge's-own-calendar copy; None when there is nothing usable"""
-    if not isinstance(site, dict) or not isinstance(site.get('nights'), list): return None
+    if not isinstance(site, dict) or not isinstance(site.get('nights'), (list, dict)): return None
     got = {}
-    for n in site['nights']:
+    items = [dict(v, date=k) for k, v in site['nights'].items() if isinstance(v, dict)] if isinstance(site['nights'], dict) else site['nights']
+    for n in items:
         try: got[D(str(n['date']))] = n
         except Exception: continue
     nights = [rin + dt.timedelta(days=k) for k in range((rout - rin).days)]
@@ -263,6 +265,10 @@ def main():
         print(json.dumps(dict(subject=None, body=None, error='no usable dates: ' + str(e or (d or {}).get('why'))))); sys.exit(1)
     errs = {}
     fl, errs['flights'] = load(a, '--flights'); car, errs['car'] = load(a, '--car'); stay, errs['stay'] = load(a, '--stay')
+    site, _ = load(a, '--site')
+    if isinstance(site, dict) and site.get('nights'):
+        stay = dict(stay) if isinstance(stay, dict) else {}
+        stay['lodge_site'] = site
     read = a[a.index('--read') + 1] if '--read' in a else None
     try:
         m = build(d, fl, car, stay, read, errs)
