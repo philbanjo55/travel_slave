@@ -92,3 +92,6 @@ Seven two-wheel-drive cars left out; the Wrangler was not free those dates; the 
 - The Lodge's rooms live in one system (the operator's engine). Expedia, Booking.com and Tripadvisor's partners resell an allotment.
 
 Phil, same evening: the Lodge's booking page loads on his phone. So the engine refuses machines; it is not an outage. Not worked around. Next idea: a one-tap link in the email that opens the Lodge's own search for the trip dates on his phone (needs the address of one results page from him to learn the format).
+
+## nationalparkreservations.com (Phil sent the link, 25 Dec; host allowed the same evening)
+The booking page loads from here. It is a five-step reservation REQUEST form run by a third-party company, not the Lodge. Its own words on step 1: "This form is a reservation request. It should not be used to check availability. To check availability call ...". No availability calendar, no rates by date, no data address behind it. Not a source of open rooms.
