@@ -1,0 +1,7 @@
+Fixed 24 Dec 2026 evening ET, before any round 3 reading. Replaces mark 3 of RULE.txt (three coming mornings) at Phil's wish not to wait. Wording still frozen, valley cameras only.
+Six past December mornings never used in the morning tests, drawn at random: three where the old reading saw some peaks out, three where it saw none.
+ 3a. On each of the six, at least 9 in 10 of the usable valley pictures (14, 15, 16 UTC) get an answer and T's undone trial runs.
+ 3b. Phil judges the valley pictures of those mornings (every disagreement, plus others): average distance to Phil smaller for the new reading than for the old.
+ 3c. Rounds 2 and 3 together: of the valley pictures Phil calls hidden, no more than 1 in 10 read as out.
+All hold = recommend switching on tonight, with Phil's yes; first live readings watched, undo ready. Any miss = leave it off.
+Not tested by this: the live hourly camera job with the new code. That can only be watched after switching on.

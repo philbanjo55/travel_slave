@@ -6,3 +6,11 @@ Pass marks: RULE.txt, fixed before any result. Decision Sunday 27 Dec evening ET
 2. Three mornings, 25 to 27 Dec: `shadow_morning.py <day>` at 12:20 PM ET reads the stored 7:37, 8:37, 9:37 AM MST valley pictures and runs T's rule in an undone trial. Rehearsed on 20 Dec (stored readings, no new spending): 5% -> 31%. It uses the archived pictures a few hours later, so it tests the reading and the rule, not the live camera job itself.
 3. Valley-only code (`webcam_archive_valley_only.ts.txt`): code test 24 pass, 0 fail; side cameras keep the old question.
 4. Seven day plans again, valley-only: 1, 7, 18, 24 Dec same; 17 Dec two afternoon stops swapped, score 5.56 -> 5.46 (no longer the 4.3 of the all-camera version); 20 Dec 16.5 -> 17.2; 23 Dec 11.5 -> 13.5.
+
+## Result of the 40 pictures (Phil done 24 Dec 7:24 PM ET; 4 "can't tell", 3 of them valley)
+
+- Mark 1, valley, 25 scored: average distance to Phil old 0.260, new 0.120. PASS. Same answer: old 16, new 20. New closer on 7, old on 2.
+- Mark 2, valley pictures Phil calls hidden: new calls 1 of 15 out (25, Kelly 3 Dec 20 UTC). PASS (limit 1 in 10). Old also 1 of 15.
+- Valley pictures Phil calls out, read hidden: old 3 of 5, new 0 of 5.
+- Side cameras, 11 scored: 0.136 for both, 8 of 11 the same for both. No gain there, as in round 1.
+- Mark 3: Phil, 24 Dec evening: "I'm ok doing a lot of that helps us not need to wait 2 more days". So the three coming mornings are replaced by six past mornings plus a third set of pictures: see RULE_round3.txt, fixed before any of it was read.
