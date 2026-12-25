@@ -45,3 +45,12 @@ Limits: seven mornings, first planned day only; 17 and 23 Dec had few dawn pictu
 - Tried live on two stored pictures (Moose: new answer saved; Idaho: old question, no peaks answer), then both rows put back exactly.
 - Not seen yet: a new hour saved and read. First one 25 Dec 9:37 AM ET.
 - GOING BACK: redeploy webcam-archive from commit 8dcf284, then run peaks_three_way_UNDO.sql. The column webcam_frames.peaks can stay.
+
+## Morning 1 of 3, 25 Dec 2026 (checked 12:20 PM ET)
+
+- 14, 15 and 16 UTC (7:37, 8:37, 9:37 AM Mountain): all seven valley cameras saved and read each hour, no read errors, nothing stale. Side cameras: 39 pictures, none with a peaks answer (as intended).
+- Answers: 14 UTC seven "tips in cloud"; 15 UTC four tips, three hidden; 16 UTC seven hidden. The cloud base came down through the morning.
+- By eye on all 21 pictures: the answers fit. No hidden picture was called out. Two soft spots: Beringia's 14 UTC picture is a dark pre-dawn exposure and was still read (tips, like the others); Kelly's 15 UTC picture is murky and could as well be hidden.
+- T's vote: 14 UTC "tips in cloud" (11 cameras not out, 7 of them tips, airport hidden); 15 and 16 UTC hidden. The practice week's after-sunrise look planned on that.
+- The extra tries (#64) brought in Beringia, Cody Bowl and Spring Creek at :43 in the 14 UTC hour.
+- Nothing that calls for going back.
