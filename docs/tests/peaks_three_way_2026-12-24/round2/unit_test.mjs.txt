@@ -1,0 +1,22 @@
+import fs from 'fs'; import {execSync} from 'child_process';
+const src=fs.readFileSync('peaksfn/archive_new_valley.ts','utf8');
+const cut=(a,b)=>{const i=src.indexOf(a); if(i<0) throw a; return src.slice(i,src.indexOf(b,i));};
+const code=src.match(/const LABELS = [^\n]*/)[0]+'\n'+src.match(/const CLOUD = [^\n]*/)[0]+'\n'+cut('const CAMERA_LINE','\n// Solar altitude in degrees')+cut('const labelColumns','\nconst sha256Hex')
+ +cut('async function label(client','\n// Candidate URLs')+'\nexport {labelColumns,label,withPeaks,RULES,SCHEMA,SCHEMA_PEAKS,PROMPT,SYSTEM_CACHED};';
+fs.writeFileSync('u.ts',"const encodeBase64=()=> 'x'; const MODEL='m'; const LABEL_CACHE=true; type Anthropic=any;\n"+code);
+execSync('npx --yes esbuild@0.24 u.ts --format=esm --outfile=u.mjs',{stdio:'ignore'});
+const m=await import('./u.mjs'); let ok=0,bad=0; const T=(n,c)=>{c?ok++:(bad++,console.log('FAIL',n));};
+const L=(p,h)=>m.labelColumns({label:'low_cloud',hills_visible:h,cloud_on_hills:'touching_tops',...(p?{peaks:p}:{})},'x',null);
+T('out->true',L('out',false).hills_visible===true); T('tips->false',L('tips_in_cloud',true).hills_visible===false&&L('tips_in_cloud',true).peaks==='tips_in_cloud');
+T('hidden->false',L('hidden',true).hills_visible===false); T('cannot->null',L('cannot_judge',true).hills_visible===null);
+T('old camera true',L(null,true).hills_visible===true&&!('peaks' in L(null,true))); T('old camera false',L(null,false).hills_visible===false);
+T('junk peaks falls back',(()=>{const r=L('banana',true);return r.hills_visible===true&&!('peaks' in r)})()); T('failed read',(()=>{const r=m.labelColumns(null,null,'timeout');return r.hills_visible===null&&!('peaks' in r)&&r.label_error==='timeout'})());
+let sent; const cl={beta:{messages:{create:async x=>{sent=x;return {stop_reason:'end_turn',model:'m',usage:{},content:[{type:'text',text:'{"peaks":"out"}'}]}}}}};
+const cam=(r,code)=>({region:r,code:code??(r==='Grand Teton'?'GT-MOOSE':'X'),name:'N',island:'',hint:'h'});
+await m.label(cl,cam('Grand Teton'),new Uint8Array(1)); T('teton asks peaks',sent.system[0].text.includes('tips_in_cloud')&&sent.output_config.format.schema.required.includes('peaks')&&sent.system[0].text.split('hills_visible:').length===2);
+const orig=fs.readFileSync('bl/supabase/functions/webcam-archive/index.ts','utf8'); const oR=orig.slice(orig.indexOf('const RULES = `'),orig.indexOf('`;',orig.indexOf('const RULES = `')));
+for(const r of ['Faroe Islands','Yosemite',undefined]) for(const c of [true,false]){await m.label(cl,cam(r),new Uint8Array(1),c); const t=c?sent.system[0].text:sent.messages[0].content[1].text; T('unchanged '+r+c,!t.includes('tips_in_cloud')&&t.includes(oR.slice(15))&&!('peaks' in sent.output_config.format.schema.properties));}
+await m.label(cl,cam('Grand Teton'),new Uint8Array(1),false); T('teton uncached',sent.messages[0].content[1].text.includes('tips_in_cloud'));
+T('same words as tested',fs.readFileSync('peaksfn2/index.ts','utf8').includes(src.slice(src.indexOf('const PEAKS_RULE'),src.indexOf('const HILLS_RULE'))));
+for(const k of ['GT-IDAHO','GT-HATCHET','GT-TARGHEE-SUMMIT','GT-JHMR-SUMMIT','GT-JHMR-RENDEZVOUS','GT-TETONIA','GT-MORAN']){await m.label(cl,cam('Grand Teton',k),new Uint8Array(1)); T('side camera unchanged '+k,!sent.system[0].text.includes('tips_in_cloud')&&!sent.output_config.format.schema.required.includes('peaks'));}
+console.log('CODE TEST',ok,'pass',bad,'fail');

@@ -1,0 +1,9 @@
+Fixed 24 Dec 2026 evening ET, before any result of round 2 or of the three mornings.
+Valley cameras: GT-DORNANS, GT-EGVB, GT-GOLF, GT-KELLY, GT-LOSTCREEK, GT-MOOSE, GT-BERINGIA. All others are side cameras and keep the old reading.
+The new reading's wording is frozen (index_new.ts.txt of 24 Dec). Out = 1, tips = 0.5, hidden = 0; "can't tell" is left out.
+SWITCH IT ON (valley cameras only) if all three hold:
+ 1. Fresh valley pictures: its average distance to Phil is smaller than the old reading's.
+ 2. Of the fresh valley pictures Phil calls hidden, it calls no more than 1 in 10 out.
+ 3. On all three mornings (25, 26, 27 Dec, 7:37 to 9:37 AM MST pictures) at least 9 in 10 of the saved valley pictures get an answer and T's undone trial runs without an error.
+LEAVE IT OFF if any one fails.
+Also reported, no pass mark: side cameras; out / hidden answers only; T's chance old against new each morning.

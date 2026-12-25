@@ -1,0 +1,94 @@
+// TEMPORARY test function (backlog #62, 24 Dec 2026): reads stored webcam pictures with the proposed three-way
+// peaks question. Writes only claude_usage. Stops at TEST_CAP_USD in all. Removed after the test.
+import { createClient } from 'npm:@supabase/supabase-js@2';
+import Anthropic from 'npm:@anthropic-ai/sdk';
+import { encodeBase64 } from 'jsr:@std/encoding/base64';
+const MODEL = Deno.env.get('CLAUDE_LABEL_MODEL') ?? 'claude-opus-5-5';
+const MONTHLY_CAP_USD = Number(Deno.env.get('CLAUDE_MONTHLY_CAP_USD') ?? 40), TEST_CAP_USD = 18.5;
+const LABELS = ['clear', 'haze', 'low_cloud', 'fog', 'dark', 'camera_problem'];
+const CLOUD = ['none', 'above_hills', 'touching_tops', 'covering_hills', 'unknown'];
+const CAMERA_LINE = (name: string, place: string, hint: string) => `Camera: ${name}${place ? ` (${place})` : ''}. ${hint}`;
+const RULES = `Foreground (road, verges, buildings, trees, snow, rock) filling much of the frame is normal. Judge the weather from whatever part shows sky, mountains, hills or distance, even a thin strip.
+label:
+- clear: hills or mountains and distance clearly visible, no fog or cloud on them
+- haze: visibility reduced by haze or mist but hills still discernible
+- low_cloud: cloud sitting on or hiding the hilltops, lower ground visible
+- fog: fog at camera level, distant terrain hidden
+- dark: too dark to judge
+- camera_problem: frozen, blank, or lens so covered by water or snow that no sky, hills or distance can be judged
+hills_visible: the hills in view can be seen to their tops.
+cloud_on_hills: where the lowest cloud sits relative to the hills.
+sun_on_land: direct sunlight is falling on the land or sea in view (shadows, sunlit patches), not just a bright overcast sky.
+band_below_tops: a band, streak or layer of cloud lies across the mountain slopes below the summits while the tops above it show. False when the tops are hidden, when no cloud touches the slopes, or when the mountains cannot be judged.
+camera_time: the date and time printed on the image (caption bar or overlay), written YYYY-MM-DD HH:MM in 24-hour time (do not convert time zones). A date printed like 12/04/2026 is month first (US style: 4 December). A time with AM or PM is a 12-hour clock: write 1:32 PM as 13:32. An empty string if none is printed.
+confidence: 0 to 1. note: one short sentence on what decided it.`;
+const PROMPT = (region: string, name: string, place: string, hint: string) => `You are labelling a ${region ? region + ' ' : ''}webcam frame for a landscape photographer's weather archive. The labels are scored against forecasts, so judge only what the image shows.
+${CAMERA_LINE(name, place, hint)}
+${RULES}`;
+// Cached layout: the same words, with the camera line (and region) moved after the picture.
+const SYSTEM_CACHED = `You are labelling webcam frames for a landscape photographer's weather archive. The labels are scored against forecasts, so judge only what the image shows. Each message has one frame and a line naming the camera and its region.
+${RULES}`;
+
+const SCHEMA = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['label', 'hills_visible', 'cloud_on_hills', 'sea_visible', 'rain_or_wet_lens', 'sun_on_land', 'band_below_tops', 'camera_time', 'confidence', 'note'],
+  properties: {
+    label: { type: 'string', enum: LABELS },
+    hills_visible: { type: 'boolean' },
+    cloud_on_hills: { type: 'string', enum: CLOUD },
+    sea_visible: { type: 'boolean' },
+    rain_or_wet_lens: { type: 'boolean' },
+    sun_on_land: { type: 'boolean' },
+    band_below_tops: { type: 'boolean' },
+    camera_time: { type: 'string' },
+    confidence: { type: 'number' },
+    note: { type: 'string' },
+  },
+};
+
+// Three-way peaks reading (#62, Phil 24 Dec 2026: "the peaks hidden is too strict"; a range with only its tips in cloud
+// "seem fine to me but not perfect"): asked of the Teton cameras only, the ones it was tested on.
+// hills_visible stays the yes/no every reader uses: true only for 'out'.
+const PEAKS = ['out', 'tips_in_cloud', 'hidden', 'cannot_judge'];
+const asksPeaks = (cam: any) => cam.region === 'Grand Teton';
+const PEAKS_RULE = `peaks: how the mountains in view look to a photographer. Decide in this order:
+- cannot_judge: too dark, blank, frozen, or the lens so covered that no sky or mountains can be judged; or the camera is turned away and the high Teton peaks could not be in view even in clear weather (only a ski slope, a nearby ridge, the valley, far ranges or sky). Never call such a picture hidden or out.
+- out: the high summits show, against sky or a higher cloud deck. This includes summits standing out above or between clouds, with cloud lying across the slopes below them, clinging to one side, or streaming off them, as long as most of the highest summits in view can be seen to their tips. Small bits of summit showing through gaps in a cloud layer are not enough.
+- tips_in_cloud: the range is plainly there (most of its height, its faces and ridges can be read), but the cloud sits on the highest summits so that the tips of most of them, or of the highest one, are cut off, veiled or only glimpsed.
+- hidden: the range cannot be seen, or only its foot or lower slopes show under the cloud. From the west (Idaho) side the high peaks stand behind a lower front ridge: when that ridge is clear but the high peaks behind it are in cloud, the answer is hidden.
+hills_visible: true when peaks is out, false otherwise.`;
+const HILLS_RULE = 'hills_visible: the hills in view can be seen to their tops.';
+if (!RULES.includes(HILLS_RULE)) throw new Error('peaks rule: anchor missing');
+const withPeaks = (t: string) => t.replace(HILLS_RULE, PEAKS_RULE);
+const SCHEMA_PEAKS = { ...SCHEMA, required: ['peaks', ...SCHEMA.required], properties: { peaks: { type: 'string', enum: PEAKS }, ...SCHEMA.properties } };
+
+Deno.serve(async (req) => {
+  const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { 'Content-Type': 'application/json' } });
+  try {
+    const { items } = await req.json();
+    if (!Array.isArray(items) || items.length > 12 || items.some((p: any) => !/^GT-[A-Z-]+\/2026-12-\d\dT\d\d\.jpg$/.test(p))) return json({ ok: false, error: 'bad items' }, 400);
+    const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
+    const { data: month } = await db.rpc('claude_spend_month');
+    const { data: mine } = await db.from('claude_usage').select('cost_usd').eq('fn', 'peaks-read-test');
+    const used = (mine ?? []).reduce((t: number, x: any) => t + Number(x.cost_usd), 0);
+    if (Number(month ?? 0) >= MONTHLY_CAP_USD || used >= TEST_CAP_USD) return json({ ok: false, error: 'cap', used }, 429);
+    const { data: cams } = await db.from('webcam_cameras').select('code,name,island,hint,region');
+    const claude = new Anthropic({ apiKey: Deno.env.get('ANTHROPIC_API_KEY') });
+    const out = await Promise.all(items.map(async (p: string) => {
+      try {
+        const cam: any = (cams ?? []).find((c: any) => c.code === p.split('/')[0]);
+        const { data: blob } = await db.storage.from('webcams').download(p);
+        if (!blob || !cam) return { p, error: 'no picture' };
+        const msg: any = await claude.beta.messages.create({ model: MODEL, max_tokens: 4000, betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default',
+          output_config: { effort: 'low', format: { type: 'json_schema', schema: SCHEMA_PEAKS } }, system: [{ type: 'text', text: withPeaks(SYSTEM_CACHED) }],
+          messages: [{ role: 'user', content: [{ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: encodeBase64(new Uint8Array(await blob.arrayBuffer())) } },
+            { type: 'text', text: `${CAMERA_LINE(cam.name, cam.island ?? '', cam.hint ?? '')} Region: ${cam.region ?? 'unknown'}.` }] }] } as any);
+        const u = msg.usage, cost = (u.input_tokens * 4 + u.output_tokens * 20) / 1e6;
+        await db.from('claude_usage').insert({ fn: 'peaks-read-test', purpose: 'peaks_test', model: msg.model, input_tokens: u.input_tokens, output_tokens: u.output_tokens, cost_usd: Math.round(cost * 1e5) / 1e5 });
+        return { p, ...JSON.parse(msg.content.find((b: any) => b.type === 'text').text) };
+      } catch (e) { return { p, error: String(e).slice(0, 200) }; }
+    }));
+    return json({ ok: true, used, out });
+  } catch (e) { return json({ ok: false, error: String(e).slice(0, 300) }, 500); }
+});
