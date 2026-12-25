@@ -1,4 +1,9 @@
-import json, math, collections, itertools, sys
+import json, math, collections, itertools, sys, os, re
+ELEV = json.load(open('elev.json')) if os.path.exists('elev.json') else {}
+# a stand spot on a hard surface leaves no tracks: nothing has to be shot before it
+HARD = re.compile(r'bridge deck|bridge railing|boardwalk|platform|parking lot|road\b|drive\b|turnout|pullout', re.I)
+PINS = {r['name']: r for r in json.load(open('pins.json'))} if os.path.exists('pins.json') else {}
+HARD_CODES = set(json.load(open('hard.json'))) if os.path.exists('hard.json') else set()
 R = math.pi / 180
 FILM = {'4x5': (120, 96), '6x17': (168, 56), '6x9': (82.6, 56), '5x7': (170, 120), '8x10': (245, 194)}
 def lensinfo(l):
@@ -13,8 +18,11 @@ def load():
         if not r['on_day'] or r['code'] is None: continue
         by.setdefault(r['stop'], {})[r['vid']] = r      # same place on several days: one set
     return {k: list(v.values()) for k, v in by.items()}
+START = [None]   # where the walk begins: the stop's own pin (parking)
 def prep(shots):
     lat0 = sum(s['lat'] for s in shots) / len(shots); kx = 111320 * math.cos(lat0 * R); lng0 = shots[0]['lng']
+    pin = PINS.get(shots[0]['stop'])
+    START[0] = {'x': (pin['lng'] - lng0) * kx, 'y': (pin['lat'] - lat0) * 111132, 'z': pin.get('z', 0.0)} if pin else None
     for s in shots:
         s['x'] = (s['lng'] - lng0) * kx; s['y'] = (s['lat'] - lat0) * 111132
         fr = []
@@ -27,7 +35,8 @@ def prep(shots):
             hb = None
             if s['slat'] is not None: hb = (math.atan2((s['slng'] - s['lng']) * kx, (s['slat'] - s['lat']) * 111132) / R) % 360
             fr.append({'back': None, 'f': None, 'orient': 'landscape', 'h': hb, 'p': 3})
-        s['fr'] = fr; s['eyeM'] = s['eye'] or 1.73
+        s['fr'] = fr; s['eyeM'] = s['eye'] or 1.73; s['z'] = ELEV.get(s['vid'], 0.0)
+        s['hard'] = bool(HARD.search(s['name'] or '')) or s['code'] in HARD_CODES
     return shots
 def fov(fr):
     if fr['f'] is None: return 48.0, 39.0
@@ -36,13 +45,13 @@ def fov(fr):
 def sees(a, b):
     """b's stand spot is on the ground inside one of a's frames (flat ground, within 400 m)"""
     dx, dy = b['x'] - a['x'], b['y'] - a['y']; dist = math.hypot(dx, dy)
-    if dist < 1.5 or dist > 400: return None
+    if dist < 1.5 or dist > 400 or b.get('hard'): return None
     brg = math.atan2(dx, dy) / R % 360
     for fr in a['fr']:
         if fr['h'] is None: continue
         hf, vf = fov(fr); off = abs(((brg - fr['h']) + 540) % 360 - 180)
         low = fr['p'] - vf / 2                      # lowest angle the frame sees
-        ang = -math.atan(a['eyeM'] / dist) / R      # the ground at b, seen from a
+        ang = math.atan((b.get('z', 0) - a.get('z', 0) - a['eyeM']) / dist) / R      # the ground at b, seen from a
         if off <= hf / 2 * 1.04 and ang >= low - 0.3 and ang <= fr['p'] + vf / 2: return round(dist)
     return None
 def solve(shots):
@@ -57,29 +66,40 @@ def solve(shots):
         if (j, i) in pre and (i, j) in pre:
             if i < j: dropped.append((i, j)); del pre[(i, j)]; del pre[(j, i)]
     star = next((i for i, s in enumerate(shots) if s['star']), None)
-    def trans(state, s):   # cheapest way through shot s's framings from the gear state; returns (cost, new state, order)
-        best = None
-        for perm in itertools.permutations(range(len(s['fr']))):
-            st, c = state, 0.0
-            for k in perm:
-                fr = s['fr'][k]
-                if fr['f'] is not None:
-                    if st[0] is not None and fr['f'] != st[0] and fr['back'] != '6x9' and st[1] != '6x9': c += 1.0
-                    if st[1] is not None and fr['back'] != st[1]: c += 0.7
-                    st = (fr['f'] if fr['back'] != '6x9' else st[0], fr['back'])
-            if best is None or c < best[0]: best = (c, st, perm)
-        return best
+    def step(st, s, perm):   # gear cost of shooting s's framings in this order from gear state st
+        c = 0.0
+        for k in perm:
+            fr = s['fr'][k]
+            if fr['f'] is not None:
+                if st[0] is not None and fr['f'] != st[0] and fr['back'] != '6x9' and st[1] != '6x9': c += 1.0
+                if st[1] is not None and fr['back'] != st[1]: c += 0.7
+                st = (fr['f'] if fr['back'] != '6x9' else st[0], fr['back'])
+        return c, st
+    # the starred shot opens with its own main framing (the priority picture), then its other framings
+    PERMS = [[p for p in itertools.permutations(range(len(s['fr']))) if not (s['star'] and s['framed'] and p[0] != 0)] for s in shots]
     best = None
     for order in itertools.permutations(range(n)):
         pos = {v: k for k, v in enumerate(order)}
         if any(pos[i] > pos[j] for (i, j) in pre): continue
-        st, cost, perms = (None, None), 0.0, []
+        base = 0.0
+        if START[0]:
+            f0 = shots[order[0]]; base += math.hypot(f0['x'] - START[0]['x'], f0['y'] - START[0]['y']) / 100 + (max(0.0, f0.get('z', 0) - START[0]['z']) / 10 if ELEV else 0)
         for k, i in enumerate(order):
-            c, st, perm = trans(st, shots[i]); cost += c; perms.append(perm)
-            if k: cost += math.hypot(shots[i]['x'] - shots[order[k - 1]]['x'], shots[i]['y'] - shots[order[k - 1]]['y']) / 300
-        if star is not None: cost += 3 * pos[star]
-        cost += sum(1e-4 * k * (0 if shots[i]['framed'] else 1) for k, i in enumerate(order)) * -1   # unframed ones late on ties
-        if best is None or cost < best[0] - 1e-9: best = (cost, order, perms)
+            if k:   # walking: 100 m on the flat costs as much as a lens change, and every 10 m climbed the same again
+                pv = shots[order[k - 1]]; base += math.hypot(shots[i]['x'] - pv['x'], shots[i]['y'] - pv['y']) / 100 + max(0.0, shots[i].get('z', 0) - pv.get('z', 0)) / 10
+        if star is not None: base += 50 * pos[star]   # the starred shot leads unless footprints forbid it
+        if best is not None and base >= best[0]: continue
+        states = {(None, None): (0.0, [])}   # gear state -> (cost, framing orders so far): looks ahead across shots
+        for i in order:
+            nxt = {}
+            for st, (c, pl) in states.items():
+                for perm in PERMS[i]:
+                    dc, st2 = step(st, shots[i], perm)
+                    if st2 not in nxt or c + dc < nxt[st2][0] - 1e-9: nxt[st2] = (c + dc, pl + [perm])
+            states = nxt
+        gc, pl = min(states.values(), key=lambda v: v[0])
+        cost = base + gc
+        if best is None or cost < best[0] - 1e-9: best = (cost, order, pl)
     return best, pre, dropped
 def describe(shots, best, pre):
     cost, order, perms = best; out = []; st = (None, None); lens_ch = back_ch = 0

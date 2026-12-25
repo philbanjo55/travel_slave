@@ -48,8 +48,8 @@ Total: 2 exposures, 0 lens changes, 0 back swaps.
 ## Oxbow Bend
 
 SHOOTING ORDER (24 Dec 2026: starred shot first, fewest lens and film-back changes, no tracks in a later frame)
-1) O1: 300 mm on 4x5, then 300 mm on 6x17
-2) O2: change to 135 mm, on 6x17, then 135 mm on 4x5
+1) O1: 300 mm on 6x17, then 300 mm on 4x5
+2) O2: change to 135 mm, on 4x5, then 135 mm on 6x17
 Total: 4 exposures, 1 lens change, 2 back swaps.
 
 ## Shane Cabins + Gros Ventre River
@@ -63,9 +63,9 @@ Total: 3 exposures, 0 lens changes, 1 back swap.
 ## Snake River Overlook
 
 SHOOTING ORDER (24 Dec 2026: starred shot first, fewest lens and film-back changes, no tracks in a later frame)
-1) S1 starred: 300 mm on 4x5, then change to 135 mm, on 4x5, then 135 mm on 6x17
+1) S1 starred: 135 mm on 4x5, then change to 300 mm, on 4x5, then change to 135 mm, on 6x17
 2) S11 (walk 64 m): 135 mm on 6x17, then 135 mm on 4x5
 3) S10 (walk 347 m): 135 mm on 4x5 portrait
 Footprints: S1 before S10; S11 before S10 (the later one stands inside the earlier one's frame).
 S10 is on the river bottom, closed 15 Dec to 1 Apr: skip it in winter.
-Total: 6 exposures, 1 lens change, 2 back swaps.
+Total: 6 exposures, 2 lens changes, 2 back swaps.
