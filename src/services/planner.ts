@@ -62,6 +62,7 @@ export type CameraFrame = {
     // taken_at: the camera's own time when known, else when it was fetched
     // (captured_at is only the hourly slot).
     id: string; captured_at: string; taken_at?: string; url: string | null; label: string | null; hills_visible: boolean | null;
+    peaks?: string | null;  // the three-way answer of the valley cameras (#62), absent from an older server
     cloud_on_hills: string | null; sun_on_land: boolean | null; label_note: string | null;
     label_model: string | null; label_error: string | null; phil_label: string | null;
   };
@@ -518,7 +519,7 @@ export function frameSummary(f: CameraFrame['frame']): string {
   if (!f) return 'No frame yet';
   // a picture too dark (or broken) to read says so, whatever hills_visible holds (sweep 2, C-9)
   if (f.label && UNREADABLE[f.label]) return UNREADABLE[f.label];
-  const peaks = cameraWords(f.hills_visible, f.cloud_on_hills);
+  const peaks = cameraWords(f.hills_visible, f.cloud_on_hills, f.peaks);
   if (peaks) return peaks;
   // 14 Nov 2026 (offload step 2): pictures the planner doesn't need now are read by the nightly sessions
   if (!f.label) return f.label_error === 'read tonight' ? 'Read tonight' : 'Not labelled yet';

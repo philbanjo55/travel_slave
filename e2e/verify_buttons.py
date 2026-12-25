@@ -8192,6 +8192,11 @@ def pf_feeds():
             break
     tx = [t for c in caps for t in c.all_texts]
     PF['feeds'] = (tx, caps)
+    # #62 (24 Dec 2026): three cameras answer 'tips_in_cloud' in this build (fetchGuard TIPS_CAMS); the others stay hidden / clear
+    tips = [t for t in tx if re.search(r'tips in cloud, the rest of the peaks showing', t, re.I)]
+    other = [t for t in tx if re.search(r'peaks (hidden|clear)', t, re.I)]
+    raw = [t for t in tx if 'tips_in_cloud' in t]
+    pf_check('tips-in-cloud', bool(tips) and bool(other) and not raw, f'{len(tips)} lines like {tips[:1]}; {len(other)} hidden / clear lines like {other[:1]}; raw codes {raw[:1]}', caps[0])
     cards = {}
     for c in caps:
         t = c.all_texts

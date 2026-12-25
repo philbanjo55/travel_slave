@@ -125,6 +125,20 @@ async function readAndLearn(input: any, init: any): Promise<Response> {
   return r;
 }
 
+// #62 (24 Dec 2026): 'tips in cloud' on a few cameras in this test build only, so the words can be read on any evening.
+const TIPS_CAMS = new Set(['GT-DORNANS', 'GT-LOSTCREEK', 'GT-MOOSE']);
+async function tipsPretend(input: any, init: any): Promise<Response> {
+  const r = await realFetch(input, init);
+  try {
+    const j = await r.clone().json();
+    for (const c of j.cameras ?? []) {
+      const code = c.code ?? c.camera?.code;
+      if (c.frame && c.frame.hills_visible === false && TIPS_CAMS.has(code)) { c.frame.peaks = 'tips_in_cloud'; console.warn(`E2E_TIPS ${code}`); }
+    }
+    return new Response(JSON.stringify(j), { status: r.status, headers: { 'Content-Type': 'application/json' } });
+  } catch { return r; }
+}
+
 async function guarded(input: any, init: any, faultDone = false): Promise<Response> {
   const url: string = typeof input === 'string' ? input : input?.url ?? String(input);
   const method: string = String(init?.method ?? input?.method ?? 'GET').toUpperCase();
@@ -207,7 +221,7 @@ async function guarded(input: any, init: any, faultDone = false): Promise<Respon
     try { action = JSON.parse(String(init?.body ?? '{}')).action ?? ''; } catch { /* unreadable body: block */ }
     if (action === 'feeds') {
       // Feeds page test: print what the app got for each camera, so the job log shows it.
-      const r = await realFetch(input, init);
+      const r = await tipsPretend(input, init);
       try {
         const j = await r.clone().json();
         for (const c of j.cameras ?? []) {
@@ -218,6 +232,7 @@ async function guarded(input: any, init: any, faultDone = false): Promise<Respon
       } catch (e) { console.warn(`E2E_FEEDS unreadable ${String(e)}`); }
       return r;
     }
+    if (action === 'frames') return tipsPretend(input, init);
     if (READ_ACTIONS.has(action)) return readAndLearn(input, init);
     return blocked(method, url, `action=${action}`);
   }

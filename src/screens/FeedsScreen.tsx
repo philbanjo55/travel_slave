@@ -23,7 +23,7 @@ type FeedCamera = {
   lat?: number | null; lng?: number | null;  // solver-actions feeds since 1 Dec 2026 (sun at the camera)
   status: 'live' | 'frozen' | 'night' | 'offline'; stale_reason: string | null;
   image_url: string; live_url: string; live_time: string | null; live_source_time: string | null; last_checked: string | null;
-  frame: null | { url: string | null; taken_at: string; label: string | null; hills_visible: boolean | null; cloud_on_hills: string | null; note: string | null; has_clock?: boolean };
+  frame: null | { url: string | null; taken_at: string; label: string | null; hills_visible: boolean | null; cloud_on_hills: string | null; peaks?: string | null; note: string | null; has_clock?: boolean };
 };
 type FeedStation = {
   icao: string; name: string | null; distance_km: number | null; hidden_ceiling_ft: number | null; peaks_hidden: boolean | null;
@@ -126,7 +126,7 @@ function CameraCard({ c, tz, paused, view, saved }: { c: FeedCamera; tz: string 
   // Walk-through X6 (1 Dec 2026): ONE age per picture, its own; "Live" only when that is recent; a still with no
   // time of its own is "time unknown", and at night there (or stuck) the last saved daylight picture shows.
   const frame = c.frame ? { id: '', captured_at: c.frame.taken_at, taken_at: c.frame.taken_at, url: shown.current.url, label: c.frame.label,
-    hills_visible: c.frame.hills_visible, cloud_on_hills: c.frame.cloud_on_hills, sun_on_land: null, label_note: c.frame.note,
+    hills_visible: c.frame.hills_visible, cloud_on_hills: c.frame.cloud_on_hills, peaks: c.frame.peaks, sun_on_land: null, label_note: c.frame.note,
     label_model: null, label_error: null, phil_label: null, has_clock: !!c.frame.has_clock } : null;
   const night = nightAt(c.lat, c.lng, now) ?? c.status === 'night';
   const show = showFor({ camera: { code: c.code, name: c.name, island: '', lat: c.lat ?? 0, lng: c.lng ?? 0, image_url: c.image_url, distance_km: c.distance_km, tz: ctz },
@@ -135,7 +135,7 @@ function CameraCard({ c, tz, paused, view, saved }: { c: FeedCamera; tz: string 
   // the saved copy loads no camera (no signal): no 'loading the camera' on it
   const fresh = saved ? show.line.replace(/ · loading the camera$/, '') : paused ? `Paused · ${show.line}` : show.line;
   // The reading belongs to the saved picture: no second age, but say which picture when the live one is on show.
-  const read = pictureWords(c.frame?.label, c.frame?.hills_visible, c.frame?.cloud_on_hills);
+  const read = pictureWords(c.frame?.label, c.frame?.hills_visible, c.frame?.cloud_on_hills, c.frame?.peaks);
   // with its day when it is not today there (sweep 2, C-10)
   const savedClock = c.frame ? pictureClock(c.frame.taken_at, ctz, now) : null;
   const usingSaved = show.useSaved || !live || live.failed;

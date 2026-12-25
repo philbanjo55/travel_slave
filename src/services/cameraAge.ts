@@ -94,12 +94,16 @@ export function cloudWords(code: string | null | undefined): string | null {
 // read "Peaks hidden"): says so, never a peaks word. T's vote skips these labels too (t_truth).
 export const UNREADABLE: Record<string, string> = { dark: 'Too dark to read', camera_problem: "Camera problem, can't read" };
 export const unreadable = (label: string | null | undefined) => !!label && label in UNREADABLE;
-export function pictureWords(label: string | null | undefined, hillsVisible: boolean | null | undefined, cloud: string | null | undefined): string | null {
-  return label && UNREADABLE[label] ? UNREADABLE[label] : peaksWords(hillsVisible, cloud);
+export function pictureWords(label: string | null | undefined, hillsVisible: boolean | null | undefined, cloud: string | null | undefined, peaks?: string | null): string | null {
+  return label && UNREADABLE[label] ? UNREADABLE[label] : peaksWords(hillsVisible, cloud, peaks);
 }
-// "Peaks hidden, cloud covering the peaks" from a picture's reading.
-export function peaksWords(hillsVisible: boolean | null | undefined, cloud: string | null | undefined): string | null {
+// "Peaks hidden, cloud covering the peaks" from a picture's reading. peaks (#62, 24 Dec 2026: the seven valley cameras answer
+// three ways, webcam_frames.peaks): 'tips_in_cloud' = the range shows and only its tips are in cloud; T counts it as half, so
+// it is neither "clear" nor "hidden". Pictures without the answer (side cameras, older ones) read as before.
+export const TIPS = 'tips_in_cloud';
+export function peaksWords(hillsVisible: boolean | null | undefined, cloud: string | null | undefined, peaks?: string | null): string | null {
   if (hillsVisible == null) return null;
+  if (!hillsVisible && peaks === TIPS) return 'Tips in cloud, the rest of the peaks showing';
   const c = cloudWords(cloud);
   return `Peaks ${hillsVisible ? 'clear' : 'hidden'}${c ? `, ${c}` : ''}`;
 }
@@ -220,29 +224,32 @@ export function tileReading(read: string | null, savedClock: string | null, live
 export const CAM_NOW_MIN = 75;
 // which (parity Q-11, 2 Dec 2026): the line says which cameras it counts ("Nearest 3 cameras now", "T's cameras + airport
 // now"); the trip page and a stop page counted different sets under the same words.
-export type CamNow = { peaks: 'hidden' | 'clear'; count: number; of: number; which?: string };
-export function camerasNow(frames: { frame: { hills_visible: boolean | null; taken_at?: string | null; captured_at?: string | null; label?: string | null } | null }[] | null | undefined,
+// tips (#62): the peaks are not out, yet not fully hidden by half of those that read (t_truth 'tips').
+export type CamNow = { peaks: 'hidden' | 'clear' | 'tips'; count: number; of: number; which?: string };
+export function camerasNow(frames: { frame: { hills_visible: boolean | null; peaks?: string | null; taken_at?: string | null; captured_at?: string | null; label?: string | null } | null }[] | null | undefined,
   now: number, maxMin = CAM_NOW_MIN, which?: string): CamNow | null {
-  let hid = 0, clear = 0;
+  let hid = 0, clear = 0, tips = 0;
   for (const c of frames ?? []) {
     const f = c?.frame;
     if (!f || f.hills_visible == null || unreadable(f.label)) continue;
     const m = minSince(f.taken_at ?? f.captured_at ?? null, now);
     if (m == null || m > maxMin) continue;
-    if (f.hills_visible) clear++; else hid++;
+    if (f.hills_visible) clear++; else { hid++; if (f.peaks === TIPS) tips++; }
   }
   const of = hid + clear;
   if (of < 2 || hid === clear) return null;
   const w = which ? { which } : {};
+  if (hid > clear && tips && (hid - tips) * 2 < of) return { peaks: 'tips', count: tips, of, ...w };
   return hid > clear ? { peaks: 'hidden', count: hid, of, ...w } : { peaks: 'clear', count: clear, of, ...w };
 }
 // "Cameras now: peaks hidden (3 of 3)", "Nearest 3 cameras now: peaks hidden (2 of 2)"
-export const camNowText = (c: CamNow) => `${c.which ?? 'Cameras now'}: peaks ${c.peaks} (${c.count} of ${c.of})`;
+// "T's cameras + airport now: tips in cloud": no count, the answer is a mix (some see tips, some hidden, some clear)
+export const camNowText = (c: CamNow) => c.peaks === 'tips' ? `${c.which ?? 'Cameras now'}: tips in cloud` : `${c.which ?? 'Cameras now'}: peaks ${c.peaks} (${c.count} of ${c.of})`;
 
 // T's own camera vote now (RPC t_cameras_now = t_truth for this hour, else the hour before; parity Q-11): every voting
 // camera that read that hour plus the airport, a tie = hidden, the rule T plans and re-plans on. null = fewer than 2
 // cameras read, or the hour read is too old to be "now" (its pictures are taken at :37; CAM_NOW_MIN after that).
-export type TVote = { hr: string; cam_a: number | null; cams: number; cams_hidden: number; airport: number | null };
+export type TVote = { hr: string; cam_a: number | null; cams: number; cams_hidden: number; airport: number | null; tips?: boolean | null; cams_tips?: number | null };
 export function tVoteNow(r: TVote | null | undefined, now: number): CamNow | null {
   if (!r || r.cam_a == null || !(Number(r.cams) >= 2)) return null;
   const hr = Date.parse(r.hr);
@@ -251,9 +258,12 @@ export function tVoteNow(r: TVote | null | undefined, now: number): CamNow | nul
   const of = Number(r.cams) + air;
   const hid = Number(r.cams_hidden) + (r.airport === 1 ? 1 : 0);
   const which = air ? "T's cameras + airport now" : "T's cameras now";
+  if (r.cam_a === 1 && r.tips === true) return { peaks: 'tips', count: Number(r.cams_tips ?? 0), of, which };
   return r.cam_a === 1 ? { peaks: 'hidden', count: hid, of, which } : { peaks: 'clear', count: of - hid, of, which };
 }
 // The cameras read against a chance (0-100) when they say hidden beside a Toss-up or better, or clear beside a Long shot
-// or Skip (the band edge of the sources' words, plannerWords countDisagrees).
+// or Skip (the band edge of the sources' words, plannerWords countDisagrees). Tips count as half, so they read against a
+// Good bet (70 and up) or a Skip (under 10) only.
 export const camerasDisagree = (c: CamNow | null | undefined, pct: number | null | undefined) =>
-  !!c && pct != null && Number.isFinite(pct) && ((c.peaks === 'hidden' && Math.round(pct) >= 40) || (c.peaks === 'clear' && Math.round(pct) < 40));
+  !!c && pct != null && Number.isFinite(pct) && ((c.peaks === 'hidden' && Math.round(pct) >= 40) || (c.peaks === 'clear' && Math.round(pct) < 40)
+    || (c.peaks === 'tips' && (Math.round(pct) >= 70 || Math.round(pct) < 10)));
