@@ -29,3 +29,11 @@
 7. Code test on the final file: 17 pass, 0 fail (black, blank, junk answer, failed read; Faroes and Yosemite wording unchanged). Undo: both functions return to their exact text.
 
 Limits: seven mornings, first planned day only; 17 and 23 Dec had few dawn pictures, so their 9:37 AM pictures stood in. The app's words are not made yet. Test spend in all: $15.82. The test function is deleted.
+
+## Phil's own eye, 30 pictures, 24 Dec evening ET (rule fixed first: phil_30_pictures_rule.txt)
+
+- 24 pictures where the readings disagree, one marked "can't tell", 23 scored: average distance to Phil, old 0.52, new 0.26. New closer on 16, old on 6, 1 tie.
+- All 29: same answer as Phil, old 11, new 18. Phil out but read hidden: old 7, new 1. Phil hidden but read out: old 0, new 1.
+- Only the 13 disagreements Phil calls out or hidden: close. New nearer on 7, old on 6; exact match old 6, new 4. The three he calls hidden all went to the old reading. The gain is mostly the "tips" answer.
+- Split afterwards (small, not planned): 20 valley pictures, same answer as Phil: old 6, new 14. 9 from the Idaho side, Hatchet, Targhee and the ski resort: old 5, new 4. Phil calls a clear front ridge from Idaho "out" (2 of 2); the last wording calls it hidden.
+- The three AI checkers' majority matched Phil on 20 of 29, so the "right" answers in the tests above are only roughly his.
