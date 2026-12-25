@@ -59,6 +59,38 @@ export function weatherAt<T extends WxRowLike>(own: T | null | undefined, rows: 
   return best;
 }
 
+// The stop page on a day the place has no row of its own (a T visit there): whose forecast its numbers row shows.
+// Until 24 Dec 2026 it took the day's nearest stop whatever its hour and printed the page's time beside it (Cunningham
+// Cabin at T's 9:30 AM read 19°F, Snake River Overlook's 12:00 PM reading, while the trip card read 13°F). Now the card's
+// own rule first (weatherAt: your row of the place when it is for this time, else the reading nearest in time from a
+// stop close by); only when none fits, the nearest stop as before, and `timed: false` tells the page to print that
+// reading's own time beside the temperature instead of the page's.
+export type WxStopLike = { id: string; name?: string | null; lat?: number | null; lng?: number | null; time_label?: string | null; weather?: WxRowLike | null };
+export function pageWeatherStop<S extends WxStopLike>(dayStops: S[] | null | undefined, place: { id: string; name?: string | null; lat?: number | null; lng?: number | null } | null | undefined,
+  atMs: number | null): { stop: S; timed: boolean } | null {
+  const key = (n: unknown) => String(n ?? '').trim().toLowerCase();
+  const ds = (dayStops ?? []).filter(x => x && x.weather && x.weather.temperature_c != null);
+  if (!ds.length || !place) return null;
+  const same = ds.find(x => key(x.name) === key(place.name)) ?? null;
+  if (atMs == null) return same ? { stop: same, timed: true } : nearest(ds, place);
+  const posOf = (id: string): Pos => {
+    const x: any = id === place.id ? place : ds.find(y => y.id === id);
+    return x && x.lat != null && x.lng != null ? { lat: x.lat, lng: x.lng } : null;
+  };
+  const rows = ds.map(x => ({ ...(x.weather as WxRowLike), stop_id: x.id }));
+  const own = same ? rows[ds.indexOf(same)] : null;
+  const hit = weatherAt(own, rows, atMs, posOf, same?.id ?? place.id);
+  if (hit && hit.forecast_valid_for) return { stop: ds[rows.indexOf(hit)], timed: true };
+  if (same) return { stop: same, timed: false };
+  return nearest(ds, place, false);
+}
+function nearest<S extends WxStopLike>(ds: S[], place: { lat?: number | null; lng?: number | null }, timed = true): { stop: S; timed: boolean } | null {
+  if (place.lat == null || place.lng == null) return null;
+  const d2 = (x: S) => (x.lat == null || x.lng == null ? 1e9 : (x.lat - place.lat!) ** 2 + ((x.lng - place.lng!) * Math.cos(place.lat! * Math.PI / 180)) ** 2);
+  const best = ds.reduce((a: S | null, b: S) => (!a || d2(b) < d2(a) ? b : a), null as S | null);
+  return best ? { stop: best, timed } : null;
+}
+
 // Round 15 (N7-8: Thu's Shane Cabins card at T's 11:45 AM had no temperature while its neighbours had one, and nothing said
 // why): stop weather is pulled for your own stops at your own times, so a time T brings in far from all of them has no
 // reading. The card says so in a few words instead of leaving a gap: "no temperature for 11:45 AM". Only when the day has

@@ -66,10 +66,12 @@ const sunShort = (iso: string | null) => clockFromISO(iso).replace(/\s?[AP]M$/i,
 // staySkyLine); it then replaces "<words> at <time>".
 // numbersFrom (7 Dec 2026, F1): the stop page shows a day this place has no row on (a T visit there); the numbers row is
 // then the nearest stop's forecast of that day, named in the foot ("Numbers: Oxbow Bend's forecast, 9:00 AM").
-export default function StopWeatherCompact({ stopId, shotType, dayDate, weather, timeLabel, skyText, skyAtLabel, skyLine, sky, tz, sunAt, fromT: fromTIn, numbersFrom }: {
+export default function StopWeatherCompact({ stopId, shotType, dayDate, weather, timeLabel, skyText, skyAtLabel, skyLine, sky, tz, sunAt, fromT: fromTIn, numbersFrom, numbersAt }: {
   stopId: string; shotType?: string | null; dayDate?: string | null; weather?: WeatherRow | null; timeLabel?: string | null;
   skyText?: string | null; skyAtLabel?: string | null; skyLine?: string | null; sky?: DaySky | null; tz?: string; sunAt?: { lat: number; lng: number } | null; fromT?: boolean;
   numbersFrom?: string | null;
+  // numbersAt (24 Dec 2026): the borrowed numbers are for another time than the page's; printed beside the temperature
+  numbersAt?: string | null;
 }) {
   const [row, setRow] = useState<WeatherRow | null>(weather ?? null);
   const [open, setOpen] = useState(false);
@@ -133,12 +135,12 @@ export default function StopWeatherCompact({ stopId, shotType, dayDate, weather,
     <View style={st.card}>
       <TouchableOpacity onPress={() => setOpen(o => !o)} activeOpacity={0.8} accessibilityRole="button"
         accessibilityState={{ expanded: open }}
-        accessibilityLabel={`Weather${timeLabel ? ` at ${timeLabel}` : ''}: ${tempText(tempC)}, ${skyLine ?? `${words}${skyAtLabel ? ` at ${skyAtLabel}` : ''}`}${score ? `, ${score.label}` : ''}. ${open ? 'Show less' : 'Show more'}`}>
+        accessibilityLabel={`Weather${timeLabel ? ` at ${timeLabel}` : ''}: ${tempText(tempC)}${numbersAt ? ` at ${numbersAt}` : ''}, ${skyLine ?? `${words}${skyAtLabel ? ` at ${skyAtLabel}` : ''}`}${score ? `, ${score.label}` : ''}. ${open ? 'Show less' : 'Show more'}`}>
         <View style={st.r1}>
           <View>
             <Text style={st.temp}>{tempText(tempC)}</Text>
             {/* the temperature is the stop's own hour; the line beside it may be another moment of the stay (sweep 2, B-4) */}
-            {skyLine && timeLabel ? <Text style={st.tempAt}>at {timeLabel}</Text> : null}
+            {numbersAt ? <Text style={st.tempAt}>at {numbersAt}</Text> : skyLine && timeLabel ? <Text style={st.tempAt}>at {timeLabel}</Text> : null}
           </View>
           <Text style={st.cond} numberOfLines={2}>{skyLine ?? `${words}${skyAtLabel ? ` at ${skyAtLabel}` : timeLabel ? ` at ${timeLabel}` : ''}`}</Text>
         </View>

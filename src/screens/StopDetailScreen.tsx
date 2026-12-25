@@ -29,7 +29,7 @@ import StopLocationEditor from '../components/StopLocationEditor';
 import StopDurationEditor from '../components/StopDurationEditor';
 import StopPlannerSection from '../components/planner/StopPlannerSection';
 import StopCameraHero, { useNearbyFrames, useVisitFrames } from '../components/planner/StopCameraHero';
-import { tripMs } from '../services/cardWeather';
+import { pageWeatherStop, tripMs } from '../services/cardWeather';
 import { CAM_NOW_MIN, camerasNow } from '../services/cameraAge';
 import { stopHint, useDayPlanner } from '../components/planner/DayPlannerHints';
 import { OPTION3_UI, PLANNER_ON } from '../utils/variant';
@@ -193,15 +193,12 @@ export default function StopDetailScreen() {
   // Another day: the numbers row is the forecast of your row of the place that day, else of that day's stop nearest to
   // it (stops on a trip day have their own forecast; this place has none for that day), named in the card's foot.
   const shownDay: any = away ? allDays.find((d: any) => d.date === shown.date) ?? null : day;
-  const wxStop: any = useMemo(() => {
-    if (!away) return stop;
-    const ds: any[] = (shownDay?.stops ?? []).filter((x: any) => x.weather && x.weather.temperature_c != null);
-    const same = ds.filter(x => key(x.name) === key(stop?.name));
-    if (same.length) return same[0];
-    if (stop?.lat == null || stop?.lng == null) return null;
-    const d2 = (x: any) => (x.lat == null || x.lng == null ? 1e9 : (x.lat - stop.lat) ** 2 + ((x.lng - stop.lng) * Math.cos(stop.lat * Math.PI / 180)) ** 2);
-    return ds.reduce((a: any, b: any) => (!a || d2(b) < d2(a) ? b : a), null);
-  }, [away, shownDay, stop]);
+  // (24 Dec 2026: the reading for the time the page shows first, by the trip card's own rule; cardWeather pageWeatherStop)
+  const wxPick = useMemo(() => (away ? pageWeatherStop<any>(shownDay?.stops ?? [], stop, tripMs(shown.date, labelMinutes(atTime), skyTz)) : null),
+    [away, shownDay, stop, shown.date, atTime, skyTz]);
+  const wxStop: any = away ? wxPick?.stop ?? null : stop;
+  // a borrowed reading that is not for the page's time says its own time beside the temperature
+  const wxOwnTime: string | null = away && wxPick && !wxPick.timed ? wxPick.stop.time_label ?? null : null;
   // The weather card keeps to plain facts on a trip T plans (S1). Decided before T's plan has loaded too (round 9, run
   // 10: the first seconds of Jenny Lake's page showed "EXCELLENT · Dry, calm, clear — go · 9 of 10 shootable" because
   // the card took "no plan yet" for "T does not plan this trip"); a trip T has no plan for at all shows the stars once
@@ -410,7 +407,7 @@ export default function StopDetailScreen() {
         {/* Option 3 (Phil, 29 Nov 2026): the weather is a small card that is always there, More opens the full one. */}
         {/* a stop on no day has no time and only its old day's weather: no weather card (its best day is on the trip page) */}
         {/* another day (F1): that day's forecast at T's time (the numbers from your row of it that day, else the nearest stop's) */}
-        {OPTION3_UI && (!offDay || away) && wxStop ? <StopWeatherCompact key={`${wxStop.id}|${shown.date}`} stopId={wxStop.id} shotType={stop.shot_type} dayDate={shown.date ?? day?.date} weather={wxStop.weather ?? null} timeLabel={atTime}
+        {OPTION3_UI && (!offDay || away) && wxStop ? <StopWeatherCompact key={`${wxStop.id}|${shown.date}`} stopId={wxStop.id} shotType={stop.shot_type} dayDate={shown.date ?? day?.date} weather={wxStop.weather ?? null} timeLabel={atTime} numbersAt={wxOwnTime}
           numbersFrom={wxStop.id !== stop.id && key(wxStop.name) !== key(stop.name) ? `${wxStop.name}'s forecast${wxStop.time_label ? `, ${wxStop.time_label}` : ''}` : null}
           skyText={stayRead.long && stayRead.best && !stopDark ? skyWords(stayRead.best.slot) : stopSky ? skyWords(stopSky.start, stopHintNow && !stopHintNow.done ? Math.round(stopHintNow.p * 100) : null) : stopDark ? stopDark : null}
           skyLine={stayRead.long && stayRead.best && !stopDark ? staySkyLine(skyWords(stayRead.best.slot), minutesLabel(stayRead.best.min), stayRead.best.slot.out) : null} fromT={wxFromT} sky={planner?.sky ?? null} tz={currentTripData?.trip?.timezone ?? planner?.run?.params?.tz ?? undefined}
