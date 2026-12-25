@@ -1,0 +1,236 @@
+#!/usr/bin/env python3
+"""Builds the lookups email that follows a fly call: room, flights, car. Wording is fixed here, not written by a model.
+
+  python3 lookup_block.py --dates DATES.json [--flights FLIGHTS.json] [--car CAR.json] [--stay STAY.json] [--read "7:31 AM ET"]
+
+DATES   = output of fly_dates.py.
+FLIGHTS = output of flights_block.py build (uses its "text").
+CAR     = output of turo_host.js (uses snow_list, page_text, two_wheel_drive_left_out, note).
+STAY    = written by the session from the connector answers, numbers only, null where a search failed:
+  {"expedia_valley": [{"name": "Yosemite Valley Lodge", "nightly": 480, "total": 2402}, ...] | null,
+   "tripadvisor_lodge_lowest": 1831 | 0 (found, no price) | null (not read),
+   "el_portal": [{"name": "Cedar Lodge", "nightly": 239, "total": 1085}, ...] | null,
+   "el_portal_tonight": [...] | null        (only for a fly-today option: one night, tonight)}
+A missing or broken part never stops the email: that part says it could not be read.
+Prints {"subject", "body" (plain text), "html" (the same content laid out; null if it could not be made)}. Rules settled with Phil on 25 Dec 2026 (docs/tests/trip_lookups_proof_2026-12-25.md)."""
+import sys, json, re, datetime as dt
+D = dt.date.fromisoformat
+def f(x): x = D(x) if isinstance(x, str) else x; return f"{x:%a} {x.day} {x:%b}"
+def money(v):
+    try: return "${:,.0f}".format(float(v))
+    except Exception: return None
+def load(a, key):
+    if key not in a: return None, 'not given'
+    try: return json.load(open(a[a.index(key) + 1])), None
+    except Exception as e: return None, f"{type(e).__name__}: {str(e)[:60]}"
+
+LODGE_URL = 'https://www.travelyosemite.com/stay/yosemite-valley-lodge'
+VALLEY = ('Yosemite Valley Lodge', 'Curry Village', 'The Ahwahnee')
+
+def hotels(rows, want=None):
+    """'Name $480 a night, $2,402 total · ...'; with want: every wanted name, 'not showing' when absent"""
+    out = []; seen = {}
+    for r in rows or []:
+        if isinstance(r, dict) and r.get('name'): seen[str(r['name']).strip()] = r
+    names = want or list(seen)
+    for n in names:
+        r = next((v for k, v in seen.items() if k.lower() == n.lower() or n.lower() in k.lower()), None)
+        if not r: out.append(f"{n}: not showing"); continue
+        ni, to = money(r.get('nightly')), money(r.get('total'))
+        out.append(f"{n}: " + (f"{ni} a night" if ni else 'price not read') + (f", {to} total" if to else ''))
+    return out
+
+def car_lines(car, d):
+    if not isinstance(car, dict): return None
+    L = []; text = car.get('page_text') or ((car.get('daytime_check') or {}).get('page_text')) or ''
+    tot = {}
+    for m in re.finditer(r'(\d{4}) \d+ \d+ [\d.]+ \((\d+)\) (?:\$[\d,]+)?\$([\d,]+) total', text):
+        tot[(m.group(1), m.group(2))] = m.group(3)                      # (year, trips) -> total as shown
+    rows = car.get('snow_list') or []
+    for r in rows:
+        yr = str(r.get('car', '')).split(' ')[0]; t = tot.get((yr, str(r.get('trips'))))
+        price = f"${t} total" if t else (f"about {money(r['daily'])} a day" if r.get('daily') else 'price not read')
+        L.append(f"  {r.get('drive', '?'):<4} {r.get('car', '?')}  {price}")
+    if not rows: L.append("  None of her 4WD or AWD cars is free for these dates.")
+    n2 = car.get('two_wheel_drive_left_out')
+    if n2: L.append(f"  Not listed: {n2} two-wheel-drive car{'s' if n2 != 1 else ''}.")
+    if car.get('note'): L.append("  " + car['note'])
+    return L
+
+def build(d, flights=None, car=None, stay=None, read=None, errs=None):
+    errs = errs or {}
+    out, home, rin, rout = D(d['out']), D(d['home']), D(d['room_in']), D(d['room_out'])
+    nights = (rout - rin).days; test = bool(d.get('test')); today_opt = bool(d.get('first_night_outside'))
+    L = []
+    if test: L.append("THIS IS A TEST of the lookups email. The dates are made up: there is no storm call behind it.")
+    L.append("Storm watch lookups" + (f", read {read}" if read else '') + ". Prices move. You book; I only look.")
+    L.append((f"Fly today ({f(out)})" if today_opt else f"Fly {f(out)}") + f", home {f(home)} or later. Valley room {f(rin)} to {f(rout)} ({nights} night{'s' if nights != 1 else ''}).")
+    L.append("Book in this order: room, then flight, then car. No room that works: no trip.")
+    L.append('')
+    # ---------------------------------------------------------------- room
+    L.append("ROOM")
+    L.append("1. Yosemite Valley Lodge, its own site. The only place with its real rooms; I cannot read it, you can:")
+    L.append("   " + LODGE_URL)
+    L.append(f"   Pick: arrive {f(rin)}, leave {f(rout)}, 1 adult.")
+    s = stay if isinstance(stay, dict) else {}
+    L.append("2. Booking sites (they hold only a share of the rooms: empty here does not mean full):")
+    ev = s.get('expedia_valley')
+    L.append("   Expedia, in the valley: " + ('; '.join(hotels(ev, VALLEY)) + '.' if isinstance(ev, list) else "could not be read."))
+    ta = s.get('tripadvisor_lodge_lowest')
+    L.append("   Tripadvisor, the Lodge: " + ("could not be read." if ta is None else "no price showing." if not ta else f"from {money(ta)} for the stay, before taxes."))
+    ep = s.get('el_portal')
+    L.append("3. If the valley is full: El Portal, just outside the west gate on Highway 140 (ordinary hotels, real prices):")
+    L.append("   " + ('; '.join(hotels(ep)) + '.' if isinstance(ep, list) and ep else "none showing." if isinstance(ep, list) else "could not be read."))
+    if today_opt:
+        et = s.get('el_portal_tonight')
+        L.append(f"Tonight ({f(out)}) you sleep outside the park. El Portal tonight: " + ('; '.join(hotels(et)) + '.' if isinstance(et, list) and et else "none showing; try Mariposa or Fresno." if isinstance(et, list) else "could not be read; try El Portal, Mariposa or Fresno."))
+    L.append('')
+    # ---------------------------------------------------------------- flights
+    L.append("FLIGHTS")
+    ft = (flights or {}).get('text') if isinstance(flights, dict) else None
+    L.append(ft.rstrip() if ft else "The flight lists could not be read" + (f" ({errs['flights']})" if errs.get('flights') else '') + ". Check the airlines yourself: National first, then Dulles, to Fresno.")
+    L.append("Prices are the lowest fare on each flight; the changeable fare costs more and is not in my feed.")
+    L.append('')
+    # ---------------------------------------------------------------- car
+    L.append(f"CAR (your Turo host, airport pickup {f(out)}, return {f(home)})")
+    cl = car_lines(car, d)
+    if cl is None: L.append("  Her cars could not be read" + (f" ({errs['car']})" if errs.get('car') else '') + ". Open her page in the Turo app.")
+    else: L.extend(cl)
+    L.append("  Add the chains extra when you book ($25 when you last paid). Every car of hers can have them.")
+    L.append("  Any pickup or return hour is fine with her (lockbox, car parked at the airport). If Turo will not take your hour, book the nearest one and message her the real time.")
+    if test: L += ['', "End of test. Nothing here is a call to fly."]
+    sub = ("TEST: " if test else '') + f"Storm watch lookups: room, flights, car for {f(out)}"
+    return dict(subject=sub, body='\n'.join(L))
+
+# ---------------------------------------------------------------------------------------------- the same content as HTML
+import html as _H
+AIRLINE = {'AA': 'American', 'UA': 'United', 'AS': 'Alaska', 'DL': 'Delta', 'WN': 'Southwest'}
+CITY = {'DFW': 'Dallas', 'PHX': 'Phoenix', 'DEN': 'Denver', 'SFO': 'San Francisco', 'LAX': 'Los Angeles', 'ORD': 'Chicago', 'SLC': 'Salt Lake City',
+        'SAN': 'San Diego', 'SEA': 'Seattle', 'LAS': 'Las Vegas', 'CLT': 'Charlotte', 'IAH': 'Houston', 'ATL': 'Atlanta', 'MSP': 'Minneapolis'}
+def e_(s): return _H.escape(str(s), quote=False)
+def t12(s):
+    m = re.match(r'^\s*(\d{1,2}):(\d{2})\s*([AaPp][Mm])?\s*$', str(s).replace('\u202f', ' '))
+    if not m: return str(s)
+    h, mi, ap = int(m.group(1)), m.group(2), m.group(3)
+    if ap: return f"{h}:{mi} {ap.upper()}"
+    return f"{h % 12 or 12}:{mi} {'AM' if h < 12 else 'PM'}"
+def lay(v):
+    try: v = int(v)
+    except Exception: return 'layover not given'
+    return f"{v // 60}h {v % 60:02d}m" if v >= 60 else f"{v}m"
+def change_words(r):
+    c = str(r.get('change') or 'unknown')
+    if c == 'no': return 'no changes'
+    if c == 'free': return 'free changes'
+    if c == 'fee': return 'change fee ' + (money(r.get('change_fee')) or '')
+    return 'change rule not given'
+
+H2 = 'font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#5f6670;font-weight:700;margin:22px 0 8px 0;border-bottom:2px solid #d9dde2;padding:0 0 4px 0;'
+G = '<font color="#667085">'          # grey second line; short tags keep the email small enough to pass on exactly
+def table(rows):
+    """rows of cells (html, attrs); compact markup on purpose: one flight row is about 200 bytes"""
+    return '<table width="100%" cellpadding="5" cellspacing="0" style="font-size:14px;border-collapse:collapse">' + ''.join(
+        '<tr valign="top">' + ''.join(f'<td{" " + at if at else ""}>{c}</td>' for c, at in r) + '</tr>' for r in rows) + '</table>'
+
+def flight_list_html(title, L):
+    if not isinstance(L, dict): return f'<p style="margin:10px 0 4px 0;"><b>{e_(title)}</b>: could not be read.</p>'
+    rows = L.get('rows') or []; ok = bool(L.get('proven'))
+    badge = ('<span style="color:#1b7a43;font-weight:700;">list proven complete</span>' if ok
+             else '<span style="color:#b25a00;font-weight:700;">NOT proven complete</span>' + (f' ({e_(L.get("why"))})' if L.get('why') else ''))
+    h = f'<p style="margin:12px 0 4px 0;"><b>{e_(title)}</b>: {len(rows)} flight{"s" if len(rows) != 1 else ""}, {badge}</p>'
+    if not rows: return h + '<p style="margin:0 0 8px 0;color:#5f6670;">None found.</p>'
+    # the grey second line is set once on the table (font tag around it), not per cell, to keep each row short
+    body = []
+    for r in rows:
+        via = CITY.get(str(r.get('via')), str(r.get('via') or '?'))
+        body.append([(f'<b>{e_(t12(r.get("arrive")))}</b><br>leaves {e_(t12(r.get("depart")))}', 'nowrap'),
+                     (f'<b>{e_(AIRLINE.get(str(r.get("airline")), r.get("airline")))}</b><br>via {e_(via)}, {e_(lay(r.get("layover_min")))}', ''),
+                     (f'<b>{e_(money(r.get("price")) or "?")}</b><br>{e_(change_words(r))}', 'align="right" nowrap')])
+    return h + '<font color="#475467">' + table(body) + '</font>'
+
+def build_html(d, flights=None, car=None, stay=None, read=None, errs=None):
+    errs = errs or {}
+    out, home, rin, rout = D(d['out']), D(d['home']), D(d['room_in']), D(d['room_out'])
+    nights = (rout - rin).days; test = bool(d.get('test')); today_opt = bool(d.get('first_night_outside'))
+    P = 'margin:0 0 8px 0;'
+    o = ['<div style="font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.45;color:#1a1d21;max-width:600px;">']
+    if test: o.append('<div style="background:#f3e8ff;border-left:4px solid #7a3fb0;border-radius:6px;padding:10px 12px;margin:0 0 12px 0;"><b>THIS IS A TEST</b> of the lookups email. The dates are made up: there is no storm call behind it.</div>')
+    o.append('<div style="background:#14506b;color:#ffffff;border-radius:10px;padding:14px 16px;margin:0 0 14px 0;">'
+             '<div style="font-size:12px;letter-spacing:1px;text-transform:uppercase;opacity:0.85;margin:0 0 4px 0;">Storm watch lookups</div>'
+             f'<div style="font-size:19px;font-weight:700;line-height:1.3;">Room, flights and car for {e_(f(out))}</div></div>')
+    o.append(f'<p style="{P}">' + (f'Fly today ({e_(f(out))})' if today_opt else f'Fly <b>{e_(f(out))}</b>') + f', home <b>{e_(f(home))}</b> or later. Valley room {e_(f(rin))} to {e_(f(rout))} ({nights} night{"s" if nights != 1 else ""}).</p>')
+    o.append('<div style="background:#e9f5ee;border-left:4px solid #1b7a43;border-radius:6px;padding:10px 12px;margin:0 0 6px 0;"><b>Book in this order:</b> room, then flight, then car. No room that works: no trip.</div>')
+    o.append(f'<p style="margin:6px 0 0 0;font-size:13px;color:#5f6670;">' + (f'Read {e_(read)}. ' if read else '') + 'Prices move. You book; I only look.</p>')
+    # room
+    s = stay if isinstance(stay, dict) else {}
+    o.append(f'<div style="{H2}">1. Room</div>')
+    o.append(f'<p style="{P}"><b>Yosemite Valley Lodge, its own site.</b> The only place with its real rooms. I cannot read it; you can:</p>')
+    o.append(f'<p style="margin:0 0 6px 0;"><a href="{LODGE_URL}" style="display:inline-block;background:#14506b;color:#ffffff;text-decoration:none;font-weight:700;border-radius:8px;padding:10px 16px;">Open the Lodge\'s booking page</a></p>')
+    o.append(f'<p style="{P}">Pick: arrive <b>{e_(f(rin))}</b>, leave <b>{e_(f(rout))}</b>, 1 adult.</p>')
+    ev = s.get('expedia_valley'); ta = s.get('tripadvisor_lodge_lowest'); ep = s.get('el_portal')
+    o.append(f'<p style="margin:12px 0 4px 0;"><b>Booking sites</b> <span style="color:#5f6670;">(only a share of the rooms: empty here does not mean full)</span></p>')
+    rows = []
+    if isinstance(ev, list):
+        for x in hotels(ev, VALLEY):
+            n, v = x.split(': ', 1); rows.append([(e_(n) + f'<br>{G}Expedia</font>', ''), (e_(v), 'align="right"')])
+    else: rows.append([('Expedia, in the valley', ''), ('<font color="#a8261f">could not be read</font>', 'align="right"')])
+    rows.append([(f'Yosemite Valley Lodge<br>{G}Tripadvisor</font>', ''),
+                 (('<font color="#a8261f">could not be read</font>', 'align="right"') if ta is None else ('no price showing', 'align="right"') if not ta else (f'from {e_(money(ta))} for the stay, before taxes', 'align="right"'))])
+    o.append(table(rows))
+    o.append(f'<p style="margin:12px 0 4px 0;"><b>If the valley is full: El Portal</b> <span style="color:#5f6670;">(just outside the west gate on Highway 140; ordinary hotels, real prices)</span></p>')
+    if isinstance(ep, list) and ep:
+        o.append(table([[(e_(x.split(': ', 1)[0]), ''), (e_(x.split(': ', 1)[1]), 'align="right"')] for x in hotels(ep)]))
+    else: o.append(f'<p style="{P}color:#5f6670;">' + ('None showing.' if isinstance(ep, list) else 'Could not be read.') + '</p>')
+    if today_opt:
+        et = s.get('el_portal_tonight')
+        o.append(f'<p style="margin:12px 0 4px 0;"><b>Tonight ({e_(f(out))}) you sleep outside the park.</b> El Portal tonight:</p>')
+        if isinstance(et, list) and et: o.append(table([[(e_(x.split(': ', 1)[0]), ''), (e_(x.split(': ', 1)[1]), 'align="right"')] for x in hotels(et)]))
+        else: o.append(f'<p style="{P}color:#5f6670;">' + ('None showing; try Mariposa or Fresno.' if isinstance(et, list) else 'Could not be read; try El Portal, Mariposa or Fresno.') + '</p>')
+    # flights
+    o.append(f'<div style="{H2}">2. Flights</div>')
+    Ls = (flights or {}).get('lists') if isinstance(flights, dict) else None
+    if isinstance(Ls, dict):
+        o.append(f'<p style="{P}"><b>To Fresno, {e_(f(out))}</b> <span style="color:#5f6670;">(one connection, lands the same day, by arrival time)</span></p>')
+        o.append(flight_list_html('From National (DCA)', Ls.get('out_DCA'))); o.append(flight_list_html('From Dulles (IAD)', Ls.get('out_IAD')))
+        o.append(f'<p style="margin:16px 0 8px 0;"><b>Home, {e_(f(home))}</b></p>')
+        o.append(flight_list_html('To National (DCA)', Ls.get('home_DCA'))); o.append(flight_list_html('To Dulles (IAD)', Ls.get('home_IAD')))
+    else:
+        o.append(f'<p style="{P}color:#a8261f;">The flight lists could not be read' + (f' ({e_(errs["flights"])})' if errs.get('flights') else '') + '. Check the airlines yourself: National first, then Dulles, to Fresno.</p>')
+    o.append('<p style="margin:6px 0 0 0;font-size:13px;color:#5f6670;">Prices are the lowest fare on each flight; the changeable fare costs more and is not in my feed.</p>')
+    # car
+    o.append(f'<div style="{H2}">3. Car</div>')
+    o.append(f'<p style="{P}">Your Turo host, airport pickup {e_(f(out))}, return {e_(f(home))}.</p>')
+    cl = car_lines(car, d)
+    if cl is None: o.append(f'<p style="{P}color:#a8261f;">Her cars could not be read' + (f' ({e_(errs["car"])})' if errs.get('car') else '') + '. Open her page in the Turo app.</p>')
+    else:
+        rows = []; notes = []
+        for ln in cl:
+            m = re.match(r'^\s*(4WD|AWD)\s+(.*?)\s{2}(.*)$', ln)
+            if m: rows.append([(f'<b>{m.group(1)}</b>', 'nowrap'), (e_(m.group(2)), ''), (f'<b>{e_(m.group(3))}</b>', 'align="right" nowrap')])
+            else: notes.append(ln.strip())
+        if rows: o.append(table(rows))
+        for n in notes: o.append(f'<p style="{P}color:#5f6670;">{e_(n)}</p>')
+    o.append(f'<p style="{P}"><b>Chains:</b> add the chains extra when you book ($25 when you last paid). Every car of hers can have them.</p>')
+    o.append(f'<p style="{P}"><b>Hours:</b> any pickup or return hour is fine with her (lockbox, car parked at the airport). If Turo will not take your hour, book the nearest one and message her the real time.</p>')
+    if test: o.append('<p style="margin:16px 0 0 0;color:#7a3fb0;"><b>End of test.</b> Nothing here is a call to fly.</p>')
+    o.append('</div>')
+    return '\n'.join(o)
+
+def main():
+    a = sys.argv[1:]
+    d, e = load(a, '--dates')
+    if not isinstance(d, dict) or not d.get('lookups'):
+        print(json.dumps(dict(subject=None, body=None, error='no usable dates: ' + str(e or (d or {}).get('why'))))); sys.exit(1)
+    errs = {}
+    fl, errs['flights'] = load(a, '--flights'); car, errs['car'] = load(a, '--car'); stay, errs['stay'] = load(a, '--stay')
+    read = a[a.index('--read') + 1] if '--read' in a else None
+    try:
+        m = build(d, fl, car, stay, read, errs)
+        try: m['html'] = build_html(d, fl, car, stay, read, errs)
+        except Exception: m['html'] = None          # the plain text still goes out
+    except Exception as ex:
+        m = dict(subject='Storm watch lookups: could not be built', body=f"The lookups could not be put together ({type(ex).__name__}: {str(ex)[:80]}). The fly call you got stands as it was. Check the Lodge ({LODGE_URL}), the airlines and your Turo host yourself.")
+    print(json.dumps(m, indent=1))
+
+if __name__ == '__main__':
+    main()

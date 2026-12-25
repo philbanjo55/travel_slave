@@ -9,5 +9,9 @@ for t in "replay_fly.py --json results/replay_fly.json" test_watch_faults.py tes
   echo "$out" | grep '^FAIL'
   [ $code -ne 0 ] && fail=1
 done
+# the email layout must never change a word of the message
+d=$(mktemp -d); python3 test_message.py --dump "$d" >/dev/null 2>&1; out=$(python3 test_email_html.py "$d" 2>&1); code=$?; rm -rf "$d"
+echo "== test_email_html.py: exit $code  ($(echo "$out" | tail -1))"; echo "$out" | grep '^FAIL'
+[ $code -ne 0 ] && fail=1
 [ $fail -eq 0 ] && echo "ALL PASS" || echo "SOMETHING FAILED"
 exit $fail
