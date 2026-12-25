@@ -11,7 +11,7 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 1. #65 Stop page shows a borrowed temperature under the wrong time (the "Cunningham Cabin 13°F / 19°F" oddity): fixed and ON YOUR TEST APP since 24 Dec 11:26 PM ET (you: "ya ship it now and only undo if emulator fails"; work branch 8de81452). Emulator done 24 Dec 11:44 PM ET, it stays: the new check fails on the old app (28°F from Glacier View's 1:05 PM reading shown under 7:15 AM) and passes on the fixed app ("28°F at 1:05 PM"); every other check as in the run before (run 51721097790). DONE.
 
 **Done 24 Dec (you, late evening: "these all seem done"), each with an automatic check still to come**
-- #60 Last-day fix: live on every trip; first real closing tonight, checked 25 Dec 9:20 AM ET.
+- #60 Last-day fix: live on every trip. CHECKED 25 Dec 9:20 AM ET, all as planned: the three practice runs stayed open through their last day and closed at local midnight (robot and Teton Live 12:00 AM Mountain, Yosemite training 12:00 AM Pacific, each at its last night); the new rounds started five minutes later with the first evening's plan and the week's plans; the real trip's run is still open and waiting for 28 Dec.
 - #62 Peaks reading less strict: live for the seven valley cameras, the app's words ("tips in cloud") on your phone; checked on the mornings of 25, 26 and 27 Dec, and you hear only if it should go back.
 - #64 Dawn camera pictures: on (three extra tries an hour); first real sunrise checked 25 Dec 9:50 AM ET.
 - #56 Map of the shots for Mon 28 Dec: you marked it done on the board (24 Dec: "skip that"). Every stop now has its shooting order instead (#61).
