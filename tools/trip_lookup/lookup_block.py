@@ -7,9 +7,9 @@ DATES   = output of fly_dates.py.
 FLIGHTS = output of flights_block.py build (uses its "text").
 CAR     = output of turo_host.js (uses snow_list, page_text, two_wheel_drive_left_out, note).
 STAY    = written by the session from the connector answers, numbers only, null where a search failed:
-  {"expedia_valley": [{"name": "Yosemite Valley Lodge", "nightly": 480, "total": 2402}, ...] | null,
-   "tripadvisor_lodge_lowest": 1831 | 0 (found, no price) | null (not read),
-   "el_portal": [{"name": "Cedar Lodge", "nightly": 239, "total": 1085}, ...] | null,
+  {"expedia_valley": [{"name": "Yosemite Valley Lodge", "nightly": 480, "total": 2402, "url": "https://..."}, ...] | null,
+   "tripadvisor_lodge_lowest": 1831 | 0 (found, no price) | null (not read), "tripadvisor_url": "https://..." | null,
+   "el_portal": [{"name": "Cedar Lodge", "nightly": 239, "total": 1085, "url": "https://..."}, ...] | null,
    "el_portal_tonight": [...] | null        (only for a fly-today option: one night, tonight),
    "lodge_site": {"checked": "Fri 25 Dec, 6:20 PM ET", "checked_date": "2026-12-25",
                   "nights": [{"date": "2027-01-12", "lodge": "Open|Limited|No", "ahwahnee": "...", "curry": "..."}, ...]} | null}
@@ -31,6 +31,16 @@ def load(a, key):
 
 LODGE_URL = 'https://www.travelyosemite.com/stay/yosemite-valley-lodge'
 VALLEY = ('Yosemite Valley Lodge', 'Curry Village', 'The Ahwahnee')
+
+def link_ok(u): return isinstance(u, str) and u.startswith('https://') and len(u) < 600 and not any(c in u for c in '"<> \n')
+def flights_url(o, d, day):
+    """a Google Flights search for one direction on one day (a search link, not a booking link)"""
+    return f"https://www.google.com/travel/flights?q=Flights%20from%20{o}%20to%20{d}%20on%20{day}%20one%20way"
+AIRLINE_SITES = [('American', 'https://www.aa.com'), ('United', 'https://www.united.com'), ('Alaska', 'https://www.alaskaair.com'), ('Delta', 'https://www.delta.com'), ('Southwest', 'https://www.southwest.com')]
+
+def hotel_links(rows):
+    """{lower-case name: url} for rows that carry a usable https link"""
+    return {str(r['name']).strip().lower(): r['url'] for r in (rows or []) if isinstance(r, dict) and r.get('name') and link_ok(r.get('url'))}
 
 def hotels(rows, want=None):
     """'Name $480 a night, $2,402 total · ...'; with want: every wanted name, 'not showing' when absent"""
@@ -122,12 +132,15 @@ def build(d, flights=None, car=None, stay=None, read=None, errs=None):
     ft = (flights or {}).get('text') if isinstance(flights, dict) else None
     L.append(ft.rstrip() if ft else "The flight lists could not be read" + (f" ({errs['flights']})" if errs.get('flights') else '') + ". Check the airlines yourself: National first, then Dulles, to Fresno.")
     L.append("Prices are the lowest fare on each flight; the changeable fare costs more and is not in my feed.")
+    L.append(f"Search links (Google Flights): from National {flights_url('DCA', 'FAT', out)} ; from Dulles {flights_url('IAD', 'FAT', out)}")
+    L.append(f"Home: to National {flights_url('FAT', 'DCA', home)} ; to Dulles {flights_url('FAT', 'IAD', home)}")
     L.append('')
     # ---------------------------------------------------------------- car
     L.append(f"CAR (your Turo host, airport pickup {f(out)}, return {f(home)})")
     cl = car_lines(car, d)
     if cl is None: L.append("  Her cars could not be read" + (f" ({errs['car']})" if errs.get('car') else '') + ". Open her page in the Turo app.")
     else: L.extend(cl)
+    if isinstance(car, dict) and link_ok(car.get('host_url')): L.append("  Her cars for these dates: " + car['host_url'])
     L.append("  Add the chains extra when you book ($25 when you last paid). Every car of hers can have them.")
     L.append("  Any pickup or return hour is fine with her (lockbox, car parked at the airport). If Turo will not take your hour, book the nearest one and message her the real time.")
     if test: L += ['', "End of test. Nothing here is a call to fly."]
@@ -213,15 +226,19 @@ def build_html(d, flights=None, car=None, stay=None, read=None, errs=None):
     o.append(f'<p style="margin:12px 0 4px 0;"><b>Booking sites</b> <span style="color:#5f6670;">(only a share of the rooms: empty here does not mean full)</span></p>')
     rows = []
     if isinstance(ev, list):
+        hl = hotel_links(ev)
         for x in hotels(ev, VALLEY):
-            n, v = x.split(': ', 1); rows.append([(e_(n) + f'<br>{G}Expedia</font>', ''), (e_(v), 'align="right"')])
+            n, v = x.split(': ', 1); u = next((hl[k] for k in hl if k == n.lower() or n.lower() in k), None)
+            rows.append([((f'<a href="{u}">{e_(n)}</a>' if u else e_(n)) + f'<br>{G}Expedia</font>', ''), (e_(v), 'align="right"')])
     else: rows.append([('Expedia, in the valley', ''), ('<font color="#a8261f">could not be read</font>', 'align="right"')])
-    rows.append([(f'Yosemite Valley Lodge<br>{G}Tripadvisor</font>', ''),
+    tu = s.get('tripadvisor_url')
+    rows.append([((f'<a href="{tu}">Yosemite Valley Lodge</a>' if link_ok(tu) else 'Yosemite Valley Lodge') + f'<br>{G}Tripadvisor</font>', ''),
                  (('<font color="#a8261f">could not be read</font>', 'align="right"') if ta is None else ('no price showing', 'align="right"') if not ta else (f'from {e_(money(ta))} for the stay, before taxes', 'align="right"'))])
     o.append(table(rows))
     o.append(f'<p style="margin:12px 0 4px 0;"><b>If the valley is full: El Portal</b> <span style="color:#5f6670;">(just outside the west gate on Highway 140; ordinary hotels, real prices)</span></p>')
     if isinstance(ep, list) and ep:
-        o.append(table([[(e_(x.split(': ', 1)[0]), ''), (e_(x.split(': ', 1)[1]), 'align="right"')] for x in hotels(ep)]))
+        hl = hotel_links(ep)
+        o.append(table([[((f'<a href="{hl[x.split(": ", 1)[0].lower()]}">{e_(x.split(": ", 1)[0])}</a>' if x.split(': ', 1)[0].lower() in hl else e_(x.split(': ', 1)[0])), ''), (e_(x.split(': ', 1)[1]), 'align="right"')] for x in hotels(ep)]))
     else: o.append(f'<p style="{P}color:#5f6670;">' + ('None showing.' if isinstance(ep, list) else 'Could not be read.') + '</p>')
     if today_opt:
         et = s.get('el_portal_tonight')
@@ -233,9 +250,13 @@ def build_html(d, flights=None, car=None, stay=None, read=None, errs=None):
     Ls = (flights or {}).get('lists') if isinstance(flights, dict) else None
     if isinstance(Ls, dict):
         o.append(f'<p style="{P}"><b>To Fresno, {e_(f(out))}</b> <span style="color:#5f6670;">(one connection, lands the same day, by arrival time)</span></p>')
-        o.append(flight_list_html('From National (DCA)', Ls.get('out_DCA'))); o.append(flight_list_html('From Dulles (IAD)', Ls.get('out_IAD')))
+        btn = lambda u, label: f'<a href="{u}" style="display:inline-block;background:#14506b;color:#ffffff;text-decoration:none;font-weight:700;border-radius:8px;padding:8px 12px;margin:2px 4px 6px 0;font-size:14px;">{label}</a>'
+        o.append(flight_list_html('From National (DCA)', Ls.get('out_DCA'))); o.append('<p style="margin:2px 0 8px 0;">' + btn(flights_url('DCA', 'FAT', out), 'Search National to Fresno') + '</p>')
+        o.append(flight_list_html('From Dulles (IAD)', Ls.get('out_IAD'))); o.append('<p style="margin:2px 0 8px 0;">' + btn(flights_url('IAD', 'FAT', out), 'Search Dulles to Fresno') + '</p>')
         o.append(f'<p style="margin:16px 0 8px 0;"><b>Home, {e_(f(home))}</b></p>')
-        o.append(flight_list_html('To National (DCA)', Ls.get('home_DCA'))); o.append(flight_list_html('To Dulles (IAD)', Ls.get('home_IAD')))
+        o.append(flight_list_html('To National (DCA)', Ls.get('home_DCA'))); o.append('<p style="margin:2px 0 8px 0;">' + btn(flights_url('FAT', 'DCA', home), 'Search Fresno to National') + '</p>')
+        o.append(flight_list_html('To Dulles (IAD)', Ls.get('home_IAD'))); o.append('<p style="margin:2px 0 8px 0;">' + btn(flights_url('FAT', 'IAD', home), 'Search Fresno to Dulles') + '</p>')
+        o.append('<p style="margin:6px 0 4px 0;">The search buttons open Google Flights for that day. To book direct: ' + ' · '.join(f'<a href="{u}">{n}</a>' for n, u in AIRLINE_SITES) + '.</p>')
     else:
         o.append(f'<p style="{P}color:#a8261f;">The flight lists could not be read' + (f' ({e_(errs["flights"])})' if errs.get('flights') else '') + '. Check the airlines yourself: National first, then Dulles, to Fresno.</p>')
     o.append('<p style="margin:6px 0 0 0;font-size:13px;color:#5f6670;">Prices are the lowest fare on each flight; the changeable fare costs more and is not in my feed.</p>')
@@ -252,6 +273,8 @@ def build_html(d, flights=None, car=None, stay=None, read=None, errs=None):
             else: notes.append(ln.strip())
         if rows: o.append(table(rows))
         for n in notes: o.append(f'<p style="{P}color:#5f6670;">{e_(n)}</p>')
+    if isinstance(car, dict) and link_ok(car.get('host_url')):
+        o.append(f'<p style="margin:2px 0 8px 0;"><a href="{car["host_url"]}" style="display:inline-block;background:#14506b;color:#ffffff;text-decoration:none;font-weight:700;border-radius:8px;padding:8px 12px;margin:2px 4px 6px 0;font-size:14px;">Open her cars for these dates</a></p>')
     o.append(f'<p style="{P}"><b>Chains:</b> add the chains extra when you book ($25 when you last paid). Every car of hers can have them.</p>')
     o.append(f'<p style="{P}"><b>Hours:</b> any pickup or return hour is fine with her (lockbox, car parked at the airport). If Turo will not take your hour, book the nearest one and message her the real time.</p>')
     if test: o.append('<p style="margin:16px 0 0 0;color:#7a3fb0;"><b>End of test.</b> Nothing here is a call to fly.</p>')

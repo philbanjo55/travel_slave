@@ -19,7 +19,8 @@ const { chromium } = require('playwright');
   if (await more.count()) { await more.first().click(); await p.waitForTimeout(8000); }
   const txt = (await p.evaluate(() => document.body.innerText)).replace(/\s+/g, ' ');
   const i = txt.indexOf('Vehicles ('), j = txt.indexOf('Reviews ');
-  const out = { status: r.status(), page_text: i >= 0 ? txt.slice(i, j > i ? j : i + 3000) : txt.slice(0, 400), vehicles: [] };
+  // host_url holds the private host id: it goes only into Phil's own email (lookup_block.py), never into the repo or a log
+  const out = { host_url: url, status: r.status(), page_text: i >= 0 ? txt.slice(i, j > i ? j : i + 3000) : txt.slice(0, 400), vehicles: [] };
   // The host said (25 Dec 2026) her Toyota 4Runner has left the fleet and a booking of it will be cancelled: never list it.
   for (const v of ((found && (found.vehicles || found.list)) || [])) {
     if (/4\s?runner/i.test(String(v.model))) { (out.left_out = out.left_out || []).push('Toyota 4Runner: no longer in her fleet, a booking would be cancelled'); continue; }

@@ -36,10 +36,10 @@ check('fly dates: an unreadable input never asks for lookups', json.loads(r.stdo
 # ---- the email
 fl = json.loads(subprocess.run([sys.executable, '-I', os.path.join(HERE, 'flights_block.py'), 'build', '--dir', os.path.join(tmp, 'test_B'), '--out', '2026-12-26', '--home', '2026-12-31'], capture_output=True, text=True).stdout)
 d = dict(lookups=True, kind='fly', out='2026-12-26', home='2026-12-31', room_in='2026-12-26', room_out='2026-12-31', first_night_outside=False)
-car = dict(page_text='Vehicles (3) Ram 1500 2023 5 4 5.0 (156) $365$354 total Mazda CX-9 2022 6 2 4.94 (73) $264$237 total', two_wheel_drive_left_out=7,
+car = dict(host_url='https://turo.com/us/en/drivers/000?startDate=12%2F26%2F2026', page_text='Vehicles (3) Ram 1500 2023 5 4 5.0 (156) $365$354 total Mazda CX-9 2022 6 2 4.94 (73) $264$237 total', two_wheel_drive_left_out=7,
            snow_list=[dict(drive='4WD', car='2023 Ram 1500', daily=65.4, trips=156, id=1), dict(drive='AWD', car='2022 Mazda CX-9', daily=42.4, trips=73, id=2), dict(drive='AWD', car='2022 Jeep Compass', daily=43.7, trips=199, id=3)])
-stay = dict(expedia_valley=[dict(name='Curry Village', nightly=120, total=545)], tripadvisor_lodge_lowest=0,
-            el_portal=[dict(name='Cedar Lodge', nightly=239, total=1085)],
+stay = dict(expedia_valley=[dict(name='Curry Village', nightly=120, total=545, url='https://www.expedia.com/.h1.Hotel-Information?chkin=2026-12-26')], tripadvisor_lodge_lowest=0, tripadvisor_url='https://www.tripadvisor.com/Hotel_Review-x',
+            el_portal=[dict(name='Cedar Lodge', nightly=239, total=1085, url='javascript:alert(1)')],
             lodge_site=dict(checked='Fri 25 Dec, 6:20 PM ET', checked_date='2026-12-25', nights=[dict(date='2026-12-26', lodge='No', ahwahnee='Limited', curry='Open'), dict(date='2026-12-30', lodge='Open', ahwahnee='Open', curry='Open')]))
 m = B.build(d, fl, car, stay, '7:31 AM ET'); h = B.build_html(d, fl, car, stay, '7:31 AM ET'); body = m['body']
 n_rows = sum(len(fl['lists'][k]['rows']) for k in fl['lists'])
@@ -53,7 +53,8 @@ check('email: every flight of the four lists is in the HTML', h.count('<br>leave
 check('email: proven and not-proven lists are marked', h.count('list proven complete') == 3 and h.count('NOT proven complete') == 1 and 'United has more than the search returns' in h)
 check('email: flights in the plain text too', 'From National (DCA): 9 flights, list proven complete' in body and 'NOT proven complete' in body)
 check('email: car order 4WD then AWD, totals from her page, a price fallback, chains and hours', body.index('4WD  2023 Ram 1500  $354 total') < body.index('AWD  2022 Mazda CX-9  $237 total') < body.index('AWD  2022 Jeep Compass  about $44 a day') and '$25' in body and 'Any pickup or return hour' in body and 'Not listed: 7 two-wheel-drive cars' in body)
-check('email: no seat counts, no script, balanced tables, small enough to pass on exactly', 'seats' not in h.lower() and '<script' not in h and h.count('<table') == h.count('</table>') and h.count('<div') == h.count('</div>') and len(h) < 24000, len(h))
+check('email: links: four flight searches, the airlines, her cars for the dates, Expedia and Tripadvisor; a bad link is dropped', h.count('https://www.google.com/travel/flights?q=Flights%20from%20') == 4 and 'from%20DCA%20to%20FAT%20on%202026-12-26' in h and 'from%20FAT%20to%20IAD%20on%202026-12-31' in h and 'https://www.aa.com' in h and 'https://turo.com/us/en/drivers/000' in h and 'https://turo.com/us/en/drivers/000' in body and '<a href="https://www.expedia.com/.h1.Hotel-Information?chkin=2026-12-26">Curry Village</a>' in h and '<a href="https://www.tripadvisor.com/Hotel_Review-x">' in h and 'javascript:' not in h and 'google.com/travel/flights' in body)
+check('email: no seat counts, no script, balanced tables, small enough to pass on exactly', 'seats' not in h.lower() and '<script' not in h and h.count('<table') == h.count('</table>') and h.count('<div') == h.count('</div>') and len(h) < 26000, len(h))
 m2 = B.build(d, None, None, None, None, dict(flights='not given', car='node failed')); h2 = B.build_html(d, None, None, None, None, dict(flights='not given', car='node failed'))
 check('email: with nothing read, every part says so and the email is still built', 'flight lists could not be read' in m2['body'] and 'Her cars could not be read (node failed)' in m2['body'] and m2['body'].count('could not be read') >= 5 and 'could not be read' in h2 and B.LODGE_URL in m2['body'])
 m3 = B.build(d, {'lists': 'x'}, {'snow_list': 'junk'}, {'expedia_valley': 'junk', 'el_portal': 5, 'lodge_site': {'nights': 'x'}}, None)
