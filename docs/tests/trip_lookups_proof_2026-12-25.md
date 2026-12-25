@@ -52,3 +52,10 @@ About 46 read-only searches, one-way DCA / IAD to Fresno, Tue 12 Jan 2027 (and 2
 - **Next day (26 Dec):** same behaviour.
 - **Odd fields:** seats_left is 0 on every United option (not a real count); one Alaska flight appeared twice at two prices; United "1 stop" through-flights have three legs; no booking link or offer id per option.
 - One-stop options seen for 12 Jan, lowest fare: from DCA 05:00, 07:00, 10:01, 10:25, 10:59 (Alaska), 11:55, 13:45, 15:30 (American) and 16:10 (United), mostly $228; from Dulles 06:00, 08:15, 09:27, 09:49, 12:35 (two), 12:43, 12:45, 14:11, 16:15 (two) on United, 07:00 American, 07:05 Delta, mostly $228.
+
+## The host's answers (Turo message, 25 Dec 2026, 4:34 PM her time, sent by Phil)
+- Chains: all her vehicles have chains that can be rented with them.
+- The 4Runner has left the fleet; the listing is still up; a booking would be cancelled. The lookup now leaves it out.
+- Return: any time that suits (lockboxes). Pickup: the car is parked at the airport, take it when you land.
+- So the "No cars available" her page shows for a return before 7 AM or a pickup after 10 PM is the page, not her. Not yet tested: whether Turo's checkout accepts those hours. The lookup re-checks at daytime hours and says to book the nearest accepted hour and tell her the real time.
+- Still not visible from here: the chains price.
