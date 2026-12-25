@@ -8,11 +8,11 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 ## Open list (24 Dec, evening ET): everything not finished, in order
 
 **Before the trip (Mon 28 Dec)**
-1. #62 Peaks reading less strict: LIVE 24 Dec evening for the seven valley cameras; watched on the mornings of 25, 26 and 27 Dec. Still to make: the app's words ("tips in cloud"), with a before / after picture.
+1. #62 Peaks reading less strict: LIVE 24 Dec evening for the seven valley cameras; watched on the mornings of 25, 26 and 27 Dec. The app's words ("tips in cloud"): you said "yes put them in" to the before / after picture; server part live, emulator test running, then your phone.
 2. #64 Dawn camera pictures: ON since 24 Dec about 8 PM ET (three extra tries an hour); first real sunrise 25 Dec.
 3. #56 Map of the shots for Mon 28 Dec: to do, when you say so.
 4. #61 Moulton barn shots, 10 down to 8: your call.
-5. #35 Which app you carry on the trip: your call (was due 21 Dec).
+5. #35 Which app you carry on the trip: DECIDED 24 Dec evening (you: "yes the TEST app").
 6. #34 Readiness check: run 24 Dec, all OK except the small notes on that item.
 
 **Watching**
@@ -22,7 +22,7 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 - #36 The real trip: the nightly watchdog checks that each evening's plan was made.
 
 **After the trip / Yosemite (your calls):** Y64 fly-call email lookups, Y57 storm chase SOP, Y65 one trip a winter.
-**Open work, not urgent:** #57 next release to your Mac (label fix + Re-plan bar fix), F7 Faroes Live stuck, #11, #17, #37 to #40.
+**Open work, not urgent:** #57 next release to your Mac (label fix + Re-plan bar fix), F7 Faroes Live stuck. (#11, #17, #37 to #40 left the list 24 Dec: you had ticked them off on the board.)
 <!-- /OPEN-LIST -->
 
 ## Now: being worked on
@@ -90,6 +90,3 @@ Shipped 7 Dec evening: #41 Tell T resent-request guard (t-notes, live ~9:15 PM E
 ## Later (parked)
 - **#52 Trip note: metering snow (TMax 100 / 400):** spot the sunlit snow, open up 2 stops (Zone VII), shoot; bracket the same shot at +3. Normal development for both, pick the better one at the scan. Phone: tap the snow, +1 to +1.5.
 - **F7 Faroes Live planner stuck:** its live T run has been in error since 15 Dec (statement timeout), weather refresh last ran 14 Dec. Parked until Teton work is done.
-
-- #11 App walk-through, next sweep: `docs/tests/app_sense_tour/PARKED.md`.
-- #17 Ideal light / sunrise-sunset per shot (parked 19 Nov).
