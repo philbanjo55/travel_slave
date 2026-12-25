@@ -59,3 +59,16 @@ About 46 read-only searches, one-way DCA / IAD to Fresno, Tue 12 Jan 2027 (and 2
 - Return: any time that suits (lockboxes). Pickup: the car is parked at the airport, take it when you land.
 - So the "No cars available" her page shows for a return before 7 AM or a pickup after 10 PM is the page, not her. Not yet tested: whether Turo's checkout accepts those hours. The lookup re-checks at daytime hours and says to book the nearest accepted hour and tell her the real time.
 - Still not visible from here: the chains price.
+
+## Car list, settled (Phil, 25 Dec: "25 for chains. Just sort 4dw, then awd, by price. Whoever works best in snow you know")
+Test 12 Jan 1 PM to 17 Jan 10 AM, airport pickup, totals as her page shows them:
+
+| Drive | Car | Total | Trips |
+|---|---|---|---|
+| 4WD | 2023 Ram 1500 | $354 | 156 |
+| 4WD | 2023 Ram 1500 | $361 | 143 |
+| AWD | 2022 Mazda CX-9 | $237 | 73 |
+| AWD | 2022 Jeep Compass | $241 | 199 |
+| AWD | 2022 Jeep Compass | $241 | 180 |
+
+Seven two-wheel-drive cars left out; the Wrangler was not free those dates; the 4Runner is never listed. Chains $25, added at booking. All five carry Turo's all-wheel-drive badge (same trip counts in the Turo search filtered to all-wheel drive). Turo has one badge for 4WD and AWD: the split is by model.

@@ -21,7 +21,8 @@ Yosemite Valley Lodge, tomorrow night through Sat night (5 nights):
 Car, your Turo host (airport pickup tomorrow to Sun):
 - Your Jeep Wrangler: taken   [or: free, $___ total]
 - Free: Mazda CX-9 $237 · Jeep Compass $241 (two) · Ram 1500 $350 / $358
-- Chains: every one of her cars can be rented with chains (her answer, 25 Dec 2026); it is a paid Extra, add it when you book. I cannot see the price from here.
+- Order of the car list: 4WD first, then AWD, cheapest first inside each (you, 25 Dec 2026). Two-wheel-drive cars are not listed.
+- Chains: every one of her cars can be rented with chains (her answer, 25 Dec 2026); a paid Extra, $25 when you last paid. Add it when you book.
 - Hours: she said pickup and return work at any hour (car parked at the airport, lockbox). If Turo will not take your hour, book the nearest hour it accepts and message her the real time.
 - Her 4Runner has left the fleet (the listing is still up): never book it, it would be cancelled.
 ---

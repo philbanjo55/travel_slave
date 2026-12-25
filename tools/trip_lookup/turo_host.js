@@ -38,6 +38,19 @@ const { chromium } = require('playwright');
       out.note = again.vehicles.length ? 'No cars at the hours asked, but cars are free for these dates at 10 AM both ends: only the hours on her page are in the way. She said (25 Dec 2026) pickup and return work at any hour (car parked at the airport, lockbox). If Turo will not take the hour, book the nearest hour it accepts and tell her the real time.' : 'No cars for these dates at any hour tried.';
     } catch (e) { out.note = 'daytime re-check failed: ' + String(e).slice(0, 120); }
   }
+  // Phil's order for the car list (25 Dec 2026): "Just sort 4dw, then awd, by price. Whoever works best in snow."
+  // Turo has one badge for both; the split is by model: true 4WD (transfer case) first, then AWD crossovers. Her cars of
+  // these models all carry Turo's all-wheel-drive badge (checked against the Turo search, 25 Dec 2026). Two-wheel-drive
+  // cars are counted, not listed. Chains: a paid Extra on every car of hers, $25 when Phil last paid: add it at booking.
+  const DRIVE = [[/wrangler|gladiator|ram\s?1500|tacoma|bronco(?! sport)/i, '4WD'], [/compass|cx-9|outback|cr-v|rav4|sorento|santa fe|passport/i, 'AWD']];
+  const cls = v => { const m = `${v.make} ${v.model}`; for (const [re, k] of DRIVE) if (re.test(m)) return k; return null; };
+  const src = out.vehicles.length ? out.vehicles : ((out.daytime_check && out.daytime_check.vehicles) || []);
+  const rank = { '4WD': 0, 'AWD': 1 };
+  out.snow_list = src.map(v => ({ ...v, drive: cls(v) })).filter(v => v.drive)
+    .sort((x, y) => rank[x.drive] - rank[y.drive] || (x.daily || 1e9) - (y.daily || 1e9))
+    .map(v => ({ drive: v.drive, car: `${v.year} ${v.make} ${v.model}`, daily: v.daily, trips: v.trips, id: v.id }));
+  out.two_wheel_drive_left_out = src.length - out.snow_list.length;
+  out.chains = 'Paid Extra on every car of hers, $25 when last paid. Add it when you book.';
   console.log(JSON.stringify(out, null, 1));
   await b.close();
 })();
