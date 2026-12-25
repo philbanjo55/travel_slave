@@ -1,0 +1,4 @@
+Fixed 24 Dec 2026 evening ET, before Phil answered. Out = 1, tips = 0.5, hidden = 0. Pictures he marks "can't tell" are left out.
+Per picture, distance between Phil and each reading; the reading with the smaller average distance over the 24 disagreements wins.
+Also reported: exact matches of the new reading over all 30; "hidden" by Phil but "out" by the new reading (the bad mistake); same for the old.
+Weak spot known beforehand: old can never say tips, so every tips answer costs it 0.5. So also report only the pictures Phil calls out or hidden.

@@ -8,7 +8,7 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 ## Open list (24 Dec, evening ET): everything not finished, in order
 
 **Before the trip (Mon 28 Dec)**
-1. #62 Peaks reading less strict: full range of tests done 24 Dec; waits for your OK to switch on. After that: the app's words ("tips in cloud"), with a before / after picture.
+1. #62 Peaks reading less strict: full range of tests done 24 Dec; now you judge 30 pictures by eye (page "Peaks by your eye"), then your OK to switch on. After that: the app's words ("tips in cloud"), with a before / after picture.
 2. #64 Dawn camera pictures: fix ready; waits for your go-ahead. Go live together with #62 (same camera reader).
 3. #56 Map of the shots for Mon 28 Dec: to do.
 4. #61 Moulton barn shots, 10 down to 8: your call.
