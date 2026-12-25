@@ -18,7 +18,7 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 **Watching**
 - #60 Last-day fix: first real closing is tonight; checked 25 Dec 9:20 AM ET.
 - Camera saving after the database slowdown on 24 Dec afternoon.
-- #63 Claude budget: $217 of $250 on 24 Dec, about $5 a day; back to $200 for January (31 Dec evening).
+- #63 Claude budget: $220 of $260 on 24 Dec (you: "raise it by $10"), about $5 a day; back to $200 for January (31 Dec evening).
 - #36 The real trip: the nightly watchdog checks that each evening's plan was made.
 
 **After the trip / Yosemite (your calls):** Y64 fly-call email lookups, Y57 storm chase SOP, Y65 one trip a winter.
@@ -77,7 +77,7 @@ Shipped 7 Dec evening: #41 Tell T resent-request guard (t-notes, live ~9:15 PM E
 ## Decision needed (you)
 
 **URGENT for the Tetons trip (found 24 Dec):**
-- **#63 Claude reading budget: DONE** (you, 24 Dec: "Yes, raise it by $50"): December's limit is $250 since 5:40 PM ET; a day costs about $4-5, so it lasts past 31 Dec. Teton cameras saved and read again at 5:44 PM ET. January goes back to $200 (reminder set for 31 Dec evening). Separate cause found: nothing was saved from about 3 to 5 PM ET because the database had used up its disk allowance (several heavy analyses at once).
+- **#63 Claude reading budget: DONE** (you, 24 Dec: "Yes, raise it by $50"): December's limit was $250 from 5:40 PM ET, and $260 since about 8 PM ET ("raise it by $10"); a day costs about $5, so it should last to 31 Dec. Teton cameras saved and read again at 5:44 PM ET. January goes back to $200 (reminder set for 31 Dec evening). Separate cause found: nothing was saved from about 3 to 5 PM ET because the database had used up its disk allowance (several heavy analyses at once).
 - **#64 Dawn camera pictures:** cause found (the hourly camera run dies at dawn when the Faroes and the Tetons are both in daylight; on 9 December mornings only 2 Teton cameras were saved). Fix ready: three extra passes an hour. Needs your go-ahead to switch on.
 
 **NEXT, after your nap, one at a time and in this order (you, 24 Dec: "do not forget 1-4 ... the thing we need to do next"):**
