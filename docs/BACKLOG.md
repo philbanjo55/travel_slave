@@ -14,12 +14,19 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 4. #61 Moulton barn shots, 10 down to 8: your call.
 5. #35 Which app you carry on the trip: DECIDED 24 Dec evening (you: "yes the TEST app").
 6. #34 Readiness check: run 24 Dec, all OK except the small notes on that item.
+7. #65 Stop page shows a borrowed temperature under the wrong time (the "Cunningham Cabin 13°F / 19°F" oddity): cause found, fix built and tested (12 of 12), before / after picture sent; waiting for your OK, then the emulator.
+8. #66 Five trip dinners had no map location: DONE 24 Dec evening (Bapp, FIGS, The Kitchen, Hand Fire Pizza, Gather; backup kept).
 
 **Watching**
 - #60 Last-day fix: first real closing is tonight; checked 25 Dec 9:20 AM ET.
 - Camera saving after the database slowdown on 24 Dec afternoon.
-- #63 Claude budget: $220 of $260 on 24 Dec (you: "raise it by $10"), about $5 a day; back to $200 for January (31 Dec evening).
+- #63 Claude budget: $220.19 of $260 on 24 Dec evening (you: "raise it by $10"); the cameras cost about $4.80 a day, so about $5 to spare on 31 Dec. No more test reads this month. Back to $200 for January (31 Dec evening).
 - #36 The real trip: the nightly watchdog checks that each evening's plan was made.
+
+**Looked at 24 Dec late evening (you: "Do all of these"), no change needed**
+- #62 side cameras stay on the old reading: on your own 20 side-camera pictures the old reading matched you on 13, the new on 12 (Hatchet: old 4 of 4, new 1 of 4).
+- #62 dark or broken pictures: every reader of the cameras (T's vote, the day check, the streak line, the app's "cameras now") already leaves them out; in December one dim picture voted, a pre-sunrise one read correctly.
+- "No answer from T" seen once (24 Dec 11:00 AM ET, emulator): a pretend fault another test had switched on; the request never left the emulator. On the trip the same words mean no answer in 20 s on a weak signal: nothing was changed, tap to try again.
 
 **After the trip / Yosemite (your calls):** Y64 fly-call email lookups, Y57 storm chase SOP, Y65 one trip a winter.
 **Open work, not urgent:** #57 next release to your Mac (label fix + Re-plan bar fix), F7 Faroes Live stuck. (#11, #17, #37 to #40 left the list 24 Dec: you had ticked them off on the board.)
