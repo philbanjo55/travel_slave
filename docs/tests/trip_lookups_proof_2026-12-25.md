@@ -38,3 +38,6 @@ Expedia connector, DCA only (`filter_nearby_airport`), 1 traveller.
 - Lodge: reading travelyosemite.com needs a browser on Phil's own computer (no computer is shared with cloud sessions
   today: Claude desktop app, Settings, Claude Code, Remote Control).
 - Chains: a one-time answer from the host, written into the notes.
+
+## After the run (Phil, 25 Dec)
+"The chains are additional options I had to pay extra." So chains are a paid Extra chosen at booking on her cars. Extras and their prices show only on each car's listing page and at checkout, which a cloud session cannot open (bot check). The email line becomes: "Chains: a paid Extra, add it when you book." Open with the host: whether every AWD / 4WD car of hers offers it and the price; returns before 7 AM; pickups after 10 PM.

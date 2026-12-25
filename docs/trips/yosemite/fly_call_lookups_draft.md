@@ -21,7 +21,7 @@ Yosemite Valley Lodge, tomorrow night through Sat night (5 nights):
 Car, your Turo host (airport pickup tomorrow to Sun):
 - Your Jeep Wrangler: taken   [or: free, $___ total]
 - Free: Mazda CX-9 $237 · Jeep Compass $241 (two) · Ram 1500 $350 / $358
-- Chains: confirm with her in the app when you book.
+- Chains: a paid Extra on her cars (you, 25 Dec 2026). Add it when you book; I cannot see Extras or their price from here.
 ---
 
 ## What each line rests on
