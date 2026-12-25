@@ -12,8 +12,8 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 
 **Done 24 Dec (you, late evening: "these all seem done"), each with an automatic check still to come**
 - #60 Last-day fix: live on every trip. CHECKED 25 Dec 9:20 AM ET, all as planned: the three practice runs stayed open through their last day and closed at local midnight (robot and Teton Live 12:00 AM Mountain, Yosemite training 12:00 AM Pacific, each at its last night); the new rounds started five minutes later with the first evening's plan and the week's plans; the real trip's run is still open and waiting for 28 Dec.
-- #62 Peaks reading less strict: live for the seven valley cameras, the app's words ("tips in cloud") on your phone; checked on the mornings of 25, 26 and 27 Dec, and you hear only if it should go back.
-- #64 Dawn camera pictures: on (three extra tries an hour); first real sunrise checked 25 Dec 9:50 AM ET.
+- #62 Peaks reading less strict: live for the seven valley cameras, the app's words ("tips in cloud") on your phone; checked on the mornings of 25, 26 and 27 Dec, and you hear only if it should go back. First live hour seen 25 Dec 9:50 AM ET (the 7:37 AM Mountain pictures, 20 min before sunrise): all seven valley cameras read "tips in cloud", the side cameras kept the old yes / no, no read errors, T's vote says tips in cloud.
+- #64 Dawn camera pictures: on (three extra tries an hour). CHECKED 25 Dec 9:50 AM ET: 20 Teton cameras saved in the 7 AM Mountain hour, 17 read (the others are paused or stuck cameras); three of them (Beringia, Cody Bowl, Spring Creek) came in on the second try at :43. Every run since midnight succeeded.
 - #56 Map of the shots for Mon 28 Dec: you marked it done on the board (24 Dec: "skip that"). Every stop now has its shooting order instead (#61).
 - #35 the TEST app on the trip, #34 readiness check, #66 the five dinner pins: done.
 
