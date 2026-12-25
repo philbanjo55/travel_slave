@@ -8,7 +8,7 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 ## Open list (24 Dec, evening ET): everything not finished, in order
 
 **Before the trip (Mon 28 Dec)**
-1. #65 Stop page shows a borrowed temperature under the wrong time (the "Cunningham Cabin 13°F / 19°F" oddity): fixed and ON YOUR TEST APP since 24 Dec 11:35 PM ET (you: "ya ship it now and only undo if emulator fails"; work branch 8de81452). The emulator run with the fix is under way; undone only if it fails.
+1. #65 Stop page shows a borrowed temperature under the wrong time (the "Cunningham Cabin 13°F / 19°F" oddity): fixed and ON YOUR TEST APP since 24 Dec 11:26 PM ET (you: "ya ship it now and only undo if emulator fails"; work branch 8de81452). The emulator run with the fix is under way; undone only if it fails.
 
 **Done 24 Dec (you, late evening: "these all seem done"), each with an automatic check still to come**
 - #60 Last-day fix: live on every trip; first real closing tonight, checked 25 Dec 9:20 AM ET.
