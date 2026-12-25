@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Moulton Shot Compare</title>
+<meta name="claude:search" content="A comparison page for the photo shots saved on one trip stop with two barns. It shows a map of the standing spots with each shot's view cone, groups shots that share a spot, ranks look-alike pairs, and puts any two shots side by side with their reference photo, 3D view and framing numbers. The viewer marks each shot keep, share a spot or remove. Dark, phone-first shot planner.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#000;--card:#111;--line:#242424;--fg:#f0f0f0;--dim:#8a8a8a;--green:#5aaa7a;--amber:#e0a23c;--blue:#6aa8e0;--red:#d9665f;color-scheme:dark;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif}
+body{padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px));padding-block:10px 60px;max-width:860px;margin:0 auto}
+[hidden]{display:none!important}
+h1{font-size:20px;margin:6px 0 2px;font-weight:700;text-wrap:balance}
+h2{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--dim);font-weight:500;margin:22px 0 8px}
+p{margin:6px 0}
+.sub{color:var(--dim);font-size:13px}
+.tabs{display:flex;gap:6px;margin:12px 0 4px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:8px 0;z-index:5;overflow-x:auto}
+.tabs button{flex:1 1 auto;white-space:nowrap;background:var(--card);color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:8px 12px;font:inherit;font-size:13px;font-weight:500}
+.tabs button[aria-selected=true]{color:#000;background:var(--fg);border-color:var(--fg)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{background:transparent;color:var(--fg);border:1px solid #3a3a3a;border-radius:999px;padding:6px 11px;font:inherit;font-size:13px}
+.chip[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#04130a;font-weight:500}
+.mapwrap{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#161616;touch-action:pan-y}
+svg{display:block;width:100%;height:auto}
+.row{display:flex;gap:10px;align-items:flex-start;min-width:0}
+.row>*{min-width:0}
+.code{display:inline-block;min-width:34px;text-align:center;font-weight:700;font-size:12px;border-radius:6px;padding:2px 6px;background:#222;color:var(--fg)}
+.l300{box-shadow:inset 0 0 0 1.5px var(--amber)}.l135{box-shadow:inset 0 0 0 1.5px var(--green)}.l90{box-shadow:inset 0 0 0 1.5px var(--blue)}
+.star{color:var(--amber)}
+.shotline{display:flex;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:13.5px}
+.shotline:first-of-type{border-top:0}
+.shotline .nm{flex:1;min-width:0}
+.shotline img{width:54px;height:40px;object-fit:cover;border-radius:5px;flex:none;background:#222}
+.meta{color:var(--dim);font-size:12.5px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pair>*{min-width:0}
+.ph{position:relative;background:#0a0a0a;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.ph img{display:block;width:100%;height:150px;object-fit:contain;background:#0a0a0a}
+.ph.big img{height:auto;max-height:70vh}
+.ph img[src^=r]{object-fit:contain}
+.ph .tag{position:absolute;left:6px;top:6px;font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;color:#000}
+.tagA{background:var(--green)}.tagB{background:var(--amber)}
+.lbl{font-size:11px;color:var(--dim);margin:8px 0 4px;letter-spacing:.06em;text-transform:uppercase}
+.verdict{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px}
+.v-dup{background:var(--red);color:#fff}.v-sim{background:var(--amber);color:#000}.v-shape{background:var(--blue);color:#000}.v-diff{background:#2a2a2a;color:var(--fg)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+td,th{padding:5px 6px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--dim);font-weight:400;width:34%}
+td.d{color:var(--amber)}
+select,textarea{background:#0b0b0b;color:var(--fg);border:1px solid #3a3a3a;border-radius:8px;padding:8px;font:inherit;font-size:14px;max-width:100%}
+textarea{width:100%;min-height:54px}
+.btn{background:var(--fg);color:#000;border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:700}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid #3a3a3a;font-weight:500}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.note{font-size:12.5px;color:var(--dim)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--dim);margin:8px 2px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.saved{color:var(--green);font-size:12.5px}
+.scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+<h1>Moulton barn shots</h1>
+<p class="sub">10 saved shots at two barns. Compare where you stand, how each is framed and the photo behind it. Nothing changes on the trip until you tell Claude.</p>
+
+<div class="tabs" role="tablist">
+  <button role="tab" data-tab="spots">Spots</button>
+  <button role="tab" data-tab="alike">Look-alikes</button>
+  <button role="tab" data-tab="compare">Side by side</button>
+  <button role="tab" data-tab="picks">Picks</button>
+</div>
+
+<section id="t-spots">
+  <div class="chips" id="views"></div>
+  <div class="mapwrap"><svg id="map" role="img" aria-label="Map of the standing spots and view cones"></svg></div>
+  <div class="legend"><span><i style="background:var(--amber)"></i>300 mm</span><span><i style="background:var(--green)"></i>135 mm</span><span><i style="background:var(--blue)"></i>90 mm</span><span>Wedge = what the frame sees. Tap a dot.</span></div>
+  <div class="card" id="mapinfo" hidden></div>
+  <h2>One standing spot if within</h2>
+  <div class="chips" id="thr"></div>
+  <p class="note" id="thrnote"></p>
+  <div id="groups"></div>
+</section>
+
+<section id="t-alike" hidden>
+  <p class="sub">Every pair of shots, most alike first. "Frames overlap" is how much of one saved frame the other also sees. The small drawing shows where the barn and the Grand Teton fall in each frame: green is A, amber is B.</p>
+  <div class="chips" id="alikeFilter"></div>
+  <div id="pairs"></div>
+</section>
+
+<section id="t-compare" hidden>
+  <div class="row" style="align-items:center;margin:10px 0">
+    <label class="meta">A <select id="selA"></select></label>
+    <label class="meta">B <select id="selB"></select></label>
+  </div>
+  <div id="cmp"></div>
+</section>
+
+<section id="t-picks" hidden>
+  <p class="sub">Mark each shot. Claude reads these when you say so. "Share a spot" keeps the shot and its framing, and moves its standing pin onto another shot's spot.</p>
+  <div id="picks"></div>
+  <div class="card">
+    <div class="lbl">Anything else</div>
+    <textarea id="note" placeholder="Notes for Claude"></textarea>
+    <div class="row" style="margin-top:8px;align-items:center"><button class="btn ghost" id="copy">Copy my picks</button><span class="saved" id="savestate"></span></div>
+  </div>
+</section>
+
+<script>
+/*DATA*/
+const S = DATA.shots, BY = Object.fromEntries(S.map(s => [s.code, s]));
+const RAD = Math.PI / 180, $ = id => document.getElementById(id);
+const el = (tag, attrs = {}, kids = []) => { const e = document.createElement(tag); for (const k in attrs) { if (k === 'text') e.textContent = attrs[k]; else if (k === 'cls') e.className = attrs[k]; else if (k.startsWith('on')) e.addEventListener(k.slice(2), attrs[k]); else e.setAttribute(k, attrs[k]); } for (const c of [].concat(kids)) if (c != null) e.append(c); return e; };
+const LCOL = { 300: 'var(--amber)', 135: 'var(--green)', 90: 'var(--blue)' };
+const wrap = a => ((a + 540) % 360) - 180;
+
+// ---- geometry of a saved framing (4x5 film: 120 x 96 mm) ----
+S.forEach(s => {
+  const fw = s.orient === 'portrait' ? 96 : 120, fh = s.orient === 'portrait' ? 120 : 96;
+  s.hf = 2 * Math.atan(fw / 2 / s.lens) / RAD; s.vf = 2 * Math.atan(fh / 2 / s.lens) / RAD;
+  s.eyeM = s.eye == null ? 1.73 : s.eye;
+});
+// screen position (0..1, 0..1) of a point given by local metres east/north and height above the ground
+function proj(s, x, y, hAbove) {
+  const dx = x - s.x, dy = y - s.y, dist = Math.hypot(dx, dy), dz = hAbove - s.eyeM;
+  const h = s.heading * RAD, p = s.pitch * RAD;
+  const f = [Math.sin(h) * Math.cos(p), Math.cos(h) * Math.cos(p), Math.sin(p)], r = [Math.cos(h), -Math.sin(h), 0], u = [-Math.sin(h) * Math.sin(p), -Math.cos(h) * Math.sin(p), Math.cos(p)];
+  const d = [dx, dy, dz], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const zc = dot(d, f); if (zc <= 0.5) return null;
+  return { x: 0.5 + dot(d, r) / zc / (2 * Math.tan(s.hf / 2 * RAD)), y: 0.5 - dot(d, u) / zc / (2 * Math.tan(s.vf / 2 * RAD)), dist };
+}
+// buildings joined by id pairs (a barn is two parts: body + hayloft)
+const BLD = []; { const seen = {}; for (const b of DATA.bld) { const key = b.c.map(v => Math.round(v / 3)).join(','); (seen[key] = seen[key] || { parts: [], c: b.c }).parts.push(b); } for (const k in seen) BLD.push(seen[k]); }
+const BARNS = BLD.filter(b => b.parts.length > 1 && b.parts.some(p => p.r >= 6)).sort((a, b) => b.c[1] - a.c[1]);
+BARNS.forEach((b, i) => b.name = b.c[1] > 0 ? 'John Moulton barn' : 'T.A. Moulton barn');
+function boxOf(s, b) {   // the building's box in the frame
+  let x0 = 9, x1 = -9, y0 = 9, y1 = -9, dist = 0, n = 0;
+  for (const part of b.parts) for (const pt of part.p) for (const hh of [0, part.r]) { const q = proj(s, pt[0], pt[1], hh); if (!q) continue; x0 = Math.min(x0, q.x); x1 = Math.max(x1, q.x); y0 = Math.min(y0, q.y); y1 = Math.max(y1, q.y); dist += q.dist; n++; }
+  return n ? { x0, x1, y0, y1, dist: dist / n } : null;
+}
+S.forEach(s => {
+  s.boxes = BLD.map(b => ({ b, box: boxOf(s, b) })).filter(o => o.box && o.box.x1 > -0.3 && o.box.x0 < 1.3);
+  const inFrame = BARNS.map(b => ({ b, box: boxOf(s, b) })).filter(o => o.box && o.box.x1 > 0 && o.box.x0 < 1);
+  inFrame.sort((a, b) => Math.abs((a.box.x0 + a.box.x1) / 2 - 0.5) - Math.abs((b.box.x0 + b.box.x1) / 2 - 0.5));
+  s.barn = inFrame[0] || null;
+  s.barnW = s.barn ? Math.min(1, s.barn.box.x1) - Math.max(0, s.barn.box.x0) : 0;
+  // the Grand: far away, so its height above this spot's ground
+  s.grand = proj(s, DATA.grand.x, DATA.grand.y, DATA.grand.elev - DATA.ground);
+});
+const distM = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+function pairOf(a, b) {
+  const d = distM(a, b), dh = Math.abs(wrap(a.heading - b.heading)), dp = Math.abs(a.pitch - b.pitch);
+  const iou = (c1, w1, c2, w2) => { const lo = Math.max(c1 - w1 / 2, c2 - w2 / 2), hi = Math.min(c1 + w1 / 2, c2 + w2 / 2), inter = Math.max(0, hi - lo); return inter / (w1 + w2 - inter); };
+  const ov = iou(0, a.hf, wrap(b.heading - a.heading), b.hf) * iou(a.pitch, a.vf, b.pitch, b.vf);
+  const sameBarn = a.barn && b.barn && a.barn.b === b.barn.b;
+  const ratio = sameBarn && a.barnW > 0 && b.barnW > 0 ? Math.min(a.barnW, b.barnW) / Math.max(a.barnW, b.barnW) : 0;
+  const sameShape = a.lens === b.lens && a.orient === b.orient;
+  let v = 'diff', words = 'Different shots';
+  if (sameBarn && sameShape && ov >= 0.75 && ratio >= 0.75) { v = 'dup'; words = 'Near-identical framing'; }
+  else if (sameBarn && sameShape && ov >= 0.45 && ratio >= 0.65) { v = 'sim'; words = 'Similar framing'; }
+  else if (sameBarn && dh < 6 && d < 30) { v = 'shape'; words = sameShape ? 'Same spot and aim' : 'Same spot and aim, different frame'; }
+  else if (sameBarn && dh < 6) words = 'Same aim from ' + Math.round(d) + ' m away: barn a different size';
+  else if (!sameBarn) words = 'Different barn or view';
+  return { a, b, d, dh, dp, ov, ratio, sameBarn, sameShape, v, words, score: ov * (ratio || 0.2) };
+}
+const PAIRS = []; for (let i = 0; i < S.length; i++) for (let j = i + 1; j < S.length; j++) PAIRS.push(pairOf(S[i], S[j]));
+PAIRS.sort((p, q) => q.score - p.score);
+
+// ---- words ----
+const lensWords = s => `${s.lens} mm · ${s.orient}`;
+const compass = h => ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round(h / 45) % 8];
+const shotTitle = s => `${s.code} · ${s.name}`;
+const mtn = t => { if (!t) return 'not saved'; const d = new Date(t.replace(' ', 'T').replace('+00', 'Z')); return d.toLocaleTimeString('en-US', { timeZone: 'America/Denver', hour: 'numeric', minute: '2-digit' }); };
+const codeTag = s => el('span', { cls: 'code l' + s.lens, text: s.code });
+const photo = (s, tag, big) => { const d = el('div', { cls: 'ph' + (big ? ' big' : '') }, [el('img', { src: `p_${s.code}.jpg`, alt: `Reference photo for ${s.code}`, loading: 'lazy' })]); if (tag) d.append(el('span', { cls: 'tag tag' + tag, text: `${tag} · ${s.code}` })); return d; };
+let LIGHT = 'same';
+const rsrc = s => `${LIGHT === 'same' ? 'r' : 'ri'}_${s.code}.jpg`;
+const render = (s, tag, big) => { if (!DATA.renders.includes(s.code)) return null; const d = el('div', { cls: 'ph' + (big ? ' big' : '') }, [el('img', { src: rsrc(s), alt: `3D view of the saved framing for ${s.code}`, loading: 'lazy' })]); if (tag) d.append(el('span', { cls: 'tag tag' + tag, text: `${tag} · ${s.code}` })); return d; };
+const lightChips = redraw => { const c = el('div', { cls: 'chips' }); for (const [k, w] of [['same', '3D in the same light'], ['ideal', '3D at each saved ideal time']]) c.append(el('button', { cls: 'chip', 'aria-pressed': String(LIGHT === k), text: w, onclick: () => { LIGHT = k; redraw(); } })); return c; };
+
+// ---- frame drawing: barn + Grand in one or two frames ----
+function frameSvg(list, w = 300) {
+  const NS = 'http://www.w3.org/2000/svg', mk = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
+  const H = 150, svg = mk('svg', { viewBox: `0 0 ${w} ${H}`, role: 'img', 'aria-label': 'Where the barn and the Grand Teton fall in the frame' });
+  const cols = ['#5aaa7a', '#e0a23c'];
+  list.forEach((s, i) => {
+    const asp = s.orient === 'portrait' ? 96 / 120 : 120 / 96, fh = H - 16, fwd = fh * asp, ox = list.length === 1 ? (w - fwd) / 2 : (i === 0 ? w / 2 - fwd - 6 : w / 2 + 6), oy = 8, c = cols[i];
+    const g = mk('g', {}); svg.append(g);
+    g.append(mk('rect', { x: ox, y: oy, width: fwd, height: fh, fill: '#0a0a0a', stroke: c, 'stroke-width': 1.5, rx: 2 }));
+    const clip = 'c' + Math.random().toString(36).slice(2); const cp = mk('clipPath', { id: clip }); cp.append(mk('rect', { x: ox, y: oy, width: fwd, height: fh })); svg.append(cp);
+    const inner = mk('g', { 'clip-path': `url(#${clip})` }); g.append(inner);
+    const hz = proj(s, s.x + Math.sin(s.heading * RAD) * 5000, s.y + Math.cos(s.heading * RAD) * 5000, s.eyeM);
+    if (hz) inner.append(mk('line', { x1: ox, x2: ox + fwd, y1: oy + hz.y * fh, y2: oy + hz.y * fh, stroke: '#3a3a3a', 'stroke-dasharray': '3 3' }));
+    for (const o of s.boxes) { const b = o.box, isBarn = BARNS.includes(o.b); inner.append(mk('rect', { x: ox + b.x0 * fwd, y: oy + b.y0 * fh, width: Math.max(1.5, (b.x1 - b.x0) * fwd), height: Math.max(1.5, (b.y1 - b.y0) * fh), fill: isBarn ? c : '#666', opacity: isBarn ? 0.9 : 0.6 })); }
+    if (s.grand && s.grand.x > -0.2 && s.grand.x < 1.2) { const gx = ox + s.grand.x * fwd, gy = oy + s.grand.y * fh; inner.append(mk('path', { d: `M${gx - 9} ${gy + 12} L${gx} ${gy} L${gx + 9} ${gy + 12}`, fill: 'none', stroke: '#ddd', 'stroke-width': 1.3 })); }
+    const t = mk('text', { x: ox + 3, y: oy + fh - 4, fill: c, 'font-size': 10, 'font-weight': 700 }); t.textContent = s.code; g.append(t);
+  });
+  return svg;
+}
+
+// ---- map ----
+const M = DATA.map, VIEWS = [
+  { id: 'all', name: 'Whole stop', box: [M.x0, M.y0, M.x1, M.y1] },
+  { id: 'john', name: 'John Moulton barn', box: [-110, 150, 190, 380] },
+  { id: 'ta', name: 'T.A. Moulton barn', box: [-95, -370, 45, -250] }];
+let view = VIEWS[1].box.slice(), viewId = 'john', picked = null;
+function drawMap() {
+  const NS = 'http://www.w3.org/2000/svg', svg = $('map'), mk = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
+  svg.replaceChildren();
+  let [x0, y0, x1, y1] = view; const pad = 0.12; { const w = x1 - x0, h = y1 - y0; x0 -= w * pad; x1 += w * pad; y0 -= h * pad; y1 += h * pad; }
+  let w = x1 - x0, h = y1 - y0; const minAsp = 0.8; if (h / w < minAsp) { const add = (w * minAsp - h) / 2; y0 -= add; y1 += add; h = y1 - y0; } if (h / w > 1.5) { const add = (h / 1.5 - w) / 2; x0 -= add; x1 += add; w = x1 - x0; }
+  svg.setAttribute('viewBox', `${x0} ${-y1} ${w} ${h}`);
+  const u = w / 360;   // one screen pixel at phone width, in metres
+  const im = mk('image', { href: 'map.jpg', x: M.x0, y: -M.y1, width: M.x1 - M.x0, height: M.y1 - M.y0, preserveAspectRatio: 'none', opacity: 0.9 }); svg.append(im);
+  for (const b of BLD) for (const part of b.parts) svg.append(mk('polygon', { points: part.p.map(p => `${p[0]},${-p[1]}`).join(' '), fill: BARNS.includes(b) ? '#c9c9c9' : '#777', stroke: '#000', 'stroke-width': u * 0.6 }));
+  for (const b of BARNS) { const t = mk('text', { x: b.c[0] - u * 8, y: -b.c[1] - u * 14, fill: '#ddd', 'font-size': u * 11, 'text-anchor': 'end', 'font-weight': 500 }); t.textContent = b.name; svg.append(t); }
+  const len = Math.min(160, w * 0.42);
+  const order = S.slice().sort((a, b) => (a === picked) - (b === picked));
+  for (const s of order) {
+    const a0 = (s.heading - s.hf / 2) * RAD, a1 = (s.heading + s.hf / 2) * RAD, on = s === picked, c = LCOL[s.lens];
+    svg.append(mk('path', { d: `M${s.x} ${-s.y} L${s.x + Math.sin(a0) * len} ${-(s.y + Math.cos(a0) * len)} A${len} ${len} 0 0 1 ${s.x + Math.sin(a1) * len} ${-(s.y + Math.cos(a1) * len)} Z`, fill: c, 'fill-opacity': on ? 0.34 : 0.1, stroke: c, 'stroke-opacity': on ? 1 : 0.55, 'stroke-width': u * (on ? 1.6 : 0.8) }));
+  }
+  // dots: shots closer than 9 px share one label
+  const done = new Set();
+  for (const s of S) {
+    if (done.has(s)) continue; const grp = S.filter(o => !done.has(o) && Math.abs(o.y - s.y) < u * 13 && Math.abs(o.x - s.x) < u * 34); grp.forEach(o => done.add(o));
+    const cx = Math.max(...grp.map(o => o.x)), cy = grp.reduce((a, o) => a + o.y, 0) / grp.length;
+    for (const o of grp) { const d = mk('circle', { cx: o.x, cy: -o.y, r: u * (o === picked ? 6 : 4.5), fill: LCOL[o.lens], stroke: o === picked ? '#fff' : '#000', 'stroke-width': u * 1.2, tabindex: 0, role: 'button', 'aria-label': shotTitle(o) }); d.addEventListener('click', () => pick(o)); svg.append(d); }
+    const label = grp.map(o => o.code).join(' · ');
+    const t = mk('text', { x: cx + u * 8, y: -cy + u * 4, fill: '#fff', 'font-size': u * 11.5, 'font-weight': 700, stroke: '#000', 'stroke-width': u * 3, 'paint-order': 'stroke' }); t.textContent = label; t.addEventListener('click', () => pick(grp[(grp.indexOf(picked) + 1) % grp.length])); svg.append(t);
+  }
+  // scale bar + north
+  const nice = [5, 10, 20, 50, 100, 200].find(v => v > w * 0.18) || 200, bx = x0 + u * 12, by = -y0 - u * 12;
+  svg.append(mk('line', { x1: bx, x2: bx + nice, y1: by, y2: by, stroke: '#fff', 'stroke-width': u * 2 }));
+  const st = mk('text', { x: bx, y: by - u * 5, fill: '#fff', 'font-size': u * 11 }); st.textContent = nice + ' m'; svg.append(st);
+  const nt = mk('text', { x: x1 - u * 22, y: -y1 + u * 20, fill: '#fff', 'font-size': u * 12, 'font-weight': 700 }); nt.textContent = 'N ↑'; svg.append(nt);
+}
+function pick(s) {
+  picked = picked === s ? null : s; drawMap();
+  const box = $('mapinfo'); box.hidden = !picked; box.replaceChildren(); if (!picked) return;
+  const near = S.filter(o => o !== s).map(o => ({ o, d: distM(s, o) })).sort((a, b) => a.d - b.d).slice(0, 3);
+  if (DATA.renders.includes(s.code)) box.append(el('div', { cls: 'pair', style: 'margin-bottom:8px' }, [render(s), photo(s)]));
+  box.append(el('div', { cls: 'row' }, [
+    el('div', {}, [el('div', {}, [codeTag(s), ' ', el('b', { text: s.name }), s.star ? el('span', { cls: 'star', text: ' ★ starred' }) : null]),
+      el('div', { cls: 'meta', text: `${lensWords(s)} · looks ${compass(s.heading)} ${Math.round(s.heading)}° · ${s.barn ? s.barn.b.name + ' ' + Math.round(s.barn.box.dist) + ' m away' : 'no barn in frame'}` }),
+      el('div', { cls: 'meta', text: 'Nearest: ' + near.map(n => `${n.o.code} ${n.d < 10 ? n.d.toFixed(1) : Math.round(n.d)} m`).join(' · ') }),
+      el('div', { cls: 'seg' }, [el('button', { cls: 'chip', text: 'Set as A', onclick: () => { $('selA').value = s.code; go('compare'); } }), el('button', { cls: 'chip', text: 'Set as B', onclick: () => { $('selB').value = s.code; go('compare'); } })])])]));
+}
+function drawViews() { const box = $('views'); box.replaceChildren(); for (const v of VIEWS) box.append(el('button', { cls: 'chip', 'aria-pressed': String(viewId === v.id), text: v.name, onclick: () => { view = v.box.slice(); viewId = v.id; drawViews(); drawMap(); } })); }
+
+// ---- spots (groups by distance) ----
+let THR = 25;
+function groupsAt(thr) {
+  const g = S.map((_, i) => i); const find = i => g[i] === i ? i : (g[i] = find(g[i]));
+  for (let i = 0; i < S.length; i++) for (let j = i + 1; j < S.length; j++) if (distM(S[i], S[j]) <= thr) g[find(i)] = find(j);
+  const out = {}; S.forEach((s, i) => (out[find(i)] = out[find(i)] || []).push(s));
+  return Object.values(out).sort((a, b) => b.length - a.length || b[0].y - a[0].y);
+}
+function drawGroups() {
+  const tb = $('thr'); tb.replaceChildren(); for (const v of [3, 10, 25, 60, 120]) tb.append(el('button', { cls: 'chip', 'aria-pressed': String(THR === v), text: v + ' m', onclick: () => { THR = v; drawGroups(); } }));
+  const gs = groupsAt(THR), multi = gs.filter(g => g.length > 1), box = $('groups'); box.replaceChildren();
+  $('thrnote').textContent = `At ${THR} m: ${gs.length} standing spots for the 10 shots (${multi.length} shared, ${gs.length - multi.length} on their own). A 4x5 on a tripod: ${THR <= 3 ? 'under 3 m is the same tripod position.' : THR <= 10 ? '10 m is a few steps.' : THR <= 25 ? '25 m is a short walk with the camera on your shoulder.' : THR <= 60 ? '60 m is a minute of walking; the barn changes size in the frame.' : '120 m is a different position: the barn is about half or twice the size.'}`;
+  gs.forEach((g, gi) => {
+    const maxD = Math.max(0, ...g.flatMap(a => g.map(b => distM(a, b))));
+    const shapes = new Set(g.map(s => s.lens + s.orient)), dups = PAIRS.filter(p => g.includes(p.a) && g.includes(p.b) && p.v === 'dup');
+    const card = el('div', { cls: 'card' });
+    card.append(el('div', { cls: 'row', style: 'align-items:center;justify-content:space-between' }, [
+      el('div', {}, [el('b', { text: g.length > 1 ? `Spot ${gi + 1}: ${g.length} shots within ${maxD < 10 ? maxD.toFixed(1) : Math.round(maxD)} m` : `On its own: ${g[0].code}` }),
+        el('div', { cls: 'meta', text: g.length > 1 ? `${shapes.size} different lens / frame shapes${dups.length ? ` · ${dups.length} near-identical pair${dups.length > 1 ? 's' : ''}: ${dups.map(p => p.a.code + ' + ' + p.b.code).join(', ')}` : ' · no near-identical pair'}` : `nearest other shot ${Math.round(Math.min(...S.filter(o => o !== g[0]).map(o => distM(o, g[0]))))} m away` })]),
+      el('button', { cls: 'chip', text: 'Show on map', onclick: () => { const xs = g.map(s => s.x), ys = g.map(s => s.y), m = Math.max(25, maxD); view = [Math.min(...xs) - m, Math.min(...ys) - m * 0.4, Math.max(...xs) + m * 0.4, Math.max(...ys) + m]; viewId = ''; picked = g[0]; drawViews(); pick(null); picked = null; drawMap(); $('map').scrollIntoView({ behavior: 'smooth', block: 'center' }); } })]));
+    for (const s of g) card.append(el('div', { cls: 'shotline' }, [el('img', { src: `p_${s.code}.jpg`, alt: '', loading: 'lazy' }), el('div', { cls: 'nm' }, [el('div', {}, [codeTag(s), ' ', s.name, s.star ? el('span', { cls: 'star', text: ' ★' }) : null]), el('div', { cls: 'meta', text: `${lensWords(s)} · aims ${Math.round(s.heading)}° · barn fills ${Math.round(s.barnW * 100)}% of the width` })])]));
+    if (g.length > 1) { const sc = el('div', { cls: 'scroll' }); const t = el('table'); t.append(el('tr', {}, [el('th', { text: 'metres apart' }), ...g.map(s => el('td', {}, [codeTag(s)]))])); for (const a of g) t.append(el('tr', {}, [el('th', {}, [codeTag(a)]), ...g.map(b => el('td', { text: a === b ? '·' : (distM(a, b) < 10 ? distM(a, b).toFixed(1) : Math.round(distM(a, b))) }))])); sc.append(t); card.append(sc); }
+    box.append(card);
+  });
+}
+
+// ---- look-alikes ----
+let AF = 'alike';
+function pairCard(p) {
+  const card = el('div', { cls: 'card' });
+  card.append(el('div', { cls: 'row', style: 'align-items:center;justify-content:space-between' }, [el('div', {}, [codeTag(p.a), ' vs ', codeTag(p.b), ' ', el('span', { cls: 'verdict v-' + p.v, text: p.words })]), el('button', { cls: 'chip', text: 'Open', onclick: () => { $('selA').value = p.a.code; $('selB').value = p.b.code; go('compare'); } })]));
+  card.append(el('div', { cls: 'meta', style: 'margin:6px 0', text: `${p.d < 10 ? p.d.toFixed(1) : Math.round(p.d)} m apart · ${p.sameShape ? 'same ' + lensWords(p.a) : lensWords(p.a) + ' vs ' + lensWords(p.b)} · aim differs ${p.dh.toFixed(1)}° · frames overlap ${Math.round(p.ov * 100)}%` + (p.sameBarn ? ` · barn ${Math.round(p.a.barnW * 100)}% vs ${Math.round(p.b.barnW * 100)}% of the width` : '') + ` · ideal light ${p.a.ideal ? mtn(p.a.ideal) : 'not saved'} vs ${p.b.ideal ? mtn(p.b.ideal) : 'not saved'}` }));
+  card.append(el('div', { cls: 'pair' }, [photo(p.a, 'A'), photo(p.b, 'B')]));
+  const ra = render(p.a, 'A'), rb = render(p.b, 'B'); if (ra && rb) { card.append(el('div', { cls: 'lbl', text: '3D view: what the film sees' })); card.append(el('div', { cls: 'pair' }, [ra, rb])); }
+  card.append(el('div', { cls: 'lbl', text: 'Barn and Grand Teton in the frame' })); card.append(frameSvg([p.a, p.b]));
+  return card;
+}
+function drawPairs() {
+  const fb = $('alikeFilter'); fb.replaceChildren();
+  const sets = { alike: ['Alike only', p => p.v !== 'diff' || (p.sameBarn && p.dh < 6)], spot: ['Within 25 m', p => p.d <= 25], all: ['All 45 pairs', () => true] };
+  for (const k in sets) fb.append(el('button', { cls: 'chip', 'aria-pressed': String(AF === k), text: sets[k][0], onclick: () => { AF = k; drawPairs(); } }));
+  const box = $('pairs'); box.replaceChildren(); const list = PAIRS.filter(sets[AF][1]);
+  if (DATA.renders.length) box.append(lightChips(drawPairs));
+  if (!list.length) box.append(el('p', { cls: 'note', text: 'No pairs here.' }));
+  for (const p of list) box.append(pairCard(p));
+}
+
+// ---- side by side ----
+function drawCmp() {
+  const a = BY[$('selA').value], b = BY[$('selB').value], p = pairOf(a, b), box = $('cmp'); box.replaceChildren();
+  box.append(el('div', { style: 'margin:4px 0 8px' }, [el('span', { cls: 'verdict v-' + p.v, text: a === b ? 'Same shot' : p.words })]));
+  const ra = render(a, 'A', true), rb = render(b, 'B', true);
+  if (ra || rb) {
+    box.append(lightChips(drawCmp));
+    box.append(el('div', { cls: 'lbl', text: '3D view: what the film sees' })); box.append(el('div', { cls: 'pair' }, [ra || el('div'), rb || el('div')]));
+    if (ra && rb && a !== b && a.orient === b.orient) {
+      box.append(el('div', { cls: 'lbl', text: 'One on top of the other: slide between A and B' }));
+      const top = el('img', { src: rsrc(b), alt: '', style: 'position:absolute;inset:0;width:100%;height:100%;opacity:.5' });
+      const st = el('div', { cls: 'ph', style: 'position:relative' }, [el('img', { src: rsrc(a), alt: `3D views of ${a.code} and ${b.code} laid over each other`, style: 'display:block;width:100%;height:auto;max-height:none' }), top]);
+      const sl = el('input', { type: 'range', min: 0, max: 100, value: 50, 'aria-label': 'Blend between A and B', style: 'width:100%;margin-top:8px;accent-color:#5aaa7a' }); sl.addEventListener('input', () => { top.style.opacity = sl.value / 100; });
+      box.append(st, el('div', { cls: 'row meta', style: 'justify-content:space-between' }, [el('span', { text: 'A · ' + a.code }), el('span', { text: 'B · ' + b.code })]), sl);
+    }
+  }
+  box.append(el('div', { cls: 'lbl', text: 'Reference photo' })); box.append(el('div', { cls: 'pair' }, [photo(a, 'A', true), photo(b, 'B', true)]));
+  box.append(el('div', { cls: 'lbl', text: 'Barn and Grand Teton in the frame' })); box.append(frameSvg([a, b]));
+  const rows = [
+    ['Name', s => s.name + (s.star ? ' ★' : '')], ['Lens and shape', s => lensWords(s)], ['Frame sees', s => `${Math.round(s.hf)}° wide × ${Math.round(s.vf)}° high`],
+    ['Aims', s => `${compass(s.heading)} ${s.heading.toFixed(1)}°, tilt ${s.pitch.toFixed(1)}° up`], ['Barn', s => s.barn ? `${s.barn.b.name}, ${Math.round(s.barn.box.dist)} m away, ${Math.round(s.barnW * 100)}% of the width` : 'none in frame'],
+    ['Grand Teton', s => s.grand && s.grand.x > 0 && s.grand.x < 1 && s.grand.y > 0 && s.grand.y < 1 ? `in frame, ${Math.round(s.grand.x * 100)}% across` : 'outside the frame'],
+    ['Camera height', s => s.eye == null ? 'standing (1.7 m)' : s.eye.toFixed(1) + ' m'], ['Ideal light saved', s => s.ideal ? mtn(s.ideal) + ' (1 Jan)' : 'not saved'],
+    ['The photo itself', s => s.photoMm ? `spans ${s.photoSpan}°, like a ${s.photoMm} mm on 4x5` : (s.cap || 'placed by you')], ['Also saved', s => s.more.length ? s.more.map(m => m.lens.replace('617-', '6×17 · ') + ' mm').join(', ') : '·'], ['Framed on', s => new Date(s.framed + 'T12:00:00Z').toLocaleDateString('en-US', { day: 'numeric', month: 'short' })]];
+  const t = el('table'); t.append(el('tr', {}, [el('th'), el('td', {}, [codeTag(a)]), el('td', {}, [codeTag(b)])]));
+  for (const [k, f] of rows) { const va = f(a), vb = f(b); t.append(el('tr', {}, [el('th', { text: k }), el('td', { text: va }), el('td', { text: vb, cls: va !== vb ? 'd' : '' })])); }
+  if (a !== b) t.append(el('tr', {}, [el('th', { text: 'Between them' }), el('td', { colspan: 2, text: `${p.d < 10 ? p.d.toFixed(1) : Math.round(p.d)} m apart · aim differs ${p.dh.toFixed(1)}° · frames overlap ${Math.round(p.ov * 100)}%` })]));
+  box.append(el('div', { cls: 'card scroll' }, [t]));
+}
+
+// ---- picks (saved for Claude) ----
+let PICKS = {}, NOTE = '', db = null;
+try { PICKS = JSON.parse(localStorage.getItem('moulton_picks') || '{}'); NOTE = localStorage.getItem('moulton_note') || ''; } catch (e) {}
+const pickWords = c => { const p = PICKS[c]; if (!p || !p.choice) return 'not decided'; return p.choice === 'keep' ? 'keep as it is' : p.choice === 'merge' ? `share a spot with ${p.target || '?'}` : 'remove'; };
+function savePick(code) {
+  try { localStorage.setItem('moulton_picks', JSON.stringify(PICKS)); } catch (e) {}
+  if (db) db.doc('picks/' + code).set({ ...PICKS[code], code, updated: new Date().toISOString() }).then(() => { $('savestate').textContent = 'Saved'; }, () => { $('savestate').textContent = 'Not saved online: use Copy'; });
+  else $('savestate').textContent = 'Kept on this device: use Copy to send';
+}
+function drawPicks() {
+  const box = $('picks'); box.replaceChildren();
+  for (const s of S) {
+    const p = PICKS[s.code] || {}, card = el('div', { cls: 'card' });
+    card.append(el('div', { cls: 'row' }, [el('img', { src: `p_${s.code}.jpg`, alt: '', loading: 'lazy', style: 'width:72px;height:54px;object-fit:cover;border-radius:6px;flex:none' }), el('div', {}, [el('div', {}, [codeTag(s), ' ', s.name, s.star ? el('span', { cls: 'star', text: ' ★' }) : null]), el('div', { cls: 'meta', text: lensWords(s) + ' · ' + pickWords(s.code) })])]));
+    const seg = el('div', { cls: 'seg' });
+    for (const [k, w] of [['keep', 'Keep as it is'], ['merge', 'Share a spot with'], ['remove', 'Remove']]) seg.append(el('button', { cls: 'chip', 'aria-pressed': String(p.choice === k), text: w, onclick: () => { PICKS[s.code] = { ...p, choice: p.choice === k ? null : k }; if (k === 'merge' && !PICKS[s.code].target) { const n = S.filter(o => o !== s).sort((a, b) => distM(a, s) - distM(b, s))[0]; PICKS[s.code].target = n.code; } savePick(s.code); drawPicks(); } }));
+    if (p.choice === 'merge') { const sel = el('select', { 'aria-label': 'Share a spot with' }); for (const o of S.filter(o => o !== s).sort((a, b) => distM(a, s) - distM(b, s))) sel.append(el('option', { value: o.code, text: `${o.code} (${distM(o, s) < 10 ? distM(o, s).toFixed(1) : Math.round(distM(o, s))} m away)` })); sel.value = p.target; sel.addEventListener('change', () => { PICKS[s.code].target = sel.value; savePick(s.code); drawPicks(); }); seg.append(sel); }
+    card.append(seg); box.append(card);
+  }
+}
+function picksText() { return 'Moulton shots, my picks:\n' + S.map(s => `${s.code} (${s.name}): ${pickWords(s.code)}`).join('\n') + (NOTE ? '\nNote: ' + NOTE : ''); }
+$('note').value = NOTE;
+let noteTimer; $('note').addEventListener('input', e => { NOTE = e.target.value; try { localStorage.setItem('moulton_note', NOTE); } catch (er) {} clearTimeout(noteTimer); noteTimer = setTimeout(() => { if (db) db.doc('picks/_note').set({ note: NOTE, updated: new Date().toISOString() }).then(() => { $('savestate').textContent = 'Saved'; }, () => {}); }, 900); });
+$('copy').addEventListener('click', () => { const t = picksText(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { $('savestate').textContent = 'Copied: paste it to Claude'; }, () => { $('savestate').textContent = t; }); });
+(async () => { try { if (!window.claude || !window.claude.use) return; db = await window.claude.use('db'); if (!db) return; db.collection('picks').onSnapshot(snap => { for (const d of snap.docs) { const v = d.data(); if (d.id === '_note') { if (document.activeElement !== $('note')) { NOTE = v.note || ''; $('note').value = NOTE; } } else if (BY[d.id]) PICKS[d.id] = { choice: v.choice || null, target: v.target || null }; } drawPicks(); }, () => {}); } catch (e) {} })();
+
+// ---- tabs ----
+const TABS = ['spots', 'alike', 'compare', 'picks'];
+function go(t, push = true) { if (!TABS.includes(t)) t = 'spots'; for (const k of TABS) { $('t-' + k).hidden = k !== t; document.querySelector(`[data-tab=${k}]`).setAttribute('aria-selected', String(k === t)); } if (t === 'compare') drawCmp(); if (push && location.hash !== '#' + t) location.hash = t; window.scrollTo(0, 0); }
+document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => go(b.dataset.tab)));
+addEventListener('hashchange', () => go(location.hash.slice(1), false));
+for (const id of ['selA', 'selB']) { for (const s of S) $(id).append(el('option', { value: s.code, text: shotTitle(s) })); $(id).addEventListener('change', drawCmp); }
+{ const top = PAIRS[0]; $('selA').value = top.a.code; $('selB').value = top.b.code; }
+drawViews(); drawMap(); drawGroups(); drawPairs(); drawPicks(); go(location.hash.slice(1) || 'spots', false);
+</script>
+</body>
+</html>

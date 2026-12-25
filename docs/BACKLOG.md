@@ -11,7 +11,7 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 1. #62 Peaks reading less strict: LIVE 24 Dec evening for the seven valley cameras; watched on the mornings of 25, 26 and 27 Dec. The app's words ("tips in cloud"): you said "yes put them in" to the before / after picture; server part live, emulator test running, then your phone.
 2. #64 Dawn camera pictures: ON since 24 Dec about 8 PM ET (three extra tries an hour); first real sunrise 25 Dec.
 3. #56 Map of the shots for Mon 28 Dec: to do, when you say so.
-4. #61 Moulton barn shots, 10 down to 8: your call.
+4. #61 Moulton barn shots: the compare page is ready, your picks there.
 5. #35 Which app you carry on the trip: DECIDED 24 Dec evening (you: "yes the TEST app").
 6. #34 Readiness check: run 24 Dec, all OK except the small notes on that item.
 7. #65 Stop page shows a borrowed temperature under the wrong time (the "Cunningham Cabin 13°F / 19°F" oddity): cause found, fix built and tested (12 of 12), before / after picture sent; waiting for your OK, then the emulator.
@@ -89,7 +89,7 @@ Shipped 7 Dec evening: #41 Tell T resent-request guard (t-notes, live ~9:15 PM E
 
 **NEXT, after your nap, one at a time and in this order (you, 24 Dec: "do not forget 1-4 ... the thing we need to do next"):**
 
-1. **#61 Moulton barn shots: tidy up** (you, 24 Dec: "a lot are quite similar"): 10 shots on the stop. My picks (10 down to 8): drop T14 (same as T4) and T12 (same as T15); put T4 on T8's standing spot and T15 on T11's (same spot, two framings each); leave T13, T3, T10 and T9 (T9's photo looks like the other barn: your eye). Nothing changes until you say. Dropping a shot here drops it on the practice trips too.
+1. **#61 Moulton barn shots: tidy up** (you, 24 Dec: "a lot are quite similar"; then "No dropping ... make a visualizer ... so I can make the informed decision myself"): compare page created 24 Dec: https://claude.ai/artifact/SXpvVsFMgfr3g9iVTS8cH6 (map of the standing spots, look-alike pairs, side by side with the 3D view of each saved framing, and a Picks tab). You decide there; nothing is dropped or moved until you say. What it shows: two barns (T3, T10 at the T.A. Moulton barn; the other eight at the John Moulton barn); T4 and T14 are the same frame 21 m apart saved for different light (9:52 AM / 4:41 PM); T12 and T15 are similar, aimed 5 degrees apart; T8 is the landscape version of T4; T11 and T15 stand 1.2 m apart (135 and 300 mm).
 2. **Y64 Fly-call email:** add the flight, Lodge and car lookup to it, yes or no (draft: `docs/trips/yosemite/fly_call_lookups_draft.md`).
 3. **Y57 Storm chase SOP:** read it over and correct it (`docs/trips/yosemite/storm_chase_sop.md`).
 4. **Y65 One-trip-a-winter plan:** yes or no (strong call any time: go; nothing strong by mid-February: take a weaker call; otherwise your March dates).
