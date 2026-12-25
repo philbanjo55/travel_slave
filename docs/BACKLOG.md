@@ -88,7 +88,7 @@ Shipped 7 Dec evening: #41 Tell T resent-request guard (t-notes, live ~9:15 PM E
 
 **NEXT, after your nap, one at a time and in this order (you, 24 Dec: "do not forget 1-4 ... the thing we need to do next"):**
 
-1. **#61 Moulton barn shots: DONE, keep all 10** (you, 24 Dec, after the compare page: "i kind of want all of them and for me to have them all framed they need to have diff locations"): every shot stays, each with its own standing spot and framing. Nothing was dropped, moved or merged. Compare page kept for reference: https://claude.ai/artifact/SXpvVsFMgfr3g9iVTS8cH6.
+1. **#61 Moulton barn shots: DONE, keep all 10** (you, 24 Dec, after the compare page: "i kind of want all of them and for me to have them all framed they need to have diff locations"): every shot stays, each with its own standing spot and framing. Nothing was dropped, moved or merged. Compare page kept for reference: https://claude.ai/artifact/SXpvVsFMgfr3g9iVTS8cH6. **Shooting order saved 24 Dec** (you: priority barn first = the one T11 aims at, the north barn; T.A. Moulton last; fewest lens / film-back changes; no tracks in a later frame): at the top of the stop's notes in the app and in `docs/trips/tetons/moulton_shooting_order.md`: far spot T8, T4, T14, T4 6x17 (300 mm); middle spot T12, T15 (300), T11, T9, T9 6x17 (135); T13 (90); then the south barn T3, T10, T10 6x17 (135).
 2. **Y64 Fly-call email:** add the flight, Lodge and car lookup to it, yes or no (draft: `docs/trips/yosemite/fly_call_lookups_draft.md`).
 3. **Y57 Storm chase SOP:** read it over and correct it (`docs/trips/yosemite/storm_chase_sop.md`).
 4. **Y65 One-trip-a-winter plan:** yes or no (strong call any time: go; nothing strong by mid-February: take a weaker call; otherwise your March dates).
