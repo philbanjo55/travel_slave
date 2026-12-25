@@ -1,0 +1,36 @@
+== 06
+PICTURES saved 18, usable 18, answered 18 PASS
+14Z old {'out': 5, 'hidden': 1} new {'out': 5, 'hidden': 1}
+15Z old {'out': 6} new {'out': 6}
+16Z old {'out': 6} new {'out': 6}
+T TRIAL {'old': 89, 'new': 89} PASS
+== 09
+PICTURES saved 13, usable 13, answered 13 PASS
+14Z old {'hidden': 6} new {'hidden': 6}
+15Z old {'hidden': 1} new {'hidden': 1}
+16Z old {'hidden': 6} new {'hidden': 6}
+T TRIAL {'old': 9, 'new': 9} PASS
+== 11
+PICTURES saved 18, usable 18, answered 18 PASS
+14Z old {'hidden': 6} new {'hidden': 5, 'cannot_judge': 1}
+15Z old {'hidden': 6} new {'hidden': 6}
+16Z old {'hidden': 6} new {'hidden': 6}
+T TRIAL {'old': 10, 'new': 10} PASS
+== 13
+PICTURES saved 8, usable 8, answered 8 PASS
+14Z old {'out': 1} new {'out': 1}
+15Z old {'hidden': 1} new {'tips_in_cloud': 1}
+16Z old {'hidden': 6} new {'hidden': 5, 'tips_in_cloud': 1}
+T TRIAL {'old': 63, 'new': 63} PASS
+== 14
+PICTURES saved 13, usable 11, answered 11 PASS
+14Z old {'hidden': 1} new {'hidden': 1}
+15Z old {'hidden': 5} new {'hidden': 5}
+16Z old {'hidden': 5} new {'hidden': 5}
+T TRIAL {'old': 9, 'new': 9} PASS
+== 16
+PICTURES saved 14, usable 14, answered 14 PASS
+14Z old {'out': 6} new {'out': 6}
+15Z old {'out': 1} new {'out': 1}
+16Z old {'hidden': 1, 'out': 6} new {'out': 7}
+T TRIAL {'old': 91, 'new': 91} PASS

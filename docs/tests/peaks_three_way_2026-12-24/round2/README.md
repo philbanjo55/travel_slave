@@ -14,3 +14,8 @@ Pass marks: RULE.txt, fixed before any result. Decision Sunday 27 Dec evening ET
 - Valley pictures Phil calls out, read hidden: old 3 of 5, new 0 of 5.
 - Side cameras, 11 scored: 0.136 for both, 8 of 11 the same for both. No gain there, as in round 1.
 - Mark 3: Phil, 24 Dec evening: "I'm ok doing a lot of that helps us not need to wait 2 more days". So the three coming mornings are replaced by six past mornings plus a third set of pictures: see RULE_round3.txt, fixed before any of it was read.
+
+## Round 3, 24 Dec evening ET
+
+- 3a, six past mornings (6, 9, 11, 13, 14, 16 Dec): all answered, T's trial ran on all six. PASS. T's chance old = new on every one (89, 9, 10, 63, 9, 91%): clear and fully hidden mornings stay as they are.
+- The readings disagreed on only 2 of those 81 pictures, so 45 extra pictures were read (6 more disagreements). Page "Peaks by your eye 3": 32 pictures, 8 of them disagreements. Waits for Phil.
