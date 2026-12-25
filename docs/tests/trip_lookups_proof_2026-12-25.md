@@ -41,3 +41,14 @@ Expedia connector, DCA only (`filter_nearby_airport`), 1 traveller.
 
 ## After the run (Phil, 25 Dec)
 "The chains are additional options I had to pay extra." So chains are a paid Extra chosen at booking on her cars. Extras and their prices show only on each car's listing page and at checkout, which a cloud session cannot open (bot check). The email line becomes: "Chains: a paid Extra, add it when you book." Open with the host: whether every AWD / 4WD car of hers offers it and the price; returns before 7 AM; pickups after 10 PM.
+
+## Flights, looked at closely (Phil, 25 Dec: "Are you getting all avail flights for a day ... the refundable/credit back flight price? ... sorting them by time? ... All airlines? Dca and IAD right")
+About 46 read-only searches, one-way DCA / IAD to Fresno, Tue 12 Jan 2027 (and 26 Dec). My first verdict ("works") was too generous.
+- **All flights of the day: NO.** Every search is capped at 20 options (limit 50 returns 20; the next page says all results were returned). The 20 are not a stable set (two identical calls differed in 4 of 20) and not the cheapest 20 (the unfiltered Dulles list left out three United one-stops at the lowest price). Slicing by airline and stops surfaced 97 distinct DCA itineraries and 64 from Dulles.
+- **Way round it for the flights that matter:** search each airline code separately with one stop, from each airport. United and Delta came back under the cap that way; the Dulles one-stop search returned 19 (under the cap, so probably complete).
+- **Airlines:** American, United, Alaska, Delta and Southwest all exist in the feed, but Delta from DCA and some United from Dulles only appear when searched by airline code. Southwest: two-stop only from DCA, none from Dulles. Frontier: none. No mixed-airline itineraries.
+- **Changeable / credit fare: NOT AVAILABLE.** One fare per itinerary, always the lowest (Basic Economy, Saver, Basic, Delta Main Basic). `filter_basic_economy` did nothing in 9 paired searches; `price_min` was ignored. Nothing is ever marked refundable. Change rules the feed does give: American / United Basic, Alaska Saver, Southwest Basic = no changes; Delta Main Basic = change for a $99 fee. Whether a cancellation gives a credit is not stated.
+- **Sorting:** the tool sorts by price or duration only; every option carries exact departure and arrival times, so the caller sorts by time.
+- **Next day (26 Dec):** same behaviour.
+- **Odd fields:** seats_left is 0 on every United option (not a real count); one Alaska flight appeared twice at two prices; United "1 stop" through-flights have three legs; no booking link or offer id per option.
+- One-stop options seen for 12 Jan, lowest fare: from DCA 05:00, 07:00, 10:01, 10:25, 10:59 (Alaska), 11:55, 13:45, 15:30 (American) and 16:10 (United), mostly $228; from Dulles 06:00, 08:15, 09:27, 09:49, 12:35 (two), 12:43, 12:45, 14:11, 16:15 (two) on United, 07:00 American, 07:05 Delta, mostly $228.
