@@ -19,3 +19,13 @@ Pass marks: RULE.txt, fixed before any result. Decision Sunday 27 Dec evening ET
 
 - 3a, six past mornings (6, 9, 11, 13, 14, 16 Dec): all answered, T's trial ran on all six. PASS. T's chance old = new on every one (89, 9, 10, 63, 9, 91%): clear and fully hidden mornings stay as they are.
 - The readings disagreed on only 2 of those 81 pictures, so 45 extra pictures were read (6 more disagreements). Page "Peaks by your eye 3": 32 pictures, 8 of them disagreements. Waits for Phil.
+
+## Result of the 100 (Phil done 24 Dec 7:41 PM ET)
+
+- 3b on all 100: average distance to Phil old 0.225, new 0.095. HOLDS. Same answer: old 65, new 82. On the 40 disagreements new closer on 32, old on 8.
+- 3b on the six mornings alone (34 pictures, only 2 disagreements): 0.015 for both, one each. A TIE, so "smaller" is NOT met by the letter.
+- 3c: rounds 2 and 3, valley pictures Phil calls hidden: 2 of 57 read as out. HOLDS. 3a held before.
+- Where the gain is: the ten test mornings 25 to 4. Pictures not from those mornings: 7 to 4 here (round 2: 7 to 2), same direction, small numbers.
+- Only pictures Phil calls out or hidden (75): exact match old 65, new 59; on the 17 disagreements there, closer new 9, old 8. The gain is the tips answer.
+- Slips: old calls 9 of Phil's 33 out pictures hidden, new 0 (7 as tips). New calls 8 of his 42 hidden ones tips, old 0.
+- By the rule as written one mark is missed by a tie. Phil decides.
