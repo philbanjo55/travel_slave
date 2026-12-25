@@ -11,10 +11,10 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 1. #62 Peaks reading less strict: LIVE 24 Dec evening for the seven valley cameras; watched on the mornings of 25, 26 and 27 Dec. The app's words ("tips in cloud"): ON YOUR PHONE since 24 Dec 9:43 PM ET (you: "yes put them in"); emulator: the new check passes, and the old app run as a control fails the same 11 checks (the practice trip had ended).
 2. #64 Dawn camera pictures: ON since 24 Dec about 8 PM ET (three extra tries an hour); first real sunrise 25 Dec.
 3. #56 Map of the shots for Mon 28 Dec: to do, when you say so.
-5. #35 Which app you carry on the trip: DECIDED 24 Dec evening (you: "yes the TEST app").
-6. #34 Readiness check: run 24 Dec, all OK except the small notes on that item.
-7. #65 Stop page shows a borrowed temperature under the wrong time (the "Cunningham Cabin 13°F / 19°F" oddity): cause found, fix built and tested (12 of 12), before / after picture sent; waiting for your OK, then the emulator.
-8. #66 Five trip dinners had no map location: DONE 24 Dec evening (Bapp, FIGS, The Kitchen, Hand Fire Pizza, Gather; backup kept).
+4. #35 Which app you carry on the trip: DECIDED 24 Dec evening (you: "yes the TEST app").
+5. #34 Readiness check: run 24 Dec, all OK except the small notes on that item.
+6. #65 Stop page shows a borrowed temperature under the wrong time (the "Cunningham Cabin 13°F / 19°F" oddity): cause found, fix built and tested (12 of 12), before / after picture sent; waiting for your OK, then the emulator.
+7. #66 Five trip dinners had no map location: DONE 24 Dec evening (Bapp, FIGS, The Kitchen, Hand Fire Pizza, Gather; backup kept).
 
 **Watching**
 - #60 Last-day fix: first real closing is tonight; checked 25 Dec 9:20 AM ET.
