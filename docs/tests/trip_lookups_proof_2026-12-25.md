@@ -80,3 +80,8 @@ Seven two-wheel-drive cars left out; the Wrangler was not free those dates; the 
 - **Expedia, valley-only search** (destination Yosemite Valley, 5 mile radius, nearest first): for 26-30 Dec it returned only Curry Village ($120 a night, $545 for 4 nights), no Lodge. A clean way to list every in-valley place Expedia can sell (Lodge, Curry Village, the Ahwahnee) in one call.
 - **Connectors not yet connected** that might add the Lodge's direct rate: DirectBooker (a "lowest direct rate" lookup) and Tripadvisor (compares booking sites). Whether either covers the Lodge is unknown until tried.
 - **A browser on Phil's own computer**: the only route sure to reach the Lodge's own engine.
+
+## The Lodge: the two new connectors, tested (Phil connected DirectBooker and Tripadvisor, 25 Dec evening)
+- **DirectBooker:** finds the Lodge, Curry Village and the Ahwahnee by name (exact match), but returns "no rate found" for all three on every date tried (12-17 Jan, 26-30 Dec, 8-10 Mar). The park's operator does not give it prices. Dead end.
+- **Tripadvisor:** finds the Lodge (id 119523). 12-17 Jan: lowest price $1,831 for the 5 nights before taxes (range to $2,378), from its partner booking sites; it does not name which site. 26-30 Dec (tomorrow): no price at all, same as Expedia. One of three calls timed out and needed a retry.
+- So for the January test, Tripadvisor ($1,831 before taxes) and Expedia ($2,402 with taxes and fees) both show rooms; for tomorrow neither does. Both are booking-site allotments. Nothing reachable from a cloud session reads the Lodge's own inventory.
