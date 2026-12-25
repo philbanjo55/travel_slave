@@ -10,7 +10,11 @@ STAY    = written by the session from the connector answers, numbers only, null 
   {"expedia_valley": [{"name": "Yosemite Valley Lodge", "nightly": 480, "total": 2402}, ...] | null,
    "tripadvisor_lodge_lowest": 1831 | 0 (found, no price) | null (not read),
    "el_portal": [{"name": "Cedar Lodge", "nightly": 239, "total": 1085}, ...] | null,
-   "el_portal_tonight": [...] | null        (only for a fly-today option: one night, tonight)}
+   "el_portal_tonight": [...] | null        (only for a fly-today option: one night, tonight),
+   "lodge_site": {"checked": "Fri 25 Dec, 6:20 PM ET", "checked_date": "2026-12-25",
+                  "nights": [{"date": "2027-01-12", "lodge": "Open|Limited|No", "ahwahnee": "...", "curry": "..."}, ...]} | null}
+   lodge_site = the Lodge's OWN calendar, copied from the availability doc a Claude with a browser on Phil's side keeps
+   (the cloud cannot read that site). Only the nights of the stay. It is shown with its age: it is not a live read.
 A missing or broken part never stops the email: that part says it could not be read.
 Prints {"subject", "body" (plain text), "html" (the same content laid out; null if it could not be made)}. Rules settled with Phil on 25 Dec 2026 (docs/tests/trip_lookups_proof_2026-12-25.md)."""
 import sys, json, re, datetime as dt
@@ -40,21 +44,42 @@ def hotels(rows, want=None):
         out.append(f"{n}: " + (f"{ni} a night" if ni else 'price not read') + (f", {to} total" if to else ''))
     return out
 
+def site_rows(site, rin, rout, today=None):
+    """the stay's nights from the Lodge's-own-calendar copy; None when there is nothing usable"""
+    if not isinstance(site, dict) or not isinstance(site.get('nights'), list): return None
+    got = {}
+    for n in site['nights']:
+        try: got[D(str(n['date']))] = n
+        except Exception: continue
+    nights = [rin + dt.timedelta(days=k) for k in range((rout - rin).days)]
+    def word(v):
+        v = str(v or '?').strip().lower()
+        return {'open': 'open', 'limited': 'few left', 'no': 'no rooms'}.get(v, v if v != '?' else 'not read')
+    rows = [dict(date=x, lodge=word(got[x].get('lodge')), ahwahnee=word(got[x].get('ahwahnee')), curry=word(got[x].get('curry'))) for x in nights if x in got]
+    if not rows: return None
+    age = str(site.get('checked') or 'at an unknown time')
+    try:
+        days = (dt.date.today() - D(site['checked_date'])).days
+        age += ' (today)' if days <= 0 else ' (yesterday)' if days == 1 else f' ({days} days ago: OLD)'
+    except Exception: pass
+    return dict(rows=rows, missing=[x for x in nights if x not in got], age=age)
+
 def car_lines(car, d):
     if not isinstance(car, dict): return None
     L = []; text = car.get('page_text') or ((car.get('daytime_check') or {}).get('page_text')) or ''
     tot = {}
     for m in re.finditer(r'(\d{4}) \d+ \d+ [\d.]+ \((\d+)\) (?:\$[\d,]+)?\$([\d,]+) total', text):
         tot[(m.group(1), m.group(2))] = m.group(3)                      # (year, trips) -> total as shown
-    rows = car.get('snow_list') or []
+    rows = car.get('snow_list'); rows = [r for r in rows if isinstance(r, dict)] if isinstance(rows, list) else []
+    text = text if isinstance(text, str) else ''
     for r in rows:
         yr = str(r.get('car', '')).split(' ')[0]; t = tot.get((yr, str(r.get('trips'))))
         price = f"${t} total" if t else (f"about {money(r['daily'])} a day" if r.get('daily') else 'price not read')
         L.append(f"  {r.get('drive', '?'):<4} {r.get('car', '?')}  {price}")
     if not rows: L.append("  None of her 4WD or AWD cars is free for these dates.")
     n2 = car.get('two_wheel_drive_left_out')
-    if n2: L.append(f"  Not listed: {n2} two-wheel-drive car{'s' if n2 != 1 else ''}.")
-    if car.get('note'): L.append("  " + car['note'])
+    if isinstance(n2, int) and n2 > 0: L.append(f"  Not listed: {n2} two-wheel-drive car{'s' if n2 != 1 else ''}.")
+    if isinstance(car.get('note'), str) and car['note']: L.append("  " + car['note'])
     return L
 
 def build(d, flights=None, car=None, stay=None, read=None, errs=None):
@@ -73,6 +98,11 @@ def build(d, flights=None, car=None, stay=None, read=None, errs=None):
     L.append("   " + LODGE_URL)
     L.append(f"   Pick: arrive {f(rin)}, leave {f(rout)}, 1 adult.")
     s = stay if isinstance(stay, dict) else {}
+    ls = site_rows(s.get('lodge_site'), rin, rout)
+    if ls:
+        L.append(f"   The Lodge's own calendar, read {ls['age']} through your browser (not live: check before you count on it):")
+        for r in ls['rows']: L.append(f"   {f(r['date'])}: Lodge {r['lodge']}; Ahwahnee {r['ahwahnee']}; Curry Village {r['curry']}")
+        if ls['missing']: L.append(f"   Not in that read: {', '.join(f(x) for x in ls['missing'])}.")
     L.append("2. Booking sites (they hold only a share of the rooms: empty here does not mean full):")
     ev = s.get('expedia_valley')
     L.append("   Expedia, in the valley: " + ('; '.join(hotels(ev, VALLEY)) + '.' if isinstance(ev, list) else "could not be read."))
@@ -135,8 +165,9 @@ def table(rows):
 def flight_list_html(title, L):
     if not isinstance(L, dict): return f'<p style="margin:10px 0 4px 0;"><b>{e_(title)}</b>: could not be read.</p>'
     rows = L.get('rows') or []; ok = bool(L.get('proven'))
+    why = L.get('why'); why = '; '.join(str(x) for x in why) if isinstance(why, list) else (str(why) if why else '')
     badge = ('<span style="color:#1b7a43;font-weight:700;">list proven complete</span>' if ok
-             else '<span style="color:#b25a00;font-weight:700;">NOT proven complete</span>' + (f' ({e_(L.get("why"))})' if L.get('why') else ''))
+             else '<span style="color:#b25a00;font-weight:700;">NOT proven complete</span>' + (f' ({e_(why)})' if why else ''))
     h = f'<p style="margin:12px 0 4px 0;"><b>{e_(title)}</b>: {len(rows)} flight{"s" if len(rows) != 1 else ""}, {badge}</p>'
     if not rows: return h + '<p style="margin:0 0 8px 0;color:#5f6670;">None found.</p>'
     # the grey second line is set once on the table (font tag around it), not per cell, to keep each row short
@@ -167,6 +198,15 @@ def build_html(d, flights=None, car=None, stay=None, read=None, errs=None):
     o.append(f'<p style="{P}"><b>Yosemite Valley Lodge, its own site.</b> The only place with its real rooms. I cannot read it; you can:</p>')
     o.append(f'<p style="margin:0 0 6px 0;"><a href="{LODGE_URL}" style="display:inline-block;background:#14506b;color:#ffffff;text-decoration:none;font-weight:700;border-radius:8px;padding:10px 16px;">Open the Lodge\'s booking page</a></p>')
     o.append(f'<p style="{P}">Pick: arrive <b>{e_(f(rin))}</b>, leave <b>{e_(f(rout))}</b>, 1 adult.</p>')
+    ls = site_rows(s.get('lodge_site'), rin, rout)
+    if ls:
+        col = lambda w: '#1b7a43' if w == 'open' else '#b25a00' if w == 'few left' else '#a8261f' if w == 'no rooms' else '#5f6670'
+        o.append(f'<p style="margin:12px 0 4px 0;"><b>The Lodge\'s own calendar</b> <span style="color:#5f6670;">(read {e_(ls["age"])} through your browser; not live, so check before you count on it)</span></p>')
+        rows_ = [[('<b>Night</b>', ''), ('<b>Lodge</b>', ''), ('<b>Ahwahnee</b>', ''), ('<b>Curry</b>', '')]]
+        for r in ls['rows']:
+            rows_.append([(e_(f(r['date'])), 'nowrap')] + [(f'<font color="{col(r[k])}"><b>{e_(r[k])}</b></font>', '') for k in ('lodge', 'ahwahnee', 'curry')])
+        o.append(table(rows_))
+        if ls['missing']: o.append(f'<p style="{P}color:#5f6670;">Not in that read: {e_(", ".join(f(x) for x in ls["missing"]))}.</p>')
     ev = s.get('expedia_valley'); ta = s.get('tripadvisor_lodge_lowest'); ep = s.get('el_portal')
     o.append(f'<p style="margin:12px 0 4px 0;"><b>Booking sites</b> <span style="color:#5f6670;">(only a share of the rooms: empty here does not mean full)</span></p>')
     rows = []
