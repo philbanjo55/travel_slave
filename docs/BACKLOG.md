@@ -22,7 +22,7 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 - #36 The real trip: the nightly watchdog checks that each evening's plan was made.
 
 **After the trip / Yosemite (your calls):** Y64 fly-call email lookups, Y57 storm chase SOP, Y65 one trip a winter.
-**Open work, not urgent:** Y44 second snow read (24 Dec evening), #57 next release to your Mac (label fix + Re-plan bar fix), F7 Faroes Live stuck, #11, #17, #37 to #40.
+**Open work, not urgent:** #57 next release to your Mac (label fix + Re-plan bar fix), F7 Faroes Live stuck, #11, #17, #37 to #40.
 <!-- /OPEN-LIST -->
 
 ## Now: being worked on
@@ -37,7 +37,7 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 
 | # | Item | Status |
 |---|------|--------|
-| Y44 | Yosemite after the snow: how the valley looks (you, 19 Dec) | First read done 22 Dec: snow stayed on the trees all through the first clear day, clear from 8 AM, no valley fog, cloud on El Capitan's top from 2 PM. T had Tuesday right (98%), but was too hopeful for Monday afternoon (89% at Valley View, it snowed). Second read Thu 24 Dec evening: how long the snow lasts. |
+| Y44 | Yosemite after the snow: how the valley looks (you, 19 Dec) | DONE 24 Dec (two reads, `docs/trips/yosemite/post_snow_2026-12.md`). The first clear morning is the shot. Snow on the trees lasts one clear day: valley-floor pines bare by the next morning, trees at Tunnel View hold it to about noon of day 2. Day 2 morning is a second chance (frosted oaks and meadow at 9 AM). White meadow and rims last at least three days. No valley fog on any morning; day 3 flat grey. One small storm only: the 5 Jan check of the next storm confirms. |
 | Y48 | Storm watch: make sure the warning is good (you, 22 Dec) | DONE, re-checked 23 Dec. The live watcher decides exactly as the test did (506 days, 0 differences). The audit found it read a failed download as "no storm": fixed, it now says ERROR. GO now fires when 9 in 10 versions of either forecast (European or American) call 5 in+ with a dry day after. The "drop the trip two days before" message is gone (it did not hold up); you get the count instead. First live case: it read GO on Sun 20 Dec for Tue 22 Dec, which was cloudless with snow on the trees. Today: watching Sat-Sun 26-27 Dec only, mostly rain on the floor. |
 | Y51 | Time off for the storm chase: your boss's OK (you, 23 Dec) | **Waiting on your boss.** You sent both notes 23 Dec: the January one (flying back Mon 4 Jan, working remotely that day, work-from-home day moved to the 5th) and the storm ask (work remotely through the storm, about 2 days off, sprint work done regardless). Planned time off in 2027: Mon 4 Jan (working remotely), Wed 3 - Fri 5 Mar (3 days), Fri 14 - Fri 28 May (Faroes, 11 workdays), storm chase 2 to 3 days. Open: your trip plan still has photo stops on Mon 4 Jan. |
 | Y57 | Storm chase SOP: what to do at each alert (you, 23 Dec) | DRAFT 24 Dec: one table, "when the watcher says X, you do Y", eleven rows, with the fly-today option in it. For you to read and correct: `docs/trips/yosemite/storm_chase_sop.md`. Still to do with you: a January dry run (price a next-day flight, read the fare rule, a Turo host with chains, lodge rooms at a day's notice, wifi in the room). |
