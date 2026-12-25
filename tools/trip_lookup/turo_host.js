@@ -23,6 +23,17 @@ const { chromium } = require('playwright');
   for (const v of ((found && (found.vehicles || found.list)) || [])) {
     out.vehicles.push({ id: v.id, make: v.make, model: v.model, year: v.year, type: v.type, rating: v.rating, trips: v.completedTrips, daily: v.avgDailyPrice && v.avgDailyPrice.amount, instant: v.isInstantBook !== undefined ? v.isInstantBook : undefined });
   }
+  // Her page answers "No cars available" when the pickup or return HOUR is outside what she accepts (seen 25 Dec 2026:
+  // return before 7:00 AM or after about 10 PM, pickup after about 10 PM), even when the cars are free that week. So when
+  // nothing shows, ask again for the same dates at 10:00 AM both ends and say which it was.
+  if (!out.vehicles.length && !process.env.NO_RETRY && !(t(start) === '10%3A00' && t(end) === '10%3A00')) {
+    const { execFileSync } = require('child_process');
+    try {
+      const again = JSON.parse(execFileSync(process.execPath, [__filename, host, start.slice(0, 10) + 'T10:00', end.slice(0, 10) + 'T10:00'], { env: { ...process.env, NO_RETRY: '1' }, timeout: 120000 }).toString());
+      out.daytime_check = { vehicles: again.vehicles, page_text: again.page_text.slice(0, 600) };
+      out.note = again.vehicles.length ? 'No cars at the hours asked, but cars are free for these dates at 10 AM both ends: the hours are the problem (return 7 AM or later, pickup before about 10 PM).' : 'No cars for these dates at any hour tried.';
+    } catch (e) { out.note = 'daytime re-check failed: ' + String(e).slice(0, 120); }
+  }
   console.log(JSON.stringify(out, null, 1));
   await b.close();
 })();

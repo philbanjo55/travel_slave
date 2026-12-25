@@ -1,0 +1,40 @@
+# Fly-call lookups: live proof run, 25 Dec 2026 (Y64)
+
+Phil: "You need to prove to me all 3 pillars of the execution plan you can handle 100 percent. Flight. Rental car via
+turo (with snow chains). The lodge booking." Run live from a cloud session, about 3:45 to 4:30 PM ET. Lookups only:
+booking stays with Phil.
+
+Test case A: fly Tue 12 Jan 2027, back Sun 17 Jan. Test case B: fly tomorrow (Sat 26 Dec 2026).
+
+## 1. Flights: works
+Expedia connector, DCA only (`filter_nearby_airport`), 1 traveller.
+- A, round trip: Alaska 10:59 AM -> 6:08 PM via San Diego, $404 (Saver). United 4:10 PM -> 9:00 PM via Denver, $432.
+  American 7:00 AM -> 12:14 PM via Phoenix and 11:55 AM -> 5:29 PM via Dallas, $432. Returns shown per option.
+- B, one way tomorrow: United 4:01 PM -> 8:57 PM via Denver $324; American 7:10 AM -> 12:31 PM via Dallas $381 (three
+  more American options).
+- Limits: every fare returned is the lowest class (Saver / Basic Economy, no changes); the changeable fare's price is
+  not in the feed. The airlines' own sites cannot be read from a cloud session. No nonstop exists DC to Fresno.
+
+## 2. Car, the Turo host: works for which cars are free and the totals; chains cannot be checked online
+`tools/trip_lookup/turo_host.js` (her public page, read in the cloud browser), airport pickup.
+- A, pickup 1 PM, return 10 AM: 12 cars free, among them her AWD / 4WD ones: Ram 1500 ($354 total, two of them), Mazda
+  CX-9, two Jeep Compass. The Jeep Wrangler is not in the list for these dates.
+- Found: her page answers "No cars available" when the HOURS are outside what she accepts, though the cars are free:
+  return 5:00 / 6:00 / 6:30 AM and 10:30 PM gave none, 7:00 AM and 10:00 AM gave 12; pickup 6 AM, 1 PM, 6:30 PM, 9:30 PM
+  gave 12, 11 PM gave none. Fixed the same day: with no cars the script asks again at 10 AM both ends and says which
+  it was. Matters for the early flights home (5:00 to 6:15 AM departures need a return before 7 AM).
+- The Turo connector also works (60 AWD cars at the airport for case A, her CX-9, Compasses and Rams among them), but
+  it cannot be limited to one host.
+- Chains: NOT verifiable from here. Her listing pages sit behind a bot check (not worked around), and neither her host
+  page nor the connector carries Extras. What is known is Phil's own word that her cars come with chains.
+
+## 3. The Lodge: partly
+- A: Expedia shows Yosemite Valley Lodge, 5 nights, $480 a night, $2,402 with taxes and fees. Booking.com: no rooms.
+- B (tomorrow, 4 nights): Expedia returns no Yosemite Valley Lodge row at all.
+- Limit: Expedia and Booking.com hold an allotment only. An empty answer does not mean the Lodge is full, and a price
+  there is not the Lodge's own price. travelyosemite.com refuses the cloud browser.
+
+## What would close the gaps
+- Lodge: reading travelyosemite.com needs a browser on Phil's own computer (no computer is shared with cloud sessions
+  today: Claude desktop app, Settings, Claude Code, Remote Control).
+- Chains: a one-time answer from the host, written into the notes.
