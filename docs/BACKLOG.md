@@ -28,7 +28,7 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 - "No answer from T" seen once (24 Dec 11:00 AM ET, emulator): a pretend fault another test had switched on; the request never left the emulator. On the trip the same words mean no answer in 20 s on a weak signal: nothing was changed, tap to try again.
 
 **After the trip / Yosemite (your calls):** Y64 fly-call email lookups, Y57 storm chase SOP, Y65 one trip a winter.
-**Open work, not urgent:** F7 Faroes Live stuck. (#57 laptop version: rebuilt 24 Dec 9:41 PM ET with the tips-in-cloud words, the label fix and the Re-plan bar fix.) (#11, #17, #37 to #40 left the list 24 Dec: you had ticked them off on the board.)
+**Open work, not urgent:** F7 Faroes Live stuck. (#57 laptop version: rebuilt 24 Dec 9:41 PM ET with the tips-in-cloud words, the label fix and the Re-plan bar fix, and again 11:03 PM ET with the full-screen shot order. Waiting for the next batch (you, 24 Dec: "next batch"): the stop-page temperature fix #65.) (#11, #17, #37 to #40 left the list 24 Dec: you had ticked them off on the board.)
 <!-- /OPEN-LIST -->
 
 ## Now: being worked on
