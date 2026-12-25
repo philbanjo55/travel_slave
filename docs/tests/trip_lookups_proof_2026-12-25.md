@@ -72,3 +72,11 @@ Test 12 Jan 1 PM to 17 Jan 10 AM, airport pickup, totals as her page shows them:
 | AWD | 2022 Jeep Compass | $241 | 180 |
 
 Seven two-wheel-drive cars left out; the Wrangler was not free those dates; the 4Runner is never listed. Chains $25, added at booking. All five carry Turo's all-wheel-drive badge (same trip counts in the Turo search filtered to all-wheel drive). Turo has one badge for 4WD and AWD: the split is by model.
+
+## The Lodge: other routes looked at (Phil, 25 Dec: "Find other ways to see open rooms there, like what about via Google search API or something?")
+- **The Lodge's own booking engine** (the address its page links to, on ahlsmsworld.com): a plain request gets an empty reply and the cloud browser gets 502 "upstream request failed". It does not answer cloud machines. Not worked around. The marketing page on travelyosemite.com itself loads but holds no availability.
+- **Google:** no public Google Hotels lookup API exists (Google's hotel API is for hotels to send their prices in). Third-party services (SerpApi and others) sell Google Hotels results, including a per-property price calendar: paid, needs a key, and they work by scraping Google. Not tried.
+- **Booking.com connector:** the Lodge is listed there, but the room search returned no rooms for 12-17 Jan and for 26-30 Dec.
+- **Expedia, valley-only search** (destination Yosemite Valley, 5 mile radius, nearest first): for 26-30 Dec it returned only Curry Village ($120 a night, $545 for 4 nights), no Lodge. A clean way to list every in-valley place Expedia can sell (Lodge, Curry Village, the Ahwahnee) in one call.
+- **Connectors not yet connected** that might add the Lodge's direct rate: DirectBooker (a "lowest direct rate" lookup) and Tripadvisor (compares booking sites). Whether either covers the Lodge is unknown until tried.
+- **A browser on Phil's own computer**: the only route sure to reach the Lodge's own engine.
