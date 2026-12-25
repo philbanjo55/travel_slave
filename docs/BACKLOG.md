@@ -8,7 +8,7 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 ## Open list (24 Dec, evening ET): everything not finished, in order
 
 **Before the trip (Mon 28 Dec)**
-1. #62 Peaks reading less strict: full range of tests done 24 Dec; you judged 30 pictures: the new reading was closer to you on 16, the old on 6, better on the valley cameras only. Your 40 fresh pictures: both pass marks met (valley: same as you on 20 of 25, old 16; 1 of 15 hidden ones called out). Your 100 pictures (24 Dec evening): same as you on 82, old 65; closer on 32 of 40 disagreements. Six past mornings ran fine but were a tie on your answers (only 2 disagreements), so one pass mark is not met by the letter. Your call: switch on for the valley cameras or not. After that: the app's words ("tips in cloud"), with a before / after picture.
+1. #62 Peaks reading less strict: LIVE 24 Dec evening for the seven valley cameras; watched on the mornings of 25, 26 and 27 Dec. Still to make: the app's words ("tips in cloud"), with a before / after picture.
 2. #64 Dawn camera pictures: fix ready; waits for your go-ahead. Go live together with #62 (same camera reader).
 3. #56 Map of the shots for Mon 28 Dec: to do.
 4. #61 Moulton barn shots, 10 down to 8: your call.

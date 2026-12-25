@@ -1,4 +1,4 @@
-# Peaks reading, three ways (#62), 24 Dec 2026: prepared, NOT live, waits for Phil's OK
+# Peaks reading, three ways (#62), 24 Dec 2026: LIVE since 24 Dec 7:50 PM ET, valley cameras only (Phil: "ok switch it on")
 
 - 154 December Teton pictures (15, 16, 17, 19, 21, 23 UTC, six valley cameras; tips-in-cloud days over-sampled), judged blind by three checkers. All three agreed on 145.
 - "Out or not out": old reader 133 of 154 right (20 of 64 "out" pictures called hidden). New reader, first wording: 143 of 154; all 44 hidden pictures still hidden. Three-way: 142 of 154.
@@ -37,3 +37,11 @@ Limits: seven mornings, first planned day only; 17 and 23 Dec had few dawn pictu
 - Only the 13 disagreements Phil calls out or hidden: close. New nearer on 7, old on 6; exact match old 6, new 4. The three he calls hidden all went to the old reading. The gain is mostly the "tips" answer.
 - Split afterwards (small, not planned): 20 valley pictures, same answer as Phil: old 6, new 14. 9 from the Idaho side, Hatchet, Targhee and the ski resort: old 5, new 4. Phil calls a clear front ridge from Idaho "out" (2 of 2); the last wording calls it hidden.
 - The three AI checkers' majority matched Phil on 20 of 29, so the "right" answers in the tests above are only roughly his.
+
+## Live, 24 Dec 2026 7:50 PM ET (Phil: "ok switch it on")
+
+- T's rules: migration 20261225005000_peaks_three_way.sql. 100 past hours (15 to 24 Dec) answer the same before and after.
+- Camera job webcam-archive v37 = round2/webcam_archive_valley_only.ts.txt, for GT-DORNANS, GT-EGVB, GT-GOLF, GT-KELLY, GT-LOSTCREEK, GT-MOOSE, GT-BERINGIA. Side cameras, Yosemite and the Faroes keep the old question.
+- Tried live on two stored pictures (Moose: new answer saved; Idaho: old question, no peaks answer), then both rows put back exactly.
+- Not seen yet: a new hour saved and read. First one 25 Dec 9:37 AM ET.
+- GOING BACK: redeploy webcam-archive from commit 8dcf284, then run peaks_three_way_UNDO.sql. The column webcam_frames.peaks can stay.
