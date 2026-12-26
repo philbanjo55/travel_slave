@@ -4,10 +4,11 @@ Version 2, 25 Dec 2026, matched to the two storm emails. **Steps 1 to 6 read thr
 
 ## Which calls to take: one storm trip a winter (Phil, 25 Dec 2026: "yes go with the plan")
 1. **A strong call (FLY TOMORROW), any time:** go, and move the March booking onto it.
-2. **Nothing strong by mid-February:** take a weaker call (Possible, or Late but fly today) if one comes.
+2. **A possible call from 5 January** (Phil, 25 Dec 2026: "Sure I guess we then determine how possible it really is when it comes"; was mid-February): not an automatic go. Ask Claude that morning and decide together: how many versions agree (6 in 10 or 8 in 10), whether the other forecast agrees, whether 1 C warmer would turn it to rain, the closure risk, the park and Highway 140, and whether room, flight and car are there. Never while the park is shut.
+   **Late, but fly today:** still from mid-February only.
 3. **Still nothing:** go on the March dates, 3 to 7 March (free to move until 24 February).
 
-One trip only: a storm in January means no March trip. Ten past winters: strong only = a shot in 6, 36 days away; with weaker calls from February = 7, 46 days.
+One trip only: a storm in January means no March trip. Ten past winters: strong only = a shot in 6, 36 days away; with weaker calls from February = 7, 46 days. Possible calls from January: about one more winter with the shot in 8 to 10, none in the last 10 winters; not proven (`docs/tests/yose_storm_25_winters_2026-12-25.md`).
 
 ## The steps
 
@@ -95,7 +96,7 @@ Second morning, a bonus, mostly frost: Turtleback at 8 AM, the frosted oaks and 
 | **Heads-up** | Half the forecast versions see a storm; the snow is 3+ days away. About half of these become a fly call. | Step 1 above. |
 | **Heads-up faded** | The storm dropped out of the forecast. | Cancel the flight for credit. Release the car. |
 | **FLY TOMORROW** | 9 in 10 versions agree; tomorrow is dry; the snow starts the day after. The only message you fly on. Expect about 8 in 10, 7 in 10 with park closures. | Step 2 above: the room first, then the flight, then the car. |
-| **Possible storm** | 6 to 8 in 10 versions, same timing. Checked against cameras and road status on 24 Dec: 5 of 8 past ones gave a shot morning you could reach. | Your call. If no: keep the flight and car one more day in case it firms up, then cancel. |
+| **Possible storm** | 6 to 8 in 10 versions, same timing. Checked against cameras and road status on 24 Dec: 5 of 8 past ones gave a shot morning you could reach. | From 5 January: ask Claude that morning and decide together (list at the top). If no: keep the flight and car one more day in case it firms up, then cancel. |
 | **Late, but a flight TODAY still gets you in** | The storm starts tomorrow. In the record a flight today was at the gate before any snow every time, but snow came later that day 7 times in 10. The prize followed about 3 times in 4. | Your call. The lookups email comes for this one too. If yes: fly to Fresno today, sleep in Fresno, Mariposa or El Portal, be at the gate by late morning tomorrow by Highway 140, check the park and the road are open first. If no: nothing. |
 | **Late, but only by rain / a dusting** | The watcher counts drizzle as the storm starting. Here the real snow is still two days off. Rain alone never became an inch of snow in the record; a dusting did about 1 time in 12. | Your call. If yes: fly tomorrow, bookings as for FLY TOMORROW. If no: nothing. |
 | **Late: storm under way** | It is already snowing. | Nothing. Cancel any held flight and car. |
