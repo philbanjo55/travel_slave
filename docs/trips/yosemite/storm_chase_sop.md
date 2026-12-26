@@ -55,7 +55,7 @@ Each morning read the "storm on track" email (about 7:15 AM Eastern, 4:15 AM the
 - **Dropped out of the forecast:** if you are there, go by the sky and the park's page.
 
 During the day:
-1. Stay in the valley, car parked. Work from the room (guest wifi at the Lodge, but the park says bandwidth is limited; a storm can take out power and internet).
+1. Stay in the valley, car parked. Work from the room (guest wifi at the Lodge, but the Lodge says it is for email and light browsing, not calls: use the phone's hotspot for meetings; a storm can take out power and internet).
 2. Shoot the breaks: falling snow, low cloud on the walls, short clearings, on foot from the Lodge.
 3. Clear the snow off the car once a day.
 4. The evening before the clear day: pick the first spot, pack the bag, charge everything, chains on if the roads are white.
