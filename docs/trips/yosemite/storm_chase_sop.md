@@ -1,6 +1,6 @@
 # Storm chase plan: what to do, step by step (Y57)
 
-Version 2, 25 Dec 2026, matched to the two storm emails. **Being read through with Phil one step at a time; each step is final only when he has said so.** The watch runs until 15 April: 7:10 AM Eastern (the call), 8:37 AM (backup on GitHub, speaks only if the first failed or it reads a call), 3:37 PM (checks the morning ran; on a call day it reads the midday forecast, for information).
+Version 2, 25 Dec 2026, matched to the two storm emails. **Steps 1 to 6 read through with Phil and final (25 Dec 2026).** Step 0 (the January dry run) is still to do. The watch runs until 15 April: 7:10 AM Eastern (the call), 8:37 AM (backup on GitHub, speaks only if the first failed or it reads a call), 3:37 PM (checks the morning ran; on a call day it reads the midday forecast, for information).
 
 ## The steps
 
@@ -71,7 +71,14 @@ Second morning, a bonus, mostly frost: Turtleback at 8 AM, the frosted oaks and 
 - **The app plans it too:** when Phil books a storm trip, Claude sets the trip's dates in the app so T plans the clear day from the live cameras (Phil OK'd 25 Dec; not tried on short notice yet: test it in the January dry run, Y67).
 
 ### Step 6. Home
-1. Fly home on the day in the email or later. Not a 5 or 6 AM flight: that is a 2 to 3 AM drive out of the valley.
+**FINAL (Phil, 25 Dec 2026: "step 6 is good").** On the day the email names, or later (the day after the second clear morning).
+1. The evening before: check the park's road page and the flight, pack, and work out the leaving time back from the flight.
+2. Fly around noon. Leave the valley about 5 hours before the flight if there is still snow on the road (about 7 AM for a noon flight).
+3. Not a 5 or 6 AM flight: that is a 2 or 3 AM drive out on ice.
+4. Refuel, chains back in the trunk, return the car the way the host asks; message her if late.
+5. A road closes or the park holds you in: move the flight first, then the car, then ask the Lodge for another night.
+- Storm runs long: the "on track" email says stay longer; move the flight that same morning.
+- Home: send Claude the dates and what you got, to check against the call.
 
 ## Every message, and what you do
 
