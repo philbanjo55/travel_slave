@@ -1,0 +1,50 @@
+# ECMWF reforecasts (25 past winters, no queue) at the Yosemite point, from the public WeatherBench 2 bucket. No secrets.
+name: ecrefc-fetch
+on:
+  push:
+    branches: [claude/ecrefc-data]
+    paths: [tools/yose_storm/ecrefc/ecrefc_fetch.py]
+permissions:
+  contents: write
+concurrency:
+  group: ecrefc-fetch
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        year: [2016, 2017, 2018, 2019, 2020, 2021, 2022]
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: tools/yose_storm/ecrefc }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python -m pip install --quiet numpy numcodecs
+      - run: python tools/yose_storm/ecrefc/ecrefc_fetch.py year ${{ matrix.year }} --out "$RUNNER_TEMP/o" --threads 8
+      - uses: actions/upload-artifact@v4
+        with: { name: "ecrefc-${{ matrix.year }}", path: "${{ runner.temp }}/o/*", retention-days: 14 }
+  roads-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Does the state's public road feed answer from here
+        run: |
+          for u in d10/lcs/lcsStatusD10.json d10/cc/ccStatusD10.json d06/lcs/lcsStatusD06.json d06/cc/ccStatusD06.json; do
+            curl -sS -m 30 -o "$(basename $u)" -w "%{http_code} %{size_download} %{time_total}s $u\n" "https://cwwp2.dot.ca.gov/data/$u" || true; sleep 5; done
+      - uses: actions/upload-artifact@v4
+        with: { name: roads-probe, path: "*.json", retention-days: 3 }
+  commit:
+    needs: fetch
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: claude/ecrefc-data, sparse-checkout: tools/yose_storm/ecrefc }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "ecrefc-*", merge-multiple: true, path: tools/yose_storm/ecrefc/out }
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/yose_storm/ecrefc/out && git commit -q -m "ECMWF reforecasts at the Yosemite point, winters 1996-2021 [skip ci]" && git push origin HEAD:claude/ecrefc-data
