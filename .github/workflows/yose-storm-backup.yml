@@ -1,14 +1,36 @@
 name: yose-storm-backup
 
 # Independent backup for the Yosemite storm watch (Phil, 23 Dec 2026: "Do these too").
-# The main watch is a scheduled Claude task at 12:07 UTC. If that scheduler ever stops, nothing else would say so.
-# This job runs on GitHub's machines every morning, 90 minutes later, with the same watcher code at its approved
-# commit, reads the same public forecast files, asks the database (publishable key, one read-only function) whether
-# the main watch logged today, and opens an issue that notifies Phil when:
-#   - the main watch did not run today, or ended in an error, or
+# The main watch is a scheduled Claude task at 12:07 UTC. This job reads the same public forecast files with the same
+# watcher code at its approved commit, asks the database (publishable key, one read-only function) whether the main
+# watch logged today, and opens an issue that notifies Phil when:
+#   - the main watch did not run today, or ended in an error, or it cannot be told whether it ran,
+#   - the main watch ran but its email was not logged as sent (once the task logs that: phase 2), or
 #   - this backup read says FLY TOMORROW or POSSIBLE (a second channel for the calls).
-# Public data and the publishable key only: no secrets. To change the watcher version, change WATCHER_COMMIT here
-# and in the two scheduled tasks together.
+#
+# How it is started:
+#   - on time: the database starts it by workflow_dispatch (pg_cron -> edge function storm-backup-dispatch) at
+#     12:40 / 13:10 UTC, when the morning row is missing or the morning level is a call;
+#   - GitHub's own schedule below stays as a third line. GitHub starts this repository's scheduled runs a median
+#     8 hours late, so it cannot be the backup on its own.
+#
+# What changed against the first version (each found by a test in alert_audit/tests):
+#   1. The read step no longer stops at the first failing command (run steps use "bash -e"): before, a backup read
+#      that ended in ERROR (exit 2) ended the step, skipped every later step, and NO alert was opened.
+#   2. The alert step always runs, also when an earlier step failed.
+#   3. A heartbeat that cannot be read is an alert, not silence.
+#   4. A scheduled run that GitHub starts after the Yosemite day has changed and before the next morning watch is due
+#      (07:00 to 12:40 UTC) no longer raises a false "did not run".
+#   5. A second run on the same day adds a comment to the open alert instead of opening another one.
+#   6. The issue text gives the LEVEL only. This repository is public: the first version put the day to fly and the
+#      stay dates into a public issue. The full message goes only into the optional private email.
+#   7. An optional email step, inert until its four secrets exist (see below).
+#
+# Public data and the publishable key only. Optional secrets for the email step (none of them exists today; the step
+# is skipped without them): ALERT_SMTP_URL (for example smtps://smtp.gmail.com:465), ALERT_SMTP_USER,
+# ALERT_SMTP_PASSWORD (an app password), ALERT_MAIL_TO.
+# To change the watcher version, change WATCHER_COMMIT here and in the two scheduled tasks together.
+# AWAY must match the --away dates in the morning task's prompt.
 
 on:
   schedule:
@@ -23,13 +45,20 @@ permissions:
   contents: read
   issues: write
 
+concurrency:
+  group: yose-storm-backup
+  cancel-in-progress: false
+
 env:
   WATCHER_COMMIT: fc47cda9ee454f6e574c72a30f1cc7d96254cf2a
+  AWAY: '2026-12-27 2027-01-04'
+  ISSUE_DETAIL: level          # level = no dates in the public issue; full = the first version's summary with dates
+  HAS_MAIL: ${{ secrets.ALERT_SMTP_PASSWORD != '' && secrets.ALERT_MAIL_TO != '' }}
 
 jobs:
   backup:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 50
     steps:
       - name: In season?
         id: season
@@ -42,28 +71,42 @@ jobs:
           ref: ${{ env.WATCHER_COMMIT }}
           sparse-checkout: tools/yose_storm
       - name: Read the forecast (no log row, nothing written anywhere)
-        if: steps.season.outputs.on == 'yes'
+        if: always() && steps.season.outputs.on == 'yes'
+        timeout-minutes: 40
         run: |
-          pip install -q eccodes numpy
-          cd tools/yose_storm
+          set +e
+          pip install -q eccodes numpy || echo "pip install failed"
+          cd tools/yose_storm || { echo "the watcher code is not here (checkout failed)"; exit 0; }
           for try in 1 2; do
-            python3 watch.py > /tmp/out.json 2> /tmp/err.txt; echo "$?" > /tmp/code.txt
-            tail -1 /tmp/out.json
+            timeout -k 30 780 python3 watch.py > /tmp/out.json 2> /tmp/err.txt; echo "$?" > /tmp/code.txt
+            echo "try $try: exit $(cat /tmp/code.txt): $(tail -1 /tmp/out.json | cut -c1-40)"
             [ "$(cat /tmp/code.txt)" = "0" ] && break
-            sleep 600
+            [ "$try" = "1" ] && sleep 300
           done
-          tail -5 /tmp/err.txt || true
+          tail -5 /tmp/err.txt
+          # the message, built by the same code as the main watch. It holds dates: never print it in this public log.
+          echo '[]' > /tmp/rows.json
+          python3 message.py /tmp/out.json --park unread --rows /tmp/rows.json --away $AWAY > /tmp/msg.json 2> /tmp/msg_err.txt
+          exit 0
       - name: Did the main watch run today?
-        if: steps.season.outputs.on == 'yes'
+        if: always() && steps.season.outputs.on == 'yes'
         run: |
-          curl -s -m 60 -X POST "https://ohshrzlvvxyovcjmdajc.supabase.co/rest/v1/rpc/yose_storm_heartbeat" \
-            -H "apikey: sb_publishable_T0_nU1MSX1HaW3EOVZ4y_Q_07yC-Jb2" -H "Content-Type: application/json" -d '{}' > /tmp/heart.json || echo '{}' > /tmp/heart.json
+          set +e
+          for try in 1 2 3; do
+            curl -s -m 60 -X POST "https://ohshrzlvvxyovcjmdajc.supabase.co/rest/v1/rpc/yose_storm_heartbeat" \
+              -H "apikey: sb_publishable_T0_nU1MSX1HaW3EOVZ4y_Q_07yC-Jb2" -H "Content-Type: application/json" -d '{}' > /tmp/heart.json
+            grep -q '"ran"' /tmp/heart.json && break
+            sleep 20
+          done
           cat /tmp/heart.json
+          exit 0
       - name: Decide and alert
-        if: steps.season.outputs.on == 'yes'
+        id: decide
+        if: always() && steps.season.outputs.on == 'yes'
         env:
           GH_TOKEN: ${{ github.token }}
           DRILL: ${{ inputs.drill }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
         run: |
           python3 - <<'PY'
           import json, os, subprocess, sys, datetime
@@ -73,39 +116,100 @@ jobs:
           t = open('/tmp/out.json').read() if os.path.exists('/tmp/out.json') else ''
           verdict = 'ERROR'; out = {}
           if 'VERDICT:' in t:
-              i = t.rindex('VERDICT:'); line = t[i:].strip()
+              i = t.rindex('VERDICT:'); line = t[i:].strip().split('\n')[0]
               try: out = json.loads(t[:i])
               except Exception: out = {}
-              verdict = out.get('verdict') or line[8:].split('(')[0].strip() or 'ERROR'
-          heart = load('/tmp/heart.json') or {}
-          ran = heart.get('ran') is True and heart.get('verdict') not in (None, 'ERROR')
-          known = isinstance(heart, dict) and 'ran' in heart
-          today = datetime.datetime.utcnow().strftime('%a %d %b %Y')
+              if isinstance(out, dict): verdict = out.get('verdict') or line[8:].split('(')[0].strip() or 'ERROR'
+              else: out = {}                      # output that is not the watcher's JSON object: an ERROR, never a quiet day
+          heart = load('/tmp/heart.json'); heart = heart if isinstance(heart, dict) else {}
+          known = 'ran' in heart
+          ran = known and heart.get('ran') is True and heart.get('verdict') not in (None, 'ERROR')
+          mail_missing = heart.get('mail_missing') is True
+          now = datetime.datetime.strptime(os.environ['NOW_UTC'], '%Y-%m-%dT%H:%M:%SZ') if os.environ.get('NOW_UTC') else datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
+          mins = now.hour * 60 + now.minute
+          # After the Yosemite day has changed (07:00 UTC in summer time, 08:00 in winter) and before the morning watch
+          # is due (it fires 12:10 UTC, row by 12:30), "no row today" is normal: a very late scheduled run lands here.
+          too_early = 7 * 60 <= mins < 12 * 60 + 40
+          today = now.strftime('%a %d %b %Y')
+          full = os.environ.get('ISSUE_DETAIL') == 'full'
           w = ((out.get('best') or {}).get('why')) or {}
           def summary():
               L = [f"Backup read: **{verdict}** (status {out.get('status')}; versions read {out.get('versions')})."]
-              if w:
+              if w and full:
                   L.append(f"- led by {w.get('led_by')}: {w.get('calling')} of {w.get('counted')} versions (other forecast: {(w.get('other_forecast') or {}).get('calling')} of {(w.get('other_forecast') or {}).get('counted')})")
                   L.append(f"- fly on {w.get('fly_on')}; snow starts {w.get('storm_starts')}; clear morning most likely {w.get('clear_day_most_likely')} (window {w.get('clear_day_window')}); stay through {w.get('stay_through')}")
-                  for k in ('timing_conflict', 'temperature_edge', 'short_run', 'track_record'):
-                      if w.get(k): L.append(f"- {k.replace('_', ' ')}: {w[k]}")
+              elif w:
+                  L.append(f"- led by {w.get('led_by')}: {w.get('calling')} of {w.get('counted')} versions (other forecast: {(w.get('other_forecast') or {}).get('calling')} of {(w.get('other_forecast') or {}).get('counted')})")
                   L.append(f"- closure risk {(out.get('closure_risk') or {}).get('level')}; rain risk {(w.get('rain_risk') or {}).get('level')}")
               if out.get('degraded'): L.append('- degraded: ' + '; '.join(out['degraded']))
+              if not full: L.append('- Days and plans are left out on purpose: this page is public. Open Claude and ask for today\'s storm watch.')
               return '\n'.join(L)
+          hb = {k: heart.get(k) for k in ('today', 'ran', 'verdict', 'status', 'logged_at', 'email_expected', 'mail') if k in heart}
           alerts = []
-          if known and not ran:
+          if too_early and not ran:
+              print('too early to judge the main watch (the Yosemite day has changed and the morning run is not due yet); not alerting on it')
+          elif known and not ran:
               alerts.append((f"Storm watch: the morning watch did NOT run today ({today})",
-                             f"@philbanjo55 the main Yosemite storm watch left no good row today (heartbeat: `{json.dumps(heart)}`). Today has not been checked by it.\n\n{summary()}\n\nAsk Claude to run the storm watch and to see why the scheduled task did not fire."))
-          if verdict in ('FLY TOMORROW', 'POSSIBLE'):
+                             f"@philbanjo55 the main Yosemite storm watch left no good row today (heartbeat: `{json.dumps(hb)}`). Today has not been checked by it.\n\n{summary()}\n\nAsk Claude to run the storm watch and to see why the scheduled task did not fire."))
+          elif not known:
+              alerts.append((f"Storm watch backup: could not check whether the morning watch ran ({today})",
+                             f"@philbanjo55 the backup runner could not ask the database whether the main Yosemite storm watch ran today (no usable answer from the heartbeat). If no storm-watch message reached you this morning, treat today as NOT checked.\n\n{summary()}\n\nAsk Claude to run the storm watch."))
+          if ran and mail_missing:
+              alerts.append((f"Storm watch: today's email was NOT sent ({today})",
+                             f"@philbanjo55 the main storm watch ran (level: {heart.get('verdict')}) and its message asked for an email, but no email was logged as sent.\n\n{summary()}\n\nOpen Claude and ask for today's storm watch."))
+          # a call whose trip would run into the owner's time away: no alert (the main message stays quiet too)
+          a0, a1 = (os.environ.get('AWAY') or '9999-01-01 9999-01-02').split()
+          fly, home = str(w.get('fly_on') or ''), str(w.get('fly_home_from') or w.get('stay_through') or '')
+          into_away = bool(fly and home) and fly <= a1 and home > a0
+          if verdict in ('FLY TOMORROW', 'POSSIBLE') and into_away:
+              print('a call that runs into the time away: no alert')
+          elif verdict in ('FLY TOMORROW', 'POSSIBLE'):
               alerts.append((f"Storm watch backup: {verdict} ({today})",
-                             f"@philbanjo55 the backup runner reads **{verdict}** this morning. The main watch said: {heart.get('verdict')}. This is the second channel for calls; the main message has the full plan.\n\n{summary()}"))
+                             f"@philbanjo55 the backup runner reads **{verdict}** this morning. The main watch said: {heart.get('verdict')}. This is the second channel for calls; the full plan is in the storm-watch email. If that email did not reach you, open Claude and ask for today's storm watch.\n\n{summary()}"))
           if os.environ.get('DRILL') == 'yes':
               alerts.append((f"Storm watch backup: test alert ({today})",
-                             f"@philbanjo55 this is a drill: the backup runner works and can reach you. Nothing to do.\n\n{summary()}\n\nMain watch today: `{json.dumps(heart)}`"))
+                             f"@philbanjo55 this is a drill: the backup runner works and can reach you. Nothing to do.\n\n{summary()}\n\nMain watch today: `{json.dumps(hb)}`"))
+          repo = os.environ['GITHUB_REPOSITORY']
           for title, body in alerts:
-              r = subprocess.run(['gh', 'issue', 'create', '--repo', os.environ['GITHUB_REPOSITORY'], '--title', title, '--body', body], capture_output=True, text=True)
+              # one alert per title and day: a later run (the late scheduled one after the on-time one) adds a comment
+              r = subprocess.run(['gh', 'issue', 'list', '--repo', repo, '--state', 'open', '--search', f'"{title}" in:title', '--json', 'number,title'], capture_output=True, text=True)
+              try: same = [x for x in json.loads(r.stdout or '[]') if x.get('title') == title]
+              except Exception: same = []
+              if same:
+                  r = subprocess.run(['gh', 'issue', 'comment', str(same[0]['number']), '--repo', repo, '--body', 'Seen again by a later run of the backup:\n\n' + body], capture_output=True, text=True)
+              else:
+                  r = subprocess.run(['gh', 'issue', 'create', '--repo', repo, '--title', title, '--body', body], capture_output=True, text=True)
               print('ALERT', title, '->', (r.stdout or r.stderr).strip()[:200])
-          print('backup verdict', verdict, '| main ran', ran, heart)
-          # red when the main watch did not run, or when this backup itself could not read the forecast
-          sys.exit(1 if (known and not ran) or verdict == 'ERROR' else 0)
+          print('backup verdict', verdict, '| main ran', ran, '| heartbeat known', known, hb)
+          # the private email (only sent when the mail secrets exist): the alerts, then the message built by the code
+          if alerts:
+              msg = load(os.environ.get('MSG_FILE', '/tmp/msg.json')) or {}
+              text = [alerts[0][0], ''] + [f"{t_}\n{b_.replace('@philbanjo55 ', '').replace('**', '').replace('`', '')}\n" for t_, b_ in alerts]
+              if msg.get('message'):
+                  text += ['The message the backup built from its own read (same code as the main watch; the earlier mornings were not read, so it knows nothing of a flight you may hold):', '', msg['message']]
+              open('/tmp/mail.txt', 'w').write('\n'.join(text) + '\n')
+              if os.environ.get('GITHUB_OUTPUT'): open(os.environ['GITHUB_OUTPUT'], 'a').write('mail=yes\n')
+          # red when the main watch did not run or cannot be checked, when its email went missing, or when this backup itself could not read the forecast
+          sys.exit(1 if ((not ran and not too_early) or mail_missing or verdict == 'ERROR') else 0)
           PY
+      - name: Email the alert (only when the mail secrets exist)
+        if: always() && steps.decide.outputs.mail == 'yes' && env.HAS_MAIL == 'true'
+        env:
+          SMTP_URL: ${{ secrets.ALERT_SMTP_URL }}
+          SMTP_USER: ${{ secrets.ALERT_SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.ALERT_SMTP_PASSWORD }}
+          MAIL_TO: ${{ secrets.ALERT_MAIL_TO }}
+        run: |
+          {
+            echo "From: Storm watch backup <${SMTP_USER}>"
+            echo "To: <${MAIL_TO}>"
+            echo "Subject: $(head -1 /tmp/mail.txt)"
+            echo "Date: $(date -R)"
+            echo "MIME-Version: 1.0"
+            echo "Content-Type: text/plain; charset=utf-8"
+            echo
+            tail -n +3 /tmp/mail.txt
+          } > /tmp/mail.eml
+          curl --silent --show-error --ssl-reqd --max-time 60 --url "$SMTP_URL" --user "$SMTP_USER:$SMTP_PASSWORD" \
+            --mail-from "$SMTP_USER" --mail-rcpt "$MAIL_TO" --upload-file /tmp/mail.eml
+          echo "email sent"
