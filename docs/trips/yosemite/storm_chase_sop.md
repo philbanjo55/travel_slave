@@ -42,9 +42,9 @@ Two cases that change it:
 **FINAL (Phil, 25 Dec 2026: "step 3 is good").** Goal: in the valley, stocked up, that night.
 1. Land, take the car (parked at the airport, lockbox). Before driving off: chains in the trunk, right size for the tires.
 2. Shop on the way: food for the whole stay, water, snacks. Assume you cannot leave the valley while it snows.
-3. Fill the tank before the park (no gas station in the valley; from memory, check once).
+3. Fill the tank before the park (no gas in the valley; nearest El Portal, Crane Flat, Wawona, 24 hours with a card; park page, checked 25 Dec).
 4. Check the park's road page before starting up.
-5. In by Highway 140 through Mariposa and El Portal, the lowest road (about 2.5 hours from the airport; from memory, check once).
+5. In by Highway 140 through Mariposa and El Portal, the lowest road (park page, checked 25 Dec: Fresno to the valley 3 hours by 140, 2 h 15 by 41, dry roads).
 6. Check in; with any light left, look at where to stand and park on the clear morning.
 - Landing at 8 or 9 PM: still drive in that night if the road is dry and open. Too tired: sleep in Mariposa or El Portal and be at the gate early, before the snow.
 
@@ -57,7 +57,7 @@ Each morning read the "storm on track" email (about 7:15 AM Eastern, 4:15 AM the
 - **Dropped out of the forecast:** if you are there, go by the sky and the park's page.
 
 During the day:
-1. Stay in the valley, car parked. Work from the room (wifi unknown; a storm can take out power and internet).
+1. Stay in the valley, car parked. Work from the room (guest wifi at the Lodge, but the park says bandwidth is limited; a storm can take out power and internet).
 2. Shoot the breaks: falling snow, low cloud on the walls, short clearings, on foot from the Lodge.
 3. Clear the snow off the car once a day.
 4. The evening before the clear day: pick the first spot, pack the bag, charge everything, chains on if the roads are white.
