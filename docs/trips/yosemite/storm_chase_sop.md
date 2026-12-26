@@ -2,6 +2,13 @@
 
 Version 2, 25 Dec 2026, matched to the two storm emails. **Steps 1 to 6 read through with Phil and final (25 Dec 2026).** Step 0 (the January dry run) is still to do. The watch runs until 15 April: 7:10 AM Eastern (the call), 8:37 AM (backup on GitHub, speaks only if the first failed or it reads a call), 3:37 PM (checks the morning ran; on a call day it reads the midday forecast, for information).
 
+## Which calls to take: one storm trip a winter (Phil, 25 Dec 2026: "yes go with the plan")
+1. **A strong call (FLY TOMORROW), any time:** go, and move the March booking onto it.
+2. **Nothing strong by mid-February:** take a weaker call (Possible, or Late but fly today) if one comes.
+3. **Still nothing:** go on the March dates, 3 to 7 March (free to move until 24 February).
+
+One trip only: a storm in January means no March trip. Ten past winters: strong only = a shot in 6, 36 days away; with weaker calls from February = 7, 46 days.
+
 ## The steps
 
 ### Step 0. Before any storm (once, in January)
