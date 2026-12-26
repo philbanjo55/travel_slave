@@ -42,7 +42,7 @@ Two cases that change it:
 2. Shop on the way: food for the whole stay, water, snacks. Assume you cannot leave the valley while it snows.
 3. Fill the tank before the park (no gas in the valley; nearest El Portal, Crane Flat, Wawona, 24 hours with a card; park page, checked 25 Dec).
 4. Check the park's road page before starting up.
-5. In by Highway 140 through Mariposa and El Portal, the lowest road (park page, checked 25 Dec: Fresno to the valley 3 hours by 140, 2 h 15 by 41, dry roads).
+5. The road in is decided on landing, by the conditions then (Phil, 26 Dec 2026: "We will have to just see when I land the road conditions"). Check Caltrans QuickMap or ask Claude. 140 by Mariposa and El Portal: 3 hours, the low road, needs chains least, but slides after heavy rain. 41 by Oakhurst: 2 h 15, about 6,000 ft, snow and ice first (park page times, dry roads).
 6. Check in; with any light left, look at where to stand and park on the clear morning.
 - Landing at 8 or 9 PM: still drive in that night if the road is dry and open. Too tired: sleep in Mariposa or El Portal and be at the gate early, before the snow.
 
