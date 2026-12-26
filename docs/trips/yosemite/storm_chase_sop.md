@@ -39,9 +39,20 @@ Two cases that change it:
 6. Check in; with any light left, look at where to stand and park on the clear morning.
 - Landing at 8 or 9 PM: still drive in that night if the road is dry and open. Too tired: sleep in Mariposa or El Portal and be at the gate early, before the snow.
 
-### Step 4. While it snows
-1. Stay put. Work from the room.
-2. Read the "On track" email each morning: the clear day moves by a day more often than not. Keep the room through the day it says.
+### Step 4. While it snows (usually 2 to 4 days)
+**FINAL (Phil, 25 Dec 2026: "step 4 is good").**
+Each morning read the "storm on track" email (about 7:15 AM Eastern, 4:15 AM there):
+- **On track:** nothing changes.
+- **The clear morning has moved** (more often than not, usually by a day): aim at the new day.
+- **More nights needed:** extend the room and move the flight home that same morning.
+- **Dropped out of the forecast:** if you are there, go by the sky and the park's page.
+
+During the day:
+1. Stay in the valley, car parked. Work from the room (wifi unknown; a storm can take out power and internet).
+2. Shoot the breaks: falling snow, low cloud on the walls, short clearings, on foot from the Lodge.
+3. Clear the snow off the car once a day.
+4. The evening before the clear day: pick the first spot, pack the bag, charge everything, chains on if the roads are white.
+- Park closes while you are inside: ask the front desk whether guests may stay (Feb 2026 yes; Mar 2024 sent out with a refund).
 
 ### Step 5. The clear morning
 1. Be standing at the first shot before first light. This is the morning you came for.
