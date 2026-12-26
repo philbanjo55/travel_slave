@@ -1,21 +1,64 @@
-# Storm chase SOP: what to do at each message (Y57)
+# Storm chase plan: what to do, step by step (Y57)
 
-Draft 24 Dec 2026, from Phil's question "What is the SOP". One page: when the watcher says X, you do Y. The watch runs three times a day until 15 April (the GitHub backup to 20 March for now): 7:07 AM Eastern (the main watch, makes the calls), 8:37 AM (backup on GitHub, alerts only if the main watch failed or it reads a call), 3:37 PM (checks the morning watch ran; on a call day reads the midday forecast). Calls reach you by push, by an email from your own mailbox, and by a GitHub alert from the backup.
+Version 2, 25 Dec 2026, matched to the two storm emails. **Being read through with Phil one step at a time; each step is final only when he has said so.** The watch runs until 15 April: 7:10 AM Eastern (the call), 8:37 AM (backup on GitHub, speaks only if the first failed or it reads a call), 3:37 PM (checks the morning ran; on a call day it reads the midday forecast, for information).
+
+## The steps
+
+### Step 0. Before any storm (once, in January)
+- Wallet ready: airline logins, Turo login, the Lodge's booking site opened once on the phone.
+- Dry run: price a next-day flight, read the fare rule on the booking screen, look at lodge rooms for the next night.
+- Bag: what goes in it for a five-night winter trip, packed or listed.
+
+### Step 1. Heads-up (snow 3 or more days away; about half become a fly call)
+1. Book the flight for the day it names, on a fare you can cancel for credit (main cabin, not basic).
+2. Hold an AWD from your Turo host if it can still be cancelled free. Add chains ($25).
+3. Look at the Lodge's rooms for those nights. Do not book: a room inside 7 days cannot be cancelled free.
+4. Tell work one may be building.
+- If the next mornings say **moved**: move the flight to the new day. If they say **faded**: cancel the flight for credit and release the car.
+
+### Step 2. FLY TOMORROW (email about 7:15 AM; the lookups email about 7:30 AM)
+Book in this order:
+1. **Room.** The Lodge's own site, the dates in the email. Full: the Ahwahnee or Curry Village. Valley full: El Portal. Nothing that works: no trip.
+2. **Flight.** Keep the one held from the heads-up, or take one of the three in the email.
+3. **Car.** Your host's 4WD first, then AWD, with chains. Message her your real pickup time.
+4. Read the closure line in the first email. HIGH: check the park's page again tonight before you leave.
+
+### Step 3. Travel day (dry; the snow starts the next day)
+1. Fly, pick up the car, food in Fresno or Oakhurst / Mariposa: assume you cannot leave the valley during the storm.
+2. In by Highway 140, the low road. Be in the valley that night.
+
+### Step 4. While it snows
+1. Stay put. Work from the room.
+2. Read the "On track" email each morning: the clear day moves by a day more often than not. Keep the room through the day it says.
+
+### Step 5. The clear morning
+1. Be standing at the first shot before first light. This is the morning you came for.
+2. Snow on the valley-floor trees lasts about one clear day; at Tunnel View and Turtleback until about noon of the second.
+3. In December cloud covered El Capitan's top from 2 PM on the first clear day: shoot El Capitan in the morning.
+4. Second morning: frost, the meadow and the rims. The white floor and rims last about three days.
+(From one small December storm: a first rule, not a law.)
+
+### Step 6. Home
+1. Fly home on the day in the email or later. Not a 5 or 6 AM flight: that is a 2 to 3 AM drive out of the valley.
+
+## Every message, and what you do
 
 | The watcher says | What it means | What you do |
 |---|---|---|
 | **No storm worth chasing** | Nothing building. | Nothing. |
-| **Heads-up** | Half the forecast versions see a storm; the snow is 3+ days away. About half of these become a fly call. | Book a flight to Fresno for the fly day on a fare you can cancel for credit. Hold a refundable Turo AWD with chains. Look at Yosemite Valley Lodge rooms, do not book. Tell your boss one may be building. |
+| **Heads-up** | Half the forecast versions see a storm; the snow is 3+ days away. About half of these become a fly call. | Step 1 above. |
 | **Heads-up faded** | The storm dropped out of the forecast. | Cancel the flight for credit. Release the car. |
-| **FLY TOMORROW** | 9 in 10 versions agree; tomorrow is dry; the snow starts the day after. The only message you fly on. Expect about 8 in 10, 7 in 10 with park closures. | Confirm tomorrow's flight. Book the valley room from tomorrow night through the "stay through" day. Pick up the car. Read the closure-risk line. Work remotely through the storm; shoot the clear morning and the day after. |
-| **Possible storm** | 6 to 8 in 10 versions, same timing. About 1 in 4 with the park open. | Your call. If no: keep the flight and car one more day in case it firms up, then cancel. |
-| **Late, but a flight TODAY still gets you in** | The storm starts tomorrow. In the record a flight today was at the gate before any snow every time, but snow came later that day 7 times in 10. The prize followed about 3 times in 4. | Your call (added 24 Dec at your request). If yes: fly to Fresno today, sleep in Fresno, Mariposa or El Portal, be at the gate by late morning tomorrow by Highway 140, check the park and the road are open first. If no: nothing. |
+| **FLY TOMORROW** | 9 in 10 versions agree; tomorrow is dry; the snow starts the day after. The only message you fly on. Expect about 8 in 10, 7 in 10 with park closures. | Step 2 above: the room first, then the flight, then the car. |
+| **Possible storm** | 6 to 8 in 10 versions, same timing. Checked against cameras and road status on 24 Dec: 5 of 8 past ones gave a shot morning you could reach (the message still says 1 in 4: that line waits for your OK). | Your call. If no: keep the flight and car one more day in case it firms up, then cancel. |
+| **Late, but a flight TODAY still gets you in** | The storm starts tomorrow. In the record a flight today was at the gate before any snow every time, but snow came later that day 7 times in 10. The prize followed about 3 times in 4. | Your call. The lookups email comes for this one too. If yes: fly to Fresno today, sleep in Fresno, Mariposa or El Portal, be at the gate by late morning tomorrow by Highway 140, check the park and the road are open first. If no: nothing. |
 | **Late, but only by rain / a dusting** | The watcher counts drizzle as the storm starting. Here the real snow is still two days off. Rain alone never became an inch of snow in the record; a dusting did about 1 time in 12. | Your call. If yes: fly tomorrow, bookings as for FLY TOMORROW. If no: nothing. |
 | **Late: storm under way** | It is already snowing. | Nothing. Cancel any held flight and car. |
 | **On track** (after you have flown) | The daily update on your storm. | Aim at the clear morning it names; it shifts by a day more often than not. Stay through the day after. Watch the closure-risk line. |
 | **Half a read today** | One forecast was missing or short; it re-read twice. | Treat the level as a floor, not an all-clear. Ask Claude for a re-read later in the morning if a storm is near. |
 | **Could not read the forecast** | The watch failed. | Not an all-clear. Ask Claude to run the storm watch. |
 | **The morning storm watch did not complete** (afternoon, or a GitHub alert) | The main watch did not run today. | Ask Claude to run it and to find out why. |
+
+## Good to know
 
 Two notes can appear on an otherwise quiet day, once per storm, as information only: **Long snowy spell** (a week of snow is building and tomorrow is the last dry day; stays like this ran about 8 days, up to 14) and **the Weather Service blend sees a storm** the watcher's own rule does not (its readings paid about 6 times in 10). Neither is a call.
 
@@ -24,5 +67,3 @@ From 16 March every call adds: late-season snow is usually gone by the next morn
 Lines inside a message that change nothing you do but help you judge: the Weather Service blend (its snow on the valley floor and its own timing; a number, never a veto), which forecast made the call (a European-only call is untested), how far over the bar it is, what 1 C warmer would do, the other forecast's count, closure risk (low / watch / high), rain risk.
 
 Standing facts: the park has closed around the biggest storms (guests with a room inside were allowed to stay in Feb 2026 and sent out with a refund in Mar 2024); snow closures came with no notice 5 times of 6; a valley room booked inside 7 days is not free to cancel; every car must carry chains; Highway 140 is the low road, and its weak point is rockfall.
-
-Still to do with Phil: a dry run in January (price a next-day flight, read the fare rule on the booking screen, a Turo host who includes chains, lodge rooms at a day's notice, wifi in the room).
