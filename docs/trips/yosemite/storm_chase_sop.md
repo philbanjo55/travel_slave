@@ -5,7 +5,7 @@ Version 2, 25 Dec 2026, matched to the two storm emails. **Steps 1 to 6 read thr
 ## Which calls to take: one storm trip a winter (Phil, 25 Dec 2026: "yes go with the plan")
 1. **A strong call (FLY TOMORROW), any time:** go, and move the March booking onto it.
 2. **A possible call from 5 January** (Phil, 25 Dec 2026: "Sure I guess we then determine how possible it really is when it comes"; was mid-February): not an automatic go. Ask Claude that morning and decide together: how many versions agree (6 in 10 or 8 in 10), whether the other forecast agrees, whether 1 C warmer would turn it to rain, the closure risk, the park and Highway 140, and whether room, flight and car are there. Never while the park is shut.
-   **Late, but fly today:** still from mid-February only.
+   **Late, but fly today:** a STRONG one (9 in 10) from 5 January, if he has not gone yet: ask Claude that morning and decide together, like a possible call (Claude's suggestion after the Y69 test; Phil approved the backlog entry that says so, 26 Dec 2026). A judgement: the test did not show extra winters (`docs/tests/yose_storm_fly_today_2026-12-25.md`). A weaker one: still from mid-February only.
 3. **Still nothing:** go on the March dates, 3 to 7 March (free to move until 24 February).
 
 One trip only: a storm in January means no March trip. Ten past winters: strong only = a shot in 6, 36 days away; with weaker calls from February = 7, 46 days. Possible calls from January: about one more winter with the shot in 8 to 10, none in the last 10 winters; not proven (`docs/tests/yose_storm_25_winters_2026-12-25.md`).
