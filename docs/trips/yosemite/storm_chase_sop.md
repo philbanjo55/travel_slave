@@ -1,6 +1,6 @@
 # Storm chase plan: what to do, step by step (Y57)
 
-Version 2, 25 Dec 2026, matched to the two storm emails. **Steps 1 to 6 read through with Phil and final (25 Dec 2026).** Step 0 (the January dry run) is still to do. The watch runs until 15 April: 7:10 AM Eastern (the call), 8:37 AM (backup on GitHub, speaks only if the first failed or it reads a call), 3:37 PM (checks the morning ran; on a call day it reads the midday forecast, for information).
+Version 2, 25 Dec 2026, matched to the two storm emails. **Steps 1 to 6 read through with Phil and final (25 Dec 2026).** Of step 0 only the app part is left. The watch runs until 15 April: 7:10 AM Eastern (the call), 8:37 AM (backup on GitHub, speaks only if the first failed or it reads a call), 3:37 PM (checks the morning ran; on a call day it reads the midday forecast, for information).
 
 ## Which calls to take: one storm trip a winter (Phil, 25 Dec 2026: "yes go with the plan")
 1. **A strong call (FLY TOMORROW), any time:** go, and move the March booking onto it.
@@ -12,10 +12,9 @@ One trip only: a storm in January means no March trip. Ten past winters: strong 
 
 ## The steps
 
-### Step 0. Before any storm (once, in January)
-- Wallet ready: airline logins, Turo login, the Lodge's booking site opened once on the phone.
-- Dry run: price a next-day flight, read the fare rule on the booking screen, look at lodge rooms for the next night.
-- Try setting up a storm trip's dates in the app at a day's notice, so T plans it (Y67).
+### Step 0. Before any storm
+- Done 25 Dec 2026: next-day flights priced, the Lodge booked as far as the payment screen on Phil's phone, drive time, gas and wifi checked.
+- After the Teton trip (Claude): try setting up a storm trip's dates in the app at a day's notice, so T plans it (Y67).
 
 ### Step 1. Heads-up (snow 3 or more days away; about half become a fly call)
 **FINAL (Phil, 25 Dec 2026: "step 1 is good").**
