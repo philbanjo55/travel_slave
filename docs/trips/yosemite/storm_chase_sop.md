@@ -53,7 +53,7 @@ Two cases that change it:
 Each morning read the "storm on track" email (about 7:15 AM Eastern, 4:15 AM there):
 - **On track:** nothing changes.
 - **The clear morning has moved** (more often than not, usually by a day): aim at the new day.
-- **More nights needed:** extend the room and move the flight home that same morning.
+- **More nights needed:** get the extra nights and move the flight home that same morning. Book them as a NEW booking, do not change the old one: the Lodge says a change within 7 days forfeits the deposit (or ask the front desk to add nights).
 - **Dropped out of the forecast:** if you are there, go by the sky and the park's page.
 
 During the day:
@@ -113,4 +113,4 @@ From 16 March every call adds: late-season snow is usually gone by the next morn
 
 Lines inside a message that change nothing you do but help you judge: the Weather Service blend (its snow on the valley floor and its own timing; a number, never a veto), which forecast made the call (a European-only call is untested), how far over the bar it is, what 1 C warmer would do, the other forecast's count, closure risk (low / watch / high), rain risk.
 
-Standing facts: the park has closed around the biggest storms (guests with a room inside were allowed to stay in Feb 2026 and sent out with a refund in Mar 2024); snow closures came with no notice 5 times of 6; a valley room booked inside 7 days is not free to cancel; every car must carry chains; Highway 140 is the low road, and its weak point is rockfall.
+Standing facts: the park has closed around the biggest storms (guests with a room inside were allowed to stay in Feb 2026 and sent out with a refund in Mar 2024); snow closures came with no notice 5 times of 6; a valley room booked inside 7 days is not free to cancel (seen on the Lodge's own booking screen, 25 Dec 2026: full refund 7 or more days before arrival, cancellations OR CHANGES within 7 days forfeit the deposit; one night Wed 30 Dec, 2 adults, $332.73 + $45.18 tax and fees = $377.91, all due at booking; bookable 5 days ahead on a phone); every car must carry chains; Highway 140 is the low road, and its weak point is rockfall.
