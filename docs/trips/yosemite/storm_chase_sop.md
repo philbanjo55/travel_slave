@@ -1,6 +1,6 @@
 # Storm chase plan: what to do, step by step (Y57)
 
-Version 2, 25 Dec 2026, matched to the two storm emails. **Steps 1 to 6 read through with Phil and final (25 Dec 2026).** Of step 0 only the app part is left. The watch runs until 15 April: 7:10 AM Eastern (the call), 8:37 AM (backup on GitHub, speaks only if the first failed or it reads a call), 3:37 PM (checks the morning ran; on a call day it reads the midday forecast, for information).
+Version 2, 25 Dec 2026, matched to the two storm emails. **Steps 1 to 6 read through with Phil and final (25 Dec 2026).** The watch runs until 15 April: 7:10 AM Eastern (the call), 8:37 AM (backup on GitHub, speaks only if the first failed or it reads a call), 3:37 PM (checks the morning ran; on a call day it reads the midday forecast, for information).
 
 ## Which calls to take: one storm trip a winter (Phil, 25 Dec 2026: "yes go with the plan")
 1. **A strong call (FLY TOMORROW), any time:** go, and move the March booking onto it.
@@ -14,7 +14,7 @@ One trip only: a storm in January means no March trip. Ten past winters: strong 
 
 ### Step 0. Before any storm
 - Done 25 Dec 2026: next-day flights priced, the Lodge booked as far as the payment screen on Phil's phone, drive time, gas and wifi checked.
-- After the Teton trip (Claude): try setting up a storm trip's dates in the app at a day's notice, so T plans it (Y67).
+- Done 25 Dec 2026: moving the trip in the app onto a storm rehearsed and undone (`tools/yose_storm/storm_trip_dates.sql`). On a booked trip Phil tells Claude the fly day, the days and the flight times.
 
 ### Step 1. Heads-up (snow 3 or more days away; about half become a fly call)
 **FINAL (Phil, 25 Dec 2026: "step 1 is good").**
@@ -74,7 +74,7 @@ First clear day:
 Second morning, a bonus, mostly frost: Turtleback at 8 AM, the frosted oaks and meadow around 9. White floor and rims last about three days.
 - Before going up to Turtleback or Tunnel View: is the road plowed, are chains required? Closed: start at El Capitan Meadow.
 - From one small storm: a starting plan, go by the sky.
-- **The app plans it too:** when Phil books a storm trip, Claude sets the trip's dates in the app so T plans the clear day from the live cameras (Phil OK'd 25 Dec; not tried on short notice yet: test it in the January dry run, Y67).
+- **The app plans it too:** when Phil books a storm trip, Claude sets the trip's dates in the app so T plans the clear day from the live cameras (Phil OK'd 25 Dec; rehearsed the same evening, Y67).
 
 ### Step 6. Home
 **FINAL (Phil, 25 Dec 2026: "step 6 is good").** On the day the email names, or later (the day after the second clear morning).
