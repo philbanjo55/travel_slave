@@ -54,3 +54,12 @@ Limits: seven mornings, first planned day only; 17 and 23 Dec had few dawn pictu
 - T's vote: 14 UTC "tips in cloud" (11 cameras not out, 7 of them tips, airport hidden); 15 and 16 UTC hidden. The practice week's after-sunrise look planned on that.
 - The extra tries (#64) brought in Beringia, Cody Bowl and Spring Creek at :43 in the 14 UTC hour.
 - Nothing that calls for going back.
+
+## Morning 2 of 3, 26 Dec 2026 (checked 12:20 PM ET)
+
+- A clear morning. 14, 15 and 16 UTC: all seven valley cameras saved and read each hour, no read errors, nothing stale. Side cameras: 39 pictures, none with a peaks answer.
+- Answers: 14 and 15 UTC seven "out" each; 16 UTC five out, two tips (East Gros Ventre Butte, Lost Creek) as a cloud band and a deck on the crest moved in.
+- By eye on all 21 pictures: the answers fit. No hidden picture was called out. One generous call: Kelly at 16 UTC is "out" with most of the range behind a cloud band and the Grand's summit standing above it (the rule's "summits above a band" case).
+- T's vote: out in all three hours. The practice week's after-sunrise look (8:56 AM Mountain) read 100%; the looks ran on time again (yesterday's were held up by #67).
+- Claude spend: the cameras now cost about $5.00 a day (270 reads; 220 and $4.00 before the extra tries of #64).
+- Nothing that calls for going back.
