@@ -143,7 +143,8 @@ for name, o, rws, park, text, away in CASES:
     check(f'{name}: the action, when there is one, is in the first four lines', not any(x.startswith(('Do now:', 'If you go:', 'Book only')) for x in lines[4:]), [x[:30] for x in lines[4:] if x.startswith(('Do now:', 'If you go:', 'Book only'))])
 t = lambda n: MSG[n]['message']; first = lambda n: t(n).split('\n')[0]; sub = lambda n: MSG[n]['subject']; kind = lambda n: MSG[n]['kind']
 a = t('A_fly_2024-02-27')
-check('A: fly call: verdict first, action second or third, bar in words, odds, Highway 140', first('A_fly_2024-02-27') == 'Storm watch: FLY TOMORROW (Wed 28 Feb).' and 'Do now: book a flight to Fresno for tomorrow (Wed 28 Feb)' in a and 'right at the bar of 28' in a and 'Odds: about 8 in 10' in a and 'Highway 140' in a, a[:200])
+check('A: fly call: verdict first, action second or third, bar in words, odds, Highway 140', first('A_fly_2024-02-27') == 'Storm watch: FLY TOMORROW (Wed 28 Feb).' and 'Do now: book, in this order, the valley room from tomorrow night through ' in a and 'right at the bar of 28' in a and 'Odds: about 8 in 10' in a and 'Highway 140' in a, a[:200])
+check('A: the room comes before the flight, the flight before the car (Phil, 25 Dec 2026: room first)', (lambda x: x.index('the valley room') < x.index('a flight to Fresno') < x.index('an AWD with chains'))([y for y in t('A_fly_2024-02-27').split('\n') if y.startswith('Do now:')][0]))
 check('A: the temperature close call says how far under the bar, and "Rain risk low" does not sit beside it', '27 of 31, 1 short of a fly call' in a and 'Rain risk low' not in a)
 check('A: no March line on a 2024 replay', 'March' not in a.replace('Mar', ''))
 l = t('L_american_missing_2024-02-27')

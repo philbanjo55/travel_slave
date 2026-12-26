@@ -18,11 +18,16 @@ Version 2, 25 Dec 2026, matched to the two storm emails. **Being read through wi
 - If the next mornings say **moved**: move the flight to the new day. If they say **faded**: cancel the flight for credit and release the car.
 
 ### Step 2. FLY TOMORROW (email about 7:15 AM; the lookups email about 7:30 AM)
+**FINAL (Phil, 25 Dec 2026: "yes change it to room first, next step").**
 Book in this order:
 1. **Room.** The Lodge's own site, the dates in the email. Full: the Ahwahnee or Curry Village. Valley full: El Portal. Nothing that works: no trip.
 2. **Flight.** Keep the one held from the heads-up, or take one of the three in the email.
 3. **Car.** Your host's 4WD first, then AWD, with chains. Message her your real pickup time.
 4. Read the closure line in the first email. HIGH: check the park's page again tonight before you leave.
+
+Two cases that change it:
+- **Park already closed that morning:** book only the flight and car, on terms you can cancel, not the room. Check the park's page that night: reopened = book the room and go; still closed = cancel both.
+- **"Subject to a re-read":** book only what you can cancel, ask Claude for the re-read, pay for the room once it confirms.
 
 ### Step 3. Travel day (dry; the snow starts the next day)
 1. Fly, pick up the car, food in Fresno or Oakhurst / Mariposa: assume you cannot leave the valley during the storm.

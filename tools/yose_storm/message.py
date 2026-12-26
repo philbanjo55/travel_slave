@@ -234,7 +234,7 @@ def build(out, rows=(), park='open', park_text='', away=None):
                      + (" Use a fare you can cancel, ask Claude for a re-read, and pay for the room once it confirms; if it does not, cancel the flight and the car." if shaky else ''))
         elif shaky:
             L.append(f"Do now: book a flight to Fresno for tomorrow ({f(tom)}) on a fare you can cancel for credit, and an AWD with chains, and ask Claude for a re-read. Pay for the valley room (tomorrow night through {stay}) once the re-read confirms; if it does not, cancel the flight and the car.")
-        elif fly: L.append(f"Do now: book a flight to Fresno for tomorrow ({f(tom)}), the valley room from tomorrow night through {stay}, and an AWD with chains.")
+        elif fly: L.append(f"Do now: book, in this order, the valley room from tomorrow night through {stay}, a flight to Fresno for tomorrow ({f(tom)}), and an AWD with chains.")
         else: L.append(f"If you go: a flight to Fresno tomorrow ({f(tom)}), the valley room from tomorrow night through {stay}, and an AWD with chains." + (" Book only what you can cancel until the re-read." if hr and hr[0].startswith('Suspect') else ''))
         if fly and held and not closed and not there: L.append("If you hold a flight from the heads-up for another day, move it to " + ("today or tomorrow." if today_too else "tomorrow."))
         if not fly and not there:

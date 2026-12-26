@@ -1,17 +1,23 @@
 #!/bin/bash
-# every check of the live storm watcher; run after ANY edit to watch.py, rule.json, chase.py or ens_fetch.py. Exit 1 on any failure.
+# every check of the live storm watcher; run after ANY edit to watch.py, rule.json, chase.py, ens_fetch.py or message.py. Exit 1 on any failure.
+# The sets do not depend on each other, so they run side by side (at most one per processor core); each keeps its own output.
 cd "$(dirname "$0")" || exit 1
 export PYTHONDONTWRITEBYTECODE=1
-fail=0
-for t in "replay_fly.py --json results/replay_fly.json" test_watch_faults.py test_watch_extras.py test_watch_two.py test_message.py oracle.py; do
-  out=$(python3 $t 2>&1); code=$?
-  echo "== $t: exit $code  ($(echo "$out" | grep -c '^PASS') pass, $(echo "$out" | grep -c '^FAIL') fail) $(echo "$out" | grep -E '^(REPLAY|ORACLE) ' | tail -1)"
-  echo "$out" | grep '^FAIL'
-  [ $code -ne 0 ] && fail=1
+o=$(mktemp -d); max=$(nproc 2>/dev/null || echo 2); fail=0
+run() { ( eval "$2" > "$o/$1.txt" 2>&1; echo $? > "$o/$1.code" ) & while [ "$(jobs -rp | wc -l)" -ge "$max" ]; do sleep 0.2; done; }
+run 1 "python3 replay_fly.py --json results/replay_fly.json"
+run 2 "python3 test_watch_faults.py"
+run 3 "python3 test_watch_extras.py"
+run 4 "python3 test_watch_two.py"
+run 5 "python3 test_message.py --dump $o/dump && python3 test_email_html.py $o/dump"      # the second: the email layout never changes a word
+run 6 "python3 oracle.py"
+wait
+for k in 1:replay_fly.py 2:test_watch_faults.py 3:test_watch_extras.py 4:test_watch_two.py 5:test_message.py+test_email_html.py 6:oracle.py; do
+  n=${k%%:*}; code=$(cat "$o/$n.code" 2>/dev/null || echo 99)
+  echo "== ${k#*:}: exit $code  ($(grep -c '^PASS' "$o/$n.txt") pass, $(grep -c '^FAIL' "$o/$n.txt") fail) $(grep -E '^(REPLAY|ORACLE) |messages, ' "$o/$n.txt" | tail -1)"
+  grep '^FAIL' "$o/$n.txt"
+  if [ "$code" != 0 ]; then fail=1; grep -q '^FAIL' "$o/$n.txt" || tail -4 "$o/$n.txt"; fi
 done
-# the email layout must never change a word of the message
-d=$(mktemp -d); python3 test_message.py --dump "$d" >/dev/null 2>&1; out=$(python3 test_email_html.py "$d" 2>&1); code=$?; rm -rf "$d"
-echo "== test_email_html.py: exit $code  ($(echo "$out" | tail -1))"; echo "$out" | grep '^FAIL'
-[ $code -ne 0 ] && fail=1
+rm -rf "$o"
 [ $fail -eq 0 ] && echo "ALL PASS" || echo "SOMETHING FAILED"
 exit $fail
