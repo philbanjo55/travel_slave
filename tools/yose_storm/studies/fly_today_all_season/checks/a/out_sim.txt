@@ -1,0 +1,150 @@
+ecr {'P0': 12, 'P1': 13, 'P2': 13} of 21 | P0->P1 ([2005], []) | P1->P2 ([], []) | paper {'P0': 13, 'P1': 14, 'P2': 14} 1Nov {'P1': 15, 'P2': 14}
+    2005 - March || WIN 2005-01-05 late/S ecr 9/10 L6 prize prize 01-12 || WIN 2005-01-05 late/S ecr 9/10 L6 prize prize 01-12
+r5 {'P0': 12, 'P1': 12, 'P2': 15} of 21 | P0->P1 ([], []) | P1->P2 ([2002, 2005, 2008], []) | paper {'P0': 13, 'P1': 13, 'P2': 16} 1Nov {'P1': 13, 'P2': 14}
+    2002 - March || - March || WIN 2002-01-24 late/P reforecast 4/5 L5 prize prize 01-29
+    2005 - 2005-02-17 late/S reforecast 5/5 L4 nothing prize  || - 2005-02-17 late/S reforecast 5/5 L4 nothing prize  || WIN 2005-01-05 late/P reforecast 4/5 L6 prize prize 01-12
+    2008 - 2008-02-17 on/P reforecast 3/5 L8 part prize  || - 2008-02-17 on/P reforecast 3/5 L8 part prize  || WIN 2008-02-01 late/P reforecast 4/5 L2 prize prize 02-04
+    2010 WIN March || WIN March || WIN 2010-01-16 late/P reforecast 4/5 L6 prize prize 01-23
+big {'P0': 5, 'P1': 5, 'P2': 4} of 10 | P0->P1 ([], []) | P1->P2 ([], [2024]) | paper {'P0': 6, 'P1': 7, 'P2': 6} 1Nov {'P1': 5, 'P2': 5}
+    2019 - March || - 2019-02-01 late/S gefs11 20/21 L5 prize prize 02-06*SHUT || - 2019-02-01 late/S gefs11 20/21 L5 prize prize 02-06*SHUT
+    2024 WIN 2024-02-27 on/S gefs 28/31 L5 prize prize 03-04 || WIN 2024-02-27 on/S gefs 28/31 L5 prize prize 03-04 || - 2024-01-09 late/P ecmwf 31/51 L2 part prize 
+head {'P0': 16, 'P1': 17, 'P2': 17} of 27 | P0->P1 ([2005], []) | P1->P2 ([2002], [2024]) | paper {'P0': 17, 'P1': 19, 'P2': 19} 1Nov {'P1': 19, 'P2': 16}
+    2002 - March || - March || WIN 2002-01-24 late/P reforecast 4/5 L5 prize prize 01-29
+    2005 - 2005-02-17 late/S reforecast 5/5 L4 nothing prize  || WIN 2005-01-05 late/S ecr 9/10 L6 prize prize 01-12 || WIN 2005-01-05 late/S ecr 9/10 L6 prize prize 01-12
+    2019 - March || - 2019-02-01 late/S gefs11 20/21 L5 prize prize 02-06*SHUT || - 2019-02-01 late/S gefs11 20/21 L5 prize prize 02-06*SHUT
+    2024 WIN 2024-02-27 on/S gefs 28/31 L5 prize prize 03-04 || WIN 2024-02-27 on/S gefs 28/31 L5 prize prize 03-04 || - 2024-01-09 late/P ecmwf 31/51 L2 part prize 
+
+HEADLINE P0 trips
+2000 True 2000-02-18 on/S ecr 9/10 L7 prize prize 02-28
+2001 True 2001-01-05 on/P ecr 6/10 L6 prize prize 01-12
+2002 False March
+2003 True 2002-12-17 on/S reforecast 5/5 L4 prize prize 12-21
+2004 True 2004-01-28 on/P reforecast 4/5 L6 prize prize 02-04
+2005 False 2005-02-17 late/S reforecast 5/5 L4 nothing prize 
+2006 True 2006-01-11 on/P reforecast 3/5 L3 prize prize 01-15
+2007 True 2007-02-19 on/S reforecast 5/5 L4 prize prize 02-24
+2008 True 2008-01-01 on/S ecr 10/10 L5 prize prize 01-07
+2009 True 2008-12-19 on/S ecr 10/10 L7 prize prize 12-26
+2010 True 2010-01-15 on/P ecr 8/10 L7 prize prize 01-23
+2011 True 2011-02-12 on/P reforecast 4/5 L7 prize prize 02-20
+2012 False 2012-01-17 on/P reforecast 3/5 L6 part prize 
+2013 False March
+2014 False March
+2015 False March
+2016 True 2016-01-27 on/P reforecast 3/5 L6 prize prize 02-01
+2017 True 2017-01-16 on/S gefs11 19/21 L8 prize prize 01-24
+2018 True 2018-02-26 on/S gefs11 21/21 L5 prize prize 03-04
+2019 False March
+2020 True 2020-01-13 on/S gefs11 19/21 L3 prize prize 01-17
+2021 False March
+2022 True 2021-12-10 on/S gefs 30/31 L5 prize prize 12-15
+2023 False 2023-02-19 on/P gefs 23/31 L6 snow no view prize 
+2024 True 2024-02-27 on/S gefs 28/31 L5 prize prize 03-04
+2025 False March
+2026 False 2026-02-13 on/S gefs 29/31 L6 prize prize 02-20*SHUT
+ecr late S trips 15 paper 15 open 15 fly-day floor snow>=1: 0
+     from 5 Jan-28 Feb: 10 10
+     2000-02-21 late/S ecr 10/10 L3 prize prize 02-28 shut on site: []  fly-day snow 0.0 cam [None, None, None, None, None, None, None]
+     2001-02-07 late/S ecr 9/10 L6 prize prize 02-13 shut on site: []  fly-day snow 0.0 cam [None, None, None, None, None, None, None]
+     2002-12-13 late/S ecr 9/10 L4 prize prize 12-18 shut on site: []  fly-day snow 0.0 cam [None, None, None, None, None]
+     2005-01-05 late/S ecr 9/10 L6 prize prize 01-12 shut on site: []  fly-day snow 0.0 cam [None, None, None, None, None, None, None]
+     2006-02-26 late/S ecr 9/10 L5 prize prize 03-04 shut on site: []  fly-day snow 0.0 cam [None, None, None, None, None, None]
+     2007-02-20 late/S ecr 10/10 L3 prize prize 02-24 shut on site: []  fly-day snow 0.0 cam ['no', 'no', 'yes', 'near']
+     2008-02-01 late/S ecr 10/10 L2 prize prize 02-04 shut on site: []  fly-day snow 0.0 cam [None, None, 'yes']
+     2009-02-07 late/S ecr 10/10 L2 prize prize 02-10 shut on site: []  fly-day snow 0.0 cam ['no', 'near', 'yes']
+     2010-11-18 late/S ecr 9/10 L4 prize prize 11-24 shut on site: []  fly-day snow 0.0 cam ['no', 'yes', 'near', 'yes', 'no', 'yes']
+     2010-12-27 late/S ecr 10/10 L3 prize prize 12-30 shut on site: []  fly-day snow 0.0 cam ['no', 'near', 'near', 'near']
+     2011-02-14 late/S ecr 9/10 L6 prize prize 02-20 shut on site: []  fly-day snow 0.0 cam ['no', 'yes', 'yes', 'near', 'yes', 'near', 'near']
+     2012-03-15 late/S ecr 10/10 L4 prize prize 03-19 shut on site: []  fly-day snow 0.0 cam ['no', 'near', 'yes', 'yes', 'near']
+     2012-12-20 late/S ecr 9/10 L4 prize prize 12-24 shut on site: []  fly-day snow 0.0 cam [None, 'no', 'no', 'yes', 'near']
+     2018-02-27 late/S ecr 9/10 L5 prize prize 03-04 shut on site: []  fly-day snow 0.0 cam ['no', 'no', 'no', 'yes', 'near', 'near']
+     2019-02-07 late/S ecr 10/10 L4 prize prize 02-11 shut on site: []  fly-day snow 0.0 cam ['near', 'yes', 'near', 'yes', 'near']
+ecr on P trips 27 paper 22 open 22 fly-day floor snow>=1: 0
+     from 5 Jan-28 Feb: 10 10
+ecr late P trips 22 paper 17 open 16 fly-day floor snow>=1: 0
+     from 5 Jan-28 Feb: 9 7
+ecr on S trips 9 paper 8 open 7 fly-day floor snow>=1: 1
+     from 5 Jan-28 Feb: 6 5
+r5 late S trips 14 paper 13 open 12 fly-day floor snow>=1: 0
+     from 5 Jan-28 Feb: 6 4
+     2001-11-23 late/S reforecast 5/5 L3 prize prize 11-25 shut on site: []  fly-day snow 0.0 cam [None, None, None, None]
+     2002-12-18 late/S reforecast 5/5 L3 prize prize 12-21 shut on site: []  fly-day snow 0.0 cam [None, None, None, None]
+     2005-02-17 late/S reforecast 5/5 L4 nothing prize  shut on site: []  fly-day snow 0.0 cam [None, None, None, None, None, None, None, None]
+     2006-03-01 late/S reforecast 5/5 L2 prize prize 03-04 shut on site: []  fly-day snow 0.0 cam [None, None, None]
+     2007-02-20 late/S reforecast 5/5 L3 prize prize 02-24 shut on site: []  fly-day snow 0.0 cam ['no', 'no', 'yes', 'near']
+     2007-03-25 late/S reforecast 5/5 L2 prize prize 03-28 shut on site: []  fly-day snow 0.0 cam ['no', 'yes', 'no']
+     2009-03-20 late/S reforecast 5/5 L2 prize prize 03-23 shut on site: []  fly-day snow 0.0 cam [None, 'near', 'yes']
+     2010-11-18 late/S reforecast 5/5 L4 prize prize 11-24 shut on site: []  fly-day snow 0.0 cam ['no', 'yes', 'near', 'yes', 'no', 'yes']
+     2011-02-23 late/S reforecast 5/5 L3 prize prize 02-26 shut on site: []  fly-day snow 0.0 cam ['no', 'no', 'yes', 'near']
+     2012-03-15 late/S reforecast 5/5 L4 prize prize 03-19 shut on site: []  fly-day snow 0.0 cam ['no', 'near', 'yes', 'yes', 'near']
+     2017-01-17 late/S reforecast 5/5 L6 prize prize 01-24 shut on site: []  fly-day snow 0.0 cam ['no', 'near', 'no', 'yes', 'no', 'near', 'yes']
+     2017-03-03 late/S reforecast 5/5 L2 prize prize 03-07 shut on site: []  fly-day snow 0.0 cam ['no', 'no', 'near', 'near']
+     2019-01-31 late/S reforecast 5/5 L5 prize prize 02-06*SHUT shut on site: ['02-05', '02-06']  fly-day snow 0.0 cam ['no', 'no', 'no', 'no', 'near', 'yes']
+     2019-02-07 late/S reforecast 5/5 L3 prize prize 02-11 shut on site: []  fly-day snow 0.0 cam ['near', 'yes', 'near', 'yes']
+   ungraded 2013-02-16 ('on', 'P', 0.8, 5, 'reforecast', 4, 5)
+r5 on P trips 35 paper 27 open 26 fly-day floor snow>=1: 0
+   ungraded 2013-02-16 ('on', 'P', 0.8, 5, 'reforecast', 4, 5)
+     from 5 Jan-28 Feb: 15 12
+   ungraded 2013-02-17 ('late', 'P', 0.6, 4, 'reforecast', 3, 5)
+r5 late P trips 25 paper 20 open 20 fly-day floor snow>=1: 0
+   ungraded 2013-02-17 ('late', 'P', 0.6, 4, 'reforecast', 3, 5)
+     from 5 Jan-28 Feb: 8 7
+r5 on S trips 5 paper 5 open 5 fly-day floor snow>=1: 0
+     from 5 Jan-28 Feb: 3 3
+big late S trips 11 paper 9 open 7 fly-day floor snow>=1: 0
+     from 5 Jan-28 Feb: 4 3
+     2017-01-17 late/S gefs11 21/21 L7 prize prize 01-24 shut on site: []  fly-day snow 0.0 cam ['no', 'near', 'no', 'yes', 'no', 'near', 'yes', 'yes']
+     2017-03-03 late/S gefs11 21/21 L3 prize prize 03-07 shut on site: []  fly-day snow 0.0 cam ['no', 'no', 'near', 'near']
+     2018-02-27 late/S gefs11 21/21 L4 prize prize 03-04 shut on site: []  fly-day snow 0.0 cam ['no', 'no', 'no', 'yes', 'near']
+     2019-02-01 late/S gefs11 20/21 L5 prize prize 02-06*SHUT shut on site: ['02-05', '02-06']  fly-day snow 0.0 cam ['no', 'no', 'no', 'near', 'yes', 'yes']
+     2019-11-25 late/S gefs11 21/21 L3 snow no view prize  shut on site: []  fly-day snow 0.0 cam ['no', 'near', 'yes', 'yes', 'near', 'near', 'no']
+     2021-12-11 late/S gefs 29/31 L4 prize prize 12-15 shut on site: []  fly-day snow 0.0 cam ['no', 'no', 'near', 'yes', 'yes']
+     2022-12-07 late/S gefs 31/31 L5 prize prize 12-12 shut on site: []  fly-day snow 0.0 cam ['no', 'no', 'no', 'near', 'yes', 'yes']
+     2023-03-03 late/S gefs 30/31 L4 prize prize 03-07*SHUT shut on site: ['03-04', '03-05', '03-06', '03-07', '03-08'] shut on fly day fly-day snow 0.0 cam ['no', 'no', 'yes', 'near', 'no']
+     2023-03-27 late/S gefs 28/31 L3 part prize  shut on site: []  fly-day snow 0.0 cam ['no', 'near', 'no', 'no', 'nopic', 'nopic', 'nopic']
+     2024-02-28 late/S gefs 31/31 L5 prize prize 03-04 shut on site: ['03-01', '03-02', '03-03']  fly-day snow 0.0 cam ['no', 'no', 'no', 'yes', 'no', 'no']
+     2025-03-11 late/S ecmwf 50/51 L3 prize prize 03-15 shut on site: []  fly-day snow 0.0 cam ['no', 'near', 'no', 'yes']
+   ungraded 2025-12-22 ('on', 'P', 0.6666666666666666, 5, 'ecmwf', 34, 51)
+big on P trips 9 paper 6 open 4 fly-day floor snow>=1: 0
+     from 5 Jan-28 Feb: 3 1
+big late P trips 9 paper 6 open 5 fly-day floor snow>=1: 0
+     from 5 Jan-28 Feb: 5 2
+big on S trips 8 paper 8 open 7 fly-day floor snow>=1: 0
+     from 5 Jan-28 Feb: 5 4
+HEAD 2000 late S 18 paper 17 open 17
+     2000-02-21 late/S ecr 10/10 L3 prize prize 02-28 fly snow 0.0
+     2001-02-07 late/S ecr 9/10 L6 prize prize 02-13 fly snow 0.0
+     2001-11-23 late/S reforecast 5/5 L3 prize prize 11-25 fly snow 0.0
+     2002-12-13 late/S ecr 9/10 L4 prize prize 12-18 fly snow 0.0
+     2005-01-05 late/S ecr 9/10 L6 prize prize 01-12 fly snow 0.0
+     2005-02-17 late/S reforecast 5/5 L4 nothing prize  fly snow 0.0
+     2006-02-26 late/S ecr 9/10 L5 prize prize 03-04 fly snow 0.0
+     2007-02-20 late/S ecr 10/10 L3 prize prize 02-24 fly snow 0.0
+     2007-03-25 late/S reforecast 5/5 L2 prize prize 03-28 fly snow 0.0
+     2008-02-01 late/S ecr 10/10 L2 prize prize 02-04 fly snow 0.0
+     2009-02-07 late/S ecr 10/10 L2 prize prize 02-10 fly snow 0.0
+     2009-03-20 late/S reforecast 5/5 L2 prize prize 03-23 fly snow 0.0
+     2010-11-18 late/S reforecast 5/5 L4 prize prize 11-24 fly snow 0.0
+     2010-12-27 late/S ecr 10/10 L3 prize prize 12-30 fly snow 0.0
+     2011-02-14 late/S ecr 9/10 L6 prize prize 02-20 fly snow 0.0
+     2011-02-23 late/S reforecast 5/5 L3 prize prize 02-26 fly snow 0.0
+     2012-03-15 late/S ecr 10/10 L4 prize prize 03-19 fly snow 0.0
+     2012-12-20 late/S ecr 9/10 L4 prize prize 12-24 fly snow 0.0
+   ungraded 2013-02-16 ('on', 'P', 0.8, 5, 'reforecast', 4, 5)
+HEAD 2000 on P 38 paper 30 open 30
+HEAD 2000 on S 10 paper 9 open 9
+HEAD 2017 late S 11 paper 9 open 7
+     2017-01-17 late/S gefs11 21/21 L7 prize prize 01-24 fly snow 0.0
+     2017-03-03 late/S gefs11 21/21 L3 prize prize 03-07 fly snow 0.0
+     2018-02-27 late/S gefs11 21/21 L4 prize prize 03-04 fly snow 0.0
+     2019-02-01 late/S gefs11 20/21 L5 prize prize 02-06*SHUT fly snow 0.0
+     2019-11-25 late/S gefs11 21/21 L3 snow no view prize  fly snow 0.0
+     2021-12-11 late/S gefs 29/31 L4 prize prize 12-15 fly snow 0.0
+     2022-12-07 late/S gefs 31/31 L5 prize prize 12-12 fly snow 0.0
+     2023-03-03 late/S gefs 30/31 L4 prize prize 03-07*SHUT fly snow 0.0
+     2023-03-27 late/S gefs 28/31 L3 part prize  fly snow 0.0
+     2024-02-28 late/S gefs 31/31 L5 prize prize 03-04 fly snow 0.0
+     2025-03-11 late/S ecmwf 50/51 L3 prize prize 03-15 fly snow 0.0
+   ungraded 2025-12-22 ('on', 'P', 0.6666666666666666, 5, 'ecmwf', 34, 51)
+HEAD 2017 on P 9 paper 6 open 4
+HEAD 2017 on S 8 paper 8 open 7

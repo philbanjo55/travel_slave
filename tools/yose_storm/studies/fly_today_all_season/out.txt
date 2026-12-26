@@ -1,0 +1,200 @@
+===== EU 2000-20
+  P0 now                 of 21: trips 13, late 1 | win 12 (+0 -0) | paper 13 (+0 -0) | cam 12 (+0 -0) | net 90% (0, 0) worst-leave-one-out 0
+  P1 strong late 5 Jan   of 21: trips 14, late 2 | win 13 (+1 -0) | paper 14 (+1 -0) | cam 13 (+1 -0) | net 90% (0, 3) worst-leave-one-out 0
+       2005 NOW none (March miss) -> NEW 2005-01-05 LATE 0.90 ecr WIN cam:unknown inb:True
+  P2 both late 5 Jan     of 21: trips 14, late 2 | win 13 (+1 -0) | paper 14 (+1 -0) | cam 13 (+1 -0) | net 90% (0, 3) worst-leave-one-out 0
+       2005 NOW none (March miss) -> NEW 2005-01-05 LATE 0.90 ecr WIN cam:unknown inb:True
+  P1 from 1 Nov          of 21: trips 16, late 5 | win 15 (+3 -0) | paper 16 (+3 -0) | cam 15 (+3 -0) | net 90% (1, 6) worst-leave-one-out 2
+       2003 NOW none (March miss) -> NEW 2002-12-13 LATE 0.90 ecr WIN cam:unknown inb:False
+       2005 NOW none (March miss) -> NEW 2005-01-05 LATE 0.90 ecr WIN cam:unknown inb:True
+       2011 NOW 2011-02-13 ontime 0.70 ecr WIN cam:yes inb:True  -> NEW 2010-11-18 LATE 0.90 ecr WIN cam:yes inb:True
+       2013 NOW none (March miss) -> NEW 2012-12-20 LATE 0.90 ecr WIN cam:yes inb:True
+  P2 from 1 Nov          of 21: trips 17, late 9 | win 14 (+3 -1) | paper 15 (+3 -1) | cam 15 (+3 -0) | net 90% (-1, 5) worst-leave-one-out 1
+  no late at all         of 21: trips 12, late 0 | win 12 (+0 -0) | paper 13 (+0 -0) | cam 12 (+0 -0) | net 90% (0, 0) worst-leave-one-out 0
+  strong late      whole season  trips 15 win 15 paper 15 cam 14 shut-that-morning 0 in-before-snow 13
+         2000-02-21 LATE 1.00 ecr WIN cam:unknown inb:True ['2000-02-28']
+         2001-02-07 LATE 0.90 ecr WIN cam:unknown inb:True ['2001-02-13']
+         2002-12-13 LATE 0.90 ecr WIN cam:unknown inb:False ['2002-12-18']
+         2005-01-05 LATE 0.90 ecr WIN cam:unknown inb:True ['2005-01-12']
+         2006-02-26 LATE 0.90 ecr WIN cam:unknown inb:False ['2006-03-04']
+         2007-02-20 LATE 1.00 ecr WIN cam:yes inb:True ['2007-02-24']
+         2008-02-01 LATE 1.00 ecr WIN cam:yes inb:True ['2008-02-04']
+         2009-02-07 LATE 1.00 ecr WIN cam:yes inb:True ['2009-02-10']
+         2010-11-18 LATE 0.90 ecr WIN cam:yes inb:True ['2010-11-24']
+         2010-12-27 LATE 1.00 ecr WIN cam:no inb:True ['2010-12-30']
+         2011-02-14 LATE 0.90 ecr WIN cam:yes inb:True ['2011-02-20']
+         2012-03-15 LATE 1.00 ecr WIN cam:yes inb:True ['2012-03-19']
+         2012-12-20 LATE 0.90 ecr WIN cam:yes inb:True ['2012-12-24']
+         2018-02-27 LATE 0.90 ecr WIN cam:yes inb:True ['2018-03-04']
+         2019-02-07 LATE 1.00 ecr WIN cam:yes inb:True ['2019-02-11']
+  strong late      5 Jan-14 Feb  trips 6 win 6 paper 6 cam 6 shut-that-morning 0 in-before-snow 6
+  possible late    whole season  trips 22 win 16 paper 17 cam 16 shut-that-morning 0 in-before-snow 21
+  possible late    5 Jan-14 Feb  trips 4 win 3 paper 4 cam 3 shut-that-morning 0 in-before-snow 4
+  strong on time   whole season  trips 8 win 6 paper 7 cam 6 shut-that-morning 0 in-before-snow 7
+  strong on time   5 Jan-14 Feb  trips 2 win 1 paper 2 cam 1 shut-that-morning 0 in-before-snow 2
+  possible on time whole season  trips 26 win 21 paper 21 cam 22 shut-that-morning 0 in-before-snow 23
+  possible on time 5 Jan-14 Feb  trips 7 win 7 paper 7 cam 7 shut-that-morning 0 in-before-snow 7
+===== US5 2000-20
+  P0 now                 of 21: trips 15, late 1 | win 12 (+0 -0) | paper 13 (+0 -0) | cam 12 (+0 -0) | net 90% (0, 0) worst-leave-one-out 0
+  P1 strong late 5 Jan   of 21: trips 15, late 1 | win 12 (+0 -0) | paper 13 (+0 -0) | cam 12 (+0 -0) | net 90% (0, 0) worst-leave-one-out 0
+  P2 both late 5 Jan     of 21: trips 17, late 4 | win 15 (+3 -0) | paper 16 (+3 -0) | cam 15 (+3 -0) | net 90% (1, 6) worst-leave-one-out 2
+       2002 NOW none (March miss) -> NEW 2002-01-24 LATE 0.80 reforecast WIN cam:unknown inb:True
+       2005 NOW 2005-02-17 LATE 1.00 reforecast nothing cam:unknown inb:True  -> NEW 2005-01-05 LATE 0.80 reforecast WIN cam:unknown inb:True
+       2008 NOW 2008-02-17 ontime 0.60 reforecast part cam:no inb:True  -> NEW 2008-02-01 LATE 0.80 reforecast WIN cam:yes inb:True
+       2010 NOW none (March win) -> NEW 2010-01-16 LATE 0.80 reforecast WIN cam:unknown inb:True
+  P1 from 1 Nov          of 21: trips 16, late 3 | win 13 (+1 -0) | paper 14 (+1 -0) | cam 13 (+1 -0) | net 90% (0, 3) worst-leave-one-out 0
+       2002 NOW none (March miss) -> NEW 2001-11-23 LATE 1.00 reforecast WIN cam:unknown inb:True
+       2011 NOW 2011-02-12 ontime 0.80 reforecast WIN cam:yes inb:True  -> NEW 2010-11-18 LATE 1.00 reforecast WIN cam:yes inb:True
+  P2 from 1 Nov          of 21: trips 18, late 14 | win 14 (+5 -3) | paper 14 (+4 -3) | cam 15 (+5 -2) | net 90% (-3, 6) worst-leave-one-out 1
+  no late at all         of 21: trips 14, late 0 | win 12 (+0 -0) | paper 13 (+0 -0) | cam 12 (+0 -0) | net 90% (0, 0) worst-leave-one-out 0
+  strong late      whole season  trips 14 win 12 paper 13 cam 11 shut-that-morning 0 in-before-snow 14
+         2001-11-23 LATE 1.00 reforecast WIN cam:unknown inb:True ['2001-11-25']
+         2002-12-18 LATE 1.00 reforecast WIN cam:unknown inb:True ['2002-12-21']
+         2005-02-17 LATE 1.00 reforecast nothing cam:unknown inb:True []
+         2006-03-01 LATE 1.00 reforecast WIN cam:unknown inb:True ['2006-03-04']
+         2007-02-20 LATE 1.00 reforecast WIN cam:yes inb:True ['2007-02-24']
+         2007-03-25 LATE 1.00 reforecast WIN cam:yes inb:True ['2007-03-28']
+         2009-03-20 LATE 1.00 reforecast WIN cam:yes inb:True ['2009-03-23']
+         2010-11-18 LATE 1.00 reforecast WIN cam:yes inb:True ['2010-11-24']
+         2011-02-23 LATE 1.00 reforecast WIN cam:yes inb:True ['2011-02-26']
+         2012-03-15 LATE 1.00 reforecast WIN cam:yes inb:True ['2012-03-19']
+         2017-01-17 LATE 1.00 reforecast WIN cam:yes inb:True ['2017-01-24']
+         2017-03-03 LATE 1.00 reforecast WIN cam:no inb:True ['2017-03-07']
+         2019-01-31 LATE 1.00 reforecast paper cam:yes inb:True ['2019-02-06']
+         2019-02-07 LATE 1.00 reforecast WIN cam:yes inb:True ['2019-02-11']
+  strong late      5 Jan-14 Feb  trips 3 win 2 paper 3 cam 2 shut-that-morning 0 in-before-snow 3
+  possible late    whole season  trips 25 win 20 paper 20 cam 21 shut-that-morning 0 in-before-snow 23
+  possible late    5 Jan-14 Feb  trips 5 win 5 paper 5 cam 5 shut-that-morning 0 in-before-snow 5
+  strong on time   whole season  trips 5 win 5 paper 5 cam 5 shut-that-morning 0 in-before-snow 3
+  strong on time   5 Jan-14 Feb  trips 0 win 0 paper 0 cam 0 shut-that-morning 0 in-before-snow 0
+  possible on time whole season  trips 34 win 25 paper 26 cam 27 shut-that-morning 0 in-before-snow 32
+  possible on time 5 Jan-14 Feb  trips 9 win 7 paper 8 cam 7 shut-that-morning 0 in-before-snow 9
+===== BIG 2017-26
+  P0 now                 of 10: trips 7, late 0 | win 5 (+0 -0) | paper 6 (+0 -0) | cam 6 (+0 -0) | net 90% (0, 0) worst-leave-one-out 0
+  P1 strong late 5 Jan   of 10: trips 8, late 1 | win 5 (+0 -0) | paper 7 (+1 -0) | cam 6 (+0 -0) | net 90% (0, 0) worst-leave-one-out 0
+       2019 NOW none (March miss) -> NEW 2019-02-01 LATE 0.95 gefs11 paper cam:yes inb:True
+  P2 both late 5 Jan     of 10: trips 8, late 1 | win 5 (+0 -0) | paper 7 (+1 -0) | cam 6 (+0 -0) | net 90% (0, 0) worst-leave-one-out 0
+       2019 NOW none (March miss) -> NEW 2019-02-01 LATE 0.95 gefs11 paper cam:yes inb:True
+  P1 from 1 Nov          of 10: trips 8, late 3 | win 5 (+1 -1) | paper 7 (+2 -1) | cam 6 (+0 -0) | net 90% (-2, 2) worst-leave-one-out -1
+       2019 NOW none (March miss) -> NEW 2019-02-01 LATE 0.95 gefs11 paper cam:yes inb:True
+       2020 NOW 2020-01-13 ontime 0.90 gefs11 WIN cam:yes inb:True  -> NEW 2019-11-25 LATE 1.00 gefs11 snow no view cam:yes inb:True
+       2023 NOW 2023-02-19 ontime 0.74 gefs snow no view cam:yes inb:True  -> NEW 2022-12-07 LATE 1.00 gefs WIN cam:yes inb:True
+  P2 from 1 Nov          of 10: trips 8, late 3 | win 6 (+2 -1) | paper 7 (+2 -1) | cam 7 (+1 -0) | net 90% (-2, 4) worst-leave-one-out 0
+  no late at all         of 10: trips 7, late 0 | win 5 (+0 -0) | paper 6 (+0 -0) | cam 6 (+0 -0) | net 90% (0, 0) worst-leave-one-out 0
+  strong late      whole season  trips 11 win 7 paper 9 cam 7 shut-that-morning 1 in-before-snow 11
+         2017-01-17 LATE 1.00 gefs11 WIN cam:yes inb:True ['2017-01-24']
+         2017-03-03 LATE 1.00 gefs11 WIN cam:no inb:True ['2017-03-07']
+         2018-02-27 LATE 1.00 gefs11 WIN cam:yes inb:True ['2018-03-04']
+         2019-02-01 LATE 0.95 gefs11 paper cam:yes inb:True ['2019-02-06']
+         2019-11-25 LATE 1.00 gefs11 snow no view cam:yes inb:True []
+         2021-12-11 LATE 0.94 gefs WIN cam:yes inb:True ['2021-12-15']
+         2022-12-07 LATE 1.00 gefs WIN cam:yes inb:True ['2022-12-12']
+         2023-03-03 LATE 0.97 gefs paper cam:yes inb:True ['2023-03-07']
+         2023-03-27 LATE 0.90 gefs part cam:no inb:True []
+         2024-02-28 LATE 1.00 gefs WIN cam:yes inb:True ['2024-03-04']
+         2025-03-11 LATE 0.98 ecmwf WIN cam:yes inb:True ['2025-03-15']
+  strong late      5 Jan-14 Feb  trips 2 win 1 paper 2 cam 1 shut-that-morning 0 in-before-snow 2
+  possible late    whole season  trips 8 win 5 paper 6 cam 6 shut-that-morning 0 in-before-snow 8
+  possible late    5 Jan-14 Feb  trips 3 win 2 paper 3 cam 2 shut-that-morning 0 in-before-snow 3
+  strong on time   whole season  trips 8 win 7 paper 8 cam 6 shut-that-morning 0 in-before-snow 8
+  strong on time   5 Jan-14 Feb  trips 3 win 2 paper 3 cam 2 shut-that-morning 0 in-before-snow 3
+  possible on time whole season  trips 9 win 4 paper 6 cam 6 shut-that-morning 2 in-before-snow 9
+  possible on time 5 Jan-14 Feb  trips 2 win 1 paper 2 cam 1 shut-that-morning 1 in-before-snow 2
+===== BIG+EU 2017-26
+  P0 now                 of 10: trips 8, late 0 | win 5 (+0 -0) | paper 7 (+0 -0) | cam 6 (+0 -0) | net 90% (0, 0) worst-leave-one-out 0
+  P1 strong late 5 Jan   of 10: trips 8, late 0 | win 5 (+0 -0) | paper 7 (+0 -0) | cam 6 (+0 -0) | net 90% (0, 0) worst-leave-one-out 0
+  P2 both late 5 Jan     of 10: trips 8, late 0 | win 5 (+0 -0) | paper 7 (+0 -0) | cam 6 (+0 -0) | net 90% (0, 0) worst-leave-one-out 0
+  P1 from 1 Nov          of 10: trips 8, late 2 | win 5 (+1 -1) | paper 7 (+1 -1) | cam 6 (+0 -0) | net 90% (-2, 2) worst-leave-one-out -1
+       2020 NOW 2020-01-10 ontime 0.60 ecr WIN cam:yes inb:True  -> NEW 2019-11-25 LATE 1.00 gefs11 snow no view cam:yes inb:True
+       2023 NOW 2023-02-19 ontime 0.74 gefs snow no view cam:yes inb:True  -> NEW 2022-12-07 LATE 1.00 gefs WIN cam:yes inb:True
+  P2 from 1 Nov          of 10: trips 8, late 3 | win 6 (+2 -1) | paper 7 (+1 -1) | cam 7 (+1 -0) | net 90% (-2, 4) worst-leave-one-out 0
+  no late at all         of 10: trips 8, late 0 | win 5 (+0 -0) | paper 7 (+0 -0) | cam 6 (+0 -0) | net 90% (0, 0) worst-leave-one-out 0
+  strong late      whole season  trips 24 win 20 paper 22 cam 19 shut-that-morning 1 in-before-snow 22
+         2000-02-21 LATE 1.00 ecr WIN cam:unknown inb:True ['2000-02-28']
+         2001-02-07 LATE 0.90 ecr WIN cam:unknown inb:True ['2001-02-13']
+         2002-12-13 LATE 0.90 ecr WIN cam:unknown inb:False ['2002-12-18']
+         2005-01-05 LATE 0.90 ecr WIN cam:unknown inb:True ['2005-01-12']
+         2006-02-26 LATE 0.90 ecr WIN cam:unknown inb:False ['2006-03-04']
+         2007-02-20 LATE 1.00 ecr WIN cam:yes inb:True ['2007-02-24']
+         2008-02-01 LATE 1.00 ecr WIN cam:yes inb:True ['2008-02-04']
+         2009-02-07 LATE 1.00 ecr WIN cam:yes inb:True ['2009-02-10']
+         2010-11-18 LATE 0.90 ecr WIN cam:yes inb:True ['2010-11-24']
+         2010-12-27 LATE 1.00 ecr WIN cam:no inb:True ['2010-12-30']
+         2011-02-14 LATE 0.90 ecr WIN cam:yes inb:True ['2011-02-20']
+         2012-03-15 LATE 1.00 ecr WIN cam:yes inb:True ['2012-03-19']
+         2012-12-20 LATE 0.90 ecr WIN cam:yes inb:True ['2012-12-24']
+         2017-01-17 LATE 1.00 gefs11 WIN cam:yes inb:True ['2017-01-24']
+         2017-03-03 LATE 1.00 gefs11 WIN cam:no inb:True ['2017-03-07']
+         2018-02-27 LATE 1.00 gefs11 WIN cam:yes inb:True ['2018-03-04']
+         2019-02-01 LATE 0.95 gefs11 paper cam:yes inb:True ['2019-02-06']
+         2019-11-25 LATE 1.00 gefs11 snow no view cam:yes inb:True []
+         2021-12-11 LATE 0.94 gefs WIN cam:yes inb:True ['2021-12-15']
+         2022-12-07 LATE 1.00 gefs WIN cam:yes inb:True ['2022-12-12']
+         2023-03-03 LATE 0.97 gefs paper cam:yes inb:True ['2023-03-07']
+         2023-03-27 LATE 0.90 gefs part cam:no inb:True []
+         2024-02-28 LATE 1.00 gefs WIN cam:yes inb:True ['2024-03-04']
+         2025-03-11 LATE 0.98 ecmwf WIN cam:yes inb:True ['2025-03-15']
+  strong late      5 Jan-14 Feb  trips 7 win 6 paper 7 cam 6 shut-that-morning 0 in-before-snow 7
+  possible late    whole season  trips 25 win 17 paper 19 cam 17 shut-that-morning 0 in-before-snow 24
+  possible late    5 Jan-14 Feb  trips 4 win 2 paper 4 cam 2 shut-that-morning 0 in-before-snow 4
+  strong on time   whole season  trips 16 win 13 paper 15 cam 12 shut-that-morning 0 in-before-snow 15
+  strong on time   5 Jan-14 Feb  trips 5 win 3 paper 5 cam 3 shut-that-morning 0 in-before-snow 5
+  possible on time whole season  trips 32 win 23 paper 25 cam 25 shut-that-morning 2 in-before-snow 29
+  possible on time 5 Jan-14 Feb  trips 7 win 6 paper 7 cam 6 shut-that-morning 1 in-before-snow 7
+===== HEADLINE 27
+  P0 now                 of 27: trips 20, late 1 | win 16 (+0 -0) | paper 17 (+0 -0) | cam 17 (+0 -0) | net 90% (0, 0) worst-leave-one-out 0
+  P1 strong late 5 Jan   of 27: trips 21, late 2 | win 17 (+1 -0) | paper 19 (+2 -0) | cam 18 (+1 -0) | net 90% (0, 3) worst-leave-one-out 0
+       2005 NOW 2005-02-17 LATE 1.00 reforecast nothing cam:unknown inb:True  -> NEW 2005-01-05 LATE 0.90 ecr WIN cam:unknown inb:True
+       2019 NOW none (March miss) -> NEW 2019-02-01 LATE 0.95 gefs11 paper cam:yes inb:True
+  P2 both late 5 Jan     of 27: trips 22, late 3 | win 18 (+2 -0) | paper 20 (+3 -0) | cam 19 (+2 -0) | net 90% (0, 4) worst-leave-one-out 1
+       2002 NOW none (March miss) -> NEW 2002-01-24 LATE 0.80 reforecast WIN cam:unknown inb:True
+       2005 NOW 2005-02-17 LATE 1.00 reforecast nothing cam:unknown inb:True  -> NEW 2005-01-05 LATE 0.90 ecr WIN cam:unknown inb:True
+       2019 NOW none (March miss) -> NEW 2019-02-01 LATE 0.95 gefs11 paper cam:yes inb:True
+  P1 from 1 Nov          of 27: trips 23, late 8 | win 19 (+4 -1) | paper 21 (+5 -1) | cam 20 (+3 -0) | net 90% (0, 7) worst-leave-one-out 2
+       2002 NOW none (March miss) -> NEW 2001-11-23 LATE 1.00 reforecast WIN cam:unknown inb:True
+       2003 NOW 2002-12-17 ontime 1.00 reforecast WIN cam:unknown inb:True  -> NEW 2002-12-13 LATE 0.90 ecr WIN cam:unknown inb:False
+       2005 NOW 2005-02-17 LATE 1.00 reforecast nothing cam:unknown inb:True  -> NEW 2005-01-05 LATE 0.90 ecr WIN cam:unknown inb:True
+       2011 NOW 2011-02-12 ontime 0.80 reforecast WIN cam:yes inb:True  -> NEW 2010-11-18 LATE 1.00 reforecast WIN cam:yes inb:True
+       2013 NOW none (March miss) -> NEW 2012-12-20 LATE 0.90 ecr WIN cam:yes inb:True
+       2019 NOW none (March miss) -> NEW 2019-02-01 LATE 0.95 gefs11 paper cam:yes inb:True
+       2020 NOW 2020-01-13 ontime 0.90 gefs11 WIN cam:yes inb:True  -> NEW 2019-11-25 LATE 1.00 gefs11 snow no view cam:yes inb:True
+       2023 NOW 2023-02-19 ontime 0.74 gefs snow no view cam:yes inb:True  -> NEW 2022-12-07 LATE 1.00 gefs WIN cam:yes inb:True
+  P2 from 1 Nov          of 27: trips 23, late 14 | win 17 (+4 -3) | paper 18 (+4 -3) | cam 18 (+3 -2) | net 90% (-3, 5) worst-leave-one-out 0
+  no late at all         of 27: trips 19, late 0 | win 16 (+0 -0) | paper 17 (+0 -0) | cam 17 (+0 -0) | net 90% (0, 0) worst-leave-one-out 0
+  strong late      whole season  trips 29 win 24 paper 26 cam 23 shut-that-morning 1 in-before-snow 27
+         2000-02-21 LATE 1.00 ecr WIN cam:unknown inb:True ['2000-02-28']
+         2001-02-07 LATE 0.90 ecr WIN cam:unknown inb:True ['2001-02-13']
+         2001-11-23 LATE 1.00 reforecast WIN cam:unknown inb:True ['2001-11-25']
+         2002-12-13 LATE 0.90 ecr WIN cam:unknown inb:False ['2002-12-18']
+         2005-01-05 LATE 0.90 ecr WIN cam:unknown inb:True ['2005-01-12']
+         2005-02-17 LATE 1.00 reforecast nothing cam:unknown inb:True []
+         2006-02-26 LATE 0.90 ecr WIN cam:unknown inb:False ['2006-03-04']
+         2007-02-20 LATE 1.00 ecr WIN cam:yes inb:True ['2007-02-24']
+         2007-03-25 LATE 1.00 reforecast WIN cam:yes inb:True ['2007-03-28']
+         2008-02-01 LATE 1.00 ecr WIN cam:yes inb:True ['2008-02-04']
+         2009-02-07 LATE 1.00 ecr WIN cam:yes inb:True ['2009-02-10']
+         2009-03-20 LATE 1.00 reforecast WIN cam:yes inb:True ['2009-03-23']
+         2010-11-18 LATE 1.00 reforecast WIN cam:yes inb:True ['2010-11-24']
+         2010-12-27 LATE 1.00 ecr WIN cam:no inb:True ['2010-12-30']
+         2011-02-14 LATE 0.90 ecr WIN cam:yes inb:True ['2011-02-20']
+         2011-02-23 LATE 1.00 reforecast WIN cam:yes inb:True ['2011-02-26']
+         2012-03-15 LATE 1.00 ecr WIN cam:yes inb:True ['2012-03-19']
+         2012-12-20 LATE 0.90 ecr WIN cam:yes inb:True ['2012-12-24']
+         2017-01-17 LATE 1.00 gefs11 WIN cam:yes inb:True ['2017-01-24']
+         2017-03-03 LATE 1.00 gefs11 WIN cam:no inb:True ['2017-03-07']
+         2018-02-27 LATE 1.00 gefs11 WIN cam:yes inb:True ['2018-03-04']
+         2019-02-01 LATE 0.95 gefs11 paper cam:yes inb:True ['2019-02-06']
+         2019-11-25 LATE 1.00 gefs11 snow no view cam:yes inb:True []
+         2021-12-11 LATE 0.94 gefs WIN cam:yes inb:True ['2021-12-15']
+         2022-12-07 LATE 1.00 gefs WIN cam:yes inb:True ['2022-12-12']
+         2023-03-03 LATE 0.97 gefs paper cam:yes inb:True ['2023-03-07']
+         2023-03-27 LATE 0.90 gefs part cam:no inb:True []
+         2024-02-28 LATE 1.00 gefs WIN cam:yes inb:True ['2024-03-04']
+         2025-03-11 LATE 0.98 ecmwf WIN cam:yes inb:True ['2025-03-15']
+  strong late      5 Jan-14 Feb  trips 7 win 6 paper 7 cam 6 shut-that-morning 0 in-before-snow 7
+  possible late    whole season  trips 37 win 27 paper 28 cam 27 shut-that-morning 0 in-before-snow 34
+  possible late    5 Jan-14 Feb  trips 6 win 5 paper 6 cam 5 shut-that-morning 0 in-before-snow 6
+  strong on time   whole season  trips 18 win 16 paper 17 cam 15 shut-that-morning 0 in-before-snow 16
+  strong on time   5 Jan-14 Feb  trips 4 win 3 paper 4 cam 3 shut-that-morning 0 in-before-snow 4
+  possible on time whole season  trips 46 win 33 paper 35 cam 35 shut-that-morning 2 in-before-snow 43
+  possible on time 5 Jan-14 Feb  trips 11 win 9 paper 10 cam 9 shut-that-morning 1 in-before-snow 11
