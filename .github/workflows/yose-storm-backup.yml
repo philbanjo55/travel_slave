@@ -30,7 +30,6 @@ name: yose-storm-backup
 # is skipped without them): ALERT_SMTP_URL (for example smtps://smtp.gmail.com:465), ALERT_SMTP_USER,
 # ALERT_SMTP_PASSWORD (an app password), ALERT_MAIL_TO.
 # To change the watcher version, change WATCHER_COMMIT here and in the two scheduled tasks together.
-# AWAY must match the --away dates in the morning task's prompt.
 
 on:
   schedule:
@@ -51,7 +50,6 @@ concurrency:
 
 env:
   WATCHER_COMMIT: fc47cda9ee454f6e574c72a30f1cc7d96254cf2a
-  AWAY: '2026-12-27 2027-01-04'
   ISSUE_DETAIL: level          # level = no dates in the public issue; full = the first version's summary with dates
   HAS_MAIL: ${{ secrets.ALERT_SMTP_PASSWORD != '' && secrets.ALERT_MAIL_TO != '' }}
 
@@ -86,7 +84,7 @@ jobs:
           tail -5 /tmp/err.txt
           # the message, built by the same code as the main watch. It holds dates: never print it in this public log.
           echo '[]' > /tmp/rows.json
-          python3 message.py /tmp/out.json --park unread --rows /tmp/rows.json --away $AWAY > /tmp/msg.json 2> /tmp/msg_err.txt
+          python3 message.py /tmp/out.json --park unread --rows /tmp/rows.json > /tmp/msg.json 2> /tmp/msg_err.txt
           exit 0
       - name: Did the main watch run today?
         if: always() && steps.season.outputs.on == 'yes'
@@ -157,13 +155,7 @@ jobs:
           if ran and mail_missing:
               alerts.append((f"Storm watch: today's email was NOT sent ({today})",
                              f"@philbanjo55 the main storm watch ran (level: {heart.get('verdict')}) and its message asked for an email, but no email was logged as sent.\n\n{summary()}\n\nOpen Claude and ask for today's storm watch."))
-          # a call whose trip would run into the owner's time away: no alert (the main message stays quiet too)
-          a0, a1 = (os.environ.get('AWAY') or '9999-01-01 9999-01-02').split()
-          fly, home = str(w.get('fly_on') or ''), str(w.get('fly_home_from') or w.get('stay_through') or '')
-          into_away = bool(fly and home) and fly <= a1 and home > a0
-          if verdict in ('FLY TOMORROW', 'POSSIBLE') and into_away:
-              print('a call that runs into the time away: no alert')
-          elif verdict in ('FLY TOMORROW', 'POSSIBLE'):
+          if verdict in ('FLY TOMORROW', 'POSSIBLE'):
               alerts.append((f"Storm watch backup: {verdict} ({today})",
                              f"@philbanjo55 the backup runner reads **{verdict}** this morning. The main watch said: {heart.get('verdict')}. This is the second channel for calls; the full plan is in the storm-watch email. If that email did not reach you, open Claude and ask for today's storm watch.\n\n{summary()}"))
           if os.environ.get('DRILL') == 'yes':
