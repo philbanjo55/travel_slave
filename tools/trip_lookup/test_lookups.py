@@ -53,8 +53,23 @@ check('email: every flight of the four lists is in the HTML', h.count('<br>leave
 check('email: proven and not-proven lists are marked', h.count('list proven complete') == 3 and h.count('NOT proven complete') == 1 and 'United has more than the search returns' in h)
 check('email: flights in the plain text too', 'From National (DCA): 9 flights, list proven complete' in body and 'NOT proven complete' in body)
 check('email: car order 4WD then AWD, totals from her page, a price fallback, chains and hours', body.index('4WD  2023 Ram 1500  $354 total') < body.index('AWD  2022 Mazda CX-9  $237 total') < body.index('AWD  2022 Jeep Compass  about $44 a day') and '$25' in body and 'Any pickup or return hour' in body and 'Not listed: 7 two-wheel-drive cars' in body)
-check('email: links: four flight searches, the airlines, her cars for the dates, Expedia and Tripadvisor; a bad link is dropped', h.count('https://www.google.com/travel/flights?q=Flights%20from%20') == 4 and 'from%20DCA%20to%20FAT%20on%202026-12-26' in h and 'from%20FAT%20to%20IAD%20on%202026-12-31' in h and 'https://www.aa.com' in h and 'https://turo.com/us/en/drivers/000' in h and 'https://turo.com/us/en/drivers/000' in body and '<a href="https://www.expedia.com/.h1.Hotel-Information?chkin=2026-12-26">Curry Village</a>' in h and '<a href="https://www.tripadvisor.com/Hotel_Review-x">' in h and 'javascript:' not in h and 'google.com/travel/flights' in body)
-check('email: no seat counts, no script, balanced tables, small enough to pass on exactly', 'seats' not in h.lower() and '<script' not in h and h.count('<table') == h.count('</table>') and h.count('<div') == h.count('</div>') and len(h) < 26000, len(h))
+OK = ('DCA', 'FAT', '2027-01-12')          # the four links exactly as Phil tapped them on 25 Dec 2026
+check('links: each format is byte for byte the one Phil tested', B.google_url(*OK) == 'https://www.google.com/travel/flights/search?tfs=CBwQAhogEgoyMDI3LTAxLTEyKAFqBwgBEgNEQ0FyBwgBEgNGQVRAAUgBcAGCAQsI____________AZgBAg&hl=en&curr=USD'
+      and B.united_url(*OK) == 'https://www.united.com/en/us/fsr/choose-flights?f=DCA&t=FAT&d=2027-01-12&tt=1&sc=7&px=1&taxng=1&idx=1'
+      and B.american_url(*OK) == 'https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Revenue&cabin=&carriers=ALL&slices=%5B%7B%22orig%22%3A%22DCA%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22FAT%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222027-01-12%22%7D%5D'
+      and B.kayak_url(*OK) == 'https://www.kayak.com/flights/DCA-FAT/2027-01-12?sort=bestflight_a')
+import html as HH
+hrefs = [HH.unescape(x) for x in re.findall(r'<a href="([^"]+)"', h)]; bad = []; want = 0
+for key, o, d2, day in (('out_DCA', 'DCA', 'FAT', d['out']), ('out_IAD', 'IAD', 'FAT', d['out']), ('home_DCA', 'FAT', 'DCA', d['home']), ('home_IAD', 'FAT', 'IAD', d['home'])):
+    codes = [r['airline'] for r in fl['lists'][key]['rows']]; want += len(codes)
+    if hrefs.count(B.united_url(o, d2, day)) != codes.count('UA'): bad.append((key, 'UA'))
+    if hrefs.count(B.american_url(o, d2, day)) != codes.count('AA'): bad.append((key, 'AA'))
+    if hrefs.count(B.google_url(o, d2, day)) != 1 + sum(c not in ('UA', 'AA') for c in codes): bad.append((key, 'Google'))
+    if hrefs.count(B.kayak_url(o, d2, day)) != 1: bad.append((key, 'Kayak'))
+    if any(u not in body for u in (B.united_url(o, d2, day), B.american_url(o, d2, day), B.google_url(o, d2, day), B.kayak_url(o, d2, day))): bad.append((key, 'plain text'))
+check(f'email: links: every one of the {want} flights opens its own route and day, two search buttons a list, all four in the plain text', want > 40 and not bad, bad)
+check('email: links: her cars for the dates, Expedia and Tripadvisor; a bad link is dropped', 'https://turo.com/us/en/drivers/000' in h and 'https://turo.com/us/en/drivers/000' in body and '<a href="https://www.expedia.com/.h1.Hotel-Information?chkin=2026-12-26">Curry Village</a>' in h and '<a href="https://www.tripadvisor.com/Hotel_Review-x">' in h and 'javascript:' not in h)
+check('email: no seat counts, no script, balanced tables, small enough to pass on exactly', 'seats' not in h.lower() and '<script' not in h and h.count('<table') == h.count('</table>') and h.count('<div') == h.count('</div>') and len(h) < 34000, len(h))
 m2 = B.build(d, None, None, None, None, dict(flights='not given', car='node failed')); h2 = B.build_html(d, None, None, None, None, dict(flights='not given', car='node failed'))
 check('email: with nothing read, every part says so and the email is still built', 'flight lists could not be read' in m2['body'] and 'Her cars could not be read (node failed)' in m2['body'] and m2['body'].count('could not be read') >= 5 and 'could not be read' in h2 and B.LODGE_URL in m2['body'])
 m3 = B.build(d, {'lists': 'x'}, {'snow_list': 'junk'}, {'expedia_valley': 'junk', 'el_portal': 5, 'lodge_site': {'nights': 'x'}}, None)

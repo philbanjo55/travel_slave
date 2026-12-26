@@ -18,7 +18,7 @@ STAY    = written by the session from the connector answers, numbers only, null 
    (the cloud cannot read that site). Only the nights of the stay. It is shown with its age: it is not a live read.
 A missing or broken part never stops the email: that part says it could not be read.
 Prints {"subject", "body" (plain text), "html" (the same content laid out; null if it could not be made)}. Rules settled with Phil on 25 Dec 2026 (docs/tests/trip_lookups_proof_2026-12-25.md)."""
-import sys, json, re, datetime as dt
+import sys, json, re, base64, urllib.parse, datetime as dt
 D = dt.date.fromisoformat
 def f(x): x = D(x) if isinstance(x, str) else x; return f"{x:%a} {x.day} {x:%b}"
 def money(v):
@@ -33,10 +33,30 @@ LODGE_URL = 'https://www.travelyosemite.com/stay/yosemite-valley-lodge'
 VALLEY = ('Yosemite Valley Lodge', 'Curry Village', 'The Ahwahnee')
 
 def link_ok(u): return isinstance(u, str) and u.startswith('https://') and len(u) < 600 and not any(c in u for c in '"<> \n')
-def flights_url(o, d, day):
-    """a Google Flights search for one direction on one day (a search link, not a booking link)"""
-    return f"https://www.google.com/travel/flights?q=Flights%20from%20{o}%20to%20{d}%20on%20{day}%20one%20way"
-AIRLINE_SITES = [('American', 'https://www.aa.com'), ('United', 'https://www.united.com'), ('Alaska', 'https://www.alaskaair.com'), ('Delta', 'https://www.delta.com'), ('Southwest', 'https://www.southwest.com')]
+# Exact-search links: route and day filled in. Phil tapped all four formats on 25 Dec 2026 and each opened the right search
+# (Google and Expedia show the cloud browser a bot check, so a format can only be checked by him: do not change one untested).
+def _vint(n):
+    out = b''
+    while True:
+        b = n & 0x7f; n >>= 7
+        if not n: return out + bytes([b])
+        out += bytes([b | 0x80])
+def _num(k, n): return _vint(k << 3) + _vint(n)
+def _msg(k, body): body = body.encode() if isinstance(body, str) else body; return _vint((k << 3) | 2) + _vint(len(body)) + body
+def google_url(o, d, day):
+    """Google Flights, one way, one stop at most: its search is a small packed message in the "tfs" parameter"""
+    air = lambda c: _num(1, 1) + _msg(2, c)
+    leg = _msg(2, str(day)) + _num(5, 1) + _msg(13, air(o)) + _msg(14, air(d))
+    body = _num(1, 28) + _num(2, 2) + _msg(3, leg) + _num(8, 1) + _num(9, 1) + _num(14, 1) + _msg(16, b'\x08' + b'\xff' * 9 + b'\x01') + _num(19, 2)
+    return 'https://www.google.com/travel/flights/search?tfs=' + base64.urlsafe_b64encode(body).decode().rstrip('=') + '&hl=en&curr=USD'
+def kayak_url(o, d, day): return f'https://www.kayak.com/flights/{o}-{d}/{day}?sort=bestflight_a'
+def united_url(o, d, day): return f'https://www.united.com/en/us/fsr/choose-flights?f={o}&t={d}&d={day}&tt=1&sc=7&px=1&taxng=1&idx=1'
+def american_url(o, d, day):
+    s = json.dumps([{'orig': o, 'origNearby': False, 'dest': d, 'destNearby': False, 'date': str(day)}], separators=(',', ':'))
+    return 'https://www.aa.com/booking/search?' + urllib.parse.urlencode(dict(locale='en_US', pax=1, adult=1, type='OneWay', searchType='Revenue', cabin='', carriers='ALL', slices=s))
+def airline_url(code, o, d, day):
+    """the page a flight's airline name opens: its own site for United and American, else that day's Google Flights search"""
+    return {'UA': united_url, 'AA': american_url}.get(str(code), google_url)(o, d, day)
 
 def hotel_links(rows):
     """{lower-case name: url} for rows that carry a usable https link"""
@@ -132,8 +152,8 @@ def build(d, flights=None, car=None, stay=None, read=None, errs=None):
     ft = (flights or {}).get('text') if isinstance(flights, dict) else None
     L.append(ft.rstrip() if ft else "The flight lists could not be read" + (f" ({errs['flights']})" if errs.get('flights') else '') + ". Check the airlines yourself: National first, then Dulles, to Fresno.")
     L.append("Prices are the lowest fare on each flight; the changeable fare costs more and is not in my feed.")
-    L.append(f"Search links (Google Flights): from National {flights_url('DCA', 'FAT', out)} ; from Dulles {flights_url('IAD', 'FAT', out)}")
-    L.append(f"Home: to National {flights_url('FAT', 'DCA', home)} ; to Dulles {flights_url('FAT', 'IAD', home)}")
+    for lab, o, d2, day in (('National to Fresno', 'DCA', 'FAT', out), ('Dulles to Fresno', 'IAD', 'FAT', out), ('Fresno to National', 'FAT', 'DCA', home), ('Fresno to Dulles', 'FAT', 'IAD', home)):
+        L.append(f"Search {lab}, {f(day)}: Google Flights {google_url(o, d2, day)} ; Kayak {kayak_url(o, d2, day)} ; United {united_url(o, d2, day)} ; American {american_url(o, d2, day)}")
     L.append('')
     # ---------------------------------------------------------------- car
     L.append(f"CAR (your Turo host, airport pickup {f(out)}, return {f(home)})")
@@ -177,7 +197,7 @@ def table(rows):
     return '<table width="100%" cellpadding="5" cellspacing="0" style="font-size:14px;border-collapse:collapse">' + ''.join(
         '<tr valign="top">' + ''.join(f'<td{" " + at if at else ""}>{c}</td>' for c, at in r) + '</tr>' for r in rows) + '</table>'
 
-def flight_list_html(title, L):
+def flight_list_html(title, L, o='', d='', day=''):
     if not isinstance(L, dict): return f'<p style="margin:10px 0 4px 0;"><b>{e_(title)}</b>: could not be read.</p>'
     rows = L.get('rows') or []; ok = bool(L.get('proven'))
     why = L.get('why'); why = '; '.join(str(x) for x in why) if isinstance(why, list) else (str(why) if why else '')
@@ -190,7 +210,7 @@ def flight_list_html(title, L):
     for r in rows:
         via = CITY.get(str(r.get('via')), str(r.get('via') or '?'))
         body.append([(f'<b>{e_(t12(r.get("arrive")))}</b><br>leaves {e_(t12(r.get("depart")))}', 'nowrap'),
-                     (f'<b>{e_(AIRLINE.get(str(r.get("airline")), r.get("airline")))}</b><br>via {e_(via)}, {e_(lay(r.get("layover_min")))}', ''),
+                     (f'<b><a href="{e_(airline_url(r.get("airline"), o, d, day))}">{e_(AIRLINE.get(str(r.get("airline")), r.get("airline")))}</a></b><br>via {e_(via)}, {e_(lay(r.get("layover_min")))}', ''),
                      (f'<b>{e_(money(r.get("price")) or "?")}</b><br>{e_(change_words(r))}', 'align="right" nowrap')])
     return h + '<font color="#475467">' + table(body) + '</font>'
 
@@ -251,12 +271,13 @@ def build_html(d, flights=None, car=None, stay=None, read=None, errs=None):
     if isinstance(Ls, dict):
         o.append(f'<p style="{P}"><b>To Fresno, {e_(f(out))}</b> <span style="color:#5f6670;">(one connection, lands the same day, by arrival time)</span></p>')
         btn = lambda u, label: f'<a href="{u}" style="display:inline-block;background:#14506b;color:#ffffff;text-decoration:none;font-weight:700;border-radius:8px;padding:8px 12px;margin:2px 4px 6px 0;font-size:14px;">{label}</a>'
-        o.append(flight_list_html('From National (DCA)', Ls.get('out_DCA'))); o.append('<p style="margin:2px 0 8px 0;">' + btn(flights_url('DCA', 'FAT', out), 'Search National to Fresno') + '</p>')
-        o.append(flight_list_html('From Dulles (IAD)', Ls.get('out_IAD'))); o.append('<p style="margin:2px 0 8px 0;">' + btn(flights_url('IAD', 'FAT', out), 'Search Dulles to Fresno') + '</p>')
+        both = lambda o2, d2, day: '<p style="margin:2px 0 8px 0;">' + btn(e_(google_url(o2, d2, day)), 'Google Flights') + btn(e_(kayak_url(o2, d2, day)), 'Kayak') + '</p>'
+        o.append('<p style="margin:0 0 4px 0;">Tap an airline to open that route and day: United and American on their own sites (their changeable fares show there), the others on Google Flights.</p>')
+        o.append(flight_list_html('From National (DCA)', Ls.get('out_DCA'), 'DCA', 'FAT', out)); o.append(both('DCA', 'FAT', out))
+        o.append(flight_list_html('From Dulles (IAD)', Ls.get('out_IAD'), 'IAD', 'FAT', out)); o.append(both('IAD', 'FAT', out))
         o.append(f'<p style="margin:16px 0 8px 0;"><b>Home, {e_(f(home))}</b></p>')
-        o.append(flight_list_html('To National (DCA)', Ls.get('home_DCA'))); o.append('<p style="margin:2px 0 8px 0;">' + btn(flights_url('FAT', 'DCA', home), 'Search Fresno to National') + '</p>')
-        o.append(flight_list_html('To Dulles (IAD)', Ls.get('home_IAD'))); o.append('<p style="margin:2px 0 8px 0;">' + btn(flights_url('FAT', 'IAD', home), 'Search Fresno to Dulles') + '</p>')
-        o.append('<p style="margin:6px 0 4px 0;">The search buttons open Google Flights for that day. To book direct: ' + ' · '.join(f'<a href="{u}">{n}</a>' for n, u in AIRLINE_SITES) + '.</p>')
+        o.append(flight_list_html('To National (DCA)', Ls.get('home_DCA'), 'FAT', 'DCA', home)); o.append(both('FAT', 'DCA', home))
+        o.append(flight_list_html('To Dulles (IAD)', Ls.get('home_IAD'), 'FAT', 'IAD', home)); o.append(both('FAT', 'IAD', home))
     else:
         o.append(f'<p style="{P}color:#a8261f;">The flight lists could not be read' + (f' ({e_(errs["flights"])})' if errs.get('flights') else '') + '. Check the airlines yourself: National first, then Dulles, to Fresno.</p>')
     o.append('<p style="margin:6px 0 0 0;font-size:13px;color:#5f6670;">Prices are the lowest fare on each flight; the changeable fare costs more and is not in my feed.</p>')
