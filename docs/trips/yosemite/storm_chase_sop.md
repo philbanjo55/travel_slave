@@ -16,7 +16,6 @@ One trip only: a storm in January means no March trip. Ten past winters: strong 
 - Wallet ready: airline logins, Turo login, the Lodge's booking site opened once on the phone.
 - Dry run: price a next-day flight, read the fare rule on the booking screen, look at lodge rooms for the next night.
 - Try setting up a storm trip's dates in the app at a day's notice, so T plans it (Y67).
-- Bag: what goes in it for a five-night winter trip, packed or listed.
 
 ### Step 1. Heads-up (snow 3 or more days away; about half become a fly call)
 **FINAL (Phil, 25 Dec 2026: "step 1 is good").**
