@@ -17,13 +17,21 @@ export const WORKFLOWS: Record<string, Rule> = {
 };
 export const DEFAULT_WORKFLOW = 'yose-storm-backup.yml';
 
-// Call levels on which the backup is also started although the morning row is there: the workflow has always opened a
-// second-channel alert when ITS OWN read says FLY TOMORROW or POSSIBLE; started by GitHub's schedule that alert came
-// about 7 hours late. Started from here it arrives minutes after the main message, and it is the only thing that
-// reaches the owner if the main run logged its row but its email could not be sent.
-// 24 Dec 2026: EMPTY until the owner decides (the workflow on master opens a public issue that carries the trip
-// dates; started from here it would appear in the morning). To switch on: ['FLY TOMORROW', 'POSSIBLE'].
-export const SECOND_CHANNEL: string[] = [];
+// Call levels on which the backup is also started although the morning row is there: the workflow opens a
+// second-channel alert when ITS OWN read says FLY TOMORROW or POSSIBLE. Left to GitHub's schedule that alert came 5 to
+// 6 hours late (24, 25, 26 Dec 2026: 2:39, 2:26 and 1:20 PM Eastern instead of 8:37 AM). Started from here it arrives
+// minutes after the main message. On since 26 Dec 2026 (the owner: "first fix why it fired late").
+export const SECOND_CHANNEL: string[] = ['FLY TOMORROW', 'POSSIBLE'];
+
+// Days the owner is on another trip: the same dates as --away in the morning task. A call whose trip would run into them
+// does not start the second channel (the main message stays quiet then too). A missing morning watch still starts it.
+export const AWAY: [string, string][] = [['2026-12-27', '2027-01-04']];
+export const TRIP_DAYS = 5;                // fly the day after the read, home about five days later
+/** Would a trip called on this read day run into an away period? (home on its first day is fine) */
+export function callRunsIntoAway(day: string): boolean {
+  const plus = (n: number) => new Date(Date.parse(day + 'T00:00:00Z') + n * 86400_000).toISOString().slice(0, 10);
+  return AWAY.some(([from, to]) => plus(1) <= to && plus(1 + TRIP_DAYS) > from);
+}
 
 // The morning task fires at 12:10 UTC and logs by about 12:15. Before 12:30 UTC a missing row is normal.
 export const DUE_MINUTES_UTC = 12 * 60 + 30;
@@ -112,7 +120,7 @@ export async function handle(body: unknown, deps: Deps): Promise<Reply> {
       if (!s.in_season) return { status: 200, json: { ok: true, action: 'out_of_season', ...base } };
       if (!s.due) return { status: 200, json: { ok: true, action: 'too_early', ...base, note: 'the morning run is not due before 12:30 UTC' } };
       const mailMissing = s.mail_missing === true;
-      const callDay = s.good_rows > 0 && SECOND_CHANNEL.includes(String(s.last_good_verdict ?? ''));
+      const callDay = s.good_rows > 0 && SECOND_CHANNEL.includes(String(s.last_good_verdict ?? '')) && !callRunsIntoAway(day);
       if (selftest) {
         reason = 'self-test of the backup path';
       } else if (s.good_rows > 0 && !mailMissing && !callDay) {
