@@ -42,16 +42,22 @@ stay = dict(expedia_valley=[dict(name='Curry Village', nightly=120, total=545, u
             el_portal=[dict(name='Cedar Lodge', nightly=239, total=1085, url='javascript:alert(1)')],
             lodge_site=dict(checked='Fri 25 Dec, 6:20 PM ET', checked_date='2026-12-25', nights=[dict(date='2026-12-26', lodge='No', ahwahnee='Limited', curry='Open'), dict(date='2026-12-30', lodge='Open', ahwahnee='Open', curry='Open')]))
 m = B.build(d, fl, car, stay, '7:31 AM ET'); h = B.build_html(d, fl, car, stay, '7:31 AM ET'); body = m['body']
-n_rows = sum(len(fl['lists'][k]['rows']) for k in fl['lists'])
 check('email: subject names the fly day', m['subject'] == 'Storm watch lookups: room, flights, car for Sat 26 Dec', m['subject'])
 check('email: the order to book and the no-room rule', 'room, then flight, then car' in body and 'No room that works: no trip' in body and 'room, then flight, then car' in h)
 check("email: the Lodge's own page and the dates to pick", B.LODGE_URL in body and B.LODGE_URL in h and 'arrive Sat 26 Dec, leave Thu 31 Dec' in body)
 check("email: the Lodge's own calendar copy is shown with its age and the nights it lacks", 'Sat 26 Dec: Lodge no rooms; Ahwahnee few left; Curry Village open' in body and 'Not in that read: Sun 27 Dec, Mon 28 Dec, Tue 29 Dec' in body and 'not live' in body and 'few left' in h)
 check('email: booking sites are labelled as a share of the rooms; a place not showing is said', 'empty here does not mean full' in body and 'Yosemite Valley Lodge: not showing' in body and 'Curry Village: $120 a night, $545 total' in body and 'no price showing' in body)
 check('email: El Portal with prices', 'Cedar Lodge: $239 a night, $1,085 total' in body and 'Cedar Lodge' in h)
-check('email: every flight of the four lists is in the HTML', h.count('<br>leaves ') == n_rows and n_rows > 40, (h.count('<br>leaves '), n_rows))
-check('email: proven and not-proven lists are marked', h.count('list proven complete') == 3 and h.count('NOT proven complete') == 1 and 'United has more than the search returns' in h)
-check('email: flights in the plain text too', 'From National (DCA): 9 flights, list proven complete' in body and 'NOT proven complete' in body)
+go, ngo, sgo = B.best_flights(fl, False); bk, nbk, sbk = B.best_flights(fl, True); al = fl['lists']
+check('flights: three each way, best first, from every flight of both airports', len(go) == len(bk) == 3 and ngo == len(al['out_DCA']['rows']) + len(al['out_IAD']['rows']) and nbk == len(al['home_DCA']['rows']) + len(al['home_IAD']['rows'])
+      and all([B.flight_cost(r, b) for r in x] == sorted(B.flight_cost(r, b) for r in x) for x, b in ((go, False), (bk, True))), (go, bk))
+check('flights: no flight that was left out beats a pick, and a pick never hides a better way to the same last flight', all(B.flight_cost(dict(r, port=k[-3:]), k[0] == 'h') >= B.flight_cost((bk if k[0] == 'h' else go)[-1], k[0] == 'h')
+      or any((r['airline'], r['via'], r['arrive'], k[-3:]) == (q['airline'], q['via'], q['arrive'], q['port']) for q in (bk if k[0] == 'h' else go)) for k in al for r in al[k]['rows']))
+check('flights: the email shows the six picks, how many were found, and which search may have missed some', h.count('nowrap><b>') >= 6 and f'best 3 of {ngo} found' in body and f'best 3 of {ngo} found' in h and sbk == ['IAD'] and 'the Dulles search may have missed some' in body and 'the Dulles search may have missed some' in h and all(B.t12(r['depart']) in h and B.t12(r['arrive']) in body for r in go + bk))
+tgo = B.best_flights(fl, False, not_before=B.TODAY_FROM)[0]
+check('flights: a fly-today option never offers one that left already', any(B.mins(r['depart']) < B.TODAY_FROM for r in go) and all(B.mins(r['depart']) >= B.TODAY_FROM for r in tgo) and len(tgo) == 3 and B.t12(tgo[0]['depart']) in B.build_html(dict(d, first_night_outside=True, room_in='2026-12-27'), fl, car, stay, None))
+one = {'lists': {'out_DCA': {'rows': [dict(airline='AA', via='DFW', arrive='12:31', depart='07:10', price=381, change='no', layover_min=58), dict(airline='AA', via='DFW', arrive='bad', depart=None, price=None)], 'proven': True}}}
+check('flights: one flight, a broken row and missing lists do not crash', len(B.best_flights(one, False)[0]) == 1 and B.best_flights(one, True) is None and B.best_flights({'lists': 'x'}, False) is None and B.best_flights({'lists': {'out_DCA': {'rows': [], 'proven': True}, 'out_IAD': {'rows': [], 'proven': True}}}, False)[0] == [])
 check('email: car order 4WD then AWD, totals from her page, a price fallback, chains and hours', body.index('4WD  2023 Ram 1500  $354 total') < body.index('AWD  2022 Mazda CX-9  $237 total') < body.index('AWD  2022 Jeep Compass  about $44 a day') and '$25' in body and 'Any pickup or return hour' in body and 'Not listed: 7 two-wheel-drive cars' in body)
 OK = ('DCA', 'FAT', '2027-01-12')          # the four links exactly as Phil tapped them on 25 Dec 2026
 check('links: each format is byte for byte the one Phil tested', B.google_url(*OK) == 'https://www.google.com/travel/flights/search?tfs=CBwQAhogEgoyMDI3LTAxLTEyKAFqBwgBEgNEQ0FyBwgBEgNGQVRAAUgBcAGCAQsI____________AZgBAg&hl=en&curr=USD'
@@ -59,17 +65,16 @@ check('links: each format is byte for byte the one Phil tested', B.google_url(*O
       and B.american_url(*OK) == 'https://www.aa.com/booking/search?locale=en_US&pax=1&adult=1&type=OneWay&searchType=Revenue&cabin=&carriers=ALL&slices=%5B%7B%22orig%22%3A%22DCA%22%2C%22origNearby%22%3Afalse%2C%22dest%22%3A%22FAT%22%2C%22destNearby%22%3Afalse%2C%22date%22%3A%222027-01-12%22%7D%5D'
       and B.kayak_url(*OK) == 'https://www.kayak.com/flights/DCA-FAT/2027-01-12?sort=bestflight_a')
 import html as HH
-hrefs = [HH.unescape(x) for x in re.findall(r'<a href="([^"]+)"', h)]; bad = []; want = 0
-for key, o, d2, day in (('out_DCA', 'DCA', 'FAT', d['out']), ('out_IAD', 'IAD', 'FAT', d['out']), ('home_DCA', 'FAT', 'DCA', d['home']), ('home_IAD', 'FAT', 'IAD', d['home'])):
-    codes = [r['airline'] for r in fl['lists'][key]['rows']]; want += len(codes)
-    if hrefs.count(B.united_url(o, d2, day)) != codes.count('UA'): bad.append((key, 'UA'))
-    if hrefs.count(B.american_url(o, d2, day)) != codes.count('AA'): bad.append((key, 'AA'))
-    if hrefs.count(B.google_url(o, d2, day)) != 1 + sum(c not in ('UA', 'AA') for c in codes): bad.append((key, 'Google'))
-    if hrefs.count(B.kayak_url(o, d2, day)) != 1: bad.append((key, 'Kayak'))
-    if any(u not in body for u in (B.united_url(o, d2, day), B.american_url(o, d2, day), B.google_url(o, d2, day), B.kayak_url(o, d2, day))): bad.append((key, 'plain text'))
-check(f'email: links: every one of the {want} flights opens its own route and day, two search buttons a list, all four in the plain text', want > 40 and not bad, bad)
+hrefs = [HH.unescape(x) for x in re.findall(r'<a href="([^"]+)"', h)]; bad = []
+for r, back in [(r, False) for r in go] + [(r, True) for r in bk]:
+    o, d2, day = ('FAT', r['port'], d['home']) if back else (r['port'], 'FAT', d['out']); u = B.airline_url(r['airline'], o, d2, day)
+    if u not in hrefs or u not in body: bad.append((r['airline'], o, d2))
+for o, d2, day in (('DCA', 'FAT', d['out']), ('IAD', 'FAT', d['out']), ('FAT', 'DCA', d['home']), ('FAT', 'IAD', d['home'])):
+    for u in (B.google_url(o, d2, day), B.kayak_url(o, d2, day)):
+        if u not in hrefs or u not in body: bad.append((o, d2, u[:30]))
+check('email: links: each pick opens its own route and day; all flights on Google and Kayak for both airports, both ways', not bad, bad)
 check('email: links: her cars for the dates, Expedia and Tripadvisor; a bad link is dropped', 'https://turo.com/us/en/drivers/000' in h and 'https://turo.com/us/en/drivers/000' in body and '<a href="https://www.expedia.com/.h1.Hotel-Information?chkin=2026-12-26">Curry Village</a>' in h and '<a href="https://www.tripadvisor.com/Hotel_Review-x">' in h and 'javascript:' not in h)
-check('email: no seat counts, no script, balanced tables, small enough to pass on exactly', 'seats' not in h.lower() and '<script' not in h and h.count('<table') == h.count('</table>') and h.count('<div') == h.count('</div>') and len(h) < 34000, len(h))
+check('email: no seat counts, no script, balanced tables, small enough to pass on exactly', 'seats' not in h.lower() and '<script' not in h and h.count('<table') == h.count('</table>') and h.count('<div') == h.count('</div>') and len(h) < 20000, len(h))
 m2 = B.build(d, None, None, None, None, dict(flights='not given', car='node failed')); h2 = B.build_html(d, None, None, None, None, dict(flights='not given', car='node failed'))
 check('email: with nothing read, every part says so and the email is still built', 'flight lists could not be read' in m2['body'] and 'Her cars could not be read (node failed)' in m2['body'] and m2['body'].count('could not be read') >= 5 and 'could not be read' in h2 and B.LODGE_URL in m2['body'])
 m3 = B.build(d, {'lists': 'x'}, {'snow_list': 'junk'}, {'expedia_valley': 'junk', 'el_portal': 5, 'lodge_site': {'nights': 'x'}}, None)

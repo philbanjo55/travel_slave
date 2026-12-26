@@ -149,11 +149,9 @@ def build(d, flights=None, car=None, stay=None, read=None, errs=None):
     L.append('')
     # ---------------------------------------------------------------- flights
     L.append("FLIGHTS")
-    ft = (flights or {}).get('text') if isinstance(flights, dict) else None
-    L.append(ft.rstrip() if ft else "The flight lists could not be read" + (f" ({errs['flights']})" if errs.get('flights') else '') + ". Check the airlines yourself: National first, then Dulles, to Fresno.")
+    ft = flights_text(flights, out, home, today_opt)
+    L.append(ft if ft else "The flight lists could not be read" + (f" ({errs['flights']})" if errs.get('flights') else '') + ". Check the airlines yourself: National first, then Dulles, to Fresno.")
     L.append("Prices are the lowest fare on each flight; the changeable fare costs more and is not in my feed.")
-    for lab, o, d2, day in (('National to Fresno', 'DCA', 'FAT', out), ('Dulles to Fresno', 'IAD', 'FAT', out), ('Fresno to National', 'FAT', 'DCA', home), ('Fresno to Dulles', 'FAT', 'IAD', home)):
-        L.append(f"Search {lab}, {f(day)}: Google Flights {google_url(o, d2, day)} ; Kayak {kayak_url(o, d2, day)} ; United {united_url(o, d2, day)} ; American {american_url(o, d2, day)}")
     L.append('')
     # ---------------------------------------------------------------- car
     L.append(f"CAR (your Turo host, airport pickup {f(out)}, return {f(home)})")
@@ -197,22 +195,95 @@ def table(rows):
     return '<table width="100%" cellpadding="5" cellspacing="0" style="font-size:14px;border-collapse:collapse">' + ''.join(
         '<tr valign="top">' + ''.join(f'<td{" " + at if at else ""}>{c}</td>' for c, at in r) + '</tr>' for r in rows) + '</table>'
 
-def flight_list_html(title, L, o='', d='', day=''):
-    if not isinstance(L, dict): return f'<p style="margin:10px 0 4px 0;"><b>{e_(title)}</b>: could not be read.</p>'
-    rows = L.get('rows') or []; ok = bool(L.get('proven'))
-    why = L.get('why'); why = '; '.join(str(x) for x in why) if isinstance(why, list) else (str(why) if why else '')
-    badge = ('<span style="color:#1b7a43;font-weight:700;">list proven complete</span>' if ok
-             else '<span style="color:#b25a00;font-weight:700;">NOT proven complete</span>' + (f' ({e_(why)})' if why else ''))
-    h = f'<p style="margin:12px 0 4px 0;"><b>{e_(title)}</b>: {len(rows)} flight{"s" if len(rows) != 1 else ""}, {badge}</p>'
-    if not rows: return h + '<p style="margin:0 0 8px 0;color:#5f6670;">None found.</p>'
-    # the grey second line is set once on the table (font tag around it), not per cell, to keep each row short
+def mins(s):
+    m = re.match(r'^(\d{1,2}):(\d{2})$', t24(s)); return int(m.group(1)) * 60 + int(m.group(2)) if m else None
+def t24(s):
+    m = re.match(r'^\s*(\d{1,2}):(\d{2})\s*([AaPp])?', str(s).replace('\u202f', ' '))
+    if not m: return ''
+    h = int(m.group(1)); h = h % 12 + (12 if m.group(3).lower() == 'p' else 0) if m.group(3) else h
+    return f"{h:02d}:{m.group(2)}"
+
+def flight_cost(r, home):
+    """What a flight costs him, in dollars: the fare plus a price on what makes it worse. Lower is better.
+    Phil, 25 Dec 2026: "Just give the best like 3 options not all of them"; National before Dulles is his; the dollar
+    weights are Claude's, chosen for a storm trip (about 2 to 2.5 h by road between Fresno airport and the valley)."""
+    c = float(r['price']); a, dp, lay_ = mins(r['arrive']), mins(r['depart']), r.get('layover_min')
+    if r['port'] == 'IAD': c += 60                                                  # National first
+    if not isinstance(lay_, (int, float)): c += 50
+    elif lay_ < 45: c += 75                                                         # a tight connection can lose the trip
+    elif lay_ > 180: c += 30
+    if home:
+        if dp < 9 * 60: c += 100                                                    # out of the valley in the middle of the night
+    else:
+        c += 15 * max(0, a - 13 * 60) / 60                                          # every hour later into Fresno
+        if a >= 20 * 60: c += 60                                                    # a mountain road late at night
+        if dp < 6 * 60: c += 40
+    return c
+
+def best_flights(flights, home, n=3, not_before=0):
+    """(the n best of both airports, best first; how many were found; the airports whose list may be missing some)"""
+    Ls = (flights or {}).get('lists') if isinstance(flights, dict) else None
+    if not isinstance(Ls, dict): return None
+    rows = []; short = []; seen = 0
+    for port in ('DCA', 'IAD'):
+        L = Ls.get(('home_' if home else 'out_') + port)
+        if isinstance(L, dict): seen += 1
+        if not isinstance(L, dict) or not L.get('proven'): short.append(port)
+        for r in ((L.get('rows') if isinstance(L, dict) else None) or []):
+            try: float(r['price']); ok = mins(r['arrive']) is not None and mins(r['depart']) is not None
+            except Exception: ok = False
+            if ok and mins(r['depart']) >= not_before: rows.append(dict(r, port=port))
+    if not seen: return None
+    rows.sort(key=lambda r: (flight_cost(r, home), r['arrive'], r['depart']))
+    picks = []
+    for r in rows:                                                                  # same last flight = same option: keep the better way to it
+        if not any((r['airline'], r['via'], r['arrive']) == (q['airline'], q['via'], q['arrive']) and r['port'] == q['port'] for q in picks): picks.append(r)
+        if len(picks) == n: break
+    if rows:
+        lo = min(float(r['price']) for r in rows); first = min(mins(r['arrive']) for r in rows)
+        for r in picks: r['tag'] = ', '.join(x for x, y in (('cheapest', float(r['price']) == lo), ('lands first', mins(r['arrive']) == first)) if y)
+    return picks, len(rows), short
+PORT = {'DCA': 'National', 'IAD': 'Dulles'}
+TODAY_FROM = 9 * 60 + 30          # a fly-today option: the email lands about 7:30 AM, so nothing leaving before 9:30 AM is offered
+def pick_head(n, total, short):
+    s = f"best {n} of {total} found" if total > n else f"{n} found"
+    return s + (f"; the {' and '.join(PORT[x] for x in short)} search may have missed some" if short else '')
+
+def flights_text(flights, out, home, today=False):
+    L = []
+    for back, day in ((False, out), (True, home)):
+        b = best_flights(flights, back, not_before=TODAY_FROM if today and not back else 0)
+        if b is None: return None
+        picks, total, short = b
+        L.append(f"{'Home' if back else 'To Fresno'}, {f(day)}: " + ('none found' if not picks else pick_head(len(picks), total, short)))
+        for k, r in enumerate(picks, 1):
+            o, d2 = ('FAT', r['port']) if back else (r['port'], 'FAT')
+            L.append(f"  {k}. {AIRLINE.get(r['airline'], r['airline'])} {o} {t12(r['depart'])} to {d2} {t12(r['arrive'])}, via {CITY.get(str(r['via']), r['via'])} {lay(r.get('layover_min'))}, {money(r['price'])}, {change_words(r)}" + (f" ({r['tag']})" if r.get('tag') else ''))
+            L.append(f"     {airline_url(r['airline'], o, d2, day)}")
+        for port in ('DCA', 'IAD'):
+            o, d2 = ('FAT', port) if back else (port, 'FAT')
+            L.append(f"  All flights, {PORT[port]}: Google {google_url(o, d2, day)} ; Kayak {kayak_url(o, d2, day)}")
+    return '\n'.join(L)
+
+def picks_html(flights, back, day, today=False):
+    b = best_flights(flights, back, not_before=TODAY_FROM if today and not back else 0)
+    title = f"{'Home' if back else 'To Fresno'}, {e_(f(day))}"
+    if b is None: return None
+    picks, total, short = b
+    h = f'<p style="margin:14px 0 4px 0;"><b>{title}</b> <span style="color:#5f6670;">({e_(pick_head(len(picks), total, short)) if picks else "none found"})</span></p>'
     body = []
-    for r in rows:
-        via = CITY.get(str(r.get('via')), str(r.get('via') or '?'))
-        body.append([(f'<b>{e_(t12(r.get("arrive")))}</b><br>leaves {e_(t12(r.get("depart")))}', 'nowrap'),
-                     (f'<b><a href="{e_(airline_url(r.get("airline"), o, d, day))}">{e_(AIRLINE.get(str(r.get("airline")), r.get("airline")))}</a></b><br>via {e_(via)}, {e_(lay(r.get("layover_min")))}', ''),
-                     (f'<b>{e_(money(r.get("price")) or "?")}</b><br>{e_(change_words(r))}', 'align="right" nowrap')])
-    return h + '<font color="#475467">' + table(body) + '</font>'
+    for r in picks:
+        o, d2 = ('FAT', r['port']) if back else (r['port'], 'FAT')
+        tag = f'<br><font color="#1b7a43"><b>{e_(r["tag"])}</b></font>' if r.get('tag') else ''
+        body.append([(f'<b>{e_(t12(r["depart"]))} {o}</b><br><b>{e_(t12(r["arrive"]))} {d2}</b>', 'nowrap'),
+                     (f'<b><a href="{e_(airline_url(r["airline"], o, d2, day))}">{e_(AIRLINE.get(r["airline"], r["airline"]))}</a></b><br>via {e_(CITY.get(str(r["via"]), r["via"]))}, {e_(lay(r.get("layover_min")))}', ''),
+                     (f'<b>{e_(money(r["price"]))}</b><br>{e_(change_words(r))}{tag}', 'align="right" nowrap')])
+    if body: h += table(body)
+    links = []
+    for port in ('DCA', 'IAD'):
+        o, d2 = ('FAT', port) if back else (port, 'FAT')
+        links.append(f'{PORT[port]}: <a href="{e_(google_url(o, d2, day))}">Google</a>, <a href="{e_(kayak_url(o, d2, day))}">Kayak</a>')
+    return h + '<p style="margin:2px 0 8px 0;font-size:14px;color:#5f6670;">All flights. ' + ' &nbsp; '.join(links) + '</p>'
 
 def build_html(d, flights=None, car=None, stay=None, read=None, errs=None):
     errs = errs or {}
@@ -267,17 +338,9 @@ def build_html(d, flights=None, car=None, stay=None, read=None, errs=None):
         else: o.append(f'<p style="{P}color:#5f6670;">' + ('None showing; try Mariposa or Fresno.' if isinstance(et, list) else 'Could not be read; try El Portal, Mariposa or Fresno.') + '</p>')
     # flights
     o.append(f'<div style="{H2}">2. Flights</div>')
-    Ls = (flights or {}).get('lists') if isinstance(flights, dict) else None
-    if isinstance(Ls, dict):
-        o.append(f'<p style="{P}"><b>To Fresno, {e_(f(out))}</b> <span style="color:#5f6670;">(one connection, lands the same day, by arrival time)</span></p>')
-        btn = lambda u, label: f'<a href="{u}" style="display:inline-block;background:#14506b;color:#ffffff;text-decoration:none;font-weight:700;border-radius:8px;padding:8px 12px;margin:2px 4px 6px 0;font-size:14px;">{label}</a>'
-        both = lambda o2, d2, day: '<p style="margin:2px 0 8px 0;">' + btn(e_(google_url(o2, d2, day)), 'Google Flights') + btn(e_(kayak_url(o2, d2, day)), 'Kayak') + '</p>'
-        o.append('<p style="margin:0 0 4px 0;">Tap an airline to open that route and day: United and American on their own sites (their changeable fares show there), the others on Google Flights.</p>')
-        o.append(flight_list_html('From National (DCA)', Ls.get('out_DCA'), 'DCA', 'FAT', out)); o.append(both('DCA', 'FAT', out))
-        o.append(flight_list_html('From Dulles (IAD)', Ls.get('out_IAD'), 'IAD', 'FAT', out)); o.append(both('IAD', 'FAT', out))
-        o.append(f'<p style="margin:16px 0 8px 0;"><b>Home, {e_(f(home))}</b></p>')
-        o.append(flight_list_html('To National (DCA)', Ls.get('home_DCA'), 'FAT', 'DCA', home)); o.append(both('FAT', 'DCA', home))
-        o.append(flight_list_html('To Dulles (IAD)', Ls.get('home_IAD'), 'FAT', 'IAD', home)); o.append(both('FAT', 'IAD', home))
+    go, back = picks_html(flights, False, out, today_opt), picks_html(flights, True, home)
+    if go and back:
+        o.append('<p style="margin:0;">Best first. Tap the airline to open that route and day.</p>'); o.append(go); o.append(back)
     else:
         o.append(f'<p style="{P}color:#a8261f;">The flight lists could not be read' + (f' ({e_(errs["flights"])})' if errs.get('flights') else '') + '. Check the airlines yourself: National first, then Dulles, to Fresno.</p>')
     o.append('<p style="margin:6px 0 0 0;font-size:13px;color:#5f6670;">Prices are the lowest fare on each flight; the changeable fare costs more and is not in my feed.</p>')
