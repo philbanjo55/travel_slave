@@ -30,8 +30,14 @@ Two cases that change it:
 - **"Subject to a re-read":** book only what you can cancel, ask Claude for the re-read, pay for the room once it confirms.
 
 ### Step 3. Travel day (dry; the snow starts the next day)
-1. Fly, pick up the car, food in Fresno or Oakhurst / Mariposa: assume you cannot leave the valley during the storm.
-2. In by Highway 140, the low road. Be in the valley that night.
+**FINAL (Phil, 25 Dec 2026: "step 3 is good").** Goal: in the valley, stocked up, that night.
+1. Land, take the car (parked at the airport, lockbox). Before driving off: chains in the trunk, right size for the tires.
+2. Shop on the way: food for the whole stay, water, snacks. Assume you cannot leave the valley while it snows.
+3. Fill the tank before the park (no gas station in the valley; from memory, check once).
+4. Check the park's road page before starting up.
+5. In by Highway 140 through Mariposa and El Portal, the lowest road (about 2.5 hours from the airport; from memory, check once).
+6. Check in; with any light left, look at where to stand and park on the clear morning.
+- Landing at 8 or 9 PM: still drive in that night if the road is dry and open. Too tired: sleep in Mariposa or El Portal and be at the gate early, before the snow.
 
 ### Step 4. While it snows
 1. Stay put. Work from the room.
