@@ -7,3 +7,5 @@ Phil: "first fix why it fired late"; then "Yes" to the update on `master`.
 - `yose-storm-backup.yml` on `master` (72d4760d): quiet for calls into the time away, one alert a day (a later run adds a comment), no trip dates in the public alert, alerts also when it cannot tell whether the main watch ran. Live run 51990371946: read POSSIBLE, no alert.
 - `AWAY` stands in three places: the morning task's `--away`, the function, the workflow. Change all three together.
 - Issue #14: the line with the dates taken out (GitHub keeps the earlier text under "edited").
+
+**Same day, Phil: "Always send them, not just bc I'm on the trip I don't wanna add unnecessary complexity".** The travel dates are gone everywhere: the morning task's and the lookups task's `--away`, `AWAY` in the function and in the workflow. Every storm email goes out, also while he travels. Do not add travel dates back.
