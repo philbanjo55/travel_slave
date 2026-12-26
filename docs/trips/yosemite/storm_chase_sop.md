@@ -7,6 +7,7 @@ Version 2, 25 Dec 2026, matched to the two storm emails. **Being read through wi
 ### Step 0. Before any storm (once, in January)
 - Wallet ready: airline logins, Turo login, the Lodge's booking site opened once on the phone.
 - Dry run: price a next-day flight, read the fare rule on the booking screen, look at lodge rooms for the next night.
+- Try setting up a storm trip's dates in the app at a day's notice, so T plans it (Y67).
 - Bag: what goes in it for a five-night winter trip, packed or listed.
 
 ### Step 1. Heads-up (snow 3 or more days away; about half become a fly call)
@@ -55,11 +56,19 @@ During the day:
 - Park closes while you are inside: ask the front desk whether guests may stay (Feb 2026 yes; Mar 2024 sent out with a refund).
 
 ### Step 5. The clear morning
-1. Be standing at the first shot before first light. This is the morning you came for.
-2. Snow on the valley-floor trees lasts about one clear day; at Tunnel View and Turtleback until about noon of the second.
-3. In December cloud covered El Capitan's top from 2 PM on the first clear day: shoot El Capitan in the morning.
-4. Second morning: frost, the meadow and the rims. The white floor and rims last about three days.
-(From one small December storm: a first rule, not a law.)
+**FINAL (Phil, 25 Dec 2026: "Ya").** The day you came for: everything is white; the pines on the valley floor are bare by the next morning. Times = the ideal light Phil saved for his March shots + what the cameras showed after the 21 Dec 2026 storm.
+
+First clear day:
+1. Before first light: Turtleback Dome (best 8 to 9 AM: El Capitan lit from the side, trees still white). Tunnel View is just down the road.
+2. About 9:45 AM: El Capitan Meadow, then Lower Yosemite Fall or Swinging Bridge.
+3. About 1:45 PM: Valley View.
+4. About 3 PM: Tunnel View, if El Capitan is still clear (in December cloud covered its top from 2 PM).
+5. About 4 PM: Half Dome from Sentinel Bridge or Ahwahnee Meadow.
+
+Second morning, a bonus, mostly frost: Turtleback at 8 AM, the frosted oaks and meadow around 9. White floor and rims last about three days.
+- Before going up to Turtleback or Tunnel View: is the road plowed, are chains required? Closed: start at El Capitan Meadow.
+- From one small storm: a starting plan, go by the sky.
+- **The app plans it too:** when Phil books a storm trip, Claude sets the trip's dates in the app so T plans the clear day from the live cameras (Phil OK'd 25 Dec; not tried on short notice yet: test it in the January dry run, Y67).
 
 ### Step 6. Home
 1. Fly home on the day in the email or later. Not a 5 or 6 AM flight: that is a 2 to 3 AM drive out of the valley.
