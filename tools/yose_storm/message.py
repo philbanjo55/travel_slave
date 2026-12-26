@@ -258,7 +258,7 @@ def build(out, rows=(), park='open', park_text='', away=None):
         elif fly and src == 'gefs': L.append("Odds: about 8 in 10 (all 8 past calls like this paid, but 8 is few); about 7 in 10 counting park closures.")
         elif fly: L.append("Odds: close to the tested case when the American forecast also calls it: expect about 8 in 10 on paper, about 7 in 10 counting park closures. No European-led call has been tested on its own.")
         elif euro_only: L.append("Odds: unknown. Every tested fly call came from the American forecast.")
-        else: L.append("Odds: about 1 in 4, before counting park closures.")
+        else: L.append("Odds: about even. 5 of 8 past calls like this gave a shot morning you could reach, and 8 is few.")
         rk = risks(out, W, closed=closed, quiet_low=bool(W.get('temperature_edge')))
         if fly and warm: rk = [x for x in rk if not x.startswith('Rain risk')]
         L.extend([x for x in rk if not (fly and x == c_ and (out.get('closure_risk') or {}).get('level') == 'HIGH')])
