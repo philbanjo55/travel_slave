@@ -1,0 +1,50 @@
+look-up tables give the same trips as the project functions: 32 8
+strong (9-10 of 10) {'trips': 8, 'prize': 7, 'rate': 0.875, 'nothing': 0, 'part': 1, 'other': 0, 'in_first': 5, 'days': 7.0, 'open_of': 3, 'open_prize': 2, 'cam_yes': 5, 'cam_no': 1, 'cam_unknown': 0, 'ci90': [0.59, 0.97]}
+strong + possible (6+ of 10) {'trips': 32, 'prize': 26, 'rate': 0.812, 'nothing': 1, 'part': 1, 'other': 4, 'in_first': 27, 'days': 6.4, 'open_of': 14, 'open_prize': 10, 'cam_yes': 15, 'cam_no': 2, 'cam_unknown': 2, 'ci90': [0.68, 0.9]}
+possible band (6-8 of 10) {'trips': 24, 'prize': 19, 'rate': 0.792, 'nothing': 1, 'part': 0, 'other': 4, 'in_first': 22, 'days': 6.1, 'open_of': 11, 'open_prize': 8, 'cam_yes': 10, 'cam_no': 1, 'cam_unknown': 2, 'ci90': [0.63, 0.89]}
+{'decided': '2000-02-18', 'count': '9 of 10', 'L': 7, 'stay': '2000-02-20..2000-02-28', 'out': 'prize', 'prize_days': ['2000-02-28'], 'valley_in': 13.0, 'hetch_in': 15.0, 'median_version_in': 15.7, 'camera': 'unknown', 'why_missed': ''}
+{'decided': '2006-02-24', 'count': '9 of 10', 'L': 8, 'stay': '2006-02-26..2006-03-05', 'out': 'prize', 'prize_days': ['2006-03-04'], 'valley_in': 19.0, 'hetch_in': 15.0, 'median_version_in': 11.0, 'camera': 'unknown', 'why_missed': ''}
+{'decided': '2008-01-01', 'count': '10 of 10', 'L': 5, 'stay': '2008-01-03..2008-01-07', 'out': 'prize', 'prize_days': ['2008-01-07'], 'valley_in': 4.5, 'hetch_in': 12.0, 'median_version_in': 15.0, 'camera': 'yes', 'why_missed': ''}
+{'decided': '2008-01-31', 'count': '10 of 10', 'L': 3, 'stay': '2008-02-02..2008-02-04', 'out': 'prize', 'prize_days': ['2008-02-04'], 'valley_in': 0, 'hetch_in': 10.0, 'median_version_in': 5.9, 'camera': 'yes', 'why_missed': ''}
+{'decided': '2008-12-19', 'count': '10 of 10', 'L': 7, 'stay': '2008-12-21..2008-12-27', 'out': 'prize', 'prize_days': ['2008-12-26'], 'valley_in': 0, 'hetch_in': 10.0, 'median_version_in': 19.1, 'camera': 'yes', 'why_missed': ''}
+{'decided': '2011-02-22', 'count': '9 of 10', 'L': 4, 'stay': '2011-02-24..2011-02-27', 'out': 'prize', 'prize_days': ['2011-02-26'], 'valley_in': 10.0, 'hetch_in': 7.5, 'median_version_in': 9.1, 'camera': 'yes', 'why_missed': ''}
+{'decided': '2011-03-16', 'count': '9 of 10', 'L': 6, 'stay': '2011-03-18..2011-03-26', 'out': 'part', 'prize_days': [], 'valley_in': 39.5, 'hetch_in': 0, 'median_version_in': 15.7, 'camera': 'no', 'why_missed': '26.5 in within 3 reports but no clear day that counts; clear days in the stay 1'}
+{'decided': '2019-01-30', 'count': '9 of 10', 'L': 6, 'stay': '2019-02-01..2019-02-11', 'out': 'prize', 'prize_days': ['2019-02-06', '2019-02-11'], 'valley_in': 48.0, 'hetch_in': 35.0, 'median_version_in': 11.5, 'camera': 'yes', 'why_missed': ''}
+-- possible
+{'decided': '2001-01-05', 'count': '6 of 10', 'stay': '2001-01-07..2001-01-12', 'out': 'prize', 'valley_in': 0, 'hetch_in': 4.0, 'why_missed': ''}
+{'decided': '2001-01-21', 'count': '8 of 10', 'stay': '2001-01-23..2001-01-27', 'out': 'prize', 'valley_in': 13.0, 'hetch_in': 21.0, 'why_missed': ''}
+{'decided': '2002-03-13', 'count': '8 of 10', 'stay': '2002-03-15..2002-03-19', 'out': 'prize', 'valley_in': 4.0, 'hetch_in': 6.0, 'why_missed': ''}
+{'decided': '2002-12-12', 'count': '7 of 10', 'stay': '2002-12-14..2002-12-22', 'out': 'prize', 'valley_in': 9.0, 'hetch_in': 17.0, 'why_missed': ''}
+{'decided': '2002-12-25', 'count': '7 of 10', 'stay': '2002-12-27..2003-01-02', 'out': 'snow no view', 'valley_in': 9.0, 'hetch_in': 11.0, 'why_missed': '9.0 in within 3 reports but no clear day that counts; clear days in the stay 4'}
+{'decided': '2003-03-30', 'count': '6 of 10', 'stay': '2003-04-01..2003-04-06', 'out': 'prize', 'valley_in': 11.0, 'hetch_in': 13.0, 'why_missed': ''}
+{'decided': '2003-12-21', 'count': '6 of 10', 'stay': '2003-12-23..2003-12-27', 'out': 'prize', 'valley_in': 5.0, 'hetch_in': 5.0, 'why_missed': ''}
+{'decided': '2003-12-29', 'count': '7 of 10', 'stay': '2003-12-31..2004-01-03', 'out': 'prize', 'valley_in': 11.5, 'hetch_in': 6.5, 'why_missed': ''}
+{'decided': '2004-01-30', 'count': '7 of 10', 'stay': '2004-02-01..2004-02-05', 'out': 'prize', 'valley_in': 8.0, 'hetch_in': 8.0, 'why_missed': ''}
+{'decided': '2004-12-24', 'count': '8 of 10', 'stay': '2004-12-26..2005-01-04', 'out': 'snow no view', 'valley_in': 3.0, 'hetch_in': 9.3, 'why_missed': '9.0 in within 3 reports but no clear day that counts; clear days in the stay 1; a prize just outside the stay (2005-01-05)'}
+{'decided': '2005-01-04', 'count': '7 of 10', 'stay': '2005-01-06..2005-01-12', 'out': 'prize', 'valley_in': 10.0, 'hetch_in': 7.0, 'why_missed': ''}
+{'decided': '2007-02-19', 'count': '8 of 10', 'stay': '2007-02-21..2007-02-24', 'out': 'prize', 'valley_in': 0, 'hetch_in': 11.0, 'why_missed': ''}
+{'decided': '2010-01-15', 'count': '8 of 10', 'stay': '2010-01-17..2010-01-23', 'out': 'prize', 'valley_in': 28.9, 'hetch_in': 20.0, 'why_missed': ''}
+{'decided': '2010-11-17', 'count': '8 of 10', 'stay': '2010-11-19..2010-11-24', 'out': 'prize', 'valley_in': 0, 'hetch_in': 30.0, 'why_missed': ''}
+{'decided': '2010-12-26', 'count': '8 of 10', 'stay': '2010-12-28..2010-12-31', 'out': 'prize', 'valley_in': 0, 'hetch_in': 4.0, 'why_missed': ''}
+{'decided': '2011-02-13', 'count': '7 of 10', 'stay': '2011-02-15..2011-02-21', 'out': 'prize', 'valley_in': 20.5, 'hetch_in': 28.0, 'why_missed': ''}
+{'decided': '2012-03-14', 'count': '7 of 10', 'stay': '2012-03-16..2012-03-20', 'out': 'prize', 'valley_in': 22.0, 'hetch_in': 11.5, 'why_missed': ''}
+{'decided': '2012-12-19', 'count': '8 of 10', 'stay': '2012-12-21..2012-12-25', 'out': 'prize', 'valley_in': 8.5, 'hetch_in': 0, 'why_missed': ''}
+{'decided': '2013-12-04', 'count': '6 of 10', 'stay': '2013-12-06..2013-12-08', 'out': 'prize', 'valley_in': 10.0, 'hetch_in': 6.0, 'why_missed': ''}
+{'decided': '2016-11-24', 'count': '7 of 10', 'stay': '2016-11-26..2016-12-01', 'out': 'nothing', 'valley_in': 0.5, 'hetch_in': 6.0, 'why_missed': 'under 3 in fell; clear days in the stay 4'}
+{'decided': '2016-12-28', 'count': '7 of 10', 'stay': '2016-12-30..2017-01-07', 'out': 'snow no view', 'valley_in': 3.5, 'hetch_in': 0, 'why_missed': '3.5 in within 3 reports but no clear day that counts; clear days in the stay 3'}
+{'decided': '2017-01-16', 'count': '8 of 10', 'stay': '2017-01-18..2017-01-25', 'out': 'prize', 'valley_in': 39.9, 'hetch_in': 27.5, 'why_missed': ''}
+{'decided': '2019-11-24', 'count': '8 of 10', 'stay': '2019-11-26..2019-12-02', 'out': 'snow no view', 'valley_in': 26.0, 'hetch_in': 16.5, 'why_missed': '28.0 in within 3 reports but no clear day that counts; clear days in the stay 1'}
+{'decided': '2020-01-10', 'count': '6 of 10', 'stay': '2020-01-12..2020-01-18', 'out': 'prize', 'valley_in': 4.5, 'hetch_in': 8.5, 'why_missed': ''}
+0-2 of 10 (a forecast wet spell, no call) {'mornings': 243, 'graded': 225, 'morning_prizes': 38, 'trips': 160, 'prize': 30, 'rate': 0.188, 'nothing': 117, 'part': 10, 'other': 3, 'in_first': 155, 'days': 5.8, 'open_of': 78, 'open_prize': 15, 'cam_yes': 24, 'cam_no': 2, 'cam_unknown': 77, 'ci90': [0.14, 0.24]}
+3-5 of 10 {'mornings': 32, 'graded': 31, 'morning_prizes': 17, 'trips': 28, 'prize': 15, 'rate': 0.536, 'nothing': 7, 'part': 5, 'other': 1, 'in_first': 26, 'days': 6.2, 'open_of': 13, 'open_prize': 7, 'cam_yes': 11, 'cam_no': 3, 'cam_unknown': 5, 'ci90': [0.38, 0.68]}
+under 6 of 10 (no call) {'mornings': 275, 'graded': 256, 'morning_prizes': 55, 'trips': 170, 'prize': 38, 'rate': 0.224, 'nothing': 117, 'part': 12, 'other': 3, 'in_first': 164, 'days': 5.9, 'open_of': 83, 'open_prize': 19, 'cam_yes': 29, 'cam_no': 4, 'cam_unknown': 79, 'ci90': [0.18, 0.28]}
+6-8 of 10 {'mornings': 30, 'graded': 30, 'morning_prizes': 24, 'trips': 27, 'prize': 22, 'rate': 0.815, 'nothing': 1, 'part': 0, 'other': 4, 'in_first': 25, 'days': 6.0, 'open_of': 11, 'open_prize': 8, 'cam_yes': 11, 'cam_no': 1, 'cam_unknown': 2, 'ci90': [0.67, 0.91]}
+9-10 of 10 {'mornings': 9, 'graded': 9, 'morning_prizes': 8, 'trips': 9, 'prize': 8, 'rate': 0.889, 'nothing': 0, 'part': 1, 'other': 0, 'in_first': 6, 'days': 6.1, 'open_of': 4, 'open_prize': 3, 'cam_yes': 6, 'cam_no': 1, 'cam_unknown': 0, 'ci90': [0.62, 0.97]}
+random start {3: {'n': 2956, 'prize': 453, 'rate': 0.153}, 4: {'n': 2924, 'prize': 512, 'rate': 0.175}, 5: {'n': 2898, 'prize': 570, 'rate': 0.197}, 6: {'n': 2878, 'prize': 629, 'rate': 0.219}}
+mornings {'9-10 of 10': {'n': 122, 'prize': 82, 'rate': 0.672, 'mean_count': 0.947}, '6-8 of 10': {'n': 362, 'prize': 182, 'rate': 0.503, 'mean_count': 0.683}, '3-5 of 10': {'n': 830, 'prize': 211, 'rate': 0.254, 'mean_count': 0.384}, '1-2 of 10': {'n': 1746, 'prize': 273, 'rate': 0.156, 'mean_count': 0.134}, '0 of 10': {'n': 14946, 'prize': 262, 'rate': 0.018, 'mean_count': 0.0}}
+storms {'9-10 of 10': {'storms': 32, 'any_prize': 27, 'first_call_prize': 23}, '6-8 of 10': {'storms': 32, 'any_prize': 19, 'first_call_prize': 15}, '3-5 of 10': {'storms': 57, 'any_prize': 14, 'first_call_prize': 13}}
+by_lead {'9-10 of 10': {'3-4': {'n': 75, 'prize': 51}, '5-6': {'n': 33, 'prize': 22}, '7-8': {'n': 14, 'prize': 9}}, '6-8 of 10': {'3-4': {'n': 129, 'prize': 74}, '5-6': {'n': 125, 'prize': 63}, '7-8': {'n': 108, 'prize': 45}}, '3-5 of 10': {'3-4': {'n': 239, 'prize': 67}, '5-6': {'n': 276, 'prize': 71}, '7-8': {'n': 315, 'prize': 73}}, '1-2 of 10': {'3-4': {'n': 329, 'prize': 59}, '5-6': {'n': 575, 'prize': 106}, '7-8': {'n': 842, 'prize': 108}}, '0 of 10': {'3-4': {'n': 5223, 'prize': 78}, '5-6': {'n': 4995, 'prize': 77}, '7-8': {'n': 4728, 'prize': 107}}}
+all {'n': 18006, 'prize': 1010}
+storms_each_band {'9-10 of 10': {'storms': 40, 'any_prize': 32, 'first_call_prize': 28}, '6-8 of 10': {'storms': 73, 'any_prize': 51, 'first_call_prize': 35}, '3-5 of 10': {'storms': 130, 'any_prize': 61, 'first_call_prize': 38}}
+{'mornings_with_9': 87, 'fly_mornings': 9}
+1996-99 {'start_days': 330, 'fly_mornings': [('1996-12-19', 0.8, 5), ('1998-02-19', 0.7, 5), ('1998-03-22', 0.7, 8), ('1999-01-21', 0.8, 6), ('1999-01-28', 0.6, 5), ('1999-02-04', 0.7, 6)]}

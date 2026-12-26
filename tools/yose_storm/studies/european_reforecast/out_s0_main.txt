@@ -1,0 +1,38 @@
+===== big: 9.6 winters
+  rule A, no travel limit (arrive the day before the clear day, 2 days): 23 trips, strict prize 20
+  A0 the GO of today under the constraint    7 trips (0.7/w) prize   7 (0.73/w) nothing 0 | in first: floor   7 strict   7 | nights 4.6
+  B  6 in 10, 3-8, last workable morning    15 trips (1.6/w) prize  12 (1.25/w) nothing 0 | in first: floor  15 strict  15 | nights 5.9
+  B against A0, winters resampled: more prizes a winter in 99%, +0.51 (0.21 to 0.94); B prize share 90% range 65%-100%
+  leave one winter out, a miss costs 0.5 prize:  30 trips (3.1/w) prize  22 (2.29/w) nothing 5 | in first: floor  29 strict  24 | nights 7.2
+      picked: [((0.5, (3, 8), 'hold', 4.0, 0.3), 9), ((0.5, (3, 8), 'hold', 4.0, 0.5), 1)]
+  leave one winter out, a miss costs 1.0 prize:  22 trips (2.3/w) prize  17 (1.77/w) nothing 2 | in first: floor  22 strict  19 | nights 6.5
+      picked: [((0.5, (3, 8), 'last', 4.0, 0.3), 8), ((0.5, (3, 8), 'hold', 4.0, 0.5), 1), ((0.5, (2, 7), 'last', 4.0, 0.3), 1)]
+  leave one winter out, a miss costs 2.0 prize:  19 trips (2.0/w) prize  17 (1.77/w) nothing 0 | in first: floor  19 strict  18 | nights 6.7
+      picked: [((0.5, (3, 8), 'last', 4.0, 0.3), 9), ((0.5, (2, 7), 'last', 4.0, 0.3), 1)]
+===== R5: 20.0 winters
+  rule A, no travel limit (arrive the day before the clear day, 2 days): 47 trips, strict prize 33
+  A0 the GO of today under the constraint    5 trips (0.2/w) prize   5 (0.25/w) nothing 0 | in first: floor   3 strict   3 | nights 5.2
+  B  6 in 10, 3-8, last workable morning    38 trips (1.9/w) prize  30 (1.50/w) nothing 3 | in first: floor  37 strict  34 | nights 6.2
+  B against A0, winters resampled: more prizes a winter in 100%, +1.25 (0.9 to 1.65); B prize share 90% range 69%-89%
+  leave one winter out, a miss costs 0.5 prize:  77 trips (3.8/w) prize  48 (2.40/w) nothing 17 | in first: floor  69 strict  66 | nights 7.0
+      picked: [((0.5, (2, 7), 'hold', 4.0, 0.3), 16), ((0.5, (3, 8), 'hold', 5.0, 0.5), 4), ((0.5, (3, 8), 'hold', 4.0, 0.3), 1)]
+  leave one winter out, a miss costs 1.0 prize:  57 trips (2.9/w) prize  37 (1.85/w) nothing 11 | in first: floor  51 strict  48 | nights 6.9
+      picked: [((0.5, (3, 8), 'hold', 6.0, 0.5), 13), ((0.5, (3, 8), 'hold', 5.0, 0.5), 5), ((0.5, (3, 8), 'last', 4.0, 0.5), 3)]
+  leave one winter out, a miss costs 2.0 prize:  37 trips (1.9/w) prize  26 (1.30/w) nothing 5 | in first: floor  33 strict  32 | nights 6.2
+      picked: [((0.9, (2, 7), 'hold', 4.0, 0.3), 13), ((0.5, (3, 8), 'hold', 6.0, 0.5), 6), ((0.9, (2, 7), 'hold', 4.0, 0.5), 1)]
+===== B trips, big forecasts
+  decided 2017-01-16 (90% of versions) | fly 2017-01-17 | aimed clear day 2017-01-24 | nights 8 | in first: floor yes strict yes | prize
+  decided 2017-03-02 (100% of versions) | fly 2017-03-03 | aimed clear day 2017-03-06 | nights 4 | in first: floor yes strict yes | prize
+  decided 2018-02-26 (100% of versions) | fly 2018-02-27 | aimed clear day 2018-03-03 | nights 5 | in first: floor yes strict yes | prize
+  decided 2018-03-11 (62% of versions) | fly 2018-03-12 | aimed clear day 2018-03-17 | nights 6 | in first: floor yes strict yes | prize
+  decided 2019-11-24 (81% of versions) | fly 2019-11-25 | aimed clear day 2019-11-28 | nights 7 | in first: floor yes strict yes | snow no view
+  decided 2020-01-13 (90% of versions) | fly 2020-01-14 | aimed clear day 2020-01-16 | nights 3 | in first: floor yes strict yes | prize
+  decided 2021-01-22 (61% of versions) | fly 2021-01-23 | aimed clear day 2021-01-30 | nights 8 | in first: floor yes strict yes | prize
+  decided 2021-12-10 (97% of versions) | fly 2021-12-11 | aimed clear day 2021-12-15 | nights 5 | in first: floor yes strict yes | prize
+  decided 2022-12-06 (68% of versions) | fly 2022-12-07 | aimed clear day 2022-12-12 | nights 6 | in first: floor yes strict yes | prize
+  decided 2023-02-19 (74% of versions) | fly 2023-02-20 | aimed clear day 2023-02-25 | nights 9 | in first: floor yes strict yes | snow no view
+  decided 2023-03-02 (61% of versions) | fly 2023-03-03 | aimed clear day 2023-03-06 | nights 4 | in first: floor yes strict yes | prize
+  decided 2023-03-26 (65% of versions) | fly 2023-03-27 | aimed clear day 2023-03-30 | nights 7 | in first: floor yes strict yes | part
+  decided 2024-02-27 (90% of versions) | fly 2024-02-28 | aimed clear day 2024-03-03 | nights 5 | in first: floor yes strict yes | prize
+  decided 2025-03-09 (84% of versions) | fly 2025-03-10 | aimed clear day 2025-03-14 | nights 5 | in first: floor yes strict yes | prize
+  decided 2026-02-13 (94% of versions) | fly 2026-02-14 | aimed clear day 2026-02-19 | nights 6 | in first: floor yes strict yes | prize

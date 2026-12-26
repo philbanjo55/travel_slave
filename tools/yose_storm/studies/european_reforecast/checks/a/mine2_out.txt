@@ -1,0 +1,68 @@
+mornings 3132 1999-11-01 2021-12-29 winters 20.7 scale odd 1.205 118 1462 even (1.411, 123, 1551) chase none
+mornings per winter {2000: 151, 2001: 151, 2002: 151, 2003: 151, 2004: 151, 2005: 151, 2006: 151, 2007: 151, 2008: 151, 2009: 151, 2010: 151, 2011: 151, 2012: 151, 2013: 151, 2014: 151, 2015: 151, 2016: 151, 2017: 139, 2018: 122, 2019: 122, 2020: 104, 2021: 61, 2022: 17}
+
+## stay first STRONG 9 trips, 8 prizes of 9 graded
+   2000-02-18 L 7 cnt 9 best 9 prize 1 2000-02-28 last 2000-02-28
+   2006-02-24 L 8 cnt 9 best 9 prize 1 2006-03-04 last 2006-03-05
+   2008-01-01 L 5 cnt 10 best 10 prize 1 2008-01-07 last 2008-01-07
+   2008-01-31 L 3 cnt 10 best 10 prize 1 2008-02-04 last 2008-02-04
+   2008-12-19 L 7 cnt 10 best 10 prize 1 2008-12-26 last 2008-12-27
+   2011-02-22 L 4 cnt 9 best 9 prize 1 2011-02-26 last 2011-02-27
+   2011-03-16 L 6 cnt 9 best 9 prize 0 None last 2011-03-26
+   2019-01-30 L 6 cnt 9 best 9 prize 1 2019-02-06 last 2019-02-06
+   2019-02-06 L 4 cnt 10 best 10 prize 1 2019-02-11 last 2019-02-11
+all at .6 33 trips, 27 prizes of 33 graded | band 6-8 27 trips, 22 prizes of 27 graded | 9+ in it 6 trips, 5 prizes of 6 graded | band by best<9 24 trips, 19 prizes of 24 graded
+   2000-02-18 L 7 cnt 9 best 9 prize 1 2000-02-28 last 2000-02-28
+   2001-01-05 L 6 cnt 6 best 6 prize 1 2001-01-12 last 2001-01-12
+   2001-01-21 L 5 cnt 8 best 8 prize 1 2001-01-25 last 2001-01-27
+   2002-03-13 L 5 cnt 8 best 8 prize 1 2002-03-18 last 2002-03-19
+   2002-12-12 L 5 cnt 7 best 7 prize 1 2002-12-18 last 2002-12-18
+   2002-12-25 L 3 cnt 6 best 7 prize 0 None last 2003-01-01
+   2003-03-30 L 6 cnt 6 best 6 prize 1 2003-04-03 last 2003-04-06
+   2003-12-21 L 5 cnt 6 best 6 prize 1 2003-12-26 last 2003-12-27
+   2003-12-29 L 4 cnt 7 best 7 prize 1 2004-01-03 last 2004-01-03
+   2004-01-30 L 4 cnt 6 best 7 prize 1 2004-02-04 last 2004-02-04
+   2004-12-24 L 7 cnt 8 best 8 prize 0 None last 2005-01-04
+   2005-01-04 L 7 cnt 7 best 7 prize 1 2005-01-12 last 2005-01-12
+   2006-02-24 L 7 cnt 6 best 9 prize 1 2006-03-04 last 2006-03-04
+   2007-02-19 L 4 cnt 8 best 8 prize 1 2007-02-24 last 2007-02-24
+   2008-01-01 L 5 cnt 10 best 10 prize 1 2008-01-07 last 2008-01-07
+   2008-01-31 L 3 cnt 10 best 10 prize 1 2008-02-04 last 2008-02-04
+   2008-12-19 L 6 cnt 7 best 10 prize 1 2008-12-26 last 2008-12-26
+   2010-01-15 L 7 cnt 8 best 8 prize 1 2010-01-23 last 2010-01-23
+   2010-11-17 L 5 cnt 8 best 8 prize 1 2010-11-24 last 2010-11-24
+   2010-12-26 L 3 cnt 7 best 8 prize 1 2010-12-30 last 2010-12-30
+   2011-02-13 L 6 cnt 6 best 7 prize 1 2011-02-20 last 2011-02-20
+   2011-02-22 L 4 cnt 9 best 9 prize 1 2011-02-26 last 2011-02-27
+   2011-03-16 L 6 cnt 9 best 9 prize 0 None last 2011-03-26
+   2012-03-14 L 5 cnt 7 best 7 prize 1 2012-03-19 last 2012-03-20
+   2012-12-19 L 4 cnt 6 best 8 prize 1 2012-12-24 last 2012-12-24
+   2013-12-04 L 3 cnt 6 best 6 prize 1 2013-12-08 last 2013-12-08
+   2016-11-24 L 3 cnt 7 best 7 prize 0 None last 2016-12-01
+   2016-12-28 L 6 cnt 7 best 7 prize 0 None last 2017-01-07
+   2017-01-16 L 8 cnt 8 best 8 prize 1 2017-01-24 last 2017-01-25
+   2019-01-30 L 5 cnt 8 best 9 prize 1 2019-02-06 last 2019-02-06
+   2019-02-06 L 4 cnt 10 best 10 prize 1 2019-02-11 last 2019-02-11
+   2019-11-24 L 4 cnt 8 best 8 prize 0 None last 2019-12-02
+   2020-01-10 L 7 cnt 6 best 6 prize 1 2020-01-17 last 2020-01-18
+
+## stay best STRONG 9 trips, 8 prizes of 9 graded
+all at .6 33 trips, 27 prizes of 33 graded | band 6-8 24 trips, 19 prizes of 24 graded | 9+ in it 9 trips, 8 prizes of 9 graded | band by best<9 24 trips, 19 prizes of 24 graded
+
+## aim first STRONG 9 trips, 8 prizes of 9 graded
+all at .6 33 trips, 27 prizes of 33 graded | band 6-8 27 trips, 22 prizes of 27 graded | 9+ in it 6 trips, 5 prizes of 6 graded | band by best<9 24 trips, 19 prizes of 24 graded
+
+## aim best STRONG 9 trips, 8 prizes of 9 graded
+all at .6 33 trips, 27 prizes of 33 graded | band 6-8 24 trips, 19 prizes of 24 graded | 9+ in it 9 trips, 8 prizes of 9 graded | band by best<9 24 trips, 19 prizes of 24 graded
+no-call spells under 6 182 trips, 39 prizes of 168 graded
+no-call spells under 3 171 trips, 32 prizes of 159 graded
+
+reliability, target-mornings (prize on target day or next)
+  9-10: 122 cells, graded 122, prize 82 = 67%; mornings 87
+  6-8: 366 cells, graded 362, prize 182 = 50%; mornings 220
+  3-5: 856 cells, graded 830, prize 211 = 25%; mornings 441
+  1-2: 1809 cells, graded 1746, prize 273 = 16%; mornings 894
+  0: 15639 cells, graded 14946, prize 262 = 2%; mornings 3053
+  storms 9-10: 32; any prize in target days 30 of 32; first morning in band 24 of 32
+  storms 6-8: 32; any prize in target days 19 of 32; first morning in band 15 of 31
+  storms 3-5: 56; any prize in target days 13 of 53; first morning in band 12 of 54

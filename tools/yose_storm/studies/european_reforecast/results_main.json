@@ -1,0 +1,3149 @@
+{
+ "scale": {
+  "odd": [
+   1.205,
+   118,
+   1462
+  ],
+  "even": [
+   1.411,
+   123,
+   1551
+  ],
+  "all": [
+   1.369,
+   241,
+   3013
+  ]
+ },
+ "start_days": 3132,
+ "winter_equiv": 20.74,
+ "days_by_winter": {
+  "2000": 151,
+  "2001": 151,
+  "2002": 151,
+  "2003": 151,
+  "2004": 151,
+  "2005": 151,
+  "2006": 151,
+  "2007": 151,
+  "2008": 151,
+  "2009": 151,
+  "2010": 151,
+  "2011": 151,
+  "2012": 151,
+  "2013": 151,
+  "2014": 151,
+  "2015": 151,
+  "2016": 151,
+  "2017": 139,
+  "2018": 122,
+  "2019": 122,
+  "2020": 104,
+  "2021": 61,
+  "2022": 17
+ },
+ "ungraded_mornings": [],
+ "bands": {
+  "strong (9-10 of 10)": {
+   "all": {
+    "trips": 8,
+    "prize": 7,
+    "rate": 0.875,
+    "nothing": 0,
+    "part": 1,
+    "other": 0,
+    "in_first": 5,
+    "days": 7.0,
+    "open_of": 3,
+    "open_prize": 2,
+    "cam_yes": 5,
+    "cam_no": 1,
+    "cam_unknown": 0,
+    "ci90": [
+     0.59,
+     0.97
+    ]
+   },
+   "2000-2006": {
+    "trips": 2,
+    "prize": 2,
+    "rate": 1.0,
+    "nothing": 0,
+    "part": 0,
+    "other": 0,
+    "in_first": 2,
+    "days": 8.5,
+    "open_of": 0,
+    "open_prize": 0,
+    "cam_yes": 0,
+    "cam_no": 0,
+    "cam_unknown": 0,
+    "winters": 7.0
+   },
+   "2007-2015": {
+    "trips": 5,
+    "prize": 4,
+    "rate": 0.8,
+    "nothing": 0,
+    "part": 1,
+    "other": 0,
+    "in_first": 2,
+    "days": 5.6,
+    "open_of": 2,
+    "open_prize": 1,
+    "cam_yes": 4,
+    "cam_no": 1,
+    "cam_unknown": 0,
+    "winters": 9.0
+   },
+   "2016-2022": {
+    "trips": 1,
+    "prize": 1,
+    "rate": 1.0,
+    "nothing": 0,
+    "part": 0,
+    "other": 0,
+    "in_first": 1,
+    "days": 11.0,
+    "open_of": 1,
+    "open_prize": 1,
+    "cam_yes": 1,
+    "cam_no": 0,
+    "cam_unknown": 0,
+    "winters": 4.74
+   },
+   "odd winters": {
+    "trips": 4,
+    "prize": 3,
+    "rate": 0.75,
+    "nothing": 0,
+    "part": 1,
+    "other": 0,
+    "in_first": 2,
+    "days": 7.8,
+    "open_of": 3,
+    "open_prize": 2,
+    "cam_yes": 3,
+    "cam_no": 1,
+    "cam_unknown": 0
+   },
+   "even winters": {
+    "trips": 4,
+    "prize": 4,
+    "rate": 1.0,
+    "nothing": 0,
+    "part": 0,
+    "other": 0,
+    "in_first": 3,
+    "days": 6.2,
+    "open_of": 0,
+    "open_prize": 0,
+    "cam_yes": 2,
+    "cam_no": 0,
+    "cam_unknown": 0
+   }
+  },
+  "strong + possible (6+ of 10)": {
+   "all": {
+    "trips": 32,
+    "prize": 26,
+    "rate": 0.812,
+    "nothing": 1,
+    "part": 1,
+    "other": 4,
+    "in_first": 27,
+    "days": 6.4,
+    "open_of": 14,
+    "open_prize": 10,
+    "cam_yes": 15,
+    "cam_no": 2,
+    "cam_unknown": 2,
+    "ci90": [
+     0.68,
+     0.9
+    ]
+   },
+   "2000-2006": {
+    "trips": 13,
+    "prize": 11,
+    "rate": 0.846,
+    "nothing": 0,
+    "part": 0,
+    "other": 2,
+    "in_first": 11,
+    "days": 6.8,
+    "open_of": 0,
+    "open_prize": 0,
+    "cam_yes": 0,
+    "cam_no": 0,
+    "cam_unknown": 0,
+    "winters": 7.0
+   },
+   "2007-2015": {
+    "trips": 13,
+    "prize": 12,
+    "rate": 0.923,
+    "nothing": 0,
+    "part": 1,
+    "other": 0,
+    "in_first": 10,
+    "days": 5.3,
+    "open_of": 8,
+    "open_prize": 7,
+    "cam_yes": 10,
+    "cam_no": 2,
+    "cam_unknown": 1,
+    "winters": 9.0
+   },
+   "2016-2022": {
+    "trips": 6,
+    "prize": 3,
+    "rate": 0.5,
+    "nothing": 1,
+    "part": 0,
+    "other": 2,
+    "in_first": 6,
+    "days": 8.0,
+    "open_of": 6,
+    "open_prize": 3,
+    "cam_yes": 5,
+    "cam_no": 0,
+    "cam_unknown": 1,
+    "winters": 4.74
+   },
+   "odd winters": {
+    "trips": 19,
+    "prize": 14,
+    "rate": 0.737,
+    "nothing": 1,
+    "part": 1,
+    "other": 3,
+    "in_first": 16,
+    "days": 6.8,
+    "open_of": 10,
+    "open_prize": 7,
+    "cam_yes": 9,
+    "cam_no": 2,
+    "cam_unknown": 1
+   },
+   "even winters": {
+    "trips": 13,
+    "prize": 12,
+    "rate": 0.923,
+    "nothing": 0,
+    "part": 0,
+    "other": 1,
+    "in_first": 11,
+    "days": 5.8,
+    "open_of": 4,
+    "open_prize": 3,
+    "cam_yes": 6,
+    "cam_no": 0,
+    "cam_unknown": 1
+   }
+  },
+  "possible band (6-8 of 10)": {
+   "all": {
+    "trips": 24,
+    "prize": 19,
+    "rate": 0.792,
+    "nothing": 1,
+    "part": 0,
+    "other": 4,
+    "in_first": 22,
+    "days": 6.1,
+    "open_of": 11,
+    "open_prize": 8,
+    "cam_yes": 10,
+    "cam_no": 1,
+    "cam_unknown": 2,
+    "ci90": [
+     0.63,
+     0.89
+    ]
+   },
+   "2000-2006": {
+    "trips": 11,
+    "prize": 9,
+    "rate": 0.818,
+    "nothing": 0,
+    "part": 0,
+    "other": 2,
+    "in_first": 9,
+    "days": 6.3,
+    "open_of": 0,
+    "open_prize": 0,
+    "cam_yes": 0,
+    "cam_no": 0,
+    "cam_unknown": 0,
+    "winters": 7.0
+   },
+   "2007-2015": {
+    "trips": 8,
+    "prize": 8,
+    "rate": 1.0,
+    "nothing": 0,
+    "part": 0,
+    "other": 0,
+    "in_first": 8,
+    "days": 5.1,
+    "open_of": 6,
+    "open_prize": 6,
+    "cam_yes": 6,
+    "cam_no": 1,
+    "cam_unknown": 1,
+    "winters": 9.0
+   },
+   "2016-2022": {
+    "trips": 5,
+    "prize": 2,
+    "rate": 0.4,
+    "nothing": 1,
+    "part": 0,
+    "other": 2,
+    "in_first": 5,
+    "days": 7.4,
+    "open_of": 5,
+    "open_prize": 2,
+    "cam_yes": 4,
+    "cam_no": 0,
+    "cam_unknown": 1,
+    "winters": 4.74
+   },
+   "odd winters": {
+    "trips": 15,
+    "prize": 11,
+    "rate": 0.733,
+    "nothing": 1,
+    "part": 0,
+    "other": 3,
+    "in_first": 14,
+    "days": 6.6,
+    "open_of": 7,
+    "open_prize": 5,
+    "cam_yes": 6,
+    "cam_no": 1,
+    "cam_unknown": 1
+   },
+   "even winters": {
+    "trips": 9,
+    "prize": 8,
+    "rate": 0.889,
+    "nothing": 0,
+    "part": 0,
+    "other": 1,
+    "in_first": 8,
+    "days": 5.3,
+    "open_of": 4,
+    "open_prize": 3,
+    "cam_yes": 4,
+    "cam_no": 0,
+    "cam_unknown": 1
+   }
+  }
+ },
+ "strong_trips": [
+  {
+   "decided": "2000-02-18",
+   "count": "9 of 10",
+   "L": 7,
+   "fly": "2000-02-19",
+   "stay": "2000-02-20..2000-02-28",
+   "days": 9,
+   "aimed": "2000-02-25",
+   "out": "prize",
+   "prize_days": [
+    "2000-02-28"
+   ],
+   "valley_in": 13.0,
+   "valley_missing": 1,
+   "hetch_in": 15.0,
+   "median_version_in": 15.7,
+   "camera": "unknown",
+   "camera_days": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "park_closed_days": 0,
+   "park_open_prize": null,
+   "in_first": true,
+   "merged": 0,
+   "winter": 2000,
+   "why_missed": ""
+  },
+  {
+   "decided": "2006-02-24",
+   "count": "9 of 10",
+   "L": 8,
+   "fly": "2006-02-25",
+   "stay": "2006-02-26..2006-03-05",
+   "days": 8,
+   "aimed": "2006-03-04",
+   "out": "prize",
+   "prize_days": [
+    "2006-03-04"
+   ],
+   "valley_in": 19.0,
+   "valley_missing": 4,
+   "hetch_in": 15.0,
+   "median_version_in": 11.0,
+   "camera": "unknown",
+   "camera_days": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "park_closed_days": 0,
+   "park_open_prize": null,
+   "in_first": true,
+   "merged": 0,
+   "winter": 2006,
+   "why_missed": ""
+  },
+  {
+   "decided": "2008-01-01",
+   "count": "10 of 10",
+   "L": 5,
+   "fly": "2008-01-02",
+   "stay": "2008-01-03..2008-01-07",
+   "days": 5,
+   "aimed": "2008-01-06",
+   "out": "prize",
+   "prize_days": [
+    "2008-01-07"
+   ],
+   "valley_in": 4.5,
+   "valley_missing": 4,
+   "hetch_in": 12.0,
+   "median_version_in": 15.0,
+   "camera": "yes",
+   "camera_days": [
+    "no",
+    "no",
+    "near",
+    "yes",
+    "yes"
+   ],
+   "park_closed_days": 0,
+   "park_open_prize": null,
+   "in_first": true,
+   "merged": 0,
+   "winter": 2008,
+   "why_missed": ""
+  },
+  {
+   "decided": "2008-01-31",
+   "count": "10 of 10",
+   "L": 3,
+   "fly": "2008-02-01",
+   "stay": "2008-02-02..2008-02-04",
+   "days": 3,
+   "aimed": "2008-02-03",
+   "out": "prize",
+   "prize_days": [
+    "2008-02-04"
+   ],
+   "valley_in": 0,
+   "valley_missing": 3,
+   "hetch_in": 10.0,
+   "median_version_in": 5.9,
+   "camera": "yes",
+   "camera_days": [
+    null,
+    null,
+    "yes"
+   ],
+   "park_closed_days": 0,
+   "park_open_prize": null,
+   "in_first": false,
+   "merged": 0,
+   "winter": 2008,
+   "why_missed": ""
+  },
+  {
+   "decided": "2008-12-19",
+   "count": "10 of 10",
+   "L": 7,
+   "fly": "2008-12-20",
+   "stay": "2008-12-21..2008-12-27",
+   "days": 7,
+   "aimed": "2008-12-26",
+   "out": "prize",
+   "prize_days": [
+    "2008-12-26"
+   ],
+   "valley_in": 0,
+   "valley_missing": 5,
+   "hetch_in": 10.0,
+   "median_version_in": 19.1,
+   "camera": "yes",
+   "camera_days": [
+    "near",
+    "near",
+    "yes",
+    "no",
+    "no",
+    "yes",
+    "yes"
+   ],
+   "park_closed_days": 0,
+   "park_open_prize": null,
+   "in_first": false,
+   "merged": 0,
+   "winter": 2009,
+   "why_missed": ""
+  },
+  {
+   "decided": "2011-02-22",
+   "count": "9 of 10",
+   "L": 4,
+   "fly": "2011-02-23",
+   "stay": "2011-02-24..2011-02-27",
+   "days": 4,
+   "aimed": "2011-02-26",
+   "out": "prize",
+   "prize_days": [
+    "2011-02-26"
+   ],
+   "valley_in": 10.0,
+   "valley_missing": 0,
+   "hetch_in": 7.5,
+   "median_version_in": 9.1,
+   "camera": "yes",
+   "camera_days": [
+    "no",
+    "no",
+    "yes",
+    "near"
+   ],
+   "park_closed_days": 0,
+   "park_open_prize": true,
+   "in_first": true,
+   "merged": 0,
+   "winter": 2011,
+   "why_missed": ""
+  },
+  {
+   "decided": "2011-03-16",
+   "count": "9 of 10",
+   "L": 6,
+   "fly": "2011-03-17",
+   "stay": "2011-03-18..2011-03-26",
+   "days": 9,
+   "aimed": "2011-03-22",
+   "out": "part",
+   "prize_days": [],
+   "valley_in": 39.5,
+   "valley_missing": 0,
+   "hetch_in": 0,
+   "median_version_in": 15.7,
+   "camera": "no",
+   "camera_days": [
+    "no",
+    "near",
+    "nopic",
+    "nopic",
+    "nopic",
+    "no",
+    "near",
+    "near",
+    "no"
+   ],
+   "park_closed_days": 4,
+   "park_open_prize": false,
+   "in_first": false,
+   "merged": 0,
+   "winter": 2011,
+   "why_missed": "26.5 in within 3 reports but no clear day that counts; clear days in the stay 1"
+  },
+  {
+   "decided": "2019-01-30",
+   "count": "9 of 10",
+   "L": 6,
+   "fly": "2019-01-31",
+   "stay": "2019-02-01..2019-02-11",
+   "days": 11,
+   "aimed": "2019-02-10",
+   "out": "prize",
+   "prize_days": [
+    "2019-02-06",
+    "2019-02-11"
+   ],
+   "valley_in": 48.0,
+   "valley_missing": 2,
+   "hetch_in": 35.0,
+   "median_version_in": 11.5,
+   "camera": "yes",
+   "camera_days": [
+    "no",
+    "no",
+    "no",
+    "no",
+    "near",
+    "yes",
+    "yes",
+    "near",
+    "yes",
+    "near",
+    "yes"
+   ],
+   "park_closed_days": 1,
+   "park_open_prize": true,
+   "in_first": true,
+   "merged": 1,
+   "winter": 2019,
+   "why_missed": ""
+  }
+ ],
+ "possible_trips": [
+  {
+   "decided": "2001-01-05",
+   "count": "6 of 10",
+   "L": 6,
+   "fly": "2001-01-06",
+   "stay": "2001-01-07..2001-01-12",
+   "days": 6,
+   "aimed": "2001-01-11",
+   "out": "prize",
+   "prize_days": [
+    "2001-01-12"
+   ],
+   "valley_in": 0,
+   "valley_missing": 6,
+   "hetch_in": 4.0,
+   "median_version_in": 5.9,
+   "camera": "unknown",
+   "camera_days": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "park_closed_days": 0,
+   "park_open_prize": null,
+   "in_first": true,
+   "merged": 0,
+   "winter": 2001,
+   "why_missed": ""
+  },
+  {
+   "decided": "2001-01-21",
+   "count": "8 of 10",
+   "L": 5,
+   "fly": "2001-01-22",
+   "stay": "2001-01-23..2001-01-27",
+   "days": 5,
+   "aimed": "2001-01-26",
+   "out": "prize",
+   "prize_days": [
+    "2001-01-25",
+    "2001-01-27"
+   ],
+   "valley_in": 13.0,
+   "valley_missing": 3,
+   "hetch_in": 21.0,
+   "median_version_in": 12.2,
+   "camera": "unknown",
+   "camera_days": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "park_closed_days": 0,
+   "park_open_prize": null,
+   "in_first": true,
+   "merged": 0,
+   "winter": 2001,
+   "why_missed": ""
+  },
+  {
+   "decided": "2002-03-13",
+   "count": "8 of 10",
+   "L": 5,
+   "fly": "2002-03-14",
+   "stay": "2002-03-15..2002-03-19",
+   "days": 5,
+   "aimed": "2002-03-18",
+   "out": "prize",
+   "prize_days": [
+    "2002-03-18"
+   ],
+   "valley_in": 4.0,
+   "valley_missing": 1,
+   "hetch_in": 6.0,
+   "median_version_in": 13.3,
+   "camera": "unknown",
+   "camera_days": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "park_closed_days": 0,
+   "park_open_prize": null,
+   "in_first": true,
+   "merged": 0,
+   "winter": 2002,
+   "why_missed": ""
+  },
+  {
+   "decided": "2002-12-12",
+   "count": "7 of 10",
+   "L": 5,
+   "fly": "2002-12-13",
+   "stay": "2002-12-14..2002-12-22",
+   "days": 9,
+   "aimed": "2002-12-21",
+   "out": "prize",
+   "prize_days": [
+    "2002-12-18",
+    "2002-12-21"
+   ],
+   "valley_in": 9.0,
+   "valley_missing": 5,
+   "hetch_in": 17.0,
+   "median_version_in": 14.2,
+   "camera": "unknown",
+   "camera_days": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "park_closed_days": 0,
+   "park_open_prize": null,
+   "in_first": true,
+   "merged": 1,
+   "winter": 2003,
+   "why_missed": ""
+  },
+  {
+   "decided": "2002-12-25",
+   "count": "7 of 10",
+   "L": 4,
+   "fly": "2002-12-26",
+   "stay": "2002-12-27..2003-01-02",
+   "days": 7,
+   "aimed": "2002-12-29",
+   "out": "snow no view",
+   "prize_days": [],
+   "valley_in": 9.0,
+   "valley_missing": 2,
+   "hetch_in": 11.0,
+   "median_version_in": 6.7,
+   "camera": "unknown",
+   "camera_days": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "park_closed_days": 0,
+   "park_open_prize": null,
+   "in_first": true,
+   "merged": 0,
+   "winter": 2003,
+   "why_missed": "9.0 in within 3 reports but no clear day that counts; clear days in the stay 4"
+  },
+  {
+   "decided": "2003-03-30",
+   "count": "6 of 10",
+   "L": 6,
+   "fly": "2003-03-31",
+   "stay": "2003-04-01..2003-04-06",
+   "days": 6,
+   "aimed": "2003-04-05",
+   "out": "prize",
+   "prize_days": [
+    "2003-04-03",
+    "2003-04-05"
+   ],
+   "valley_in": 11.0,
+   "valley_missing": 2,
+   "hetch_in": 13.0,
+   "median_version_in": 7.8,
+   "camera": "unknown",
+   "camera_days": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "park_closed_days": 0,
+   "park_open_prize": null,
+   "in_first": true,
+   "merged": 0,
+   "winter": 2003,
+   "why_missed": ""
+  },
+  {
+   "decided": "2003-12-21",
+   "count": "6 of 10",
+   "L": 5,
+   "fly": "2003-12-22",
+   "stay": "2003-12-23..2003-12-27",
+   "days": 5,
+   "aimed": "2003-12-26",
+   "out": "prize",
+   "prize_days": [
+    "2003-12-26"
+   ],
+   "valley_in": 5.0,
+   "valley_missing": 4,
+   "hetch_in": 5.0,
+   "median_version_in": 6.7,
+   "camera": "unknown",
+   "camera_days": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "park_closed_days": 0,
+   "park_open_prize": null,
+   "in_first": true,
+   "merged": 0,
+   "winter": 2004,
+   "why_missed": ""
+  },
+  {
+   "decided": "2003-12-29",
+   "count": "7 of 10",
+   "L": 4,
+   "fly": "2003-12-30",
+   "stay": "2003-12-31..2004-01-03",
+   "days": 4,
+   "aimed": "2004-01-02",
+   "out": "prize",
+   "prize_days": [
+    "2004-01-03"
+   ],
+   "valley_in": 11.5,
+   "valley_missing": 1,
+   "hetch_in": 6.5,
+   "median_version_in": 6.1,
+   "camera": "unknown",
+   "camera_days": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "park_closed_days": 0,
+   "park_open_prize": null,
+   "in_first": false,
+   "merged": 0,
+   "winter": 2004,
+   "why_missed": ""
+  },
+  {
+   "decided": "2004-01-30",
+   "count": "7 of 10",
+   "L": 5,
+   "fly": "2004-01-31",
+   "stay": "2004-02-01..2004-02-05",
+   "days": 5,
+   "aimed": "2004-02-04",
+   "out": "prize",
+   "prize_days": [
+    "2004-02-04"
+   ],
+   "valley_in": 8.0,
+   "valley_missing": 4,
+   "hetch_in": 8.0,
+   "median_version_in": 7.7,
+   "camera": "unknown",
+   "camera_days": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "park_closed_days": 0,
+   "park_open_prize": null,
+   "in_first": true,
+   "merged": 0,
+   "winter": 2004,
+   "why_missed": ""
+  },
+  {
+   "decided": "2004-12-24",
+   "count": "8 of 10",
+   "L": 7,
+   "fly": "2004-12-25",
+   "stay": "2004-12-26..2005-01-04",
+   "days": 10,
+   "aimed": "2004-12-31",
+   "out": "snow no view",
+   "prize_days": [],
+   "valley_in": 3.0,
+   "valley_missing": 6,
+   "hetch_in": 9.3,
+   "median_version_in": 13.9,
+   "camera": "unknown",
+   "camera_days": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "park_closed_days": 0,
+   "park_open_prize": null,
+   "in_first": true,
+   "merged": 0,
+   "winter": 2005,
+   "why_missed": "9.0 in within 3 reports but no clear day that counts; clear days in the stay 1; a prize just outside the stay (2005-01-05)"
+  },
+  {
+   "decided": "2005-01-04",
+   "count": "7 of 10",
+   "L": 7,
+   "fly": "2005-01-05",
+   "stay": "2005-01-06..2005-01-12",
+   "days": 7,
+   "aimed": "2005-01-11",
+   "out": "prize",
+   "prize_days": [
+    "2005-01-12"
+   ],
+   "valley_in": 10.0,
+   "valley_missing": 0,
+   "hetch_in": 7.0,
+   "median_version_in": 15.3,
+   "camera": "unknown",
+   "camera_days": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "park_closed_days": 0,
+   "park_open_prize": null,
+   "in_first": false,
+   "merged": 0,
+   "winter": 2005,
+   "why_missed": ""
+  },
+  {
+   "decided": "2007-02-19",
+   "count": "8 of 10",
+   "L": 4,
+   "fly": "2007-02-20",
+   "stay": "2007-02-21..2007-02-24",
+   "days": 4,
+   "aimed": "2007-02-23",
+   "out": "prize",
+   "prize_days": [
+    "2007-02-24"
+   ],
+   "valley_in": 0,
+   "valley_missing": 4,
+   "hetch_in": 11.0,
+   "median_version_in": 7.7,
+   "camera": "yes",
+   "camera_days": [
+    "no",
+    "no",
+    "yes",
+    "near"
+   ],
+   "park_closed_days": 0,
+   "park_open_prize": null,
+   "in_first": true,
+   "merged": 0,
+   "winter": 2007,
+   "why_missed": ""
+  },
+  {
+   "decided": "2010-01-15",
+   "count": "8 of 10",
+   "L": 7,
+   "fly": "2010-01-16",
+   "stay": "2010-01-17..2010-01-23",
+   "days": 7,
+   "aimed": "2010-01-22",
+   "out": "prize",
+   "prize_days": [
+    "2010-01-23"
+   ],
+   "valley_in": 28.9,
+   "valley_missing": 0,
+   "hetch_in": 20.0,
+   "median_version_in": 22.7,
+   "camera": "unknown",
+   "camera_days": [
+    null,
+    null,
+    "no",
+    "no",
+    "near",
+    "near",
+    "near"
+   ],
+   "park_closed_days": 0,
+   "park_open_prize": null,
+   "in_first": true,
+   "merged": 0,
+   "winter": 2010,
+   "why_missed": ""
+  },
+  {
+   "decided": "2010-11-17",
+   "count": "8 of 10",
+   "L": 5,
+   "fly": "2010-11-18",
+   "stay": "2010-11-19..2010-11-24",
+   "days": 6,
+   "aimed": "2010-11-22",
+   "out": "prize",
+   "prize_days": [
+    "2010-11-24"
+   ],
+   "valley_in": 0,
+   "valley_missing": 6,
+   "hetch_in": 30.0,
+   "median_version_in": 13.6,
+   "camera": "yes",
+   "camera_days": [
+    "no",
+    "yes",
+    "near",
+    "yes",
+    "no",
+    "yes"
+   ],
+   "park_closed_days": 0,
+   "park_open_prize": true,
+   "in_first": true,
+   "merged": 0,
+   "winter": 2011,
+   "why_missed": ""
+  },
+  {
+   "decided": "2010-12-26",
+   "count": "8 of 10",
+   "L": 4,
+   "fly": "2010-12-27",
+   "stay": "2010-12-28..2010-12-31",
+   "days": 4,
+   "aimed": "2010-12-30",
+   "out": "prize",
+   "prize_days": [
+    "2010-12-30"
+   ],
+   "valley_in": 0,
+   "valley_missing": 3,
+   "hetch_in": 4.0,
+   "median_version_in": 8.4,
+   "camera": "no",
+   "camera_days": [
+    "no",
+    "near",
+    "near",
+    "near"
+   ],
+   "park_closed_days": 0,
+   "park_open_prize": true,
+   "in_first": true,
+   "merged": 0,
+   "winter": 2011,
+   "why_missed": ""
+  },
+  {
+   "decided": "2011-02-13",
+   "count": "7 of 10",
+   "L": 7,
+   "fly": "2011-02-14",
+   "stay": "2011-02-15..2011-02-21",
+   "days": 7,
+   "aimed": "2011-02-20",
+   "out": "prize",
+   "prize_days": [
+    "2011-02-20"
+   ],
+   "valley_in": 20.5,
+   "valley_missing": 0,
+   "hetch_in": 28.0,
+   "median_version_in": 17.4,
+   "camera": "yes",
+   "camera_days": [
+    "no",
+    "yes",
+    "yes",
+    "near",
+    "yes",
+    "near",
+    "near"
+   ],
+   "park_closed_days": 0,
+   "park_open_prize": true,
+   "in_first": true,
+   "merged": 0,
+   "winter": 2011,
+   "why_missed": ""
+  },
+  {
+   "decided": "2012-03-14",
+   "count": "7 of 10",
+   "L": 5,
+   "fly": "2012-03-15",
+   "stay": "2012-03-16..2012-03-20",
+   "days": 5,
+   "aimed": "2012-03-19",
+   "out": "prize",
+   "prize_days": [
+    "2012-03-19"
+   ],
+   "valley_in": 22.0,
+   "valley_missing": 0,
+   "hetch_in": 11.5,
+   "median_version_in": 10.3,
+   "camera": "yes",
+   "camera_days": [
+    "no",
+    "near",
+    "yes",
+    "yes",
+    "near"
+   ],
+   "park_closed_days": 0,
+   "park_open_prize": true,
+   "in_first": true,
+   "merged": 0,
+   "winter": 2012,
+   "why_missed": ""
+  },
+  {
+   "decided": "2012-12-19",
+   "count": "8 of 10",
+   "L": 5,
+   "fly": "2012-12-20",
+   "stay": "2012-12-21..2012-12-25",
+   "days": 5,
+   "aimed": "2012-12-24",
+   "out": "prize",
+   "prize_days": [
+    "2012-12-24"
+   ],
+   "valley_in": 8.5,
+   "valley_missing": 0,
+   "hetch_in": 0,
+   "median_version_in": 8.9,
+   "camera": "yes",
+   "camera_days": [
+    null,
+    "no",
+    "no",
+    "yes",
+    "near"
+   ],
+   "park_closed_days": 0,
+   "park_open_prize": true,
+   "in_first": true,
+   "merged": 0,
+   "winter": 2013,
+   "why_missed": ""
+  },
+  {
+   "decided": "2013-12-04",
+   "count": "6 of 10",
+   "L": 3,
+   "fly": "2013-12-05",
+   "stay": "2013-12-06..2013-12-08",
+   "days": 3,
+   "aimed": "2013-12-07",
+   "out": "prize",
+   "prize_days": [
+    "2013-12-08"
+   ],
+   "valley_in": 10.0,
+   "valley_missing": 2,
+   "hetch_in": 6.0,
+   "median_version_in": 5.4,
+   "camera": "yes",
+   "camera_days": [
+    null,
+    "yes",
+    "near"
+   ],
+   "park_closed_days": 0,
+   "park_open_prize": true,
+   "in_first": true,
+   "merged": 0,
+   "winter": 2014,
+   "why_missed": ""
+  },
+  {
+   "decided": "2016-11-24",
+   "count": "7 of 10",
+   "L": 3,
+   "fly": "2016-11-25",
+   "stay": "2016-11-26..2016-12-01",
+   "days": 6,
+   "aimed": "2016-11-27",
+   "out": "nothing",
+   "prize_days": [],
+   "valley_in": 0.5,
+   "valley_missing": 1,
+   "hetch_in": 6.0,
+   "median_version_in": 5.8,
+   "camera": "yes",
+   "camera_days": [
+    "no",
+    "yes",
+    "nopic",
+    "near",
+    "no",
+    "near"
+   ],
+   "park_closed_days": 0,
+   "park_open_prize": false,
+   "in_first": true,
+   "merged": 0,
+   "winter": 2017,
+   "why_missed": "under 3 in fell; clear days in the stay 4"
+  },
+  {
+   "decided": "2016-12-28",
+   "count": "7 of 10",
+   "L": 6,
+   "fly": "2016-12-29",
+   "stay": "2016-12-30..2017-01-07",
+   "days": 9,
+   "aimed": "2017-01-03",
+   "out": "snow no view",
+   "prize_days": [],
+   "valley_in": 3.5,
+   "valley_missing": 3,
+   "hetch_in": 0,
+   "median_version_in": 6.8,
+   "camera": "unknown",
+   "camera_days": [
+    null,
+    null,
+    null,
+    null,
+    "near",
+    "near",
+    "near",
+    "near",
+    null
+   ],
+   "park_closed_days": 1,
+   "park_open_prize": false,
+   "in_first": true,
+   "merged": 0,
+   "winter": 2017,
+   "why_missed": "3.5 in within 3 reports but no clear day that counts; clear days in the stay 3"
+  },
+  {
+   "decided": "2017-01-16",
+   "count": "8 of 10",
+   "L": 8,
+   "fly": "2017-01-17",
+   "stay": "2017-01-18..2017-01-25",
+   "days": 8,
+   "aimed": "2017-01-24",
+   "out": "prize",
+   "prize_days": [
+    "2017-01-24"
+   ],
+   "valley_in": 39.9,
+   "valley_missing": 0,
+   "hetch_in": 27.5,
+   "median_version_in": 23.7,
+   "camera": "yes",
+   "camera_days": [
+    "no",
+    "near",
+    "no",
+    "yes",
+    "no",
+    "near",
+    "yes",
+    "yes"
+   ],
+   "park_closed_days": 0,
+   "park_open_prize": true,
+   "in_first": true,
+   "merged": 0,
+   "winter": 2017,
+   "why_missed": ""
+  },
+  {
+   "decided": "2019-11-24",
+   "count": "8 of 10",
+   "L": 4,
+   "fly": "2019-11-25",
+   "stay": "2019-11-26..2019-12-02",
+   "days": 7,
+   "aimed": "2019-11-28",
+   "out": "snow no view",
+   "prize_days": [],
+   "valley_in": 26.0,
+   "valley_missing": 3,
+   "hetch_in": 16.5,
+   "median_version_in": 7.6,
+   "camera": "yes",
+   "camera_days": [
+    "no",
+    "near",
+    "yes",
+    "yes",
+    "near",
+    "near",
+    "no"
+   ],
+   "park_closed_days": 0,
+   "park_open_prize": false,
+   "in_first": true,
+   "merged": 0,
+   "winter": 2020,
+   "why_missed": "28.0 in within 3 reports but no clear day that counts; clear days in the stay 1"
+  },
+  {
+   "decided": "2020-01-10",
+   "count": "6 of 10",
+   "L": 7,
+   "fly": "2020-01-11",
+   "stay": "2020-01-12..2020-01-18",
+   "days": 7,
+   "aimed": "2020-01-17",
+   "out": "prize",
+   "prize_days": [
+    "2020-01-17"
+   ],
+   "valley_in": 4.5,
+   "valley_missing": 1,
+   "hetch_in": 8.5,
+   "median_version_in": 8.1,
+   "camera": "yes",
+   "camera_days": [
+    null,
+    "no",
+    "no",
+    "no",
+    "no",
+    "yes",
+    "near"
+   ],
+   "park_closed_days": 0,
+   "park_open_prize": true,
+   "in_first": true,
+   "merged": 0,
+   "winter": 2020,
+   "why_missed": ""
+  }
+ ],
+ "eligible_mornings": 314,
+ "base": {
+  "0-2 of 10 (a forecast wet spell, no call)": {
+   "mornings": 243,
+   "graded": 225,
+   "morning_prizes": 38,
+   "trips": 160,
+   "prize": 30,
+   "rate": 0.188,
+   "nothing": 117,
+   "part": 10,
+   "other": 3,
+   "in_first": 155,
+   "days": 5.8,
+   "open_of": 78,
+   "open_prize": 15,
+   "cam_yes": 24,
+   "cam_no": 2,
+   "cam_unknown": 77,
+   "ci90": [
+    0.14,
+    0.24
+   ]
+  },
+  "3-5 of 10": {
+   "mornings": 32,
+   "graded": 31,
+   "morning_prizes": 17,
+   "trips": 28,
+   "prize": 15,
+   "rate": 0.536,
+   "nothing": 7,
+   "part": 5,
+   "other": 1,
+   "in_first": 26,
+   "days": 6.2,
+   "open_of": 13,
+   "open_prize": 7,
+   "cam_yes": 11,
+   "cam_no": 3,
+   "cam_unknown": 5,
+   "ci90": [
+    0.38,
+    0.68
+   ]
+  },
+  "under 6 of 10 (no call)": {
+   "mornings": 275,
+   "graded": 256,
+   "morning_prizes": 55,
+   "trips": 170,
+   "prize": 38,
+   "rate": 0.224,
+   "nothing": 117,
+   "part": 12,
+   "other": 3,
+   "in_first": 164,
+   "days": 5.9,
+   "open_of": 83,
+   "open_prize": 19,
+   "cam_yes": 29,
+   "cam_no": 4,
+   "cam_unknown": 79,
+   "ci90": [
+    0.18,
+    0.28
+   ]
+  },
+  "6-8 of 10": {
+   "mornings": 30,
+   "graded": 30,
+   "morning_prizes": 24,
+   "trips": 27,
+   "prize": 22,
+   "rate": 0.815,
+   "nothing": 1,
+   "part": 0,
+   "other": 4,
+   "in_first": 25,
+   "days": 6.0,
+   "open_of": 11,
+   "open_prize": 8,
+   "cam_yes": 11,
+   "cam_no": 1,
+   "cam_unknown": 2,
+   "ci90": [
+    0.67,
+    0.91
+   ]
+  },
+  "9-10 of 10": {
+   "mornings": 9,
+   "graded": 9,
+   "morning_prizes": 8,
+   "trips": 9,
+   "prize": 8,
+   "rate": 0.889,
+   "nothing": 0,
+   "part": 1,
+   "other": 0,
+   "in_first": 6,
+   "days": 6.1,
+   "open_of": 4,
+   "open_prize": 3,
+   "cam_yes": 6,
+   "cam_no": 1,
+   "cam_unknown": 0,
+   "ci90": [
+    0.62,
+    0.97
+   ]
+  }
+ },
+ "random_start": {
+  "3": {
+   "n": 2956,
+   "prize": 453,
+   "rate": 0.153
+  },
+  "4": {
+   "n": 2924,
+   "prize": 512,
+   "rate": 0.175
+  },
+  "5": {
+   "n": 2898,
+   "prize": 570,
+   "rate": 0.197
+  },
+  "6": {
+   "n": 2878,
+   "prize": 629,
+   "rate": 0.219
+  }
+ },
+ "reliability": {
+  "mornings": {
+   "9-10 of 10": {
+    "n": 122,
+    "prize": 82,
+    "rate": 0.672,
+    "mean_count": 0.947
+   },
+   "6-8 of 10": {
+    "n": 362,
+    "prize": 182,
+    "rate": 0.503,
+    "mean_count": 0.683
+   },
+   "3-5 of 10": {
+    "n": 830,
+    "prize": 211,
+    "rate": 0.254,
+    "mean_count": 0.384
+   },
+   "1-2 of 10": {
+    "n": 1746,
+    "prize": 273,
+    "rate": 0.156,
+    "mean_count": 0.134
+   },
+   "0 of 10": {
+    "n": 14946,
+    "prize": 262,
+    "rate": 0.018,
+    "mean_count": 0.0
+   }
+  },
+  "storms": {
+   "9-10 of 10": {
+    "storms": 32,
+    "any_prize": 27,
+    "first_call_prize": 23
+   },
+   "6-8 of 10": {
+    "storms": 32,
+    "any_prize": 19,
+    "first_call_prize": 15
+   },
+   "3-5 of 10": {
+    "storms": 57,
+    "any_prize": 14,
+    "first_call_prize": 13
+   }
+  },
+  "by_lead": {
+   "9-10 of 10": {
+    "3-4": {
+     "n": 75,
+     "prize": 51
+    },
+    "5-6": {
+     "n": 33,
+     "prize": 22
+    },
+    "7-8": {
+     "n": 14,
+     "prize": 9
+    }
+   },
+   "6-8 of 10": {
+    "3-4": {
+     "n": 129,
+     "prize": 74
+    },
+    "5-6": {
+     "n": 125,
+     "prize": 63
+    },
+    "7-8": {
+     "n": 108,
+     "prize": 45
+    }
+   },
+   "3-5 of 10": {
+    "3-4": {
+     "n": 239,
+     "prize": 67
+    },
+    "5-6": {
+     "n": 276,
+     "prize": 71
+    },
+    "7-8": {
+     "n": 315,
+     "prize": 73
+    }
+   },
+   "1-2 of 10": {
+    "3-4": {
+     "n": 329,
+     "prize": 59
+    },
+    "5-6": {
+     "n": 575,
+     "prize": 106
+    },
+    "7-8": {
+     "n": 842,
+     "prize": 108
+    }
+   },
+   "0 of 10": {
+    "3-4": {
+     "n": 5223,
+     "prize": 78
+    },
+    "5-6": {
+     "n": 4995,
+     "prize": 77
+    },
+    "7-8": {
+     "n": 4728,
+     "prize": 107
+    }
+   }
+  },
+  "all": {
+   "n": 18006,
+   "prize": 1010
+  },
+  "storms_each_band": {
+   "9-10 of 10": {
+    "storms": 40,
+    "any_prize": 32,
+    "first_call_prize": 28
+   },
+   "6-8 of 10": {
+    "storms": 73,
+    "any_prize": 51,
+    "first_call_prize": 35
+   },
+   "3-5 of 10": {
+    "storms": 130,
+    "any_prize": 61,
+    "first_call_prize": 38
+   }
+  }
+ },
+ "storm_list": [
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "1999-12-10",
+    "1999-12-11"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "1999-12-07",
+   "first_target": "1999-12-10",
+   "n": 2
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2000-01-03",
+    "2000-01-04"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "1999-12-27",
+   "first_target": "2000-01-03",
+   "n": 2
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2000-01-31",
+    "2000-02-03"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2000-01-25",
+   "first_target": "2000-02-02",
+   "n": 4
+  },
+  {
+   "band": "9-10 of 10",
+   "days": [
+    "2000-02-21",
+    "2000-03-01"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2000-02-18",
+   "first_target": "2000-02-25",
+   "n": 3
+  },
+  {
+   "band": "9-10 of 10",
+   "days": [
+    "2000-03-05",
+    "2000-03-10"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2000-03-07",
+   "first_target": "2000-03-10",
+   "n": 1
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2000-11-12",
+    "2000-11-14"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2000-11-07",
+   "first_target": "2000-11-13",
+   "n": 3
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2000-12-12",
+    "2000-12-13"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2000-12-06",
+   "first_target": "2000-12-12",
+   "n": 2
+  },
+  {
+   "band": "6-8 of 10",
+   "days": [
+    "2001-01-11",
+    "2001-01-14"
+   ],
+   "any": true,
+   "first": true,
+   "first_morning": "2001-01-03",
+   "first_target": "2001-01-11",
+   "n": 3
+  },
+  {
+   "band": "9-10 of 10",
+   "days": [
+    "2001-01-24",
+    "2001-01-28"
+   ],
+   "any": true,
+   "first": true,
+   "first_morning": "2001-01-23",
+   "first_target": "2001-01-26",
+   "n": 2
+  },
+  {
+   "band": "9-10 of 10",
+   "days": [
+    "2001-02-11",
+    "2001-02-15"
+   ],
+   "any": true,
+   "first": true,
+   "first_morning": "2001-02-07",
+   "first_target": "2001-02-13",
+   "n": 2
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2001-02-18",
+    "2001-02-18"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2001-02-10",
+   "first_target": "2001-02-18",
+   "n": 1
+  },
+  {
+   "band": "6-8 of 10",
+   "days": [
+    "2001-02-22",
+    "2001-02-27"
+   ],
+   "any": true,
+   "first": true,
+   "first_morning": "2001-02-16",
+   "first_target": "2001-02-24",
+   "n": 3
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2001-03-04",
+    "2001-03-05"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2001-02-24",
+   "first_target": "2001-03-04",
+   "n": 2
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2001-11-26",
+    "2001-11-26"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2001-11-19",
+   "first_target": "2001-11-26",
+   "n": 2
+  },
+  {
+   "band": "6-8 of 10",
+   "days": [
+    "2001-12-03",
+    "2001-12-07"
+   ],
+   "any": true,
+   "first": true,
+   "first_morning": "2001-11-27",
+   "first_target": "2001-12-03",
+   "n": 3
+  },
+  {
+   "band": "6-8 of 10",
+   "days": [
+    "2001-12-14",
+    "2001-12-16"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2001-12-08",
+   "first_target": "2001-12-15",
+   "n": 3
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2001-12-21",
+    "2001-12-22"
+   ],
+   "any": true,
+   "first": true,
+   "first_morning": "2001-12-17",
+   "first_target": "2001-12-21",
+   "n": 2
+  },
+  {
+   "band": "6-8 of 10",
+   "days": [
+    "2002-01-27",
+    "2002-01-31"
+   ],
+   "any": true,
+   "first": false,
+   "first_morning": "2002-01-22",
+   "first_target": "2002-01-30",
+   "n": 4
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2002-03-07",
+    "2002-03-09"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2002-03-01",
+   "first_target": "2002-03-08",
+   "n": 5
+  },
+  {
+   "band": "6-8 of 10",
+   "days": [
+    "2002-03-17",
+    "2002-03-20"
+   ],
+   "any": true,
+   "first": true,
+   "first_morning": "2002-03-12",
+   "first_target": "2002-03-18",
+   "n": 6
+  },
+  {
+   "band": "9-10 of 10",
+   "days": [
+    "2002-12-17",
+    "2002-12-31"
+   ],
+   "any": true,
+   "first": true,
+   "first_morning": "2002-12-09",
+   "first_target": "2002-12-17",
+   "n": 10
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2003-02-26",
+    "2003-02-27"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2003-02-21",
+   "first_target": "2003-02-26",
+   "n": 2
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2003-03-17",
+    "2003-03-18"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2003-03-11",
+   "first_target": "2003-03-17",
+   "n": 2
+  },
+  {
+   "band": "6-8 of 10",
+   "days": [
+    "2003-04-03",
+    "2003-04-07"
+   ],
+   "any": true,
+   "first": true,
+   "first_morning": "2003-03-30",
+   "first_target": "2003-04-05",
+   "n": 1
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2003-11-21",
+    "2003-11-23"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2003-11-13",
+   "first_target": "2003-11-21",
+   "n": 3
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2003-12-14",
+    "2003-12-16"
+   ],
+   "any": true,
+   "first": true,
+   "first_morning": "2003-12-09",
+   "first_target": "2003-12-15",
+   "n": 6
+  },
+  {
+   "band": "6-8 of 10",
+   "days": [
+    "2003-12-25",
+    "2003-12-26"
+   ],
+   "any": true,
+   "first": true,
+   "first_morning": "2003-12-21",
+   "first_target": "2003-12-26",
+   "n": 1
+  },
+  {
+   "band": "9-10 of 10",
+   "days": [
+    "2003-12-29",
+    "2004-01-04"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2004-01-01",
+   "first_target": "2004-01-04",
+   "n": 1
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2004-01-27",
+    "2004-01-29"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2004-01-20",
+   "first_target": "2004-01-27",
+   "n": 4
+  },
+  {
+   "band": "6-8 of 10",
+   "days": [
+    "2004-02-02",
+    "2004-02-05"
+   ],
+   "any": true,
+   "first": true,
+   "first_morning": "2004-01-30",
+   "first_target": "2004-02-04",
+   "n": 3
+  },
+  {
+   "band": "6-8 of 10",
+   "days": [
+    "2004-02-24",
+    "2004-02-28"
+   ],
+   "any": true,
+   "first": true,
+   "first_morning": "2004-02-19",
+   "first_target": "2004-02-27",
+   "n": 3
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2004-12-07",
+    "2004-12-08"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2004-12-02",
+   "first_target": "2004-12-07",
+   "n": 2
+  },
+  {
+   "band": "9-10 of 10",
+   "days": [
+    "2004-12-28",
+    "2005-01-06"
+   ],
+   "any": true,
+   "first": true,
+   "first_morning": "2005-01-01",
+   "first_target": "2005-01-04",
+   "n": 2
+  },
+  {
+   "band": "9-10 of 10",
+   "days": [
+    "2005-01-09",
+    "2005-01-13"
+   ],
+   "any": true,
+   "first": true,
+   "first_morning": "2005-01-05",
+   "first_target": "2005-01-11",
+   "n": 1
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2005-02-21",
+    "2005-02-23"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2005-02-16",
+   "first_target": "2005-02-22",
+   "n": 6
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2005-03-23",
+    "2005-03-24"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2005-03-19",
+   "first_target": "2005-03-23",
+   "n": 2
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2006-01-02",
+    "2006-01-04"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2005-12-25",
+   "first_target": "2006-01-02",
+   "n": 4
+  },
+  {
+   "band": "6-8 of 10",
+   "days": [
+    "2006-01-15",
+    "2006-01-20"
+   ],
+   "any": true,
+   "first": true,
+   "first_morning": "2006-01-12",
+   "first_target": "2006-01-19",
+   "n": 2
+  },
+  {
+   "band": "6-8 of 10",
+   "days": [
+    "2006-01-27",
+    "2006-01-30"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2006-01-22",
+   "first_target": "2006-01-28",
+   "n": 2
+  },
+  {
+   "band": "6-8 of 10",
+   "days": [
+    "2006-02-19",
+    "2006-02-21"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2006-02-13",
+   "first_target": "2006-02-20",
+   "n": 2
+  },
+  {
+   "band": "9-10 of 10",
+   "days": [
+    "2006-03-03",
+    "2006-03-13"
+   ],
+   "any": true,
+   "first": true,
+   "first_morning": "2006-02-24",
+   "first_target": "2006-03-04",
+   "n": 3
+  },
+  {
+   "band": "6-8 of 10",
+   "days": [
+    "2006-03-16",
+    "2006-03-19"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2006-03-11",
+   "first_target": "2006-03-19",
+   "n": 1
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2006-03-29",
+    "2006-03-30"
+   ],
+   "any": true,
+   "first": true,
+   "first_morning": "2006-03-25",
+   "first_target": "2006-03-29",
+   "n": 4
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2006-04-06",
+    "2006-04-06"
+   ],
+   "any": true,
+   "first": true,
+   "first_morning": "2006-03-29",
+   "first_target": "2006-04-06",
+   "n": 1
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2006-12-10",
+    "2006-12-12"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2006-12-04",
+   "first_target": "2006-12-11",
+   "n": 3
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2006-12-17",
+    "2006-12-18"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2006-12-13",
+   "first_target": "2006-12-17",
+   "n": 2
+  },
+  {
+   "band": "9-10 of 10",
+   "days": [
+    "2007-02-22",
+    "2007-03-02"
+   ],
+   "any": true,
+   "first": true,
+   "first_morning": "2007-02-18",
+   "first_target": "2007-02-23",
+   "n": 9
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2007-03-28",
+    "2007-03-30"
+   ],
+   "any": true,
+   "first": false,
+   "first_morning": "2007-03-21",
+   "first_target": "2007-03-29",
+   "n": 4
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2007-12-18",
+    "2007-12-22"
+   ],
+   "any": true,
+   "first": true,
+   "first_morning": "2007-12-11",
+   "first_target": "2007-12-19",
+   "n": 9
+  },
+  {
+   "band": "6-8 of 10",
+   "days": [
+    "2007-12-29",
+    "2008-01-01"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2007-12-24",
+   "first_target": "2007-12-30",
+   "n": 2
+  },
+  {
+   "band": "9-10 of 10",
+   "days": [
+    "2008-01-06",
+    "2008-01-09"
+   ],
+   "any": true,
+   "first": true,
+   "first_morning": "2007-12-31",
+   "first_target": "2008-01-07",
+   "n": 3
+  },
+  {
+   "band": "9-10 of 10",
+   "days": [
+    "2008-01-22",
+    "2008-02-05"
+   ],
+   "any": true,
+   "first": false,
+   "first_morning": "2008-01-22",
+   "first_target": "2008-01-29",
+   "n": 8
+  },
+  {
+   "band": "6-8 of 10",
+   "days": [
+    "2008-02-22",
+    "2008-02-26"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2008-02-18",
+   "first_target": "2008-02-25",
+   "n": 8
+  },
+  {
+   "band": "9-10 of 10",
+   "days": [
+    "2008-12-15",
+    "2008-12-27"
+   ],
+   "any": true,
+   "first": true,
+   "first_morning": "2008-12-13",
+   "first_target": "2008-12-16",
+   "n": 10
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2009-01-26",
+    "2009-01-29"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2009-01-21",
+   "first_target": "2009-01-26",
+   "n": 4
+  },
+  {
+   "band": "9-10 of 10",
+   "days": [
+    "2009-02-06",
+    "2009-02-19"
+   ],
+   "any": true,
+   "first": true,
+   "first_morning": "2009-02-07",
+   "first_target": "2009-02-10",
+   "n": 5
+  },
+  {
+   "band": "6-8 of 10",
+   "days": [
+    "2009-03-04",
+    "2009-03-08"
+   ],
+   "any": true,
+   "first": true,
+   "first_morning": "2009-02-25",
+   "first_target": "2009-03-05",
+   "n": 4
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2009-03-22",
+    "2009-03-24"
+   ],
+   "any": true,
+   "first": true,
+   "first_morning": "2009-03-17",
+   "first_target": "2009-03-22",
+   "n": 6
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2009-04-07",
+    "2009-04-07"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2009-03-30",
+   "first_target": "2009-04-07",
+   "n": 1
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2009-12-07",
+    "2009-12-09"
+   ],
+   "any": true,
+   "first": true,
+   "first_morning": "2009-12-04",
+   "first_target": "2009-12-07",
+   "n": 4
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2009-12-13",
+    "2009-12-14"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2009-12-09",
+   "first_target": "2009-12-13",
+   "n": 2
+  },
+  {
+   "band": "9-10 of 10",
+   "days": [
+    "2010-01-21",
+    "2010-01-24"
+   ],
+   "any": true,
+   "first": true,
+   "first_morning": "2010-01-17",
+   "first_target": "2010-01-23",
+   "n": 1
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2010-02-11",
+    "2010-02-11"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2010-02-08",
+   "first_target": "2010-02-11",
+   "n": 1
+  },
+  {
+   "band": "6-8 of 10",
+   "days": [
+    "2010-02-21",
+    "2010-02-23"
+   ],
+   "any": true,
+   "first": false,
+   "first_morning": "2010-02-19",
+   "first_target": "2010-02-23",
+   "n": 2
+  },
+  {
+   "band": "9-10 of 10",
+   "days": [
+    "2010-03-04",
+    "2010-03-12"
+   ],
+   "any": true,
+   "first": true,
+   "first_morning": "2010-03-02",
+   "first_target": "2010-03-05",
+   "n": 1
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2010-03-31",
+    "2010-04-01"
+   ],
+   "any": true,
+   "first": true,
+   "first_morning": "2010-03-24",
+   "first_target": "2010-04-01",
+   "n": 5
+  },
+  {
+   "band": "9-10 of 10",
+   "days": [
+    "2010-11-20",
+    "2010-11-25"
+   ],
+   "any": true,
+   "first": false,
+   "first_morning": "2010-11-16",
+   "first_target": "2010-11-22",
+   "n": 7
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2010-11-28",
+    "2010-11-29"
+   ],
+   "any": true,
+   "first": true,
+   "first_morning": "2010-11-23",
+   "first_target": "2010-11-28",
+   "n": 2
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2010-12-22",
+    "2010-12-22"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2010-12-18",
+   "first_target": "2010-12-22",
+   "n": 1
+  },
+  {
+   "band": "9-10 of 10",
+   "days": [
+    "2010-12-27",
+    "2011-01-08"
+   ],
+   "any": true,
+   "first": true,
+   "first_morning": "2010-12-27",
+   "first_target": "2010-12-30",
+   "n": 4
+  },
+  {
+   "band": "9-10 of 10",
+   "days": [
+    "2011-02-16",
+    "2011-02-28"
+   ],
+   "any": true,
+   "first": true,
+   "first_morning": "2011-02-14",
+   "first_target": "2011-02-20",
+   "n": 7
+  },
+  {
+   "band": "9-10 of 10",
+   "days": [
+    "2011-03-16",
+    "2011-03-29"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2011-03-16",
+   "first_target": "2011-03-22",
+   "n": 2
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2011-11-13",
+    "2011-11-14"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2011-11-06",
+   "first_target": "2011-11-14",
+   "n": 2
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2011-11-20",
+    "2011-11-24"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2011-11-12",
+   "first_target": "2011-11-20",
+   "n": 7
+  },
+  {
+   "band": "6-8 of 10",
+   "days": [
+    "2012-01-22",
+    "2012-01-25"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2012-01-15",
+   "first_target": "2012-01-22",
+   "n": 3
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2012-02-15",
+    "2012-02-15"
+   ],
+   "any": true,
+   "first": true,
+   "first_morning": "2012-02-12",
+   "first_target": "2012-02-15",
+   "n": 1
+  },
+  {
+   "band": "6-8 of 10",
+   "days": [
+    "2012-03-01",
+    "2012-03-03"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2012-02-27",
+   "first_target": "2012-03-01",
+   "n": 2
+  },
+  {
+   "band": "9-10 of 10",
+   "days": [
+    "2012-03-17",
+    "2012-03-20"
+   ],
+   "any": true,
+   "first": false,
+   "first_morning": "2012-03-12",
+   "first_target": "2012-03-20",
+   "n": 5
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2012-03-27",
+    "2012-03-28"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2012-03-20",
+   "first_target": "2012-03-27",
+   "n": 3
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2012-03-31",
+    "2012-04-02"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2012-03-23",
+   "first_target": "2012-03-31",
+   "n": 3
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2012-11-11",
+    "2012-11-11"
+   ],
+   "any": true,
+   "first": true,
+   "first_morning": "2012-11-03",
+   "first_target": "2012-11-11",
+   "n": 1
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2012-12-17",
+    "2012-12-17"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2012-12-10",
+   "first_target": "2012-12-17",
+   "n": 2
+  },
+  {
+   "band": "9-10 of 10",
+   "days": [
+    "2012-12-23",
+    "2012-12-29"
+   ],
+   "any": true,
+   "first": true,
+   "first_morning": "2012-12-20",
+   "first_target": "2012-12-24",
+   "n": 1
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2013-01-10",
+    "2013-01-10"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2013-01-02",
+   "first_target": "2013-01-10",
+   "n": 1
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2013-02-19",
+    "2013-02-22"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2013-02-14",
+   "first_target": "2013-02-21",
+   "n": 11
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2013-03-07",
+    "2013-03-08"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2013-03-02",
+   "first_target": "2013-03-07",
+   "n": 2
+  },
+  {
+   "band": "6-8 of 10",
+   "days": [
+    "2013-12-04",
+    "2013-12-09"
+   ],
+   "any": true,
+   "first": false,
+   "first_morning": "2013-11-27",
+   "first_target": "2013-12-05",
+   "n": 3
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2014-02-20",
+    "2014-02-20"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2014-02-12",
+   "first_target": "2014-02-20",
+   "n": 1
+  },
+  {
+   "band": "6-8 of 10",
+   "days": [
+    "2014-04-01",
+    "2014-04-03"
+   ],
+   "any": true,
+   "first": true,
+   "first_morning": "2014-03-28",
+   "first_target": "2014-04-02",
+   "n": 3
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2015-03-04",
+    "2015-03-05"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2015-02-25",
+   "first_target": "2015-03-04",
+   "n": 2
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2015-12-21",
+    "2015-12-21"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2015-12-13",
+   "first_target": "2015-12-21",
+   "n": 1
+  },
+  {
+   "band": "6-8 of 10",
+   "days": [
+    "2015-12-24",
+    "2015-12-26"
+   ],
+   "any": true,
+   "first": true,
+   "first_morning": "2015-12-21",
+   "first_target": "2015-12-25",
+   "n": 2
+  },
+  {
+   "band": "9-10 of 10",
+   "days": [
+    "2016-01-07",
+    "2016-01-09"
+   ],
+   "any": true,
+   "first": true,
+   "first_morning": "2016-01-04",
+   "first_target": "2016-01-07",
+   "n": 1
+  },
+  {
+   "band": "6-8 of 10",
+   "days": [
+    "2016-03-07",
+    "2016-03-09"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2016-03-01",
+   "first_target": "2016-03-07",
+   "n": 3
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2016-03-14",
+    "2016-03-16"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2016-03-08",
+   "first_target": "2016-03-15",
+   "n": 3
+  },
+  {
+   "band": "6-8 of 10",
+   "days": [
+    "2016-11-27",
+    "2016-11-29"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2016-11-24",
+   "first_target": "2016-11-27",
+   "n": 2
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2016-12-24",
+    "2016-12-26"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2016-12-20",
+   "first_target": "2016-12-24",
+   "n": 5
+  },
+  {
+   "band": "6-8 of 10",
+   "days": [
+    "2017-01-02",
+    "2017-01-08"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2016-12-28",
+   "first_target": "2017-01-03",
+   "n": 1
+  },
+  {
+   "band": "9-10 of 10",
+   "days": [
+    "2017-01-11",
+    "2017-01-13"
+   ],
+   "any": true,
+   "first": true,
+   "first_morning": "2017-01-09",
+   "first_target": "2017-01-12",
+   "n": 2
+  },
+  {
+   "band": "9-10 of 10",
+   "days": [
+    "2017-01-19",
+    "2017-01-25"
+   ],
+   "any": true,
+   "first": true,
+   "first_morning": "2017-01-18",
+   "first_target": "2017-01-24",
+   "n": 4
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2017-02-19",
+    "2017-02-24"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2017-02-13",
+   "first_target": "2017-02-19",
+   "n": 7
+  },
+  {
+   "band": "6-8 of 10",
+   "days": [
+    "2017-02-27",
+    "2017-03-01"
+   ],
+   "any": true,
+   "first": true,
+   "first_morning": "2017-02-20",
+   "first_target": "2017-02-28",
+   "n": 4
+  },
+  {
+   "band": "9-10 of 10",
+   "days": [
+    "2017-03-05",
+    "2017-03-07"
+   ],
+   "any": true,
+   "first": true,
+   "first_morning": "2017-03-04",
+   "first_target": "2017-03-07",
+   "n": 1
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2018-01-20",
+    "2018-01-27"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2018-01-13",
+   "first_target": "2018-01-20",
+   "n": 6
+  },
+  {
+   "band": "9-10 of 10",
+   "days": [
+    "2018-03-02",
+    "2018-03-05"
+   ],
+   "any": true,
+   "first": true,
+   "first_morning": "2018-02-24",
+   "first_target": "2018-03-03",
+   "n": 6
+  },
+  {
+   "band": "9-10 of 10",
+   "days": [
+    "2018-03-16",
+    "2018-03-19"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2018-03-15",
+   "first_target": "2018-03-18",
+   "n": 1
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2018-12-01",
+    "2018-12-03"
+   ],
+   "any": true,
+   "first": true,
+   "first_morning": "2018-11-24",
+   "first_target": "2018-12-02",
+   "n": 5
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2018-12-11",
+    "2018-12-11"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2018-12-03",
+   "first_target": "2018-12-11",
+   "n": 1
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2019-01-07",
+    "2019-01-08"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2019-01-04",
+   "first_target": "2019-01-07",
+   "n": 2
+  },
+  {
+   "band": "9-10 of 10",
+   "days": [
+    "2019-02-03",
+    "2019-02-12"
+   ],
+   "any": true,
+   "first": true,
+   "first_morning": "2019-01-30",
+   "first_target": "2019-02-05",
+   "n": 10
+  },
+  {
+   "band": "9-10 of 10",
+   "days": [
+    "2019-02-17",
+    "2019-02-19"
+   ],
+   "any": true,
+   "first": true,
+   "first_morning": "2019-02-13",
+   "first_target": "2019-02-17",
+   "n": 5
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2019-02-22",
+    "2019-02-23"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2019-02-17",
+   "first_target": "2019-02-22",
+   "n": 2
+  },
+  {
+   "band": "6-8 of 10",
+   "days": [
+    "2019-11-28",
+    "2019-11-30"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2019-11-24",
+   "first_target": "2019-11-28",
+   "n": 3
+  },
+  {
+   "band": "6-8 of 10",
+   "days": [
+    "2020-01-14",
+    "2020-01-18"
+   ],
+   "any": true,
+   "first": true,
+   "first_morning": "2020-01-10",
+   "first_target": "2020-01-17",
+   "n": 3
+  },
+  {
+   "band": "6-8 of 10",
+   "days": [
+    "2020-03-17",
+    "2020-03-19"
+   ],
+   "any": true,
+   "first": true,
+   "first_morning": "2020-03-11",
+   "first_target": "2020-03-17",
+   "n": 3
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2020-03-26",
+    "2020-03-26"
+   ],
+   "any": true,
+   "first": true,
+   "first_morning": "2020-03-18",
+   "first_target": "2020-03-26",
+   "n": 1
+  },
+  {
+   "band": "3-5 of 10",
+   "days": [
+    "2021-01-06",
+    "2021-01-06"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2020-12-29",
+   "first_target": "2021-01-06",
+   "n": 1
+  },
+  {
+   "band": "9-10 of 10",
+   "days": [
+    "2021-01-28",
+    "2021-01-31"
+   ],
+   "any": true,
+   "first": true,
+   "first_morning": "2021-01-27",
+   "first_target": "2021-01-30",
+   "n": 1
+  },
+  {
+   "band": "6-8 of 10",
+   "days": [
+    "2021-03-09",
+    "2021-03-12"
+   ],
+   "any": false,
+   "first": false,
+   "first_morning": "2021-03-03",
+   "first_target": "2021-03-11",
+   "n": 1
+  },
+  {
+   "band": "9-10 of 10",
+   "days": [
+    "2021-12-14",
+    "2021-12-18"
+   ],
+   "any": true,
+   "first": false,
+   "first_morning": "2021-12-12",
+   "first_target": "2021-12-16",
+   "n": 3
+  },
+  {
+   "band": "6-8 of 10",
+   "days": [
+    "2021-12-23",
+    "2021-12-30"
+   ],
+   "any": true,
+   "first": false,
+   "first_morning": "2021-12-19",
+   "first_target": "2021-12-27",
+   "n": 5
+  }
+ ],
+ "strong_count_timing": {
+  "mornings_with_9": 87,
+  "fly_mornings": 9
+ },
+ "ungradable_1996_1999": {
+  "start_days": 330,
+  "fly_mornings": [
+   [
+    "1996-12-19",
+    0.8,
+    5
+   ],
+   [
+    "1998-02-19",
+    0.7,
+    5
+   ],
+   [
+    "1998-03-22",
+    0.7,
+    8
+   ],
+   [
+    "1999-01-21",
+    0.8,
+    6
+   ],
+   [
+    "1999-01-28",
+    0.6,
+    5
+   ],
+   [
+    "1999-02-04",
+    0.7,
+    6
+   ]
+  ]
+ }
+}

@@ -1,0 +1,3315 @@
+{
+ "cells": {
+  "Nov 1999 - Mar 2016": {
+   "mornings": 2506,
+   "9 of 10 / 5 of 5": {
+    "both": {
+     "mornings": 1,
+     "morning_prizes": 1,
+     "trips": 1,
+     "prize": 1,
+     "rate": 1.0,
+     "nothing": 0,
+     "part": 0,
+     "other": 0,
+     "in_first": 0,
+     "days": 7.0,
+     "open_of": 0,
+     "open_prize": 0,
+     "cam_yes": 1,
+     "cam_no": 0,
+     "cam_unknown": 0,
+     "ci90": [
+      0.27,
+      1.0
+     ],
+     "list": [
+      {
+       "morning": "2008-12-19",
+       "target": "2008-12-26",
+       "out": "prize",
+       "european_near": 1.0,
+       "american_near": 1.0
+      }
+     ]
+    },
+    "American only": {
+     "mornings": 5,
+     "morning_prizes": 5,
+     "trips": 4,
+     "prize": 4,
+     "rate": 1.0,
+     "nothing": 0,
+     "part": 0,
+     "other": 0,
+     "in_first": 3,
+     "days": 4.8,
+     "open_of": 0,
+     "open_prize": 0,
+     "cam_yes": 1,
+     "cam_no": 0,
+     "cam_unknown": 0,
+     "ci90": [
+      0.6,
+      1.0
+     ],
+     "list": [
+      {
+       "morning": "2002-12-17",
+       "target": "2002-12-21",
+       "out": "prize",
+       "european_near": 0.8,
+       "american_near": 1.0
+      },
+      {
+       "morning": "2004-02-22",
+       "target": "2004-02-27",
+       "out": "prize",
+       "european_near": 0.5,
+       "american_near": 1.0
+      },
+      {
+       "morning": "2006-02-25",
+       "target": "2006-03-03",
+       "out": "prize",
+       "european_near": 0.8,
+       "american_near": 1.0
+      },
+      {
+       "morning": "2006-02-28",
+       "target": "2006-03-04",
+       "out": "prize",
+       "european_near": 0.7,
+       "american_near": 1.0
+      },
+      {
+       "morning": "2007-02-19",
+       "target": "2007-02-23",
+       "out": "prize",
+       "european_near": 0.8,
+       "american_near": 1.0
+      }
+     ]
+    },
+    "European only": {
+     "mornings": 6,
+     "morning_prizes": 5,
+     "trips": 6,
+     "prize": 5,
+     "rate": 0.833,
+     "nothing": 0,
+     "part": 1,
+     "other": 0,
+     "in_first": 4,
+     "days": 6.3,
+     "open_of": 2,
+     "open_prize": 1,
+     "cam_yes": 3,
+     "cam_no": 1,
+     "cam_unknown": 0,
+     "ci90": [
+      0.5,
+      0.96
+     ],
+     "list": [
+      {
+       "morning": "2000-02-18",
+       "target": "2000-02-25",
+       "out": "prize",
+       "european_near": 0.9,
+       "american_near": 0.6
+      },
+      {
+       "morning": "2006-02-24",
+       "target": "2006-03-04",
+       "out": "prize",
+       "european_near": 0.9,
+       "american_near": 1.0
+      },
+      {
+       "morning": "2008-01-01",
+       "target": "2008-01-06",
+       "out": "prize",
+       "european_near": 1.0,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2008-01-31",
+       "target": "2008-02-03",
+       "out": "prize",
+       "european_near": 1.0,
+       "american_near": 0.2
+      },
+      {
+       "morning": "2011-02-22",
+       "target": "2011-02-26",
+       "out": "prize",
+       "european_near": 0.9,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2011-03-16",
+       "target": "2011-03-22",
+       "out": "part",
+       "european_near": 0.9,
+       "american_near": 0.2
+      }
+     ]
+    },
+    "neither": {
+     "mornings": 331,
+     "morning_prizes": 85,
+     "trips": 186,
+     "prize": 45,
+     "rate": 0.242,
+     "nothing": 127,
+     "part": 11,
+     "other": 3,
+     "in_first": 177,
+     "days": 6.1,
+     "open_of": 64,
+     "open_prize": 15,
+     "cam_yes": 29,
+     "cam_no": 4,
+     "cam_unknown": 73,
+     "ci90": [
+      0.19,
+      0.3
+     ]
+    },
+    "ungraded": 28
+   },
+   "8 of 10 / 4 of 5": {
+    "both": {
+     "mornings": 7,
+     "morning_prizes": 7,
+     "trips": 7,
+     "prize": 7,
+     "rate": 1.0,
+     "nothing": 0,
+     "part": 0,
+     "other": 0,
+     "in_first": 5,
+     "days": 5.1,
+     "open_of": 2,
+     "open_prize": 2,
+     "cam_yes": 5,
+     "cam_no": 0,
+     "cam_unknown": 0,
+     "ci90": [
+      0.72,
+      1.0
+     ],
+     "list": [
+      {
+       "morning": "2002-12-17",
+       "target": "2002-12-21",
+       "out": "prize",
+       "european_near": 0.8,
+       "american_near": 1.0
+      },
+      {
+       "morning": "2006-02-25",
+       "target": "2006-03-03",
+       "out": "prize",
+       "european_near": 0.8,
+       "american_near": 1.0
+      },
+      {
+       "morning": "2007-02-19",
+       "target": "2007-02-23",
+       "out": "prize",
+       "european_near": 0.8,
+       "american_near": 1.0
+      },
+      {
+       "morning": "2008-01-01",
+       "target": "2008-01-06",
+       "out": "prize",
+       "european_near": 1.0,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2008-12-19",
+       "target": "2008-12-26",
+       "out": "prize",
+       "european_near": 1.0,
+       "american_near": 1.0
+      },
+      {
+       "morning": "2010-11-17",
+       "target": "2010-11-22",
+       "out": "prize",
+       "european_near": 0.8,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2011-02-22",
+       "target": "2011-02-26",
+       "out": "prize",
+       "european_near": 0.9,
+       "american_near": 0.8
+      }
+     ]
+    },
+    "American only": {
+     "mornings": 12,
+     "morning_prizes": 11,
+     "trips": 11,
+     "prize": 10,
+     "rate": 0.909,
+     "nothing": 0,
+     "part": 1,
+     "other": 0,
+     "in_first": 10,
+     "days": 5.0,
+     "open_of": 4,
+     "open_prize": 3,
+     "cam_yes": 5,
+     "cam_no": 0,
+     "cam_unknown": 1,
+     "ci90": [
+      0.68,
+      0.98
+     ],
+     "list": [
+      {
+       "morning": "2001-11-26",
+       "target": "2001-11-30",
+       "out": "prize",
+       "european_near": 0.0,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2002-12-11",
+       "target": "2002-12-18",
+       "out": "prize",
+       "european_near": 0.7,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2004-01-28",
+       "target": "2004-02-03",
+       "out": "prize",
+       "european_near": 0.4,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2004-01-30",
+       "target": "2004-02-03",
+       "out": "prize",
+       "european_near": 0.7,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2004-02-22",
+       "target": "2004-02-27",
+       "out": "prize",
+       "european_near": 0.5,
+       "american_near": 1.0
+      },
+      {
+       "morning": "2006-02-28",
+       "target": "2006-03-04",
+       "out": "prize",
+       "european_near": 0.7,
+       "american_near": 1.0
+      },
+      {
+       "morning": "2007-02-22",
+       "target": "2007-02-25",
+       "out": "prize",
+       "european_near": 0.2,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2007-03-24",
+       "target": "2007-03-27",
+       "out": "prize",
+       "european_near": 0.0,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2011-02-12",
+       "target": "2011-02-19",
+       "out": "prize",
+       "european_near": 0.8,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2012-03-14",
+       "target": "2012-03-19",
+       "out": "prize",
+       "european_near": 0.7,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2012-03-29",
+       "target": "2012-04-01",
+       "out": "part",
+       "european_near": 0.3,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2015-12-22",
+       "target": "2015-12-25",
+       "out": "prize",
+       "european_near": 0.2,
+       "american_near": 0.8
+      }
+     ]
+    },
+    "European only": {
+     "mornings": 11,
+     "morning_prizes": 9,
+     "trips": 11,
+     "prize": 9,
+     "rate": 0.818,
+     "nothing": 0,
+     "part": 1,
+     "other": 1,
+     "in_first": 9,
+     "days": 6.5,
+     "open_of": 3,
+     "open_prize": 2,
+     "cam_yes": 3,
+     "cam_no": 2,
+     "cam_unknown": 1,
+     "ci90": [
+      0.57,
+      0.94
+     ],
+     "list": [
+      {
+       "morning": "2000-02-18",
+       "target": "2000-02-25",
+       "out": "prize",
+       "european_near": 0.9,
+       "american_near": 0.6
+      },
+      {
+       "morning": "2001-01-21",
+       "target": "2001-01-26",
+       "out": "prize",
+       "european_near": 0.8,
+       "american_near": 0.2
+      },
+      {
+       "morning": "2002-03-13",
+       "target": "2002-03-18",
+       "out": "prize",
+       "european_near": 0.8,
+       "american_near": 0.4
+      },
+      {
+       "morning": "2004-12-24",
+       "target": "2004-12-31",
+       "out": "snow no view",
+       "european_near": 0.8,
+       "american_near": 0.4
+      },
+      {
+       "morning": "2006-02-24",
+       "target": "2006-03-04",
+       "out": "prize",
+       "european_near": 0.9,
+       "american_near": 1.0
+      },
+      {
+       "morning": "2008-01-02",
+       "target": "2008-01-08",
+       "out": "prize",
+       "european_near": 0.8,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2008-01-31",
+       "target": "2008-02-03",
+       "out": "prize",
+       "european_near": 1.0,
+       "american_near": 0.2
+      },
+      {
+       "morning": "2010-01-15",
+       "target": "2010-01-22",
+       "out": "prize",
+       "european_near": 0.8,
+       "american_near": 0.2
+      },
+      {
+       "morning": "2010-12-26",
+       "target": "2010-12-30",
+       "out": "prize",
+       "european_near": 0.8,
+       "american_near": 0.2
+      },
+      {
+       "morning": "2011-03-16",
+       "target": "2011-03-22",
+       "out": "part",
+       "european_near": 0.9,
+       "american_near": 0.2
+      },
+      {
+       "morning": "2012-12-19",
+       "target": "2012-12-24",
+       "out": "prize",
+       "european_near": 0.8,
+       "american_near": 0.2
+      }
+     ]
+    },
+    "neither": {
+     "mornings": 313,
+     "morning_prizes": 69,
+     "trips": 182,
+     "prize": 42,
+     "rate": 0.231,
+     "nothing": 126,
+     "part": 12,
+     "other": 2,
+     "in_first": 170,
+     "days": 6.1,
+     "open_of": 63,
+     "open_prize": 14,
+     "cam_yes": 27,
+     "cam_no": 3,
+     "cam_unknown": 73,
+     "ci90": [
+      0.18,
+      0.29
+     ]
+    },
+    "ungraded": 28
+   },
+   "6 of 10 / 3 of 5": {
+    "both": {
+     "mornings": 10,
+     "morning_prizes": 10,
+     "trips": 10,
+     "prize": 10,
+     "rate": 1.0,
+     "nothing": 0,
+     "part": 0,
+     "other": 0,
+     "in_first": 8,
+     "days": 5.4,
+     "open_of": 3,
+     "open_prize": 3,
+     "cam_yes": 6,
+     "cam_no": 0,
+     "cam_unknown": 0,
+     "ci90": [
+      0.79,
+      1.0
+     ],
+     "list": [
+      {
+       "morning": "2000-02-18",
+       "target": "2000-02-26",
+       "out": "prize",
+       "european_near": 0.9,
+       "american_near": 0.6
+      },
+      {
+       "morning": "2002-12-17",
+       "target": "2002-12-21",
+       "out": "prize",
+       "european_near": 0.8,
+       "american_near": 1.0
+      },
+      {
+       "morning": "2004-01-30",
+       "target": "2004-02-03",
+       "out": "prize",
+       "european_near": 0.7,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2006-02-25",
+       "target": "2006-03-03",
+       "out": "prize",
+       "european_near": 0.8,
+       "american_near": 1.0
+      },
+      {
+       "morning": "2007-02-19",
+       "target": "2007-02-23",
+       "out": "prize",
+       "european_near": 0.8,
+       "american_near": 1.0
+      },
+      {
+       "morning": "2008-01-01",
+       "target": "2008-01-06",
+       "out": "prize",
+       "european_near": 1.0,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2008-12-19",
+       "target": "2008-12-26",
+       "out": "prize",
+       "european_near": 1.0,
+       "american_near": 1.0
+      },
+      {
+       "morning": "2010-11-17",
+       "target": "2010-11-22",
+       "out": "prize",
+       "european_near": 0.8,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2011-02-22",
+       "target": "2011-02-26",
+       "out": "prize",
+       "european_near": 0.9,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2012-03-14",
+       "target": "2012-03-19",
+       "out": "prize",
+       "european_near": 0.7,
+       "american_near": 0.8
+      }
+     ]
+    },
+    "American only": {
+     "mornings": 29,
+     "morning_prizes": 21,
+     "trips": 25,
+     "prize": 19,
+     "rate": 0.76,
+     "nothing": 2,
+     "part": 3,
+     "other": 1,
+     "in_first": 24,
+     "days": 5.6,
+     "open_of": 8,
+     "open_prize": 5,
+     "cam_yes": 9,
+     "cam_no": 3,
+     "cam_unknown": 1,
+     "ci90": [
+      0.6,
+      0.87
+     ],
+     "list": [
+      {
+       "morning": "2001-01-06",
+       "target": "2001-01-11",
+       "out": "prize",
+       "european_near": 0.1,
+       "american_near": 0.6
+      },
+      {
+       "morning": "2001-01-08",
+       "target": "2001-01-11",
+       "out": "prize",
+       "european_near": 0.1,
+       "american_near": 0.6
+      },
+      {
+       "morning": "2001-11-26",
+       "target": "2001-11-30",
+       "out": "prize",
+       "european_near": 0.0,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2001-11-29",
+       "target": "2001-12-05",
+       "out": "prize",
+       "european_near": 0.5,
+       "american_near": 0.6
+      },
+      {
+       "morning": "2001-12-02",
+       "target": "2001-12-05",
+       "out": "part",
+       "european_near": 0.3,
+       "american_near": 0.6
+      },
+      {
+       "morning": "2002-12-11",
+       "target": "2002-12-18",
+       "out": "prize",
+       "european_near": 0.7,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2002-12-24",
+       "target": "2002-12-29",
+       "out": "snow no view",
+       "european_near": 0.2,
+       "american_near": 0.6
+      },
+      {
+       "morning": "2003-12-07",
+       "target": "2003-12-11",
+       "out": "prize",
+       "european_near": 0.2,
+       "american_near": 0.6
+      },
+      {
+       "morning": "2003-12-26",
+       "target": "2004-01-02",
+       "out": "prize",
+       "european_near": 0.1,
+       "american_near": 0.6
+      },
+      {
+       "morning": "2004-01-28",
+       "target": "2004-02-03",
+       "out": "prize",
+       "european_near": 0.4,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2004-02-22",
+       "target": "2004-02-27",
+       "out": "prize",
+       "european_near": 0.5,
+       "american_near": 1.0
+      },
+      {
+       "morning": "2005-12-28",
+       "target": "2006-01-02",
+       "out": "nothing",
+       "european_near": 0.0,
+       "american_near": 0.6
+      },
+      {
+       "morning": "2006-01-11",
+       "target": "2006-01-14",
+       "out": "prize",
+       "european_near": 0.0,
+       "american_near": 0.6
+      },
+      {
+       "morning": "2006-02-28",
+       "target": "2006-03-04",
+       "out": "prize",
+       "european_near": 0.7,
+       "american_near": 1.0
+      },
+      {
+       "morning": "2006-03-18",
+       "target": "2006-03-21",
+       "out": "prize",
+       "european_near": 0.0,
+       "american_near": 0.6
+      },
+      {
+       "morning": "2007-02-22",
+       "target": "2007-02-25",
+       "out": "prize",
+       "european_near": 0.2,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2007-03-24",
+       "target": "2007-03-27",
+       "out": "prize",
+       "european_near": 0.0,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2007-12-15",
+       "target": "2007-12-20",
+       "out": "prize",
+       "european_near": 0.0,
+       "american_near": 0.6
+      },
+      {
+       "morning": "2008-02-17",
+       "target": "2008-02-25",
+       "out": "part",
+       "european_near": 0.4,
+       "american_near": 0.6
+      },
+      {
+       "morning": "2009-02-06",
+       "target": "2009-02-09",
+       "out": "prize",
+       "european_near": 0.6,
+       "american_near": 0.6
+      },
+      {
+       "morning": "2011-02-12",
+       "target": "2011-02-19",
+       "out": "prize",
+       "european_near": 0.8,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2012-01-17",
+       "target": "2012-01-23",
+       "out": "part",
+       "european_near": 0.1,
+       "american_near": 0.6
+      },
+      {
+       "morning": "2012-03-29",
+       "target": "2012-04-01",
+       "out": "part",
+       "european_near": 0.3,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2014-03-29",
+       "target": "2014-04-02",
+       "out": "prize",
+       "european_near": 0.5,
+       "american_near": 0.6
+      },
+      {
+       "morning": "2015-12-22",
+       "target": "2015-12-25",
+       "out": "prize",
+       "european_near": 0.2,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2016-01-02",
+       "target": "2016-01-08",
+       "out": "prize",
+       "european_near": 0.5,
+       "american_near": 0.6
+      },
+      {
+       "morning": "2016-01-27",
+       "target": "2016-02-02",
+       "out": "prize",
+       "european_near": 0.1,
+       "american_near": 0.6
+      },
+      {
+       "morning": "2016-03-03",
+       "target": "2016-03-07",
+       "out": "nothing",
+       "european_near": 0.4,
+       "american_near": 0.6
+      },
+      {
+       "morning": "2016-03-08",
+       "target": "2016-03-16",
+       "out": "nothing",
+       "european_near": 0.5,
+       "american_near": 0.6
+      }
+     ]
+    },
+    "European only": {
+     "mornings": 22,
+     "morning_prizes": 18,
+     "trips": 20,
+     "prize": 17,
+     "rate": 0.85,
+     "nothing": 0,
+     "part": 1,
+     "other": 2,
+     "in_first": 16,
+     "days": 6.0,
+     "open_of": 5,
+     "open_prize": 4,
+     "cam_yes": 5,
+     "cam_no": 2,
+     "cam_unknown": 1,
+     "ci90": [
+      0.68,
+      0.94
+     ],
+     "list": [
+      {
+       "morning": "2000-02-20",
+       "target": "2000-02-25",
+       "out": "prize",
+       "european_near": 0.7,
+       "american_near": 1.0
+      },
+      {
+       "morning": "2001-01-05",
+       "target": "2001-01-11",
+       "out": "prize",
+       "european_near": 0.6,
+       "american_near": 0.4
+      },
+      {
+       "morning": "2001-01-21",
+       "target": "2001-01-26",
+       "out": "prize",
+       "european_near": 0.8,
+       "american_near": 0.2
+      },
+      {
+       "morning": "2002-03-13",
+       "target": "2002-03-18",
+       "out": "prize",
+       "european_near": 0.8,
+       "american_near": 0.4
+      },
+      {
+       "morning": "2002-12-12",
+       "target": "2002-12-17",
+       "out": "prize",
+       "european_near": 0.7,
+       "american_near": 0.6
+      },
+      {
+       "morning": "2002-12-25",
+       "target": "2002-12-29",
+       "out": "snow no view",
+       "european_near": 0.7,
+       "american_near": 0.2
+      },
+      {
+       "morning": "2003-03-30",
+       "target": "2003-04-05",
+       "out": "prize",
+       "european_near": 0.6,
+       "american_near": 0.2
+      },
+      {
+       "morning": "2003-12-21",
+       "target": "2003-12-26",
+       "out": "prize",
+       "european_near": 0.6,
+       "american_near": 0.4
+      },
+      {
+       "morning": "2003-12-29",
+       "target": "2004-01-02",
+       "out": "prize",
+       "european_near": 0.7,
+       "american_near": 1.0
+      },
+      {
+       "morning": "2004-12-24",
+       "target": "2004-12-31",
+       "out": "snow no view",
+       "european_near": 0.8,
+       "american_near": 0.4
+      },
+      {
+       "morning": "2005-01-04",
+       "target": "2005-01-11",
+       "out": "prize",
+       "european_near": 0.7,
+       "american_near": 1.0
+      },
+      {
+       "morning": "2006-02-24",
+       "target": "2006-03-04",
+       "out": "prize",
+       "european_near": 0.9,
+       "american_near": 1.0
+      },
+      {
+       "morning": "2006-03-03",
+       "target": "2006-03-07",
+       "out": "part",
+       "european_near": 0.7,
+       "american_near": 0.0
+      },
+      {
+       "morning": "2008-01-02",
+       "target": "2008-01-08",
+       "out": "prize",
+       "european_near": 0.8,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2008-01-31",
+       "target": "2008-02-03",
+       "out": "prize",
+       "european_near": 1.0,
+       "american_near": 0.2
+      },
+      {
+       "morning": "2010-01-15",
+       "target": "2010-01-22",
+       "out": "prize",
+       "european_near": 0.8,
+       "american_near": 0.2
+      },
+      {
+       "morning": "2010-12-26",
+       "target": "2010-12-30",
+       "out": "prize",
+       "european_near": 0.8,
+       "american_near": 0.2
+      },
+      {
+       "morning": "2011-02-13",
+       "target": "2011-02-20",
+       "out": "prize",
+       "european_near": 0.7,
+       "american_near": 0.4
+      },
+      {
+       "morning": "2011-03-16",
+       "target": "2011-03-22",
+       "out": "part",
+       "european_near": 0.9,
+       "american_near": 0.2
+      },
+      {
+       "morning": "2012-12-19",
+       "target": "2012-12-24",
+       "out": "prize",
+       "european_near": 0.8,
+       "american_near": 0.2
+      },
+      {
+       "morning": "2012-12-23",
+       "target": "2012-12-26",
+       "out": "prize",
+       "european_near": 0.7,
+       "american_near": 0.4
+      },
+      {
+       "morning": "2013-12-04",
+       "target": "2013-12-07",
+       "out": "prize",
+       "european_near": 0.6,
+       "american_near": 0.4
+      }
+     ]
+    },
+    "neither": {
+     "mornings": 282,
+     "morning_prizes": 47,
+     "trips": 171,
+     "prize": 32,
+     "rate": 0.187,
+     "nothing": 127,
+     "part": 10,
+     "other": 2,
+     "in_first": 161,
+     "days": 6.0,
+     "open_of": 62,
+     "open_prize": 12,
+     "cam_yes": 23,
+     "cam_no": 3,
+     "cam_unknown": 74,
+     "ci90": [
+      0.14,
+      0.24
+     ]
+    },
+    "ungraded": 28
+   }
+  },
+  "Nov 1999 - Mar 2019": {
+   "mornings": 2889,
+   "9 of 10 / 5 of 5": {
+    "both": {
+     "mornings": 1,
+     "morning_prizes": 1,
+     "trips": 1,
+     "prize": 1,
+     "rate": 1.0,
+     "nothing": 0,
+     "part": 0,
+     "other": 0,
+     "in_first": 0,
+     "days": 7.0,
+     "open_of": 0,
+     "open_prize": 0,
+     "cam_yes": 1,
+     "cam_no": 0,
+     "cam_unknown": 0,
+     "ci90": [
+      0.27,
+      1.0
+     ],
+     "list": [
+      {
+       "morning": "2008-12-19",
+       "target": "2008-12-26",
+       "out": "prize",
+       "european_near": 1.0,
+       "american_near": 1.0
+      }
+     ]
+    },
+    "American only": {
+     "mornings": 5,
+     "morning_prizes": 5,
+     "trips": 4,
+     "prize": 4,
+     "rate": 1.0,
+     "nothing": 0,
+     "part": 0,
+     "other": 0,
+     "in_first": 3,
+     "days": 4.8,
+     "open_of": 0,
+     "open_prize": 0,
+     "cam_yes": 1,
+     "cam_no": 0,
+     "cam_unknown": 0,
+     "ci90": [
+      0.6,
+      1.0
+     ],
+     "list": [
+      {
+       "morning": "2002-12-17",
+       "target": "2002-12-21",
+       "out": "prize",
+       "european_near": 0.8,
+       "american_near": 1.0
+      },
+      {
+       "morning": "2004-02-22",
+       "target": "2004-02-27",
+       "out": "prize",
+       "european_near": 0.5,
+       "american_near": 1.0
+      },
+      {
+       "morning": "2006-02-25",
+       "target": "2006-03-03",
+       "out": "prize",
+       "european_near": 0.8,
+       "american_near": 1.0
+      },
+      {
+       "morning": "2006-02-28",
+       "target": "2006-03-04",
+       "out": "prize",
+       "european_near": 0.7,
+       "american_near": 1.0
+      },
+      {
+       "morning": "2007-02-19",
+       "target": "2007-02-23",
+       "out": "prize",
+       "european_near": 0.8,
+       "american_near": 1.0
+      }
+     ]
+    },
+    "European only": {
+     "mornings": 8,
+     "morning_prizes": 7,
+     "trips": 8,
+     "prize": 7,
+     "rate": 0.875,
+     "nothing": 0,
+     "part": 1,
+     "other": 0,
+     "in_first": 6,
+     "days": 6.0,
+     "open_of": 4,
+     "open_prize": 3,
+     "cam_yes": 5,
+     "cam_no": 1,
+     "cam_unknown": 0,
+     "ci90": [
+      0.59,
+      0.97
+     ],
+     "list": [
+      {
+       "morning": "2000-02-18",
+       "target": "2000-02-25",
+       "out": "prize",
+       "european_near": 0.9,
+       "american_near": 0.6
+      },
+      {
+       "morning": "2006-02-24",
+       "target": "2006-03-04",
+       "out": "prize",
+       "european_near": 0.9,
+       "american_near": 1.0
+      },
+      {
+       "morning": "2008-01-01",
+       "target": "2008-01-06",
+       "out": "prize",
+       "european_near": 1.0,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2008-01-31",
+       "target": "2008-02-03",
+       "out": "prize",
+       "european_near": 1.0,
+       "american_near": 0.2
+      },
+      {
+       "morning": "2011-02-22",
+       "target": "2011-02-26",
+       "out": "prize",
+       "european_near": 0.9,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2011-03-16",
+       "target": "2011-03-22",
+       "out": "part",
+       "european_near": 0.9,
+       "american_near": 0.2
+      },
+      {
+       "morning": "2019-01-30",
+       "target": "2019-02-05",
+       "out": "prize",
+       "european_near": 0.9,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2019-02-06",
+       "target": "2019-02-10",
+       "out": "prize",
+       "european_near": 1.0,
+       "american_near": 0.8
+      }
+     ]
+    },
+    "neither": {
+     "mornings": 395,
+     "morning_prizes": 94,
+     "trips": 219,
+     "prize": 51,
+     "rate": 0.233,
+     "nothing": 149,
+     "part": 14,
+     "other": 5,
+     "in_first": 208,
+     "days": 6.1,
+     "open_of": 97,
+     "open_prize": 21,
+     "cam_yes": 34,
+     "cam_no": 6,
+     "cam_unknown": 99,
+     "ci90": [
+      0.19,
+      0.28
+     ]
+    },
+    "ungraded": 28
+   },
+   "8 of 10 / 4 of 5": {
+    "both": {
+     "mornings": 10,
+     "morning_prizes": 10,
+     "trips": 10,
+     "prize": 10,
+     "rate": 1.0,
+     "nothing": 0,
+     "part": 0,
+     "other": 0,
+     "in_first": 8,
+     "days": 5.5,
+     "open_of": 5,
+     "open_prize": 5,
+     "cam_yes": 8,
+     "cam_no": 0,
+     "cam_unknown": 0,
+     "ci90": [
+      0.79,
+      1.0
+     ],
+     "list": [
+      {
+       "morning": "2002-12-17",
+       "target": "2002-12-21",
+       "out": "prize",
+       "european_near": 0.8,
+       "american_near": 1.0
+      },
+      {
+       "morning": "2006-02-25",
+       "target": "2006-03-03",
+       "out": "prize",
+       "european_near": 0.8,
+       "american_near": 1.0
+      },
+      {
+       "morning": "2007-02-19",
+       "target": "2007-02-23",
+       "out": "prize",
+       "european_near": 0.8,
+       "american_near": 1.0
+      },
+      {
+       "morning": "2008-01-01",
+       "target": "2008-01-06",
+       "out": "prize",
+       "european_near": 1.0,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2008-12-19",
+       "target": "2008-12-26",
+       "out": "prize",
+       "european_near": 1.0,
+       "american_near": 1.0
+      },
+      {
+       "morning": "2010-11-17",
+       "target": "2010-11-22",
+       "out": "prize",
+       "european_near": 0.8,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2011-02-22",
+       "target": "2011-02-26",
+       "out": "prize",
+       "european_near": 0.9,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2017-01-16",
+       "target": "2017-01-24",
+       "out": "prize",
+       "european_near": 0.8,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2019-01-30",
+       "target": "2019-02-04",
+       "out": "prize",
+       "european_near": 0.9,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2019-02-06",
+       "target": "2019-02-11",
+       "out": "prize",
+       "european_near": 1.0,
+       "american_near": 0.8
+      }
+     ]
+    },
+    "American only": {
+     "mornings": 12,
+     "morning_prizes": 11,
+     "trips": 11,
+     "prize": 10,
+     "rate": 0.909,
+     "nothing": 0,
+     "part": 1,
+     "other": 0,
+     "in_first": 10,
+     "days": 5.0,
+     "open_of": 4,
+     "open_prize": 3,
+     "cam_yes": 5,
+     "cam_no": 0,
+     "cam_unknown": 1,
+     "ci90": [
+      0.68,
+      0.98
+     ],
+     "list": [
+      {
+       "morning": "2001-11-26",
+       "target": "2001-11-30",
+       "out": "prize",
+       "european_near": 0.0,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2002-12-11",
+       "target": "2002-12-18",
+       "out": "prize",
+       "european_near": 0.7,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2004-01-28",
+       "target": "2004-02-03",
+       "out": "prize",
+       "european_near": 0.4,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2004-01-30",
+       "target": "2004-02-03",
+       "out": "prize",
+       "european_near": 0.7,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2004-02-22",
+       "target": "2004-02-27",
+       "out": "prize",
+       "european_near": 0.5,
+       "american_near": 1.0
+      },
+      {
+       "morning": "2006-02-28",
+       "target": "2006-03-04",
+       "out": "prize",
+       "european_near": 0.7,
+       "american_near": 1.0
+      },
+      {
+       "morning": "2007-02-22",
+       "target": "2007-02-25",
+       "out": "prize",
+       "european_near": 0.2,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2007-03-24",
+       "target": "2007-03-27",
+       "out": "prize",
+       "european_near": 0.0,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2011-02-12",
+       "target": "2011-02-19",
+       "out": "prize",
+       "european_near": 0.8,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2012-03-14",
+       "target": "2012-03-19",
+       "out": "prize",
+       "european_near": 0.7,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2012-03-29",
+       "target": "2012-04-01",
+       "out": "part",
+       "european_near": 0.3,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2015-12-22",
+       "target": "2015-12-25",
+       "out": "prize",
+       "european_near": 0.2,
+       "american_near": 0.8
+      }
+     ]
+    },
+    "European only": {
+     "mornings": 11,
+     "morning_prizes": 9,
+     "trips": 11,
+     "prize": 9,
+     "rate": 0.818,
+     "nothing": 0,
+     "part": 1,
+     "other": 1,
+     "in_first": 9,
+     "days": 6.5,
+     "open_of": 3,
+     "open_prize": 2,
+     "cam_yes": 3,
+     "cam_no": 2,
+     "cam_unknown": 1,
+     "ci90": [
+      0.57,
+      0.94
+     ],
+     "list": [
+      {
+       "morning": "2000-02-18",
+       "target": "2000-02-25",
+       "out": "prize",
+       "european_near": 0.9,
+       "american_near": 0.6
+      },
+      {
+       "morning": "2001-01-21",
+       "target": "2001-01-26",
+       "out": "prize",
+       "european_near": 0.8,
+       "american_near": 0.2
+      },
+      {
+       "morning": "2002-03-13",
+       "target": "2002-03-18",
+       "out": "prize",
+       "european_near": 0.8,
+       "american_near": 0.4
+      },
+      {
+       "morning": "2004-12-24",
+       "target": "2004-12-31",
+       "out": "snow no view",
+       "european_near": 0.8,
+       "american_near": 0.4
+      },
+      {
+       "morning": "2006-02-24",
+       "target": "2006-03-04",
+       "out": "prize",
+       "european_near": 0.9,
+       "american_near": 1.0
+      },
+      {
+       "morning": "2008-01-02",
+       "target": "2008-01-08",
+       "out": "prize",
+       "european_near": 0.8,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2008-01-31",
+       "target": "2008-02-03",
+       "out": "prize",
+       "european_near": 1.0,
+       "american_near": 0.2
+      },
+      {
+       "morning": "2010-01-15",
+       "target": "2010-01-22",
+       "out": "prize",
+       "european_near": 0.8,
+       "american_near": 0.2
+      },
+      {
+       "morning": "2010-12-26",
+       "target": "2010-12-30",
+       "out": "prize",
+       "european_near": 0.8,
+       "american_near": 0.2
+      },
+      {
+       "morning": "2011-03-16",
+       "target": "2011-03-22",
+       "out": "part",
+       "european_near": 0.9,
+       "american_near": 0.2
+      },
+      {
+       "morning": "2012-12-19",
+       "target": "2012-12-24",
+       "out": "prize",
+       "european_near": 0.8,
+       "american_near": 0.2
+      }
+     ]
+    },
+    "neither": {
+     "mornings": 376,
+     "morning_prizes": 77,
+     "trips": 214,
+     "prize": 47,
+     "rate": 0.22,
+     "nothing": 148,
+     "part": 15,
+     "other": 4,
+     "in_first": 200,
+     "days": 6.1,
+     "open_of": 95,
+     "open_prize": 19,
+     "cam_yes": 31,
+     "cam_no": 5,
+     "cam_unknown": 99,
+     "ci90": [
+      0.18,
+      0.27
+     ]
+    },
+    "ungraded": 28
+   },
+   "6 of 10 / 3 of 5": {
+    "both": {
+     "mornings": 14,
+     "morning_prizes": 13,
+     "trips": 14,
+     "prize": 13,
+     "rate": 0.929,
+     "nothing": 1,
+     "part": 0,
+     "other": 0,
+     "in_first": 12,
+     "days": 5.6,
+     "open_of": 7,
+     "open_prize": 6,
+     "cam_yes": 10,
+     "cam_no": 0,
+     "cam_unknown": 0,
+     "ci90": [
+      0.73,
+      0.98
+     ],
+     "list": [
+      {
+       "morning": "2000-02-18",
+       "target": "2000-02-26",
+       "out": "prize",
+       "european_near": 0.9,
+       "american_near": 0.6
+      },
+      {
+       "morning": "2002-12-17",
+       "target": "2002-12-21",
+       "out": "prize",
+       "european_near": 0.8,
+       "american_near": 1.0
+      },
+      {
+       "morning": "2004-01-30",
+       "target": "2004-02-03",
+       "out": "prize",
+       "european_near": 0.7,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2006-02-25",
+       "target": "2006-03-03",
+       "out": "prize",
+       "european_near": 0.8,
+       "american_near": 1.0
+      },
+      {
+       "morning": "2007-02-19",
+       "target": "2007-02-23",
+       "out": "prize",
+       "european_near": 0.8,
+       "american_near": 1.0
+      },
+      {
+       "morning": "2008-01-01",
+       "target": "2008-01-06",
+       "out": "prize",
+       "european_near": 1.0,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2008-12-19",
+       "target": "2008-12-26",
+       "out": "prize",
+       "european_near": 1.0,
+       "american_near": 1.0
+      },
+      {
+       "morning": "2010-11-17",
+       "target": "2010-11-22",
+       "out": "prize",
+       "european_near": 0.8,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2011-02-22",
+       "target": "2011-02-26",
+       "out": "prize",
+       "european_near": 0.9,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2012-03-14",
+       "target": "2012-03-19",
+       "out": "prize",
+       "european_near": 0.7,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2016-11-24",
+       "target": "2016-11-27",
+       "out": "nothing",
+       "european_near": 0.7,
+       "american_near": 0.6
+      },
+      {
+       "morning": "2017-01-16",
+       "target": "2017-01-24",
+       "out": "prize",
+       "european_near": 0.8,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2019-01-30",
+       "target": "2019-02-04",
+       "out": "prize",
+       "european_near": 0.9,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2019-02-06",
+       "target": "2019-02-11",
+       "out": "prize",
+       "european_near": 1.0,
+       "american_near": 0.8
+      }
+     ]
+    },
+    "American only": {
+     "mornings": 30,
+     "morning_prizes": 22,
+     "trips": 26,
+     "prize": 20,
+     "rate": 0.769,
+     "nothing": 2,
+     "part": 3,
+     "other": 1,
+     "in_first": 25,
+     "days": 5.5,
+     "open_of": 9,
+     "open_prize": 6,
+     "cam_yes": 9,
+     "cam_no": 4,
+     "cam_unknown": 1,
+     "ci90": [
+      0.61,
+      0.88
+     ],
+     "list": [
+      {
+       "morning": "2001-01-06",
+       "target": "2001-01-11",
+       "out": "prize",
+       "european_near": 0.1,
+       "american_near": 0.6
+      },
+      {
+       "morning": "2001-01-08",
+       "target": "2001-01-11",
+       "out": "prize",
+       "european_near": 0.1,
+       "american_near": 0.6
+      },
+      {
+       "morning": "2001-11-26",
+       "target": "2001-11-30",
+       "out": "prize",
+       "european_near": 0.0,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2001-11-29",
+       "target": "2001-12-05",
+       "out": "prize",
+       "european_near": 0.5,
+       "american_near": 0.6
+      },
+      {
+       "morning": "2001-12-02",
+       "target": "2001-12-05",
+       "out": "part",
+       "european_near": 0.3,
+       "american_near": 0.6
+      },
+      {
+       "morning": "2002-12-11",
+       "target": "2002-12-18",
+       "out": "prize",
+       "european_near": 0.7,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2002-12-24",
+       "target": "2002-12-29",
+       "out": "snow no view",
+       "european_near": 0.2,
+       "american_near": 0.6
+      },
+      {
+       "morning": "2003-12-07",
+       "target": "2003-12-11",
+       "out": "prize",
+       "european_near": 0.2,
+       "american_near": 0.6
+      },
+      {
+       "morning": "2003-12-26",
+       "target": "2004-01-02",
+       "out": "prize",
+       "european_near": 0.1,
+       "american_near": 0.6
+      },
+      {
+       "morning": "2004-01-28",
+       "target": "2004-02-03",
+       "out": "prize",
+       "european_near": 0.4,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2004-02-22",
+       "target": "2004-02-27",
+       "out": "prize",
+       "european_near": 0.5,
+       "american_near": 1.0
+      },
+      {
+       "morning": "2005-12-28",
+       "target": "2006-01-02",
+       "out": "nothing",
+       "european_near": 0.0,
+       "american_near": 0.6
+      },
+      {
+       "morning": "2006-01-11",
+       "target": "2006-01-14",
+       "out": "prize",
+       "european_near": 0.0,
+       "american_near": 0.6
+      },
+      {
+       "morning": "2006-02-28",
+       "target": "2006-03-04",
+       "out": "prize",
+       "european_near": 0.7,
+       "american_near": 1.0
+      },
+      {
+       "morning": "2006-03-18",
+       "target": "2006-03-21",
+       "out": "prize",
+       "european_near": 0.0,
+       "american_near": 0.6
+      },
+      {
+       "morning": "2007-02-22",
+       "target": "2007-02-25",
+       "out": "prize",
+       "european_near": 0.2,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2007-03-24",
+       "target": "2007-03-27",
+       "out": "prize",
+       "european_near": 0.0,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2007-12-15",
+       "target": "2007-12-20",
+       "out": "prize",
+       "european_near": 0.0,
+       "american_near": 0.6
+      },
+      {
+       "morning": "2008-02-17",
+       "target": "2008-02-25",
+       "out": "part",
+       "european_near": 0.4,
+       "american_near": 0.6
+      },
+      {
+       "morning": "2009-02-06",
+       "target": "2009-02-09",
+       "out": "prize",
+       "european_near": 0.6,
+       "american_near": 0.6
+      },
+      {
+       "morning": "2011-02-12",
+       "target": "2011-02-19",
+       "out": "prize",
+       "european_near": 0.8,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2012-01-17",
+       "target": "2012-01-23",
+       "out": "part",
+       "european_near": 0.1,
+       "american_near": 0.6
+      },
+      {
+       "morning": "2012-03-29",
+       "target": "2012-04-01",
+       "out": "part",
+       "european_near": 0.3,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2014-03-29",
+       "target": "2014-04-02",
+       "out": "prize",
+       "european_near": 0.5,
+       "american_near": 0.6
+      },
+      {
+       "morning": "2015-12-22",
+       "target": "2015-12-25",
+       "out": "prize",
+       "european_near": 0.2,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2016-01-02",
+       "target": "2016-01-08",
+       "out": "prize",
+       "european_near": 0.5,
+       "american_near": 0.6
+      },
+      {
+       "morning": "2016-01-27",
+       "target": "2016-02-02",
+       "out": "prize",
+       "european_near": 0.1,
+       "american_near": 0.6
+      },
+      {
+       "morning": "2016-03-03",
+       "target": "2016-03-07",
+       "out": "nothing",
+       "european_near": 0.4,
+       "american_near": 0.6
+      },
+      {
+       "morning": "2016-03-08",
+       "target": "2016-03-16",
+       "out": "nothing",
+       "european_near": 0.5,
+       "american_near": 0.6
+      },
+      {
+       "morning": "2017-03-02",
+       "target": "2017-03-06",
+       "out": "prize",
+       "european_near": 0.4,
+       "american_near": 0.6
+      }
+     ]
+    },
+    "European only": {
+     "mornings": 23,
+     "morning_prizes": 18,
+     "trips": 21,
+     "prize": 17,
+     "rate": 0.81,
+     "nothing": 0,
+     "part": 1,
+     "other": 3,
+     "in_first": 17,
+     "days": 6.1,
+     "open_of": 6,
+     "open_prize": 4,
+     "cam_yes": 5,
+     "cam_no": 2,
+     "cam_unknown": 2,
+     "ci90": [
+      0.64,
+      0.91
+     ],
+     "list": [
+      {
+       "morning": "2000-02-20",
+       "target": "2000-02-25",
+       "out": "prize",
+       "european_near": 0.7,
+       "american_near": 1.0
+      },
+      {
+       "morning": "2001-01-05",
+       "target": "2001-01-11",
+       "out": "prize",
+       "european_near": 0.6,
+       "american_near": 0.4
+      },
+      {
+       "morning": "2001-01-21",
+       "target": "2001-01-26",
+       "out": "prize",
+       "european_near": 0.8,
+       "american_near": 0.2
+      },
+      {
+       "morning": "2002-03-13",
+       "target": "2002-03-18",
+       "out": "prize",
+       "european_near": 0.8,
+       "american_near": 0.4
+      },
+      {
+       "morning": "2002-12-12",
+       "target": "2002-12-17",
+       "out": "prize",
+       "european_near": 0.7,
+       "american_near": 0.6
+      },
+      {
+       "morning": "2002-12-25",
+       "target": "2002-12-29",
+       "out": "snow no view",
+       "european_near": 0.7,
+       "american_near": 0.2
+      },
+      {
+       "morning": "2003-03-30",
+       "target": "2003-04-05",
+       "out": "prize",
+       "european_near": 0.6,
+       "american_near": 0.2
+      },
+      {
+       "morning": "2003-12-21",
+       "target": "2003-12-26",
+       "out": "prize",
+       "european_near": 0.6,
+       "american_near": 0.4
+      },
+      {
+       "morning": "2003-12-29",
+       "target": "2004-01-02",
+       "out": "prize",
+       "european_near": 0.7,
+       "american_near": 1.0
+      },
+      {
+       "morning": "2004-12-24",
+       "target": "2004-12-31",
+       "out": "snow no view",
+       "european_near": 0.8,
+       "american_near": 0.4
+      },
+      {
+       "morning": "2005-01-04",
+       "target": "2005-01-11",
+       "out": "prize",
+       "european_near": 0.7,
+       "american_near": 1.0
+      },
+      {
+       "morning": "2006-02-24",
+       "target": "2006-03-04",
+       "out": "prize",
+       "european_near": 0.9,
+       "american_near": 1.0
+      },
+      {
+       "morning": "2006-03-03",
+       "target": "2006-03-07",
+       "out": "part",
+       "european_near": 0.7,
+       "american_near": 0.0
+      },
+      {
+       "morning": "2008-01-02",
+       "target": "2008-01-08",
+       "out": "prize",
+       "european_near": 0.8,
+       "american_near": 0.8
+      },
+      {
+       "morning": "2008-01-31",
+       "target": "2008-02-03",
+       "out": "prize",
+       "european_near": 1.0,
+       "american_near": 0.2
+      },
+      {
+       "morning": "2010-01-15",
+       "target": "2010-01-22",
+       "out": "prize",
+       "european_near": 0.8,
+       "american_near": 0.2
+      },
+      {
+       "morning": "2010-12-26",
+       "target": "2010-12-30",
+       "out": "prize",
+       "european_near": 0.8,
+       "american_near": 0.2
+      },
+      {
+       "morning": "2011-02-13",
+       "target": "2011-02-20",
+       "out": "prize",
+       "european_near": 0.7,
+       "american_near": 0.4
+      },
+      {
+       "morning": "2011-03-16",
+       "target": "2011-03-22",
+       "out": "part",
+       "european_near": 0.9,
+       "american_near": 0.2
+      },
+      {
+       "morning": "2012-12-19",
+       "target": "2012-12-24",
+       "out": "prize",
+       "european_near": 0.8,
+       "american_near": 0.2
+      },
+      {
+       "morning": "2012-12-23",
+       "target": "2012-12-26",
+       "out": "prize",
+       "european_near": 0.7,
+       "american_near": 0.4
+      },
+      {
+       "morning": "2013-12-04",
+       "target": "2013-12-07",
+       "out": "prize",
+       "european_near": 0.6,
+       "american_near": 0.4
+      },
+      {
+       "morning": "2016-12-28",
+       "target": "2017-01-03",
+       "out": "snow no view",
+       "european_near": 0.7,
+       "american_near": 0.0
+      }
+     ]
+    },
+    "neither": {
+     "mornings": 342,
+     "morning_prizes": 54,
+     "trips": 202,
+     "prize": 36,
+     "rate": 0.178,
+     "nothing": 149,
+     "part": 13,
+     "other": 4,
+     "in_first": 189,
+     "days": 6.0,
+     "open_of": 93,
+     "open_prize": 16,
+     "cam_yes": 27,
+     "cam_no": 4,
+     "cam_unknown": 100,
+     "ci90": [
+      0.14,
+      0.23
+     ]
+    },
+    "ungraded": 28
+   }
+  }
+ },
+ "count_corr": {
+  "n": 16866,
+  "corr": 0.673
+ },
+ "count_grid": {
+  "E 9-10 of 10 | A 5 of 5": [
+   41,
+   24
+  ],
+  "E 9-10 of 10 | A 3-4 of 5": [
+   49,
+   38
+  ],
+  "E 9-10 of 10 | A 1-2 of 5": [
+   21,
+   15
+  ],
+  "E 9-10 of 10 | A 0 of 5": [
+   7,
+   3
+  ],
+  "E 6-8 of 10 | A 5 of 5": [
+   59,
+   31
+  ],
+  "E 6-8 of 10 | A 3-4 of 5": [
+   109,
+   63
+  ],
+  "E 6-8 of 10 | A 1-2 of 5": [
+   119,
+   62
+  ],
+  "E 6-8 of 10 | A 0 of 5": [
+   58,
+   16
+  ],
+  "E 3-5 of 10 | A 5 of 5": [
+   33,
+   7
+  ],
+  "E 3-5 of 10 | A 3-4 of 5": [
+   144,
+   52
+  ],
+  "E 3-5 of 10 | A 1-2 of 5": [
+   336,
+   87
+  ],
+  "E 3-5 of 10 | A 0 of 5": [
+   282,
+   51
+  ],
+  "E 0-2 of 10 | A 5 of 5": [
+   9,
+   3
+  ],
+  "E 0-2 of 10 | A 3-4 of 5": [
+   157,
+   44
+  ],
+  "E 0-2 of 10 | A 1-2 of 5": [
+   976,
+   169
+  ],
+  "E 0-2 of 10 | A 0 of 5": [
+   14466,
+   299
+  ]
+ },
+ "brier": {
+  "European": 0.0454,
+  "American 5": 0.0503,
+  "mean of the two": 0.044,
+  "base rate always": 0.0539
+ },
+ "american_strong": [
+  {
+   "decided": "2017-01-16",
+   "american": "19 of 21",
+   "target": "2017-01-24",
+   "out": "prize",
+   "european_same_target": "8 of 10",
+   "european_timing_ok": true,
+   "european_best_any_target": "8 of 10 (+8 d)"
+  },
+  {
+   "decided": "2017-03-02",
+   "american": "21 of 21",
+   "target": "2017-03-06",
+   "out": "prize",
+   "european_same_target": "4 of 10",
+   "european_timing_ok": true,
+   "european_best_any_target": "4 of 10 (+3 d)"
+  },
+  {
+   "decided": "2018-02-26",
+   "american": "21 of 21",
+   "target": "2018-03-03",
+   "out": "prize",
+   "european_same_target": null,
+   "european_timing_ok": null,
+   "european_best_any_target": null
+  },
+  {
+   "decided": "2020-01-13",
+   "american": "19 of 21",
+   "target": "2020-01-16",
+   "out": "prize",
+   "european_same_target": "5 of 10",
+   "european_timing_ok": false,
+   "european_best_any_target": "5 of 10 (+3 d)"
+  },
+  {
+   "decided": "2021-12-10",
+   "american": "30 of 31",
+   "target": "2021-12-15",
+   "out": "prize",
+   "european_same_target": null,
+   "european_timing_ok": null,
+   "european_best_any_target": null
+  },
+  {
+   "decided": "2024-02-27",
+   "american": "28 of 31",
+   "target": "2024-03-03",
+   "out": "prize",
+   "european_same_target": null,
+   "european_timing_ok": null,
+   "european_best_any_target": null
+  },
+  {
+   "decided": "2025-03-10",
+   "american": "29 of 31",
+   "target": "2025-03-14",
+   "out": "prize",
+   "european_same_target": null,
+   "european_timing_ok": null,
+   "european_best_any_target": null
+  },
+  {
+   "decided": "2026-02-13",
+   "american": "29 of 31",
+   "target": "2026-02-19",
+   "out": "prize",
+   "european_same_target": null,
+   "european_timing_ok": null,
+   "european_best_any_target": null
+  }
+ ],
+ "american_big": {
+  "strong": {
+   "trips": 8,
+   "prize": 8,
+   "rate": 1.0,
+   "nothing": 0,
+   "part": 0,
+   "other": 0,
+   "in_first": 8,
+   "days": 5.0,
+   "open_of": 8,
+   "open_prize": 7,
+   "cam_yes": 7,
+   "cam_no": 1,
+   "cam_unknown": 0
+  },
+  "six": {
+   "trips": 15,
+   "prize": 12,
+   "rate": 0.8,
+   "nothing": 0,
+   "part": 1,
+   "other": 2,
+   "in_first": 15,
+   "days": 5.9,
+   "open_of": 15,
+   "open_prize": 9,
+   "cam_yes": 13,
+   "cam_no": 2,
+   "cam_unknown": 0
+  }
+ },
+ "big_by_set": {
+  "gefs11": {
+   "strong": {
+    "trips": 4,
+    "prize": 4,
+    "rate": 1.0,
+    "nothing": 0,
+    "part": 0,
+    "other": 0,
+    "in_first": 4,
+    "days": 5.0,
+    "open_of": 4,
+    "open_prize": 4,
+    "cam_yes": 3,
+    "cam_no": 1,
+    "cam_unknown": 0
+   },
+   "six": {
+    "trips": 6,
+    "prize": 5,
+    "rate": 0.833,
+    "nothing": 0,
+    "part": 0,
+    "other": 1,
+    "in_first": 6,
+    "days": 5.5,
+    "open_of": 6,
+    "open_prize": 5,
+    "cam_yes": 5,
+    "cam_no": 1,
+    "cam_unknown": 0
+   }
+  },
+  "gefs": {
+   "strong": {
+    "trips": 4,
+    "prize": 4,
+    "rate": 1.0,
+    "nothing": 0,
+    "part": 0,
+    "other": 0,
+    "in_first": 4,
+    "days": 5.0,
+    "open_of": 4,
+    "open_prize": 3,
+    "cam_yes": 4,
+    "cam_no": 0,
+    "cam_unknown": 0
+   },
+   "six": {
+    "trips": 9,
+    "prize": 7,
+    "rate": 0.778,
+    "nothing": 0,
+    "part": 1,
+    "other": 1,
+    "in_first": 9,
+    "days": 6.1,
+    "open_of": 9,
+    "open_prize": 4,
+    "cam_yes": 8,
+    "cam_no": 1,
+    "cam_unknown": 0
+   }
+  }
+ },
+ "r5": {
+  "5 of 5": {
+   "trips": 5,
+   "prize": 5,
+   "rate": 1.0,
+   "nothing": 0,
+   "part": 0,
+   "other": 0,
+   "in_first": 3,
+   "days": 5.2,
+   "open_of": 0,
+   "open_prize": 0,
+   "cam_yes": 2,
+   "cam_no": 0,
+   "cam_unknown": 0
+  },
+  "4+ of 5": {
+   "trips": 18,
+   "prize": 17,
+   "rate": 0.944,
+   "nothing": 0,
+   "part": 1,
+   "other": 0,
+   "in_first": 17,
+   "days": 5.7,
+   "open_of": 9,
+   "open_prize": 8,
+   "cam_yes": 13,
+   "cam_no": 0,
+   "cam_unknown": 0
+  },
+  "3+ of 5": {
+   "trips": 38,
+   "prize": 30,
+   "rate": 0.789,
+   "nothing": 3,
+   "part": 3,
+   "other": 2,
+   "in_first": 37,
+   "days": 6.2,
+   "open_of": 18,
+   "open_prize": 13,
+   "cam_yes": 21,
+   "cam_no": 4,
+   "cam_unknown": 0
+  }
+ },
+ "all_strong_storms": [
+  {
+   "first": "2000-02-18",
+   "sets": [
+    "E"
+   ],
+   "outs": [
+    "prize"
+   ]
+  },
+  {
+   "first": "2002-12-17",
+   "sets": [
+    "R5"
+   ],
+   "outs": [
+    "prize"
+   ]
+  },
+  {
+   "first": "2004-02-22",
+   "sets": [
+    "R5"
+   ],
+   "outs": [
+    "prize"
+   ]
+  },
+  {
+   "first": "2006-02-24",
+   "sets": [
+    "E",
+    "R5"
+   ],
+   "outs": [
+    "prize",
+    "prize"
+   ]
+  },
+  {
+   "first": "2007-02-19",
+   "sets": [
+    "R5"
+   ],
+   "outs": [
+    "prize"
+   ]
+  },
+  {
+   "first": "2008-01-01",
+   "sets": [
+    "E"
+   ],
+   "outs": [
+    "prize"
+   ]
+  },
+  {
+   "first": "2008-01-31",
+   "sets": [
+    "E"
+   ],
+   "outs": [
+    "prize"
+   ]
+  },
+  {
+   "first": "2008-12-19",
+   "sets": [
+    "E",
+    "R5"
+   ],
+   "outs": [
+    "prize",
+    "prize"
+   ]
+  },
+  {
+   "first": "2011-02-22",
+   "sets": [
+    "E"
+   ],
+   "outs": [
+    "prize"
+   ]
+  },
+  {
+   "first": "2011-03-16",
+   "sets": [
+    "E"
+   ],
+   "outs": [
+    "part"
+   ]
+  },
+  {
+   "first": "2017-01-16",
+   "sets": [
+    "big"
+   ],
+   "outs": [
+    "prize"
+   ]
+  },
+  {
+   "first": "2017-03-02",
+   "sets": [
+    "big"
+   ],
+   "outs": [
+    "prize"
+   ]
+  },
+  {
+   "first": "2018-02-26",
+   "sets": [
+    "big"
+   ],
+   "outs": [
+    "prize"
+   ]
+  },
+  {
+   "first": "2019-01-30",
+   "sets": [
+    "E"
+   ],
+   "outs": [
+    "prize"
+   ]
+  },
+  {
+   "first": "2020-01-13",
+   "sets": [
+    "big"
+   ],
+   "outs": [
+    "prize"
+   ]
+  },
+  {
+   "first": "2021-12-10",
+   "sets": [
+    "big"
+   ],
+   "outs": [
+    "prize"
+   ]
+  },
+  {
+   "first": "2024-02-27",
+   "sets": [
+    "big"
+   ],
+   "outs": [
+    "prize"
+   ]
+  },
+  {
+   "first": "2025-03-10",
+   "sets": [
+    "big"
+   ],
+   "outs": [
+    "prize"
+   ]
+  },
+  {
+   "first": "2026-02-13",
+   "sets": [
+    "big"
+   ],
+   "outs": [
+    "prize"
+   ]
+  }
+ ],
+ "good_storms": {
+  "n": 61,
+  "list": [
+   {
+    "days": [
+     "2000-02-28"
+    ],
+    "inches": 11.0,
+    "winter": 2000,
+    "e9": "caught",
+    "e6": "caught",
+    "r8": "count reached 3 in 10 but not the bar",
+    "r6": "caught"
+   },
+   {
+    "days": [
+     "2001-01-25",
+     "2001-01-27"
+    ],
+    "inches": 17.0,
+    "winter": 2001,
+    "e9": "count reached 3 in 10 but not the bar",
+    "e6": "caught",
+    "r8": "at the bar with the snow 3+ days off, not on the last workable morning",
+    "r6": "at the bar with the snow 3+ days off, not on the last workable morning"
+   },
+   {
+    "days": [
+     "2001-02-13"
+    ],
+    "inches": 24.0,
+    "winter": 2001,
+    "e9": "at the bar only when too late (snow today or tomorrow in the forecast)",
+    "e6": "at the bar with the snow 3+ days off, not on the last workable morning",
+    "r8": "at the bar with the snow 3+ days off, not on the last workable morning",
+    "r6": "at the bar with the snow 3+ days off, not on the last workable morning"
+   },
+   {
+    "days": [
+     "2001-12-03"
+    ],
+    "inches": 7.0,
+    "winter": 2002,
+    "e9": "count reached 3 in 10 but not the bar",
+    "e6": "at the bar only when too late (snow today or tomorrow in the forecast)",
+    "r8": "caught",
+    "r6": "caught"
+   },
+   {
+    "days": [
+     "2001-12-21"
+    ],
+    "inches": 10.0,
+    "winter": 2002,
+    "e9": "count reached 3 in 10 but not the bar",
+    "e6": "count reached 3 in 10 but not the bar",
+    "r8": "count reached 3 in 10 but not the bar",
+    "r6": "count reached 3 in 10 but not the bar"
+   },
+   {
+    "days": [
+     "2002-12-18"
+    ],
+    "inches": 9.0,
+    "winter": 2003,
+    "e9": "at the bar with the snow 3+ days off, not on the last workable morning",
+    "e6": "caught",
+    "r8": "caught",
+    "r6": "caught"
+   },
+   {
+    "days": [
+     "2002-12-21"
+    ],
+    "inches": 9.0,
+    "winter": 2003,
+    "e9": "at the bar with the snow 3+ days off, not on the last workable morning",
+    "e6": "caught",
+    "r8": "caught",
+    "r6": "caught"
+   },
+   {
+    "days": [
+     "2003-04-03",
+     "2003-04-05"
+    ],
+    "inches": 10.0,
+    "winter": 2003,
+    "e9": "count reached 3 in 10 but not the bar",
+    "e6": "caught",
+    "r8": "count reached 3 in 10 but not the bar",
+    "r6": "at the bar with the snow 3+ days off, not on the last workable morning"
+   },
+   {
+    "days": [
+     "2003-11-04"
+    ],
+    "inches": 6.5,
+    "winter": 2004,
+    "e9": "before 1 November or after March",
+    "e6": "before 1 November or after March",
+    "r8": "before 1 November or after March",
+    "r6": "before 1 November or after March"
+   },
+   {
+    "days": [
+     "2003-12-11"
+    ],
+    "inches": 5.0,
+    "winter": 2004,
+    "e9": "count never reached 3 in 10",
+    "e6": "count never reached 3 in 10",
+    "r8": "at the bar only when too late (snow today or tomorrow in the forecast)",
+    "r6": "caught"
+   },
+   {
+    "days": [
+     "2003-12-26"
+    ],
+    "inches": 7.0,
+    "winter": 2004,
+    "e9": "count reached 3 in 10 but not the bar",
+    "e6": "caught",
+    "r8": "count reached 3 in 10 but not the bar",
+    "r6": "at the bar with the snow 3+ days off, not on the last workable morning"
+   },
+   {
+    "days": [
+     "2004-01-03"
+    ],
+    "inches": 11.5,
+    "winter": 2004,
+    "e9": "count reached 3 in 10 but not the bar",
+    "e6": "caught",
+    "r8": "at the bar only when too late (snow today or tomorrow in the forecast)",
+    "r6": "caught"
+   },
+   {
+    "days": [
+     "2004-02-04"
+    ],
+    "inches": 8.0,
+    "winter": 2004,
+    "e9": "count reached 3 in 10 but not the bar",
+    "e6": "caught",
+    "r8": "caught",
+    "r6": "caught"
+   },
+   {
+    "days": [
+     "2004-02-27"
+    ],
+    "inches": 5.0,
+    "winter": 2004,
+    "e9": "count reached 3 in 10 but not the bar",
+    "e6": "at the bar with the snow 3+ days off, not on the last workable morning",
+    "r8": "caught",
+    "r6": "caught"
+   },
+   {
+    "days": [
+     "2005-01-12"
+    ],
+    "inches": 6.0,
+    "winter": 2005,
+    "e9": "at the bar only when too late (snow today or tomorrow in the forecast)",
+    "e6": "caught",
+    "r8": "at the bar with the snow 3+ days off, not on the last workable morning",
+    "r6": "at the bar with the snow 3+ days off, not on the last workable morning"
+   },
+   {
+    "days": [
+     "2006-01-15"
+    ],
+    "inches": 7.0,
+    "winter": 2006,
+    "e9": "count reached 3 in 10 but not the bar",
+    "e6": "count reached 3 in 10 but not the bar",
+    "r8": "count reached 3 in 10 but not the bar",
+    "r6": "caught"
+   },
+   {
+    "days": [
+     "2006-03-04"
+    ],
+    "inches": 19.0,
+    "winter": 2006,
+    "e9": "caught",
+    "e6": "caught",
+    "r8": "caught",
+    "r6": "caught"
+   },
+   {
+    "days": [
+     "2006-03-15"
+    ],
+    "inches": 11.0,
+    "winter": 2006,
+    "e9": "count never reached 3 in 10",
+    "e6": "count never reached 3 in 10",
+    "r8": "at the bar only when too late (snow today or tomorrow in the forecast)",
+    "r6": "at the bar only when too late (snow today or tomorrow in the forecast)"
+   },
+   {
+    "days": [
+     "2006-03-21"
+    ],
+    "inches": 12.0,
+    "winter": 2006,
+    "e9": "count never reached 3 in 10",
+    "e6": "count never reached 3 in 10",
+    "r8": "count reached 3 in 10 but not the bar",
+    "r6": "caught"
+   },
+   {
+    "days": [
+     "2007-02-24"
+    ],
+    "inches": 11.0,
+    "winter": 2007,
+    "e9": "at the bar with the snow 3+ days off, not on the last workable morning",
+    "e6": "caught",
+    "r8": "caught",
+    "r6": "caught"
+   },
+   {
+    "days": [
+     "2007-03-01"
+    ],
+    "inches": 11.0,
+    "winter": 2007,
+    "e9": "at the bar only when too late (snow today or tomorrow in the forecast)",
+    "e6": "at the bar only when too late (snow today or tomorrow in the forecast)",
+    "r8": "at the bar with the snow 3+ days off, not on the last workable morning",
+    "r6": "at the bar with the snow 3+ days off, not on the last workable morning"
+   },
+   {
+    "days": [
+     "2007-03-28"
+    ],
+    "inches": 5.0,
+    "winter": 2007,
+    "e9": "count reached 3 in 10 but not the bar",
+    "e6": "count reached 3 in 10 but not the bar",
+    "r8": "caught",
+    "r6": "caught"
+   },
+   {
+    "days": [
+     "2008-01-07"
+    ],
+    "inches": 16.0,
+    "winter": 2008,
+    "e9": "caught",
+    "e6": "caught",
+    "r8": "caught",
+    "r6": "caught"
+   },
+   {
+    "days": [
+     "2008-02-04"
+    ],
+    "inches": 10.0,
+    "winter": 2008,
+    "e9": "caught",
+    "e6": "caught",
+    "r8": "at the bar only when too late (snow today or tomorrow in the forecast)",
+    "r6": "at the bar only when too late (snow today or tomorrow in the forecast)"
+   },
+   {
+    "days": [
+     "2008-12-16"
+    ],
+    "inches": 19.1,
+    "winter": 2009,
+    "e9": "at the bar only when too late (snow today or tomorrow in the forecast)",
+    "e6": "at the bar only when too late (snow today or tomorrow in the forecast)",
+    "r8": "at the bar only when too late (snow today or tomorrow in the forecast)",
+    "r6": "at the bar only when too late (snow today or tomorrow in the forecast)"
+   },
+   {
+    "days": [
+     "2008-12-26"
+    ],
+    "inches": 10.0,
+    "winter": 2009,
+    "e9": "caught",
+    "e6": "caught",
+    "r8": "caught",
+    "r6": "caught"
+   },
+   {
+    "days": [
+     "2009-02-10",
+     "2009-02-12"
+    ],
+    "inches": 10.0,
+    "winter": 2009,
+    "e9": "at the bar only when too late (snow today or tomorrow in the forecast)",
+    "e6": "at the bar only when too late (snow today or tomorrow in the forecast)",
+    "r8": "at the bar with the snow 3+ days off, not on the last workable morning",
+    "r6": "caught"
+   },
+   {
+    "days": [
+     "2009-02-18"
+    ],
+    "inches": 12.5,
+    "winter": 2009,
+    "e9": "at the bar only when too late (snow today or tomorrow in the forecast)",
+    "e6": "at the bar only when too late (snow today or tomorrow in the forecast)",
+    "r8": "at the bar only when too late (snow today or tomorrow in the forecast)",
+    "r6": "at the bar only when too late (snow today or tomorrow in the forecast)"
+   },
+   {
+    "days": [
+     "2009-12-08"
+    ],
+    "inches": 12.0,
+    "winter": 2010,
+    "e9": "count reached 3 in 10 but not the bar",
+    "e6": "count reached 3 in 10 but not the bar",
+    "r8": "count reached 3 in 10 but not the bar",
+    "r6": "at the bar only when too late (snow today or tomorrow in the forecast)"
+   },
+   {
+    "days": [
+     "2010-01-23"
+    ],
+    "inches": 25.9,
+    "winter": 2010,
+    "e9": "at the bar only when too late (snow today or tomorrow in the forecast)",
+    "e6": "caught",
+    "r8": "at the bar only when too late (snow today or tomorrow in the forecast)",
+    "r6": "at the bar only when too late (snow today or tomorrow in the forecast)"
+   },
+   {
+    "days": [
+     "2010-03-05"
+    ],
+    "inches": 6.0,
+    "winter": 2010,
+    "e9": "at the bar only when too late (snow today or tomorrow in the forecast)",
+    "e6": "at the bar only when too late (snow today or tomorrow in the forecast)",
+    "r8": "at the bar only when too late (snow today or tomorrow in the forecast)",
+    "r6": "at the bar only when too late (snow today or tomorrow in the forecast)"
+   },
+   {
+    "days": [
+     "2010-04-06"
+    ],
+    "inches": 10.0,
+    "winter": 2010,
+    "e9": "before 1 November or after March",
+    "e6": "before 1 November or after March",
+    "r8": "before 1 November or after March",
+    "r6": "before 1 November or after March"
+   },
+   {
+    "days": [
+     "2010-11-24"
+    ],
+    "inches": 15.0,
+    "winter": 2011,
+    "e9": "at the bar with the snow 3+ days off, not on the last workable morning",
+    "e6": "caught",
+    "r8": "caught",
+    "r6": "caught"
+   },
+   {
+    "days": [
+     "2010-11-28"
+    ],
+    "inches": 6.0,
+    "winter": 2011,
+    "e9": "count reached 3 in 10 but not the bar",
+    "e6": "count reached 3 in 10 but not the bar",
+    "r8": "count never reached 3 in 10",
+    "r6": "count never reached 3 in 10"
+   },
+   {
+    "days": [
+     "2011-01-03"
+    ],
+    "inches": 6.1,
+    "winter": 2011,
+    "e9": "count reached 3 in 10 but not the bar",
+    "e6": "at the bar only when too late (snow today or tomorrow in the forecast)",
+    "r8": "count never reached 3 in 10",
+    "r6": "count never reached 3 in 10"
+   },
+   {
+    "days": [
+     "2011-02-20"
+    ],
+    "inches": 12.5,
+    "winter": 2011,
+    "e9": "at the bar only when too late (snow today or tomorrow in the forecast)",
+    "e6": "caught",
+    "r8": "caught",
+    "r6": "caught"
+   },
+   {
+    "days": [
+     "2011-02-26"
+    ],
+    "inches": 10.0,
+    "winter": 2011,
+    "e9": "caught",
+    "e6": "caught",
+    "r8": "caught",
+    "r6": "caught"
+   },
+   {
+    "days": [
+     "2012-02-15"
+    ],
+    "inches": 10.0,
+    "winter": 2012,
+    "e9": "count reached 3 in 10 but not the bar",
+    "e6": "count reached 3 in 10 but not the bar",
+    "r8": "count never reached 3 in 10",
+    "r6": "count never reached 3 in 10"
+   },
+   {
+    "days": [
+     "2012-03-19"
+    ],
+    "inches": 22.0,
+    "winter": 2012,
+    "e9": "at the bar with the snow 3+ days off, not on the last workable morning",
+    "e6": "caught",
+    "r8": "caught",
+    "r6": "caught"
+   },
+   {
+    "days": [
+     "2012-11-11"
+    ],
+    "inches": 6.5,
+    "winter": 2013,
+    "e9": "count reached 3 in 10 but not the bar",
+    "e6": "count reached 3 in 10 but not the bar",
+    "r8": "count never reached 3 in 10",
+    "r6": "count never reached 3 in 10"
+   },
+   {
+    "days": [
+     "2012-12-24"
+    ],
+    "inches": 8.5,
+    "winter": 2013,
+    "e9": "at the bar only when too late (snow today or tomorrow in the forecast)",
+    "e6": "caught",
+    "r8": "at the bar with the snow 3+ days off, not on the last workable morning",
+    "r6": "at the bar with the snow 3+ days off, not on the last workable morning"
+   },
+   {
+    "days": [
+     "2013-12-08"
+    ],
+    "inches": 16.0,
+    "winter": 2014,
+    "e9": "count reached 3 in 10 but not the bar",
+    "e6": "caught",
+    "r8": "count reached 3 in 10 but not the bar",
+    "r6": "count reached 3 in 10 but not the bar"
+   },
+   {
+    "days": [
+     "2014-04-03"
+    ],
+    "inches": 7.5,
+    "winter": 2014,
+    "e9": "count reached 3 in 10 but not the bar",
+    "e6": "at the bar only when too late (snow today or tomorrow in the forecast)",
+    "r8": "count reached 3 in 10 but not the bar",
+    "r6": "caught"
+   },
+   {
+    "days": [
+     "2015-12-25"
+    ],
+    "inches": 11.1,
+    "winter": 2016,
+    "e9": "count reached 3 in 10 but not the bar",
+    "e6": "at the bar only when too late (snow today or tomorrow in the forecast)",
+    "r8": "caught",
+    "r6": "caught"
+   },
+   {
+    "days": [
+     "2016-01-08"
+    ],
+    "inches": 9.1,
+    "winter": 2016,
+    "e9": "at the bar only when too late (snow today or tomorrow in the forecast)",
+    "e6": "at the bar only when too late (snow today or tomorrow in the forecast)",
+    "r8": "at the bar only when too late (snow today or tomorrow in the forecast)",
+    "r6": "caught"
+   },
+   {
+    "days": [
+     "2016-02-01"
+    ],
+    "inches": 5.8,
+    "winter": 2016,
+    "e9": "count never reached 3 in 10",
+    "e6": "count never reached 3 in 10",
+    "r8": "at the bar with the snow 3+ days off, not on the last workable morning",
+    "r6": "caught"
+   },
+   {
+    "days": [
+     "2017-01-13"
+    ],
+    "inches": 11.0,
+    "winter": 2017,
+    "e9": "no run on the last workable morning",
+    "e6": "no run on the last workable morning",
+    "r8": "at the bar only when too late (snow today or tomorrow in the forecast)",
+    "r6": "at the bar only when too late (snow today or tomorrow in the forecast)"
+   },
+   {
+    "days": [
+     "2017-01-24"
+    ],
+    "inches": 27.2,
+    "winter": 2017,
+    "e9": "at the bar only when too late (snow today or tomorrow in the forecast)",
+    "e6": "caught",
+    "r8": "caught",
+    "r6": "caught"
+   },
+   {
+    "days": [
+     "2017-03-07"
+    ],
+    "inches": 8.7,
+    "winter": 2017,
+    "e9": "at the bar only when too late (snow today or tomorrow in the forecast)",
+    "e6": "at the bar only when too late (snow today or tomorrow in the forecast)",
+    "r8": "at the bar with the snow 3+ days off, not on the last workable morning",
+    "r6": "caught"
+   },
+   {
+    "days": [
+     "2018-02-23"
+    ],
+    "inches": 8.5,
+    "winter": 2018,
+    "e9": "count never reached 3 in 10",
+    "e6": "count never reached 3 in 10",
+    "r8": "count never reached 3 in 10",
+    "r6": "count never reached 3 in 10"
+   },
+   {
+    "days": [
+     "2018-03-04"
+    ],
+    "inches": 18.8,
+    "winter": 2018,
+    "e9": "no run on the last workable morning",
+    "e6": "no run on the last workable morning",
+    "r8": "at the bar with the snow 3+ days off, not on the last workable morning",
+    "r6": "caught"
+   },
+   {
+    "days": [
+     "2018-03-17"
+    ],
+    "inches": 9.0,
+    "winter": 2018,
+    "e9": "count reached 3 in 10 but not the bar",
+    "e6": "at the bar only when too late (snow today or tomorrow in the forecast)",
+    "r8": "at the bar only when too late (snow today or tomorrow in the forecast)",
+    "r6": "at the bar only when too late (snow today or tomorrow in the forecast)"
+   },
+   {
+    "days": [
+     "2018-12-02"
+    ],
+    "inches": 11.0,
+    "winter": 2019,
+    "e9": "count reached 3 in 10 but not the bar",
+    "e6": "count reached 3 in 10 but not the bar",
+    "r8": "at the bar only when too late (snow today or tomorrow in the forecast)",
+    "r6": "at the bar only when too late (snow today or tomorrow in the forecast)"
+   },
+   {
+    "days": [
+     "2019-02-06"
+    ],
+    "inches": 25.5,
+    "winter": 2019,
+    "e9": "caught",
+    "e6": "caught",
+    "r8": "caught",
+    "r6": "caught"
+   },
+   {
+    "days": [
+     "2019-02-11"
+    ],
+    "inches": 22.5,
+    "winter": 2019,
+    "e9": "caught",
+    "e6": "caught",
+    "r8": "caught",
+    "r6": "caught"
+   },
+   {
+    "days": [
+     "2019-02-18"
+    ],
+    "inches": 12.2,
+    "winter": 2019,
+    "e9": "at the bar only when too late (snow today or tomorrow in the forecast)",
+    "e6": "at the bar only when too late (snow today or tomorrow in the forecast)",
+    "r8": "at the bar only when too late (snow today or tomorrow in the forecast)",
+    "r6": "at the bar with the snow 3+ days off, not on the last workable morning"
+   },
+   {
+    "days": [
+     "2020-04-07"
+    ],
+    "inches": 9.0,
+    "winter": 2020,
+    "e9": "before 1 November or after March",
+    "e6": "before 1 November or after March",
+    "r8": null,
+    "r6": null
+   },
+   {
+    "days": [
+     "2021-01-30"
+    ],
+    "inches": 13.5,
+    "winter": 2021,
+    "e9": "no run on the last workable morning",
+    "e6": "no run on the last workable morning",
+    "r8": null,
+    "r6": null
+   },
+   {
+    "days": [
+     "2021-12-15"
+    ],
+    "inches": 11.0,
+    "winter": 2022,
+    "e9": "no run on the last workable morning",
+    "e6": "no run on the last workable morning",
+    "r8": null,
+    "r6": null
+   },
+   {
+    "days": [
+     "2021-12-26"
+    ],
+    "inches": 9.5,
+    "winter": 2022,
+    "e9": "no run on the last workable morning",
+    "e6": "no run on the last workable morning",
+    "r8": null,
+    "r6": null
+   },
+   {
+    "days": [
+     "2021-12-30"
+    ],
+    "inches": 12.0,
+    "winter": 2022,
+    "e9": "no run on the last workable morning",
+    "e6": "no run on the last workable morning",
+    "r8": null,
+    "r6": null
+   }
+  ],
+  "why": {
+   "e9": {
+    "count reached 3 in 10 but not the bar": 20,
+    "at the bar only when too late (snow today or tomorrow in the forecast)": 14,
+    "caught": 8,
+    "no run on the last workable morning": 6,
+    "at the bar with the snow 3+ days off, not on the last workable morning": 5,
+    "count never reached 3 in 10": 5,
+    "before 1 November or after March": 3
+   },
+   "e6": {
+    "caught": 24,
+    "at the bar only when too late (snow today or tomorrow in the forecast)": 13,
+    "count reached 3 in 10 but not the bar": 8,
+    "no run on the last workable morning": 6,
+    "count never reached 3 in 10": 5,
+    "before 1 November or after March": 3,
+    "at the bar with the snow 3+ days off, not on the last workable morning": 2
+   },
+   "r8": {
+    "caught": 18,
+    "at the bar only when too late (snow today or tomorrow in the forecast)": 13,
+    "count reached 3 in 10 but not the bar": 9,
+    "at the bar with the snow 3+ days off, not on the last workable morning": 9,
+    "count never reached 3 in 10": 5,
+    "before 1 November or after March": 2
+   },
+   "r6": {
+    "caught": 29,
+    "at the bar only when too late (snow today or tomorrow in the forecast)": 10,
+    "at the bar with the snow 3+ days off, not on the last workable morning": 8,
+    "count never reached 3 in 10": 5,
+    "count reached 3 in 10 but not the bar": 2,
+    "before 1 November or after March": 2
+   }
+  },
+  "why_same": {
+   "e9": {
+    "count reached 3 in 10 but not the bar": 20,
+    "at the bar only when too late (snow today or tomorrow in the forecast)": 14,
+    "caught": 8,
+    "at the bar with the snow 3+ days off, not on the last workable morning": 5,
+    "count never reached 3 in 10": 5,
+    "before 1 November or after March": 2
+   },
+   "e6": {
+    "caught": 24,
+    "at the bar only when too late (snow today or tomorrow in the forecast)": 13,
+    "count reached 3 in 10 but not the bar": 8,
+    "count never reached 3 in 10": 5,
+    "at the bar with the snow 3+ days off, not on the last workable morning": 2,
+    "before 1 November or after March": 2
+   },
+   "r8": {
+    "caught": 18,
+    "at the bar only when too late (snow today or tomorrow in the forecast)": 12,
+    "count reached 3 in 10 but not the bar": 9,
+    "at the bar with the snow 3+ days off, not on the last workable morning": 8,
+    "count never reached 3 in 10": 5,
+    "before 1 November or after March": 2
+   },
+   "r6": {
+    "caught": 28,
+    "at the bar only when too late (snow today or tomorrow in the forecast)": 9,
+    "at the bar with the snow 3+ days off, not on the last workable morning": 8,
+    "count never reached 3 in 10": 5,
+    "count reached 3 in 10 but not the bar": 2,
+    "before 1 November or after March": 2
+   }
+  },
+  "overlap_6": {
+   "n": 54,
+   "both": 16,
+   "e_only": 8,
+   "r_only": 12,
+   "neither": 18
+  }
+ }
+}

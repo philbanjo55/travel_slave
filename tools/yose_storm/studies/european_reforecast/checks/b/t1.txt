@@ -1,0 +1,461 @@
+======= strong_trips
+
+## 2000-02-18 9 of 10 fly 2000-02-19 stay 2000-02-20..2000-02-28 aimed 2000-02-25 | study prize ['2000-02-28'] cam unknown [None, None, None, None, None, None, None, None, None] infirst True openprize None | MINE ['2000-02-28'] SAME
+  2000-02-16 V  0.0 dep  0 pr  4.3 | H  0.0 dep  0 pr  5.8 | use  0.0V | lowcl  82.0 pm  7.8 | open - |         | nolabel
+  2000-02-17 V  0.0 dep  0 pr 10.7 | H  0.0 dep  0 pr 10.7 | use  0.0V | lowcl  71.7 pm  0.1 | open - |         | nolabel
+  2000-02-18 V  0.0 dep  0 pr  0.0 | H  0.0 dep  0 pr  0.0 | use  0.0V | lowcl   0.0 pm  0.0 | open - | CLEAR   | nolabel
+F 2000-02-19 V  0.0 dep  0 pr  0.0 | H  0.0 dep  0 pr  0.0 | use  0.0V | lowcl   0.0 pm  0.0 | open - | CLEAR   | nolabel
+> 2000-02-20 V  0.0 dep  0 pr  1.5 | H  0.0 dep  0 pr  0.5 | use  0.0V | lowcl  46.4 pm  3.2 | open - |         | nolabel
+> 2000-02-21 V  0.0 dep  0 pr 15.2 | H  0.0 dep  0 pr  9.9 | use  0.0V | lowcl  17.0 pm  0.2 | open - | CLEAR   | nolabel
+> 2000-02-22 V  0.0 dep  0 pr  0.0 | H  0.0 dep  0 pr  0.8 | use  0.0V | lowcl  42.7 pm  3.3 | open - |         | nolabel
+> 2000-02-23 V  2.0 dep  0 pr 27.9 | H  4.0 dep  4 pr 28.4 | use  2.0V | lowcl  49.7 pm  8.3 | open - |         | nolabel
+> 2000-02-24 V  0.0 dep  0 pr  9.9 | H  1.0 dep  4 pr  4.6 | use  0.0V | lowcl  46.3 pm  0.0 | open - | CLEAR   | nolabel
+> 2000-02-25 V   .  dep  0 pr  2.8 | H  1.0 dep  4 pr  2.8 | use  1.0H | lowcl   2.9 pm  0.0 | open - | CLEAR   | nolabel
+> 2000-02-26 V  0.0 dep  0 pr  0.0 | H  0.0 dep  0 pr  0.0 | use  0.0V | lowcl  27.7 pm  0.0 | open - | CLEAR   | nolabel
+> 2000-02-27 V  4.0 dep  0 pr 40.9 | H  3.0 dep  3 pr 49.3 | use  4.0V | lowcl  71.1 pm 19.7 | open - |         | nolabel
+> 2000-02-28 V  7.0 dep  0 pr 26.9 | H  6.0 dep  8 pr 34.0 | use  7.0V | lowcl  48.9 pm  0.0 | open - | CLEAR PRIZE  | nolabel
+  2000-02-29 V  0.0 dep  0 pr  4.1 | H  0.0 dep  3 pr  0.0 | use  0.0V | lowcl  88.9 pm 10.9 | open - |         | nolabel
+  2000-03-01 V  0.0 dep  0 pr  4.1 | H  0.0 dep  3 pr 16.3 | use  0.0V | lowcl   3.9 pm  0.0 | open - | CLEAR   | nolabel
+
+## 2006-02-24 9 of 10 fly 2006-02-25 stay 2006-02-26..2006-03-05 aimed 2006-03-04 | study prize ['2006-03-04'] cam unknown [None, None, None, None, None, None, None, None] infirst True openprize None | MINE ['2006-03-04'] SAME
+  2006-02-22 V   .  dep .  pr  .   | H  0.0 dep  0 pr  0.0 | use  0.0H | lowcl   0.0 pm  0.0 | open - | CLEAR   | nolabel
+  2006-02-23 V   .  dep .  pr  .   | H  0.0 dep  0 pr  0.0 | use  0.0H | lowcl   0.0 pm  0.0 | open - | CLEAR   | nolabel
+  2006-02-24 V   .  dep .  pr  .   | H  0.0 dep  0 pr  0.0 | use  0.0H | lowcl   0.0 pm  0.0 | open - | CLEAR   | nolabel
+F 2006-02-25 V   .  dep .  pr  .   | H  0.0 dep  0 pr  0.0 | use  0.0H | lowcl   0.0 pm  0.0 | open - | CLEAR   | nolabel
+> 2006-02-26 V  0.0 dep .  pr  0.0 | H  0.0 dep  0 pr  0.0 | use  0.0V | lowcl   4.7 pm  3.5 | open - |         | nolabel
+> 2006-02-27 V   .  dep .  pr 15.5 | H  0.0 dep  0 pr 12.7 | use  0.0H | lowcl  96.9 pm 20.9 | open - |         | nolabel
+> 2006-02-28 V   .  dep .  pr 74.2 | H  0.0 dep  0 pr 67.1 | use  0.0H | lowcl  36.3 pm  6.0 | open - |         | nolabel
+> 2006-03-01 V   .  dep .  pr  6.4 | H  0.0 dep  0 pr  3.8 | use  0.0H | lowcl   3.3 pm  0.0 | open - | CLEAR   | nolabel
+> 2006-03-02 V   .  dep .  pr  .   | H  0.0 dep  0 pr  0.0 | use  0.0H | lowcl  68.7 pm  2.2 | open - |         | nolabel
+> 2006-03-03 V  6.0 dep .  pr  .   | H  8.0 dep  8 pr 33.5 | use  6.0V | lowcl  68.1 pm 10.9 | open - |         | nolabel
+> 2006-03-04 V 13.0 dep .  pr  .   | H  7.0 dep 14 pr 13.5 | use 13.0V | lowcl   0.0 pm  0.0 | open - | CLEAR PRIZE  | nolabel
+> 2006-03-05 V  0.0 dep  8 pr  0.0 | H  0.0 dep  8 pr  .   | use  0.0V | lowcl   7.0 pm  0.0 | open - | CLEAR   | nolabel
+  2006-03-06 V  0.0 dep  4 pr 11.2 | H  0.0 dep  4 pr 10.4 | use  0.0V | lowcl  83.4 pm  7.5 | open - |         | nolabel
+  2006-03-07 V  0.0 dep  0 pr 11.2 | H  0.0 dep  3 pr 17.3 | use  0.0V | lowcl  42.3 pm 10.2 | open - |         | nolabel
+
+## 2008-01-01 10 of 10 fly 2008-01-02 stay 2008-01-03..2008-01-07 aimed 2008-01-06 | study prize ['2008-01-07'] cam yes ['no', 'no', 'near', 'yes', 'yes'] infirst True openprize None | MINE ['2008-01-07'] SAME
+  2007-12-30 V   .  dep .  pr  .   | H  0.0 dep  0 pr  0.0 | use  0.0H | lowcl  27.3 pm  0.0 | open 14/14=1 | CLEAR   | nolabel
+  2007-12-31 V   .  dep .  pr  .   | H  0.0 dep  0 pr  0.0 | use  0.0H | lowcl   4.3 pm  0.0 | open 14/14=1 | CLEAR   | nolabel
+  2008-01-01 V   .  dep .  pr  .   | H  0.0 dep  0 pr  0.0 | use  0.0H | lowcl   0.0 pm  0.0 | open 14/14=1 | CLEAR   | yes|clear/clear|cl yes|gr cover|tr bare/bare|P=near(near/near/no)
+F 2008-01-02 V   .  dep .  pr  .   | H  0.0 dep  0 pr  0.0 | use  0.0H | lowcl   0.0 pm  0.0 | open 14/14=1 | CLEAR   | yes|partly/partly|cl yes|gr cover|tr bare/bare|P=near(near/near/near)
+> 2008-01-03 V   .  dep .  pr  .   | H  0.0 dep  0 pr  0.0 | use  0.0H | lowcl   0.0 pm  0.0 | open 14/14=1 | CLEAR   | yes|overcast/overcast|cl yes|gr cover|tr bare/bare|P=no(no/no/no)
+> 2008-01-04 V   .  dep .  pr  .   | H  0.0 dep  0 pr  9.1 | use  0.0H | lowcl  99.4 pm 34.7 | open 0/14=0 |         | yes|socked/socked|cl partly|gr cover|tr bare/bare|P=no(no/no/no)
+> 2008-01-05 V   .  dep .  pr  .   | H  0.5 dep  1 pr 88.6 | use  0.5H | lowcl  62.3 pm  6.7 | open 3/14=0 |         | yes|socked/socked|cl partly|gr cover|tr dusted/dusted|P=near(near/near/near)
+> 2008-01-06 V   .  dep  6 pr  .   | H 11.0 dep 11 pr 56.4 | use 11.0H | lowcl  43.7 pm  1.3 | open 13/14=1 |         | yes|partly/overcast|cl yes|gr cover|tr plastered/plastered|P=yes(yes/yes/yes)
+> 2008-01-07 V  4.5 dep 10 pr  .   | H  0.5 dep 10 pr  1.3 | use  4.5V | lowcl   8.0 pm  0.0 | open 14/14=1 | CLEAR PRIZE  | yes|clear/clear|cl yes|gr cover|tr dusted/dusted|P=yes(yes/yes/yes)
+  2008-01-08 V  0.0 dep .  pr  0.0 | H  0.0 dep  9 pr  0.0 | use  0.0V | lowcl  48.3 pm  3.5 | open 4/14=0 |         | yes|overcast/socked|cl yes|gr cover|tr dusted/dusted|P=near(near/near/near)
+  2008-01-09 V   .  dep .  pr  .   | H  1.0 dep 10 pr 14.5 | use  1.0H | lowcl   4.0 pm  0.0 | open 14/14=1 | CLEAR   | yes|overcast/overcast|cl yes|gr cover|tr dusted/dusted|P=yes(near/yes/yes)
+
+## 2008-01-31 10 of 10 fly 2008-02-01 stay 2008-02-02..2008-02-04 aimed 2008-02-03 | study prize ['2008-02-04'] cam yes [None, None, 'yes'] infirst False openprize None | MINE ['2008-02-04'] SAME
+  2008-01-29 V   .  dep .  pr  .   | H  1.0 dep  4 pr  1.8 | use  1.0H | lowcl  66.7 pm  1.5 | open 1/21=0 |         | nolabel
+  2008-01-30 V   .  dep .  pr  .   | H  2.0 dep  6 pr  6.1 | use  2.0H | lowcl  18.9 pm  0.0 | open 12/21=0 |         | nolabel
+  2008-01-31 V   .  dep .  pr  .   | H  0.0 dep  4 pr  0.0 | use  0.0H | lowcl  73.0 pm  1.9 | open 3/21=0 |         | nolabel
+F 2008-02-01 V   .  dep .  pr  .   | H  4.0 dep  7 pr 20.8 | use  4.0H | lowcl  50.3 pm  0.0 | open 11/21=0 |         | nolabel
+> 2008-02-02 V   .  dep .  pr  .   | H  0.0 dep  5 pr  0.0 | use  0.0H | lowcl  59.0 pm  0.7 | open 9/21=0 |         | nolabel
+> 2008-02-03 V   .  dep .  pr  .   | H  9.0 dep 14 pr 40.1 | use  9.0H | lowcl  68.1 pm  5.0 | open 0/21=0 |         | nolabel
+> 2008-02-04 V   .  dep .  pr  .   | H  1.0 dep 14 pr  1.8 | use  1.0H | lowcl   1.6 pm  0.0 | open 19/21=1 | CLEAR PRIZE  | yes|clear/clear|cl yes|gr cover|tr dusted/dusted|P=yes(yes/yes/yes)
+  2008-02-05 V   .  dep .  pr  .   | H  0.0 dep 11 pr  0.0 | use  0.0H | lowcl   0.0 pm  0.0 | open 19/21=1 | CLEAR   | yes|clear/clear|cl yes|gr cover|tr bare/bare|P=near(near/near/near)
+  2008-02-06 V   .  dep .  pr  .   | H  0.0 dep 10 pr  0.0 | use  0.0H | lowcl   0.6 pm  0.0 | open 21/21=1 | CLEAR   | nolabel
+
+## 2008-12-19 10 of 10 fly 2008-12-20 stay 2008-12-21..2008-12-27 aimed 2008-12-26 | study prize ['2008-12-26'] cam yes ['near', 'near', 'yes', 'no', 'no', 'yes', 'yes'] infirst False openprize None | MINE ['2008-12-26'] SAME
+  2008-12-17 V  0.0 dep .  pr  0.0 | H  0.0 dep  8 pr  0.0 | use  0.0V | lowcl   0.3 pm  0.0 | open 21/21=1 | CLEAR   | yes|clear/partly|cl yes|gr cover|tr plastered/dusted|P=yes(yes/yes/yes)
+  2008-12-18 V  0.0 dep .  pr  0.0 | H  0.0 dep  7 pr  0.0 | use  0.0V | lowcl   0.0 pm  0.0 | open 21/21=1 | CLEAR   | yes|clear/clear|cl yes|gr cover|tr dusted/dusted|P=yes(yes/yes/yes)
+  2008-12-19 V   .  dep .  pr  .   | H  2.0 dep  7 pr  4.6 | use  2.0H | lowcl  96.3 pm  2.8 | open 4/21=0 |         | yes|socked/socked|cl no|gr cover|tr plastered/dusted|P=near(no/near/near)
+F 2008-12-20 V  0.0 dep .  pr  0.0 | H  0.0 dep  5 pr  0.5 | use  0.0V | lowcl   0.0 pm  0.0 | open 21/21=1 | CLEAR   | yes|clear/clear|cl yes|gr cover|tr dusted/dusted|P=near(near/near/near)
+> 2008-12-21 V  0.0 dep .  pr  0.0 | H  0.0 dep  5 pr  0.0 | use  0.0V | lowcl  56.7 pm  4.2 | open 12/21=0 |         | yes|clear/overcast|cl yes|gr cover|tr dusted/dusted|P=near(near/near/yes)
+> 2008-12-22 V   .  dep .  pr  .   | H  0.0 dep .  pr 30.5 | use  0.0H | lowcl  51.7 pm  0.9 | open 12/21=0 |         | yes|partly/partly|cl partly|gr cover|tr bare/bare|P=near(near/near/near)
+> 2008-12-23 V   .  dep .  pr  .   | H   .  dep .  pr 12.2 | use   . - | lowcl  66.6 pm  0.0 | open 11/21=0 |         | yes|partly/partly|cl yes|gr cover|tr dusted/dusted|P=yes(yes/yes/yes)
+> 2008-12-24 V   .  dep .  pr  .   | H  0.0 dep  6 pr  0.3 | use  0.0H | lowcl  78.4 pm  5.1 | open 0/21=0 |         | yes|socked/socked|cl partly|gr cover|tr dusted/bare|P=no(no/no/near)
+> 2008-12-25 V   .  dep .  pr  .   | H  2.0 dep  6 pr 30.5 | use  2.0H | lowcl  90.9 pm 15.9 | open 0/21=0 |         | yes|socked/socked|cl partly|gr cover|tr dusted/dusted|P=no(no/no/no)
+> 2008-12-26 V   .  dep 24 pr  .   | H  8.0 dep 16 pr 13.2 | use  8.0H | lowcl   0.3 pm  0.0 | open 20/21=1 | CLEAR PRIZE  | yes|clear/clear|cl yes|gr cover|tr plastered/plastered|P=yes(yes/yes/yes)
+> 2008-12-27 V  0.0 dep 24 pr  0.0 | H  0.0 dep 12 pr  0.0 | use  0.0V | lowcl   0.0 pm  0.0 | open 18/21=1 | CLEAR   | yes|clear/clear|cl yes|gr cover|tr dusted/dusted|P=yes(yes/yes/yes)
+  2008-12-28 V  0.0 dep .  pr  0.0 | H  0.0 dep 11 pr  0.0 | use  0.0V | lowcl   0.0 pm  0.0 | open 21/21=1 | CLEAR   | yes|clear/clear|cl yes|gr cover|tr dusted/dusted|P=yes(yes/yes/yes)
+  2008-12-29 V   .  dep .  pr  .   | H  0.0 dep 10 pr  0.0 | use  0.0H | lowcl   0.3 pm  0.0 | open 21/21=1 | CLEAR   | nolabel
+
+## 2011-02-22 9 of 10 fly 2011-02-23 stay 2011-02-24..2011-02-27 aimed 2011-02-26 | study prize ['2011-02-26'] cam yes ['no', 'no', 'yes', 'near'] infirst True openprize True | MINE ['2011-02-26'] SAME
+  2011-02-20 V  0.0 dep 16 pr  6.3 | H  0.0 dep 17 pr  0.3 | use  0.0V | lowcl  25.7 pm  0.0 | open 13/17=1 | CLEAR PRIZE  | yes|clear/clear|cl yes|gr cover|tr bare/bare|P=near(near/yes/near)
+  2011-02-21 V  0.0 dep 14 pr  0.0 | H  0.0 dep 12 pr  .   | use  0.0V | lowcl  43.9 pm  0.0 | open 12/14=1 | CLEAR   | yes|clear/overcast|cl yes|gr cover|tr bare/bare|P=near(near/no/near)
+  2011-02-22 V  0.0 dep 14 pr  0.0 | H  0.0 dep 10 pr  0.0 | use  0.0V | lowcl   0.0 pm  0.0 | open 14/14=1 | CLEAR   | yes|clear/clear|cl yes|gr cover|tr bare/bare|P=near(near/near/no)
+F 2011-02-23 V  0.0 dep 13 pr  0.0 | H  0.0 dep  8 pr  0.0 | use  0.0V | lowcl  20.7 pm  0.0 | open - | CLEAR   | yes|clear/clear|cl yes|gr cover|tr bare/bare|P=near(near/near/near)
+> 2011-02-24 V  0.0 dep 13 pr  0.0 | H  0.0 dep  8 pr  .   | use  0.0V | lowcl  38.6 pm  0.5 | open 15/21=1 | CLEAR   | yes|overcast/overcast|cl yes|gr cover|tr bare/bare|P=no(near/no/no)
+> 2011-02-25 V  8.0 dep 22 pr 15.2 | H  6.0 dep 14 pr  8.4 | use  8.0V | lowcl 100.0 pm 23.3 | open 0/21=0 |         | yes|socked/socked|cl no|gr cover|tr plastered/dusted|P=no(near/no/no)
+> 2011-02-26 V  2.0 dep 22 pr 22.9 | H  1.5 dep 12 pr 15.2 | use  2.0V | lowcl  31.7 pm  0.7 | open 13/21=1 | CLEAR PRIZE  | yes|partly/overcast|cl yes|gr cover|tr dusted/bare|P=yes(yes/near/yes)
+> 2011-02-27 V  0.0 dep 19 pr  0.0 | H  0.0 dep 12 pr  0.0 | use  0.0V | lowcl   0.0 pm  0.0 | open 21/21=1 | CLEAR   | yes|clear/clear|cl yes|gr cover|tr bare/bare|P=near(near/near/near)
+  2011-02-28 V  0.0 dep 18 pr  0.0 | H  0.0 dep 12 pr  0.0 | use  0.0V | lowcl   0.0 pm  0.0 | open - | CLEAR   | yes|clear/clear|cl yes|gr cover|tr na/na|P=near(near/near/no)
+  2011-03-01 V  0.0 dep 18 pr  0.0 | H   .  dep .  pr  .   | use  0.0V | lowcl   0.0 pm  0.0 | open - | CLEAR   | nolabel
+
+## 2011-03-16 9 of 10 fly 2011-03-17 stay 2011-03-18..2011-03-26 aimed 2011-03-22 | study part [] cam no ['no', 'near', 'nopic', 'nopic', 'nopic', 'no', 'near', 'near', 'no'] infirst False openprize False | MINE [] SAME
+  2011-03-14 V  0.0 dep  0 pr  0.3 | H   .  dep .  pr  .   | use  0.0V | lowcl  25.9 pm  0.0 | open 13/21=1 | CLEAR   | yes|partly/partly|cl yes|gr none|tr bare/bare|P=no(no/no/no)
+  2011-03-15 V  0.0 dep  0 pr  0.0 | H   .  dep .  pr  .   | use  0.0V | lowcl   3.9 pm  0.0 | open - | CLEAR   | nolabel
+  2011-03-16 V  0.0 dep  0 pr 29.5 | H   .  dep .  pr  .   | use  0.0V | lowcl  45.6 pm  3.4 | open - |         | nolabel
+F 2011-03-17 V  0.0 dep  0 pr  0.5 | H   .  dep .  pr  .   | use  0.0V | lowcl   0.0 pm  0.0 | open - | CLEAR   | nolabel
+> 2011-03-18 V  8.5 dep  9 pr 22.1 | H   .  dep .  pr  .   | use  8.5V | lowcl   4.4 pm  0.3 | open 10/21=0 |         | yes|overcast/overcast|cl yes|gr none|tr bare/bare|P=no(no/no/no)
+> 2011-03-19 V  3.0 dep 10 pr 21.6 | H   .  dep .  pr  .   | use  3.0V | lowcl  31.0 pm  2.6 | open 9/21=0 |         | yes|overcast/overcast|cl yes|gr cover|tr plastered/dusted|P=near(near/near/near)
+> 2011-03-20 V 15.0 dep 20 pr 66.0 | H   .  dep .  pr  .   | use 15.0V | lowcl  99.1 pm 26.7 | open 0/13=0 |        SHUT | no|socked/socked|cl na|gr na|tr na/na|P=na(na/na/na)
+> 2011-03-21 V  2.0 dep 12 pr  5.1 | H   .  dep .  pr  .   | use  2.0V | lowcl  53.6 pm  3.1 | open - |        SHUT | no|na/na|cl na|gr na|tr na/na|P=na(na/na/na)
+> 2011-03-22 V  0.1 dep 12 pr  0.3 | H   .  dep .  pr  .   | use  0.1V | lowcl  43.6 pm  0.0 | open 10/14=1 | CLEAR  SHUT | no|na/na|cl na|gr na|tr na/na|P=na(na/na/na)
+> 2011-03-23 V  0.1 dep 10 pr  2.5 | H   .  dep .  pr  .   | use  0.1V | lowcl  98.9 pm 21.4 | open 0/14=0 |        SHUT | yes|socked/socked|cl no|gr cover|tr na/na|P=no(no/no/no)
+> 2011-03-24 V  6.0 dep 14 pr 35.6 | H   .  dep .  pr  .   | use  6.0V | lowcl  88.0 pm 12.2 | open 0/14=0 |         | yes|socked/na|cl partly|gr cover|tr plastered/na|P=near(near/near/near)
+> 2011-03-25 V  4.0 dep 18 pr 33.0 | H   .  dep .  pr  .   | use  4.0V | lowcl  43.1 pm  0.2 | open 7/14=0 |         | yes|partly/na|cl yes|gr cover|tr dusted/na|P=near(near/near/near)
+> 2011-03-26 V  0.8 dep 18 pr 19.0 | H   .  dep .  pr  .   | use  0.8V | lowcl  96.6 pm  6.8 | open 0/21=0 |         | yes|socked/socked|cl no|gr cover|tr dusted/dusted|P=no(no/no/no)
+  2011-03-27 V  0.1 dep 18 pr  8.9 | H   .  dep .  pr  .   | use  0.1V | lowcl  35.3 pm  0.0 | open 7/14=0 |         | no|na/na|cl na|gr na|tr na/na|P=na(na/na/na)
+  2011-03-28 V  0.0 dep 14 pr  0.0 | H   .  dep .  pr  .   | use  0.0V | lowcl  11.7 pm  0.0 | open 11/14=1 | CLEAR   | nolabel
+
+## 2019-01-30 9 of 10 fly 2019-01-31 stay 2019-02-01..2019-02-11 aimed 2019-02-10 | study prize ['2019-02-06', '2019-02-11'] cam yes ['no', 'no', 'no', 'no', 'near', 'yes', 'yes', 'near', 'yes', 'near', 'yes'] infirst True openprize True | MINE ['2019-02-06', '2019-02-11'] SAME
+  2019-01-28 V  0.0 dep .  pr  0.0 | H  0.0 dep  0 pr  0.0 | use  0.0V | lowcl   0.0 pm  0.0 | open 22/28=1 | CLEAR   | nolabel
+  2019-01-29 V  0.0 dep  0 pr  0.0 | H  0.0 dep  0 pr  0.0 | use  0.0V | lowcl  62.1 pm  0.3 | open 24/28=1 |         | nolabel
+  2019-01-30 V  0.0 dep .  pr  0.0 | H  0.0 dep  0 pr  0.0 | use  0.0V | lowcl   6.1 pm  0.0 | open - | CLEAR   | yes|partly/partly|cl yes|gr none|tr bare/bare|P=no(no/no/no)
+F 2019-01-31 V   .  dep .  pr  .   | H  0.0 dep  0 pr  0.0 | use  0.0H | lowcl  11.7 pm  0.0 | open 19/21=1 | CLEAR   | yes|partly/partly|cl yes|gr none|tr bare/bare|P=no(no/no/no)
+> 2019-02-01 V  0.0 dep .  pr  0.0 | H  0.0 dep  0 pr  0.0 | use  0.0V | lowcl  32.9 pm  0.0 | open 23/28=1 | CLEAR   | yes|overcast/overcast|cl yes|gr none|tr bare/bare|P=no(no/no/no)
+> 2019-02-02 V   .  dep .  pr 48.5 | H  0.0 dep  0 pr 21.6 | use  0.0H | lowcl  84.0 pm 24.5 | open 0/28=0 |         | yes|socked/socked|cl partly|gr none|tr bare/bare|P=no(no/no/no)
+> 2019-02-03 V  2.5 dep  2 pr 55.6 | H  0.0 dep  0 pr 40.6 | use  2.5V | lowcl 100.0 pm 22.0 | open 0/28=0 |         | yes|socked/socked|cl partly|gr cover|tr dusted/dusted|P=no(no/no/no)
+> 2019-02-04 V   .  dep .  pr  .   | H  2.5 dep  3 pr 49.3 | use  2.5H | lowcl  98.4 pm 24.4 | open 1/28=0 |         | yes|socked/socked|cl partly|gr cover|tr dusted/dusted|P=no(no/no/no)
+> 2019-02-05 V 20.0 dep 27 pr 45.2 | H 15.5 dep 18 pr 34.5 | use 20.0V | lowcl  51.6 pm  5.0 | open 1/28=0 |        SHUT | yes|socked/socked|cl no|gr cover|tr plastered/plastered|P=near(no/near/near)
+> 2019-02-06 V  3.0 dep 24 pr 11.4 | H  1.0 dep 18 pr  8.4 | use  3.0V | lowcl  33.9 pm  0.0 | open - | CLEAR PRIZE  | yes|partly/partly|cl yes|gr cover|tr plastered/plastered|P=yes(yes/yes/yes)
+> 2019-02-07 V  0.0 dep 20 pr  0.0 | H  0.0 dep 15 pr  0.0 | use  0.0V | lowcl   0.0 pm  0.0 | open 22/28=1 | CLEAR   | yes|clear/clear|cl yes|gr cover|tr dusted/dusted|P=yes(yes/near/yes)
+> 2019-02-08 V  0.0 dep 20 pr  0.0 | H  0.0 dep 14 pr  0.0 | use  0.0V | lowcl   6.3 pm  0.0 | open 22/28=1 | CLEAR   | yes|partly/overcast|cl yes|gr cover|tr dusted/bare|P=near(near/near/near)
+> 2019-02-09 V  7.0 dep 23 pr 11.4 | H  4.0 dep 15 pr  9.1 | use  7.0V | lowcl  82.3 pm  2.9 | open 4/21=0 |         | yes|socked/socked|cl partly|gr cover|tr plastered/dusted|P=yes(yes/yes/yes)
+> 2019-02-10 V 14.0 dep 30 pr 35.1 | H 11.5 dep 21 pr 22.4 | use 14.0V | lowcl  44.6 pm  7.1 | open 7/21=0 |         | yes|socked/socked|cl no|gr cover|tr na/plastered|P=near(near/no/near)
+> 2019-02-11 V  1.5 dep 26 pr  2.3 | H  0.5 dep 18 pr  2.0 | use  1.5V | lowcl   0.0 pm  0.0 | open 21/21=1 | CLEAR PRIZE  | yes|clear/clear|cl yes|gr cover|tr dusted/dusted|P=yes(yes/yes/yes)
+  2019-02-12 V  0.0 dep 24 pr  0.0 | H  0.0 dep 17 pr  0.0 | use  0.0V | lowcl   0.0 pm  0.0 | open 14/21=1 | CLEAR   | yes|overcast/overcast|cl yes|gr cover|tr dusted/bare|P=near(near/near/near)
+  2019-02-13 V  0.0 dep 20 pr 16.5 | H  0.0 dep 12 pr  7.4 | use  0.0V | lowcl 100.0 pm 27.1 | open 0/28=0 |         | yes|socked/socked|cl partly|gr cover|tr bare/bare|P=no(no/no/no)
+======= possible_trips
+
+## 2001-01-05 6 of 10 fly 2001-01-06 stay 2001-01-07..2001-01-12 aimed 2001-01-11 | study prize ['2001-01-12'] cam unknown [None, None, None, None, None, None] infirst True openprize None | MINE ['2001-01-12'] SAME
+  2001-01-03 V   .  dep .  pr  .   | H  0.0 dep  0 pr  0.0 | use  0.0H | lowcl   0.0 pm  0.0 | open - | CLEAR   | nolabel
+  2001-01-04 V   .  dep .  pr  .   | H  0.0 dep  0 pr  0.0 | use  0.0H | lowcl   0.0 pm  0.0 | open - | CLEAR   | nolabel
+  2001-01-05 V   .  dep .  pr  .   | H  0.0 dep  0 pr  0.0 | use  0.0H | lowcl   0.0 pm  0.0 | open - | CLEAR   | nolabel
+F 2001-01-06 V   .  dep .  pr  .   | H  0.0 dep  0 pr  0.0 | use  0.0H | lowcl   0.0 pm  0.0 | open - | CLEAR   | nolabel
+> 2001-01-07 V   .  dep .  pr  .   | H  0.0 dep  0 pr  0.0 | use  0.0H | lowcl   0.0 pm  0.0 | open - | CLEAR   | nolabel
+> 2001-01-08 V   .  dep .  pr  1.3 | H  0.0 dep  0 pr  0.3 | use  0.0H | lowcl  92.0 pm  6.1 | open - |         | nolabel
+> 2001-01-09 V   .  dep .  pr  7.1 | H  0.0 dep  0 pr  6.9 | use  0.0H | lowcl  17.6 pm  0.0 | open - | CLEAR   | nolabel
+> 2001-01-10 V   .  dep .  pr  1.3 | H  0.0 dep  0 pr  0.8 | use  0.0H | lowcl  17.7 pm  8.8 | open - |         | nolabel
+> 2001-01-11 V   .  dep  5 pr 78.2 | H  4.0 dep  4 pr 39.9 | use  4.0H | lowcl  66.4 pm  4.2 | open - |         | nolabel
+> 2001-01-12 V   .  dep .  pr  .   | H  0.0 dep  3 pr  0.0 | use  0.0H | lowcl  22.9 pm  0.0 | open - | CLEAR PRIZE  | nolabel
+  2001-01-13 V   .  dep .  pr  .   | H  0.0 dep  3 pr  0.0 | use  0.0H | lowcl  11.7 pm  0.0 | open - | CLEAR   | nolabel
+  2001-01-14 V   .  dep .  pr  .   | H  0.0 dep  2 pr  0.0 | use  0.0H | lowcl  23.7 pm  0.0 | open - | CLEAR   | nolabel
+
+## 2001-01-21 8 of 10 fly 2001-01-22 stay 2001-01-23..2001-01-27 aimed 2001-01-26 | study prize ['2001-01-25', '2001-01-27'] cam unknown [None, None, None, None, None] infirst True openprize None | MINE ['2001-01-25', '2001-01-27'] SAME
+  2001-01-19 V   .  dep .  pr  0.5 | H  0.0 dep  1 pr  1.8 | use  0.0H | lowcl   4.3 pm  0.4 | open - | CLEAR   | nolabel
+  2001-01-20 V   .  dep .  pr  .   | H  0.0 dep  0 pr  0.0 | use  0.0H | lowcl   0.0 pm  0.0 | open - | CLEAR   | nolabel
+  2001-01-21 V   .  dep .  pr  .   | H  0.0 dep  0 pr  0.0 | use  0.0H | lowcl   0.0 pm  0.0 | open - | CLEAR   | nolabel
+F 2001-01-22 V   .  dep .  pr  .   | H  0.0 dep  0 pr  0.0 | use  0.0H | lowcl   0.0 pm  0.0 | open - | CLEAR   | nolabel
+> 2001-01-23 V   .  dep .  pr  .   | H  0.0 dep  0 pr  0.0 | use  0.0H | lowcl   2.4 pm  0.0 | open - | CLEAR   | nolabel
+> 2001-01-24 V   .  dep .  pr 41.1 | H 12.0 dep 12 pr 35.1 | use 12.0H | lowcl  80.0 pm 10.7 | open - |         | nolabel
+> 2001-01-25 V   .  dep  9 pr  2.0 | H  4.0 dep 14 pr  8.1 | use  4.0H | lowcl  13.7 pm  0.2 | open - | CLEAR PRIZE  | nolabel
+> 2001-01-26 V 13.0 dep 22 pr 22.6 | H  5.0 dep 16 pr 14.2 | use 13.0V | lowcl  62.7 pm  3.1 | open - |         | nolabel
+> 2001-01-27 V  0.0 dep 19 pr  2.3 | H  0.0 dep 11 pr  0.0 | use  0.0V | lowcl   8.1 pm  0.0 | open - | CLEAR PRIZE  | nolabel
+  2001-01-28 V  0.0 dep 19 pr  .   | H  0.0 dep  9 pr  0.0 | use  0.0V | lowcl   0.0 pm  0.0 | open - | CLEAR   | nolabel
+  2001-01-29 V  0.0 dep 15 pr  .   | H  1.0 dep  8 pr  0.3 | use  0.0V | lowcl  36.1 pm  0.1 | open - | CLEAR   | nolabel
+
+## 2002-03-13 8 of 10 fly 2002-03-14 stay 2002-03-15..2002-03-19 aimed 2002-03-18 | study prize ['2002-03-18'] cam unknown [None, None, None, None, None] infirst True openprize None | MINE ['2002-03-18'] SAME
+  2002-03-11 V   .  dep .  pr  5.6 | H  0.0 dep  0 pr  8.6 | use  0.0H | lowcl   0.0 pm  0.0 | open - | CLEAR   | nolabel
+  2002-03-12 V  0.0 dep .  pr  0.0 | H  0.0 dep  0 pr  0.0 | use  0.0V | lowcl  11.1 pm  0.0 | open - | CLEAR   | nolabel
+  2002-03-13 V   .  dep .  pr  .   | H  0.0 dep  0 pr  0.0 | use  0.0H | lowcl   6.7 pm  0.2 | open - | CLEAR   | nolabel
+F 2002-03-14 V  1.0 dep  1 pr  4.6 | H  0.0 dep  0 pr  0.5 | use  1.0V | lowcl   0.7 pm  0.2 | open - | CLEAR   | nolabel
+> 2002-03-15 V   .  dep .  pr  .   | H  0.0 dep  0 pr  0.0 | use  0.0H | lowcl  36.9 pm  2.0 | open - |         | nolabel
+> 2002-03-16 V  1.0 dep  1 pr  3.8 | H  3.0 dep  3 pr  6.4 | use  1.0V | lowcl  77.6 pm  3.1 | open - |         | nolabel
+> 2002-03-17 V  1.0 dep  1 pr  3.6 | H  2.0 dep  4 pr  3.0 | use  1.0V | lowcl  81.0 pm  4.8 | open - |         | nolabel
+> 2002-03-18 V  2.0 dep  3 pr  6.6 | H  1.0 dep  3 pr  2.5 | use  2.0V | lowcl   0.0 pm  0.0 | open - | CLEAR PRIZE  | nolabel
+> 2002-03-19 V  0.0 dep  0 pr  .   | H  0.0 dep  0 pr  0.0 | use  0.0V | lowcl   0.0 pm  0.0 | open - | CLEAR   | nolabel
+  2002-03-20 V   .  dep .  pr  .   | H  0.0 dep  0 pr  0.0 | use  0.0H | lowcl   0.0 pm  0.0 | open - | CLEAR   | nolabel
+  2002-03-21 V  0.0 dep  0 pr  0.0 | H  0.0 dep  0 pr  0.0 | use  0.0V | lowcl   0.0 pm  0.0 | open - | CLEAR   | nolabel
+
+## 2002-12-12 7 of 10 fly 2002-12-13 stay 2002-12-14..2002-12-22 aimed 2002-12-21 | study prize ['2002-12-18', '2002-12-21'] cam unknown [None, None, None, None, None, None, None, None, None] infirst True openprize None | MINE ['2002-12-18', '2002-12-21'] SAME
+  2002-12-10 V   .  dep .  pr  .   | H   .  dep .  pr  0.3 | use   . - | lowcl  48.4 pm  0.0 | open - | CLEAR ?  | nolabel
+  2002-12-11 V   .  dep .  pr  0.3 | H  0.0 dep .  pr  0.0 | use  0.0H | lowcl   0.0 pm  0.0 | open - | CLEAR ?  | nolabel
+  2002-12-12 V   .  dep .  pr  .   | H  0.0 dep .  pr  0.0 | use  0.0H | lowcl   1.1 pm  0.0 | open - | CLEAR   | nolabel
+F 2002-12-13 V   .  dep .  pr  4.6 | H  0.0 dep  0 pr  5.1 | use  0.0H | lowcl  63.7 pm  1.5 | open - |         | nolabel
+> 2002-12-14 V   .  dep .  pr 27.7 | H  0.0 dep  0 pr 30.5 | use  0.0H | lowcl   2.9 pm  0.0 | open - | CLEAR   | nolabel
+> 2002-12-15 V   .  dep .  pr 25.9 | H  0.0 dep  0 pr 33.0 | use  0.0H | lowcl  18.1 pm  0.0 | open - | CLEAR   | nolabel
+> 2002-12-16 V   .  dep .  pr 34.3 | H  0.0 dep  0 pr 33.0 | use  0.0H | lowcl  92.9 pm 19.4 | open - |         | nolabel
+> 2002-12-17 V   .  dep .  pr 71.4 | H  5.0 dep  5 pr 18.3 | use  5.0H | lowcl  92.9 pm 11.4 | open - |         | nolabel
+> 2002-12-18 V   .  dep 10 pr 28.7 | H  4.0 dep  7 pr 19.1 | use  4.0H | lowcl   6.7 pm  0.0 | open - | CLEAR PRIZE  | nolabel
+> 2002-12-19 V  0.0 dep 10 pr  0.0 | H  0.0 dep  6 pr  0.0 | use  0.0V | lowcl   0.4 pm  0.0 | open - | CLEAR   | nolabel
+> 2002-12-20 V  7.0 dep 17 pr 26.2 | H  6.0 dep 12 pr 31.5 | use  7.0V | lowcl  44.0 pm  1.7 | open - |         | nolabel
+> 2002-12-21 V  2.0 dep 19 pr  4.1 | H  2.0 dep 15 pr  7.6 | use  2.0V | lowcl  31.0 pm  0.0 | open - | CLEAR PRIZE  | nolabel
+> 2002-12-22 V  0.0 dep 12 pr  .   | H  0.0 dep 12 pr  0.0 | use  0.0V | lowcl   2.1 pm  0.0 | open - | CLEAR   | nolabel
+  2002-12-23 V  0.0 dep 12 pr  .   | H  0.0 dep .  pr  0.0 | use  0.0V | lowcl   0.0 pm  0.0 | open - | CLEAR   | nolabel
+  2002-12-24 V  0.0 dep 12 pr  .   | H  0.0 dep 11 pr  0.0 | use  0.0V | lowcl  15.0 pm  0.0 | open - | CLEAR   | nolabel
+
+## 2002-12-25 7 of 10 fly 2002-12-26 stay 2002-12-27..2003-01-02 aimed 2002-12-29 | study snow no view [] cam unknown [None, None, None, None, None, None, None] infirst True openprize None | MINE [] SAME
+  2002-12-23 V  0.0 dep 12 pr  .   | H  0.0 dep .  pr  0.0 | use  0.0V | lowcl   0.0 pm  0.0 | open - | CLEAR   | nolabel
+  2002-12-24 V  0.0 dep 12 pr  .   | H  0.0 dep 11 pr  0.0 | use  0.0V | lowcl  15.0 pm  0.0 | open - | CLEAR   | nolabel
+  2002-12-25 V  0.0 dep 11 pr  .   | H  0.0 dep 11 pr  0.0 | use  0.0V | lowcl   0.0 pm  0.0 | open - | CLEAR   | nolabel
+F 2002-12-26 V  0.0 dep  9 pr  .   | H  0.0 dep  9 pr  0.0 | use  0.0V | lowcl  89.3 pm  0.2 | open - |         | nolabel
+> 2002-12-27 V  0.0 dep  8 pr  .   | H  0.0 dep  7 pr  0.0 | use  0.0V | lowcl   9.3 pm  0.0 | open - | CLEAR   | nolabel
+> 2002-12-28 V  0.0 dep  8 pr  .   | H  0.0 dep  6 pr  0.0 | use  0.0V | lowcl  19.0 pm  1.2 | open - |         | nolabel
+> 2002-12-29 V  9.0 dep 18 pr 48.3 | H 11.0 dep 16 pr 36.6 | use  9.0V | lowcl  67.3 pm  0.2 | open - |         | nolabel
+> 2002-12-30 V  0.0 dep 18 pr  .   | H  0.0 dep 12 pr  0.0 | use  0.0V | lowcl  32.3 pm  2.3 | open - |         | nolabel
+> 2002-12-31 V   .  dep .  pr 29.7 | H  0.0 dep  9 pr 17.3 | use  0.0H | lowcl  45.3 pm  0.8 | open - | CLEAR   | nolabel
+> 2003-01-01 V   .  dep 11 pr  1.0 | H  0.0 dep  8 pr  0.5 | use  0.0H | lowcl   0.0 pm  0.0 | open - | CLEAR   | nolabel
+> 2003-01-02 V  0.0 dep 10 pr  .   | H  0.0 dep  8 pr  0.0 | use  0.0V | lowcl   0.0 pm  0.0 | open - | CLEAR   | nolabel
+  2003-01-03 V  0.0 dep 10 pr  .   | H  0.0 dep  7 pr  0.0 | use  0.0V | lowcl   0.0 pm  0.0 | open - | CLEAR   | nolabel
+  2003-01-04 V  0.0 dep 10 pr  .   | H  0.0 dep  6 pr  0.0 | use  0.0V | lowcl   0.0 pm  0.0 | open - | CLEAR   | nolabel
+
+## 2003-03-30 6 of 10 fly 2003-03-31 stay 2003-04-01..2003-04-06 aimed 2003-04-05 | study prize ['2003-04-03', '2003-04-05'] cam unknown [None, None, None, None, None, None] infirst True openprize None | MINE ['2003-04-03', '2003-04-05'] SAME
+  2003-03-28 V   .  dep .  pr  .   | H  0.0 dep  0 pr  0.0 | use  0.0H | lowcl   0.0 pm  0.0 | open - | CLEAR   | nolabel
+  2003-03-29 V   .  dep .  pr  .   | H  0.0 dep  0 pr  0.0 | use  0.0H | lowcl   0.0 pm  0.0 | open - | CLEAR   | nolabel
+  2003-03-30 V   .  dep .  pr  .   | H  0.0 dep  0 pr  0.0 | use  0.0H | lowcl   0.0 pm  0.0 | open - | CLEAR   | nolabel
+F 2003-03-31 V   .  dep .  pr  .   | H  0.0 dep  0 pr  0.0 | use  0.0H | lowcl   0.0 pm  0.0 | open - | CLEAR   | nolabel
+> 2003-04-01 V  1.0 dep  1 pr 18.8 | H  0.0 dep  0 pr  0.0 | use  1.0V | lowcl  18.7 pm  2.4 | open - |         | nolabel
+> 2003-04-02 V   .  dep .  pr  .   | H  2.0 dep  2 pr 23.4 | use  2.0H | lowcl  70.6 pm  6.1 | open - |         | nolabel
+> 2003-04-03 V  5.0 dep .  pr 13.5 | H  6.0 dep  7 pr 21.8 | use  5.0V | lowcl  36.6 pm  0.0 | open - | CLEAR PRIZE  | nolabel
+> 2003-04-04 V  3.0 dep .  pr  8.1 | H  4.0 dep  8 pr  7.9 | use  3.0V | lowcl  92.0 pm  6.1 | open - |         | nolabel
+> 2003-04-05 V  2.0 dep  5 pr  8.9 | H  1.0 dep  3 pr  8.6 | use  2.0V | lowcl  47.1 pm  0.0 | open - | CLEAR PRIZE  | nolabel
+> 2003-04-06 V   .  dep .  pr  .   | H  0.0 dep  0 pr  0.0 | use  0.0H | lowcl  50.3 pm  0.0 | open - |         | nolabel
+  2003-04-07 V   .  dep .  pr  .   | H  0.0 dep  0 pr  0.0 | use  0.0H | lowcl   0.0 pm  0.0 | open - | CLEAR   | nolabel
+  2003-04-08 V   .  dep .  pr  .   | H  0.0 dep  0 pr  0.0 | use  0.0H | lowcl   0.0 pm  0.0 | open - | CLEAR   | nolabel
+
+## 2003-12-21 6 of 10 fly 2003-12-22 stay 2003-12-23..2003-12-27 aimed 2003-12-26 | study prize ['2003-12-26'] cam unknown [None, None, None, None, None] infirst True openprize None | MINE ['2003-12-26'] SAME
+  2003-12-19 V  0.0 dep .  pr  0.0 | H  0.0 dep  0 pr  0.0 | use  0.0V | lowcl   0.0 pm  0.0 | open - | CLEAR   | nolabel
+  2003-12-20 V   .  dep .  pr  8.4 | H  0.0 dep  0 pr 12.7 | use  0.0H | lowcl  27.9 pm  1.5 | open - |         | nolabel
+  2003-12-21 V   .  dep .  pr  7.4 | H  0.0 dep  0 pr  4.1 | use  0.0H | lowcl   0.4 pm  0.0 | open - | CLEAR   | nolabel
+F 2003-12-22 V   .  dep .  pr  .   | H  0.0 dep  0 pr  0.0 | use  0.0H | lowcl   0.7 pm  0.0 | open - | CLEAR   | nolabel
+> 2003-12-23 V   .  dep .  pr  .   | H  0.0 dep  0 pr  0.0 | use  0.0H | lowcl  67.6 pm  7.2 | open - |         | nolabel
+> 2003-12-24 V   .  dep .  pr 13.2 | H  0.0 dep  0 pr 12.2 | use  0.0H | lowcl 100.0 pm 23.3 | open - |         | nolabel
+> 2003-12-25 V   .  dep .  pr 21.3 | H  2.0 dep  2 pr 37.1 | use  2.0H | lowcl  99.4 pm 13.5 | open - |         | nolabel
+> 2003-12-26 V  5.0 dep .  pr 54.9 | H  3.0 dep  3 pr  6.9 | use  5.0V | lowcl  27.7 pm  0.3 | open - | CLEAR PRIZE  | nolabel
+> 2003-12-27 V   .  dep .  pr  1.5 | H   .  dep  3 pr  1.8 | use   . - | lowcl   0.0 pm  0.0 | open - | CLEAR   | nolabel
+  2003-12-28 V   .  dep .  pr  .   | H   .  dep  3 pr  0.0 | use   . - | lowcl   0.0 pm  0.0 | open - | CLEAR ?  | nolabel
+  2003-12-29 V  2.0 dep  5 pr  3.6 | H  1.0 dep  4 pr  4.6 | use  2.0V | lowcl  92.0 pm 10.4 | open - |         | nolabel
+
+## 2003-12-29 7 of 10 fly 2003-12-30 stay 2003-12-31..2004-01-03 aimed 2004-01-02 | study prize ['2004-01-03'] cam unknown [None, None, None, None] infirst False openprize None | MINE ['2004-01-03'] SAME
+  2003-12-27 V   .  dep .  pr  1.5 | H   .  dep  3 pr  1.8 | use   . - | lowcl   0.0 pm  0.0 | open - | CLEAR   | nolabel
+  2003-12-28 V   .  dep .  pr  .   | H   .  dep  3 pr  0.0 | use   . - | lowcl   0.0 pm  0.0 | open - | CLEAR ?  | nolabel
+  2003-12-29 V  2.0 dep  5 pr  3.6 | H  1.0 dep  4 pr  4.6 | use  2.0V | lowcl  92.0 pm 10.4 | open - |         | nolabel
+F 2003-12-30 V   .  dep .  pr 30.5 | H  3.0 dep  7 pr 26.4 | use  3.0H | lowcl  93.3 pm  0.0 | open - |         | nolabel
+> 2003-12-31 V   .  dep .  pr  0.8 | H  0.0 dep  3 pr  5.1 | use  0.0H | lowcl  52.3 pm  0.0 | open - |         | nolabel
+> 2004-01-01 V  3.5 dep  7 pr 21.3 | H  1.0 dep  4 pr 20.6 | use  3.5V | lowcl  95.9 pm 21.7 | open - |         | nolabel
+> 2004-01-02 V  1.0 dep  8 pr 24.4 | H  0.5 dep  4 pr 15.5 | use  1.0V | lowcl  56.1 pm  5.3 | open - |         | nolabel
+> 2004-01-03 V  7.0 dep 15 pr 13.7 | H  5.0 dep  9 pr 11.4 | use  7.0V | lowcl   0.0 pm  0.0 | open - | CLEAR PRIZE  | nolabel
+  2004-01-04 V  0.0 dep 13 pr  .   | H  0.0 dep  8 pr  0.0 | use  0.0V | lowcl   0.0 pm  0.0 | open - | CLEAR   | nolabel
+  2004-01-05 V   .  dep .  pr  .   | H  0.0 dep  8 pr  0.0 | use  0.0H | lowcl   0.0 pm  0.0 | open - | CLEAR   | nolabel
+
+## 2004-01-30 7 of 10 fly 2004-01-31 stay 2004-02-01..2004-02-05 aimed 2004-02-04 | study prize ['2004-02-04'] cam unknown [None, None, None, None, None] infirst True openprize None | MINE ['2004-02-04'] SAME
+  2004-01-28 V   .  dep .  pr  7.6 | H  0.0 dep  0 pr  7.9 | use  0.0H | lowcl  16.7 pm  0.0 | open - | CLEAR   | nolabel
+  2004-01-29 V   .  dep .  pr  .   | H  0.0 dep  0 pr  0.0 | use  0.0H | lowcl   5.7 pm  0.0 | open - | CLEAR   | nolabel
+  2004-01-30 V   .  dep .  pr  .   | H  0.0 dep  0 pr  0.0 | use  0.0H | lowcl  21.4 pm  0.2 | open - | CLEAR   | nolabel
+F 2004-01-31 V   .  dep .  pr  .   | H  0.0 dep  0 pr  1.0 | use  0.0H | lowcl  31.1 pm  0.0 | open - | CLEAR   | nolabel
+> 2004-02-01 V   .  dep .  pr  .   | H  0.0 dep  0 pr  0.0 | use  0.0H | lowcl  43.7 pm  0.1 | open - | CLEAR   | nolabel
+> 2004-02-02 V   .  dep .  pr  0.3 | H  0.0 dep  0 pr  1.0 | use  0.0H | lowcl  94.9 pm 24.8 | open - |         | nolabel
+> 2004-02-03 V  8.0 dep  1 pr 43.9 | H  8.0 dep  8 pr 35.1 | use  8.0V | lowcl  54.3 pm  2.2 | open - |         | nolabel
+> 2004-02-04 V   .  dep .  pr  3.0 | H  0.0 dep  6 pr  4.6 | use  0.0H | lowcl  20.9 pm  0.0 | open - | CLEAR PRIZE  | nolabel
+> 2004-02-05 V   .  dep .  pr  .   | H  0.0 dep  5 pr  0.0 | use  0.0H | lowcl   3.3 pm  0.0 | open - | CLEAR   | nolabel
+  2004-02-06 V   .  dep .  pr  .   | H  0.0 dep  3 pr  0.0 | use  0.0H | lowcl   0.4 pm  0.0 | open - | CLEAR   | nolabel
+  2004-02-07 V   .  dep .  pr  2.3 | H  0.0 dep  2 pr  3.3 | use  0.0H | lowcl   1.0 pm  0.0 | open - | CLEAR   | nolabel
+
+## 2004-12-24 8 of 10 fly 2004-12-25 stay 2004-12-26..2005-01-04 aimed 2004-12-31 | study snow no view [] cam unknown [None, None, None, None, None, None, None, None, None, None] infirst True openprize None | MINE [] SAME
+  2004-12-22 V   .  dep .  pr  .   | H  0.0 dep  0 pr  0.0 | use  0.0H | lowcl   0.0 pm  0.0 | open - | CLEAR   | nolabel
+  2004-12-23 V   .  dep .  pr  .   | H  0.0 dep  0 pr  0.0 | use  0.0H | lowcl   0.0 pm  0.0 | open - | CLEAR   | nolabel
+  2004-12-24 V  0.0 dep .  pr  0.0 | H  0.0 dep  0 pr  0.0 | use  0.0V | lowcl   0.0 pm  0.0 | open - | CLEAR   | nolabel
+F 2004-12-25 V   .  dep .  pr  .   | H  0.0 dep  0 pr  0.0 | use  0.0H | lowcl   0.0 pm  0.0 | open - | CLEAR   | nolabel
+> 2004-12-26 V  0.0 dep .  pr  0.0 | H  0.0 dep  0 pr  0.0 | use  0.0V | lowcl   0.0 pm  0.0 | open - | CLEAR   | nolabel
+> 2004-12-27 V   .  dep .  pr  0.5 | H  0.0 dep  0 pr  0.0 | use  0.0H | lowcl  56.3 pm  3.7 | open - |         | nolabel
+> 2004-12-28 V   .  dep .  pr 14.7 | H  0.0 dep  0 pr 15.0 | use  0.0H | lowcl  39.9 pm  7.7 | open - |         | nolabel
+> 2004-12-29 V   .  dep .  pr 13.2 | H  0.0 dep  0 pr 12.2 | use  0.0H | lowcl  86.4 pm 11.4 | open - |         | nolabel
+> 2004-12-30 V   .  dep .  pr 23.1 | H  0.0 dep  0 pr 14.0 | use  0.0H | lowcl  98.3 pm 17.6 | open - |         | nolabel
+> 2004-12-31 V   .  dep .  pr  .   | H  5.0 dep  5 pr 52.1 | use  5.0H | lowcl  70.0 pm 12.7 | open - |         | nolabel
+> 2005-01-01 V   .  dep  9 pr 23.4 | H  4.0 dep  9 pr  7.1 | use  4.0H | lowcl  61.4 pm  2.2 | open - |         | nolabel
+> 2005-01-02 V  0.0 dep  5 pr  0.3 | H  0.0 dep  5 pr  0.0 | use  0.0V | lowcl  63.6 pm  2.6 | open - |         | nolabel
+> 2005-01-03 V  1.0 dep  6 pr  1.8 | H  0.0 dep  5 pr  2.8 | use  1.0V | lowcl  76.1 pm  5.3 | open - |         | nolabel
+> 2005-01-04 V  2.0 dep  8 pr  6.6 | H  0.3 dep  4 pr  3.3 | use  2.0V | lowcl  69.7 pm  3.2 | open - |         | nolabel
+  2005-01-05 V  1.0 dep  9 pr  2.3 | H  0.0 dep  4 pr  3.0 | use  1.0V | lowcl  26.6 pm  0.0 | open - | CLEAR PRIZE  | nolabel
+  2005-01-06 V  0.0 dep  8 pr  0.3 | H  0.0 dep  3 pr  0.0 | use  0.0V | lowcl  19.0 pm  0.0 | open - | CLEAR   | nolabel
+
+## 2005-01-04 7 of 10 fly 2005-01-05 stay 2005-01-06..2005-01-12 aimed 2005-01-11 | study prize ['2005-01-12'] cam unknown [None, None, None, None, None, None, None] infirst False openprize None | MINE ['2005-01-12'] SAME
+  2005-01-02 V  0.0 dep  5 pr  0.3 | H  0.0 dep  5 pr  0.0 | use  0.0V | lowcl  63.6 pm  2.6 | open - |         | nolabel
+  2005-01-03 V  1.0 dep  6 pr  1.8 | H  0.0 dep  5 pr  2.8 | use  1.0V | lowcl  76.1 pm  5.3 | open - |         | nolabel
+  2005-01-04 V  2.0 dep  8 pr  6.6 | H  0.3 dep  4 pr  3.3 | use  2.0V | lowcl  69.7 pm  3.2 | open - |         | nolabel
+F 2005-01-05 V  1.0 dep  9 pr  2.3 | H  0.0 dep  4 pr  3.0 | use  1.0V | lowcl  26.6 pm  0.0 | open - | CLEAR PRIZE  | nolabel
+> 2005-01-06 V  0.0 dep  8 pr  0.3 | H  0.0 dep  3 pr  0.0 | use  0.0V | lowcl  19.0 pm  0.0 | open - | CLEAR   | nolabel
+> 2005-01-07 V  4.0 dep 10 pr  7.4 | H  2.0 dep  5 pr  5.3 | use  4.0V | lowcl  88.3 pm 21.4 | open - |         | nolabel
+> 2005-01-08 V  0.0 dep  9 pr 53.1 | H  0.0 dep  2 pr 57.9 | use  0.0V | lowcl  94.7 pm 21.9 | open - |         | nolabel
+> 2005-01-09 V  0.0 dep  8 pr 35.6 | H  0.0 dep  1 pr 43.2 | use  0.0V | lowcl 100.0 pm 20.6 | open - |         | nolabel
+> 2005-01-10 V  0.0 dep  6 pr 38.1 | H  0.0 dep  0 pr 58.4 | use  0.0V | lowcl  92.1 pm 14.5 | open - |         | nolabel
+> 2005-01-11 V  4.0 dep 10 pr 30.0 | H  4.0 dep  4 pr 25.4 | use  4.0V | lowcl  87.6 pm 10.6 | open - |         | nolabel
+> 2005-01-12 V  2.0 dep 12 pr  8.6 | H  1.0 dep  5 pr  3.6 | use  2.0V | lowcl   9.1 pm  0.0 | open - | CLEAR PRIZE  | nolabel
+  2005-01-13 V   .  dep .  pr  .   | H  0.0 dep  2 pr  0.0 | use  0.0H | lowcl   0.1 pm  0.0 | open - | CLEAR   | nolabel
+  2005-01-14 V   .  dep .  pr  .   | H  0.0 dep  2 pr  0.0 | use  0.0H | lowcl   0.1 pm  0.0 | open - | CLEAR   | nolabel
+
+## 2007-02-19 8 of 10 fly 2007-02-20 stay 2007-02-21..2007-02-24 aimed 2007-02-23 | study prize ['2007-02-24'] cam yes ['no', 'no', 'yes', 'near'] infirst True openprize None | MINE ['2007-02-24'] SAME
+  2007-02-17 V   .  dep .  pr  .   | H  0.0 dep  0 pr  0.0 | use  0.0H | lowcl   0.3 pm  0.0 | open 21/21=1 | CLEAR   | nolabel
+  2007-02-18 V   .  dep .  pr  .   | H  0.0 dep  0 pr  0.0 | use  0.0H | lowcl  37.4 pm  4.2 | open 5/21=0 |         | nolabel
+  2007-02-19 V   .  dep .  pr  .   | H  0.0 dep  0 pr  0.5 | use  0.0H | lowcl   6.4 pm  0.0 | open 20/21=1 | CLEAR   | yes|clear/clear|cl yes|gr none|tr bare/bare|P=no(no/no/no)
+F 2007-02-20 V   .  dep .  pr  .   | H  0.0 dep  0 pr  0.0 | use  0.0H | lowcl   0.0 pm  0.0 | open 21/21=1 | CLEAR   | yes|clear/clear|cl yes|gr none|tr bare/bare|P=no(no/no/no)
+> 2007-02-21 V   .  dep .  pr  .   | H  0.0 dep  0 pr  0.0 | use  0.0H | lowcl   0.0 pm  0.0 | open 20/20=1 | CLEAR   | yes|clear/split|cl yes|gr none|tr bare/bare|P=no(no/no/no)
+> 2007-02-22 V   .  dep .  pr  .   | H  0.0 dep  0 pr  0.0 | use  0.0H | lowcl  91.7 pm 22.2 | open 0/21=0 |         | yes|socked/socked|cl partly|gr none|tr bare/bare|P=no(no/no/no)
+> 2007-02-23 V   .  dep .  pr  .   | H 11.0 dep 11 pr 28.4 | use 11.0H | lowcl  56.9 pm  0.0 | open 8/21=0 |         | yes|partly/partly|cl partly|gr cover|tr plastered/dusted|P=yes(yes/yes/yes)
+> 2007-02-24 V   .  dep .  pr  .   | H  0.0 dep  5 pr  0.0 | use  0.0H | lowcl   3.1 pm  0.0 | open 21/21=1 | CLEAR PRIZE  | yes|clear/clear|cl yes|gr cover|tr bare/bare|P=near(near/no/near)
+  2007-02-25 V   .  dep .  pr  .   | H  0.0 dep  2 pr  8.4 | use  0.0H | lowcl  94.4 pm 11.1 | open 0/21=0 |         | yes|socked/socked|cl no|gr cover|tr dusted/dusted|P=no(no/no/no)
+  2007-02-26 V   .  dep .  pr  .   | H  0.0 dep  1 pr  9.7 | use  0.0H | lowcl  65.9 pm  3.8 | open 1/21=0 |         | nolabel
+
+## 2010-01-15 8 of 10 fly 2010-01-16 stay 2010-01-17..2010-01-23 aimed 2010-01-22 | study prize ['2010-01-23'] cam unknown [None, None, 'no', 'no', 'near', 'near', 'near'] infirst True openprize None | MINE ['2010-01-23'] SAME
+  2010-01-13 V   .  dep .  pr 19.8 | H   .  dep .  pr 26.9 | use   . - | lowcl  39.6 pm  0.0 | open 5/14=0 |         | nolabel
+  2010-01-14 V  0.0 dep .  pr  0.0 | H  0.0 dep  0 pr  1.0 | use  0.0V | lowcl   1.0 pm  0.0 | open 14/14=1 | CLEAR ?  | nolabel
+  2010-01-15 V   .  dep .  pr  .   | H   .  dep .  pr  .   | use   . - | lowcl   0.0 pm  0.0 | open 14/14=1 | CLEAR ?  | nolabel
+F 2010-01-16 V  0.0 dep .  pr  0.0 | H   .  dep .  pr  .   | use  0.0V | lowcl   0.0 pm  0.0 | open 14/14=1 | CLEAR ?  | yes|partly/partly|cl yes|gr patchy|tr bare/na|P=no(no/no/no)
+> 2010-01-17 V  0.0 dep .  pr  0.0 | H   .  dep .  pr  .   | use  0.0V | lowcl  70.7 pm  7.9 | open 12/14=1 |         | yes|overcast/overcast|cl yes|gr patchy|tr bare/bare|P=no(no/no/no)
+> 2010-01-18 V  0.0 dep  0 pr 58.4 | H   .  dep .  pr  7.1 | use  0.0V | lowcl  87.0 pm 27.6 | open 0/14=0 |         | yes|socked/socked|cl partly|gr patchy|tr bare/bare|P=no(no/no/no)
+> 2010-01-19 V  1.0 dep  1 pr 46.7 | H  2.0 dep  2 pr 34.8 | use  1.0V | lowcl  66.7 pm 14.1 | open 1/14=0 |         | yes|socked/socked|cl partly|gr cover|tr bare/bare|P=no(no/no/no)
+> 2010-01-20 V  2.0 dep .  pr 13.2 | H  3.0 dep  3 pr 12.2 | use  2.0V | lowcl  93.3 pm 21.1 | open - |         | yes|socked/socked|cl no|gr cover|tr dusted/dusted|P=no(no/no/no)
+> 2010-01-21 V  7.4 dep  8 pr 38.1 | H  4.0 dep  7 pr 34.5 | use  7.4V | lowcl  64.9 pm 10.4 | open - |         | yes|overcast/socked|cl yes|gr cover|tr plastered/plastered|P=near(near/near/near)
+> 2010-01-22 V 14.5 dep 17 pr 40.4 | H  7.0 dep 14 pr 22.4 | use 14.5V | lowcl  68.1 pm  5.4 | open 4/14=0 |         | yes|overcast/socked|cl yes|gr cover|tr plastered/plastered|P=near(near/yes/near)
+> 2010-01-23 V  4.0 dep 17 pr  7.6 | H  4.0 dep 14 pr 10.7 | use  4.0V | lowcl  25.4 pm  0.0 | open 12/14=1 | CLEAR PRIZE  | yes|overcast/overcast|cl yes|gr cover|tr plastered/plastered|P=near(near/near/near)
+  2010-01-24 V  0.0 dep 15 pr  0.0 | H  0.0 dep 10 pr  0.0 | use  0.0V | lowcl  21.9 pm  0.5 | open 11/14=1 | CLEAR   | yes|overcast/overcast|cl yes|gr cover|tr dusted/bare|P=near(no/near/near)
+  2010-01-25 V  0.0 dep 13 pr  1.3 | H  0.0 dep 10 pr  1.0 | use  0.0V | lowcl  27.6 pm  1.8 | open 6/14=0 |         | yes|overcast/overcast|cl yes|gr cover|tr dusted/dusted|P=near(near/no/near)
+
+## 2010-11-17 8 of 10 fly 2010-11-18 stay 2010-11-19..2010-11-24 aimed 2010-11-22 | study prize ['2010-11-24'] cam yes ['no', 'yes', 'near', 'yes', 'no', 'yes'] infirst True openprize True | MINE ['2010-11-24'] SAME
+  2010-11-15 V   .  dep .  pr  .   | H   .  dep .  pr  .   | use   . - | lowcl   0.0 pm  0.0 | open - | CLEAR ?  | nolabel
+  2010-11-16 V   .  dep .  pr  .   | H  0.0 dep .  pr  0.0 | use  0.0H | lowcl   0.0 pm  0.0 | open - | CLEAR ?  | nolabel
+  2010-11-17 V   .  dep .  pr  .   | H  0.0 dep .  pr  0.0 | use  0.0H | lowcl   0.0 pm  0.0 | open - | CLEAR   | yes|clear/clear|cl yes|gr none|tr bare/bare|P=no(no/no/no)
+F 2010-11-18 V   .  dep .  pr  .   | H  0.0 dep  0 pr  0.0 | use  0.0H | lowcl   0.0 pm  0.0 | open - | CLEAR   | yes|partly/clear|cl yes|gr none|tr bare/bare|P=no(no/no/no)
+> 2010-11-19 V   .  dep .  pr  .   | H  0.0 dep  0 pr  0.0 | use  0.0H | lowcl  16.4 pm  0.2 | open - | CLEAR   | yes|overcast/overcast|cl yes|gr none|tr bare/bare|P=no(no/no/no)
+> 2010-11-20 V   .  dep .  pr  .   | H  6.0 dep  6 pr 37.3 | use  6.0H | lowcl  38.4 pm  1.9 | open - |         | yes|partly/partly|cl partly|gr cover|tr dusted/bare|P=yes(yes/yes/yes)
+> 2010-11-21 V   .  dep .  pr  .   | H  9.0 dep 12 pr 50.8 | use  9.0H | lowcl  76.1 pm  4.5 | open - |         | yes|socked/socked|cl partly|gr cover|tr plastered/plastered|P=near(near/near/near)
+> 2010-11-22 V   .  dep .  pr  .   | H  9.0 dep 18 pr 23.1 | use  9.0H | lowcl  78.0 pm  0.6 | open - |         | yes|partly/partly|cl yes|gr cover|tr plastered/dusted|P=yes(yes/yes/yes)
+> 2010-11-23 V   .  dep .  pr  .   | H  3.0 dep 14 pr  4.1 | use  3.0H | lowcl  95.0 pm 19.2 | open - |         | yes|socked/socked|cl no|gr cover|tr plastered/plastered|P=no(no/no/no)
+> 2010-11-24 V   .  dep .  pr  .   | H  3.0 dep 14 pr 13.2 | use  3.0H | lowcl   0.0 pm  0.0 | open - | CLEAR PRIZE  | yes|clear/clear|cl yes|gr cover|tr dusted/na|P=yes(yes/near/yes)
+  2010-11-25 V   .  dep .  pr  .   | H  0.0 dep 14 pr  0.0 | use  0.0H | lowcl   0.0 pm  0.0 | open - | CLEAR   | yes|clear/clear|cl yes|gr cover|tr dusted/dusted|P=near(yes/near/near)
+  2010-11-26 V   .  dep .  pr  .   | H  0.0 dep 14 pr  0.0 | use  0.0H | lowcl   0.0 pm  0.0 | open - | CLEAR   | yes|clear/clear|cl yes|gr cover|tr dusted/bare|P=near(near/near/yes)
+
+## 2010-12-26 8 of 10 fly 2010-12-27 stay 2010-12-28..2010-12-31 aimed 2010-12-30 | study prize ['2010-12-30'] cam no ['no', 'near', 'near', 'near'] infirst True openprize True | MINE ['2010-12-30'] SAME
+  2010-12-24 V   .  dep .  pr  .   | H   .  dep .  pr  .   | use   . - | lowcl   2.4 pm  0.0 | open 18/21=1 | CLEAR ?  | nolabel
+  2010-12-25 V   .  dep .  pr  .   | H   .  dep .  pr  .   | use   . - | lowcl   0.0 pm  0.0 | open 14/21=1 | CLEAR ?  | nolabel
+  2010-12-26 V   .  dep  2 pr  .   | H  2.0 dep  2 pr 25.1 | use  2.0H | lowcl   3.4 pm  0.0 | open - | CLEAR ?  | yes|clear/clear|cl yes|gr cover|tr plastered/dusted|P=yes(yes/yes/yes)
+F 2010-12-27 V  0.0 dep .  pr  0.0 | H  0.0 dep  2 pr  .   | use  0.0V | lowcl   3.0 pm  0.0 | open - | CLEAR   | yes|partly/clear|cl yes|gr cover|tr dusted/dusted|P=yes(near/yes/yes)
+> 2010-12-28 V  0.0 dep .  pr  0.0 | H  0.0 dep  1 pr  0.0 | use  0.0V | lowcl  67.3 pm  2.1 | open - |         | yes|overcast/overcast|cl yes|gr cover|tr bare/bare|P=no(no/near/no)
+> 2010-12-29 V   .  dep .  pr  .   | H  3.0 dep  4 pr 74.9 | use  3.0H | lowcl  81.7 pm  7.8 | open 0/20=0 |         | yes|socked/socked|cl no|gr cover|tr plastered/dusted|P=near(near/near/near)
+> 2010-12-30 V   .  dep .  pr  .   | H  1.0 dep  5 pr  4.3 | use  1.0H | lowcl   0.0 pm  0.0 | open 15/21=1 | CLEAR PRIZE  | yes|clear/partly|cl yes|gr cover|tr dusted/na|P=near(yes/near/near)
+> 2010-12-31 V   .  dep .  pr  .   | H  0.0 dep  5 pr  0.5 | use  0.0H | lowcl   0.4 pm  0.0 | open 17/17=1 | CLEAR   | yes|clear/clear|cl yes|gr cover|tr dusted/bare|P=near(near/near/near)
+  2011-01-01 V  1.0 dep  7 pr  2.5 | H  3.0 dep  7 pr  6.9 | use  1.0V | lowcl  84.7 pm  7.6 | open 1/20=0 |         | yes|socked/socked|cl no|gr cover|tr dusted/dusted|P=no(no/no/no)
+  2011-01-02 V  5.0 dep 12 pr  .   | H  0.0 dep  6 pr 21.8 | use  5.0V | lowcl  90.0 pm 15.0 | open 0/21=0 |         | yes|socked/socked|cl no|gr cover|tr dusted/dusted|P=no(no/no/no)
+
+## 2011-02-13 7 of 10 fly 2011-02-14 stay 2011-02-15..2011-02-21 aimed 2011-02-20 | study prize ['2011-02-20'] cam yes ['no', 'yes', 'yes', 'near', 'yes', 'near', 'near'] infirst True openprize True | MINE ['2011-02-20'] SAME
+  2011-02-11 V  0.0 dep  7 pr  0.0 | H   .  dep .  pr  .   | use  0.0V | lowcl   0.0 pm  0.0 | open 21/21=1 | CLEAR   | nolabel
+  2011-02-12 V  0.0 dep  6 pr  0.0 | H   .  dep .  pr  .   | use  0.0V | lowcl   0.0 pm  0.0 | open 21/21=1 | CLEAR   | yes|clear/partly|cl yes|gr patchy|tr bare/bare|P=no(no/no/no)
+  2011-02-13 V  0.0 dep  5 pr  0.0 | H   .  dep .  pr  .   | use  0.0V | lowcl   0.0 pm  0.0 | open 21/21=1 | CLEAR   | yes|clear/clear|cl yes|gr patchy|tr bare/bare|P=no(no/no/no)
+F 2011-02-14 V  0.0 dep  5 pr  0.0 | H  0.0 dep .  pr  0.0 | use  0.0V | lowcl  80.0 pm  0.0 | open 4/21=0 |         | yes|overcast/overcast|cl yes|gr patchy|tr bare/bare|P=no(no/no/no)
+> 2011-02-15 V  0.0 dep  4 pr  0.0 | H   .  dep .  pr  .   | use  0.0V | lowcl  49.0 pm  0.0 | open 1/21=0 |         | yes|clear/clear|cl yes|gr none|tr bare/bare|P=no(no/no/no)
+> 2011-02-16 V  0.0 dep  3 pr 55.9 | H  0.5 dep  1 pr 17.0 | use  0.0V | lowcl  59.3 pm  8.9 | open 1/21=0 |         | yes|socked/overcast|cl partly|gr cover|tr bare/plastered|P=yes(near/yes/yes)
+> 2011-02-17 V  8.0 dep 10 pr 25.4 | H  8.0 dep 11 pr 21.6 | use  8.0V | lowcl  66.9 pm  3.8 | open 7/21=0 |         | yes|partly/overcast|cl yes|gr cover|tr dusted/dusted|P=yes(yes/yes/yes)
+> 2011-02-18 V  7.5 dep 17 pr 26.9 | H  9.5 dep 18 pr 31.0 | use  7.5V | lowcl  31.1 pm  3.8 | open 8/21=0 |         | yes|socked/overcast|cl partly|gr cover|tr plastered/dusted|P=near(near/yes/near)
+> 2011-02-19 V  5.0 dep 22 pr 40.6 | H 10.0 dep 20 pr 47.2 | use  5.0V | lowcl  60.9 pm  3.4 | open 7/21=0 |         | yes|socked/partly|cl no|gr cover|tr plastered/plastered|P=yes(yes/yes/near)
+> 2011-02-20 V  0.0 dep 16 pr  6.3 | H  0.0 dep 17 pr  0.3 | use  0.0V | lowcl  25.7 pm  0.0 | open 13/17=1 | CLEAR PRIZE  | yes|clear/clear|cl yes|gr cover|tr bare/bare|P=near(near/yes/near)
+> 2011-02-21 V  0.0 dep 14 pr  0.0 | H  0.0 dep 12 pr  .   | use  0.0V | lowcl  43.9 pm  0.0 | open 12/14=1 | CLEAR   | yes|clear/overcast|cl yes|gr cover|tr bare/bare|P=near(near/no/near)
+  2011-02-22 V  0.0 dep 14 pr  0.0 | H  0.0 dep 10 pr  0.0 | use  0.0V | lowcl   0.0 pm  0.0 | open 14/14=1 | CLEAR   | yes|clear/clear|cl yes|gr cover|tr bare/bare|P=near(near/near/no)
+  2011-02-23 V  0.0 dep 13 pr  0.0 | H  0.0 dep  8 pr  0.0 | use  0.0V | lowcl  20.7 pm  0.0 | open - | CLEAR   | yes|clear/clear|cl yes|gr cover|tr bare/bare|P=near(near/near/near)
+
+## 2012-03-14 7 of 10 fly 2012-03-15 stay 2012-03-16..2012-03-20 aimed 2012-03-19 | study prize ['2012-03-19'] cam yes ['no', 'near', 'yes', 'yes', 'near'] infirst True openprize True | MINE ['2012-03-19'] SAME
+  2012-03-12 V  0.0 dep  0 pr  0.0 | H   .  dep .  pr  .   | use  0.0V | lowcl  29.3 pm  0.0 | open 8/14=0 |         | nolabel
+  2012-03-13 V  0.0 dep  0 pr  0.0 | H   .  dep .  pr  .   | use  0.0V | lowcl  40.4 pm  0.4 | open 3/21=0 |         | nolabel
+  2012-03-14 V  0.0 dep  0 pr  2.0 | H   .  dep .  pr  2.8 | use  0.0V | lowcl  78.1 pm  1.5 | open - |         | yes|overcast/overcast|cl yes|gr none|tr bare/bare|P=no(no/no/no)
+F 2012-03-15 V  0.0 dep  0 pr  3.0 | H  0.0 dep  0 pr  5.3 | use  0.0V | lowcl  52.0 pm  0.9 | open 13/21=1 |         | yes|partly/partly|cl yes|gr none|tr bare/bare|P=no(no/no/no)
+> 2012-03-16 V  0.0 dep  0 pr  5.8 | H   .  dep .  pr  0.8 | use  0.0V | lowcl  89.7 pm  5.4 | open 2/21=0 |         | yes|overcast/overcast|cl yes|gr none|tr bare/bare|P=no(no/no/no)
+> 2012-03-17 V  6.0 dep  6 pr 59.9 | H  2.5 dep  3 pr 43.4 | use  6.0V | lowcl  85.4 pm 11.5 | open 2/21=0 |         | yes|overcast/socked|cl yes|gr cover|tr plastered/dusted|P=near(near/near/near)
+> 2012-03-18 V 13.0 dep 13 pr 19.0 | H  7.0 dep 12 pr 28.2 | use 13.0V | lowcl  73.0 pm  3.4 | open 3/21=0 |         | yes|partly/partly|cl yes|gr cover|tr plastered/dusted|P=yes(yes/yes/yes)
+> 2012-03-19 V  3.0 dep .  pr 15.2 | H  2.0 dep 10 pr  6.9 | use  3.0V | lowcl   4.9 pm  0.0 | open 16/18=1 | CLEAR PRIZE  | yes|partly/clear|cl yes|gr cover|tr dusted/dusted|P=yes(yes/near/yes)
+> 2012-03-20 V  0.0 dep  3 pr  0.0 | H  0.0 dep  6 pr  .   | use  0.0V | lowcl   1.0 pm  0.0 | open 17/21=1 | CLEAR   | yes|partly/clear|cl yes|gr cover|tr bare/bare|P=near(near/near/no)
+  2012-03-21 V  1.0 dep  4 pr  0.0 | H  0.0 dep  2 pr  .   | use  1.0V | lowcl   0.0 pm  0.0 | open 21/21=1 | CLEAR   | yes|clear/clear|cl yes|gr cover|tr bare/bare|P=no(near/no/no)
+  2012-03-22 V  0.0 dep  1 pr  0.0 | H  0.0 dep .  pr  0.0 | use  0.0V | lowcl   9.9 pm  0.2 | open 21/21=1 | CLEAR   | yes|partly/overcast|cl yes|gr patchy|tr bare/bare|P=no(no/near/no)
+
+## 2012-12-19 8 of 10 fly 2012-12-20 stay 2012-12-21..2012-12-25 aimed 2012-12-24 | study prize ['2012-12-24'] cam yes [None, 'no', 'no', 'yes', 'near'] infirst True openprize True | MINE ['2012-12-24'] SAME
+  2012-12-17 V  0.0 dep  0 pr  3.3 | H   .  dep .  pr  .   | use  0.0V | lowcl  98.9 pm  8.8 | open 1/21=0 |         | yes|socked/socked|cl partly|gr patchy|tr bare/bare|P=no(no/no/no)
+  2012-12-18 V   .  dep .  pr 24.4 | H   .  dep .  pr  .   | use   . - | lowcl  28.7 pm  0.4 | open 6/28=0 |         | yes|socked/partly|cl partly|gr none|tr bare/bare|P=no(no/no/no)
+  2012-12-19 V  0.5 dep  0 pr  0.3 | H   .  dep .  pr  .   | use  0.5V | lowcl   0.0 pm  0.0 | open 26/26=1 | CLEAR ?  | yes|clear/clear|cl yes|gr patchy|tr bare/bare|P=no(no/no/no)
+F 2012-12-20 V  0.0 dep  0 pr  0.0 | H   .  dep .  pr  .   | use  0.0V | lowcl   0.0 pm  0.0 | open 28/28=1 | CLEAR   | yes|clear/clear|cl yes|gr patchy|tr bare/bare|P=no(no/no/no)
+> 2012-12-21 V  0.0 dep  0 pr  0.0 | H   .  dep .  pr  .   | use  0.0V | lowcl   0.0 pm  1.1 | open - |         | yes|overcast/overcast|cl yes|gr patchy|tr bare/bare|P=no(no/no/no)
+> 2012-12-22 V  1.0 dep  1 pr 16.5 | H   .  dep .  pr  .   | use  1.0V | lowcl  95.3 pm 20.4 | open 0/28=0 |         | yes|socked/socked|cl partly|gr patchy|tr bare/bare|P=no(no/no/no)
+> 2012-12-23 V  1.0 dep  1 pr 24.4 | H   .  dep .  pr  .   | use  1.0V | lowcl  79.4 pm 14.9 | open - |         | yes|overcast/socked|cl partly|gr patchy|tr bare/bare|P=no(no/no/no)
+> 2012-12-24 V  6.5 dep  7 pr 58.4 | H   .  dep .  pr  .   | use  6.5V | lowcl   6.4 pm  0.0 | open 28/28=1 | CLEAR PRIZE  | yes|clear/partly|cl yes|gr cover|tr dusted/dusted|P=yes(yes/near/yes)
+> 2012-12-25 V  0.0 dep .  pr  0.0 | H   .  dep .  pr  .   | use  0.0V | lowcl  10.9 pm  2.1 | open 17/23=1 |         | yes|overcast/overcast|cl yes|gr cover|tr dusted/dusted|P=near(near/near/near)
+  2012-12-26 V  4.0 dep 10 pr 31.2 | H   .  dep .  pr  .   | use  4.0V | lowcl  77.7 pm  4.1 | open - |         | yes|socked/socked|cl partly|gr cover|tr dusted/dusted|P=near(near/near/no)
+  2012-12-27 V   .  dep 14 pr  2.5 | H   .  dep .  pr  .   | use   . - | lowcl  24.6 pm  0.0 | open 27/28=1 | CLEAR PRIZE  | yes|partly/clear|cl yes|gr cover|tr dusted/dusted|P=yes(yes/near/yes)
+
+## 2013-12-04 6 of 10 fly 2013-12-05 stay 2013-12-06..2013-12-08 aimed 2013-12-07 | study prize ['2013-12-08'] cam yes [None, 'yes', 'near'] infirst True openprize True | MINE ['2013-12-08'] SAME
+  2013-12-02 V   .  dep .  pr  .   | H  0.0 dep  0 pr  0.0 | use  0.0H | lowcl   0.0 pm  0.0 | open 28/28=1 | CLEAR   | nolabel
+  2013-12-03 V   .  dep .  pr  .   | H  0.0 dep  0 pr  9.7 | use  0.0H | lowcl  87.7 pm  7.1 | open 3/28=0 |         | nolabel
+  2013-12-04 V   .  dep .  pr  .   | H  0.0 dep  0 pr  5.1 | use  0.0H | lowcl   9.9 pm  0.0 | open 22/28=1 | CLEAR   | nolabel
+F 2013-12-05 V  0.5 dep  1 pr 23.6 | H  0.0 dep  0 pr  0.0 | use  0.5V | lowcl   0.0 pm  0.0 | open 28/28=1 | CLEAR   | nolabel
+> 2013-12-06 V   .  dep .  pr  .   | H  0.0 dep  0 pr  0.0 | use  0.0H | lowcl   0.0 pm  0.0 | open 24/28=1 | CLEAR   | nolabel
+> 2013-12-07 V   .  dep .  pr  .   | H  6.0 dep  6 pr 11.9 | use  6.0H | lowcl  42.9 pm  0.9 | open 11/28=0 |         | yes|socked/partly|cl partly|gr cover|tr dusted/bare|P=yes(near/yes/yes)
+> 2013-12-08 V 10.0 dep 11 pr 15.2 | H  0.0 dep  6 pr  0.3 | use 10.0V | lowcl   0.0 pm  0.0 | open 28/28=1 | CLEAR PRIZE  | yes|partly/clear|cl yes|gr cover|tr bare/bare|P=near(near/near/near)
+  2013-12-09 V  0.0 dep .  pr  0.0 | H  0.0 dep  5 pr  0.0 | use  0.0V | lowcl   0.0 pm  0.0 | open 28/28=1 | CLEAR   | yes|clear/clear|cl yes|gr patchy|tr bare/bare|P=no(no/no/no)
+  2013-12-10 V  0.0 dep  7 pr  0.0 | H  0.0 dep  5 pr  0.0 | use  0.0V | lowcl   0.0 pm  0.0 | open 28/28=1 | CLEAR   | yes|clear/clear|cl yes|gr cover|tr bare/bare|P=near(near/no/near)
+
+## 2016-11-24 7 of 10 fly 2016-11-25 stay 2016-11-26..2016-12-01 aimed 2016-11-27 | study nothing [] cam yes ['no', 'yes', 'nopic', 'near', 'no', 'near'] infirst True openprize False | MINE [] SAME
+  2016-11-22 V  0.0 dep  0 pr  0.0 | H  0.0 dep  0 pr  8.1 | use  0.0V | lowcl   3.1 pm  0.0 | open - | CLEAR   | nolabel
+  2016-11-23 V   .  dep .  pr  .   | H  0.0 dep  0 pr  0.0 | use  0.0H | lowcl  34.0 pm  0.3 | open - | CLEAR   | nolabel
+  2016-11-24 V   .  dep .  pr 11.4 | H  0.0 dep  0 pr  8.1 | use  0.0H | lowcl   0.0 pm  0.0 | open - | CLEAR   | yes|clear/clear|cl yes|gr none|tr bare/bare|P=no(no/no/no)
+F 2016-11-25 V  0.0 dep .  pr  0.0 | H  0.0 dep  0 pr  0.0 | use  0.0V | lowcl   0.0 pm  0.0 | open - | CLEAR   | yes|clear/partly|cl yes|gr none|tr bare/bare|P=no(no/no/no)
+> 2016-11-26 V  0.0 dep .  pr  0.0 | H  0.0 dep  0 pr  0.0 | use  0.0V | lowcl   8.7 pm  4.4 | open - |         | yes|partly/partly|cl yes|gr none|tr bare/bare|P=no(no/no/no)
+> 2016-11-27 V  0.5 dep .  pr 36.3 | H  6.0 dep  6 pr 36.8 | use  0.5V | lowcl  41.6 pm  0.6 | open - | CLEAR   | yes|partly/partly|cl partly|gr cover|tr dusted/na|P=yes(yes/yes/yes)
+> 2016-11-28 V   .  dep .  pr  .   | H  0.0 dep  4 pr  2.3 | use  0.0H | lowcl  95.3 pm  0.4 | open - |         | no|overcast/socked|cl na|gr na|tr na/na|P=na(na/na/na)
+> 2016-11-29 V  0.0 dep  3 pr  0.0 | H  0.0 dep  2 pr  0.3 | use  0.0V | lowcl   5.9 pm  0.0 | open - | CLEAR   | yes|clear/clear|cl yes|gr cover|tr bare/bare|P=near(near/near/near)
+> 2016-11-30 V  0.0 dep  3 pr  0.0 | H  0.0 dep  0 pr  0.0 | use  0.0V | lowcl  22.6 pm  0.0 | open - | CLEAR   | yes|partly/partly|cl yes|gr cover|tr bare/bare|P=no(no/no/near)
+> 2016-12-01 V  0.0 dep  2 pr  0.0 | H  0.0 dep  0 pr  0.0 | use  0.0V | lowcl   7.1 pm  0.0 | open 21/21=1 | CLEAR   | yes|partly/clear|cl yes|gr cover|tr bare/bare|P=near(no/near/near)
+  2016-12-02 V  0.0 dep  2 pr  0.5 | H  0.0 dep  0 pr  0.0 | use  0.0V | lowcl   0.0 pm  0.0 | open 21/21=1 | CLEAR   | yes|clear/clear|cl yes|gr cover|tr bare/bare|P=near(near/near/near)
+  2016-12-03 V  0.0 dep  2 pr  0.0 | H  0.0 dep  0 pr  0.0 | use  0.0V | lowcl   0.0 pm  0.0 | open 21/21=1 | CLEAR   | nolabel
+
+## 2016-12-28 7 of 10 fly 2016-12-29 stay 2016-12-30..2017-01-07 aimed 2017-01-03 | study snow no view [] cam unknown [None, None, None, None, 'near', 'near', 'near', 'near', None] infirst True openprize False | MINE [] SAME
+  2016-12-26 V  0.0 dep  2 pr  0.0 | H  0.0 dep  0 pr  0.0 | use  0.0V | lowcl   0.7 pm  0.0 | open 28/28=1 | CLEAR   | yes|clear/clear|cl yes|gr cover|tr dusted/bare|P=near(near/near/yes)
+  2016-12-27 V  0.0 dep  2 pr  0.0 | H  0.0 dep  0 pr  0.0 | use  0.0V | lowcl   0.0 pm  0.0 | open 28/28=1 | CLEAR   | nolabel
+  2016-12-28 V  0.0 dep  2 pr  0.0 | H  0.0 dep  0 pr  0.0 | use  0.0V | lowcl   0.0 pm  0.0 | open 21/21=1 | CLEAR   | nolabel
+F 2016-12-29 V  0.0 dep  2 pr  0.0 | H  0.0 dep  0 pr  0.0 | use  0.0V | lowcl   0.0 pm  0.0 | open 28/28=1 | CLEAR   | nolabel
+> 2016-12-30 V  0.0 dep  2 pr  0.0 | H  0.0 dep  0 pr  0.0 | use  0.0V | lowcl  13.9 pm  0.0 | open 27/28=1 | CLEAR   | nolabel
+> 2016-12-31 V  0.0 dep  2 pr  0.0 | H  0.0 dep  0 pr  0.0 | use  0.0V | lowcl  76.6 pm  2.4 | open 24/28=1 |         | nolabel
+> 2017-01-01 V  0.0 dep  2 pr  0.0 | H   .  dep .  pr  .   | use  0.0V | lowcl   3.7 pm  0.0 | open 27/28=1 | CLEAR   | nolabel
+> 2017-01-02 V   .  dep .  pr  .   | H  0.0 dep  0 pr  0.0 | use  0.0H | lowcl  44.9 pm  3.8 | open 6/28=0 |         | nolabel
+> 2017-01-03 V  1.5 dep  4 pr  1.3 | H  0.0 dep  0 pr  1.0 | use  1.5V | lowcl  96.7 pm  3.4 | open 13/28=0 |         | yes|overcast/overcast|cl yes|gr cover|tr dusted/dusted|P=near(near/near/near)
+> 2017-01-04 V  2.0 dep  5 pr 45.7 | H  0.0 dep  0 pr 36.8 | use  2.0V | lowcl 100.0 pm 19.9 | open 1/28=0 |         | yes|socked/overcast|cl partly|gr cover|tr dusted/dusted|P=near(near/near/near)
+> 2017-01-05 V  0.0 dep  2 pr 76.2 | H  0.0 dep  0 pr 43.4 | use  0.0V | lowcl  99.9 pm  2.7 | open 7/28=0 |         | yes|socked/partly|cl partly|gr cover|tr bare/bare|P=near(near/near/near)
+> 2017-01-06 V   .  dep .  pr  .   | H  0.0 dep  0 pr  0.5 | use  0.0H | lowcl   0.1 pm  0.0 | open 28/28=1 | CLEAR   | yes|partly/partly|cl yes|gr cover|tr bare/bare|P=near(near/near/near)
+> 2017-01-07 V   .  dep  3 pr  5.1 | H  0.0 dep  0 pr  6.4 | use  0.0H | lowcl 100.0 pm 15.0 | open 0/28=0 |        SHUT | nolabel
+  2017-01-08 V   .  dep .  pr  .   | H  0.0 dep  0 pr 68.8 | use  0.0H | lowcl  97.1 pm 11.5 | open 3/28=0 |        SHUT | nolabel
+  2017-01-09 V   .  dep .  pr  .   | H  0.0 dep  0 pr 71.6 | use  0.0H | lowcl  79.6 pm 12.5 | open 1/28=0 |        SHUT | nolabel
+
+## 2017-01-16 8 of 10 fly 2017-01-17 stay 2017-01-18..2017-01-25 aimed 2017-01-24 | study prize ['2017-01-24'] cam yes ['no', 'near', 'no', 'yes', 'no', 'near', 'yes', 'yes'] infirst True openprize True | MINE ['2017-01-24'] SAME
+  2017-01-14 V  0.0 dep  8 pr  0.0 | H  0.0 dep  2 pr  0.0 | use  0.0V | lowcl   0.0 pm  0.0 | open 21/21=1 | CLEAR   | yes|clear/clear|cl yes|gr cover|tr bare/bare|P=near(near/yes/near)
+  2017-01-15 V  0.0 dep  8 pr  0.0 | H  0.0 dep  1 pr  0.0 | use  0.0V | lowcl   0.1 pm  0.0 | open 28/28=1 | CLEAR   | yes|clear/clear|cl yes|gr cover|tr bare/bare|P=near(near/near/near)
+  2017-01-16 V  0.0 dep  8 pr  0.0 | H   .  dep .  pr  .   | use  0.0V | lowcl   0.4 pm  0.0 | open 27/28=1 | CLEAR   | yes|clear/clear|cl yes|gr cover|tr bare/bare|P=near(near/near/near)
+F 2017-01-17 V  0.0 dep  8 pr  0.0 | H  0.0 dep  0 pr  0.0 | use  0.0V | lowcl   0.0 pm  0.0 | open 26/28=1 | CLEAR   | yes|clear/clear|cl yes|gr cover|tr bare/bare|P=no(near/no/no)
+> 2017-01-18 V  0.0 dep  8 pr  0.0 | H  0.0 dep  0 pr  0.0 | use  0.0V | lowcl  81.6 pm  6.3 | open 9/28=0 |         | yes|overcast/overcast|cl yes|gr cover|tr bare/bare|P=no(no/no/no)
+> 2017-01-19 V  0.3 dep  7 pr 49.5 | H  0.0 dep  0 pr 33.3 | use  0.3V | lowcl  38.4 pm 16.3 | open 1/21=0 |         | yes|overcast/socked|cl yes|gr cover|tr bare/bare|P=near(near/no/near)
+> 2017-01-20 V  1.8 dep  9 pr 18.8 | H  2.5 dep  3 pr 20.8 | use  1.8V | lowcl  85.3 pm 14.7 | open 0/28=0 |         | yes|socked/socked|cl partly|gr cover|tr dusted/dusted|P=no(no/no/no)
+> 2017-01-21 V 10.6 dep 18 pr 33.3 | H 11.0 dep 13 pr 34.0 | use 10.6V | lowcl  44.3 pm  8.5 | open 3/28=0 |         | yes|socked/partly|cl partly|gr cover|tr dusted/dusted|P=yes(yes/yes/yes)
+> 2017-01-22 V  1.0 dep 17 pr 18.3 | H  0.0 dep  6 pr  5.3 | use  1.0V | lowcl 100.0 pm 19.6 | open - |         | yes|socked/socked|cl no|gr cover|tr bare/bare|P=no(no/no/no)
+> 2017-01-23 V 26.0 dep 28 pr 50.0 | H 12.0 dep 16 pr 59.7 | use 26.0V | lowcl  51.0 pm  8.2 | open 2/21=0 |         | yes|socked/socked|cl no|gr cover|tr plastered/plastered|P=near(near/near/near)
+> 2017-01-24 V  0.2 dep 21 pr  2.5 | H  2.0 dep 16 pr  4.6 | use  0.2V | lowcl   3.3 pm  0.3 | open 19/21=1 | CLEAR PRIZE  | yes|partly/clear|cl yes|gr cover|tr plastered/plastered|P=yes(yes/yes/yes)
+> 2017-01-25 V  0.0 dep 21 pr  0.0 | H  0.0 dep 13 pr  0.0 | use  0.0V | lowcl   0.1 pm  0.0 | open 21/21=1 | CLEAR   | yes|partly/partly|cl yes|gr cover|tr dusted/dusted|P=yes(yes/near/yes)
+  2017-01-26 V   .  dep .  pr  .   | H  0.0 dep 12 pr  0.0 | use  0.0H | lowcl   0.3 pm  0.0 | open 21/21=1 | CLEAR   | yes|partly/partly|cl yes|gr cover|tr dusted/bare|P=yes(yes/yes/near)
+  2017-01-27 V   .  dep .  pr  .   | H  0.0 dep 10 pr  0.0 | use  0.0H | lowcl   0.0 pm  0.0 | open 21/21=1 | CLEAR   | yes|clear/clear|cl yes|gr cover|tr bare/bare|P=near(near/near/near)
+
+## 2019-11-24 8 of 10 fly 2019-11-25 stay 2019-11-26..2019-12-02 aimed 2019-11-28 | study snow no view [] cam yes ['no', 'near', 'yes', 'yes', 'near', 'near', 'no'] infirst True openprize False | MINE [] SAME
+  2019-11-22 V  0.0 dep .  pr  0.0 | H  0.0 dep  0 pr  0.0 | use  0.0V | lowcl  61.4 pm  0.0 | open - |         | nolabel
+  2019-11-23 V  0.0 dep .  pr  0.0 | H  0.0 dep  0 pr  0.0 | use  0.0V | lowcl   1.1 pm  0.0 | open - | CLEAR   | nolabel
+  2019-11-24 V  0.0 dep .  pr  0.0 | H  0.0 dep  0 pr  0.0 | use  0.0V | lowcl   0.0 pm  0.0 | open - | CLEAR   | yes|clear/clear|cl yes|gr none|tr bare/bare|P=no(no/no/no)
+F 2019-11-25 V  0.0 dep .  pr  0.0 | H  0.0 dep  0 pr  0.0 | use  0.0V | lowcl  12.0 pm  0.0 | open - | CLEAR   | yes|clear/clear|cl yes|gr none|tr bare/bare|P=no(no/no/no)
+> 2019-11-26 V  0.0 dep .  pr  0.0 | H  0.0 dep  0 pr  0.0 | use  0.0V | lowcl  24.9 pm  1.2 | open - |         | yes|partly/overcast|cl yes|gr none|tr bare/bare|P=no(no/no/no)
+> 2019-11-27 V 14.0 dep 14 pr 27.7 | H  9.0 dep  9 pr 22.6 | use 14.0V | lowcl  54.1 pm  5.3 | open - |         | yes|socked/socked|cl no|gr cover|tr plastered/plastered|P=near(near/near/near)
+> 2019-11-28 V   .  dep 15 pr  7.9 | H  2.0 dep  8 pr  6.1 | use  2.0H | lowcl  26.4 pm  1.8 | open - |         | yes|overcast/overcast|cl yes|gr cover|tr plastered/plastered|P=yes(yes/yes/yes)
+> 2019-11-29 V 12.0 dep 22 pr 14.7 | H  5.0 dep 13 pr 11.7 | use 12.0V | lowcl  64.1 pm  4.6 | open - |         | yes|socked/partly|cl partly|gr cover|tr plastered/plastered|P=yes(yes/yes/yes)
+> 2019-11-30 V   .  dep 17 pr  0.3 | H  0.5 dep 12 pr  1.5 | use  0.5H | lowcl  30.3 pm  2.0 | open - |         | yes|overcast/overcast|cl yes|gr cover|tr plastered/plastered|P=near(near/near/near)
+> 2019-12-01 V  0.0 dep 13 pr 19.8 | H  0.0 dep  8 pr 27.4 | use  0.0V | lowcl  89.3 pm 21.3 | open 2/21=0 |         | yes|overcast/overcast|cl partly|gr cover|tr dusted/dusted|P=near(near/near/no)
+> 2019-12-02 V   .  dep .  pr 27.2 | H  0.0 dep  4 pr 24.4 | use  0.0H | lowcl  30.4 pm  0.1 | open 15/21=1 | CLEAR   | yes|overcast/partly|cl yes|gr cover|tr bare/bare|P=no(no/no/no)
+  2019-12-03 V  0.0 dep  6 pr  0.0 | H  0.0 dep  0 pr  7.1 | use  0.0V | lowcl   1.9 pm  0.0 | open 18/21=1 | CLEAR   | yes|partly/overcast|cl yes|gr cover|tr bare/bare|P=no(no/no/no)
+  2019-12-04 V  0.0 dep  5 pr  3.6 | H  0.0 dep  0 pr  4.8 | use  0.0V | lowcl  74.1 pm  7.1 | open 0/18=0 |         | yes|overcast/overcast|cl partly|gr cover|tr bare/bare|P=no(no/no/no)
+
+## 2020-01-10 6 of 10 fly 2020-01-11 stay 2020-01-12..2020-01-18 aimed 2020-01-17 | study prize ['2020-01-17'] cam yes [None, 'no', 'no', 'no', 'no', 'yes', 'near'] infirst True openprize True | MINE ['2020-01-17'] SAME
+  2020-01-08 V  0.0 dep .  pr  0.0 | H  0.0 dep  0 pr  0.0 | use  0.0V | lowcl  16.3 pm  0.0 | open - | CLEAR   | nolabel
+  2020-01-09 V  0.0 dep .  pr  0.0 | H  0.0 dep  0 pr  0.0 | use  0.0V | lowcl  34.1 pm  0.6 | open 7/21=0 |         | nolabel
+  2020-01-10 V  0.0 dep .  pr  0.0 | H  0.0 dep  0 pr  0.0 | use  0.0V | lowcl   0.0 pm  0.0 | open 14/14=1 | CLEAR   | nolabel
+F 2020-01-11 V  0.0 dep .  pr  0.0 | H  0.0 dep  0 pr  0.0 | use  0.0V | lowcl  47.1 pm  0.0 | open 21/21=1 | CLEAR   | nolabel
+> 2020-01-12 V  0.0 dep .  pr  0.0 | H  0.0 dep  0 pr  0.0 | use  0.0V | lowcl   0.3 pm  0.0 | open 18/21=1 | CLEAR   | yes|partly/partly|cl yes|gr none|tr bare/bare|P=no(no/no/no)
+> 2020-01-13 V  0.0 dep .  pr  0.0 | H  0.0 dep  0 pr  0.0 | use  0.0V | lowcl   3.9 pm  0.0 | open 21/21=1 | CLEAR   | yes|clear/clear|cl yes|gr none|tr bare/bare|P=no(no/no/no)
+> 2020-01-14 V   .  dep .  pr  0.5 | H  0.0 dep  0 pr  3.6 | use  0.0H | lowcl  32.3 pm  0.0 | open 4/21=0 |         | yes|split/partly|cl partly|gr none|tr bare/bare|P=no(no/no/no)
+> 2020-01-15 V  0.0 dep .  pr  0.0 | H  0.0 dep  0 pr  1.8 | use  0.0V | lowcl   0.0 pm  0.0 | open 20/21=1 | CLEAR   | yes|partly/partly|cl yes|gr none|tr bare/bare|P=no(no/no/no)
+> 2020-01-16 V  0.0 dep .  pr  0.0 | H  0.0 dep  0 pr  0.0 | use  0.0V | lowcl  64.6 pm 17.6 | open 12/21=0 |         | yes|partly/partly|cl yes|gr none|tr bare/bare|P=no(no/no/no)
+> 2020-01-17 V  4.5 dep  4 pr 18.0 | H  8.5 dep  9 pr 23.4 | use  4.5V | lowcl   0.0 pm  0.0 | open 21/21=1 | CLEAR PRIZE  | yes|clear/clear|cl yes|gr cover|tr plastered/dusted|P=yes(yes/yes/yes)
+> 2020-01-18 V  0.0 dep  0 pr  0.0 | H  0.0 dep  7 pr  0.0 | use  0.0V | lowcl   0.0 pm  0.0 | open 21/21=1 | CLEAR   | yes|partly/overcast|cl yes|gr cover|tr dusted/dusted|P=near(yes/near/near)
+  2020-01-19 V  0.0 dep .  pr  0.0 | H  0.0 dep  4 pr  0.0 | use  0.0V | lowcl   0.0 pm  0.0 | open 15/21=1 | CLEAR   | yes|partly/overcast|cl yes|gr cover|tr bare/bare|P=near(near/near/no)
+  2020-01-20 V  0.0 dep .  pr  0.0 | H  0.0 dep  1 pr  0.0 | use  0.0V | lowcl   1.6 pm  0.0 | open 16/21=1 | CLEAR   | nolabel

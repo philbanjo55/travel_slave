@@ -1,0 +1,2532 @@
+{
+ "dry_matched": [
+  1.11,
+  0.08
+ ],
+ "rows": [
+  {
+   "name": "MAIN (cell a, odd-winter scale)",
+   "strong": {
+    "trips": 8,
+    "prize": 7,
+    "rate": 0.875,
+    "nothing": 0,
+    "part": 1,
+    "other": 0,
+    "in_first": 5,
+    "days": 7.0,
+    "open_of": 3,
+    "open_prize": 2,
+    "cam_yes": 5,
+    "cam_no": 1,
+    "cam_unknown": 0
+   },
+   "possible": {
+    "trips": 24,
+    "prize": 19,
+    "rate": 0.792,
+    "nothing": 1,
+    "part": 0,
+    "other": 4,
+    "in_first": 22,
+    "days": 6.1,
+    "open_of": 11,
+    "open_prize": 8,
+    "cam_yes": 10,
+    "cam_no": 1,
+    "cam_unknown": 2
+   },
+   "six_up": {
+    "trips": 32,
+    "prize": 26,
+    "rate": 0.812,
+    "nothing": 1,
+    "part": 1,
+    "other": 4,
+    "in_first": 27,
+    "days": 6.4,
+    "open_of": 14,
+    "open_prize": 10,
+    "cam_yes": 15,
+    "cam_no": 2,
+    "cam_unknown": 2
+   },
+   "nocall": {
+    "trips": 170,
+    "prize": 38,
+    "rate": 0.224,
+    "nothing": 117,
+    "part": 12,
+    "other": 3,
+    "in_first": 164,
+    "days": 5.9,
+    "open_of": 83,
+    "open_prize": 19,
+    "cam_yes": 29,
+    "cam_no": 4,
+    "cam_unknown": 79
+   },
+   "rel9_mornings": [
+    122,
+    82
+   ],
+   "rel9_storms": [
+    40,
+    32
+   ],
+   "strong_list": [
+    [
+     "2000-02-18",
+     "prize"
+    ],
+    [
+     "2006-02-24",
+     "prize"
+    ],
+    [
+     "2008-01-01",
+     "prize"
+    ],
+    [
+     "2008-01-31",
+     "prize"
+    ],
+    [
+     "2008-12-19",
+     "prize"
+    ],
+    [
+     "2011-02-22",
+     "prize"
+    ],
+    [
+     "2011-03-16",
+     "part"
+    ],
+    [
+     "2019-01-30",
+     "prize"
+    ]
+   ],
+   "scale": 1.205
+  },
+  {
+   "name": "scale x 0.85",
+   "strong": {
+    "trips": 6,
+    "prize": 5,
+    "rate": 0.833,
+    "nothing": 0,
+    "part": 1,
+    "other": 0,
+    "in_first": 4,
+    "days": 7.3,
+    "open_of": 3,
+    "open_prize": 2,
+    "cam_yes": 4,
+    "cam_no": 1,
+    "cam_unknown": 0
+   },
+   "possible": {
+    "trips": 18,
+    "prize": 15,
+    "rate": 0.833,
+    "nothing": 0,
+    "part": 0,
+    "other": 3,
+    "in_first": 16,
+    "days": 6.4,
+    "open_of": 7,
+    "open_prize": 6,
+    "cam_yes": 7,
+    "cam_no": 1,
+    "cam_unknown": 1
+   },
+   "six_up": {
+    "trips": 24,
+    "prize": 20,
+    "rate": 0.833,
+    "nothing": 0,
+    "part": 1,
+    "other": 3,
+    "in_first": 20,
+    "days": 6.8,
+    "open_of": 10,
+    "open_prize": 8,
+    "cam_yes": 11,
+    "cam_no": 2,
+    "cam_unknown": 1
+   },
+   "nocall": {
+    "trips": 174,
+    "prize": 41,
+    "rate": 0.236,
+    "nothing": 116,
+    "part": 13,
+    "other": 4,
+    "in_first": 168,
+    "days": 5.8,
+    "open_of": 85,
+    "open_prize": 21,
+    "cam_yes": 32,
+    "cam_no": 4,
+    "cam_unknown": 79
+   },
+   "rel9_mornings": [
+    90,
+    61
+   ],
+   "rel9_storms": [
+    34,
+    27
+   ],
+   "strong_list": [
+    [
+     "2006-02-24",
+     "prize"
+    ],
+    [
+     "2008-01-01",
+     "prize"
+    ],
+    [
+     "2008-12-19",
+     "prize"
+    ],
+    [
+     "2011-02-22",
+     "prize"
+    ],
+    [
+     "2011-03-16",
+     "part"
+    ],
+    [
+     "2019-01-30",
+     "prize"
+    ]
+   ],
+   "scale": 1.02425
+  },
+  {
+   "name": "scale x 1.15",
+   "strong": {
+    "trips": 14,
+    "prize": 12,
+    "rate": 0.857,
+    "nothing": 0,
+    "part": 1,
+    "other": 1,
+    "in_first": 11,
+    "days": 6.6,
+    "open_of": 7,
+    "open_prize": 5,
+    "cam_yes": 10,
+    "cam_no": 1,
+    "cam_unknown": 0
+   },
+   "possible": {
+    "trips": 25,
+    "prize": 19,
+    "rate": 0.76,
+    "nothing": 2,
+    "part": 1,
+    "other": 3,
+    "in_first": 23,
+    "days": 6.3,
+    "open_of": 9,
+    "open_prize": 6,
+    "cam_yes": 8,
+    "cam_no": 1,
+    "cam_unknown": 2
+   },
+   "six_up": {
+    "trips": 38,
+    "prize": 30,
+    "rate": 0.789,
+    "nothing": 2,
+    "part": 2,
+    "other": 4,
+    "in_first": 33,
+    "days": 6.6,
+    "open_of": 16,
+    "open_prize": 11,
+    "cam_yes": 18,
+    "cam_no": 2,
+    "cam_unknown": 2
+   },
+   "nocall": {
+    "trips": 170,
+    "prize": 36,
+    "rate": 0.212,
+    "nothing": 118,
+    "part": 13,
+    "other": 3,
+    "in_first": 164,
+    "days": 6.0,
+    "open_of": 82,
+    "open_prize": 17,
+    "cam_yes": 28,
+    "cam_no": 4,
+    "cam_unknown": 81
+   },
+   "rel9_mornings": [
+    182,
+    117
+   ],
+   "rel9_storms": [
+    45,
+    37
+   ],
+   "strong_list": [
+    [
+     "2000-02-18",
+     "prize"
+    ],
+    [
+     "2002-12-12",
+     "prize"
+    ],
+    [
+     "2006-02-24",
+     "prize"
+    ],
+    [
+     "2007-02-19",
+     "prize"
+    ],
+    [
+     "2008-01-01",
+     "prize"
+    ],
+    [
+     "2008-01-31",
+     "prize"
+    ],
+    [
+     "2008-12-19",
+     "prize"
+    ],
+    [
+     "2010-11-17",
+     "prize"
+    ],
+    [
+     "2011-02-22",
+     "prize"
+    ],
+    [
+     "2011-03-16",
+     "part"
+    ],
+    [
+     "2012-12-19",
+     "prize"
+    ],
+    [
+     "2017-01-16",
+     "prize"
+    ],
+    [
+     "2019-01-30",
+     "prize"
+    ],
+    [
+     "2019-11-24",
+     "snow no view"
+    ]
+   ],
+   "scale": 1.38575
+  },
+  {
+   "name": "scale fitted on even winters",
+   "strong": {
+    "trips": 14,
+    "prize": 12,
+    "rate": 0.857,
+    "nothing": 0,
+    "part": 1,
+    "other": 1,
+    "in_first": 11,
+    "days": 6.6,
+    "open_of": 7,
+    "open_prize": 5,
+    "cam_yes": 10,
+    "cam_no": 1,
+    "cam_unknown": 0
+   },
+   "possible": {
+    "trips": 25,
+    "prize": 19,
+    "rate": 0.76,
+    "nothing": 2,
+    "part": 1,
+    "other": 3,
+    "in_first": 23,
+    "days": 6.3,
+    "open_of": 9,
+    "open_prize": 6,
+    "cam_yes": 8,
+    "cam_no": 1,
+    "cam_unknown": 2
+   },
+   "six_up": {
+    "trips": 38,
+    "prize": 30,
+    "rate": 0.789,
+    "nothing": 2,
+    "part": 2,
+    "other": 4,
+    "in_first": 33,
+    "days": 6.6,
+    "open_of": 16,
+    "open_prize": 11,
+    "cam_yes": 18,
+    "cam_no": 2,
+    "cam_unknown": 2
+   },
+   "nocall": {
+    "trips": 169,
+    "prize": 36,
+    "rate": 0.213,
+    "nothing": 117,
+    "part": 13,
+    "other": 3,
+    "in_first": 163,
+    "days": 6.0,
+    "open_of": 82,
+    "open_prize": 17,
+    "cam_yes": 28,
+    "cam_no": 4,
+    "cam_unknown": 80
+   },
+   "rel9_mornings": [
+    187,
+    119
+   ],
+   "rel9_storms": [
+    46,
+    38
+   ],
+   "strong_list": [
+    [
+     "2000-02-18",
+     "prize"
+    ],
+    [
+     "2002-12-12",
+     "prize"
+    ],
+    [
+     "2006-02-24",
+     "prize"
+    ],
+    [
+     "2007-02-19",
+     "prize"
+    ],
+    [
+     "2008-01-01",
+     "prize"
+    ],
+    [
+     "2008-01-31",
+     "prize"
+    ],
+    [
+     "2008-12-19",
+     "prize"
+    ],
+    [
+     "2010-11-17",
+     "prize"
+    ],
+    [
+     "2011-02-22",
+     "prize"
+    ],
+    [
+     "2011-03-16",
+     "part"
+    ],
+    [
+     "2012-12-19",
+     "prize"
+    ],
+    [
+     "2017-01-16",
+     "prize"
+    ],
+    [
+     "2019-01-30",
+     "prize"
+    ],
+    [
+     "2019-11-24",
+     "snow no view"
+    ]
+   ],
+   "scale": 1.411
+  },
+  {
+   "name": "scale fitted on all winters",
+   "strong": {
+    "trips": 14,
+    "prize": 12,
+    "rate": 0.857,
+    "nothing": 0,
+    "part": 1,
+    "other": 1,
+    "in_first": 11,
+    "days": 6.6,
+    "open_of": 7,
+    "open_prize": 5,
+    "cam_yes": 10,
+    "cam_no": 1,
+    "cam_unknown": 0
+   },
+   "possible": {
+    "trips": 24,
+    "prize": 18,
+    "rate": 0.75,
+    "nothing": 2,
+    "part": 1,
+    "other": 3,
+    "in_first": 22,
+    "days": 6.3,
+    "open_of": 8,
+    "open_prize": 5,
+    "cam_yes": 7,
+    "cam_no": 1,
+    "cam_unknown": 2
+   },
+   "six_up": {
+    "trips": 37,
+    "prize": 29,
+    "rate": 0.784,
+    "nothing": 2,
+    "part": 2,
+    "other": 4,
+    "in_first": 32,
+    "days": 6.6,
+    "open_of": 15,
+    "open_prize": 10,
+    "cam_yes": 17,
+    "cam_no": 2,
+    "cam_unknown": 2
+   },
+   "nocall": {
+    "trips": 170,
+    "prize": 36,
+    "rate": 0.212,
+    "nothing": 118,
+    "part": 13,
+    "other": 3,
+    "in_first": 164,
+    "days": 5.9,
+    "open_of": 82,
+    "open_prize": 17,
+    "cam_yes": 28,
+    "cam_no": 4,
+    "cam_unknown": 81
+   },
+   "rel9_mornings": [
+    176,
+    115
+   ],
+   "rel9_storms": [
+    45,
+    37
+   ],
+   "strong_list": [
+    [
+     "2000-02-18",
+     "prize"
+    ],
+    [
+     "2002-12-12",
+     "prize"
+    ],
+    [
+     "2006-02-24",
+     "prize"
+    ],
+    [
+     "2007-02-19",
+     "prize"
+    ],
+    [
+     "2008-01-01",
+     "prize"
+    ],
+    [
+     "2008-01-31",
+     "prize"
+    ],
+    [
+     "2008-12-19",
+     "prize"
+    ],
+    [
+     "2010-11-17",
+     "prize"
+    ],
+    [
+     "2011-02-22",
+     "prize"
+    ],
+    [
+     "2011-03-16",
+     "part"
+    ],
+    [
+     "2012-12-19",
+     "prize"
+    ],
+    [
+     "2017-01-16",
+     "prize"
+    ],
+    [
+     "2019-01-30",
+     "prize"
+    ],
+    [
+     "2019-11-24",
+     "snow no view"
+    ]
+   ],
+   "scale": 1.369
+  },
+  {
+   "name": "cell c, scale refitted (odd)",
+   "strong": {
+    "trips": 4,
+    "prize": 4,
+    "rate": 1.0,
+    "nothing": 0,
+    "part": 0,
+    "other": 0,
+    "in_first": 3,
+    "days": 5.2,
+    "open_of": 3,
+    "open_prize": 3,
+    "cam_yes": 3,
+    "cam_no": 1,
+    "cam_unknown": 0
+   },
+   "possible": {
+    "trips": 18,
+    "prize": 13,
+    "rate": 0.722,
+    "nothing": 2,
+    "part": 1,
+    "other": 2,
+    "in_first": 17,
+    "days": 7.4,
+    "open_of": 9,
+    "open_prize": 6,
+    "cam_yes": 9,
+    "cam_no": 1,
+    "cam_unknown": 1
+   },
+   "six_up": {
+    "trips": 20,
+    "prize": 15,
+    "rate": 0.75,
+    "nothing": 2,
+    "part": 1,
+    "other": 2,
+    "in_first": 19,
+    "days": 7.3,
+    "open_of": 11,
+    "open_prize": 8,
+    "cam_yes": 10,
+    "cam_no": 2,
+    "cam_unknown": 1
+   },
+   "nocall": {
+    "trips": 194,
+    "prize": 30,
+    "rate": 0.155,
+    "nothing": 149,
+    "part": 11,
+    "other": 4,
+    "in_first": 189,
+    "days": 6.1,
+    "open_of": 92,
+    "open_prize": 14,
+    "cam_yes": 23,
+    "cam_no": 3,
+    "cam_unknown": 100
+   },
+   "rel9_mornings": [
+    133,
+    79
+   ],
+   "rel9_storms": [
+    37,
+    29
+   ],
+   "strong_list": [
+    [
+     "2008-12-19",
+     "prize"
+    ],
+    [
+     "2012-12-18",
+     "prize"
+    ],
+    [
+     "2017-03-02",
+     "prize"
+    ],
+    [
+     "2019-02-06",
+     "prize"
+    ]
+   ],
+   "scale": 1.215
+  },
+  {
+   "name": "cells a+c, scale refitted (odd)",
+   "strong": {
+    "trips": 9,
+    "prize": 8,
+    "rate": 0.889,
+    "nothing": 0,
+    "part": 0,
+    "other": 1,
+    "in_first": 8,
+    "days": 6.8,
+    "open_of": 5,
+    "open_prize": 4,
+    "cam_yes": 7,
+    "cam_no": 0,
+    "cam_unknown": 0
+   },
+   "possible": {
+    "trips": 16,
+    "prize": 14,
+    "rate": 0.875,
+    "nothing": 0,
+    "part": 1,
+    "other": 1,
+    "in_first": 14,
+    "days": 6.2,
+    "open_of": 6,
+    "open_prize": 5,
+    "cam_yes": 6,
+    "cam_no": 3,
+    "cam_unknown": 2
+   },
+   "six_up": {
+    "trips": 24,
+    "prize": 21,
+    "rate": 0.875,
+    "nothing": 0,
+    "part": 1,
+    "other": 2,
+    "in_first": 22,
+    "days": 6.5,
+    "open_of": 11,
+    "open_prize": 9,
+    "cam_yes": 12,
+    "cam_no": 3,
+    "cam_unknown": 2
+   },
+   "nocall": {
+    "trips": 193,
+    "prize": 36,
+    "rate": 0.187,
+    "nothing": 142,
+    "part": 12,
+    "other": 3,
+    "in_first": 188,
+    "days": 6.1,
+    "open_of": 95,
+    "open_prize": 19,
+    "cam_yes": 26,
+    "cam_no": 2,
+    "cam_unknown": 100
+   },
+   "rel9_mornings": [
+    133,
+    86
+   ],
+   "rel9_storms": [
+    37,
+    31
+   ],
+   "strong_list": [
+    [
+     "2002-03-13",
+     "prize"
+    ],
+    [
+     "2006-02-24",
+     "prize"
+    ],
+    [
+     "2008-01-01",
+     "prize"
+    ],
+    [
+     "2008-12-19",
+     "prize"
+    ],
+    [
+     "2011-02-22",
+     "prize"
+    ],
+    [
+     "2012-12-18",
+     "prize"
+    ],
+    [
+     "2017-01-16",
+     "prize"
+    ],
+    [
+     "2019-01-30",
+     "prize"
+    ],
+    [
+     "2019-11-24",
+     "snow no view"
+    ]
+   ],
+   "scale": 1.199
+  },
+  {
+   "name": "cells a+b+c, scale refitted (odd)",
+   "strong": {
+    "trips": 14,
+    "prize": 13,
+    "rate": 0.929,
+    "nothing": 0,
+    "part": 0,
+    "other": 1,
+    "in_first": 11,
+    "days": 6.3,
+    "open_of": 6,
+    "open_prize": 5,
+    "cam_yes": 10,
+    "cam_no": 0,
+    "cam_unknown": 0
+   },
+   "possible": {
+    "trips": 14,
+    "prize": 10,
+    "rate": 0.714,
+    "nothing": 0,
+    "part": 2,
+    "other": 2,
+    "in_first": 14,
+    "days": 7.1,
+    "open_of": 7,
+    "open_prize": 5,
+    "cam_yes": 5,
+    "cam_no": 2,
+    "cam_unknown": 2
+   },
+   "six_up": {
+    "trips": 26,
+    "prize": 21,
+    "rate": 0.808,
+    "nothing": 0,
+    "part": 2,
+    "other": 3,
+    "in_first": 24,
+    "days": 7.3,
+    "open_of": 12,
+    "open_prize": 9,
+    "cam_yes": 13,
+    "cam_no": 2,
+    "cam_unknown": 2
+   },
+   "nocall": {
+    "trips": 183,
+    "prize": 37,
+    "rate": 0.202,
+    "nothing": 135,
+    "part": 9,
+    "other": 2,
+    "in_first": 177,
+    "days": 6.0,
+    "open_of": 89,
+    "open_prize": 17,
+    "cam_yes": 23,
+    "cam_no": 2,
+    "cam_unknown": 94
+   },
+   "rel9_mornings": [
+    180,
+    108
+   ],
+   "rel9_storms": [
+    43,
+    36
+   ],
+   "strong_list": [
+    [
+     "2000-02-18",
+     "prize"
+    ],
+    [
+     "2001-01-21",
+     "prize"
+    ],
+    [
+     "2002-01-23",
+     "prize"
+    ],
+    [
+     "2002-12-17",
+     "prize"
+    ],
+    [
+     "2008-01-01",
+     "prize"
+    ],
+    [
+     "2008-01-31",
+     "prize"
+    ],
+    [
+     "2008-12-10",
+     "prize"
+    ],
+    [
+     "2008-12-19",
+     "prize"
+    ],
+    [
+     "2011-02-22",
+     "prize"
+    ],
+    [
+     "2012-12-18",
+     "prize"
+    ],
+    [
+     "2017-01-16",
+     "prize"
+    ],
+    [
+     "2019-01-30",
+     "prize"
+    ],
+    [
+     "2019-11-24",
+     "snow no view"
+    ],
+    [
+     "2020-01-13",
+     "prize"
+    ]
+   ],
+   "scale": 1.83
+  },
+  {
+   "name": "cell b, scale refitted (odd)",
+   "strong": {
+    "trips": 9,
+    "prize": 8,
+    "rate": 0.889,
+    "nothing": 0,
+    "part": 0,
+    "other": 1,
+    "in_first": 5,
+    "days": 5.9,
+    "open_of": 4,
+    "open_prize": 3,
+    "cam_yes": 7,
+    "cam_no": 0,
+    "cam_unknown": 0
+   },
+   "possible": {
+    "trips": 18,
+    "prize": 13,
+    "rate": 0.722,
+    "nothing": 0,
+    "part": 2,
+    "other": 3,
+    "in_first": 15,
+    "days": 6.9,
+    "open_of": 8,
+    "open_prize": 6,
+    "cam_yes": 7,
+    "cam_no": 1,
+    "cam_unknown": 3
+   },
+   "six_up": {
+    "trips": 26,
+    "prize": 20,
+    "rate": 0.769,
+    "nothing": 0,
+    "part": 2,
+    "other": 4,
+    "in_first": 20,
+    "days": 6.5,
+    "open_of": 12,
+    "open_prize": 9,
+    "cam_yes": 13,
+    "cam_no": 1,
+    "cam_unknown": 3
+   },
+   "nocall": {
+    "trips": 163,
+    "prize": 46,
+    "rate": 0.282,
+    "nothing": 94,
+    "part": 15,
+    "other": 8,
+    "in_first": 141,
+    "days": 5.6,
+    "open_of": 72,
+    "open_prize": 16,
+    "cam_yes": 30,
+    "cam_no": 4,
+    "cam_unknown": 68
+   },
+   "rel9_mornings": [
+    127,
+    83
+   ],
+   "rel9_storms": [
+    29,
+    21
+   ],
+   "strong_list": [
+    [
+     "2003-12-29",
+     "prize"
+    ],
+    [
+     "2005-01-04",
+     "prize"
+    ],
+    [
+     "2007-02-24",
+     "prize"
+    ],
+    [
+     "2008-01-01",
+     "prize"
+    ],
+    [
+     "2008-12-19",
+     "prize"
+    ],
+    [
+     "2011-02-13",
+     "prize"
+    ],
+    [
+     "2017-01-16",
+     "prize"
+    ],
+    [
+     "2018-02-27",
+     "prize"
+    ],
+    [
+     "2019-11-24",
+     "snow no view"
+    ]
+   ],
+   "scale": 2.5
+  },
+  {
+   "name": "T +1 C, scale refitted (odd)",
+   "strong": {
+    "trips": 17,
+    "prize": 15,
+    "rate": 0.882,
+    "nothing": 0,
+    "part": 1,
+    "other": 1,
+    "in_first": 13,
+    "days": 6.4,
+    "open_of": 7,
+    "open_prize": 5,
+    "cam_yes": 10,
+    "cam_no": 1,
+    "cam_unknown": 0
+   },
+   "possible": {
+    "trips": 23,
+    "prize": 16,
+    "rate": 0.696,
+    "nothing": 2,
+    "part": 1,
+    "other": 4,
+    "in_first": 22,
+    "days": 6.7,
+    "open_of": 9,
+    "open_prize": 7,
+    "cam_yes": 8,
+    "cam_no": 2,
+    "cam_unknown": 4
+   },
+   "six_up": {
+    "trips": 38,
+    "prize": 29,
+    "rate": 0.763,
+    "nothing": 2,
+    "part": 2,
+    "other": 5,
+    "in_first": 33,
+    "days": 6.8,
+    "open_of": 15,
+    "open_prize": 11,
+    "cam_yes": 17,
+    "cam_no": 3,
+    "cam_unknown": 4
+   },
+   "nocall": {
+    "trips": 169,
+    "prize": 39,
+    "rate": 0.231,
+    "nothing": 114,
+    "part": 15,
+    "other": 1,
+    "in_first": 162,
+    "days": 5.8,
+    "open_of": 85,
+    "open_prize": 21,
+    "cam_yes": 30,
+    "cam_no": 4,
+    "cam_unknown": 80
+   },
+   "rel9_mornings": [
+    193,
+    117
+   ],
+   "rel9_storms": [
+    48,
+    35
+   ],
+   "strong_list": [
+    [
+     "2000-02-18",
+     "prize"
+    ],
+    [
+     "2001-01-21",
+     "prize"
+    ],
+    [
+     "2002-12-13",
+     "prize"
+    ],
+    [
+     "2004-01-30",
+     "prize"
+    ],
+    [
+     "2005-01-04",
+     "prize"
+    ],
+    [
+     "2006-02-24",
+     "prize"
+    ],
+    [
+     "2007-02-19",
+     "prize"
+    ],
+    [
+     "2008-01-01",
+     "prize"
+    ],
+    [
+     "2008-01-31",
+     "prize"
+    ],
+    [
+     "2008-12-19",
+     "prize"
+    ],
+    [
+     "2010-11-17",
+     "prize"
+    ],
+    [
+     "2011-02-22",
+     "prize"
+    ],
+    [
+     "2011-03-16",
+     "part"
+    ],
+    [
+     "2017-01-16",
+     "prize"
+    ],
+    [
+     "2019-01-30",
+     "prize"
+    ],
+    [
+     "2019-11-24",
+     "snow no view"
+    ],
+    [
+     "2020-01-11",
+     "prize"
+    ]
+   ],
+   "scale": 1.889
+  },
+  {
+   "name": "T +1 C, main scale kept",
+   "strong": {
+    "trips": 4,
+    "prize": 4,
+    "rate": 1.0,
+    "nothing": 0,
+    "part": 0,
+    "other": 0,
+    "in_first": 3,
+    "days": 5.0,
+    "open_of": 2,
+    "open_prize": 2,
+    "cam_yes": 4,
+    "cam_no": 0,
+    "cam_unknown": 0
+   },
+   "possible": {
+    "trips": 20,
+    "prize": 15,
+    "rate": 0.75,
+    "nothing": 0,
+    "part": 2,
+    "other": 3,
+    "in_first": 18,
+    "days": 7.2,
+    "open_of": 10,
+    "open_prize": 7,
+    "cam_yes": 8,
+    "cam_no": 3,
+    "cam_unknown": 2
+   },
+   "six_up": {
+    "trips": 23,
+    "prize": 18,
+    "rate": 0.783,
+    "nothing": 0,
+    "part": 2,
+    "other": 3,
+    "in_first": 20,
+    "days": 7.0,
+    "open_of": 11,
+    "open_prize": 8,
+    "cam_yes": 11,
+    "cam_no": 3,
+    "cam_unknown": 2
+   },
+   "nocall": {
+    "trips": 176,
+    "prize": 45,
+    "rate": 0.256,
+    "nothing": 116,
+    "part": 10,
+    "other": 5,
+    "in_first": 168,
+    "days": 5.7,
+    "open_of": 85,
+    "open_prize": 21,
+    "cam_yes": 31,
+    "cam_no": 5,
+    "cam_unknown": 78
+   },
+   "rel9_mornings": [
+    81,
+    56
+   ],
+   "rel9_storms": [
+    26,
+    23
+   ],
+   "strong_list": [
+    [
+     "2008-01-01",
+     "prize"
+    ],
+    [
+     "2008-12-19",
+     "prize"
+    ],
+    [
+     "2011-02-22",
+     "prize"
+    ],
+    [
+     "2019-02-06",
+     "prize"
+    ]
+   ],
+   "scale": 1.205
+  },
+  {
+   "name": "T -1 C, scale refitted (odd)",
+   "strong": {
+    "trips": 8,
+    "prize": 7,
+    "rate": 0.875,
+    "nothing": 0,
+    "part": 1,
+    "other": 0,
+    "in_first": 6,
+    "days": 7.1,
+    "open_of": 5,
+    "open_prize": 4,
+    "cam_yes": 6,
+    "cam_no": 1,
+    "cam_unknown": 0
+   },
+   "possible": {
+    "trips": 18,
+    "prize": 14,
+    "rate": 0.778,
+    "nothing": 1,
+    "part": 0,
+    "other": 3,
+    "in_first": 16,
+    "days": 6.7,
+    "open_of": 5,
+    "open_prize": 4,
+    "cam_yes": 4,
+    "cam_no": 1,
+    "cam_unknown": 2
+   },
+   "six_up": {
+    "trips": 26,
+    "prize": 21,
+    "rate": 0.808,
+    "nothing": 1,
+    "part": 1,
+    "other": 3,
+    "in_first": 22,
+    "days": 7.0,
+    "open_of": 10,
+    "open_prize": 8,
+    "cam_yes": 10,
+    "cam_no": 2,
+    "cam_unknown": 2
+   },
+   "nocall": {
+    "trips": 183,
+    "prize": 42,
+    "rate": 0.23,
+    "nothing": 123,
+    "part": 12,
+    "other": 6,
+    "in_first": 177,
+    "days": 6.0,
+    "open_of": 90,
+    "open_prize": 21,
+    "cam_yes": 35,
+    "cam_no": 4,
+    "cam_unknown": 83
+   },
+   "rel9_mornings": [
+    97,
+    66
+   ],
+   "rel9_storms": [
+    37,
+    28
+   ],
+   "strong_list": [
+    [
+     "2006-02-24",
+     "prize"
+    ],
+    [
+     "2008-01-01",
+     "prize"
+    ],
+    [
+     "2008-12-19",
+     "prize"
+    ],
+    [
+     "2011-02-22",
+     "prize"
+    ],
+    [
+     "2011-03-16",
+     "part"
+    ],
+    [
+     "2012-12-19",
+     "prize"
+    ],
+    [
+     "2017-01-16",
+     "prize"
+    ],
+    [
+     "2019-01-30",
+     "prize"
+    ]
+   ],
+   "scale": 0.888
+  },
+  {
+   "name": "T -1 C, main scale kept",
+   "strong": {
+    "trips": 16,
+    "prize": 14,
+    "rate": 0.875,
+    "nothing": 0,
+    "part": 1,
+    "other": 1,
+    "in_first": 12,
+    "days": 6.1,
+    "open_of": 7,
+    "open_prize": 5,
+    "cam_yes": 10,
+    "cam_no": 1,
+    "cam_unknown": 0
+   },
+   "possible": {
+    "trips": 34,
+    "prize": 21,
+    "rate": 0.618,
+    "nothing": 7,
+    "part": 3,
+    "other": 3,
+    "in_first": 34,
+    "days": 6.6,
+    "open_of": 14,
+    "open_prize": 10,
+    "cam_yes": 12,
+    "cam_no": 2,
+    "cam_unknown": 5
+   },
+   "six_up": {
+    "trips": 49,
+    "prize": 34,
+    "rate": 0.694,
+    "nothing": 7,
+    "part": 4,
+    "other": 4,
+    "in_first": 45,
+    "days": 6.6,
+    "open_of": 21,
+    "open_prize": 15,
+    "cam_yes": 22,
+    "cam_no": 3,
+    "cam_unknown": 5
+   },
+   "nocall": {
+    "trips": 171,
+    "prize": 34,
+    "rate": 0.199,
+    "nothing": 124,
+    "part": 9,
+    "other": 4,
+    "in_first": 163,
+    "days": 6.1,
+    "open_of": 83,
+    "open_prize": 15,
+    "cam_yes": 25,
+    "cam_no": 5,
+    "cam_unknown": 80
+   },
+   "rel9_mornings": [
+    205,
+    125
+   ],
+   "rel9_storms": [
+    49,
+    37
+   ],
+   "strong_list": [
+    [
+     "2000-02-18",
+     "prize"
+    ],
+    [
+     "2002-12-12",
+     "prize"
+    ],
+    [
+     "2004-01-30",
+     "prize"
+    ],
+    [
+     "2005-01-04",
+     "prize"
+    ],
+    [
+     "2006-02-24",
+     "prize"
+    ],
+    [
+     "2007-02-19",
+     "prize"
+    ],
+    [
+     "2008-01-01",
+     "prize"
+    ],
+    [
+     "2008-01-31",
+     "prize"
+    ],
+    [
+     "2008-12-19",
+     "prize"
+    ],
+    [
+     "2011-02-22",
+     "prize"
+    ],
+    [
+     "2011-03-16",
+     "part"
+    ],
+    [
+     "2012-12-19",
+     "prize"
+    ],
+    [
+     "2017-01-16",
+     "prize"
+    ],
+    [
+     "2019-01-30",
+     "prize"
+    ],
+    [
+     "2019-02-06",
+     "prize"
+    ],
+    [
+     "2019-11-24",
+     "snow no view"
+    ]
+   ],
+   "scale": 1.205
+  },
+  {
+   "name": "no offsets, scale refitted (odd)",
+   "strong": {
+    "trips": 13,
+    "prize": 11,
+    "rate": 0.846,
+    "nothing": 0,
+    "part": 1,
+    "other": 1,
+    "in_first": 10,
+    "days": 6.5,
+    "open_of": 5,
+    "open_prize": 3,
+    "cam_yes": 8,
+    "cam_no": 1,
+    "cam_unknown": 0
+   },
+   "possible": {
+    "trips": 22,
+    "prize": 15,
+    "rate": 0.682,
+    "nothing": 2,
+    "part": 1,
+    "other": 4,
+    "in_first": 20,
+    "days": 6.5,
+    "open_of": 10,
+    "open_prize": 7,
+    "cam_yes": 9,
+    "cam_no": 1,
+    "cam_unknown": 3
+   },
+   "six_up": {
+    "trips": 35,
+    "prize": 26,
+    "rate": 0.743,
+    "nothing": 2,
+    "part": 2,
+    "other": 5,
+    "in_first": 30,
+    "days": 6.8,
+    "open_of": 15,
+    "open_prize": 10,
+    "cam_yes": 17,
+    "cam_no": 2,
+    "cam_unknown": 3
+   },
+   "nocall": {
+    "trips": 168,
+    "prize": 39,
+    "rate": 0.232,
+    "nothing": 114,
+    "part": 14,
+    "other": 1,
+    "in_first": 161,
+    "days": 5.9,
+    "open_of": 84,
+    "open_prize": 20,
+    "cam_yes": 30,
+    "cam_no": 4,
+    "cam_unknown": 78
+   },
+   "rel9_mornings": [
+    162,
+    104
+   ],
+   "rel9_storms": [
+    44,
+    36
+   ],
+   "strong_list": [
+    [
+     "2000-02-18",
+     "prize"
+    ],
+    [
+     "2002-12-12",
+     "prize"
+    ],
+    [
+     "2004-01-30",
+     "prize"
+    ],
+    [
+     "2006-02-24",
+     "prize"
+    ],
+    [
+     "2007-02-19",
+     "prize"
+    ],
+    [
+     "2008-01-01",
+     "prize"
+    ],
+    [
+     "2008-01-31",
+     "prize"
+    ],
+    [
+     "2008-12-19",
+     "prize"
+    ],
+    [
+     "2010-11-17",
+     "prize"
+    ],
+    [
+     "2011-02-22",
+     "prize"
+    ],
+    [
+     "2011-03-16",
+     "part"
+    ],
+    [
+     "2019-01-30",
+     "prize"
+    ],
+    [
+     "2019-11-24",
+     "snow no view"
+    ]
+   ],
+   "scale": 1.479
+  },
+  {
+   "name": "WB2 offsets, scale refitted (odd)",
+   "strong": {
+    "trips": 12,
+    "prize": 10,
+    "rate": 0.833,
+    "nothing": 0,
+    "part": 1,
+    "other": 1,
+    "in_first": 9,
+    "days": 6.5,
+    "open_of": 5,
+    "open_prize": 3,
+    "cam_yes": 8,
+    "cam_no": 1,
+    "cam_unknown": 0
+   },
+   "possible": {
+    "trips": 23,
+    "prize": 17,
+    "rate": 0.739,
+    "nothing": 2,
+    "part": 1,
+    "other": 3,
+    "in_first": 21,
+    "days": 6.5,
+    "open_of": 10,
+    "open_prize": 7,
+    "cam_yes": 9,
+    "cam_no": 1,
+    "cam_unknown": 2
+   },
+   "six_up": {
+    "trips": 34,
+    "prize": 26,
+    "rate": 0.765,
+    "nothing": 2,
+    "part": 2,
+    "other": 4,
+    "in_first": 29,
+    "days": 6.7,
+    "open_of": 15,
+    "open_prize": 10,
+    "cam_yes": 17,
+    "cam_no": 2,
+    "cam_unknown": 2
+   },
+   "nocall": {
+    "trips": 170,
+    "prize": 38,
+    "rate": 0.224,
+    "nothing": 115,
+    "part": 14,
+    "other": 3,
+    "in_first": 164,
+    "days": 5.9,
+    "open_of": 84,
+    "open_prize": 19,
+    "cam_yes": 29,
+    "cam_no": 4,
+    "cam_unknown": 80
+   },
+   "rel9_mornings": [
+    149,
+    96
+   ],
+   "rel9_storms": [
+    43,
+    35
+   ],
+   "strong_list": [
+    [
+     "2000-02-18",
+     "prize"
+    ],
+    [
+     "2002-12-13",
+     "prize"
+    ],
+    [
+     "2006-02-24",
+     "prize"
+    ],
+    [
+     "2007-02-19",
+     "prize"
+    ],
+    [
+     "2008-01-01",
+     "prize"
+    ],
+    [
+     "2008-01-31",
+     "prize"
+    ],
+    [
+     "2008-12-19",
+     "prize"
+    ],
+    [
+     "2010-11-17",
+     "prize"
+    ],
+    [
+     "2011-02-22",
+     "prize"
+    ],
+    [
+     "2011-03-16",
+     "part"
+    ],
+    [
+     "2019-01-30",
+     "prize"
+    ],
+    [
+     "2019-11-24",
+     "snow no view"
+    ]
+   ],
+   "scale": 1.377
+  },
+  {
+   "name": "pooled versions, scale refitted (odd)",
+   "strong": {
+    "trips": 8,
+    "prize": 7,
+    "rate": 0.875,
+    "nothing": 0,
+    "part": 0,
+    "other": 1,
+    "in_first": 6,
+    "days": 6.5,
+    "open_of": 4,
+    "open_prize": 3,
+    "cam_yes": 8,
+    "cam_no": 0,
+    "cam_unknown": 0
+   },
+   "possible": {
+    "trips": 22,
+    "prize": 18,
+    "rate": 0.818,
+    "nothing": 1,
+    "part": 1,
+    "other": 2,
+    "in_first": 20,
+    "days": 6.3,
+    "open_of": 9,
+    "open_prize": 7,
+    "cam_yes": 8,
+    "cam_no": 2,
+    "cam_unknown": 1
+   },
+   "six_up": {
+    "trips": 30,
+    "prize": 25,
+    "rate": 0.833,
+    "nothing": 1,
+    "part": 1,
+    "other": 3,
+    "in_first": 26,
+    "days": 6.4,
+    "open_of": 13,
+    "open_prize": 10,
+    "cam_yes": 16,
+    "cam_no": 2,
+    "cam_unknown": 1
+   },
+   "nocall": {
+    "trips": 167,
+    "prize": 39,
+    "rate": 0.234,
+    "nothing": 118,
+    "part": 9,
+    "other": 1,
+    "in_first": 161,
+    "days": 5.9,
+    "open_of": 82,
+    "open_prize": 18,
+    "cam_yes": 29,
+    "cam_no": 4,
+    "cam_unknown": 79
+   },
+   "rel9_mornings": [
+    110,
+    70
+   ],
+   "rel9_storms": [
+    35,
+    28
+   ],
+   "strong_list": [
+    [
+     "2007-02-19",
+     "prize"
+    ],
+    [
+     "2008-01-01",
+     "prize"
+    ],
+    [
+     "2008-01-31",
+     "prize"
+    ],
+    [
+     "2008-12-19",
+     "prize"
+    ],
+    [
+     "2010-11-17",
+     "prize"
+    ],
+    [
+     "2017-01-16",
+     "prize"
+    ],
+    [
+     "2019-01-30",
+     "prize"
+    ],
+    [
+     "2019-11-24",
+     "snow no view"
+    ]
+   ],
+   "scale": 1.274
+  },
+  {
+   "name": "pooled versions, main scale kept",
+   "strong": {
+    "trips": 5,
+    "prize": 5,
+    "rate": 1.0,
+    "nothing": 0,
+    "part": 0,
+    "other": 0,
+    "in_first": 3,
+    "days": 6.4,
+    "open_of": 2,
+    "open_prize": 2,
+    "cam_yes": 5,
+    "cam_no": 0,
+    "cam_unknown": 0
+   },
+   "possible": {
+    "trips": 24,
+    "prize": 19,
+    "rate": 0.792,
+    "nothing": 1,
+    "part": 1,
+    "other": 3,
+    "in_first": 22,
+    "days": 6.3,
+    "open_of": 11,
+    "open_prize": 8,
+    "cam_yes": 11,
+    "cam_no": 2,
+    "cam_unknown": 1
+   },
+   "six_up": {
+    "trips": 29,
+    "prize": 24,
+    "rate": 0.828,
+    "nothing": 1,
+    "part": 1,
+    "other": 3,
+    "in_first": 25,
+    "days": 6.3,
+    "open_of": 13,
+    "open_prize": 10,
+    "cam_yes": 16,
+    "cam_no": 2,
+    "cam_unknown": 1
+   },
+   "nocall": {
+    "trips": 168,
+    "prize": 40,
+    "rate": 0.238,
+    "nothing": 117,
+    "part": 9,
+    "other": 2,
+    "in_first": 162,
+    "days": 5.9,
+    "open_of": 83,
+    "open_prize": 19,
+    "cam_yes": 29,
+    "cam_no": 4,
+    "cam_unknown": 80
+   },
+   "rel9_mornings": [
+    94,
+    60
+   ],
+   "rel9_storms": [
+    32,
+    24
+   ],
+   "strong_list": [
+    [
+     "2008-01-01",
+     "prize"
+    ],
+    [
+     "2008-01-31",
+     "prize"
+    ],
+    [
+     "2008-12-19",
+     "prize"
+    ],
+    [
+     "2010-11-17",
+     "prize"
+    ],
+    [
+     "2019-01-30",
+     "prize"
+    ]
+   ],
+   "scale": 1.205
+  },
+  {
+   "name": "oldest version, scale refitted (odd)",
+   "strong": {
+    "trips": 11,
+    "prize": 9,
+    "rate": 0.818,
+    "nothing": 0,
+    "part": 0,
+    "other": 2,
+    "in_first": 7,
+    "days": 6.1,
+    "open_of": 4,
+    "open_prize": 3,
+    "cam_yes": 8,
+    "cam_no": 0,
+    "cam_unknown": 0
+   },
+   "possible": {
+    "trips": 20,
+    "prize": 17,
+    "rate": 0.85,
+    "nothing": 1,
+    "part": 0,
+    "other": 2,
+    "in_first": 19,
+    "days": 6.3,
+    "open_of": 8,
+    "open_prize": 7,
+    "cam_yes": 8,
+    "cam_no": 1,
+    "cam_unknown": 1
+   },
+   "six_up": {
+    "trips": 30,
+    "prize": 26,
+    "rate": 0.867,
+    "nothing": 1,
+    "part": 0,
+    "other": 3,
+    "in_first": 26,
+    "days": 6.4,
+    "open_of": 12,
+    "open_prize": 10,
+    "cam_yes": 16,
+    "cam_no": 1,
+    "cam_unknown": 1
+   },
+   "nocall": {
+    "trips": 177,
+    "prize": 41,
+    "rate": 0.232,
+    "nothing": 125,
+    "part": 8,
+    "other": 3,
+    "in_first": 170,
+    "days": 5.9,
+    "open_of": 89,
+    "open_prize": 17,
+    "cam_yes": 29,
+    "cam_no": 5,
+    "cam_unknown": 88
+   },
+   "rel9_mornings": [
+    142,
+    84
+   ],
+   "rel9_storms": [
+    41,
+    30
+   ],
+   "strong_list": [
+    [
+     "2002-01-24",
+     "prize"
+    ],
+    [
+     "2002-12-28",
+     "snow no view"
+    ],
+    [
+     "2003-12-29",
+     "prize"
+    ],
+    [
+     "2007-02-19",
+     "prize"
+    ],
+    [
+     "2008-01-01",
+     "prize"
+    ],
+    [
+     "2008-01-31",
+     "prize"
+    ],
+    [
+     "2008-12-19",
+     "prize"
+    ],
+    [
+     "2010-11-17",
+     "prize"
+    ],
+    [
+     "2017-01-16",
+     "prize"
+    ],
+    [
+     "2019-01-30",
+     "prize"
+    ],
+    [
+     "2019-11-24",
+     "snow no view"
+    ]
+   ],
+   "scale": 1.226
+  },
+  {
+   "name": "dry-test amounts matched to R5 (1.11 / 0.08 mm)",
+   "strong": {
+    "trips": 7,
+    "prize": 7,
+    "rate": 1.0,
+    "nothing": 0,
+    "part": 0,
+    "other": 0,
+    "in_first": 5,
+    "days": 7.0,
+    "open_of": 2,
+    "open_prize": 2,
+    "cam_yes": 5,
+    "cam_no": 0,
+    "cam_unknown": 0
+   },
+   "possible": {
+    "trips": 16,
+    "prize": 13,
+    "rate": 0.812,
+    "nothing": 0,
+    "part": 1,
+    "other": 2,
+    "in_first": 13,
+    "days": 6.0,
+    "open_of": 10,
+    "open_prize": 7,
+    "cam_yes": 8,
+    "cam_no": 2,
+    "cam_unknown": 1
+   },
+   "six_up": {
+    "trips": 23,
+    "prize": 20,
+    "rate": 0.87,
+    "nothing": 0,
+    "part": 1,
+    "other": 2,
+    "in_first": 18,
+    "days": 6.3,
+    "open_of": 12,
+    "open_prize": 9,
+    "cam_yes": 13,
+    "cam_no": 2,
+    "cam_unknown": 1
+   },
+   "nocall": {
+    "trips": 177,
+    "prize": 43,
+    "rate": 0.243,
+    "nothing": 117,
+    "part": 13,
+    "other": 4,
+    "in_first": 168,
+    "days": 5.9,
+    "open_of": 84,
+    "open_prize": 20,
+    "cam_yes": 30,
+    "cam_no": 4,
+    "cam_unknown": 80
+   },
+   "rel9_mornings": [
+    93,
+    61
+   ],
+   "rel9_storms": [
+    35,
+    27
+   ],
+   "strong_list": [
+    [
+     "2000-02-18",
+     "prize"
+    ],
+    [
+     "2006-02-24",
+     "prize"
+    ],
+    [
+     "2008-01-01",
+     "prize"
+    ],
+    [
+     "2008-01-31",
+     "prize"
+    ],
+    [
+     "2008-12-19",
+     "prize"
+    ],
+    [
+     "2011-02-22",
+     "prize"
+    ],
+    [
+     "2019-01-30",
+     "prize"
+    ]
+   ],
+   "scale": 1.205
+  },
+  {
+   "name": "strong bar 8 of 10",
+   "strong": {
+    "trips": 19,
+    "prize": 16,
+    "rate": 0.842,
+    "nothing": 0,
+    "part": 1,
+    "other": 2,
+    "in_first": 15,
+    "days": 6.4,
+    "open_of": 8,
+    "open_prize": 6,
+    "cam_yes": 10,
+    "cam_no": 2,
+    "cam_unknown": 1
+   },
+   "possible": {
+    "trips": 14,
+    "prize": 11,
+    "rate": 0.786,
+    "nothing": 1,
+    "part": 0,
+    "other": 2,
+    "in_first": 12,
+    "days": 6.1,
+    "open_of": 6,
+    "open_prize": 4,
+    "cam_yes": 5,
+    "cam_no": 0,
+    "cam_unknown": 1
+   },
+   "six_up": {
+    "trips": 32,
+    "prize": 26,
+    "rate": 0.812,
+    "nothing": 1,
+    "part": 1,
+    "other": 4,
+    "in_first": 27,
+    "days": 6.4,
+    "open_of": 14,
+    "open_prize": 10,
+    "cam_yes": 15,
+    "cam_no": 2,
+    "cam_unknown": 2
+   },
+   "nocall": {
+    "trips": 170,
+    "prize": 38,
+    "rate": 0.224,
+    "nothing": 117,
+    "part": 12,
+    "other": 3,
+    "in_first": 164,
+    "days": 5.9,
+    "open_of": 83,
+    "open_prize": 19,
+    "cam_yes": 29,
+    "cam_no": 4,
+    "cam_unknown": 79
+   },
+   "rel9_mornings": [
+    205,
+    129
+   ],
+   "rel9_storms": [
+    48,
+    35
+   ],
+   "strong_list": [
+    [
+     "2000-02-18",
+     "prize"
+    ],
+    [
+     "2001-01-21",
+     "prize"
+    ],
+    [
+     "2002-03-13",
+     "prize"
+    ],
+    [
+     "2002-12-17",
+     "prize"
+    ],
+    [
+     "2004-12-24",
+     "snow no view"
+    ],
+    [
+     "2006-02-24",
+     "prize"
+    ],
+    [
+     "2007-02-19",
+     "prize"
+    ],
+    [
+     "2008-01-01",
+     "prize"
+    ],
+    [
+     "2008-01-31",
+     "prize"
+    ],
+    [
+     "2008-12-19",
+     "prize"
+    ],
+    [
+     "2010-01-15",
+     "prize"
+    ],
+    [
+     "2010-11-17",
+     "prize"
+    ],
+    [
+     "2010-12-26",
+     "prize"
+    ],
+    [
+     "2011-02-22",
+     "prize"
+    ],
+    [
+     "2011-03-16",
+     "part"
+    ],
+    [
+     "2012-12-19",
+     "prize"
+    ],
+    [
+     "2017-01-16",
+     "prize"
+    ],
+    [
+     "2019-01-30",
+     "prize"
+    ],
+    [
+     "2019-11-24",
+     "snow no view"
+    ]
+   ],
+   "scale": 1.205
+  },
+  {
+   "name": "strong bar 10 of 10",
+   "strong": {
+    "trips": 4,
+    "prize": 4,
+    "rate": 1.0,
+    "nothing": 0,
+    "part": 0,
+    "other": 0,
+    "in_first": 2,
+    "days": 4.8,
+    "open_of": 1,
+    "open_prize": 1,
+    "cam_yes": 4,
+    "cam_no": 0,
+    "cam_unknown": 0
+   },
+   "possible": {
+    "trips": 29,
+    "prize": 23,
+    "rate": 0.793,
+    "nothing": 1,
+    "part": 1,
+    "other": 4,
+    "in_first": 26,
+    "days": 6.6,
+    "open_of": 14,
+    "open_prize": 10,
+    "cam_yes": 12,
+    "cam_no": 2,
+    "cam_unknown": 2
+   },
+   "six_up": {
+    "trips": 32,
+    "prize": 26,
+    "rate": 0.812,
+    "nothing": 1,
+    "part": 1,
+    "other": 4,
+    "in_first": 27,
+    "days": 6.4,
+    "open_of": 14,
+    "open_prize": 10,
+    "cam_yes": 15,
+    "cam_no": 2,
+    "cam_unknown": 2
+   },
+   "nocall": {
+    "trips": 170,
+    "prize": 38,
+    "rate": 0.224,
+    "nothing": 117,
+    "part": 12,
+    "other": 3,
+    "in_first": 164,
+    "days": 5.9,
+    "open_of": 83,
+    "open_prize": 19,
+    "cam_yes": 29,
+    "cam_no": 4,
+    "cam_unknown": 79
+   },
+   "rel9_mornings": [
+    57,
+    38
+   ],
+   "rel9_storms": [
+    25,
+    20
+   ],
+   "strong_list": [
+    [
+     "2008-01-01",
+     "prize"
+    ],
+    [
+     "2008-01-31",
+     "prize"
+    ],
+    [
+     "2008-12-19",
+     "prize"
+    ],
+    [
+     "2019-02-06",
+     "prize"
+    ]
+   ],
+   "scale": 1.205
+  },
+  {
+   "name": "crossed: each half on the other half's scale",
+   "strong": {
+    "trips": 13,
+    "prize": 12,
+    "rate": 0.923,
+    "nothing": 0,
+    "part": 1,
+    "other": 0,
+    "in_first": 10,
+    "days": 6.5,
+    "open_of": 6,
+    "open_prize": 5,
+    "cam_yes": 9,
+    "cam_no": 1,
+    "cam_unknown": 0
+   },
+   "possible": {
+    "trips": 22,
+    "prize": 16,
+    "rate": 0.727,
+    "nothing": 1,
+    "part": 1,
+    "other": 4,
+    "in_first": 20,
+    "days": 6.3,
+    "open_of": 9,
+    "open_prize": 5,
+    "cam_yes": 8,
+    "cam_no": 1,
+    "cam_unknown": 2
+   },
+   "six_up": {
+    "trips": 34,
+    "prize": 27,
+    "rate": 0.794,
+    "nothing": 1,
+    "part": 2,
+    "other": 4,
+    "in_first": 29,
+    "days": 6.5,
+    "open_of": 15,
+    "open_prize": 10,
+    "cam_yes": 17,
+    "cam_no": 2,
+    "cam_unknown": 2
+   },
+   "nocall": null,
+   "rel9_mornings": null,
+   "rel9_storms": null,
+   "strong_list": [
+    [
+     "2002-12-12",
+     "prize"
+    ],
+    [
+     "2007-02-19",
+     "prize"
+    ],
+    [
+     "2008-12-19",
+     "prize"
+    ],
+    [
+     "2010-11-17",
+     "prize"
+    ],
+    [
+     "2011-02-22",
+     "prize"
+    ],
+    [
+     "2011-03-16",
+     "part"
+    ],
+    [
+     "2012-12-19",
+     "prize"
+    ],
+    [
+     "2017-01-16",
+     "prize"
+    ],
+    [
+     "2019-01-30",
+     "prize"
+    ],
+    [
+     "2000-02-18",
+     "prize"
+    ],
+    [
+     "2006-02-24",
+     "prize"
+    ],
+    [
+     "2008-01-01",
+     "prize"
+    ],
+    [
+     "2008-01-31",
+     "prize"
+    ]
+   ],
+   "scale": null
+  }
+ ]
+}
