@@ -9,10 +9,10 @@ run 1 "python3 replay_fly.py --json results/replay_fly.json"
 run 2 "python3 test_watch_faults.py"
 run 3 "python3 test_watch_extras.py"
 run 4 "python3 test_watch_two.py"
-run 5 "python3 test_message.py --dump $o/dump && python3 test_email_html.py $o/dump"      # the second: the email layout never changes a word
+run 5 "python3 test_message.py --dump $o/dump && python3 test_email_html.py $o/dump && python3 test_roads.py $o/dump"      # then: the email layout never changes a word; the road lines add only themselves
 run 6 "python3 oracle.py"
 wait
-for k in 1:replay_fly.py 2:test_watch_faults.py 3:test_watch_extras.py 4:test_watch_two.py 5:test_message.py+test_email_html.py 6:oracle.py; do
+for k in 1:replay_fly.py 2:test_watch_faults.py 3:test_watch_extras.py 4:test_watch_two.py 5:test_message.py+test_email_html.py+test_roads.py 6:oracle.py; do
   n=${k%%:*}; code=$(cat "$o/$n.code" 2>/dev/null || echo 99)
   echo "== ${k#*:}: exit $code  ($(grep -c '^PASS' "$o/$n.txt") pass, $(grep -c '^FAIL' "$o/$n.txt") fail) $(grep -E '^(REPLAY|ORACLE) |messages, ' "$o/$n.txt" | tail -1)"
   grep '^FAIL' "$o/$n.txt"

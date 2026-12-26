@@ -5,7 +5,7 @@ Why code: two drills (studies/message_drill) showed that a message written each 
 varies from reader to reader and drops lines; every reader ended up scripting it. Here the same JSON always gives
 the same message, and test_message.py checks it on replayed and built mornings.
 
-  python3 message.py OUT.json --park open|closed|unread [--park-text "..."] [--away 2026-12-27 2027-01-04] [--rows FILE]
+  python3 message.py OUT.json --park open|closed|unread [--park-text "..."] [--away 2026-12-27 2027-01-04] [--roads roads.json] [--rows FILE]
 OUT.json = what watch.py printed (the VERDICT line may be left in). Prints one JSON object:
   {"message": text, "email": true/false, "subject": "...", "kind": "..."}
 --rows: the earlier rows as JSON (tests); otherwise they are read from app_logs (the last 8 morning rows, today's excluded).
@@ -150,7 +150,8 @@ def away_overlap(away, a, b):
     """does a trip from day a, flying home on day b, run into the away period? (home ON its first day is fine)"""
     return bool(away) and D(a) <= away[1] and D(b) > away[0]
 
-def build(out, rows=(), park='open', park_text='', away=None):
+ROAD_KINDS = ('fly', 'fly_european_only', 'possible', 'late_fly_today', 'late_light_weather', 'tracking', 'in_valley')
+def build(out, rows=(), park='open', park_text='', away=None, roads=None):
     """-> dict(message, email, subject, kind)"""
     rows = list(rows); today = D(out['read']); tom = today + DAY
     verdict = out['verdict']; best = out.get('best') or {}; W = best.get('why') or {}
@@ -159,6 +160,12 @@ def build(out, rows=(), park='open', park_text='', away=None):
     closed = park == 'closed'
     def done(kind, core, email=True):
         if out.get('season_over') and kind in ('quiet', 'quiet_note'): L.append("The storm season is over. Tell Claude to switch this watch off.")
+        if roads is not None and kind in ROAD_KINDS:            # the highways right now: information, never part of the call (Phil, 25 Dec 2026)
+            import roads as RD
+            warn, last = RD.lines(roads)
+            k = L.index('') if '' in L else len(L)
+            L[k:k] = warn
+            L.extend(['', last])
         sub = ('PARK CLOSED: ' if closed and kind not in ('quiet', 'away') else '') + core + ''.join(f" [{t}]" for t in tags)
         return dict(message='\n'.join(x for x in L if x is not None), email=bool(email), subject=f"Storm watch: {sub}", kind=kind)
     hr = half_read(out, verdict, W)
@@ -537,7 +544,14 @@ def main():
             except Exception as e:
                 rows = []; note_ = "Earlier mornings could not be read: if you hold a flight or are travelling on an earlier message, ask Claude."
                 print('earlier rows could not be read: ' + str(e)[:100], file=sys.stderr)
-        m = build(out, rows, park, text, away)
+        rd = None
+        if '--roads' in a:                                      # a missing or broken file = "could not read", never "open"
+            try: rd = json.load(open(opt('--roads')[0])); rd['roads']
+            except Exception: rd = {'read': False}
+        try: m = build(out, rows, park, text, away, rd)
+        except Exception:
+            if rd is None: raise
+            m = build(out, rows, park, text, away)               # the roads must never cost him the message
         if note_: m['message'] += '\n' + note_
     except Exception as e:
         m = dict(message=f"Storm watch: the message could not be built (verdict: {verdict}; {type(e).__name__}: {str(e)[:80]}). This is not an all-clear: ask Claude to read today's storm watch.", email=True, subject='Storm watch: message could not be built', kind='error')
