@@ -22,7 +22,7 @@ Saved in the repo (`docs/BACKLOG.md`) and in the database (`backlog_docs`, key `
 
 **Watching**
 - Camera saving after the database slowdown on 24 Dec afternoon.
-- #63 Claude budget: $228.16 of $260 on 26 Dec noon ET. A day now costs about $5.90 (cameras $5.00 with the extra dawn tries, T's daily review $0.50 to $0.90), so the limit would be reached on Thu 31 Dec in the afternoon, about $2 short: from then until 7 PM ET the cameras would be saved but not read. Asked you 26 Dec: raise December by $10. Back to $200 for January (31 Dec evening).
+- #63 Claude budget: December's limit is $270 since 26 Dec 1:22 PM ET (you: "yes"; was $260). $228.63 spent; about $5.90 a day, so it should last to the end of the month (about $8 to spare). Back to $200 for January by itself on the evening of 31 Dec (reminder set).
 - #36 The real trip: the nightly watchdog checks that each evening's plan was made.
 
 **Looked at 24 Dec late evening (you: "Do all of these"), no change needed**
