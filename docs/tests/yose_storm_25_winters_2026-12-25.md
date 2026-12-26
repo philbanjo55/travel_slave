@@ -25,3 +25,20 @@ Phil: "do the more tests", "we gotta find a way to get the past winters faster".
 - A rebuilt it from raw data: same trips, same results. Found: 30 (not 27) of 32 storms paid at a 9+ count; the "random trip" yardstick in RESULTS.md point 3 was mismatched (16%, not 18-22%).
 - B graded all 32 trips from station files and pictures: paper grades agree 32 of 32; pictures turn two possible misses (24 Nov 2016, 24 Nov 2019) into shot mornings; strong 5 of 7 prizes seen in pictures. "In before the snow 5 of 8" is 8 of 8 for the storm that mattered. The station's March 2011 snow looks dated a day early.
 - C looked for look-ahead, date slips and double counting: none that changes a headline. RESULTS.md is left as the study wrote it; this page is the corrected reading.
+
+## One trip a winter: take "possible" calls earlier than mid-February? (25 Dec 2026, Phil: "can't we see a way to hit all of them"; "didn't it say the lesser options")
+
+Three independent counts (scripts in `checks/onetrip/`). Winters with the shot, one trip a winter:
+
+| Record | Possible from 15 Feb (agreed plan) | Possible from 1 Jan |
+|---|---|---|
+| European, 20 winters, on paper | 10 | 15 (14 by pictures) |
+| American 5 versions, 21 winters, closures counted | 11 | 13 |
+| American 21/31 versions (what makes the calls), 10 winters, closures counted | 5 (7 best case) | 5 (7 best case) |
+
+- The first two sets are the same storms: about 27 separate winters in all. Best estimate over them, closures and the March fallback counted: +2.5 to +3.2 winters of 27 (about 1 in 8 to 10), all from 5 winters before 2017. Not proven.
+- Going early used the trip before a strong call in 3 of 20 winters; all 3 early trips paid. One loss in the 5-version set (2012).
+- A possible call is about 8 in 10 on paper, 4 to 6 in 10 with cameras and closures. 1 January is a convenience, not a finding.
+- Closures hit 2 of 7 strong trips in recent winters: a room inside and spare days matter. Never fly while the park is shut.
+- The live watcher already calls when EITHER forecast agrees; a 5 in 10 bar adds nothing.
+- **Lead, untested:** strong "late, but fly today" calls taken all season: +5 / -0 on the old sets, +1 / -1 on the recent one (strong late record there 2 of 4). One of about 15 variants tried: needs its own test.
