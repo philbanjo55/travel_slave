@@ -10,9 +10,10 @@ Version 2, 25 Dec 2026, matched to the two storm emails. **Being read through wi
 - Bag: what goes in it for a five-night winter trip, packed or listed.
 
 ### Step 1. Heads-up (snow 3 or more days away; about half become a fly call)
+**FINAL (Phil, 25 Dec 2026: "step 1 is good").**
 1. Book the flight for the day it names, on a fare you can cancel for credit (main cabin, not basic).
 2. Hold an AWD from your Turo host if it can still be cancelled free. Add chains ($25).
-3. Look at the Lodge's rooms for those nights. Do not book: a room inside 7 days cannot be cancelled free.
+3. Look at the Lodge's rooms for those nights. Do not book: a room inside 7 days cannot be cancelled free. On a holiday weekend look at the Ahwahnee and Curry Village the same day too.
 4. Tell work one may be building.
 - If the next mornings say **moved**: move the flight to the new day. If they say **faded**: cancel the flight for credit and release the car.
 
