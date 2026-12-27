@@ -63,3 +63,11 @@ Limits: seven mornings, first planned day only; 17 and 23 Dec had few dawn pictu
 - T's vote: out in all three hours. The practice week's after-sunrise look (8:56 AM Mountain) read 100%; the looks ran on time again (yesterday's were held up by #67).
 - Claude spend: the cameras now cost about $5.00 a day (270 reads; 220 and $4.00 before the extra tries of #64).
 - Nothing that calls for going back.
+
+## Morning 3 of 3, 27 Dec 2026 (checked 12:20 PM ET)
+
+- A snowy morning. 14, 15 and 16 UTC: every valley picture that was read says "hidden" (6, 6 and 7), no read errors.
+- By eye on all 20 pictures: snow and overcast, no range in any of them. The answers fit; nothing was called out or tips.
+- Two gaps, neither from the reading: Kelly's 14 UTC picture was an old repeat from the camera (a clear view); it was flagged as a repeat, not read, and did not vote. Lost Creek has no 15 UTC picture (not saved in that hour, the extra tries included); it was back at 16 UTC.
+- T's vote: hidden in all three hours (10, 12 and 13 cameras). The practice week's looks ran on time.
+- The three mornings together: a tips morning (25 Dec), a clear one (26 Dec) and a snowy one (27 Dec), 62 valley pictures looked at by eye, none of the hidden kind called out, no saving trouble caused by the reading. Nothing that calls for going back.
