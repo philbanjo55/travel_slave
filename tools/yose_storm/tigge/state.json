@@ -1473,9 +1473,8 @@
   },
   "ncep/w2007/pf_sfc": {
    "chunk": "winter",
-   "finished_at": null,
    "job": "ncep/w2007",
-   "job_id": "1ed97403-53c8-4955-8df6-cbc417417ea9",
+   "job_id": "3273d935-e5c7-4e9c-9da5-8c7b717d56cd",
    "months": [
     "11",
     "12"
@@ -1578,11 +1577,10 @@
     ],
     "year": "2007"
    },
-   "service_status": "running",
-   "started_at": "2026-12-25T03:58:34.331495",
+   "service_status": "failed",
    "status": "submitted",
-   "submitted_at": "2026-12-24T20:24:01Z",
-   "tries": 1,
+   "submitted_at": "2026-12-27T03:53:27Z",
+   "tries": 2,
    "years": [
     "2007"
    ]
