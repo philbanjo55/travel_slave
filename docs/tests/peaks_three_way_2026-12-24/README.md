@@ -71,3 +71,7 @@ Limits: seven mornings, first planned day only; 17 and 23 Dec had few dawn pictu
 - Two gaps, neither from the reading: Kelly's 14 UTC picture was an old repeat from the camera (a clear view); it was flagged as a repeat, not read, and did not vote. Lost Creek has no 15 UTC picture (not saved in that hour, the extra tries included); it was back at 16 UTC.
 - T's vote: hidden in all three hours (10, 12 and 13 cameras). The practice week's looks ran on time.
 - The three mornings together: a tips morning (25 Dec), a clear one (26 Dec) and a snowy one (27 Dec), 62 valley pictures looked at by eye, none of the hidden kind called out, no saving trouble caused by the reading. Nothing that calls for going back.
+
+## Kept, 27 Dec 2026 6:30 PM ET
+
+The rule Phil was given: go back if it calls hidden mornings out, or if the cameras stop saving properly. Neither happened, so it stays and leaves the watch list. All daylight hours of 25 to 27 Dec, seven valley cameras: 200 pictures saved, 194 read (69 hidden-or-tips on the 25th with no "out", 67 out and 2 tips on the 26th, 39 hidden and 17 tips on the 27th). The 6 not read are Kelly's repeated picture on the 27th (the camera itself is stuck on and off); they do not vote. Only the three morning hours were checked by eye.
