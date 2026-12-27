@@ -101,5 +101,7 @@ Shipped 7 Dec evening: #41 Tell T resent-request guard (t-notes, live ~9:15 PM E
 4. **Y65 One-trip-a-winter plan: DONE** (25 Dec): you said go with it.
 
 ## Later (parked)
+
+- **#68 T reads the Canadian forecast as 100% or 0% at 3, 4 and 6 days ahead** (found 26 Dec evening ET, nothing changed, needs your OK, suggested after the trip): `replay_build` keeps a source's learned odds only with all five cloud groups filled; the Canadian source has no hours at 95%+ cloud that far ahead, so its odds are dropped and the raw rule is used. On Tue 29 Dec: 100% where its record says about 80%, about 3 points on T's 60%.
 - **#52 Trip note: metering snow (TMax 100 / 400):** spot the sunlit snow, open up 2 stops (Zone VII), shoot; bracket the same shot at +3. Normal development for both, pick the better one at the scan. Phone: tap the snow, +1 to +1.5.
 - **F7 Faroes Live planner stuck:** its live T run has been in error since 15 Dec (statement timeout), weather refresh last ran 14 Dec. Parked until Teton work is done.
