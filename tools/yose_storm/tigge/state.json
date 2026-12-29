@@ -1361,6 +1361,7 @@
   },
   "ncep/w2007/cf_sfc": {
    "chunk": "winter",
+   "finished_at": null,
    "job": "ncep/w2007",
    "job_id": "2f650086-fb14-46c6-a3c2-094612ba6cc6",
    "months": [
@@ -1465,6 +1466,8 @@
     ],
     "year": "2007"
    },
+   "service_status": "accepted",
+   "started_at": null,
    "status": "submitted",
    "submitted_at": "2026-12-29T17:53:38Z",
    "tries": 1,
