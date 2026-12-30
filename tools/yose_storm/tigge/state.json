@@ -1682,8 +1682,8 @@
     ],
     "year": "2007"
    },
-   "service_status": "accepted",
-   "started_at": null,
+   "service_status": "running",
+   "started_at": "2026-12-30T18:18:27.569999",
    "status": "submitted",
    "submitted_at": "2026-12-27T03:53:27Z",
    "tries": 2,
