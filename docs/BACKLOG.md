@@ -92,6 +92,8 @@ Shipped 7 Dec evening: #41 Tell T resent-request guard (t-notes, live ~9:15 PM E
 
 ## Decision needed (you)
 
+- **#69 T counts an airport report with no cloud reading as clear sky (found 31 Dec 8:22 AM Jackson time; not fixed, needs your OK):** Jackson airport's 6:55 AM report said light snow and mist but left the cloud part out. T took that as clear, so its dawn look moved today from about 7% to about 62%. Driggs had solid cloud that same hour. It is the only report of its kind in 754 hours since 1 Nov. Proposed fix: no cloud reading = no answer, use Driggs or the plain forecast instead. Before it goes in: three independent checks and the full T tests.
+
 **URGENT for the Tetons trip (found 24 Dec):**
 - **#63 Claude reading budget: DONE** (you, 24 Dec: "Yes, raise it by $50"): December's limit was $250 from 5:40 PM ET, and $260 since about 8 PM ET ("raise it by $10"); a day costs about $5, so it should last to 31 Dec. Teton cameras saved and read again at 5:44 PM ET. January goes back to $200 (reminder set for 31 Dec evening). Separate cause found: nothing was saved from about 3 to 5 PM ET because the database had used up its disk allowance (several heavy analyses at once).
 - **#64 Dawn camera pictures:** cause found (the hourly camera run dies at dawn when the Faroes and the Tetons are both in daylight; on 9 December mornings only 2 Teton cameras were saved). You: "Yes ... test it let's go": three extra tries an hour (:43, :48, :53) ON since 24 Dec about 8 PM ET. Tested live: a camera made to look missed was picked up in seconds, the other nine were left alone, and the first automatic try saved a Yosemite camera the normal run had missed. Not seen yet: a real Teton sunrise (25 Dec).
