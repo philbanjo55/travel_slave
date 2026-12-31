@@ -977,6 +977,7 @@
   "ncep/2007-11/pf_sfc": {
    "chunk": "month",
    "cut_from": "ncep/w2007/pf_sfc",
+   "finished_at": null,
    "job": "ncep/2007-11",
    "job_id": "fdb58008-2edc-4644-8a5a-45976dd19cb3",
    "months": [
@@ -1076,6 +1077,8 @@
     ],
     "year": "2007"
    },
+   "service_status": "accepted",
+   "started_at": null,
    "status": "submitted",
    "submitted_at": "2026-12-31T09:39:41Z",
    "tries": 1,
